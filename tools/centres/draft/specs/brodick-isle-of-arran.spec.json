@@ -1,0 +1,156 @@
+{
+ "slug": "brodick-isle-of-arran",
+ "camel": "brodickIsleOfArran",
+ "n": 1,
+ "id": "brodick-isle-of-arran-1",
+ "CONST": "BRODICK_ISLE_OF_ARRAN_ROUTE_1",
+ "name": "Brodick (Isle of Arran)",
+ "scene": "brodick-isle-of-arran-route-1",
+ "title": "Brodick: Alma Road and Shore Road",
+ "doc": "Brodick, Alma Road and Shore Road: eight challenges on a loop from the test centre: left on to Shore Road, left into Glencloy Road with someone crossing it, right into Sheean Drive, left back on to Glencloy Road, pulling up and moving off on Shore Road, a pedestrian on Shore Road, and right into Alma Road across oncoming traffic.",
+ "start": {
+  "x": 210,
+  "z": 238,
+  "headingDeg": 285
+ },
+ "through": [
+  [
+   -6,
+   142
+  ],
+  [
+   -256,
+   70
+  ],
+  [
+   -400,
+   -80
+  ],
+  [
+   -480,
+   -165
+  ],
+  [
+   -600,
+   -35
+  ],
+  [
+   -690,
+   15
+  ],
+  [
+   -710,
+   -64
+  ],
+  [
+   -630,
+   -134
+  ],
+  [
+   -480,
+   -165
+  ],
+  [
+   -400,
+   -80
+  ],
+  [
+   131,
+   70
+  ],
+  [
+   473,
+   146
+  ],
+  [
+   502,
+   200
+  ],
+  [
+   210,
+   238
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "shore-left",
+   "I": 270,
+   "at": 357,
+   "from": "Alma Road",
+   "to": "Shore Road",
+   "view": {
+    "yaw": -65,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "sideped",
+   "id": "glencloy-left",
+   "at": 910,
+   "road": "Shore Road",
+   "I": 822,
+   "to": "Glencloy Road"
+  },
+  {
+   "type": "right",
+   "id": "sheean-right",
+   "at": 1236,
+   "road": "Glencloy Road",
+   "I": 1148,
+   "to": "Sheean Drive"
+  },
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "glencloy-left-return",
+   "I": 1562,
+   "at": 1651,
+   "from": "Sheean Drive",
+   "to": "Glencloy Road",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "shore-pull-up",
+   "I": 2120,
+   "stop": 2190,
+   "road": "Shore Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "shore-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "ped",
+   "id": "shore-pedestrian",
+   "at": 2620,
+   "road": "Shore Road",
+   "I": 2548,
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
+  },
+  {
+   "type": "right",
+   "id": "alma-right",
+   "at": 2955,
+   "road": "Shore Road",
+   "I": 2867,
+   "to": "Alma Road"
+  }
+ ]
+}

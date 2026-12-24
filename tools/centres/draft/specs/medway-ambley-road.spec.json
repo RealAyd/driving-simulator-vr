@@ -1,0 +1,237 @@
+{
+ "slug": "medway-ambley-road",
+ "camel": "medwayAmbleyRoad",
+ "n": 1,
+ "id": "medway-ambley-road-1",
+ "CONST": "MEDWAY_AMBLEY_ROAD_ROUTE_1",
+ "name": "Medway (Ambley Road)",
+ "scene": "medway-ambley-road-route-1",
+ "title": "Medway: Bailey Drive and Hoath Way",
+ "doc": "Medway (Ambley Road), Bailey Drive and Hoath Way: eight challenges on a loop from the test centre: left on to Bailey Drive, the first exit on to Grosvenor Road, the second exit on to Will Adams Way, the third exit on to Sovereign Boulevard and its signal crossing, pulling up and moving off on Ambley Road, and left into Campus Way with someone crossing it.",
+ "start": {
+  "x": 72,
+  "z": 250,
+  "headingDeg": 320
+ },
+ "through": [
+  [
+   -1,
+   180
+  ],
+  [
+   -210,
+   60
+  ],
+  [
+   -240,
+   -90
+  ],
+  [
+   -300,
+   -305
+  ],
+  [
+   -435,
+   -440
+  ],
+  [
+   -430,
+   -600
+  ],
+  [
+   -250,
+   -655
+  ],
+  [
+   120,
+   -545
+  ],
+  [
+   338,
+   -300
+  ],
+  [
+   298,
+   400
+  ],
+  [
+   245,
+   600
+  ],
+  [
+   263,
+   376
+  ],
+  [
+   270,
+   170
+  ],
+  [
+   95,
+   60
+  ],
+  [
+   2,
+   170
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 1354,
+   "toS": 1372,
+   "left": 1.5
+  },
+  {
+   "fromS": 4178,
+   "toS": 4187,
+   "left": 0.4
+  },
+  {
+   "fromS": 730,
+   "toS": 738,
+   "left": -0.8
+  }
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "bailey-left",
+   "I": 90,
+   "at": 174,
+   "from": "Campus Way",
+   "to": "Bailey Drive",
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "grosvenor-roundabout",
+   "at": 723,
+   "I": 622,
+   "road": "Bailey Drive",
+   "to": "Grosvenor Road",
+   "name": "the Grosvenor Road roundabout",
+   "actorFrom": [
+    -105,
+    -385,
+    207
+   ],
+   "actorVia": [
+    [
+     -280,
+     -300
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "second",
+   "id": "will-adams-roundabout",
+   "at": 1002,
+   "I": 925,
+   "road": "Grosvenor Road",
+   "to": "Will Adams Way",
+   "name": "the Will Adams Way roundabout",
+   "actorFrom": [
+    -429,
+    -438,
+    195
+   ],
+   "actorVia": [
+    [
+     -500,
+     -318
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   },
+   "quietUntilS": 1140,
+   "quietMore": [
+    [
+     -447,
+     -378,
+     45
+    ]
+   ]
+  },
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "third",
+   "id": "sovereign-roundabout",
+   "at": 1403,
+   "I": 1305,
+   "road": "Will Adams Way",
+   "to": "Sovereign Boulevard",
+   "name": "the Sovereign Boulevard roundabout",
+   "actorFrom": [
+    -267,
+    -644,
+    285
+   ],
+   "actorVia": [
+    [
+     -516,
+     -711
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "crossing",
+   "id": "sovereign-crossing",
+   "at": 1734,
+   "road": "Sovereign Boulevard",
+   "I": 1640,
+   "view": {
+    "yaw": -5,
+    "pitch": 44,
+    "shift": 4
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "ambley-pull-up",
+   "I": 3735,
+   "stop": 3805,
+   "road": "Ambley Road",
+   "left": 1.7
+  },
+  {
+   "type": "moveoff",
+   "id": "ambley-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "sideped",
+   "id": "campus-left",
+   "at": 4401,
+   "road": "Bailey Drive",
+   "I": 4345,
+   "to": "Campus Way"
+  }
+ ]
+}

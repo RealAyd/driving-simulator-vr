@@ -1,0 +1,140 @@
+{
+ "slug": "gosforth",
+ "camel": "gosforth",
+ "n": 1,
+ "id": "gosforth-1",
+ "CONST": "GOSFORTH_ROUTE_1",
+ "name": "Gosforth",
+ "scene": "gosforth-route-1",
+ "title": "Gosforth: Sandy Lane and Great North Road",
+ "doc": "Gosforth, Sandy Lane and Great North Road: eight challenges from the test centre: right on to Sandy Lane, its signal crossing, right at the Great North Road lights, right across oncoming traffic into Havannah Drive and left out of it, left at the lights back on to Sandy Lane, and pulling up and moving off.",
+ "start": {
+  "x": 16,
+  "z": 76,
+  "headingDeg": 231
+ },
+ "through": [
+  [
+   -548,
+   4
+  ],
+  [
+   -794,
+   -100
+  ],
+  [
+   -748,
+   -372
+  ],
+  [
+   -790,
+   -460
+  ],
+  [
+   -728,
+   -445
+  ],
+  [
+   -800,
+   -150
+  ],
+  [
+   -300,
+   -12
+  ],
+  [
+   -120,
+   76
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 957,
+   "toS": 971,
+   "left": 0.8
+  }
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "sandy-right",
+   "I": 3,
+   "at": 57,
+   "from": "the test centre's road",
+   "to": "Sandy Lane",
+   "leaving": true,
+   "view": {
+    "yaw": -40,
+    "pitch": 36,
+    "shift": -2
+   }
+  },
+  {
+   "type": "crossing",
+   "id": "sandy-crossing",
+   "at": 613,
+   "I": 521,
+   "road": "Sandy Lane"
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "great-north-road-lights",
+   "at": 955,
+   "I": 881,
+   "road": "Sandy Lane",
+   "to": "Great North Road",
+   "all": true,
+   "end": 1012
+  },
+  {
+   "type": "right",
+   "id": "havannah-right",
+   "at": 1567,
+   "I": 1470,
+   "road": "Great North Road",
+   "to": "Havannah Drive",
+   "speed": 13
+  },
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "havannah-left",
+   "at": 2047,
+   "I": 1905,
+   "from": "Havannah Drive",
+   "to": "Great North Road",
+   "speed": 13,
+   "view": {
+    "yaw": -45,
+    "pitch": 36
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "sandy-lights",
+   "at": 2613,
+   "I": 2500,
+   "road": "Great North Road",
+   "to": "Sandy Lane"
+  },
+  {
+   "type": "pullup",
+   "id": "sandy-pull-up",
+   "I": 3010,
+   "stop": 3110,
+   "left": 2.25,
+   "road": "Sandy Lane"
+  },
+  {
+   "type": "moveoff",
+   "id": "sandy-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  }
+ ]
+}

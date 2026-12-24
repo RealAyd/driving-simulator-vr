@@ -1,0 +1,198 @@
+{
+ "centre": "Plymouth",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.41743,
+  "lon": -4.18559
+ },
+ "address_checked": "2026-12-23",
+ "address": "Ernesettle Lane, Plymouth, PL5 2EY",
+ "address_note": "gov.uk's centre finder, 23 December 2026: the car centre is on Ernesettle Lane. Plymouth LGV, at Agaton Fort, is another centre. The map has the building and its way in off Ernesettle Lane.",
+ "searches": [
+  "routepov.com/centres/plymouth (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/plymouth",
+   "published": "routes last updated 2 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Ernesettle Lane",
+    "Crownhill Road",
+    "The Parkway",
+    "Wolseley Road",
+    "North Prospect Road",
+    "Outland Road",
+    "Weston Mill Hill",
+    "Victoria Road"
+   ],
+   "note": "Counts of the roads used on 26 recorded traces from the current site."
+  }
+ ],
+ "places": [
+  {
+   "name": "Ernesettle Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.417263,
+    "lon": -4.187432
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 26 of 26 traces."
+  },
+  {
+   "name": "Crownhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.412501,
+    "lon": -4.176511
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 26 traces."
+  },
+  {
+   "name": "The Parkway",
+   "kind": "road",
+   "map": {
+    "lat": 50.411119,
+    "lon": -4.181175
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 26 traces."
+  },
+  {
+   "name": "Wolseley Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.40809,
+    "lon": -4.199948
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 26 traces."
+  },
+  {
+   "name": "North Prospect Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.401044,
+    "lon": -4.171029
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 26 traces."
+  },
+  {
+   "name": "Outland Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.394274,
+    "lon": -4.146591
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 26 traces."
+  },
+  {
+   "name": "Weston Mill Hill",
+   "kind": "road",
+   "map": {
+    "lat": 50.402665,
+    "lon": -4.176445
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 26 traces."
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.410982,
+    "lon": -4.178538
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 26 traces."
+  },
+  {
+   "name": "The test centre's way in and out on Ernesettle Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 50.41681,
+    "lon": -4.187029
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Ernesettle Lane, which every trace uses, at the centre."
+  },
+  {
+   "name": "Ernesettle Lane and Crownhill Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.41213,
+    "lon": -4.177106
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Victoria Road at Wolseley Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.402626,
+    "lon": -4.187198
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Wolseley Road and Fletemoor Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 50.401243,
+    "lon": -4.185281
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Wolseley Road, on 18 of 26 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 26 recorded traces from the current site. Every road is likely, none confirmed."
+}

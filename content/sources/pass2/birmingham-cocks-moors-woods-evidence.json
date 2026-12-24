@@ -1,0 +1,174 @@
+{
+ "centre": "Birmingham (Cocks Moors Woods)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.41726,
+  "lon": -1.88953
+ },
+ "address_checked": "2026-12-23",
+ "address": "Cocks Moors Woods Leisure Centre, Alcester Road South, Birmingham, B14 6ER",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests, open since 2 March 2026.",
+ "searches": [
+  "routepov.com/centres/birmingham-cocks-moors-woods (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/birmingham-cocks-moors-woods",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Alcester Road South",
+    "Millpool Hill Alcester Road South",
+    "School Road",
+    "High Street",
+    "Warstock Road",
+    "Alcester Road",
+    "Broad Lane",
+    "Haslucks Green Road"
+   ],
+   "note": "Counts of the roads used on 15 recorded traces from the current site."
+  }
+ ],
+ "places": [
+  {
+   "name": "Alcester Road South",
+   "kind": "road",
+   "map": {
+    "lat": 52.418126,
+    "lon": -1.891169
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Millpool Hill Alcester Road South",
+   "kind": "road",
+   "map": {
+    "lat": 52.414615,
+    "lon": -1.886183
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "School Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.413581,
+    "lon": -1.871866
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.432545,
+    "lon": -1.893086
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "Warstock Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.413486,
+    "lon": -1.884287
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "Alcester Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.432299,
+    "lon": -1.893074
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces."
+  },
+  {
+   "name": "Broad Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.414274,
+    "lon": -1.896552
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces."
+  },
+  {
+   "name": "The test centre's way out on Alcester Road South",
+   "kind": "junction",
+   "map": {
+    "lat": 52.416602,
+    "lon": -1.890278
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Alcester Road South, which every trace uses, at the centre."
+  },
+  {
+   "name": "Warstock Road and School Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.413476,
+    "lon": -1.872193
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "The Maypole roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.404547,
+    "lon": -1.886743
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Alcester Road South, which every trace uses."
+  }
+ ],
+ "unmatched": [
+  "Haslucks Green Road"
+ ],
+ "summary": "One source names roads: 15 recorded traces from the current site. Every road is likely, none confirmed."
+}

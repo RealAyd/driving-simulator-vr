@@ -1,0 +1,231 @@
+{
+ "slug": "lee-on-the-solent",
+ "camel": "leeOnTheSolent",
+ "n": 1,
+ "id": "lee-on-the-solent-1",
+ "CONST": "LEE_ON_THE_SOLENT_ROUTE_1",
+ "name": "Lee On The Solent",
+ "scene": "lee-on-the-solent-route-1",
+ "title": "Lee-on-the-Solent: Stubbington Lane and Broom Way",
+ "doc": "Lee-on-the-Solent, Stubbington Lane and Broom Way: eight challenges on a loop from the test centre: right at the Stubbington Lane lights, pulling up and moving off, the third exit at the Stubbington roundabout, a signal crossing and the second exit at the Daedalus Way roundabout on Gosport Road, the lights and the third exit at Peel Common Roundabout, and right at the lights back into Daedalus Drive.",
+ "start": {
+  "x": -80,
+  "z": 730,
+  "headingDeg": 270
+ },
+ "through": [
+  [
+   -298,
+   800
+  ],
+  [
+   -540,
+   814
+  ],
+  [
+   -716,
+   747
+  ],
+  [
+   -856,
+   756
+  ],
+  [
+   -882,
+   631
+  ],
+  [
+   -824,
+   237
+  ],
+  [
+   -770,
+   -201
+  ],
+  [
+   -873,
+   -656
+  ],
+  [
+   -802,
+   -776
+  ],
+  [
+   -753,
+   -785
+  ],
+  [
+   -540,
+   -546
+  ],
+  [
+   -137,
+   -429
+  ],
+  [
+   378,
+   -462
+  ],
+  [
+   655,
+   -304
+  ],
+  [
+   836,
+   -90
+  ],
+  [
+   770,
+   232
+  ],
+  [
+   656,
+   588
+  ],
+  [
+   544,
+   650
+  ],
+  [
+   279,
+   683
+  ],
+  [
+   144,
+   729
+  ],
+  [
+   -40,
+   729
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "stubbington-lights",
+   "at": 814,
+   "I": 725,
+   "road": "Daedalus Drive",
+   "to": "Stubbington Lane",
+   "all": true,
+   "end": 895
+  },
+  {
+   "type": "pullup",
+   "id": "stubbington-pull-up",
+   "I": 1330,
+   "stop": 1388,
+   "road": "Stubbington Lane"
+  },
+  {
+   "type": "moveoff",
+   "id": "stubbington-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "third",
+   "id": "stubbington-roundabout",
+   "at": 2496,
+   "I": 2400,
+   "road": "Stubbington Lane",
+   "to": "Gosport Road",
+   "name": "the Stubbington roundabout",
+   "actorFrom": [
+    -680,
+    -702,
+    318
+   ],
+   "actorVia": [
+    [
+     -756,
+     -930
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "crossing",
+   "id": "gosport-crossing",
+   "at": 3186,
+   "I": 3090,
+   "road": "Gosport Road",
+   "view": {
+    "yaw": -10,
+    "pitch": 44,
+    "shift": 6
+   }
+  },
+  {
+   "type": "roundabout",
+   "exit": "second",
+   "id": "daedalus-way-roundabout",
+   "at": 3594,
+   "I": 3500,
+   "road": "Gosport Road",
+   "to": "Gosport Road",
+   "name": "the Daedalus Way roundabout",
+   "actorFrom": [
+    345,
+    -471,
+    285
+   ],
+   "actorVia": [
+    [
+     100,
+     -650
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "peel-common-lights",
+   "at": 4497,
+   "I": 4280,
+   "road": "Peel Common Roundabout",
+   "to": "Broom Way",
+   "instruction": "At the roundabout, take the third exit, please.",
+   "end": 4535,
+   "quietAt": [
+    900,
+    -357
+   ],
+   "quietR": 16,
+   "quietMore": [
+    [
+     866,
+     -236,
+     28
+    ]
+   ],
+   "quietUntilS": 4690
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "daedalus-lights",
+   "at": 5593,
+   "I": 5500,
+   "road": "Broom Way",
+   "to": "Daedalus Drive",
+   "all": true,
+   "end": 5665
+  }
+ ]
+}

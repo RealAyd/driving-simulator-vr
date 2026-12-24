@@ -1,0 +1,147 @@
+{
+ "slug": "sale",
+ "camel": "sale",
+ "n": 1,
+ "id": "sale-1",
+ "CONST": "SALE_ROUTE_1",
+ "name": "Sale",
+ "scene": "sale-route-1",
+ "title": "Sale (Manchester): Poplar Grove and Marsland Road",
+ "doc": "Sale, Poplar Grove and Marsland Road: eight challenges on a loop from the test centre: left on to Hope Road, left at the Marsland Road lights, the Marsland Road zebra crossing, someone stepping out and pulling up and moving off on Derbyshire Road, left at the Wardle Road lights, and right across oncoming traffic into Poplar Grove.",
+ "start": {
+  "x": -40,
+  "z": 10,
+  "headingDeg": 288
+ },
+ "through": [
+  [
+   -250,
+   20
+  ],
+  [
+   -340,
+   195
+  ],
+  [
+   0,
+   180
+  ],
+  [
+   400,
+   190
+  ],
+  [
+   620,
+   140
+  ],
+  [
+   540,
+   -150
+  ],
+  [
+   400,
+   -430
+  ],
+  [
+   250,
+   -300
+  ],
+  [
+   150,
+   20
+  ],
+  [
+   60,
+   40
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 2177,
+   "toS": 2197,
+   "left": -0.6
+  }
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "hope-left",
+   "I": 100,
+   "at": 184,
+   "from": "Poplar Grove",
+   "to": "Hope Road",
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "marsland-lights",
+   "at": 454,
+   "I": 400,
+   "road": "Hope Road",
+   "to": "Marsland Road",
+   "all": true,
+   "end": 515
+  },
+  {
+   "type": "zebra",
+   "id": "marsland-zebra",
+   "at": 1134,
+   "road": "Marsland Road",
+   "view": {
+    "yaw": -15,
+    "pitch": 44,
+    "shift": 6
+   }
+  },
+  {
+   "type": "ped",
+   "id": "derbyshire-pedestrian",
+   "at": 1528,
+   "road": "Derbyshire Road",
+   "view": {
+    "yaw": 0,
+    "pitch": 32
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "derbyshire-pull-up",
+   "I": 1768,
+   "stop": 1833,
+   "road": "Derbyshire Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "derbyshire-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "wardle-lights",
+   "at": 2171,
+   "I": 2134,
+   "road": "Northenden Road",
+   "to": "Wardle Road",
+   "all": true
+  },
+  {
+   "type": "right",
+   "id": "poplar-right",
+   "at": 2744,
+   "I": 2680,
+   "road": "Wardle Road",
+   "to": "Poplar Grove"
+  }
+ ]
+}

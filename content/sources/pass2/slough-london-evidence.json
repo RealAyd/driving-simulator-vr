@@ -1,0 +1,198 @@
+{
+ "centre": "Slough (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.50851,
+  "lon": -0.54587
+ },
+ "address_checked": "2026-12-23",
+ "address": "12 Waterside Drive, Slough, SL3 6EZ",
+ "address_note": "gov.uk's centre finder, 23 December 2026. drivingtesttips.biz's lists start from the former Grays Place site in the town centre and are not used.",
+ "searches": [
+  "routepov.com/centres/slough (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/slough",
+   "published": "routes last updated 15 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Station Road",
+    "Waterside Drive",
+    "High Street",
+    "Uxbridge Road",
+    "Langley Road",
+    "Wellington Street",
+    "London Road",
+    "Sussex Place"
+   ],
+   "note": "Counts of the roads used on 32 recorded traces from the current site."
+  }
+ ],
+ "places": [
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.508215,
+    "lon": -0.542644
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 32 of 32 traces."
+  },
+  {
+   "name": "Waterside Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.508708,
+    "lon": -0.544816
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 32 of 32 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.504173,
+    "lon": -0.543591
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 26 of 32 traces."
+  },
+  {
+   "name": "Uxbridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.522076,
+    "lon": -0.561035
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 24 of 32 traces."
+  },
+  {
+   "name": "Langley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.504449,
+    "lon": -0.543885
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 32 traces."
+  },
+  {
+   "name": "Wellington Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.505726,
+    "lon": -0.576453
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 32 traces."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.497162,
+    "lon": -0.555063
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 32 traces."
+  },
+  {
+   "name": "Sussex Place",
+   "kind": "road",
+   "map": {
+    "lat": 51.505537,
+    "lon": -0.5756
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 32 traces."
+  },
+  {
+   "name": "Waterside Drive at Station Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.508461,
+    "lon": -0.542599
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two roads every trace uses meet, by the centre."
+  },
+  {
+   "name": "Station Road, High Street and Langley Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.504185,
+    "lon": -0.543638
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "High Street and London Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.493872,
+    "lon": -0.54775
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Langley Road and Spencer Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.503907,
+    "lon": -0.54713
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Langley Road, on 22 of 32 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads for the current site: 32 recorded traces. Every road is likely, none confirmed."
+}

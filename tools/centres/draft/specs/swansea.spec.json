@@ -1,0 +1,188 @@
+{
+ "slug": "swansea",
+ "camel": "swansea",
+ "n": 1,
+ "id": "swansea-1",
+ "CONST": "SWANSEA_ROUTE_1",
+ "name": "Swansea",
+ "scene": "swansea-route-1",
+ "title": "Swansea: Langdon Road and Fabian Way",
+ "doc": "Swansea, Langdon Road and Fabian Way: eight challenges on a loop from the test centre: right on to Langdon Road, the first exit at its east roundabout, ahead at the Fabian Way lights, left at the lights on to King's Road, the first exit back on to Langdon Road, pulling up and moving off, and right across oncoming traffic into the test centre's road.",
+ "start": {
+  "x": 653,
+  "z": -35.3,
+  "headingDeg": 33
+ },
+ "through": [
+  [
+   748,
+   -61.6
+  ],
+  [
+   891,
+   -90.6
+  ],
+  [
+   182,
+   -300
+  ],
+  [
+   -412,
+   -288
+  ],
+  [
+   -570,
+   -213
+  ],
+  [
+   -312,
+   -174.6
+  ],
+  [
+   11,
+   -154.6
+  ],
+  [
+   397,
+   -136.6
+  ],
+  [
+   598,
+   -121
+  ],
+  [
+   660,
+   -42
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 338,
+   "toS": 342,
+   "left": -0.3
+  }
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "langdon-right",
+   "I": 0.5,
+   "at": 50,
+   "from": "the test centre's road",
+   "to": "Langdon Road",
+   "leaving": true,
+   "view": {
+    "yaw": -45,
+    "pitch": 32,
+    "shift": -4
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "langdon-roundabout",
+   "at": 356,
+   "I": 300.8,
+   "road": "Langdon Road",
+   "to": "Fabian Way",
+   "name": "the Langdon Road roundabout",
+   "actorFrom": [
+    1085,
+    -162,
+    283
+   ],
+   "actorVia": [
+    [
+     880,
+     -85
+    ]
+   ],
+   "view": {
+    "yaw": -35,
+    "pitch": 40,
+    "shift": -2
+   }
+  },
+  {
+   "type": "lights",
+   "id": "fabian-lights",
+   "at": 1451,
+   "I": 1350,
+   "road": "Fabian Way",
+   "to": "Port Tennant Road",
+   "all": true,
+   "end": 1540
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "kings-road-lights",
+   "at": 1953,
+   "I": 1800,
+   "road": "Fabian Way",
+   "to": "King's Road",
+   "all": true,
+   "end": 2015
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "kings-road-roundabout",
+   "at": 2219,
+   "I": 2103,
+   "road": "King's Road",
+   "to": "Langdon Road",
+   "name": "the King's Road roundabout",
+   "actorFrom": [
+    -420,
+    -40,
+    320
+   ],
+   "actorVia": [
+    [
+     -300,
+     -170
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "langdon-pull-up",
+   "I": 2700,
+   "stop": 2768,
+   "road": "Langdon Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "langdon-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   },
+   "quietMore": [
+    [
+     452,
+     -123,
+     38
+    ]
+   ],
+   "quietUntilS": 3240
+  },
+  {
+   "type": "right",
+   "id": "centre-right",
+   "at": 3407,
+   "I": 3320,
+   "road": "Langdon Road",
+   "to": "the test centre's road"
+  }
+ ]
+}

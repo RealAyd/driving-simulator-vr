@@ -1,0 +1,8 @@
+[
+ {"op": "set-tag", "type": "way", "id": 1314125205, "k": "name", "v": "High Street", "why": "A short link at the High Street and London Road lights with no name on the map: named as the road it leads to, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1314133041, "k": "name", "v": "Ditton Road", "why": "A short link at the High Street and London Road lights with no name on the map: named as the road it leads to, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1314133234, "k": "name", "v": "London Road", "why": "A short link at the High Street and London Road lights with no name on the map: named as the road it leads to, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1314133236, "k": "name", "v": "London Road", "why": "A short link at the High Street and London Road lights with no name on the map: named as the road it leads to, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1283819477, "k": "name", "v": "Waterside Drive", "why": "The left turn lane from Station Road into Waterside Drive has no name on the map: it is that road's end."},
+ {"op": "set-tag", "type": "way", "id": 1314125204, "k": "lanes", "v": "2", "why": "High Street's 40 m way out of the London Road lights, drawn one lane wide: widened, as a car turning left there runs into the gap between the two halves of the road."}
+]

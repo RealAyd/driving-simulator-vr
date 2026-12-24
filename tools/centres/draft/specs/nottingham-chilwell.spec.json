@@ -1,0 +1,152 @@
+{
+ "slug": "nottingham-chilwell",
+ "camel": "nottinghamChilwell",
+ "n": 1,
+ "id": "nottingham-chilwell-1",
+ "CONST": "NOTTINGHAM_CHILWELL_ROUTE_1",
+ "name": "Nottingham (Chilwell)",
+ "scene": "nottingham-chilwell-route-1",
+ "title": "Chilwell: Nottingham Road and High Road",
+ "doc": "Nottingham (Chilwell), Nottingham Road and High Road: eight challenges on a loop from the test centre: left at the Eldon Road lights, ahead at the Barton Lane lights, right at the High Road lights, right at the lights on to Swiney Way, pulling up and moving off, the Swiney Way signal crossing, and the second exit at the Ranson Road roundabout.",
+ "start": {
+  "x": 541.4,
+  "z": 254,
+  "headingDeg": 344
+ },
+ "through": [
+  [
+   361,
+   211.4
+  ],
+  [
+   -80,
+   352.4
+  ],
+  [
+   -466.5,
+   218
+  ],
+  [
+   -491.5,
+   134
+  ],
+  [
+   207,
+   173.5
+  ],
+  [
+   507,
+   126.5
+  ],
+  [
+   541.3,
+   238.6
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 3262,
+   "toS": 3267,
+   "left": 0.7
+  },
+  {
+   "fromS": 3742,
+   "toS": 3753,
+   "left": 0.75
+  }
+ ],
+ "challenges": [
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "nottingham-road-lights",
+   "at": 71,
+   "I": 3,
+   "road": "Eldon Road",
+   "to": "Nottingham Road",
+   "all": true,
+   "end": 135
+  },
+  {
+   "type": "lights",
+   "id": "barton-lane-lights",
+   "at": 477,
+   "I": 375,
+   "road": "Nottingham Road",
+   "to": "Barton Lane",
+   "all": true,
+   "end": 530
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "high-road-lights",
+   "at": 1022,
+   "I": 930,
+   "road": "Nottingham Road",
+   "to": "High Road",
+   "all": true,
+   "end": 1080
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "swiney-lights",
+   "at": 1886,
+   "I": 1795,
+   "road": "Stapleford Lane",
+   "to": "Swiney Way",
+   "all": true,
+   "end": 1950
+  },
+  {
+   "type": "pullup",
+   "id": "swiney-pull-up",
+   "I": 2475,
+   "stop": 2545,
+   "road": "Swiney Way"
+  },
+  {
+   "type": "moveoff",
+   "id": "swiney-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "crossing",
+   "id": "swiney-crossing",
+   "at": 2915,
+   "I": 2855,
+   "road": "Swiney Way"
+  },
+  {
+   "type": "roundabout",
+   "exit": "second",
+   "id": "ranson-roundabout",
+   "at": 3278,
+   "I": 3185,
+   "road": "Swiney Way",
+   "to": "Ranson Road",
+   "name": "the Ranson Road roundabout",
+   "actorFrom": [
+    166,
+    314,
+    330
+   ],
+   "actorVia": [
+    [
+     140,
+     95
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   },
+   "quietPad": -2
+  }
+ ]
+}

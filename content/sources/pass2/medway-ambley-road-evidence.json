@@ -1,0 +1,295 @@
+{
+ "centre": "Medway (Ambley Road)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.36207,
+  "lon": 0.57771
+ },
+ "address_checked": "2026-12-23",
+ "address": "Ambley Road, Gillingham, ME8 0SJ",
+ "address_note": "gov.uk's centre finder, 23 December 2026: formerly Gillingham LGV; renamed Medway Ambley Road and doing some car driving tests from 6 July 2026.",
+ "searches": [
+  "www.drivingtesttips.biz/gillingham-driving-test-routes.html (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (published route list)",
+   "url": "https://www.drivingtesttips.biz/gillingham-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bailey Drive",
+    "Campus Way",
+    "Ambley Road",
+    "Grosvenor Road",
+    "Will Adams Way",
+    "Sovereign Boulevard",
+    "Hoath Way",
+    "Hempstead Road",
+    "Hempstead Valley Drive",
+    "Hoath Lane",
+    "Woodside",
+    "Maidstone Road",
+    "London Road",
+    "Watling Street"
+   ],
+   "note": "A published list of car test routes that start and end in Campus Way, off Bailey Drive: this site. Undated. Road names only; no recorded traces."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bailey Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.364291,
+    "lon": 0.576652
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Campus Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.362769,
+    "lon": 0.575388
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Ambley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.362915,
+    "lon": 0.57873
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Grosvenor Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.367416,
+    "lon": 0.570737
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Will Adams Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.367924,
+    "lon": 0.568435
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Sovereign Boulevard",
+   "kind": "road",
+   "map": {
+    "lat": 51.369368,
+    "lon": 0.577316
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Hoath Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.359618,
+    "lon": 0.578885
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Hempstead Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.359283,
+    "lon": 0.577658
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Hempstead Valley Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.353302,
+    "lon": 0.57326
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Hoath Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.359108,
+    "lon": 0.579585
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Woodside",
+   "kind": "road",
+   "map": {
+    "lat": 51.352794,
+    "lon": 0.584777
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Maidstone Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.358981,
+    "lon": 0.595489
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.36837,
+    "lon": 0.581278
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Watling Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.372267,
+    "lon": 0.560442
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Campus Way at Bailey Drive",
+   "kind": "junction",
+   "map": {
+    "lat": 51.363432,
+    "lon": 0.574811
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The list's routes start and end here."
+  },
+  {
+   "name": "Bailey Drive and Grosvenor Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.366927,
+    "lon": 0.572337
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the list's routes."
+  },
+  {
+   "name": "Grosvenor Road and Will Adams Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.367708,
+    "lon": 0.56838
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the list's routes."
+  },
+  {
+   "name": "Will Adams Way and Sovereign Boulevard roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.370861,
+    "lon": 0.569013
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the list's routes."
+  },
+  {
+   "name": "Ambley Road and Bailey Drive roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.364412,
+    "lon": 0.576998
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the list's routes."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: a published route list from this site. No recorded traces. Every road is likely, none confirmed."
+}

@@ -1,0 +1,185 @@
+{
+ "centre": "Islay Island",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.7566,
+  "lon": -6.2855
+ },
+ "address_checked": "2026-12-23",
+ "address": "Council Offices, Jamieson Street, Bowmore, PA43 7HL",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests.",
+ "searches": [
+  "drivingtesttips.biz/islay-island-driving-test-routes.html (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (published route list)",
+   "url": "https://drivingtesttips.biz/islay-island-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Main Street",
+    "Shore Street",
+    "Jamieson Street",
+    "High Street",
+    "School Street",
+    "School Lane",
+    "Flora Street",
+    "Moss Road"
+   ],
+   "note": "A published list of car test routes, by this site. Undated. intensivelessons.co.uk has the same list (one source). Road names only; no recorded traces."
+  }
+ ],
+ "places": [
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.755804,
+    "lon": -6.287041
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Shore Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.757239,
+    "lon": -6.286948
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Jamieson Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.756424,
+    "lon": -6.285598
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.755569,
+    "lon": -6.285016
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "School Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.756743,
+    "lon": -6.289222
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "School Lane",
+   "kind": "road",
+   "map": {
+    "lat": 55.755713,
+    "lon": -6.290137
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Flora Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.755355,
+    "lon": -6.290218
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Moss Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.755105,
+    "lon": -6.288875
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Jamieson Street and Main Street",
+   "kind": "junction",
+   "map": {
+    "lat": 55.756027,
+    "lon": -6.287177
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two listed roads meet."
+  },
+  {
+   "name": "School Lane and School Street",
+   "kind": "junction",
+   "map": {
+    "lat": 55.755964,
+    "lon": -6.290849
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two listed roads meet."
+  },
+  {
+   "name": "High Street and Main Street",
+   "kind": "junction",
+   "map": {
+    "lat": 55.755264,
+    "lon": -6.286651
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two listed roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: a published route list. No recorded traces. Every road is likely, none confirmed."
+}

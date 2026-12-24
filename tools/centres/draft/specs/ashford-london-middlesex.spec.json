@@ -1,0 +1,206 @@
+{
+ "slug": "ashford-london-middlesex",
+ "camel": "ashfordLondonMiddlesex",
+ "n": 1,
+ "id": "ashford-london-middlesex-1",
+ "CONST": "ASHFORD_LONDON_MIDDLESEX_ROUTE_1",
+ "name": "Ashford (London Middlesex)",
+ "scene": "ashford-london-middlesex-route-1",
+ "title": "Ashford: Church Road and Stanwell Road",
+ "doc": "Ashford (Middlesex), Church Road and Stanwell Road: eight challenges on a loop from the test centre: the Church Road signal crossing, the first exit on to Clockhouse Lane, pulling up and moving off on Parkland Grove, right on to Church Road, left at the Stanwell Road lights, left at the Fordbridge Road mini-roundabout, and the Fordbridge Road zebra crossing.",
+ "start": {
+  "x": 50,
+  "z": -33,
+  "headingDeg": 115
+ },
+ "through": [
+  [
+   284,
+   68
+  ],
+  [
+   420,
+   125
+  ],
+  [
+   506,
+   75
+  ],
+  [
+   601,
+   -98
+  ],
+  [
+   602,
+   -300
+  ],
+  [
+   520,
+   -365
+  ],
+  [
+   380,
+   -220
+  ],
+  [
+   210,
+   45
+  ],
+  [
+   110,
+   -4
+  ],
+  [
+   -105,
+   -192
+  ],
+  [
+   -284,
+   -467
+  ],
+  [
+   -420,
+   -556
+  ],
+  [
+   -481,
+   -372
+  ],
+  [
+   -560,
+   -100
+  ],
+  [
+   -599,
+   80
+  ],
+  [
+   -492,
+   325
+  ],
+  [
+   -250,
+   430
+  ],
+  [
+   -20,
+   270
+  ],
+  [
+   110,
+   50
+  ],
+  [
+   50,
+   -33
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "crossing",
+   "id": "church-crossing",
+   "at": 261,
+   "road": "Church Road",
+   "I": 165,
+   "view": {
+    "yaw": -10,
+    "pitch": 44,
+    "shift": 4
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "clockhouse-roundabout",
+   "at": 593,
+   "I": 498,
+   "road": "Church Road",
+   "to": "Clockhouse Lane",
+   "name": "the Clockhouse Lane roundabout",
+   "actorFrom": [
+    628,
+    166,
+    340
+   ],
+   "actorVia": [
+    [
+     601,
+     -98
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "parkland-pull-up",
+   "I": 1190,
+   "stop": 1260,
+   "road": "Parkland Grove"
+  },
+  {
+   "type": "moveoff",
+   "id": "parkland-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "church-right",
+   "I": 1561,
+   "at": 1609,
+   "from": "Parkland Grove",
+   "to": "Church Road",
+   "view": {
+    "yaw": -40,
+    "pitch": 40
+   }
+  },
+  {
+   "type": "lights",
+   "id": "stanwell-lights",
+   "at": 2551,
+   "road": "Stanwell Road",
+   "I": 2455,
+   "dir": "left",
+   "to": "Stanwell Road",
+   "end": 2650,
+   "all": true
+  },
+  {
+   "type": "mini",
+   "id": "fordbridge-mini",
+   "at": 3749,
+   "road": "Stanwell Road",
+   "I": 3655,
+   "dir": "left",
+   "to": "Fordbridge Road",
+   "name": "the Fordbridge Road mini-roundabout",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "zebra",
+   "id": "fordbridge-zebra",
+   "at": 4404,
+   "road": "Fordbridge Road",
+   "I": 4325,
+   "view": {
+    "yaw": -20,
+    "pitch": 44,
+    "shift": 8
+   }
+  }
+ ]
+}

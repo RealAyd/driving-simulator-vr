@@ -1,0 +1,185 @@
+{
+ "centre": "Watford",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.66641,
+  "lon": -0.36519
+ },
+ "address_checked": "2026-12-23",
+ "address": "CP House, Otterspool Way, Watford, WD25 8HU",
+ "address_note": "gov.uk's centre finder, 23 December 2026.",
+ "searches": [
+  "routepov.com/centres/watford (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/watford",
+   "published": "routes last updated 21 July 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Otterspool Way",
+    "Hartspring Lane",
+    "Hartspring Roundabout",
+    "Aldenham Road",
+    "North Western Avenue",
+    "Stephenson Way",
+    "Beechen Grove",
+    "Berrygrove Interchange"
+   ],
+   "note": "Counts of the roads used on 17 recorded traces from the current site."
+  }
+ ],
+ "places": [
+  {
+   "name": "Otterspool Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.667114,
+    "lon": -0.365395
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 17 traces."
+  },
+  {
+   "name": "Hartspring Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.665575,
+    "lon": -0.362989
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 17 traces."
+  },
+  {
+   "name": "Hartspring Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.665826,
+    "lon": -0.362976
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 17 traces."
+  },
+  {
+   "name": "Aldenham Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.661333,
+    "lon": -0.36488
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 17 traces."
+  },
+  {
+   "name": "North Western Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.66555,
+    "lon": -0.362384
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 17 traces."
+  },
+  {
+   "name": "Stephenson Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.67003,
+    "lon": -0.370978
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 17 traces."
+  },
+  {
+   "name": "Beechen Grove",
+   "kind": "road",
+   "map": {
+    "lat": 51.654967,
+    "lon": -0.387406
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 17 traces."
+  },
+  {
+   "name": "Berrygrove Interchange",
+   "kind": "road",
+   "map": {
+    "lat": 51.670142,
+    "lon": -0.36984
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 17 traces."
+  },
+  {
+   "name": "Otterspool Way at Park Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 51.665177,
+    "lon": -0.363661
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the end of Otterspool Way, which every trace uses, by the centre."
+  },
+  {
+   "name": "Hartspring Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.665797,
+    "lon": -0.362603
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on 13 of 17 traces."
+  },
+  {
+   "name": "Hartspring Lane and Aldenham Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.661368,
+    "lon": -0.364689
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 17 recorded traces from the current site. Every road is likely, none confirmed."
+}

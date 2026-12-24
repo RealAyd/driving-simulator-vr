@@ -1,0 +1,135 @@
+{
+ "centre": "Nottingham (Chilwell)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.904586,
+  "lon": -1.23826
+ },
+ "address_checked": "2026-12-23",
+ "address": "Unit 24, Eldon Business Park, Eldon Road, Beeston, NG9 6DZ",
+ "address_note": "gov.uk's centre finder, 23 December 2026, gives this address. Settled on Eldon Road. DVSA's position (content/centres/test-centres.json, 10,561 tests, NG9 6DZ) is there; routepov.com gives Unit 24, Eldon Business Park, Eldon Road, NG9 6DZ, and all 25 of its recorded traces start on Eldon Road..",
+ "searches": [
+  "routepov.com/centres/nottingham-chilwell (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/nottingham-chilwell",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Eldon Road",
+    "Nottingham Road",
+    "Derby Road",
+    "High Road",
+    "Bramcote Lane",
+    "Toton Lane",
+    "Stapleford Lane",
+    "Bramcote Avenue"
+   ],
+   "note": "25 GPS traces of real tests. Roads used most: Eldon Road and Nottingham Road 25 of 25, Derby Road 21, High Road 20, Bramcote Lane and Toton Lane 17, Stapleford Lane 16, Bramcote Avenue 15."
+  }
+ ],
+ "places": [
+  {
+   "name": "Eldon Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.904458,
+    "lon": -1.238078
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 25 of 25 traces."
+  },
+  {
+   "name": "Nottingham Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.90382,
+    "lon": -1.247492
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "High Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.905042,
+    "lon": -1.253241
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stapleford Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.907458,
+    "lon": -1.257635
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Nottingham Road at High Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.903158,
+    "lon": -1.251984
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  },
+  {
+   "name": "Nottingham Road at Eldon Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.905506,
+    "lon": -1.238504
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights), by the centre."
+  },
+  {
+   "name": "High Road at Stapleford Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 52.906793,
+    "lon": -1.253852
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Derby Road",
+  "Bramcote Lane",
+  "Toton Lane",
+  "Bramcote Avenue"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 25 recorded traces) and 3 junctions where they meet. Nothing confirmed."
+}

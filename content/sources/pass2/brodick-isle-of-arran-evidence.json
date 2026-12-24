@@ -1,0 +1,95 @@
+{
+ "centre": "Brodick (Isle of Arran)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.5762,
+  "lon": -5.1467
+ },
+ "address_checked": "2026-12-23",
+ "address": "Royal Mail Delivery Office, Mayish Road, Brodick, KA27 8AU",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests.",
+ "searches": [
+  "www.drivingtesttips.biz/brodick-isle-of-arran-driving-test-routes.html (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (published route list)",
+   "url": "https://www.drivingtesttips.biz/brodick-isle-of-arran-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Shore Road",
+    "Alma Road",
+    "Knowe Road",
+    "Hillview Road",
+    "Lamlash Road"
+   ],
+   "note": "A published list of car test routes, by this site. Undated. intensivelessons.co.uk has the same list (one source). Road names only; no recorded traces. The map leaves the A841 along the front unnamed; it is Shore Road (osm-patches.json)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Shore Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.577326,
+    "lon": -5.147591
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Alma Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.57569,
+    "lon": -5.144623
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Alma Road and Shore Road, west end",
+   "kind": "junction",
+   "map": {
+    "lat": 55.577533,
+    "lon": -5.151112
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two listed roads meet."
+  },
+  {
+   "name": "Alma Road and Shore Road, east end",
+   "kind": "junction",
+   "map": {
+    "lat": 55.576635,
+    "lon": -5.141959
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two listed roads meet."
+  }
+ ],
+ "unmatched": [
+  "Knowe Road",
+  "Hillview Road",
+  "Lamlash Road"
+ ],
+ "summary": "One source names roads: a published route list. No recorded traces. Every road is likely, none confirmed."
+}

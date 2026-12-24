@@ -1,0 +1,8 @@
+[
+ {"op": "set-tag", "type": "way", "id": 156524957, "k": "name", "v": "Church Road", "why": "The short piece of road between Church Road and Stanwell Road has no name on the map: named as the road it carries on, so the planner may drive along it."},
+ {"op": "set-tag", "type": "way", "id": 156529483, "k": "name", "v": "B377", "why": "A link between the Church Road and Clockhouse Lane roundabouts with no name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 95468788, "k": "name", "v": "B377", "why": "A link between the Church Road and Clockhouse Lane roundabouts with no name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 95468794, "k": "name", "v": "B377", "why": "A link between the Church Road and Clockhouse Lane roundabouts with no name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 156529484, "k": "name", "v": "B377", "why": "A link between the Church Road and Clockhouse Lane roundabouts with no name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 156529482, "k": "name", "v": "B377", "why": "A link between the Church Road and Clockhouse Lane roundabouts with no name on the map: named by its road number, so the planner may turn on to it."}
+]

@@ -1,0 +1,224 @@
+{
+ "slug": "plymouth",
+ "camel": "plymouth",
+ "n": 1,
+ "id": "plymouth-1",
+ "CONST": "PLYMOUTH_ROUTE_1",
+ "name": "Plymouth",
+ "scene": "plymouth-route-1",
+ "title": "Plymouth: Ernesettle Lane and Victoria Road",
+ "doc": "Plymouth, Ernesettle Lane and Victoria Road: eight challenges on a loop from the test centre: left on to Ernesettle Lane, the third exit at the Crownhill Road roundabout, the Victoria Road lights, left at the Fletemoor Road mini-roundabout, pulling up and moving off on Fletemoor Road, the Roman Way zebra crossing, and right across oncoming traffic back into the test centre.",
+ "start": {
+  "x": -300,
+  "z": -843,
+  "headingDeg": 243
+ },
+ "through": [
+  [
+   -43,
+   -397
+  ],
+  [
+   151,
+   -248
+  ],
+  [
+   303,
+   -208
+  ],
+  [
+   145,
+   -86
+  ],
+  [
+   10,
+   70
+  ],
+  [
+   -250,
+   280
+  ],
+  [
+   -395,
+   560
+  ],
+  [
+   -330,
+   840
+  ],
+  [
+   -240,
+   910
+  ],
+  [
+   -100,
+   860
+  ],
+  [
+   310,
+   768
+  ],
+  [
+   283,
+   590
+  ],
+  [
+   338,
+   230
+  ],
+  [
+   294,
+   0
+  ],
+  [
+   151,
+   -248
+  ],
+  [
+   -43,
+   -397
+  ],
+  [
+   -308,
+   -716
+  ],
+  [
+   -335,
+   -823
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "ernesettle-left",
+   "I": 12,
+   "at": 75,
+   "from": "the test centre's road",
+   "to": "Ernesettle Lane",
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "third",
+   "id": "crownhill-roundabout",
+   "at": 1073,
+   "I": 985,
+   "road": "Ernesettle Lane",
+   "to": "the A38 bridge",
+   "name": "the Crownhill Road roundabout",
+   "actorFrom": [
+    295,
+    -211,
+    25
+   ],
+   "actorVia": [
+    [
+     420,
+     -340
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "lights",
+   "id": "victoria-lights",
+   "at": 1424,
+   "I": 1330,
+   "road": "Victoria Road",
+   "to": "Agaton Road"
+  },
+  {
+   "type": "mini",
+   "dir": "left",
+   "id": "fletemoor-mini",
+   "at": 2724,
+   "I": 2635,
+   "road": "Wolseley Road",
+   "to": "Fletemoor Road",
+   "name": "the Fletemoor Road mini-roundabout",
+   "actorFrom": [
+    -172,
+    1012,
+    325
+   ],
+   "actorVia": [
+    [
+     -100,
+     860
+    ]
+   ],
+   "quietMore": [
+    [
+     -255,
+     905,
+     42
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "fletemoor-pull-up",
+   "I": 2975,
+   "stop": 3045,
+   "road": "Fletemoor Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "fletemoor-move-off",
+   "quietUntilS": 3650,
+   "quietMore": [
+    [
+     276,
+     545,
+     32
+    ]
+   ],
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "zebra",
+   "id": "roman-zebra",
+   "at": 4132,
+   "road": "Roman Way",
+   "quietMore": [
+    [
+     320,
+     155,
+     34
+    ]
+   ],
+   "view": {
+    "yaw": -20,
+    "pitch": 44,
+    "shift": 8
+   }
+  },
+  {
+   "type": "right",
+   "id": "centre-right",
+   "at": 5519,
+   "I": 5430,
+   "road": "Ernesettle Lane",
+   "to": "the test centre's road"
+  }
+ ]
+}

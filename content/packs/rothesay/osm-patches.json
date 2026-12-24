@@ -1,0 +1,9 @@
+[
+ {"op": "set-tag", "type": "way", "id": 150695011, "k": "name", "v": "B878", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1548193356, "k": "name", "v": "B878", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 131636941, "k": "name", "v": "B881", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 397602719, "k": "name", "v": "B881", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 847118773, "k": "name", "v": "B881", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1388057973, "k": "name", "v": "B881", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1388042512, "k": "name", "v": "A844", "why": "No name on the map: named by its road number, so the planner may turn on to it."}
+]

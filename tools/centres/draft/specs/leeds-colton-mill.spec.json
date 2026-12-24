@@ -1,0 +1,221 @@
+{
+ "slug": "leeds-colton-mill",
+ "camel": "leedsColtonMill",
+ "n": 1,
+ "id": "leeds-colton-mill-1",
+ "CONST": "LEEDS_COLTON_MILL_ROUTE_1",
+ "name": "Leeds (Colton Mill)",
+ "scene": "leeds-colton-mill-route-1",
+ "title": "Colton Mill: Stile Hill Way and Colton Lane",
+ "doc": "Leeds (Colton Mill), Stile Hill Way and Colton Lane: eight challenges on a loop from the test centre: the second exit on to Stile Hill Way, the lights and the first exit at Cracked Egg, the first exit at Skyliner Roundabout, pulling up and moving off and someone stepping out on Colton Lane, ahead at the School Lane mini-roundabout, and right out of Colton Road East.",
+ "start": {
+  "x": 540,
+  "z": 163,
+  "headingDeg": 203
+ },
+ "through": [
+  [
+   485,
+   292
+  ],
+  [
+   425,
+   412
+  ],
+  [
+   343,
+   331
+  ],
+  [
+   320,
+   225
+  ],
+  [
+   336,
+   115
+  ],
+  [
+   350,
+   64
+  ],
+  [
+   201,
+   -150
+  ],
+  [
+   36,
+   -243
+  ],
+  [
+   -187,
+   -395
+  ],
+  [
+   -288,
+   -290
+  ],
+  [
+   -435,
+   12
+  ],
+  [
+   -379,
+   216
+  ],
+  [
+   -60,
+   333
+  ],
+  [
+   142,
+   310
+  ],
+  [
+   353,
+   350
+  ],
+  [
+   425,
+   412
+  ],
+  [
+   485,
+   292
+  ],
+  [
+   540,
+   163
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 3189,
+   "toS": 3196,
+   "left": -0.5
+  }
+ ],
+ "challenges": [
+  {
+   "type": "roundabout",
+   "exit": "second",
+   "id": "stile-hill-roundabout",
+   "at": 308,
+   "I": 212,
+   "road": "Bullerthorpe Lane",
+   "to": "Stile Hill Way",
+   "name": "the Stile Hill Way roundabout",
+   "actorFrom": [
+    333,
+    305,
+    155
+   ],
+   "actorVia": [
+    [
+     404,
+     597
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "cracked-egg-lights",
+   "at": 749,
+   "I": 655,
+   "road": "Stile Hill Way",
+   "to": "Selby Road",
+   "instruction": "At the roundabout, take the first exit, please.",
+   "all": true,
+   "end": 800
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "skyliner-roundabout",
+   "at": 1549,
+   "I": 1475,
+   "road": "Selby Road",
+   "to": "Colton Lane",
+   "name": "Skyliner Roundabout",
+   "actorFrom": [
+    -325,
+    -521,
+    140
+   ],
+   "actorVia": [
+    [
+     -288,
+     -290
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 6
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "colton-pull-up",
+   "I": 1820,
+   "stop": 1890,
+   "road": "Colton Lane"
+  },
+  {
+   "type": "moveoff",
+   "id": "colton-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "ped",
+   "id": "colton-pedestrian",
+   "at": 2262,
+   "road": "Colton Lane",
+   "I": 2192
+  },
+  {
+   "type": "mini",
+   "id": "school-lane-mini",
+   "at": 2595,
+   "I": 2505,
+   "road": "Colton Lane",
+   "to": "Colton Road East",
+   "name": "the School Lane mini-roundabout",
+   "view": {
+    "yaw": -55,
+    "pitch": 40,
+    "shift": 2
+   },
+   "quietUntilS": 2790,
+   "quietMore": [
+    [
+     24,
+     320,
+     45
+    ]
+   ]
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "stile-hill-right",
+   "I": 2950,
+   "at": 3040,
+   "from": "Colton Road East",
+   "to": "Stile Hill Way",
+   "view": {
+    "yaw": -40,
+    "pitch": 40
+   }
+  }
+ ]
+}

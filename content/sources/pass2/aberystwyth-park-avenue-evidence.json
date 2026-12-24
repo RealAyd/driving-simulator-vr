@@ -1,0 +1,211 @@
+{
+ "centre": "Aberystwyth (Park Avenue)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.40997,
+  "lon": -4.08126
+ },
+ "address_checked": "2026-12-23",
+ "address": "Aberystwyth Football Club, Park Avenue, Aberystwyth, SY23 1PG",
+ "address_note": "gov.uk's centre finder, 23 December 2026.",
+ "searches": [
+  "routepov.com/centres/aberystwyth-park-avenue (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/aberystwyth-park-avenue",
+   "published": "routes last updated 27 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Heol-y-Bont",
+    "Park Avenue",
+    "Northgate Street",
+    "Boulevard St Brieuc",
+    "Parc-y-Llyn",
+    "Alexandra Road",
+    "Penglais Road",
+    "Rhiw Brialli"
+   ],
+   "note": "Counts of the roads used on 18 recorded traces from the current site."
+  }
+ ],
+ "places": [
+  {
+   "name": "Heol-y-Bont",
+   "kind": "road",
+   "map": {
+    "lat": 52.404516,
+    "lon": -4.065861
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 18 traces."
+  },
+  {
+   "name": "Park Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.41145,
+    "lon": -4.080137
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 18 traces."
+  },
+  {
+   "name": "Northgate Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.416181,
+    "lon": -4.08011
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 18 traces."
+  },
+  {
+   "name": "Boulevard St Brieuc",
+   "kind": "road",
+   "map": {
+    "lat": 52.41066,
+    "lon": -4.078847
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 18 traces."
+  },
+  {
+   "name": "Parc-y-Llyn",
+   "kind": "road",
+   "map": {
+    "lat": 52.407036,
+    "lon": -4.069553
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 18 traces."
+  },
+  {
+   "name": "Alexandra Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.41377,
+    "lon": -4.083119
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 18 traces."
+  },
+  {
+   "name": "Penglais Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.416123,
+    "lon": -4.077445
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 18 traces."
+  },
+  {
+   "name": "Rhiw Brialli",
+   "kind": "road",
+   "map": {
+    "lat": 52.408574,
+    "lon": -4.05952
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 18 traces."
+  },
+  {
+   "name": "The test centre's way in and out on Park Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 52.410818,
+    "lon": -4.079172
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where Park Avenue and Boulevard St Brieuc, two traced roads, meet at the centre."
+  },
+  {
+   "name": "Boulevard St Brieuc and Parc-y-Llyn roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.406767,
+    "lon": -4.068746
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Parc-y-Llyn and Heol-y-Bont roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.404791,
+    "lon": -4.065741
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Heol-y-Bont and Ffordd Sulien mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.407728,
+    "lon": -4.060072
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: at the end of Heol-y-Bont, on all 18 traces."
+  },
+  {
+   "name": "The signal crossing on Northgate Street",
+   "kind": "junction",
+   "map": {
+    "lat": 52.416154,
+    "lon": -4.079761
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Northgate Street, on 14 of 18 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 18 recorded traces from the current site. Every road is likely, none confirmed."
+}

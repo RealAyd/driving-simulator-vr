@@ -1,0 +1,177 @@
+{
+ "centre": "Lairg",
+ "status": "ok",
+ "centre_position": {
+  "lat": 58.0232,
+  "lon": -4.3948
+ },
+ "address_checked": "2026-12-23",
+ "address": "Fire Station, Main Street, Lairg, IV27 4DB",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests.",
+ "searches": [
+  "www.drivingtesttips.biz/lairg-driving-test-routes.html (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (published route list)",
+   "url": "https://www.drivingtesttips.biz/lairg-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Main Street",
+    "A836",
+    "A839",
+    "A838",
+    "Saval Road",
+    "Manse Road",
+    "Lochside",
+    "Ord Place",
+    "Clash Breac",
+    "Sallachy Road"
+   ],
+   "note": "A published list of car test routes, by this site. Undated. intensivelessons.co.uk has the same list (one source). Road names only; no recorded traces."
+  }
+ ],
+ "places": [
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.02323,
+    "lon": -4.394871
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "A836",
+   "kind": "road",
+   "map": {
+    "lat": 58.024902,
+    "lon": -4.401692
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "A839",
+   "kind": "road",
+   "map": {
+    "lat": 58.023018,
+    "lon": -4.391079
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Saval Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.036769,
+    "lon": -4.384867
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Manse Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.027971,
+    "lon": -4.401179
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Ord Place",
+   "kind": "road",
+   "map": {
+    "lat": 58.019562,
+    "lon": -4.405033
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Clash Breac",
+   "kind": "road",
+   "map": {
+    "lat": 58.023692,
+    "lon": -4.392255
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Sallachy Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.006523,
+    "lon": -4.428816
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "The A836 and Manse Road",
+   "kind": "junction",
+   "map": {
+    "lat": 58.026613,
+    "lon": -4.401613
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two listed roads meet."
+  },
+  {
+   "name": "Main Street and Laundry Road",
+   "kind": "junction",
+   "map": {
+    "lat": 58.023263,
+    "lon": -4.395337
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Main Street, in the list."
+  }
+ ],
+ "unmatched": [
+  "A838",
+  "Lochside"
+ ],
+ "summary": "One source names roads: a published route list. No recorded traces. Every road is likely, none confirmed."
+}

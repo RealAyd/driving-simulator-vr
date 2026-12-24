@@ -1,0 +1,186 @@
+{
+ "centre": "Bristol (Kingswood)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.47209,
+  "lon": -2.48882
+ },
+ "address_checked": "2026-12-23",
+ "address": "The Siston Centre, Station Road, Kingswood, Bristol, BS15 4GQ",
+ "address_note": "gov.uk's centre finder, 23 December 2026. The map has the centre and its way in off Station Road.",
+ "searches": [
+  "routepov.com/centres/bristol-kingswood (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bristol-kingswood",
+   "published": "routes last updated 23 June 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Station Road",
+    "Station Road Link",
+    "Dramway Roundabout",
+    "High Street",
+    "Shortwood Hill",
+    "Siston Hill Roundabout",
+    "London Road"
+   ],
+   "note": "Counts of the roads used on 15 recorded traces from the current site. Ring Road Path (7) is a cycle path beside the A4174 on the map and is not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.470729,
+    "lon": -2.487754
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Station Road Link",
+   "kind": "road",
+   "map": {
+    "lat": 51.470557,
+    "lon": -2.487135
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Dramway Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.486506,
+    "lon": -2.469647
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.461972,
+    "lon": -2.497852
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "Shortwood Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.482314,
+    "lon": -2.462957
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "Siston Hill Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.470659,
+    "lon": -2.483124
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.459707,
+    "lon": -2.474814
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "The test centre's way in and out on Station Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.471618,
+    "lon": -2.489139
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Station Road, which every trace uses, at the centre."
+  },
+  {
+   "name": "Station Road and Station Road Link roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.470406,
+    "lon": -2.487451
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Siston Hill Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.470711,
+    "lon": -2.482519
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on 8 of 15 traces."
+  },
+  {
+   "name": "Station Road and Bridge Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.474646,
+    "lon": -2.492124
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Station Road, which every trace uses."
+  }
+ ],
+ "unmatched": [
+  "Ring Road Path"
+ ],
+ "summary": "One source names roads: 15 recorded traces from the current site. Every road is likely, none confirmed."
+}

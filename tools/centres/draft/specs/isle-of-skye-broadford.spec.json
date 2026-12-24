@@ -1,0 +1,188 @@
+{
+ "slug": "isle-of-skye-broadford",
+ "camel": "isleOfSkyeBroadford",
+ "n": 1,
+ "id": "isle-of-skye-broadford-1",
+ "CONST": "ISLE_OF_SKYE_BROADFORD_ROUTE_1",
+ "name": "Isle of Skye (Broadford)",
+ "scene": "isle-of-skye-broadford-route-1",
+ "title": "Broadford: Main Road and Ford Road",
+ "doc": "Isle of Skye, Broadford, Main Road and Ford Road: eight challenges on a loop from the test centre: right on to Main Road, pulling up and moving off, the Main Road signal crossing, right on to the B8083 across oncoming traffic, right on to Main Road, a pedestrian on Main Road, and left into Rathad na Seann Sgoile with someone crossing it.",
+ "start": {
+  "x": 782,
+  "z": 290,
+  "headingDeg": 185
+ },
+ "through": [
+  [
+   700,
+   345
+  ],
+  [
+   413,
+   144
+  ],
+  [
+   0,
+   22
+  ],
+  [
+   -330,
+   -150
+  ],
+  [
+   -425,
+   -222
+  ],
+  [
+   -442,
+   -201
+  ],
+  [
+   -408,
+   -185
+  ],
+  [
+   -360,
+   -160
+  ],
+  [
+   -260,
+   -77
+  ],
+  [
+   -330,
+   42
+  ],
+  [
+   -230,
+   101
+  ],
+  [
+   -141,
+   60
+  ],
+  [
+   0,
+   22
+  ],
+  [
+   413,
+   144
+  ],
+  [
+   700,
+   345
+  ],
+  [
+   782,
+   290
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 1881,
+   "toS": 1888,
+   "left": -0.4
+  }
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "main-right",
+   "I": 3,
+   "at": 72,
+   "from": "Rathad na Seann Sgoile",
+   "to": "the A87",
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "main-pull-up",
+   "I": 660,
+   "stop": 730,
+   "road": "the A87"
+  },
+  {
+   "type": "moveoff",
+   "id": "main-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "crossing",
+   "id": "main-crossing",
+   "at": 1360,
+   "road": "the A87",
+   "I": 1270
+  },
+  {
+   "type": "right",
+   "id": "elgol-right",
+   "at": 1751,
+   "road": "the A87",
+   "I": 1664,
+   "to": "the B8083",
+   "quietUntilS": 1900,
+   "quietMore": [
+    [
+     -240,
+     -32,
+     50
+    ],
+    [
+     -310,
+     -8,
+     50
+    ],
+    [
+     -328,
+     -144,
+     20
+    ]
+   ]
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "main-return-right",
+   "I": 2196,
+   "at": 2280,
+   "from": "Rathad a' Ghlinne",
+   "to": "the A87",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "ped",
+   "id": "main-pedestrian",
+   "at": 2750,
+   "road": "the A87",
+   "I": 2680,
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
+  },
+  {
+   "type": "sideped",
+   "id": "centre-left",
+   "at": 3286,
+   "road": "the A87",
+   "I": 3200,
+   "to": "Rathad na Seann Sgoile"
+  }
+ ]
+}

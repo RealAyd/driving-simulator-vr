@@ -1,0 +1,225 @@
+{
+ "slug": "rothesay",
+ "camel": "rothesay",
+ "n": 1,
+ "id": "rothesay-1",
+ "CONST": "ROTHESAY_ROUTE_1",
+ "name": "Rothesay",
+ "scene": "rothesay-route-1",
+ "title": "Rothesay: Battery Place and Mountstuart Road",
+ "doc": "Rothesay, Battery Place and Mountstuart Road: eight challenges on a loop from the test centre: left into Castle Street with someone crossing it, a pedestrian on East Princes Street, pulling up and moving off on Battery Place, right into Leopold Road across oncoming traffic, left on to Mountstuart Road, a pedestrian on Battery Place, and right on to Castle Street.",
+ "start": {
+  "x": -757,
+  "z": 320,
+  "headingDeg": 345
+ },
+ "through": [
+  [
+   -557,
+   323
+  ],
+  [
+   -520,
+   240
+  ],
+  [
+   -437,
+   108
+  ],
+  [
+   -270,
+   -100
+  ],
+  [
+   -128,
+   -262
+  ],
+  [
+   246,
+   -502
+  ],
+  [
+   455,
+   -540
+  ],
+  [
+   298,
+   -413
+  ],
+  [
+   196,
+   -365
+  ],
+  [
+   190,
+   -395
+  ],
+  [
+   59,
+   -371
+  ],
+  [
+   -128,
+   -262
+  ],
+  [
+   -270,
+   -100
+  ],
+  [
+   -437,
+   108
+  ],
+  [
+   -520,
+   235
+  ],
+  [
+   -557,
+   323
+  ],
+  [
+   -650,
+   370
+  ],
+  [
+   -695,
+   480
+  ],
+  [
+   -765,
+   405
+  ],
+  [
+   -757,
+   320
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 102,
+   "toS": 132,
+   "left": 0.5
+  },
+  {
+   "fromS": 183,
+   "toS": 191,
+   "left": 0.5
+  },
+  {
+   "fromS": 3551,
+   "toS": 3563,
+   "left": -1
+  }
+ ],
+ "challenges": [
+  {
+   "type": "sideped",
+   "id": "castle-left",
+   "at": 262,
+   "road": "High Street",
+   "I": 190,
+   "to": "Castle Street",
+   "quietUntilS": 555,
+   "quietMore": [
+    [
+     -590,
+     312,
+     45
+    ],
+    [
+     -528,
+     322,
+     40
+    ],
+    [
+     -516,
+     205,
+     60
+    ]
+   ]
+  },
+  {
+   "type": "ped",
+   "id": "princes-pedestrian",
+   "at": 662,
+   "road": "East Princes Street",
+   "I": 592,
+   "view": {
+    "yaw": 0,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "battery-pull-up",
+   "I": 900,
+   "stop": 970,
+   "road": "Battery Place"
+  },
+  {
+   "type": "moveoff",
+   "id": "battery-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "right",
+   "id": "leopold-right",
+   "at": 1802,
+   "road": "Mountstuart Road",
+   "I": 1712,
+   "to": "Leopold Road"
+  },
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "mountstuart-left",
+   "I": 2280,
+   "at": 2366,
+   "from": "Fauldtrees Road",
+   "to": "Mountstuart Road",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "ped",
+   "id": "battery-pedestrian",
+   "at": 2900,
+   "road": "Battery Place",
+   "I": 2830,
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   },
+   "quietUntilS": 3400,
+   "quietMore": [
+    [
+     -516,
+     215,
+     50
+    ]
+   ]
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "castle-right",
+   "I": 3352,
+   "at": 3438,
+   "from": "Bishop Street",
+   "to": "Castle Street",
+   "view": {
+    "yaw": -140,
+    "pitch": 40,
+    "shift": 4
+   }
+  }
+ ]
+}

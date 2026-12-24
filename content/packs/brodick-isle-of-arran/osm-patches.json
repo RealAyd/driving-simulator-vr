@@ -1,0 +1,23 @@
+[
+ {"op": "set-tag", "type": "way", "id": 111666589, "k": "name", "v": "Shore Road", "why": "The A841 along the front has no name on the map here. It is named Shore Road on both sides: the map names its north end, and the Douglas Hotel by the pier gives its address as Shore Road, Brodick KA27 8AW."},
+ {"op": "set-tag", "type": "way", "id": 111666590, "k": "name", "v": "Shore Road", "why": "The A841 along the front has no name on the map here. It is named Shore Road on both sides: the map names its north end, and the Douglas Hotel by the pier gives its address as Shore Road, Brodick KA27 8AW."},
+ {"op": "set-tag", "type": "way", "id": 111664228, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 111664229, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 330903669, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 376077444, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 376077445, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 376077449, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 379342810, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1103187919, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1530153845, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1547428616, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 330905817, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 480947826, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 4875627, "k": "name", "v": "Shore Road", "why": "The A841 along the front has no name on the map here. It is named Shore Road on both sides: the map names its north end, and the Douglas Hotel by the pier gives its address as Shore Road, Brodick KA27 8AW."},
+ {"op": "set-tag", "type": "way", "id": 211969088, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 318946737, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 480947898, "k": "name", "v": "Shore Road", "why": "The A841 along the front has no name on the map here. It is named Shore Road on both sides: the map names its north end, and the Douglas Hotel by the pier gives its address as Shore Road, Brodick KA27 8AW."},
+ {"op": "set-tag", "type": "way", "id": 1372506652, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 376077448, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 480947901, "k": "name", "v": "A841", "why": "No name on the map: named by its road number, so the planner may turn on to it."}
+]

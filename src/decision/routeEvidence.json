@@ -2041,5 +2041,210 @@
    "berkeley-crossing",
    "brindley-pedestrian"
   ]
+ },
+ "plymouth-1": {
+  "share": 0.61,
+  "known": 4,
+  "challenges": [
+   "ernesettle-left",
+   "crownhill-roundabout",
+   "fletemoor-mini",
+   "centre-right"
+  ]
+ },
+ "watford-1": {
+  "share": 0.72,
+  "known": 4,
+  "challenges": [
+   "park-right",
+   "aldenham-lights",
+   "hartspring-lights",
+   "hartspring-roundabout"
+  ]
+ },
+ "aberystwyth-park-avenue-1": {
+  "share": 0.56,
+  "known": 5,
+  "challenges": [
+   "boulevard-right",
+   "parc-y-llyn-roundabout",
+   "ffordd-sulien-mini",
+   "northgate-crossing",
+   "centre-right"
+  ]
+ },
+ "slough-london-1": {
+  "share": 0.81,
+  "known": 5,
+  "challenges": [
+   "station-right",
+   "langley-lights",
+   "spencer-roundabout",
+   "high-street-lights",
+   "waterside-left"
+  ]
+ },
+ "bristol-kingswood-1": {
+  "share": 0.61,
+  "known": 5,
+  "challenges": [
+   "station-left",
+   "siston-lights",
+   "station-roundabout",
+   "bridge-mini",
+   "centre-left"
+  ]
+ },
+ "swansea-1": {
+  "share": 0.93,
+  "known": 3,
+  "challenges": [
+   "langdon-roundabout",
+   "kings-road-lights",
+   "kings-road-roundabout"
+  ]
+ },
+ "nottingham-chilwell-1": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "nottingham-road-lights",
+   "high-road-lights"
+  ]
+ },
+ "lee-on-the-solent-1": {
+  "share": 0.93,
+  "known": 4,
+  "challenges": [
+   "stubbington-lights",
+   "stubbington-roundabout",
+   "peel-common-lights",
+   "daedalus-lights"
+  ]
+ },
+ "gosforth-1": {
+  "share": 0.81,
+  "known": 2,
+  "challenges": [
+   "great-north-road-lights",
+   "sandy-lights"
+  ]
+ },
+ "sale-1": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "hope-left",
+   "marsland-lights"
+  ]
+ },
+ "lanark-1": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "acorn-roundabout",
+   "ladyacre-roundabout",
+   "ladyacre-return-roundabout",
+   "acorn-return-roundabout"
+  ]
+ },
+ "birmingham-cocks-moors-woods-1": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "alcester-left",
+   "school-roundabout",
+   "maypole-roundabout"
+  ]
+ },
+ "leeds-colton-mill-1": {
+  "share": 0.96,
+  "known": 4,
+  "challenges": [
+   "stile-hill-roundabout",
+   "cracked-egg-lights",
+   "skyliner-roundabout",
+   "stile-hill-right"
+  ]
+ },
+ "medway-ambley-road-1": {
+  "share": 0.87,
+  "known": 5,
+  "challenges": [
+   "bailey-left",
+   "grosvenor-roundabout",
+   "will-adams-roundabout",
+   "sovereign-roundabout",
+   "campus-left"
+  ]
+ },
+ "ashford-london-middlesex-1": {
+  "share": 0.84,
+  "known": 3,
+  "challenges": [
+   "clockhouse-roundabout",
+   "stanwell-lights",
+   "fordbridge-mini"
+  ]
+ },
+ "pitlochry-1": {
+  "share": 0.59,
+  "known": 3,
+  "challenges": [
+   "moulin-lights",
+   "st-colm-mini",
+   "atholl-right"
+  ]
+ },
+ "rothesay-1": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "castle-left",
+   "leopold-right"
+  ]
+ },
+ "brodick-isle-of-arran-1": {
+  "share": 0.72,
+  "known": 2,
+  "challenges": [
+   "shore-left",
+   "alma-right"
+  ]
+ },
+ "islay-island-1": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "main-left",
+   "main-right"
+  ]
+ },
+ "isle-of-skye-broadford-1": {
+  "share": 0.79,
+  "known": 3,
+  "challenges": [
+   "main-right",
+   "elgol-right",
+   "centre-left"
+  ]
+ },
+ "lairg-1": {
+  "share": 0.56,
+  "known": 3,
+  "challenges": [
+   "main-pull-up",
+   "manse-right",
+   "main-right"
+  ]
+ },
+ "ballachulish-1": {
+  "share": 0.75,
+  "known": 3,
+  "challenges": [
+   "b863-left",
+   "a82-right",
+   "b863-return-left"
+  ]
  }
 }

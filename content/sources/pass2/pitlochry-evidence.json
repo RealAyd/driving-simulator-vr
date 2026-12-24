@@ -1,0 +1,185 @@
+{
+ "centre": "Pitlochry",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.70175,
+  "lon": -3.72999
+ },
+ "address_checked": "2026-12-23",
+ "address": "Pitlochry Fire Station, 16 Atholl Road, Pitlochry, PH16 5BX",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests. Temporarily at the fire station until further notice.",
+ "searches": [
+  "routepov.com/centres/pitlochry (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/pitlochry",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Atholl Road",
+    "Perth Road",
+    "Windsor Gardens",
+    "Foss Road",
+    "West Moulin Road",
+    "Baledmund Road",
+    "Craiglunie Road",
+    "General Wade's Military Road"
+   ],
+   "note": "Counts of the roads used on 5 recorded traces."
+  }
+ ],
+ "places": [
+  {
+   "name": "Atholl Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.702047,
+    "lon": -3.731101
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Perth Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.700477,
+    "lon": -3.724601
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Windsor Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 56.706264,
+    "lon": -3.733876
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Foss Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.697379,
+    "lon": -3.732247
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "West Moulin Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.704408,
+    "lon": -3.734718
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Baledmund Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.71327,
+    "lon": -3.727279
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "Craiglunie Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.713852,
+    "lon": -3.731616
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "General Wade's Military Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.691777,
+    "lon": -3.71108
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "Atholl Road and West Moulin Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 56.703567,
+    "lon": -3.735304
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "St Colm Place mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 56.710035,
+    "lon": -3.728447
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on West Moulin Road, on 4 of 5 traces."
+  },
+  {
+   "name": "Atholl Road and East Moulin Road",
+   "kind": "junction",
+   "map": {
+    "lat": 56.70098,
+    "lon": -3.72614
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Atholl Road, on 5 of 5 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 5 recorded traces. Every road is likely, none confirmed."
+}
