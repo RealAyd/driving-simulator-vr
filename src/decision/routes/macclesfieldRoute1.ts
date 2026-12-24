@@ -256,7 +256,7 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Traffic lights, right turn',
       where:'Park Street, right at the lights on to Park Green',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(-231.8,264.4),
+      instructAt:p(-268.4,299.9),
       starts:[],
       lights:p(-198.3,225.6),
       endAt:p(-168.6,242.5),

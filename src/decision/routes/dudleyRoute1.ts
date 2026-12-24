@@ -210,7 +210,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and First Avenue behind it.
       quiet:[{x:212,z:15,radius:34},{x:213,z:90,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(212.5,39.5)},frame:{yaw:-15,pitch:28},state:'On First Avenue at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(212.5,39.5)},frame:{yaw:-15,pitch:28},state:'On First Avenue.'},
         stopped:{pause:{kind:'stop',at:p(212.2,14.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -444,7 +444,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'second-avenue-pedestrian',
       title:'Pedestrian stepping out',
-      where:'Second Avenue, someone stepping out between the parked cars',
+      where:'Second Avenue, someone stepping out',
       instruction:'Follow the road ahead, please.',
       instructAt:p(-115.8,-121.8),
       starts:[{actor:'step-pedestrian',at:p(-115.8,-121.8),delay:0}],
@@ -452,7 +452,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-118,z:-85,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-116.9,-101.8)},when:{actor:'step-pedestrian',at:p(-122.2,-80)},frame:{yaw:0,pitch:28},
-          state:'On Second Avenue at 20 mph, cars parked along the other side.'},
+          state:'On Second Avenue at 20 mph.'},
         held:{pause:{kind:'stop',at:p(-117.3,-91.9)},when:{actor:'step-pedestrian',at:p(-112.2,-80)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
@@ -465,14 +465,14 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
               message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
             {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
-              message:'The pedestrian had stepped out from between the parked cars into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
               message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
           ],
           accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
           next:{wait:'held',go:'held'},
-          explain:'Interior mirror, then slow down and stop: someone was stepping out from between the parked cars.'
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
         },
         {
           id:'held',safe:'go',go:'go',wait:'give-way',

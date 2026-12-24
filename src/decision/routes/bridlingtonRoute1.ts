@@ -364,7 +364,7 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Station Road, right at the lights on to Hilderthorpe Road',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(629.0,-257.7),
+      instructAt:p(635.9,-307.1),
       starts:[],
       lights:p(623.58,-194.32),lightsAll:true,
       endAt:p(568.2,-187.2),

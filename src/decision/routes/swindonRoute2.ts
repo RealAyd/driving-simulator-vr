@@ -7,7 +7,7 @@ import {BUFFER_CAR,CYCLIST,MINI_CAR,CENTURY_CAR,ONCOMING_CAR,PEATMOOR_CAR,SPARCE
 
 /**
  * Swindon, Sparcells and Purton Road: eight challenges from the test centre at 1 Fenn Close, Peatmoor: left out of
- * Fenn Close on to Peatmoor Way, right at the Pepperbox Hill mini-roundabout into Tower Road, left out of The Buffer on
+ * Fenn Close on to Peatmoor Way, right at the Pepperbox Hill mini-roundabout into Tower Road, right out of The Buffer on
  * to Cowleaze, the first exit at the Sparcells roundabout on to Purton Road, right off Purton Road into Mustang Way,
  * pulling up and moving off on Mustang Way, and the third exit at the Century Road roundabout on the way back.
  * Chosen from the map and the published evidence (content/packs/swindon/ROUTES.md). Scene swindon-route-2
@@ -34,8 +34,8 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Tower Road until there.)
   'pepperbox-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(37.6,94.1)},when:{actor:'mini-car',at:p(27.9,79.8)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  // (At the line: the houses and hedges on the corner hide Cowleaze to the right until there.)
-  'buffer-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-273.8,-415.2)},frame:{yaw:-70,pitch:40,shift:-4},
+  // (At the line: the houses and hedges on the corner hide Cowleaze until there.)
+  'buffer-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-273.8,-415.2)},frame:{yaw:70,pitch:40,shift:4},
     state:'At the end of The Buffer, at the edge of Cowleaze.'}},
   // (At the line: the island's planting hides the traffic coming round from Mead Way until there.)
   'sparcells-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(134.5,-216.3)},when:{actor:'sparcells-car',at:p(132.6,-196.7)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -65,7 +65,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [261,535],[206,662],[50,493],[111.3,470],[111.3,442]]),
   // Pulled in to the kerb on Mustang Way between Bashkir Close and Oldenburg Close (no side roads along this stretch,
   // and room for the cyclist to pass).
-  shifts:[{from:p(472.8,-307.2),to:p(442.6,-303.8),left:.5},
+  shifts:[{from:p(487.7,-307.3),to:p(457.4,-306.4),left:.5},
     // (Up Tower Road, clear of the car parked on the left, and wide of the kerb round the corner after it.)
     {from:p(22,48.3),to:p(19.1,40),left:-.5},{from:p(14.9,32),to:p(11,28.5),left:-.5},
     // (Left at the corner of Mustang Way, wide of its kerb, which the line clipped.)
@@ -216,51 +216,50 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'buffer-emerge',
-      turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of The Buffer, left on to Cowleaze',
-      instruction:'At the end of the road, turn left, please.',
+      turn:'right',
+      title:'Emerging, right turn',
+      where:'The end of The Buffer, right on to Cowleaze',
+      instruction:'At the end of the road, turn right, please.',
       instructAt:p(-283.9,-317),
       // (Set going as the car comes down The Buffer, so it is there whatever held the car up on the way.)
       starts:[{actor:'buffer-car',at:p(-283.9,-317),delay:0}],
       endAt:p(-210.4,-395.6),
-      // The junction, Cowleaze to the right, where the blue car comes from, and to the left, where it goes.
+      // The junction, Cowleaze to the left, where the blue car comes from, and to the right, where it goes.
       quiet:[{x:-249,z:-400,radius:14},{x:-280,z:-418,radius:26},{x:-215,z:-396,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-264.8,-373.1)},frame:{yaw:0,pitch:22},state:'Coming to the end of The Buffer.'},
-        line:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-273.8,-415.2)},frame:{yaw:-70,pitch:28},state:'At the end of The Buffer.'},
+        line:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-273.8,-415.2)},frame:{yaw:70,pitch:28},state:'At the end of The Buffer.'},
         clear:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-215.5,-395.7)},frame:{yaw:-20,pitch:28},state:'Still at the end of The Buffer.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Cowleaze know where you are going.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right as you come to the end, so the drivers on Cowleaze know where you are going.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
           buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic in the near lane of Cowleaze, the lane you join, comes from the right.'}},
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right','look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking both ways',
+              message:'Look both ways first: turning right, you cross the traffic from the right and join the traffic from the left.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Cowleaze from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The blue car coming along Cowleaze from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
+              message:'The view left was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Cowleaze from the right was close, in the lane you join.'
+          explain:'Give way: the blue car coming along Cowleaze from the left was close, in the lane you join.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -270,7 +269,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: traffic coming the other way along Cowleaze, and anyone crossing the end of The Buffer.'}},
+              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The blue car had gone by and Cowleaze was clear both ways: this was the time to go.'}}
           ],
@@ -420,13 +419,13 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(504.5,-308.1),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(447.3,-304.6),
+      endAt:p(462.1,-306.7),
       selfCancel:false,
       // The pull-up, and the stretch of Mustang Way behind it.
-      quiet:[{x:454,z:-306,radius:34},{x:482,z:-307,radius:30}],
+      quiet:[{x:469,z:-307,radius:34},{x:497,z:-308,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(477.7,-307.1)},frame:{yaw:-15,pitch:28},state:'On Mustang Way, past Bashkir Close.'},
-        stopped:{pause:{kind:'stop',at:p(447.3,-304.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(487.7,-307.3)},frame:{yaw:-15,pitch:28},state:'On Mustang Way, past Bashkir Close.'},
+        stopped:{pause:{kind:'stop',at:p(462.1,-306.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -475,17 +474,17 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Mustang Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(447.3,-304.6),
+      instructAt:p(462.1,-306.7),
       // (Set going as the car stops at the kerb, 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(447.3,-304.6),delay:0}],
-      endAt:p(421.4,-290.3),
+      starts:[{actor:'cyclist',at:p(462.1,-306.7),delay:0}],
+      endAt:p(434.1,-298.5),
       // (And the two tight bends further on, where there is no room to meet a car.)
       quietUntil:p(479,-468),
-      quiet:[{x:432,z:-426,radius:16},{x:482,z:-437,radius:16},{x:447,z:-305,radius:40},{x:482,z:-307,radius:30}],
+      quiet:[{x:432,z:-426,radius:16},{x:482,z:-437,radius:16},{x:462,z:-307,radius:40},{x:482,z:-307,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(447.3,-304.6)},when:{actor:'cyclist',at:p(463.8,-310.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(462.1,-306.7)},when:{actor:'cyclist',at:p(479.4,-309.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(447.3,-304.6)},when:{actor:'cyclist',at:p(431.5,-297)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(462.1,-306.7)},when:{actor:'cyclist',at:p(444.0,-305.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

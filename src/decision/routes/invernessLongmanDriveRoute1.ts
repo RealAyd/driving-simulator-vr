@@ -235,15 +235,15 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Pedestrian stepping out',
       where:'Henderson Drive, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(383.9,145.3),
-      starts:[{actor:'henderson-pedestrian',at:p(383.9,145.3),delay:0}],
+      instructAt:p(386.0,138.1),
+      starts:[{actor:'henderson-pedestrian',at:p(387.3,133.8),delay:0}],
       endAt:p(347.6,265.0),
       quietUntil:p(271.9,412.7),
-      quiet:[{x:361,z:222,radius:26},{x:299,z:420,radius:26},{x:322,z:427,radius:14},{x:277,z:414,radius:14}],
+      quiet:[{x:364,z:210,radius:26},{x:299,z:420,radius:26},{x:322,z:427,radius:14},{x:277,z:414,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(378.1,164.5)},when:{actor:'henderson-pedestrian',at:p(366.3,223.6)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(381.6,153.0)},when:{actor:'henderson-pedestrian',at:p(369.8,212.1)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Henderson Drive.'},
-        held:{pause:{kind:'stop',at:p(366.4,202.7)},when:{actor:'henderson-pedestrian',at:p(354.8,220.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(369.9,191.2)},when:{actor:'henderson-pedestrian',at:p(358.3,208.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

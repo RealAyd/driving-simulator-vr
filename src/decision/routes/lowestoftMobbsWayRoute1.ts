@@ -255,15 +255,15 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Traffic lights, right turn',
       where:'Somerleyton Road, right at the lights on to Millennium Way',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(736.4,-695.7),
+      instructAt:p(693.7,-695.8),
       starts:[],
       lights:p(795.8,-701.7),
       endAt:p(812.7,-671.8),
       quiet:[{x:806,z:-703,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(768.7,-697.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Somerleyton Road.'},
-        line:{pause:{kind:'stop',at:p(789.5,-699.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(789.5,-699.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(783.7,-698.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(783.7,-698.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
