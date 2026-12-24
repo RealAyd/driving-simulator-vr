@@ -52,7 +52,7 @@ export const REDHILL_AERODROME_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {id:'kings-mill-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(KINGS_MILL_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'three-arch-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(THREE_ARCH_ROUNDABOUT_CAR)},
-    {id:'bushfield-turn-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(BUSHFIELD_TURN_CAR)},
+    {id:'bushfield-turn-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BUSHFIELD_TURN_CAR)},
     {id:'bushfield-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BUSHFIELD_PEDESTRIAN)},
     {id:'spencer-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(SPENCER_RIGHT_CAR)},
     {id:'test-centre-turn-car',name:'black car',colour:'#1f2328',speed:9,path:pts(TEST_CENTRE_TURN_CAR)}

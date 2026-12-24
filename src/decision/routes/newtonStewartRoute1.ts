@@ -53,7 +53,7 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   actors:[
     {id:'wigtown-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WIGTOWN_ROUNDABOUT_CAR)},
     {id:'bypass-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(BYPASS_RIGHT_CAR)},
-    {id:'couan-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(COUAN_MINI_CAR)},
+    {id:'couan-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(COUAN_MINI_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'station-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(STATION_LEFT_CAR)},
     {id:'victoria-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(VICTORIA_CROSSING_PEDESTRIAN)},

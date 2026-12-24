@@ -52,7 +52,7 @@ export const ISLAY_ISLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'moss-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MOSS_PEDESTRIAN)},
     {id:'flora-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(FLORA_LEFT_CAR)},
     {id:'school-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SCHOOL_PEDESTRIAN)},
-    {id:'hawthorn-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HAWTHORN_RIGHT_CAR)},
+    {id:'hawthorn-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HAWTHORN_RIGHT_CAR)},
     {id:'main-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(MAIN_RIGHT_CAR)}
   ],
   challenges:[

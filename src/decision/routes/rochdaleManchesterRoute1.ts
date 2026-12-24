@@ -51,7 +51,7 @@ export const ROCHDALE_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
     {id:'kingsway-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(KINGSWAY_PEDESTRIAN)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'channing-car',name:'blue car',colour:'#2563eb',speed:7,path:pts(CHANNING_CAR)},
+    {id:'channing-car',name:'blue car',colour:'#1e3a8a',speed:7,path:pts(CHANNING_CAR)},
     {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MINI_CAR)}
   ],
   challenges:[

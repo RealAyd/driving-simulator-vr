@@ -62,7 +62,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(94.9,-828.9),to:p(98.6,-813.2),left:1.4}],
   actors:[
     {id:'courteney-van',name:'blue van',colour:'#1e4a7a',speed:9,path:pts(COURTENEY_VAN)},
-    {id:'courteney-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(COURTENEY_CAR)},
+    {id:'courteney-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(COURTENEY_CAR)},
     // Waiting at the pedestrian lights on the left, then across the westbound carriageway in front of the car.
     {id:'sovereign-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[171.4,347.4],[172.9,338.9]])},
     {id:'ito-car',name:'black car',colour:'#1f2328',speed:10,path:pts(ITO_CAR)},

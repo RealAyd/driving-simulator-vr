@@ -53,7 +53,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'thornhill-turn-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(THORNHILL_TURN_CAR)},
     {id:'halsteads-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HALSTEADS_PEDESTRIAN)},
-    {id:'clough-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(CLOUGH_LEFT_CAR)}
+    {id:'clough-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(CLOUGH_LEFT_CAR)}
   ],
   challenges:[
     {

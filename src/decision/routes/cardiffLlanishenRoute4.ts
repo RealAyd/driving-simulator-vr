@@ -64,7 +64,7 @@ export const CARDIFF_LLANISHEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeA
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:7,path:pts(RING_CAR)},
     // On the zebra on Thornhill Road, from the pavement on the car's left across to the far one.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[157.5,-219.3],[160.3,-219],[163.1,-218.7],[165.9,-218.4],[168.7,-218.1]])},
-    {id:'deri-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(DERI_CAR)},
+    {id:'deri-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(DERI_CAR)},
     // Along Heol y Deri from behind the car at the kerb, past it, and on south.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car-2',name:'grey car',colour:'#555b63',speed:7,path:pts(RING_CAR_2)},

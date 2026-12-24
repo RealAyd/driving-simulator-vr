@@ -53,7 +53,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'temeside-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(TEMESIDE_PEDESTRIAN)},
     {id:'steventon-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(STEVENTON_RIGHT_CAR)},
     {id:'foldgate-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(FOLDGATE_PEDESTRIAN)},
-    {id:'sheet-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(SHEET_ROUNDABOUT_CAR)}
+    {id:'sheet-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(SHEET_ROUNDABOUT_CAR)}
   ],
   challenges:[
     {

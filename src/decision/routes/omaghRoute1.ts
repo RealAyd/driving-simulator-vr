@@ -51,7 +51,7 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'gortrush-pedestrian-two',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(GORTRUSH_PEDESTRIAN_TWO)},
     {id:'gortrush-pedestrian-three',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(GORTRUSH_PEDESTRIAN_THREE)},
     {id:'derry-road-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(DERRY_ROAD_ROUNDABOUT_CAR)},
-    {id:'gortrush-turn-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(GORTRUSH_TURN_CAR)}
+    {id:'gortrush-turn-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GORTRUSH_TURN_CAR)}
   ],
   challenges:[
     {

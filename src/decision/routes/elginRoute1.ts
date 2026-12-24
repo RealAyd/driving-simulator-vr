@@ -25,7 +25,7 @@ export const ELGIN_ROUTE_1:DecisionRoute={
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'north-street-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(NORTH_STREET_CROSSING_PEDESTRIAN)},
     {id:'north-street-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(NORTH_STREET_PEDESTRIAN)},
-    {id:'alexandra-roundabout-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(ALEXANDRA_ROUNDABOUT_CAR)},
+    {id:'alexandra-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ALEXANDRA_ROUNDABOUT_CAR)},
     {id:'haugh-mini-right-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(HAUGH_MINI_RIGHT_CAR)}
   ],
   challenges:[

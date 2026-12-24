@@ -52,7 +52,7 @@ export const SHEFFIELD_HANDSWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
     {id:'exit-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(EXIT_CAR)},
     {id:'beaver-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(BEAVER_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'market-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(MARKET_CAR)},
+    {id:'market-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MARKET_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CROSSING_PEDESTRIAN)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)}
   ],

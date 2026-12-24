@@ -74,7 +74,7 @@ export const BELVEDERE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     // Along Abbey Road from behind the car at the kerb, past it, and on towards Gilbert Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)}
   ],
   challenges:[

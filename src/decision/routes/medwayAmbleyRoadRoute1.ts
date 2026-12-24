@@ -53,7 +53,7 @@ export const MEDWAY_AMBLEY_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   actors:[
     {id:'bailey-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BAILEY_LEFT_CAR)},
     {id:'grosvenor-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GROSVENOR_ROUNDABOUT_CAR)},
-    {id:'will-adams-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(WILL_ADAMS_ROUNDABOUT_CAR)},
+    {id:'will-adams-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(WILL_ADAMS_ROUNDABOUT_CAR)},
     {id:'sovereign-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(SOVEREIGN_ROUNDABOUT_CAR)},
     {id:'sovereign-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SOVEREIGN_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

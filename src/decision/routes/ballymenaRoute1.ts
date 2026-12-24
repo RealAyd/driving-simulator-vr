@@ -55,7 +55,7 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ballykeel-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BALLYKEEL_ROUNDABOUT_CAR)},
     {id:'larne-road-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(LARNE_ROAD_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'pennybridge-turn-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(PENNYBRIDGE_TURN_CAR)}
+    {id:'pennybridge-turn-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PENNYBRIDGE_TURN_CAR)}
   ],
   challenges:[
     {

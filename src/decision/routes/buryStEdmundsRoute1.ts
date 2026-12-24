@@ -53,7 +53,7 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   actors:[
     {id:'tayfen-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TAYFEN_CAR)},
     {id:'northgate-car',name:'grey car',colour:'#555b63',speed:9,path:pts(NORTHGATE_CAR)},
-    {id:'ring-car',name:'blue car',colour:'#1d4ed8',speed:7,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:7,path:pts(RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'kings-car',name:'black car',colour:'#1f2328',speed:7,path:pts(KINGS_CAR)},
     {id:'risbygate-car',name:'green car',colour:'#166534',speed:7,path:pts(RISBYGATE_CAR)},

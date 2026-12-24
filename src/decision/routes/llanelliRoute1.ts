@@ -54,7 +54,7 @@ export const LLANELLI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'toft-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TOFT_EMERGE_CAR)},
     {id:'goffa-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GOFFA_MINI_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'toft-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(TOFT_RIGHT_CAR)},
+    {id:'toft-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(TOFT_RIGHT_CAR)},
     {id:'pembrey-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PEMBREY_CROSSING_PEDESTRIAN)}
   ],
   challenges:[

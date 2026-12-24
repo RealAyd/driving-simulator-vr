@@ -54,7 +54,7 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'sandy-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SANDY_RIGHT_CAR)},
     {id:'sandy-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SANDY_CROSSING_PEDESTRIAN)},
     {id:'havannah-right-car',name:'grey car',colour:'#9ca3af',speed:13,path:pts(HAVANNAH_RIGHT_CAR)},
-    {id:'havannah-left-car',name:'blue car',colour:'#1d4ed8',speed:13,path:pts(HAVANNAH_LEFT_CAR)},
+    {id:'havannah-left-car',name:'blue car',colour:'#1e3a8a',speed:13,path:pts(HAVANNAH_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
   challenges:[

@@ -77,7 +77,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
     // On the crossing on East Meadway, from the kerb on the car's left, across in front of it.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[79,-345.4],[81,-334.6]])},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
-    {id:'st-giles-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(ST_GILES_CAR)},
+    {id:'st-giles-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ST_GILES_CAR)},
     // Behind the car along Mackadown Lane, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car-2',name:'red car',colour:'#b91c1c',speed:9,path:pts(MEADWAY_RING_CAR)}

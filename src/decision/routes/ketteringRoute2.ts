@@ -62,7 +62,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(498.7,-710.6),to:p(482.8,-747.3),left:.35},{from:p(-167.86,-821.86),to:p(-163.75,-813.7),left:-2.2}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEAVE_CAR)},
-    {id:'lane-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(LANE_CAR)},
+    {id:'lane-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LANE_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
     // Behind the car up Windmill Avenue, past it at the kerb, and on towards Piper's Hill Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

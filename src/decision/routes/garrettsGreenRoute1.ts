@@ -69,7 +69,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     {from:p(-47.2,877.6),to:p(-59.2,886.5),left:.8},{from:p(206.1,-11.5),to:p(212.4,-12.1),left:-.8}],
   actors:[
     {id:'granby-e-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GRANBY_E_CAR)},
-    {id:'granby-w-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(GRANBY_W_CAR)},
+    {id:'granby-w-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GRANBY_W_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     // Behind the car down Mackadown Lane, and out round it at the kerb.

@@ -49,7 +49,7 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   actors:[
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(RING_CAR)},
     {id:'london-road-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(LONDON_ROAD_PEDESTRIAN)},
-    {id:'london-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(LONDON_CAR)},
+    {id:'london-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LONDON_CAR)},
     {id:'pine-grove-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PINE_GROVE_CAR)},
     {id:'london-road-south-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(LONDON_ROAD_SOUTH_PEDESTRIAN)},
     {id:'south-road-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(SOUTH_ROAD_CAR)},

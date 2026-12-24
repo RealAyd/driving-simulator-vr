@@ -56,7 +56,7 @@ export const RHYL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'trellewelyn-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(TRELLEWELYN_ZEBRA_PEDESTRIAN)},
     {id:'trellewelyn-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(TRELLEWELYN_EMERGE_CAR)},
-    {id:'victoria-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(VICTORIA_RIGHT_CAR)}
+    {id:'victoria-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(VICTORIA_RIGHT_CAR)}
   ],
   challenges:[
     {

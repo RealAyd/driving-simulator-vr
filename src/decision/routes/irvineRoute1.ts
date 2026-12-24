@@ -51,7 +51,7 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'century-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CENTURY_RIGHT_CAR)},
     {id:'greenwood-south-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GREENWOOD_SOUTH_CAR)},
-    {id:'newmoor-left-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(NEWMOOR_LEFT_CAR)},
+    {id:'newmoor-left-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(NEWMOOR_LEFT_CAR)},
     {id:'riverside-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(RIVERSIDE_LEFT_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'riverside-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(RIVERSIDE_PEDESTRIAN)},

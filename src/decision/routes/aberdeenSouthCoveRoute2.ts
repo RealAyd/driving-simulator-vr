@@ -63,7 +63,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
   shifts:[{from:p(-342.5,638.7),to:p(-356.7,631.4),left:.8},
     {from:p(390.2,-560.6),to:p(366.1,-535.3),left:.6}],
   actors:[
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RING_CAR)},
     // South down Charleston Road North behind the car, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the zebra on Charleston Road, from the pavement on the car's left across to the far one.

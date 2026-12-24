@@ -51,7 +51,7 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'esplanade-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ESPLANADE_RIGHT_CAR)},
     {id:'high-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(HIGH_LEFT_CAR)},
     {id:'dalaruan-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(DALARUAN_PEDESTRIAN)},
-    {id:'millknowe-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(MILLKNOWE_LEFT_CAR)},
+    {id:'millknowe-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MILLKNOWE_LEFT_CAR)},
     {id:'millknowe-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MILLKNOWE_PEDESTRIAN)},
     {id:'quay-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(QUAY_ROUNDABOUT_CAR)}
   ],

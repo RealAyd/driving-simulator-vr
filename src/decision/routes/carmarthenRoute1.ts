@@ -55,7 +55,7 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'tanerdy-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(TANERDY_ROUNDABOUT_CAR)},
     {id:'hafod-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(HAFOD_EMERGE_CAR)},
-    {id:'bronwydd-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(BRONWYDD_ROUNDABOUT_CAR)},
+    {id:'bronwydd-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(BRONWYDD_ROUNDABOUT_CAR)},
     {id:'spilman-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SPILMAN_CROSSING_PEDESTRIAN)}
   ],
   challenges:[

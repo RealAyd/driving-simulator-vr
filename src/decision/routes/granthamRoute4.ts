@@ -63,7 +63,7 @@ export const GRANTHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the other way). Pulled in to the kerb on Harrowby Lane.
   shifts:[{from:p(-1534.5,-1012),to:p(-1531,-1032),left:.25},{from:p(46.5,-982.6),to:p(76.8,-956.4),left:.5}],
   actors:[
-    {id:'signal-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SIGNAL_CAR)},
+    {id:'signal-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SIGNAL_CAR)},
     {id:'mini-car',name:'green car',colour:'#15803d',speed:7,path:pts(MINI_CAR)},
     // Waiting at the Harrowby Lane zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-874.5,-1337.3],[-871.7,-1325.7]])},

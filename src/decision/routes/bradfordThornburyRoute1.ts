@@ -50,7 +50,7 @@ export const BRADFORD_THORNBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   actors:[
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ZEBRA_PEDESTRIAN)},
     {id:'dick-lane-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(DICK_LANE_CAR)},
-    {id:'leeds-road-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(LEEDS_ROAD_CAR)},
+    {id:'leeds-road-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LEEDS_ROAD_CAR)},
     {id:'leeds-road-cyclist',name:'cyclist',colour:'#b45309',speed:6.5,kind:'cyclist',path:pts(LEEDS_ROAD_CYCLIST)},
     {id:'dick-lane-north-car',name:'black car',colour:'#1f2328',speed:8,path:pts(DICK_LANE_NORTH_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}

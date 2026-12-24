@@ -54,7 +54,7 @@ export const KELSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'yetholm-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(YETHOLM_RIGHT_CAR)},
     {id:'jedburgh-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(JEDBURGH_MINI_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'square-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(SQUARE_RIGHT_CAR)},
+    {id:'square-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SQUARE_RIGHT_CAR)},
     {id:'rose-lane-mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(ROSE_LANE_MINI_CAR)},
     {id:'coldstream-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(COLDSTREAM_ROUNDABOUT_CAR)},
     {id:'rotary-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROTARY_CROSSING_PEDESTRIAN)}

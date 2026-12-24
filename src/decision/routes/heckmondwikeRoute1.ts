@@ -51,7 +51,7 @@ export const HECKMONDWIKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   actors:[
     {id:'cawley-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(CAWLEY_CAR)},
     {id:'birkhead-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BIRKHEAD_PEDESTRIAN)},
-    {id:'church-lane-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(CHURCH_LANE_CAR)},
+    {id:'church-lane-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(CHURCH_LANE_CAR)},
     {id:'westgate-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(WESTGATE_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'mini-car',name:'black car',colour:'#1f2328',speed:7,path:pts(MINI_CAR)}

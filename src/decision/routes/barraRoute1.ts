@@ -51,7 +51,7 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'bhrianan-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BHRIANAN_RIGHT_CAR)},
     {id:'west-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(WEST_PEDESTRIAN)},
     {id:'main-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(MAIN_RIGHT_CAR)},
-    {id:'square-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(SQUARE_LEFT_CAR)}
+    {id:'square-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SQUARE_LEFT_CAR)}
   ],
   challenges:[
     {

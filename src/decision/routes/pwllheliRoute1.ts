@@ -52,7 +52,7 @@ export const PWLLHELI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ffordd-caerdydd-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(FFORDD_CAERDYDD_MINI_CAR)},
     {id:'yr-ala-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(YR_ALA_LEFT_CAR)},
-    {id:'bro-llwyn-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(BRO_LLWYN_RIGHT_CAR)},
+    {id:'bro-llwyn-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BRO_LLWYN_RIGHT_CAR)},
     {id:'yr-ala-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(YR_ALA_CROSSING_PEDESTRIAN)},
     {id:'ffordd-y-cob-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(FFORDD_Y_COB_ZEBRA_PEDESTRIAN)},
     {id:'y-prom-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(Y_PROM_PEDESTRIAN)}

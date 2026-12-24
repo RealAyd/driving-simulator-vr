@@ -82,7 +82,7 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {id:'park-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(PARK_CAR)},
     // On the signal crossing over Wellington Park at the lights, from the pavement on the car's left across to the far one.
     {id:'park-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-198.3,499.6],[-196.7,498.4],[-194.6,497],[-192.6,495.5],[-190.9,494.4],[-188.9,492.9]])},
-    {id:'shobnall-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(SHOBNALL_CAR)},
+    {id:'shobnall-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(SHOBNALL_CAR)},
     // Along Parkway from behind the car stopped in its lane, past it, and on south-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'fourth-car',name:'red car',colour:'#dc2626',speed:8,path:pts(FOURTH_CAR)},

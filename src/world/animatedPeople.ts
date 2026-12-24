@@ -1,4 +1,4 @@
-import {TransformNode,type Scene} from '../engine/babylon';
+import {TransformNode,Vector3,type Scene} from '../engine/babylon';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
 import {applyPose} from '../engine/babylonAdapter';
@@ -80,7 +80,7 @@ export class AnimatedPeople{
   /** Each model's standing height as drawn (metres, skinned, Idle pose): people are scaled from this to their own height. */
   readonly modelHeights:number[]=[];
 
-  private constructor(private readonly scene:Scene,containers:Array<AssetContainer|null>,children:number){
+  private constructor(private readonly scene:Scene,containers:Array<AssetContainer|null>,children:number,private readonly urls:readonly string[]){
     const copies=Math.max(1,Math.round(ANIMATED_AT_ONCE/Math.max(1,containers.filter(c=>c).length)));
     containers.forEach((c,model)=>{
       if(!c)return;
@@ -109,8 +109,9 @@ export class AnimatedPeople{
    */
   static async load(scene:Scene,pick:()=>number=Math.random):Promise<AnimatedPeople|null>{
     const some=(all:readonly string[],n:number)=>all.map(url=>({url,k:pick()})).sort((a,b)=>a.k-b.k).slice(0,n).map(x=>x.url);
-    const containers=await Promise.all([...some(PERSON_MODELS,ANIMATED_AT_ONCE-CHILDREN_AT_ONCE),...some(CHILD_MODELS,CHILDREN_AT_ONCE)].map(url=>loadModel(scene,url)));
-    return containers.some(c=>c)?new AnimatedPeople(scene,containers,CHILDREN_AT_ONCE):null;
+    const urls=[...some(PERSON_MODELS,ANIMATED_AT_ONCE-CHILDREN_AT_ONCE),...some(CHILD_MODELS,CHILDREN_AT_ONCE)];
+    const containers=await Promise.all(urls.map(url=>loadModel(scene,url)));
+    return containers.some(c=>c)?new AnimatedPeople(scene,containers,CHILDREN_AT_ONCE,urls):null;
   }
 
   get capacity(){return this.slots.length}
@@ -160,18 +161,25 @@ export class AnimatedPeople{
     g.goToFrame(g.from+(g.to-g.from)*loop/length);
   }
 
-  /** Diagnostics: each animated person's drawn height (metres, as skinned this frame). */
+  /**
+   * Diagnostics: each animated person's drawn height (metres, as skinned this frame), from sole to crown. (Not their
+   * bounding box: the walk tilts it, which made a woman of 1.8 m measure 2 m.)
+   */
   drawnHeights():Array<{id:string;height:number}>{
+    const v=new Vector3();
     return this.slots.filter(s=>s.owner).map(s=>{
-      for(const m of s.inner.getChildMeshes())m.refreshBoundingInfo({applySkeleton:true});
-      const {min,max}=s.node.getHierarchyBoundingVectors(true);
-      return {id:s.owner!,height:max.y-min.y};
+      let low=Infinity,high=-Infinity;
+      for(const m of s.inner.getChildMeshes()){
+        const at=m.getPositionData(true,false),w=m.getWorldMatrix();
+        for(let i=0;at&&i<at.length;i+=3){Vector3.TransformCoordinatesFromFloatsToRef(at[i]!,at[i+1]!,at[i+2]!,w,v);low=Math.min(low,v.y);high=Math.max(high,v.y)}
+      }
+      return {id:s.owner!,height:high-low};
     });
   }
 
   /** Diagnostics: who is drawn animated, with which look, and where. */
   drawn():Array<{id:string;model:string;x:number;z:number}>{
-    return this.slots.filter(s=>s.owner).map(s=>({id:s.owner!,model:PERSON_MODELS[s.model]!.split('/').pop()!,x:s.node.position.x,z:s.node.position.z}));
+    return this.slots.filter(s=>s.owner).map(s=>({id:s.owner!,model:this.urls[s.model]!.split('/').pop()!,x:s.node.position.x,z:s.node.position.z}));
   }
 
   dispose():void{for(const s of this.slots)s.node.dispose(false,true)}

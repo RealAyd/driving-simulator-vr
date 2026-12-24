@@ -66,7 +66,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
   actors:[
     {id:'parkway-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(PARKWAY_CAR)},
     {id:'lights-cyclist',name:'cyclist',colour:'#15803d',speed:5,kind:'cyclist',waits:true,path:pts(LIGHTS_CYCLIST)},
-    {id:'pass-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(PASS_CAR)},
+    {id:'pass-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PASS_CAR)},
     {id:'bogbain-car',name:'red car',colour:'#dc2626',speed:6,waits:true,yields:true,path:pts(BOGBAIN_CAR),
       signals:[{from:p(-224.0,-487.2),to:p(-211.6,-473.0),side:'right'}]},
     {id:'aberdalgie-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ABERDALGIE_CAR)},

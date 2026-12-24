@@ -53,7 +53,7 @@ export const YORK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'jockey-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(JOCKEY_PEDESTRIAN)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(MINI_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'malton-car',name:'blue car',colour:'#1d4ed8',speed:6,path:pts(MALTON_CAR)},
+    {id:'malton-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(MALTON_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)}
   ],
   challenges:[

@@ -51,7 +51,7 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'hamilton-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HAMILTON_PEDESTRIAN)},
     {id:'hamilton-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(HAMILTON_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'hamilton-mini-right-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(HAMILTON_MINI_RIGHT_CAR)},
+    {id:'hamilton-mini-right-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HAMILTON_MINI_RIGHT_CAR)},
     {id:'coxmoor-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(COXMOOR_PEDESTRIAN)}
   ],
   challenges:[

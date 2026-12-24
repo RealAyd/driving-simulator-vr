@@ -51,7 +51,7 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'cairncastle-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CAIRNCASTLE_LEFT_CAR)},
     {id:'antiville-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(ANTIVILLE_PEDESTRIAN)},
-    {id:'donaghys-turn-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(DONAGHYS_TURN_CAR)}
+    {id:'donaghys-turn-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(DONAGHYS_TURN_CAR)}
   ],
   challenges:[
     {

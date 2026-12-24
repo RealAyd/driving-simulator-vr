@@ -53,7 +53,7 @@ export const BANBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'mewburn-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(MEWBURN_CAR)},
     {id:'stepping-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STEPPING_PEDESTRIAN)},
-    {id:'ring-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(RING_CAR)},
     {id:'fairway-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(FAIRWAY_CAR)},
     {id:'oncoming-car',name:'green car',colour:'#15803d',speed:8,path:pts(ONCOMING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#7c3aed',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

@@ -51,7 +51,7 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'hilltown-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(HILLTOWN_ROUNDABOUT_CAR)},
     {id:'crieve-turn-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CRIEVE_TURN_CAR)},
-    {id:'crieve-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(CRIEVE_ROUNDABOUT_CAR)},
+    {id:'crieve-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(CRIEVE_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'rathfriland-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(RATHFRILAND_PEDESTRIAN)},
     {id:'talbot-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(TALBOT_RIGHT_CAR)}

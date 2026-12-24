@@ -54,7 +54,7 @@ export const STRANRAER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ladies-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LADIES_RIGHT_CAR)},
     {id:'ladies-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(LADIES_EMERGE_CAR)},
-    {id:'london-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:6,path:pts(LONDON_ROUNDABOUT_CAR)},
+    {id:'london-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(LONDON_ROUNDABOUT_CAR)},
     {id:'stoneykirk-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(STONEYKIRK_ROUNDABOUT_CAR)},
     {id:'lewis-mini-car',name:'black car',colour:'#1f2328',speed:8,path:pts(LEWIS_MINI_CAR)},
     {id:'harbour-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HARBOUR_CROSSING_PEDESTRIAN)}

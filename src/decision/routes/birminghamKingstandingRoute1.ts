@@ -70,7 +70,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
     // Behind the car along Chingford Road, past it at the kerb, and on towards Charlton Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'red-car',name:'black car',colour:'#1f2328',speed:8,waits:true,yields:true,path:pts(RED_CAR)},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(RING_CAR)}
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RING_CAR)}
   ],
   challenges:[
     {

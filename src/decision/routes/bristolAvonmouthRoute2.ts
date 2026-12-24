@@ -70,7 +70,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   actors:[
     {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
     {id:'ring-car',name:'green car',colour:'#16a34a',speed:8,path:pts(RING_CAR)},
-    {id:'kwl-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(KWL_CAR)},
+    {id:'kwl-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(KWL_CAR)},
     // Along Saint Andrews Road from behind the car at the kerb, past it, and on south.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'mini-car',name:'yellow car',colour:'#facc15',speed:7,path:pts(MINI_CAR)},

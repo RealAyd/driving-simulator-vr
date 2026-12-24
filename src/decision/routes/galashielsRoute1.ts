@@ -29,7 +29,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
   actors:[
     {id:'abbotsford-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ABBOTSFORD_RIGHT_CAR)},
     {id:'paton-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(PATON_ROUNDABOUT_CAR)},
-    {id:'station-brae-roundabout-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(STATION_BRAE_ROUNDABOUT_CAR)},
+    {id:'station-brae-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(STATION_BRAE_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'glenfield-right-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(GLENFIELD_RIGHT_CAR)},
     {id:'currie-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CURRIE_PEDESTRIAN)},

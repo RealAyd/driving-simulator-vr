@@ -54,7 +54,7 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'faraday-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(FARADAY_EMERGE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'perseverance-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(PERSEVERANCE_EMERGE_CAR)},
-    {id:'holmer-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(HOLMER_ROUNDABOUT_CAR)},
+    {id:'holmer-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HOLMER_ROUNDABOUT_CAR)},
     {id:'roman-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROMAN_CROSSING_PEDESTRIAN)},
     {id:'yazor-mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(YAZOR_MINI_CAR)},
     {id:'faraday-right-car',name:'black car',colour:'#1f2328',speed:9,path:pts(FARADAY_RIGHT_CAR)}

@@ -91,7 +91,7 @@ export const BASILDON_ROUTE_1:DecisionRoute={
     {"id":"leave-test-centre-car","name":"white car","colour":"#e5e7eb","speed":9,"path":pts(LEAVE_TEST_CENTRE_CAR)},
     {"id":"christopher-martin-mini-car","name":"black car","colour":"#1f2328","speed":7,"path":pts(CHRISTOPHER_MARTIN_MINI_CAR)},
     {"id":"cyclist","name":"cyclist","colour":"#15803d","speed":6.5,"kind":"cyclist","path":pts(CYCLIST)},
-    {"id":"paycocke-mini-car","name":"blue car","colour":"#2563eb","speed":7,"path":pts(PAYCOCKE_MINI_CAR)},
+    {"id":"paycocke-mini-car","name":"blue car","colour":"#1e3a8a","speed":7,"path":pts(PAYCOCKE_MINI_CAR)},
     {"id":"paycocke-zebra-pedestrian","name":"pedestrian","colour":"#7c3aed","speed":1.3,"kind":"pedestrian","waits":true,"path":pts(PAYCOCKE_ZEBRA_PEDESTRIAN)}
   ],
  "challenges": [

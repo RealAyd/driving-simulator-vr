@@ -53,7 +53,7 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'mainsforth-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MAINSFORTH_PEDESTRIAN)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'york-ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(YORK_RING_CAR)},
-    {id:'southburn-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(SOUTHBURN_CAR)},
+    {id:'southburn-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SOUTHBURN_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
   challenges:[

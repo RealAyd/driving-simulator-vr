@@ -22,7 +22,7 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
   shifts:[{from:p(10.2,-11.3),to:p(-1.4,-8.2),left:1.2},{from:p(522.5,-365.5),to:p(518.1,-373.1),left:0.25},{from:p(113.2,-336.9),to:p(106,-313),left:0.5}],
   actors:[
     {id:'bullamoor-mini-car',name:'black car',colour:'#1f2328',speed:7,path:pts(BULLAMOOR_MINI_CAR)},
-    {id:'valley-mini-car',name:'blue car',colour:'#2563eb',speed:7,path:pts(VALLEY_MINI_CAR)},
+    {id:'valley-mini-car',name:'blue car',colour:'#1e3a8a',speed:7,path:pts(VALLEY_MINI_CAR)},
     {id:'turker-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(TURKER_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'high-street-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(HIGH_STREET_CROSSING_PEDESTRIAN)},

@@ -53,7 +53,7 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {id:'skyliner-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SKYLINER_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'colton-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COLTON_PEDESTRIAN)},
-    {id:'school-lane-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(SCHOOL_LANE_MINI_CAR)},
+    {id:'school-lane-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(SCHOOL_LANE_MINI_CAR)},
     {id:'stile-hill-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(STILE_HILL_RIGHT_CAR)}
   ],
   challenges:[

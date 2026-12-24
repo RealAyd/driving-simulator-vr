@@ -69,7 +69,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
     {id:'ring-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     {id:'passing-car',name:'black car',colour:'#1f2328',speed:8,yields:true,path:pts(PASSING_CAR)},
-    {id:'turning-car',name:'blue car',colour:'#2563eb',speed:7,waits:true,yields:true,path:pts(TURNING_CAR)}
+    {id:'turning-car',name:'blue car',colour:'#1e3a8a',speed:7,waits:true,yields:true,path:pts(TURNING_CAR)}
   ],
   challenges:[
     {

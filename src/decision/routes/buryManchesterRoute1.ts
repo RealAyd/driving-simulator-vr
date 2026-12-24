@@ -54,7 +54,7 @@ export const BURY_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   shifts:[{from:p(384.2,140),to:p(380.6,161.7),left:0.5}],
   actors:[
     {id:'brook-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(BROOK_CAR)},
-    {id:'mini-car',name:'blue car',colour:'#1d4ed8',speed:10,path:pts(MINI_CAR)},
+    {id:'mini-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(MINI_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(ONCOMING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},

@@ -50,7 +50,7 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'keighley-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(KEIGHLEY_PEDESTRIAN)},
     {id:'rotary-way-ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ROTARY_WAY_RING_CAR)},
-    {id:'eller-lane-ring-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(ELLER_LANE_RING_CAR)},
+    {id:'eller-lane-ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ELLER_LANE_RING_CAR)},
     {id:'mini-car',name:'black car',colour:'#1f2328',speed:7,path:pts(MINI_CAR)},
     {id:'carleton-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CARLETON_PEDESTRIAN)}
   ],

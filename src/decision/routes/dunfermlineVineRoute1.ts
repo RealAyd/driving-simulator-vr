@@ -52,7 +52,7 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
   shifts:[{from:p(53.8,34.4),to:p(41.8,28.4),left:0.6},{from:p(-732.0,242.5),to:p(-734.9,243.3),left:1.5}],
   actors:[
     {id:'scotland-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SCOTLAND_MINI_CAR)},
-    {id:'old-kirk-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(OLD_KIRK_MINI_CAR)},
+    {id:'old-kirk-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(OLD_KIRK_MINI_CAR)},
     {id:'garvock-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(GARVOCK_CYCLIST)},
     {id:'appin-mini-car',name:'black car',colour:'#1f2328',speed:8,path:pts(APPIN_MINI_CAR)},
     {id:'halbeath-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HALBEATH_CROSSING_PEDESTRIAN)},

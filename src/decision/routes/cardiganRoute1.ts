@@ -55,7 +55,7 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'pont-y-cleifion-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PONT_Y_CLEIFION_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'north-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(NORTH_CROSSING_PEDESTRIAN)},
-    {id:'ger-y-meini-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(GER_Y_MEINI_RIGHT_CAR)},
+    {id:'ger-y-meini-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GER_Y_MEINI_RIGHT_CAR)},
     {id:'north-crossing-2-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(NORTH_CROSSING_2_PEDESTRIAN)}
   ],
   challenges:[

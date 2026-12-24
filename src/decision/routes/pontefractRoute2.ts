@@ -62,7 +62,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'turning-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(TURNING_CAR),
       signals:[{from:p(298.0,135.0),to:p(348.7,145.3),side:'left'}]},
     {id:'ring-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(RING_CAR)},
-    {id:'pass-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(PASS_CAR)},
+    {id:'pass-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PASS_CAR)},
     {id:'top-car',name:'red car',colour:'#dc2626',speed:9,path:pts(TOP_CAR)},
     {id:'waiting-car',name:'black car',colour:'#1f2328',speed:7,waits:true,path:pts(WAITING_CAR)},
     // Waiting at the signal crossing on Colorado Way, on the car's side; crossing once the car has gone by.

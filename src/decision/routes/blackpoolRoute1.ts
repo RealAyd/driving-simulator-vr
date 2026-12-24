@@ -51,7 +51,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-540,106.9],[-454.1,129.7],[-344.7,232],[-263.5,239.5],[-101.7,314.2],[19.2,259.9],[300.6,274.5],[542.9,230.5],[306.3,-306.3],[101.7,-386.7],[-199.1,-287.2],[-547.2,-138.8],[-481.5,40.5],[-540,106.9]]),
   shifts:[{from:p(-539.8,-180.5),to:p(-544.6,-175.2),left:-.3},{from:p(-112.6,315.9),to:p(-88.7,308.7),left:.5}],
   actors:[
-    {id:'avroe-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(AVROE_CAR)},
+    {id:'avroe-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AVROE_CAR)},
     {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'vickers-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts(VICKERS_PEDESTRIAN)},

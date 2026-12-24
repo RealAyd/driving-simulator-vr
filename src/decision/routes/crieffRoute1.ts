@@ -53,7 +53,7 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'broich-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BROICH_PEDESTRIAN)},
     {id:'box-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(BOX_MINI_CAR)},
     {id:'terrace-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(TERRACE_LEFT_CAR)},
-    {id:'king-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(KING_RIGHT_CAR)},
+    {id:'king-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(KING_RIGHT_CAR)},
     {id:'high-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(HIGH_LEFT_CAR)},
     {id:'burrell-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BURRELL_CROSSING_PEDESTRIAN)}
   ],

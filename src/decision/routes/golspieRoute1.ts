@@ -53,7 +53,7 @@ export const GOLSPIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'main-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(MAIN_RIGHT_CAR)},
     {id:'main-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MAIN_CROSSING_PEDESTRIAN)},
     {id:'main-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(MAIN_PEDESTRIAN)},
-    {id:'seaforth-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(SEAFORTH_RIGHT_CAR)}
+    {id:'seaforth-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SEAFORTH_RIGHT_CAR)}
   ],
   challenges:[
     {

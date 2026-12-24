@@ -50,7 +50,7 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'victoria-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(VICTORIA_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'craigview-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CRAIGVIEW_RIGHT_CAR)},
-    {id:'bridge-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(BRIDGE_RIGHT_CAR)},
+    {id:'bridge-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BRIDGE_RIGHT_CAR)},
     {id:'bridge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BRIDGE_PEDESTRIAN)},
     {id:'invercauld-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(INVERCAULD_PEDESTRIAN)},
     {id:'queens-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(QUEENS_RIGHT_CAR)}

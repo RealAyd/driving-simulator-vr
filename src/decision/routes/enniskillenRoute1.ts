@@ -51,7 +51,7 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'chanterhill-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHANTERHILL_PEDESTRIAN)},
     {id:'chanterhill-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CHANTERHILL_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'cherrymount-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(CHERRYMOUNT_ROUNDABOUT_CAR)},
+    {id:'cherrymount-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(CHERRYMOUNT_ROUNDABOUT_CAR)},
     {id:'irvinestown-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(IRVINESTOWN_PEDESTRIAN)},
     {id:'coa-roundabout-back-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(COA_ROUNDABOUT_BACK_CAR)}
   ],

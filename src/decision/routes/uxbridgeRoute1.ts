@@ -67,7 +67,7 @@ export const UXBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the crossing at the end of The Greenway, from the left kerb across the car's lane, on the red.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,
       path:pts([[536.6,371.4],[537.2,375.5],[537.8,379.5],[538.3,382.6],[539.5,383.5]])},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(RING_CAR)}
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(RING_CAR)}
   ],
   challenges:[
     {

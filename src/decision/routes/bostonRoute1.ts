@@ -52,7 +52,7 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(318.6,-102.9),to:p(317.3,-100.2),left:0.8}],
   actors:[
     {id:'spalding-left-car',name:'white car',colour:'#e5e7eb',speed:12,path:pts(SPALDING_LEFT_CAR)},
-    {id:'liquorpond-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(LIQUORPOND_ROUNDABOUT_CAR)},
+    {id:'liquorpond-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LIQUORPOND_ROUNDABOUT_CAR)},
     {id:'market-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MARKET_ZEBRA_PEDESTRIAN)},
     {id:'high-street-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(HIGH_STREET_CYCLIST)},
     {id:'london-road-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(LONDON_ROAD_ROUNDABOUT_CAR)},

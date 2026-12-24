@@ -51,7 +51,7 @@ export const HASTINGS_ORE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'ridge-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(RIDGE_ZEBRA_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ochiltree-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(OCHILTREE_PEDESTRIAN)},
-    {id:'pilot-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(PILOT_CAR)},
+    {id:'pilot-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PILOT_CAR)},
     {id:'ridge-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(RIDGE_PEDESTRIAN)},
     {id:'ivyhouse-left-pedestrian',name:'pedestrian',colour:'#be123c',speed:1.3,kind:'pedestrian',path:pts(IVYHOUSE_LEFT_PEDESTRIAN)}
   ],

@@ -52,7 +52,7 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'tannage-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TANNAGE_RIGHT_CAR)},
     {id:'currie-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CURRIE_LEFT_CAR)},
-    {id:'berrywell-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(BERRYWELL_RIGHT_CAR)},
+    {id:'berrywell-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BERRYWELL_RIGHT_CAR)},
     {id:'winterfield-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WINTERFIELD_PEDESTRIAN)},
     {id:'station-mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(STATION_MINI_CAR)},
     {id:'new-road-right-car',name:'black car',colour:'#1f2328',speed:9,path:pts(NEW_ROAD_RIGHT_CAR)}

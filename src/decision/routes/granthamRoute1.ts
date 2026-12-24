@@ -74,7 +74,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'shelley-car',name:'black car',colour:'#1f2328',speed:10,path:pts(SHELLEY_CAR)},
     // Waiting at the Harrowby Road zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1240.3,192.8],[-1249.5,193.8]])},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(RING_CAR)}
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(RING_CAR)}
   ],
   challenges:[
     {

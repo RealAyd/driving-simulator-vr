@@ -53,7 +53,7 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   actors:[
     {id:'holmers-farm-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(HOLMERS_FARM_ROUNDABOUT_CAR)},
     {id:'cressex-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CRESSEX_ZEBRA_PEDESTRIAN)},
-    {id:'marlow-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(MARLOW_MINI_CAR)},
+    {id:'marlow-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MARLOW_MINI_CAR)},
     {id:'marlow-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(MARLOW_CYCLIST)}
   ],
   challenges:[

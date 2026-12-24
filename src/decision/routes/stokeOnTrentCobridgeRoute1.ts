@@ -52,7 +52,7 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
     {id:'waterloo-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(WATERLOO_PEDESTRIAN)},
     {id:'waterloo-second-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(WATERLOO_SECOND_PEDESTRIAN)},
     {id:'nile-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(NILE_CAR)},
-    {id:'elder-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(ELDER_CAR)}
+    {id:'elder-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ELDER_CAR)}
   ],
   challenges:[
     {

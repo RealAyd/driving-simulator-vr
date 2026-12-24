@@ -53,7 +53,7 @@ export const CRAWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',yields:true,path:pts(CYCLIST)},
     {id:'bellevue-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BELLEVUE_PEDESTRIAN)},
     {id:'grace-holland-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(GRACE_HOLLAND_PEDESTRIAN)},
-    {id:'horsham-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(HORSHAM_CAR)},
+    {id:'horsham-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HORSHAM_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#cbd5e1',speed:10,path:pts(ONCOMING_CAR)}
   ],
   challenges:[

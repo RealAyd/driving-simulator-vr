@@ -47,7 +47,7 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(160.5,86.8),to:p(165.3,114.4),left:.5},{from:p(181.5,216.1),to:p(181.5,216.1),left:-.4}],
   actors:[
     {id:'west-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WEST_CAR)},
-    {id:'south-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SOUTH_CAR)},
+    {id:'south-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SOUTH_CAR)},
     {id:'old-road-car',name:'black car',colour:'#1f2328',speed:8,path:pts(OLD_ROAD_CAR)},
     {id:'road-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROAD_PEDESTRIAN)},
     {id:'ring-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(RING_CAR)},

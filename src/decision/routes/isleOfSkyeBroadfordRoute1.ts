@@ -53,7 +53,7 @@ export const ISLE_OF_SKYE_BROADFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBe
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'main-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MAIN_CROSSING_PEDESTRIAN)},
     {id:'elgol-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(ELGOL_RIGHT_CAR)},
-    {id:'main-return-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(MAIN_RETURN_RIGHT_CAR)},
+    {id:'main-return-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MAIN_RETURN_RIGHT_CAR)},
     {id:'main-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MAIN_PEDESTRIAN)},
     {id:'centre-left-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(CENTRE_LEFT_PEDESTRIAN)}
   ],

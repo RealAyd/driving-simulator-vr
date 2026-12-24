@@ -50,7 +50,7 @@ export const MILL_HILL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'broadway-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BROADWAY_CROSSING_PEDESTRIAN)},
     {id:'broadway-north-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BROADWAY_NORTH_CROSSING_PEDESTRIAN)},
-    {id:'parkside-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(PARKSIDE_CAR)},
+    {id:'parkside-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PARKSIDE_CAR)},
     {id:'bunns-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(BUNNS_CAR)},
     {id:'bunns-east-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(BUNNS_EAST_PEDESTRIAN)},
     {id:'bunns-pedestrian',name:'pedestrian',colour:'#be185d',speed:1.3,kind:'pedestrian',path:pts(BUNNS_PEDESTRIAN)}

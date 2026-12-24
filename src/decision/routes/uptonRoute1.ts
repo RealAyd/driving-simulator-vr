@@ -67,7 +67,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the crossing over Arrowe Park Road south of the lights, from the near kerb, late on the lights.
     {id:'ford-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-175.6,-367.6],[-185.6,-367.4]])},
     {id:'ring-s-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(RING_S_CAR)},
-    {id:'oncoming-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(ONCOMING_CAR)},
     // Behind the car along Leeswood Road, past it at the kerb, and left into Northbrook Way.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'emerge-car',name:'grey car',colour:'#555b63',speed:11,path:pts(EMERGE_CAR)}

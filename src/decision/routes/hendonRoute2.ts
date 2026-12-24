@@ -62,7 +62,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-817.4,-109.9),to:p(-792.9,-127.2),left:.5},{from:p(182.4,139.4),to:p(176.8,170.1),left:1.5}],
   actors:[
     {id:'aero-e-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(AERO_E_CAR)},
-    {id:'aero-w-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(AERO_W_CAR)},
+    {id:'aero-w-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AERO_W_CAR)},
     // On the crossing on Colindale Avenue, from the kerb on the car's left, across in front of it.
     {id:'colindale-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-108.2,332.9],[-114.6,324.7]])},
     // Across the mouth of Colindale Avenue at the lights, from the kerb on the car's left, on the red.

@@ -53,7 +53,7 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leopold-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEOPOLD_RIGHT_CAR)},
     {id:'mountstuart-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(MOUNTSTUART_LEFT_CAR)},
     {id:'battery-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(BATTERY_PEDESTRIAN)},
-    {id:'castle-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(CASTLE_RIGHT_CAR)}
+    {id:'castle-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(CASTLE_RIGHT_CAR)}
   ],
   challenges:[
     {

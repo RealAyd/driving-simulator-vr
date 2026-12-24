@@ -52,7 +52,7 @@ export const ROTHERHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'greasbrough-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GREASBROUGH_PEDESTRIAN)},
     {id:'hope-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(HOPE_CAR)},
-    {id:'tenter-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(TENTER_CAR)},
+    {id:'tenter-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(TENTER_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car-back',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR_BACK)},
     {id:'mangham-way-car',name:'silver car',colour:'#9ca3af',speed:10,path:pts(MANGHAM_WAY_CAR)}

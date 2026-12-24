@@ -55,7 +55,7 @@ export const BRECON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'heol-gouesnou-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(HEOL_GOUESNOU_MINI_CAR)},
     {id:'heol-gouesnou-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HEOL_GOUESNOU_ZEBRA_PEDESTRIAN)},
-    {id:'north-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(NORTH_RIGHT_CAR)}
+    {id:'north-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(NORTH_RIGHT_CAR)}
   ],
   challenges:[
     {

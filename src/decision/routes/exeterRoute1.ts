@@ -53,7 +53,7 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'hennock-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(HENNOCK_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'homburg-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HOMBURG_PEDESTRIAN)},
-    {id:'homburg-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(HOMBURG_ROUNDABOUT_CAR)},
+    {id:'homburg-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HOMBURG_ROUNDABOUT_CAR)},
     {id:'thorverton-turn-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(THORVERTON_TURN_CAR)}
   ],
   challenges:[

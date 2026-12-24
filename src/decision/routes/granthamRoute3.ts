@@ -70,7 +70,7 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-1830.2,-797.5),to:p(-1804.6,-828.3),left:.5},{from:p(-433.9,-1058.3),to:p(-410.6,-1056.3),left:1},
     {from:p(-326.9,-1079.6),to:p(-305.3,-1089.6),left:1.5},{from:p(-198.1,-1081.5),to:p(-196.8,-1080),left:-.9},{from:p(-187.2,-1080.1),to:p(-185.7,-1081.5),left:1.2}],
   actors:[
-    {id:'dysart-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(DYSART_CAR)},
+    {id:'dysart-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(DYSART_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:7,path:pts(RING_CAR)},
     // On the crossing over Barrowby Road, from the kerb on the car's left, on the red.

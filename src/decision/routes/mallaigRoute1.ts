@@ -53,7 +53,7 @@ export const MALLAIG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'east-bay-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(EAST_BAY_ZEBRA_PEDESTRIAN)},
     {id:'harbour-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(HARBOUR_ROUNDABOUT_CAR)},
     {id:'bay-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(BAY_PEDESTRIAN)},
-    {id:'terrace-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(TERRACE_RIGHT_CAR)}
+    {id:'terrace-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(TERRACE_RIGHT_CAR)}
   ],
   challenges:[
     {

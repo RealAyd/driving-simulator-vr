@@ -57,7 +57,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   // Pulled in to the kerb on Southbrae Drive (no side roads along it here: room for the cyclist to pass).
   shifts:[{from:p(81.9,433.4),to:p(57,430.5),left:.5}],
   actors:[
-    {id:'seggielea-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SEGGIELEA_CAR)},
+    {id:'seggielea-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SEGGIELEA_CAR)},
     {id:'chamberlain-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CHAMBERLAIN_CAR)},
     // Behind the car along Southbrae Drive, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

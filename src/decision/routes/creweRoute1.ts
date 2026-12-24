@@ -22,7 +22,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
   shifts:[{from:p(224,-478.8),to:p(232.5,-453.1),left:0.5},{from:p(-28.3,-15),to:p(-4.3,-15),left:0.4},{from:p(-126.8,-399.8),to:p(-130.2,-375),left:0.5}],
   actors:[
     {id:'walthall-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(WALTHALL_LEFT_CAR)},
-    {id:'nantwich-left-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(NANTWICH_LEFT_CAR)},
+    {id:'nantwich-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(NANTWICH_LEFT_CAR)},
     {id:'edleston-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(EDLESTON_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'nelson-right-car',name:'grey car',colour:'#555b63',speed:9,path:pts(NELSON_RIGHT_CAR)}

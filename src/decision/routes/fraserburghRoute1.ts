@@ -54,7 +54,7 @@ export const FRASERBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'dalrymple-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DALRYMPLE_RIGHT_CAR)},
     {id:'seaforth-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(SEAFORTH_LEFT_CAR)},
-    {id:'moray-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(MORAY_RIGHT_CAR)},
+    {id:'moray-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MORAY_RIGHT_CAR)},
     {id:'high-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HIGH_CROSSING_PEDESTRIAN)}
   ],
   challenges:[

@@ -64,7 +64,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-531.2,-603.8),to:p(-561.2,-602),left:.35}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
-    {id:'lost-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(LOST_CAR)},
+    {id:'lost-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(LOST_CAR)},
     // Across the mouth of Fore Street, from the far side towards the car.
     {id:'fore-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[201.5,-524.5],[197.5,-520],[193.5,-515.5]])},
     // Behind the car along Higher Bore Street, past it at the kerb, and on.

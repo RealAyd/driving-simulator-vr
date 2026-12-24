@@ -66,7 +66,7 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Sculcoates Lane (no side roads along this stretch, and room for the cyclist to pass).
   shifts:[{from:p(133.3,339.9),to:p(108.7,335.8),left:.5}],
   actors:[
-    {id:'clough-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(CLOUGH_CAR)},
+    {id:'clough-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(CLOUGH_CAR)},
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:7,path:pts(MINI_CAR)},
     // Along Sculcoates Lane from behind the car at the kerb, past it, and on west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

@@ -49,7 +49,7 @@ export const WIDNES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[199.0,27.0],[450.0,12.0],[536.0,288.0],[434.0,651.0],[617.0,671.0],[775.0,320.0],[450.0,12.0],[186.0,116.0],[135.0,261.0]]),
   shifts:[{from:p(448.5,12.9),to:p(423.9,8.4),left:.5},{from:p(914.6,635.5),to:p(911.2,625.6),left:0.3},{from:p(209.3,-20.7),to:p(208.6,-16.8),left:0.25},{from:p(431.3,729.5),to:p(435.4,737.9),left:-0.5}],
   actors:[
-    {id:'ditchfield-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(DITCHFIELD_CAR)},
+    {id:'ditchfield-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(DITCHFIELD_CAR)},
     {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MINI_CAR)},
     {id:'st-michaels-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ST_MICHAELS_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

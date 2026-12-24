@@ -52,7 +52,7 @@ export const ORKNEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ayre-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(AYRE_ROUNDABOUT_CAR)},
     {id:'burgh-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BURGH_MINI_CAR)},
-    {id:'junction-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(JUNCTION_MINI_CAR)},
+    {id:'junction-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(JUNCTION_MINI_CAR)},
     {id:'pickaquoy-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PICKAQUOY_ZEBRA_PEDESTRIAN)},
     {id:'grainshore-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(GRAINSHORE_ROUNDABOUT_CAR)},
     {id:'grainshore-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(GRAINSHORE_PEDESTRIAN)}

@@ -52,7 +52,7 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
     {id:'stirling-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(STIRLING_LEFT_CAR)},
     {id:'balmoral-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BALMORAL_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'furzehill-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(FURZEHILL_ROUNDABOUT_CAR)},
+    {id:'furzehill-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(FURZEHILL_ROUNDABOUT_CAR)},
     {id:'stirling-corner-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(STIRLING_CORNER_CAR)},
     {id:'stirling-court-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STIRLING_COURT_LEFT_PEDESTRIAN)}
   ],

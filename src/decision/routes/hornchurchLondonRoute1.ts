@@ -50,7 +50,7 @@ export const HORNCHURCH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {id:'station-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STATION_PEDESTRIAN)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'high-street-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HIGH_STREET_CAR)},
+    {id:'high-street-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_STREET_CAR)},
     {id:'arm-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(ARM_PEDESTRIAN)}
   ],
   challenges:[

@@ -51,7 +51,7 @@ export const HORSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'broadway-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(BROADWAY_CAR)},
-    {id:'broadgate-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(BROADGATE_CAR)},
+    {id:'broadgate-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BROADGATE_CAR)},
     {id:'broadgate-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BROADGATE_PEDESTRIAN)},
     {id:'low-lane-car',name:'black car',colour:'#1f2328',speed:8,path:pts(LOW_LANE_CAR)}
   ],

@@ -53,7 +53,7 @@ export const BARNSTAPLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'rolle-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(ROLLE_ROUNDABOUT_CAR)},
     {id:'pilton-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PILTON_PEDESTRIAN)},
-    {id:'pilland-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(PILLAND_RIGHT_CAR)}
+    {id:'pilland-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PILLAND_RIGHT_CAR)}
   ],
   challenges:[
     {

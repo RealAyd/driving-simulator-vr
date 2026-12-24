@@ -54,7 +54,7 @@ export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'hotspur-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HOTSPUR_LEFT_CAR)},
     {id:'bondgate-without-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BONDGATE_WITHOUT_ZEBRA_PEDESTRIAN)},
     {id:'west-acres-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(WEST_ACRES_RIGHT_CAR)},
-    {id:'bondgate-without-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(BONDGATE_WITHOUT_ROUNDABOUT_CAR)},
+    {id:'bondgate-without-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(BONDGATE_WITHOUT_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'bondgate-without-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BONDGATE_WITHOUT_CROSSING_PEDESTRIAN)},
     {id:'clayport-crossing-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(CLAYPORT_CROSSING_PEDESTRIAN)}

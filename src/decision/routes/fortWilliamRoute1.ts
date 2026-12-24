@@ -53,7 +53,7 @@ export const FORT_WILLIAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'montrose-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(MONTROSE_RIGHT_CAR)},
     {id:'inverness-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(INVERNESS_PEDESTRIAN)},
-    {id:'glen-nevis-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(GLEN_NEVIS_MINI_CAR)},
+    {id:'glen-nevis-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(GLEN_NEVIS_MINI_CAR)},
     {id:'belford-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BELFORD_CROSSING_PEDESTRIAN)},
     {id:'bypass-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(BYPASS_ROUNDABOUT_CAR)}
   ],

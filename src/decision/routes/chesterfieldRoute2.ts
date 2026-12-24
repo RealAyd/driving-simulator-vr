@@ -61,7 +61,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     {from:p(469.7,255),to:p(467,225.1),left:.4}],
   actors:[
     {id:'leave-car',name:'green car',colour:'#15803d',speed:9,path:pts(LEAVE_CAR)},
-    {id:'newbold-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(NEWBOLD_CAR)},
+    {id:'newbold-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(NEWBOLD_CAR)},
     // On the crossing over Saltergate just past the stop line, from the right-hand kerb across the car's lane.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[432.7,564.2],[432.7,573.5]])},
     {id:'saltergate-car',name:'grey car',colour:'#555b63',speed:9,path:pts(SALTERGATE_CAR)},

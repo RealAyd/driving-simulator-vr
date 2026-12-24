@@ -53,7 +53,7 @@ export const WATFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'park-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PARK_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'aldenham-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ALDENHAM_PEDESTRIAN)},
-    {id:'hartspring-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(HARTSPRING_ROUNDABOUT_CAR)}
+    {id:'hartspring-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HARTSPRING_ROUNDABOUT_CAR)}
   ],
   challenges:[
     {

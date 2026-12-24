@@ -55,7 +55,7 @@ export const CHORLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'harpers-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(HARPERS_ROUNDABOUT_CAR)},
     {id:'harpers-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HARPERS_ZEBRA_PEDESTRIAN)},
     {id:'clifford-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CLIFFORD_CROSSING_PEDESTRIAN)},
-    {id:'lyons-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(LYONS_ROUNDABOUT_CAR)},
+    {id:'lyons-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LYONS_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'rossall-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(ROSSALL_RIGHT_CAR)}
   ],

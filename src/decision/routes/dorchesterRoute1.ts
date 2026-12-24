@@ -53,7 +53,7 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'peverell-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PEVERELL_ROUNDABOUT_CAR)},
     {id:'bridport-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BRIDPORT_CROSSING_PEDESTRIAN)},
-    {id:'windsor-right-car',name:'blue car',colour:'#1d4ed8',speed:10,path:pts(WINDSOR_RIGHT_CAR)},
+    {id:'windsor-right-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(WINDSOR_RIGHT_CAR)},
     {id:'bridport-right-car',name:'black car',colour:'#1f2328',speed:10,path:pts(BRIDPORT_RIGHT_CAR)},
     {id:'whitfield-left-car',name:'green car',colour:'#15803d',speed:10,path:pts(WHITFIELD_LEFT_CAR)},
     {id:'middle-farm-roundabout-car',name:'orange car',colour:'#c2410c',speed:8,path:pts(MIDDLE_FARM_ROUNDABOUT_CAR)},

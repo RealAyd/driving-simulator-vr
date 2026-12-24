@@ -55,7 +55,7 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'whinlatter-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WHINLATTER_MINI_CAR)},
     {id:'hayclose-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(HAYCLOSE_RIGHT_CAR)},
-    {id:'crescent-emerge-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(CRESCENT_EMERGE_CAR)},
+    {id:'crescent-emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(CRESCENT_EMERGE_CAR)},
     {id:'hayclose-emerge-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(HAYCLOSE_EMERGE_CAR)}
   ],
   challenges:[

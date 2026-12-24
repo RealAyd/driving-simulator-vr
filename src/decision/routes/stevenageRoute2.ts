@@ -67,7 +67,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'sish-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[41.9,119.5],[41.95,121.5],[42.0,123.5],[42.03,125.0],[42.06,126.8],[42.1,128.5],[42.15,130.5],[42.2,132.5],[42.2,134.0]])},
     // Along Sish Lane's pavement, across the end of Barclay Crescent from east to west.
     {id:'barclay-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[537.0,86.5],[535.0,86.4],[533.0,86.2],[531.0,86.0],[529.0,85.9],[528.0,85.8],[526.0,85.7],[524.0,85.6],[522.0,85.5],[520.5,85.5]])},
-    {id:'pass-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(PASS_CAR)},
+    {id:'pass-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PASS_CAR)},
     {id:'letchmore-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LETCHMORE_CAR)},
     // On the zebra crossing over High Street, from the far side across to the near one.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-378.9,15.1],[-380.8,15.7],[-382.7,16.4],[-384.6,17.0],[-385.5,17.3],[-386.5,17.6],[-388.4,18.3],[-390.3,18.9]])},

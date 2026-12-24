@@ -51,7 +51,7 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'yarm-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(YARM_CAR)},
     {id:'yarm-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(YARM_CROSSING_PEDESTRIAN)},
-    {id:'mini-car',name:'blue car',colour:'#1d4ed8',speed:7,path:pts(MINI_CAR)},
+    {id:'mini-car',name:'blue car',colour:'#1e3a8a',speed:7,path:pts(MINI_CAR)},
     {id:'harris-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(HARRIS_PEDESTRIAN)},
     {id:'ring-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}

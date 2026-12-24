@@ -63,7 +63,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   shifts:[{from:p(107.3,863.4),to:p(108.9,883.4),left:.35},{from:p(209.2,-74.8),to:p(213.8,-80.8),left:1.2}],
   actors:[
     {id:'boulevard-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(BOULEVARD_CAR)},
-    {id:'lights-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(LIGHTS_CAR)},
+    {id:'lights-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LIGHTS_CAR)},
     // Crossing Station Boulevard at the lights, right to left in front of the car, still crossing as they turn green.
     {id:'station-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[752.3,-885.6],[758.1,-893.6]])},
     {id:'beacon-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(BEACON_CAR)},

@@ -3,6 +3,7 @@ import {
   Color3,CreateBox,CreateCylinder,Frustum,Mesh as MeshClass,VertexData,FreeCamera,Matrix,RenderTargetTexture,StandardMaterial,Vector3,
   type AbstractMesh,type Mesh,type Scene,type TransformNode
 } from '../engine/babylon';
+import {LEARNER_PAINT} from '../assets/carSpecs';
 import type {QualityProfile} from '../engine/quality';
 import {showAsIs} from '../world/surfaces';
 
@@ -175,7 +176,7 @@ export class Mirror{
     const interior=spec.id==='interior';
     const shell=new StandardMaterial(`mirror-housing-${spec.id}`,scene);
     // Door mirror shells are body-coloured, as on most cars; a thin black rim frames every glass.
-    shell.diffuseColor=interior?new Color3(.08,.08,.09):new Color3(.7,.11,.11);
+    shell.diffuseColor=interior?new Color3(.08,.08,.09):Color3.FromHexString(LEARNER_PAINT);
     shell.specularColor=new Color3(.2,.2,.2);
     const rimMaterial=new StandardMaterial(`mirror-rim-${spec.id}`,scene);
     rimMaterial.diffuseColor=new Color3(.03,.03,.035);

@@ -53,7 +53,7 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
     {id:'ord-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ORD_MINI_CAR)},
     {id:'cornhill-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CORNHILL_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'etal-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(ETAL_RIGHT_CAR)},
+    {id:'etal-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ETAL_RIGHT_CAR)},
     {id:'etal-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(ETAL_PEDESTRIAN)},
     {id:'northumberland-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(NORTHUMBERLAND_LEFT_CAR)}
   ],

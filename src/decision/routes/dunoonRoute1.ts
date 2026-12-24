@@ -52,7 +52,7 @@ export const DUNOON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'highland-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HIGHLAND_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'rankins-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(RANKINS_RIGHT_CAR)},
-    {id:'fir-brae-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(FIR_BRAE_RIGHT_CAR)},
+    {id:'fir-brae-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(FIR_BRAE_RIGHT_CAR)},
     {id:'ferry-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(FERRY_PEDESTRIAN)},
     {id:'ferry-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(FERRY_RIGHT_CAR)},
     {id:'highland-into-car',name:'black car',colour:'#1f2328',speed:9,path:pts(HIGHLAND_INTO_CAR)}

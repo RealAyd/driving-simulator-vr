@@ -71,7 +71,7 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
     {id:'king-james-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(KING_JAMES_PEDESTRIAN)},
     {id:'bond-car',name:'red car',colour:'#dc2626',speed:6,path:pts(BOND_CAR)},
     {id:'boroughbridge-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(BOROUGHBRIDGE_CAR)},
-    {id:'halfpenny-car',name:'blue car',colour:'#2563eb',speed:6,path:pts(HALFPENNY_CAR)},
+    {id:'halfpenny-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(HALFPENNY_CAR)},
     // Along Chain Lane from behind the car at the kerb, past it, and on south.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],

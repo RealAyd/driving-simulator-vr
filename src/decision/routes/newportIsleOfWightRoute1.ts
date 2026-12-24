@@ -53,7 +53,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
     {id:'river-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(RIVER_MINI_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'manners-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MANNERS_PEDESTRIAN)},
-    {id:'daish-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(DAISH_MINI_CAR)},
+    {id:'daish-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(DAISH_MINI_CAR)},
     {id:'monks-turn-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(MONKS_TURN_CAR)}
   ],
   challenges:[

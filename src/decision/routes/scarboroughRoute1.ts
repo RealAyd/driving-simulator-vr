@@ -51,7 +51,7 @@ export const SCARBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'asquith-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ASQUITH_LEFT_PEDESTRIAN)},
     {id:'rosebery-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ROSEBERY_CAR)},
     {id:'seamer-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SEAMER_PEDESTRIAN)},
-    {id:'hinderwell-car',name:'blue car',colour:'#1d4ed8',speed:10,path:pts(HINDERWELL_CAR)},
+    {id:'hinderwell-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(HINDERWELL_CAR)},
     {id:'hinderwell-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(HINDERWELL_PEDESTRIAN)}
   ],
   challenges:[

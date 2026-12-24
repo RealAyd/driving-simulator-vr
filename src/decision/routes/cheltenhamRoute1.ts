@@ -51,7 +51,7 @@ export const CHELTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MINI_CAR)},
     {id:'prestbury-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(PRESTBURY_CROSSING_PEDESTRIAN)},
-    {id:'prestbury-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(PRESTBURY_CAR)},
+    {id:'prestbury-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PRESTBURY_CAR)},
     {id:'hewlett-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(HEWLETT_CAR)},
     {id:'hewlett-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(HEWLETT_PEDESTRIAN)},
     {id:'all-saints-car',name:'black car',colour:'#1f2328',speed:8,path:pts(ALL_SAINTS_CAR)},

@@ -54,7 +54,7 @@ export const ABERFELDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'kenmore-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(KENMORE_MINI_CAR)},
     {id:'taybridge-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(TAYBRIDGE_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'square-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(SQUARE_MINI_CAR)}
+    {id:'square-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(SQUARE_MINI_CAR)}
   ],
   challenges:[
     {

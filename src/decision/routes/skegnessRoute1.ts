@@ -56,7 +56,7 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'roman-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(ROMAN_ZEBRA_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'lyndhurst-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(LYNDHURST_EMERGE_CAR)},
-    {id:'grantham-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(GRANTHAM_RIGHT_CAR)}
+    {id:'grantham-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GRANTHAM_RIGHT_CAR)}
   ],
   challenges:[
     {

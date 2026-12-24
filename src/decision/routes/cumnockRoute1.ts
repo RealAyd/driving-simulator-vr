@@ -55,7 +55,7 @@ export const CUMNOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'car-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CAR_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'auchinleck-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(AUCHINLECK_CROSSING_PEDESTRIAN)},
-    {id:'ayr-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(AYR_MINI_CAR)}
+    {id:'ayr-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(AYR_MINI_CAR)}
   ],
   challenges:[
     {

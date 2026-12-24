@@ -53,7 +53,7 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'langdon-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LANGDON_RIGHT_CAR)},
     {id:'langdon-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(LANGDON_ROUNDABOUT_CAR)},
-    {id:'kings-road-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(KINGS_ROAD_ROUNDABOUT_CAR)},
+    {id:'kings-road-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(KINGS_ROAD_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'centre-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(CENTRE_RIGHT_CAR)}
   ],

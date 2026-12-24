@@ -63,7 +63,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
   actors:[
     {id:'left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEFT_CAR)},
     {id:'hill-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(HILL_CAR)},
-    {id:'king-car',name:'blue car',colour:'#2563eb',speed:12,path:pts(KING_CAR)},
+    {id:'king-car',name:'blue car',colour:'#1e3a8a',speed:12,path:pts(KING_CAR)},
     // Across Kingstanding Road's northbound carriageway on the crossing, from the central reservation into the car's lane.
     {id:'king-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[91.7,-916],[87.6,-916.8],[83.6,-917.6]])},
     // Behind the car along Shady Lane, past it at the kerb, and on.

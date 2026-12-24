@@ -54,7 +54,7 @@ export const GLASGOW_SHIELDHALL_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
     {id:'renfrew-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RENFREW_CAR)},
     {id:'langlands-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(LANGLANDS_ZEBRA_PEDESTRIAN)},
     {id:'ring-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(RING_CAR)},
-    {id:'oncoming-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ONCOMING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
   challenges:[

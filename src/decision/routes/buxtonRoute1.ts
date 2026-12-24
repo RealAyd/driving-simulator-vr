@@ -55,7 +55,7 @@ export const BUXTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'bath-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(BATH_EMERGE_CAR)},
     {id:'london-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(LONDON_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'dukes-emerge-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(DUKES_EMERGE_CAR)}
+    {id:'dukes-emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(DUKES_EMERGE_CAR)}
   ],
   challenges:[
     {

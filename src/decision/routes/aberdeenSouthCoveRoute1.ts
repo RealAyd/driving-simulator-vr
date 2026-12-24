@@ -64,7 +64,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
     {from:p(247.6,-285.3),to:p(250.1,-273.3),left:-.6},
     {from:p(-19,-83.4),to:p(19.6,-79.2),left:.6}],
   actors:[
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WELLINGTON_CAR)},
     // East along Cove Road behind the car, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

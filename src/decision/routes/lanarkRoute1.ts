@@ -56,7 +56,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ladyacre-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(LADYACRE_ROUNDABOUT_CAR)},
     {id:'high-street-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HIGH_STREET_CROSSING_PEDESTRIAN)},
     {id:'woodstock-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(WOODSTOCK_ZEBRA_PEDESTRIAN)},
-    {id:'ladyacre-return-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(LADYACRE_RETURN_ROUNDABOUT_CAR)},
+    {id:'ladyacre-return-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LADYACRE_RETURN_ROUNDABOUT_CAR)},
     {id:'acorn-return-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(ACORN_RETURN_ROUNDABOUT_CAR)}
   ],
   challenges:[

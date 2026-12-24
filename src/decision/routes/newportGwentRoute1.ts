@@ -50,7 +50,7 @@ export const NEWPORT_GWENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ZEBRA_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'avenue-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(AVENUE_PEDESTRIAN)},
-    {id:'lysaght-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(LYSAGHT_CAR)},
+    {id:'lysaght-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LYSAGHT_CAR)},
     {id:'zebra-pedestrian-2',name:'pedestrian',colour:'#be185d',speed:1.3,kind:'pedestrian',waits:true,path:pts(ZEBRA_PEDESTRIAN_2)},
     {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR)}
   ],

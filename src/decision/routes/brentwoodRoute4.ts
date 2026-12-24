@@ -66,7 +66,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'eagle-car',name:'silver car',colour:'#9ca3af',speed:10,path:pts(EAGLE_CAR)},
     // Along Warley Gap from behind the car at the kerb, past it, and on west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'warley-road-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(WARLEY_ROAD_CAR)},
+    {id:'warley-road-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(WARLEY_ROAD_CAR)},
     // Walking up the footway of Warley Hill, across the mouth of Junction Road as the car comes to turn in.
     {id:'junction-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[217.3,-487.1],[219.1,-497.9]])}
   ],

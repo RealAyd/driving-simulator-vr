@@ -52,7 +52,7 @@ export const LIVINGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'grange-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GRANGE_PEDESTRIAN)},
     {id:'cousland-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(COUSLAND_MINI_CAR)},
     {id:'cousland-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(COUSLAND_CROSSING_PEDESTRIAN)},
-    {id:'houstoun-west-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(HOUSTOUN_WEST_ROUNDABOUT_CAR)},
+    {id:'houstoun-west-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HOUSTOUN_WEST_ROUNDABOUT_CAR)},
     {id:'houstoun-east-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(HOUSTOUN_EAST_ROUNDABOUT_CAR)},
     {id:'houstoun-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(HOUSTOUN_CYCLIST)}
   ],
