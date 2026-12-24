@@ -60,3 +60,47 @@ Northern Ireland: the briefing says "not a DVA result", no words name the DVSA o
 
 ## rhyl-1: OK 15, Minor 1, Wrong 0
 - [Minor] marsh-lights/clear (rhylRoute1.ts:175): right on green with Greenfield Place opposite (its own stop line); nothing about giving way to oncoming traffic. FIX-17.
+
+## rothesay-1: OK 15, Minor 1, Wrong 0
+- [Minor] leopold-right/approach (rothesayRoute1.ts:33, 291, 293): the car waits to turn right 21 m before Leopold Road (6 to 9 m on most routes). FIX: both stops p(437.7,-587.3), instructAt p(373.5,-568.3), end p(457.3,-546.3); the car's places stay.
+
+## sale-1: OK 15, Minor 1, Wrong 0
+- [Minor] wardle-lights/approach (saleRoute1.ts:407): the direction is given 10 m before the question and 30 m before the stop line. FIX: instructAt p(425.3,-404.7) (75 m before).
+
+## sevenoaks-1: OK 13, Minor 3, Wrong 0
+- [Minor] argyle-lights/clear (sevenoaksRoute1.ts:62): right on green with Pembroke Road opposite, across London Road (its own stop line, facing the car once Argyle Road has bent round); nothing about giving way to oncoming traffic. FIX-17.
+- [Minor] the-drive-left/approach (sevenoaksRoute1.ts:418): the words have the grey car "coming along London Road from the right"; to the right of The Drive the road is Tubs Hill (London Road starts at the junction and goes left). FIX: in this question's marking 'Tubs Hill' for 'London Road' (no-signal, look-before-waiting, pulled-out, explain); state and second question stay.
+- [Minor] london-road-lights/clear (sevenoaksRoute1.ts:482): right on green with London Road going on opposite (its own stop line). FIX-17.
+
+## skegness-1: OK 15, Minor 0, Wrong 1
+- [Wrong] roman-zebra/approach (skegnessRoute1.ts:35, 194, 200): "Follow the road ahead" and "On Roman Bank", but the car is on Lincoln Road, whose two one-way lanes (arrows left and right on the map) end 41 m past the question at Roman Bank; the car takes the left one and the zebra is just round that corner. The words do not say which way to go, and no left mirror or left signal is asked for. (Yielding on the zebra itself is right, so the second question is fine.) FIX: instruction 'At the end of the road, turn left, please.' (recorded), state 'On Lincoln Road, the end of the road just ahead.', where 'Lincoln Road, left on to Roman Bank, someone on the zebra crossing', marking sets 44 and 103 with ROAD 'Roman Bank'.
+
+## skipton-1: OK 13, Minor 3, Wrong 0
+- [Minor] keighley-lights/approach (skiptonRoute1.ts, id keighley-lights: state and where): "On Carleton Road", but for its last 55 m to the lights the road is Skipton Old Road on the map and in the scene. FIX: 'Skipton Old Road' for 'Carleton Road' in the state and in `where`.
+- [Minor] keighley-pedestrian/approach (skiptonRoute1.ts:230, 234): the marking says the pedestrian "had stepped off the kerb into the road", but at the question they are still 4.2 m back from the kerb (on the other routes they are at the kerb). Slowing down is right all the same. FIX: approach when.at p(71.6,-88.8) (the kerb); instructAt and the start p(5.1,-171.3), 46 m before the question, so that they have time to walk there.
+- [Minor] carleton-pedestrian/approach (skiptonRoute1.ts:464, 468): the same, 4.4 m back from the kerb. FIX: approach when.at p(-577.1,-889.2); instructAt and the start p(-561.3,-784.9).
+
+## slough-london-1: OK 13, Minor 3, Wrong 0
+- [Minor] langley-lights/clear (sloughLondonRoute1.ts:126): right on green with High Street opposite (its own stop line); nothing about giving way to oncoming traffic. FIX-17.
+- [Minor] high-street-lights/clear (sloughLondonRoute1.ts:420): the car drives over the signal crossing on London Road with its lights at red and stops at the junction's line 9.4 m past it. FIX: in the scene, London Road's stop line 2.5 m before the crossing; the stop 15 m back, p(412.6,836.4).
+- [Minor] waterside-left/approach (sloughLondonRoute1.ts:483-484 and `through`): "Take the next road on the left" is said 34 m before the stop, and the next road on the left is the slip road for this very turn (one-way into Waterside Drive, 17 m before the stop, drawn in the scene): the car drives past it and turns left at the main junction. The marking (give way to the pedestrian) is right. FIX: take the car in by the slip: [788,-754] in `through` between [794,-717] and [652,-792]; both stops about p(787.0,-758.5); instructAt and the start p(786.9,-664.6), 75 m before the slip (not tried in the app). At the least: instructAt and start p(791.1,-680.8).
+
+## steeton-1: OK 11, Minor 5, Wrong 0
+- [Minor] station-right/approach (steetonRoute1.ts:65): said 33 m before the end of the road. FIX: instructAt p(330.5,-270.1), 75 m before.
+- [Minor] skipton-lights/clear (steetonRoute1.ts:124): right on green with School Street opposite (its own stop line); nothing about giving way to oncoming traffic. FIX-17.
+- [Minor] thornhill-turn/approach (steetonRoute1.ts:296): said 42 m before the stop. FIX: instructAt p(-297.8,202.7), 60 m before (just past Pot Lane, so that Thornhill Road is still the next on the right).
+- [Minor] clough-left/approach (steetonRoute1.ts:401): the car waits to turn LEFT with its middle 1.4 m to the right of the middle of Clough Avenue, all of it on the wrong side, where anyone turning in must pass. The answer is right. FIX: in the app, see OVER THE MIDDLE at the end.
+- [Minor] station-lights/approach (steetonRoute1.ts:470): said 17 m before the question, 38 m before the line. FIX: instructAt p(130.5,200.2), 75 m before.
+
+## stirling-1: OK 15, Minor 1, Wrong 0
+- [Minor] randolph-left/approach (stirlingRoute1.ts, id randolph-left): the words have the black car "coming along Randolph Terrace from the right"; to the right of Williamfield Avenue the road is Main Street (Randolph Terrace starts at the junction and goes left). FIX: in this question's marking 'Main Street' for 'Randolph Terrace' (no-signal, look-before-waiting, pulled-out, explain); state and second question stay.
+
+## stornoway-1: OK 15, Minor 1, Wrong 0
+- [Minor] macaulay-left/clear (stornowayRoute1.ts, actor macaulay-left-car): once it has gone by, the red car drives on down the wrong carriageway. Macaulay Road splits 61 m to the left of the stop; its path takes the northbound one-way half (through (-245.9,-467.1), (-247.5,-456.8), (-248,-452.9)), against the traffic, in plain view of the car following it. FIX: its path after (-243.7,-478.6) down the southbound half, as the car's own way goes: (-241.6,-464.5), (-239.3,-455.2), (-237.1,-433.8), (-237.3,-413.7), (-239.3,-388), (-247.1,-351.5).
+(Not a fault: the words use only the map's Gaelic street names, while the title is in English. The street signs carry both; the English name in brackets, for example "Sràid Sheumais (James Street)", would help a learner.)
+
+## sunderland-1: OK 11, Minor 3, Wrong 0
+- [Minor] riverbank-right/approach (sunderlandRoute1.ts, actor riverbank-right-car): the white car comes up the wrong half of Castletown Way: to the right of the junction the road is split, and it drives north along the half that is one-way south (the very half the learner turns into) until 15 m before its place at the question. Because its way lies on the learner's, the marking also says "The white car was 0.4 s away." when it is 33 m, 3.3 s, away. FIX: its path before (398.8,-124.5) along the other half: (354.9,20.3), (360.1,-35.8), (367.7,-59.1), (375.2,-72.5), (381.1,-83.1), (400.6,-125.8), in the left lane of it.
+- [Minor] wessington-lights/approach (id wessington-lights): "At the lights, turn left, please." is said 24 m before the question and 45 m before the stop, on a 50 mph road. FIX: instructAt p(258.3,86.6), 75 m before the stop.
+- [Minor] castletown-way-lights/approach (id castletown-way-lights): "At the lights, turn left, please." is said 23 m before the question and 44 m before the stop. FIX: instructAt p(395.6,-161.6), 75 m before the stop.
+(Looked at, not a fault: wessington-roundabout asks for no signal. The exit is 39° left of the way the car faces, but it is the second one, Castellian Road being the first, so no signal on the approach and left after the first exit is right.)
