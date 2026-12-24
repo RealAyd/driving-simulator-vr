@@ -1,0 +1,164 @@
+{
+ "centre": "Chippenham",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.46482,
+  "lon": -2.14275
+ },
+ "address_checked": "2026-12-22",
+ "address": "Chippenham Driving Test Centre, Unit 11, Cavalier Court, Bumpers Farm, Chippenham SN14 6LH",
+ "address_note": "Settled off Bumpers Way. gov.uk's centre finder (read 22 December 2026) gives Unit 11, Cavalier Court, Bumpers Farm, Chippenham, SN14 6LH, as routepov.com does. DVSA's position (content/centres/test-centres.json, 7,641 tests) is beside Bumpers Way on the Bumpers Farm estate; Cavalier Court itself has no name in OpenStreetMap, so the route starts on Bumpers Way beside it.",
+ "searches": [
+  "routepov.com/centres/chippenham (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/chippenham",
+   "published": "routes last updated 28 July 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bumpers Way",
+    "West Cepen Way",
+    "Bristol Road",
+    "Bumpers Farm",
+    "Bath Road",
+    "New Road",
+    "Langley Road",
+    "Malmesbury Road"
+   ],
+   "note": "41 GPS traces of real tests. Roads used most: Bumpers Way 39, West Cepen Way 38, Bristol Road 37, Bumpers Farm 34, Bath Road 25, New Road 23, Langley Road 22, Malmesbury Road 22 (of 41)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bumpers Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.464479,
+    "lon": -2.14375
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 39 of 41 traces."
+  },
+  {
+   "name": "West Cepen Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.466277,
+    "lon": -2.146966
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 38 of 41 traces."
+  },
+  {
+   "name": "Bristol Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.468492,
+    "lon": -2.142478
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 37 of 41 traces."
+  },
+  {
+   "name": "Bumpers Farm",
+   "kind": "road",
+   "map": {
+    "lat": 51.468299,
+    "lon": -2.14333
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 34 of 41 traces."
+  },
+  {
+   "name": "Malmesbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.474575,
+    "lon": -2.12633
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 41 traces."
+  },
+  {
+   "name": "Bristol Road and Bumpers Way",
+   "kind": "junction",
+   "map": {
+    "lat": 51.46841,
+    "lon": -2.142807
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bristol Road and Bumpers Farm",
+   "kind": "junction",
+   "map": {
+    "lat": 51.468864,
+    "lon": -2.142894
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bristol Road and Bumpers Farm",
+   "kind": "junction",
+   "map": {
+    "lat": 51.469104,
+    "lon": -2.143443
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bristol Road and Bumpers Farm",
+   "kind": "junction",
+   "map": {
+    "lat": 51.468824,
+    "lon": -2.143831
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Bath Road",
+  "New Road",
+  "Langley Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 41 recorded traces) and 4 junctions where they meet. Nothing confirmed."
+}

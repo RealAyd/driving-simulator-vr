@@ -1,0 +1,164 @@
+{
+ "centre": "Leighton Buzzard (Stanbridge Road)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.91183,
+  "lon": -0.63085
+ },
+ "address_checked": "2026-12-22",
+ "address": "Leighton Buzzard (Stanbridge Road) Driving Test Centre, Leighton Road, Stanbridge, Leighton Buzzard LU7 4QG",
+ "address_note": "Settled off Leighton Road. gov.uk's centre finder (read 22 December 2026) gives Leighton Road, Stanbridge, Leighton Buzzard, LU7 4QG, as routepov.com does (its page is named Leighton Buzzard). DVSA's position (content/centres/test-centres.json, 7,529 tests) is by Commerce Way, the estate road off Leighton Road; the route starts there.",
+ "searches": [
+  "routepov.com/centres/leighton-buzzard (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/leighton-buzzard",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Leighton Road",
+    "Billington Road",
+    "Stanbridge Road",
+    "Station Road",
+    "Hockliffe Road",
+    "Totternhoe Road",
+    "Briggington Way",
+    "Eaton Bray Road"
+   ],
+   "note": "5 GPS traces of real tests. Roads used most: Leighton Road 5, Billington Road 4, Stanbridge Road 4, Station Road 3, Hockliffe Road 2, Totternhoe Road 2, Briggington Way 1, Eaton Bray Road 1 (of 5)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Leighton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.911226,
+    "lon": -0.63257
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Billington Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.906479,
+    "lon": -0.61352
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Stanbridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.912007,
+    "lon": -0.638694
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Hockliffe Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.920673,
+    "lon": -0.634294
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of 5 traces."
+  },
+  {
+   "name": "Briggington Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.921376,
+    "lon": -0.628652
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of 5 traces."
+  },
+  {
+   "name": "Leighton Road and Stanbridge Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.911978,
+    "lon": -0.638678
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Billington Road and Leighton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.907016,
+    "lon": -0.614034
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Hockliffe Road and Leighton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.91933,
+    "lon": -0.619931
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Briggington Way and Hockliffe Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.921504,
+    "lon": -0.628849
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Station Road",
+  "Totternhoe Road",
+  "Eaton Bray Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 5 recorded traces) and 4 junctions where they meet. Nothing confirmed."
+}

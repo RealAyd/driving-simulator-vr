@@ -1,0 +1,228 @@
+{
+ "centre": "Rugby",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.37104,
+  "lon": -1.28752
+ },
+ "address_checked": "2026-12-22",
+ "address": "Rugby Driving Test Centre, Aspect House, 66B Somers Road, Rugby CV22 7DH",
+ "address_note": "Settled on Somers Road. gov.uk's centre finder (read 22 December 2026) gives Aspect House, 66B Somers Road, Rugby, CV22 7DH, as routepov.com does, and all 28 of its recorded traces use Somers Road. DVSA's position (content/centres/test-centres.json, 7,174 tests) is on the Somers Road estate loop.",
+ "searches": [
+  "routepov.com/centres/rugby (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/rugby",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Addison Road",
+    "Lawford Road",
+    "Somers Road",
+    "Western Relief Road",
+    "Bilton Road",
+    "Hillmorton Road",
+    "Lawrence Sheriff Street",
+    "Rugby Road"
+   ],
+   "note": "28 GPS traces of real tests. Roads used most: Addison Road 28, Lawford Road 28, Somers Road 28, Western Relief Road 18, Bilton Road 16, Hillmorton Road 15, Lawrence Sheriff Street 15, Rugby Road 15 (of 28)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Addison Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.368863,
+    "lon": -1.283591
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 28 traces."
+  },
+  {
+   "name": "Lawford Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.375595,
+    "lon": -1.288435
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 28 traces."
+  },
+  {
+   "name": "Somers Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.370996,
+    "lon": -1.288655
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 28 traces."
+  },
+  {
+   "name": "Western Relief Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.372202,
+    "lon": -1.29136
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 28 traces."
+  },
+  {
+   "name": "Bilton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.365423,
+    "lon": -1.283284
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 28 traces."
+  },
+  {
+   "name": "Rugby Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.375494,
+    "lon": -1.296074
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 28 traces."
+  },
+  {
+   "name": "Addison Road and Lawford Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.374267,
+    "lon": -1.278587
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Addison Road and Lawford Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.37464,
+    "lon": -1.279547
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Addison Road and Somers Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.373119,
+    "lon": -1.281217
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Addison Road and Bilton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.364204,
+    "lon": -1.2856
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Lawford Road and Western Relief Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.375465,
+    "lon": -1.284108
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Lawford Road and Western Relief Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.375298,
+    "lon": -1.282008
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Lawford Road and Western Relief Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.375411,
+    "lon": -1.2829
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Lawford Road and Rugby Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.375757,
+    "lon": -1.294604
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Hillmorton Road",
+  "Lawrence Sheriff Street"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 28 recorded traces) and 8 junctions where they meet. Nothing confirmed."
+}

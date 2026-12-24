@@ -1,0 +1,169 @@
+{
+ "centre": "Glasgow (Shieldhall)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.863436,
+  "lon": -4.348697
+ },
+ "address_checked": "2026-12-22",
+ "address": "Glasgow (Shieldhall) Driving Test Centre, Bogmoor Road, Shieldhall West, Glasgow G51 4TH",
+ "address_note": "gov.uk's Find a driving test centre (checked 22 December 2026) gives Bogmoor Road, ShieldHall West, Lanarkshire, Glasgow, G51 4TH; its map pin is on the east side of Bogmoor Road. routepov.com gives the same address, and all 15 of its traces use Bogmoor Road and Renfrew Road. DVSA's position in content/centres/test-centres.json is 80 m from gov.uk's pin, on the same site. The site has not moved.",
+ "searches": [
+  "gov.uk Find a driving test centre (G51 4TH, 2026-12-22)",
+  "routepov.com/centres/glasgow-shieldhall (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/glasgow-shieldhall",
+   "published": "routes last updated 2 December 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bogmoor Road",
+    "Renfrew Road",
+    "Paisley Road West",
+    "Govan Road",
+    "Shieldhall Road",
+    "Berryknowes Road",
+    "Broomloan Road",
+    "Edmiston Drive"
+   ],
+   "note": "15 GPS traces of real tests. The page lists the eight roads used most, with the number of traces on each: Bogmoor Road 15, Renfrew Road 15, Paisley Road West 14, Govan Road 13, Shieldhall Road 13, Berryknowes Road 11, Broomloan Road 11, Edmiston Drive 11."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bogmoor Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.863568,
+    "lon": -4.349076,
+    "osm": "way/22752448"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Renfrew Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.864551,
+    "lon": -4.351361,
+    "osm": "way/193769634"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Govan Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.864743,
+    "lon": -4.335019,
+    "osm": "way/1525224613"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Shieldhall Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.862352,
+    "lon": -4.351561,
+    "osm": "way/1880"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Berryknowes Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.855027,
+    "lon": -4.341203,
+    "osm": "way/9783581"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Bogmoor Road and Renfrew Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.865132,
+    "lon": -4.350595
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Renfrew Road, Shieldhall Road and King's Inch Drive roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.863551,
+    "lon": -4.353092
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Shieldhall Road and Hardgate Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 55.859742,
+    "lon": -4.347906
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on the traced road."
+  },
+  {
+   "name": "Renfrew Road and Langlands Drive lights",
+   "kind": "lights",
+   "map": {
+    "lat": 55.865258,
+    "lon": -4.337501
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on the traced road."
+  }
+ ],
+ "unmatched": [
+  "Paisley Road West",
+  "Broomloan Road",
+  "Edmiston Drive"
+ ],
+ "summary": "Likely: 5 roads placed in the scene from one source (routepov.com's 15 recorded traces) and 4 junctions where they meet. Nothing confirmed. Not placed (outside the scene built): Paisley Road West, Broomloan Road, Edmiston Drive."
+}

@@ -2246,5 +2246,104 @@
    "a82-right",
    "b863-return-left"
   ]
+ },
+ "derby-alvaston-3": {
+  "share": 0.93,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "raynesway-island",
+   "snelsmoor-roundabout",
+   "thulston-roundabout",
+   "raynesway-park-lights"
+  ]
+ },
+ "pontefract-2": {
+  "share": 0.32,
+  "known": 3,
+  "challenges": [
+   "colorado-roundabout",
+   "colorado-pull-up",
+   "thunderhead-roundabout"
+  ]
+ },
+ "burton-on-trent-2": {
+  "share": 0.66,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "park-left",
+   "eighth-mini",
+   "park-right"
+  ]
+ },
+ "stevenage-2": {
+  "share": 0.96,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "barclay-left",
+   "haycroft-mini",
+   "high-street-zebra",
+   "drapers-left"
+  ]
+ },
+ "glasgow-baillieston-2": {
+  "share": 0.58,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "springhill-lights",
+   "easterhouse-right",
+   "parkway-court-right"
+  ]
+ },
+ "gateshead-1": {
+  "share": 0.59,
+  "known": 3,
+  "challenges": [
+   "wellington-left",
+   "dunston-bank-lights",
+   "waterside-right"
+  ]
+ },
+ "chester-1": {
+  "share": 0.75,
+  "known": 3,
+  "challenges": [
+   "dunkirk-way-lights-left",
+   "dunkirk-roundabout",
+   "chester-gates-lights-right"
+  ]
+ },
+ "crawley-1": {
+  "share": 0.77,
+  "known": 4,
+  "challenges": [
+   "horsham-road-roundabout",
+   "bellevue-roundabout",
+   "horsham-road-return",
+   "test-centre-right"
+  ]
+ },
+ "doncaster-1": {
+  "share": 0.96,
+  "known": 5,
+  "challenges": [
+   "leger-right",
+   "wheatley-hall-roundabout",
+   "clay-lane-roundabout",
+   "thorne-road-mini",
+   "leger-way-roundabout"
+  ]
+ },
+ "edinburgh-musselburgh-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "clayknowes-lights",
+   "olive-bank-roundabout"
+  ]
  }
 }

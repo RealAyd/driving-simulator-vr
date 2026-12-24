@@ -1,0 +1,177 @@
+{
+ "centre": "Edinburgh (Currie)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.8999,
+  "lon": -3.30781
+ },
+ "address_checked": "2026-12-22",
+ "address": "Edinburgh (Currie) Driving Test Centre, 13-15 Bryce Road, Currie, Edinburgh EH14 5LT",
+ "address_note": "Settled on Bryce Road. gov.uk's centre finder (read 22 December 2026) gives 13-15 Bryce Road, Currie, Edinburgh, EH14 5LT, as routepov.com does; OpenStreetMap has the test centre at that address, where DVSA's position is (content/centres/test-centres.json, 7,475 tests).",
+ "searches": [
+  "routepov.com/centres/edinburgh-currie (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/edinburgh-currie",
+   "published": "routes last updated 18 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bryce Road",
+    "Lanark Road West",
+    "Calder Road",
+    "Riccarton Mains Road",
+    "Lanark Road",
+    "City of Edinburgh Bypass",
+    "Curriehill Road",
+    "Wester Hailes Road"
+   ],
+   "note": "37 GPS traces of real tests. Roads used most: Bryce Road 36, Lanark Road West 34, Calder Road 32, Riccarton Mains Road 31, Lanark Road 28, City of Edinburgh Bypass 21, Curriehill Road 21, Wester Hailes Road 16 (of 37)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bryce Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.89979,
+    "lon": -3.308849
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 36 of 37 traces."
+  },
+  {
+   "name": "Lanark Road West",
+   "kind": "road",
+   "map": {
+    "lat": 55.897124,
+    "lon": -3.30472
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 34 of 37 traces."
+  },
+  {
+   "name": "Riccarton Mains Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.899813,
+    "lon": -3.309199
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 31 of 37 traces."
+  },
+  {
+   "name": "Lanark Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.901542,
+    "lon": -3.290167
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 37 traces."
+  },
+  {
+   "name": "Curriehill Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.897576,
+    "lon": -3.313559
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 37 traces."
+  },
+  {
+   "name": "Bryce Road and Lanark Road West",
+   "kind": "junction",
+   "map": {
+    "lat": 55.897278,
+    "lon": -3.303787
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bryce Road and Riccarton Mains Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.89977,
+    "lon": -3.309175
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Lanark Road West and Riccarton Mains Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.896382,
+    "lon": -3.308446
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Lanark Road and Lanark Road West",
+   "kind": "junction",
+   "map": {
+    "lat": 55.901333,
+    "lon": -3.291025
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Curriehill Road and Lanark Road West",
+   "kind": "junction",
+   "map": {
+    "lat": 55.895648,
+    "lon": -3.311547
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Calder Road",
+  "City of Edinburgh Bypass",
+  "Wester Hailes Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 37 recorded traces) and 5 junctions where they meet. Nothing confirmed."
+}
