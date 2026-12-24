@@ -17,8 +17,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    The scene records the point it is built round, for step 4.
 
 3. **Routes.** `src/decision/routes/<camel>RouteN.ts` and `…Paths.ts`, as `chelmsfordRoute1.ts`; listed in
-   `src/decision/routes/index.ts`, with a button in `sim/index.html` and the directions recorded
-   (`node tools/voice/make_voice.mjs`).
+   `src/decision/routes/index.ts`, its centre in `content/sets/list.json` (its button), then `npm run sets`, and the directions recorded
+   (`node tools/voice/make_voice.mjs`). Or a set written as data: `tools/routes/README.md`.
 
 4. **Rules.** `node tools/centres/check_route.mjs <slug>-1`: length, the share on confirmed and likely roads,
    each challenge's kind and the known junction it is at, spacing, and the mix, against

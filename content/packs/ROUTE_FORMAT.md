@@ -23,7 +23,7 @@ Coordinates are scene metres from the scene's centre: **x east, z south**. Headi
 | `src/decision/routes/<centre>Route<N>.ts` | The route: start, way, road users, challenges. |
 | `src/decision/routes/<centre>Route<N>Paths.ts` | The road users' lane paths, generated on the scene's roads (long point lists, kept apart). |
 | `src/decision/routes/index.ts` | `DECISION_ROUTES`: add the route here. |
-| `sim/index.html` | A `data-decision-route="<id>"` button under "Decisions only". |
+| `content/sets/list.json` | The centre's name and colours on its buttons in Scenarios. Then `npm run sets`. |
 | `public/voice/`, `public/voice/examiner/` | Recorded clips for each new instruction (`node tools/voice/make_voice.mjs`). |
 | `content/packs/<centre>/ROUTES.md` | The route as a table for the owner (challenge, traffic, right answer). |
 

@@ -7,7 +7,7 @@ The `*.test.ts.txt` files are tools: copy one to `tests/unit/zz-<name>.test.ts`,
 
 1. **Bring it in** (a route built on another branch): `git fetch origin claude/<branch>`, then
    `python3 tools/centres/finish/bring_in.py "<branch>:<centre-id>:<Centre name>" ...`. It takes the files, and adds the route to
-   `index.ts`, `routeCentres.ts` (the name as in BUILD_ALL.md), the button in `sim/index.html` and the straight-ahead list in `decision.test.ts`.
+   `index.ts`, `routeCentres.ts` (the name as in BUILD_ALL.md), its centre in `content/sets/list.json` (then `npm run sets`) and the straight-ahead list in `decision.test.ts`.
 2. **Rules:** `node tools/centres/check_route.mjs <ids>`: no NOT MET. `node tools/centres/pull_up_places.mjs <ids> -v`: 0 to put right.
 3. **Parked cars in the way:** `KERB=<ids> OUT=/tmp/finish/kc.jsonl npx vitest run tests/unit/kerbClear.test.ts --testTimeout=7200000`,
    then `python3 tools/centres/finish/addk.py . /tmp/finish/kc.jsonl`.
