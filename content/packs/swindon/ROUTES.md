@@ -91,7 +91,7 @@ Way west and right into Fenn Close.
 
 **The mix** (rule 4): traffic lights with a pedestrian crossing (2), large roundabouts (3, 4, 7), emerging right (1), a
 right turn across oncoming traffic (8) and the pull-up and move-off pair (5, 6). Not on route 1: a mini-roundabout and
-emerging left, both route 2's (the Pepperbox Hill mini-roundabout; Fenn Close and The Buffer).
+emerging left, both route 2's (the Pepperbox Hill mini-roundabout; Fenn Close).
 
 **Known junctions** (rule 3): 4 of 8: the way in and out of the test centre (1, 8), Tewkesbury Cross (4) and the Hillmead
 roundabout (7). Met.
