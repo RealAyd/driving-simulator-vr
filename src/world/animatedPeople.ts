@@ -15,7 +15,6 @@ import type {FigurePose} from './crowd';
 
 export const PERSON_MODELS=[
   'assets/models/people/person-man-jacket.glb',
-  'assets/models/people/person-man-zip-jacket.glb',
   'assets/models/people/person-woman-jacket.glb',
   'assets/models/people/person-older-man-coat.glb',
   // Microsoft Rocketbox adults (MIT), from the Theory app: tools/assets/rocketbox-people.mjs.
@@ -48,7 +47,7 @@ export const CHILD_MODELS=[
   'assets/models/people/rb-boy-2.glb'
 ] as const;
 const CHILDREN_AT_ONCE=2;
-/** Used if a model's height cannot be measured (the four models stand 1.72 to 1.83 m). */
+/** Used if a model's height cannot be measured (they stand 1.72 to 1.83 m). */
 const FALLBACK_HEIGHT=1.78;
 /** Walking speed the Walk clip was made for (one 1.1 s stride cycle): the clip advances with distance walked. */
 const CLIP_WALK_SPEED=1.3;

@@ -683,27 +683,6 @@
       "storage": "public"
     },
     {
-      "id": "tripo-person-man-zip-jacket",
-      "file": "public/assets/models/people/person-man-zip-jacket.glb",
-      "pack": "driving-practice-tripo-people",
-      "sourceFile": "Animated_GLBS/pedestrian_male_02.glb",
-      "use": "Animated people: every person who is part of an exercise and the background people nearest the car (within 50 m, at most two at a time of each look); everyone else keeps the light drawn figures",
-      "modifications": [
-        "Clips kept: Walk, Idle, LookLeft, LookRight",
-        "Texture coordinates flipped vertically",
-        "glTF-Transform 4.5.1 with meshoptimizer 0.22.0: normals dropped, weld, simplify to 20% (error 0.01), smooth normals rebuilt, resample, prune, dedup, quantize; only the colour texture kept, 512 px JPEG (sharp 0.33.5)",
-        "At load: StandardMaterial; scaled to each person's height; turned 180 degrees; Walk follows distance walked, Idle and looks follow simulated time",
-        "tools/assets/compress-models.mjs (2026-10-26): welded and meshopt-compressed (EXT_meshopt_compression); the app ships the decoder"
-      ],
-      "stats": {
-        "triangles": 7549,
-        "materials": 1,
-        "bytes": 446688
-      },
-      "build": "tools/assets/build-people.sh <extracted Animated Tripo People folder>",
-      "storage": "public"
-    },
-    {
       "id": "tripo-person-woman-jacket",
       "file": "public/assets/models/people/person-woman-jacket.glb",
       "pack": "driving-practice-tripo-people",

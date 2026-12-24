@@ -33,7 +33,6 @@ drawn heights: the waiting pedestrian is 1.72 m, and every animated person is be
 | Model | Source | Triangles | Bytes |
 |---|---|---|---|
 | person-man-jacket | pedestrian_male_01 | 9,336 | 969,708 |
-| person-man-zip-jacket | pedestrian_male_02 | 7,549 | 799,804 |
 | person-woman-jacket | pedestrian_woman_04 | 7,323 | 843,396 |
 | person-older-man-coat | pedestrian_adult_05 | 6,082 | 728,080 |
 
