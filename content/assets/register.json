@@ -340,6 +340,7 @@
       "attributionRequired": true,
       "contents": [
         "Adults: man_1, man_2, man_3, man_suit, man_work, man_hivis, woman_1, woman_2, woman_3",
+        "Straight from the library: Male_Adult_04, 10, 15, 17, 18; Female_Adult_01, 06, 10, 15; Business_Female_01; Female_Child_01, 02; Male_Child_01, 02",
         "Walk and idle clips (male and female)"
       ],
       "storage": "public",
@@ -396,6 +397,36 @@
       ],
       "storage": "private",
       "notes": "Houses drawn in place of the app's own wherever a home's plot is a plain rectangle (src/world/houseModels.ts). Not used: terraced4 and 7, the two corner houses, the normal maps. A phone loads six finishes with 512 px pictures. Shipped only inside sealed packs (terraces.pack, terraces-lite.pack): see docs/assets/LICENSED-PACKS.md."
+    },
+    {
+      "id": "sketchfab-patrakeevasveta-old-red-bicycle",
+      "title": "Old red bicycle",
+      "author": "patrakeevasveta (https://sketchfab.com/patrakeevasveta)",
+      "source": "https://sketchfab.com/3d-models/old-red-bicycle-577376dfd2f142359dbac143a49a2489, GLB (1k textures) supplied by the project owner, received 2026-12-24",
+      "licence": "CC BY 4.0 (Creative Commons Attribution 4.0 International), per the licence recorded in the GLB",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "redistributionAllowed": true,
+      "attributionRequired": true,
+      "contents": [
+        "Old red bicycle"
+      ],
+      "storage": "public",
+      "notes": "The cyclists' bicycle. Credited in the on-screen credit line once it has loaded."
+    },
+    {
+      "id": "sketchfab-sirapop-bicycle-hat",
+      "title": "Bicycle Hat",
+      "author": "MR.Sirapop (https://sketchfab.com/Sirapop.Satemrn)",
+      "source": "https://sketchfab.com/3d-models/bicycle-hat-660183838e9f4a16b53043e639ad8609, GLB (1k textures) supplied by the project owner, received 2026-12-24",
+      "licence": "CC BY 4.0 (Creative Commons Attribution 4.0 International), per the licence recorded in the GLB",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "redistributionAllowed": true,
+      "attributionRequired": true,
+      "contents": [
+        "Bicycle Hat"
+      ],
+      "storage": "public",
+      "notes": "The cyclists' helmet. Credited in the on-screen credit line once it has loaded."
     }
   ],
   "models": [
@@ -2786,6 +2817,246 @@
         "liteTriangles": 144
       },
       "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "cyclist-bicycle",
+      "file": "public/assets/models/road-users/cyclist-bicycle.glb",
+      "storage": "public",
+      "pack": "sketchfab-patrakeevasveta-old-red-bicycle",
+      "sourceFile": "old_red_bicycle.glb",
+      "use": "Cyclists",
+      "modifications": [
+        "tools/assets/cyclist.mjs: level, facing +z, on the ground; wheels, cranks and pedals made separate parts that turn (clip Ride); simplified (17,956 to 7,624 faces); one 512 px texture; meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 179860
+      },
+      "build": "node tools/assets/cyclist.mjs <old_red_bicycle.glb> <bicycle_hat.glb> <repo>"
+    },
+    {
+      "id": "cyclist-helmet",
+      "file": "public/assets/models/road-users/cyclist-helmet.glb",
+      "storage": "public",
+      "pack": "sketchfab-sirapop-bicycle-hat",
+      "sourceFile": "bicycle_hat.glb",
+      "use": "Cyclists, in the road user's colour",
+      "modifications": [
+        "tools/assets/cyclist.mjs: metres; the straps' loose ends left out; simplified; one 256 px texture; meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 29604
+      },
+      "build": "node tools/assets/cyclist.mjs <old_red_bicycle.glb> <bicycle_hat.glb> <repo>"
+    },
+    {
+      "id": "rb-man-4",
+      "file": "public/assets/models/people/rb-man-4.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Male_Adult_04.fbx",
+      "use": "People on the pavements",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 305636
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-man-5",
+      "file": "public/assets/models/people/rb-man-5.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Male_Adult_15.fbx",
+      "use": "People on the pavements",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 216068
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-man-6",
+      "file": "public/assets/models/people/rb-man-6.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Male_Adult_18.fbx",
+      "use": "People on the pavements",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 197588
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-rider-1",
+      "file": "public/assets/models/people/rb-rider-1.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Male_Adult_10.fbx",
+      "use": "People on the pavements; riding a bicycle",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, a Ride clip fitted to the bicycle, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 299416
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-rider-2",
+      "file": "public/assets/models/people/rb-rider-2.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Male_Adult_17.fbx",
+      "use": "People on the pavements; riding a bicycle",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, a Ride clip fitted to the bicycle, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 230940
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-rider-3",
+      "file": "public/assets/models/people/rb-rider-3.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Female_Adult_01.fbx",
+      "use": "People on the pavements; riding a bicycle",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, a Ride clip fitted to the bicycle, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 327040
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-woman-4",
+      "file": "public/assets/models/people/rb-woman-4.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Female_Adult_06.fbx",
+      "use": "People on the pavements",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 324304
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-woman-5",
+      "file": "public/assets/models/people/rb-woman-5.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Female_Adult_10.fbx",
+      "use": "People on the pavements",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 236152
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-woman-6",
+      "file": "public/assets/models/people/rb-woman-6.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Female_Adult_15.fbx",
+      "use": "People on the pavements",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 331556
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-woman-7",
+      "file": "public/assets/models/people/rb-woman-7.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Business_Female_01.fbx",
+      "use": "People on the pavements",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 297776
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-girl-1",
+      "file": "public/assets/models/people/rb-girl-1.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Female_Child_01.fbx",
+      "use": "People on the pavements (children: never the person an exercise is about)",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 222540
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-girl-2",
+      "file": "public/assets/models/people/rb-girl-2.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Female_Child_02.fbx",
+      "use": "People on the pavements (children: never the person an exercise is about)",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 217504
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-boy-1",
+      "file": "public/assets/models/people/rb-boy-1.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Male_Child_01.fbx",
+      "use": "People on the pavements (children: never the person an exercise is about)",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 208576
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    },
+    {
+      "id": "rb-boy-2",
+      "file": "public/assets/models/people/rb-boy-2.glb",
+      "storage": "public",
+      "pack": "microsoft-rocketbox",
+      "sourceFile": "Male_Child_02.fbx",
+      "use": "People on the pavements (children: never the person an exercise is about)",
+      "modifications": [
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, meshopt-compressed"
+      ],
+      "stats": {
+        "bytes": 202048
+      },
+      "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
     }
   ]
 }

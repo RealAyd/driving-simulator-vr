@@ -22,8 +22,9 @@ test('G59: the pack motorbike drives among the traffic and the surfaces wear the
   const bikes=users.kinds.filter((k:{kind:string})=>k.kind==='motorbike');
   expect(bikes.length).toBe(1);
   expect(bikes[0].drawn.some((n:string)=>n.includes('uk-motorbike-rider'))).toBe(true);
-  // Cyclists: the drawn one, or the pack's delivery cyclist, always with pedalling legs.
-  for(const c of users.kinds.filter((k:{kind:string})=>k.kind==='cycle'))expect(c.drawn.some((n:string)=>n.endsWith('cyclist-legs'))).toBe(true);
+  // Cyclists: a person on a bicycle in a helmet, once those have loaded (drawn shapes until then).
+  await expect.poll(async()=>(await read(page,'roadUsers()')).kinds.filter((k:{kind:string})=>k.kind==='cycle')
+    .every((c:{drawn:string[]})=>['-bicycle-','-rider-','-helmet-'].every(part=>c.drawn.some(n=>n.includes(part)))),{timeout:60_000}).toBe(true);
   // (The photos load alongside the first place: by the time a drive is running they are on.)
   await expect.poll(async()=>Object.values(await read(page,'surfaceTextures()')).every((t:any)=>/assets\/textures\/.+\.webp/.test(t.colour)&&/-normal\.webp/.test(t.normal)),{timeout:30_000}).toBe(true);
   expect(errors).toEqual([]);

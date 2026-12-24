@@ -5,7 +5,7 @@ import {
 import {degToRad,type Location,type Road} from '../contracts';
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {QualityProfile} from '../engine/quality';
-import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import {onOtherCarriageway,pavementWidthAt,reservationAt,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {junctionMouths,mouthLane,mouthLinePoint,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
@@ -243,6 +243,21 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
       };
       add(pavement,...strips(scene,`pavement-${road.id}-${side}`,samples,inner,outer,y+road.kerbHeight,y+road.kerbHeight,s=>here(s)&&keep(s),root));
       add(kerb,...strips(scene,`kerb-${road.id}-${side}`,samples,inner,inner,y,y+road.kerbHeight,s=>here(s)&&keep(s),root));
+    }
+    // A dual carriageway's central reservation, this half's side of it: raised grass behind a kerb (paved where narrow),
+    // not bare grass level with the road.
+    if(road.pavementProfile?.some(p=>p.reservation)){
+      const wide=new Map<Sample,number>();
+      const reserve=(s:Sample)=>{
+        let w=wide.get(s);
+        if(w===undefined){w=reservationAt(road,s.along);wide.set(s,w)}
+        return w;
+      };
+      const keep=(s:Sample)=>here(s)&&reserve(s)>.12&&!inJunction(s.x,s.z,road.pavementWidth)
+        &&[.1,Math.max(.1,reserve(s)-.1)].every(d=>{const v=at(s,half+d,0);return !onOtherCarriageway(location,v.x,v.z,road.id,0)&&!inJunction(v.x,v.z,.2)});
+      const top=y+road.kerbHeight,edge=(s:Sample)=>half+Math.min(reserve(s),reserve(s)<.6?9:.15);
+      add(kerb,...strips(scene,`reservation-kerb-${road.id}`,samples,half,half,y,top,keep,root),...strips(scene,`reservation-edge-${road.id}`,samples,half,edge,top,top,keep,root));
+      add(grass,...strips(scene,`reservation-${road.id}`,samples,edge,s=>half+reserve(s),top,top,s=>keep(s)&&reserve(s)>=.6,root));
     }
     const lineY=y+.006;
     // The centre zig-zags of a zebra crossing replace the centre line there.

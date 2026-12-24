@@ -47,7 +47,9 @@ export const RoadSchema=z.object({
    * direction at stations along the road, interpolated between stations and
    * held beyond the first and last. Derived from map data, not surveyed.
    */
-  pavementProfile:z.array(z.object({along:z.number(),left:z.number().min(0).max(16),right:z.number().min(0).max(16)}).strict()).optional(),
+  pavementProfile:z.array(z.object({along:z.number(),left:z.number().min(0).max(16),right:z.number().min(0).max(16),
+    /** Half the width of the central reservation on the right (dualCarriageway.ts sets it; never in the data). */
+    reservation:z.number().min(0).optional()}).strict()).optional(),
   kerbHeight:z.number().min(0).max(0.25).default(0.12),
   markings:z.object({
     centre:z.enum(['none','dashed','hazard','solid']).default('dashed'),

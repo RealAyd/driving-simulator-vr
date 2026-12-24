@@ -1,3 +1,4 @@
+import type {CyclistCopy,CyclistModels} from './cyclistModel';
 import {applyPose,rotationYFromHeading} from '../engine/babylonAdapter';
 import {Color3,CreateBox,Mesh,StandardMaterial,TransformNode,VertexData,type Scene} from '../engine/babylon';
 import type {Appearance} from '../world/crowd';
@@ -265,6 +266,34 @@ function pedalling(scene:Scene,id:string,material:StandardMaterial,parent:Transf
     const g=cyclistLegs(crank,rig);
     legs.updateVerticesData('position',g.positions);
     legs.updateVerticesData('normal',g.normals);
+  };
+}
+
+/**
+ * A cyclist: a person on a bicycle (CyclistModels) as soon as those have loaded, until then what `drawn` makes.
+ * One turn of the wheels per wheel's length rolled, the legs in step.
+ */
+export function cyclistVisual(scene:Scene,id:string,colour:string,pose:()=>import('../contracts').Pose,visible:()=>boolean,models:()=>CyclistModels|null,drawn:()=>{update():void;dispose():void}){
+  let simple:ReturnType<typeof drawn>|null=null,copy:CyclistCopy|null=null,root:TransformNode|null=null;
+  let travelled=0,last=pose().position;
+  return {
+    update(){
+      const m=copy?null:models();
+      if(m){
+        simple?.dispose();simple=null;
+        root=new TransformNode(`actor-${id}`,scene);
+        copy=m.instantiate(root,id,colour);
+      }
+      const p=pose().position;
+      travelled+=Math.hypot(p.x-last.x,p.z-last.z);
+      last=p;
+      if(!copy||!root){(simple??=drawn()).update();return}
+      const shown=visible();
+      root.setEnabled(shown);
+      applyPose(root,pose());
+      if(shown)copy.roll(travelled);
+    },
+    dispose(){simple?.dispose();copy?.dispose();root?.dispose(false,false)}
   };
 }
 

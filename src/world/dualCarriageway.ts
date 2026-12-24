@@ -10,7 +10,8 @@ const STEP=6;
  * pavements met in the middle as a pale paved strip down the road (the owner's report, Basildon, Cranes Farm Road: "a
  * sky blue cast dividing the route"). A real one has a central reservation there (grass, a kerbed island), not a
  * footway: where a one-way road has the other half (one-way the other way) close on its right, it has no pavement on
- * that side. Call once per location, before it is built.
+ * that side, and the profile says how far it is to the middle of the gap (buildWorld draws it raised, with a kerb).
+ * Call once per location, before it is built.
  */
 export function centralReservations(location:Location):void{
   const oneway=location.roads.filter(r=>r.oneway&&r.centreline.length>=2);
@@ -18,18 +19,20 @@ export function centralReservations(location:Location):void{
   for(const road of oneway){
     if(road.pavementWidth<=0)continue;
     const L=length(road),half=roadHalfWidth(road);
-    const profile:Array<{along:number;left:number;right:number}>=[];
+    const profile:Array<{along:number;left:number;right:number;reservation?:number}>=[];
     let any=false;
     for(let along=0;;along=Math.min(L,along+STEP)){
       const p=pointAtAlong(road,along);
-      const median=oneway.some(o=>{
-        if(o===road)return false;
+      let gap=Infinity;
+      for(const o of oneway){
+        if(o===road)continue;
         const s=sampleRoad(o,p.x,p.z);
         // The other way, on this one's right (both keep left, so each has the other on its right).
-        return s.distance<MEDIAN_REACH&&s.distance>half&&s.lateral>0&&p.direction.x*s.direction.x+p.direction.z*s.direction.z<-.7;
-      });
+        if(s.distance<MEDIAN_REACH&&s.distance>half&&s.lateral>0&&p.direction.x*s.direction.x+p.direction.z*s.direction.z<-.7)gap=Math.min(gap,s.distance-half-roadHalfWidth(o));
+      }
+      const median=gap<Infinity;
       any||=median;
-      profile.push({along,left:pavementWidthAt(road,along,-1),right:median?0:pavementWidthAt(road,along,1)});
+      profile.push({along,left:pavementWidthAt(road,along,-1),right:median?0:pavementWidthAt(road,along,1),...(median?{reservation:Math.max(0,gap/2)}:{})});
       if(along>=L)break;
     }
     if(any)road.pavementProfile=profile;

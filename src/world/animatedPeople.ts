@@ -27,8 +27,27 @@ export const PERSON_MODELS=[
   'assets/models/people/rb-man-hivis.glb',
   'assets/models/people/rb-woman-1.glb',
   'assets/models/people/rb-woman-2.glb',
-  'assets/models/people/rb-woman-3.glb'
+  'assets/models/people/rb-woman-3.glb',
+  // More of them, straight from the library: tools/assets/rocketbox-more.mjs.
+  'assets/models/people/rb-man-4.glb',
+  'assets/models/people/rb-man-5.glb',
+  'assets/models/people/rb-man-6.glb',
+  'assets/models/people/rb-rider-1.glb',
+  'assets/models/people/rb-rider-2.glb',
+  'assets/models/people/rb-rider-3.glb',
+  'assets/models/people/rb-woman-4.glb',
+  'assets/models/people/rb-woman-5.glb',
+  'assets/models/people/rb-woman-6.glb',
+  'assets/models/people/rb-woman-7.glb'
 ] as const;
+/** Children: on the pavements only, never the person an exercise is about (a child is a different hazard). */
+export const CHILD_MODELS=[
+  'assets/models/people/rb-girl-1.glb',
+  'assets/models/people/rb-girl-2.glb',
+  'assets/models/people/rb-boy-1.glb',
+  'assets/models/people/rb-boy-2.glb'
+] as const;
+const CHILDREN_AT_ONCE=2;
 /** Used if a model's height cannot be measured (the four models stand 1.72 to 1.83 m). */
 const FALLBACK_HEIGHT=1.78;
 /** Walking speed the Walk clip was made for (one 1.1 s stride cycle): the clip advances with distance walked. */
@@ -37,7 +56,7 @@ const CLIP_WALK_SPEED=1.3;
 const ANIMATED_AT_ONCE=13;
 
 type Clip='Walk'|'Idle'|'LookLeft'|'LookRight';
-interface Slot{model:number;height:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null}
+interface Slot{model:number;child:boolean;height:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null}
 
 export interface AnimatedFigure{id:string;height:number;pose:FigurePose;priority:boolean}
 
@@ -62,7 +81,7 @@ export class AnimatedPeople{
   /** Each model's standing height as drawn (metres, skinned, Idle pose): people are scaled from this to their own height. */
   readonly modelHeights:number[]=[];
 
-  private constructor(private readonly scene:Scene,containers:Array<AssetContainer|null>){
+  private constructor(private readonly scene:Scene,containers:Array<AssetContainer|null>,children:number){
     const copies=Math.max(1,Math.round(ANIMATED_AT_ONCE/Math.max(1,containers.filter(c=>c).length)));
     containers.forEach((c,model)=>{
       if(!c)return;
@@ -80,22 +99,26 @@ export class AnimatedPeople{
         const clips=new Map(copy.animationGroups.map(g=>{g.stop();return [g.name.startsWith(prefix)?g.name.slice(prefix.length):g.name,g] as const}));
         if(k===0)this.modelHeights[model]=measureHeight(inner,clips.get('Idle'));
         node.setEnabled(false);
-        this.slots.push({model,height:this.modelHeights[model]!,node,inner,clips,playing:null,owner:null});
+        this.slots.push({model,child:model>=containers.length-children,height:this.modelHeights[model]!,node,inner,clips,playing:null,owner:null});
       }
     });
   }
 
-  /** Loads the models; null if none can be loaded (the instanced figures are then used for everyone). */
-  static async load(scene:Scene):Promise<AnimatedPeople|null>{
-    const containers=await Promise.all(PERSON_MODELS.map(url=>loadModel(scene,url)));
-    return containers.some(c=>c)?new AnimatedPeople(scene,containers):null;
+  /**
+   * Loads one visit's people, a different handful each time (`pick`: 0 to 1), so there is more variety for the same
+   * download; null if none can be loaded (the instanced figures are then used for everyone).
+   */
+  static async load(scene:Scene,pick:()=>number=Math.random):Promise<AnimatedPeople|null>{
+    const some=(all:readonly string[],n:number)=>all.map(url=>({url,k:pick()})).sort((a,b)=>a.k-b.k).slice(0,n).map(x=>x.url);
+    const containers=await Promise.all([...some(PERSON_MODELS,ANIMATED_AT_ONCE-CHILDREN_AT_ONCE),...some(CHILD_MODELS,CHILDREN_AT_ONCE)].map(url=>loadModel(scene,url)));
+    return containers.some(c=>c)?new AnimatedPeople(scene,containers,CHILDREN_AT_ONCE):null;
   }
 
   get capacity(){return this.slots.length}
 
   /** The model a person always gets (so the same person keeps the same look as they come and go). */
-  modelFor(id:string):number{
-    const models=[...new Set(this.slots.map(s=>s.model))];
+  modelFor(id:string,adult=false):number{
+    const models=[...new Set(this.slots.filter(s=>!(adult&&s.child)).map(s=>s.model))];
     return models[hash(id)%models.length]!;
   }
 
@@ -111,7 +134,8 @@ export class AnimatedPeople{
     const drawn=new Set<string>();
     for(const f of ordered){
       // Their own look if a copy is free, else any free copy (moving, not frozen, matters more than the look).
-      const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id))??this.slots.find(s=>s.owner===null);
+      const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id,f.priority))
+        ??this.slots.find(s=>s.owner===null&&!(f.priority&&s.child));
       if(!slot)continue;
       slot.owner=f.id;
       drawn.add(f.id);
@@ -124,7 +148,8 @@ export class AnimatedPeople{
   private place(s:Slot,f:AnimatedFigure,t:number){
     s.node.setEnabled(true);
     applyPose(s.node,{position:{x:f.pose.x,y:f.pose.y,z:f.pose.z},heading:f.pose.heading});
-    s.inner.scaling.setAll(f.height/s.height);
+    // (A child keeps a child's height.)
+    s.inner.scaling.setAll(s.child?1:f.height/s.height);
     // Clip and the time within it: walking follows distance walked; standing idles, looking along the road now and then.
     const clip:Clip=f.pose.walking?'Walk':f.pose.look==='right'?'LookRight':f.pose.look==='left'?'LookLeft':'Idle';
     const g=s.clips.get(clip)??s.clips.get('Idle');

@@ -39,6 +39,18 @@ export function pavementWidthAt(road:Road,along:number,side:number):number{
   return w(p.length-1);
 }
 
+/** Half the central reservation's width on a one-way road's right (metres; 0 where it has none: dualCarriageway.ts). */
+export function reservationAt(road:Road,along:number):number{
+  const p=road.pavementProfile;
+  if(!p?.length)return 0;
+  if(along<=p[0]!.along)return p[0]!.reservation??0;
+  for(let i=1;i<p.length;i++)if(along<=p[i]!.along){
+    const a=p[i-1]!.reservation??0,b=p[i]!.reservation??0;
+    return a+(b-a)*(along-p[i-1]!.along)/(p[i]!.along-p[i-1]!.along||1);
+  }
+  return p.at(-1)!.reservation??0;
+}
+
 /** Projects a point onto a road centreline (closest segment). */
 export function sampleRoad(road:Road,x:number,z:number):RoadSample{
   // (The nearest so far as plain numbers, one result object at the end: asked many times every simulation step.)
