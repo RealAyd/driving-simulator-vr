@@ -11,7 +11,7 @@ chosen and built: `HOW_WE_BUILT_IT.md`.
 
 ## Esplanade and Millknowe Road (scene `campbeltown-route-1`, 3.0 km)
 
-In along Kilkerran Road, right into New Quay Street, left at the mini-roundabout along Hall Street, right at the Old Quay Head roundabout into Kinloch Road, right along the Esplanade and Prince's Street, left along High Street and Dalaruan Street, left down Millknowe Road, left along Aqualibrium Avenue and Kinloch Road, and the second exit at the Old Quay Head roundabout into Main Street.
+In along Kilkerran Road, right into New Quay Street, left at the mini-roundabout along Hall Street, right at the Old Quay Head roundabout into Kinloch Road, right along the Esplanade and Prince's Street, left along High Street and Dalaruan Street, left down Millknowe Road, left along Aqualibrium Avenue and Kinloch Road, and the third exit at the Old Quay Head roundabout into Main Street.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|

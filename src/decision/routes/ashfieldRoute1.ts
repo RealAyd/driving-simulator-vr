@@ -229,9 +229,9 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'hamilton-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (second exit)',
+      title:'Roundabout, turn right (third exit)',
       where:'Hamilton Road at the Hamilton Road roundabout, right on to Hamilton Road',
-      instruction:'At the roundabout, take the second exit, please.',
+      instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(962.4,61.8),
       starts:[{actor:'hamilton-roundabout-car',at:p(962.4,61.8),delay:0}],
       endAt:p(976.3,79.9),
@@ -249,7 +249,7 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the second exit.'}},
+              message:'Signal right on the approach: you are taking the third exit.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],

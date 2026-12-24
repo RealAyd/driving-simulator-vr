@@ -275,9 +275,9 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'wessington-roundabout',
-      title:'Roundabout, ahead (first exit)',
+      title:'Roundabout, ahead (second exit)',
       where:'the link from Dene Road at the Wessington Way roundabout, ahead on to Wessington Way',
-      instruction:'At the roundabout, take the first exit, please.',
+      instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-232.2,168.9),
       starts:[{actor:'wessington-roundabout-car',at:p(-232.2,168.9),delay:0}],
       endAt:p(-129.9,217.6),

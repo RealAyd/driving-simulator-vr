@@ -452,9 +452,9 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'quay-roundabout',
-      title:'Roundabout, ahead (second exit)',
+      title:'Roundabout, ahead (third exit)',
       where:'Kinloch Road at the Old Quay Head roundabout, ahead on to Main Street',
-      instruction:'At the roundabout, take the second exit, please.',
+      instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(26.2,36.4),
       starts:[{actor:'quay-roundabout-car',at:p(26.2,36.4),delay:0}],
       endAt:p(23.5,146.3),
