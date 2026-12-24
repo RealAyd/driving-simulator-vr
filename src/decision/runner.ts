@@ -383,6 +383,10 @@ export class DecisionRunner{
     // (What holds the car to its speed now: diagnostics.)
     this.heldBy='';
     const lim=(now:number,cap:number,why:string)=>{if(cap<now){this.heldBy=why;return cap}return now};
+    // The way ahead: each point worked out once a step, when first asked for; and whether something is near enough to
+    // the car to be on that much of it (most lights and roundabouts of a town are not: no need to look along the way).
+    const points=new Map<number,Vec2>(),ahead=(d:number)=>{let p=points.get(d);if(!p){p=this.assist.pointAt(s+d);points.set(d,p)}return p};
+    const here=ahead(0),within=(x:number,z:number,far:number)=>Math.hypot(x-here.x,z-here.z)<=far;
     // Bends ahead: slow enough to follow each, braking gently to it.
     for(let d=0;d<=50;d+=2){
       const k=Math.abs(this.assist.turnBetween(s+d,s+d+6))/6;
@@ -401,8 +405,9 @@ export class DecisionRunner{
       const x=this.scene.actor(a.id);
       if(!x?.started||x.present===false)continue;
       const q=x.pose.position;
+      if(!within(q.x,q.z,48))continue;
       for(let d=HALF_LENGTH;d<=45;d+=1.5){
-        const p=this.assist.pointAt(s+d);
+        const p=ahead(d);
         if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');break}
       }
     }
@@ -420,7 +425,7 @@ export class DecisionRunner{
       const other={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2};
       const soon={...other,x:q.x+Math.sin(q.heading)*q.speed,z:q.z-Math.cos(q.heading)*q.speed};
       for(let d=0;d<=45;d+=1.5){
-        const p=this.assist.pointAt(s+d),r=this.assist.pointAt(s+d+1);
+        const p=ahead(d),r=ahead(d+1);
         const me={x:p.x,z:p.z,heading:Math.atan2(r.x-p.x,-(r.z-p.z)),halfWidth:HALF_WIDTH+.25,halfLength:HALF_LENGTH};
         // (Turning across the car's way, as one pulling out of a side road in front of it: its body swings round, off the
         // straight line ahead of it, so it is kept further from.)
@@ -441,9 +446,9 @@ export class DecisionRunner{
     // A mini-roundabout or roundabout on the way (one the car is not already on): given way to traffic on it, or coming
     // on to it, before going on. (One standing on it a while is waiting for the car, so is not waited for.)
     for(const j of this.scene.junctions?.()??[]){
-      if(Math.hypot(car.x-j.x,car.z-j.z)<j.radius+2)continue;
+      if(Math.hypot(car.x-j.x,car.z-j.z)<j.radius+2||!within(j.x,j.z,42+j.radius))continue;
       let at=-1;
-      for(let d=0;d<=40;d+=1.5){const p=this.assist.pointAt(s+d);if(Math.hypot(p.x-j.x,p.z-j.z)<j.radius+1){at=d;break}}
+      for(let d=0;d<=40;d+=1.5){const p=ahead(d);if(Math.hypot(p.x-j.x,p.z-j.z)<j.radius+1){at=d;break}}
       if(at<0)continue;
       const busy=(this.scene.traffic?.()??[]).find(q=>{
         const d=Math.hypot(q.x-j.x,q.z-j.z);
@@ -456,11 +461,11 @@ export class DecisionRunner{
     // (The way's direction at the line, not the car's now: coming out of a turn, a line just beyond it is stopped for.)
     for(const st of this.scene.signals?.()??[]){
       if(st.state!=='amber')this.amberGo.delete(st.id);
-      if(st.state==='green')continue;
+      if(st.state==='green'||!within(st.lane.x,st.lane.z,63))continue;
       for(let d=0;d<=60;d+=1.5){
-        const p=this.assist.pointAt(s+d);
+        const p=ahead(d);
         if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)>2.5)continue;
-        const q=this.assist.pointAt(s+d+1);
+        const q=ahead(d+1);
         if(Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))<.8)continue;
         const room=d-HALF_LENGTH-1;
         // (At amber, decided once as it changes: on through if too close to stop then, otherwise stopped for, braking

@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
+import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
+import {joinsJunction} from '../world/miniRoundabout';
 
 /**
  * Mock test routes on a location's road network, and the examiner's directions for them. A route is a series of
@@ -88,7 +89,7 @@ export class RoadNetwork{
     const location=this.location=drivingView(place);
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([])}
     const nodeAt=(p:Vec2)=>{
-      for(let i=0;i<this.nodes.length;i++){const n=this.nodes[i]!;if(Math.hypot(n.x-p.x,n.z-p.z)<(n.junction?n.radius+1.5:3))return i}
+      for(let i=0;i<this.nodes.length;i++){const n=this.nodes[i]!;if(n.junction?joinsJunction(location.junctions[i]!,p):Math.hypot(n.x-p.x,n.z-p.z)<3)return i}
       this.nodes.push({x:p.x,z:p.z,junction:false,radius:0});this.ends.push([]);
       return this.nodes.length-1;
     };
@@ -104,7 +105,7 @@ export class RoadNetwork{
       for(const other of location.roads){
         if(other===road||other.centreline.length<2||other.level!==road.level)continue;
         for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
-          if(dir<0&&other.oneway)continue;
+          if(dir<0&&other.oneway||!nearRoad(road,end.x,end.z,7))continue;
           const at=sampleRoad(road,end.x,end.z);
           if(at.distance<7&&at.along>8&&at.along<L-8)list.push({along:at.along,road:other,dir});
         }
@@ -127,9 +128,16 @@ export class RoadNetwork{
     return {road:best.road,dir,along:best.s.along,fit};
   }
 
+  /** Every decision on a road driven one way, worked out once: planning a route asks for the same roads many times. */
+  private readonly whole=new Map<Road,Partial<Record<1|-1,Decision[]>>>();
   /** The decisions ahead on a road driven one way from `along`: side roads, then the road's end. */
-  private decisions(pos:RoadPos):Decision[]{
-    const {road,dir,along}=pos,L=len(road);
+  private decisions({road,dir,along}:RoadPos):Decision[]{
+    const both=this.whole.get(road)??{},all=both[dir]??=this.allDecisions(road,dir);
+    this.whole.set(road,both);
+    return all.filter(d=>d.kind==='end'||(dir>0?d.along>along+4:d.along<along-4));
+  }
+  private allDecisions(road:Road,dir:1|-1):Decision[]{
+    const L=len(road);
     const out:Decision[]=[];
     const optionFrom=(o:{road:Road;dir:1|-1},at:number,from?:number):Option=>{
       const start=from??(o.dir>0?0:len(o.road));
@@ -137,7 +145,7 @@ export class RoadNetwork{
       const inDir=dirAt(road,at,dir),p0=pointAtAlong(o.road,start),p1=pointAtAlong(o.road,along(20));
       return {road:o.road,dir:o.dir,from:start,angle:turnAngle(inDir,dirAt(o.road,along(6),o.dir)),overall:turnAngle(inDir,{x:p1.x-p0.x,z:p1.z-p0.z})};
     };
-    for(const e of (this.sideRoads.get(road)??[]).filter(e=>dir>0?e.along>along+4:e.along<along-4).sort((p,q)=>dir*(p.along-q.along))){
+    for(const e of [...(this.sideRoads.get(road)??[])].sort((p,q)=>dir*(p.along-q.along))){
       const p=pointAtAlong(road,e.along);
       const o=optionFrom(e,e.along);
       // Not a side road that doubles back (joining at a sharp angle): almost a U-turn, not a test manoeuvre.
@@ -154,7 +162,7 @@ export class RoadNetwork{
     // T-junction: the road ends at the side of a through road.
     const end=pointAtAlong(road,endAlong);
     for(const other of this.location.roads){
-      if(other===road||other.level!==road.level)continue;
+      if(other===road||other.level!==road.level||!nearRoad(other,end.x,end.z,7))continue;
       const at=sampleRoad(other,end.x,end.z);
       if(at.distance>7||at.along<3||at.along>len(other)-3)continue;
       options.push(optionFrom({road:other,dir:1},endAlong,at.along));

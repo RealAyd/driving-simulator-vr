@@ -90,9 +90,33 @@ export function throughMini(m:MiniRoundabout,a:Vec2,inward:Vec2,b:Vec2,outward:V
   return [...ease(a,inward,at(on),along(on),8),...arc.slice(1,-1),...ease(at(off),along(off),b,outward,8).slice(off>on?0:1)];
 }
 
-/** The mini-roundabout a junction point belongs to, if any. */
-export function miniAt(minis:readonly MiniRoundabout[],p:Vec2):MiniRoundabout|null{
-  return minis.find(m=>Math.hypot(p.x-m.position.x,p.z-m.position.z)<m.radius+2.5)??null;
+/** How near a road's end is to a bigger roundabout's ring to join it (metres; the map has them share a point). */
+const ON_RING=2.5;
+/**
+ * Whether a road ending at `p` joins the junction: anywhere in a mini-roundabout's clear area, but only at the ring
+ * itself of a bigger one. A big interchange's ring is long and narrow, and has other roads' ends inside it and beside it
+ * (the main road passing underneath, a slip road's split): taken as joining, traffic drove over the grass between them.
+ */
+export function joinsJunction(m:MiniRoundabout,p:Vec2,clear=1.5):boolean{
+  if(Math.hypot(p.x-m.position.x,p.z-m.position.z)>=m.radius+clear)return false;
+  const o=m.outline;
+  if(!o)return true;
+  // (The outline is the ring's pieces end to end, in the order they are driven.)
+  return o.some((a,i)=>{
+    if(Math.hypot(p.x-a.x,p.z-a.z)<ON_RING)return true;
+    const b=o[i+1];
+    if(!b)return false;
+    const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz;
+    if(!l2)return false;
+    const t=((p.x-a.x)*dx+(p.z-a.z)*dz)/l2;
+    return t>0&&t<1&&Math.abs((p.x-a.x)*dz-(p.z-a.z)*dx)<ON_RING*Math.sqrt(l2);
+  });
+}
+
+/** The junction between the end of one road's centreline (`a`) and the start of the next (`b`), if any: a mini-roundabout
+ * with the point halfway between them (`mid`: where the car's lanes end and start) in it, or the ring both are on. */
+export function miniBetween(minis:readonly MiniRoundabout[],a:Vec2,b:Vec2,mid:Vec2={x:(a.x+b.x)/2,z:(a.z+b.z)/2}):MiniRoundabout|null{
+  return minis.find(m=>m.outline?joinsJunction(m,a)&&joinsJunction(m,b):Math.hypot(mid.x-m.position.x,mid.z-m.position.z)<m.radius+2.5)??null;
 }
 
 /**

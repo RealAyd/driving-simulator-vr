@@ -28,6 +28,7 @@ import {Bus,BUS_SIZE} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {roundMinis} from '../world/miniRoundabout';
+import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
 import {closeRoadEnds,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
@@ -2790,6 +2791,7 @@ export async function boot():Promise<void>{
       const built=await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
+        if(!request.scene)choosePassing(l);
         prepareRoundabouts(l);centralReservations(l);
         // Streets from map data (not a scene built for a decision route, which is as its route was checked): a road
         // that just ends is closed off with a hedge.

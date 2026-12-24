@@ -2,10 +2,11 @@ import {pointAtAlong,sampleRoad} from '../world/roadGeometry';
 import type {LiveStop} from '../world/trafficSignals';
 import type {KerbFootprint} from '../world/townscape';
 import {boxesOverlap} from '../world/obstacles';
-import {miniAt,throughMini,type MiniRoundabout} from '../world/miniRoundabout';
+import {joinsJunction,throughMini,type MiniRoundabout} from '../world/miniRoundabout';
 import {aroundRing,onRing,ringLanes,type RingLanes} from '../world/roundaboutLanes';
 import {junctionMouths} from '../world/junctionControls';
 import {drivingView} from '../world/roundabouts';
+import {passingRoads} from '../world/passingRoads';
 import {roadHalfWidth} from '../world/roadGeometry';
 import {headingFromDirection,type Location,type Pose,type Road,type Seconds,type SimModule,type Vec2} from '../contracts';
 const roadLength=(road:Road)=>road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
@@ -241,14 +242,17 @@ export class Traffic implements SimModule{
   private seed:number;
 
   private readonly location:Location;
+  /** Main roads that end at a bridge (passingRoads.ts): closed to it. */
+  private readonly passing:ReadonlySet<string>;
   constructor(place:Location,private readonly options:TrafficOptions){
     // The place as driven: a roundabout's ring is one junction, gone round clockwise.
     const location=this.location=drivingView(place);
+    this.passing=passingRoads(place);
     this.seed=options.seed??20261021;
     // Nodes: junctions, then road ends (merged where they meet, within 3 m).
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([]);this.minis.push(j)}
     const nodeAt=(p:Vec2)=>{
-      for(let i=0;i<this.nodes.length;i++){const n=this.nodes[i]!;if(Math.hypot(n.x-p.x,n.z-p.z)<(n.junction?n.radius+1.5:3))return i}
+      for(let i=0;i<this.nodes.length;i++){const n=this.nodes[i]!;if(n.junction?joinsJunction(this.minis[i]!,p):Math.hypot(n.x-p.x,n.z-p.z)<3)return i}
       this.nodes.push({x:p.x,z:p.z,junction:false,radius:0});this.ends.push([]);
       return this.nodes.length-1;
     };
@@ -422,7 +426,7 @@ export class Traffic implements SimModule{
         if(r){let b=at;for(let k=0;k<60&&onRing(r,pointAtAlong(road,b),.3);k++)b+=step;return b}
         // A mini-roundabout mapped as one point (the roads meet at its middle): from and to its edge, so the way through
         // goes round the painted disc, not over it.
-        const n=this.nodes[node],m=n?.junction?miniAt(this.minis,n):null;
+        const n=this.nodes[node],m=n?.junction?this.minis[node]!:null;
         if(!m)return at;
         let b=at;for(let k=0;k<20;k++){const p=pointAtAlong(road,b);if(Math.hypot(p.x-m.position.x,p.z-m.position.z)>=m.radius*MINI_EDGE)break;b+=step}
         return b;
@@ -474,7 +478,7 @@ export class Traffic implements SimModule{
   /** A roundabout bigger than a mini at a node: its lanes. */
   private ringAt(node:number):RingLanes|undefined{
     const n=this.nodes[node];
-    const m=n?.junction?miniAt(this.minis,n):null;
+    const m=n?.junction?this.minis[node]!:null;
     return m?ringLanes(m):undefined;
   }
 
@@ -508,7 +512,7 @@ export class Traffic implements SimModule{
       const cruise=Math.min(to.cruise,9,Math.sqrt(1.2*ring.length/(2*Math.PI)));
       return {points:way.points,lengths,road:null,dir:1,cruise,lane:0,endNode:-1,shifts:way.shifts,ring};
     }
-    const mini=n?.junction?miniAt(this.minis,n):null;
+    const mini=n?.junction?this.minis[from.endNode]!:null;
     if(mini){
       // From its place in the lane in to its place in the lane out.
       const d0=endDir(from),d1=startDir(to),l0=laneAt(from,from.lengths.at(-1)!),l1=laneAt(to,0);
@@ -689,10 +693,10 @@ export class Traffic implements SimModule{
   /** A service road built only because a drive starts on it (not a mini-roundabout's arm), or a road kept to the learner
    * (offLimits): traffic keeps off it. */
   private privateWay(r:Road):boolean{
-    if(this.options.offLimits?.has(r.id))return true;
+    if(this.options.offLimits?.has(r.id)||this.passing.has(r.id))return true;
     if(!r.id.startsWith('service-'))return false;
     const ends=[r.centreline[0]!,r.centreline.at(-1)!];
-    return !this.minis.some(m=>ends.some(e=>Math.hypot(e.x-m.position.x,e.z-m.position.z)<m.radius+3));
+    return !this.minis.some(m=>ends.some(e=>joinsJunction(m,e,3)));
   }
 
   private spawn(d:Driver|null,i:number):Driver{

@@ -34,6 +34,11 @@ export const RoadSchema=z.object({
    * where one ends and the next begins (the ends of a bridge); one passing over another is not a junction.
    */
   level:z.number().int().min(-3).max(3).default(0),
+  /**
+   * Where it crosses a road at another level it passes under or over it out of sight, and that road stays as it is (a
+   * route drives it): roadBridges.ts.
+   */
+  passes:z.boolean().optional(),
   /** Polyline along the road centre, in local metres. At least two points. */
   centreline:z.array(point).min(2),
   /** Running lanes; UK two-way roads have one each way. */

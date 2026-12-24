@@ -1,5 +1,6 @@
 import type {Block,Location,Road,Vec2} from '../contracts';
 import {roadHalfWidth,sampleRoad} from './roadGeometry';
+import {passingRoads} from './passingRoads';
 
 /** The blocks that close a road's end inside the area start with this (an edge barrier: drawn as a hedge, and
  * touching one does not end a drive). */
@@ -42,7 +43,7 @@ export function closeRoadEnds(location:Location):void{
   const barriers=location.blocks.filter(b=>b.id.startsWith('edge-barrier-')&&!b.id.startsWith('edge-barrier-hedge'));
   const start=location.spawn.position,added:Block[]=[];
   for(const {road,end,back} of openRoadEnds(location)){
-    if(road.level!==0)continue;
+    if(road.level!==0||passingRoads(location).has(road.id))continue;
     if(barriers.some(b=>Math.hypot(b.position.x-end.x,b.position.z-end.z)<BARRIER_NEAR))continue;
     if(Math.hypot(start.x-end.x,start.z-end.z)<START_CLEAR)continue;
     const r2=(v:number)=>Math.round(v*100)/100;

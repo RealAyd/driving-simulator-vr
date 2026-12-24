@@ -9,6 +9,7 @@ import {onOtherCarriageway,pavementWidthAt,reservationAt,pointAtAlong,roadHalfWi
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {junctionMouths,mouthLane,mouthLinePoint,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
+import {bridgeMeshes} from './bridgeMesh';
 import type {Terrain} from './terrain';
 import {CellStream,type StreamRange} from './cellStream';
 import {carParkMarkings} from './carParkMesh';
@@ -525,6 +526,13 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     }
     const mid=at(f.along,off-f.side*1.1);
     legend('SCHOOL KEEP CLEAR','#f2c21e',mid,mid.h+(f.side>0?Math.PI:0),y+.001,1.6,6);
+  }
+
+  // Bridges over the road.
+  const bridges=bridgeMeshes(scene,location);
+  if(bridges.length){
+    const of={road:tarmac,grass,concrete:material(scene,'bridge-concrete',Color3.FromHexString('#b9b7b0')),rail:material(scene,'bridge-rail',new Color3(.62,.65,.67),.2)};
+    for(const {part,mesh} of bridges){mesh.parent=root;add(of[part],mesh)}
   }
 
   const occluders:Mesh[]=[];

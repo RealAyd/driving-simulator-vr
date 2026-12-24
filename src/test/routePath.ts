@@ -1,5 +1,5 @@
 import {forwardFromHeading,rightFromHeading,type Vec2} from '../contracts';
-import {aroundMini,miniAt,roundMinis,type MiniRoundabout} from '../world/miniRoundabout';
+import {aroundMini,miniBetween,roundMinis,type MiniRoundabout} from '../world/miniRoundabout';
 import {ahead as ringAhead,aroundRing,onRing,project,ringLanes} from '../world/roundaboutLanes';
 import {keepLeftOffset,pointAtAlong,roadHalfWidth} from '../world/roadGeometry';
 import type {KerbFootprint} from '../world/townscape';
@@ -128,7 +128,7 @@ function laneFor(leg:RouteLeg,next:RouteLeg|undefined,minis:readonly MiniRoundab
   const ax=a.x*leg.dir,az=a.z*leg.dir,bx=b.x*next.dir,bz=b.z*next.dir;
   // On to a roundabout bigger than a mini for its third exit or further round, or an exit to the right: the approach
   // in the lane it goes round in (the right-hand lane; roundaboutLanes.ts), not across to it at the give way line.
-  const m=miniAt(minis,{x:(end.x+start.x)/2,z:(end.z+start.z)/2}),ring=m&&ringLanes(m);
+  const m=miniBetween(minis,end,start),ring=m&&ringLanes(m);
   // (A small roundabout keeps the left lane in: its lanes are too tight round the splitter islands for a car coming
   // in on the right.)
   if(ring&&ring.length>=SMALL_RING){
@@ -260,8 +260,9 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
   // (mapped as one point) the lanes' ends are beside each other there, not either side of the disc: a curve round the
   // disc between them went all the way round. There the join is a corner like any other, which keeps the disc on
   // the right (the lane lines cross to the left of it, UK).
-  const roundMini=(q:Vec2,r:Vec2)=>{
-    const m=miniAt(minis,{x:(q.x+r.x)/2,z:(q.z+r.z)/2});
+  const roundMini=(q:Vec2&{leg:number},r:Vec2&{leg:number})=>{
+    const last=legs[q.leg]!,next=legs[r.leg]!;
+    const m=miniBetween(minis,pointAtAlong(last.road,last.to),pointAtAlong(next.road,next.from),{x:(q.x+r.x)/2,z:(q.z+r.z)/2});
     if(!m||ringLanes(m))return m;
     return Math.hypot(q.x-m.position.x,q.z-m.position.z)<m.radius/2&&Math.hypot(r.x-m.position.x,r.z-m.position.z)<m.radius/2?null:m;
   };

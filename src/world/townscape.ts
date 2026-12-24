@@ -3,6 +3,7 @@ import type {Palette,StreetLayout,Tree} from './streetscape';
 import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {frontGardens,type HomeFront} from './frontGardens';
+import {underDeck} from './roadBridges';
 
 /**
  * Town-centre scenery from map data: building outlines become brick or
@@ -272,7 +273,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       // (Nor in any road's surface as the car meets it: a junction's mouth or a turning circle.)
       if(surfaceAt(location,p.x,p.z)?.kind==='carriageway')return null;
       if(crossingsOn(road.id).some(c=>Math.abs(c.along-along)<c.width/2+5))return null;
-      if(inBuilding(p,.8)||out.trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<1.5))return null;
+      if(underDeck(location,p)||inBuilding(p,.8)||out.trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<1.5))return null;
       return p;
     };
     if(spacing>0)for(const side of [-1,1])for(let s=side<0?6:6+spacing/2;s<length-4;s+=spacing){

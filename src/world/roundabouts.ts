@@ -1,6 +1,8 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon} from './townscape';
 import {makeRingLanes,setRingLanes} from './roundaboutLanes';
+import {joinsJunction} from './miniRoundabout';
+import {cutPassingRoads} from './passingRoads';
 
 /**
  * Roundabouts bigger than a mini: the map draws them as a ring of one-way roads round an island (OpenStreetMap's
@@ -75,7 +77,8 @@ export function roundaboutRings(location:Location):Ring[]{
  * - their islands cleared of the terraced houses the area builder estimated along streets with no mapped buildings
  *   (it took the ring for a street, so it lined the island with houses). A building the map has there stays;
  * - no pavement round the island (the map gives every road one each side): nobody walks there, and nothing that
- *   stands on pavements (people, bins, lamp columns) is put there.
+ *   stands on pavements (people, bins, lamp columns) is put there;
+ * - the main road that passes under or over an interchange's roundabout taken out where it does (passingRoads.ts).
  */
 export function prepareRoundabouts(location:Location):void{
   const rings=roundaboutRings(location);
@@ -90,6 +93,7 @@ export function prepareRoundabouts(location:Location):void{
   }
   const islands=rings.map(g=>[...g.roads].flatMap(r=>r.centreline));
   location.buildings=location.buildings.filter(b=>b.source!=='approximate'||!islands.some(line=>b.footprint.some(p=>insidePolygon(p,line))));
+  cutPassingRoads(location,rings);
 }
 
 const views=new WeakMap<Location,Location>();
@@ -111,7 +115,7 @@ export function drivingView(location:Location):Location{
       const ring={id:`ring-${i}`,kind:'mini-roundabout' as const,position:g.position,radius:g.reach+1,
         discDiameter:Math.max(1,2*(g.radius-2.4)),entries:[],outline:[...g.roads].flatMap(r=>r.centreline)};
       // Its lanes, and where each way out leaves it (a road starting at it, or a two-way road ending there).
-      const near=(p:Vec2)=>Math.hypot(p.x-g.position.x,p.z-g.position.z)<g.reach+4;
+      const near=(p:Vec2)=>joinsJunction(ring,p);
       const outs=roads.flatMap(r=>[...(near(r.centreline[0]!)?[r.centreline[0]!]:[]),...(!r.oneway&&near(r.centreline.at(-1)!)?[r.centreline.at(-1)!]:[])]);
       setRingLanes(ring,makeRingLanes([...g.roads],outs));
       return ring;

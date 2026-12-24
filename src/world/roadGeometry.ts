@@ -108,7 +108,7 @@ function boundsOf(road:Road){
   return b;
 }
 /** Whether (x, z) could be within `reach` of the road (its box, widened): false rules it out without sampling. */
-const near=(road:Road,x:number,z:number,reach:number)=>{
+export const nearRoad=(road:Road,x:number,z:number,reach:number)=>{
   const b=boundsOf(road);
   return x>=b.x0-reach&&x<=b.x1+reach&&z>=b.z0-reach&&z<=b.z1+reach;
 };
@@ -145,7 +145,7 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius)
       return {height:0,kind:'carriageway',roadId:junction.id};
   for(const road of roadsNear(location.roads,x,z)){
-    if(!near(road,x,z,boundsOf(road).reach))continue;
+    if(!nearRoad(road,x,z,boundsOf(road).reach))continue;
     const s=sampleRoad(road,x,z),offset=s.distance;
     const half=roadHalfWidth(road);
     if(offset<=half)return {height:road.surfaceHeight,kind:'carriageway',roadId:road.id};
@@ -161,5 +161,5 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
 export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoadId:string,margin=0):boolean{
   for(const junction of location.junctions)
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+margin)return true;
-  return (margin<=2?roadsNear(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&near(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
+  return (margin<=2?roadsNear(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
 }

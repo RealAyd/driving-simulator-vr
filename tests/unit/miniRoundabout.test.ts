@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {aroundMini,miniAt,throughMini} from '../../src/world/miniRoundabout';
+import {aroundMini,joinsJunction,miniBetween,throughMini} from '../../src/world/miniRoundabout';
 
 // x east, z south. A car arriving from the south (heading north) in the left lane enters at the west side of its road.
 const m={position:{x:0,z:0},radius:7,discDiameter:2.6};
@@ -37,9 +37,22 @@ describe('mini-roundabouts: clockwise round the painted disc',()=>{
     expect(Math.min(...p.map(radius))).toBeGreaterThan(6.5);
   });
 
-  it('finds the mini-roundabout a junction point belongs to',()=>{
-    expect(miniAt([m],{x:8,z:0})).toBe(m);
-    expect(miniAt([m],{x:12,z:0})).toBeNull();
+  it('finds the mini-roundabout two roads meet at',()=>{
+    expect(miniBetween([m],{x:-7,z:0},{x:0,z:-7})).toBe(m);
+    expect(miniBetween([m],{x:12,z:0},{x:12,z:1})).toBeNull();
+  });
+
+  it('a bigger roundabout is joined at its ring only: not by a road ending inside it or beside it',()=>{
+    // A long, narrow interchange (200 m by 80 m), as mapped: two halves, each its own piece of road.
+    const half=(from:number)=>Array.from({length:13},(_,k)=>{const a=from+k*Math.PI/12;return {x:100*Math.cos(a),z:40*Math.sin(a)}});
+    const ring={position:{x:0,z:0},radius:101,discDiameter:130,outline:[...half(0),...half(Math.PI)]};
+    expect(joinsJunction(ring,{x:100,z:0})).toBe(true);
+    expect(joinsJunction(ring,{x:1,z:-40.5})).toBe(true);
+    // The main road underneath, mapped in two pieces that meet in the middle; a slip road's split beside the ring.
+    expect(joinsJunction(ring,{x:5,z:3})).toBe(false);
+    expect(joinsJunction(ring,{x:10,z:52})).toBe(false);
+    expect(miniBetween([ring],{x:5,z:3},{x:5,z:3})).toBeNull();
+    expect(miniBetween([ring],{x:-100,z:0},{x:0,z:40})).toBe(ring);
   });
 
   it('a car in its lane goes from lane to lane: clockwise, clear of the disc, never outside the junction on a left turn',()=>{
