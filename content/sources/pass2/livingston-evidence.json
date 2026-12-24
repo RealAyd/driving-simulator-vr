@@ -1,0 +1,183 @@
+{
+ "centre": "Livingston",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.90618,
+  "lon": -3.50143
+ },
+ "address_checked": "2026-12-22",
+ "address": "Livingston Driving Test Centre, Houston Industrial Estate, Livingston EH54 5DE",
+ "address_note": "gov.uk's Find a driving test centre gives this address (read 2026-12-22); DVSA's position (4,486 tests) is off Grange Road, and all 14 of routepov.com's traces start and finish there.",
+ "searches": [
+  "gov.uk Find a driving test centre (EH54 5DE, 2026-12-22)",
+  "routepov.com/centres/livingston (2026-12-22)",
+  "YouTube \"Livingston driving test route\" (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "name": "steerclear (YouTube)",
+   "why": "made from the practice routes of an app that sells routes"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/livingston",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Cousland Interchange",
+    "Cousland Road",
+    "Grange Road",
+    "Alderstone Road",
+    "Houstoun Road",
+    "Livingston Road",
+    "Almond Interchange",
+    "Almond Link Road"
+   ],
+   "note": "14 GPS traces of real tests. Roads used most: Cousland Interchange 14, Cousland Road 14, Grange Road 14, Alderstone Road 12, Houstoun Road 8, Livingston Road 8, Almond Interchange 6, Almond Link Road 6 (of 14). Only the page's own road counts are used: its route pages are closed to automated reading and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Cousland Interchange",
+   "kind": "road",
+   "map": {
+    "lat": 55.900205,
+    "lon": -3.510225
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 14 recorded traces."
+  },
+  {
+   "name": "Cousland Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.900516,
+    "lon": -3.502146
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 14 recorded traces."
+  },
+  {
+   "name": "Grange Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.905472,
+    "lon": -3.501725
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 14 recorded traces."
+  },
+  {
+   "name": "Houstoun Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.91009,
+    "lon": -3.501429
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 14 recorded traces."
+  },
+  {
+   "name": "Livingston Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.903072,
+    "lon": -3.513041
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 14 recorded traces."
+  },
+  {
+   "name": "Grange Road at Cousland Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 55.900646,
+    "lon": -3.502472
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Grange Road and Cousland Road, both on all 14 traces, meet here."
+  },
+  {
+   "name": "Houstoun Road at the Houstoun Interchange (west)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.904788,
+    "lon": -3.517423
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Houstoun Road at the Houstoun Interchange (east)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.906449,
+    "lon": -3.513609
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Houstoun Road and Grange Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 55.909037,
+    "lon": -3.505517
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Grange Road (14 of 14 traces) meets Houstoun Road (8)."
+  },
+  {
+   "name": "Cousland Road signal crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 55.899856,
+    "lon": -3.503863
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Cousland Road, on every trace."
+  }
+ ],
+ "unmatched": [
+  "Alderstone Road",
+  "Almond Interchange",
+  "Almond Link Road"
+ ],
+ "summary": "0 confirmed and 5 likely roads within 1.5 km of the centre, and 5 junctions on them."
+}

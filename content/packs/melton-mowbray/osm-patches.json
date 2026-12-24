@@ -1,0 +1,4 @@
+[
+ {"op":"set-tag","type":"way","id":1107339627,"k":"name","v":"Driving Test Centre","why":"The way in off Nottingham Road to Phoenix House, the test centre, has no name on the map: named so the planner can turn into it (the owner's decision, 21 November 2026)."},
+ {"op":"set-tag","type":"way","id":426564621,"k":"name","v":"Driving Test Centre","why":"The rest of the same way in, to the car park."}
+]

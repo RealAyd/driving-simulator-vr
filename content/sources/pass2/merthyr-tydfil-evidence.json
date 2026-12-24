@@ -1,0 +1,122 @@
+{
+ "centre": "Merthyr Tydfil",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.72008,
+  "lon": -3.35563
+ },
+ "address_checked": "2026-12-22",
+ "address": "Merthyr Industrial Park, Pentrebach, Merthyr Tydfil CF48 4DR",
+ "address_note": "gov.uk's Find a driving test centre (read 22 December 2026) gives Merthyr Industrial Park, Pentrebach, CF48 4DR; DVSA's position is on the estate road there. The older route lists found on other pages leave from Glebeland Place in the town centre (an old site) and are not used.",
+ "searches": [
+  "routepov.com/centres/merthyr-tydfil (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/merthyr-tydfil-driving-test-routes.html",
+   "why": "An older route list that leaves from Glebeland Place, not the current site. No road counted from it."
+  },
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Mid-Glamorgan/Merthyr-Tydfil",
+   "why": "An older route list that leaves from Glebeland Place, not the current site. No road counted from it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/merthyr-tydfil",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Merthyr Road",
+    "High Street",
+    "Pentrebach Road",
+    "Plymouth Street",
+    "Avenue de Clichy",
+    "Brecon Road",
+    "Court Street",
+    "Bethesda Street"
+   ],
+   "note": "17 GPS traces of real tests, all starting and finishing at the centre. The page lists its eight most used roads: Merthyr Road 17 of 17, High Street 16, Pentrebach Road and Plymouth Street 13, Avenue de Clichy 11, Brecon Road and Court Street 9, Bethesda Street 8."
+  }
+ ],
+ "places": [
+  {
+   "name": "Merthyr Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.719896,
+    "lon": -3.352767
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 17 traces."
+  },
+  {
+   "name": "Pentrebach Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.732974,
+    "lon": -3.368842
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 17 traces."
+  },
+  {
+   "name": "Plymouth Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.735506,
+    "lon": -3.370587
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 17 traces."
+  },
+  {
+   "name": "Merthyr Road at Merthyr Industrial Park",
+   "kind": "junction",
+   "map": {
+    "lat": 51.719523,
+    "lon": -3.352279
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: every trace leaves and returns by the centre's way in, off the traced Merthyr Road."
+  },
+  {
+   "name": "Merthyr Road and Pentrebach Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.732692,
+    "lon": -3.368783
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet at the roundabout."
+  }
+ ],
+ "unmatched": [
+  "High Street",
+  "Avenue de Clichy",
+  "Brecon Road",
+  "Court Street",
+  "Bethesda Street"
+ ],
+ "summary": "3 likely roads near the centre, none confirmed; 2 likely junctions. The other traced roads (High Street, Avenue de Clichy, Brecon Road, Court Street, Bethesda Street) are in the town centre, 3 km north; the High Street on the map near the centre is another one, in Abercanaid, and is not counted. One source."
+}

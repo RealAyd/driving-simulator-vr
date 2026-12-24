@@ -1,0 +1,181 @@
+{
+ "centre": "Perth (Arran Road)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.41698,
+  "lon": -3.45793
+ },
+ "address_checked": "2026-12-22",
+ "address": "Perth (Arran Road) Driving Test Centre, Arran Road, North Muirton Industrial Estate, Perth PH1 3DZ",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives Arran Road, North Muirton Ind Estate, Perth, PH1 3DZ (car, lorry and bus tests); DVSA's position (content/centres/test-centres.json, 2,606 tests, PH1 3DZ) is on the east side of Arran Road; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/perth-arran-road (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/perth-arran-road",
+   "published": "traces 2025 to 2026; page updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Arran Road",
+    "Dunkeld Road",
+    "Inveralmond Roundabout",
+    "Crieff Road",
+    "Atholl Street",
+    "Barrack Street",
+    "Charlotte Street",
+    "Glasgow Road"
+   ],
+   "note": "24 GPS traces of real tests. The page lists the eight roads used most: Arran Road 24, Dunkeld Road 24, Inveralmond Roundabout 20, Crieff Road 16, Atholl Street 15, Barrack Street 15, Charlotte Street 15, Glasgow Road 12 (of 24)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Arran Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.417512,
+    "lon": -3.45898,
+    "osm": "way/622447041"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 24 of 24 traces."
+  },
+  {
+   "name": "Dunkeld Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.407439,
+    "lon": -3.448183,
+    "osm": "way/22937546"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 24 of 24 traces."
+  },
+  {
+   "name": "Inveralmond Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 56.418852,
+    "lon": -3.464522,
+    "osm": "way/859994304"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 24 traces."
+  },
+  {
+   "name": "Crieff Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.405771,
+    "lon": -3.460036,
+    "osm": "way/859425203"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 24 traces."
+  },
+  {
+   "name": "Atholl Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.399358,
+    "lon": -3.43495,
+    "osm": "way/701369067"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 24 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Barrack Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.399476,
+    "lon": -3.436619,
+    "osm": "way/22937562"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 24 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Charlotte Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.398693,
+    "lon": -3.428146,
+    "osm": "way/24714208"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 24 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Glasgow Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.395652,
+    "lon": -3.445184,
+    "osm": "way/448285759"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 24 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Arran Road, Bute Drive and Dunkeld Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 56.414245,
+    "lon": -3.456955
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Dunkeld Road and Gowans Terrace roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 56.408845,
+    "lon": -3.450132
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a traced road runs through it."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 24 recorded traces; the page lists only the eight used most) and 2 junctions on them. Nothing confirmed."
+}

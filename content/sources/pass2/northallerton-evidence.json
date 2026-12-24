@@ -1,0 +1,181 @@
+{
+ "centre": "Northallerton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.34027,
+  "lon": -1.43213
+ },
+ "address_checked": "2026-12-22",
+ "address": "Northallerton Driving Test Centre, Elder House, East Road, Northallerton DL6 1NU",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives Elder House, East Road, Northallerton, DL6 1NU; DVSA's position (content/centres/test-centres.json, 2,314 tests, DL6 1NU) is there; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/northallerton (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/northallerton",
+   "published": "traces 2025 to 2026; page updated 27 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "East Road",
+    "Brompton Road",
+    "Bullamoor Road",
+    "Crosby Road",
+    "Stokesley Road",
+    "North Moor Road",
+    "Darlington Road",
+    "High Street"
+   ],
+   "note": "19 GPS traces of real tests. The page lists the eight roads used most: East Road 19, Brompton Road 13, Bullamoor Road 12, Crosby Road 12, Stokesley Road 12, North Moor Road 11, Darlington Road 10, High Street 10 (of 19)."
+  }
+ ],
+ "places": [
+  {
+   "name": "East Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.337318,
+    "lon": -1.431007,
+    "osm": "way/224365144"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 19 traces."
+  },
+  {
+   "name": "Brompton Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.347594,
+    "lon": -1.432183,
+    "osm": "way/981869854"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 19 traces."
+  },
+  {
+   "name": "Bullamoor Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.340962,
+    "lon": -1.429426,
+    "osm": "way/30373133"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 19 traces."
+  },
+  {
+   "name": "Crosby Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.334861,
+    "lon": -1.426299,
+    "osm": "way/252187344"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 19 traces."
+  },
+  {
+   "name": "Stokesley Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.348096,
+    "lon": -1.431843,
+    "osm": "way/130065555"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 19 traces."
+  },
+  {
+   "name": "North Moor Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.35193,
+    "lon": -1.443086,
+    "osm": "way/539459027"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 19 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Darlington Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.347173,
+    "lon": -1.441291,
+    "osm": "way/685699741"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 19 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.344651,
+    "lon": -1.438546,
+    "osm": "way/224371033"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 19 traces."
+  },
+  {
+   "name": "East Road and Bullamoor Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 54.341229,
+    "lon": -1.432338
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "High Street and East Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.336527,
+    "lon": -1.43399
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 19 recorded traces; the page lists only the eight used most) and 2 junctions where they meet. Nothing confirmed."
+}

@@ -1,0 +1,211 @@
+{
+ "centre": "Heysham",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.03697,
+  "lon": -2.9016
+ },
+ "address_checked": "2026-12-22",
+ "address": "Office 106 Lancaster Training Services, 5 Penrod Way, Heysham LA3 2UZ",
+ "address_note": "gov.uk's Find a driving test centre (read 22 December 2026) gives Lancaster Training Services, 5 Penrod Way, LA3 2UZ; the map has that site on Penrod Way, where DVSA's position is. The older route lists found on other pages leave from Sugham Lane (an old site) and are not used.",
+ "searches": [
+  "routepov.com/centres/heysham (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/heysham-driving-test-routes.html",
+   "why": "An older route list that leaves from Sugham Lane, not the current site. No road counted from it."
+  },
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Lancashire/Heysham",
+   "why": "An older route list that leaves from Sugham Lane, not the current site. No road counted from it."
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/heysham-driving-test-routes",
+   "why": "An older route list that leaves from Sugham Lane, not the current site. No road counted from it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/heysham",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Heysham Road",
+    "Smithy Lane",
+    "Penrod Way",
+    "Port Way",
+    "Rothesay Road",
+    "Trumacar Lane",
+    "Middleton Road",
+    "Oxcliffe Road"
+   ],
+   "note": "38 GPS traces of real tests, 37 starting and finishing at the centre. The page lists its eight most used roads: Heysham Road 35 of 38, Smithy Lane 34, Penrod Way, Port Way, Rothesay Road and Trumacar Lane 32, Middleton Road 31, Oxcliffe Road 30."
+  }
+ ],
+ "places": [
+  {
+   "name": "Heysham Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.042714,
+    "lon": -2.894106
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 35 of 38 traces."
+  },
+  {
+   "name": "Smithy Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.037243,
+    "lon": -2.90423
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 34 of 38 traces."
+  },
+  {
+   "name": "Penrod Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.03693,
+    "lon": -2.902569
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 32 of 38 traces."
+  },
+  {
+   "name": "Port Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.035313,
+    "lon": -2.905152
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 32 of 38 traces."
+  },
+  {
+   "name": "Rothesay Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.035636,
+    "lon": -2.901517
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 32 of 38 traces."
+  },
+  {
+   "name": "Trumacar Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.035386,
+    "lon": -2.898917
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 32 of 38 traces."
+  },
+  {
+   "name": "Middleton Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.035436,
+    "lon": -2.895606
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 31 of 38 traces."
+  },
+  {
+   "name": "Oxcliffe Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.053961,
+    "lon": -2.891303
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 30 of 38 traces."
+  },
+  {
+   "name": "Port Way and Rothesay Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 54.035119,
+    "lon": -2.904905
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet at the lights."
+  },
+  {
+   "name": "Trumacar Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.035167,
+    "lon": -2.895627
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Trumacar Lane and Middleton Road, both traced, meet at the roundabout."
+  },
+  {
+   "name": "Middleton Road at Smithy Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 54.04077,
+    "lon": -2.896384
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Smithy Lane at Penrod Way",
+   "kind": "junction",
+   "map": {
+    "lat": 54.037221,
+    "lon": -2.904201
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "8 likely roads, none confirmed; 4 likely junctions. One source."
+}

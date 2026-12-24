@@ -1,0 +1,198 @@
+{
+ "centre": "Newport (Isle of Wight)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.71274,
+  "lon": -1.29609
+ },
+ "address_checked": "2026-12-22",
+ "address": "Innovation Centre, St Cross Business Park, Newport PO30 5WB",
+ "address_note": "gov.uk's Find a driving test centre (read 22 December 2026) gives the Innovation Centre, St Cross Business Park, PO30 5WB; the map has the Innovation Centre by Monks Brook, where DVSA's position is. Older addresses on other pages (Somerton, Riverway, Medina Avenue) are not used.",
+ "searches": [
+  "routepov.com/centres/newport-isle-of-wight (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/newport-isle-of-wight",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Dodnor Lane",
+    "Medina Way",
+    "Monks Brook",
+    "Parkhurst Road",
+    "Daish Way",
+    "Carisbrooke Road",
+    "River Way",
+    "St Georges Way"
+   ],
+   "note": "17 recorded GPS traces counted (6 shown on the page, all starting and finishing at the centre). The page lists its eight most used roads: Dodnor Lane 17 of 17, Medina Way and Monks Brook 16, Parkhurst Road 15, Daish Way 14, Carisbrooke Road, River Way and St Georges Way 13."
+  }
+ ],
+ "places": [
+  {
+   "name": "Dodnor Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.710582,
+    "lon": -1.297697
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 17 traces."
+  },
+  {
+   "name": "Medina Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.70783,
+    "lon": -1.299981
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 17 traces."
+  },
+  {
+   "name": "Monks Brook",
+   "kind": "road",
+   "map": {
+    "lat": 50.71302,
+    "lon": -1.294506
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 17 traces."
+  },
+  {
+   "name": "Parkhurst Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.711092,
+    "lon": -1.30291
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 17 traces."
+  },
+  {
+   "name": "Daish Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.711249,
+    "lon": -1.295397
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 17 traces."
+  },
+  {
+   "name": "Carisbrooke Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.698761,
+    "lon": -1.298537
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 17 traces."
+  },
+  {
+   "name": "River Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.706232,
+    "lon": -1.293958
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 17 traces."
+  },
+  {
+   "name": "St Georges Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.699944,
+    "lon": -1.28903
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 17 traces."
+  },
+  {
+   "name": "Monks Brook at Dodnor Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 50.711868,
+    "lon": -1.296884
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Parkhurst Road and Medina Way lights",
+   "kind": "junction",
+   "map": {
+    "lat": 50.707996,
+    "lon": -1.299778
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet at the lights."
+  },
+  {
+   "name": "River Way mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 50.703649,
+    "lon": -1.29392
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the slip road off Medina Way meets River Way, both traced."
+  },
+  {
+   "name": "Dodnor Lane and Daish Way mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 50.709613,
+    "lon": -1.298431
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "8 likely roads, none confirmed; 4 likely junctions. One source."
+}

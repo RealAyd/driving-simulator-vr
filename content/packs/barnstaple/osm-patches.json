@@ -1,0 +1,34 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 29024840,
+  "k": "name",
+  "v": "Rolle Street",
+  "why": "The 29 m of the B3149 between Rolle Street and the North Walk roundabout: unnamed on the map, and the planner does not turn on to an unnamed road under 40 m, so it is named as the road it carries on."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 20858738,
+  "k": "name",
+  "v": "Rolle Street",
+  "why": "The next 9 m of the same approach: named for the same reason."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 56474757,
+  "k": "name",
+  "v": "Rolle Street",
+  "why": "The last 9 m of the same approach, one way on to the roundabout: named for the same reason."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 49301397,
+  "k": "name",
+  "v": "Pilton Causeway",
+  "why": "The 18 m of the A39 between Pilton Causeway and North Road, where Pilton Quay joins: unnamed on the map, and the planner does not turn on to an unnamed road under 40 m, so it is named as the road it carries on."
+ }
+]

@@ -1,0 +1,525 @@
+{
+ "centre": "Dorchester",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.71315,
+  "lon": -2.4713
+ },
+ "address_checked": "2026-12-22",
+ "address": "Dorchester Driving Test Centre, 66 Peverell Avenue West, Poundbury, Dorchester DT1 3SU",
+ "address_note": "gov.uk's Find a driving test centre gives this address (read 2026-12-22); DVSA's position (content/centres/test-centres.json, 4,561 tests) is beside it, and routepov.com's traces start here. The free route sheets on drivingtesttips.biz start from an older site (Athelstan Road, east of the town).",
+ "searches": [
+  "gov.uk Find a driving test centre (DT1 3SU, 2026-12-22)",
+  "routepov.com/centres/dorchester (2026-12-22)",
+  "drivingtesttips.biz dorchester route sheets (2026-12-22)",
+  "YouTube \"Dorchester driving test route\" (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "name": "YouTube: Dorchester test route videos",
+   "why": "titles and descriptions name no roads near the centre that the traces do not"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/dorchester",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bridport Road",
+    "Peverell Avenue West",
+    "Dorchester Bypass",
+    "London Road",
+    "Damers Road",
+    "High East Street",
+    "High West Street",
+    "Monkey's Jump Roundabout"
+   ],
+   "note": "30 GPS traces of real tests. Roads used most: Bridport Road 30, Peverell Avenue West 28, Dorchester Bypass 22, London Road 17, Damers Road 16, High East Street 16, High West Street 16, Monkey's Jump Roundabout 16 (of 30). Only the page's own road counts are used: its route pages are closed to automated reading and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (free route sheets; intensivelessons.co.uk repeats them, counted once)",
+   "url": "https://www.drivingtesttips.biz/dorchester-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Athelstan Road",
+    "Prince of Wales Road",
+    "Weymouth Avenue",
+    "Queens Avenue",
+    "Clarence Road",
+    "Maiden Castle Road",
+    "Celtic Crescent",
+    "Minerva Close",
+    "Roman Road",
+    "Britannia Way",
+    "By-Pass Section Three",
+    "Bridport Road",
+    "Albert Road",
+    "Cornwall Road",
+    "Maumbury Road",
+    "Upper Fairfield Road",
+    "South Walks Road",
+    "Culliford Road North",
+    "Prince Of Wales Road",
+    "Kings Road",
+    "Alington Road",
+    "London Road",
+    "Stinsford Hill",
+    "Puddletown Road",
+    "Puddletown By-Pass",
+    "Slip Road",
+    "Blandford Road",
+    "Mill Street",
+    "Orford Street",
+    "High Street",
+    "By-Pass Section One",
+    "Feeder Road",
+    "Alington Avenue",
+    "Buckingham Way",
+    "Balmoral Crescent",
+    "Ackerman Road",
+    "Eddison Avenue",
+    "High East Street",
+    "West Street",
+    "The Grove",
+    "New Road",
+    "By-Pass Section Four",
+    "Gloucester Road",
+    "Damers Road",
+    "Alice Road",
+    "Cambridge Road",
+    "Windsor Road",
+    "Blagdon Road",
+    "Elizabeth Place",
+    "Baynards Road",
+    "Coburg Road",
+    "Edward Road",
+    "Monmouth Road",
+    "Culliford Road",
+    "Barnes Way",
+    "South Court Avenue",
+    "Rothesay Road",
+    "Mellstock Avenue",
+    "Weatherbury Way",
+    "Shaston Crescent",
+    "Egdon Road",
+    "Herrington Road",
+    "Trinity Street",
+    "High West Street",
+    "Williams Avenue",
+    "Great Western Road",
+    "Icen Way",
+    "Old Sherborne Road",
+    "East Hill",
+    "West Hill",
+    "North Street",
+    "Yeovil Road",
+    "Maud Road",
+    "Cunnington Close",
+    "Lorne Road",
+    "Marie Road",
+    "By-Pass Section 2",
+    "Apollo Close",
+    "By-Pass Section Two",
+    "Grosvenor Road",
+    "Manor Road",
+    "Grosvenor Crescent",
+    "Acland Road",
+    "Church Street",
+    "Chalky Road",
+    "Wessex Road",
+    "Whitfield Road",
+    "Castle Close"
+   ],
+   "note": "10 free route sheets, from the older Athelstan Road site: counted only for roads further out than 500 m from the current site, never for how a test leaves or returns."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bridport Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.712247,
+    "lon": -2.471528
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 30 of 30 recorded traces."
+  },
+  {
+   "name": "Damers Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.712243,
+    "lon": -2.452397
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 16 of 30 recorded traces."
+  },
+  {
+   "name": "Dorchester Bypass",
+   "kind": "road",
+   "map": {
+    "lat": 50.712818,
+    "lon": -2.473377
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 30 recorded traces."
+  },
+  {
+   "name": "Monkey's Jump Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 50.712039,
+    "lon": -2.473228
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 30 recorded traces."
+  },
+  {
+   "name": "Peverell Avenue West",
+   "kind": "road",
+   "map": {
+    "lat": 50.712441,
+    "lon": -2.470967
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 30 recorded traces."
+  },
+  {
+   "name": "Baynard's Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.709915,
+    "lon": -2.455157
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Blagdon Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.711507,
+    "lon": -2.456476
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cambridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.710704,
+    "lon": -2.454332
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Castle Close",
+   "kind": "road",
+   "map": {
+    "lat": 50.709987,
+    "lon": -2.456428
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Celtic Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 50.703157,
+    "lon": -2.452138
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Coburg Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.709114,
+    "lon": -2.456954
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Elizabeth Place",
+   "kind": "road",
+   "map": {
+    "lat": 50.711376,
+    "lon": -2.455506
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gloucester Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.712572,
+    "lon": -2.450488
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Maiden Castle Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.702373,
+    "lon": -2.462635
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marie Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.710477,
+    "lon": -2.451086
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queen's Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 50.70825,
+    "lon": -2.452493
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wessex Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.71364,
+    "lon": -2.453627
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Whitfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.713031,
+    "lon": -2.456649
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Windsor Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.710616,
+    "lon": -2.452211
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bridport Road roundabout at Peverell Avenue West",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.712189,
+    "lon": -2.470974
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Peverell Avenue West (28 of 30 traces) meets Bridport Road (30 of 30)."
+  },
+  {
+   "name": "Bridport Road roundabout at Middle Farm Way and Peverell Avenue East",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.712333,
+    "lon": -2.45917
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Bridport Road, on every trace."
+  },
+  {
+   "name": "Damers Road at Windsor Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.712144,
+    "lon": -2.451722
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Bridport Road at Gloucester Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.713231,
+    "lon": -2.450658
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Bridport Road signal crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 50.712368,
+    "lon": -2.456893
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Bridport Road, on every trace."
+  }
+ ],
+ "unmatched": [
+  "London Road",
+  "High East Street",
+  "High West Street",
+  "Athelstan Road",
+  "Prince of Wales Road",
+  "Weymouth Avenue",
+  "Clarence Road",
+  "Minerva Close",
+  "Roman Road",
+  "Britannia Way",
+  "By-Pass Section Three",
+  "Albert Road",
+  "Cornwall Road",
+  "Maumbury Road",
+  "Upper Fairfield Road",
+  "South Walks Road",
+  "Culliford Road North",
+  "Kings Road",
+  "Alington Road",
+  "Stinsford Hill",
+  "Puddletown Road",
+  "Puddletown By-Pass",
+  "Slip Road",
+  "Blandford Road",
+  "Mill Street",
+  "Orford Street",
+  "High Street",
+  "By-Pass Section One",
+  "Feeder Road",
+  "Alington Avenue",
+  "Buckingham Way",
+  "Balmoral Crescent",
+  "Ackerman Road",
+  "Eddison Avenue",
+  "West Street",
+  "The Grove",
+  "New Road",
+  "By-Pass Section Four",
+  "Alice Road",
+  "Edward Road",
+  "Monmouth Road",
+  "Culliford Road",
+  "Barnes Way",
+  "South Court Avenue",
+  "Rothesay Road",
+  "Mellstock Avenue",
+  "Weatherbury Way",
+  "Shaston Crescent",
+  "Egdon Road",
+  "Herrington Road",
+  "Trinity Street",
+  "Williams Avenue",
+  "Great Western Road",
+  "Icen Way",
+  "Old Sherborne Road",
+  "East Hill",
+  "West Hill",
+  "North Street",
+  "Yeovil Road",
+  "Maud Road",
+  "Cunnington Close",
+  "Lorne Road",
+  "By-Pass Section 2",
+  "Apollo Close",
+  "By-Pass Section Two",
+  "Grosvenor Road",
+  "Manor Road",
+  "Grosvenor Crescent",
+  "Acland Road",
+  "Church Street",
+  "Chalky Road"
+ ],
+ "summary": "2 confirmed and 17 likely roads within 1.5 km of the centre, and 5 junctions on them. The Monkey's Jump roundabout, Dorchester Bypass, High West Street and High East Street are further out than a scene reaches."
+}

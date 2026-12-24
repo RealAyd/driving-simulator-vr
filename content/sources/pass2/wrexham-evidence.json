@@ -1,0 +1,205 @@
+{
+ "centre": "Wrexham",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.04897,
+  "lon": -3.01615
+ },
+ "address_checked": "2026-12-22",
+ "address": "Wrexham Driving Test Centre, Ground Floor, 1 Birchall House, Wrexham Technology Park, Wrexham LL13 7YP",
+ "address_note": "gov.uk's Find a driving test centre gives this address (read 2026-12-22; lorry and motorcycle tests are at a separate site in Llay); DVSA's position (3,942 tests) is on Birchall House, off Croesnewydd Road, where routepov.com's 24 traces start and finish. The Rhosnesni Lane address seen on one page in pass 1 is not the listed one.",
+ "searches": [
+  "gov.uk Find a driving test centre (LL13 7YP, 2026-12-22)",
+  "routepov.com/centres/wrexham (2026-12-22)",
+  "YouTube \"Wrexham driving test route\" (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "name": "YouTube: Bill Hancock Driving Tests, Andrew's Driving School, Drive with Gareth",
+   "why": "first-hand drives, but the titles and descriptions name places (Gwersyllt, Llay, Bradley, Rossett) and the B&Q roundabout, not the roads near the centre"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/wrexham",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Croesnewydd Road",
+    "Ruthin Road",
+    "Croesnewydd Road Roundabout",
+    "Bradley Road",
+    "Watery Road",
+    "Wrexham Road",
+    "Berse Road",
+    "Mold Road"
+   ],
+   "note": "24 GPS traces of real tests. Roads used most: Croesnewydd Road 21, Ruthin Road 20, Croesnewydd Road Roundabout 19, Bradley Road 18, Watery Road 18, Wrexham Road 16, Berse Road 14, Mold Road 13 (of 24). Only the page's own road counts are used: its route pages are closed to automated reading and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Berse Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.051321,
+    "lon": -3.015735
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 24 recorded traces."
+  },
+  {
+   "name": "Bradley Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.045199,
+    "lon": -3.001805
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 24 recorded traces."
+  },
+  {
+   "name": "Croesnewydd Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.049181,
+    "lon": -3.014953
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 24 recorded traces."
+  },
+  {
+   "name": "Croesnewydd Road Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 53.049216,
+    "lon": -3.013533
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 24 recorded traces."
+  },
+  {
+   "name": "Mold Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.0532,
+    "lon": -3.008284
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 24 recorded traces."
+  },
+  {
+   "name": "Ruthin Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.043961,
+    "lon": -3.020117
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 24 recorded traces."
+  },
+  {
+   "name": "Watery Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.046303,
+    "lon": -3.003119
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 24 recorded traces."
+  },
+  {
+   "name": "Wrexham Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.035871,
+    "lon": -3.011305
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 24 recorded traces."
+  },
+  {
+   "name": "Croesnewydd Road roundabout at Rhyd Broughton Lane",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.049275,
+    "lon": -3.013356
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named by the traces: on 19 of 24."
+  },
+  {
+   "name": "Croesnewydd Road signal crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 53.046769,
+    "lon": -3.006496
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Croesnewydd Road, on 21 of 24 traces."
+  },
+  {
+   "name": "Ruthin Road at Croesnewydd Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.043787,
+    "lon": -3.019303
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Ruthin Road (20 of 24 traces) meets Croesnewydd Road (21)."
+  },
+  {
+   "name": "Ruthin Road and Centenary Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 53.043391,
+    "lon": -3.008559
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Ruthin Road, on 20 of 24 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "0 confirmed and 8 likely roads within 1.5 km of the centre, and 4 junctions on them."
+}

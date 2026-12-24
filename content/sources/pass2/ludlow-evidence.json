@@ -1,0 +1,194 @@
+{
+ "centre": "Ludlow",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.36602,
+  "lon": -2.693
+ },
+ "address_checked": "2026-12-22",
+ "address": "Unit 1, The Business Quarter, Eco Park Road, Ludlow SY8 1FD",
+ "address_note": "gov.uk's Find a driving test centre (read 22 December 2026) gives Unit 1, The Business Quarter, Eco Park Road, SY8 1FD; DVSA's position is on Eco Park Road. The older route lists found on other pages leave from Broad Street (an old site) and are not used.",
+ "searches": [
+  "routepov.com/centres/ludlow (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/ludlow-driving-test-routes.html",
+   "why": "An older route list that leaves from Broad Street, not the current site. No road counted from it."
+  },
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Herefordshire/Ludlow",
+   "why": "An older route list that leaves from Broad Street, not the current site. No road counted from it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/ludlow",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Eco Park Road",
+    "Sheet Road",
+    "Ludlow Bypass",
+    "Ludlow Road",
+    "Temeside",
+    "Bull Ring",
+    "Caynham Road",
+    "Corve Street"
+   ],
+   "note": "10 GPS traces of real tests, all starting and finishing at the centre. The page lists its eight most used roads: Eco Park Road and Sheet Road 10 of 10, Ludlow Bypass and Ludlow Road 7, Temeside 6, Bull Ring, Caynham Road and Corve Street 5."
+  }
+ ],
+ "places": [
+  {
+   "name": "Eco Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.365466,
+    "lon": -2.693201
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Sheet Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.364589,
+    "lon": -2.694179
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Ludlow Bypass",
+   "kind": "road",
+   "map": {
+    "lat": 52.364815,
+    "lon": -2.694561
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Ludlow Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.382214,
+    "lon": -2.68285
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Temeside",
+   "kind": "road",
+   "map": {
+    "lat": 52.363095,
+    "lon": -2.702977
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 10 traces."
+  },
+  {
+   "name": "Bull Ring",
+   "kind": "road",
+   "map": {
+    "lat": 52.367971,
+    "lon": -2.717531
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Caynham Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.345458,
+    "lon": -2.68616
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Corve Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.368964,
+    "lon": -2.717928
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Eco Park Road at Sheet Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.36443,
+    "lon": -2.693324
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Ludlow Bypass and Sheet Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.364592,
+    "lon": -2.694707
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet at the roundabout."
+  },
+  {
+   "name": "Temeside at Weeping Cross Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 52.364825,
+    "lon": -2.710875
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the end of the traced Temeside."
+  }
+ ],
+ "unmatched": [],
+ "summary": "8 likely roads, none confirmed; 3 likely junctions. One source."
+}

@@ -1,0 +1,586 @@
+{
+ "centre": "High Wycombe",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.61325,
+  "lon": -0.77071
+ },
+ "address_checked": "2026-12-22",
+ "address": "High Wycombe Driving Test Centre, Holiday Inn, Junction 4, Handy Cross Roundabout, High Wycombe HP11 1TL",
+ "address_note": "gov.uk's Find a driving test centre gives this address (read 2026-12-22); DVSA's position (3,891 tests) is by John Hall Way at the Handy Cross roundabout, on all 20 of routepov.com's traces. The free route sheets on drivingtesttips.biz start from an older site (Wellington Road, about 1.5 km north), and the other addresses seen in pass 1 are not the listed one.",
+ "searches": [
+  "gov.uk Find a driving test centre (HP11 1TL, 2026-12-22)",
+  "routepov.com/centres/high-wycombe (2026-12-22)",
+  "drivingtesttips.biz high-wycombe route sheets (2026-12-22)",
+  "YouTube \"High Wycombe driving test route\" (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "name": "steerclear (YouTube)",
+   "why": "made from the practice routes of an app that sells routes"
+  },
+  {
+   "name": "Maidenhead Driving School, Jeff Driving UK (YouTube)",
+   "why": "first-hand drives from the present centre, but the titles name places (Marlow, Lane End, Sands), and the descriptions no roads"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/high-wycombe",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "John Hall Way",
+    "Handy Cross Roundabout",
+    "Marlow Hill",
+    "Marlow Road",
+    "New Road",
+    "West Wycombe Road",
+    "Crendon Street",
+    "Hughenden Road"
+   ],
+   "note": "20 GPS traces of real tests. Roads used most: John Hall Way 20, Handy Cross Roundabout 16, Marlow Hill 14, Marlow Road 13, New Road 10, West Wycombe Road 9, Crendon Street 7, Hughenden Road 7 (of 20). Only the page's own road counts are used: its route pages are closed to automated reading and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (free route sheets; intensivelessons.co.uk repeats them, counted once)",
+   "url": "https://www.drivingtesttips.biz/high-wycombe-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Wellington Road",
+    "Lancaster Road",
+    "Desborough Avenue",
+    "Hithercroft Road",
+    "Littleworth Road",
+    "Narrow Lane",
+    "Coates Lane",
+    "Green Hill",
+    "Brands Hill Avenue",
+    "Green Road",
+    "Kingshill Road",
+    "Four Ashes Road",
+    "Cryers Hill",
+    "Valley Road",
+    "Hughenden Road",
+    "Glenisters Road",
+    "Temple Street",
+    "Lilys Walk",
+    "Desborough Road",
+    "Hughenden Avenue",
+    "Brunel Road",
+    "Telford Way",
+    "Tancred Road",
+    "Disraeli Crescent",
+    "Wyndham Avenue",
+    "Conningsby Road",
+    "Roberts Road",
+    "Benjamin Road",
+    "Priory Road",
+    "Amersham Hill",
+    "Lucas Road",
+    "Totteridge Road",
+    "Bowerdean Road",
+    "Gordon Road",
+    "London Road",
+    "Abbey Way",
+    "Marlow Hill",
+    "Marlow Road",
+    "Queen Alexandra Road",
+    "Rutland Street",
+    "Wendover Street",
+    "West End Street",
+    "West Wycombe Road",
+    "Oxford Road",
+    "Queen Victoria Road",
+    "Easton Street",
+    "Healey Avenue",
+    "Wingate Avenue",
+    "Hatters Lane",
+    "Abbey Barn Road",
+    "Abbey Barn Lane",
+    "Heath End Road",
+    "Daws Hill Lane",
+    "Carver Hill Road",
+    "Shelley Road",
+    "Wordsworth Road",
+    "Desborough Park Road",
+    "Abercromby Avenue",
+    "Eaton Avenue",
+    "Mill End Road",
+    "New Road",
+    "Ash Road",
+    "Havenfield Road",
+    "Sycamore Road",
+    "Cressex Road",
+    "John Hall Way",
+    "Coronation Road",
+    "Crendon Street",
+    "Guinions Road",
+    "Micklefield Road",
+    "Abbey Way (Flyover)",
+    "Queen Victoria Street.",
+    "A40 London Road",
+    "Bookerhill Road",
+    "Dashwood Avenue",
+    "Lindsay Avenue",
+    "Oakridge Road",
+    "Desborough Street",
+    "Victoria Street",
+    "Queen Victoria Street",
+    "Turnpike Road",
+    "Oak Crescent",
+    "Holmers Farm Road",
+    "Horns Lane",
+    "Lane End Road",
+    "Copyground Lane",
+    "Green Street",
+    "Garratts Way",
+    "Cryers Hill Road",
+    "Suffield Road",
+    "Pretoria Road",
+    "Terry Road",
+    "Amersham Road",
+    "Chadwick Street"
+   ],
+   "note": "10 free route sheets, from the older Wellington Road site: evidence for roads further out only, never for how a test leaves or returns."
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Navigator Driver Training (instructor, YouTube: a drive of the Marlow test route from the present centre)",
+   "url": "https://www.youtube.com/watch?v=_O38PKtw7t0",
+   "published": "2026-01",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Crest Road",
+    "New Road",
+    "Chapel Lane",
+    "Marlow Hill",
+    "Abbey Way",
+    "Coronation Road"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Handy Cross Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.613285,
+    "lon": -0.769718
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 20 recorded traces."
+  },
+  {
+   "name": "John Hall Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.613482,
+    "lon": -0.76992
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 20 recorded traces."
+  },
+  {
+   "name": "Marlow Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.613714,
+    "lon": -0.767562
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "On 14 of 20 recorded traces."
+  },
+  {
+   "name": "Marlow Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.615612,
+    "lon": -0.768247
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 13 of 20 recorded traces."
+  },
+  {
+   "name": "New Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.616658,
+    "lon": -0.782988
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 20 recorded traces."
+  },
+  {
+   "name": "Ash Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.618749,
+    "lon": -0.786907
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bookerhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.623993,
+    "lon": -0.787731
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carver Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.622238,
+    "lon": -0.762941
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Coronation Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.621177,
+    "lon": -0.777835
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Cressex Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.616089,
+    "lon": -0.773341
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crest Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.613409,
+    "lon": -0.772416
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Daws Hill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.61991,
+    "lon": -0.759219
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Desborough Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.618039,
+    "lon": -0.767115
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Havenfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.618211,
+    "lon": -0.786872
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lancaster Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.619423,
+    "lon": -0.769488
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lane End Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.626357,
+    "lon": -0.79281
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Oak Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.617397,
+    "lon": -0.787006
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shelley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.624125,
+    "lon": -0.759956
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sycamore Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.617071,
+    "lon": -0.785155
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Turnpike Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.617182,
+    "lon": -0.780825
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wordsworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.622443,
+    "lon": -0.758541
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "John Hall Way and Crest Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.613789,
+    "lon": -0.772663
+   },
+   "sources": [
+    "s1",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: Crest Road (the video) meets John Hall Way (20 of 20 traces)."
+  },
+  {
+   "name": "John Hall Way roundabout at Holmers Farm Way",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.613699,
+    "lon": -0.778826
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on John Hall Way, on every trace."
+  },
+  {
+   "name": "Cressex Road and Coronation Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.616259,
+    "lon": -0.778392
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Cressex Road at Marlow Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.615469,
+    "lon": -0.76841
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Marlow Road and Marlow Hill lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.618254,
+    "lon": -0.76232
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: Marlow Road (13 of 20 traces) meets Marlow Hill (14)."
+  }
+ ],
+ "unmatched": [
+  "West Wycombe Road",
+  "Crendon Street",
+  "Hughenden Road",
+  "Wellington Road",
+  "Hithercroft Road",
+  "Littleworth Road",
+  "Narrow Lane",
+  "Coates Lane",
+  "Green Hill",
+  "Brands Hill Avenue",
+  "Green Road",
+  "Kingshill Road",
+  "Four Ashes Road",
+  "Cryers Hill",
+  "Valley Road",
+  "Glenisters Road",
+  "Temple Street",
+  "Lilys Walk",
+  "Desborough Road",
+  "Hughenden Avenue",
+  "Brunel Road",
+  "Telford Way",
+  "Tancred Road",
+  "Disraeli Crescent",
+  "Wyndham Avenue",
+  "Conningsby Road",
+  "Roberts Road",
+  "Benjamin Road",
+  "Priory Road",
+  "Amersham Hill",
+  "Lucas Road",
+  "Totteridge Road",
+  "Bowerdean Road",
+  "Gordon Road",
+  "London Road",
+  "Abbey Way",
+  "Queen Alexandra Road",
+  "Rutland Street",
+  "Wendover Street",
+  "West End Street",
+  "Oxford Road",
+  "Queen Victoria Road",
+  "Easton Street",
+  "Healey Avenue",
+  "Wingate Avenue",
+  "Hatters Lane",
+  "Abbey Barn Road",
+  "Abbey Barn Lane",
+  "Heath End Road",
+  "Desborough Park Road",
+  "Abercromby Avenue",
+  "Eaton Avenue",
+  "Mill End Road",
+  "Guinions Road",
+  "Micklefield Road",
+  "Abbey Way (Flyover)",
+  "Queen Victoria Street.",
+  "A40 London Road",
+  "Dashwood Avenue",
+  "Lindsay Avenue",
+  "Oakridge Road",
+  "Desborough Street",
+  "Victoria Street",
+  "Holmers Farm Road",
+  "Horns Lane",
+  "Copyground Lane",
+  "Green Street",
+  "Garratts Way",
+  "Cryers Hill Road",
+  "Suffield Road",
+  "Pretoria Road",
+  "Terry Road",
+  "Amersham Road",
+  "Chadwick Street",
+  "Chapel Lane"
+ ],
+ "summary": "4 confirmed and 17 likely roads within 1.5 km of the centre, and 5 junctions on them."
+}

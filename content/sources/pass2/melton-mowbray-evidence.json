@@ -1,0 +1,194 @@
+{
+ "centre": "Melton Mowbray",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.76958,
+  "lon": -0.89313
+ },
+ "address_checked": "2026-12-22",
+ "address": "Melton Mowbray Driving Test Centre, Phoenix House, Nottingham Road, Melton Mowbray LE13 0UL",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives Phoenix House, Nottingham Road, Melton Mowbray, LE13 0UL; DVSA's position (content/centres/test-centres.json, 2,486 tests, LE13 0UL) is there, where OpenStreetMap marks a DVSA Driving Test Centre; routepov.com gives the same address. The way in (OSM ways 1107339627 and 426564621) is named \"Driving Test Centre\" in our copy.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/melton-mowbray (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/melton-mowbray",
+   "published": "traces 2025 to 2026; page updated 17 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Nottingham Road",
+    "Pork Pie Way",
+    "Saxby Road",
+    "Burton Road",
+    "Burton Street",
+    "Norman Way",
+    "Scalford Road",
+    "Wilton Road"
+   ],
+   "note": "7 GPS traces of real tests. The page lists the eight roads used most: Nottingham Road 7, Pork Pie Way 7, Saxby Road 6, Burton Road 5, Burton Street 5, Norman Way 4, Scalford Road 4, Wilton Road 4 (of 7)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Nottingham Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.769064,
+    "lon": -0.892199,
+    "osm": "way/221955346"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Pork Pie Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.764196,
+    "lon": -0.858241,
+    "osm": "way/1514824223"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 7 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Saxby Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.765286,
+    "lon": -0.878978,
+    "osm": "way/388908386"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 7 traces."
+  },
+  {
+   "name": "Burton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.761147,
+    "lon": -0.884038,
+    "osm": "way/66666222"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Burton Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.763634,
+    "lon": -0.885362,
+    "osm": "way/371632510"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Norman Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.766869,
+    "lon": -0.886138,
+    "osm": "way/4217671"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 7 traces."
+  },
+  {
+   "name": "Scalford Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.771517,
+    "lon": -0.887582,
+    "osm": "way/221951956"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 7 traces."
+  },
+  {
+   "name": "Wilton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.765642,
+    "lon": -0.889457,
+    "osm": "way/100126583"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 7 traces."
+  },
+  {
+   "name": "Nottingham Road and Norman Way lights",
+   "kind": "junction",
+   "map": {
+    "lat": 52.766815,
+    "lon": -0.890095
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Norman Way and Scalford Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 52.766927,
+    "lon": -0.888051
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Nottingham Road, the lights at the test centre",
+   "kind": "junction",
+   "map": {
+    "lat": 52.769509,
+    "lon": -0.892713
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the way in to the centre meets a traced road."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 7 recorded traces, few; the page lists only the eight used most) and 3 junctions where they meet. Nothing confirmed."
+}
