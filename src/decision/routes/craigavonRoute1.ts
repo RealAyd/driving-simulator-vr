@@ -265,9 +265,9 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'carn-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (third exit)',
+      title:'Roundabout, turn right (fourth exit)',
       where:'Carn Road at the Carn Roundabout, right on to Carn Road',
-      instruction:'At the roundabout, take the third exit, please.',
+      instruction:'At the roundabout, take the fourth exit, please.',
       instructAt:p(-194.5,-233.0),
       starts:[{actor:'carn-roundabout-car',at:p(-194.5,-233.0),delay:0}],
       endAt:p(-248.2,-226.6),
@@ -285,7 +285,7 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the third exit.'}},
+              message:'Signal right on the approach: you are taking the fourth exit.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
