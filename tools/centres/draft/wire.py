@@ -8,15 +8,15 @@ p='src/decision/routes/index.ts';s=open(p).read()
 imp=f"import {{{const}}} from './{camel}Route1';\n"
 if imp not in s:
     i=s.index('\n',s.rindex("import {"))+1;s=s[:i]+imp+s[i:]
-if not re.search(rf'[ ,]{const}[\],]',s):
-    a='];\n/** The decision mock test routes';assert s.count(a)==1;s=s.replace(a,f',\n  {const}'+a)
+if not re.search(rf"\b{const}\b",s[s.index('AUTHORED_ROUTES'):]):
+    s=s.replace("];\n/** The decision mock test routes",f",\n  {const}];\n/** The decision mock test routes",1)
 open(p,'w').write(s)
 keys=json.load(open(outf))['aheadKeys']
 p='tests/unit/decision.test.ts';s=open(p).read()
 add=''.join(f",'{rid}:{k}'" for k in keys if f"'{rid}:{k}'" not in s)
 if add:
     a="'guildford-1:woking-roundabout'"
-    assert s.count(a)==1;s=s.replace(a,a+add);open(p,'w').write(s)
+    assert a in s;s=s.replace(a,a+add);open(p,'w').write(s)
 if listed=='1':
     p='src/decision/routeCentres.ts';s=open(p).read()
     key=slug if re.fullmatch(r'[a-z]+',slug) else f"'{slug}'"
@@ -24,7 +24,8 @@ if listed=='1':
         s=re.sub(r"'\n\};",lambda m:f"',{key}:'{name}'\n}};",s,1);open(p,'w').write(s)
     p='sim/index.html';s=open(p).read()
     if f'data-decision-route="{rid}"' not in s:
-        m=re.search(r'\n( *<button class="choice" type="button" data-decision-route="warwick-wedgenock-house-1"[^\n]*)\n',s)
-        b=m.group(1).replace('warwick-wedgenock-house-1',rid).replace('--c:#c084fc',f'--c:{colour}').replace('<b>Warwick route 1</b>',f'<b>{label} route 1</b>')
+        m=re.search(r'\n( *<button class="choice" type="button" data-decision-route="swindon-1"[^\n]*)\n',s)
+        b=re.sub(r'--c:#[0-9a-f]+',f'--c:{colour}',m.group(1).replace('swindon-1',rid)).replace('Swindon',label)
+        m=list(re.finditer(r'\n *<button class="choice" type="button" data-decision-route=[^\n]*\n',s))[-1]
         s=s[:m.end()]+b+'\n'+s[m.end():];open(p,'w').write(s)
 print('wired',rid,'listed' if listed=='1' else 'unlisted','ahead',keys)

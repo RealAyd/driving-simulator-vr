@@ -1,0 +1,198 @@
+{
+ "centre": "Stornoway",
+ "status": "ok",
+ "centre_position": {
+  "lat": 58.20779,
+  "lon": -6.39111
+ },
+ "address_checked": "2026-12-23",
+ "address": "Stornoway Driving Test Centre, Fishermans Mission, 1 Quay Street, Stornaway, Isle of Lewis, HS1 2XX",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/stornoway (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/stornoway",
+   "published": "routes last updated 30 October 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Ceann a' Bhàigh",
+    "Mol a Deas",
+    "Mol a Tuath",
+    "Rathad MhicAmhlaidh",
+    "Rathad MhicAnndra",
+    "Rathad Pheirseabhail",
+    "Rathad Shanndabhaig",
+    "Sràid Chrombail"
+   ],
+   "note": "5 recorded traces of real tests. Roads used most: Ceann a' Bhàigh 5, Mol a Deas 5, Mol a Tuath 5, Rathad MhicAmhlaidh 5, Rathad MhicAnndra 5, Rathad Pheirseabhail 5, Rathad Shanndabhaig 5, Sràid Chrombail 5 (of 5). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Ceann a' Bhàigh",
+   "kind": "road",
+   "map": {
+    "lat": 58.213841,
+    "lon": -6.386256
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Mol a Deas",
+   "kind": "road",
+   "map": {
+    "lat": 58.207578,
+    "lon": -6.391145
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Mol a Tuath",
+   "kind": "road",
+   "map": {
+    "lat": 58.20842,
+    "lon": -6.39064
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Rathad MhicAmhlaidh",
+   "kind": "road",
+   "map": {
+    "lat": 58.216338,
+    "lon": -6.385944
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Rathad MhicAnndra",
+   "kind": "road",
+   "map": {
+    "lat": 58.213756,
+    "lon": -6.367569
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Rathad Pheirseabhail",
+   "kind": "road",
+   "map": {
+    "lat": 58.218438,
+    "lon": -6.379832
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Rathad Shanndabhaig",
+   "kind": "road",
+   "map": {
+    "lat": 58.208608,
+    "lon": -6.379424
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Sràid Chrombail",
+   "kind": "road",
+   "map": {
+    "lat": 58.208086,
+    "lon": -6.388025
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Mol a Deas crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 58.207997,
+    "lon": -6.387494
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a signal crossing on a traced road."
+  },
+  {
+   "name": "Rathad Pheirseabhail roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 58.219432,
+    "lon": -6.386198
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Rathad Shanndabhaig mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 58.208617,
+    "lon": -6.381423
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the end of a traced road."
+  },
+  {
+   "name": "Rathad Pheirseabhail at Rathad MhicLeoid",
+   "kind": "junction",
+   "map": {
+    "lat": 58.218435,
+    "lon": -6.379837
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a side road off a traced road."
+  }
+ ],
+ "unmatched": [],
+ "summary": "8 roads likely from one source with 5 traces, all on every trace; junctions are our reading of where traced roads meet."
+}

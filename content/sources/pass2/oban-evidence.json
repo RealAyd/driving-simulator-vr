@@ -1,0 +1,555 @@
+{
+ "centre": "Oban",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.41101,
+  "lon": -5.47486
+ },
+ "address_checked": "2026-12-23",
+ "address": "Oban Driving Test Centre, Cameron House, Albany Street, Oban, PA34 4AE",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/oban (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Oban (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/oban",
+   "published": "routes last updated 9 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Albany Street",
+    "Glenshellach Road",
+    "Shore Street",
+    "Lochavullin Road",
+    "Soroba Road",
+    "Combie Street",
+    "Glenshellach Terrace",
+    "Glencruitten Road"
+   ],
+   "note": "10 recorded traces of real tests. Roads used most: Albany Street 10, Glenshellach Road 9, Shore Street 9, Lochavullin Road 8, Soroba Road 8, Combie Street 7, Glenshellach Terrace 7, Glencruitten Road 6 (of 10). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Oban",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Albany Street",
+    "Mossfield Avenue",
+    "Mossfield Drive",
+    "Quarry Road",
+    "Sinclair Drive",
+    "Soroba Road",
+    "McCaig Road",
+    "Lonan Drive",
+    "Nant Drive",
+    "George Street",
+    "Corran Esplanade",
+    "William Street",
+    "Glenshellach Terrace",
+    "High Street",
+    "Combie Street",
+    "Knipoch Place",
+    "Corran Brae",
+    "Dunollie Road",
+    "Deanery Brae",
+    "Dalriach Road",
+    "Croft Road",
+    "Millpark Road",
+    "Lynn Road",
+    "Lochavullin Road",
+    "Market Street",
+    "Station Road",
+    "Longsdale Crescent",
+    "Longsdale Road"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Albany Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.411216,
+    "lon": -5.474128
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Glenshellach Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.403426,
+    "lon": -5.478025
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Shore Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.411921,
+    "lon": -5.474038
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Lochavullin Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.409596,
+    "lon": -5.471246
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Soroba Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.410073,
+    "lon": -5.469631
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Combie Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.411228,
+    "lon": -5.470314
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Glenshellach Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 56.409878,
+    "lon": -5.474784
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Glencruitten Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.410299,
+    "lon": -5.469334
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 10 traces."
+  },
+  {
+   "name": "Argyll Square",
+   "kind": "roundabout",
+   "map": {
+    "lat": 56.412054,
+    "lon": -5.472294
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the one-way square where Shore Street, Albany Street and Combie Street, all traced, meet."
+  },
+  {
+   "name": "Combie Street crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 56.410697,
+    "lon": -5.46981
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Soroba Road at Lynn Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 56.407113,
+    "lon": -5.469128
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Lochavullin Road at Glenshellach Road",
+   "kind": "junction",
+   "map": {
+    "lat": 56.406376,
+    "lon": -5.476094
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Mossfield Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 56.409481,
+    "lon": -5.462329
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mossfield Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.408968,
+    "lon": -5.464234
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Quarry Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.408728,
+    "lon": -5.466902
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Sinclair Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.40863,
+    "lon": -5.468274
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "McCaig Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.403604,
+    "lon": -5.464325
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Lonan Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.400718,
+    "lon": -5.465744
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Nant Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.403479,
+    "lon": -5.45994
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "George Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.413058,
+    "lon": -5.472029
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Corran Esplanade",
+   "kind": "road",
+   "map": {
+    "lat": 56.41483,
+    "lon": -5.47332
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "William Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.416514,
+    "lon": -5.473195
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.41178,
+    "lon": -5.471599
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Knipoch Place",
+   "kind": "road",
+   "map": {
+    "lat": 56.408063,
+    "lon": -5.462966
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Corran Brae",
+   "kind": "road",
+   "map": {
+    "lat": 56.421497,
+    "lon": -5.47633
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dunollie Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.417578,
+    "lon": -5.473368
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Deanery Brae",
+   "kind": "road",
+   "map": {
+    "lat": 56.420153,
+    "lon": -5.47094
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dalriach Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.416125,
+    "lon": -5.471378
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Croft Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.421054,
+    "lon": -5.469559
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Millpark Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.404849,
+    "lon": -5.472711
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Lynn Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.407649,
+    "lon": -5.470502
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Market Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.410981,
+    "lon": -5.47104
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.41237,
+    "lon": -5.473009
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Longsdale Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 56.42009,
+    "lon": -5.464451
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Longsdale Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.416696,
+    "lon": -5.463376
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Shore Rd",
+  "Combie Rd",
+  "Glencrutten Drive",
+  "Drimvargibu Rd",
+  "Miller St",
+  "Longdale Rd",
+  "Corbie St",
+  "Soroba St",
+  "Hospital Rd",
+  "Lochside Rd"
+ ],
+ "summary": "Roads named by both sources are confirmed; 10 traces and an older list. A second route could use George Street, Dunollie Road and Corran Esplanade."
+}

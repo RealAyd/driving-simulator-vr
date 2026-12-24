@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 554023800,
+  "k": "name",
+  "v": "Easter Street",
+  "why": "The middle of Easter Street through the market place has no name on the map: named so the planner can go through it."
+ }
+]

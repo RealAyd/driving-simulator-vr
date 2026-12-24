@@ -27,12 +27,6 @@ Positions are scene metres (x east, z south). `s` is metres along the planned ro
 9. `tools/centres/draft/finish.sh <slug> <build-dir>`
    Route map PNG, the route's entry merged into `src/decision/routeEvidence.json`, and the ROUTES.md table (`table.py`). Expects `spec.json` and `spec.out.json` in the build dir.
 
-## Quicker: search, place, finish (rows 189 to 211)
-
-1. `node tools/centres/draft/loops.mjs <scene> <x,z,hdg> "<traced|roads>" [min km] [max km] [seeds] [osm]` finds loops from the start and back on the traced roads, clear of islands. `JSON_OUT=<file>` saves them.
-2. `node tools/centres/draft/auto.mjs <plan.json> <spec.json>` tries every place on a loop as a challenge and keeps the best mix 300 m apart. Read it before using it.
-3. `python3 tools/centres/draft/fin.py <facts.json>` writes the route, evidence file and `index.ts` entry, and runs the checker. `docs.py` writes ROUTES.md and HOW_WE_BUILT_IT.md.
-
 Others: `evidence.py <ev.json>` writes `content/sources/pass2/<slug>-evidence.json` from a short spec (see its docstring); `sentences.mjs <route-id>...` lists instructions no other route says and whether a voice clip exists; `govuk.py <postcode>` prints the centres gov.uk lists; `lib.mjs` is shared helpers.
 
 ## The spec for gen.mjs

@@ -1,0 +1,138 @@
+{
+ "centre": "Callander",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.24136,
+  "lon": -4.21777
+ },
+ "address_checked": "2026-12-23",
+ "address": "Callander Driving Test Centre, Callander Youth Hostel, 6 Bridgend, Callander, FK17 8AG",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/callander (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/callander",
+   "published": "routes last updated 10 December 2024",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Lubnaig Drive",
+    "Main Street",
+    "Bridge of Teith",
+    "Bridge Street",
+    "Stirling Road",
+    "Balkerach Street",
+    "Cuthil Brae",
+    "Ballinton Road"
+   ],
+   "note": "8 recorded traces of real tests. Roads used most: Lubnaig Drive 8, Main Street 6, Bridge of Teith 4, Bridge Street 4, Stirling Road 4, Balkerach Street 2, Cuthil Brae 2, Ballinton Road 1 (of 8). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Lubnaig Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.23741,
+    "lon": -4.215067
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 8 traces."
+  },
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.243791,
+    "lon": -4.214921
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 8 traces."
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.242688,
+    "lon": -4.217236
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 8 traces."
+  },
+  {
+   "name": "Stirling Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.240612,
+    "lon": -4.202684
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 8 traces."
+  },
+  {
+   "name": "Bridge Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 56.244148,
+    "lon": -4.216219
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Glen Gardens at Livingstone Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 56.241309,
+    "lon": -4.199681
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: one turn from Stirling Road, a traced road."
+  },
+  {
+   "name": "Bracklinn Road at Main Street",
+   "kind": "junction",
+   "map": {
+    "lat": 56.242154,
+    "lon": -4.208266
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Bridge of Teith",
+  "Balkerach Street",
+  "Cuthil Brae",
+  "Ballinton Road"
+ ],
+ "summary": "8 roads likely from one source with 8 traces; junctions are our reading of where traced roads meet. A second route could go south by the two mini-roundabouts and Lubnaig Drive."
+}

@@ -1,0 +1,38 @@
+{
+ "centre": "Isle of Mull",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.51729,
+  "lon": -5.94498
+ },
+ "address_checked": "2026-12-23",
+ "address": "Isle of Mull Driving Test Centre, Post Office, Salen, Isle of Mull, PA72 6JD",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Isle-of-Mull (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Isle-of-Mull",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [],
+ "unmatched": [
+  "Craignure Rd",
+  "Service Rd",
+  "Tobermory Rd",
+  "Ulva Ferry Rd",
+  "Aros Drive"
+ ],
+ "summary": "Blocked: the only published source is one older route list, and none of its road names (Craignure Rd, Tobermory Rd, Ulva Ferry Rd) is on the map; round Salen, where the test centre is, the only loop is 1.1 km, too short for seven challenges"
+}

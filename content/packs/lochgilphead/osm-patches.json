@@ -1,0 +1,48 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 25389139,
+  "k": "name",
+  "v": "A83",
+  "why": "A short unnamed link of the A83 at the A816 mini-roundabout: the route planner will not route through an unnamed way under 40 m, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1231741476,
+  "k": "name",
+  "v": "A83",
+  "why": "A short unnamed link of the A83 at the A816 mini-roundabout: the route planner will not route through an unnamed way under 40 m, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 25389140,
+  "k": "name",
+  "v": "A83",
+  "why": "A short unnamed link of the A83 at the A816 mini-roundabout: the route planner will not route through an unnamed way under 40 m, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1149179930,
+  "k": "name",
+  "v": "A83",
+  "why": "A short unnamed link of the A83 at the A816 mini-roundabout: the route planner will not route through an unnamed way under 40 m, so it takes its road number."
+ },
+ {
+  "op": "drop-tag",
+  "type": "way",
+  "id": 1231741477,
+  "k": "highway",
+  "why": "The A83's last few metres to the middle of the mini-roundabout: they lie wholly inside the junction, and the planner drove them out and back. Without them the road beyond meets the junction itself."
+ },
+ {
+  "op": "move-node",
+  "id": 1505208730,
+  "lat": 56.03748276,
+  "lon": -5.44139408,
+  "why": "The A83's end brought on to the mini-roundabout, in place of the few metres taken out."
+ }
+]

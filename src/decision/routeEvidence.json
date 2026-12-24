@@ -3361,5 +3361,352 @@
    "kinmundy-roundabout",
    "meethill-roundabout"
   ]
+ },
+ "lerwick-1": {
+  "share": 0.59,
+  "known": 4,
+  "challenges": [
+   "harald-right",
+   "south-crossing",
+   "south-roundabout",
+   "harald-into"
+  ]
+ },
+ "kelso-1": {
+  "share": 0.55,
+  "known": 4,
+  "challenges": [
+   "yetholm-right",
+   "square-right",
+   "coldstream-roundabout",
+   "rotary-crossing"
+  ]
+ },
+ "orkney-1": {
+  "share": 0.74,
+  "known": 4,
+  "challenges": [
+   "ayre-roundabout",
+   "burgh-mini",
+   "junction-mini",
+   "grainshore-roundabout"
+  ]
+ },
+ "arbroath-1": {
+  "share": 0.63,
+  "known": 4,
+  "challenges": [
+   "westway-left",
+   "arbirlot-right",
+   "infirmary-mini",
+   "westway-crossing"
+  ]
+ },
+ "buckie-1": {
+  "share": 0.78,
+  "known": 5,
+  "challenges": [
+   "cathcart-lights",
+   "cameron-right",
+   "steinbeck-right",
+   "fairway-roundabout",
+   "high-street-lights"
+  ]
+ },
+ "stranraer-1": {
+  "share": 0.83,
+  "known": 5,
+  "challenges": [
+   "ladies-right",
+   "ladies-emerge",
+   "london-roundabout",
+   "stoneykirk-roundabout",
+   "harbour-crossing"
+  ]
+ },
+ "grantown-on-spey-1": {
+  "share": 0.85,
+  "known": 3,
+  "challenges": [
+   "forest-lights",
+   "grant-right",
+   "spey-lights"
+  ]
+ },
+ "stornoway-1": {
+  "share": 0.56,
+  "known": 4,
+  "challenges": [
+   "beach-crossing",
+   "sandwick-mini",
+   "perceval-roundabout",
+   "macleod-right"
+  ]
+ },
+ "isle-of-skye-portree-1": {
+  "share": 0.85,
+  "known": 4,
+  "challenges": [
+   "liseagaraidh-left",
+   "woodpark-roundabout",
+   "bridge-right",
+   "dunvegan-lights"
+  ]
+ },
+ "forfar-1": {
+  "share": 0.73,
+  "known": 5,
+  "challenges": [
+   "new-road-lights",
+   "glamis-right",
+   "castle-mini",
+   "high-crossing",
+   "east-port-lights"
+  ]
+ },
+ "fort-william-1": {
+  "share": 0.6,
+  "known": 4,
+  "challenges": [
+   "an-aird-roundabout",
+   "glen-nevis-mini",
+   "belford-crossing",
+   "bypass-roundabout"
+  ]
+ },
+ "isles-of-scilly-1": {
+  "share": 0.77,
+  "known": 4,
+  "challenges": [
+   "thomas-right",
+   "carn-right",
+   "old-town-right",
+   "well-right"
+  ]
+ },
+ "mallaig-1": {
+  "share": 0.87,
+  "known": 4,
+  "challenges": [
+   "east-bay-left",
+   "east-bay-zebra",
+   "harbour-roundabout",
+   "terrace-right"
+  ]
+ },
+ "hawick-1": {
+  "share": 0.93,
+  "known": 5,
+  "challenges": [
+   "burns-right",
+   "burnfoot-crossing",
+   "north-bridge-roundabout",
+   "hamilton-left",
+   "queens-right"
+  ]
+ },
+ "barra-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "bhrianan-right",
+   "main-right",
+   "square-left"
+  ]
+ },
+ "oban-1": {
+  "share": 0.93,
+  "known": 5,
+  "challenges": [
+   "argyll-roundabout",
+   "combie-crossing",
+   "lynn-lights",
+   "glenshellach-right",
+   "high-street-left"
+  ]
+ },
+ "banff-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "high-crossing",
+   "bellevue-mini",
+   "whinhill-right",
+   "tannery-roundabout"
+  ]
+ },
+ "wick-1": {
+  "share": 0.71,
+  "known": 5,
+  "challenges": [
+   "north-left",
+   "bridge-lights",
+   "cliff-lights",
+   "station-mini",
+   "church-right"
+  ]
+ },
+ "dunoon-1": {
+  "share": 0.79,
+  "known": 5,
+  "challenges": [
+   "highland-right",
+   "rankins-right",
+   "fir-brae-right",
+   "ferry-right",
+   "highland-into"
+  ]
+ },
+ "thurso-1": {
+  "share": 0.99,
+  "known": 4,
+  "challenges": [
+   "pennyland-left",
+   "castlegreen-right",
+   "traill-lights",
+   "castlegreen-into"
+  ]
+ },
+ "newton-stewart-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "wigtown-roundabout",
+   "bypass-right",
+   "couan-mini",
+   "station-left"
+  ]
+ },
+ "callander-1": {
+  "share": 0.66,
+  "known": 4,
+  "challenges": [
+   "bridge-lights",
+   "glen-left",
+   "bracklinn-right",
+   "main-lights"
+  ]
+ },
+ "crieff-1": {
+  "share": 0.94,
+  "known": 5,
+  "challenges": [
+   "box-mini",
+   "terrace-left",
+   "king-right",
+   "high-left",
+   "burrell-crossing"
+  ]
+ },
+ "golspie-1": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "back-right",
+   "main-right",
+   "main-crossing",
+   "seaforth-right"
+  ]
+ },
+ "inveraray-1": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "brae-right",
+   "park-right",
+   "front-right"
+  ]
+ },
+ "girvan-1": {
+  "share": 0.58,
+  "known": 4,
+  "challenges": [
+   "piedmont-right",
+   "coalpots-left",
+   "old-street-left",
+   "bridge-lights"
+  ]
+ },
+ "ballater-1": {
+  "share": 0.97,
+  "known": 3,
+  "challenges": [
+   "victoria-right",
+   "craigview-right",
+   "bridge-right"
+  ]
+ },
+ "lochgilphead-1": {
+  "share": 0.7,
+  "known": 4,
+  "challenges": [
+   "manse-right",
+   "argyll-mini",
+   "bishopton-right",
+   "oban-mini"
+  ]
+ },
+ "duns-1": {
+  "share": 0.85,
+  "known": 5,
+  "challenges": [
+   "tannage-right",
+   "currie-left",
+   "berrywell-right",
+   "station-mini",
+   "new-road-right"
+  ]
+ },
+ "kingussie-1": {
+  "share": 0.73,
+  "known": 4,
+  "challenges": [
+   "ruthven-left",
+   "gynack-right",
+   "high-lights",
+   "dunbarry-right"
+  ]
+ },
+ "aberfeldy-1": {
+  "share": 0.95,
+  "known": 6,
+  "challenges": [
+   "kenmore-lights",
+   "kenmore-mini",
+   "taybridge-right",
+   "bank-lights",
+   "square-mini",
+   "crieff-lights"
+  ]
+ },
+ "ullapool-1": {
+  "share": 0.99,
+  "known": 5,
+  "challenges": [
+   "moss-mini",
+   "north-right",
+   "shore-right",
+   "quay-right",
+   "castle-right"
+  ]
+ },
+ "campbeltown-1": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "esplanade-right",
+   "high-left",
+   "millknowe-left",
+   "quay-roundabout"
+  ]
+ },
+ "huntly-1": {
+  "share": 0.98,
+  "known": 3,
+  "challenges": [
+   "market-right",
+   "steven-right",
+   "king-left"
+  ]
  }
 }

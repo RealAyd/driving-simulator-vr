@@ -67,10 +67,10 @@ for(const c of spec.challenges){
     if(c.line!==undefined)lineS=c.line;
     const approachS=lineS-18,dA=P(c.at+25),ch=chain(major),cc=cumOf(ch),J=project(ch,cc,P(c.at+6)),cd=atS(ch,cc,J.s),sign=Math.sign(cd.dx*dA.dx+cd.dz*dA.dz)||1;
     const speed=c.speed??9;let ap;
-    if(c.dir==='left'){const back=Math.min(95,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
-      const on=Math.min(c.run??150,sign>0?cc.at(-1)-J.s-2:J.s-2);ap=c.actorVia?plan(atS(ch,cc,J.s-sign*back),hdg(atS(ch,cc,J.s-sign*back).dx*sign,atS(ch,cc,J.s-sign*back).dz*sign),c.actorVia.map(([x,z])=>({x,z}))):lane(ch,cc,major,J.s-sign*back,J.s+sign*on);
-    }else{const back=Math.min(95,sign>0?cc.at(-1)-J.s-2:J.s-2),on=Math.min(90,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
-      ap=lane(ch,cc,major,J.s+sign*back,J.s-sign*on)}
+    if(c.dir==='left'){const back=Math.min(95,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,c.actorFrom||back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
+      const on=Math.min(c.run??150,sign>0?cc.at(-1)-J.s-2:J.s-2);ap=c.actorFrom?plan({x:c.actorFrom[0],z:c.actorFrom[1]},c.actorFrom[2],c.actorVia.map(([x,z])=>({x,z}))):c.actorVia?plan(atS(ch,cc,J.s-sign*back),hdg(atS(ch,cc,J.s-sign*back).dx*sign,atS(ch,cc,J.s-sign*back).dz*sign),c.actorVia.map(([x,z])=>({x,z}))):lane(ch,cc,major,J.s-sign*back,J.s+sign*on);
+    }else{const back=Math.min(95,sign>0?cc.at(-1)-J.s-2:J.s-2),on=Math.min(90,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,c.actorFrom||back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
+      ap=c.actorFrom?plan({x:c.actorFrom[0],z:c.actorFrom[1]},c.actorFrom[2],c.actorVia.map(([x,z])=>({x,z}))):lane(ch,cc,major,J.s+sign*back,J.s-sign*on)}
     if(!ap){W(`${c.id}: the road user's path cannot be planned`);continue}
     const meet=c.dir==='left'?meetAt(ap,lineS-2,c.at+45):meetAt(ap,lineS,c.at+18,1.5);if(meet===null){let m=1e9,ms=0;const cc2=cumOf(ap);for(let q=0;q<cc2.at(-1);q+=1){const o=project(path,cum,atS(ap,cc2,q),lineS,c.at+18);if(o&&o.d<m){m=o.d;ms=q}}W(`${c.id}: road user never meets the car's way (nearest ${m.toFixed(1)} m at ${ms} m along; its path (${ap[0].x.toFixed(0)},${ap[0].z.toFixed(0)}) to (${ap.at(-1).x.toFixed(0)},${ap.at(-1).z.toFixed(0)}), ${Math.round(cc2.at(-1))} m; line ${Math.round(lineS)} at (${P(lineS).x.toFixed(0)},${P(lineS).z.toFixed(0)}))`);continue}
     const Tm=c.dir==='left'?2.8:3.4;ap=ap.slice();const total=cumOf(ap).at(-1);
@@ -80,7 +80,7 @@ for(const c of spec.challenges){
     const id=vehicle(c,ap,`${c.dir==='left'?'Along':'Along'} ${c.to} from the right, past the end of ${c.from}.`,speed);
     chk(c,P(approachS)&&c.I<approachS-10,`instruction ${Math.round(approachS-c.I)} m before the approach pause`);
     const end=c.end??c.at+50;
-    head=`      turn:'${c.dir}',\n      title:'Emerging, ${c.dir} turn',\n      where:'${st(`${c.leaving?'Leaving the test centre: the':'The'} end of ${c.from}, ${c.dir} on to ${c.to}`)}',\n      instruction:'At the end of the road, turn ${c.dir}, please.',\n      instructAt:${pt(P(c.I))},\n      starts:[{actor:'${id}',at:${pt(P(c.I))},delay:0}],\n      endAt:${pt(P(end))},\n      quiet:[{x:${Math.round(P(lineS).x)},z:${Math.round(P(lineS).z)},radius:18},{x:${Math.round(wl.x)},z:${Math.round(wl.z)},radius:14}],\n`+
+    head=`      turn:'${c.dir}',\n      title:'Emerging, ${c.dir} turn',\n      where:'${st(`${c.leaving?'Leaving the test centre: the':'The'} end of ${c.from}, ${c.dir} on to ${c.to}`)}',\n      instruction:'${c.instruction??`At the end of the road, turn ${c.dir}, please.`}',\n      instructAt:${pt(P(c.I))},\n      starts:[{actor:'${id}',at:${pt(P(c.I))},delay:0}],\n      endAt:${pt(P(end))},\n      quiet:[{x:${Math.round(P(lineS).x)},z:${Math.round(P(lineS).z)},radius:18},{x:${Math.round(wl.x)},z:${Math.round(wl.z)},radius:14}],\n`+
       place3(`approach:{pause:{kind:'moving',at:${pt(P(approachS))}},${frame(0,22)},state:'${st(`On ${c.from}, ${c.to} ahead.`)}'}`,
         `line:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wl)}},${frame(-60,26)},state:'At the give way line.'}`,
         `clear:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wc)}},${frame(c.dir==='left'?10:-10,26)},state:'Still at the give way line.'}`);
@@ -89,12 +89,12 @@ for(const c of spec.challenges){
     rows.push([`Emerging ${c.dir}: ${c.from} on to ${c.to}`,`A ${c.actorName} from the right`,`Mirrors, signal ${c.dir}; look right, give way; look right and left, go`]);
     console.log(`  line ${Math.round(lineS)} approach ${Math.round(approachS)} meet ${Math.round(meet)} m along its path (${Math.round(total)} m planned)`);
   }else if(c.type==='right'){
-    const old=roadAt(place.roads,P(c.at-30)).road,ds=[];for(let s=c.at-50;s<=c.at-30;s+=2)ds.push(polyDist(old.centreline,P(s)));ds.sort((a,b)=>a-b);const b0=ds[ds.length>>1];
-    let stopS=c.at-30;for(let s=c.at-30;s<=c.at+2;s+=.25){if(Math.abs(polyDist(old.centreline,P(s))-b0)<.15)stopS=s;else break}
+    const old=roadAt(place.roads,P(c.roadS??c.at-30)).road,oc=chain(old),ds=[];for(let s=c.at-50;s<=c.at-30;s+=2)ds.push(polyDist(oc,P(s)));ds.sort((a,b)=>a-b);const b0=ds[ds.length>>1];
+    let stopS=c.at-30;for(let s=c.at-30;s<=c.at+2;s+=.25){if(Math.abs(polyDist(oc,P(s))-b0)<.15)stopS=s;else break}
     stopS=c.stop??stopS-1.5;const approachS=stopS-24,d0=P(stopS-10),ch=chain(old),cc=cumOf(ch),J=project(ch,cc,P(stopS)),cd=atS(ch,cc,J.s),sign=Math.sign(cd.dx*d0.dx+cd.dz*d0.dz)||1;
-    const ahead=Math.min(c.ahead??110,sign>0?cc.at(-1)-J.s-2:J.s-2),behind=Math.min(c.behind??110,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,ahead>=55,`only ${Math.round(ahead)} m of ${old.name} beyond the turn`);
+    const ahead=Math.min(c.ahead??110,sign>0?cc.at(-1)-J.s-2:J.s-2),behind=Math.min(c.behind??110,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,c.actorFrom||ahead>=55,`only ${Math.round(ahead)} m of ${old.name} beyond the turn`);
     const speed=c.speed??9;
-    const s0q=atS(ch,cc,J.s+sign*ahead);let ap=c.actorVia?plan(s0q,hdg(-s0q.dx*sign,-s0q.dz*sign),c.actorVia.map(([x,z])=>({x,z}))):(()=>{let x=c.actorExtra??(old.lanes.width<3.3?Math.min(.5,3.3-old.lanes.width+.2):0),p;do{p=lane(ch,cc,old,J.s+sign*ahead,J.s-sign*behind,x);x+=.1}while(c.actorExtra===undefined&&x<.75&&polyDist(p,P(stopS))<2.5);return p})();console.log(`  ${old.name}: lanes ${old.lanes.count} x ${old.lanes.width}; the car ${polyDist(old.centreline,P(stopS)).toFixed(2)} m from the centre line at its stop (usual ${b0.toFixed(2)})`);if(!ap){W(`${c.id}: oncoming path cannot be planned`);continue}
+    const s0q=atS(ch,cc,J.s+sign*ahead);let ap=c.actorFrom?plan({x:c.actorFrom[0],z:c.actorFrom[1]},c.actorFrom[2],c.actorVia.map(([x,z])=>({x,z}))):c.actorVia?plan(s0q,hdg(-s0q.dx*sign,-s0q.dz*sign),c.actorVia.map(([x,z])=>({x,z}))):lane(ch,cc,old,J.s+sign*ahead,J.s-sign*behind,c.actorExtra??(old.lanes.width<3.3?Math.min(.5,3.3-old.lanes.width+.2):0));console.log(`  ${old.name}: lanes ${old.lanes.count} x ${old.lanes.width}; the car ${polyDist(old.centreline,P(stopS)).toFixed(2)} m from the centre line at its stop (usual ${b0.toFixed(2)})`);if(!ap){W(`${c.id}: oncoming path cannot be planned`);continue}
     const meet=meetAt(ap,stopS+3,c.at+25,2.2);if(meet===null){W(`${c.id}: oncoming car never crosses the car's turn`);continue}
     const pass=along(ap,P(stopS));ap=resample(ap.filter((_,i)=>cumOf(ap)[i]<=pass+150));
     const wl=apt(ap,Math.max(0,meet-3.2*speed)),wc=apt(ap,pass+21);
@@ -102,7 +102,7 @@ for(const c of spec.challenges){
     const id=vehicle(c,ap,`Along ${c.road} towards the car waiting to turn right.`,speed);
     chk(c,c.I<approachS-10,`instruction ${Math.round(approachS-c.I)} m before the approach pause`);
     const end=c.end??c.at+28;
-    head=`      turn:'right',\n      title:'Right turn across oncoming traffic',\n      where:'${st(`${c.road}, right into ${c.to}`)}',\n      instruction:'Take the next road on the right, please.',\n      instructAt:${pt(P(c.I))},\n      starts:[{actor:'${id}',at:${pt(P(c.I))},delay:0}],\n      endAt:${pt(P(end))},\n      quiet:[{x:${Math.round(P(stopS).x)},z:${Math.round(P(stopS).z)},radius:14},{x:${Math.round(wl.x)},z:${Math.round(wl.z)},radius:22},{x:${Math.round(P(c.I).x)},z:${Math.round(P(c.I).z)},radius:16}],\n`+
+    head=`      turn:'right',\n      title:'Right turn across oncoming traffic',\n      where:'${st(`${c.road}, right into ${c.to}`)}',\n      instruction:'${c.instruction??'Take the next road on the right, please.'}',\n      instructAt:${pt(P(c.I))},\n      starts:[{actor:'${id}',at:${pt(P(c.I))},delay:0}],\n      endAt:${pt(P(end))},\n      quiet:[{x:${Math.round(P(stopS).x)},z:${Math.round(P(stopS).z)},radius:14},{x:${Math.round(wl.x)},z:${Math.round(wl.z)},radius:22},{x:${Math.round(P(c.I).x)},z:${Math.round(P(c.I).z)},radius:16}],\n`+
       place3(`approach:{pause:{kind:'moving',at:${pt(P(approachS))}},${frame(0,20)},state:'${st(`On ${c.road}.`)}'}`,
         `centre:{pause:{kind:'stop',at:${pt(P(stopS))}},when:{actor:'${id}',at:${pt(wl)}},${frame(0,32)},\n          state:'${st(`Waiting to turn right into ${c.to}.`)}'}`,
         `clear:{pause:{kind:'stop',at:${pt(P(stopS))}},when:{actor:'${id}',at:${pt(wc)}},${frame(40,32)},\n          state:'Still waiting to turn right.'}`);
@@ -129,7 +129,7 @@ for(const c of spec.challenges){
     const id=`${c.id}-pedestrian`,colour=PEDS[pedN++%PEDS.length];actors.push({id,name:'pedestrian',colour,speed:1.3,kind:'pedestrian',path:pp,doc:`Across ${c.road} on the ${zeb?'zebra':'signal'} crossing.`});
     const w=s=>apt(pp,s),lr=zeb?'':`lights:'red',`,stg=zeb?'zebra':'line';
     chk(c,I<approachS-8,`instruction ${Math.round(approachS-I)} m before the approach pause`);
-    head=`      title:'${zeb?'Zebra crossing':'Pedestrian crossing'}',\n      where:'${st(`${c.road}, the ${zeb?'zebra':'signal'} crossing`)}',\n      instruction:'Follow the road ahead, please.',\n      instructAt:${pt(P(I))},\n      starts:[{actor:'${id}',at:${pt(P(I))},delay:0}],\n${zeb?'':`      lights:p(${C.x.toFixed(2)},${C.z.toFixed(2)}),\n`}      endAt:${pt(P(end))},\n      quiet:[{x:${Math.round(C.x)},z:${Math.round(C.z)},radius:${c.quietR??18}}],\n`+
+    head=`      title:'${zeb?'Zebra crossing':'Pedestrian crossing'}',\n      where:'${st(`${c.road}, the ${zeb?'zebra':'signal'} crossing`)}',\n      instruction:'Follow the road ahead, please.',\n      instructAt:${pt(P(I))},\n      starts:[{actor:'${id}',at:${pt(P(I))},delay:0}],\n${zeb?'':`      lights:p(${C.x.toFixed(2)},${C.z.toFixed(2)}),\n`}      endAt:${pt(P(end))},\n      quiet:[{x:${Math.round(C.x)},z:${Math.round(C.z)},radius:18}],\n`+
       place3(`approach:{pause:{kind:'moving',at:${pt(P(approachS))}},${lr}${frame(0,24)},state:'${st(`On ${c.road}, the crossing ahead.`)}'}`,
         `${stg}:{pause:{kind:'stop',at:${pt(P(stopS))}},${lr}when:{actor:'${id}',at:${pt(w(5.9))}},${frame(0,30)},\n          state:'Stopped at the crossing.'}`,
         `clear:{pause:{kind:'stop',at:${pt(P(stopS))}},${lr}when:{actor:'${id}',at:${pt(w(13.4))}},${frame(0,30)},\n          state:'Still at the crossing.'}`);
@@ -153,7 +153,7 @@ for(const c of spec.challenges){
     rows.push([`Traffic lights, ${c.dir??'ahead'}: ${c.road}${c.dir?` on to ${c.to}`:` at ${c.to}`}`,'(lights red)',c.dir?`Mirrors, signal ${c.dir}; wait at the line; look, go on green`:'Interior mirror, slow; wait at the line; look, go on green']);
     console.log(`  stop line ${Math.round(sL)} (${grp.id} ${grp.kind}) stop ${Math.round(stopS)} approach ${Math.round(approachS)} I ${Math.round(I)}`);
   }else if(c.type==='pullup'){
-    const approachS=c.stop-25,Sp=P(c.stop),kl=c.left??.5,sh={x:Sp.x+Sp.dz*kl,z:Sp.z-Sp.dx*kl};
+    const approachS=c.stop-25,Sp=P(c.stop),sh={x:Sp.x+Sp.dz*(c.left??.5),z:Sp.z-Sp.dx*(c.left??.5)};
     const from=Math.max(2,c.I-80),to=Math.min(LEN-2,c.stop+150),cp=[];
     const smooth=t=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
     for(let s=from;s<=to;s+=5){const q=P(s),o=1.9*Math.min(smooth((s-(c.stop-30))/15),smooth((c.stop+32-s)/15));cp.push({x:q.x-q.dz*o,z:q.z+q.dx*o})}
@@ -174,11 +174,11 @@ for(const c of spec.challenges){
     rows.push(['Move off','The cyclist coming past','Mirror and blind spot, wait; again, go']);
   }else if(c.type==='mini'||c.type==='roundabout'){
     const mini=c.type==='mini',what=mini?'mini-roundabout':'roundabout',speed=c.speed??8;let M,sM,lineS;
-    if(mini){M=place.junctions.filter(j=>j.kind==='mini-roundabout').map(j=>({...j.position,r:j.radius,entries:j.entries})).sort((a,b)=>dist(a,P(c.at))-dist(b,P(c.at)))[0];sM=project(path,cum,M,c.at-40,c.at+40).s;lineS=c.line??sM-(M.r+5.5)}
+    if(mini){M=place.junctions.filter(j=>j.kind==='mini-roundabout').map(j=>({...j.position,r:j.radius,entries:j.entries})).sort((a,b)=>dist(a,P(c.at))-dist(b,P(c.at)))[0];sM=project(path,cum,M,c.at-40,c.at+40).s;/* (back along the car's own way, which bends round the middle: not simply that far before it) */let q=sM-3;while(q>sM-40&&dist(P(q),M)<M.r+5)q-=.25;lineS=c.line??q}
     else{const g=rings.map(r=>({...r.position,r:r.reach})).sort((a,b)=>dist(a,P(c.at))-dist(b,P(c.at)))[0];M=g;sM=project(path,cum,M,c.at-80,c.at+80).s;const w=ways.filter(x=>Math.abs(x.on-c.at)<90).sort((a,b)=>Math.abs(a.on-c.at)-Math.abs(b.on-c.at))[0];if(!w){W(`${c.id}: the way does not go on to a ring near ${c.at}`);continue}lineS=c.line??w.on-2.65;c._off=w.off}
     const approachS=lineS-28;let ap;
     if(c.actorFromS!==undefined){const q=P(c.actorFromS);ap=plan({x:q.x,z:q.z},hdg(-q.dx,-q.dz),c.actorVia.map(([a,b])=>({x:a,z:b})))}
-    else if(c.actorFrom){const [x,z,h]=c.actorFrom;ap=plan({x,z},h,c.actorVia.map(([a,b])=>({x:a,z:b})))}
+    else if(c.actorFrom){const [x,z,h]=c.actorFrom;ap=plan({x,z},h,c.actorVia.map(([a,b])=>({x:a,z:b})));if(ap&&c.actorLead)ap=[...c.actorLead.map(([a,b])=>({x:a,z:b})),...ap]}
     else{
       const arms=(M.entries??[]).map(id=>place.roads.find(r=>r.id===id)).filter(Boolean).map(r=>{const cl=r.centreline,rev=dist(cl.at(-1),M)<dist(cl[0],M),c2=rev?[...cl].reverse():cl,q=atS(c2,cumOf(c2),Math.min(15,cumOf(c2).at(-1)));return {r,b:hdg(q.x-M.x,q.z-M.z)}});
       const bC=hdg(P(sM-18).x-M.x,P(sM-18).z-M.z),da=(a,b)=>{const d=Math.abs(a-b)%360;return Math.min(d,360-d)};
@@ -211,10 +211,9 @@ for(const c of spec.challenges){
     rows.push([`${mini?'Mini-roundabout':'Roundabout'}, ${c.dir??'ahead'}: ${c.road} at ${c.name}`,`A ${c.actorName} from the right`,`${c.dir?`Mirrors, signal ${c.dir}`:'Interior mirror, no signal'}; look right, give way; look right, go`]);
     console.log(`  centre ${Math.round(sM)} line ${Math.round(lineS)} approach ${Math.round(approachS)} meet ${Math.round(meet)}`);
   }else{W(`${c.id}: unknown type ${c.type}`);continue}
-  // (The road user keeps clear of the car on its approach and where it waits: the drive test asks for 2.2 m.)
-  if(['emerge','right','mini','roundabout'].includes(c.type)&&c._s!==undefined){const ap=actors.at(-1).path;let m=Infinity;for(let s=Math.max(0,c._s-35);s<=c._s;s+=1)m=Math.min(m,polyDist(ap,P(s)));chk(c,m>2.35,`road user passes ${m.toFixed(1)} m from where the car waits`)}
-  if(c.quietUntilS!==undefined&&c.type!=='moveoff')head=head.replace(/(      quiet:\[)/,(m,g)=>`      quietUntil:${pt(P(Math.min(LEN-3,c.quietUntilS)))},\n${g}`);
   if(c.quietMore&&c.type!=='lights'&&c.type!=='moveoff')head=head.replace(/(      quiet:\[.*)\],\n/,(m,g)=>`${g}${c.quietMore.map(([x,z,r])=>`,{x:${x},z:${z},radius:${r}}`).join('')}],\n`);
+  // quietUntilS: the same quiet circles held further along the path than the challenge's own end
+  if(c.quietUntilS&&c.type!=='moveoff')head=head.replace(/(      endAt:.*\n)/,(m,g)=>`${g}      quietUntil:${pt(P(c.quietUntilS))},\n`);
   chall.push(`    {\n      id:'${c.id}',\n${head}\n${body}\n    }`);
 }
 // spacing and the long gap

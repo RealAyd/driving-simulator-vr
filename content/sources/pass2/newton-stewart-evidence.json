@@ -1,0 +1,383 @@
+{
+ "centre": "Newton Stewart",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.95329,
+  "lon": -4.48174
+ },
+ "address_checked": "2026-12-23",
+ "address": "Newton Stewart Driving Test Centre, Driving Test Centre Newton Stewart, The Crown Hotel, Newton Stewart, DG8 6JW",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/newton-stewart (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Dumfries/Newton-Stewart (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/newton-stewart",
+   "published": "routes last updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Wigtown Road",
+    "Newton Stewart Bypass",
+    "St Couan's Road",
+    "Edgedale Drive",
+    "Station Road",
+    "Douglas Terrace",
+    "King Street",
+    "New Galloway Road"
+   ],
+   "note": "15 recorded traces of real tests. Roads used most: Wigtown Road 15, Newton Stewart Bypass 14, St Couan's Road 11, Edgedale Drive 10, Station Road 10, Douglas Terrace 8, King Street 8, New Galloway Road 8 (of 15). Only the eight roads used most are published; the single-route pages are closed to robots and were not read. The page counts road use over 15 recorded traces and offers three of them."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Dumfries/Newton-Stewart",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Mcgregor Drive",
+    "Bruce Place",
+    "New Galloway Road",
+    "Princes Street",
+    "Corvisel Road",
+    "Station Road",
+    "St Couan's Road",
+    "Wigtown Road",
+    "Queen Street",
+    "Auchendoon Road",
+    "Victoria Street",
+    "Racegreen Avenue",
+    "Dunkitterick Drive",
+    "Murray Place",
+    "Albert Street"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Wigtown Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.951775,
+    "lon": -4.481184
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Newton Stewart Bypass",
+   "kind": "road",
+   "map": {
+    "lat": 54.950565,
+    "lon": -4.482914
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "St Couan's Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.953168,
+    "lon": -4.492002
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Edgedale Drive",
+   "kind": "road",
+   "map": {
+    "lat": 54.961001,
+    "lon": -4.483738
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.952866,
+    "lon": -4.485078
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Douglas Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 54.966706,
+    "lon": -4.488384
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "King Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.96453,
+    "lon": -4.486258
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "New Galloway Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.960961,
+    "lon": -4.478595
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "Wigtown Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.950135,
+    "lon": -4.480051
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "The west end of the bypass",
+   "kind": "junction",
+   "map": {
+    "lat": 54.951456,
+    "lon": -4.496022
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "St Couan's Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 54.95257,
+    "lon": -4.49305
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a mini-roundabout on a traced road."
+  },
+  {
+   "name": "Station Road at Queen Street",
+   "kind": "junction",
+   "map": {
+    "lat": 54.953549,
+    "lon": -4.482241
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Mcgregor Drive",
+   "kind": "road",
+   "map": {
+    "lat": 54.960323,
+    "lon": -4.474994
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Bruce Place",
+   "kind": "road",
+   "map": {
+    "lat": 54.960966,
+    "lon": -4.477311
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Princes Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.955943,
+    "lon": -4.484678
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Corvisel Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.953925,
+    "lon": -4.485648
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Queen Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.954785,
+    "lon": -4.482939
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Auchendoon Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.957421,
+    "lon": -4.489126
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Victoria Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.958538,
+    "lon": -4.482789
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Racegreen Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 54.962261,
+    "lon": -4.474275
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dunkitterick Drive",
+   "kind": "road",
+   "map": {
+    "lat": 54.960445,
+    "lon": -4.470973
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Murray Place",
+   "kind": "road",
+   "map": {
+    "lat": 54.960057,
+    "lon": -4.473156
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Albert Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.956658,
+    "lon": -4.482941
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Barnkirk Rd",
+  "Girvan Rd",
+  "North Main St",
+  "Agnew Crescent",
+  "Harbour Rd",
+  "Main Street Rd",
+  "Princess St",
+  "New Rd"
+ ],
+ "summary": "Roads named by both sources are confirmed; 15 traces and an older list. A second route could cross the river by New Galloway Road."
+}

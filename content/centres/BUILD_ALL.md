@@ -218,49 +218,49 @@ Each build session takes the next block of rows given to it and marks each row b
 | 210 | Whitby | 0 | 0 | 513 | built: route 1 (`whitby-1`), all checks pass, 23 December |
 | 211 | Fraserburgh | 0 | 0 | 496 | built: route 1 (`fraserburgh-1`), all checks pass, 23 December |
 | 212 | Enfield (Brancroft Way) | 0 | 0 | 474 | blocked: no car tests there (gov.uk's centre finder, 23 December 2026: 33 Brancroft Way, EN3 7NJ, lorry and bus tests only) |
-| 213 | Lerwick | 0 | 0 | 432 | |
-| 214 | Hawick | 0 | 0 | 427 | |
-| 215 | Kelso | 0 | 0 | 381 | |
-| 216 | Stornoway | 0 | 0 | 374 | |
-| 217 | Forfar | 0 | 0 | 356 | |
-| 218 | Orkney | 0 | 0 | 350 | |
-| 219 | Fort William | 0 | 0 | 308 | |
-| 220 | Arbroath | 0 | 0 | 294 | |
-| 221 | Oban | 0 | 0 | 287 | |
-| 222 | Buckie | 0 | 0 | 274 | |
-| 223 | Banff | 0 | 0 | 253 | |
-| 224 | Girvan | 0 | 0 | 249 | |
-| 225 | Huntly | 0 | 0 | 232 | |
-| 226 | Wick | 0 | 0 | 225 | |
+| 213 | Lerwick | 0 | 0 | 432 | built: route 1 (`lerwick-1`), all checks pass, 23 December; 59% on named roads, 8 traces |
+| 214 | Hawick | 0 | 0 | 427 | built: route 1 (`hawick-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 93% on named roads, 46% on the roads most used by 26 traces |
+| 215 | Kelso | 0 | 0 | 381 | built: route 1 (`kelso-1`), all checks pass, 23 December; 55% on named roads, 16 traces |
+| 216 | Stornoway | 0 | 0 | 374 | built: route 1 (`stornoway-1`), all checks pass, 23 December; 56% on named roads, 5 traces |
+| 217 | Forfar | 0 | 0 | 356 | built: route 1 (`forfar-1`), all checks pass, 23 December; 73% on named roads, 50% on the roads most used by 26 traces |
+| 218 | Orkney | 0 | 0 | 350 | built: route 1 (`orkney-1`), all checks pass, 23 December; 74% on named roads, 10 traces |
+| 219 | Fort William | 0 | 0 | 308 | built: route 1 (`fort-william-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 60% on named roads, 42% on the roads most used by 11 traces |
+| 220 | Arbroath | 0 | 0 | 294 | built: route 1 (`arbroath-1`), all checks pass, 23 December; 63% on named roads, 63% on the roads most used by 15 traces |
+| 221 | Oban | 0 | 0 | 287 | built: route 1 (`oban-1`), all checks pass, 23 December; 93% on named roads, 80% on the roads most used by 10 traces |
+| 222 | Buckie | 0 | 0 | 274 | built: route 1 (`buckie-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 78% on named roads, 42% on the roads most used by 15 traces |
+| 223 | Banff | 0 | 0 | 253 | built: route 1 (`banff-1`), all checks pass, 23 December; 84% on named roads, 59% on the roads most used by 18 traces |
+| 224 | Girvan | 0 | 0 | 249 | built: route 1 (`girvan-1`), all checks pass, 23 December; 58% on named roads, 13 traces |
+| 225 | Huntly | 0 | 0 | 232 | built: route 1 (`huntly-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 98% on named roads, 39% on the roads most used by 11 traces |
+| 226 | Wick | 0 | 0 | 225 | built: route 1 (`wick-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 71% on named roads, 49% on the roads most used by 14 traces |
 | 227 | Exeter LGV | 0 | 0 | 216 | |
-| 228 | Stranraer | 0 | 0 | 214 | |
-| 229 | Newton Stewart | 0 | 0 | 201 | |
-| 230 | Dunoon | 0 | 0 | 183 | |
-| 231 | Grantown-On-Spey | 0 | 0 | 180 | |
-| 232 | Thurso | 0 | 0 | 167 | |
-| 233 | Ballater | 0 | 0 | 166 | |
+| 228 | Stranraer | 0 | 0 | 214 | built: route 1 (`stranraer-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 83% on named roads, 46% on the roads most used by 10 traces |
+| 229 | Newton Stewart | 0 | 0 | 201 | built: route 1 (`newton-stewart-1`), all checks pass, 23 December; 84% on named roads, 63% on the roads most used by 15 traces |
+| 230 | Dunoon | 0 | 0 | 183 | built: route 1 (`dunoon-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 79% on named roads, 35% on the roads most used by 5 traces |
+| 231 | Grantown-On-Spey | 0 | 0 | 180 | built: route 1 (`grantown-on-spey-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 85% on named roads, 49% on the roads most used by 9 traces |
+| 232 | Thurso | 0 | 0 | 167 | built: route 1 (`thurso-1`), all checks pass, 23 December; 99% on named roads, 78% on the roads most used by 7 traces |
+| 233 | Ballater | 0 | 0 | 166 | built: route 1 (`ballater-1`), all checks pass, 23 December; 97% on named roads, 51% on the roads most used by 15 traces |
 | 234 | Swindon LGV | 0 | 0 | 146 | |
-| 235 | Lochgilphead | 0 | 0 | 144 | |
-| 236 | Kyle of Lochalsh | 0 | 0 | 142 | |
-| 237 | Callander | 0 | 0 | 133 | |
-| 238 | Isle of Skye (Portree) | 0 | 0 | 133 | |
-| 239 | Duns | 0 | 0 | 132 | |
-| 240 | Kingussie | 0 | 0 | 131 | |
-| 241 | Crieff | 0 | 0 | 121 | |
-| 242 | Campbeltown | 0 | 0 | 115 | |
-| 243 | Benbecula Island | 0 | 0 | 104 | |
-| 244 | Golspie | 0 | 0 | 100 | |
-| 245 | Inveraray | 0 | 0 | 67 | |
+| 235 | Lochgilphead | 0 | 0 | 144 | built: route 1 (`lochgilphead-1`), all checks pass, 23 December; 70% on named roads, 65% on the roads most used by 4 traces |
+| 236 | Kyle of Lochalsh | 0 | 0 | 142 | blocked, 23 December: the only loop in the town (Stoney Road, Station Road, Main Street, Church Road) is 1.6 km, too short for seven challenges 300 m apart; the traces (6, 8.6 to 20 miles) go out by Plockton or over the Skye bridge, over 14 km on mostly unnamed roads |
+| 237 | Callander | 0 | 0 | 133 | built: route 1 (`callander-1`), all checks pass, 23 December; 66% on named roads, 8 traces |
+| 238 | Isle of Skye (Portree) | 0 | 0 | 133 | built: route 1 (`isle-of-skye-portree-1`), all checks pass, 23 December; 85% on named roads, 15 traces |
+| 239 | Duns | 0 | 0 | 132 | built: route 1 (`duns-1`), all checks pass, 23 December; 85% on named roads, 52% on the roads most used by 10 traces |
+| 240 | Kingussie | 0 | 0 | 131 | built: route 1 (`kingussie-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 73% on named roads, 33% on the roads most used by 3 traces |
+| 241 | Crieff | 0 | 0 | 121 | built: route 1 (`crieff-1`), all checks pass, 23 December; 94% on named roads, 64% on the roads most used by 10 traces |
+| 242 | Campbeltown | 0 | 0 | 115 | built: route 1 (`campbeltown-1`), all checks pass, 23 December; 91% on named roads, 77% on the roads most used by 10 traces |
+| 243 | Benbecula Island | 0 | 0 | 104 | blocked, 23 December: the 5 published traces name only two short dead ends off the main road (Slighe Winfield and Ionad Columba), about 0.4 km between them; the roads that join them have no names and no published source, so no loop reaches 50% |
+| 244 | Golspie | 0 | 0 | 100 | built: route 1 (`golspie-1`), all checks pass, 23 December; 91% on named roads, 8 traces |
+| 245 | Inveraray | 0 | 0 | 67 | built: route 1 (`inveraray-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 54% on named roads, older list only, no traces |
 | 246 | Plymouth LGV | 0 | 0 | 64 | |
 | 247 | Carlisle LGV (Cars) | 0 | 0 | 63 | |
-| 248 | Ullapool | 0 | 0 | 59 | |
-| 249 | Gairloch | 0 | 0 | 52 | |
-| 250 | Mallaig | 0 | 0 | 46 | |
-| 251 | Isle of Mull | 0 | 0 | 28 | |
-| 252 | Barra | 0 | 0 | 10 | |
-| 253 | Isle of Tiree | 0 | 0 | 10 | |
-| 254 | Isles of Scilly | 0 | 0 | 8 | |
-| 255 | Aberfeldy | 0 | 0 | 0 | |
+| 248 | Ullapool | 0 | 0 | 59 | built: route 1 (`ullapool-1`), all checks pass, 23 December; 99% on named roads, 69% on the roads most used by 5 traces |
+| 249 | Gairloch | 0 | 0 | 52 | blocked, 23 December: the 3 published traces run 59 to 90 miles; in the village they name three roads (Strath, School Brae and Achtercairn Brae, about 1.6 km in all) that join end to end and make no loop, so there is nowhere to fit seven challenges |
+| 250 | Mallaig | 0 | 0 | 46 | built: route 1 (`mallaig-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 87% on named roads, older list only, no traces |
+| 251 | Isle of Mull | 0 | 0 | 28 | blocked, 23 December: the only published source is one older route list, and none of its road names (Craignure Rd, Tobermory Rd, Ulva Ferry Rd) is on the map; round Salen, where the test centre is, the only loop is 1.1 km, too short for seven challenges |
+| 252 | Barra | 0 | 0 | 10 | built: route 1 (`barra-1`), all checks pass, 23 December; 80% on named roads, 5 traces |
+| 253 | Isle of Tiree | 0 | 0 | 10 | blocked, 23 December: the only published source is one older route list, and its roads run to Scarinish and back by single-track roads with no names on the map; the only loop by the test centre is about 0.7 km, too short for seven challenges |
+| 254 | Isles of Scilly | 0 | 0 | 8 | built: route 1 (`isles-of-scilly-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 77% on named roads, older list only, no traces |
+| 255 | Aberfeldy | 0 | 0 | 0 | built: route 1 (`aberfeldy-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 95% on named roads, older list only, no traces |
 | 256 | Armagh | 0 | 0 | 0 | built: route 1 (`armagh-1`), all checks pass, 23 December; 85% on traced roads, seven challenges |
 | 257 | Ashford (London Middlesex) | 0 | 0 | 0 | built: route 1 (`ashford-london-middlesex-1`), all checks pass, 23 December; 84% on listed roads (published list only, no recorded traces) |
 | 258 | Ballachulish | 0 | 0 | 0 | built: route 1 (`ballachulish-1`), all checks pass, 23 December; 75% on listed roads (published list only, no recorded traces) |

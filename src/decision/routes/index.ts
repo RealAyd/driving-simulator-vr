@@ -377,6 +377,40 @@ import {WHITBY_ROUTE_1} from './whitbyRoute1';
 import {PETERHEAD_ROUTE_1} from './peterheadRoute1';
 import {ALNWICK_ROUTE_1} from './alnwickRoute1';
 import {INVERURIE_ROUTE_1} from './inverurieRoute1';
+import {LERWICK_ROUTE_1} from './lerwickRoute1';
+import {HAWICK_ROUTE_1} from './hawickRoute1';
+import {KELSO_ROUTE_1} from './kelsoRoute1';
+import {STORNOWAY_ROUTE_1} from './stornowayRoute1';
+import {FORFAR_ROUTE_1} from './forfarRoute1';
+import {ORKNEY_ROUTE_1} from './orkneyRoute1';
+import {FORT_WILLIAM_ROUTE_1} from './fortWilliamRoute1';
+import {ARBROATH_ROUTE_1} from './arbroathRoute1';
+import {OBAN_ROUTE_1} from './obanRoute1';
+import {BUCKIE_ROUTE_1} from './buckieRoute1';
+import {BANFF_ROUTE_1} from './banffRoute1';
+import {GIRVAN_ROUTE_1} from './girvanRoute1';
+import {WICK_ROUTE_1} from './wickRoute1';
+import {HUNTLY_ROUTE_1} from './huntlyRoute1';
+import {STRANRAER_ROUTE_1} from './stranraerRoute1';
+import {NEWTON_STEWART_ROUTE_1} from './newtonStewartRoute1';
+import {DUNOON_ROUTE_1} from './dunoonRoute1';
+import {GRANTOWN_ON_SPEY_ROUTE_1} from './grantownOnSpeyRoute1';
+import {THURSO_ROUTE_1} from './thursoRoute1';
+import {BALLATER_ROUTE_1} from './ballaterRoute1';
+import {LOCHGILPHEAD_ROUTE_1} from './lochgilpheadRoute1';
+import {CALLANDER_ROUTE_1} from './callanderRoute1';
+import {ISLE_OF_SKYE_PORTREE_ROUTE_1} from './isleOfSkyePortreeRoute1';
+import {DUNS_ROUTE_1} from './dunsRoute1';
+import {KINGUSSIE_ROUTE_1} from './kingussieRoute1';
+import {CRIEFF_ROUTE_1} from './crieffRoute1';
+import {CAMPBELTOWN_ROUTE_1} from './campbeltownRoute1';
+import {GOLSPIE_ROUTE_1} from './golspieRoute1';
+import {INVERARAY_ROUTE_1} from './inverarayRoute1';
+import {MALLAIG_ROUTE_1} from './mallaigRoute1';
+import {ULLAPOOL_ROUTE_1} from './ullapoolRoute1';
+import {ABERFELDY_ROUTE_1} from './aberfeldyRoute1';
+import {ISLES_OF_SCILLY_ROUTE_1} from './islesOfScillyRoute1';
+import {BARRA_ROUTE_1} from './barraRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -524,5 +558,39 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   PETERHEAD_ROUTE_1,
   ALNWICK_ROUTE_1,
   INVERURIE_ROUTE_1];
+  LERWICK_ROUTE_1,
+  HAWICK_ROUTE_1,
+  KELSO_ROUTE_1,
+  STORNOWAY_ROUTE_1,
+  FORFAR_ROUTE_1,
+  ORKNEY_ROUTE_1,
+  FORT_WILLIAM_ROUTE_1,
+  ARBROATH_ROUTE_1,
+  OBAN_ROUTE_1,
+  BUCKIE_ROUTE_1,
+  BANFF_ROUTE_1,
+  GIRVAN_ROUTE_1,
+  WICK_ROUTE_1,
+  HUNTLY_ROUTE_1,
+  STRANRAER_ROUTE_1,
+  NEWTON_STEWART_ROUTE_1,
+  DUNOON_ROUTE_1,
+  GRANTOWN_ON_SPEY_ROUTE_1,
+  THURSO_ROUTE_1,
+  BALLATER_ROUTE_1,
+  LOCHGILPHEAD_ROUTE_1,
+  CALLANDER_ROUTE_1,
+  ISLE_OF_SKYE_PORTREE_ROUTE_1,
+  DUNS_ROUTE_1,
+  KINGUSSIE_ROUTE_1,
+  CRIEFF_ROUTE_1,
+  CAMPBELTOWN_ROUTE_1,
+  GOLSPIE_ROUTE_1,
+  INVERARAY_ROUTE_1,
+  MALLAIG_ROUTE_1,
+  ULLAPOOL_ROUTE_1,
+  ABERFELDY_ROUTE_1,
+  ISLES_OF_SCILLY_ROUTE_1,
+  BARRA_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

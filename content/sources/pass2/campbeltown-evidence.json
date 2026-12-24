@@ -1,0 +1,532 @@
+{
+ "centre": "Campbeltown",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.42417,
+  "lon": -5.6035
+ },
+ "address_checked": "2026-12-23",
+ "address": "Campbeltown Driving Test Centre, Crown Buildings, Hall Street, Campbeltown, PA28 6BU",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/campbeltown (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Campbeltown (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/campbeltown",
+   "published": "routes last updated 12 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Witchburn Road",
+    "Kinloch Road",
+    "Dalaruan Street",
+    "Esplanade",
+    "High Street",
+    "Kilkerran Road",
+    "Millknowe Road",
+    "Hall Street"
+   ],
+   "note": "10 recorded traces of real tests. Roads used most: Witchburn Road 9, Kinloch Road 8, Dalaruan Street 7, Esplanade 7, High Street 7, Kilkerran Road 7, Millknowe Road 7, Hall Street 6 (of 10). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Campbeltown",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Hall Street",
+    "Castlehill",
+    "Meadows Avenue",
+    "Tomaig Road",
+    "Witchburn Road",
+    "Main Street",
+    "Lochend Street",
+    "Saddell Street",
+    "High Street",
+    "Prince's Street",
+    "Queen Street",
+    "George Street",
+    "Broad Street",
+    "Dalaruan Street",
+    "Millknowe Road",
+    "Hillside Road",
+    "Calton Avenue",
+    "Davaar Avenue",
+    "Albyn Avenue",
+    "St John Street",
+    "Shore Street",
+    "Esplanade",
+    "Kinloch Road",
+    "Mill Street",
+    "Glebe Street",
+    "Smith Drive",
+    "Ralston Road",
+    "Limecraigs Road",
+    "Kilkerran Road"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Witchburn Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.422884,
+    "lon": -5.612453
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Kinloch Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.425069,
+    "lon": -5.603654
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Dalaruan Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.430955,
+    "lon": -5.608661
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Esplanade",
+   "kind": "road",
+   "map": {
+    "lat": 55.425702,
+    "lon": -5.60431
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.429158,
+    "lon": -5.601442
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Kilkerran Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.422265,
+    "lon": -5.601377
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Millknowe Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.429327,
+    "lon": -5.611435
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Hall Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.424192,
+    "lon": -5.602916
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 6 of 10 traces."
+  },
+  {
+   "name": "Kinloch Road at the Esplanade",
+   "kind": "junction",
+   "map": {
+    "lat": 55.42553,
+    "lon": -5.604508
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Prince's Street at High Street",
+   "kind": "junction",
+   "map": {
+    "lat": 55.429392,
+    "lon": -5.602735
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Dalaruan Street at Millknowe Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.431459,
+    "lon": -5.61179
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Old Quay Head roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.424766,
+    "lon": -5.603844
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Castlehill",
+   "kind": "road",
+   "map": {
+    "lat": 55.422919,
+    "lon": -5.606916
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Meadows Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.419357,
+    "lon": -5.609502
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Tomaig Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.419035,
+    "lon": -5.616373
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.424672,
+    "lon": -5.604269
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Lochend Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.427549,
+    "lon": -5.608145
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Saddell Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.42927,
+    "lon": -5.605969
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Prince's Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.428853,
+    "lon": -5.60299
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Queen Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.428655,
+    "lon": -5.601371
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "George Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.429018,
+    "lon": -5.601056
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Broad Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.429293,
+    "lon": -5.608657
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Hillside Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.431247,
+    "lon": -5.613514
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Calton Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.429639,
+    "lon": -5.614805
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Davaar Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.430172,
+    "lon": -5.613014
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Albyn Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.428781,
+    "lon": -5.614259
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "St John Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.423867,
+    "lon": -5.602546
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Shore Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.424003,
+    "lon": -5.604015
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mill Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.430074,
+    "lon": -5.609689
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Glebe Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.42491,
+    "lon": -5.609713
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Smith Drive",
+   "kind": "road",
+   "map": {
+    "lat": 55.421642,
+    "lon": -5.607354
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ralston Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.421572,
+    "lon": -5.606609
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Limecraigs Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.419356,
+    "lon": -5.60294
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Railston Rd",
+  "Bigkin St",
+  "Parliament St",
+  "The Roadings",
+  "Longrow St",
+  "Milnknow Rd",
+  "Parliament Place",
+  "Smith Ave",
+  "Ralston Crescent"
+ ],
+ "summary": "Roads named by both sources are confirmed. A second route could go round the south of the town by Witchburn Road, on 9 of the 10 traces, Tomaig Road and Meadows Avenue."
+}

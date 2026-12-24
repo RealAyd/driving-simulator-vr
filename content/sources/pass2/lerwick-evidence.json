@@ -1,0 +1,187 @@
+{
+ "centre": "Lerwick",
+ "status": "ok",
+ "centre_position": {
+  "lat": 60.15117,
+  "lon": -1.14735
+ },
+ "address_checked": "2026-12-23",
+ "address": "Lerwick Driving Test Centre, Isleburgh House, King Harald Street, Lerwick, ZE1 0DJ",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/lerwick (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/lerwick",
+   "published": "routes last updated 27 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "North Road",
+    "Scalloway Road",
+    "South Road",
+    "Gremista Road",
+    "Holmsgarth Road",
+    "King Harald Street",
+    "Blackhill Industrial Estate",
+    "Church Road"
+   ],
+   "note": "8 recorded traces of real tests. Roads used most: North Road 8, Scalloway Road 8, South Road 8, Gremista Road 7, Holmsgarth Road 7, King Harald Street 7, Blackhill Industrial Estate 6, Church Road 5 (of 8). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "North Road",
+   "kind": "road",
+   "map": {
+    "lat": 60.157099,
+    "lon": -1.154175
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 8 traces."
+  },
+  {
+   "name": "Scalloway Road",
+   "kind": "road",
+   "map": {
+    "lat": 60.151674,
+    "lon": -1.146406
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 8 traces."
+  },
+  {
+   "name": "South Road",
+   "kind": "road",
+   "map": {
+    "lat": 60.150952,
+    "lon": -1.153697
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 8 traces."
+  },
+  {
+   "name": "Gremista Road",
+   "kind": "road",
+   "map": {
+    "lat": 60.16537,
+    "lon": -1.165734
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 8 traces."
+  },
+  {
+   "name": "Holmsgarth Road",
+   "kind": "road",
+   "map": {
+    "lat": 60.158446,
+    "lon": -1.157085
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 8 traces."
+  },
+  {
+   "name": "King Harald Street",
+   "kind": "road",
+   "map": {
+    "lat": 60.15091,
+    "lon": -1.147614
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 8 traces."
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 60.152413,
+    "lon": -1.141032
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 8 traces."
+  },
+  {
+   "name": "King Harald Street at Scalloway Road",
+   "kind": "junction",
+   "map": {
+    "lat": 60.151871,
+    "lon": -1.14809
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "South Road crossing by Cairnfield Road",
+   "kind": "crossing",
+   "map": {
+    "lat": 60.150802,
+    "lon": -1.154064
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a signal crossing on a traced road."
+  },
+  {
+   "name": "Sea Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 60.148861,
+    "lon": -1.160363
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the roundabout on South Road, a traced road."
+  },
+  {
+   "name": "North Road at King Harald Street",
+   "kind": "junction",
+   "map": {
+    "lat": 60.157072,
+    "lon": -1.15105
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Blackhill Industrial Estate"
+ ],
+ "summary": "8 roads likely from one source with 8 traces; junctions are our reading of where traced roads meet. One route is possible; a second would have to use Gremista and Holmsgarth."
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 60494411,
+  "k": "name",
+  "v": "A87",
+  "why": "The road is named by its number so the planner can turn on to it from the test centre."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 240313431,
+  "k": "driving_practice:splitter",
+  "v": "no:end",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 418131424,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 346940385,
+  "k": "driving_practice:splitter",
+  "v": "no:end",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 35259476,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 5082916,
+  "k": "driving_practice:splitter",
+  "v": "no",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way goes."
+ }
+]

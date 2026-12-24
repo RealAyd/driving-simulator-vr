@@ -1,0 +1,325 @@
+{
+ "centre": "Grantown-On-Spey",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.32705,
+  "lon": -3.60932
+ },
+ "address_checked": "2026-12-23",
+ "address": "Grantown-On-Spey Driving Test Centre, Grantown-on-Spey Fire Station, Woodside Avenue, Grantown on Spey, Grantown-on-Spey, PH26 3JR",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/grantown-on-spey (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Highlands/Grantown-On-Spey (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/grantown-on-spey",
+   "published": "routes last updated 18 January 2025",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Woodside Avenue",
+    "Inverallan Roundabout",
+    "Speybridge Roundabout",
+    "Woodlands Terrace",
+    "High Street",
+    "Woodlands Crescent",
+    "Castle Road East",
+    "Inverallan Road"
+   ],
+   "note": "9 recorded traces of real tests. Roads used most: Woodside Avenue 9, Inverallan Roundabout 7, Speybridge Roundabout 7, Woodlands Terrace 6, High Street 5, Woodlands Crescent 5, Castle Road East 4, Inverallan Road 4 (of 9). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Highlands/Grantown-On-Spey",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Castle Road",
+    "Grant Road",
+    "Mackay Avenue",
+    "Cairngorm Avenue",
+    "Strathspey Road",
+    "Macgregor Avenue",
+    "High Street",
+    "Forest Road",
+    "Spey Avenue",
+    "Woodside Avenue"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Woodside Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 57.32677,
+    "lon": -3.609938
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 9 of 9 traces."
+  },
+  {
+   "name": "Inverallan Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 57.319826,
+    "lon": -3.619207
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 9 traces."
+  },
+  {
+   "name": "Speybridge Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 57.322311,
+    "lon": -3.606081
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 9 traces."
+  },
+  {
+   "name": "Woodlands Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 57.326301,
+    "lon": -3.614211
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 9 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.329755,
+    "lon": -3.60952
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Woodlands Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 57.327195,
+    "lon": -3.612639
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Castle Road East",
+   "kind": "road",
+   "map": {
+    "lat": 57.334892,
+    "lon": -3.603827
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 9 traces."
+  },
+  {
+   "name": "Inverallan Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.317356,
+    "lon": -3.615885
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 9 traces."
+  },
+  {
+   "name": "High Street lights at Forest Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 57.330841,
+    "lon": -3.608155
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "High Street lights at Spey Avenue",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 57.329269,
+    "lon": -3.610119
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Woodlands Terrace at Grant Road",
+   "kind": "junction",
+   "map": {
+    "lat": 57.326268,
+    "lon": -3.614295
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Castle Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.33341,
+    "lon": -3.605004
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Grant Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.327417,
+    "lon": -3.614477
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mackay Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 57.329809,
+    "lon": -3.615233
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Cairngorm Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 57.328223,
+    "lon": -3.619233
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Strathspey Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.327982,
+    "lon": -3.617519
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Macgregor Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 57.328928,
+    "lon": -3.617626
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Forest Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.329455,
+    "lon": -3.605562
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Spey Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 57.328915,
+    "lon": -3.609133
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Market St",
+  "Massie Rd",
+  "Spey Rd",
+  "Seafield Terrace",
+  "Heathfield Ave",
+  "Knockando Rd",
+  "Dulnain Rd",
+  "Chapel St",
+  "Nessie Rd"
+ ],
+ "summary": "Roads named by both sources are confirmed; 9 traces and an older list. A second route could go out by the Speybridge and Inverallan roundabouts."
+}

@@ -1,0 +1,18 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 3996597,
+  "k": "name",
+  "v": "Church Square",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Church Square)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 41453257,
+  "k": "name",
+  "v": "Church Square",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Church Square)."
+ }
+]

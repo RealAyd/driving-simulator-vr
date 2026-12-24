@@ -1,0 +1,187 @@
+{
+ "centre": "Golspie",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.97297,
+  "lon": -3.98372
+ },
+ "address_checked": "2026-12-23",
+ "address": "Golspie Driving Test Centre, Golspie Fire Station Fire Station, Back Road, Back Road, Golspie, KW10 6SP",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/golspie (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/golspie",
+   "published": "routes last updated 9 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Back Road",
+    "Main Street",
+    "Station Road",
+    "Golspie Bridge",
+    "Old Bank Road",
+    "Backies Road",
+    "Dunrobin Glen Road",
+    "Ross Street"
+   ],
+   "note": "8 recorded traces of real tests. Roads used most: Back Road 8, Main Street 8, Station Road 8, Golspie Bridge 6, Old Bank Road 6, Backies Road 5, Dunrobin Glen Road 5, Ross Street 5 (of 8). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Back Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.974539,
+    "lon": -3.980628
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 8 traces."
+  },
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.97188,
+    "lon": -3.979776
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 8 traces."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.972484,
+    "lon": -3.983369
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 8 traces."
+  },
+  {
+   "name": "Golspie Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 57.978917,
+    "lon": -3.962138
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 8 traces."
+  },
+  {
+   "name": "Old Bank Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.977815,
+    "lon": -3.96432
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 8 traces."
+  },
+  {
+   "name": "Dunrobin Glen Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.985111,
+    "lon": -3.973955
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 8 traces."
+  },
+  {
+   "name": "Ross Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.976493,
+    "lon": -3.973212
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 8 traces."
+  },
+  {
+   "name": "Back Road at Main Street",
+   "kind": "junction",
+   "map": {
+    "lat": 57.975721,
+    "lon": -3.967376
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Main Street crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 57.973789,
+    "lon": -3.975118
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Station Road at Back Road",
+   "kind": "junction",
+   "map": {
+    "lat": 57.972523,
+    "lon": -3.983655
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Seaforth Road at Main Street",
+   "kind": "junction",
+   "map": {
+    "lat": 57.972747,
+    "lon": -3.97776
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Seaforth Road itself is not on the traces' published roads."
+  }
+ ],
+ "unmatched": [
+  "Backies Road"
+ ],
+ "summary": "8 roads likely from one source with 8 traces. A second route could go up by Old Bank Road and Ross Street, or out along Backies Road."
+}

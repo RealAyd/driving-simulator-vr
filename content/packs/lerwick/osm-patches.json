@@ -1,0 +1,26 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 35968025,
+  "k": "name",
+  "v": "North Road",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (North Road)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 837241349,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way on to the roundabout goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1139006761,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way off the roundabout goes."
+ }
+]

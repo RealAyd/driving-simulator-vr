@@ -1,0 +1,198 @@
+{
+ "centre": "Girvan",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.24131,
+  "lon": -4.85812
+ },
+ "address_checked": "2026-12-23",
+ "address": "Girvan Driving Test Centre, The Carrick Buildings Learning Centre, Henrietta Street, Girvan, KA26 9AL",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/girvan (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/girvan",
+   "published": "routes last updated 27 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Henrietta Street",
+    "Shallochpark Roundabout",
+    "Coalpots Road",
+    "Knockcushan Street",
+    "Glendoune Street",
+    "Vicarton Street",
+    "Old Street",
+    "Bridge Street"
+   ],
+   "note": "13 recorded traces of real tests. Roads used most: Henrietta Street 13, Shallochpark Roundabout 13, Coalpots Road 12, Knockcushan Street 12, Glendoune Street 11, Vicarton Street 11, Old Street 10, Bridge Street 9 (of 13). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Henrietta Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.242011,
+    "lon": -4.858557
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 13 traces."
+  },
+  {
+   "name": "Shallochpark Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 55.248604,
+    "lon": -4.845471
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 13 traces."
+  },
+  {
+   "name": "Coalpots Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.233945,
+    "lon": -4.84764
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 13 traces."
+  },
+  {
+   "name": "Knockcushan Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.243232,
+    "lon": -4.857491
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 13 traces."
+  },
+  {
+   "name": "Glendoune Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.236276,
+    "lon": -4.855988
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 13 traces."
+  },
+  {
+   "name": "Vicarton Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.246316,
+    "lon": -4.852323
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 13 traces."
+  },
+  {
+   "name": "Old Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.245605,
+    "lon": -4.853805
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 13 traces."
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.244152,
+    "lon": -4.855154
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 13 traces."
+  },
+  {
+   "name": "Glendoune Street at Piedmont Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.236729,
+    "lon": -4.855914
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a side road off a traced road."
+  },
+  {
+   "name": "Piedmont Road at Coalpots Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.23354,
+    "lon": -4.848162
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a side road's end on a traced road."
+  },
+  {
+   "name": "Montgomerie Street at Old Street",
+   "kind": "junction",
+   "map": {
+    "lat": 55.246224,
+    "lon": -4.852605
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a side road's end on a traced road."
+  },
+  {
+   "name": "Bridge Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 55.243367,
+    "lon": -4.855567
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "8 roads likely from one source with 13 traces; junctions are our reading of where traced roads meet. A second route could go out by Vicarton Street, the Shallochpark roundabout and the bypass."
+}
