@@ -1,0 +1,161 @@
+{
+ "centre": "Peterhead",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.48708,
+  "lon": -1.80175
+ },
+ "address_checked": "2026-12-23",
+ "address": "Suite 21, Burnside Business Centre, Burnside Road, Peterhead AB42 3AW",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Suite 21, Burnside Business Centre, Burnside Road, Peterhead AB42 3AW, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/peterhead (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/peterhead",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "South Road",
+    "Peterhead Bypass",
+    "Invernettie Roundabout",
+    "Kirk Street",
+    "Meethill Road",
+    "Kinmundy Road",
+    "West Road",
+    "Balmoor Terrace"
+   ],
+   "note": "10 GPS traces of real tests. Roads used most: South Road 10, Peterhead Bypass 9, Invernettie Roundabout 7, Kirk Street 5, Meethill Road 5, Kinmundy Road 3, West Road 3, Balmoor Terrace 2 (of 10). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "South Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.488316,
+    "lon": -1.798069
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Peterhead Bypass",
+   "kind": "road",
+   "map": {
+    "lat": 57.486699,
+    "lon": -1.803232
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Invernettie Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 57.486772,
+    "lon": -1.802247
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Kirk Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.504905,
+    "lon": -1.787699
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Meethill Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.493645,
+    "lon": -1.801693
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Kinmundy Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.502206,
+    "lon": -1.810717
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 10 traces."
+  },
+  {
+   "name": "West Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.507082,
+    "lon": -1.801646
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 10 traces."
+  },
+  {
+   "name": "Kinmundy Road, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 57.50152,
+    "lon": -1.81957
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Kinmundy Road at Meethill Road, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 57.50279,
+    "lon": -1.80667
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [
+  "Balmoor Terrace"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 10 traces."
+}

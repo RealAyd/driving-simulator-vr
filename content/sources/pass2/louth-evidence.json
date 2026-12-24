@@ -1,0 +1,150 @@
+{
+ "centre": "Louth",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.36364,
+  "lon": 0.01554
+ },
+ "address_checked": "2026-12-23",
+ "address": "Meridian Leisure Centre, Wood Lane, Louth LN11 8RS",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Meridian Leisure Centre, Wood Lane, Louth LN11 8RS, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/louth (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/louth",
+   "published": "routes last updated 30 January 2025",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Grimsby Road",
+    "Wood Lane",
+    "Kenwick Hill",
+    "Kenwick Road",
+    "Legbourne Road",
+    "Louth Bypass",
+    "North Holme Road",
+    "Stewton Lane"
+   ],
+   "note": "12 GPS traces of real tests. Roads used most: Grimsby Road 12, Wood Lane 12, Kenwick Hill 11, Kenwick Road 11, Legbourne Road 11, Louth Bypass 11, North Holme Road 11, Stewton Lane 11 (of 12). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Wood Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.363749,
+    "lon": 0.014757
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 12 traces."
+  },
+  {
+   "name": "Kenwick Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.358818,
+    "lon": 0.00701
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 12 traces."
+  },
+  {
+   "name": "Legbourne Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.356819,
+    "lon": 0.011182
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 12 traces."
+  },
+  {
+   "name": "North Holme Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.372945,
+    "lon": 0.000483
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 12 traces."
+  },
+  {
+   "name": "Stewton Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.360971,
+    "lon": 0.009584
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 12 traces."
+  },
+  {
+   "name": "Wood Lane at Sycamore Drive, the mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.36311,
+    "lon": 0.01282
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Sycamore Drive at Wood Lane, the mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.36314,
+    "lon": 0.01313
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Stewton Lane at Kenwick Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.35989,
+    "lon": 0.00534
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Grimsby Road",
+  "Kenwick Hill",
+  "Louth Bypass"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 12 traces."
+}

@@ -16,7 +16,7 @@ px=[p[0] for p in d['path']];pz=[p[1] for p in d['path']]
 cx=(min(px)+max(px))/2;cz=(min(pz)+max(pz))/2;half=max(max(px)-min(px),max(pz)-min(pz))/2+120
 subprocess.run([sys.executable,'-I','$T/draw.py','$B/final-dump.json','content/sources/pass2/$slug/$slug-route-1.png',str(cx),str(cz),str(half),'$B/marks.json'],check=True)
 PY
-node tools/centres/check_route.mjs $slug-1 --json $B/ev-entry.json 2>&1 | grep -vE "WebSocket" | tail -24
+node tools/centres/check_route.mjs $slug-1 --json $B/ev-entry.json 2>&1 | grep -vE "WebSocket" | tail -16
 python3 -I - <<PY
 import json
 p='src/decision/routeEvidence.json';a=json.load(open(p));b=json.load(open('$B/ev-entry.json'))

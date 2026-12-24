@@ -1,0 +1,138 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 4435663,
+  "k": "name",
+  "v": "A9",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 37467157,
+  "k": "name",
+  "v": "B817",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 820265590,
+  "k": "name",
+  "v": "A9",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 820265591,
+  "k": "name",
+  "v": "A9",
+  "why": "A short unnamed link (5 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 205545402,
+  "k": "name",
+  "v": "A9",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 37467408,
+  "k": "name",
+  "v": "B817",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 195662289,
+  "k": "name",
+  "v": "B817",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 233412454,
+  "k": "name",
+  "v": "B817",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1532293428,
+  "k": "name",
+  "v": "Riverside Road",
+  "why": "A short unnamed link (23 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 43707678,
+  "k": "name",
+  "v": "B817",
+  "why": "A short unnamed link (9 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 43707679,
+  "k": "name",
+  "v": "B817",
+  "why": "A short unnamed link (30 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 205545400,
+  "k": "name",
+  "v": "A9",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 43707620,
+  "k": "name",
+  "v": "A9",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 43707621,
+  "k": "name",
+  "v": "A9",
+  "why": "A short unnamed link (41 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 233412452,
+  "k": "name",
+  "v": "B817",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 754714874,
+  "k": "name",
+  "v": "B817",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 102970160,
+  "k": "name",
+  "v": "Ardross Street",
+  "why": "A short unnamed link (49 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ }
+]

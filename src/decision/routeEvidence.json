@@ -3147,5 +3147,219 @@
    "tanerdy-roundabout",
    "bronwydd-roundabout"
   ]
+ },
+ "brecon-1": {
+  "share": 0.8,
+  "known": 4,
+  "challenges": [
+   "heol-gouesnou-mini",
+   "heol-gouesnou-zebra",
+   "heol-gouesnou-lights",
+   "cerrigcochion-lights"
+  ]
+ },
+ "cumnock-1": {
+  "share": 0.69,
+  "known": 6,
+  "challenges": [
+   "ayr-left",
+   "lugar-lights",
+   "car-right",
+   "auchinleck-crossing",
+   "terringzean-view-lights",
+   "ayr-mini"
+  ]
+ },
+ "pwllheli-1": {
+  "share": 0.85,
+  "known": 4,
+  "challenges": [
+   "ffordd-caerdydd-mini",
+   "yr-ala-left",
+   "yr-ala-crossing",
+   "ffordd-y-cob-zebra"
+  ]
+ },
+ "wellingborough-1": {
+  "share": 0.71,
+  "known": 6,
+  "challenges": [
+   "queensway-right",
+   "queensway-lights",
+   "northampton-crossing",
+   "northampton-mini",
+   "lea-right",
+   "queensway-left"
+  ]
+ },
+ "bala-1": {
+  "share": 0.55,
+  "known": 5,
+  "challenges": [
+   "y-stryd-fawr-right",
+   "y-stryd-fawr-crossing",
+   "y-stryd-fawr-left",
+   "heol-pensarn-pull-up",
+   "heol-tegid-right"
+  ]
+ },
+ "monmouth-1": {
+  "share": 0.54,
+  "known": 5,
+  "challenges": [
+   "dixton-right",
+   "dixton-move-off",
+   "dixton-roundabout",
+   "dixton-mini",
+   "monnow-crossing"
+  ]
+ },
+ "cardigan-1": {
+  "share": 0.59,
+  "known": 4,
+  "challenges": [
+   "a487-lights",
+   "pont-y-cleifion-roundabout",
+   "north-crossing",
+   "north-crossing-2"
+  ]
+ },
+ "hexham-1": {
+  "share": 0.55,
+  "known": 3,
+  "challenges": [
+   "allendale-lights",
+   "corbridge-mini",
+   "station-zebra"
+  ]
+ },
+ "wallasey-1": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "brighton-lights",
+   "brighton-crossing",
+   "king-lights"
+  ]
+ },
+ "louth-1": {
+  "share": 0.66,
+  "known": 3,
+  "challenges": [
+   "sycamore-mini",
+   "wood-mini",
+   "kenwick-left"
+  ]
+ },
+ "penzance-1": {
+  "share": 0.53,
+  "known": 4,
+  "challenges": [
+   "alverton-zebra",
+   "alverton-mini",
+   "new-lights",
+   "alexandra-roundabout"
+  ]
+ },
+ "peebles-1": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "edinburgh-right",
+   "innerleithen-roundabout"
+  ]
+ },
+ "malton-1": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "wheelgate-lights",
+   "town-street-old-malton-mini"
+  ]
+ },
+ "castle-douglas-1": {
+  "share": 0.52,
+  "known": 4,
+  "challenges": [
+   "st-andrew-right",
+   "king-right",
+   "king-right-3",
+   "king-left"
+  ]
+ },
+ "whitby-1": {
+  "share": 0.56,
+  "known": 5,
+  "challenges": [
+   "spital-bridge-pull-up",
+   "helredale-crossing",
+   "spital-bridge-left",
+   "larpool-lights",
+   "abbots-lights"
+  ]
+ },
+ "fraserburgh-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "mid-lights",
+   "broad-lights"
+  ]
+ },
+ "alnwick-1": {
+  "share": 0.56,
+  "known": 4,
+  "challenges": [
+   "bondgate-without-zebra",
+   "bondgate-without-roundabout",
+   "bondgate-without-crossing",
+   "clayport-crossing"
+  ]
+ },
+ "inverurie-1": {
+  "share": 0.6,
+  "known": 3,
+  "challenges": [
+   "burghmuir-zebra",
+   "blackhall-roundabout",
+   "north-mini"
+  ]
+ },
+ "alness-1": {
+  "share": 0.65,
+  "known": 4,
+  "challenges": [
+   "b817-roundabout",
+   "high-zebra",
+   "high-crossing",
+   "fyrish-right"
+  ]
+ },
+ "berwick-on-tweed-1": {
+  "share": 0.65,
+  "known": 4,
+  "challenges": [
+   "northumberland-crossing",
+   "cornhill-roundabout",
+   "etal-right",
+   "northumberland-left"
+  ]
+ },
+ "montrose-1": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "ferry-right",
+   "basin-view-roundabout",
+   "hume-mini"
+  ]
+ },
+ "peterhead-1": {
+  "share": 0.8,
+  "known": 2,
+  "challenges": [
+   "kinmundy-roundabout",
+   "meethill-roundabout"
+  ]
  }
 }

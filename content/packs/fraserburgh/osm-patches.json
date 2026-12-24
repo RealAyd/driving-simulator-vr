@@ -1,0 +1,82 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 841304250,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way in has no name on the map: named so the planner can turn into it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 43104991,
+  "k": "name",
+  "v": "Watermill Road",
+  "why": "A short unnamed link (20 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 99316340,
+  "k": "name",
+  "v": "Watermill Road",
+  "why": "A short unnamed link (34 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 984430076,
+  "k": "name",
+  "v": "Westshore Gardens",
+  "why": "A short unnamed link (39 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 99316298,
+  "k": "name",
+  "v": "Main Street",
+  "why": "A short unnamed link (48 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 43164378,
+  "k": "name",
+  "v": "B9033",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 99316322,
+  "k": "name",
+  "v": "South Harbour Road",
+  "why": "A short unnamed link (20 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 844790336,
+  "k": "name",
+  "v": "Maconochie Place",
+  "why": "A short unnamed link (50 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 99316256,
+  "k": "name",
+  "v": "South Harbour Road",
+  "why": "A short unnamed link (27 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 841304244,
+  "k": "name",
+  "v": "South Harbour Road",
+  "why": "A short unnamed link (59 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 768328005,
+  "k": "name",
+  "v": "A72",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 44918701,
+  "k": "name",
+  "v": "B7062",
+  "why": "A short unnamed link (45 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 63617137,
+  "k": "name",
+  "v": "A72",
+  "why": "A short unnamed link (36 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 92547093,
+  "k": "name",
+  "v": "A72",
+  "why": "A short unnamed link (27 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1047881640,
+  "k": "name",
+  "v": "Rosetta Road",
+  "why": "A short unnamed link (59 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 52624647,
+  "k": "name",
+  "v": "A703",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ }
+]

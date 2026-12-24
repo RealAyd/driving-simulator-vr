@@ -1,0 +1,82 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 38502441,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way in has no name on the map: named so the planner can turn into it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 34063944,
+  "k": "name",
+  "v": "A499",
+  "why": "A short unnamed link (17 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 656547655,
+  "k": "name",
+  "v": "A497",
+  "why": "A short unnamed link (17 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 137241116,
+  "k": "name",
+  "v": "Y Maes",
+  "why": "A short unnamed link (30 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 137241119,
+  "k": "name",
+  "v": "Pentre Poeth",
+  "why": "A short unnamed link (38 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1075832047,
+  "k": "name",
+  "v": "Bro Llwyn",
+  "why": "A short unnamed link (52 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1077719580,
+  "k": "name",
+  "v": "Ffordd Caerdydd",
+  "why": "A short unnamed link (54 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1077719864,
+  "k": "name",
+  "v": "Penrhydlyniog",
+  "why": "A short unnamed link (23 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1303999094,
+  "k": "name",
+  "v": "Ala Uchaf",
+  "why": "A short unnamed link (26 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 427690817,
+  "k": "name",
+  "v": "Bron-y-De",
+  "why": "A short unnamed link (13 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ }
+]

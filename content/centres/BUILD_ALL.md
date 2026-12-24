@@ -194,30 +194,30 @@ Each build session takes the next block of rows given to it and marks each row b
 | 186 | Barrow In Furness | 0 | 0 | 1735 | built: route 1 (`barrow-in-furness-1`), all checks pass, 23 December; in the next release |
 | 187 | Oswestry | 0 | 0 | 1660 | built: route 1 (`oswestry-1`), all checks pass, 23 December; in the next release |
 | 188 | Barry | 0 | 0 | 1621 | not ready, no button: route 1 (`barry-1`) is drafted (77% on traced roads, only 3 traces) and passes the checker and each challenge on its own, but the way has to turn back through the gap in the central reservation on Ffordd y Mileniwm at Ffordd y Dociau, and the car goes over the kerb there (first drive fails). The test centre's road lets cars out one way only, so every other loop found is under 60% with no two clean known junctions |
-| 189 | Brecon | 0 | 0 | 1565 | |
-| 190 | Wellingborough | 0 | 0 | 1477 | |
-| 191 | Monmouth | 0 | 0 | 1407 | |
-| 192 | Peterhead | 0 | 0 | 1400 | |
-| 193 | Cardigan | 0 | 0 | 1340 | |
-| 194 | Wallasey | 0 | 0 | 1276 | |
-| 195 | Hexham | 0 | 0 | 1213 | |
-| 196 | Alnwick | 0 | 0 | 1093 | |
-| 197 | Inverurie | 0 | 0 | 1090 | |
-| 198 | Cumnock | 0 | 0 | 906 | |
-| 199 | Alness | 0 | 0 | 865 | |
-| 200 | Louth | 0 | 0 | 829 | |
-| 201 | Pwllheli | 0 | 0 | 750 | |
+| 189 | Brecon | 0 | 0 | 1565 | built: route 1 (`brecon-1`), all checks pass, 23 December |
+| 190 | Wellingborough | 0 | 0 | 1477 | built: route 1 (`wellingborough-1`), all checks pass, 23 December |
+| 191 | Monmouth | 0 | 0 | 1407 | built: route 1 (`monmouth-1`), all checks pass, 23 December |
+| 192 | Peterhead | 0 | 0 | 1400 | built: route 1 (`peterhead-1`), all checks pass, 23 December |
+| 193 | Cardigan | 0 | 0 | 1340 | built: route 1 (`cardigan-1`), all checks pass, 23 December |
+| 194 | Wallasey | 0 | 0 | 1276 | built: route 1 (`wallasey-1`), all checks pass, 23 December |
+| 195 | Hexham | 0 | 0 | 1213 | built: route 1 (`hexham-1`), all checks pass, 23 December |
+| 196 | Alnwick | 0 | 0 | 1093 | built: route 1 (`alnwick-1`), all checks pass, 23 December |
+| 197 | Inverurie | 0 | 0 | 1090 | built: route 1 (`inverurie-1`), all checks pass, 23 December |
+| 198 | Cumnock | 0 | 0 | 906 | built: route 1 (`cumnock-1`), all checks pass, 23 December |
+| 199 | Alness | 0 | 0 | 865 | built: route 1 (`alness-1`), all checks pass, 23 December |
+| 200 | Louth | 0 | 0 | 829 | built: route 1 (`louth-1`), all checks pass, 23 December |
+| 201 | Pwllheli | 0 | 0 | 750 | built: route 1 (`pwllheli-1`), all checks pass, 23 December |
 | 202 | Watnall | 0 | 0 | 702 | |
-| 203 | Penzance | 0 | 0 | 671 | |
-| 204 | Berwick-On-Tweed | 0 | 0 | 667 | |
-| 205 | Montrose | 0 | 0 | 633 | |
-| 206 | Bala | 0 | 0 | 574 | |
-| 207 | Malton | 0 | 0 | 562 | |
-| 208 | Peebles | 0 | 0 | 528 | |
-| 209 | Castle Douglas | 0 | 0 | 516 | |
-| 210 | Whitby | 0 | 0 | 513 | |
-| 211 | Fraserburgh | 0 | 0 | 496 | |
-| 212 | Enfield (Brancroft Way) | 0 | 0 | 474 | |
+| 203 | Penzance | 0 | 0 | 671 | built: route 1 (`penzance-1`), all checks pass, 23 December |
+| 204 | Berwick-On-Tweed | 0 | 0 | 667 | built: route 1 (`berwick-on-tweed-1`), all checks pass, 23 December |
+| 205 | Montrose | 0 | 0 | 633 | built: route 1 (`montrose-1`), all checks pass, 23 December |
+| 206 | Bala | 0 | 0 | 574 | built: route 1 (`bala-1`), all checks pass, 23 December |
+| 207 | Malton | 0 | 0 | 562 | built: route 1 (`malton-1`), all checks pass, 23 December |
+| 208 | Peebles | 0 | 0 | 528 | built: route 1 (`peebles-1`), all checks pass, 23 December |
+| 209 | Castle Douglas | 0 | 0 | 516 | built: route 1 (`castle-douglas-1`), all checks pass, 23 December |
+| 210 | Whitby | 0 | 0 | 513 | built: route 1 (`whitby-1`), all checks pass, 23 December |
+| 211 | Fraserburgh | 0 | 0 | 496 | built: route 1 (`fraserburgh-1`), all checks pass, 23 December |
+| 212 | Enfield (Brancroft Way) | 0 | 0 | 474 | blocked: no car tests there (gov.uk's centre finder, 23 December 2026: 33 Brancroft Way, EN3 7NJ, lorry and bus tests only) |
 | 213 | Lerwick | 0 | 0 | 432 | |
 | 214 | Hawick | 0 | 0 | 427 | |
 | 215 | Kelso | 0 | 0 | 381 | |

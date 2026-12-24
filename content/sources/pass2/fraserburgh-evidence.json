@@ -1,0 +1,161 @@
+{
+ "centre": "Fraserburgh",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.69062,
+  "lon": -2.00318
+ },
+ "address_checked": "2026-12-23",
+ "address": "Office No.7, Business Park South, Harbour Road, Fraserburgh AB43 9TN",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Office No.7, Business Park South, Harbour Road, Fraserburgh AB43 9TN, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/fraserburgh (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/fraserburgh",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Commerce Street",
+    "Heddle Court",
+    "South Harbour Road",
+    "Boothby Road",
+    "Mid Street",
+    "Broad Street",
+    "College Bounds",
+    "Gallowhill Road"
+   ],
+   "note": "7 GPS traces of real tests. Roads used most: Commerce Street 5, Heddle Court 5, South Harbour Road 5, Boothby Road 4, Mid Street 4, Broad Street 3, College Bounds 3, Gallowhill Road 3 (of 7). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Commerce Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.691336,
+    "lon": -2.003863
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces."
+  },
+  {
+   "name": "South Harbour Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.688551,
+    "lon": -2.001505
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces."
+  },
+  {
+   "name": "Boothby Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.678204,
+    "lon": -2.005257
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 7 traces."
+  },
+  {
+   "name": "Mid Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.692799,
+    "lon": -2.006102
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 7 traces."
+  },
+  {
+   "name": "Broad Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.69177,
+    "lon": -2.004855
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 7 traces."
+  },
+  {
+   "name": "College Bounds",
+   "kind": "road",
+   "map": {
+    "lat": 57.694344,
+    "lon": -2.012029
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 7 traces."
+  },
+  {
+   "name": "Gallowhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.692054,
+    "lon": -2.014553
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 7 traces."
+  },
+  {
+   "name": "Broad Street at Mid Street, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 57.69302,
+    "lon": -2.00508
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Mid Street at Broad Street, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 57.69285,
+    "lon": -2.00533
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [
+  "Heddle Court"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 7 traces."
+}
