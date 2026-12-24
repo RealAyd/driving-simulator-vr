@@ -1,10 +1,11 @@
 # Review D: 34 routes (270 scenarios, 540 questions)
 Paths: src/decision/routes/<file>:<line>. Distances are metres along the car's planned way. "To the line" is to where the car stops.
 
-## oban-1: OK 13, Minor 1, Wrong 2
+## oban-1: OK 12, Minor 2, Wrong 2
 - [Wrong] glenshellach-pedestrian/approach (obanRoute1.ts:421, 428): the words say "Follow the road ahead", but Glenshellach Road ends 33 m past the pause, at a T with Glenmore Road and Glenshellach Terrace (those two run straight through, 11° off a line; the car's road joins them at 58°). The car turns right there and the pedestrian is round that corner, 13 m to the right, not on the road ahead. FIX: move the scene 95 m on, past the junction and the railway bridge: instructAt p(-111.3,309.1); approach pause p(-102.2,301.2), state 'On Glenshellach Terrace.'; held pause p(-75.5,280.4); endAt p(-32.9,249.1); the pedestrian's way from (-66.4,265.7) to (-58.7,277.5) (same 14 m, same seconds); where 'Glenshellach Terrace, someone stepping out'. The words can then stay.
 - [Wrong] glenshellach-pedestrian/held (obanRoute1.ts:430): the car stands at the mouth of Glenshellach Road, about to turn right on to another road, and "Go" with no look, mirror or signal is the full answer: it teaches driving out of a junction without looking. FIX: the same move.
 - [Minor] lynn-lights/approach: "At the lights, turn right" is said 41 m before the line (3 s at 30 mph). FIX: instructAt p(358.3,429.8), 75 m before.
+- [Minor] lynn-lights/clear (obanRoute1.ts:343): Soroba Road goes on opposite with its own stop line, so traffic may come towards the learner on the same green; the marking for turning right on green (set 17) never says to give way to it. FIX, message of check-junction: "Green means go only if the way is clear: turning right, give way to anyone coming towards you. Check the junction before you move off." (called FIX-17 below).
 
 ## omagh-1: OK 10, Minor 3, Wrong 3
 Northern Ireland: the briefing says "not a DVA result", no words name the DVSA or a speed, and the car never drives above 25 mph, so nothing here breaks the 45 mph limit for new drivers.
@@ -23,6 +24,39 @@ Northern Ireland: the briefing says "not a DVA result", no words name the DVSA o
 - [Minor] maesbury-right/approach (oswestryRoute1.ts:39, 483, 485): "Waiting to turn right into Maesbury Road" but the car stands 18 m short of it (6 to 9 m on the other routes). FIX: every stop 10 m on, p(46.6,-205.5).
 
 ## peebles-1: OK 13, Minor 1, Wrong 2
-- [Wrong] kingsland-square-right/approach (peeblesRoute1.ts:31, 74, 76): "Waiting to turn right into Kingsland Square." but the car is stopped 30 m short of the turn (6 to 9 m on most routes). A learner should drive on to the turning point, and "Go" from there is marked dangerous although the white car is past the turn about 2 s before the learner could reach it (3.7 s against 5.6 s). FIX: every stop 22 m on, p(-301.8,-109.3); the white car's places can stay.
+- [Wrong] kingsland-square-right/approach (peeblesRoute1.ts:31, 74, 76): "Waiting to turn right into Kingsland Square." but the car is stopped 30 m short of the turn (6 to 9 m on most routes). A learner should drive on to the turning point, and "Go" from there is marked dangerous although the white car, 1.6 s from the turn when the question comes, is long past before the learner could reach it (about 5 s). FIX: every stop 22 m on, p(-301.8,-109.3); the white car's places can stay.
 - [Minor] high-crossing/approach (peeblesRoute1.ts:38): "On High Street" but the car is still on Eastgate, 25 m before High Street begins. FIX, state: 'On Eastgate, the High Street crossing just ahead.'
 - [Wrong] young-right/approach (peeblesRoute1.ts:39, 435, 437): the same as kingsland-square-right: stopped 30 m short of Young Street, before Old Town Vennel, with "Go" marked dangerous. FIX: every stop 22 m on, p(-73.2,598.9); the red car's places can stay.
+
+## penzance-1: OK 15, Minor 0, Wrong 1
+- [Wrong] alverton-zebra/approach (penzanceRoute1.ts:66): "Follow the road ahead, please." but 20 m past the zebra the car turns right, 84°, across the oncoming lane into Buriton Row, inside the same scenario; Alverton Road goes on ahead. It is the last direction the learner gets, and it is the wrong one. The two zebra answers themselves are right. FIX, instruction: 'Take the next road on the right, please.' (already recorded; no other road on the right is drawn before Buriton Row).
+
+## perth-arran-road-1: OK 14, Minor 2, Wrong 0
+- [Minor] arran-lights/clear (perthArranRoadRoute1.ts:45): "At the stop line." but the car stands on the crossing: the scene puts the junction's stop line 5 m past the signal crossing on Arran Road (crossing at 781.1 m along the road, line at 786.2 m), and the crossing's own drawn line is behind the car's nose. (From the drawing code; not looked at in the app.) FIX: in the scene, put Arran Road's stop line 2.5 m before the crossing; the stop 5 m back, p(-179.4,-48.1).
+- [Minor] bute-lights/clear (perthArranRoadRoute1.ts:893): the same on Bute Drive: the car drives over the signal crossing at red and stops 8 m past it. FIX: in the scene, the stop line before the crossing; the stop 13.5 m back, p(-141.9,-37.7). Bute Drive also goes on opposite (line 976): FIX-17.
+
+## peterhead-1: OK 14, Minor 1, Wrong 1
+- [Minor] south-right/approach (peterheadRoute1.ts:32; the same in `where`, :64): "At the end of Driving Test Centre" reads as a road's name; the road out is unnamed on the map. FIX: state 'At the end of the test centre\'s road, at the edge of South Road.'; where 'Leaving the test centre: the end of its road, right on to South Road'.
+- [Wrong] driving-test-centre-right/approach (peterheadRoute1.ts:42 and :486): the learner is held 29 m before the side road "waiting to turn right" and a go counts as dangerous, but the black car (about 3 s off) is past the turn before the learner could get to it. An examiner expects the car to move up to the turn and wait there. FIX: both stops p(74.1,-10.0) (8.5 m before the side road), end p(28.7,-35.3); the car's places stay; state 'Waiting to turn right into the test centre.' (where: 'South Road, right into the test centre').
+
+## pitlochry-1: OK 14, Minor 1, Wrong 1
+- [Minor] moulin-lights/clear (pitlochryRoute1.ts:107): right on green with Atholl Road going on opposite (its own stop line); nothing about giving way to oncoming traffic. FIX-17.
+- [Wrong] st-colm-mini/approach (pitlochryRoute1.ts:33, 237 and the rules at :270-280): the white car comes from straight ahead and drives straight on past the learner's right; its way never comes nearer than 3.5 m to the learner's, and there is no road on the right. Going is not dangerous, but it is marked dangerous, with the words "coming round the mini-roundabout from your right". FIX: let the white car turn right at the mini-roundabout, into St Colm Place, across the learner's way: after [85.8,-234.6],[84.1,-229.9] use [83.4,-225],[82.4,-220.2],[79.4,-218.1],[75.8,-219.6],[72.3,-222.1],[64.9,-224.6],[51.9,-225.1],[42.6,-219.5],[37.2,-211.4],[32,-186.6]; the clear question when it is at p(64.9,-224.6); explain "Interior mirror and no signal on the approach: you were going ahead. Give way: the white car coming towards you was turning right, across your way." and the same in the pulled-out message.
+
+## plymouth-1: OK 15, Minor 1, Wrong 0
+- [Minor] victoria-lights (plymouthRoute1.ts:191): "the lights at Agaton Road": the side road at these lights is Ernesettle Road (Agaton Road is 90 m away). FIX: where 'Victoria Road, the lights at Ernesettle Road'.
+
+## poole-1 (7 scenarios): OK 11, Minor 2, Wrong 1
+- [Minor] waterloo-lights/approach (pooleRoute1.ts:180-182, path `through`): the left turn into Waterloo Road has its own lane with its own lights (OSM way 146605037, drawn in the scene on the left); the car stays in the two lanes the map marks "ahead" and "right" and turns left from them. The words are right, the lane shown is not. FIX: take the car by the left-turn lane: pause p(-248.1,-275.1), stop p(-268.6,-270.2), lights p(-275.3,-268.2), out on to Waterloo Road at (-301,-239).
+- [Minor] fleetsbridge-lights (pooleRoute1.ts:230): "the lights at the crossing": there is no crossing at these lights, on the map or in the scene (they let traffic in and out of the shops on the right). FIX: where 'Waterloo Road, the lights before Fleetsbridge'.
+- [Wrong] harwell-turn/approach (pooleRoute1.ts:37, 408): the learner is held 31 m before Harwell Road (beside Didcot Road on the left) "waiting to turn right" and a go counts as dangerous, but when the question comes the grey car is 1.6 s from the turn, so it is long past before the learner could get there. FIX: both stops p(237.2,112.8) (8.5 m before Harwell Road), instructAt p(208.4,153.1), end p(289.4,127.1); the car's places stay.
+
+## pwllheli-1: OK 15, Minor 1, Wrong 0
+- [Minor] bro-llwyn-right/approach (pwllheliRoute1.ts:35, 309, 311): the car waits to turn right 25 m before Bro Llwyn (6 to 9 m on most routes); the blue car is past the turn before the learner could reach it. FIX: both stops p(-160.4,-716.1), instructAt p(-225.3,-689.9), end p(-130.0,-678.9); the car's places stay.
+
+## redhill-aerodrome-1: OK 14, Minor 1, Wrong 1
+- [Minor] three-arch-roundabout/approach (redhillAerodromeRoute1.ts:236, 237): the fourth exit goes all the way round, back along the road the learner came on, not "right on to Three Arch Road". FIX: title 'Roundabout, all the way round (fourth exit)', where 'Three Arch Road at the hospital roundabout, fourth exit, back along Three Arch Road'.
+- [Wrong] test-centre-turn/approach (redhillAerodromeRoute1.ts:39, 481, 483): the learner is held 27 m before the test centre's entrance "waiting to turn right" and a go counts as dangerous, but the black car, 1.6 s from the turn when asked, is long past before the learner could get there. FIX: both stops p(576.2,-255.8) (9 m before it), instructAt p(488.3,-236.4), end p(593.9,-211.7); the car's places stay.
+
+## rhyl-1: OK 15, Minor 1, Wrong 0
+- [Minor] marsh-lights/clear (rhylRoute1.ts:175): right on green with Greenfield Place opposite (its own stop line); nothing about giving way to oncoming traffic. FIX-17.

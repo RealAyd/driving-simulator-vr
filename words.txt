@@ -1,0 +1,713 @@
+aberdeen-north-1 leave-test-centre [line] waits at a give way line, but its road has none there
+aberdeen-south-cove-1 charleston-drive-emerge [line] waits at a give way line, but its road has none there (Charleston Drive has)
+aberdeen-south-cove-1 charlestown-emerge [before] "Follow the road round, and at the end turn right, please." is said 251 m before a 65° turn right that is not the one meant
+aberdeen-south-cove-1 wellington-emerge [line] waits at a give way line, but its road has none there
+aberdeen-south-cove-2 wellington-emerge [line] waits at a give way line, but its road has none there
+aberfeldy-1 bank-lights [late] "At the lights, turn left, please." is said 20 m before the question (2.2 s) -> p(-76.7,-90.5)
+abergavenny-1 monmouth-left [line] waits at a give way line, but its road has none there (Fosterville Crescent has)
+aberystwyth-park-avenue-1 boulevard-right [line] waits at a give way line, but its road has none there
+aberystwyth-park-avenue-1 centre-right [road] approach: the words have the red car on Park Avenue; it is on Boulevard St Brieuc
+aberystwyth-park-avenue-1 centre-right [short] waits to turn right 28 m short of where it turns -> p(-529.3,-49.6)
+airdrie-1 bank-street-lights [crossing] clear: waits on top of the signal crossing
+airdrie-1 bank-street-lights [late] "At the traffic lights, turn left, please." is said 25 m before the question (1.9 s) -> p(338.3,116.8)
+airdrie-1 deedes-right [road] approach: the words have the white car on Deedes Street; it is on Alexander Street
+airdrie-1 high-street-lights [crossing] clear: waits on top of the signal crossing
+airdrie-1 high-street-lights [late] "At the traffic lights, turn left, please." is said 25 m before the question (1.9 s) -> p(392,-80)
+alness-1 fyrish-right [short] waits to turn right 28 m short of where it turns -> p(6.5,-35.5)
+alnwick-1 hotspur-left [line] waits at a give way line, but its road has none there (Green Batt has)
+alnwick-1 hotspur-left [road] approach: the words have the white car on Hotspur Street; it is on Green Batt
+alnwick-1 west-acres-right [before] "At the end of the road, turn right, please." is said 59 m before a 82° turn right that is not the one meant
+arbroath-1 westway-crossing [before] "Follow the road ahead, please." is said 15 m before a mini-roundabout that is not the one meant
+arbroath-1 westway-left [line] waits at a give way line, but its road has none there
+armagh-1 georges-right [line] waits at a give way line, but its road has none there
+ashfield-1 hamilton-roundabout [before] "At the roundabout, take the third exit, please." is said 36 m before a roundabout that is not the one meant
+ashfield-1 hamilton-roundabout [side] approach: the words say from the right; it is 41° to the left
+ashford-kent-1 albert-emerge [line] waits at a give way line, but its road has none there
+ashford-kent-1 albert-right [short] waits to turn right 27 m short of where it turns -> p(64.5,-404.8)
+ashford-kent-1 chart-lights [late] "At the lights, turn left, please." is said 20 m before the question (1.5 s) -> p(-448.6,-369.4)
+atherton-manchester-1 talbot-roundabout [before] "At the roundabout, take the fourth exit, please." is said 101 m before a roundabout that is not the one meant
+atherton-manchester-2 mealhouse-crossing [before] "Follow the road ahead, please." is said 86 m before a 50° turn left that is not the one meant -> p(208.3,314.1)
+atherton-manchester-2 test-centre-turn [before] "At the roundabout, turn left, then left into the test centre, please." is said 84 m before a roundabout that is not the one meant -> p(-205.2,-389.5)
+aylesbury-1 bicester-mini [before] "At the mini-roundabout, turn right, please." is said 71 m before a mini-roundabout that is not the one meant
+aylesbury-1 leave-test-centre [line] waits at a give way line, but its road has none there
+aylesbury-1 rabans-mini [before] "At the mini-roundabout, turn right, please." is said 80 m before a mini-roundabout that is not the one meant
+ayr-1 heathfield-roundabout [signal] no signal asked, but the exit is to the left (69° short of straight ahead)
+bala-1 ffordd-y-gerddi-right [short] waits to turn right 27 m short of where it turns -> p(449.6,-154)
+bala-1 heol-tegid-right [short] waits to turn right 27 m short of where it turns -> p(99.4,-163.6)
+bala-1 y-stryd-fawr-right [line] waits at a give way line, but its road has none there
+ballachulish-1 a82-right [before] "At the end of the road, turn right, please." is said 32 m before a 54° turn left that is not the one meant -> p(-1111.6,137.8)
+ballachulish-1 a82-right [line] waits at a give way line, but its road has none there
+ballachulish-1 b863-left [line] waits at a give way line, but its road has none there
+ballater-1 bridge-right [line] waits at a give way line, but its road has none there
+ballater-1 craigview-right [line] waits at a give way line, but its road has none there
+ballater-1 queens-right [line] waits at a give way line, but its road has none there
+ballater-1 victoria-right [short] waits to turn right 27 m short of where it turns -> p(-35,-171)
+ballymena-1 pennybridge-turn [short] waits to turn right 25 m short of where it turns -> p(410.6,311.4)
+banbury-1 broughton-roundabout [signal] right signal asked, but the exit is 60° short of straight ahead
+banbury-1 fairway-roundabout [signal] right signal asked, but the exit is 71° short of straight ahead
+banbury-1 woodgreen-roundabout [signal] no signal asked, but the exit is to the left (76° short of straight ahead)
+banff-1 duncan-right [line] waits at a give way line, but its road has none there (Moray View has)
+banff-1 whinhill-right [line] waits at a give way line, but its road has none there
+barnet-london-1 potters-lane-right [late] "At the end of the road, turn right, please." is said 26 m before the question (1.9 s) -> p(367.7,-299.7)
+barnstaple-1 braunton-lights [late] "At the lights, turn right, please." is said 22 m before the question (1.6 s) -> p(472.4,-13.8)
+barnstaple-1 bypass-lights [late] "At the lights, turn right, please." is said 22 m before the question (1.7 s) -> p(-146.3,-26.5)
+barnstaple-1 pilland-right [line] waits at a give way line, but its road has none there
+barrow-in-furness-1 cheltenham-lights [late] "At the lights, turn right, please." is said 29 m before the question (2.2 s) -> p(666.4,-285.8)
+barrow-in-furness-1 cheltenham-lights [oncoming] turns right on green with Park Drive opposite, and nothing is said about traffic coming from it
+basildon-1 gardiners-lights [late] "At the lights, turn right, please." is said 48 m before the question (2.7 s) -> p(-105.1,432.7)
+basildon-1 gardiners-lights [oncoming] turns right on green with Cranes Farm Road opposite, and nothing is said about traffic coming from it
+basingstoke-1 brighton-way-crossing [before] "Follow the road ahead, please." is said 77 m before a mini-roundabout that is not the one meant -> p(-220.4,14.5)
+basingstoke-1 hatch-warren-right [line] waits at a give way line, but its road has none there
+basingstoke-1 sullivan-pedestrian [mouth] the pedestrian starts in the middle of Bliss Close
+bedford-1 brickhill-lights [before] "At the end of the road, turn right, then at the traffic lights, turn left, please." is said 41 m before a 61° turn right that is not the one meant -> p(-311.6,371.6)
+bedford-1 curlew-emerge [line] waits at a give way line, but its road has none there
+belfast-1 balmoral-turn [short] waits to turn right 20 m short of where it turns -> p(156.7,-41.6)
+belfast-1 residential-pull-up [pull-up] stops where the road bends 26°
+belvedere-london-1 knee-hill-lights [road] clear: the words have the grey car on Bostall Hill; it is on Woolwich Road
+belvedere-london-1 knee-hill-roundabout [signal] no signal asked, but the exit is to the left (59° short of straight ahead)
+belvedere-london-1 leave-test-centre [line] waits at a give way line, but its road has none there (Woolwich Road has)
+belvedere-london-1 picardy-mini [road] approach: the words have the green car on A206; it is on Essenden Road
+belvedere-london-2 brook-emerge [late] "At the end of the road, turn left, please." is said 33 m before the question (2.5 s) -> p(725.6,431.2)
+belvedere-london-2 brook-emerge [line] waits at a give way line, but its road has none there
+belvedere-london-2 erith-emerge [late] "At the end of the road, turn left, please." is said 33 m before the question (2.4 s) -> p(651,-129.4)
+belvedere-london-2 leave-test-centre [line] waits at a give way line, but its road has none there (Woolwich Road has)
+belvedere-london-2 picardy-mini [late] "At the mini-roundabout, turn left, please." is said 24 m before the question (1.8 s) -> p(430.5,-182.7)
+berwick-on-tweed-1 etal-right [line] waits at a give way line, but its road has none there
+birmingham-garretts-green-1 kenmure-emerge [line] waits at a give way line, but its road has none there
+birmingham-garretts-green-2 sheldon-roundabout [signal] right signal asked, but the exit is 2° short of straight ahead
+birmingham-garretts-green-4 sheldon-roundabout-out [late] "At the roundabout, take the fourth exit, that's to the right." is said 33 m before the question (2.5 s) -> p(-94.7,-353.1)
+birmingham-kings-heath-1 hawkhurst-left [line] waits at a give way line, but its road has none there
+birmingham-kings-heath-1 maypole-roundabout [late] "At the roundabout, take the first exit, please." is said 17 m before the question (1.3 s) -> p(59.4,171.4)
+birmingham-kingstanding-1 plumstead-turn [short] waits to turn right 16 m short of where it turns -> p(443.7,99.1)
+birmingham-kingstanding-2 aldridge-lights [oncoming] turns right on green with Beeches Road opposite, and nothing is said about traffic coming from it
+birmingham-kingstanding-2 rodlington-left [late] "Take the next road on the left, please." is said 24 m before the question (1.8 s) -> p(348.7,-312.7)
+birmingham-kingstanding-3 kingstanding-emerge [line] waits at a give way line, but its road has none there
+birmingham-kingstanding-3 old-oscott-emerge [line] waits at a give way line, but its road has none there
+birmingham-kingstanding-3 shady-lights [late] "At the traffic lights, turn left, please." is said 30 m before the question (2.2 s) -> p(-228,-1086.6)
+birmingham-kingstanding-3 shady-mini [late] "At the mini-roundabout, turn left, please." is said 18 m before the question (1.3 s) -> p(-728.3,-786.1)
+birmingham-kingstanding-4 warren-road-turn [short] waits to turn right 14 m short of where it turns -> p(396.6,-42.4)
+birmingham-shirley-1 leave-test-centre [line] waits at a give way line, but its road has none there
+birmingham-shirley-1 leave-test-centre [signal] left signal asked, but the car goes ahead
+birmingham-south-yardley-1 pierce-emerge [line] waits at a give way line, but its road has none there (Lincoln Close, Malfield Drive has)
+birmingham-south-yardley-2 barn-emerge [line] waits at a give way line, but its road has none there
+bishopbriggs-1 crosshill-pull-up [pull-up] stops on a 60 mph road
+bishops-stortford-1 hallingbury-pull-up [before] "Pull up on the left at a convenient place, please." is said 50 m before a 73° turn right that is not the one meant
+blackburn-with-darwen-1 commercial-return-pedestrian [before] "At the roundabout, take the third exit, please." is said 62 m before a roundabout that is not the one meant
+blackburn-with-darwen-1 commercial-return-pedestrian [signal] no signal asked, but the exit is to the left (132° short of straight ahead)
+blackburn-with-darwen-1 hector-right [line] waits at a give way line, but its road has none there
+bletchley-2 church-green-emerge [line] waits at a give way line, but its road has none there
+bletchley-2 duncombe-emerge [line] waits at a give way line, but its road has none there (Osborne Street has)
+blyth-1 bridge-lights [late] "At the traffic lights, turn right, please." is said 25 m before the question (1.9 s) -> p(98.3,-281.9)
+bodmin-1 carminow-roundabout [signal] right signal asked, but the exit is only 4° past straight ahead
+bodmin-1 castle-canyke-emerge [line] waits at a give way line, but its road has none there
+bodmin-3 lostwithiel-emerge [before] "At the end of the road, turn left, please." is said 98 m before a 52° turn left that is not the one meant
+bodmin-3 st-nicholas-emerge [line] waits at a give way line, but its road has none there
+bodmin-4 lostwithiel-emerge [line] waits at a give way line, but its road has none there
+bodmin-4 st-nicholas-emerge [line] waits at a give way line, but its road has none there
+borehamwood-london-1 stirling-corner [before] "At the roundabout, take the first exit, please." is said 78 m before a roundabout that is not the one meant
+boston-1 spalding-left [line] waits at a give way line, but its road has none there
+bradford-heaton-1 scotchman-left [line] waits at a give way line, but its road has none there
+brecon-1 heol-gouesnou-mini [before] "At the mini-roundabout, turn left, please." is said 78 m before a mini-roundabout that is not the one meant
+brecon-1 north-right [short] waits to turn right 28 m short of where it turns -> p(-674.7,-424.2)
+bredbury-manchester-1 leave-test-centre [line] waits at a give way line, but its road has none there
+bredbury-manchester-2 brinnington-lights [before] "At the traffic lights, follow the road ahead, please." is said 122 m before a 52° turn left that is not the one meant
+bredbury-manchester-2 leave-test-centre [line] waits at a give way line, but its road has none there
+brentwood-1 king-edward-emerge [line] waits at a give way line, but its road has none there
+brentwood-1 leave-test-centre [line] waits at a give way line, but its road has none there (Warley Mount has)
+brentwood-1 leave-test-centre [mouth] the pedestrian ends in the middle of Warley Hill
+brentwood-1 queens-road-roundabout [late] "At the roundabout, take the first exit, please." is said 34 m before the question (2.6 s); no better place on this road
+brentwood-3 crescent-emerge [line] waits at a give way line, but its road has none there
+brentwood-3 western-mini [before] "At the mini-roundabout, turn right, please." is said 104 m before a mini-roundabout that is not the one meant
+brentwood-4 warley-gap-pull-up [pull-up] stops on a 60 mph road
+brentwood-4 warley-road-emerge [late] "At the end of the road, turn right, please." is said 22 m before the question (1.2 s) -> p(-263.9,657.4)
+bridgend-1 nant-right [road] approach: the words have the red car on Park Street; it is on Bryntirion Hill
+bridlington-1 hilderthorpe-lights [late] "At the traffic lights, turn right, please." is said 25 m before the question (1.9 s) -> p(635.7,-305.2)
+bridlington-1 hilderthorpe-lights [oncoming] turns right on green with Cardigan Road opposite, and nothing is said about traffic coming from it
+bridlington-1 quay-right [line] waits at a give way line, but its road has none there
+bristol-avonmouth-1 merebank-emerge [line] waits at a give way line, but its road has none there
+bristol-avonmouth-1 merebank-right [short] waits to turn right 15 m short of where it turns -> p(-1053.4,-1229.5)
+bristol-avonmouth-2 merebank-emerge [line] waits at a give way line, but its road has none there
+bristol-kingswood-1 centre-left [late] "Take the next road on the left, please." is said 36 m before the question (2.7 s) -> p(45.8,242.4)
+bristol-kingswood-1 siston-lights [signal] right signal asked, but the exit is 131° short of straight ahead
+bristol-kingswood-1 station-roundabout [signal] marked as going ahead, but the exit is 54° past straight ahead: signal right
+brodick-isle-of-arran-1 alma-right [road] approach: the words have the red car on Shore Road; it is on A841
+brodick-isle-of-arran-1 sheean-right [short] waits to turn right 25 m short of where it turns -> p(-664,33.4)
+buckie-1 high-street-lights [late] "At the lights, turn right, please." is said 20 m before the question (1.5 s) -> p(372.2,-320.7)
+buckie-1 high-street-lights [oncoming] turns right on green with High Street opposite, and nothing is said about traffic coming from it
+burgess-hill-1 jubilee-right [line] waits at a give way line, but its road has none there
+burton-on-trent-1 park-lights [late] "At the traffic lights, turn right, please." is said 21 m before the question (1.6 s) -> p(-122.7,583)
+burton-on-trent-1 shobnall-roundabout [signal] no signal asked, but the exit is to the left (55° short of straight ahead)
+burton-on-trent-2 eighth-mini [side] approach: the words say from the right; it is 36° to the left
+burton-on-trent-2 main-street-right [line] waits at a give way line, but its road has none there
+bury-manchester-1 kenyon-emerge [signal] left signal asked, but the car goes ahead
+bury-manchester-1 willow-right [road] approach: the words have the silver car on Bell Lane; it is on Rochdale Old Road
+bury-st-edmunds-1 station-hill-right [line] waits at a give way line, but its road has none there
+buxton-1 bath-emerge [line] waits at a give way line, but its road has none there (Church Street has)
+buxton-1 dale-lights [late] "At the lights, turn left, please." is said 28 m before the question (2.1 s) -> p(-393.5,-303.1)
+buxton-1 dukes-emerge [line] waits at a give way line, but its road has none there (A6 has)
+buxton-1 west-lights [late] "At the lights, turn left, please." is said 25 m before the question (1.9 s) -> p(-535.8,-184.5)
+callander-1 bridge-lights [oncoming] turns right on green with Cross Street opposite, and nothing is said about traffic coming from it
+callander-1 glen-left [line] waits at a give way line, but its road has none there
+callander-1 glen-left [road] approach: the words have the white car on Livingstone Avenue; it is on Balgibbon Drive
+callander-1 main-lights [late] "At the lights, turn left, please." is said 20 m before the question (2.2 s) -> p(-354.2,-79.1)
+camborne-1 agar-right [line] waits at a give way line, but its road has none there
+camborne-1 druids-lights [oncoming] turns right on green with Agar Road opposite, and nothing is said about traffic coming from it
+cambridge-brookmount-court-1 leave-test-centre [line] waits at a give way line, but its road has none there
+campbeltown-1 high-left [line] waits at a give way line, but its road has none there
+campbeltown-1 millknowe-left [line] waits at a give way line, but its road has none there
+campbeltown-1 millknowe-left [road] approach: the words have the blue car on Millknowe Road; it is on Tarbert Road
+campbeltown-1 quay-roundabout [signal] marked as going ahead, but the exit is 36° past straight ahead: signal right
+canterbury-1 dover-lights [crossing] clear: waits on top of the signal crossing
+canterbury-1 watling-zebra [before] "Follow the road ahead, please." is said 9 m before a roundabout that is not the one meant
+cardiff-llanishen-1 cefn-carnau-emerge [road] approach: the words have the orange car on St Isan Road; it is on Saint Isan Road
+cardiff-llanishen-1 cefn-carnau-emerge [road] clear: the words have the orange car on St Isan Road; it is on Saint Isan Road
+cardiff-llanishen-2 fidlas-mini [signal] marked as going ahead, but the exit is 38° past straight ahead: signal right
+cardiff-llanishen-2 rhydypenau-roundabout [signal] right signal asked, but the exit is only 0° past straight ahead
+cardiff-llanishen-3 fidlas-pull-up [pull-up] stops 8 m from a bus stop
+cardiff-llanishen-3 heol-hir-roundabout [signal] marked as going ahead, but the exit is 44° past straight ahead: signal right
+cardiff-llanishen-4 deri-emerge [line] waits at a give way line, but its road has none there
+cardigan-1 a487-lights [late] "At the lights, turn right, please." is said 25 m before the question (1.9 s) -> p(814.7,-484.3)
+cardigan-1 aberystwyth-right [line] waits at a give way line, but its road has none there
+cardigan-1 ger-y-meini-right [short] waits to turn right 22 m short of where it turns -> p(686.4,-417.1)
+carlisle-1 balfour-turn [late] "Take the next road on the right, please." is said 35 m before the question (2.6 s) -> p(-193.6,447)
+carlisle-1 balfour-turn [short] waits to turn right 18 m short of where it turns -> p(-268.5,486)
+carlisle-1 newtown-right [line] waits at a give way line, but its road has none there
+carmarthen-1 bronwydd-roundabout [signal] marked as going ahead, but the exit is 69° past straight ahead: signal right
+castle-douglas-1 b736-pull-up [pull-up] stops on a 60 mph road
+castle-douglas-1 st-andrew-right [short] waits to turn right 15 m short of where it turns -> p(249.5,-838.9)
+chadderton-1 mainway-emerge [line] waits at a give way line, but its road has none there
+chadderton-2 bend-emerge [line] waits at a give way line, but its road has none there
+chadderton-2 centre-right [short] waits to turn right 23 m short of where it turns -> p(-499.7,359.9)
+cheetham-hill-manchester-1 cheetham-hill-lights [late] "At the lights, turn left, please." is said 21 m before the question (1.6 s) -> p(132.8,32.6)
+chelmsford-2 kings-road-emerge [before] "At the end of the road, turn right, please." is said 29 m before a roundabout that is not the one meant -> p(256.5,-758.6)
+chelmsford-2 kings-road-emerge [line] waits at a give way line, but its road has none there
+chelmsford-3 odeon-roundabout [signal] right signal asked, but the exit is 28° short of straight ahead
+chelmsford-3 victoria-mini [before] "At the mini-roundabout, turn right, please." is said 68 m before a mini-roundabout that is not the one meant
+chelmsford-3 victoria-mini [before] "At the mini-roundabout, turn right, please." is said 72 m before a mini-roundabout that is not the one meant
+chelmsford-4 britvic-roundabout [signal] right signal asked, but the exit is only 7° past straight ahead
+chelmsford-4 odeon-roundabout [signal] no signal asked, but the exit is to the left (57° short of straight ahead)
+chertsey-london-1 pyrcroft-roundabout [late] "At the roundabout, turn right, the third exit, please." is said 35 m before the question (2.6 s) -> p(-373.2,-37.6)
+chertsey-london-1 slip-emerge [line] waits at a give way line, but its road has none there
+chertsey-london-1 slip-emerge [signal] left signal asked, but the car goes ahead
+chertsey-london-2 chilsey-pull-up [late] "Pull up on the left at a convenient place, please." is said 3 m before the question (0.2 s) -> p(-179.7,-20.5)
+chertsey-london-2 guildford-street-right [short] waits to turn right 14 m short of where it turns -> p(445,-240.8)
+chertsey-london-2 pyrcroft-slip [line] waits at a give way line, but its road has none there
+chester-1 chester-gates-lights-right [late] "At the lights, turn right, please." is said 45 m before the question (2.0 s) -> p(-166.2,18)
+chester-1 chester-gates-lights-right [oncoming] turns right on green with Dunkirk Way opposite, and nothing is said about traffic coming from it
+chester-1 dunkirk-roundabout [late] "At the roundabout, take the first exit, please." is said 70 m before the question (2.6 s); no better place on this road
+chester-1 dunkirk-way-lights-left [late] "At the lights, turn left, please." is said 19 m before the question (1.4 s) -> p(-0.9,24.6)
+chester-1 powey-right [late] "Take the next road on the right, please." is said 53 m before the question (2.0 s) -> p(-534.8,271.6)
+chesterfield-2 st-margarets-turn [short] waits to turn right 15 m short of where it turns -> p(-39.5,490.4)
+chichester-1 portfield-third-exit [signal] right signal asked, but the exit is only 11° past straight ahead
+chichester-1 westhampnett-roundabout [signal] no signal asked, but the exit is to the left (70° short of straight ahead)
+chichester-2 centre-right [late] "Turn right into the test centre, please." is said 26 m before the question (2.0 s); no better place on this road
+chichester-2 oving-lights [mouth] the pedestrian ends in the middle of Chichester Bypass
+chingford-london-1 kings-road-lights [late] "At the lights, turn left, please." is said 20 m before the question (2.2 s) -> p(-449.8,-52.7)
+chingford-london-1 rangers-left [line] waits at a give way line, but its road has none there (Crescent Road, Forest Avenue has)
+chippenham-1 bristol-road-left [line] waits at a give way line, but its road has none there
+chippenham-1 woodlands-left [line] waits at a give way line, but its road has none there
+chorley-1 rossall-right [late] "Take the next road on the right, please." is said 30 m before the question (2.3 s) -> p(-39,102)
+chorley-1 rossall-right [short] waits to turn right 18 m short of where it turns -> p(-39.9,18.7)
+clacton-on-sea-2 alton-park-mini [late] "At the mini-roundabout, take the first exit, please." is said 24 m before the question (1.8 s) -> p(-391.2,-178.6)
+clacton-on-sea-2 hayes-emerge [line] waits at a give way line, but its road has none there
+colchester-1 port-lane-emerge [line] waits at a give way line, but its road has none there
+colchester-2 blackheath-emerge [late] "At the end of the road, turn right, please." is said 51 m before the question (1.9 s) -> p(-475.1,1047.9)
+colchester-2 blackheath-emerge [line] waits at a give way line, but its road has none there (Weir Lane has)
+colchester-2 weir-right [late] "Take the next road on the right, please." is said 65 m before the question (2.4 s) -> p(877.2,929.8)
+colchester-2 weir-right [signal] right signal asked, but the car goes ahead
+cookstown-1 westland-mini [before] "At the mini-roundabout, follow the road ahead, please." is said 53 m before a mini-roundabout that is not the one meant -> p(-133.6,-299.4)
+coventry-1 bayton-north-right [line] waits at a give way line, but its road has none there
+coventry-1 colliery-right [road] approach: the words have the red car on Coventry Road; it is on Black Bank
+coventry-1 stephenson-roundabout [signal] right signal asked, but the exit is only 5° past straight ahead
+craigavon-1 carn-roundabout [late] "At the roundabout, take the fourth exit, please." is said 69 m before the question (2.6 s); no better place on this road
+craigavon-1 divinity-turn [short] waits to turn right 15 m short of where it turns -> p(257.8,-371.6)
+crawley-1 test-centre-right [late] "Turn right into the test centre, please." is said 52 m before the question (2.3 s) -> p(55.4,-43.2)
+crewe-1 walthall-pull-up [before] "Pull up on the left at a convenient place, please." is said 38 m before a 68° turn left that is not the one meant -> p(-121.9,-432.4)
+crieff-1 king-right [line] waits at a give way line, but its road has none there
+crieff-1 terrace-left [line] waits at a give way line, but its road has none there (Kincardine Road has)
+cumnock-1 lugar-lights [late] "At the lights, turn right, please." is said 23 m before the question (1.7 s) -> p(-222.8,-254.3)
+cumnock-1 terringzean-view-lights [crossing] clear: waits on top of the signal crossing
+darlington-1 geneva-lights [late] "At the traffic lights, turn left, please." is said 13 m before the question (1.0 s) -> p(-775.7,-445.8)
+darlington-1 yarm-pull-up [before] "Pull up on the left at a convenient place, please." is said 39 m before a roundabout that is not the one meant -> p(-193.1,-317.6)
+darlington-1 yarm-right [signal] right signal asked, but the car goes left (84°)
+derby-alvaston-1 nunsfield-emerge [line] waits at a give way line, but its road has none there
+derby-alvaston-2 coleman-lights [late] "At the traffic lights, turn left, please." is said 25 m before the question (1.9 s) -> p(-605.4,428.6)
+dorchester-1 bridport-right [line] waits at a give way line, but its road has none there
+downpatrick-1 killough-pedestrian [mouth] the pedestrian starts in the middle of Ardpatrick Avenue
+dudley-1 leave-test-centre [line] waits at a give way line, but its road has none there
+dudley-1 stallings-left [line] waits at a give way line, but its road has none there
+dumbarton-1 croft-right [short] waits to turn right 27 m short of where it turns -> p(-175.5,-501)
+dumfries-1 annan-left [before] "At the end of the road, turn left, please." is said 17 m before a 58° turn left that is not the one meant -> p(110.1,-181.5)
+dumfries-1 lockerbie-pedestrian [before] "Follow the road ahead, please." is said 17 m before a mini-roundabout that is not the one meant
+dundee-1 harefield-lights [crossing] clear: waits on top of the signal crossing
+dunfermline-vine-1 garvock-bank-right [line] waits at a give way line, but its road has none there
+dunfermline-vine-1 halbeath-lights [crossing] clear: waits on top of the signal crossing
+dunfermline-vine-1 halbeath-lights [oncoming] turns right on green with Halbeath Road opposite, and nothing is said about traffic coming from it
+duns-1 currie-left [line] waits at a give way line, but its road has none there
+duns-1 new-road-right [line] waits at a give way line, but its road has none there (Earlsmeadow has)
+duns-1 tannage-right [road] approach: the words have the white car on Teindhill Green; it is on Preston Road
+durham-1 a690-emerge [road] approach: the words have the black car on A690; it is on Lobley Hill Road
+durham-1 brandon-emerge [line] waits at a give way line, but its road has none there
+durham-1 sawmill-emerge [line] waits at a give way line, but its road has none there
+durham-3 cock-roundabout [road] approach: the words have the red car on A167; it is on Cock o' the North
+durham-3 quarryheads-emerge [line] waits at a give way line, but its road has none there
+durham-3 st-johns-turn [short] waits to turn right 18 m short of where it turns -> p(-1362.1,1317.3)
+east-kilbride-1 main-street-left [line] waits at a give way line, but its road has none there
+east-kilbride-1 mavor-roundabout [late] "At the roundabout, take the first exit, please." is said 35 m before the question (2.6 s) -> p(339.9,-329.8)
+east-kilbride-1 west-mains-roundabout [late] "At the roundabout, take the first exit, please." is said 34 m before the question (2.6 s) -> p(-357,172.5)
+eastbourne-1 seaside-lights [late] "At the lights, turn right, please." is said 33 m before the question (2.5 s) -> p(-534.6,447.5)
+edinburgh-currie-1 riccarton-mains-left [late] "At the end of the road, turn left, please." is said 9 m before the question (1.1 s) -> p(-38.1,309.1)
+edinburgh-currie-1 riccarton-mains-pull-up [before] "Pull up on the left at a convenient place, please." is said 32 m before a roundabout that is not the one meant
+edinburgh-musselburgh-1 clayknowes-lights [crossing] clear: waits on top of the signal crossing
+elgin-1 haugh-mini-right [before] "At the mini-roundabout, turn right, please." is said 63 m before a mini-roundabout that is not the one meant
+enfield-innova-1 mandeville-emerge [line] waits at a give way line, but its road has none there
+enfield-innova-2 bullsmoor-lights [oncoming] turns right on green with Bullsmoor Lane opposite, and nothing is said about traffic coming from it
+enfield-innova-2 longcroft-pull-up [late] "Pull up on the left at a convenient place, please." is said 5 m before the question (0.4 s) -> p(296.7,-85.8)
+enfield-innova-2 queens-drive-emerge [line] waits at a give way line, but its road has none there
+enfield-innova-2 queens-drive-emerge [road] line: the words have the red car on Station Road; it is on Eleanor Cross Road
+enfield-innova-3 hoe-lane-emerge [line] waits at a give way line, but its road has none there (East Road has)
+enfield-innova-4 green-street-lights [oncoming] turns right on green with Green Street opposite, and nothing is said about traffic coming from it
+enniskillen-1 chanterhill-right [line] waits at a give way line, but its road has none there
+erith-london-1 bronze-age-roundabout [signal] marked as going ahead, but the exit is 64° past straight ahead: signal right
+exeter-1 hennock-lights [late] "At the lights, turn right, please." is said 30 m before the question (2.2 s) -> p(-208,-265.2)
+exeter-1 thorverton-turn [short] waits to turn right 25 m short of where it turns -> p(148.4,25.1)
+farnborough-1 alexandra-emerge [before] "Take the next road on the right, then at the end of the road, turn right, please." is said 59 m before a 71° turn right that is not the one meant -> p(529.1,-386.1)
+farnborough-2 sulzers-roundabout [signal] no signal asked, but the exit is to the left (72° short of straight ahead)
+featherstone-1 kittens-left [line] waits at a give way line, but its road has none there
+featherstone-1 kittens-pull-up [pull-up] stops on a 60 mph road
+featherstone-1 mill-green-right [before] "Take the next road on the right, please." is said 32 m before a 62° turn left that is not the one meant -> p(-786.7,414.7)
+featherstone-1 springfield-right [before] "At the end of the road, turn right, please." is said 17 m before a 61° turn left that is not the one meant -> p(-599.6,108.7)
+forfar-1 east-port-lights [late] "At the lights, turn right, please." is said 20 m before the question (1.5 s) -> p(721.7,-206.6)
+forfar-1 east-port-lights [oncoming] turns right on green with East High Street opposite, and nothing is said about traffic coming from it
+fort-william-1 glen-nevis-mini [signal] marked as going ahead, but the exit is 60° past straight ahead: signal right
+fort-william-1 montrose-right [line] waits at a give way line, but its road has none there (Lundy Road has)
+fraserburgh-1 broad-lights [late] "At the lights, turn right, please." is said 23 m before the question (1.7 s) -> p(-216.4,-235.3)
+fraserburgh-1 dalrymple-right [line] waits at a give way line, but its road has none there (Harbour Road has)
+fraserburgh-1 seaforth-left [line] waits at a give way line, but its road has none there
+galashiels-1 glenfield-right [line] waits at a give way line, but its road has none there
+gateshead-1 dunston-bank-lights [signal] no signal asked, but the car goes left (51°)
+gillingham-1 featherby-emerge [line] waits at a give way line, but its road has none there
+gillingham-1 featherby-pull-up [pull-up] stops 6 m from a bus stop
+gillingham-2 pump-lane-mini [road] clear: the words have the red car on Pump Lane; it is on Beechings Way
+gillingham-3 bowaters-back [late] "At the roundabout, take the fourth exit, that's to the right." is said 50 m before the question (2.2 s) -> p(105.3,-988)
+gillingham-3 bowaters-back [signal] right signal asked, but the exit is 113° short of straight ahead
+gillingham-3 hempstead-mini [road] approach: the words have the green car on Hempstead Road; it is on Hempstead Valley Drive
+gillingham-3 hoath-roundabout-back [before] "At the roundabout, take the first exit, please." is said 33 m before a roundabout that is not the one meant -> p(13.5,-134.6)
+gillingham-4 hoath-roundabout [before] "At the roundabout, take the third exit, please." is said 3 m before a mini-roundabout that is not the one meant -> p(-836.7,158.9)
+gillingham-4 woodside-mini [before] "At the mini-roundabout, turn right, please." is said 14 m before a mini-roundabout that is not the one meant -> p(-69.5,829.3)
+girvan-1 bridge-lights [late] "At the lights, turn right, please." is said 20 m before the question (1.5 s) -> p(196.6,-334.7)
+girvan-1 old-street-left [line] waits at a give way line, but its road has none there
+girvan-1 old-street-left [road] approach: the words have the blue car on Old Street; it is on Vicarton Street
+girvan-1 piedmont-right [road] approach: the words have the white car on Glendoune Street; it is on Dalrymple Street
+girvan-1 piedmont-right [short] waits to turn right 24 m short of where it turns -> p(138.4,521.1)
+glasgow-anniesland-1 anniesland-right [line] waits at a give way line, but its road has none there
+glasgow-anniesland-1 chamberlain-right [late] "At the end of the road, turn right, please." is said 30 m before the question (2.2 s) -> p(344.3,-52.7)
+glasgow-anniesland-1 leave-test-centre [line] waits at a give way line, but its road has none there (Seggielea Road has)
+glasgow-anniesland-1 southbrae-lights [crossing] clear: waits on top of the signal crossing
+glasgow-anniesland-1 southbrae-pull-up [pull-up] stops 10 m from a bus stop
+glasgow-baillieston-1 easterhouse-lights [late] "At the traffic lights, turn left, please." is said 39 m before the question (2.2 s) -> p(190,335.3)
+glasgow-baillieston-1 edinburgh-emerge [line] waits at a give way line, but its road has none there (Springhill Parkway has)
+glasgow-baillieston-1 test-centre-right [late] "Turn right into the test centre, please." is said 32 m before the question (2.4 s) -> p(284,-281.5)
+glasgow-baillieston-2 bogbain-left [late] "Take the next road on the left, please." is said 32 m before the question (2.4 s) -> p(-112.7,-458.3)
+glasgow-shieldhall-1 langlands-lights [late] "At the traffic lights, turn right, please." is said 25 m before the question (1.9 s) -> p(306.7,-525.8)
+glasgow-shieldhall-1 langlands-lights [oncoming] turns right on green with a road opposite, and nothing is said about traffic coming from it
+glasgow-shieldhall-1 shieldhall-lights [crossing] clear: waits on top of the signal crossing
+glasgow-shieldhall-1 shieldhall-lights [late] "At the traffic lights, turn right, please." is said 25 m before the question (1.9 s) -> p(-189.3,36.4)
+goodmayes-london-1 goodmayes-lights [late] "At the traffic lights, turn left, please." is said 10 m before the question (0.7 s) -> p(474.6,-47)
+goodmayes-london-1 granton-emerge [line] waits at a give way line, but its road has none there
+goodmayes-london-1 test-centre-turn [short] waits to turn right 15 m short of where it turns -> p(418.4,132.4)
+gosforth-1 great-north-road-lights [late] "At the traffic lights, turn right, please." is said 46 m before the question (2.6 s) -> p(-722.4,151.3)
+gosforth-1 havannah-left [before] "At the end of the road, turn left, please." is said 17 m before a 91° turn left that is not the one meant -> p(-755.5,-410.8)
+gosforth-1 havannah-left [before] "At the end of the road, turn left, please." is said 62 m before a 62° turn right that is not the one meant -> p(-753.2,-369.8)
+gosforth-1 sandy-right [line] waits at a give way line, but its road has none there
+grangemouth-1 dundas-left [line] waits at a give way line, but its road has none there
+grangemouth-1 dundas-left [road] approach: the words have the red car on Union Road; it is on Kerse Road
+grangemouth-1 newlands-lights [crossing] clear: waits on top of the signal crossing
+grangemouth-1 wood-roundabout [signal] marked as going ahead, but the exit is 38° past straight ahead: signal right
+grantham-somerby-2 station-road-emerge [late] "At the end of the road, turn right, please." is said 35 m before the question (2.6 s) -> p(-733.1,-305.3)
+grantham-somerby-3 asda-roundabout [signal] no signal asked, but the exit is to the left (71° short of straight ahead)
+grantham-somerby-4 cold-harbour-emerge [line] waits at a give way line, but its road has none there
+grantham-somerby-4 new-beacon-mini [signal] no signal asked, but the exit is to the left (57° short of straight ahead)
+grantown-on-spey-1 forest-lights [late] "At the lights, turn left, please." is said 20 m before the question (2.2 s) -> p(179.2,-346.5)
+grantown-on-spey-1 grant-right [short] waits to turn right 17 m short of where it turns -> p(-289.8,82.1)
+grantown-on-spey-1 seafield-right [line] waits at a give way line, but its road has none there
+grantown-on-spey-1 spey-lights [crossing] clear: waits on top of the signal crossing
+grantown-on-spey-1 spey-lights [late] "At the lights, turn left, please." is said 20 m before the question (2.2 s) -> p(16.1,-338.2)
+greenford-horsenden-lane-1 leave-test-centre [line] waits at a give way line, but its road has none there
+greenford-horsenden-lane-1 melville-right [line] waits at a give way line, but its road has none there (Rosehill Gardens has)
+greenock-1 brougham-lights [late] "At the traffic lights, turn left, please." is said 24 m before the question (1.8 s) -> p(-43.6,-106.5)
+greenock-1 jamaica-street-left [late] "Take the next road on the left, please." is said 32 m before the question (2.4 s) -> p(-57.2,20.2)
+greenock-1 union-street-right [before] "Turn left into Robertson Street, then at the end of the road, turn right, please." is said 23 m before a 72° turn left that is not the one meant -> p(-114.2,-207.5)
+grimsby-coldwater-1 moody-right [line] waits at a give way line, but its road has none there
+guildford-1 a320-emerge [before] "At the end of the road, turn right, please." is said 167 m before a 53° turn left that is not the one meant
+guildford-1 a320-emerge [line] waits at a give way line, but its road has none there (Woking Road has)
+guildford-1 old-farm-turn [short] waits to turn right 18 m short of where it turns -> p(63.3,-20.7)
+guildford-1 test-centre-turn [short] waits to turn right 17 m short of where it turns -> p(263.4,-200.1)
+haddington-1 aberlady-pull-up [pull-up] stops where the road bends 22°
+haddington-1 beechwood-right [short] waits to turn right 29 m short of where it turns -> p(-111.1,198.5)
+haddington-1 dunbar-roundabout [late] "At the roundabout, take the first exit, please." is said 69 m before the question (2.6 s); no better place on this road
+halifax-1 mount-pellon-right [line] waits at a give way line, but its road has none there (Mount Pellon has)
+halifax-1 pellon-new-right [line] waits at a give way line, but its road has none there (Highgate Gardens has)
+hamilton-1 auchincampbell-right [line] waits at a give way line, but its road has none there
+hamilton-1 glebe-lights [oncoming] turns right on green with Bent Road opposite, and nothing is said about traffic coming from it
+hamilton-1 graham-mini [signal] no signal asked, but the exit is to the left (69° short of straight ahead)
+hamilton-1 wellhall-lights [crossing] clear: waits on top of the signal crossing
+hastings-ore-1 ridge-right [line] waits at a give way line, but its road has none there
+hawick-1 hamilton-left [line] waits at a give way line, but its road has none there
+hawick-1 queens-right [short] waits to turn right 21 m short of where it turns -> p(450.7,-333.6)
+hendon-london-1 church-end-emerge [line] waits at a give way line, but its road has none there
+hereford-1 perseverance-emerge [line] waits at a give way line, but its road has none there
+herne-bay-1 flyover-roundabout [signal] no signal asked, but the exit is to the left (65° short of straight ahead)
+herne-bay-2 grange-emerge [late] "At the end of the road, turn right, please." is said 31 m before the question (2.3 s) -> p(269.8,-323.1)
+herne-bay-2 margate-pull-up [late] "Pull up on the left at a convenient place, please." is said 6 m before the question (0.4 s) -> p(96.7,336.2)
+herne-bay-2 reculver-emerge [line] waits at a give way line, but its road has none there
+hexham-1 corbridge-mini [before] "At the mini-roundabout, follow the road ahead, please." is said 72 m before a mini-roundabout that is not the one meant
+hexham-1 haugh-lane-industrial-estate-right [short] waits to turn right 28 m short of where it turns -> p(444.9,157.6)
+hexham-1 station-zebra [before] "Follow the road ahead, please." is said 24 m before a mini-roundabout that is not the one meant
+heysham-1 penrod-left [line] waits at a give way line, but its road has none there
+high-wycombe-1 cressex-lights [oncoming] turns right on green with Coronation Road opposite, and nothing is said about traffic coming from it
+hinckley-1 brookside-lights [oncoming] turns right on green with Dudley Rise opposite, and nothing is said about traffic coming from it
+hinckley-1 pyeharps-emerge [line] waits at a give way line, but its road has none there
+hinckley-1 pyeharps-right [short] waits to turn right 24 m short of where it turns -> p(603.2,350.4)
+hinckley-1 rugby-lights [late] "At the lights, turn right, please." is said 35 m before the question (2.6 s) -> p(-147.1,-231.9)
+hinckley-1 rugby-lights [oncoming] turns right on green with Rugby Road opposite, and nothing is said about traffic coming from it
+hornchurch-london-1 gardens-pull-up [before] "Take the next road on the left, then pull up on the left at a convenient place, please." is said 44 m before a 72° turn left that is not the one meant -> p(-403.3,-39)
+hornchurch-london-1 high-street-right [line] waits at a give way line, but its road has none there
+horsforth-1 broadgate-right [line] waits at a give way line, but its road has none there (Stanhope Drive has)
+horsforth-1 low-lane-left [line] waits at a give way line, but its road has none there
+huddersfield-1 a641-emerge [line] waits at a give way line, but its road has none there
+huddersfield-1 ashbrow-mini [late] "At the mini-roundabout, take the second exit, please." is said 30 m before the question (2.2 s) -> p(-61,-187)
+huddersfield-1 leave-test-centre [line] waits at a give way line, but its road has none there
+huddersfield-2 leave-test-centre [line] waits at a give way line, but its road has none there
+huddersfield-2 long-hill-mini [late] "At the mini-roundabout, take the second exit, please." is said 27 m before the question (2.0 s) -> p(172.3,-240)
+huddersfield-2 wiggan-turn [late] "Take the next road on the left, please." is said 24 m before the question (1.8 s) -> p(411,185.6)
+hull-1 reservoir-right [short] waits to turn right 15 m short of where it turns -> p(-524.4,595.4)
+hull-1 sutton-lights [late] "At the traffic lights, turn left, please." is said 20 m before the question (1.5 s) -> p(467.3,-267)
+hull-2 leave-test-centre [line] waits at a give way line, but its road has none there
+huntly-1 king-left [line] waits at a give way line, but its road has none there
+huntly-1 king-left [road] approach: the words have the blue car on Deveron Road; it is on Deveron Street
+huntly-1 market-right [line] waits at a give way line, but its road has none there
+huntly-1 scott-right [line] waits at a give way line, but its road has none there
+inveraray-1 dalmally-right [line] waits at a give way line, but its road has none there
+inveraray-1 dalmally-right [road] approach: the words have the blue car on Dalmally Road; it is on Damally Road
+inveraray-1 front-right [line] waits at a give way line, but its road has none there
+inveraray-1 park-right [before] "At the end of the road, turn right, please." is said 65 m before a 84° turn right that is not the one meant -> p(-17.5,215.5)
+inverness-longman-drive-1 longman-return-right [line] waits at a give way line, but its road has none there
+inverness-longman-drive-1 longman-right [line] waits at a give way line, but its road has none there
+inverness-longman-drive-1 lotland-right [line] waits at a give way line, but its road has none there
+inverurie-1 north-right [line] waits at a give way line, but its road has none there
+islay-island-1 hawthorn-right [late] "Take the next road on the right, please." is said 34 m before the question (2.6 s) -> p(97.2,-189.9)
+islay-island-1 hawthorn-right [road] approach: the words have the blue car on Shore Street; it is on A846
+islay-island-1 hawthorn-right [short] waits to turn right 24 m short of where it turns -> p(176.2,-234)
+islay-island-1 main-right [line] waits at a give way line, but its road has none there
+isle-of-skye-broadford-1 elgol-right [short] waits to turn right 25 m short of where it turns -> p(-226.7,-54.6)
+isle-of-skye-portree-1 bridge-right [line] waits at a give way line, but its road has none there
+isle-of-skye-portree-1 dunvegan-lights [late] "At the lights, turn right, please." is said 20 m before the question (2.2 s) -> p(251.9,351.7)
+isles-of-scilly-1 carn-right [line] waits at a give way line, but its road has none there
+isles-of-scilly-1 telegraph-pull-up [pull-up] stops where the road bends 22°
+isles-of-scilly-1 thomas-right [line] waits at a give way line, but its road has none there (Church Road has)
+isleworth-fleming-way-1 heath-emerge [line] waits at a give way line, but its road has none there (County Gardens has)
+isleworth-fleming-way-2 linkfield-emerge [line] waits at a give way line, but its road has none there
+kelso-1 square-right [road] approach: the words have the blue car on Bridge Street; it is on Horsemarket, The Square
+kelso-1 square-right [short] waits to turn right 24 m short of where it turns -> p(-570.1,-205.4)
+kendal-oxenholme-road-1 burton-lights [signal] right signal asked, but the car goes ahead
+kendal-oxenholme-road-1 hayclose-emerge [line] waits at a give way line, but its road has none there
+kendal-oxenholme-road-1 hayclose-right [short] waits to turn right 28 m short of where it turns -> p(439.1,397.3)
+kettering-1 patrick-emerge [line] waits at a give way line, but its road has none there
+kettering-1 pytchley-pull-up [late] "Pull up on the left at a convenient place, please." is said 7 m before the question (0.5 s) -> p(445.2,-288.7)
+kettering-2 pytchley-lane-emerge [line] waits at a give way line, but its road has none there
+kettering-2 windmill-lights [late] "At the traffic lights, turn left, please." is said 35 m before the question (2.6 s) -> p(449.2,-327.2)
+kings-lynn-1 jubilee-roundabout [before] "At the roundabout, take the first exit, please." is said 39 m before a roundabout that is not the one meant -> p(-42,632.1)
+kings-lynn-2 hansa-lights [oncoming] turns right on green with Campbell's Meadow opposite, and nothing is said about traffic coming from it
+kings-lynn-2 oldmedow-end [line] waits at a give way line, but its road has none there
+kingussie-1 high-lights [late] "At the lights, turn left, please." is said 20 m before the question (2.2 s) -> p(-93.2,-42.1)
+kingussie-1 ruthven-left [line] waits at a give way line, but its road has none there
+kirkcaldy-1 randolph-pull-up [pull-up] stops where the road bends 24°
+knaresborough-1 car-park-right [short] waits to turn right 16 m short of where it turns -> p(-79,151.8)
+knaresborough-2 york-road-lights [mouth] the pedestrian ends in the middle of York Road
+lairg-1 laundry-right [line] waits at a give way line, but its road has none there (Laundry Road has)
+lanark-1 hyndford-pull-up [pull-up] stops 9 m from a bus stop
+lanark-1 ladyacre-roundabout [signal] no signal asked, but the exit is to the left (72° short of straight ahead)
+larne-1 antiville-roundabout [late] "At the roundabout, take the first exit, please." is said 58 m before the question (2.1 s) -> p(-472.5,355.2)
+larne-1 donaghys-turn [short] waits to turn right 18 m short of where it turns -> p(-448.5,341.9)
+larne-1 pound-street-pedestrian [mouth] the pedestrian ends in the middle of a side road
+lee-on-the-solent-1 daedalus-way-roundabout [signal] marked as going ahead, but the exit is 46° past straight ahead: signal right
+lee-on-the-solent-1 peel-common-lights [before] "At the roundabout, take the third exit, please." is said 182 m before a roundabout that is not the one meant
+lee-on-the-solent-1 peel-common-lights [signal] right signal asked, but the exit is 93° short of straight ahead
+leeds-colton-mill-1 stile-hill-right [before] "At the end of the road, turn right, please." is said 14 m before a mini-roundabout that is not the one meant -> p(257.6,299.6)
+leeds-colton-mill-1 stile-hill-right [line] waits at a give way line, but its road has none there
+leeds-colton-mill-1 stile-hill-roundabout [signal] marked as going ahead, but the exit is 68° past straight ahead: signal right
+leeds-old-fire-station-1 coldcotes-emerge [line] waits at a give way line, but its road has none there
+leeds-old-fire-station-2 valley-emerge [late] "At the end of the road, turn right, please." is said 14 m before the question (1.0 s) -> p(-175.5,124)
+leeds-old-fire-station-2 valley-emerge [line] waits at a give way line, but its road has none there
+leeds-old-fire-station-2 york-emerge [line] waits at a give way line, but its road has none there
+leicester-cannock-street-1 barkbythorpe-left [line] waits at a give way line, but its road has none there
+leicester-cannock-street-1 humberstone-left [line] waits at a give way line, but its road has none there
+leicester-cannock-street-1 victoria-road-east-lights [late] "At the roundabout, take the first exit, please." is said 21 m before the question (1.2 s) -> p(-73.2,485.8)
+leicester-wigston-2 dorset-emerge [late] "At the end of the road, turn left, please." is said 33 m before the question (2.5 s) -> p(272.8,-51)
+leicester-wigston-2 dorset-emerge [line] waits at a give way line, but its road has none there (Dorset Avenue has)
+leicester-wigston-2 stonesby-crossing [signal] no signal asked, but the exit is to the left (90° short of straight ahead)
+lerwick-1 harald-into [road] approach: the words have the red car on North Road; it is on St. Olaf Street, Commercial Road
+lerwick-1 harald-into [short] waits to turn right 27 m short of where it turns -> p(-210.6,-658)
+lerwick-1 harald-right [line] waits at a give way line, but its road has none there
+letchworth-1 hillshott-mini [before] "At the mini-roundabout, follow the road ahead, please." is said 42 m before a mini-roundabout that is not the one meant
+letchworth-1 norton-way-lights [late] "At the traffic lights, turn right, please." is said 25 m before the question (1.9 s) -> p(-472.6,683.1)
+letchworth-1 norton-way-lights [oncoming] turns right on green with Baldock Road opposite, and nothing is said about traffic coming from it
+letchworth-1 pixmore-right [road] approach: the words have the orange car on Birds Hill; it is on Works Road
+lichfield-1 st-john-lights [late] "At the lights, turn left, please." is said 20 m before the question (1.5 s) -> p(241.1,-289.2)
+lichfield-1 walsall-road-right [oncoming] turns right on green with Western By-Pass opposite, and nothing is said about traffic coming from it
+lincoln-1 whisby-lights [oncoming] turns right on green with Doddington Road opposite, and nothing is said about traffic coming from it
+livingston-1 grange-lights [late] "At the traffic lights, turn right, please." is said 26 m before the question (1.9 s) -> p(-355.6,-264)
+livingston-1 grange-lights [oncoming] turns right on green with Houstoun Road opposite, and nothing is said about traffic coming from it
+llanelli-1 toft-right [short] waits to turn right 26 m short of where it turns -> p(470.7,218)
+llantrisant-1 miskin-crescent-pull-up [before] "Pull up on the left at a convenient place, please." is said 17 m before a 86° turn right that is not the one meant -> p(-257.7,172.3)
+llantrisant-1 miskin-crescent-pull-up [before] "Pull up on the left at a convenient place, please." is said 74 m before a 81° turn left that is not the one meant -> p(-285.1,128.8)
+llantrisant-1 new-mill-turn [short] waits to turn right 20 m short of where it turns -> p(-245.8,206.6)
+lochgilphead-1 manse-right [line] waits at a give way line, but its road has none there
+loughborough-1 leave-test-centre [line] waits at a give way line, but its road has none there
+loughborough-1 park-roundabout [late] "At the roundabout, turn right, the third exit, please." is said 36 m before the question (2.7 s) -> p(118.2,1129.1)
+loughborough-2 belton-road-lights [oncoming] turns right on green with Meadow Lane opposite, and nothing is said about traffic coming from it
+loughborough-2 leave-test-centre [line] waits at a give way line, but its road has none there
+loughton-london-1 high-road-right [line] waits at a give way line, but its road has none there
+louth-1 field-right [short] waits to turn right 27 m short of where it turns -> p(-114.3,951.4)
+louth-1 kenwick-left [line] waits at a give way line, but its road has none there
+louth-1 kenwick-left [road] approach: the words have the blue car on Kenwick Road; it is on Newmarket
+louth-1 wood-right [short] waits to turn right 20 m short of where it turns -> p(-91.1,-48.2)
+lowestoft-mobbs-way-1 millennium-lights [crossing] clear: waits on top of the signal crossing
+lowestoft-mobbs-way-1 millennium-lights [late] "At the traffic lights, turn right, please." is said 32 m before the question (2.4 s) -> p(694.4,-695.8)
+lowestoft-mobbs-way-1 millennium-lights [oncoming] turns right on green with Grasmere Drive opposite, and nothing is said about traffic coming from it
+ludlow-1 sheet-right [line] waits at a give way line, but its road has none there
+ludlow-1 sheet-roundabout [late] "At the roundabout, take the second exit, please." is said 61 m before the question (2.3 s) -> p(444.1,87)
+ludlow-1 steventon-right [line] waits at a give way line, but its road has none there
+ludlow-1 temeside-pedestrian [mouth] the pedestrian starts in the middle of Temeside Gardens
+macclesfield-1 park-green-lights [late] "At the traffic lights, turn right, please." is said 24 m before the question (1.8 s) -> p(-268.2,299.8)
+maidstone-1 armstrong-lights-right [oncoming] turns right on green with Loose Road opposite, and nothing is said about traffic coming from it
+mallaig-1 east-bay-left [line] waits at a give way line, but its road has none there (Cameron Avenue has)
+mallaig-1 east-bay-left [signal] left signal asked, but the car goes right (178°)
+medway-ambley-road-1 ambley-pull-up [pull-up] stops where the road bends 19°
+melton-mowbray-1 test-centre-right [oncoming] turns right on green with Nottingham Road opposite, and nothing is said about traffic coming from it
+mill-hill-london-1 broadway-crossing [crossing] clear: waits on top of the signal crossing
+montrose-1 hume-mini [before] "At the mini-roundabout, turn left, please." is said 6 m before a roundabout that is not the one meant -> p(-555.6,-669.4)
+morden-london-1 centre-right [signal] right signal asked, but the car goes ahead
+morden-london-1 elm-road-emerge [line] waits at a give way line, but its road has none there
+morden-london-1 reigate-emerge [line] waits at a give way line, but its road has none there
+nelson-1 brunswick-pull-up [pull-up] stops 5 m from a bus stop
+nelson-1 manchester-lights [late] "At the lights, turn left, please." is said 23 m before the question (1.7 s) -> p(-402.1,95.6)
+nelson-1 netherfield-left [line] waits at a give way line, but its road has none there
+nelson-1 railway-right [short] waits to turn right 15 m short of where it turns -> p(-90.8,-185.4)
+newport-gwent-1 stephenson-left [line] waits at a give way line, but its road has none there
+newport-isle-of-wight-1 dodnor-left [line] waits at a give way line, but its road has none there
+newport-isle-of-wight-1 medina-lights [before] "At the lights, turn left, please." is said 11 m before a roundabout that is not the one meant
+newry-1 crieve-pull-up [pull-up] stops where the road bends 22°
+newry-1 crieve-roundabout [signal] no signal asked, but the exit is to the left (56° short of straight ahead)
+newry-1 crieve-turn [late] "Take the next road on the right, please." is said 66 m before the question (2.5 s); no better place on this road
+newry-1 crieve-turn [short] waits to turn right 20 m short of where it turns -> p(856.9,-68.7)
+newry-1 talbot-right [line] waits at a give way line, but its road has none there
+newton-abbot-1 chapel-right [road] approach: the words have the red car on Queen Street; it is on The Avenue
+newton-stewart-1 goods-left [line] waits at a give way line, but its road has none there
+newton-stewart-1 goods-left [road] approach: the words have the black car on Albert Street; it is on Victoria Street
+newton-stewart-1 station-left [line] waits at a give way line, but its road has none there
+newton-stewart-1 station-left [road] approach: the words have the red car on Queen Street; it is on Wigtown Road
+newtown-1 butterfly-right [short] waits to turn right 28 m short of where it turns -> p(-216.2,336.1)
+newtown-1 park-emerge [line] waits at a give way line, but its road has none there
+newtownards-1 comber-lights [late] "At the lights, turn right, please." is said 16 m before the question (1.2 s) -> p(-130.9,50.5)
+newtownards-1 jubilee-lights [late] "At the lights, turn left, please." is said 17 m before the question (1.3 s) -> p(-121.8,288.2)
+newtownards-1 nursery-lights [late] "At the lights, turn left, please." is said 16 m before the question (1.2 s) -> p(-530.6,-532.9)
+norris-green-liverpool-1 utting-lights [late] "At the traffic lights, turn left, please." is said 30 m before the question (2.2 s) -> p(135.5,338)
+norris-green-liverpool-2 strawberry-emerge [line] waits at a give way line, but its road has none there
+northallerton-1 turker-left [line] waits at a give way line, but its road has none there
+northampton-1 merthyr-pull-up [late] "Pull up on the left at a convenient place, please." is said 10 m before the question (0.7 s) -> p(189.9,135.6)
+northampton-1 merthyr-pull-up [pull-up] stops 8 m from a bus stop
+northwich-1 chester-road-lights [late] "At the traffic lights, turn left, please." is said 25 m before the question (1.9 s) -> p(-67.1,338.6)
+northwich-1 winnington-lane-lights [late] "At the traffic lights, turn left, please." is said 25 m before the question (1.9 s) -> p(-103.2,-395.8)
+nottingham-chilwell-1 high-road-lights [oncoming] turns right on green with Nottingham Road opposite, and nothing is said about traffic coming from it
+nottingham-chilwell-1 swiney-lights [crossing] clear: waits on top of the signal crossing
+nottingham-chilwell-1 swiney-lights [oncoming] turns right on green with Stapleford Lane opposite, and nothing is said about traffic coming from it
+nuneaton-1 earls-pedestrian [mouth] the pedestrian starts in the middle of Manor Park Road
+nuneaton-1 tomkinson-left [line] waits at a give way line, but its road has none there
+nuneaton-1 tomkinson-left [road] approach: the words have the blue car on Tomkinson Road; it is on Haunchwood Road
+nuneaton-1 vernons-left [line] waits at a give way line, but its road has none there
+oban-1 glenshellach-right [before] "At the end of the road, turn right, please." is said 53 m before a 67° turn right that is not the one meant -> p(-36.3,645.5)
+oban-1 glenshellach-right [line] waits at a give way line, but its road has none there
+oban-1 high-street-left [line] waits at a give way line, but its road has none there (Aird's Crescent, Argyll Square has)
+oban-1 lynn-lights [late] "At the lights, turn right, please." is said 20 m before the question (1.5 s) -> p(355.3,410)
+oban-1 lynn-lights [oncoming] turns right on green with Soroba Road opposite, and nothing is said about traffic coming from it
+omagh-1 derry-road-roundabout [before] "At the roundabout, take the fourth exit, please." is said 17 m before a 80° turn left that is not the one meant -> p(162.9,-193.2)
+omagh-1 gortrush-pull-up [before] "Pull up on the left at a convenient place, please." is said 26 m before a 60° turn left that is not the one meant
+omagh-1 gortrush-turn [late] "Take the next road on the right, please." is said 49 m before the question (2.2 s) -> p(157.1,-256.7)
+oswestry-1 maesbury-right [short] waits to turn right 16 m short of where it turns -> p(45.9,-206.2)
+oswestry-1 roft-emerge [line] waits at a give way line, but its road has none there (Ferrers Road, Smithfield Road has)
+oxford-cowley-1 dene-right [line] waits at a give way line, but its road has none there (Hundred Acres Close has)
+peebles-1 edinburgh-right [line] waits at a give way line, but its road has none there (Venlaw High Road has)
+peebles-1 kingsland-square-right [short] waits to turn right 27 m short of where it turns -> p(-300.8,-107.6)
+peebles-1 young-right [short] waits to turn right 28 m short of where it turns -> p(-72.2,599.1)
+pembroke-dock-1 market-emerge [before] "At the end of the road, turn right, please." is said 3 m before a mini-roundabout that is not the one meant -> p(-737.6,76.6)
+pembroke-dock-1 market-emerge [line] waits at a give way line, but its road has none there
+pembroke-dock-2 western-crossing [crossing] clear: waits on top of the signal crossing
+pembroke-dock-3 military-emerge [line] waits at a give way line, but its road has none there (Ferry Road has)
+pembroke-dock-3 military-right [road] clear: the words have the black car on Ferry Road; it is on Military Road, Treowen Road
+penzance-1 new-lights [late] "At the lights, turn left, please." is said 24 m before the question (1.8 s) -> p(-572.3,1106.2)
+penzance-1 new-right [line] waits at a give way line, but its road has none there
+perth-arran-road-1 arran-lights [crossing] clear: waits on top of the signal crossing
+perth-arran-road-1 bute-lights [oncoming] turns right on green with Bute Drive opposite, and nothing is said about traffic coming from it
+peterborough-1 fengate-lights [late] "At the lights, turn right, please." is said 21 m before the question (1.6 s) -> p(886.5,-7.1)
+peterhead-1 driving-test-centre-right [short] waits to turn right 25 m short of where it turns -> p(75.9,-11.7)
+peterhead-1 south-right-2 [line] waits at a give way line, but its road has none there
+pinner-london-1 cuckoo-right [line] waits at a give way line, but its road has none there (Nursery Road has)
+pinner-london-1 joel-mini [before] "At the mini-roundabout, turn right, please." is said 59 m before a mini-roundabout that is not the one meant
+pinner-london-1 leave-test-centre [line] waits at a give way line, but its road has none there (Tolcarne Drive has)
+pinner-london-1 test-centre-left [signal] left signal asked, but the car goes ahead
+pontefract-1 colorado-pull-up [late] "Pull up on the left at a convenient place, please." is said 8 m before the question (0.6 s) -> p(-228.7,-40.7)
+pontefract-2 colorado-roundabout [signal] no signal asked, but the exit is to the left (59° short of straight ahead)
+poole-1 harwell-turn [short] waits to turn right 28 m short of where it turns -> p(235.9,114.4)
+poole-1 waterloo-lights [late] "At the lights, turn left, please." is said 30 m before the question (1.7 s) -> p(-176.9,-277)
+portsmouth-1 southampton-road-lights [crossing] clear: waits on top of the signal crossing
+portsmouth-1 western-road-lights [late] "At the lights, turn left, please." is said 21 m before the question (1.2 s) -> p(-426.9,-296.4)
+portsmouth-1 western-road-lights [signal] left signal asked, but the car goes ahead
+preston-1 egerton-emerge [line] waits at a give way line, but its road has none there
+preston-1 larches-pull-up [late] "Pull up on the left at a convenient place, please." is said 12 m before the question (1.3 s) -> p(-644.4,-251)
+preston-1 larches-pull-up [pull-up] stops 4 m from a bus stop
+preston-2 port-way-lights [oncoming] turns right on green with Watery Lane opposite, and nothing is said about traffic coming from it
+pwllheli-1 bro-llwyn-right [short] waits to turn right 21 m short of where it turns -> p(-163.1,-716.1)
+pwllheli-1 ffordd-caerdydd-mini [before] "At the mini-roundabout, follow the road ahead, please." is said 78 m before a mini-roundabout that is not the one meant
+reading-1 whitley-pull-up [pull-up] stops 7 m from a bus stop
+redditch-1 birmingham-right [line] waits at a give way line, but its road has none there
+redditch-1 hewell-roundabout [signal] no signal asked, but the exit is to the left (59° short of straight ahead)
+redhill-aerodrome-1 kings-mill-right [line] waits at a give way line, but its road has none there
+redhill-aerodrome-1 spencer-right [line] waits at a give way line, but its road has none there
+redhill-aerodrome-1 test-centre-turn [short] waits to turn right 23 m short of where it turns -> p(574.3,-255.4)
+rhyl-1 marsh-lights [late] "At the lights, turn right, please." is said 28 m before the question (2.1 s) -> p(-642.3,-232.8)
+rochdale-manchester-1 vavasour-mini [late] "At the mini-roundabout, turn right, please." is said 31 m before the question (2.3 s) -> p(-160.4,207.2)
+rothesay-1 castle-right [line] waits at a give way line, but its road has none there
+rothesay-1 leopold-right [short] waits to turn right 18 m short of where it turns -> p(437.7,-587.3)
+sale-1 marsland-lights [late] "At the traffic lights, turn left, please." is said 27 m before the question (2.0 s) -> p(-302.6,109.3)
+sale-1 wardle-lights [late] "At the traffic lights, turn left, please." is said 10 m before the question (0.7 s) -> p(441.8,-396.5)
+salisbury-1 denison-pull-up [pull-up] stops where the road bends 21°
+sevenoaks-1 london-road-lights [oncoming] turns right on green with London Road opposite, and nothing is said about traffic coming from it
+sevenoaks-1 the-drive-left [line] waits at a give way line, but its road has none there
+sevenoaks-1 the-drive-left [road] approach: the words have the grey car on London Road; it is on Tubs Hill
+sheffield-handsworth-1 market-street-left [line] waits at a give way line, but its road has none there
+sheffield-middlewood-road-1 worrall-emerge [line] waits at a give way line, but its road has none there
+sheffield-middlewood-road-2 wordsworth-emerge [line] waits at a give way line, but its road has none there
+shrewsbury-1 harlescott-right [line] waits at a give way line, but its road has none there
+sidcup-london-2 centre-right [short] waits to turn right 18 m short of where it turns -> p(288.7,-444.5)
+skegness-1 burgh-lights [late] "At the lights, turn left, please." is said 30 m before the question (2.2 s) -> p(532.7,0.4)
+skegness-1 lyndhurst-emerge [line] waits at a give way line, but its road has none there
+skegness-1 queens-emerge [line] waits at a give way line, but its road has none there
+slough-london-1 langley-lights [oncoming] turns right on green with High Street opposite, and nothing is said about traffic coming from it
+slough-london-1 waterside-left [late] "Take the next road on the left, please." is said 34 m before the question (2.5 s) -> p(791.5,-682.8)
+southall-london-1 fermoy-right [line] waits at a give way line, but its road has none there (Portland Crescent, Fermoy Road has)
+southampton-maybush-1 green-lane-right [oncoming] turns right on green with Romsey Road opposite, and nothing is said about traffic coming from it
+southend-on-sea-1 priory-pull-up [pull-up] stops where the road bends 25°
+southport-liverpool-1 eastbank-left [line] waits at a give way line, but its road has none there
+southport-liverpool-1 portland-right [line] waits at a give way line, but its road has none there
+speke-liverpool-1 window-right [line] waits at a give way line, but its road has none there
+st-helens-liverpool-1 college-mini [before] "At the mini-roundabout, take the second exit, please." is said 32 m before a roundabout that is not the one meant
+st-helens-liverpool-1 hall-emerge [before] "At the end of the road, turn right, then at the end of the road, turn left, please." is said 38 m before a 62° turn right that is not the one meant -> p(-114.7,-90.6)
+st-helens-liverpool-1 navigation-emerge [line] waits at a give way line, but its road has none there
+st-helens-liverpool-2 cannington-roundabout [signal] no signal asked, but the exit is to the left (67° short of straight ahead)
+st-helens-liverpool-2 linkway-crossing [before] "Follow the road ahead, please." is said 11 m before a roundabout that is not the one meant
+st-helens-liverpool-2 phoenix-lights [signal] no signal asked, but the car goes right (51°)
+stafford-1 browning-mini [road] clear: the words have the yellow car on Browning Street; it is on Sandon Road, Lloyd Street
+stafford-1 leave-test-centre [line] waits at a give way line, but its road has none there
+stafford-1 parkside-emerge [line] waits at a give way line, but its road has none there
+stafford-2 greyfriars-way-emerge [line] waits at a give way line, but its road has none there
+stafford-2 leave-test-centre [line] waits at a give way line, but its road has none there
+stafford-2 mahogany-move-off [short] waits to turn right 16 m short of where it turns -> p(-320,105.4)
+stafford-2 mahogany-pull-up [pull-up] stops where the road bends 27°
+stafford-2 timberfields-emerge [line] waits at a give way line, but its road has none there
+steeton-1 skipton-lights [oncoming] turns right on green with School Street opposite, and nothing is said about traffic coming from it
+steeton-1 station-lights [late] "At the lights, turn left, please." is said 17 m before the question (1.3 s) -> p(110.8,197.3)
+stevenage-1 lytton-roundabout [signal] right signal asked, but the exit is 80° short of straight ahead
+stevenage-1 test-centre-right [late] "Turn right into the test centre, please." is said 23 m before the question (1.7 s); no better place on this road
+stevenage-1 test-centre-right [signal] right signal asked, but the car goes ahead
+stevenage-2 drapers-left [late] "At the end of the road, turn left, please." is said 15 m before the question (1.1 s); no better place on this road
+stevenage-2 drapers-left [line] waits at a give way line, but its road has none there
+stirling-1 randolph-left [line] waits at a give way line, but its road has none there (Manse Crescent has)
+stirling-1 randolph-left [road] approach: the words have the black car on Randolph Terrace; it is on Main Street
+stirling-1 wellgreen-right [line] waits at a give way line, but its road has none there
+stoke-on-trent-cobridge-1 elder-right [road] approach: the words have the blue car on Nile Street; it is on North Road
+stoke-on-trent-cobridge-1 waterloo-lights [late] "At the traffic lights, turn right, please." is said 30 m before the question (2.2 s) -> p(271.8,414.3)
+sunderland-1 castletown-way-lights [late] "At the lights, turn left, please." is said 23 m before the question (1.7 s) -> p(397.8,-141.5)
+sunderland-1 wessington-lights [late] "At the lights, turn left, please." is said 24 m before the question (1.1 s) -> p(240.4,89.2)
+sunderland-1 wessington-roundabout [signal] no signal asked, but the exit is to the left (89° short of straight ahead)
+swansea-1 centre-right [short] waits to turn right 14 m short of where it turns -> p(665.2,-94)
+swansea-1 langdon-right [line] waits at a give way line, but its road has none there
+swindon-2 buffer-emerge [line] waits at a give way line, but its road has none there (The Farm has)
+swindon-2 buffer-emerge [side] approach: the words say from the right; it is 74° to the left
+swindon-2 buffer-emerge [signal] left signal asked, but the car goes right (75°)
+swindon-2 mustang-pull-up [pull-up] stops where the road bends 25°
+swindon-2 sparcells-roundabout [late] "At the roundabout, take the first exit, please." is said 45 m before the question (2.5 s) -> p(67.9,-246.2)
+taunton-1 priorswood-left [line] waits at a give way line, but its road has none there
+taunton-1 venture-way-right [line] waits at a give way line, but its road has none there
+telford-1 trench-lock-lights [signal] no signal asked, but the car goes left (71°)
+thurso-1 castlegreen-into [road] approach: the words have the blue car on Princes Street; it is on Ormlie Road
+tilbury-1 chadwell-hill-roundabout [before] "At the roundabout, take the first exit, please." is said 21 m before a roundabout that is not the one meant -> p(659.1,-438.5)
+tilbury-1 dock-road-move-off [signal] right signal asked, but the car goes ahead
+tilbury-1 thurrock-park-way-roundabout [signal] no signal asked, but the exit is to the left (98° short of straight ahead)
+tilbury-2 dock-road-move-off [signal] right signal asked, but the car goes ahead
+tilbury-2 dock-road-zebra [before] "Follow the road ahead, please." is said 170 m before a mini-roundabout that is not the one meant -> p(-92.6,1038.4)
+tilbury-2 st-chads-lights [oncoming] turns right on green with Montreal Road opposite, and nothing is said about traffic coming from it
+tilbury-2 thurrock-park-way-roundabout [signal] right signal asked, but the exit is 9° short of straight ahead
+tolworth-london-1 centre-right [before] "Take the next road on the right, then turn right into the test centre, please." is said 56 m before a 63° turn right that is not the one meant -> p(-235.4,213.5)
+tolworth-london-2 thornhill-pull-up [late] "Pull up on the left at a convenient place, please." is said 12 m before the question (1.3 s) -> p(-306.3,297.6)
+tolworth-london-4 broadway-crossing [before] "Follow the road ahead, please." is said 12 m before a roundabout that is not the one meant -> p(846.2,514.5)
+tolworth-london-4 red-lion-emerge [line] waits at a give way line, but its road has none there
+tottenham-1 a10-emerge [road] approach: the words have the grey car on A10; it is on Great Cambridge Road
+tottenham-1 leave-test-centre [line] waits at a give way line, but its road has none there (Oak Avenue has)
+trowbridge-1 hilperton-roundabout [signal] no signal asked, but the exit is to the left (69° short of straight ahead)
+trowbridge-1 longfield-lights [signal] no signal asked, but the car goes right (101°)
+tunbridge-wells-1 grosvenor-bridge-lights [oncoming] turns right on green with Upper Grosvenor Road opposite, and nothing is said about traffic coming from it
+tunbridge-wells-1 norman-pull-up [pull-up] stops where the road bends 74°
+ullapool-1 castle-right [line] waits at a give way line, but its road has none there
+ullapool-1 shore-right [line] waits at a give way line, but its road has none there (Argyle Street has)
+upton-2 ford-road-lights [oncoming] turns right on green with Moreton Road opposite, and nothing is said about traffic coming from it
+upton-2 ford-road-pull-up [late] "Pull up on the left at a convenient place, please." is said 10 m before the question (0.7 s) -> p(-75.1,-276.1)
+wanstead-london-1 green-man-lights [late] "At the roundabout, go all the way round and back along Hollybush Hill, please." is said 31 m before the question (2.3 s) -> p(-450,725.3)
+wanstead-london-1 high-street-lights [oncoming] turns right on green with Hollybush Hill opposite, and nothing is said about traffic coming from it
+warrington-1 hilden-roundabout [signal] no signal asked, but the exit is to the left (90° short of straight ahead)
+warrington-1 leave-test-centre [line] waits at a give way line, but its road has none there
+warrington-1 orford-road-lights [crossing] approach: waits on top of the signal crossing
+warrington-2 leave-test-centre [line] waits at a give way line, but its road has none there
+warrington-2 school-emerge [line] waits at a give way line, but its road has none there (Birtles Road has)
+warwick-wedgenock-house-1 wedgnock-lights [late] "At the lights, turn right, please." is said 21 m before the question (1.6 s) -> p(-174.9,112.5)
+warwick-wedgenock-house-1 wedgnock-lights [oncoming] turns right on green with Birmingham Road opposite, and nothing is said about traffic coming from it
+wednesbury-1 wood-green-lights [late] "At the traffic lights, turn left, please." is said 34 m before the question (2.5 s) -> p(248.9,-355.4)
+wellingborough-1 lea-right [short] waits to turn right 28 m short of where it turns -> p(858.6,553.9)
+west-didsbury-manchester-1 barlow-moor-right [line] waits at a give way line, but its road has none there
+west-wickham-london-1 leave-test-centre [line] waits at a give way line, but its road has none there (Glebe Way has)
+west-wickham-london-1 stambourne-emerge [line] waits at a give way line, but its road has none there
+west-wickham-london-2 pickhurst-emerge [line] waits at a give way line, but its road has none there (Rays Road has)
+west-wickham-london-3 glebe-lights [before] "At the traffic lights, turn left, please." is said 26 m before a 65° turn right that is not the one meant -> p(-846.4,-256.1)
+west-wickham-london-4 glebe-ahead [late] "At the traffic lights, go straight ahead, please." is said 30 m before the question (2.2 s) -> p(-12.7,515.9)
+west-wickham-london-4 leave-test-centre [line] waits at a give way line, but its road has none there (Glebe Way has)
+west-wickham-london-4 station-lights [late] "At the traffic lights, turn left, please." is said 30 m before the question (2.2 s) -> p(134,208.4)
+west-wickham-london-4 station-lights [signal] left signal asked, but the car goes ahead
+weston-super-mare-1 locking-road-lights [oncoming] turns right on green with Locking Road opposite, and nothing is said about traffic coming from it
+whitby-1 abbots-lights [crossing] clear: waits on top of the signal crossing
+whitby-1 larpool-lights [crossing] clear: waits on top of the signal crossing
+whitby-1 spital-bridge-left [line] waits at a give way line, but its road has none there (Abraham's Quay has)
+wick-1 bridge-lights [late] "At the lights, turn right, please." is said 20 m before the question (2.2 s) -> p(-208.1,69.7)
+wick-1 church-right [road] approach: the words have the blue car on A99; it is on George Street
+wick-1 cliff-lights [late] "At the lights, turn right, please." is said 20 m before the question (2.2 s) -> p(-252.1,386)
+wick-1 cliff-lights [oncoming] turns right on green with Francis Street opposite, and nothing is said about traffic coming from it
+wick-1 north-left [line] waits at a give way line, but its road has none there
+widnes-1 ditchfield-right [line] waits at a give way line, but its road has none there
+widnes-1 hale-road-lights [oncoming] turns right on green with Saint Michael's Road opposite, and nothing is said about traffic coming from it
+widnes-1 marshgate-mini [before] "At the mini-roundabout, follow the road ahead, please." is said 59 m before a mini-roundabout that is not the one meant
+winchester-1 st-cross-lights [late] "At the lights, turn left, please." is said 20 m before the question (1.5 s) -> p(6.5,810.5)
+wolverhampton-1 manor-road-lights [mouth] the pedestrian ends in the middle of Manor Road
+wolverhampton-1 rookery-lights [mouth] the pedestrian ends in the middle of Birmingham New Road
+wolverhampton-2 birmingham-new-road-lights [mouth] the pedestrian ends in the middle of Birmingham New Road
+wolverhampton-2 parkfield-lights [mouth] the pedestrian ends in the middle of Parkfield Road
+wolverhampton-2 rookery-lights [mouth] the pedestrian ends in the middle of Manor Road
+wood-green-london-1 centre-right [signal] right signal asked, but the car goes ahead
+wood-green-london-2 bounds-green-lights [mouth] the pedestrian starts in the middle of High Road
+wood-green-london-2 park-mini [late] "At the mini-roundabout, turn right, please." is said 20 m before the question (2.2 s) -> p(-449.2,172.4)
+wood-green-london-2 park-pull-up [late] "Pull up on the left at a convenient place, please." is said 6 m before the question (0.7 s) -> p(-356.2,21.8)
+worcester-1 berkeley-pull-up [pull-up] stops on a 50 mph road
+worcester-1 brindley-pedestrian [before] "Follow the road ahead, please." is said 8 m before a roundabout that is not the one meant
+worksop-1 sandy-lane-emerge [line] waits at a give way line, but its road has none there
+wrexham-1 croesnewydd-roundabout [signal] right signal asked, but the exit is only 15° past straight ahead
+yeading-london-1 cygnet-mini [before] "At the mini-roundabout, turn left, please." is said 17 m before a 84° turn right that is not the one meant -> p(337.8,198.3)
+yeading-london-1 yeading-fork-right [line] waits at a give way line, but its road has none there
