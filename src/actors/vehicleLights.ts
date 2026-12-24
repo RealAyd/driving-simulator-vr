@@ -12,6 +12,8 @@ export interface Spot{x:number;y:number;z:number;nx:number;nz:number;w:number;h:
 export interface LampLayout{tail:Spot[];head:Spot[];left:Spot[];right:Spot[];high:Spot|null;reverse:Spot[]}
 
 /** What is lit now. `flash`: the indicator's lit half of its flash; `dark`: after dark or in rain (the glow spreads). */
+/** Still pictures (tools/stills/still.cjs): an indicator in use is drawn lit, never caught in the dark half of its flash. */
+export const stillLamps={on:false};
 export interface LampState{tail:boolean;head:boolean;brake:boolean;indicator:Indicating;flash:boolean;dark:boolean;reverse?:boolean}
 
 /**
@@ -269,7 +271,7 @@ export class VehicleLights{
     };
     // (Tail lamps under the brake lamps' brighter glow: one or the other.)
     show('tail',s.tail&&!s.brake);show('brake',s.brake);show('high',s.brake);show('head',s.head);
-    show('left',s.indicator==='left'&&s.flash);show('right',s.indicator==='right'&&s.flash);
+    show('left',s.indicator==='left'&&(s.flash||stillLamps.on));show('right',s.indicator==='right'&&(s.flash||stillLamps.on));
     show('reverse',!!s.reverse);
     const lens=s.brake?'brake':s.tail?'tail':'off';
     if(this.lens&&lens!==this.lensState){

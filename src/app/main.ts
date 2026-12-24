@@ -22,7 +22,7 @@ import {
 import {busVisual,deliveryCyclistVisual,motorbikeVisual,pedestrianFigure,vehicleVisual,walkerFigure} from '../actors/actorVisuals';
 import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
 import {preloadPhotos} from '../world/photoTextures';
-import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
+import {VehicleLights,findLamps,type LampLayout,stillLamps} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
@@ -3831,7 +3831,7 @@ gap:decision.runner.judged(),gapShown,
     act:(action:InputAction)=>onAction(action),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
     /** Diagnostics (still pictures, tools/stills/still.cjs): the camera behind the car placed exactly. */
-    stillView:(v:typeof stillView)=>{stillView=v;setBehind(true)},
+    stillView:(v:typeof stillView)=>{stillView=v;stillLamps.on=!!v;setBehind(true)},
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest
      * first; and the instances and textures. */
