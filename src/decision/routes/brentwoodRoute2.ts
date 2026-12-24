@@ -389,7 +389,8 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Mascalls Lane at the Eagle Way crossroads, left on to Warley Hill',
       instruction:'At the crossroads, turn left, please.',
       instructAt:p(-31,984.8),
-      starts:[{actor:'warley-car',at:p(-31,984.8),delay:0}],
+      // (A little before the direction: later, it was still short of its place as the car came by.)
+      starts:[{actor:'warley-car',at:p(-46,977.5),delay:0}],
       endAt:p(92.7,1005.5),
       // The crossroads, and Warley Road to the right, where the blue car comes from.
       quiet:[{x:80,z:1029,radius:30},{x:40,z:1110,radius:36}],

@@ -332,7 +332,8 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-121.8,-33.3),
       // (Set going as the car comes down Townsend Avenue, so it comes round whatever held the car up.)
-      starts:[{actor:'ring-car',at:p(-121.8,-33.3),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'ring-car',at:p(-119.8,-24),delay:0}],
       endAt:p(-124.2,75.7),
       // The way in, the roundabout's north side, where the white car comes round from the south roundabout, and Utting
       // Avenue East, where it goes.

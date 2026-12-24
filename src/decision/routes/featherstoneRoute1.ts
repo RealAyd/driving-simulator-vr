@@ -344,7 +344,8 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Milldale Road, right into Mill Green',
       instruction:'Take the next road on the right, please.',
       instructAt:p(-763.1,437.0),
-      starts:[{actor:'milldale-car',at:p(-763.1,437.0),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'milldale-car',at:p(-794,415),delay:0}],
       endAt:p(-808.8,362.7),
       quiet:[{x:-825,z:403,radius:22},{x:-800,z:414,radius:14}],
       place:{

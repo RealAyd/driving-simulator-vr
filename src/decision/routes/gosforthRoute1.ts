@@ -314,7 +314,8 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Havannah Drive, left on to Great North Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-746.0,-423.3),
-      starts:[{actor:'havannah-left-car',at:p(-746.0,-423.3),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'havannah-left-car',at:p(-775,-366.5),delay:0}],
       endAt:p(-818.7,-308.4),
       quiet:[{x:-823,z:-360,radius:18},{x:-840,z:-396,radius:14}],
       place:{

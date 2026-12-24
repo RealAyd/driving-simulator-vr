@@ -80,7 +80,8 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'When you\'re ready, drive out of the test centre and turn left, please.',
       instructAt:p(-8.4,338.5),
       // (Set going as the car moves off, so it comes down Wilton Avenue as the car reaches the line.)
-      starts:[{actor:'leave-car',at:p(-8.4,338.5),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'leave-car',at:p(3.5,321.4),delay:0}],
       endAt:p(-40.6,325.5),
       // The way out, Wilton Avenue to the right, where the brown car comes from, and to the left down to Church Green
       // Road, where it goes.

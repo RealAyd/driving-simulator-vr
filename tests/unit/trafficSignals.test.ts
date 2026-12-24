@@ -84,6 +84,17 @@ describe('traffic lights (Goodmayes, from the map)',()=>{
     expect(seen.has('red')).toBe(true);
   });
 
+  it('held green, a set shows green as well to a road user facing that approach, and to no other of its stops',()=>{
+    const turn=(a:number,b:number)=>Math.cos(a-b);
+    const signals=new TrafficSignals(goodmayes),set=[...new Set(signals.stops.map(s=>s.group))].map(g=>signals.stops.filter(s=>s.group===g)).find(l=>l.some(a=>l.some(b=>turn(a.heading,b.heading)<-.7)&&l.some(b=>Math.abs(turn(a.heading,b.heading))<.5)))!;
+    const own=set.find(a=>set.some(b=>turn(a.heading,b.heading)<-.7)&&set.some(b=>Math.abs(turn(a.heading,b.heading))<.5))!;
+    const opposite=set.find(b=>turn(own.heading,b.heading)<-.7)!,side=set.find(b=>Math.abs(turn(own.heading,b.heading))<.5)!;
+    signals.hold(own.lane,'green',[opposite.lane,side.lane]);
+    expect([own.state,opposite.state,side.state]).toEqual(['green','green','red']);
+    signals.hold(own.lane,'red',[opposite.lane]);
+    expect(opposite.state).toBe('red');
+  });
+
   it('a road user already over its stop line as the light turns red goes on; one short of it stops there',()=>{
     const go=(line:number)=>{
       const car=new PassingVehicle({id:'c',kind:'passing-vehicle',body:'car',path:[{x:0,z:0},{x:0,z:-100}],speed:8,delaySeconds:0,repeat:false,colour:'#888888',yieldsToLearner:false});

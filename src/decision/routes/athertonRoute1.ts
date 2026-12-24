@@ -403,7 +403,8 @@ export const ATHERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Gibfield Park Way, on the straight north of the Talbot Roundabout',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-395.9,232.1),
-      starts:[{actor:'cyclist',at:p(-395.9,232.1),delay:0}],
+      // (Once the car is past it: set going sooner, the car came up behind it, followed it, and it then stood in the road.)
+      starts:[{actor:'cyclist',at:p(-414.2,150),delay:0}],
       endAt:p(-417.7,114.4),
       selfCancel:false,
       // The pull-up, and Gibfield Park Way behind it.
@@ -461,7 +462,7 @@ export const ATHERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(-417.7,114.4),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(-395.9,232.1),delay:0}],
+      starts:[{actor:'cyclist',at:p(-414.2,150),delay:0}],
       endAt:p(-418.7,86.4),
       quiet:[{x:-418,z:114,radius:40},{x:-405,z:190,radius:18}],
       place:{

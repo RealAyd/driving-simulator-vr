@@ -67,7 +67,8 @@ export const CAMBORNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Carn Brea Lane, left on to Wilson Way',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-251.2,145.0),
-      starts:[{actor:'wilson-car',at:p(-251.2,145.0),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'wilson-car',at:p(-170,124.5),delay:0}],
       endAt:p(-151.3,85.2),
       quiet:[{x:-225,z:142,radius:19},{x:-135,z:108,radius:14},{x:-160,z:121,radius:12}],
       place:{
