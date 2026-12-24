@@ -3,6 +3,8 @@ import {ALL_ROUTES} from '../../src/decision/routes';
 import type {ChallengeDef,DecisionRoute,RouteActor} from '../../src/decision/route';
 import {frameQuestion,fromCar,ownShot,shows,tallThings,type Frame,type Free,type Lens} from '../../src/decision/framing';
 import {layoutCrowd,personPose} from '../../src/world/crowd';
+import {withPassedTraffic} from '../../src/decision/passing';
+import {decisionPath} from '../../src/decision/plan';
 import {drive,loadScene} from './decisionDrive';
 
 /**
@@ -13,11 +15,13 @@ import {drive,loadScene} from './decisionDrive';
  * stands after the answer before it can go. `ARRIVALS=<route ids or all> [PART=1/4] OUT=<file> npx vitest run tests/unit/arrivals.test.ts`, then
  * `python3 -I tools/centres/arrivals.py <file>` lists those too early, too late or out of sight. With `TRAFFIC=30` (as
  * many as the app has) it also counts what else is in view: other traffic, people and parked cars; and names any other traffic
- * in the scenario's junction, coming towards the car, when the question comes (`junction`: there should be none).
+ * in the scenario's junction, coming towards the car, when the question comes (`junction`: there should be none). The road
+ * users a give way waits for come as close as the app has them (decision/passing.ts); `PASSED=1`: gone by already, as they
+ * are on a third of drives.
  */
 const node=(m:string)=>import(/* @vite-ignore */ m);
 const env=(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env??{};
-const wanted=env['ARRIVALS']?.split(',').map(s=>s.trim()),[part,of]=(env['PART']??'0/1').split('/').map(Number) as [number,number],traffic=Number(env['TRAFFIC']??0);
+const wanted=env['ARRIVALS']?.split(',').map(s=>s.trim()),[part,of]=(env['PART']??'0/1').split('/').map(Number) as [number,number],traffic=Number(env['TRAFFIC']??0),gone=env['PASSED']==='1';
 /** One route always, to keep what was put right; any others on request. */
 const ALWAYS='lanark-1';
 const routes=wanted?ALL_ROUTES.filter(r=>wanted.includes('all')||wanted.includes(r.id)).filter((_,i)=>i%of===part):ALL_ROUTES.filter(r=>r.id===ALWAYS);
@@ -33,14 +37,15 @@ const SCREENS=([['phone',844,390,381],['computer',1280,720,345]] as const).map((
   [name,{left:2*panel/w-1,right:1,bottom:-1,top:1-120/h},{halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*h/w)}]);
 
 /** Everything the review needs, for each decision on a route. */
-async function arrivals(route:DecisionRoute){
+async function arrivals(authored:DecisionRoute){
+  const {place:area,layout,signs,kerb,keepClear}=await loadScene(authored),route=withPassedTraffic(authored,()=>gone?0:1,decisionPath(area,authored,keepClear));
   const steps:Step[]=[],g=globalThis as {__driveTrace?:(x:object)=>void};
   g.__driveTrace=x=>{const s=x as Step;steps.push({t:s.t,car:{position:{x:s.car.position.x,z:s.car.position.z},heading:s.car.heading,speed:s.car.speed},state:s.state,heldBy:s.heldBy,actors:s.actors.map(a=>({id:a.id,x:a.x,z:a.z,speed:a.speed})),traffic:s.traffic.map(q=>({id:q.id,x:q.x,z:q.z,heading:q.heading,speed:q.speed}))})};
   const run=await drive({},null,traffic,undefined,route,true);
   delete g.__driveTrace;
   // The picture at each question: whether its road user is in it, clear of the panel, by the place's own framing and by the
   // one worked out (decision/framing.ts).
-  const {place:area,layout,signs,kerb}=await loadScene(route),tall=tallThings(area,layout);
+  const tall=tallThings(area,layout);
   const picture=(car:{position:{x:number;z:number};heading:number},s:NonNullable<(typeof run.pauses)[number]['subject']>,frame:Frame)=>{
     const q=fromCar({position:{x:car.position.x,y:0,z:car.position.z},heading:car.heading},s,tall);
     return Object.fromEntries(SCREENS.map(([name,free,lens])=>{

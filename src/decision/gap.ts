@@ -21,17 +21,24 @@ export function samples(path:readonly Vec2[],from:number,to:number):Vec2[]{
   return out;
 }
 
+/** The way a sampled path goes at one of its points. */
+const going=(way:readonly Vec2[],i:number):Vec2=>{const k=Math.max(1,Math.min(i+1,way.length-1)),a=way[k-1]!,b=way[k]??a;return {x:b.x-a.x,z:b.z-a.z}};
+
 /**
  * Metres a road user has still to go before its way meets the car's way ahead (`ahead`: the car's way from where it
- * is, sampled); null when it never does, or is past it.
+ * is, sampled); null when it never does, or is past it. One coming the other way along the narrow road the learner turns
+ * into is within MEET of the learner's way all along: it is measured to where the learner first comes to its way, at the
+ * junction (Winchester 1, right on to Christchurch Road: it counted as there already, and no gap was shown on it).
  */
 export function metresToMeet(ahead:readonly Vec2[],path:readonly Vec2[],travelled:number):number|null{
-  const own=samples(path,travelled,Infinity);
-  for(let i=0;i<own.length;i++){
-    const p=own[i]!;
-    if(ahead.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<MEET))return i*STEP;
+  const own=samples(path,travelled,Infinity),near=(p:Vec2,q:Vec2)=>Math.hypot(q.x-p.x,q.z-p.z)<MEET;
+  const first=own.findIndex(p=>ahead.some(q=>near(p,q)));
+  if(first<0)return null;
+  if(first===0){
+    const a=going(own,0),b=going(ahead,ahead.findIndex(q=>near(own[0]!,q)));
+    if(a.x*b.x+a.z*b.z<0){const at=ahead.find(q=>own.some(p=>near(p,q)))!;return own.findIndex(p=>near(p,at))*STEP}
   }
-  return null;
+  return first*STEP;
 }
 
 /** Seconds for those metres at that speed. */
