@@ -69,7 +69,7 @@ const wallLength=(w:TownWall)=>Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z);
 /** Furthest a wall can be behind the pavement (widened to shop fronts where mapped) and still count as facing the road, metres. */
 const FACING_GAP=6;
 /** The same for a home, which is often set back behind its garden: which wall is its front. */
-const HOME_GAP=26;
+export const HOME_GAP=26;
 const DOOR_COLOURS=['#f2f1ec','#1d2024','#26412f','#1f2b47','#7d1d17','#5b6168','#3d5f6e'];
 const FASCIAS=['#1f2a37','#14261c','#3b1f24','#22252a','#2b3a55','#4a3b2a','#0f3d3e'];
 

@@ -106,7 +106,7 @@ describe('road users signal for their turns',()=>{
     // For each turn made (on to a junction's way through that turns), what it signalled just before.
     const before=new Map<string,string[]>(),last=new Map<string,unknown>();
     let turns=0,signalled=0;
-    for(let t=0;t<120;t+=1/30){
+    for(let t=0;t<240;t+=1/30){
       traffic.fixedUpdate(1/30);
       for(const d of drivers){
         const c=traffic.cars.find(x=>x.id===d.car.id)!;

@@ -8,6 +8,7 @@ import {passingRoads} from '../../src/world/passingRoads';
 import {BRIDGE,choosePassing,crossingOf,roadBridges} from '../../src/world/roadBridges';
 import {insidePolygon} from '../../src/world/townscape';
 import {sampleRoad} from '../../src/world/roadGeometry';
+import {cutRoad} from '../../src/world/roadParts';
 
 /**
  * Bridges: the road a route does not drive, where it passes under or over the one it does, is marked `passes` in the
@@ -87,6 +88,13 @@ describe('bridges over and under a route',()=>{
     expect(l.blocks.filter(b=>b.id.startsWith('bridge-parapet-')).map(b=>Math.sign(b.position.z)).sort()).toEqual(expect.arrayContaining([-1,1]));
     for(const r of l.roads)if(r.id!=='street'&&r.id!=='side')for(const p of r.centreline)expect(Math.abs(p.z)).toBeGreaterThan(5);
     expect(sampleRoad(l.roads.find(r=>r.id==='street')!,0,0).distance).toBeLessThan(.01);
+  });
+
+  it('cuts a road a hair from one of its points without putting two there',()=>{
+    const l=place(1),north=l.roads.find(r=>r.id==='north')!;
+    north.centreline=[{x:0,z:-25},{x:0,z:-100},{x:0,z:-300}];
+    const parts=cutRoad(l,north,[[0,75.001],[74.999,275]]);
+    for(const p of parts)for(const [i,q] of p.centreline.entries())if(i)expect(Math.hypot(q.x-p.centreline[i-1]!.x,q.z-p.centreline[i-1]!.z)).toBeGreaterThan(.01);
   });
 
   it('in free drive takes the smaller road out, never the one the drive starts on',()=>{

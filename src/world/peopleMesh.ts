@@ -15,7 +15,7 @@ const ANIMATED_RANGE=70;
  * and shoulders, driven by distance walked (simulated time), not frame rate.
  */
 
-export interface Figure{id:string;look:Appearance;pose:(t:number)=>FigurePose;visible?:()=>boolean}
+export interface Figure{id:string;look:Appearance;pose:(t:number)=>FigurePose;visible?:()=>boolean;child?:boolean}
 
 /** 6-sided prism, radius 0.5, hanging from its top (y 0 down to -1); the lowest tenth darker (shoes, cuffs). */
 function prismShape():Geometry{
@@ -122,7 +122,7 @@ export class PeopleRenderer{
       const d=(p:FigurePose)=>Math.hypot(p.x-near.x,p.z-near.z);
       const wanted=list.filter(({f,pose})=>f.id.startsWith('actor-')||d(pose)<ANIMATED_RANGE)
         .sort((a,b)=>Number(b.f.id.startsWith('actor-'))-Number(a.f.id.startsWith('actor-'))||d(a.pose)-d(b.pose))
-        .map(({f,pose})=>({id:f.id,height:f.look.height,pose,priority:f.id.startsWith('actor-')}));
+        .map(({f,pose})=>({id:f.id,height:f.look.height,pose,priority:f.id.startsWith('actor-'),child:!!f.child}));
       this.animatedIds=this.animated.update(wanted,t);
       list=list.filter(({f})=>!this.animatedIds.has(f.id));
     }

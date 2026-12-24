@@ -1,4 +1,4 @@
-import type {Location,Vec2} from '../contracts';
+import type {Location,Road,Vec2} from '../contracts';
 import type {StreetLayout} from './streetscape';
 import type {SignPlan} from './signage';
 import {nearBuildings} from './townscape';
@@ -20,8 +20,10 @@ export interface Appearance{top:RGB;legs:RGB;skin:RGB;hair:RGB;height:number;bui
 export interface FigurePose{x:number;y:number;z:number;heading:number;stride:number;walking:boolean;
   /** Standing and looking along the road (for example before crossing, or for the bus). */
   look?:'left'|'right'}
-export interface Walker{kind:'walker';id:string;a:Vec2;b:Vec2;y:number;speed:number;offset:number;look:Appearance}
-export interface Stander{kind:'stander';id:string;x:number;z:number;y:number;heading:number;look:Appearance}
+export interface Walker{kind:'walker';id:string;a:Vec2;b:Vec2;y:number;speed:number;offset:number;look:Appearance;child?:boolean}
+export interface Stander{kind:'stander';id:string;x:number;z:number;y:number;heading:number;look:Appearance;child?:boolean;
+  /** With someone, not waiting: no looking along the road. */
+  talking?:boolean}
 export type Person=Walker|Stander;
 
 // Muted clothing: no yellow, purple or saturated red or blue (the colours the mirror checks look for).
@@ -54,7 +56,7 @@ const TURN=1.2;
  */
 export function personPose(p:Person,t:number):FigurePose{
   // People waiting look along the road now and then (2 s in every 9 s), each at their own moment.
-  if(p.kind==='stander'){const c=((t+p.x*7.3)%9+9)%9;return {x:p.x,y:p.y,z:p.z,heading:p.heading,stride:0,walking:false,...(c<2?{look:c<1?'right' as const:'left' as const}:{})}}
+  if(p.kind==='stander'){if(p.talking)return {x:p.x,y:p.y,z:p.z,heading:p.heading,stride:0,walking:false};const c=((t+p.x*7.3)%9+9)%9;return {x:p.x,y:p.y,z:p.z,heading:p.heading,stride:0,walking:false,...(c<2?{look:c<1?'right' as const:'left' as const}:{})}}
   const dx=p.b.x-p.a.x,dz=p.b.z-p.a.z,L=Math.hypot(dx,dz)||1;
   const ux=dx/L,uz=dz/L;
   const walk=L/p.speed,pause=pauseOf(p),leg=walk+pause,cycle=2*leg;
@@ -129,14 +131,13 @@ export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:Sig
     if(options.clearNearsideBehindStart&&lateralLeft>0&&ahead>-70&&ahead<15&&lateralLeft<12)return true;
     return false;
   };
-  const clear=(p:Vec2,margin=.55)=>{
+  const onPavement=(p:Vec2,edge=.8)=>{
     const s=surfaceAt(location,p.x,p.z);
     if(s?.kind!=='pavement')return false;
     if(location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius+3))return false;
-    if(onOtherCarriageway(location,p.x,p.z,s.roadId,.8))return false;
-    if(blocked(p,margin))return false;
-    return !inShelter(p,.45)&&!nearBuilding(p,.45)&&!excluded(p);
+    return !onOtherCarriageway(location,p.x,p.z,s.roadId,edge);
   };
+  const clear=(p:Vec2,margin=.55)=>onPavement(p)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.45)&&!excluded(p);
 
   // Waiting at bus stops: one in or by each shelter and one by the pole, looking up the road for the bus.
   for(const s of layout?.town?.busStops??[]){
@@ -152,10 +153,11 @@ export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:Sig
     }
   }
 
-  // Walkers: candidate stretches of pavement along every road, each side, one person per stretch.
+  // Walkers: candidate stretches of pavement along every road, each side, one person per stretch. (On a scenario route
+  // they gather along its way instead.)
   const candidates:Array<{a:Vec2;b:Vec2;y:number}>=[];
   for(const road of location.roads){
-    if(road.pavementWidth<1.5)continue;
+    if(road.pavementWidth<1.5||location.gather)continue;
     const length=road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
     const half=roadHalfWidth(road);
     for(const side of [-1,1])for(let start=4;start+14<length-4;start+=26){
@@ -189,7 +191,102 @@ export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:Sig
   for(let i=candidates.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[candidates[i],candidates[j]]=[candidates[j]!,candidates[i]!]}
   for(const c of candidates.slice(0,options.walkers)){
     const n=people.length;
-    people.push({kind:'walker',id:`walker-${n}`,a:c.a,b:c.b,y:c.y,speed:1.15+rand()*.4,offset:rand()*60,look:appearance(n*13+5)});
+    people.push({kind:'walker',id:`walker-${n}`,a:c.a,b:c.b,y:c.y,speed:1.15+rand()*.4,offset:rand()*60,...person(n*13+5,options.walkers>50&&n%8===3)});
   }
+  if(location.gather)gather(location,location.gather,people,(p,margin=.45)=>onPavement(p,margin)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.4));
   return people;
+}
+
+/** Someone's looks, or a child's (four to twelve years old, by height). */
+const person=(seed:number,child:boolean):{look:Appearance;child?:boolean}=>{
+  const look=appearance(seed);
+  return child?{look:{...look,height:1.08+(look.height-1.58)*1.3,build:.85,coat:0},child}:{look};
+};
+
+/** How near a scenario its people are (metres), and how many: a shopping street, homes, and where little is built. */
+const GATHER=65,AROUND={shops:24,homes:14,open:4} as const;
+/** A stretch someone walks, there and back (metres); shorter by the shops, so there is room for more of them. */
+const STRETCH={least:12,most:45,shops:20} as const;
+/** Kept clear round a crossing, and round where a route's own people walk (metres): who is crossing is never in doubt. */
+const CLEAR={crossing:8,way:8} as const;
+/** Two people side by side: how far apart. */
+const ABREAST=.62;
+
+/**
+ * People round each of a route's scenarios, so its streets are as busy as streets are: on their own, in twos, with a
+ * child, or stopped to talk. As the rest: scenery on the pavements, never in the road, never assessed.
+ */
+function gather(location:Location,{at:places,clear}:NonNullable<Location['gather']>,people:Person[],free:(p:Vec2,margin?:number)=>boolean):void{
+  const rand=random(77),dist=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z);
+  const crossings=location.crossings.map(c=>pointAtAlong(location.roads.find(r=>r.id===c.roadId)!,c.along));
+  const open=(p:Vec2)=>free(p)&&!crossings.some(c=>dist(c,p)<CLEAR.crossing)&&dist(location.spawn.position,p)>6
+    &&!clear.some(way=>way.some((b,i)=>{const a=way[i-1]??b,dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l)):0;return Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t)<CLEAR.way}));
+  const wanted=places.map(at=>{
+    const built=location.buildings.filter(b=>dist(b.footprint[0]!,at)<GATHER+15);
+    return {at,want:built.filter(b=>b.use==='shop').length>=4?AROUND.shops:built.length>=5?AROUND.homes:AROUND.open};
+  });
+  // The straight, clear stretches of pavement near a scenario: two lines of them where it is wide enough to pass.
+  interface Stretch{a:Vec2;b:Vec2;y:number;key:string;from:number;to:number;length:number;out:Vec2;wide:boolean;taken:boolean}
+  const stretches:Stretch[]=[];
+  const along=(road:Road,side:number,lane:number,key:string,wide:boolean,lateral:(s:number)=>number,length:number)=>{
+    const p=(s:number)=>{const c=pointAtAlong(road,s),o=lateral(s);return {x:c.x-c.direction.z*side*o,z:c.z+c.direction.x*side*o}};
+    const straight=(from:number,to:number)=>{
+      const a=p(from),b=p(to),l=dist(a,b)||1,ux=(b.x-a.x)/l,uz=(b.z-a.z)/l;
+      for(let s=from+2;s<to;s+=2){const q=p(s);if(Math.abs((q.x-a.x)*-uz+(q.z-a.z)*ux)>.3)return false}
+      return true;
+    };
+    for(let s=3;s<length-3;){
+      if(!open(p(s))){s++;continue}
+      const from=p(s),most=wanted.some(w=>w.want===AROUND.shops&&dist(w.at,from)<GATHER)?STRETCH.shops:STRETCH.most;
+      let to=s;while(to+1<length-3&&to-s<most&&open(p(to+1))&&straight(s,to+1))to++;
+      if(to-s>=STRETCH.least){
+        const a=p(s),b=p(to),l=dist(a,b),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
+        let ok=true;for(let d=0;d<=l&&ok;d+=.75)ok=open({x:a.x+u.x*d,z:a.z+u.z*d});
+        if(ok)stretches.push({a,b,y:road.surfaceHeight+road.kerbHeight,key,from:s,to,length:l,out:{x:-u.z*side,z:u.x*side},wide:wide&&lane===0,taken:false});
+      }
+      s=to+2;
+    }
+  };
+  for(const road of location.roads){
+    if(road.pavementWidth<1.4||road.centreline.length<2)continue;
+    const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),x0=Math.min(...xs)-GATHER,x1=Math.max(...xs)+GATHER,z0=Math.min(...zs)-GATHER,z1=Math.max(...zs)+GATHER;
+    if(!places.some(p=>p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1))continue;
+    const length=road.centreline.slice(1).reduce((n,p,i)=>n+dist(p,road.centreline[i]!),0),half=roadHalfWidth(road);
+    for(const side of [-1,1]){
+      const wide=pavementWidthAt(road,length/2,side)>=2,key=`${road.id}|${side}`;
+      along(road,side,0,key,wide,s=>half+Math.max(.5,pavementWidthAt(road,s,side)*(wide?.34:.6)),length);
+      if(wide)along(road,side,1,key,wide,s=>{const w=pavementWidthAt(road,s,side);return half+Math.min(w-.45,Math.max(.5,w*.34)+.95)},length);
+    }
+  }
+  const middle=(s:Stretch)=>({x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2});
+  const here=(p:Person)=>p.kind==='stander'?p:{x:(p.a.x+p.b.x)/2,z:(p.a.z+p.b.z)/2};
+  const add=(one:Person)=>people.push(one);
+  for(const {at:place,want} of wanted){
+    let left=want-people.filter(p=>dist(here(p),place)<GATHER).length;
+    const near=stretches.filter(s=>!s.taken&&dist(middle(s),place)<GATHER).map(s=>({s,k:rand()})).sort((p,q)=>p.k-q.k).map(x=>x.s);
+    for(const s of near){
+      if(left<=0)break;
+      if(s.taken)continue;
+      s.taken=true;
+      const n=people.length,kind=rand(),speed=1.15+rand()*.4,offset=rand()*90,company=s.wide&&kind<.5;
+      if(company){
+        // Two abreast take the whole width there.
+        for(const o of stretches)if(o.key===s.key&&o.from<s.to&&o.to>s.from)o.taken=true;
+        const beside=(p:Vec2)=>({x:p.x+s.out.x*ABREAST,z:p.z+s.out.z*ABREAST});
+        if([s.a,middle(s),s.b].every(p=>open(beside(p)))){
+          if(kind<.1){
+            // Stopped to talk, facing each other.
+            const c=middle(s),d=beside(c),h=Math.atan2(d.x-c.x,-(d.z-c.z));
+            add({kind:'stander',id:`talking-${n}`,...c,y:s.y,heading:h,talking:true,...person(n*13+5,false)});
+            add({kind:'stander',id:`talking-${n+1}`,x:d.x,z:d.z,y:s.y,heading:h+Math.PI,talking:true,...person(n*13+18,false)});
+          }else{
+            add({kind:'walker',id:`walker-${n}`,a:beside(s.a),b:beside(s.b),y:s.y,speed,offset,...person(n*13+5,kind>.32)});
+            add({kind:'walker',id:`walker-${n+1}`,a:s.a,b:s.b,y:s.y,speed,offset,...person(n*13+18,false)});
+          }
+          left-=2;continue;
+        }
+      }
+      add({kind:'walker',id:`walker-${n}`,a:s.a,b:s.b,y:s.y,speed,offset,...person(n*13+5,false)});left--;
+    }
+  }
 }

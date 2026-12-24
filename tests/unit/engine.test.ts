@@ -55,6 +55,14 @@ describe('fixed step clock',()=>{
     expect(clock.advance(.005,()=>{})).toBe(1);
     expect(clock.time).toBeCloseTo(.04,9);
   });
+  it('stops at the step that pauses it, however slow the frame',()=>{
+    const clock=new FixedStepClock(1/60);let steps=0;
+    clock.advance(.2,()=>{if(++steps===3)clock.pause()});
+    expect(steps).toBe(3);
+    clock.resume();clock.advance(1/60,()=>steps++);
+    expect(steps).toBe(4);
+  });
+
   it('caps catch-up after a long hitch instead of fast-forwarding',()=>{
     const clock=new FixedStepClock(1/60,5);
     expect(clock.advance(10,()=>{})).toBe(5);

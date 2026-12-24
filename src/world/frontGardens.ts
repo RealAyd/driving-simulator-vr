@@ -1,18 +1,21 @@
 import {headingFromDirection,type Location,type Road,type Vec2} from '../contracts';
 import {pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {homeUnits} from './houseModels';
+import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,parkedSize} from '../assets/carSpecs';
 import type {BoundaryKind,StreetLayout} from './streetscape';
 import type {TownBuilding,TownWall} from './townscape';
 
 /**
- * What stands between a mapped home and the pavement: a path to each front door, a drive where there is room, and the
- * street's kind of front boundary (low wall, hedge, picket fence or open lawn) with gaps for both. The map has the
+ * What stands between a mapped home and the pavement: a path to each front door, a drive where there is room (most
+ * with a car on it), and the street's kind of front boundary (low wall, hedge, picket fence or open lawn) with gaps for both. The map has the
  * houses but not this, so it is typical, not surveyed; the same every time for a street. Never on a road or pavement.
  */
 const HEIGHT={wall:.72,hedge:1.05,fence:.9} as const,THICKNESS={wall:.22,hedge:.6,fence:.06} as const;
 /** Shallowest and deepest front garden given one (metres from the front wall to the back of the pavement). */
 const SHALLOW=1.1,DEEP=16;
 const DRIVE_WIDTH=2.7,DRIVE_DEPTH=4.9,PATH=.5;
+/** Drives with a car on them (of 100), and the room left behind it, short of the pavement (metres). */
+const CARS=62,CAR_ROOM=.3;
 
 const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0};
 /** Each street has one sort of front boundary, most of the time. */
@@ -20,6 +23,19 @@ function styleOf(road:Road,t:TownBuilding):BoundaryKind|null{
   const h=hash(road.name??road.id)%100,own=hash(`${t.id}-front`)%100;
   const pick=(n:number):BoundaryKind|null=>n<34?'wall':n<56?'hedge':n<66?'fence':null;
   return pick(own<22?own*4:h);
+}
+
+/** A car on a drive `deep` metres deep, most of the time: nearly always driven in forwards, close to the house or back
+ * towards the pavement, always clear of both. */
+function parkOn(id:string,s:number,deep:number,at:(s:number,off:number)=>Vec2,out:Vec2,y:number,layout:StreetLayout):void{
+  const roll=(what:string)=>hash(`${id}-${what}`);
+  if(roll('car')%100>=CARS)return;
+  const models=driveCarModels().filter(m=>parkedSize(CAR_MODELS[m]).length<=deep-CAR_ROOM*2);
+  if(!models.length)return;
+  const model=models[roll('model')%models.length]!,size=parkedSize(CAR_MODELS[model]),spare=deep-CAR_ROOM*2-size.length;
+  const c=at(s,CAR_ROOM+size.length/2+Math.min(spare,3)*(roll('where')%100)/100),heading=headingFromDirection(roll('way')%5?{x:-out.x,z:-out.z}:out);
+  layout.cars.push({id:`drive-car-${id}`,model,colour:PARKED_CAR_COLOURS[roll('colour')%PARKED_CAR_COLOURS.length]!,x:c.x,z:c.z,heading,y});
+  layout.colliders.push({id:`drive-car-${id}`,kind:'parked-vehicle',position:c,headingDeg:heading*180/Math.PI,size:{width:size.width,depth:size.length,height:size.height},occludes:true,shape:'box'});
 }
 
 export interface HomeFront{building:TownBuilding;wall:TownWall;road:Road}
@@ -55,6 +71,7 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       const away=d>(h.from+h.to)/2,s0=away?h.from+.15:h.to-.15-DRIVE_WIDTH,s1=s0+DRIVE_WIDTH;
       if(!free(at((s0+s1)/2,edge((s0+s1)/2)-1)))continue;
       out.pads.push({kind:'drive',corners:[at(s0,edge(s0)),at(s1,edge(s1)),at(s1,0),at(s0,0)],y:y-.002});
+      parkOn(`${t.id}-drive-${h.from.toFixed(1)}`,(s0+s1)/2,edge((s0+s1)/2),at,n,y,out);
       gaps.push([s0-.05,s1+.05]);
     }
     if(!style||middle<1.6&&style==='hedge')continue;

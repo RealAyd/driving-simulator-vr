@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
-import {layoutTownscape} from '../../src/world/townscape';
+import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
+import {CAR_MODELS,parkedSize} from '../../src/assets/carSpecs';
 import {homeUnits} from '../../src/world/houseModels';
 import {surfaceAt} from '../../src/world/roadGeometry';
 
@@ -22,6 +23,19 @@ describe('front gardens of mapped homes',()=>{
     for(const s of out.strips)for(const c of [s.a,s.b])expect(surfaceAt(l,c.x,c.z)).toBeNull();
     // Never across a front door: each path meets a gap.
     for(const p of paths){const x=(p.corners[0].x+p.corners[1].x)/2;for(const s of out.strips)expect(x>Math.min(s.a.x,s.b.x)&&x<Math.max(s.a.x,s.b.x)).toBe(false)}
+  });
+
+  it('parks a car on most drives, clear of the pavement and the house, never counted as one at the kerb',()=>{
+    const l=place(6),out=layoutTownscape(l)!,drives=out.pads.filter(p=>p.kind==='drive'),cars=out.cars.filter(c=>c.id.startsWith('drive-car'));
+    expect(cars.length).toBeGreaterThan(drives.length*.3);expect(cars.length).toBeLessThanOrEqual(drives.length);
+    for(const c of cars){
+      const s=parkedSize(CAR_MODELS[c.model]),box=out.colliders.find(k=>k.id===c.id)!;
+      // (The house's front wall at z -11, the back of the pavement at -5.)
+      expect(c.z-s.length/2).toBeGreaterThan(-11);expect(c.z+s.length/2).toBeLessThan(-5);
+      expect(drives.some(d=>c.x>Math.min(...d.corners.map(q=>q.x))&&c.x<Math.max(...d.corners.map(q=>q.x)))).toBe(true);
+      expect(box.size.depth).toBeCloseTo(s.length,2);
+    }
+    expect(kerbFootprints(out).some(k=>k.z<-5)).toBe(false);
   });
 
   it('leaves out a garden with no room for one, and one too deep to be one',()=>{

@@ -311,6 +311,8 @@ export const LocationSchema=z.object({
   streetParking:z.number().min(0).max(1).default(0),
   /** Where no car is parked at the kerb: it would stand in the way of a decision route's car or road users. */
   kerbClear:z.array(z.object({x:z.number(),z:z.number()})).optional(),
+  /** Where a route's scenarios are (`at`): people gather round them, clear of the ways its own people walk (crowd.ts). */
+  gather:z.object({at:z.array(point),clear:z.array(z.array(point))}).optional(),
   models:z.array(PlacedModelSchema).default([]),
   bays:z.array(BaySchema).default([]),
   streetscape:StreetscapeSchema.optional(),

@@ -20,12 +20,14 @@ export class FixedStepClock{
     // A long hitch (tab switch, debugger) must not fast-forward the world.
     this.accumulator+=Math.min(realDelta,this.step*this.maxStepsPerFrame);
     let steps=0;
-    while(this.accumulator>=this.step&&steps<this.maxStepsPerFrame){
+    // (A step that pauses the clock, as a question does, is the last: nobody moves on under the question.)
+    while(!this.paused&&this.accumulator>=this.step&&steps<this.maxStepsPerFrame){
       this.accumulator-=this.step;
       this.time+=this.step;
       steps++;
       onStep(this.step,this.time);
     }
+    if(this.paused)this.accumulator=0;
     return steps;
   }
 

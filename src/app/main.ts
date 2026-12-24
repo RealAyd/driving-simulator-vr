@@ -124,6 +124,7 @@ import {buildWorld} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
 import {kerbClear} from '../decision/kerbClear';
+import {gatherRound} from '../decision/gather';
 import {settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
@@ -163,6 +164,7 @@ import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
+import {frameQuestion,fromCar,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
 
@@ -192,6 +194,8 @@ const largeArea=(l:{roads:ReadonlyArray<{centreline:ReadonlyArray<{x:number;z:nu
 type SteeringMode='assist'|'tilt'|'buttons'|'stick';
 const EARLY_STOP_HINT_SECONDS=8;
 const HORIZONTAL_FOV=degToRad(95);
+/** What a question is about is kept this far below the top of the screen, clear of the buttons there (pixels). */
+const QUESTION_TOP=60;
 /** Looking ahead, the camera glances slightly down (as a seated driver does), so the wheel and hands are in view.
  * Camera only: the head direction, and so observations, are unchanged. Not applied to mirror and shoulder views. */
 const FORWARD_GLANCE=degToRad(11);
@@ -371,6 +375,8 @@ export async function boot():Promise<void>{
   const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(conditions))};
   let conditions:Conditions=askedConditions??(followsWeather()?{time:'day',rain:false}:conditionsFromName(savedConditions()));
   let streetLamps:readonly Lamp[]=[];
+  /** What can stand between the camera and a road user (decision/framing.ts). */
+  let tall:readonly Tall[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{
     if(conditionsCar)weather.apply(conditions,streetLamps);
@@ -497,6 +503,7 @@ export async function boot():Promise<void>{
     yield [at(0),'Planning houses, shops and parked cars'];
     const layout=layoutStreetscape(place)??layoutTownscape(place);
     streetLamps=layout?.lamps??[];
+    tall=tallThings(place,layout);
     yield [at(.25),'Building houses and gardens'];
     // (And the vehicles a decision route parks, and the cars in a car park's bays: passed as the kerb's own are.)
     kerbCars=[...kerbFootprints(layout),...place.blocks.filter(b=>b.id.startsWith('route-parked-')||b.id.startsWith('bay-car-')).map(b=>({x:b.position.x,z:b.position.z,heading:degToRad(b.headingDeg),halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
@@ -537,7 +544,7 @@ export async function boot():Promise<void>{
     crowd=layoutCrowd(place,layout,signPlan);
     people=new PeopleRenderer(scene,world.root);
     people.animated=animatedPeople;
-    for(const p of crowd)people.add({id:p.id,look:p.look,pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
+    for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       ...(p.kind==='stander'?{visible:()=>boarding?.visible(p.id)??true}:{})});
     const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders];
     staticObstacles=new StaticObstacles(colliders);
@@ -943,6 +950,7 @@ export async function boot():Promise<void>{
       parked:kerbCars,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
+      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[]}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
@@ -2796,7 +2804,7 @@ export async function boot():Promise<void>{
         // Streets from map data (not a scene built for a decision route, which is as its route was checked): a road
         // that just ends is closed off with a hedge.
         if(!request.scene)closeRoadEnds(l);
-        else l.kerbClear=kerbClear(request.scene);
+        else{l.kerbClear=kerbClear(request.scene);const g=gatherRound(request.scene);if(g)l.gather=g}
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
@@ -3212,17 +3220,33 @@ export async function boot():Promise<void>{
   /** The behind-the-car camera turning to a framing (radians), over a moment. */
   let cameraAim:{yaw:number;pitch:number;until:number}|null=null;
   const DEFAULT_PITCH=Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z);
-  const aimCamera=(yawDeg:number,pitchDeg:number|null,shift=0)=>{cameraAim={yaw:degToRad(yawDeg),pitch:pitchDeg===null?DEFAULT_PITCH:degToRad(pitchDeg),until:performance.now()+900};cameraShift=shift};
+  const aimCamera=(yawDeg:number,pitchDeg:number|null,shift=0,at:Shot|null=null)=>{shot=at;if(at)lastShot=at;cameraAim={yaw:degToRad(yawDeg),pitch:pitchDeg===null?DEFAULT_PITCH:degToRad(pitchDeg),until:performance.now()+900};cameraShift=shift};
   /** Where the behind camera looks, beside the car (metres right; negative: left), to bring a junction's far side
    * into view clear of the decision panel. */
   let cameraShift=0,shiftNow=0;
+  /** The picture at a question with a road user in it (decision/framing.ts); how far the camera has come to it (0 to 1). */
+  let shot:Shot|null=null,lastShot:Shot|null=null,shotNow=0;
   /** The framing of the decision paused at (the camera goes back to it after a look). */
-  let decisionFrame:{yaw:number;pitch:number;shift?:number}|null=null;
+  let decisionFrame:Frame|null=null;
+  /** The camera for the question in hand, with the car and the road user it is about clear of the panel and the buttons
+   * along the top. Null: nobody is in it, or no camera shows both; the place's own framing does. */
+  const questionShot=(frame:Frame):Shot|null=>{
+    const s=decision?.runner.subject();
+    if(!s)return null;
+    const w=canvas.clientWidth,h=canvas.clientHeight,panel=byId('decision-panel').getBoundingClientRect(),free:Free={left:-1,right:1,bottom:-1,top:1-2*QUESTION_TOP/h};
+    // (Under the picture on an upright phone, and taller once it explains; beside it otherwise.)
+    if(panel.width>w*.6)free.bottom=1-2*Math.min(panel.top/h,.45);
+    else if(panel.left<w/2)free.left=2*panel.right/w-1;
+    else free.right=2*panel.left/w-1;
+    const seen=fromCar(vehicle.state,s,tall);
+    return frameQuestion(frame,seen.subject,free,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},seen.tall);
+  };
   /** The framing of a decision: from behind the car, turned and raised. */
-  const showFrame=(frame:{yaw:number;pitch:number;shift?:number})=>{
+  const showFrame=(frame:Frame)=>{
     forwardView();
     if(!behind)setBehind(true);
-    aimCamera(frame.yaw,frame.pitch,frame.shift);
+    const at=frame===decisionFrame?questionShot(frame):null;
+    aimCamera(at?.yaw??frame.yaw,at?.pitch??frame.pitch,frame.shift,at);
   };
   /** The view while the mock test drives on: the driver's seat, or behind the car if chosen. */
   const driveView=()=>{forwardView();setBehind(decisionBehind);if(decisionBehind)aimCamera(0,null)};
@@ -3260,6 +3284,8 @@ export async function boot():Promise<void>{
     const v=Vector3.Project(new Vector3(at.x,groundAt(at.x,at.z)+(p.def.body==='car'?1.75:2.05),at.z),Matrix.IdentityReadOnly,scene.getTransformMatrix(),viewport);
     const w=canvas.clientWidth,h=canvas.clientHeight,behindCamera=v.z<0||v.z>1;
     let x=v.x*ratio,y=v.y*ratio-16;
+    // (On the screen but near its top: the label is kept clear of the buttons there, over the road user.)
+    if(!behindCamera&&y>-GAP_EDGE&&y<GAP_TOP)y=GAP_TOP;
     const off=behindCamera||x<GAP_EDGE||x>w-GAP_EDGE||y<GAP_TOP||y>h-GAP_EDGE;
     // (Out of view: pinned to the edge of the screen on that side, pointing the way to look.)
     if(off){
@@ -3316,8 +3342,8 @@ export async function boot():Promise<void>{
     actor:id=>runtime?.passers.find(p=>p.id===id),
     traffic:()=>{
       const t=runtime?.traffic;if(!t)return [];
-      const why=new Map(t.reasons().map(r=>[r.id,r.why]));
-      return t.cars.filter(c=>c.visible).map(c=>({id:c.id,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,why:why.get(c.id)??''}));
+      const why=new Map(t.reasons().map(r=>[r.id,r.why])),by=t.goingBy();
+      return t.cars.filter(c=>c.visible).map(c=>({id:c.id,goingBy:by.has(c.id),x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,why:why.get(c.id)??''}));
     },
     junctions:()=>decisionJunctions,
     waveOn:id=>runtime?.traffic?.waveOn(id),
@@ -3340,10 +3366,9 @@ export async function boot():Promise<void>{
       clearTimeout(lookTimer);
       if(at){
         decisionFrame=at.place.frame;
-        showFrame(at.place.frame);
         decisionPanel.show(at,decision?.practice!==null);
         // (The lane and signal are chosen looking down on the approach; the stage's own picture comes after.)
-        if(decisionPanel.asked)showFrame(COMMIT_FRAME);
+        showFrame(decisionPanel.asked?COMMIT_FRAME:decisionFrame);
         // (The first decision: a short tour of the panel and the picture.)
         setTimeout(()=>{if(decision?.frozen&&!tutorial.active)tutorial.startOnce('decision',DECISION_TOUR)},700);
       }else{
@@ -3652,10 +3677,13 @@ export async function boot():Promise<void>{
         camera.setTarget(new Vector3(f.look.x,f.look.y,f.look.z));
       }else{
         // On a circle round the car (straight behind at first): looking at the car, and on past it when behind it.
-        const flat=r*Math.cos(orbit.pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
-        const from=localToWorld(pose,{x:flat*Math.sin(orbit.yaw),y:r*Math.sin(orbit.pitch),z:flat*Math.cos(orbit.yaw)});
+        // (At a question with a road user in it: where that picture is taken from and looks.)
+        shotNow+=((decision&&shot?1:0)-shotNow)*Math.min(1,dt*4);
+        const k=lastShot?shotNow:0,toward=(a:number,b:number|undefined)=>a+((b??a)-a)*k;
+        const back=toward(r,lastShot?.back),flat=back*Math.cos(orbit.pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
+        const from=localToWorld(pose,{x:flat*Math.sin(orbit.yaw),y:back*Math.sin(orbit.pitch),z:flat*Math.cos(orbit.yaw)});
         shiftNow+=((decision?cameraShift:0)-shiftNow)*Math.min(1,dt*4);
-        const to=localToWorld(pose,{x:shiftNow,y:.6*(1-ahead),z:-7*ahead*ahead});
+        const to=localToWorld(pose,{x:toward(shiftNow,lastShot?.look.x),y:toward(.6*(1-ahead),lastShot?.look.y),z:toward(-7*ahead*ahead,lastShot?.look.z)});
         camera.position.set(from.x,from.y,from.z);
         camera.setTarget(new Vector3(to.x,to.y,to.z));
       }
@@ -3800,7 +3828,7 @@ export async function boot():Promise<void>{
     scene.render();
     perfOverlay?.end();
   });
-  window.addEventListener('resize',()=>{engine.resize();viewer.layout()});
+  window.addEventListener('resize',()=>{engine.resize();viewer.layout();if(decision?.frozen&&behind&&decisionFrame&&!decisionPanel.asked)showFrame(decisionFrame)});
   // Turning the phone, or opening from the Home Screen, can report the new size only after the resize event: the
   // picture is resized whenever the canvas itself changes size, so it is never drawn small and stretched.
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>{engine.resize();viewer.layout()}).observe(canvas);
@@ -3814,17 +3842,18 @@ export async function boot():Promise<void>{
     /** Diagnostics (scenario captures): open a scene built in advance (public/scenes/<id>.json.gz, named `label`). */
     /** A decision test route (src/decision/routes), opened ready to start; and how it is going. */
     openDecision:(id:string)=>{const r=DECISION_ROUTES.find(x=>x.id===id);return r?openDecision(r):Promise.resolve()},
-    /** Diagnostics: one challenge of the decision test being driven, practised on its own from a little before it
-     * (choosing its camera, or checking it, without driving the route to it). */
-    /** One challenge on its own, by its place in the route or its id ("wilsons-corner"). */
+    /** Diagnostics: one challenge of the decision test being driven, by its place in the route or its id
+     * ("wilsons-corner"), practised on its own from a little before it (choosing its camera, or checking it). */
     decisionPractise:(which:number|string)=>{if(!decision)return;const index=typeof which==='number'?which:decision.route.challenges.findIndex(c=>c.id===which);if(index<0)return;decision.practice=index;resetAttempt();if(session.state!=='running')session.to('running');clock.resume()},
     /** Diagnostics: the paused decision framed this way instead (choosing a challenge's camera). */
-    decisionFrame:(frame:{yaw:number;pitch:number;shift?:number})=>{if(decision?.frozen){decisionFrame=frame;showFrame(frame)}},
+    decisionFrame:(frame:Frame)=>{if(decision?.frozen){decisionFrame=frame;showFrame(frame)}},
     decision:()=>decision?{state:decision.runner.state,heldBy:decision.runner.heldBy,at:decision.runner.current?{challenge:decision.runner.current.challenge.id,stage:decision.runner.current.stage.id}:null,
       frozen:decision.frozen,practice:decision.practice,
+      /** The gap on its road user, what the picture is to show, and every road user of the route now under way. */
+      gap:decision.runner.judged(),gapShown,subject:decision.runner.subject(),shot,
+      users:(runtime?.passers??[]).filter(p=>p.present&&p.started).map(p=>({id:p.id,x:p.pose.position.x,z:p.pose.position.z,travelled:p.travelled,speed:p.speed})),
       /** The lane and signal being asked (with the right answer), or null. */
-gap:decision.runner.judged(),gapShown,
-            commit:decisionPanel.asked?{...decisionPanel.asked,right:rightAnswer(decisionPanel.asked)}:null,
+      commit:decisionPanel.asked?{...decisionPanel.asked,right:rightAnswer(decisionPanel.asked)}:null,
       /** The step being asked: its choices and the model answer's next action. */
       step:decisionPanel.step,
       records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,

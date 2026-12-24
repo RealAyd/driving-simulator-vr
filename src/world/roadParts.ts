@@ -27,11 +27,13 @@ function part(road:Road,from:number,to:number,id:string):Road{
   const line:Vec2[]=[];
   let along=0;
   const at=(a:Vec2,b:Vec2,t:number)=>({x:Math.round((a.x+(b.x-a.x)*t)*100)/100,z:Math.round((a.z+(b.z-a.z)*t)*100)/100});
+  // (Cut a hair from one of its points: not the same place twice, which has no direction.)
+  const add=(p:Vec2)=>{const l=line.at(-1);if(!l||gap(l,p)>.02)line.push(p)};
   for(let i=1;i<road.centreline.length;i++){
     const a=road.centreline[i-1]!,b=road.centreline[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
     if(l&&along+l>from&&along<to){
-      if(!line.length)line.push(from>along?at(a,b,(from-along)/l):a);
-      line.push(to<along+l?at(a,b,(to-along)/l):b);
+      if(!line.length)add(from>along?at(a,b,(from-along)/l):a);
+      add(to<along+l?at(a,b,(to-along)/l):b);
     }
     along+=l;
   }

@@ -57,7 +57,7 @@ const ANIMATED_AT_ONCE=13;
 type Clip='Walk'|'Idle'|'LookLeft'|'LookRight';
 interface Slot{model:number;child:boolean;height:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null}
 
-export interface AnimatedFigure{id:string;height:number;pose:FigurePose;priority:boolean}
+export interface AnimatedFigure{id:string;height:number;pose:FigurePose;priority:boolean;child:boolean}
 
 /**
  * Height of a skinned model as drawn: the skeleton's own scale (the armature carries the character's size) is only
@@ -117,9 +117,9 @@ export class AnimatedPeople{
   get capacity(){return this.slots.length}
 
   /** The model a person always gets (so the same person keeps the same look as they come and go). */
-  modelFor(id:string,adult=false):number{
-    const models=[...new Set(this.slots.filter(s=>!(adult&&s.child)).map(s=>s.model))];
-    return models[hash(id)%models.length]!;
+  modelFor(id:string,child=false):number{
+    const models=[...new Set(this.slots.filter(s=>s.child===child).map(s=>s.model))];
+    return models[hash(id)%models.length]??-1;
   }
 
   /**
@@ -134,8 +134,8 @@ export class AnimatedPeople{
     const drawn=new Set<string>();
     for(const f of ordered){
       // Their own look if a copy is free, else any free copy (moving, not frozen, matters more than the look).
-      const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id,f.priority))
-        ??this.slots.find(s=>s.owner===null&&!(f.priority&&s.child));
+      const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id,f.child))
+        ??this.slots.find(s=>s.owner===null&&s.child===f.child);
       if(!slot)continue;
       slot.owner=f.id;
       drawn.add(f.id);
