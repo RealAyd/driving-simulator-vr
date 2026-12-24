@@ -63,9 +63,9 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[90.3,447],[112.3,460],[180.3,471],[124.3,300],[70.3,95],[26.3,70],[-0.7,-70],[-46.7,-156],[11.3,-372],[126.3,-216],
     [378.3,-456],[486.3,-455],[439.3,-417],[475.3,-490],[378.3,-456],[170.3,-238],[100.3,-70],[124.3,300],
     [261,535],[206,662],[50,493],[111.3,470],[111.3,442]]),
-  // Pulled in to the kerb on Mustang Way between Bashkir Close and Oldenburg Close (no side roads along this stretch,
+  // Pulled in to the kerb on Mustang Way on the straight past Eriskay Place (no side roads along this stretch,
   // and room for the cyclist to pass).
-  shifts:[{from:p(487.7,-307.3),to:p(457.4,-306.4),left:.5},
+  shifts:[{from:p(381.5,-406.5),to:p(403.4,-420.2),left:.5},
     // (Up Tower Road, clear of the car parked on the left, and wide of the kerb round the corner after it.)
     {from:p(22,48.3),to:p(19.1,40),left:-.5},{from:p(14.9,32),to:p(11,28.5),left:-.5},
     // (Left at the corner of Mustang Way, wide of its kerb, which the line clipped.)
@@ -414,18 +414,18 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'mustang-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Mustang Way, between Bashkir Close and Oldenburg Close',
+      where:'Mustang Way, on the straight past Eriskay Place',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(504.5,-308.1),
+      instructAt:p(375.7,-369.1),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(462.1,-306.7),
+      endAt:p(399.0,-418.0),
       selfCancel:false,
       // The pull-up, and the stretch of Mustang Way behind it.
-      quiet:[{x:469,z:-307,radius:34},{x:497,z:-308,radius:30}],
+      quiet:[{x:399,z:-418,radius:34},{x:376,z:-385,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(487.7,-307.3)},frame:{yaw:-15,pitch:28},state:'On Mustang Way, past Bashkir Close.'},
-        stopped:{pause:{kind:'stop',at:p(462.1,-306.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(381.5,-406.5)},frame:{yaw:-15,pitch:28},state:'On Mustang Way, past Eriskay Place.'},
+        stopped:{pause:{kind:'stop',at:p(399.0,-418.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -436,7 +436,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: on the straight, well clear of Bashkir Close and Oldenburg Close.'}},
+              message:'Choose where to stop before you pull in: on the straight, well clear of Eriskay Place and Cleveland Road.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
               message:'Never stop within 10 metres of a junction: drivers coming out of a side road could not see past you.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
@@ -474,17 +474,17 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Mustang Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(462.1,-306.7),
+      instructAt:p(399.0,-418.0),
       // (Set going as the car stops at the kerb, 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(462.1,-306.7),delay:0}],
-      endAt:p(434.1,-298.5),
+      starts:[{actor:'cyclist',at:p(399.0,-418.0),delay:0}],
+      endAt:p(425.8,-430.5),
       // (And the two tight bends further on, where there is no room to meet a car.)
       quietUntil:p(479,-468),
-      quiet:[{x:432,z:-426,radius:16},{x:482,z:-437,radius:16},{x:462,z:-307,radius:40},{x:482,z:-307,radius:30}],
+      quiet:[{x:432,z:-426,radius:16},{x:482,z:-437,radius:16},{x:399,z:-418,radius:40},{x:376,z:-385,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(462.1,-306.7)},when:{actor:'cyclist',at:p(479.4,-309.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(399.0,-418.0)},when:{actor:'cyclist',at:p(386.9,-407.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(462.1,-306.7)},when:{actor:'cyclist',at:p(444.0,-305.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(399.0,-418.0)},when:{actor:'cyclist',at:p(414.9,-424.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

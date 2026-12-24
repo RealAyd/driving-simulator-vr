@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Gorleston Road, the crossing just ahead.'}},
   'hall-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(286.3,-616.8)},when:{actor:'hall-lane-roundabout-car',at:p(311.1,-625.4)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'millennium-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(768.7,-697.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'millennium-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(762.8,-696.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Somerleyton Road. They are red.'}},
   'peto-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(878.1,-159.0)},when:{actor:'peto-roundabout-car',at:p(855.5,-148.4)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
@@ -261,7 +261,7 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       endAt:p(812.7,-671.8),
       quiet:[{x:806,z:-703,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(768.7,-697.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Somerleyton Road.'},
+        approach:{pause:{kind:'moving',at:p(762.8,-696.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Somerleyton Road.'},
         line:{pause:{kind:'stop',at:p(783.7,-698.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(783.7,-698.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

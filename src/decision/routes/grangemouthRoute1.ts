@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Roseland Hall, at the edge of Caledon Green.'}},
   'beancross-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(448.3,647.3)},when:{actor:'beancross-roundabout-car',at:p(458.4,669.7)},frame:{yaw:-60,pitch:22,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'newlands-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(645.1,525.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'newlands-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(641.9,527.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Newlands Road. They are red.'}},
   'wood-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(936.9,-268.7)},when:{actor:'wood-roundabout-car',at:p(938.3,-294.9)},frame:{yaw:-60,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
@@ -197,7 +197,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(696.5,490.0),
       quiet:[{x:679,z:508,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(645.1,525.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Newlands Road.'},
+        approach:{pause:{kind:'moving',at:p(641.9,527.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Newlands Road.'},
         line:{pause:{kind:'stop',at:p(659.1,515.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(659.1,515.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

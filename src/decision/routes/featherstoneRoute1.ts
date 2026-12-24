@@ -342,8 +342,8 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       turn:'right',
       title:'Right turn across oncoming traffic',
       where:'Milldale Road, right into Mill Green',
-      instruction:'Take the next road on the right, please.',
-      instructAt:p(-763.1,437.0),
+      instruction:'At the end of the road, turn left, then take the next road on the right, please.',
+      instructAt:p(-740.5,459.1),
       starts:[{actor:'milldale-car',at:p(-763.1,437.0),delay:0}],
       endAt:p(-808.8,362.7),
       quiet:[{x:-825,z:403,radius:22},{x:-800,z:414,radius:14}],
@@ -405,7 +405,7 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Emerging, right turn',
       where:'The end of Fontwell Road, right on to Springfield Lane',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-606.5,125.8),
+      instructAt:p(-600.0,106.9),
       starts:[{actor:'springfield-car',at:p(-606.5,125.8),delay:0}],
       endAt:p(-570.0,17.5),
       quiet:[{x:-619,z:57,radius:22},{x:-605,z:90,radius:14}],
@@ -486,7 +486,7 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Cat and Kittens Lane know where you are going.'}},
+              message:'Signal left as you come to the end, so the drivers coming along Northycote Lane know where you are going.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -499,15 +499,15 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Cat and Kittens Lane from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Northycote Lane from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
-              message:'The silver car coming along Cat and Kittens Lane from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The silver car coming along Northycote Lane from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the silver car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the silver car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the silver car coming along Cat and Kittens Lane from the right was close.'
+          explain:'Give way: the silver car coming along Northycote Lane from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
