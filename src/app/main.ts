@@ -46,6 +46,7 @@ import {FOLLOWER_HALF_LENGTH,FOLLOWER_HALF_WIDTH,FollowingVehicle} from '../acto
 import {PassingVehicle} from '../actors/passingVehicle';
 import {PEDESTRIAN_RADIUS,Pedestrian,onwardPath} from '../actors/pedestrian';
 import {Soundscape,type RoadUserSound} from '../audio/soundscape';
+import {MenuMusic} from '../audio/menuMusic';
 import {Traffic} from '../actors/traffic';
 import {RoadNetwork} from '../test/route';
 import {routeLanePath} from '../test/routePath';
@@ -714,12 +715,23 @@ export async function boot():Promise<void>{
   // Recorded sentences, played through the car's sound (the device's voice for anything else): the examiner's in
   // Ryan's voice, the instructor's (lessons, practice) in Sonia's.
   examinerVoice.audio=()=>sound.context;
-  examinerVoice.onSpeaking=speaking=>sound.duck(speaking);
+  // Quiet music in the menus, up to the start of a drive; it makes way for any voice.
+  const music=new MenuMusic();
+  music.audio=()=>sound.context;
+  music.wake=()=>sound.revive();
+  const soundKind=()=>sound.playAs(session.state==='ready'?'ambient':'playback');
+  examinerVoice.onSpeaking=speaking=>{sound.duck(speaking);music.set({speaking});if(speaking)soundKind()};
+  session.onChange(state=>{
+    music.set({menus:state==='ready'});
+    // (With the phone on silent, the music fading out would be heard if the drive's kind of sound began before it ended.)
+    if(music.sounding)setTimeout(soundKind,1000);else soundKind();
+  });
   void examinerVoice.loadClips(INSTRUCTOR_CLIPS);
   void examinerVoice.loadClips(EXAMINER_CLIPS);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sound.keepAlive()});
-  addEventListener('pageshow',()=>sound.keepAlive());
-  setInterval(()=>{if(session.state==='running')sound.keepAlive()},1000);
+  document.addEventListener('visibilitychange',()=>{music.set({hidden:document.hidden});if(!document.hidden)void sound.keepAlive()});
+  addEventListener('pagehide',()=>music.set({hidden:true}));
+  addEventListener('pageshow',()=>{music.set({hidden:document.hidden});void sound.keepAlive()});
+  setInterval(()=>{if(session.state==='running')void sound.keepAlive()},1000);
   /** The lesson chosen on the lesson list (a lesson scenario runs it). */
   let chosenLessonId:string|null=null;
   /** One of the test's manoeuvres on its own (Learn › Manoeuvres): the manoeuvres lesson, asked for straight away. */
@@ -740,7 +752,7 @@ export async function boot():Promise<void>{
   const controlsPanel=new CarControlsPanel(carControls,pressControl);
   let wiperPhase=0;
   // Safari starts audio only from a completed tap (touchend, pointerup, click) or a key, not from pointerdown.
-  for(const type of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(type,()=>{void sound.unlock();examinerVoice.unlock()},{capture:true});
+  for(const type of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(type,()=>{void sound.unlock().then(()=>music.set({tapped:true}));examinerVoice.unlock()},{capture:true});
   let soundActive=false;
   let edgeTimer=0,edgeWarned=false;
   vehicle=new VehicleController(spawn,controls,{
@@ -2922,11 +2934,27 @@ export async function boot():Promise<void>{
   byId('start-watch').addEventListener('click',()=>{watchNext=true;viaWatch=true;try{startButton.click()}finally{viaWatch=false}});
 
   const soundButton=byId<HTMLButtonElement>('hud-sound');
-  const showSound=()=>{soundButton.setAttribute('aria-pressed',String(!sound.muted));soundButton.setAttribute('aria-label',sound.muted?'Sound off. Tap to turn on':'Sound on. Tap to mute')};
+  const musicButton=byId<HTMLButtonElement>('music-toggle');
+  const showMusic=()=>{
+    const on=music.on&&!sound.muted;
+    musicButton.setAttribute('aria-pressed',String(on));
+    musicButton.setAttribute('aria-label',on?'Music on. Tap to turn off':'Music off. Tap to turn on');
+    musicButton.querySelector('span')!.textContent=on?'Music on':'Music off';
+  };
+  const showSound=()=>{
+    soundButton.setAttribute('aria-pressed',String(!sound.muted));soundButton.setAttribute('aria-label',sound.muted?'Sound off. Tap to turn on':'Sound on. Tap to mute');
+    music.set({muted:sound.muted});showMusic();
+  };
   // The examiner's voice follows the sound button (directions are still shown on screen).
   const muteVoice=()=>{examinerVoice.muted=sound.muted;if(sound.muted)examinerVoice.stop()};
   muteVoice();
   soundButton.addEventListener('click',()=>{sound.setMuted(!sound.muted);showSound();muteVoice()});
+  // (Music asked for while all sound is off: the sound comes back on with it.)
+  musicButton.addEventListener('click',()=>{
+    if(sound.muted){sound.setMuted(false);muteVoice();music.setOn(true)}
+    else music.setOn(!music.on);
+    showSound();
+  });
   showSound();
   const pause=()=>{
     if(!session.to('paused'))return;
@@ -3907,6 +3935,8 @@ export async function boot():Promise<void>{
     events:()=>events.events.map(e=>({...e})),
     simTime:()=>clock.time,
     sound:()=>sound.stats,
+    /** The menus' music: whether it plays, how loud, and whether it has been downloaded. */
+    music:()=>music.stats,
     surfaceAt:(x:number,z:number)=>surfaceAt(place,x,z)?.kind??null,
     /** The nearest road to a point: the nearest point on its centreline and its direction there. */
     roadAt:(x:number,z:number)=>{let best:{x:number;z:number;dx:number;dz:number;d:number}|null=null;for(const r of place.roads){const s=sampleRoad(r,x,z);if(!best||s.distance<best.d){const p=pointAtAlong(r,s.along);best={x:p.x,z:p.z,dx:s.direction.x,dz:s.direction.z,d:s.distance}}}return best},
