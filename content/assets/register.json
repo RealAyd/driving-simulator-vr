@@ -1,5 +1,5 @@
 {
-  "note": "Every model shipped in public/assets/models (public repository) and every optional model in src/assets/models.ts PROP_ASSETS must have an entry here. storage 'private' models are built into the git-ignored public/assets/licensed/ and are never committed or deployed to the public staging site. Original packs and ZIPs are not stored in the repository.",
+  "note": "Every model shipped in public/assets/models (public repository) and every optional model in src/assets/models.ts PROP_ASSETS must have an entry here. So must all music shipped in public/assets/music. storage 'private' models are built into the git-ignored public/assets/licensed/ and are never committed or deployed to the public staging site. Original packs and ZIPs are not stored in the repository.",
   "packs": [
     {
       "id": "quaternius-lowpoly-cars",
@@ -441,6 +441,21 @@
       ],
       "storage": "public",
       "notes": "Every tree's leaves and bark: public/assets/textures/trees.webp, made by tools/assets/textures/make_trees.py. Credited on the credits page."
+    },
+    {
+      "id": "omfgdude-chill-lofi-inspired",
+      "title": "Chill lofi inspired",
+      "author": "omfgdude",
+      "source": "https://opengameart.org/content/chill-lofi-inspired (ChillLofi.ogg, 125 s), downloaded 2026-12-24; sha256 7ea7fd1b7c95ed1ca5f6ebb796626570137bcb75c7f2ea87b6c61212c7a86694",
+      "licence": "CC0 1.0 Universal (public domain dedication), shown on the source page",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "redistributionAllowed": true,
+      "attributionRequired": false,
+      "contents": [
+        "ChillLofi.ogg"
+      ],
+      "storage": "public",
+      "notes": "The menus' music. Credited on the credits page although the licence does not ask for it. The author played it on a Yamaha CVP-701 with its accompaniment styles; its owner's manual (page 7) lets recordings of one's own playing with them be distributed without Yamaha's permission."
     }
   ],
   "models": [
@@ -3032,6 +3047,28 @@
         "bytes": 202048
       },
       "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    }
+  ],
+  "music": [
+    {
+      "id": "menu",
+      "file": "public/assets/music/menu.mp3",
+      "storage": "public",
+      "pack": "omfgdude-chill-lofi-inspired",
+      "sourceFile": "ChillLofi.ogg",
+      "use": "Quiet music in the menus, up to the start of a drive (src/audio/menuMusic.ts)",
+      "modifications": [
+        "22 bars of it (32.4 s to 99.2 s) made to repeat with no gap, the last quarter of a second blended into the beat before the first",
+        "Evened to -20 LUFS",
+        "MP3, with half a second of the loop again at each end"
+      ],
+      "stats": {
+        "bytes": 969237,
+        "seconds": 66.84,
+        "lufs": -20.0,
+        "truePeak": -2.7
+      },
+      "build": "python3 -I tools/music/make_loop.py <ChillLofi.ogg> public/assets/music/menu.mp3 32.411 66.83544"
     }
   ]
 }

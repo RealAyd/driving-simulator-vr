@@ -125,3 +125,9 @@ Trial screenshots: `*-local-with-private.png` are a local build with the private
 **Free sources checked and why none are used:** no pack in the register has people or a bus (the Quaternius LowPoly Cars pack has cars only; the Downtown MegaKit Standard selection has no people, buses or UK street furniture). The licence-unknown CADmando bus stop includes a TfL route map image and cannot be used. Free asset sites (Kenney, Quaternius, Poly Pizza, itch.io, OpenGameArt, Sketchfab, Poly Haven) and CDN mirrors are blocked by this environment's network policy, so no new free models could be downloaded or checked. Nothing was purchased.
 
 **Text and names shown:** street names, bus stop names and indicators, and shop names come only from the location's OpenStreetMap data (ODbL, already credited on screen) and are drawn as plain lettering, with no logos. Shop names may be out of date. The representative streets get no names.
+
+## Music in the menus (2026-12-24)
+
+`public/assets/music/menu.mp3` (969 KB, a loop of 66.8 s) is **"Chill lofi inspired" by omfgdude**, CC0 1.0, from <https://opengameart.org/content/chill-lofi-inspired>. `src/audio/menuMusic.ts` plays it; the credits page names it.
+
+To change it: `python3 -I tools/music/make_loop.py <source audio> public/assets/music/menu.mp3 <start> <length>`, put the loop's points it prints in `MENU_MUSIC` (`src/audio/menuMusic.ts`), and change the entries under `packs` and `music` in the register and the line on `public/legal/credits.html`.
