@@ -1,47 +1,117 @@
-// A still picture of a scenario, from behind the learner's car, with nothing drawn over it.
-//   NODE_PATH=$(npm root -g) node tools/stills/still.cjs <route> <challenge> <stage> <out.jpg> [--freeze=ring-car,-23.4,-370.9] [--behind] [--move=lights-cyclist,497,408.4] [--left|--right] [--eye=-1,3.4,8.5] [--look=1.5,.6,-8] [--fov=44] [--colour=2878D8] [--base=http://localhost:4175]
-// 1080 x 1920, JPG. Credit with every use: "© OpenStreetMap contributors"; car model by muha692 (Sketchfab, CC BY 4.0), recoloured.
-const {chromium}=require('playwright');
-const [,,route,challenge,stage,out,...rest]=process.argv,o=Object.fromEntries(rest.map(a=>{const [k,v]=a.replace(/^--/,'').split('=');return [k,v??true]}));
-(async()=>{
-  const b=await chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-  const p=await b.newPage({viewport:{width:180,height:320},deviceScaleFactor:2});
+// Still pictures of scenarios, from behind the learner's car, with nothing drawn over them. 1080 x 1920, JPG.
+//   npm run build && npx http-server dist-sim -p 4175 -s &
+//   NODE_PATH=$(npm root -g) node tools/stills/still.cjs <out folder> [part of a name ...]
+// Every picture (or those named) of set.txt beside this file. README.md says how a picture is described there.
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
+const SMALL={width:72,height:128};
+const BASE=process.env.STILL_BASE??'http://localhost:4175';
+
+/** set.txt: a picture a paragraph, its name first, then "what: values" lines (`car:` and `person:` once each). */
+function readSet(file=path.join(__dirname,'set.txt')){
+  return fs.readFileSync(file,'utf8').split(/\n\s*\n/).map(b=>b.split('\n').filter(l=>l.trim()&&!l.startsWith('#'))).filter(b=>b.length).map(([name,...lines])=>{
+    const s={name:name.trim(),cars:[],people:[],lights:[]};
+    for(const l of lines){
+      const [,k,v]=/^\s*(\w+):\s*(.*)$/.exec(l)??(()=>{throw new Error(`${name}: ${l}`)})(),w=v.trim().split(/\s+/);
+      if(k==='route')s.route=v.trim();
+      else if(k==='learner'||k==='car'){
+        const n=k==='car'?w.shift():'learner',[x,z,heading]=w.splice(0,3).map(Number);
+        const c={id:n,x,z,heading,signal:w.find(q=>q==='left'||q==='right')??'off',brake:w.includes('brake')};
+        if(k==='car')s.cars.push(c);else s.learner=c;
+      }else if(k==='person'){const [kind,x,z,heading,step]=w;s.people.push({kind,x:+x,z:+z,heading:+heading,step:+(step??.3)})}
+      else if(k==='light')s.lights.push({x:+w[0],z:+w[1],state:w[2]});
+      else if(k==='eye'||k==='look')s[k]=w.map(Number);
+      else if(k==='fov'||k==='seed')s[k]=+w[0];
+      else throw new Error(`${name}: ${l}`);
+    }
+    return s;
+  });
+}
+
+async function launch(){return chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})}
+
+/** A page with a route's scene open and held still, its own traffic and people ready to be placed. `seed`: who is about (the people's looks differ). */
+async function open(browser,route,seed=1,shadows=1){
+  // (Opened and built as a very small picture: software drawing is slow, and the building waits for it.)
+  const p=await browser.newPage({viewport:SMALL,deviceScaleFactor:2});
   p.on('pageerror',e=>console.log('page error',e.message.slice(0,160)));
-  await p.goto(`${o.base??'http://localhost:4175'}/?quality=${o.quality??'desktop'}&carColour=${o.colour??'2878D8'}`);
+  await p.addInitScript(s=>{let a=s*7919;Math.random=()=>{a=(a+0x6d2b79f5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}},seed);
+  await p.goto(`${BASE}/?quality=desktop&shadows=${shadows}&time=day&weather=dry`);
   await p.waitForFunction(()=>!!window.__drivingPractice);
+  await p.waitForFunction(()=>window.__drivingPractice.people().animatedModelsLoaded,null,{timeout:60000});
   await p.evaluate(r=>window.__drivingPractice.openDecision(r),route);
-  await p.click('#start-practice',{timeout:120000});
+  await p.waitForFunction(()=>{const b=document.getElementById('start-practice');return b?.offsetParent&&!b.disabled},null,{timeout:120000});
+  await p.evaluate(()=>document.getElementById('start-practice').click());
   await p.waitForFunction(()=>window.__drivingPractice.session()==='running',null,{timeout:120000});
-  await p.evaluate(c=>{window.__drivingPractice.mirrorsEnabled(false);window.__drivingPractice.decisionPractise(c)},challenge);
-  if(o.left||o.right)await p.evaluate(a=>window.__drivingPractice.act(a),o.left?'indicator-left':'indicator-right');
-  if(o.log)console.log('driving',Math.round(performance.now()/1000)+' s');
-  // (--freeze: the scene stopped as that road user comes within 2 m of a point, instead of at a question. --behind: only once that road user is moving and the learner is standing.)
-  const [who,fx,fz]=String(o.freeze??'').split(',');
-  if(who)await p.evaluate(([id,x,z,behind])=>{const f=()=>{const a=window.__drivingPractice.passersDetail().find(q=>q.id===id);if(a?.started&&window.__drivingPractice.decision()?.state==='drive'&&Math.hypot(a.pose.position.x-x,a.pose.position.z-z)<2&&(!behind||a.speed>.5&&Math.abs(window.__drivingPractice.vehicle().speed)<.1)){document.getElementById('hud-pause').click();window.__held=true}else requestAnimationFrame(f)};f()},[who,+fx,+fz,!!o.behind]);
-  // Driven small and quick, each question answered with the model answer, until the moment wanted.
-  const until=Date.now()+240000;let last='';
-  for(;;){
-    const d=await p.evaluate(()=>{const d=window.__drivingPractice.decision();return d&&{state:d.state,at:d.at,target:d.step?.target,commit:d.commit?.right}});
-    if(o.trace)console.log(await p.evaluate(id=>{const a=window.__drivingPractice.passersDetail().find(q=>q.id===id),v=window.__drivingPractice.vehicle();return JSON.stringify([id,a?.pose.position.x.toFixed(1),a?.pose.position.z.toFixed(1),a?.speed.toFixed(1),'learner',v.position.x.toFixed(1),v.position.z.toFixed(1),v.speed.toFixed(2)])},who));
-    const key=JSON.stringify(d);if(key!==last&&o.log)console.log(key);last=key;
-    if(await p.evaluate(()=>!!window.__held))break;
-    if(!who&&d?.state==='paused'&&d.at?.challenge===challenge&&d.at?.stage===stage)break;
-    if(Date.now()>until)throw new Error('not reached: '+key);
-    if(d?.commit){await p.evaluate(c=>{const g=q=>document.querySelector(q)?.click();if(c.lane)g(`#decision-lanes [data-lane="${c.lane}"]`);g(`#decision-commit [data-signal="${c.signal}"]`);g('#decision-commit-go')},d.commit);await p.waitForTimeout(400);continue}
-    if(d?.state==='paused'&&d.target)await p.evaluate(t=>document.querySelector(`#decision-buttons [data-action="${t}"]`)?.click(),d.target);
-    else await p.evaluate(()=>[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/^(Continue|Next|Carry on|Drive on)/.test(b.innerText))?.click());
-    await p.waitForTimeout(250);
+  await p.evaluate(()=>{window.__drivingPractice.mirrorsEnabled(false);document.getElementById('hud-pause').click()});
+  await p.waitForFunction(()=>window.__drivingPractice.session()==='paused');
+  // (Sun shadows: Babylon draws none with a shadow map whose own list is empty, as src/world/shadows.ts leaves it.)
+  if(shadows)await p.evaluate(()=>{const {scene}=window.__drivingPractice.stillScene(),map=scene.getLightByName('sun').getShadowGenerator()?.getShadowMap();if(map&&!map.renderList.length){map.renderList.push(scene.meshes.find(m=>m.name.startsWith('road-tarmac'))??scene.meshes[0]);for(const m of scene.materials)m.markAsDirty(63)}});
+  return p;
+}
+
+/** Puts everyone where the picture has them: only those it names are in it. */
+async function pose(p,s){
+  await p.evaluate(s=>{
+    const dp=window.__drivingPractice,{vehicle,crowd,cars,stops}=dp.stillScene(),rad=d=>d*Math.PI/180,t=dp.simTime();
+    const l=s.learner;
+    vehicle.state={...vehicle.state,position:{x:l.x,y:0,z:l.z},heading:rad(l.heading),speed:0,steerAngle:0};
+    vehicle.indicators.state=l.signal;
+    // (Kept as first found: a scene can be posed again and again.)
+    window.__crowd??=crowd.map(q=>({...q}));
+    const near=stops.length?q=>stops.reduce((a,b)=>Math.hypot(a.lane.x-q.x,a.lane.z-q.z)<Math.hypot(b.lane.x-q.x,b.lane.z-q.z)?a:b):null;
+    if(s.lights.length)for(const st of stops)st.state='red';
+    for(const q of s.lights)near(q).state=q.state;
+    for(const c of cars){c.visible=false;c.speed=0;c.indicating='off'}
+    for(const q of s.cars){
+      const c=cars.find(c=>c.id===q.id)??cars.find(c=>c.kind===q.id&&!c.visible);
+      if(!c)throw new Error('no such car: '+q.id);
+      c.pose={position:{x:q.x,y:0,z:q.z},heading:rad(q.heading)};c.visible=true;c.indicating=q.signal;
+    }
+    const free={adult:crowd.filter((q,i)=>!window.__crowd[i].child),child:crowd.filter((q,i)=>window.__crowd[i].child)};
+    crowd.forEach((q,i)=>{const o=window.__crowd[i];for(const k of Object.keys(q))if(!(k in o))delete q[k];Object.assign(q,o);q.away=true});
+    const PAVEMENT=window.__crowd.find(q=>q.kind==='walker')?.y??0;
+    for(const w of s.people){
+      const child=w.kind.startsWith('child'),q=free[child?'child':'adult'].shift();
+      if(!q)throw new Error('no one left to place');
+      const y=dp.surfaceAt(w.x,w.z)==='carriageway'?0:PAVEMENT,h=rad(w.heading),D=10+w.step,speed=1.3,dx=Math.sin(h),dz=-Math.cos(h);
+      for(const k of ['a','b','x','z','talking','heading','speed','offset'])delete q[k];
+      delete q.away;
+      if(w.kind.endsWith('stand'))Object.assign(q,{kind:'stander',x:w.x,z:w.z,y,heading:h,talking:true});
+      // (Walking: that far along a stretch at this moment. `step` is where in their stride they are.)
+      else Object.assign(q,{kind:'walker',a:{x:w.x-dx*D,z:w.z-dz*D},b:{x:w.x+dx*30,z:w.z+dz*30},y,speed,offset:D-t*speed});
+    }
+    for(const q of crowd)if(q.away){delete q.away;Object.assign(q,q.kind==='walker'?{a:{x:9e4,z:9e4},b:{x:9e4,z:9.1e4}}:{x:9e4,z:9e4})}
+    dp.stillView({eye:{x:s.eye[0],y:s.eye[1],z:s.eye[2]},look:{x:s.look[0],y:s.look[1],z:s.look[2]},fov:s.fov??44});
+  },s);
+}
+
+/** The roads, houses and parked cars round the car built (a few milliseconds' work a frame). */
+async function built(p,small=true){
+  if(small)await p.setViewportSize(SMALL);
+  let last='',same=0;
+  for(let i=0;i<120&&same<5;i++){
+    await p.waitForTimeout(400);
+    const now=await p.evaluate(()=>{const s=window.__drivingPractice.sceneStats();return `${s.meshes} ${s.triangles} ${s.textures}`});
+    same=now===last?same+1:0;last=now;
   }
-  await p.setViewportSize({width:540,height:960});
-  // (--move: a road user put nearer or further once the scene has stopped.)
-  if(o.move){const [id,x,z]=o.move.split(',');await p.evaluate(([id,x,z])=>{const a=window.__drivingPractice.passersDetail().find(q=>q.id===id);a.pose.position.x=x;a.pose.position.z=z},[id,+x,+z])}
-  // (Car-local metres: right, up, back. Always behind the car.)
-  const n=(s,d)=>String(s??d).split(',').map(Number),[ex,ey,ez]=n(o.eye,'-1,3.4,8.5'),[lx,ly,lz]=n(o.look,'1.5,.6,-8');
-  await p.evaluate(v=>window.__drivingPractice.stillView(v),{eye:{x:ex,y:ey,z:ez},look:{x:lx,y:ly,z:lz},fov:+(o.fov??44)});
-  // Everything but the picture itself out of the way.
+}
+
+async function shoot(p,out,scale=2){
   await p.addStyleTag({content:'body *{visibility:hidden!important}canvas:not(#drive-map){visibility:visible!important}'});
-  await p.waitForTimeout(9000);
-  await p.screenshot({path:out,type:'jpeg',quality:92});
-  console.log(out,await p.evaluate(()=>JSON.stringify({r:window.__drivingPractice.renderer().size,q:window.__drivingPractice.quality,v:window.__drivingPractice.vehicle().indicator})));
+  await p.setViewportSize({width:270*scale,height:480*scale});
+  // (Drawn a few times at its full size: shadows and the nearest models follow a frame or two behind.)
+  await p.evaluate(()=>new Promise(r=>{let n=6;const f=()=>n--?requestAnimationFrame(f):r();f()}));
+  await p.screenshot({path:out,type:'jpeg',quality:92,timeout:120000});
+}
+
+module.exports={readSet,launch,open,pose,built,shoot};
+if(require.main===module)(async()=>{
+  const [,,dir,...names]=process.argv,b=await launch();
+  fs.mkdirSync(dir,{recursive:true});
+  for(const s of readSet().filter(s=>!names.length||names.some(n=>s.name.toLowerCase().includes(n.toLowerCase())))){
+    const p=await open(b,s.route,s.seed);
+    await pose(p,s);await built(p);await shoot(p,path.join(dir,`${s.name}.jpg`));
+    console.log(s.name);await p.close();
+  }
   await b.close();
 })().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit(1)});

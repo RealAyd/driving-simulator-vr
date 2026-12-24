@@ -1,0 +1,29 @@
+Roundabout first exit at Goring Road
+  route: worthing-1
+  learner: 368.09 765.09 82.3 left
+  car: traffic-12 380.42 774.13 302
+  car: traffic-5 401.81 758.3 165
+  car: traffic-8 418.92 756.85 255.5
+  car: traffic-7 426.31 751.32 75.5
+  car: traffic-0 441.04 751.12 255.5
+  car: traffic-4 459.96 742.61 75.5
+  person: walk 374.16 757.71 92.3 0.3
+  person: walk 375.87 755.46 272.3 0.62
+  person: childwalk 370.86 759.47 267.3 0.85
+  person: walk 370.87 758.76 267.3 0.12
+  person: walk 414.29 751.49 75.5 0.47
+  person: walk 419.1 750.25 255.5 0.3
+  person: walk 425.82 748.5 75.5 0.62
+  person: stand 421.76 748.63 165.5 0.85
+  person: stand 422.91 748.33 345.5 0.12
+  person: walk 414.76 760.81 258.9 0.47
+  eye: -1 3.4 8.5
+  look: 1.5 0.6 -8
+  fov: 44
+
+Roundabout second exit at Old Oscott Lane
+  route: birmingham-kingstanding-2
+  learner: 115.77 -231.94 177.1
+  eye: -1 3.4 8.5
+  look: 1.5 0.6 -8
+  fov: 44

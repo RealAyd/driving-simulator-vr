@@ -3872,9 +3872,11 @@ export async function boot():Promise<void>{
     openScene:(id:string,label:string,stage?:{actors:unknown[]})=>/^[a-z0-9-]+$/.test(id)?openArea({label,lat:0,lon:0,scene:id,...(stage?{stage}:{})}):Promise.resolve(),
     /** Diagnostics (scenario captures): an action as the driver's controls give it, e.g. 'indicator-left'. */
     act:(action:InputAction)=>onAction(action),
-    /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
-    /** Diagnostics (still pictures, tools/stills/still.cjs): the camera behind the car placed exactly. */
+    /** Diagnostics (still pictures, tools/stills/still.cjs): the camera behind the car placed exactly; and what is in the
+     * scene as it is held (the car, traffic, people, lights and the map), for the tool to pose. Not used in a drive. */
     stillView:(v:typeof stillView)=>{stillView=v;stillLamps.on=!!v;setBehind(true)},
+    stillScene:()=>({scene,vehicle,place,crowd,parked:parkedList,cars:runtime?.traffic?.cars??[],stops:runtime?.trafficSignals?.stops??[]}),
+    /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest
      * first; and the instances and textures. */
