@@ -128,6 +128,6 @@ Trial screenshots: `*-local-with-private.png` are a local build with the private
 
 ## Music in the menus (2026-12-24)
 
-`public/assets/music/menu.mp3` (969 KB, a loop of 66.8 s) is **"Chill lofi inspired" by omfgdude**, CC0 1.0, from <https://opengameart.org/content/chill-lofi-inspired>. `src/audio/menuMusic.ts` plays it; the credits page names it.
+`public/assets/music/menu.mp3` (904 KB, a loop of 76.8 s) is **"Eternity" by Kevin MacLeod**, CC BY 4.0, from <https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600031>. `src/audio/menuMusic.ts` plays it. The licence asks for credit: the credits page gives it, and any film or page the music is used in must too.
 
 To change it: `python3 -I tools/music/make_loop.py <source audio> public/assets/music/menu.mp3 <start> <length>`, put the loop's points it prints in `MENU_MUSIC` (`src/audio/menuMusic.ts`), and change the entries under `packs` and `music` in the register and the line on `public/legal/credits.html`.

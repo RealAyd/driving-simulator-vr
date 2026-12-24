@@ -443,19 +443,19 @@
       "notes": "Every tree's leaves and bark: public/assets/textures/trees.webp, made by tools/assets/textures/make_trees.py. Credited on the credits page."
     },
     {
-      "id": "omfgdude-chill-lofi-inspired",
-      "title": "Chill lofi inspired",
-      "author": "omfgdude",
-      "source": "https://opengameart.org/content/chill-lofi-inspired (ChillLofi.ogg, 125 s), downloaded 2026-12-24; sha256 7ea7fd1b7c95ed1ca5f6ebb796626570137bcb75c7f2ea87b6c61212c7a86694",
-      "licence": "CC0 1.0 Universal (public domain dedication), shown on the source page",
-      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "id": "incompetech-eternity",
+      "title": "Eternity",
+      "author": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600031 (Eternity.mp3, 198 s), downloaded 2026-12-24; sha256 e9cf0d8fbea2f7f1fc60ecb1c1182cff7506e12f8927001e7b8ebe2e352eacc1",
+      "licence": "CC BY 4.0 (Creative Commons Attribution 4.0 International), shown on the source page",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "redistributionAllowed": true,
-      "attributionRequired": false,
+      "attributionRequired": true,
       "contents": [
-        "ChillLofi.ogg"
+        "Eternity.mp3"
       ],
       "storage": "public",
-      "notes": "The menus' music. Credited on the credits page although the licence does not ask for it. The author played it on a Yamaha CVP-701 with its accompaniment styles; its owner's manual (page 7) lets recordings of one's own playing with them be distributed without Yamaha's permission."
+      "notes": "The menus' music, the owner's choice of three. Credited on the credits page in the words the author asks for, with what was changed."
     }
   ],
   "models": [
@@ -3054,21 +3054,21 @@
       "id": "menu",
       "file": "public/assets/music/menu.mp3",
       "storage": "public",
-      "pack": "omfgdude-chill-lofi-inspired",
-      "sourceFile": "ChillLofi.ogg",
+      "pack": "incompetech-eternity",
+      "sourceFile": "Eternity.mp3",
       "use": "Quiet music in the menus, up to the start of a drive (src/audio/menuMusic.ts)",
       "modifications": [
-        "22 bars of it (32.4 s to 99.2 s) made to repeat with no gap, the last quarter of a second blended into the beat before the first",
+        "32 bars of it (48.1 s to 124.9 s) made to repeat with no gap, the last quarter of a second blended into the beat before the first",
         "Evened to -20 LUFS",
         "MP3, with half a second of the loop again at each end"
       ],
       "stats": {
-        "bytes": 969237,
-        "seconds": 66.84,
+        "bytes": 904461,
+        "seconds": 76.8,
         "lufs": -20.0,
-        "truePeak": -2.7
+        "truePeak": -11.5
       },
-      "build": "python3 -I tools/music/make_loop.py <ChillLofi.ogg> public/assets/music/menu.mp3 32.411 66.83544"
+      "build": "python3 -I tools/music/make_loop.py <Eternity.mp3> public/assets/music/menu.mp3 48.05 76.80017"
     }
   ]
 }

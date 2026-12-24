@@ -27,7 +27,7 @@ export const musicPlays=(m:Moment):boolean=>m.menus&&m.tapped&&m.on&&!m.speaking
  * The file, and the part of it repeated (seconds): tools/music/make_loop.py prints these. The music carries on past
  * both ends of that part, so whatever silence MP3 adds to the ends of a file is never played.
  */
-export const MENU_MUSIC={url:'assets/music/menu.mp3',from:.5,to:67.336667};
+export const MENU_MUSIC={url:'assets/music/menu.mp3',from:.5,to:77.3};
 
 const MUSIC_KEY='driving-practice-music';
 /** The file is evened to -20 LUFS: at this it is heard at -30, about 12 dB under the instructor and the examiner. */
