@@ -1,0 +1,159 @@
+{
+ "centre": "Rhyl",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.31484,
+  "lon": -3.48552
+ },
+ "address_checked": "2026-12-23",
+ "address": "Victoria Road, Rhyl, LL18 2EL",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Victoria Road, Rhyl, LL18 2EL.",
+ "searches": [
+  "routepov.com/centres/rhyl (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/rhyl",
+   "published": "updated 4 February 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Grange Road",
+    "Vale Road",
+    "Victoria Road",
+    "Dyserth Road",
+    "Trellewelyn Road",
+    "Brighton Road",
+    "Cefndy Road",
+    "Ffordd Las"
+   ],
+   "note": "15 GPS traces of real tests. The page lists its eight most used roads: Grange Road 15, Vale Road 15, Victoria Road 15, Dyserth Road 14, Trellewelyn Road 14, Brighton Road 13, Cefndy Road 13, Ffordd Las 13 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Grange Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.320961,
+    "lon": -3.483223
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Vale Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.318203,
+    "lon": -3.486233
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.315463,
+    "lon": -3.484365
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Dyserth Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.318826,
+    "lon": -3.47201
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Trellewelyn Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.314717,
+    "lon": -3.473396
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Brighton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.31989,
+    "lon": -3.487989
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Cefndy Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.312616,
+    "lon": -3.484272
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Ffordd Las",
+   "kind": "road",
+   "map": {
+    "lat": 53.314234,
+    "lon": -3.487026
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Victoria Road and Ffordd Las",
+   "kind": "junction",
+   "map": {
+    "lat": 53.31398,
+    "lon": -3.48652
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 15 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

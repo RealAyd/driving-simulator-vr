@@ -1,0 +1,185 @@
+{
+ "slug": "buxton",
+ "camel": "buxton",
+ "n": 1,
+ "id": "buxton-1",
+ "CONST": "BUXTON_ROUTE_1",
+ "name": "Buxton",
+ "scene": "buxton-route-1",
+ "title": "Buxton: London Road and Duke's Drive",
+ "doc": "Buxton, London Road and Duke's Drive: eight challenges on a loop from the test centre on Green Lane: right into Robertson Road across oncoming traffic, left at the lights on to West Road, right on to High Street, a signal crossing, pulling up and moving off on London Road, left on to the A6, and left at the lights back on to Green Lane.",
+ "start": {
+  "x": -516.7,
+  "z": -214.8,
+  "headingDeg": 207
+ },
+ "through": [
+  [
+   -580,
+   -100
+  ],
+  [
+   -726,
+   -43
+  ],
+  [
+   -646,
+   -172
+  ],
+  [
+   -517,
+   -217
+  ],
+  [
+   -650,
+   -246
+  ],
+  [
+   -683,
+   -323
+  ],
+  [
+   -511,
+   -308
+  ],
+  [
+   -360,
+   -144
+  ],
+  [
+   -225,
+   178
+  ],
+  [
+   -84,
+   352
+  ],
+  [
+   116,
+   292
+  ],
+  [
+   417,
+   151
+  ],
+  [
+   727,
+   30
+  ],
+  [
+   659,
+   -128
+  ],
+  [
+   336,
+   -202
+  ],
+  [
+   204,
+   -294
+  ],
+  [
+   1,
+   -349
+  ],
+  [
+   -323,
+   -352
+  ],
+  [
+   -517,
+   -217
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "right",
+   "id": "robertson-right",
+   "at": 314,
+   "I": 230,
+   "road": "Green Lane",
+   "to": "Robertson Road"
+  },
+  {
+   "type": "lights",
+   "id": "west-lights",
+   "dir": "left",
+   "at": 855,
+   "I": 800,
+   "road": "Green Lane",
+   "to": "West Road",
+   "quietMore": [
+    [
+     -738,
+     -300,
+     65
+    ]
+   ],
+   "quietUntilS": 1390
+  },
+  {
+   "type": "emerge",
+   "id": "bath-emerge",
+   "dir": "right",
+   "at": 1481,
+   "I": 1400,
+   "from": "Bath Road",
+   "to": "High Street"
+  },
+  {
+   "type": "crossing",
+   "id": "london-crossing",
+   "at": 1842,
+   "road": "London Road"
+  },
+  {
+   "type": "pullup",
+   "id": "london-pull-up",
+   "I": 2175,
+   "stop": 2238,
+   "road": "London Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "london-move-off",
+   "quietMore": [
+    [
+     -115,
+     340,
+     75
+    ]
+   ],
+   "quietUntilS": 2430
+  },
+  {
+   "type": "emerge",
+   "id": "dukes-emerge",
+   "dir": "left",
+   "at": 4061,
+   "I": 3975,
+   "from": "Duke's Drive",
+   "to": "the A6",
+   "end": 4090
+  },
+  {
+   "type": "lights",
+   "id": "dale-lights",
+   "dir": "left",
+   "at": 4862,
+   "I": 4805,
+   "road": "Dale Road",
+   "to": "Green Lane"
+  }
+ ],
+ "shifts": [],
+ "traced": [
+  "Green Lane",
+  "London Road",
+  "Ashbourne Road",
+  "Bakewell Road",
+  "Macclesfield Road",
+  "West Road",
+  "Burlow Road",
+  "Duke's Drive"
+ ]
+}

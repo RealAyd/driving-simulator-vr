@@ -1,0 +1,5 @@
+[
+{"op": "set-tag", "type": "way", "id": 47042744, "k": "name", "v": "A2042", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number."},
+{"op": "set-tag", "type": "way", "id": 4379310, "k": "name", "v": "A292", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number."},
+{"op": "set-tag", "type": "way", "id": 1474466153, "k": "lanes", "v": "2", "why": "The one-way way in to Station Approach is a wide sweep off the lights; at one 3 m lane the left turn into it goes over the pavement."}
+]

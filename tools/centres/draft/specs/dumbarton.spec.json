@@ -1,0 +1,195 @@
+{
+ "slug": "dumbarton",
+ "camel": "dumbarton",
+ "n": 1,
+ "id": "dumbarton-1",
+ "CONST": "DUMBARTON_ROUTE_1",
+ "name": "Dumbarton",
+ "scene": "dumbarton-route-1",
+ "title": "Dumbarton: Stirling Road and Main Street",
+ "doc": "Dumbarton, Stirling Road and Main Street: eight challenges on a loop from the test centre on the Vale of Leven Industrial Estate: pulling up and moving off on Strathleven Drive, a pedestrian stepping out on Main Street, right into Croft Street across oncoming traffic, left out of Campbell Street, right on to the A813, a signal crossing on Stirling Road, and the Stirling Road roundabout.",
+ "start": {
+  "x": 12.4,
+  "z": 679.3,
+  "headingDeg": 330
+ },
+ "through": [
+  [
+   -26,
+   585
+  ],
+  [
+   12,
+   257
+  ],
+  [
+   155,
+   335
+  ],
+  [
+   185,
+   189
+  ],
+  [
+   34,
+   -40
+  ],
+  [
+   -144,
+   -339
+  ],
+  [
+   -107,
+   -524
+  ],
+  [
+   -40,
+   -590
+  ],
+  [
+   -106,
+   -637
+  ],
+  [
+   -170,
+   -475
+  ],
+  [
+   -184,
+   -347
+  ],
+  [
+   -170,
+   -613
+  ],
+  [
+   20,
+   -686
+  ],
+  [
+   126,
+   -316
+  ],
+  [
+   154,
+   102
+  ],
+  [
+   155,
+   335
+  ],
+  [
+   12,
+   257
+  ],
+  [
+   22,
+   685
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "pullup",
+   "id": "strathleven-pull-up",
+   "I": 525,
+   "stop": 590,
+   "road": "Strathleven Drive"
+  },
+  {
+   "type": "moveoff",
+   "id": "strathleven-move-off"
+  },
+  {
+   "type": "ped",
+   "id": "main-pedestrian",
+   "at": 1120,
+   "road": "Main Street"
+  },
+  {
+   "type": "right",
+   "id": "croft-right",
+   "at": 1676,
+   "I": 1545,
+   "road": "Main Street",
+   "to": "Croft Street",
+   "quietMore": [
+    [
+     -172,
+     -520,
+     45
+    ],
+    [
+     -38,
+     -545,
+     35
+    ]
+   ],
+   "quietUntilS": 1860
+  },
+  {
+   "type": "emerge",
+   "id": "campbell-emerge",
+   "dir": "left",
+   "at": 2040,
+   "I": 1955,
+   "from": "Campbell Street",
+   "to": "Main Street"
+  },
+  {
+   "type": "emerge",
+   "id": "main-emerge",
+   "dir": "right",
+   "at": 2958,
+   "I": 2872,
+   "from": "Main Street",
+   "to": "the A813",
+   "known": "Main Street and the A813"
+  },
+  {
+   "type": "crossing",
+   "id": "stirling-crossing",
+   "at": 3654,
+   "road": "Stirling Road"
+  },
+  {
+   "type": "roundabout",
+   "id": "stirling-roundabout",
+   "known": "Strathleven Park roundabout, Stirling Road",
+   "at": 4171,
+   "I": 4098,
+   "road": "Stirling Road",
+   "to": "Strathleven Park",
+   "name": "the Strathleven Park roundabout",
+   "dir": "right",
+   "exit": "third",
+   "actorFrom": [
+    118,
+    343.5,
+    75
+   ],
+   "actorVia": [
+    [
+     290,
+     250
+    ]
+   ]
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 1810,
+   "toS": 1816,
+   "left": -0.4
+  }
+ ],
+ "traced": [
+  "Main Street",
+  "Stirling Road",
+  "Bridge Street",
+  "Renton Road",
+  "Lomond Gate",
+  "Glasgow Road",
+  "Luss Road",
+  "Turnbull Crescent"
+ ]
+}

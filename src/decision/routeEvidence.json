@@ -3005,5 +3005,147 @@
    "mullaghmenagh-right",
    "derry-road-roundabout"
   ]
+ },
+ "hinckley-1": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "brookside-lights",
+   "rugby-lights"
+  ]
+ },
+ "ashford-kent-1": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "station-lights",
+   "magazine-roundabout"
+  ]
+ },
+ "rhyl-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "victoria-emerge",
+   "victoria-right"
+  ]
+ },
+ "oswestry-1": {
+  "share": 0.86,
+  "known": 3,
+  "challenges": [
+   "maesbury-emerge",
+   "shrewsbury-crossing",
+   "maesbury-right"
+  ]
+ },
+ "barrow-in-furness-1": {
+  "share": 0.72,
+  "known": 2,
+  "challenges": [
+   "ironworks-lights",
+   "schneider-roundabout"
+  ]
+ },
+ "kendal-oxenholme-road-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "burton-lights",
+   "whinlatter-mini"
+  ]
+ },
+ "skegness-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "queens-emerge",
+   "burgh-lights"
+  ]
+ },
+ "bangor-1": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "estate-roundabout",
+   "llandegai-roundabout"
+  ]
+ },
+ "llanelli-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "toft-emerge",
+   "toft-right"
+  ]
+ },
+ "hereford-1": {
+  "share": 0.68,
+  "known": 4,
+  "challenges": [
+   "faraday-emerge",
+   "holmer-roundabout",
+   "yazor-mini",
+   "faraday-right"
+  ]
+ },
+ "ayr-1": {
+  "share": 0.81,
+  "known": 3,
+  "challenges": [
+   "boundary-emerge",
+   "heathfield-roundabout",
+   "boundary-right"
+  ]
+ },
+ "canterbury-1": {
+  "share": 0.78,
+  "known": 3,
+  "challenges": [
+   "dover-lights",
+   "watling-zebra",
+   "rhodaus-roundabout"
+  ]
+ },
+ "newtown-1": {
+  "share": 0.78,
+  "known": 3,
+  "challenges": [
+   "new-road-lights",
+   "canal-zebra",
+   "butterfly-right"
+  ]
+ },
+ "buxton-1": {
+  "share": 0.66,
+  "known": 2,
+  "challenges": [
+   "west-lights",
+   "dale-lights"
+  ]
+ },
+ "haddington-1": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "market-lights",
+   "dunbar-roundabout"
+  ]
+ },
+ "dumbarton-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "main-emerge",
+   "stirling-roundabout"
+  ]
+ },
+ "carmarthen-1": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "tanerdy-roundabout",
+   "bronwydd-roundabout"
+  ]
  }
 }

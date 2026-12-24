@@ -1,0 +1,148 @@
+{
+ "centre": "Oswestry",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.84479,
+  "lon": -3.04205
+ },
+ "address_checked": "2026-12-23",
+ "address": "Mile Oak Industrial Estate, Maesbury Road, Oswestry, SY10 8GA",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Mile Oak Industrial Estate, Maesbury Road, Oswestry, SY10 8GA.",
+ "searches": [
+  "routepov.com/centres/oswestry (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/oswestry",
+   "published": "updated 30 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Maesbury Road",
+    "Salop Road",
+    "Shrewsbury Road",
+    "Whittington Road",
+    "Mile End Roundabout",
+    "Weston Road",
+    "Gobowen Road",
+    "Morda Road"
+   ],
+   "note": "26 GPS traces of real tests. The page lists its eight most used roads: Maesbury Road 26, Salop Road 19, Shrewsbury Road 16, Whittington Road 16, Mile End Roundabout 15, Weston Road 14, Gobowen Road 13, Morda Road 12 (of 26)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Maesbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.842456,
+    "lon": -3.039168
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 26 of 26 traces."
+  },
+  {
+   "name": "Salop Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.853312,
+    "lon": -3.047157
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 26 traces."
+  },
+  {
+   "name": "Shrewsbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.851715,
+    "lon": -3.041108
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 26 traces."
+  },
+  {
+   "name": "Mile End Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 52.850058,
+    "lon": -3.028234
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 26 traces."
+  },
+  {
+   "name": "Weston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.841046,
+    "lon": -3.042922
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 26 traces."
+  },
+  {
+   "name": "Gobowen Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.863158,
+    "lon": -3.048873
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 26 traces."
+  },
+  {
+   "name": "Morda Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.852641,
+    "lon": -3.059179
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 26 traces."
+  },
+  {
+   "name": "Maesbury Road and Shrewsbury Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.85292,
+    "lon": -3.04672
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Whittington Road"
+ ],
+ "summary": "One source names roads: 26 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

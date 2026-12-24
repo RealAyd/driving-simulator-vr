@@ -1,0 +1,222 @@
+{
+ "slug": "bangor",
+ "camel": "bangor",
+ "n": 1,
+ "id": "bangor-1",
+ "CONST": "BANGOR_ROUTE_1",
+ "name": "Bangor",
+ "scene": "bangor-route-1",
+ "title": "Bangor: Ffordd Llandegai and L\u00f4n Glan M\u00f4r",
+ "doc": "Bangor, Ffordd Llandegai and L\u00f4n Glan M\u00f4r: eight challenges on a loop from the test centre on Llandygai Industrial Estate: left at the roundabout on to Ffordd Llandegai, pulling up and moving off by the shore road, right into Fairview Road across oncoming traffic, right on to L\u00f4n Glan M\u00f4r, left on to High Street, a pedestrian stepping out, and right at the roundabout back to the estate.",
+ "start": {
+  "x": 174.2,
+  "z": 801.6,
+  "headingDeg": 114
+ },
+ "through": [
+  [
+   268,
+   838
+  ],
+  [
+   462,
+   752
+  ],
+  [
+   392,
+   463
+  ],
+  [
+   233,
+   161
+  ],
+  [
+   161,
+   -171
+  ],
+  [
+   98,
+   -509
+  ],
+  [
+   -141,
+   -727
+  ],
+  [
+   -320,
+   -843
+  ],
+  [
+   -392,
+   -782
+  ],
+  [
+   -491,
+   -754
+  ],
+  [
+   -497,
+   -872
+  ],
+  [
+   -375,
+   -888
+  ],
+  [
+   -295,
+   -736
+  ],
+  [
+   -209,
+   -679
+  ],
+  [
+   -49,
+   -717
+  ],
+  [
+   98,
+   -509
+  ],
+  [
+   161,
+   -171
+  ],
+  [
+   233,
+   161
+  ],
+  [
+   392,
+   463
+  ],
+  [
+   462,
+   752
+  ],
+  [
+   268,
+   838
+  ],
+  [
+   157,
+   809
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "roundabout",
+   "id": "estate-roundabout",
+   "known": "Llandygai estate roundabout, Ffordd Llandegai",
+   "dir": "left",
+   "exit": "first",
+   "actorFrom": [
+    618,
+    711,
+    317
+   ],
+   "actorVia": [
+    [
+     420,
+     495
+    ]
+   ],
+   "at": 560,
+   "I": 480,
+   "road": "the estate road",
+   "to": "Ffordd Llandegai",
+   "name": "the estate roundabout"
+  },
+  {
+   "type": "pullup",
+   "id": "glan-pull-up",
+   "I": 2110,
+   "stop": 2176,
+   "road": "Lon Glan Mor"
+  },
+  {
+   "type": "moveoff",
+   "id": "glan-move-off"
+  },
+  {
+   "type": "right",
+   "id": "fairview-right",
+   "at": 2566,
+   "I": 2478,
+   "road": "Stryd Ambrose",
+   "to": "Fairview Road",
+   "instruction": "Take the third road on the right, please.",
+   "quietMore": [
+    [
+     -362,
+     -822,
+     34
+    ]
+   ]
+  },
+  {
+   "type": "emerge",
+   "id": "orme-emerge",
+   "dir": "right",
+   "at": 2873,
+   "I": 2790,
+   "from": "Orme Road",
+   "to": "L\u00f4n Glan M\u00f4r"
+  },
+  {
+   "type": "emerge",
+   "id": "strand-emerge",
+   "dir": "left",
+   "at": 3251,
+   "I": 3165,
+   "from": "Strand Street",
+   "to": "High Street"
+  },
+  {
+   "type": "ped",
+   "id": "glan-pedestrian",
+   "at": 3532,
+   "road": "Lon Glan Mor"
+  },
+  {
+   "type": "roundabout",
+   "id": "llandegai-roundabout",
+   "known": "Llandygai estate roundabout, Ffordd Llandegai",
+   "dir": "right",
+   "exit": "second",
+   "actorFrom": [
+    480.3,
+    699.4,
+    16
+   ],
+   "actorVia": [
+    [
+     600,
+     690
+    ]
+   ],
+   "at": 4988,
+   "I": 4905,
+   "road": "Ffordd Llandegai",
+   "to": "the estate road",
+   "name": "the estate roundabout"
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 5012,
+   "toS": 5018,
+   "left": -0.5
+  }
+ ],
+ "traced": [
+  "Ffordd Llandegai",
+  "Lon Glan Mor / Beach Road",
+  "High Street",
+  "Garth Road",
+  "Ffordd Deiniol",
+  "Ffordd Hendrewen",
+  "Ffordd Caernarfon",
+  "L\u00f4n Glan M\u00f4r"
+ ]
+}

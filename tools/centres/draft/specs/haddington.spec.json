@@ -1,0 +1,208 @@
+{
+ "slug": "haddington",
+ "camel": "haddington",
+ "n": 1,
+ "id": "haddington-1",
+ "CONST": "HADDINGTON_ROUTE_1",
+ "name": "Haddington",
+ "scene": "haddington-route-1",
+ "title": "Haddington: Court Street and Dunbar Road",
+ "doc": "Haddington, Court Street and Dunbar Road: eight challenges on a loop from the test centre by Herdmanflat: right on to Hope Park, pulling up and moving off on Aberlady Road, a zebra crossing on Hospital Road, right into Beechwood Road across oncoming traffic, a signal crossing on Court Street, left at the lights on to Dunbar Road, and left at the A199 roundabout.",
+ "start": {
+  "x": 102.8,
+  "z": -159.1,
+  "headingDeg": 325
+ },
+ "through": [
+  [
+   294,
+   -92
+  ],
+  [
+   190,
+   60
+  ],
+  [
+   18,
+   115
+  ],
+  [
+   -108,
+   -59
+  ],
+  [
+   -485,
+   -117
+  ],
+  [
+   -659,
+   114
+  ],
+  [
+   -382,
+   235
+  ],
+  [
+   -164,
+   218
+  ],
+  [
+   -64,
+   260
+  ],
+  [
+   20,
+   347
+  ],
+  [
+   239,
+   356
+  ],
+  [
+   513,
+   315
+  ],
+  [
+   622,
+   88
+  ],
+  [
+   659,
+   -237
+  ],
+  [
+   649,
+   -356
+  ],
+  [
+   529,
+   -303
+  ],
+  [
+   379,
+   -250
+  ],
+  [
+   235,
+   -205
+  ],
+  [
+   220,
+   -172
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "lydgait-emerge",
+   "dir": "right",
+   "at": 841,
+   "I": 755,
+   "from": "Lydgait",
+   "to": "Hope Park"
+  },
+  {
+   "type": "pullup",
+   "id": "aberlady-pull-up",
+   "I": 1155,
+   "stop": 1222,
+   "road": "Aberlady Road",
+   "kerb": 1.2
+  },
+  {
+   "type": "moveoff",
+   "id": "aberlady-move-off",
+   "quietMore": [
+    [
+     -222,
+     -192,
+     38
+    ]
+   ],
+   "quietUntilS": 1360
+  },
+  {
+   "type": "zebra",
+   "id": "hospital-zebra",
+   "at": 1933,
+   "road": "Hospital Road"
+  },
+  {
+   "type": "right",
+   "id": "beechwood-right",
+   "at": 2519,
+   "I": 2430,
+   "road": "Hopetoun Drive",
+   "to": "Beechwood Road"
+  },
+  {
+   "type": "crossing",
+   "id": "court-crossing",
+   "at": 3065,
+   "road": "Court Street"
+  },
+  {
+   "type": "lights",
+   "id": "market-lights",
+   "dir": "left",
+   "at": 3384,
+   "I": 3328,
+   "road": "Market Street",
+   "to": "Dunbar Road",
+   "known": "Market Street lights, Dunbar Road"
+  },
+  {
+   "type": "roundabout",
+   "id": "dunbar-roundabout",
+   "known": "A199 roundabout, Dunbar Road",
+   "dir": "left",
+   "exit": "first",
+   "actorFrom": [
+    895,
+    -407,
+    254
+   ],
+   "actorVia": [
+    [
+     738,
+     -374
+    ]
+   ],
+   "at": 4199,
+   "I": 4125,
+   "road": "Dunbar Road",
+   "to": "the A199",
+   "name": "the A199 roundabout",
+   "quietMore": [
+    [
+     524,
+     -308,
+     58
+    ]
+   ],
+   "quietUntilS": 4600
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 3127,
+   "toS": 3136,
+   "left": 0.5
+  },
+  {
+   "fromS": 4474,
+   "toS": 4486,
+   "left": 0.5
+  }
+ ],
+ "traced": [
+  "Haldane Avenue",
+  "Herdmanflat",
+  "Dunbar Road",
+  "Court Street",
+  "Florabank Road",
+  "Hospital Road",
+  "Aberlady Road",
+  "Glebe Terrace"
+ ]
+}

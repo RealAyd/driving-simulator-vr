@@ -1,0 +1,172 @@
+{
+ "centre": "Ashford (Kent)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.14464,
+  "lon": 0.87607
+ },
+ "address_checked": "2026-12-23",
+ "address": "International House, Dover Place, Ashford, TN23 1HU",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives International House, Dover Place, Ashford, TN23 1HU. gov.uk still says the centre is moving to a new address: gov.uk still to update. An MSA GB notice of 15 November 2025 gave this site as the new one, from 17 November 2025; traces recorded before then would start from Tannery Lane.",
+ "searches": [
+  "routepov.com/centres/ashford-kent (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/ashford-kent",
+   "published": "updated 2 March 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Magazine Road",
+    "Station Approach",
+    "Station Road",
+    "Wellesley Road",
+    "Avenue Jacques Faucheux",
+    "Canterbury Road",
+    "Chart Road",
+    "Hythe Road"
+   ],
+   "note": "10 GPS traces of real tests. The page lists its eight most used roads: Magazine Road 10, Station Approach 10, Station Road 10, Wellesley Road 10, Avenue Jacques Faucheux 9, Canterbury Road 9, Chart Road 9, Hythe Road 9 (of 10)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Magazine Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.151912,
+    "lon": 0.867366
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Station Approach",
+   "kind": "road",
+   "map": {
+    "lat": 51.144491,
+    "lon": 0.875427
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.145074,
+    "lon": 0.87413
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Wellesley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.149329,
+    "lon": 0.875907
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Avenue Jacques Faucheux",
+   "kind": "road",
+   "map": {
+    "lat": 51.142928,
+    "lon": 0.874069
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Canterbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.151056,
+    "lon": 0.873387
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Chart Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.152147,
+    "lon": 0.865665
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Hythe Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.1477,
+    "lon": 0.883268
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Station Approach and Station Road",
+   "kind": "traffic lights",
+   "map": {
+    "lat": 51.14461,
+    "lon": 0.8744
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Chart Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.15187,
+    "lon": 0.86731
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 10 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

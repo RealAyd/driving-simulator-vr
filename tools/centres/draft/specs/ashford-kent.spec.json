@@ -1,0 +1,192 @@
+{
+ "slug": "ashford-kent",
+ "camel": "ashfordKent",
+ "n": 1,
+ "id": "ashford-kent-1",
+ "CONST": "ASHFORD_KENT_ROUTE_1",
+ "name": "Ashford (Kent)",
+ "scene": "ashford-kent-route-1",
+ "title": "Ashford: Magazine Road and Chart Road",
+ "doc": "Ashford, Magazine Road and Chart Road: eight challenges on a loop from the test centre by the station: right at the lights on to Station Road, a signal crossing, pulling up and moving off on Canterbury Road, the Magazine Road roundabout, left at the Chart Road lights, right into Albert Road across oncoming traffic, and right on to Canterbury Road.",
+ "start": {
+  "x": 532,
+  "z": 572,
+  "headingDeg": 289
+ },
+ "through": [
+  [
+   463,
+   545
+  ],
+  [
+   486,
+   303
+  ],
+  [
+   542,
+   -24
+  ],
+  [
+   461,
+   -144
+  ],
+  [
+   374,
+   -368
+  ],
+  [
+   429,
+   -574
+  ],
+  [
+   275,
+   -561
+  ],
+  [
+   30,
+   -376
+  ],
+  [
+   -246,
+   -321
+  ],
+  [
+   -543,
+   -357
+  ],
+  [
+   -513,
+   -361
+  ],
+  [
+   -316,
+   -397
+  ],
+  [
+   -212,
+   -345
+  ],
+  [
+   -5,
+   -343
+  ],
+  [
+   202,
+   -298
+  ],
+  [
+   366,
+   -205
+  ],
+  [
+   469,
+   -142
+  ],
+  [
+   543,
+   -28
+  ],
+  [
+   486,
+   303
+  ],
+  [
+   422,
+   529
+  ],
+  [
+   493,
+   552
+  ],
+  [
+   543,
+   576
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "station-lights",
+   "dir": "right",
+   "at": 119,
+   "I": 60,
+   "road": "Station Approach",
+   "to": "Station Road"
+  },
+  {
+   "type": "crossing",
+   "id": "wellesley-crossing",
+   "at": 652,
+   "road": "Wellesley Road"
+  },
+  {
+   "type": "pullup",
+   "id": "canterbury-pull-up",
+   "I": 1275,
+   "stop": 1340,
+   "road": "Canterbury Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "canterbury-move-off"
+  },
+  {
+   "type": "roundabout",
+   "id": "magazine-roundabout",
+   "exit": "third",
+   "actorFrom": [
+    -196,
+    -326,
+    136
+   ],
+   "actorVia": [
+    [
+     -40,
+     -188
+    ]
+   ],
+   "at": 2092,
+   "I": 2025,
+   "road": "Magazine Road",
+   "to": "Chart Road",
+   "name": "the Chart Road roundabout"
+  },
+  {
+   "type": "lights",
+   "id": "chart-lights",
+   "dir": "left",
+   "at": 3232,
+   "road": "Chart Road",
+   "to": "Maidstone Road"
+  },
+  {
+   "type": "right",
+   "id": "albert-right",
+   "at": 3791,
+   "I": 3705,
+   "road": "Magazine Road",
+   "to": "Albert Road",
+   "instruction": "Take the second road on the right, please."
+  },
+  {
+   "type": "emerge",
+   "id": "albert-emerge",
+   "dir": "right",
+   "at": 4134,
+   "I": 4060,
+   "from": "Albert Road",
+   "to": "Canterbury Road"
+  }
+ ],
+ "shifts": [],
+ "traced": [
+  "Magazine Road",
+  "Station Approach",
+  "Station Road",
+  "Wellesley Road",
+  "Avenue Jacques Faucheux",
+  "Canterbury Road",
+  "Chart Road",
+  "Hythe Road"
+ ]
+}

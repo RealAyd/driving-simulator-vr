@@ -1,0 +1,159 @@
+{
+ "centre": "Buxton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.25294,
+  "lon": -1.91511
+ },
+ "address_checked": "2026-12-23",
+ "address": "The Dairy, 7 Green Lane, Buxton, SK17 9DS",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives The Dairy, 7 Green Lane, Buxton, SK17 9DS.",
+ "searches": [
+  "routepov.com/centres/buxton (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/buxton",
+   "published": "updated 19 October 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Green Lane",
+    "London Road",
+    "Ashbourne Road",
+    "Bakewell Road",
+    "Macclesfield Road",
+    "West Road",
+    "Burlow Road",
+    "Duke's Drive"
+   ],
+   "note": "16 GPS traces of real tests. The page lists its eight most used roads: Green Lane 16, London Road 14, Ashbourne Road 12, Bakewell Road 10, Macclesfield Road 10, West Road 10, Burlow Road 8, Duke's Drive 8 (of 16)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Green Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.249411,
+    "lon": -1.920068
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 16 traces."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.253189,
+    "lon": -1.914596
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 16 traces."
+  },
+  {
+   "name": "Ashbourne Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.247841,
+    "lon": -1.908628
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 16 traces."
+  },
+  {
+   "name": "Bakewell Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.254356,
+    "lon": -1.904474
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 16 traces."
+  },
+  {
+   "name": "Macclesfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.253238,
+    "lon": -1.9196
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 16 traces."
+  },
+  {
+   "name": "West Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.253192,
+    "lon": -1.916877
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 16 traces."
+  },
+  {
+   "name": "Burlow Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.235032,
+    "lon": -1.901913
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 16 traces."
+  },
+  {
+   "name": "Duke's Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.247866,
+    "lon": -1.907374
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 16 traces."
+  },
+  {
+   "name": "Green Lane and West Road",
+   "kind": "traffic lights",
+   "map": {
+    "lat": 53.2532,
+    "lon": -1.91486
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 16 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

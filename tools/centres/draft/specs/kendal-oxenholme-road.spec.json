@@ -1,0 +1,167 @@
+{
+ "slug": "kendal-oxenholme-road",
+ "camel": "kendalOxenholmeRoad",
+ "n": 1,
+ "id": "kendal-oxenholme-road-1",
+ "CONST": "KENDAL_OXENHOLME_ROAD_ROUTE_1",
+ "name": "Kendal (Oxenholme Road)",
+ "scene": "kendal-oxenholme-road-route-1",
+ "title": "Kendal: Burton Road and Oxenholme Road",
+ "doc": "Kendal, Burton Road and Oxenholme Road: eight challenges on a loop from the test centre on Oxenholme Road: right at the lights on to Burton Road, a zebra crossing, pulling up and moving off on Burton Road, the mini-roundabout on Oxenholme Road, right into Hayclose Crescent across oncoming traffic, left back on to Hayclose Road, and right on to Oxenholme Road.",
+ "start": {
+  "x": -124,
+  "z": -42,
+  "headingDeg": 300
+ },
+ "through": [
+  [
+   -181,
+   -77
+  ],
+  [
+   -314,
+   -251
+  ],
+  [
+   -500,
+   -479
+  ],
+  [
+   -505,
+   -484
+  ],
+  [
+   -316,
+   -253
+  ],
+  [
+   -103,
+   -29
+  ],
+  [
+   154,
+   201
+  ],
+  [
+   378,
+   459
+  ],
+  [
+   438,
+   392
+  ],
+  [
+   505,
+   248
+  ],
+  [
+   487,
+   483
+  ],
+  [
+   392,
+   482
+  ],
+  [
+   216,
+   250
+  ],
+  [
+   -13,
+   72
+  ],
+  [
+   -114,
+   -38
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "burton-lights",
+   "dir": "right",
+   "at": 116,
+   "I": 55,
+   "road": "Oxenholme Road",
+   "to": "Burton Road"
+  },
+  {
+   "type": "zebra",
+   "id": "burton-zebra",
+   "at": 521,
+   "road": "Burton Road"
+  },
+  {
+   "type": "pullup",
+   "id": "burton-pull-up",
+   "I": 885,
+   "stop": 955,
+   "road": "Burton Road",
+   "quietMore": [
+    [
+     -574,
+     -560,
+     18
+    ]
+   ]
+  },
+  {
+   "type": "moveoff",
+   "id": "burton-move-off"
+  },
+  {
+   "type": "mini",
+   "id": "whinlatter-mini",
+   "at": 1966,
+   "I": 1890,
+   "road": "Oxenholme Road",
+   "to": "Oxenholme Road",
+   "name": "the Whinlatter Drive mini-roundabout"
+  },
+  {
+   "type": "right",
+   "id": "hayclose-right",
+   "at": 2663,
+   "I": 2560,
+   "road": "Hayclose Road",
+   "to": "Hayclose Crescent",
+   "quietMore": [
+    [
+     446,
+     383,
+     34
+    ]
+   ],
+   "quietUntilS": 2720
+  },
+  {
+   "type": "emerge",
+   "id": "crescent-emerge",
+   "dir": "left",
+   "at": 3015,
+   "I": 2930,
+   "from": "Hayclose Crescent",
+   "to": "Hayclose Road"
+  },
+  {
+   "type": "emerge",
+   "id": "hayclose-emerge",
+   "dir": "right",
+   "at": 3437,
+   "I": 3350,
+   "from": "Hayclose Road",
+   "to": "Oxenholme Road"
+  }
+ ],
+ "shifts": [],
+ "traced": [
+  "Burton Road",
+  "Oxenholme Road",
+  "Lound Road",
+  "Sandes Avenue",
+  "Parkside Road",
+  "Castle Green Lane",
+  "New Road",
+  "Sedbergh Road"
+ ]
+}

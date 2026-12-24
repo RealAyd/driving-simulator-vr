@@ -158,17 +158,17 @@ Each build session takes the next block of rows given to it and marks each row b
 | 150 | Carlisle | 0 | 0 | 3684 | |
 | 151 | Barnstaple | 0 | 0 | 3583 | |
 | 152 | Ludlow | 0 | 0 | 3529 | |
-| 153 | Ashford (Kent) | 0 | 0 | 3504 | |
-| 154 | Hinckley | 0 | 0 | 3465 | |
-| 155 | Buxton | 0 | 0 | 3449 | |
-| 156 | Llanelli | 0 | 0 | 3442 | |
-| 157 | Bangor | 0 | 0 | 3433 | |
-| 158 | Hereford | 0 | 0 | 3352 | |
-| 159 | Canterbury | 0 | 0 | 3322 | |
-| 160 | Rhyl | 0 | 0 | 3232 | |
+| 153 | Ashford (Kent) | 0 | 0 | 3504 | built: route 1 (`ashford-kent-1`), all checks pass, 23 December; in the next release |
+| 154 | Hinckley | 0 | 0 | 3465 | built: route 1 (`hinckley-1`), all checks pass, 23 December; in the next release |
+| 155 | Buxton | 0 | 0 | 3449 | built: route 1 (`buxton-1`), all checks pass, 23 December; in the next release |
+| 156 | Llanelli | 0 | 0 | 3442 | built: route 1 (`llanelli-1`), all checks pass, 23 December; in the next release (54% on traced roads, the least of these) |
+| 157 | Bangor | 0 | 0 | 3433 | built: route 1 (`bangor-1`), all checks pass, 23 December; in the next release |
+| 158 | Hereford | 0 | 0 | 3352 | built: route 1 (`hereford-1`), all checks pass, 23 December; in the next release |
+| 159 | Canterbury | 0 | 0 | 3322 | built: route 1 (`canterbury-1`), all checks pass, 23 December; in the next release |
+| 160 | Rhyl | 0 | 0 | 3232 | built: route 1 (`rhyl-1`), all checks pass, 23 December; in the next release |
 | 161 | Northwich | 0 | 0 | 3226 | built: route 1 (`northwich-1`), all checks pass, 23 December; in the next release |
 | 162 | Hastings (Ore) | 0 | 0 | 3065 | built: route 1 (`hastings-ore-1`), all checks pass, 23 December; in the next release |
-| 163 | Workington | 0 | 0 | 3015 | |
+| 163 | Workington | 0 | 0 | 3015 | blocked: the centre is now at Moss Bay House, 40 Peart Road, Derwent Howe CA14 3YT (gov.uk, 23 December 2026); the only published traces (9, routepov.com) are from the old site at Allerdale House CA14 3YJ, about 1.5 km away. A map search of loops up to 7 km from the current centre reaches 27% on traced roads at best (the bar is 50%) |
 | 164 | Inverness (Longman Drive) | 0 | 0 | 2933 | built: route 1 (`inverness-longman-drive-1`), all checks pass, 23 December; in the next release |
 | 165 | Skipton | 0 | 0 | 2812 | |
 | 166 | Dumfries | 0 | 0 | 2798 | built: route 1 (`dumfries-1`), all checks pass, 23 December; in the next release |
@@ -180,20 +180,20 @@ Each build session takes the next block of rows given to it and marks each row b
 | 172 | Aberdeen North LGV | 0 | 0 | 2368 | |
 | 173 | Walton LGV | 0 | 0 | 2320 | |
 | 174 | Northallerton | 0 | 0 | 2314 | |
-| 175 | Launceston | 0 | 0 | 2286 | |
+| 175 | Launceston | 0 | 0 | 2286 | blocked: the centre is at Lawhitton, 3.5 km from the town (gov.uk, 23 December 2026), and the traces page names only town roads (31 traces, eight roads; the A388 and B3362 that lead there are not on it). Loops into town and back are 11.5 km or more and reach 38% on traced roads at best (the bar is 50%) |
 | 176 | Galashiels | 0 | 0 | 2193 | |
 | 177 | Elgin | 0 | 0 | 2184 | |
-| 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | |
-| 179 | Carmarthen | 0 | 0 | 2053 | |
-| 180 | Ayr | 0 | 0 | 2015 | |
-| 181 | Skegness | 0 | 0 | 1895 | |
-| 182 | Haddington | 0 | 0 | 1890 | |
-| 183 | Lanark | 0 | 0 | 1845 | built: route 1 (`lanark-1`), all checks pass, 23 December; 81% on traced roads, 27 traces; the share depends on naming 2 km of the A73 Hyndford Road, from the centre's own address |
-| 184 | Dumbarton | 0 | 0 | 1812 | |
-| 185 | Newtown | 0 | 0 | 1740 | |
-| 186 | Barrow In Furness | 0 | 0 | 1735 | |
-| 187 | Oswestry | 0 | 0 | 1660 | |
-| 188 | Barry | 0 | 0 | 1621 | |
+| 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | built: route 1 (`kendal-oxenholme-road-1`), all checks pass, 23 December; in the next release |
+| 179 | Carmarthen | 0 | 0 | 2053 | built: route 1 (`carmarthen-1`), all checks pass, 23 December; in the next release (58% on traced roads) |
+| 180 | Ayr | 0 | 0 | 2015 | built: route 1 (`ayr-1`), all checks pass, 23 December; in the next release |
+| 181 | Skegness | 0 | 0 | 1895 | built: route 1 (`skegness-1`), all checks pass, 23 December; in the next release |
+| 182 | Haddington | 0 | 0 | 1890 | built: route 1 (`haddington-1`), all checks pass, 23 December; in the next release |
+| 183 | Lanark | 0 | 0 | 1845 | blocked: the centre is at Lanark Agricultural Centre, 2 km from the town on the A73, which is not among the eight roads the traces page lists (27 traces: they run out to Ayr Road, Lanark Road and Stanmore Road). A map search of loops up to 16 km reaches 42% on traced roads at best (the bar is 50%) |
+| 184 | Dumbarton | 0 | 0 | 1812 | built: route 1 (`dumbarton-1`), all checks pass, 23 December; in the next release (59% on traced roads) |
+| 185 | Newtown | 0 | 0 | 1740 | built: route 1 (`newtown-1`), all checks pass, 23 December; in the next release |
+| 186 | Barrow In Furness | 0 | 0 | 1735 | built: route 1 (`barrow-in-furness-1`), all checks pass, 23 December; in the next release |
+| 187 | Oswestry | 0 | 0 | 1660 | built: route 1 (`oswestry-1`), all checks pass, 23 December; in the next release |
+| 188 | Barry | 0 | 0 | 1621 | not ready, no button: route 1 (`barry-1`) is drafted (77% on traced roads, only 3 traces) and passes the checker and each challenge on its own, but the way has to turn back through the gap in the central reservation on Ffordd y Mileniwm at Ffordd y Dociau, and the car goes over the kerb there (first drive fails). The test centre's road lets cars out one way only, so every other loop found is under 60% with no two clean known junctions |
 | 189 | Brecon | 0 | 0 | 1565 | |
 | 190 | Wellingborough | 0 | 0 | 1477 | |
 | 191 | Monmouth | 0 | 0 | 1407 | |

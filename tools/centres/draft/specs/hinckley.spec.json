@@ -1,0 +1,173 @@
+{
+ "slug": "hinckley",
+ "camel": "hinckley",
+ "n": 1,
+ "id": "hinckley-1",
+ "CONST": "HINCKLEY_ROUTE_1",
+ "name": "Hinckley",
+ "scene": "hinckley-route-1",
+ "title": "Hinckley: Rugby Road and Sketchley Road",
+ "doc": "Hinckley, Rugby Road and Sketchley Road: eight challenges on a loop from the test centre on Brookside: right at the lights on to Rugby Road, a signal crossing, left at the Sketchley Road mini-roundabout, right into Pyeharps Road across oncoming traffic, right on to Coventry Road, pulling up and moving off on Rugby Road, and right at the lights back into Brookside.",
+ "start": {
+  "x": 36,
+  "z": -462,
+  "headingDeg": 238
+ },
+ "through": [
+  [
+   -32,
+   -402
+  ],
+  [
+   -197,
+   -398
+  ],
+  [
+   -404,
+   -582
+  ],
+  [
+   -525,
+   -711
+  ],
+  [
+   -595,
+   -719
+  ],
+  [
+   -567,
+   -669
+  ],
+  [
+   -486,
+   -641
+  ],
+  [
+   -390,
+   -563
+  ],
+  [
+   -172,
+   -322
+  ],
+  [
+   -59,
+   -25
+  ],
+  [
+   73,
+   265
+  ],
+  [
+   370,
+   332
+  ],
+  [
+   595,
+   503
+  ],
+  [
+   546,
+   719
+  ],
+  [
+   317,
+   673
+  ],
+  [
+   136,
+   406
+  ],
+  [
+   6,
+   109
+  ],
+  [
+   -130,
+   -184
+  ],
+  [
+   -32,
+   -402
+  ],
+  [
+   46,
+   -468
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "brookside-lights",
+   "dir": "right",
+   "at": 241,
+   "I": 180,
+   "road": "Brookside",
+   "to": "Rugby Road"
+  },
+  {
+   "type": "crossing",
+   "id": "rugby-crossing",
+   "at": 1392,
+   "road": "Rugby Road"
+  },
+  {
+   "type": "mini",
+   "id": "sketchley-mini",
+   "dir": "left",
+   "at": 2358,
+   "I": 2285,
+   "road": "Rugby Road",
+   "to": "Sketchley Road",
+   "name": "the Sketchley Road mini-roundabout"
+  },
+  {
+   "type": "right",
+   "id": "pyeharps-right",
+   "at": 2849,
+   "I": 2750,
+   "road": "Sketchley Road",
+   "to": "Pyeharps Road"
+  },
+  {
+   "type": "emerge",
+   "id": "pyeharps-emerge",
+   "dir": "right",
+   "at": 3151,
+   "I": 3075,
+   "from": "Pyeharps Road",
+   "to": "Coventry Road"
+  },
+  {
+   "type": "pullup",
+   "id": "rugby-pull-up",
+   "I": 3700,
+   "stop": 3770,
+   "road": "Rugby Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "rugby-move-off"
+  },
+  {
+   "type": "lights",
+   "id": "rugby-lights",
+   "dir": "right",
+   "at": 4778,
+   "I": 4715,
+   "road": "Rugby Road",
+   "to": "Brookside"
+  }
+ ],
+ "shifts": [],
+ "traced": [
+  "Brookside",
+  "Rugby Road",
+  "Burbage Road",
+  "Coventry Road",
+  "Hinckley Road",
+  "Leicester Road",
+  "Watling Street",
+  "Mansion Street"
+ ]
+}

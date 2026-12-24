@@ -1,0 +1,172 @@
+{
+ "centre": "Bangor",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.21839,
+  "lon": -4.1107
+ },
+ "address_checked": "2026-12-23",
+ "address": "Llandegai Industrial Estate, Llandygai, Bangor, LL57 4YH",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Llandegai Industrial Estate, Llandygai, Bangor, LL57 4YH.",
+ "searches": [
+  "routepov.com/centres/bangor (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bangor",
+   "published": "updated 9 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Ffordd Llandegai",
+    "Lon Glan Mor / Beach Road",
+    "High Street",
+    "Garth Road",
+    "Ffordd Deiniol",
+    "Ffordd Hendrewen",
+    "Ffordd Caernarfon",
+    "Lôn Glan Môr"
+   ],
+   "note": "19 GPS traces of real tests. The page lists its eight most used roads: Ffordd Llandegai 18, Lon Glan Mor / Beach Road 15, High Street 13, Garth Road 12, Ffordd Deiniol 11, Ffordd Hendrewen 11, Ffordd Caernarfon 10, Lôn Glan Môr 10 (of 19)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Ffordd Llandegai",
+   "kind": "road",
+   "map": {
+    "lat": 53.221252,
+    "lon": -4.107595
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 19 traces."
+  },
+  {
+   "name": "Lon Glan Mor / Beach Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.230962,
+    "lon": -4.113154
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 19 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.226832,
+    "lon": -4.125086
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 19 traces."
+  },
+  {
+   "name": "Garth Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.227807,
+    "lon": -4.125813
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 19 traces."
+  },
+  {
+   "name": "Ffordd Deiniol",
+   "kind": "road",
+   "map": {
+    "lat": 53.228807,
+    "lon": -4.126653
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 19 traces."
+  },
+  {
+   "name": "Ffordd Hendrewen",
+   "kind": "road",
+   "map": {
+    "lat": 53.216612,
+    "lon": -4.124154
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 19 traces."
+  },
+  {
+   "name": "Ffordd Caernarfon",
+   "kind": "road",
+   "map": {
+    "lat": 53.222515,
+    "lon": -4.133165
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 19 traces."
+  },
+  {
+   "name": "Lôn Glan Môr",
+   "kind": "road",
+   "map": {
+    "lat": 53.232455,
+    "lon": -4.118131
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 19 traces."
+  },
+  {
+   "name": "Llandygai estate roundabout, Ffordd Llandegai",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.21905,
+    "lon": -4.10529
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  },
+  {
+   "name": "Llandygai estate roundabout, Ffordd Llandegai",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.21927,
+    "lon": -4.10515
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 19 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

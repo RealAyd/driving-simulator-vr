@@ -1,0 +1,8 @@
+[
+{"op": "move-node", "id": 1728877754, "lat": 51.6857766, "lon": -4.1548311, "why": "Corporation Avenue is cut into two pieces 3 m past the Toft Place junction, too close for the planner to see the junction (the right turn into Toft Place). The cut is moved 7 m along the road; the road itself does not move."},
+{"op": "set-tag", "type": "way", "id": 866184099, "k": "name", "v": "Corporation Avenue", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
+{"op": "set-tag", "type": "way", "id": 26586104, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
+{"op": "set-tag", "type": "way", "id": 1385317335, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
+{"op": "set-tag", "type": "way", "id": 1385317334, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
+{"op": "set-tag", "type": "way", "id": 131628662, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."}
+]

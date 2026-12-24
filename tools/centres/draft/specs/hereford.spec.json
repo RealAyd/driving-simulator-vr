@@ -1,0 +1,196 @@
+{
+ "slug": "hereford",
+ "camel": "hereford",
+ "n": 1,
+ "id": "hereford-1",
+ "CONST": "HEREFORD_ROUTE_1",
+ "name": "Hereford",
+ "scene": "hereford-route-1",
+ "title": "Hereford: Grandstand Road and Roman Road",
+ "doc": "Hereford, Grandstand Road and Roman Road: eight challenges on a loop from the test centre on Faraday Road: right on to Grandstand Road, pulling up and moving off, right on to Holmer Road, left at the Roman Road roundabout, a signal crossing on Roman Road, the Yazor Road mini-roundabout, and right into Faraday Road across oncoming traffic.",
+ "start": {
+  "x": 236,
+  "z": 501,
+  "headingDeg": 269
+ },
+ "through": [
+  [
+   454,
+   401
+  ],
+  [
+   665,
+   547
+  ],
+  [
+   765,
+   541
+  ],
+  [
+   877,
+   448
+  ],
+  [
+   809,
+   244
+  ],
+  [
+   676,
+   11
+  ],
+  [
+   677,
+   -318
+  ],
+  [
+   515,
+   -537
+  ],
+  [
+   198,
+   -573
+  ],
+  [
+   -121,
+   -597
+  ],
+  [
+   -439,
+   -620
+  ],
+  [
+   -756,
+   -651
+  ],
+  [
+   -876,
+   -502
+  ],
+  [
+   -729,
+   -267
+  ],
+  [
+   -468,
+   -51
+  ],
+  [
+   -247,
+   208
+  ],
+  [
+   33,
+   371
+  ],
+  [
+   248,
+   499
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "faraday-emerge",
+   "dir": "right",
+   "at": 155,
+   "I": 70,
+   "from": "Faraday Road",
+   "to": "Grandstand Road"
+  },
+  {
+   "type": "pullup",
+   "id": "grandstand-pull-up",
+   "I": 535,
+   "stop": 600,
+   "road": "Grandstand Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "grandstand-move-off",
+   "quietMore": [
+    [
+     545,
+     508,
+     55
+    ],
+    [
+     610,
+     575,
+     55
+    ]
+   ]
+  },
+  {
+   "type": "emerge",
+   "id": "perseverance-emerge",
+   "dir": "right",
+   "at": 1455,
+   "I": 1370,
+   "from": "Perseverance Road",
+   "to": "Holmer Road"
+  },
+  {
+   "type": "roundabout",
+   "id": "holmer-roundabout",
+   "known": "Holmer Road roundabout, Roman Road",
+   "at": 2154,
+   "I": 2080,
+   "road": "Holmer Road",
+   "to": "Roman Road",
+   "name": "the Roman Road roundabout",
+   "dir": "left",
+   "exit": "first",
+   "actorFrom": [
+    752,
+    -505.5,
+    276
+   ],
+   "actorVia": [
+    [
+     640,
+     -519
+    ]
+   ]
+  },
+  {
+   "type": "crossing",
+   "id": "roman-crossing",
+   "at": 2738,
+   "road": "Roman Road"
+  },
+  {
+   "type": "mini",
+   "id": "yazor-mini",
+   "at": 5109,
+   "I": 5035,
+   "road": "Grandstand Road",
+   "to": "Grandstand Road",
+   "name": "the Yazor Road mini-roundabout"
+  },
+  {
+   "type": "right",
+   "id": "faraday-right",
+   "at": 5434,
+   "I": 5345,
+   "road": "Grandstand Road",
+   "to": "Faraday Road"
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 766,
+   "toS": 774,
+   "left": -0.75
+  }
+ ],
+ "traced": [
+  "Faraday Road",
+  "Grandstand Road",
+  "Roman Road",
+  "Aylestone Hill",
+  "Blue School Street",
+  "Commercial Road",
+  "Newmarket Street",
+  "Newtown Road"
+ ]
+}

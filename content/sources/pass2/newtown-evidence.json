@@ -1,0 +1,172 @@
+{
+ "centre": "Newtown",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.51321,
+  "lon": -3.31593
+ },
+ "address_checked": "2026-12-23",
+ "address": "Ladywell House, Newtown, SY16 1JB",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Ladywell House, Newtown, SY16 1JB.",
+ "searches": [
+  "routepov.com/centres/newtown (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/newtown",
+   "published": "updated 26 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "New Road",
+    "Pool Road",
+    "Canal Road",
+    "Back Lane",
+    "Lower Canal Road",
+    "Park Street",
+    "Severn Place",
+    "Commercial Street"
+   ],
+   "note": "17 GPS traces of real tests. The page lists its eight most used roads: New Road 16, Pool Road 15, Canal Road 12, Back Lane 11, Lower Canal Road 11, Park Street 11, Severn Place 11, Commercial Street 10 (of 17)."
+  }
+ ],
+ "places": [
+  {
+   "name": "New Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.512474,
+    "lon": -3.315068
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 17 traces."
+  },
+  {
+   "name": "Pool Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.514078,
+    "lon": -3.30983
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 17 traces."
+  },
+  {
+   "name": "Canal Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.517903,
+    "lon": -3.31343
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 17 traces."
+  },
+  {
+   "name": "Back Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.514506,
+    "lon": -3.316415
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 17 traces."
+  },
+  {
+   "name": "Lower Canal Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.51632,
+    "lon": -3.310001
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 17 traces."
+  },
+  {
+   "name": "Park Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.512769,
+    "lon": -3.316759
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 17 traces."
+  },
+  {
+   "name": "Severn Place",
+   "kind": "road",
+   "map": {
+    "lat": 52.516323,
+    "lon": -3.317361
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 17 traces."
+  },
+  {
+   "name": "Commercial Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.518428,
+    "lon": -3.315698
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 17 traces."
+  },
+  {
+   "name": "New Road and Pool Road",
+   "kind": "traffic lights",
+   "map": {
+    "lat": 52.51387,
+    "lon": -3.31189
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Canal Road and Lower Canal Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.51687,
+    "lon": -3.31137
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 17 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

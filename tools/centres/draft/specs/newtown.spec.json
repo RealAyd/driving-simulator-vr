@@ -1,0 +1,210 @@
+{
+ "slug": "newtown",
+ "camel": "newtown",
+ "n": 1,
+ "id": "newtown-1",
+ "CONST": "NEWTOWN_ROUTE_1",
+ "name": "Newtown",
+ "scene": "newtown-route-1",
+ "title": "Newtown: Canal Road and Pool Road",
+ "doc": "Newtown, Canal Road and Pool Road: eight challenges on a loop from the test centre by Park Street: right on to New Church Street, the lights on New Road, a zebra crossing, pulling up and moving off on Canal Road, a pedestrian stepping out, right at the lights on to Pool Road, and right into Butterfly Lane across oncoming traffic.",
+ "start": {
+  "x": -413,
+  "z": 348,
+  "headingDeg": 27
+ },
+ "through": [
+  [
+   -400,
+   328
+  ],
+  [
+   -312,
+   328
+  ],
+  [
+   -164,
+   303
+  ],
+  [
+   19,
+   268
+  ],
+  [
+   66,
+   198
+  ],
+  [
+   50,
+   116
+  ],
+  [
+   16,
+   14
+  ],
+  [
+   -202,
+   -130
+  ],
+  [
+   -411,
+   -190
+  ],
+  [
+   -411,
+   -190
+  ],
+  [
+   -197,
+   -117
+  ],
+  [
+   163,
+   -111
+  ],
+  [
+   429,
+   -384
+  ],
+  [
+   420,
+   -374
+  ],
+  [
+   143,
+   -33
+  ],
+  [
+   50,
+   116
+  ],
+  [
+   66,
+   198
+  ],
+  [
+   19,
+   268
+  ],
+  [
+   -164,
+   303
+  ],
+  [
+   -312,
+   328
+  ],
+  [
+   -417,
+   360
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "park-emerge",
+   "dir": "right",
+   "at": 86,
+   "I": 5,
+   "from": "Park Street",
+   "to": "New Church Street"
+  },
+  {
+   "type": "lights",
+   "id": "new-road-lights",
+   "at": 410,
+   "I": 355,
+   "road": "New Road",
+   "to": "Pool Road"
+  },
+  {
+   "type": "zebra",
+   "id": "canal-zebra",
+   "at": 965,
+   "road": "Canal Road",
+   "to": "Lower Canal Road",
+   "quietMore": [
+    [
+     -350,
+     -225,
+     40
+    ]
+   ],
+   "quietUntilS": 1560
+  },
+  {
+   "type": "pullup",
+   "id": "canal-pull-up",
+   "I": 2275,
+   "stop": 2340,
+   "road": "Canal Road",
+   "quietMore": [
+    [
+     246,
+     -168,
+     36
+    ]
+   ]
+  },
+  {
+   "type": "moveoff",
+   "id": "canal-move-off"
+  },
+  {
+   "type": "ped",
+   "id": "canal-pedestrian",
+   "at": 3000,
+   "road": "Canal Road",
+   "quietMore": [
+    [
+     20,
+     22,
+     34
+    ]
+   ],
+   "quietUntilS": 3580
+  },
+  {
+   "type": "lights",
+   "id": "cambrian-lights",
+   "dir": "right",
+   "at": 3785,
+   "I": 3730,
+   "road": "Cambrian Way",
+   "to": "Pool Road"
+  },
+  {
+   "type": "right",
+   "id": "butterfly-right",
+   "at": 4114,
+   "I": 4035,
+   "road": "New Road",
+   "to": "Butterfly Lane",
+   "quietMore": [
+    [
+     -280,
+     299,
+     36
+    ]
+   ],
+   "quietUntilS": 4240
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 4177,
+   "toS": 4183,
+   "left": -0.6
+  }
+ ],
+ "traced": [
+  "New Road",
+  "Pool Road",
+  "Canal Road",
+  "Back Lane",
+  "Lower Canal Road",
+  "Park Street",
+  "Severn Place",
+  "Commercial Street"
+ ]
+}

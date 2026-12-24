@@ -1,0 +1,159 @@
+{
+ "centre": "Llanelli",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.68607,
+  "lon": -4.15553
+ },
+ "address_checked": "2026-12-23",
+ "address": "Toft Place, Llanerch, Llanelli, SA15 3SB",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Toft Place, Llanerch, Llanelli, SA15 3SB.",
+ "searches": [
+  "routepov.com/centres/llanelli (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/llanelli",
+   "published": "updated 26 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Corporation Avenue",
+    "Toft Place",
+    "Trostre Roundabout",
+    "West End",
+    "Farmers Row",
+    "Old Castle Road",
+    "Pembrey Road",
+    "Traeth Ffordd"
+   ],
+   "note": "30 GPS traces of real tests. The page lists its eight most used roads: Corporation Avenue 24, Toft Place 21, Trostre Roundabout 21, West End 19, Farmers Row 18, Old Castle Road 18, Pembrey Road 18, Traeth Ffordd 18 (of 30)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Corporation Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.685727,
+    "lon": -4.15487
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 24 of 30 traces."
+  },
+  {
+   "name": "Toft Place",
+   "kind": "road",
+   "map": {
+    "lat": 51.685912,
+    "lon": -4.155842
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 30 traces."
+  },
+  {
+   "name": "Trostre Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.679145,
+    "lon": -4.135001
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 30 traces."
+  },
+  {
+   "name": "West End",
+   "kind": "road",
+   "map": {
+    "lat": 51.684314,
+    "lon": -4.164756
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 30 traces."
+  },
+  {
+   "name": "Farmers Row",
+   "kind": "road",
+   "map": {
+    "lat": 51.697677,
+    "lon": -4.146674
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 30 traces."
+  },
+  {
+   "name": "Old Castle Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.680806,
+    "lon": -4.16377
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 30 traces."
+  },
+  {
+   "name": "Pembrey Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.684465,
+    "lon": -4.169485
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 30 traces."
+  },
+  {
+   "name": "Traeth Ffordd",
+   "kind": "road",
+   "map": {
+    "lat": 51.682434,
+    "lon": -4.173279
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 30 traces."
+  },
+  {
+   "name": "Toft Place and Corporation Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 51.68589,
+    "lon": -4.15487
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 30 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}
