@@ -225,6 +225,15 @@ const businessOf=t=>{
   return sh?'shop':null;
 };
 const buildings=[];
+// Places of worship: most are mapped as a plain building=yes, and what they are only in another tag. (Worship in a house,
+// a shop or a school looks like that.)
+const WORSHIP=new Set(['church','chapel','cathedral','mosque','temple','synagogue','kingdom_hall','place_of_worship','meeting_house','gurdwara','shrine','gospel_hall']);
+const OTHER_SORT=new Set(['house','detached','terrace','train_station','industrial','commercial','retail','university','school','warehouse','office','apartments']);
+const isWorship=t=>WORSHIP.has(t.building)||t.amenity==='place_of_worship'&&!OTHER_SORT.has(t.building);
+// What is no house at all, and what it is drawn as (tools/centres/real/landmarks.py has the same list).
+const STRUCTURE={chimney:'chimney',cooling_tower:'chimney',storage_tank:'tank',gasometer:'tank',water_tower:'tank',silo:'silo',obelisk:'column',
+  ...Object.fromEntries(['tower','windmill','lighthouse','monument','memorial','castle','castle_wall','fort','ruins','city_gate','gatehouse','martello_tower','clock_tower','bell_tower'].map(k=>[k,'masonry']))};
+const structureOf=t=>/\b(hall|cottage|mill|house|hotel|control)\b/i.test(t.name??'')?undefined:[t.man_made,t.building,t.historic].map(v=>STRUCTURE[v]).find(Boolean);
 // Open roofs on posts (building=roof: a petrol station's canopy, a car port): not solid buildings. A petrol station's
 // is where its canopy is drawn (below).
 const roofs=[];
@@ -236,19 +245,20 @@ for(const w of ways){
   if(poly.length<3||!poly.every(p=>inside(p,20)))continue;
   const levelsTag=parseInt(w.tags['building:levels']??'',10);
   const shop=shopPoints.find(s=>insidePoly(P(s),poly));
-  const use=w.tags.shop||shop||['retail','commercial','supermarket','kiosk'].includes(b)?'shop'
+  const worship=isWorship(w.tags),structure=worship?undefined:structureOf(w.tags),tall=parseFloat(w.tags.height);
+  const use=worship?'church':structure?'structure':w.tags.shop||shop||['retail','commercial','supermarket','kiosk'].includes(b)?'shop'
     :['house','terrace','residential','detached','semidetached_house','apartments','bungalow','flats'].includes(b)?'residential'
-    :b==='office'?'office':['church','chapel','mosque','temple'].includes(b)?'church':['school','college'].includes(b)?'school'
+    :b==='office'?'office':['school','college'].includes(b)?'school'
     :['garage','garages','shed','roof','hut','carport'].includes(b)?'utility':['civic','public','hospital','train_station'].includes(b)?'civic':'other';
   const levels=Number.isFinite(levelsTag)?Math.min(20,Math.max(1,levelsTag)):use==='utility'?1:use==='shop'||b==='apartments'?3:2;
   const centre={x:poly.reduce((s,p)=>s+p.x,0)/poly.length,z:poly.reduce((s,p)=>s+p.z,0)/poly.length};
   const near=roadDistance(centre);
   const label=(w.tags.name??shop?.tags.name??w.tags.brand??shop?.tags.brand);
-  const business=businessOf(w.tags.shop||w.tags.amenity?w.tags:shop?.tags)??(use==='shop'?'shop':null);
+  const business=worship||structure?null:businessOf(w.tags.shop||w.tags.amenity?w.tags:shop?.tags)??(use==='shop'?'shop':null);
   const brand=w.tags.brand??shop?.tags.brand;
   buildings.push({id:`osm-${w.id}`,footprint:poly.map(p=>({x:r2(p.x),z:r2(p.z)})),
-    height:r2(Math.min(60,levels*3+(use==='residential'?1.4:.6))),levels,
-    heightSource:Number.isFinite(levelsTag)?'map-levels':'estimated',use,
+    height:r2(structure?tall>=2?Math.min(200,tall):Math.max(8,Math.min(20,2.8*Math.sqrt(Math.abs(poly.reduce((n,p,i)=>{const q=poly[(i+1)%poly.length];return n+p.x*q.z-q.x*p.z},0))/2))):Math.min(60,levels*3+(use==='residential'?1.4:.6))),levels,
+    heightSource:Number.isFinite(levelsTag)||structure&&tall>=2?'map-levels':'estimated',use,...(structure?{structure}:{}),...(worship&&tall>=20?{towerHeight:Math.min(200,tall)}:{}),
     ...(label?{name:label}:{}),...(business?{business}:{}),...(brand?{brand}:{}),source:'map',
     roof:use==='residential'&&poly.length===4?'pitched':'flat',detail:near>70?'low':'full'});
 }
