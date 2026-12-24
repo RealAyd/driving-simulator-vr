@@ -6,7 +6,7 @@ import {degToRad,type Location,type Road} from '../contracts';
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {QualityProfile} from '../engine/quality';
 import {onOtherCarriageway,pavementWidthAt,reservationAt,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
-import {buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
+import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {junctionMouths,mouthLane,mouthLinePoint,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
 import type {Terrain} from './terrain';
@@ -33,8 +33,8 @@ const ROAD_CELL=200;
 /** Where the sun shines (unit vector): from the south-west, about 38 degrees up. */
 export const SUN_DIRECTION=new Vector3(.5,-.62,-.6).normalize();
 
-/** Haze at the horizon (also the fog colour) and the sky overhead. */
-const SKY=new Color3(.76,.83,.88),ZENITH=new Color3(.34,.55,.82);
+/** Haze at the horizon (also the fog colour). */
+const SKY=SKIES.day.horizon;
 
 function material(scene:Scene,name:string,color:Color3,specular=.05):StandardMaterial{
   const m=new StandardMaterial(name,scene);
@@ -127,25 +127,25 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   scene.clearColor.set(SKY.r,SKY.g,SKY.b,1);
   // Light haze: distant houses fade into the sky rather than ending against it (mirrors included).
   scene.fogMode=Scene.FOGMODE_LINEAR;
-  scene.fogColor=SKY.clone();
+  scene.fogColor=beforeTone(SKY,1.4);
   scene.fogStart=180;
   scene.fogEnd=650;
   scene.ambientColor=new Color3(.3,.3,.3);
   configureTone(scene);
   const root=new TransformNode(`location-${location.id}`,scene);
-  buildSky(scene,SKY,ZENITH).parent=root;
+  buildSky(scene).parent=root;
 
-  // Sky fill (slightly blue) weaker than the sun, as on a clear day: faces away from the sun and shadows stay readable.
-  // (Sky and sun together just under 1 on level ground: the material clamps the light at 1 before the texture, so with
-  // more the sunlit and the shaded road came out the same and no shadow showed. Day values: weather.ts.)
+  // An ordinary dry day, sky fill a little stronger than the sun, so shaded walls stay readable (weather.ts has the same
+  // values for the day and changes them with the conditions). The two together just over 1 on level ground: the
+  // material clamps the light at 1 before the texture.
   const hemi=new HemisphericLight('sky-light',new Vector3(0,1,0),scene);
-  hemi.intensity=.5;
-  hemi.diffuse=new Color3(.86,.92,1);
-  hemi.groundColor=new Color3(.5,.5,.47);
+  hemi.intensity=.66;
+  hemi.diffuse=new Color3(.93,.965,1);
+  hemi.groundColor=new Color3(.74,.72,.68);
   // Afternoon sun from the south-west (shining north-east: x east, z south), low enough for shadows to model buildings
   // and cars and to reach across the road.
   const sun=new DirectionalLight('sun',SUN_DIRECTION.clone(),scene);
-  sun.intensity=.85;
+  sun.intensity=.56;
   sun.diffuse=new Color3(1,.96,.88);
 
   const tarmac=material(scene,'tarmac',new Color3(.24,.25,.27));

@@ -44,12 +44,12 @@ const PAINT:Record<SurfaceKind,Painter>={
   asphalt(img,rand){
     const broad=valueNoise(rand,6),fine=valueNoise(rand,48);
     for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
-      const v=90+(broad(x,y)-.5)*14+(fine(x,y)-.5)*10+(rand()-.5)*16;
-      put(img,x,y,v,v+1,v+3);
+      const v=108+(broad(x,y)-.5)*14+(fine(x,y)-.5)*10+(rand()-.5)*16;
+      put(img,x,y,v,v,v-1);
     }
     // Aggregate: light and dark stones a pixel or two across.
     for(let n=0;n<12000;n++){
-      const x=Math.floor(rand()*SIZE),y=Math.floor(rand()*SIZE),light=rand()<.55,v=light?112+rand()*50:42+rand()*14;
+      const x=Math.floor(rand()*SIZE),y=Math.floor(rand()*SIZE),light=rand()<.55,v=light?130+rand()*46:62+rand()*16;
       put(img,x,y,v,v,v+2);
       if(rand()<.4)put(img,x+1,y,v,v,v+2);
     }
@@ -78,7 +78,7 @@ const PAINT:Record<SurfaceKind,Painter>={
       const b=broad(x,y),c=clumps(x,y),n=rand();
       // Mown grass as it looks from a car: olive green, darker clumps, a little dry yellow (bright lime read as plastic).
       const dry=Math.max(0,b-.6)*1.6;
-      put(img,x,y,62+b*18+c*8+n*16+dry*22,92+b*20+c*18+n*22+dry*6,48+b*8+n*10);
+      put(img,x,y,80+b*18+c*8+n*16+dry*22,86+b*20+c*18+n*22+dry*6,60+b*8+n*10);
     }
   }
 };
@@ -138,7 +138,12 @@ function macroTexture(scene:Scene,kind:SurfaceKind):Texture{
         }
       }
     }
-    for(let i=0;i<N*N;i++){const v=Math.round(Math.min(1,shade[i]!)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255}
+    // (Grass is never one green: drier, yellower patches and lusher ones.)
+    const dry=kind==='grass'?valueNoise(rand,7):null;
+    for(let y=0,i=0;y<N;y++)for(let x=0;x<N;x++,i++){
+      const v=Math.min(1,shade[i]!)*255,w=dry?dry(x*k,y*k)-.5:0;
+      img.data[i*4]=Math.min(255,Math.round(v*(1+w*.2)));img.data[i*4+1]=Math.round(v);img.data[i*4+2]=Math.min(255,Math.round(v*(1-w*.3)));img.data[i*4+3]=255;
+    }
     ctx.putImageData(img,0,0);
     tex.update(true);
     tex.wrapU=tex.wrapV=Texture.WRAP_ADDRESSMODE;
@@ -183,13 +188,35 @@ export function mapWorldUVs(mesh:Mesh,kind:SurfaceKind):void{
   mesh.setVerticesData(VertexBuffer.UVKind,uv,false,2);
 }
 
+/** How a sky looks (colours as they are shown on screen). */
+export interface SkyLook{
+  horizon:Color3;zenith:Color3;
+  /** The clouds' lit and shaded sides. */
+  cloud:Color3;shade:Color3;
+  /** How much of the sky they cover (0 none, 1 all of it) and how far up they reach (0 horizon, 1 overhead). */
+  cover:number;top:number;
+  /** Colour carried a little way up from the horizon (a sunset, a town's lights): how strongly and how far. */
+  band?:{colour:Color3;strength:number;height:number};
+}
+const c3=(r:number,g:number,b:number)=>new Color3(r,g,b);
+export type SkyKind='day'|'rain'|'dusk'|'dusk-rain'|'night'|'night-rain';
+/** A bright day with fair-weather cloud; full grey cloud for rain; the last light in the west; a town's sky at night. */
+export const SKIES:Record<SkyKind,SkyLook>={
+  day:{horizon:c3(.83,.875,.905),zenith:c3(.4,.6,.84),cloud:c3(.965,.965,.97),shade:c3(.8,.82,.85),cover:.52,top:.75},
+  rain:{horizon:c3(.755,.775,.795),zenith:c3(.62,.645,.675),cloud:c3(.77,.785,.8),shade:c3(.56,.585,.615),cover:1,top:1.4},
+  dusk:{horizon:c3(.79,.69,.65),zenith:c3(.235,.315,.5),cloud:c3(.62,.53,.56),shade:c3(.36,.38,.5),cover:.5,top:.8,band:{colour:c3(.93,.7,.52),strength:.75,height:.16}},
+  'dusk-rain':{horizon:c3(.47,.485,.53),zenith:c3(.27,.295,.36),cloud:c3(.44,.455,.505),shade:c3(.26,.28,.345),cover:1,top:1.4},
+  night:{horizon:c3(.155,.145,.15),zenith:c3(.028,.04,.078),cloud:c3(.13,.122,.125),shade:c3(.055,.06,.085),cover:.5,top:.9,band:{colour:c3(.26,.205,.155),strength:.6,height:.1}},
+  'night-rain':{horizon:c3(.165,.152,.145),zenith:c3(.075,.075,.085),cloud:c3(.15,.138,.13),shade:c3(.07,.07,.08),cover:1,top:1.4}
+};
+
 /**
- * The sky's picture, top row overhead to bottom row at the horizon (u once round): the gradient from the haze to blue,
- * with fair-weather cumulus, thickest a little above the horizon and thinning overhead (where the dome's texture
- * pinches) and into the haze. Tiles round (u).
+ * A sky's picture, top row overhead to bottom row at the horizon (u once round): the gradient from the haze up, with
+ * clouds, thickest a little above the horizon and thinning overhead (where the dome's texture pinches) and into the
+ * haze. Tiles round (u).
  */
-function skyTexture(scene:Scene,horizon:Color3,zenith:Color3):DynamicTexture{
-  const W=1024,H=256,tex=new DynamicTexture('sky-dome',{width:W,height:H},scene,true);
+function skyTexture(scene:Scene,kind:SkyKind):DynamicTexture{
+  const look=SKIES[kind],W=kind==='day'?1024:512,H=kind==='day'?256:128,tex=new DynamicTexture(`sky-${kind}`,{width:W,height:H},scene,true);
   const ctx=tex.getContext() as unknown as CanvasRenderingContext2D,img=ctx.createImageData(W,H),rand=random(4721);
   // Tiling value noise on a W x H grid: `cx` cells round, `cy` up.
   const noise=(cx:number,cy:number)=>{
@@ -200,20 +227,26 @@ function skyTexture(scene:Scene,horizon:Color3,zenith:Color3):DynamicTexture{
       return (at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v;
     };
   };
-  const o=[noise(9,3),noise(22,6),noise(50,12),noise(110,24)];
+  const o=[noise(9,3),noise(22,6),noise(50,12),noise(110,24)],below=H/42,from=.76-.52*look.cover;
+  const unit=(v:number)=>Math.max(0,Math.min(1,v)),{horizon,zenith,cloud,shade,band}=look;
   for(let y=0;y<H;y++){
     // Height up the dome (0 horizon, 1 overhead), as the vertices' v (buildSky).
-    const h=1-y/(H-1),t=Math.pow(h,.55);
-    const r0=horizon.r+(zenith.r-horizon.r)*t,g0=horizon.g+(zenith.g-horizon.g)*t,b0=horizon.b+(zenith.b-horizon.b)*t;
-    const band=Math.min(1,h/.05)*Math.max(0,1-Math.max(0,h-.35)/.4);
+    const h=1-y/(H-1),t=Math.pow(h,.55),glow=band?band.strength*Math.exp(-h/band.height):0;
+    const base=[horizon.r+(zenith.r-horizon.r)*t,horizon.g+(zenith.g-horizon.g)*t,horizon.b+(zenith.b-horizon.b)*t] as const;
+    const g=[band?band.colour.r:0,band?band.colour.g:0,band?band.colour.b:0] as const;
+    // (Full cloud has no edge overhead; fair-weather cloud thins out.)
+    const reach=Math.min(1,h/.05)*Math.max(0,1-Math.max(0,h-.35)/Math.max(.1,look.top-.35));
     for(let x=0;x<W;x++){
       // Clouds stretched along the horizon (perspective), soft-edged, a little grey underneath.
       const n=o[0]!(x,y)*.5+o[1]!(x,y)*.28+o[2]!(x,y)*.14+o[3]!(x,y)*.08;
-      const c=Math.max(0,Math.min(1,(n-.49)/.16))*band;
-      const shade=1-.16*Math.max(0,Math.min(1,(o[2]!(x,y+6)-.4)*2));
-      const cr=.97*shade,cg=.97*shade,cb=.98*shade;
-      const i=(y*W+x)*4;
-      img.data[i]=Math.round((r0+(cr-r0)*c)*255);img.data[i+1]=Math.round((g0+(cg-g0)*c)*255);img.data[i+2]=Math.round((b0+(cb-b0)*c)*255);img.data[i+3]=255;
+      const c=unit((n-from)/.17)*reach*(look.cover>=1?.8:1);
+      const k=look.cover>=1?unit((o[1]!(x,y+below)*.6+o[0]!(x,y)*.4-.3)*1.7):unit((o[2]!(x,y+below)-.38)*1.4);
+      const i=(y*W+x)*4,lit=[cloud.r+(shade.r-cloud.r)*k,cloud.g+(shade.g-cloud.g)*k,cloud.b+(shade.b-cloud.b)*k];
+      for(let q=0;q<3;q++){
+        const sky=base[q]!+(g[q]!-base[q]!)*glow,over=lit[q]!+(g[q]!-lit[q]!)*glow*.6;
+        img.data[i+q]=Math.round(unit(sky+(over-sky)*c)*255);
+      }
+      img.data[i+3]=255;
     }
   }
   ctx.putImageData(img,0,0);
@@ -221,12 +254,23 @@ function skyTexture(scene:Scene,horizon:Color3,zenith:Color3):DynamicTexture{
   tex.wrapU=Texture.WRAP_ADDRESSMODE;tex.wrapV=Texture.CLAMP_ADDRESSMODE;
   return tex;
 }
+const skyPictures=new WeakMap<Scene,Map<SkyKind,DynamicTexture>>();
+/** Puts a sky on the dome (each painted once, when first wanted). */
+export function setSky(scene:Scene,kind:SkyKind):void{
+  const m=scene.getMaterialByName('sky-dome') as StandardMaterial|null;
+  if(!m)return;
+  let made=skyPictures.get(scene);
+  if(!made){made=new Map();skyPictures.set(scene,made)}
+  let t=made.get(kind);
+  if(!t||!t.getInternalTexture()){t=skyTexture(scene,kind);made.set(kind,t)}
+  m.diffuseTexture=t;
+}
 
 /**
  * Sky: a dome that follows the camera (main view and mirrors), pale haze at the horizon to blue overhead, with clouds.
  * Radius inside the mirror cameras' far plane (600 m) so the mirrors see it too.
  */
-export function buildSky(scene:Scene,horizon:Color3,zenith:Color3):Mesh{
+export function buildSky(scene:Scene):Mesh{
   const sky=CreateSphere('sky-dome',{diameter:1100,segments:16,sideOrientation:Mesh.BACKSIDE},scene);
   const p=sky.getVerticesData(VertexBuffer.PositionKind)!,uv=sky.getVerticesData(VertexBuffer.UVKind)!;
   // Round the dome as made (u), and up it by height (v: 0 at the horizon and below, 1 overhead).
@@ -235,13 +279,14 @@ export function buildSky(scene:Scene,horizon:Color3,zenith:Color3):Mesh{
   sky.setVerticesData(VertexBuffer.UVKind,uvs);
   const m=new StandardMaterial('sky-dome',scene);
   m.disableLighting=true;
-  m.diffuseTexture=skyTexture(scene,horizon,zenith);
   m.diffuseColor=Color3.Black();
-  // (Unlit: the picture times this, which weather.ts dims and tints at dusk and night.)
+  // (Unlit, and shown as painted: no exposure or tone on top.)
   m.emissiveColor=Color3.White();
+  showAsIs(m);
   m.backFaceCulling=false;
   m.fogEnabled=false;
   sky.material=m;
+  setSky(scene,'day');
   sky.isPickable=false;
   sky.applyFog=false;
   // Centred on each camera as it renders (the main view and every mirror). (Babylon's infiniteDistance left it at the
@@ -252,12 +297,26 @@ export function buildSky(scene:Scene,horizon:Color3,zenith:Color3):Mesh{
   return sky;
 }
 
-/** Filmic tone mapping and a little contrast: brighter highlights, richer shade (cheap: one pass in the materials). */
+/**
+ * Filmic tone: bright things roll off softly, dark ones stay as they are. (The one before, made for photographs of
+ * products, took a fixed amount off every dark tone: wet roads and night streets went nearly black, and grass and
+ * brick garish.) Cheap: one step in the materials.
+ */
+const TONE=1.590579;
 export function configureTone(scene:Scene):void{
   const ip=scene.imageProcessingConfiguration;
   ip.toneMappingEnabled=true;
-  // Khronos PBR Neutral: keeps colours and mid-tones as authored (ACES darkened brick and faces too much on phones).
-  ip.toneMappingType=ImageProcessingConfiguration.TONEMAPPING_KHR_PBR_NEUTRAL;
-  ip.exposure=1.16;
+  ip.toneMappingType=ImageProcessingConfiguration.TONEMAPPING_STANDARD;
+  ip.exposure=1.4;
   ip.contrast=1;
+}
+/** Shows a material's colours as they are, with no exposure or tone (a picture that already has them: the sky, a mirror). */
+export function showAsIs(material:StandardMaterial):void{
+  material.imageProcessingConfiguration=new ImageProcessingConfiguration();
+  material.imageProcessingConfiguration.isEnabled=false;
+}
+/** The colour a material must have to be shown as `c` at this exposure (the haze, which has to end up the sky's own). */
+export function beforeTone(c:Color3,exposure:number):Color3{
+  const f=(v:number)=>Math.pow(-Math.log2(1-Math.min(.97,Math.pow(v,2.2)))/TONE/exposure,1/2.2);
+  return new Color3(f(c.r),f(c.g),f(c.b));
 }

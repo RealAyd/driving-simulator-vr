@@ -1,6 +1,7 @@
 import {Color3,CreatePlane,DynamicTexture,FreeCamera,Frustum,Matrix,RenderTargetTexture,StandardMaterial,Vector3,type AbstractMesh,type Camera,type Mesh,type Scene,type TransformNode} from '../engine/babylon';
 import {localToWorld,type Pose} from '../contracts';
 import type {QualityProfile} from '../engine/quality';
+import {showAsIs} from '../world/surfaces';
 
 /** Where the camera is on the car (car-local: x right, y up, z back): over the number plate, tilted down. */
 const MOUNT={x:0,y:1.05,z:2.05},TILT=.5;
@@ -63,7 +64,7 @@ export class RearCamera{
       return list;
     };
     const mat=new StandardMaterial('rear-camera-screen',scene);
-    mat.disableLighting=true;mat.emissiveTexture=this.texture;mat.diffuseColor=Color3.Black();mat.backFaceCulling=false;
+    mat.disableLighting=true;mat.emissiveTexture=this.texture;mat.diffuseColor=Color3.Black();mat.backFaceCulling=false;showAsIs(mat);
     // ("mirror-": the mirrors never draw it.)
     this.screen=CreatePlane('mirror-rear-camera-screen',{width:ASPECT,height:1},scene);
     this.screen.material=mat;this.screen.parent=view;this.screen.isPickable=false;

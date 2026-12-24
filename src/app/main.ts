@@ -35,6 +35,7 @@ import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
 import {BusStopBoarding} from '../world/boarding';
 import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions} from '../world/weather';
+import {installNightLight} from '../world/nightLight';
 import type {Lamp} from '../world/streetscape';
 import {junctionMouths,mouthPoint} from '../world/junctionControls';
 import {layoutSignage,type SignPlan} from '../world/signage';
@@ -348,6 +349,7 @@ export async function boot():Promise<void>{
   // rate; never as coarse as one device pixel in three, which was too blurry.)
   const sharpness=quality.id==='phone'?new AdaptiveScale(quality.hardwareScaling,2.5,{cap:new URLSearchParams(location.search).get('fps')!=='60'?FRAME_CAP:0}):null;
 
+  installNightLight();
   const scene=new Scene(engine);
   configureScene(scene);
   // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's own choice, else by day
@@ -369,7 +371,11 @@ export async function boot():Promise<void>{
   let conditions:Conditions=askedConditions??(followsWeather()?{time:'day',rain:false}:conditionsFromName(savedConditions()));
   let streetLamps:readonly Lamp[]=[];
   let conditionsCar:TransformNode|null=null;
-  const applyConditions=()=>{if(conditionsCar)weather.apply(conditions,streetLamps,conditionsCar)};
+  const applyConditions=()=>{
+    if(conditionsCar)weather.apply(conditions,streetLamps);
+    // (Changed to dark part-way through a drive: the headlights come on, as they are at the start of one.)
+    if(conditions.time!=='day'&&runtime)carControls.switchOn('dipped');
+  };
   /** By day; rain from the forecast for this hour there (dry when it cannot be had). */
   const followWeather=async(at:{lat:number;lon:number})=>{
     weatherAt=at;
@@ -3589,7 +3595,7 @@ export async function boot():Promise<void>{
     const dt=frameMs/1000;
     pollController();
     if(conditions.rain)weather.update(camera.position,performance.now()/1000);
-    weather.setHeadlights(carControls.isOn('main-beam')?'main':carControls.isOn('dipped')?'dipped':'off');
+    weather.follow({x:vehicle.state.position.x,z:vehicle.state.position.z,heading:vehicle.state.heading},carControls.isOn('main-beam')?'main':carControls.isOn('dipped')?'dipped':'off');
     if(!byId('exercise-detail').hidden)refreshDriveButton();
     framePreview();
     if(session.state==='running'&&runtime){

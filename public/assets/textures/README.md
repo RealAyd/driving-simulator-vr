@@ -4,8 +4,8 @@ CC0 photo textures for the roads, pavements, kerbs, verges, brick and roofs (src
 public domain (CC0 1.0): no attribution is required; the authors are credited here anyway. Shipped with the app; nothing
 is fetched from these sites at run time.
 
-Made from the 1K JPEG downloads by `tools/assets/textures/prepare_textures.py`: colour maps brought to the colour and
-brightness of the procedural textures they replace (brick and roof to light grey, tinted per house by vertex colour),
+Made from the 1K JPEG downloads by `tools/assets/textures/prepare_textures.py`: colour maps brought to the colour of the
+real thing in ordinary daylight (worn mid-grey tarmac, olive mown grass; brick and roof to light grey, tinted per house by vertex colour),
 the kerb given block joints every 0.9 m, the asphalt's detail doubled; colour maps 1024 px, normal maps (OpenGL
 convention) 512 px, all WebP.
 

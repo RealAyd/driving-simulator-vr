@@ -3,6 +3,19 @@ import {Color3,CreateBox,CreatePlane,DynamicTexture,Matrix,Mesh,Ray,StandardMate
 /** UK L plate (learner): a red L on a white square, about 18 cm a side (drawn a little larger, to read at a distance). */
 const SIZE=.24;
 
+/** The body's outline in the car's own frame, whichever way the car is facing when it is measured. */
+export function outlineOf(body:TransformNode,parent:TransformNode):{lo:Vector3;hi:Vector3;toLocal:Matrix}{
+  parent.computeWorldMatrix(true);body.computeWorldMatrix(true);
+  const toLocal=Matrix.Invert(parent.getWorldMatrix()),lo=new Vector3(Infinity,Infinity,Infinity),hi=new Vector3(-Infinity,-Infinity,-Infinity);
+  // Part by part, from each one's own box: a box round the whole car along the map's axes grows as the car turns.
+  for(const m of body.getChildMeshes(false)){
+    if(!m.getTotalVertices())continue;
+    const own=m.computeWorldMatrix(true).multiply(toLocal);
+    for(const c of m.getBoundingInfo().boundingBox.vectors){const p=Vector3.TransformCoordinates(c,own);lo.minimizeInPlace(p);hi.maximizeInPlace(p)}
+  }
+  return {lo,hi,toLocal};
+}
+
 /**
  * L plates on the front and back of the learner's car body (as the law requires when a learner drives), at bumper
  * height, and a driving-school roof box with an L each way: placed on the body's own outline, so they suit whichever
@@ -13,14 +26,7 @@ export function addLPlates(body:TransformNode):TransformNode{
   const scene=body.getScene(),parent=body.parent as TransformNode;
   const node=new TransformNode('l-plates',scene);
   node.parent=parent;
-  // The body's outline in the car's own frame.
-  parent.computeWorldMatrix(true);body.computeWorldMatrix(true);
-  for(const m of body.getChildMeshes(false))m.computeWorldMatrix(true);
-  const {min,max}=body.getHierarchyBoundingVectors(true);
-  const toLocal=Matrix.Invert(parent.getWorldMatrix());
-  const corners=[0,1,2,3,4,5,6,7].map(i=>Vector3.TransformCoordinates(new Vector3(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z),toLocal));
-  const lo=new Vector3(Math.min(...corners.map(c=>c.x)),Math.min(...corners.map(c=>c.y)),Math.min(...corners.map(c=>c.z)));
-  const hi=new Vector3(Math.max(...corners.map(c=>c.x)),Math.max(...corners.map(c=>c.y)),Math.max(...corners.map(c=>c.z)));
+  const {lo,hi,toLocal}=outlineOf(body,parent);
 
   const texture=new DynamicTexture('l-plate-texture',{width:128,height:128},scene,true);
   const ctx=texture.getContext() as CanvasRenderingContext2D;

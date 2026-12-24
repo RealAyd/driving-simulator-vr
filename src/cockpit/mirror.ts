@@ -4,6 +4,7 @@ import {
   type AbstractMesh,type Mesh,type Scene,type TransformNode
 } from '../engine/babylon';
 import type {QualityProfile} from '../engine/quality';
+import {showAsIs} from '../world/surfaces';
 
 /**
  * A functioning mirror: a camera in the same world renders what is behind
@@ -156,6 +157,7 @@ export class Mirror{
     this.material.emissiveTexture=this.texture;
     this.material.diffuseColor=Color3.Black();
     this.material.backFaceCulling=false;
+    showAsIs(this.material);
     // Rounded corners (cut into the geometry: no extra cost per frame).
     const radius=spec.id==='interior'?spec.height*.45:.03;
 

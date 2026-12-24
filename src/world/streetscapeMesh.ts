@@ -6,7 +6,8 @@ import {brickTexture,detailTexture,REGIONS,roofTexture,type Region} from './scen
 import {applyPhoto} from './photoTextures';
 import {shopDisplay,shopfrontVariant} from '../assets/ukShopfronts';
 import {CellStream,type StreamRange} from './cellStream';
-import {planHouseModels,type HouseModels,type HousePlacement} from './houseModels';
+import {hashOf,planHouseModels,type HouseModels,type HousePlacement} from './houseModels';
+import {isDark} from './nightLight';
 import {planStreetKit,type GroundAt,type KitPlacement,type StreetKit} from './streetKit';
 
 /**
@@ -120,7 +121,16 @@ const regionFace=(r:Region,colour:RGB)=>(g:Geometry,q:[V3,V3,V3,V3],out:V3)=>g.r
 /** Brick faces tiled by their size in metres. */
 const brickFace=(colour:RGB)=>(g:Geometry,q:[V3,V3,V3,V3],out:V3,w:number,h:number)=>g.polygon(q,[[0,0],[w/BRICK_TILE,0],[w/BRICK_TILE,h/BRICK_TILE],[0,h/BRICK_TILE]],colour,out);
 
-interface Builders{brick:Geometry;roof:Geometry;detail:Geometry}
+interface Builders{brick:Geometry;roof:Geometry;detail:Geometry;
+  /** Windows with a light on, drawn after dark only: light added to the window under it. */
+  lights:Geometry}
+/** The colours of light in a window: table lamps, a bright kitchen, a television. */
+const LIT:readonly RGB[]=[[.72,.5,.27],[.8,.61,.37],[.64,.42,.21],[.8,.71,.54],[.72,.5,.27],[.3,.38,.52]],SHOP_LIT:RGB=[.5,.46,.38];
+/** The light in a window after dark, or none: about `share` of them, the same ones every time. */
+function lit(window:string,share:number):RGB|null{
+  const h=hashOf(`${window}-light`);
+  return h%1000<share*1000?LIT[(h>>>12)%LIT.length]!:null;
+}
 
 /** One house: walls, roof, chimneys, windows, doors, sills, bays and porch canopies. */
 function house(b:Builders,h:House):void{
@@ -197,6 +207,8 @@ function house(b:Builders,h:House):void{
   const front=.015;
   const windowAt=(u:number,sill:number,w:number,hgt:number,v=0)=>{
     b.detail.regionQuad([P(u-w/2,v+front,sill),P(u+w/2,v+front,sill),P(u+w/2,v+front,sill+hgt),P(u-w/2,v+front,sill+hgt)],REGIONS.window,[1,1,1],out(0,1));
+    const glow=lit(`${h.id},${u.toFixed(1)},${sill.toFixed(1)}`,.42);
+    if(glow)b.lights.flat([P(u-w/2+.05,v+front+.01,sill+.05),P(u+w/2-.05,v+front+.01,sill+.05),P(u+w/2-.05,v+front+.01,sill+hgt-.05),P(u-w/2+.05,v+front+.01,sill+hgt-.05)],glow,out(0,1));
     // Sill: front and top faces only (the rest is never seen).
     const sw=w/2+.08;
     b.detail.flat([P(u-sw,v+.12,sill-.07),P(u+sw,v+.12,sill-.07),P(u+sw,v+.12,sill),P(u-sw,v+.12,sill)],COLOURS.stone,out(0,1));
@@ -364,6 +376,8 @@ function townBuilding(b:Builders,t:TownBuilding):void{
     const plain=t.detail==='low';
     const windowAt=(s:number,sill:number,width=1.2,height=1.45)=>{
       b.detail.regionQuad(q(s-width/2,s+width/2,sill,sill+height,f),REGIONS.window,[1,1,1],o);
+      const glow=lit(`${t.id},${u.toFixed(1)},${s.toFixed(1)},${sill.toFixed(1)}`,t.use==='residential'?.42:t.use==='shop'||t.use==='office'?.25:.08);
+      if(glow)b.lights.flat(q(s-width/2+.05,s+width/2-.05,sill+.05,sill+height-.05,f+.01),glow,o);
       if(!plain)b.detail.flat(q(s-width/2-.08,s+width/2+.08,sill-.08,sill,.06),COLOURS.stone,o);
     };
     if(w.front){
@@ -419,6 +433,7 @@ function townBuilding(b:Builders,t:TownBuilding):void{
         // Glazing: each pane shows the business's window display (shopDisplay: from its mapped name).
         const panes=Math.max(1,Math.round((g1-g0)/variant.mullionSpacing));
         const display=REGIONS[shopDisplay(t.name,t.id,k)];
+        if(lit(`${t.id},${k}`,.8))b.lights.flat(q(g0,g1,y0+variant.stallHeight,y0+2.7,f+.012),SHOP_LIT,o);
         for(let m=0;m<panes;m++)b.detail.regionQuad(q(g0+(g1-g0)*m/panes,g0+(g1-g0)*(m+1)/panes,y0+variant.stallHeight,y0+2.7,f),display,[1,1,1],o);
         for(let m=1;m<panes;m++){
           const s=g0+(g1-g0)*m/panes;
@@ -661,6 +676,10 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     m.freeze();
     return m;
   };
+  // (Unlit, added to the window under it: weather.ts shows these after dark.)
+  const windowLights=new StandardMaterial('window-lights',scene);
+  windowLights.disableLighting=true;windowLights.diffuseColor=Color3.Black();windowLights.specularColor=Color3.Black();windowLights.emissiveColor=Color3.White();
+  windowLights.alphaMode=1;windowLights.transparencyMode=2;windowLights.alpha=.999;windowLights.disableDepthWrite=true;windowLights.zOffset=-2;
   const materials=[material('scenery-brick',null),material('scenery-roof',null),material('scenery-detail',detailTexture(scene))];
   // Brick and roof slates: CC0 photos in light grey (photoTextures.ts), the drawn textures until they load. The brick
   // photo has 6 bricks by 20 courses, the drawn brick's 0.9 m repeat 4 by 12; the slates' photo covers 1.5 m, the drawn
@@ -669,7 +688,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   applyPhoto(materials[1]!,'roof',1/1.5,()=>roofTexture(scene),{anisotropy:4,ownsFallback:true});
   const cells=new CellStream(CHUNK,work.keys(),function*(key){
     // (A step for each house or item, and one for each of the section's three meshes.)
-    const b:Builders={brick:new Geometry(),roof:new Geometry(),detail:new Geometry()};
+    const b:Builders={brick:new Geometry(),roof:new Geometry(),detail:new Geometry(),lights:new Geometry()};
     for(const draw of work.get(key)!){draw(b);yield}
     const meshes:Mesh[]=[];
     for(const [g,kind,mat] of [[b.brick,'brick',materials[0]!],[b.roof,'roof',materials[1]!],[b.detail,'detail',materials[2]!]] as const){
@@ -680,6 +699,9 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
       yield;
     }
     const placed=modelHouses.get(key);
+    if(placed&&houseModels)houseModels.lights(placed,(points,out,window)=>{const glow=lit(window,.42);if(glow)b.lights.flat(points,glow,out)});
+    const lights=b.lights.mesh(`streetscape-lights-${key}`,scene,windowLights,parent);
+    if(lights){lights.isVisible=isDark();meshes.push(lights)}
     if(placed&&houseModels)meshes.push(...houseModels.build(`streetscape-houses-${key}`,placed,parent,houseMaterials??=houseModels.materials()));
     const kitHere=kitPlaced.get(key);
     if(kitHere&&kit)meshes.push(...kit.build(`streetscape-kit-${key}`,kitHere,parent,kitMaterials??=kit.materials()));
@@ -695,7 +717,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     built:key=>cells.has(key),
     dispose(){
       cells.dispose();
-      for(const m of [...materials,...houseMaterials??[],...kitMaterials?.values()??[]]){m.diffuseTexture?.dispose();m.bumpTexture?.dispose();m.dispose()}
+      for(const m of [windowLights,...materials,...houseMaterials??[],...kitMaterials?.values()??[]]){m.diffuseTexture?.dispose();m.bumpTexture?.dispose();m.dispose()}
     }
   };
 }

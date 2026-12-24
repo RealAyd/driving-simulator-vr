@@ -122,6 +122,70 @@ export function planHouseModels(layout:StreetLayout|null,models:number,skip:Read
   return plan;
 }
 
+/** Each shape's front windows (metres, as the model stands: left, right, bottom, top): those with a light on after dark
+ * glow (`lights`). */
+const WINDOWS:Readonly<Record<string,ReadonlyArray<readonly [number,number,number,number]>>>={
+  'terrace-1':[[-3.36,.69,.86,3.17],[-3,.14,4.89,6.6],[2.31,3.43,4.89,6.6]],
+  'terrace-2':[[-3.4,.71,1,3.07],[-3.11,.21,4.93,6.64]],
+  'terrace-3':[[-3.97,.86,1.07,3.07],[-3.17,.17,4.74,6.46]],
+  'terrace-5':[[-3.36,.69,.89,3.17],[-3.36,.69,4.5,6]],
+  'terrace-6':[[-2.54,.57,1.36,2.93],[-2.54,.31,4.74,6.14]],
+  'terrace-8':[[-3.4,.71,.93,3.21],[-3.07,.17,4.69,6.4],[2.11,3.26,4.69,6.4]]
+};
+type Point3=[number,number,number];
+/** The parts of a shape's front inside one of its windows: pieces of its own faces (a bay's too), a little proud of them. */
+function windowPanes(shape:Shape,[x0,x1,y0,y1]:readonly [number,number,number,number]):Array<{points:Point3[];out:Point3}>{
+  const out:Array<{points:Point3[];out:Point3;area:number}>=[],P=shape.positions;
+  const area=(p:readonly Point3[])=>Math.abs(p.reduce((sum,a,k)=>{const b=p[(k+1)%p.length]!;return sum+a[0]*b[1]-b[0]*a[1]},0))/2;
+  for(let t=0;t<shape.indices.length;t+=3){
+    const i=[0,1,2].map(k=>shape.indices[t+k]!*3);
+    let q=i.map(k=>[P[k]!,P[k+1]!,P[k+2]!] as Point3);
+    // The face's own direction, from its corners and taken outwards: the stored ones are not to be trusted.
+    const [a,b,c]=q as [Point3,Point3,Point3],e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]] as const,g=[c[0]-a[0],c[1]-a[1],c[2]-a[2]] as const;
+    let n:Point3=[e[1]*g[2]-e[2]*g[1],e[2]*g[0]-e[0]*g[2],e[0]*g[1]-e[1]*g[0]];
+    const l=Math.hypot(...n)*(n[2]<0?-1:1);
+    if(!l)continue;
+    n=[n[0]/l,n[1]/l,n[2]/l];
+    if(n[2]<.3||Math.abs(n[1])>.3)continue;
+    for(const [axis,limit,sign] of [[0,x0,1],[0,x1,-1],[1,y0,1],[1,y1,-1]] as const){
+      const cut:Point3[]=[];
+      for(let k=0;k<q.length;k++){
+        const p=q[k]!,r=q[(k+1)%q.length]!,dp=(p[axis]-limit)*sign,dr=(r[axis]-limit)*sign;
+        if(dp>=0)cut.push(p);
+        if(dp>=0!==dr>=0){const f=dp/(dp-dr);cut.push([p[0]+(r[0]-p[0])*f,p[1]+(r[1]-p[1])*f,p[2]+(r[2]-p[2])*f])}
+      }
+      q=cut;
+    }
+    if(q.length<3)continue;
+    // Pieces of one flat face are joined: drawn apart, their shared edge would show as a seam of light.
+    const flat=out.find(f=>f.out[0]*n[0]+f.out[1]*n[1]+f.out[2]*n[2]>.999&&Math.abs(f.points[0]![0]*n[0]+f.points[0]![1]*n[1]+f.points[0]![2]*n[2]-(q[0]![0]*n[0]+q[0]![1]*n[1]+q[0]![2]*n[2]))<.01);
+    if(flat){flat.points.push(...q);flat.area+=area(q)}else out.push({points:q,out:n,area:area(q)});
+  }
+  // (Glass only: a frame's bars, joined, would make a pane that is not there.)
+  const faces=out.map(f=>({out:f.out,points:outline(f.points,f.out),area:f.area})).filter(f=>f.area>.1&&f.area>.8*area(f.points));
+  // (The wall carries on behind some windows: only the face in front.)
+  return faces.filter(f=>!faces.some(o=>o.out[2]>.99&&f.out[2]>.99&&o.points[0]![2]>f.points[0]![2]+.02&&area(o.points)>.8*area(f.points)))
+    .map(f=>({out:f.out,points:f.points.map((p):Point3=>[p[0]+f.out[0]*.015,p[1],p[2]+f.out[2]*.015])}));
+}
+/** The outline round points on one upright face. */
+function outline(points:readonly Point3[],n:Point3):Point3[]{
+  const l=Math.hypot(n[0],n[2])||1,at=(p:Point3)=>[p[0]*n[2]/l-p[2]*n[0]/l,p[1]] as const;
+  const sorted=[...points].sort((a,b)=>at(a)[0]-at(b)[0]||a[1]-b[1]);
+  const half=(list:readonly Point3[])=>{
+    const h:Point3[]=[];
+    for(const p of list){
+      while(h.length>1){
+        const [ax,ay]=at(h[h.length-2]!),[bx,by]=at(h[h.length-1]!),[px,py]=at(p);
+        if((bx-ax)*(py-ay)-(by-ay)*(px-ax)>1e-6)break;
+        h.pop();
+      }
+      h.push(p);
+    }
+    return h.slice(0,-1);
+  };
+  return [...half(sorted),...half([...sorted].reverse())];
+}
+
 /** A model's triangles as loaded (positions, normals, texture coordinates). */
 interface Shape{positions:Float32Array|number[];normals:Float32Array|number[];uvs:Float32Array|number[];indices:ArrayLike<number>}
 
@@ -176,6 +240,27 @@ export class HouseModels{
       material.backFaceCulling=true;
       return material;
     });
+  }
+
+  private readonly panes=new Map<string,ReturnType<typeof windowPanes>[]>();
+  /** These houses' front windows, one at a time: `add(points, out, window)` for each piece (`window`: which one it is). */
+  lights(placements:readonly HousePlacement[],add:(points:Point3[],out:Point3,window:string)=>void):void{
+    for(const p of placements){
+      const model=this.models[p.model];
+      if(!model)continue;
+      const shape=model.spec.id.slice(0,-1),key=`${shape}${p.mirrored?'-m':''}`;
+      let windows=this.panes.get(key);
+      if(!windows){
+        windows=(WINDOWS[shape]??[]).map(w=>windowPanes(model.shape,w));
+        if(p.mirrored)windows=windows.map(w=>w.map(f=>({out:[-f.out[0],f.out[1],f.out[2]],points:f.points.map(([x,y,z]):Point3=>[-x,y,z])})));
+        this.panes.set(key,windows);
+      }
+      const c=p.out.z,sn=p.out.x,turn=(x:number,z:number)=>[x*c+z*sn,-x*sn+z*c] as const;
+      windows.forEach((w,k)=>{for(const f of w){
+        const [ox,oz]=turn(f.out[0],f.out[2]);
+        add(f.points.map(([x,y,z])=>{const [a,b]=turn(x*p.sx,(z-model.spec.front)*p.sz);return [p.x+a,p.y+y*p.sy,p.z+b]}),[ox,0,oz],`${p.x.toFixed(1)},${p.z.toFixed(1)},${k}`);
+      }});
+    }
   }
 
   /** One mesh per model for these houses (a section of the street), under `parent`, drawn with `materials()`. */
