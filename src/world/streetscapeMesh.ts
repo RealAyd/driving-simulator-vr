@@ -5,9 +5,12 @@ import {rollerDoors,type Obelisk,type TownBuilding} from './townscape';
 import {brickTexture,detailTexture,REGIONS,roofTexture,type Region} from './sceneryTextures';
 import {applyPhoto} from './photoTextures';
 import {shopDisplay,shopfrontVariant} from '../assets/ukShopfronts';
+import {CAR_MODELS,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {CellStream,type StreamRange} from './cellStream';
 import {hashOf,planHouseModels,type HouseModels,type HousePlacement} from './houseModels';
 import {isDark} from './nightLight';
+import {triangulate} from './polygons';
+import {churchMesh,structureMesh} from './churchMesh';
 import {planStreetKit,type GroundAt,type KitPlacement,type StreetKit} from './streetKit';
 
 /**
@@ -122,7 +125,7 @@ const regionFace=(r:Region,colour:RGB)=>(g:Geometry,q:[V3,V3,V3,V3],out:V3)=>g.r
 /** Brick faces tiled by their size in metres. */
 const brickFace=(colour:RGB)=>(g:Geometry,q:[V3,V3,V3,V3],out:V3,w:number,h:number)=>g.polygon(q,[[0,0],[w/BRICK_TILE,0],[w/BRICK_TILE,h/BRICK_TILE],[0,h/BRICK_TILE]],colour,out);
 
-interface Builders{brick:Geometry;roof:Geometry;detail:Geometry;
+export interface Builders{brick:Geometry;roof:Geometry;detail:Geometry;
   /** Windows with a light on, drawn after dark only: light added to the window under it. */
   lights:Geometry}
 /** The colours of light in a window: table lamps, a bright kitchen, a television. */
@@ -310,34 +313,21 @@ function streetItem(g:Geometry,{kind,x,z,y,heading}:StreetItem):void{
   else prism(g,x,z,y,8.4,.14,.1,[.42,.35,.29],6);
 }
 
-/** Triangles of a simple polygon in the ground plane (ear clipping); indices into `ring`. */
-export function triangulate(ring:readonly Vec2[]):number[]{
-  const area=ring.reduce((s,p,i)=>{const q=ring[(i+1)%ring.length]!;return s+p.x*q.z-q.x*p.z},0)/2;
-  const idx=ring.map((_,i)=>i);
-  if(area<0)idx.reverse();
-  const cross=(a:Vec2,b:Vec2,c:Vec2)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
-  const inTri=(p:Vec2,a:Vec2,b:Vec2,c:Vec2)=>cross(a,b,p)>=0&&cross(b,c,p)>=0&&cross(c,a,p)>=0;
-  const out:number[]=[];
-  let guard=0;
-  while(idx.length>3&&guard++<10000){
-    let clipped=false;
-    for(let i=0;i<idx.length;i++){
-      const ia=idx[(i+idx.length-1)%idx.length]!,ib=idx[i]!,ic=idx[(i+1)%idx.length]!;
-      const a=ring[ia]!,b=ring[ib]!,c=ring[ic]!;
-      if(cross(a,b,c)<=1e-9)continue;
-      if(idx.some(j=>j!==ia&&j!==ib&&j!==ic&&inTri(ring[j]!,a,b,c)))continue;
-      out.push(ia,ib,ic);idx.splice(i,1);clipped=true;break;
-    }
-    if(!clipped)break;
-  }
-  if(idx.length===3)out.push(idx[0]!,idx[1]!,idx[2]!);
-  return out;
-}
-
 /** A flat, horizontal polygon (any simple shape) at height y, facing up. */
 function flatArea(g:Geometry,ring:readonly Vec2[],y:number,colour:RGB):void{
   const tris=triangulate(ring);
   for(let i=0;i<tris.length;i+=3)g.flat([tris[i]!,tris[i+1]!,tris[i+2]!].map(k=>[ring[k]!.x,y,ring[k]!.z] as V3),colour,[0,1,0]);
+}
+
+/** How high a shop's doorway is (metres). */
+const DOORWAY=2.3;
+/** The doors along a shop front `length` metres long, one to each unit of about 5.5 m: from, to (metres along the wall). */
+function shopDoors(id:string,length:number):Array<{from:number;to:number;variant:ReturnType<typeof shopfrontVariant>}>{
+  const units=Math.max(1,Math.round(length/5.5)),wide=length/units;
+  return Array.from({length:units},(_,k)=>{
+    const variant=shopfrontVariant(id,k,wide),from=variant.doorSide==='left'?k*wide+.35:(k+1)*wide-1.35;
+    return {variant,from,to:from+1};
+  });
 }
 
 /**
@@ -345,6 +335,8 @@ function flatArea(g:Geometry,ring:readonly Vec2[],y:number,colour:RGB):void{
  * and flat roof, windows on each storey, and shopfronts on the ground floor where the layout says so.
  */
 function townBuilding(b:Builders,t:TownBuilding):void{
+  if(t.church){churchMesh(b,t);return}
+  if(t.structure){structureMesh(b,t);return}
   const y0=t.y,H=y0+t.height;
   const pitched=t.roof==='pitched'&&t.ring.length===4&&t.walls.length===4;
   const brick=t.palette.endsWith('brick'),sheet=t.palette.startsWith('sheet'),plinth=sheet&&hashOf(t.id)%3?Math.min(2,t.height*.3):0;
@@ -357,13 +349,18 @@ function townBuilding(b:Builders,t:TownBuilding):void{
     // Point `s` metres along the wall, `off` metres in front of it, at height h.
     const P=(s:number,h:number,off=0):V3=>[w.a.x+dir.x*s+w.out.x*off,h,w.a.z+dir.z*s+w.out.z*off];
     const q=(s0:number,s1:number,h0:number,h1:number,off:number):[V3,V3,V3,V3]=>[P(s0,h0,off),P(s1,h0,off),P(s1,h1,off),P(s0,h1,off)];
-    const quad=q(0,len,y0,H,0);
+    // (A shop's doors stand back from the wall: it is left open in front of them.)
+    const doors=w.shopfront?shopDoors(t.id,len):[];
+    const pieces:Array<[number,number,number,number]>=doors.length?[...[0,...doors.map(d=>d.to)].map((from,i):[number,number,number,number]=>[from,doors[i]?.from??len,y0,y0+DOORWAY]),[0,len,y0+DOORWAY,H]]:[[0,len,y0,H]];
     if(sheet){
       if(plinth)b.brick.polygon(q(0,len,y0,y0+plinth,.05),[[u/BRICK_TILE,0],[(u+len)/BRICK_TILE,0],[(u+len)/BRICK_TILE,plinth/BRICK_TILE],[u/BRICK_TILE,plinth/BRICK_TILE]],COLOURS['buff-brick'],o);
       if(t.detail==='low'&&!w.facesRoad)b.detail.flat(q(0,len,y0+plinth,H,0),colour,o);
       else for(let k=0,n=Math.ceil(len/SHEET_WIDTH);k<n;k++)b.detail.regionQuad(q(k*len/n,(k+1)*len/n,y0+plinth,H,0),REGIONS.cladding,colour,o);
-    }else if(brick)b.brick.polygon(quad,[[u/BRICK_TILE,0],[(u+len)/BRICK_TILE,0],[(u+len)/BRICK_TILE,t.height/BRICK_TILE],[u/BRICK_TILE,t.height/BRICK_TILE]],colour,o);
-    else b.detail.flat(quad,colour,o);
+    }else for(const [s0,s1,h0,h1] of pieces){
+      const quad=q(s0,s1,h0,h1,0),[u0,u1,v0,v1]=[(u+s0)/BRICK_TILE,(u+s1)/BRICK_TILE,(h0-y0)/BRICK_TILE,(h1-y0)/BRICK_TILE];
+      if(brick)b.brick.polygon(quad,[[u0,v0],[u1,v0],[u1,v1],[u0,v1]],colour,o);
+      else b.detail.flat(quad,colour,o);
+    }
     u+=len;
     // Parapet coping (flat roofs).
     if(!pitched)b.detail.flat(q(0,len,H-.22,H,.04),sheet?COLOURS['sheet-dark']:COLOURS.stone,o);
@@ -376,11 +373,6 @@ function townBuilding(b:Builders,t:TownBuilding):void{
     if(t.use==='parking'){
       // Open decks: a dark opening along each level, with the deck edge between.
       for(let l=0;l<t.levels;l++)b.detail.flat(q(.4,len-.4,y0+l*3+1.05,y0+l*3+2.5,f),COLOURS.opening,o);
-      continue;
-    }
-    if(t.use==='church'){
-      const n=Math.floor(len/4);
-      for(let i=0;i<n;i++){const s=(i+.5)*len/n;b.detail.regionQuad(q(s-.55,s+.55,y0+2.2,y0+6.6,f),REGIONS.window,[1,1,1],o)}
       continue;
     }
     // (Far from the centre, no stone sills or door surrounds: they are not made out from the road there.)
@@ -411,8 +403,7 @@ function townBuilding(b:Builders,t:TownBuilding):void{
       continue;
     }
     const bays=Math.floor((len-.8)/2.8);
-    if(bays<1)continue;
-    for(let level=0;level<t.levels;level++){
+    for(let level=0;bays>0&&level<t.levels;level++){
       const sill=y0+level*STOREY+.95;
       if(sill+1.6>H-.2)break;
       if(level===0&&w.shopfront)continue;
@@ -420,24 +411,18 @@ function townBuilding(b:Builders,t:TownBuilding):void{
     }
     if(w.shopfront){
       // Shop units about 5.5 m wide: stall riser, glazing with mullions, a door, a fascia and cornice.
-      const units=Math.max(1,Math.round(len/5.5)),uw=len/units;
+      const units=doors.length,uw=len/units;
       const fascia=hex(t.fascia);
       b.detail.flat(q(.1,len-.1,y0+2.85,y0+3.5,.06),fascia,o);
       b.detail.flat(q(.05,len-.05,y0+3.5,y0+3.62,.1),COLOURS.stone,o);
-      for(let k=0;k<units;k++){
-        const s0=k*uw+.2,s1=(k+1)*uw-.2;
-        const variant=shopfrontVariant(t.id,k,uw);
-        const doorLeft=variant.doorSide==='left';
-        const d0=doorLeft?s0+.15:s1-1.15,d1=d0+1;
-        // A recessed entrance and side return provide real parallax, including in mirrors.
+      for(const [k,{variant,from:d0,to:d1}] of doors.entries()){
+        const s0=k*uw+.2,s1=(k+1)*uw-.2,doorLeft=variant.doorSide==='left',back=-variant.recess,top=y0+DOORWAY;
+        // The doorway: the door at the back of it, its sides and its ceiling.
         // The mapped building footprint and its collider remain unchanged.
-        const recess=variant.recess;
-        b.detail.regionQuad(q(d0,d1,y0,y0+2.3,f-recess),REGIONS.door,fascia,o);
-        if(recess>.1){
-          b.detail.flat([P(d0,y0,f),P(d0,y0,f-recess),P(d0,y0+2.3,f-recess),P(d0,y0+2.3,f)],COLOURS.stone,[-dir.x,0,-dir.z],true);
-          b.detail.flat([P(d1,y0,f-recess),P(d1,y0,f),P(d1,y0+2.3,f),P(d1,y0+2.3,f-recess)],COLOURS.stone,[dir.x,0,dir.z],true);
-          b.detail.flat([P(d0,y0+2.3,f),P(d1,y0+2.3,f),P(d1,y0+2.3,f-recess),P(d0,y0+2.3,f-recess)],COLOURS.stone,[0,-1,0],true);
-        }
+        b.detail.regionQuad(q(d0,d1,y0,top,back),REGIONS.door,fascia,o);
+        b.detail.flat([P(d0,y0),P(d0,y0,back),P(d0,top,back),P(d0,top)],COLOURS.stone,[dir.x,0,dir.z]);
+        b.detail.flat([P(d1,y0,back),P(d1,y0),P(d1,top),P(d1,top,back)],COLOURS.stone,[-dir.x,0,-dir.z]);
+        b.detail.flat([P(d0,top),P(d1,top),P(d1,top,back),P(d0,top,back)],COLOURS.stone,[0,-1,0]);
         const g0=doorLeft?d1+.1:s0,g1=doorLeft?s1:d0-.1;
         if(g1-g0<.4)continue;
         b.detail.flat(q(g0,g1,y0,y0+variant.stallHeight,f),fascia,o);
@@ -462,6 +447,13 @@ function townBuilding(b:Builders,t:TownBuilding):void{
   if(pitched){pitchedRoof(b,t,colour,brick,sheet);return}
   // Flat roof (seen from above and in distant mirror views).
   flatArea(b.detail,t.ring,H-.25,COLOURS.felt);
+}
+
+/** One building's faces by themselves, with nothing drawn (tests). */
+export function buildingGeometry(t:TownBuilding):Builders{
+  const b:Builders={brick:new Geometry(),roof:new Geometry(),detail:new Geometry(),lights:new Geometry()};
+  townBuilding(b,t);
+  return b;
 }
 
 /** A store's way in (a supermarket, a retail shed): the middle of the wall glazed, sliding doors in it, a canopy over it.
@@ -572,6 +564,11 @@ function obelisk(g:Geometry,m:Obelisk):void{
 }
 
 export interface ParkedFootprint{x:number;z:number;y:number;heading:number;width:number;length:number}
+/** The parked cars' outlines as they are drawn (smaller than their models: carSpecs.ts). */
+export const parkedFootprints=(cars:ReadonlyArray<{model:CarModelId;x:number;z:number;y:number;heading:number}>):ParkedFootprint[]=>
+  cars.map(c=>{const {width,length}=parkedSize(CAR_MODELS[c.model]);return {x:c.x,z:c.z,y:c.y,heading:c.heading,width,length}});
+/** The shade under a parked car: inside the body's outline, so it reads as shade and not as a slab the car stands on. */
+export const shadeSize=(c:{width:number;length:number})=>({width:c.width-.24,length:c.length-.4});
 /** A parked panel van (project-owned geometry), filling its width × length × height box. */
 export interface VanFootprint extends ParkedFootprint{height:number;colour:string}
 
@@ -720,8 +717,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   for(const c of [...parked,...vans])at(c.x,c.z,b=>{
     const f={x:Math.sin(c.heading),z:-Math.cos(c.heading)},a={x:-f.z,z:f.x};
     const P=(u:number,v:number):V3=>[c.x+a.x*u+f.x*v,c.y+.004,c.z+a.z*u+f.z*v];
-    // Inside the body's outline, so it reads as shade under the car and not as a slab it stands on.
-    const w=c.width/2-.12,l=c.length/2-.2;
+    const shade=shadeSize(c),w=shade.width/2,l=shade.length/2;
     b.detail.flat([P(-w,-l),P(w,-l),P(w,l),P(-w,l)],COLOURS.shadow,[0,1,0]);
   });
 

@@ -3,7 +3,8 @@ import type {Location,Vec2} from '../contracts';
 import {bayLines,baysOf} from './carParks';
 import {CellStream,type StreamRange} from './cellStream';
 import {mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {triangulate,type RGB} from './streetscapeMesh';
+import {triangulate} from './polygons';
+import type {RGB} from './streetscapeMesh';
 
 /**
  * What lies on the ground between the roads and the buildings (location.areas): car parks with their spaces marked out,

@@ -1,6 +1,7 @@
 import {parseLocation,parseScenario,type Block,type Location,type Scenario} from '../contracts';
 import {buildCentre,centreBbox} from './buildCentre.js';
 import {versioned} from '../assets/versioned';
+import {loadLandmarks,rightBuildings} from '../world/rightBuildings';
 
 /**
  * Areas built on the phone: the OpenStreetMap data round a point (a test centre from the list, a postcode, a
@@ -101,7 +102,8 @@ export function locationFromMap(request:AreaRequest,xml:string,half:number,start
 /** `progress` gets each step with the percent done (0–100). */
 export async function buildArea(asked:AreaRequest,progress:(step:string,percent:number)=>void=()=>{},fetcher:typeof fetch=fetch.bind(globalThis)):Promise<BuiltArea>{
   progress('Getting the streets…',5);
-  const pack=asked.scene?await loadPack(asked.label||null,fetcher,`scenes/${asked.scene}.json.gz`):asked.centre?await loadPack(asked.centre,fetcher):null;
+  const [pack,landmarks]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${asked.scene}.json.gz`):asked.centre?loadPack(asked.centre,fetcher):null,
+    asked.scene||asked.centre?loadLandmarks():null]);
   if(asked.scene&&!pack)throw new Error(`Scene ${asked.scene} not found`);
   const request=asked.scene&&!asked.label?{...asked,label:pack!.centre}:asked;
   const id=`area-${slug(request.label)}`;
@@ -117,6 +119,7 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
     built='Built just now from OpenStreetMap data';
   }
   const location=parseLocation(raw);
+  rightBuildings(location,landmarks);
   if(request.stage&&!request.stage.lived)location.streetParking=0;
   if(request.stage?.blocks)location.blocks.push(...request.stage.blocks);
   const scenario=parseScenario({

@@ -156,7 +156,12 @@ export const BuildingSchema=z.object({
   /** Where the height comes from: map data (building:levels) or our estimate from the building's use. */
   heightSource:z.enum(['map-levels','reference-estimated','estimated']).default('estimated'),
   /** What the building is used for (map data): shops get shopfronts; car parks open decks; others windows. */
-  use:z.enum(['shop','residential','office','civic','church','school','parking','utility','other']).default('other'),
+  use:z.enum(['shop','residential','office','civic','church','school','parking','utility','structure','other']).default('other'),
+  /** What a 'structure' is: a round brick stack, a round tank or silo, a column, or plain stone walls (a castle's tower, a
+   * gatehouse, a monument). Drawn with no house's doors or windows. */
+  structure:z.enum(['chimney','tank','silo','column','masonry']).optional(),
+  /** How tall its tower or spire is (metres), where that is known: a church. */
+  towerHeight:z.number().min(5).max(200).optional(),
   /** Optional name from map data: drawn as plain lettering on a shop's fascia (signage.ts), and shown in review documents. */
   name:z.string().optional(),
   /** What kind of business is here (map data: shop=* / amenity=*): the style of its sign (signage.ts). */

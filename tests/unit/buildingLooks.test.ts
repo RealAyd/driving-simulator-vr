@@ -1,0 +1,217 @@
+import {describe,expect,it} from 'vitest';
+import {parseLocation,type Building,type Vec2} from '../../src/contracts';
+import {layoutTownscape,type TownBuilding} from '../../src/world/townscape';
+import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
+import {planChurch} from '../../src/world/churches';
+import {buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../src/world/streetscapeMesh';
+import {CAR_MODELS,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
+import {shopfrontVariant} from '../../src/assets/ukShopfronts';
+import {REGIONS,type RegionName} from '../../src/world/sceneryTextures';
+import {areaOf} from '../../src/world/roadGeometry';
+import {convexPieces,sharedArea} from '../../src/world/polygons';
+import {locationFromMap} from '../../src/generator/area';
+import landmarks from '../../content/landmarks.json';
+
+const box=(x0:number,x1:number,z0:number,z1:number)=>[{x:x0,z:z0},{x:x1,z:z0},{x:x1,z:z1},{x:x0,z:z1}];
+type Rough=Partial<Building>&{id:string;footprint:Vec2[]};
+/** A street along x (its pavement's back at z = -5), with these buildings beside it. */
+const place=(buildings:Rough[],more:Record<string,unknown>={})=>parseLocation({schemaVersion:1,id:'looks',name:'Looks',description:'',fidelity:'representative',drivingSide:'left',sources:[],reviewStatus:'unreviewed',
+  roads:[{id:'street',name:'Mill Lane',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2}],
+  buildings:buildings.map(b=>({height:6,use:'residential',levels:2,...b})),spawn:{position:{x:-190,z:1.5},headingDeg:90,roadId:'street'},...more});
+const known=(k:Partial<Landmarks>={}):Landmarks=>({churches:[],structures:{},towers:{},...k});
+const righted=(buildings:Rough[],k:Landmarks|null=null)=>{const l=place(buildings);rightBuildings(l,k);return l.buildings};
+const drawn=(l:ReturnType<typeof place>)=>layoutTownscape(l)!.town!.buildings;
+/** The faces drawn with one region of the detail sheet: the corners of each. */
+const facesOf=(g:Geometry,region:RegionName)=>{
+  const r=REGIONS[region],out:number[][][]=[];
+  for(let i=0;i<g.indices.length;i+=3){
+    const v=[0,1,2].map(k=>g.indices[i+k]!);
+    if(v.every(k=>g.uvs[k*2]!>=r.u0-1e-6&&g.uvs[k*2]!<=r.u1+1e-6&&g.uvs[k*2+1]!>=r.v0-1e-6&&g.uvs[k*2+1]!<=r.v1+1e-6))out.push(v.map(k=>[g.positions[k*3]!,g.positions[k*3+1]!,g.positions[k*3+2]!]));
+  }
+  return out;
+};
+const heights=(g:Geometry)=>g.positions.filter((_,i)=>i%3===1);
+
+describe('shop doorways',()=>{
+  it('are open: no wall stands between the pavement and the door',()=>{
+    for(const palette of ['red-brick','render-white'] as const)for(const width of [3,5.5,23]){
+      const t={...drawn(place([{id:`shop-${width}`,use:'shop',levels:2,footprint:box(0,width,-15,-5)}]))[0]!,palette};
+      const w=t.walls.find(w=>w.shopfront)!,g=buildingGeometry(t),wall=palette==='red-brick'?g.brick:g.detail;
+      const units=Math.max(1,Math.round(width/5.5));
+      expect(facesOf(g.detail,'door')).toHaveLength(units*2);
+      // (Each door's middle, seen from the street: does any face in the wall's own plane cover it?)
+      for(let k=0;k<units;k++){
+        const v=shopfrontVariant(t.id,k,width/units),along=v.doorSide==='left'?k*width/units+.85:(k+1)*width/units-.85;
+        const p={x:w.a.x+(w.b.x-w.a.x)*along/width,y:t.y+1.2};
+        let covered=0;
+        for(let i=0;i<wall.indices.length;i+=3){
+          const q=[0,1,2].map(n=>{const j=wall.indices[i+n]!*3;return {x:wall.positions[j]!,z:wall.positions[j+1]!,d:wall.positions[j+2]!}});
+          if(q.some(c=>Math.abs(c.d- -5)>.001))continue;
+          const s=q.map((a,n)=>{const b=q[(n+1)%3]!;return (b.x-a.x)*(p.y-a.z)-(b.z-a.z)*(p.x-a.x)});
+          if(s.every(c=>c>0)||s.every(c=>c<0))covered++;
+        }
+        expect(covered,`${palette} ${width} m, door ${k}`).toBe(0);
+      }
+    }
+  });
+});
+
+describe('the shade under a parked car',()=>{
+  it('stays inside the car as it is drawn, for every model',()=>{
+    for(const model of Object.keys(CAR_MODELS) as CarModelId[]){
+      const size=parkedSize(CAR_MODELS[model]),shade=shadeSize(parkedFootprints([{model,x:0,y:0,z:0,heading:0}])[0]!);
+      expect(shade.length,model).toBeCloseTo(size.length-.4,5);expect(shade.width,model).toBeCloseTo(size.width-.24,5);
+    }
+  });
+});
+
+describe('homes on paved ground',()=>{
+  const homes=Array.from({length:12},(_,i)=>({id:`home-${i}`,footprint:box(-90+i*15,-79+i*15,-19,-11)}));
+  const front=(kind:string)=>layoutTownscape(place(homes,{areas:[{kind,polygon:box(-100,0,-12,-4)}]}))!;
+  it('have no path, drive, car or garden wall on it, and those beside them keep theirs',()=>{
+    for(const kind of ['paved','yard','parking','street']){
+      const l=front(kind),west=(x:number)=>x<-3;
+      expect(l.pads.filter(p=>west(p.corners[0].x))).toEqual([]);
+      expect(l.cars.filter(c=>c.id.startsWith('drive-car')&&west(c.x))).toEqual([]);
+      expect(l.strips.filter(s=>west(s.a.x)&&west(s.b.x))).toEqual([]);
+      expect(l.pads.filter(p=>p.kind==='path'&&!west(p.corners[0].x)).length,kind).toBeGreaterThan(3);
+    }
+    expect(front('garden').pads.filter(p=>p.corners[0].x<-3).length).toBeGreaterThan(3);
+  });
+});
+
+describe('churches',()=>{
+  const k=known({churches:['1 2','3'],towers:{'osm-1':83}});
+  it('are what the map says, whatever the file had them as, with no shop sign',()=>{
+    const [a,b,c]=righted([{id:'osm-1',use:'shop',business:'shop',footprint:box(0,60,-40,-16)},{id:'osm-2-b',footprint:box(80,95,-30,-20)},{id:'osm-4',footprint:box(120,130,-30,-20)}],k);
+    expect([a!.use,b!.use,c!.use]).toEqual(['church','church','residential']);
+    expect(a!.business).toBeUndefined();expect(a!.towerHeight).toBe(83);
+  });
+  it('the list names the places the faults were seen',()=>{
+    const ids=new Set(landmarks.churches.flatMap(l=>l.split(' ')));
+    for(const id of ['89408633','27065040','139440590','321090674'])expect(ids.has(id),id).toBe(true);
+    expect(landmarks.structures['osm-770697752']).toEqual(['chimney',86]);
+  });
+  const church=(ring:Vec2[],over:Partial<Building>={})=>planChurch({id:'osm-9',name:'St Mary',height:12,heightSource:'reference-estimated',...over},ring);
+  it('have a steep roof along the nave, and a tower at the west end when they are tall enough',()=>{
+    const p=church(box(0,34,-12,0)),nave=p.roofs[0]!;
+    expect(Math.abs(nave.along.x)).toBeCloseTo(1);
+    expect((nave.ridge-nave.eaves)/nave.wide).toBeGreaterThan(.9);
+    expect(p.tower!.c.x).toBeLessThan(6);expect(p.tower!.height+p.tower!.spire).toBeGreaterThan(nave.ridge+3);
+    expect(p.door!.out.x).toBeCloseTo(-1);
+    expect(church(box(0,14,-8,0),{height:6}).tower).toBeUndefined();
+    const tall=church(box(0,34,-12,0),{towerHeight:83}).tower!;expect(tall.height+tall.spire).toBeCloseTo(83);
+  });
+  it('a cross-shaped one has transepts under roofs of their own',()=>{
+    const cross=[{x:0,z:-4},{x:20,z:-4},{x:20,z:-12},{x:28,z:-12},{x:28,z:-4},{x:40,z:-4},{x:40,z:4},{x:28,z:4},{x:28,z:12},{x:20,z:12},{x:20,z:4},{x:0,z:4}];
+    const p=church(cross),across=p.roofs.filter(r=>Math.abs(r.along.z)>.9);
+    expect(across).toHaveLength(2);
+    expect(p.flat).toBe(false);
+  });
+  it('a chapel has no tower and a mosque no steep roof',()=>{
+    expect(church(box(0,34,-12,0),{name:'Methodist Church'}).tower).toBeUndefined();
+    const m=church(box(0,24,-18,0),{name:'Jamia Masjid'});
+    expect(m.roofs).toEqual([]);expect(m.dome).toBeDefined();
+  });
+  it('are drawn with no house windows, shop windows or house doors',()=>{
+    const l=place([{id:'osm-1',use:'shop',name:'St Botolph',footprint:box(0,60,-40,-16)}]);rightBuildings(l,k);
+    const g=buildingGeometry(drawn(l)[0]!);
+    for(const r of ['window','door','shelves','rail'] as const)expect(facesOf(g.detail,r),r).toEqual([]);
+    expect(Math.max(...heights(g.brick))).toBeGreaterThan(80);
+    expect(g.roof.indices.length).toBeGreaterThan(0);
+  });
+});
+
+describe('chimneys, tanks, monuments and castle towers',()=>{
+  it('have no windows, doors or storeys, and stand as tall as the map says',()=>{
+    for(const kind of ['chimney','tank','silo','column','masonry']){
+      const l=place([{id:'osm-7',levels:29,height:20,footprint:box(0,9,-24,-15)}]);rightBuildings(l,known({structures:{'osm-7':[kind,40]}}));
+      const t=drawn(l)[0]!;
+      expect(t.structure).toBe(kind);expect(t.walls.some(w=>w.front||w.shopfront)).toBe(false);
+      const g=buildingGeometry(t);
+      for(const r of ['window','door'] as const)expect(facesOf(g.detail,r),`${kind} ${r}`).toEqual([]);
+      expect(Math.max(...heights(g.brick),...heights(g.detail)),kind).toBeGreaterThan(39);
+      expect(Math.max(...heights(g.brick),...heights(g.detail)),kind).toBeLessThan(42);
+    }
+  });
+  it('a chimney is round and narrows to the top',()=>{
+    const t={...drawn(place([{id:'osm-7',footprint:box(0,9,-24,-15)}]))[0]!,structure:'chimney',height:80} as TownBuilding,p=buildingGeometry(t).brick.positions;
+    const reach=(low:number,high:number)=>{const out=[];for(let i=0;i<p.length;i+=3)if(p[i+1]!>=low&&p[i+1]!<=high)out.push(Math.hypot(p[i]!-4.5,p[i+2]!+19.5));return out};
+    const foot=reach(-1,0),head=reach(79,81);
+    expect(Math.max(...foot)-Math.min(...foot)).toBeLessThan(.01);expect(Math.max(...head)).toBeLessThan(Math.min(...foot)*.8);
+  });
+});
+
+describe('houses a slip made into towers',()=>{
+  const row=Array.from({length:6},(_,i)=>({id:`row-${i}`,footprint:box(20+i*8,28+i*8,-20,-10)}));
+  it('are two storeys again',()=>{
+    const [a,b]=righted([{id:'osm-1',levels:20,height:60,heightSource:'map-levels',footprint:box(0,9,-20,-10)},{id:'osm-2',levels:7,height:22.4,heightSource:'reference-estimated',footprint:box(-20,-12,-20,-12)},...row]);
+    for(const x of [a!,b!]){expect(x.levels).toBe(2);expect(x.height).toBeLessThan(8)}
+  });
+  it('but a real block, a piece of one, and a tall town house the map vouches for stay',()=>{
+    const kept=righted([{id:'osm-1',levels:12,height:37,heightSource:'map-levels',footprint:box(0,18,-40,-20)},{id:'osm-2',levels:12,height:37,heightSource:'map-levels',footprint:box(18,26,-34,-24)},
+      {id:'osm-3',levels:4,height:13.4,heightSource:'map-levels',footprint:box(60,65,-20,-10)}]);
+    expect(kept.map(b=>b.levels)).toEqual([12,12,4]);
+  });
+  it('a small block with only a measured height, among houses, is four storeys at most',()=>{
+    expect(righted([{id:'osm-1',levels:10,height:30,heightSource:'reference-estimated',footprint:box(0,14,-24,-10)},...row])[0]!.levels).toBe(4);
+  });
+});
+
+describe('two buildings on the same ground',()=>{
+  const ids=(b:Building[])=>b.map(x=>x.id).sort();
+  it('a block goes when what is in it is mapped, and what is in a corner of it goes into it',()=>{
+    const homes=Array.from({length:5},(_,i)=>({id:`h${i}`,footprint:box(i*8,i*8+8,-20,-10)}));
+    expect(ids(righted([{id:'block',use:'other',footprint:box(0,40,-20,-10)},...homes]))).toEqual(['h0','h1','h2','h3','h4']);
+    const [mall]=righted([{id:'mall',use:'other',footprint:box(0,60,-60,-10)},{id:'unit',use:'shop',name:'Boots',business:'pharmacy',footprint:box(0,10,-20,-10)}]);
+    expect(mall).toMatchObject({id:'mall',use:'shop',name:'Boots',business:'pharmacy'});
+  });
+  it('one that runs into its neighbour stops at its wall',()=>{
+    const out=righted([{id:'a',footprint:box(0,20,-22,-10)},{id:'b',footprint:box(14,26,-20,-10)}]),[a,b]=out.map(x=>x.footprint);
+    expect(out).toHaveLength(2);
+    expect(sharedArea(convexPieces(a!),convexPieces(b!))).toBeLessThan(.1);
+    expect(areaOf(b!)).toBeCloseTo(60);
+  });
+  it('a tower on a lower block stays, and so does a church',()=>{
+    expect(righted([{id:'low',height:6,footprint:box(0,40,-40,-10)},{id:'high',height:30,levels:9,heightSource:'map-levels',footprint:box(5,25,-30,-15)}])).toHaveLength(2);
+    expect(ids(righted([{id:'osm-1',footprint:box(0,40,-40,-10)},{id:'osm-3',footprint:box(5,25,-30,-15)}],known({churches:['3']})))).toEqual(['osm-1','osm-3']);
+  });
+});
+
+describe('the shop at a petrol station',()=>{
+  const station=(shop:Partial<Building>,others:Rough[]=[])=>drawn(place([{id:'shop',use:'shop',levels:3,height:9.6,footprint:box(0,12,-24,-14),...shop},...others],
+    {furniture:[{kind:'fuel-station',position:{x:6,z:-10},facingDeg:180}]})).find(t=>t.id==='shop')!;
+  it('is one storey under a flat roof',()=>{
+    const t=station({});
+    expect(t).toMatchObject({levels:1,roof:'flat'});expect(t.height).toBeLessThan(5);
+    expect(facesOf(buildingGeometry(t).detail,'window').flat().every(p=>p[1]!<3)).toBe(true);
+  });
+  it('unless the map gives its storeys, or it is one of a row',()=>{
+    expect(station({heightSource:'map-levels'}).levels).toBe(3);
+    expect(station({},[{id:'next',footprint:box(12,20,-24,-14)}]).levels).toBeGreaterThan(1);
+  });
+});
+
+it('a store only measured is no taller than a store',()=>{
+  const l=place([{id:'store',use:'shop',levels:7,height:21.6,heightSource:'reference-estimated',footprint:box(0,40,-60,-30)}]),t=drawn(l)[0]!;
+  expect(t.store).toBe(true);expect(t.height).toBeLessThanOrEqual(10);
+});
+
+describe('the area builder (buildCentre.js)',()=>{
+  it('reads what a building is from every tag that says so',()=>{
+    // A street, and one 12 m square building beside it.
+    const at=(x:number,z:number)=>`lat="${51.5-z/111320}" lon="${x/(111320*Math.cos(51.5*Math.PI/180))}"`;
+    const use=(tags:Record<string,string>)=>{
+      const nodes=[[-100,0],[100,0],[0,20],[12,20],[12,32],[0,32]].map(([x,z],i)=>`<node id="${i+1}" ${at(x!,z!)}/>`).join('');
+      const xml=`<osm>${nodes}<way id="1"><nd ref="1"/><nd ref="2"/><tag k="highway" v="residential"/><tag k="name" v="Mill Lane"/></way>
+        <way id="2">${[3,4,5,6,3].map(n=>`<nd ref="${n}"/>`).join('')}${Object.entries(tags).map(([k,v])=>`<tag k="${k}" v="${v}"/>`).join('')}</way></osm>`;
+      const place=locationFromMap({label:'Test',lat:51.5,lon:0},xml,180).location as {buildings:Building[]};
+      return place.buildings.find(b=>b.id==='osm-2')!;
+    };
+    for(const tags of [{building:'church'},{building:'cathedral'},{building:'yes',amenity:'place_of_worship',name:'St Mary'}])expect(use(tags as Record<string,string>).use).toBe('church');
+    expect(use({building:'house',amenity:'place_of_worship'}).use).toBe('residential');
+    expect(use({building:'yes',man_made:'chimney',height:'60'})).toMatchObject({use:'structure',structure:'chimney',height:60});
+    expect(use({building:'yes',historic:'castle'})).toMatchObject({use:'structure',structure:'masonry'});
+    expect(use({building:'yes',historic:'memorial',name:'Memorial Hall'}).use).toBe('other');
+  });
+});
