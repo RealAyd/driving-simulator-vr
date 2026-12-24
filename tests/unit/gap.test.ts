@@ -16,6 +16,15 @@ describe('the gap at a decision',()=>{
     expect(metresToMeet(ahead,crossing,70)).toBeNull();
     expect(metresToMeet(ahead,[{x:60,z:20},{x:-60,z:20}],0)).toBeNull();
   });
+  it('of one coming along the narrow road the learner turns into is to where the learner first crosses its way',()=>{
+    // Turning right out of a side road into the far lane, 1.7 m from the lane the car from the right comes along.
+    const right=samples([{x:0,z:0},{x:0,z:-3},{x:2,z:-6.5},{x:5,z:-7.7},{x:45,z:-7.7}],0,50),from=[{x:60,z:-6},{x:-60,z:-6}];
+    expect(metresToMeet(right,from,25)).toBeGreaterThan(28);
+    expect(metresToMeet(right,from,25)).toBeLessThan(36);
+    // There now; and gone by.
+    expect(metresToMeet(right,from,60)).toBe(0);
+    expect(metresToMeet(right,from,66)).toBeNull();
+  });
   it('reads in seconds, and names who it was',()=>{
     expect(gapSeconds(33,11)).toBe(3);
     expect(gapSeconds(33,0)).toBe(Infinity);
