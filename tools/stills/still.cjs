@@ -15,7 +15,7 @@ function readSet(file=path.join(__dirname,'set.txt')){
       if(k==='route')s.route=v.trim();
       else if(k==='learner'||k==='car'){
         const n=k==='car'?w.shift():'learner',[x,z,heading]=w.splice(0,3).map(Number);
-        const c={id:n,x,z,heading,signal:w.find(q=>q==='left'||q==='right')??'off',brake:w.includes('brake')};
+        const c={id:n,x,z,heading,signal:w.find(q=>q==='left'||q==='right')??'off',reverse:w.includes('reverse')};
         if(k==='car')s.cars.push(c);else s.learner=c;
       }else if(k==='person'){const [kind,x,z,heading,step]=w;s.people.push({kind,x:+x,z:+z,heading:+heading,step:+(step??.3)})}
       else if(k==='light')s.lights.push({x:+w[0],z:+w[1],state:w[2]});
@@ -35,10 +35,12 @@ async function open(browser,route,seed=1,shadows=1){
   const p=await browser.newPage({viewport:SMALL,deviceScaleFactor:2});
   p.on('pageerror',e=>console.log('page error',e.message.slice(0,160)));
   await p.addInitScript(s=>{let a=s*7919;Math.random=()=>{a=(a+0x6d2b79f5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}},seed);
-  await p.goto(`${BASE}/?quality=desktop&shadows=${shadows}&time=day&weather=dry`);
+  // (A route's scene, or a practice of the app's own: practice/reverse-bay is its car park.)
+  const practice=route.startsWith('practice/');
+  await p.goto(`${BASE}/?${practice?`go=${route}&`:''}quality=desktop&shadows=${shadows}&time=day&weather=dry`);
   await p.waitForFunction(()=>!!window.__drivingPractice);
   await p.waitForFunction(()=>window.__drivingPractice.people().animatedModelsLoaded,null,{timeout:60000});
-  await p.evaluate(r=>window.__drivingPractice.openDecision(r),route);
+  if(!practice)await p.evaluate(r=>window.__drivingPractice.openDecision(r),route);
   await p.waitForFunction(()=>{const b=document.getElementById('start-practice');return b?.offsetParent&&!b.disabled},null,{timeout:120000});
   await p.evaluate(()=>document.getElementById('start-practice').click());
   await p.waitForFunction(()=>window.__drivingPractice.session()==='running',null,{timeout:120000});
@@ -56,6 +58,8 @@ async function pose(p,s){
     const l=s.learner;
     vehicle.state={...vehicle.state,position:{x:l.x,y:0,z:l.z},heading:rad(l.heading),speed:0,steerAngle:0};
     vehicle.indicators.state=l.signal;
+    // (The gear is changed only while driving: on, changed and held again in one go, with no time passing.)
+    if((dp.gear()==='reverse')!==!!l.reverse)for(const a of ['pause','gear','pause'])dp.act(a);
     // (Kept as first found: a scene can be posed again and again.)
     window.__crowd??=crowd.map(q=>({...q}));
     const near=stops.length?q=>stops.reduce((a,b)=>Math.hypot(a.lane.x-q.x,a.lane.z-q.z)<Math.hypot(b.lane.x-q.x,b.lane.z-q.z)?a:b):null;
@@ -69,7 +73,7 @@ async function pose(p,s){
     }
     const free={adult:crowd.filter((q,i)=>!window.__crowd[i].child),child:crowd.filter((q,i)=>window.__crowd[i].child)};
     crowd.forEach((q,i)=>{const o=window.__crowd[i];for(const k of Object.keys(q))if(!(k in o))delete q[k];Object.assign(q,o);q.away=true});
-    const PAVEMENT=window.__crowd.find(q=>q.kind==='walker')?.y??0;
+    const PAVEMENT=window.__crowd.find(q=>q.kind==='walker')?.y??.12;
     for(const w of s.people){
       const child=w.kind.startsWith('child'),q=free[child?'child':'adult'].shift();
       if(!q)throw new Error('no one left to place');
