@@ -1,0 +1,207 @@
+{
+ "centre": "Basildon",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.5891,
+  "lon": 0.48802
+ },
+ "address_checked": "2026-12-22",
+ "address": "Basildon Driving Test Centre, Paycocke Road, Basildon SS14 3JS",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives Paycocke Road, Basildon, SS14 3JS; DVSA's position (content/centres/test-centres.json, 4,862 tests, SS14 3JS) is on the north side of Paycocke Road, by an unnamed way in with a car park (OSM way 673316705, named \"Driving Test Centre\" in our copy); routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/basildon (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/basildon",
+   "published": "traces 2025 to 2026; page updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Cranes Farm Road",
+    "East Mayne",
+    "Gardiners Lane South",
+    "Broadmayne",
+    "Honywood Road",
+    "Upper Mayne",
+    "Clay Hill Road",
+    "Paycocke Road"
+   ],
+   "note": "19 GPS traces of real tests. The page lists the eight roads used most: Cranes Farm Road 19, East Mayne 19, Gardiners Lane South 18, Broadmayne 15, Honywood Road 13, Upper Mayne 13, Clay Hill Road 12, Paycocke Road 12 (of 19)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Cranes Farm Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.586091,
+    "lon": 0.49729,
+    "osm": "way/25286183"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 19 traces."
+  },
+  {
+   "name": "East Mayne",
+   "kind": "road",
+   "map": {
+    "lat": 51.583445,
+    "lon": 0.4981,
+    "osm": "way/4793732"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 19 traces."
+  },
+  {
+   "name": "Gardiners Lane South",
+   "kind": "road",
+   "map": {
+    "lat": 51.586664,
+    "lon": 0.483528,
+    "osm": "way/4325467"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 19 traces."
+  },
+  {
+   "name": "Broadmayne",
+   "kind": "road",
+   "map": {
+    "lat": 51.571883,
+    "lon": 0.45673,
+    "osm": "way/1486850862"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 19 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Honywood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.586343,
+    "lon": 0.490894,
+    "osm": "way/8659619"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 19 traces."
+  },
+  {
+   "name": "Upper Mayne",
+   "kind": "road",
+   "map": {
+    "lat": 51.585425,
+    "lon": 0.440767,
+    "osm": "way/4325432"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 19 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Clay Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.568016,
+    "lon": 0.460646,
+    "osm": "way/47237291"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 19 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Paycocke Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.588809,
+    "lon": 0.494258,
+    "osm": "way/1379085975"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 19 traces."
+  },
+  {
+   "name": "Paycocke Road and Gardiners Lane South",
+   "kind": "junction",
+   "map": {
+    "lat": 51.588886,
+    "lon": 0.483382
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Honywood Road and Paycocke Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.588827,
+    "lon": 0.490935
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Honywood Road and Cranes Farm Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.585242,
+    "lon": 0.490941
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Gardiners Lane South and Cranes Farm Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.584596,
+    "lon": 0.483996
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 19 recorded traces; the page lists only the eight used most) and 4 junctions where they meet. Nothing confirmed."
+}

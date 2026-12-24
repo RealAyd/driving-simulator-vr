@@ -1,0 +1,122 @@
+{
+ "slug": "sevenoaks",
+ "camel": "sevenoaks",
+ "n": 1,
+ "id": "sevenoaks-1",
+ "CONST": "SEVENOAKS_ROUTE_1",
+ "name": "Sevenoaks",
+ "scene": "sevenoaks-route-1",
+ "title": "Sevenoaks: London Road and High Street",
+ "doc": "Sevenoaks, London Road and High Street: eight challenges on a loop from the test centre on Argyle Road.",
+ "start": {
+  "x": -109.5,
+  "z": 335.3,
+  "headingDeg": 8.0
+ },
+ "through": [
+  [
+   -90.0,
+   186.0
+  ],
+  [
+   36.0,
+   401.0
+  ],
+  [
+   149.0,
+   576.0
+  ],
+  [
+   188.0,
+   622.0
+  ],
+  [
+   149.0,
+   424.0
+  ],
+  [
+   173.0,
+   52.0
+  ],
+  [
+   -10.0,
+   35.0
+  ],
+  [
+   -197.0,
+   44.0
+  ],
+  [
+   -90.0,
+   186.0
+  ],
+  [
+   -104.0,
+   257.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "argyle-lights",
+   "dir": "right",
+   "at": 154,
+   "I": 100,
+   "road": "Argyle Road",
+   "to": "London Road",
+   "end": 152
+  },
+  {
+   "type": "zebra",
+   "id": "london-road-zebra",
+   "at": 541,
+   "I": 465,
+   "road": "London Road"
+  },
+  {
+   "type": "crossing",
+   "id": "high-street-crossing",
+   "at": 887,
+   "I": 812,
+   "road": "High Street"
+  },
+  {
+   "type": "pullup",
+   "id": "dartford-pull-up",
+   "I": 1185,
+   "stop": 1240,
+   "road": "Dartford Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "dartford-move-off"
+  },
+  {
+   "type": "right",
+   "id": "the-drive-turn",
+   "at": 1770,
+   "I": 1655,
+   "road": "Dartford Road",
+   "to": "The Drive"
+  },
+  {
+   "type": "emerge",
+   "id": "the-drive-left",
+   "dir": "left",
+   "at": 2261,
+   "I": 2195,
+   "from": "The Drive",
+   "to": "London Road"
+  },
+  {
+   "type": "lights",
+   "id": "london-road-lights",
+   "dir": "right",
+   "at": 2566,
+   "I": 2512,
+   "road": "London Road",
+   "to": "Argyle Road"
+  }
+ ]
+}

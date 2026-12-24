@@ -1,0 +1,185 @@
+{
+ "centre": "Enniskillen",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.35619,
+  "lon": -7.61308
+ },
+ "address_checked": "2026-12-23",
+ "address": "Enniskillen Driving Test Centre, 22 Coa Road, Chanterhill, Enniskillen BT74 4AD",
+ "address_note": "Checked on nidirect.gov.uk's Driving and vehicle test centres page (23 December 2026): a DVA centre that holds car driving tests. The app's position (content/centres/test-centres.json) and routepov.com's address agree.",
+ "searches": [
+  "routepov.com/centres/enniskillen (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/enniskillen",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Belmore Street",
+    "Coa Road",
+    "Cornagrade Road",
+    "Queen Elizabeth Road",
+    "Irvinestown Road",
+    "Lower Chanterhill Road",
+    "Derrin Road",
+    "Loane Drive"
+   ],
+   "note": "10 recorded traces; the page counts its eight most used roads out of 15."
+  }
+ ],
+ "places": [
+  {
+   "name": "Belmore Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.343976,
+    "lon": -7.631599
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Coa Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.354977,
+    "lon": -7.616563
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Cornagrade Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.360379,
+    "lon": -7.634577
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Queen Elizabeth Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.344283,
+    "lon": -7.63463
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Irvinestown Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.352776,
+    "lon": -7.624593
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Lower Chanterhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.354115,
+    "lon": -7.61975
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Derrin Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.350358,
+    "lon": -7.639446
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Loane Drive",
+   "kind": "road",
+   "map": {
+    "lat": 54.355723,
+    "lon": -7.614427
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Coa Road Roundabout, Coa Road and Lower Chanterhill Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.354142,
+    "lon": -7.618106
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Irvinestown Road and Lower Chanterhill Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.353809,
+    "lon": -7.624718
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Cherrymount Roundabout, Irvinestown Road and Cornagrade Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.360574,
+    "lon": -7.634306
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: routepov.com. Nothing confirmed. Route 1 built 23 December 2026: 4.1 km, 94% on traced roads."
+}

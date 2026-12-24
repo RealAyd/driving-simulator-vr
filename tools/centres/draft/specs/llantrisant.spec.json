@@ -1,0 +1,178 @@
+{
+ "slug": "llantrisant",
+ "camel": "llantrisant",
+ "n": 1,
+ "id": "llantrisant-1",
+ "CONST": "LLANTRISANT_ROUTE_1",
+ "name": "Llantrisant",
+ "scene": "llantrisant-route-1",
+ "title": "Llantrisant: School Road and Windsor Drive",
+ "doc": "Llantrisant, School Road and Windsor Drive: eight challenges from the test centre on School Road, Miskin.",
+ "start": {
+  "x": 380.0,
+  "z": -192.0,
+  "headingDeg": 250.0
+ },
+ "through": [
+  [
+   253.0,
+   -148.0
+  ],
+  [
+   -58.0,
+   61.0
+  ],
+  [
+   -344.0,
+   296.0
+  ],
+  [
+   -390.0,
+   167.0
+  ],
+  [
+   -300.0,
+   212.0
+  ],
+  [
+   -235.0,
+   215.0
+  ],
+  [
+   -280.0,
+   280.0
+  ],
+  [
+   -58.0,
+   61.0
+  ],
+  [
+   90.0,
+   -120.0
+  ],
+  [
+   253.0,
+   -148.0
+  ],
+  [
+   400.0,
+   -200.0
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 1338,
+   "toS": 1362,
+   "left": -0.4
+  }
+ ],
+ "challenges": [
+  {
+   "type": "roundabout",
+   "id": "school-road-roundabout",
+   "dir": "left",
+   "exit": "first",
+   "at": 290,
+   "I": 190,
+   "road": "School Road",
+   "to": "School Road",
+   "name": "the School Road roundabout",
+   "actorFrom": [
+    101.2,
+    -245.5,
+    191
+   ],
+   "actorVia": [
+    [
+     -58,
+     61
+    ]
+   ]
+  },
+  {
+   "type": "ped",
+   "id": "school-road-pedestrian",
+   "at": 620,
+   "road": "School Road"
+  },
+  {
+   "type": "mini",
+   "id": "miskin-mini",
+   "dir": "right",
+   "at": 1078,
+   "I": 960,
+   "road": "School Road",
+   "to": "the B4264",
+   "name": "Miskin",
+   "line": 1052
+  },
+  {
+   "type": "pullup",
+   "id": "miskin-crescent-pull-up",
+   "I": 1280,
+   "stop": 1455,
+   "road": "Miskin Crescent",
+   "quietMore": [
+    [
+     -222,
+     195,
+     36
+    ]
+   ]
+  },
+  {
+   "type": "moveoff",
+   "id": "miskin-crescent-move-off"
+  },
+  {
+   "type": "right",
+   "id": "new-mill-turn",
+   "at": 2017,
+   "I": 1900,
+   "road": "the B4264",
+   "to": "New Mill Corner",
+   "quietMore": [
+    [
+     -232,
+     218,
+     34
+    ]
+   ]
+  },
+  {
+   "type": "ped",
+   "id": "school-road-pedestrian-back",
+   "at": 2320,
+   "road": "School Road",
+   "quietMore": [
+    [
+     -305,
+     310,
+     22
+    ]
+   ]
+  },
+  {
+   "type": "roundabout",
+   "id": "school-road-roundabout-back",
+   "dir": "right",
+   "exit": "third",
+   "at": 2735,
+   "I": 2620,
+   "road": "School Road",
+   "to": "School Road",
+   "name": "the School Road roundabout",
+   "actorFrom": [
+    206.4,
+    -132.0,
+    258
+   ],
+   "actorVia": [
+    [
+     -60,
+     -10
+    ]
+   ]
+  }
+ ]
+}

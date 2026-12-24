@@ -72,12 +72,7 @@
    "at": 43,
    "from": "Rossall Road",
    "to": "Eaves Lane",
-   "leaving": true,
-   "view": {
-    "yaw": -60,
-    "pitch": 40,
-    "shift": 4
-   }
+   "leaving": true
   },
   {
    "type": "roundabout",
@@ -99,34 +94,19 @@
      -108,
      -442
     ]
-   ],
-   "view": {
-    "yaw": -60,
-    "pitch": 40,
-    "shift": 2
-   }
+   ]
   },
   {
    "type": "zebra",
    "id": "harpers-zebra",
    "at": 1010,
-   "road": "Harpers Lane",
-   "view": {
-    "yaw": -15,
-    "pitch": 44,
-    "shift": 6
-   }
+   "road": "Harpers Lane"
   },
   {
    "type": "crossing",
    "id": "clifford-crossing",
    "at": 1759,
-   "road": "Clifford Street",
-   "view": {
-    "yaw": -10,
-    "pitch": 44,
-    "shift": 4
-   }
+   "road": "Clifford Street"
   },
   {
    "type": "roundabout",
@@ -148,27 +128,18 @@
      -415,
      738
     ]
-   ],
-   "view": {
-    "yaw": -60,
-    "pitch": 40,
-    "shift": 2
-   }
+   ]
   },
   {
    "type": "pullup",
    "id": "lyons-pull-up",
-   "I": 2548,
-   "stop": 2613,
+   "I": 2540,
+   "stop": 2605,
    "road": "Lyons Lane"
   },
   {
    "type": "moveoff",
-   "id": "lyons-move-off",
-   "view": {
-    "yaw": -155,
-    "pitch": 28
-   }
+   "id": "lyons-move-off"
   },
   {
    "type": "right",

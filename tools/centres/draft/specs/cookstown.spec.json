@@ -1,0 +1,171 @@
+{
+ "slug": "cookstown",
+ "camel": "cookstown",
+ "n": 1,
+ "id": "cookstown-1",
+ "CONST": "COOKSTOWN_ROUTE_1",
+ "name": "Cookstown",
+ "scene": "cookstown-route-1",
+ "title": "Cookstown: Drum Road and Dungannon Road",
+ "doc": "Cookstown, Drum Road and Dungannon Road: eight challenges on a loop from the test centre.",
+ "start": {
+  "x": -553.0,
+  "z": 608.7,
+  "headingDeg": 50
+ },
+ "through": [
+  [
+   -530.0,
+   592.0
+  ],
+  [
+   -494.0,
+   491.0
+  ],
+  [
+   -428.0,
+   384.0
+  ],
+  [
+   -395.0,
+   209.0
+  ],
+  [
+   -421.0,
+   -15.0
+  ],
+  [
+   -384.0,
+   -123.0
+  ],
+  [
+   -294.0,
+   -183.0
+  ],
+  [
+   -209.0,
+   -241.0
+  ],
+  [
+   -120.0,
+   -308.0
+  ],
+  [
+   -24.0,
+   -370.0
+  ],
+  [
+   122.0,
+   -390.0
+  ],
+  [
+   228.0,
+   -402.0
+  ],
+  [
+   320.0,
+   -411.0
+  ],
+  [
+   381.0,
+   -281.0
+  ],
+  [
+   398.0,
+   -76.0
+  ],
+  [
+   418.0,
+   137.0
+  ],
+  [
+   422.0,
+   311.0
+  ],
+  [
+   438.0,
+   360.0
+  ],
+  [
+   466.0,
+   408.0
+  ],
+  [
+   340.0,
+   468.0
+  ],
+  [
+   102.0,
+   454.0
+  ],
+  [
+   -198.0,
+   449.0
+  ],
+  [
+   -410.0,
+   516.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "pullup",
+   "id": "sandholes-pull-up",
+   "I": 330,
+   "stop": 385,
+   "road": "Sandholes Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "sandholes-move-off"
+  },
+  {
+   "type": "ped",
+   "id": "drum-road-pedestrian",
+   "at": 805,
+   "I": 740,
+   "road": "Drum Road"
+  },
+  {
+   "type": "mini",
+   "id": "westland-mini",
+   "at": 1172,
+   "I": 1060,
+   "road": "Drum Road",
+   "to": "Drum Road",
+   "name": "Westland Road South",
+   "line": 1153,
+   "clear": 34
+  },
+  {
+   "type": "ped",
+   "id": "drum-road-pedestrian-two",
+   "at": 1440,
+   "I": 1378,
+   "road": "Drum Road"
+  },
+  {
+   "type": "lights",
+   "id": "killymoon-lights",
+   "at": 1869,
+   "I": 1826,
+   "road": "Killymoon Street",
+   "to": "Dungannon Road"
+  },
+  {
+   "type": "ped",
+   "id": "dungannon-pedestrian",
+   "at": 2200,
+   "I": 2138,
+   "road": "Dungannon Road"
+  },
+  {
+   "type": "ped",
+   "id": "sandholes-pedestrian",
+   "at": 2850,
+   "I": 2788,
+   "road": "Sandholes Road"
+  }
+ ]
+}

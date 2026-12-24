@@ -1,0 +1,166 @@
+{
+ "slug": "omagh",
+ "camel": "omagh",
+ "n": 1,
+ "id": "omagh-1",
+ "CONST": "OMAGH_ROUTE_1",
+ "name": "Omagh",
+ "scene": "omagh-route-1",
+ "title": "Omagh: Gortrush Industrial Estate and Derry Road Roundabout",
+ "doc": "Omagh, Gortrush Industrial Estate and Derry Road Roundabout: eight challenges on a loop from the test centre.",
+ "start": {
+  "x": -52.0,
+  "z": -89.9,
+  "headingDeg": 66
+ },
+ "through": [
+  [
+   126.0,
+   29.0
+  ],
+  [
+   94.0,
+   256.0
+  ],
+  [
+   234.0,
+   335.0
+  ],
+  [
+   336.0,
+   255.0
+  ],
+  [
+   234.0,
+   335.0
+  ],
+  [
+   94.0,
+   256.0
+  ],
+  [
+   126.0,
+   29.0
+  ],
+  [
+   90.0,
+   -144.0
+  ],
+  [
+   161.0,
+   -216.0
+  ],
+  [
+   148.0,
+   -291.0
+  ],
+  [
+   156.0,
+   -288.0
+  ],
+  [
+   161.0,
+   -216.0
+  ],
+  [
+   90.0,
+   -144.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "mullaghmenagh-right",
+   "dir": "right",
+   "at": 101,
+   "I": 48,
+   "from": "Mullaghmenagh Park Road",
+   "to": "Gortrush Industrial Estate"
+  },
+  {
+   "type": "ped",
+   "id": "gortrush-pedestrian",
+   "at": 450,
+   "I": 388,
+   "road": "Gortrush Industrial Estate"
+  },
+  {
+   "type": "pullup",
+   "id": "gortrush-pull-up",
+   "I": 700,
+   "stop": 760,
+   "road": "Gortrush Industrial Estate"
+  },
+  {
+   "type": "moveoff",
+   "id": "gortrush-move-off",
+   "quietUntilS": 1035,
+   "quietMore": [
+    [
+     325,
+     265,
+     50
+    ]
+   ]
+  },
+  {
+   "type": "ped",
+   "id": "gortrush-pedestrian-two",
+   "at": 1370,
+   "I": 1308,
+   "road": "Gortrush Industrial Estate",
+   "quietMore": [
+    [
+     319,
+     271,
+     30
+    ]
+   ]
+  },
+  {
+   "type": "ped",
+   "id": "gortrush-pedestrian-three",
+   "at": 1675,
+   "I": 1613,
+   "road": "Gortrush Industrial Estate",
+   "quietMore": [
+    [
+     126,
+     34,
+     45
+    ]
+   ]
+  },
+  {
+   "type": "roundabout",
+   "id": "derry-road-roundabout",
+   "exit": "fourth",
+   "at": 2096,
+   "I": 1945,
+   "road": "the A5",
+   "to": "the A5",
+   "name": "the Derry Road Roundabout",
+   "actorFrom": [
+    238.1,
+    -293.2,
+    249
+   ],
+   "actorVia": [
+    [
+     59,
+     -348.4
+    ]
+   ],
+   "dir": "right"
+  },
+  {
+   "type": "right",
+   "id": "gortrush-turn",
+   "at": 2338,
+   "I": 2279,
+   "road": "the A5",
+   "to": "Gortrush Industrial Estate"
+  }
+ ]
+}

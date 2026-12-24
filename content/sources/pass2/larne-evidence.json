@@ -1,0 +1,185 @@
+{
+ "centre": "Larne",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.85291,
+  "lon": -5.84431
+ },
+ "address_checked": "2026-12-23",
+ "address": "Larne Driving Test Centre, Ballyboley Road, Ballyloran, Larne BT40 2SY",
+ "address_note": "Checked on nidirect.gov.uk's Driving and vehicle test centres page (23 December 2026): a DVA centre that holds car driving tests. The app's position (content/centres/test-centres.json) and routepov.com's address agree.",
+ "searches": [
+  "routepov.com/centres/larne (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/larne",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Antiville Road",
+    "Ballyboley Road",
+    "Ballyloran Industrial Estate",
+    "Old Glenarm Road",
+    "Pound Street",
+    "Ballymena Road",
+    "Donaghy's Lane",
+    "Linn Road"
+   ],
+   "note": "15 recorded traces; the page counts its eight most used roads out of 15."
+  }
+ ],
+ "places": [
+  {
+   "name": "Antiville Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.851614,
+    "lon": -5.83678
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Ballyboley Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.854461,
+    "lon": -5.847483
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Ballyloran Industrial Estate",
+   "kind": "road",
+   "map": {
+    "lat": 54.850506,
+    "lon": -5.844695
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Old Glenarm Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.859094,
+    "lon": -5.81645
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Pound Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.850997,
+    "lon": -5.826846
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Ballymena Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.849027,
+    "lon": -5.838961
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Donaghy's Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.849031,
+    "lon": -5.841691
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Linn Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.854007,
+    "lon": -5.841787
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Antiville Road and Ballymena Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.847906,
+    "lon": -5.842188
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Antiville Road and Donaghy's Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 54.848661,
+    "lon": -5.841236
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Ballymena Road and Pound Street",
+   "kind": "junction",
+   "map": {
+    "lat": 54.851059,
+    "lon": -5.828643
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: routepov.com. Nothing confirmed. Route 1 built 23 December 2026: 3.5 km, 78% on traced roads."
+}

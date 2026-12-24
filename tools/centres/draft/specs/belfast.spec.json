@@ -1,0 +1,143 @@
+{
+ "slug": "belfast",
+ "camel": "belfast",
+ "n": 1,
+ "id": "belfast-1",
+ "CONST": "BELFAST_ROUTE_1",
+ "name": "Belfast",
+ "scene": "belfast-route-1",
+ "title": "Belfast: Boucher Road and Stockmans Lane",
+ "doc": "Belfast, Boucher Road and Stockmans Lane: eight challenges on a loop from the test centre.",
+ "start": {
+  "x": 245.3,
+  "z": 269.4,
+  "headingDeg": 306
+ },
+ "through": [
+  [
+   -22.0,
+   140.0
+  ],
+  [
+   -115.0,
+   245.0
+  ],
+  [
+   -202.0,
+   378.0
+  ],
+  [
+   -300.0,
+   538.0
+  ],
+  [
+   -212.0,
+   653.0
+  ],
+  [
+   -124.0,
+   726.0
+  ],
+  [
+   -81.0,
+   757.0
+  ],
+  [
+   -30.0,
+   821.0
+  ],
+  [
+   -30.0,
+   821.0
+  ],
+  [
+   -81.0,
+   757.0
+  ],
+  [
+   -124.0,
+   726.0
+  ],
+  [
+   -212.0,
+   653.0
+  ],
+  [
+   -115.0,
+   245.0
+  ],
+  [
+   -22.0,
+   140.0
+  ],
+  [
+   93.0,
+   28.0
+  ],
+  [
+   251.0,
+   15.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "balmoral-lights",
+   "at": 270,
+   "I": 215,
+   "road": "Balmoral Road",
+   "to": "Boucher Road",
+   "dir": "left"
+  },
+  {
+   "type": "ped",
+   "id": "boucher-pedestrian",
+   "at": 590,
+   "I": 526,
+   "road": "Boucher Road"
+  },
+  {
+   "type": "lights",
+   "id": "lisburn-road-lights",
+   "at": 1221,
+   "I": 1177,
+   "road": "Stockmans Lane",
+   "to": "Lisburn Road"
+  },
+  {
+   "type": "pullup",
+   "id": "residential-pull-up",
+   "I": 1510,
+   "stop": 1560,
+   "road": "the road off Lisburn Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "residential-move-off"
+  },
+  {
+   "type": "ped",
+   "id": "stockmans-pedestrian",
+   "at": 1985,
+   "I": 1923,
+   "road": "Stockmans Lane"
+  },
+  {
+   "type": "crossing",
+   "id": "boucher-crossing",
+   "at": 2375,
+   "I": 2286,
+   "road": "Boucher Road",
+   "stop": 2353.5
+  },
+  {
+   "type": "right",
+   "id": "balmoral-turn",
+   "at": 2957,
+   "I": 2885,
+   "road": "Boucher Road",
+   "to": "Balmoral Road"
+  }
+ ]
+}

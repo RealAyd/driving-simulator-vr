@@ -1,0 +1,149 @@
+{
+ "centre": "Newry",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.18804,
+  "lon": -6.31529
+ },
+ "address_checked": "2026-12-23",
+ "address": "Newry Driving Test Centre, 51 Rathfriland Road, Carneyhough, Newry BT34 1LD",
+ "address_note": "Checked on nidirect.gov.uk's Driving and vehicle test centres page (23 December 2026): a DVA centre that holds car driving tests. The app's position (content/centres/test-centres.json) and routepov.com's address agree.",
+ "searches": [
+  "routepov.com/centres/newry (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/newry",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Hilltown Road",
+    "Rathfriland Road",
+    "Temple Hill Road",
+    "Windsor Hill",
+    "Ballyholland Road",
+    "Crieve Road",
+    "Derryleckagh Road",
+    "Bridge Road"
+   ],
+   "note": "16 recorded traces; the page counts its eight most used roads out of 15."
+  }
+ ],
+ "places": [
+  {
+   "name": "Hilltown Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.186669,
+    "lon": -6.310797
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Rathfriland Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.188071,
+    "lon": -6.317741
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Temple Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.176406,
+    "lon": -6.327506
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Windsor Hill",
+   "kind": "road",
+   "map": {
+    "lat": 54.181162,
+    "lon": -6.329809
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Ballyholland Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.172359,
+    "lon": -6.301402
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Crieve Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.183398,
+    "lon": -6.316748
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Rathfriland Road and Hilltown Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.186908,
+    "lon": -6.311483
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Crieve Road and Rathfriland Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.183234,
+    "lon": -6.3247
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Derryleckagh Road",
+  "Bridge Road"
+ ],
+ "summary": "One source names roads: routepov.com. Nothing confirmed. Route 1 built 23 December 2026: 4.2 km, 81% on traced roads."
+}

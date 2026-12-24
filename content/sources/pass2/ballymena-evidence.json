@@ -1,0 +1,162 @@
+{
+ "centre": "Ballymena",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.85191,
+  "lon": -6.2573
+ },
+ "address_checked": "2026-12-23",
+ "address": "Ballymena Driving Test Centre, Pennybridge Industrial Estate, Larne Road, Ballymena BT42 3ER",
+ "address_note": "Checked on nidirect.gov.uk's Driving and vehicle test centres page (23 December 2026): a DVA centre that holds car driving tests. The app's position (content/centres/test-centres.json) and routepov.com's address agree.",
+ "searches": [
+  "routepov.com/centres/ballymena (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/ballymena",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bridge Street",
+    "Larne Road",
+    "Larne Road Link",
+    "Pennybridge Industrial Estate",
+    "Henry Street",
+    "North Road",
+    "Parkway",
+    "Woodtown Road"
+   ],
+   "note": "15 recorded traces; the page counts its eight most used roads out of 15."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.862006,
+    "lon": -6.278522
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Larne Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.854443,
+    "lon": -6.260496
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Larne Road Link",
+   "kind": "road",
+   "map": {
+    "lat": 54.853274,
+    "lon": -6.257275
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Pennybridge Industrial Estate",
+   "kind": "road",
+   "map": {
+    "lat": 54.85156,
+    "lon": -6.256115
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Henry Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.86041,
+    "lon": -6.276369
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "North Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.864219,
+    "lon": -6.278699
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Larne Road and Larne Road Link roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.854641,
+    "lon": -6.260279
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Larne Road and Pennybridge Industrial Estate",
+   "kind": "junction",
+   "map": {
+    "lat": 54.854291,
+    "lon": -6.261138
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bridge Street and Larne Road Link",
+   "kind": "junction",
+   "map": {
+    "lat": 54.863031,
+    "lon": -6.27704
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Parkway",
+  "Woodtown Road"
+ ],
+ "summary": "One source names roads: routepov.com. Nothing confirmed. Route 1 built 23 December 2026: 3.7 km, 96% on traced roads."
+}

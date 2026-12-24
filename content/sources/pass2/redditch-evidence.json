@@ -1,0 +1,207 @@
+{
+ "centre": "Redditch",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.30837,
+  "lon": -1.94645
+ },
+ "address_checked": "2026-12-22",
+ "address": "Redditch Driving Test Centre, Elm Road, Redditch B97 6HJ",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives Elm Road, Redditch, B97 6HJ; DVSA's position (content/centres/test-centres.json, 4,660 tests, B97 6HJ) is on the east side of Elm Road, where OpenStreetMap has the building \"Department of Transport Practical Driving Test Centre\" and its car park; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/redditch (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/redditch",
+   "published": "traces 2025 to 2026; page updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Elm Road",
+    "Alvechurch Highway",
+    "Hewell Road",
+    "Clive Road",
+    "Birchfield Road",
+    "Bromsgrove Road",
+    "Warwick Highway",
+    "Birmingham Road"
+   ],
+   "note": "30 GPS traces of real tests. The page lists the eight roads used most: Elm Road 30, Alvechurch Highway 23, Hewell Road 20, Clive Road 19, Birchfield Road 18, Bromsgrove Road 18, Warwick Highway 17, Birmingham Road 16 (of 30)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Elm Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.308063,
+    "lon": -1.946674,
+    "osm": "way/32151813"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 30 of 30 traces."
+  },
+  {
+   "name": "Alvechurch Highway",
+   "kind": "road",
+   "map": {
+    "lat": 52.312835,
+    "lon": -1.936779,
+    "osm": "way/4020227"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 23 of 30 traces."
+  },
+  {
+   "name": "Hewell Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.310109,
+    "lon": -1.947103,
+    "osm": "way/32151819"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 30 traces."
+  },
+  {
+   "name": "Clive Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.310673,
+    "lon": -1.943222,
+    "osm": "way/32151808"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 30 traces."
+  },
+  {
+   "name": "Birchfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.29534,
+    "lon": -1.953308,
+    "osm": "way/32151947"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 30 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Bromsgrove Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.30535,
+    "lon": -1.951464,
+    "osm": "way/226152459"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 30 traces."
+  },
+  {
+   "name": "Warwick Highway",
+   "kind": "road",
+   "map": {
+    "lat": 52.294936,
+    "lon": -1.92641,
+    "osm": "way/224172476"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 30 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Birmingham Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.313656,
+    "lon": -1.940996,
+    "osm": "way/25955029"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 30 traces."
+  },
+  {
+   "name": "Elm Road and Hewell Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.309333,
+    "lon": -1.946516
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Hewell Road and Clive Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.309214,
+    "lon": -1.945319
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Clive Road and Birmingham Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.311436,
+    "lon": -1.940054
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Unicorn Hill and Bromsgrove Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 52.305877,
+    "lon": -1.945686
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Hewell Road runs into Unicorn Hill, which meets Bromsgrove Road here."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 30 recorded traces; the page lists only the eight used most) and 4 junctions where they meet. Nothing confirmed."
+}

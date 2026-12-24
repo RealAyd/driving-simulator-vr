@@ -1,0 +1,197 @@
+{
+ "slug": "newtownards",
+ "camel": "newtownards",
+ "n": 1,
+ "id": "newtownards-1",
+ "CONST": "NEWTOWNARDS_ROUTE_1",
+ "name": "Newtownards",
+ "scene": "newtownards-route-1",
+ "title": "Newtownards: Jubilee Road and Circular Road",
+ "doc": "Newtownards, Jubilee Road and Circular Road: eight challenges on a loop from the test centre.",
+ "start": {
+  "x": -696.2,
+  "z": 430.0,
+  "headingDeg": 121
+ },
+ "through": [
+  [
+   -603.0,
+   445.0
+  ],
+  [
+   -380.0,
+   432.0
+  ],
+  [
+   -241.0,
+   337.0
+  ],
+  [
+   -100.0,
+   286.0
+  ],
+  [
+   -2.0,
+   166.0
+  ],
+  [
+   -37.0,
+   62.0
+  ],
+  [
+   -94.0,
+   56.0
+  ],
+  [
+   -232.0,
+   39.0
+  ],
+  [
+   -333.0,
+   -68.0
+  ],
+  [
+   -386.0,
+   -139.0
+  ],
+  [
+   -458.0,
+   -236.0
+  ],
+  [
+   -541.0,
+   -348.0
+  ],
+  [
+   -614.0,
+   -445.0
+  ],
+  [
+   -614.0,
+   -445.0
+  ],
+  [
+   -541.0,
+   -348.0
+  ],
+  [
+   -458.0,
+   -236.0
+  ],
+  [
+   -386.0,
+   -139.0
+  ],
+  [
+   -333.0,
+   -68.0
+  ],
+  [
+   -232.0,
+   39.0
+  ],
+  [
+   -94.0,
+   56.0
+  ],
+  [
+   -37.0,
+   62.0
+  ],
+  [
+   -2.0,
+   166.0
+  ],
+  [
+   -100.0,
+   286.0
+  ],
+  [
+   -241.0,
+   337.0
+  ],
+  [
+   -380.0,
+   432.0
+  ],
+  [
+   -603.0,
+   445.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "pullup",
+   "id": "jubilee-pull-up",
+   "I": 245,
+   "stop": 300,
+   "road": "Jubilee Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "jubilee-move-off"
+  },
+  {
+   "type": "lights",
+   "id": "jubilee-lights",
+   "at": 725,
+   "I": 680,
+   "road": "Jubilee Road",
+   "to": "Comber Road",
+   "dir": "left"
+  },
+  {
+   "type": "ped",
+   "id": "circular-pedestrian",
+   "at": 1082,
+   "I": 1017,
+   "road": "Circular Road",
+   "quietMore": [
+    [
+     -36,
+     57,
+     14
+    ],
+    [
+     -72,
+     50,
+     24
+    ]
+   ]
+  },
+  {
+   "type": "lights",
+   "id": "circular-crossing-lights",
+   "at": 1361,
+   "I": 1318,
+   "road": "Circular Road",
+   "to": "the crossing"
+  },
+  {
+   "type": "lights",
+   "id": "nursery-lights",
+   "at": 2252,
+   "I": 2208,
+   "road": "Nursery Road",
+   "to": "Circular Road",
+   "dir": "left"
+  },
+  {
+   "type": "ped",
+   "id": "circular-pedestrian-back",
+   "at": 2580,
+   "I": 2518,
+   "road": "Circular Road"
+  },
+  {
+   "type": "lights",
+   "id": "comber-lights",
+   "at": 3148,
+   "I": 3105,
+   "road": "Circular Road",
+   "to": "Comber Road",
+   "dir": "right"
+  }
+ ]
+}

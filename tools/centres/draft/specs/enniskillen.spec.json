@@ -1,0 +1,242 @@
+{
+ "slug": "enniskillen",
+ "camel": "enniskillen",
+ "n": 1,
+ "id": "enniskillen-1",
+ "CONST": "ENNISKILLEN_ROUTE_1",
+ "name": "Enniskillen",
+ "scene": "enniskillen-route-1",
+ "title": "Enniskillen: Irvinestown Road and Lower Chanterhill Road",
+ "doc": "Enniskillen, Irvinestown Road and Lower Chanterhill Road: eight challenges on a loop from the test centre.",
+ "start": {
+  "x": 702.6,
+  "z": -384.6,
+  "headingDeg": 214
+ },
+ "through": [
+  [
+   704.0,
+   -389.0
+  ],
+  [
+   657.0,
+   -340.0
+  ],
+  [
+   516.0,
+   -247.0
+  ],
+  [
+   290.0,
+   -140.0
+  ],
+  [
+   188.0,
+   -214.0
+  ],
+  [
+   97.0,
+   -277.0
+  ],
+  [
+   24.0,
+   -216.0
+  ],
+  [
+   1.0,
+   -147.0
+  ],
+  [
+   -38.0,
+   -149.0
+  ],
+  [
+   -124.0,
+   -314.0
+  ],
+  [
+   -313.0,
+   -455.0
+  ],
+  [
+   -413.0,
+   -537.0
+  ],
+  [
+   -507.0,
+   -663.0
+  ],
+  [
+   -603.0,
+   -795.0
+  ],
+  [
+   -603.0,
+   -795.0
+  ],
+  [
+   -507.0,
+   -663.0
+  ],
+  [
+   -413.0,
+   -537.0
+  ],
+  [
+   -313.0,
+   -455.0
+  ],
+  [
+   -124.0,
+   -314.0
+  ],
+  [
+   -38.0,
+   -149.0
+  ],
+  [
+   1.0,
+   -147.0
+  ],
+  [
+   24.0,
+   -216.0
+  ],
+  [
+   97.0,
+   -277.0
+  ],
+  [
+   188.0,
+   -214.0
+  ],
+  [
+   290.0,
+   -140.0
+  ],
+  [
+   516.0,
+   -247.0
+  ],
+  [
+   657.0,
+   -340.0
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 440,
+   "toS": 456,
+   "left": -0.35
+  }
+ ],
+ "challenges": [
+  {
+   "type": "roundabout",
+   "id": "coa-roundabout",
+   "exit": "second",
+   "at": 383,
+   "I": 320,
+   "road": "Coa Road",
+   "to": "Lower Chanterhill Road",
+   "name": "the Coa Road Roundabout",
+   "actorFrom": [
+    352,
+    -227,
+    146
+   ],
+   "actorVia": [
+    [
+     389.6,
+     -48.2
+    ]
+   ],
+   "quietPad": -5
+  },
+  {
+   "type": "ped",
+   "id": "chanterhill-pedestrian",
+   "at": 690,
+   "I": 628,
+   "road": "Lower Chanterhill Road"
+  },
+  {
+   "type": "emerge",
+   "id": "chanterhill-right",
+   "dir": "right",
+   "at": 1015,
+   "I": 950,
+   "from": "Lower Chanterhill Road",
+   "to": "Irvinestown Road"
+  },
+  {
+   "type": "pullup",
+   "id": "irvinestown-pull-up",
+   "I": 1420,
+   "stop": 1480,
+   "road": "Irvinestown Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "irvinestown-move-off"
+  },
+  {
+   "type": "roundabout",
+   "id": "cherrymount-roundabout",
+   "exit": "fourth",
+   "at": 2003,
+   "I": 1930,
+   "road": "Irvinestown Road",
+   "to": "Irvinestown Road",
+   "name": "the Cherrymount Roundabout",
+   "actorFrom": [
+    -560.3,
+    -881.4,
+    258
+   ],
+   "actorVia": [
+    [
+     -715.7,
+     -786.9
+    ]
+   ],
+   "dir": "right"
+  },
+  {
+   "type": "ped",
+   "id": "irvinestown-pedestrian",
+   "at": 2650,
+   "I": 2588,
+   "road": "Irvinestown Road"
+  },
+  {
+   "type": "roundabout",
+   "id": "coa-roundabout-back",
+   "exit": "second",
+   "at": 3654,
+   "I": 3590,
+   "road": "Lower Chanterhill Road",
+   "to": "Coa Road",
+   "name": "the Coa Road Roundabout",
+   "actorFrom": [
+    389.6,
+    -48.2,
+    12
+   ],
+   "actorVia": [
+    [
+     352,
+     -227
+    ]
+   ],
+   "quietPad": -5,
+   "quietMore": [
+    [
+     366,
+     -129,
+     18
+    ]
+   ]
+  }
+ ]
+}

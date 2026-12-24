@@ -8,6 +8,9 @@ Positions are scene metres (x east, z south). `s` is metres along the planned ro
 
 ## Order of work
 
+0. `python3 tools/centres/draft/loops.py <file.osm> <lat0> <lon0> <x,z> <evidence.json> [min] [max] [secs]`
+   Searches the map for loops from the centre with the most traced road, with through points to try. A link it prints as `None` needs a name in
+   `osm-patches.json` before the planner will turn on to it. Going all the way round a roundabout and back is allowed, and has opened several blocked rows.
 1. `python3 tools/centres/draft/osmq.py <file.osm> <lat0> <lon0> [name,name]`
    Roads, signals, crossings and mini-roundabouts in the download, in scene metres, to choose a loop before building a scene.
 2. Build the scene (`tools/centres/build_centre.mjs`), then
@@ -20,7 +23,6 @@ Positions are scene metres (x east, z south). `s` is metres along the planned ro
    Bollard check: the car's box along the planned line against fixed things (`HIT`, and `near` under 0.25 m) and off the carriageway. Do this before placing challenges; a hit on a splitter island means another way round.
 6. `node tools/centres/draft/gen.mjs <spec.json> [--dry]`
    Route generator. Writes `src/decision/routes/<camel>Route<N>.ts` and `...Paths.ts` and `<spec>.out.json` (table rows, marks, ahead keys). `--dry` only prints the gaps between challenges and warnings. The challenge templates are in `templates.mjs`.
-   Then `node tools/centres/draft/fit_frames.mjs <spec.json> [...]`: gives a pause another camera (`view` in the spec) where the usual one does not show the road user, and generate again. `tools/centres/pause_pictures.mjs` checks the real pictures.
 7. `node tools/centres/draft/drive.mjs <route-id> [traffic 0|1] [seed|-] [skip]`
    One headless drive with every check of `tests/unit/decisionDrive.centre.test.ts`, each failure on its own line. Quicker than the test for finding what is wrong; the test's 6 of 6 is still the rule for listing.
 8. `python3 tools/centres/draft/wire.py <slug> <Name> <CONST> <camel> <colour> <listed 0|1> <spec.out.json> [label]`
@@ -34,12 +36,10 @@ Others: `evidence.py <ev.json>` writes `content/sources/pass2/<slug>-evidence.js
 
 Top: `slug, camel, n, id, CONST, name, scene, title, doc, start, through, challenges, shifts`. See `specs/*.spec.json` for the five routes built with it.
 
-Each challenge has `type` (`emerge`, `right`, `sideped` (a left turn with someone crossing the side road; `at` is the turn), `ped`, `zebra`, `crossing`, `lights`, `pullup`, `moveoff`, `mini`, `roundabout`), `id`, and `at` (the `s` of the junction, crossing or stopping place). Options: `I` (the `s` of the instruction), `end`, `dir`, `exit`, `road`, `to`, `from`, `name`, `instruction`, `title`, `run`, `ahead`, `behind`, `all`, `quietMore` (`[[x,z,r],...]` extra quiet circles), `quietAt` and `quietR` (replace the quiet circle), `quietUntilS`, `actorFrom` (`[x,z,hdg]`), `actorFromS`, `look` (`sideped`: `[yaw,pitch]` of the camera, where a corner building hides the mouth), `actorVia`, `actorExtra`. (Where a road user would brush parked cars, give `actorVia`: it is then planned round them, as the car is.) `shifts`: `[{fromS,toS,left}]`; a negative `left` eases the car to the right off a kerb at a tight corner.
+Each challenge has `type` (`emerge`, `right`, `ped`, `zebra`, `crossing`, `lights`, `pullup`, `moveoff`, `mini`, `roundabout`), `id`, and `at` (the `s` of the junction, crossing or stopping place). Options: `I` (the `s` of the instruction), `end`, `dir`, `exit`, `road`, `to`, `from`, `name`, `instruction`, `title`, `run`, `ahead`, `behind`, `all`, `quietMore` (`[[x,z,r],...]` extra quiet circles), `quietAt` and `quietR` (replace the quiet circle), `quietUntilS`, `actorFrom` (`[x,z,hdg]`), `actorFromS`, `actorVia`, `actorExtra`. `shifts`: `[{fromS,toS,left}]`; a negative `left` eases the car to the right off a kerb at a tight corner.
 
 ## Things that cost time
 
-- Pull-ups are measured by `tools/centres/pullUpPlace.mjs` (10 m from a junction mouth on either side, off bus stops, at the kerb): run `node tools/centres/pull_up_places.mjs <route-id> -v` after moving one.
-- On a road with two lanes each way the planner takes the outer one: `lanes` (`[{fromS,toS,left}]` in the spec) keeps the car in the left one.
 - A road user whose points are all on one road turns off at the first junction. Straight-through road users use the road's centreline offset into the left lane (`lane()` in gen.mjs).
 - A lights challenge's stop must be about 6.5 m back from the stop line, or the pause never comes.
 - Pulling up and pedestrians need both kerbs clear of parked cars; use the stretches `probe.mjs plan` prints.
@@ -48,4 +48,5 @@ Each challenge has `type` (`emerge`, `right`, `sideped` (a left turn with someon
 
 ## specs/
 
-- `<centre>.spec.json`: the specs the listed routes of rows 97 to 120, and Irvine, Maidstone, Gloucester and Borehamwood, were generated from.
+- `irvine.plan.json`, `maidstone.plan.json`: the loops found for rows 119 and 99 (start and through points only; no challenges yet). Their trial scenes were deleted: rebuild `irvine-route-1` at 55.6060, -4.6400 and `maidstone-route-1` at 51.2640, 0.5250, half 1100, from a fresh download.
+- `<centre>.spec.json`: the specs the five listed routes of rows 97 to 120 were generated from.

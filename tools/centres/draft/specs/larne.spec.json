@@ -1,0 +1,190 @@
+{
+ "slug": "larne",
+ "camel": "larne",
+ "n": 1,
+ "id": "larne-1",
+ "CONST": "LARNE_ROUTE_1",
+ "name": "Larne",
+ "scene": "larne-route-1",
+ "title": "Larne: Antiville Road and Pound Street",
+ "doc": "Larne, Antiville Road and Pound Street: eight challenges on a loop from the test centre.",
+ "start": {
+  "x": -638.0,
+  "z": 20.2,
+  "headingDeg": 139
+ },
+ "through": [
+  [
+   -625.0,
+   40.0
+  ],
+  [
+   -510.0,
+   134.0
+  ],
+  [
+   -491.0,
+   253.0
+  ],
+  [
+   -499.0,
+   288.0
+  ],
+  [
+   -485.0,
+   359.0
+  ],
+  [
+   -396.0,
+   362.0
+  ],
+  [
+   -133.0,
+   208.0
+  ],
+  [
+   88.0,
+   132.0
+  ],
+  [
+   239.0,
+   88.0
+  ],
+  [
+   428.0,
+   76.0
+  ],
+  [
+   430.0,
+   22.0
+  ],
+  [
+   332.0,
+   -56.0
+  ],
+  [
+   291.0,
+   -105.0
+  ],
+  [
+   222.0,
+   -178.0
+  ],
+  [
+   124.0,
+   -390.0
+  ],
+  [
+   27.0,
+   -387.0
+  ],
+  [
+   -81.0,
+   -254.0
+  ],
+  [
+   -169.0,
+   9.0
+  ],
+  [
+   -340.0,
+   221.0
+  ],
+  [
+   -413.0,
+   309.0
+  ],
+  [
+   -499.0,
+   288.0
+  ],
+  [
+   -491.0,
+   253.0
+  ],
+  [
+   -510.0,
+   134.0
+  ],
+  [
+   -625.0,
+   40.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "ped",
+   "id": "ballyboley-pedestrian",
+   "at": 250,
+   "I": 188,
+   "road": "Ballyboley Road"
+  },
+  {
+   "type": "roundabout",
+   "id": "antiville-roundabout",
+   "exit": "first",
+   "at": 558,
+   "I": 490,
+   "road": "Antiville Road",
+   "to": "Ballymena Road",
+   "name": "the Antiville roundabout",
+   "actorFrom": [
+    -586.8,
+    497.5,
+    49
+   ],
+   "actorVia": [
+    [
+     -436.4,
+     385.7
+    ]
+   ],
+   "dir": "left"
+  },
+  {
+   "type": "ped",
+   "id": "pound-street-pedestrian",
+   "at": 1570,
+   "I": 1508,
+   "road": "Pound Street"
+  },
+  {
+   "type": "pullup",
+   "id": "cairncastle-pull-up",
+   "I": 1930,
+   "stop": 1990,
+   "road": "Lower Cairncastle Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "cairncastle-move-off"
+  },
+  {
+   "type": "emerge",
+   "id": "cairncastle-left",
+   "dir": "left",
+   "at": 2355,
+   "I": 2291,
+   "from": "Lower Cairncastle Road",
+   "to": "The Roddens"
+  },
+  {
+   "type": "ped",
+   "id": "antiville-pedestrian",
+   "at": 2690,
+   "I": 2628,
+   "road": "Antiville Road"
+  },
+  {
+   "type": "right",
+   "id": "donaghys-turn",
+   "at": 3373,
+   "I": 3300,
+   "road": "Antiville Road",
+   "to": "Donaghy's Lane",
+   "actorExtra": 1.5,
+   "stop": 3351
+  }
+ ]
+}

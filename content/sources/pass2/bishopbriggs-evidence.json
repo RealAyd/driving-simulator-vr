@@ -1,0 +1,162 @@
+{
+ "centre": "Bishopbriggs",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.92325,
+  "lon": -4.19899
+ },
+ "address_checked": "2026-12-23",
+ "address": "Bishopbriggs Driving Test Centre, Crosshill Road, Bishopbriggs, Glasgow G64 2QA",
+ "address_note": "Checked on gov.uk's Find a driving test centre (23 December 2026): Crosshill Road, Bishopbriggs, Glasgow, G64 2QA. It matches DVSA's position (content/centres/test-centres.json, 5,661 tests) and routepov.com's address.",
+ "searches": [
+  "routepov.com/centres/bishopbriggs (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bishopbriggs",
+   "published": "updated 21 July 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Crosshill Road",
+    "Kirkintilloch Road",
+    "Robroyston Road",
+    "Auchinairn Road",
+    "Cole Road",
+    "Torrance Road",
+    "Auchinloch Road",
+    "Colston Road"
+   ],
+   "note": "20 recorded traces; the page lists the eight roads used most."
+  }
+ ],
+ "places": [
+  {
+   "name": "Crosshill Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.924757,
+    "lon": -4.197613
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 20 traces."
+  },
+  {
+   "name": "Kirkintilloch Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.925605,
+    "lon": -4.20642
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 20 traces."
+  },
+  {
+   "name": "Robroyston Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.912072,
+    "lon": -4.174058
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 20 traces."
+  },
+  {
+   "name": "Auchinairn Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.903013,
+    "lon": -4.18275
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 20 traces."
+  },
+  {
+   "name": "Cole Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.925133,
+    "lon": -4.200911
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 20 traces."
+  },
+  {
+   "name": "Torrance Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.928184,
+    "lon": -4.204074
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 20 traces."
+  },
+  {
+   "name": "Crosshill Road and Cole Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.924409,
+    "lon": -4.200648
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Cadder Roundabout, Crosshill Road and Kirkintilloch Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.921076,
+    "lon": -4.210557
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Torrance Roundabout, Kirkintilloch Road, Cole Road and Torrance Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.928065,
+    "lon": -4.203967
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Auchinloch Road",
+  "Colston Road"
+ ],
+ "summary": "One source names roads: routepov.com. Nothing confirmed. Route 1 built 23 December 2026: 3.9 km, 95% on traced roads."
+}

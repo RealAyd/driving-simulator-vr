@@ -1,0 +1,137 @@
+{
+ "centre": "Newtownards",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.58435,
+  "lon": -5.7098
+ },
+ "address_checked": "2026-12-23",
+ "address": "Newtownards Driving Test Centre, Jubilee Road, Scrabo, Newtownards BT23 4XP",
+ "address_note": "Checked on nidirect.gov.uk's Driving and vehicle test centres page (23 December 2026): a DVA centre that holds car driving tests. The app's position (content/centres/test-centres.json) and routepov.com's address agree.",
+ "searches": [
+  "routepov.com/centres/newtownards (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/newtownards",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Comber Road",
+    "Jubilee Road",
+    "Portaferry Road",
+    "Castlebawn Road",
+    "Circular Road",
+    "Movilla Road",
+    "Bowtown Road",
+    "Brentwood Way"
+   ],
+   "note": "10 recorded traces; the page counts its eight most used roads out of 15."
+  }
+ ],
+ "places": [
+  {
+   "name": "Comber Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.584987,
+    "lon": -5.697976
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Jubilee Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.584036,
+    "lon": -5.708869
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Portaferry Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.590719,
+    "lon": -5.690188
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Castlebawn Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.584635,
+    "lon": -5.697356
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Circular Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.58877,
+    "lon": -5.703478
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Jubilee Road and Comber Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 54.585482,
+    "lon": -5.697941
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Comber Road and Circular Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 54.587278,
+    "lon": -5.698096
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Movilla Road",
+  "Bowtown Road",
+  "Brentwood Way"
+ ],
+ "summary": "One source names roads: routepov.com. Nothing confirmed. Route 1 built 23 December 2026: 3.5 km, 84% on traced roads."
+}

@@ -94,12 +94,7 @@
    "to": "Netherfield Road",
    "leaving": true,
    "run": 150,
-   "end": 300,
-   "view": {
-    "yaw": -60,
-    "pitch": 40,
-    "shift": 4
-   }
+   "end": 300
   },
   {
    "type": "mini",
@@ -110,12 +105,7 @@
    "road": "Hibson Road",
    "to": "Lomeshaye Road",
    "name": "the Lomeshaye Road mini-roundabout",
-   "run": 35,
-   "view": {
-    "yaw": -35,
-    "pitch": 40,
-    "shift": -4
-   }
+   "run": 35
   },
   {
    "type": "lights",
@@ -136,30 +126,7 @@
    "id": "hargreaves-pedestrian",
    "at": 1302,
    "I": 1240,
-   "road": "Hargreaves Street",
-   "view": {
-    "yaw": 0,
-    "pitch": 28,
-    "shift": 2
-   },
-   "quietUntilS": 1560,
-   "quietMore": [
-    [
-     -722,
-     -8,
-     24
-    ],
-    [
-     -702,
-     -33,
-     24
-    ],
-    [
-     -684,
-     -52,
-     18
-    ]
-   ]
+   "road": "Hargreaves Street"
   },
   {
    "type": "lights",
@@ -189,8 +156,8 @@
   {
    "type": "pullup",
    "id": "brunswick-pull-up",
-   "I": 2451,
-   "stop": 2494,
+   "I": 2452,
+   "stop": 2516,
    "road": "Brunswick Street"
   },
   {
@@ -203,11 +170,7 @@
      45
     ]
    ],
-   "quietUntilS": 2645,
-   "view": {
-    "yaw": -155,
-    "pitch": 28
-   }
+   "quietUntilS": 2645
   }
  ]
 }

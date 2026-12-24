@@ -1,0 +1,17 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1001201896,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The aerodrome's way in off Kings Mill Lane, where the test centre is, has no name on the map: named so the route can start and end at it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "drop-tag",
+  "type": "way",
+  "id": 1001201896,
+  "k": "access",
+  "why": "The test centre's way in off Kings Mill Lane: mapped private, so the engine left it out. The route starts and finishes by it."
+ }
+]

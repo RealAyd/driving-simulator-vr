@@ -1,0 +1,126 @@
+{
+ "centre": "Llantrisant",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.52419,
+  "lon": -3.36506
+ },
+ "address_checked": "2026-12-21",
+ "address": "Llantrisant Driving Test Centre, School Road, Miskin, Llantrisant CF72 8YR",
+ "address_note": "Settled on School Road, Miskin, by the A4119 lights. DVSA's position (content/centres/test-centres.json, 8,554 tests, CF72 8YR) is there; routepov.com gives School Road, Miskin, and 19 of its 21 recorded traces use School Road. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/llantrisant (2026-12-21)"
+ ],
+ "not_used": [
+  "mumsnet.com, magzter.com, aol.com: about learners in a village, no route",
+  "passmefast.co.uk, intensivelessons.co.uk, drivingtesttips.biz centre page: templates",
+  "payhip.com, squarespace: paid"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/llantrisant",
+   "published": "undated (routes last updated 19 October 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Llantrisant Road",
+    "Cowbridge Road",
+    "School Road",
+    "Windsor Drive",
+    "Heol Miskin",
+    "Lanelay Road",
+    "Llanharry Road",
+    "Talbot Road"
+   ],
+   "note": "21 GPS traces of real tests. Roads used most: Llantrisant Road 21 of 21, Cowbridge Road, School Road and Windsor Drive 19, Heol Miskin 18, Lanelay Road 13, Llanharry Road and Talbot Road 12."
+  }
+ ],
+ "places": [
+  {
+   "name": "School Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.523058,
+    "lon": -3.366793
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Windsor Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.520121,
+    "lon": -3.373867
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Heol Miskin",
+   "kind": "road",
+   "map": {
+    "lat": 51.521657,
+    "lon": -3.379469
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Llantrisant Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.520498,
+    "lon": -3.355675
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "School Road and A4119 lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.523777,
+    "lon": -3.363457
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: by the centre."
+  },
+  {
+   "name": "School Road roundabout (Cefn-yr-Hendy)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.522941,
+    "lon": -3.36971
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: School Road (19 of 21 traces) runs through it on both sides, and it is the way from the centre to Windsor Drive (19) and Heol Miskin (18)."
+  }
+ ],
+ "unmatched": [
+  "Cowbridge Road",
+  "Lanelay Road",
+  "Llanharry Road",
+  "Talbot Road"
+ ],
+ "summary": "One source names roads: routepov.com. Nothing confirmed. Route 1 built 23 December 2026: 3.0 km, 68% on traced roads."
+}

@@ -81,12 +81,7 @@
    "to": "Graham Street",
    "name": "the Quarry Street mini-roundabout",
    "instruction": "At the mini-roundabout, take the second exit, please.",
-   "title": "Mini-roundabout, second exit",
-   "view": {
-    "yaw": -60,
-    "pitch": 40,
-    "shift": 2
-   }
+   "title": "Mini-roundabout, second exit"
   },
   {
    "type": "emerge",
@@ -95,24 +90,14 @@
    "I": 600,
    "at": 734,
    "from": "Kemp Street",
-   "to": "Auchincampbell Road",
-   "view": {
-    "yaw": -60,
-    "pitch": 40,
-    "shift": 2
-   }
+   "to": "Auchincampbell Road"
   },
   {
    "type": "ped",
    "id": "union-pedestrian",
    "at": 1022,
    "I": 960,
-   "road": "Union Street",
-   "view": {
-    "yaw": 0,
-    "pitch": 28,
-    "shift": 2
-   }
+   "road": "Union Street"
   },
   {
    "type": "lights",
@@ -131,55 +116,28 @@
    "dir": "left",
    "id": "chantinghall-mini",
    "at": 2134,
-   "I": 1900,
+   "I": 1990,
    "road": "Wellhall Road",
    "to": "Chantinghall Road",
-   "name": "the Chantinghall Road mini-roundabout",
-   "view": {
-    "yaw": -60,
-    "pitch": 40,
-    "shift": 2
-   },
-   "quietUntilS": 2340,
-   "quietMore": [
-    [
-     -748,
-     -138,
-     20
-    ],
-    [
-     -750,
-     -98,
-     22
-    ],
-    [
-     -748,
-     -55,
-     22
-    ]
-   ]
+   "name": "the Chantinghall Road mini-roundabout"
   },
   {
    "type": "pullup",
    "id": "chantinghall-pull-up",
-   "I": 2386,
-   "stop": 2455,
+   "I": 2400,
+   "stop": 2470,
    "road": "Chantinghall Road"
   },
   {
    "type": "moveoff",
-   "id": "chantinghall-move-off",
-   "view": {
-    "yaw": -155,
-    "pitch": 28
-   }
+   "id": "chantinghall-move-off"
   },
   {
    "type": "lights",
    "dir": "right",
    "id": "glebe-lights",
    "at": 3452,
-   "I": 3250,
+   "I": 3380,
    "road": "Bent Road",
    "to": "Glebe Street",
    "all": true,
@@ -190,8 +148,7 @@
      232,
      24
     ]
-   ],
-   "quietR": 8
+   ]
   }
  ],
  "shifts": [

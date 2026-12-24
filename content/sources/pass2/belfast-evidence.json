@@ -1,0 +1,174 @@
+{
+ "centre": "Belfast",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.57332,
+  "lon": -5.96312
+ },
+ "address_checked": "2026-12-23",
+ "address": "Belfast Driving Test Centre, 66 Balmoral Road, Malone Lower, Belfast BT12 6QL",
+ "address_note": "Checked on nidirect.gov.uk's Driving and vehicle test centres page (23 December 2026): a DVA centre that holds car driving tests. The app's position (content/centres/test-centres.json) and routepov.com's address agree.",
+ "searches": [
+  "routepov.com/centres/belfast-balmoral-rd (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/belfast-balmoral-rd",
+   "published": "updated 25 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Balmoral Road",
+    "Boucher Road",
+    "Malone Road",
+    "Lisburn Road",
+    "Lislea Drive",
+    "Ormeau Road",
+    "Stockmans Lane",
+    "Stranmillis Road"
+   ],
+   "note": "17 recorded traces; the page counts its eight most used roads out of 17."
+  }
+ ],
+ "places": [
+  {
+   "name": "Balmoral Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.574023,
+    "lon": -5.960894
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 17 traces."
+  },
+  {
+   "name": "Boucher Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.574082,
+    "lon": -5.967151
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 17 traces."
+  },
+  {
+   "name": "Malone Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.573375,
+    "lon": -5.946666
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 17 traces."
+  },
+  {
+   "name": "Lisburn Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.571372,
+    "lon": -5.96184
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 17 traces."
+  },
+  {
+   "name": "Lislea Drive",
+   "kind": "road",
+   "map": {
+    "lat": 54.571681,
+    "lon": -5.963061
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 17 traces."
+  },
+  {
+   "name": "Stockmans Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.569353,
+    "lon": -5.968447
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 17 traces."
+  },
+  {
+   "name": "Stranmillis Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.570012,
+    "lon": -5.946665
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 17 traces."
+  },
+  {
+   "name": "Balmoral Road and Boucher Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 54.575036,
+    "lon": -5.966374
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Boucher Road and Stockmans Lane lights",
+   "kind": "lights",
+   "map": {
+    "lat": 54.570913,
+    "lon": -5.971551
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Stockmans Lane and Lisburn Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 54.568819,
+    "lon": -5.967041
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Ormeau Road"
+ ],
+ "summary": "One source names roads: routepov.com. Nothing confirmed. Route 1 built 23 December 2026: 3.0 km, 80% on traced roads."
+}
