@@ -90,18 +90,25 @@ export class TrafficSignals implements SimModule{
   /**
    * Holds the lights whose stop line is nearest `at` (within 15 m) on green for that approach and red for the rest of
    * its set (or red for all of it: people crossing; or green for all of it: a set of crossings no one is using), until
-   * released (null releases it). One hold at a time.
+   * released (null releases it). `others`: stop lines in other sets, green for a road user on its way (never the set
+   * held at `at`). Each call replaces the last.
    */
-  hold(at:{x:number;z:number}|null,aspect:'green'|'red'|'all-green'='green'):void{
-    if(!at){this.held.clear();this.update();return}
-    let best:{set:number;stage:number;d:number}|null=null;
+  hold(at:{x:number;z:number}|null,aspect:'green'|'red'|'all-green'='green',others:ReadonlyArray<{x:number;z:number}>=[]):void{
+    this.held.clear();
+    // (Red: every stop of the set red, as while people cross. All green: no one crossing anywhere in it.)
+    const own=at&&this.nearest(at);
+    if(own)this.held.set(own.set,aspect==='red'?-1:aspect==='all-green'?ALL_GREEN:own.stage);
+    for(const p of others){const b=this.nearest(p);if(b&&!this.held.has(b.set))this.held.set(b.set,b.stage)}
+    this.update();
+  }
+
+  private nearest(at:{x:number;z:number}):{set:number;stage:number}|null{
+    let best:{set:number;stage:number}|null=null,least=15;
     this.sets.forEach((set,k)=>set.stops.forEach((st,i)=>{
       const d=Math.hypot(st.lane.x-at.x,st.lane.z-at.z);
-      if(d<15&&(!best||d<best.d))best={set:k,stage:set.stages[i]!,d};
+      if(d<least){least=d;best={set:k,stage:set.stages[i]!}}
     }));
-    // (Red: every stop of the set red, as while people cross. All green: no one crossing anywhere in it.)
-    if(best){const b=best as {set:number;stage:number};this.held.clear();this.held.set(b.set,aspect==='red'?-1:aspect==='all-green'?ALL_GREEN:b.stage)}
-    this.update();
+    return best;
   }
 
   /** The state of every stop now. */

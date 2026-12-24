@@ -1,8 +1,9 @@
 import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
+import {inTheWay} from './routeWays';
 import type {StreetLayout} from './streetscape';
-import {insidePolygon,nearBuildings,type BusStop} from './townscape';
+import {nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
-import {pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {roundaboutRings} from './roundabouts';
@@ -428,12 +429,20 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       break;
     }
   }
+  // (None in the way of a route's own people and cars.)
+  const inWay=inTheWay(location),gone=plan.panels.filter(p=>p.posts.some(q=>inWay(q,.35,1.15))).flatMap(p=>p.posts);
+  if(gone.length){
+    plan.panels=plan.panels.filter(p=>!p.posts.some(q=>gone.includes(q)));
+    plan.colliders=plan.colliders.filter(c=>!gone.some(q=>q.x===c.position.x&&q.z===c.position.z));
+  }
   return plan;
 }
 
 /** The wall to hang a name board on: the longest that faces a road, else the one facing the nearest road. */
 function nameBoardWall(location:Location,walls:readonly import('./townscape').TownWall[]){
   const len=(w:import('./townscape').TownWall)=>Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z);
+  const front=walls.find(w=>w.front);
+  if(front)return front;
   const facing=walls.filter(w=>w.facesRoad).sort((a,b)=>len(b)-len(a))[0];
   if(facing)return facing;
   let best:{w:import('./townscape').TownWall;score:number}|null=null;

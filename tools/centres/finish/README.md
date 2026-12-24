@@ -14,7 +14,9 @@ The `*.test.ts.txt` files are tools: copy one to `tests/unit/zz-<name>.test.ts`,
 4. **Four drives:** put `<id>|to a pass`, `<id>|pattern 4`, `<id>|pattern 14`, `<id>|kip ahead` in `/tmp/finish/tq.txt` and start up to three
    workers (`drive_queue.sh`). First drives first: do not spend the other three on a route whose first one fails.
 5. **Alone:** `ALONE=<ids> npx vitest run tests/unit/decisionDrive.alone.test.ts --testTimeout=3600000`.
-6. `node tools/centres/pull_up_places.mjs`, `check_route.mjs` again; `routeEvidence.json` set to the checker's share and known junctions;
+6. **Its other vehicles keep to the road:** `WAYS=<ids> OUT=/tmp/finish/ways.jsonl npx vitest run tests/unit/vehicleWays.test.ts`. It writes a
+   way moved on to the road for each that leaves it: `python3 -I tools/centres/finish/putways.py /tmp/finish/ways.jsonl` puts them in.
+7. `node tools/centres/pull_up_places.mjs`, `check_route.mjs` again; `routeEvidence.json` set to the checker's share and known junctions;
    `python3 -I tools/centres/centre_roads.py <centre-id>` for each new centre; `npx tsc --noEmit -p .`; the unit suite without drives.
 
 ## Repairs that worked

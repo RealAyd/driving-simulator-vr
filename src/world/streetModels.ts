@@ -1,28 +1,22 @@
-import {TransformNode,VertexData,type Mesh,type Scene} from '../engine/babylon';
-import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
+import {TransformNode,type Scene} from '../engine/babylon';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
 import type {Location} from '../contracts';
 import {loadModel} from '../assets/models';
 import type {Shelter} from './signage';
-import type {Tree} from './streetscape';
 
 /**
- * Street furniture models from asset Batches A and C (content/assets/register.json), used in place of
+ * Street furniture models from asset Batch A (content/assets/register.json), used in place of
  * the simple drawn shapes wherever the scene already puts that object: Belisha beacons at zebras,
- * signal heads where an exercise runs signals, bus shelters at mapped stops, and trees. Positions,
+ * signal heads where an exercise runs signals, and bus shelters at mapped stops. Positions,
  * colliders and scoring are unchanged; where a model cannot load the drawn shape stays.
  * Models are in metres, origin at ground level, front facing +Z.
  */
 export const STREET_MODELS={
   beacon:'assets/models/street/batch-a-belisha-beacon.glb',
   shelter:'assets/models/street/batch-a-bus-shelter-modern.glb',
-  signalGreen:'assets/models/street/batch-a-uk-vehicle-signal-green.glb',
-  tree:'assets/models/street/batch-c-street-tree.glb'
+  signalGreen:'assets/models/street/batch-a-uk-vehicle-signal-green.glb'
 } as const;
 export type StreetModelId=keyof typeof STREET_MODELS;
-
-/** The tree model's height and crown radius (metres), which each tree is scaled to. */
-const TREE_MODEL={height:6.16,radius:1.8};
 
 /** The shelter model's frame (pillar span and depth) that the planned footprint is fitted to. */
 const SHELTER_MODEL={length:4.4,depth:1.55};
@@ -35,8 +29,6 @@ export class StreetModels{
   /** Loads every model; any that fail are left out (the drawn shapes are kept for those). */
   static async load(scene:Scene):Promise<StreetModels>{
     const entries=await Promise.all((Object.keys(STREET_MODELS) as StreetModelId[]).map(async id=>[id,await loadModel(scene,STREET_MODELS[id])] as const));
-    const tree=entries.find(([id])=>id==='tree')?.[1];
-    if(tree)for(const m of tree.meshes)softenCrown(m as Mesh);
     return new StreetModels(scene,new Map(entries.filter((e):e is readonly [StreetModelId,AssetContainer]=>e[1]!==null)));
   }
 
@@ -87,28 +79,6 @@ export class StreetModels{
   }
 
   /**
-   * Trees (map trees and garden trees, streetscape.ts) as instances of one mesh (one draw call for all),
-   * each scaled to its height and crown radius and turned by its position so they do not all match.
-   */
-  placeTrees(parent:TransformNode,trees:readonly Tree[]):number{
-    const container=this.models.get('tree');
-    if(!container)return 0;
-    trees.forEach((t,i)=>{
-      const holder=new TransformNode(`street-tree-${i}`,this.scene);
-      holder.parent=parent;
-      holder.position.set(t.x,t.y,t.z);
-      holder.rotation.y=Math.abs((t.x*12.9898+t.z*78.233)%1)*Math.PI*2;
-      const r=t.radius/TREE_MODEL.radius;
-      holder.scaling.set(r,t.height/TREE_MODEL.height,r);
-      // Instances (not copies) of the model's mesh: Babylon draws them together.
-      const copy=container.instantiateModelsToScene(n=>`street-tree-${i}-${n}`,false,{doNotInstantiate:false});
-      for(const root of copy.rootNodes)root.parent=holder;
-      for(const mesh of holder.getChildMeshes()){mesh.isPickable=false;mesh.freezeWorldMatrix()}
-    });
-    return trees.length;
-  }
-
-  /**
    * Signal heads drawn by buildSignalHeads (signals.ts) for green signals become the model, which shows
    * green. Their nodes face the approaching traffic with the head's front on local −Z.
    */
@@ -126,32 +96,4 @@ export class StreetModels{
     }
     return n;
   }
-}
-
-/**
- * The tree model has no normals of its own, so each facet was lit flat and the crown looked like a cut gem. It gets
- * smooth normals; the leaves (its green vertices) are lit as a rounded mass: each normal mostly points out from the
- * crown's middle, some of the surface's kept so the crown still has broken light.
- */
-export function softenCrown(mesh:Mesh):void{
-  const p=mesh.getVerticesData?.(VertexBuffer.PositionKind),c=mesh.getVerticesData(VertexBuffer.ColorKind),idx=mesh.getIndices();
-  if(!p||!c||!idx)return;
-  // (Shared vertices: these normals are smooth everywhere, the trunk included.)
-  const n:number[]=[];
-  VertexData.ComputeNormals(p,idx,n);
-  const stride=c.length/(p.length/3);
-  const leaf=(i:number)=>c[i*stride+1]!>c[i*stride]!*1.05&&c[i*stride+1]!>c[i*stride+2]!;
-  let cx=0,cy=0,cz=0,k=0;
-  for(let i=0;i<p.length/3;i++)if(leaf(i)){cx+=p[i*3]!;cy+=p[i*3+1]!;cz+=p[i*3+2]!;k++}
-  if(k===0)return;
-  cx/=k;cy/=k;cz/=k;
-  for(let i=0;i<p.length/3;i++){
-    if(!leaf(i))continue;
-    let x=p[i*3]!-cx,y=p[i*3+1]!-cy,z=p[i*3+2]!-cz;
-    const l=Math.hypot(x,y,z)||1;
-    x=x/l*.6+n[i*3]!*.4;y=y/l*.6+n[i*3+1]!*.4;z=z/l*.6+n[i*3+2]!*.4;
-    const m=Math.hypot(x,y,z)||1;
-    n[i*3]=x/m;n[i*3+1]=y/m;n[i*3+2]=z/m;
-  }
-  mesh.setVerticesData(VertexBuffer.NormalKind,n,false);
 }

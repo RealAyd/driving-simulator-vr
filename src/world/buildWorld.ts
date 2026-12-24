@@ -1,3 +1,4 @@
+import {GROUND_BEHIND} from './groundAreas';
 import {
   Color3,CreateBox,CreateCylinder,CreateDisc,CreateGround,CreateRibbon,CreateSphere,DynamicTexture,Mesh,DirectionalLight,HemisphericLight,StandardMaterial,TransformNode,Vector3,
   VertexData,Scene
@@ -154,6 +155,8 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   const kerb=material(scene,'kerb',new Color3(.7,.7,.68));
   // The ground between roads and buildings: grass verges, or paving in a town centre.
   const grass=material(scene,'grass',location.ground==='paved'?new Color3(.6,.59,.56):new Color3(.33,.47,.27));
+  // (Pushed back in depth: far off, the areas and roads lying on it still show over it.)
+  grass.zOffset=GROUND_BEHIND;grass.zOffsetUnits=GROUND_BEHIND*2;
   // Textured surfaces (surfaces.ts): the texture carries the colour.
   texture(tarmac,'asphalt');
   texture(pavement,'paving');

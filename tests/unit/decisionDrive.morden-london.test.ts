@@ -6,7 +6,7 @@ import {MORDEN_ROUTE_1} from '../../src/decision/routes/mordenRoute1';
 import {MORDEN_ROUTE_2} from '../../src/decision/routes/mordenRoute2';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
-import {drive,loadScene,segDistance} from './decisionDrive';
+import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
 /** The Morden (London) pilot routes: the authoring rules every route keeps (tests/unit/decision.test.ts), and each
  * route driven headless with the right answers, without and with background traffic, and with Skip ahead. */
@@ -78,15 +78,14 @@ describe('Morden routes as authored',()=>{
 
 type Run=Awaited<ReturnType<typeof drive>>;
 const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
-/** Each pause as its challenge depicts it: stopped at a line, or on the move; the road user the moment waits for at its
- * point; the road users that make the moment close by. */
+/** Each pause as its challenge depicts it: stopped at a line, or on the move; the road user the moment waits for where it
+ * should be; the road users that make the moment close by. */
 function asDepicted(r:Run,route:DecisionRoute){
   for(const p of r.pauses){
     const key=keyOf(p);
     if(p.at.place.pause.kind==='stop')expect(p.car.speed,key).toBeLessThan(.06);
     else expect(p.car.speed,key).toBeGreaterThan(1.5);
-    const w=p.at.place.when;
-    if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-w.at.z),`${key}: ${w.actor} at (${a.x.toFixed(1)}, ${a.z.toFixed(1)})`).toBeLessThan(2)}
+    expect(misplaced(p)).toBeNull();
   }
   const at=(key:string)=>r.pauses.find(p=>keyOf(p)===key)!;
   const near=(key:string,actor:string)=>{const p=at(key),a=p.actors[actor]!;return Math.hypot(a.x-p.car.position.x,a.z-p.car.position.z)};

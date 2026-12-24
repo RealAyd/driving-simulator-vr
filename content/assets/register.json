@@ -190,7 +190,7 @@
         "7 furniture items (lamppost, street tree, planter, roadworks barrier, traffic cone, postbox, hanging sign)"
       ],
       "storage": "public",
-      "notes": "Shipped: the street tree only. Buildings and road pieces are fixed-size generic modules, while the scenes build both from mapped footprints and road geometry; the Boots/Tesco-style signs raise brand questions. The lamppost matches the drawn lamp column. Postbox, planter, cone, barrier and hanging sign have no mapped positions or scenario yet. See docs/assets/batch-c.md. Since 2026-10-20 shop windows show displays drawn in code in the style of the pack's shop-shelves atlas tile (no pack file added; docs/assets/batch-c.md)."
+      "notes": "Shipped: nothing now (its street tree gave way to the trees of src/world/trees.ts on 2026-12-24). Buildings and road pieces are fixed-size generic modules, while the scenes build both from mapped footprints and road geometry; the Boots/Tesco-style signs raise brand questions. The lamppost matches the drawn lamp column. Postbox, planter, cone, barrier and hanging sign have no mapped positions or scenario yet. See docs/assets/batch-c.md. Since 2026-10-20 shop windows show displays drawn in code in the style of the pack's shop-shelves atlas tile (no pack file added; docs/assets/batch-c.md)."
     },
     {
       "id": "driving-practice-batch-d",
@@ -427,6 +427,20 @@
       ],
       "storage": "public",
       "notes": "The cyclists' helmet. Credited in the on-screen credit line once it has loaded."
+    },
+    {
+      "id": "ez-tree",
+      "title": "EZ-Tree 1.1.0 (leaf and bark pictures)",
+      "author": "Daniel Greenheck",
+      "source": "npm package @dgreenheck/ez-tree, https://github.com/dgreenheck/ez-tree",
+      "licence": "MIT (public/assets/textures/ez-tree-licence.txt)",
+      "redistributionAllowed": true,
+      "attributionRequired": true,
+      "contents": [
+        "Leaf and bark pictures"
+      ],
+      "storage": "public",
+      "notes": "Every tree's leaves and bark: public/assets/textures/trees.webp, made by tools/assets/textures/make_trees.py. Credited on the credits page."
     }
   ],
   "models": [
@@ -641,24 +655,6 @@
         "bytes": 24240
       },
       "build": "TOOLS=<scratch folder> tools/assets/build-batch-b-cars.sh <extracted Batch B folder>",
-      "storage": "public"
-    },
-    {
-      "id": "batch-c-street-tree",
-      "file": "public/assets/models/street/batch-c-street-tree.glb",
-      "pack": "driving-practice-batch-c",
-      "sourceFile": "glb/uk_street_tree_lod1.glb",
-      "use": "Every map tree and garden tree (in place of the drawn tree), as instances of one mesh",
-      "modifications": [
-        "glTF-Transform 4.5.1: weld, dedup, join, prune, simplify (meshoptimizer) ratio 0.15, error 0.02 (2,056 to 358 triangles), quantize",
-        "At load: material replaced with StandardMaterial (vertex colours kept); scaled to each tree's height and crown radius, turned by position"
-      ],
-      "stats": {
-        "triangles": 358,
-        "materials": 0,
-        "bytes": 5584
-      },
-      "build": "tools/assets/build-batch-c.sh <extracted Batch C folder>",
       "storage": "public"
     },
     {

@@ -21,11 +21,11 @@ describe('centre-roads files for the Driving Practice app',()=>{
       const d=JSON.parse(fs.readFileSync(f,'utf8'));
       expect(d.version).toBe(1);expect(d.centre).toBe(c.centre);expect(d.key).toBe(c.key);
       expect(d.roads.length,c.key).toBeGreaterThan(10);
-      for(const r of d.roads){
-        expect(r.road_id).toMatch(/^osm:way:\d+$/);expect(typeof r.kind).toBe('string');
-        expect(r.length_m).toBeGreaterThanOrEqual(0);expect(r.line.length).toBeGreaterThanOrEqual(2);expect(r.line.length).toBeLessThanOrEqual(20);
-      }
-      for(const j of d.roundabouts){expect(j.junction_id).toMatch(/^osm:(way|node):\d+$/);expect(j.position).toHaveLength(2)}
+      // (What is wrong gathered, and looked at once a file: an expect for each of 200,000 roads took longer than a test has.)
+      const wrong=[
+        ...d.roads.filter((r:any)=>!(/^osm:way:\d+$/.test(r.road_id)&&typeof r.kind==='string'&&r.length_m>=0&&r.line.length>=2&&r.line.length<=20)).map((r:any)=>r.road_id),
+        ...d.roundabouts.filter((j:any)=>!(/^osm:(way|node):\d+$/.test(j.junction_id)&&j.position.length===2)).map((j:any)=>j.junction_id)];
+      expect(wrong,c.key).toEqual([]);
     }
   });
 });

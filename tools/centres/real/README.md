@@ -1,4 +1,4 @@
-# The real place: buildings, businesses and ground from the open map
+# The real place: buildings, businesses, ground and trees from open maps
 
 OpenStreetMap has every road we need, but in many towns few buildings. The area builder (`tools/centres/build_centre.mjs`)
 then lined the streets with typical terraced houses that are not there. These tools put the real ones in.
@@ -7,20 +7,32 @@ then lined the streets with typical terraced houses that are not there. These to
 |---|---|
 | 1. Fetch the map round every area (about 10 minutes, 700 MB, outside the repository) | `extract.py <work>` (needs duckdb and shapely, see its first lines) |
 | 2. Put the real buildings in | `buildings.py --db <work>/uk.duckdb public/scenes/<scene>.json.gz …` (`--dry` only counts) |
+| 3. Where step 2 left typical houses (its report: `approximate`), Great Britain only | `gaps.py --db <copy of uk.duckdb> --os <folder> <built files>`, then step 2 again on the first files with that copy and `--complete` |
+| 4. Say what the ground is: car parks, yards, squares, playing fields, woods, fields, water; and the small things beside a road | `ground.py --db <work>/uk.duckdb <files>` |
+| 5. Put the trees, woods, hedges, walls and fences in | `greens.py --work <work> <files>` (also needs rasterio, scipy; keeps the tree heights it fetches in `<work>/canopy`) |
+| 6. Say again which roads pass under or over a route (needed only where the scene was built afresh) | `BRIDGES=<route ids> npx vitest run tests/unit/roadBridges.test.ts` |
 
-| 3. Say again which roads pass under or over a route (needed only where the scene was built afresh) | `BRIDGES=<route ids> npx vitest run tests/unit/roadBridges.test.ts` |
-
-Step 2 changes only `location.buildings` (and takes out trees that would stand in one). It works on the file as the area
-builder made it, and refuses one it has already done.
+In this order. Each works on the file as the one before it made it, and refuses one it has already done. Step 2 changes only
+`location.buildings` (and takes out trees that would stand in one); step 4 `areas` and `items`; step 5 `trees`, `woods` and
+`boundaries`. Steps 2, 4 and 5 take 2 to 20 seconds a place: run three parts of the list at once.
 
 ## Where it comes from
 
-[Overture Maps](https://overturemaps.org), release 2026-12-16.0. Its buildings join OpenStreetMap (© OpenStreetMap
-contributors, ODbL) with Microsoft's building outlines, drawn by machine from aerial pictures (ODbL). Its places are under
-CDLA Permissive 2.0. The app's credit line names OpenStreetMap, Overture Maps Foundation and Microsoft.
+- [Overture Maps](https://overturemaps.org), release 2026-12-16.0. Its buildings join OpenStreetMap (© OpenStreetMap
+  contributors, ODbL) with Microsoft's building outlines, drawn by machine from aerial pictures (ODbL). Its places are
+  under CDLA Permissive 2.0.
+- [OS OpenMap Local](https://osdatahub.os.uk/downloads/open/OpenMapLocal) (Open Government Licence v3.0) for the gaps.
+- [High Resolution Canopy Height Maps](https://registry.opendata.aws/dataforgood-fb-forests/), Meta and World Resources
+  Institute, 2024 (CC BY 4.0; source imagery © 2016 Maxar): where the trees stand and how tall they are.
+
+Each place lists what it used in `location.sources`; the credits page (`public/legal/credits.html`) names them all.
 
 ## After running it
 
-- `npx vitest run tests/unit/roundabouts.test.ts`: a building inside a roundabout stops it being one.
+- `npx vitest run tests/unit/roundabouts.test.ts`: more than a hut inside a roundabout stops it being one.
+- Parked cars in the way of each route, worked out again (`tools/centres/finish/README.md`, step 3), and its other vehicles' ways (step 6).
 - Drive the routes in those areas again: a building must not hide a road user a question is about.
+
+Hedges, trees, lamps and sign posts keep out of the way of a route's own people and cars by themselves (`src/world/routeWays.ts`),
+and someone whose walk ends inside a shop stops at its wall (`src/actors/ownWays.ts`).
 - Look at it: `tools/home-pictures/shoot.cjs`, or the dev server.

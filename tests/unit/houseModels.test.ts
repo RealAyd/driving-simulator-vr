@@ -11,7 +11,7 @@ function home(id:string,length:number,depth:number,over:Partial<TownBuilding>={}
   const walls:TownWall[]=ring.map((a,i)=>({a,b:ring[(i+1)%4]!,out:outs[i]!,facesRoad:i===0,shopfront:false,front:i===0}));
   return {id,use:'residential',ring,walls,height:7,levels:2,palette:'red-brick',fascia:'#000',roof:'pitched',detail:'full',roofColour:'slate',doorColour:'#000',y:0,...over};
 }
-const layout=(buildings:TownBuilding[]):StreetLayout=>({houses:[],strips:[],pads:[],lamps:[],trees:[],bins:[],drains:[],cars:[],colliders:[],town:{buildings,areas:[],busStops:[],obelisks:[]}});
+const layout=(buildings:TownBuilding[]):StreetLayout=>({houses:[],strips:[],pads:[],lamps:[],trees:[],items:[],bins:[],drains:[],cars:[],colliders:[],town:{buildings,areas:[],busStops:[],obelisks:[]}});
 
 // The sealed packs, as data URLs (so they can be opened without Node APIs).
 const packs=import.meta.glob('/public/assets/licensed/terraces/*.pack',{query:'?inline',import:'default',eager:true}) as Record<string,string>;

@@ -27,7 +27,7 @@ import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
-import {roundMinis} from '../world/miniRoundabout';
+import {ownWays} from '../actors/ownWays';
 import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
 import {closeRoadEnds,ROAD_END_ID} from '../world/roadEnds';
@@ -136,6 +136,8 @@ import {buildSignalHeads} from '../world/signals';
 import {TrafficSignals} from '../world/trafficSignals';
 import {buildSignalLights} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
+import {plantTrees} from '../world/trees';
+import {layAreas} from '../world/groundAreas';
 import {HouseModels} from '../world/houseModels';
 import {StreetKit} from '../world/streetKit';
 import {SunShadows,rendererName,shadowsWanted} from '../world/shadows';
@@ -183,6 +185,8 @@ const STREET_RANGE:StreamRange={near:450,far:600},PARKED_RANGE:StreamRange={near
 /** A phone's: a whole town of houses and parked cars at once is several hundred megabytes, and a phone's browser
  * closes a page that takes that much. (Parked cars are not drawn past 160 m, a phone's mirrors past 150 m.) */
 const PHONE_STREET_RANGE:StreamRange={near:200,far:290},PHONE_PARKED_RANGE:StreamRange={near:180,far:250};
+/** Trees: as far as they stand out from the ground. */
+const TREE_RANGE:StreamRange={near:360,far:440},PHONE_TREE_RANGE:StreamRange={near:220,far:290};
 /** The most frames a second a phone draws. */
 const FRAME_CAP=30;
 /** Milliseconds a frame spent building a large area's scenery as the car moves. */
@@ -507,25 +511,27 @@ export async function boot():Promise<void>{
     yield [at(.25),'Building houses and gardens'];
     // (And the vehicles a decision route parks, and the cars in a car park's bays: passed as the kerb's own are.)
     kerbCars=[...kerbFootprints(layout),...place.blocks.filter(b=>b.id.startsWith('route-parked-')||b.id.startsWith('bay-car-')).map(b=>({x:b.position.x,z:b.position.z,heading:degToRad(b.headingDeg),halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
+    const phone=quality.id==='phone';
     const parked:ParkedCar[]=[
       ...place.blocks.filter(b=>b.vehicleModel&&b.vehicleModel in CAR_MODELS).map(b=>({model:b.vehicleModel as CarModelId,colour:b.colour??DEFAULT_PAINT,x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg)})),
-      ...(layout?.cars??[]).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading}))
+      // (On a phone, every other car of a car park.)
+      ...(layout?.cars??[]).filter((c,i)=>!phone||i%2===0||!c.id.startsWith('park-car')).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading}))
     ];
     parkedList=parked.map(c=>({model:c.model,colour:c.colour,x:c.x,z:c.z}));
     const vans=place.blocks.filter(b=>b.vehicleModel===PANEL_VAN.id).map(b=>({x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg),width:b.size.width,length:b.size.depth,height:b.size.height,colour:b.colour??VAN_PAINT}));
-    // Modelled trees replace the drawn ones (positions and trunk colliders unchanged).
-    const modelTrees=!!layout&&!!streetModels?.has('tree');
     // Houses, street furniture and parked cars are built near the car only wherever nothing is draped over terrain
     // (a small street is all near: nothing changes there); the roads themselves only in a large area.
-    const phone=quality.id==='phone',near=!terrain,start=spawnOf(place).position;
+    const near=!terrain,start=spawnOf(place).position;
     scenery=world.roads?[world.roads]:[];
-    streets=layout||vans.length>0?buildStreetscape(scene,modelTrees?{...layout!,trees:[]}:layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
+    streets=layout||vans.length>0?buildStreetscape(scene,layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
-    if(modelTrees)streetModels!.placeTrees(world.root,layout!.trees);
+    if(place.areas.length)scenery.push(layAreas(scene,place.areas,world.root,{paved:place.ground==='paved',hills:!!terrain},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
+    const woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
+    if(woods)scenery.push(woods);
     yield [at(.55),'Parking cars'];
     scenery.push(bakeParkedCars(scene,world.root,parked,carModels,near?(phone?PHONE_PARKED_RANGE:PARKED_RANGE):null));
     for(const s of scenery)s.update(start.x,start.z,Infinity);
-    if(!near)scenery=[];
+    if(!near)scenery=woods?[woods]:[];
     yield [at(.7),'Signs, bus stops and people'];
     signPlan=layoutSignage(place,layout);
     // (A kit pub or restaurant has its own name on it: the drawn signs of the building it stands in for are left out.)
@@ -787,6 +793,9 @@ export async function boot():Promise<void>{
   camera.inputs.clear();
   camera.minZ=.05;
   camera.maxZ=3000;
+  // (Its up is worked out every frame. Otherwise Babylon does so only when the roll changes: after the seat's view, which
+  // leans with the car, the view from behind kept the up of that moment, and leaned over once the car had turned a corner.)
+  camera.updateUpVectorFromRotation=true;
   /** The reversing camera's picture, while reversing in or out of a bay. */
   const rearCamera=new RearCamera(scene,camera,vehicleNode,quality);
   // Fix the horizontal field of view so wide phone screens (19.5:9) do not
@@ -922,10 +931,8 @@ export async function boot():Promise<void>{
     const pedestrian=pedDef?new Pedestrian(pedDef,events,(p,r)=>pointToBox(p.x,p.z,vehicle.pose,vehicle.halfWidth,vehicle.halfLength)<r):null;
     const follower=followerDef?new FollowingVehicle(followerDef,()=>vehicle.pose,()=>Math.max(0,vehicle.state.speed)):null;
     const learnerFootprint=()=>({pose:vehicle.pose,halfWidth:vehicle.halfWidth,halfLength:vehicle.halfLength,speed:vehicle.state.speed});
-    // (Cars round mini-roundabouts' discs, not over them, where their paths were planned through the middle.)
-    const minis=drivingView(place).junctions;
-    const passers=scenario.actors.filter((a):a is PassingVehicleActorDef=>a.kind==='passing-vehicle')
-      .map(d=>new PassingVehicle(d.body==='car'?{...d,path:roundMinis(d.path,minis)}:d,learnerFootprint,events));
+    const passers=ownWays(place,scenario.actors.filter((a):a is PassingVehicleActorDef=>a.kind==='passing-vehicle'))
+      .map(d=>new PassingVehicle(d,learnerFootprint,events));
     if(pedestrian){
       pedestrian.onward=onwardPath(place,pedestrian.def);
       dynamicFootprints.push({id:pedestrian.id,shape:()=>({kind:'circle',x:pedestrian.position.x,z:pedestrian.position.z,radius:PEDESTRIAN_RADIUS})});
@@ -3349,7 +3356,7 @@ export async function boot():Promise<void>{
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:id=>runtime?.traffic?.retire(id),
     signals:()=>runtime?.trafficSignals?.stops??[],
-    holdLights:(at,aspect)=>runtime?.trafficSignals?.hold(at,aspect),
+    holdLights:(at,aspect,others)=>runtime?.trafficSignals?.hold(at,aspect,others),
     canStand:at=>!staticObstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
     setSignal:side=>{
       const now=vehicle.indicators.state;

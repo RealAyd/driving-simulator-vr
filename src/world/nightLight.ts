@@ -38,8 +38,9 @@ const state={
   sky:new Color3(0,0,0),lampColour:new Color3(1,.86,.66)
 };
 
-/** How wet each surface shows (0: not at all). */
-const WET:Readonly<Record<string,number>>={tarmac:.8,pavement:.5,kerb:.4,'road-white':.5,'road-yellow':.5};
+/** How wet each surface shows (0: not at all). A car park or a square less than the road: it is seen from the side, all
+ * of it at once, and shining like a road it looked snowed on. */
+const WET:Readonly<Record<string,number>>={tarmac:.8,'ground-tarmac':.3,pavement:.5,'ground-paving':.22,kerb:.4,'road-white':.5,'road-yellow':.5};
 /** How much of the lamps' light reaches a part (the car's inside: what comes in through the glass). */
 const INSIDE=/^(cockpit|dashboard|roof-lining|gloss-black|driver-|steering|instrument|seat)/;
 

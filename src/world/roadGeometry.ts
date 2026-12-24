@@ -163,3 +163,16 @@ export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoa
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+margin)return true;
   return (margin<=2?roadsNear(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
 }
+
+/** The area of a polygon (square metres). */
+export const areaOf=(ring:readonly Vec2[])=>Math.abs(ring.reduce((s,a,i)=>{const b=ring[(i+1)%ring.length]!;return s+a.x*b.z-b.x*a.z},0))/2;
+
+/** Point in polygon (ray casting). */
+export function insidePolygon(p:Vec2,ring:readonly Vec2[]):boolean{
+  let hit=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const a=ring[i]!,b=ring[j]!;
+    if((a.z>p.z)!==(b.z>p.z)&&p.x<a.x+(p.z-a.z)*(b.x-a.x)/(b.z-a.z))hit=!hit;
+  }
+  return hit;
+}

@@ -3,8 +3,10 @@ import {useVehicleSet} from '../../src/assets/carSpecs';
 import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
+import {gatherRound} from '../../src/decision/gather';
+import {metresToMeet,samples} from '../../src/decision/gap';
 import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
-import {roundMinis} from '../../src/world/miniRoundabout';
+import {ownWays} from '../../src/actors/ownWays';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {kerbClear} from '../../src/decision/kerbClear';
 import {settleSpawn} from '../../src/world/settleSpawn';
@@ -34,6 +36,8 @@ export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true
   place.blocks.push(...routeBlocks(route));
   prepareRoundabouts(place);centralReservations(place);
   if(clear)place.kerbClear=kerbClear(route.scene);
+  // (Where the route's people walk is kept clear, and people gather round its scenarios: as the app does.)
+  const round=gatherRound(route.scene);if(round)place.gather=round;
   // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)
   settleSpawn(place);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
@@ -64,8 +68,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   const junctions=junctionDiscs(place);
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0};
   const learner=()=>({pose:{position:car.position,heading:car.heading},halfWidth:.9,halfLength:2.15,speed:car.speed});
-  const minis=drivingView(place).junctions;
-  const actors=new Map(actorDefs(route).map(d=>[d.id,new PassingVehicle((d.body==='car'?{...d,path:roundMinis(d.path,minis)}:d) as PassingVehicleActorDef,learner)]));
+  const actors=new Map(ownWays(place,actorDefs(route)).map(d=>[d.id,new PassingVehicle(d as PassingVehicleActorDef,learner)]));
   const lights=new TrafficSignals(place);
   let runner!:DecisionRunner;
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
@@ -82,7 +85,16 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   }
   let frozen=false,result:DecisionRunResult|null=null;
   type Seen={x:number;z:number;started:boolean};
-  const pauses:Array<{gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;quiet:string[]}>=[];
+  /** The road user a pause waits for: metres from its point, how far it has still to go to get there, and until its way is
+   * the car's own next 20 m (null: it never is, or no longer). */
+  const standing=(p:PausedAt)=>{
+    const w=p.place.when,x=w&&actors.get(w.actor);
+    if(!w||!x)return null;
+    const s=(runner as unknown as {carS():number}).carS(),far=(q:{x:number;z:number})=>Math.hypot(q.x-w.at.x,q.z-w.at.z);
+    const at=samples(x.path,0,Infinity).reduce((best,q,i)=>{const d=far(q);return d<best.d?{d,i}:best},{d:Infinity,i:0}).i;
+    return {off:far(x.pose.position),left:at-x.travelled,meets:metresToMeet(samples(path,s,s+20),x.path,x.travelled),speed:x.def.speed};
+  };
+  const pauses:Array<{user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;quiet:string[]}>=[];
   const said:string[]=[],signals:string[]=[];
   let pending:PausedAt|null=null;
   runner=new DecisionRunner(route,path,LEARNER_CAR,{
@@ -94,7 +106,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     retire:id=>{background?.retire(id);retired.push(id)},
     signals:()=>lights.stops,
     canStand:at=>!obstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
-    holdLights:(at,aspect)=>lights.hold(at,aspect),
+    holdLights:(at,aspect,others)=>lights.hold(at,aspect,others),
     setSignal:s=>signals.push(s),say:t=>said.push(t),freeze:on=>{frozen=on},
     paused:p=>{
       if(!p)return;
@@ -112,7 +124,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         // (Within 45 m: what is in the picture; one far up the road is not.)
         return dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&p.challenge.quiet.some(q=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius);
       });
-      pauses.push({gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started}])),
+      pauses.push({user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started}])),
         quiet:inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`)});
     },
     finished:r=>{result=r}
@@ -192,6 +204,20 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
   const near=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60).map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)}) ${c.speed.toFixed(1)} ${background!.reasons().find(x=>x.id===c.id)?.why}`);
   return {wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
+}
+
+/**
+ * What is wrong with where a pause's road user is, if anything. It is at its point; or, the car standing at a line, one
+ * that had to be waited for is out of the car's way already (it is asked about as soon as it has gone by, not once it is far
+ * off), and one to wait for is still coming, with a second at least to judge it.
+ */
+export function misplaced(p:Awaited<ReturnType<typeof drive>>['pauses'][number]):string|null{
+  const w=p.at.place.when,u=p.user;
+  if(!w||!u||u.off<2)return null;
+  const who=`${p.at.challenge.id}/${p.at.stage.id}: ${w.actor} ${u.off.toFixed(0)} m from its point`;
+  if(p.at.place.pause.kind!=='stop'||u.left<0)return who;
+  if(p.at.stage.safe==='go')return u.meets===null?null:`${who}, not yet out of the car's way`;
+  return u.meets!==null&&u.meets>=u.speed?null:`${who}, already in the car's way or not coming`;
 }
 
 export const segDistance=(a:{x:number;z:number},b:{x:number;z:number},p:{x:number;z:number})=>{

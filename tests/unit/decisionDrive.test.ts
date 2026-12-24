@@ -5,7 +5,7 @@ import {BRENTWOOD_ROUTE_2} from '../../src/decision/routes/brentwoodRoute2';
 import {CHELMSFORD_ROUTE_1} from '../../src/decision/routes/chelmsfordRoute1';
 import {CHELMSFORD_ROUTE_2} from '../../src/decision/routes/chelmsfordRoute2';
 import type {DecisionRoute} from '../../src/decision/route';
-import {drive,loadScene,segDistance} from './decisionDrive';
+import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
 
 /** A Brentwood 1 challenge's place in the route (practised on its own), by id: the route gains challenges. */
@@ -59,16 +59,15 @@ const ROUTES:DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,CHELMSFORD_ROU
 
 type Run=Awaited<ReturnType<typeof drive>>;
 const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
-/** Each pause as its challenge depicts it: stopped at a line, or on the move; the road user the moment waits for at its
- * point; the road users shown waiting not yet moving. */
+/** Each pause as its challenge depicts it: stopped at a line, or on the move; the road user the moment waits for where it
+ * should be; the road users shown waiting not yet moving. */
 function asDepicted(r:Run,route:DecisionRoute){
   for(const p of r.pauses){
     const key=keyOf(p);
     if(p.at.place.pause.kind==='stop')expect(p.car.speed,key).toBeLessThan(.06);
     // (On the move: slowed behind traffic, it may be, but not stopped.)
     else expect(p.car.speed,key).toBeGreaterThan(1.5);
-    const w=p.at.place.when;
-    if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-w.at.z),`${key}: ${w.actor} at (${a.x.toFixed(1)}, ${a.z.toFixed(1)})`).toBeLessThan(2)}
+    expect(misplaced(p)).toBeNull();
   }
   const at=(key:string)=>r.pauses.find(p=>keyOf(p)===key)!;
   const near=(key:string,actor:string)=>{const p=at(key),a=p.actors[actor]!;return Math.hypot(a.x-p.car.position.x,a.z-p.car.position.z)};

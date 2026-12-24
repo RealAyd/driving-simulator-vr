@@ -18,6 +18,10 @@ convention) 512 px, all WebP.
 | `brick.webp`, `brick-normal.webp` | Poly Haven, Red Brick (Rob Tuytel): https://polyhaven.com/a/red_brick | CC0 |
 | `roof.webp`, `roof-normal.webp` | Poly Haven, Grey Roof Tiles 02 (Rob Tuytel): https://polyhaven.com/a/grey_roof_tiles_02 | CC0 |
 
+`trees.webp` (every tree's leaves and bark: four small boughs and a strip of bark on one sheet, src/world/trees.ts) is not
+one of these: it is made by `tools/assets/textures/make_trees.py` from the pictures in EZ-Tree 1.1.0 (Daniel Greenheck,
+https://github.com/dgreenheck/ez-tree), MIT licence, `ez-tree-licence.txt`.
+
 Scale in the scene (metres per repeat of the photo): asphalt 2.08, paving 1.8 (three 600 mm slabs), kerb 1.8 (two
 0.9 m blocks), grass 1.4, brick 1.35 by 1.5 (6 bricks by 20 courses, drawn at the procedural brick's 225 by 75 mm),
 roof 1.5.

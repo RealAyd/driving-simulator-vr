@@ -13,7 +13,7 @@ function plot(id:string,length:number,depth:number,over:Partial<TownBuilding>={}
   return {id,use:'residential',ring,walls,height:7,levels:2,palette:'red-brick',fascia:'#000',roof:'pitched',detail:'full',roofColour:'slate',doorColour:'#000',y:0,...over};
 }
 const layout=(buildings:TownBuilding[],areas:StreetLayout['town'] extends infer T?T extends {areas:infer A}?A:never:never=[] as never):StreetLayout=>
-  ({houses:[],strips:[],pads:[],lamps:[],trees:[],bins:[],drains:[],cars:[],colliders:[],town:{buildings,areas,busStops:[],obelisks:[]}});
+  ({houses:[],strips:[],pads:[],lamps:[],trees:[],items:[],bins:[],drains:[],cars:[],colliders:[],town:{buildings,areas,busStops:[],obelisks:[]}});
 const models=(plan:ReturnType<typeof planStreetKit>)=>plan.placements.map(p=>p.model).sort();
 /** The first id with this prefix whose hash meets the test (choices come from the id). */
 const idWhere=(prefix:string,test:(h:number,id:string)=>boolean)=>{for(let i=0;;i++){const id=`${prefix}${i}`;if(test(hashOf(id),id))return id}};

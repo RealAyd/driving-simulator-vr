@@ -1,7 +1,7 @@
 import {headingFromDirection,type Block,type Location,type Road,type Vec2} from '../contracts';
 import {roadHalfWidth,sampleRoad} from './roadGeometry';
 import {joinsJunction} from './miniRoundabout';
-import {insidePolygon} from './townscape';
+import {insidePolygon} from './roadGeometry';
 import {JOINED,MEET,along,cutRoad,ends,gap,heading,near,nearestOn,pointOn,roadLength,steps,toLine} from './roadParts';
 import {layBridges} from './roadBridges';
 import type {Ring} from './roundabouts';

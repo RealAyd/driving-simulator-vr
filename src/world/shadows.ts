@@ -26,7 +26,7 @@ export function sunPosition(x:number,z:number,dir:{x:number;y:number;z:number},t
   return {x:r.x*a+u.x*b+d.x*t,y:r.y*a+u.y*b+d.y*t,z:r.z*a+u.z*b+d.z*t};
 }
 /** Never cast: flat ground surfaces and pads, markings, signs, sky, mirror glass (they would add draw calls for no visible shadow). */
-const NO_CAST=/^(sky-dome|verge|streetscape-detail|streetscape-lights|town-area|signage|merged-(tarmac|pavement|kerb|road-white|grass)|carriageway-|pavement-|kerb-|marking-|mirror-|.*-giveway-|.*-stripe-|.*-zigzag-|.*-stud-|.*-stop-|rb\d-(surface|disc)|exercise-guide|.*-lamps-)/;
+const NO_CAST=/^(sky-dome|verge|ground-|streetscape-detail|streetscape-lights|town-area|signage|merged-(tarmac|pavement|kerb|road-white|grass)|carriageway-|pavement-|kerb-|marking-|mirror-|.*-giveway-|.*-stripe-|.*-zigzag-|.*-stud-|.*-stop-|rb\d-(surface|disc)|exercise-guide|.*-lamps-)/;
 
 /** Whether a mesh casts (by its name, which does not change: worked out once per mesh). */
 const casterByMesh=new WeakMap<AbstractMesh,boolean>();
@@ -98,11 +98,11 @@ export class SunShadows{
 
   /**
    * Road users and people are never darkened by shade (they still cast): hazards stay as readable in the
-   * mirrors and ahead as before. The cockpit is cast-only too.
+   * mirrors and ahead as before. The cockpit is cast-only too, and the leaves of trees near by (each card would shade the next).
    */
   private isCastOnly(m:AbstractMesh):boolean{
     for(let n:import('../engine/babylon').TransformNode|AbstractMesh|null=m;n;n=n.parent as typeof n)
-      if(/^(actor-|people|animated-person|bus-)/.test(n.name))return true;
+      if(/^(actor-|people|animated-person|bus-|trees-near)/.test(n.name))return true;
     return this.castOnly.some(c=>m.isDescendantOf(c));
   }
 

@@ -6,7 +6,7 @@ import {parseLocation,type Location,type Road} from '../../src/contracts';
 import {prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
 import {passingRoads} from '../../src/world/passingRoads';
 import {BRIDGE,choosePassing,crossingOf,roadBridges} from '../../src/world/roadBridges';
-import {insidePolygon} from '../../src/world/townscape';
+import {insidePolygon} from '../../src/world/roadGeometry';
 import {sampleRoad} from '../../src/world/roadGeometry';
 import {cutRoad} from '../../src/world/roadParts';
 

@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {decisionPath} from '../../src/decision/plan';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {withPassedTraffic} from '../../src/decision/passing';
-import {drive,loadScene} from './decisionDrive';
+import {drive,loadScene,misplaced} from './decisionDrive';
 
 /**
  * Each challenge practised on its own (from the results), as the app starts it: 30 m before its instruction, so a road
@@ -27,8 +27,8 @@ const ROUTES=ALL_ROUTES.filter(r=>wanted.includes(r.id));
       for(const p of r.pauses){
         const w=p.at.place.when;
         if(!w||p.at.challenge.passed)continue;
-        const a=p.actors[w.actor]!,off=Math.hypot(a.x-w.at.x,a.z-w.at.z);
-        if(off>=2)wrong.push(`${c.id}/${p.at.stage.id}: ${w.actor} ${off.toFixed(0)} m from its point`);
+        const out=misplaced(p);
+        if(out)wrong.push(out);
       }
     }
     expect(wrong).toEqual([]);

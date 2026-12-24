@@ -21,6 +21,9 @@ const AREAS={
   paving:[4,132,120,120],
   grate:[132,132,56,56],
   grass:[196,132,120,120],
+  // A works building: profiled steel (16 ribs across) and a roller door's slats.
+  cladding:[324,132,88,120],
+  shutter:[420,132,88,120],
   // Shop window displays (glass with what is behind it), in the style of asset Batch C's shop-shelves tile.
   shelves:[4,260,88,120],
   rail:[100,260,88,120],
@@ -131,6 +134,23 @@ export function detailTexture(scene:Scene):DynamicTexture{
       const [x,y,w,h]=AREAS.paving;
       ctx.fillStyle=grey(.7);ctx.fillRect(x,y,w,h);
       for(let i=0;i<4;i++)for(let j=0;j<4;j++){ctx.fillStyle=grey(.86+rand()*.1);ctx.fillRect(x+i*30+1,y+j*30+1,28,28)}
+    }
+    // Profiled steel: ribs, each with a lit and a shaded edge, a little dirtier towards the ground.
+    {
+      const [x,y,w,h]=AREAS.cladding,rib=w/16;
+      ctx.fillStyle=grey(.9);ctx.fillRect(x,y,w,h);
+      for(let i=0;i<16;i++){ctx.fillStyle=grey(.7);ctx.fillRect(x+i*rib+rib-1.6,y,1.6,h);ctx.fillStyle=grey(1);ctx.fillRect(x+i*rib,y,1.4,h)}
+      const dirt=ctx.createLinearGradient(0,y,0,y+h);
+      dirt.addColorStop(0,'rgba(0,0,0,0)');dirt.addColorStop(.7,'rgba(0,0,0,0)');dirt.addColorStop(1,'rgba(40,34,26,.22)');
+      ctx.fillStyle=dirt;ctx.fillRect(x,y,w,h);
+    }
+    // Roller door: slats between two guides, a rubber edge along the bottom.
+    {
+      const [x,y,w,h]=AREAS.shutter;
+      ctx.fillStyle=grey(.92);ctx.fillRect(x,y,w,h);
+      for(let i=0;i<h;i+=5){ctx.fillStyle=grey(.68);ctx.fillRect(x,y+i,w,1.6)}
+      ctx.fillStyle=grey(.55);ctx.fillRect(x,y,3,h);ctx.fillRect(x+w-3,y,3,h);
+      ctx.fillStyle=grey(.2);ctx.fillRect(x,y+h-4,w,4);
     }
     // Gully grate.
     {

@@ -4,13 +4,15 @@ import {homeUnits} from './houseModels';
 import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,parkedSize} from '../assets/carSpecs';
 import type {BoundaryKind,StreetLayout} from './streetscape';
 import type {TownBuilding,TownWall} from './townscape';
+import {withGateways,type InTheWay} from './routeWays';
 
 /**
  * What stands between a mapped home and the pavement: a path to each front door, a drive where there is room (most
  * with a car on it), and the street's kind of front boundary (low wall, hedge, picket fence or open lawn) with gaps for both. The map has the
  * houses but not this, so it is typical, not surveyed; the same every time for a street. Never on a road or pavement.
  */
-const HEIGHT={wall:.72,hedge:1.05,fence:.9} as const,THICKNESS={wall:.22,hedge:.6,fence:.06} as const;
+const HEIGHT={wall:.72,hedge:1.05,fence:.9} as const;
+export const THICKNESS={wall:.22,hedge:.6,fence:.06} as const;
 /** Shallowest and deepest front garden given one (metres from the front wall to the back of the pavement). */
 const SHALLOW=1.1,DEEP=16;
 const DRIVE_WIDTH=2.7,DRIVE_DEPTH=4.9,PATH=.5;
@@ -27,20 +29,35 @@ function styleOf(road:Road,t:TownBuilding):BoundaryKind|null{
 
 /** A car on a drive `deep` metres deep, most of the time: nearly always driven in forwards, close to the house or back
  * towards the pavement, always clear of both. */
-function parkOn(id:string,s:number,deep:number,at:(s:number,off:number)=>Vec2,out:Vec2,y:number,layout:StreetLayout):void{
+function parkOn(id:string,s:number,deep:number,at:(s:number,off:number)=>Vec2,out:Vec2,y:number,layout:StreetLayout,inWay:InTheWay):void{
   const roll=(what:string)=>hash(`${id}-${what}`);
   if(roll('car')%100>=CARS)return;
   const models=driveCarModels().filter(m=>parkedSize(CAR_MODELS[m]).length<=deep-CAR_ROOM*2);
   if(!models.length)return;
   const model=models[roll('model')%models.length]!,size=parkedSize(CAR_MODELS[model]),spare=deep-CAR_ROOM*2-size.length;
   const c=at(s,CAR_ROOM+size.length/2+Math.min(spare,3)*(roll('where')%100)/100),heading=headingFromDirection(roll('way')%5?{x:-out.x,z:-out.z}:out);
+  if([-.5,0,.5].some(k=>inWay({x:c.x+out.x*k*size.length,z:c.z+out.z*k*size.length},1.3,1.9)))return;
   layout.cars.push({id:`drive-car-${id}`,model,colour:PARKED_CAR_COLOURS[roll('colour')%PARKED_CAR_COLOURS.length]!,x:c.x,z:c.z,heading,y});
   layout.colliders.push({id:`drive-car-${id}`,kind:'parked-vehicle',position:c,headingDeg:heading*180/Math.PI,size:{width:size.width,depth:size.length,height:size.height},occludes:true,shape:'box'});
 }
 
 export interface HomeFront{building:TownBuilding;wall:TownWall;road:Road}
 
-export function frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean):void{
+/** Whether a mapped hedge, wall or fence runs within about a metre of a point. */
+function nearBoundary(boundaries:Location['boundaries']):(p:Vec2)=>boolean{
+  const cells=new Set<string>();
+  for(const {line} of boundaries)line.slice(1).forEach((b,i)=>{
+    const a=line[i]!,n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.8));
+    for(let k=0;k<=n;k++)cells.add(`${Math.round(a.x+(b.x-a.x)*k/n)},${Math.round(a.z+(b.z-a.z)*k/n)}`);
+  });
+  return p=>{
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(cells.has(`${Math.round(p.x)+i},${Math.round(p.z)+j}`))return true;
+    return false;
+  };
+}
+
+export function frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay):void{
+  const mapped=nearBoundary(location.boundaries);
   for(const {building:t,wall:w,road} of fronts){
     const len=Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z),u={x:(w.b.x-w.a.x)/len,z:(w.b.z-w.a.z)/len},n=w.out;
     const at=(s:number,off:number):Vec2=>({x:w.a.x+u.x*s+n.x*off,z:w.a.z+u.z*s+n.z*off});
@@ -71,7 +88,7 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       const away=d>(h.from+h.to)/2,s0=away?h.from+.15:h.to-.15-DRIVE_WIDTH,s1=s0+DRIVE_WIDTH;
       if(!free(at((s0+s1)/2,edge((s0+s1)/2)-1)))continue;
       out.pads.push({kind:'drive',corners:[at(s0,edge(s0)),at(s1,edge(s1)),at(s1,0),at(s0,0)],y:y-.002});
-      parkOn(`${t.id}-drive-${h.from.toFixed(1)}`,(s0+s1)/2,edge((s0+s1)/2),at,n,y,out);
+      parkOn(`${t.id}-drive-${h.from.toFixed(1)}`,(s0+s1)/2,edge((s0+s1)/2),at,n,y,out,inWay);
       gaps.push([s0-.05,s1+.05]);
     }
     if(!style||middle<1.6&&style==='hedge')continue;
@@ -81,11 +98,13 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
     let from=0;
     const piece=(s0:number,s1:number)=>{
       if(s1-s0<.5)return;
-      const a=at(s0,edge(s0)-inset),b=at(s1,edge(s1)-inset),mid={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
-      if(![a,mid,b].every(free))return;
-      out.strips.push({kind:style,a,b,height:HEIGHT[style],thickness:THICKNESS[style],y:t.y});
-      out.colliders.push({id:`${t.id}-front-${out.strips.length}`,kind:'hedge',position:mid,headingDeg:headingFromDirection({x:b.x-a.x,z:b.z-a.z})*180/Math.PI,
-        size:{width:THICKNESS[style],depth:Math.hypot(b.x-a.x,b.z-a.z),height:HEIGHT[style]},occludes:false,shape:'box'});
+      const start=at(s0,edge(s0)-inset),end=at(s1,edge(s1)-inset),mid={x:(start.x+end.x)/2,z:(start.z+end.z)/2};
+      if(![start,mid,end].every(free)||[start,mid,end].some(mapped))return;
+      for(const [a,b] of withGateways(start,end,inWay)){
+        out.strips.push({kind:style,a,b,height:HEIGHT[style],thickness:THICKNESS[style],y:t.y});
+        out.colliders.push({id:`${t.id}-front-${out.strips.length}`,kind:'hedge',position:{x:(a.x+b.x)/2,z:(a.z+b.z)/2},headingDeg:headingFromDirection({x:b.x-a.x,z:b.z-a.z})*180/Math.PI,
+          size:{width:THICKNESS[style],depth:Math.hypot(b.x-a.x,b.z-a.z),height:HEIGHT[style]},occludes:false,shape:'box'});
+      }
     };
     for(const [g0,g1] of gaps){piece(from,Math.min(len,g0));from=Math.max(from,g1)}
     piece(from,len);

@@ -5,8 +5,11 @@ import {pick} from './home';
 // it level. Waits use simulation state (software rendering is slow).
 test.setTimeout(300_000);
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
-/** The view's angle below level (degrees) and its roll: from the camera's forward and up. */
-const view=async(page:Page)=>{const c=await read(page,'camera()');return {down:-Math.asin(c.forward[1])*180/Math.PI,up:c.up as number[]}};
+/** The view's angle below level and its roll (degrees), from the camera's forward and up. */
+const view=async(page:Page)=>{
+  const {forward:f,up:u}=await read(page,'camera()') as {forward:number[];up:number[]};
+  return {down:-Math.asin(f[1]!)*180/Math.PI,roll:Math.asin((f[2]!*u[0]!-f[0]!*u[2]!)/Math.hypot(f[0]!,f[2]!))*180/Math.PI};
+};
 
 async function brakeFrom30(page:Page){
   await page.keyboard.down('KeyW');
@@ -32,8 +35,16 @@ test('G51: braking tips the view down with the cabin; Body movement off keeps it
   expect(on.body.pitch*180/Math.PI).toBeGreaterThan(.6);
   expect(on.braking.down-on.steady.down).toBeGreaterThan(.5);
   expect(on.braking.down-on.steady.down).toBeLessThan(2.5);
-  // Straight road: no roll to speak of.
-  expect(Math.abs(on.braking.up[0])+Math.abs(on.braking.up[2])).toBeLessThan(.02);
+  // Straight road: no roll to speak of. Nor from behind the car, whichever way it turns after the driver's view leaned.
+  expect(Math.abs(on.braking.roll)).toBeLessThan(1);
+  const spot=(await read(page,'vehicle()')).position;
+  await page.evaluate(()=>(window as any).__drivingPractice.behindView(true));
+  await page.waitForTimeout(500);
+  for(const heading of [0,90,180,270]){
+    await page.evaluate(([x,z,h])=>(window as any).__drivingPractice.placeCar(x,z,h),[spot.x,spot.z,heading]);
+    await page.waitForTimeout(500);
+    expect(Math.abs((await view(page)).roll),`from behind, heading ${heading}`).toBeLessThan(.5);
+  }
 
   // Off: kept for next time, and the view stays level under braking.
   await page.reload();

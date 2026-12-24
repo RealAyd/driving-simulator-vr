@@ -1,7 +1,8 @@
 import {headingFromDirection,type Block,type Location,type Road,type Vec2} from '../contracts';
 import {pavementWidthAt,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {JOINED,MEET,along,cutRoad,ends,gap,near,roadLength} from './roadParts';
-import {insidePolygon,nearBuildings} from './townscape';
+import {insidePolygon} from './roadGeometry';
+import {nearBuildings} from './townscape';
 
 /**
  * Bridges: where one road passes over another, away from a roundabout (passingRoads.ts has those). The world is flat, so

@@ -83,10 +83,14 @@ describe('Brentwood scenery (map buildings, trees, lights): matches the road lay
     expect(place.ground).toBe('paved');
   });
 
-  it('puts shopfronts only on buildings with a mapped business, and only on walls facing a road',()=>{
-    for(const b of town.buildings)for(const w of b.walls)if(w.shopfront){
-      expect(b.use,b.id).toBe('shop');
-      expect(w.facesRoad,b.id).toBe(true);
+  it('puts shopfronts only on buildings with a mapped business: on the walls at a pavement, or, with none there, one towards the road it stands back from',()=>{
+    for(const b of town.buildings){
+      const fronts=b.walls.filter(w=>w.shopfront);
+      if(fronts.length)expect(b.use,b.id).toBe('shop');
+      if(fronts.some(w=>!w.facesRoad)){
+        expect(fronts.length,b.id).toBe(1);
+        expect(b.walls.some(w=>w.facesRoad&&Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)>=2.5),b.id).toBe(false);
+      }
     }
     expect(town.buildings.filter(b=>b.walls.some(w=>w.shopfront)).length).toBeGreaterThan(5);
   });
@@ -138,8 +142,8 @@ describe('Brentwood scene completeness: street behind the start, pavements to th
     expect(high.markings.centreFrom).toBeCloseTo(west.along,1);
   });
 
-  it('pavements reach the shop fronts: every shopfront wall meets the back of the pavement somewhere along it (within 2 m: a shop recessed behind its neighbour keeps a small forecourt)',()=>{
-    for(const b of town.buildings)for(const w of b.walls)if(w.shopfront){
+  it('pavements reach the shop fronts on the street: each meets the back of the pavement somewhere along it (within 2 m: a shop recessed behind its neighbour keeps a small forecourt)',()=>{
+    for(const b of town.buildings)for(const w of b.walls)if(w.shopfront&&w.facesRoad){
       let best=Infinity;
       for(let t=0;t<=1;t+=.05){
         const p={x:w.a.x+(w.b.x-w.a.x)*t,z:w.a.z+(w.b.z-w.a.z)*t};

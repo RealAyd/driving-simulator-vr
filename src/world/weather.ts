@@ -137,7 +137,7 @@ export class Weather{
     const reflected=VEHICLE_SKY[conditions.time];
     setVehicleSky(scene,wet?{...reflected,zenith:grey(reflected.zenith,.85).scale(conditions.time==='day'?1.1:1),horizon:grey(reflected.horizon,.7).scale(.9)}:reflected);
     // A wet road: darker, and the sky and the lamps shine in it (nightLight.ts); pavements a little less so.
-    for(const [name,dark] of [['tarmac',.7],['pavement',.8],['kerb',.85]] as const){
+    for(const [name,dark] of [['tarmac',.7],['ground-tarmac',.7],['pavement',.8],['ground-paving',.8],['kerb',.85]] as const){
       const m=scene.getMaterialByName(name) as StandardMaterial|null;
       if(!m)continue;
       const base=this.remember(m);

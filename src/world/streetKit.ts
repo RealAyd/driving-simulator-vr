@@ -5,7 +5,8 @@ import {versioned} from '../assets/versioned';
 import type {Vec2} from '../contracts';
 import {loadModel} from '../assets/models';
 import type {StreetLayout} from './streetscape';
-import {insidePolygon,type TownBuilding} from './townscape';
+import {insidePolygon} from './roadGeometry';
+import type {TownBuilding} from './townscape';
 import {hashOf,rectangle} from './houseModels';
 
 /**

@@ -16,7 +16,7 @@ describe('people round a scenario',()=>{
   // Someone the scenario is about, crossing at x = −30; the scenario itself at x = 0.
   const way=[{x:-30,z:-5},{x:-30,z:5}];
   const crowd=(use:'shop'|'residential',gathered=true,at=[{x:0,z:0}])=>{
-    const l=place(use);if(gathered)l.gather={at,clear:[way]};
+    const l=place(use);if(gathered)l.gather={at,clear:[way],driven:[]};
     const layout=layoutTownscape(l);
     return {l,people:layoutCrowd(l,layout,layoutSignage(l,layout),crowdOptions(l))};
   };

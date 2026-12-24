@@ -19,7 +19,7 @@ What it does to `location.buildings`:
 - a row of shops is cut into its units, each named business in its own.
 See README.md for the data (tools/centres/real/extract.py).
 """
-import argparse, collections, gzip, json, math, sys, time
+import argparse, collections, gzip, json, math, re, sys, time
 import duckdb, shapely
 from shapely import STRtree
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
@@ -96,7 +96,9 @@ class Place:
     def __init__(self, path):
         self.path = path
         self.d = json.loads(gzip.open(path).read()); self.loc = self.d['location']
-        o = self.d['origin']; self.lat, self.lon, self.half = o['lat'], o['lon'], self.d['half']
+        # (Older files say where they are only in their description: '... around York (53.98330, -1.05100), ...'.)
+        o = self.d.get('origin') or dict(zip(('lat', 'lon'), map(float, re.search(r'\((-?\d+\.\d+), (-?\d+\.\d+)\)', self.loc['description']).groups())))
+        self.lat, self.lon, self.half = o['lat'], o['lon'], self.d['half']
         self.kx, self.ky = 111320 * math.cos(math.radians(self.lat)), 111320
         self.bbox = (self.lon - (self.half + EDGE) / self.kx, self.lat - (self.half + EDGE) / self.ky,
                      self.lon + (self.half + EDGE) / self.kx, self.lat + (self.half + EDGE) / self.ky)
@@ -114,12 +116,19 @@ class Place:
         return con.execute(f'SELECT {cols} FROM {table} WHERE i BETWEEN {i0} AND {i1} AND j BETWEEN {j0} AND {j1} AND x0<{x1} AND x1>{x0} AND y0<{y1} AND y1>{y0}').fetchall()
 
 
+def write(path, d):
+    """The place's file, the same bytes for the same content. Its size in kB."""
+    body = gzip.compress(json.dumps(d, separators=(',', ':'), ensure_ascii=False).encode(), 9, mtime=0)
+    with open(path, 'wb') as f: f.write(body)
+    return round(len(body) / 1024)
+
+
 def polygon_of(b):
     g = Polygon([(p['x'], p['z']) for p in b['footprint']])
     return g if g.is_valid else (parts(g.buffer(0)) or [None])[0]
 
 
-def run(path, con, dry=False):
+def run(path, con, dry=False, complete=False):
     pl = Place(path); loc = pl.loc; half = pl.half
     if any(x['title'] == 'Overture Maps' for x in loc['sources']): raise ValueError('has them already: start from the file as the area builder made it')
     before = collections.Counter(b['source'] for b in loc['buildings'])
@@ -338,7 +347,7 @@ def run(path, con, dry=False):
         if b.get('name'):
             if any(b is x for x in left): stay.append(b)
             continue
-        if land_at(c) == 'residential' and (real is None or not len(real.query(c.buffer(GAP_KEEP), 'intersects'))): stay.append(b)
+        if not complete and land_at(c) == 'residential' and (real is None or not len(real.query(c.buffer(GAP_KEEP), 'intersects'))): stay.append(b)
     loc['buildings'] = final + stay
     # ---- Trees now inside a building go ----
     trees = loc.get('trees', []); had = len(trees)
@@ -351,18 +360,20 @@ def run(path, con, dry=False):
         credit = {'title': 'Overture Maps', 'licence': 'ODbL 1.0, © OpenStreetMap contributors, Overture Maps Foundation, Microsoft', 'url': 'https://docs.overturemaps.org/attribution/',
                   'notes': 'Building outlines and heights the map did not have (release 2026-12-16.0); tools/centres/real/buildings.py.'}
         loc['sources'] = [s for s in loc['sources'] if s['title'] != 'Overture Maps'] + [credit]
-        body = json.dumps(pl.d, separators=(',', ':'), ensure_ascii=False).encode()
-        with open(path, 'wb') as f: f.write(gzip.compress(body, 9, mtime=0))
-        rep['kb'] = round(len(gzip.compress(body, 9, mtime=0)) / 1024)
+        if any(b['id'].startswith('ov-os') for b in loc['buildings']):
+            loc['sources'].append({'title': 'OS OpenMap Local', 'licence': 'Open Government Licence v3.0', 'url': 'https://www.ordnancesurvey.co.uk/products/os-open-map-local',
+                                   'notes': 'Building outlines neither of the others had (tools/centres/real/gaps.py). Contains OS data © Crown copyright and database right 2026.'})
+        rep['kb'] = write(path, pl.d)
     return rep, pl
 
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('--db', required=True); a.add_argument('--dry', action='store_true'); a.add_argument('--report'); a.add_argument('files', nargs='+')
+    a.add_argument('--complete', action='store_true', help='the data has every building (gaps.py has been over it): keep no typical houses')
     a = a.parse_args(); con = duckdb.connect(a.db, read_only=True); con.execute('SET threads=1')
     for f in a.files:
         t = time.time()
-        try: rep, _ = run(f, con, a.dry)
+        try: rep, _ = run(f, con, a.dry, a.complete)
         except Exception as e: rep = {'file': f.split('/')[-1], 'error': f'{type(e).__name__}: {e}'}
         rep['s'] = round(time.time() - t, 1)
         line = json.dumps(rep)

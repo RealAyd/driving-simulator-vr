@@ -43,10 +43,14 @@ export interface Strip{kind:BoundaryKind;a:Vec2;b:Vec2;height:number;thickness:n
 /** A flat surface (path or drive) as a quadrilateral, corners in order. */
 export interface Pad{kind:'path'|'drive';corners:[Vec2,Vec2,Vec2,Vec2];y:number}
 export interface Lamp{x:number;z:number;heading:number;y:number}
-export interface Tree{x:number;z:number;height:number;radius:number;y:number}
+/** `street`: it stands beside a road. */
+export interface Tree{x:number;z:number;height:number;radius:number;y:number;street?:boolean}
 export interface Bin{x:number;z:number;heading:number;colour:string;y:number}
 export interface Drain{x:number;z:number;heading:number;y:number}
 export interface DriveCar{id:string;model:CarModelId;colour:string;x:number;z:number;heading:number;y:number}
+
+/** A small thing beside the road (map data), turned towards the road; or a container in a yard. */
+export interface StreetItem{kind:Location['items'][number]['kind']|'container';x:number;z:number;y:number;heading:number}
 
 export interface StreetLayout{
   houses:House[];
@@ -54,6 +58,7 @@ export interface StreetLayout{
   pads:Pad[];
   lamps:Lamp[];
   trees:Tree[];
+  items:StreetItem[];
   bins:Bin[];
   drains:Drain[];
   cars:DriveCar[];
@@ -116,7 +121,7 @@ export function layoutStreetscape(location:Location):StreetLayout|null{
   // Gardens are at ground level (the grass ground plane, just below the road), a step down from the pavement.
   const ground=road.surfaceHeight-.02;
   const pavementBack=half+road.pavementWidth;
-  const out:StreetLayout={houses:[],strips:[],pads:[],lamps:[],trees:[],bins:[],drains:[],cars:[],colliders:[]};
+  const out:StreetLayout={houses:[],strips:[],pads:[],lamps:[],trees:[],items:[],bins:[],drains:[],cars:[],colliders:[]};
   const rand=random(spec.seed*7919+13);
   const pick=<T>(list:readonly T[])=>list[Math.floor(rand()*list.length)]!;
 

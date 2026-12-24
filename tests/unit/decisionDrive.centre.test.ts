@@ -7,7 +7,7 @@ import {DECISION_ROUTES} from '../../src/decision/routes';
 import {withPassedTraffic} from '../../src/decision/passing';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,JAM_AFTER,TO_NEXT} from '../../src/decision/runner';
-import {drive,loadScene,segDistance} from './decisionDrive';
+import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
 /**
  * Any centre's decision routes, checked and driven headless as the pilots were: the authoring rules, the planned way
@@ -92,7 +92,7 @@ function drivenRight(r:Run,route:DecisionRoute,end:{x:number;z:number}){
     // (Traffic already gone by: it came at its own speed, so it is past its point, not on it.)
     const gone=p.at.challenge.passed;
     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);continue}
-    if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-w.at.z),`${key}: ${w.actor} at (${a.x.toFixed(1)}, ${a.z.toFixed(1)})`).toBeLessThan(2)}
+    expect(misplaced(p)).toBeNull();
   }
   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
   expect(r.offRoad,r.offAt.join('; ')).toBe(0);

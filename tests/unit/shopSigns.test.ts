@@ -1,7 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {layoutStreetscape} from '../../src/world/streetscape';
-import {insidePolygon,layoutTownscape} from '../../src/world/townscape';
+import {insidePolygon} from '../../src/world/roadGeometry';
+import {layoutTownscape} from '../../src/world/townscape';
 import {layoutSignage} from '../../src/world/signage';
 import {brandSign,tradeFromName} from '../../src/world/brandSigns';
 import {sampleRoad,surfaceAt} from '../../src/world/roadGeometry';

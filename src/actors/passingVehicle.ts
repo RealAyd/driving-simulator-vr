@@ -272,7 +272,8 @@ export class PassingVehicle implements SimModule{
       for(const st of this.signals?.()??[]){
         if(st.state==='green'||Math.cos(st.heading-this.pose.heading)<.8)continue;
         const front=this.lineAhead(st.lane);
-        if(front===Infinity)continue;
+        // (Already over the line as it turns red: on through. It stopped dead there, across the junction, until green.)
+        if(front===Infinity||front===0)continue;
         const room=front-halfLength-1.5;
         // (At amber, on through if it is too close to stop comfortably.)
         if(st.state==='amber'&&room<this.speed*this.speed/6+1)continue;

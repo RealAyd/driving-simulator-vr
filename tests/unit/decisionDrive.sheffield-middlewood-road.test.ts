@@ -5,7 +5,7 @@ import {SHEFFIELD_MIDDLEWOOD_ROUTE_2} from '../../src/decision/routes/sheffieldM
 import {assessStage} from '../../src/decision/assess';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 import type {DecisionRoute} from '../../src/decision/route';
-import {drive,loadScene,segDistance} from './decisionDrive';
+import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
 
 /** Sheffield (Middlewood Road)'s decision routes driven headless (as tests/unit/decisionDrive.test.ts drives Brentwood
@@ -36,15 +36,14 @@ const ROUTES:DecisionRoute[]=[SHEFFIELD_MIDDLEWOOD_ROUTE_1,SHEFFIELD_MIDDLEWOOD_
 
 type Run=Awaited<ReturnType<typeof drive>>;
 const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
-/** Each pause as its challenge depicts it: stopped at a line, or on the move; the road user the moment waits for at its
- * point. */
+/** Each pause as its challenge depicts it: stopped at a line, or on the move; the road user the moment waits for where it
+ * should be. */
 function asDepicted(r:Run,route:DecisionRoute){
   for(const p of r.pauses){
     const key=keyOf(p);
     if(p.at.place.pause.kind==='stop')expect(p.car.speed,key).toBeLessThan(.06);
     else expect(p.car.speed,key).toBeGreaterThan(1.5);
-    const w=p.at.place.when;
-    if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-w.at.z),`${key}: ${w.actor} at (${a.x.toFixed(1)}, ${a.z.toFixed(1)})`).toBeLessThan(2)}
+    expect(misplaced(p)).toBeNull();
   }
   const at=(key:string)=>r.pauses.find(p=>keyOf(p)===key)!;
   const near=(key:string,actor:string)=>{const p=at(key),a=p.actors[actor]!;return Math.hypot(a.x-p.car.position.x,a.z-p.car.position.z)};

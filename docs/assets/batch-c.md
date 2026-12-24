@@ -1,9 +1,10 @@
 # Asset Batch C (British modular street scenery v0.1): integration (2026-10-19)
 
 Pack: `Driving_Practice_Batch_C_Complete.zip`, supplied by the project owner. Register entry:
-`driving-practice-batch-c`. `tools/assets/build-batch-c.sh <extracted folder>` rebuilds the shipped file.
+`driving-practice-batch-c`. Nothing from it is shipped any more: its street tree gave way to the trees of
+`src/world/trees.ts` (three kinds, measured heights) on 2026-12-24.
 
-## In use
+## In use until 2026-12-24
 
 | Model | Where | Replaces |
 | --- | --- | --- |

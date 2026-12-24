@@ -181,13 +181,14 @@ export const BuildingSchema=z.object({
 }).strict();
 
 /**
- * A ground area: grass or a park and a surface car park (map data); a garden
+ * A ground area (tools/centres/real/ground.py): a surface car park, a yard, paving (a square, in front of shops), a park,
+ * a playing field, farmland, a wood, water (map data; the rest is grass); a garden
  * around houses and an access route (footway, service road) are drawn from
  * map data and our estimate (see the location's description). A street is
  * the carriageway of a mapped road not driven in the exercise (surface only).
  */
 export const AreaSchema=z.object({
-  kind:z.enum(['grass','parking','garden','green','access','street']),
+  kind:z.enum(['grass','parking','garden','green','access','street','paved','yard','pitch','field','meadow','wood','sand','water']),
   polygon:z.array(point).min(3)
 }).strict();
 
@@ -297,7 +298,14 @@ export const LocationSchema=z.object({
   junctions:z.array(JunctionSchema).default([]),
   signals:z.array(SignalGroupSchema).default([]),
   buildings:z.array(BuildingSchema).default([]),
-  trees:z.array(point).default([]),
+  /** Trees (`h`: how tall, metres, where it has been measured). */
+  trees:z.array(point.extend({h:z.number().min(1).max(60).optional()}).strict()).default([]),
+  /** Woods away from the roads, as clumps of trees this wide (`r`) and tall (`h`), metres. */
+  woods:z.array(point.extend({r:z.number().min(2).max(20),h:z.number().min(2).max(60)}).strict()).default([]),
+  /** Small things that stand beside the roads (map data). `facingDeg`: towards the road. */
+  items:z.array(point.extend({kind:z.enum(['post-box','bench','bin','bollard','cycle-stand','pole']),facingDeg:z.number()}).strict()).default([]),
+  /** Hedges, garden walls and fences beside the roads. */
+  boundaries:z.array(z.object({kind:z.enum(['hedge','wall','fence']),height:z.number().min(.3).max(4),line:z.array(point).min(2)}).strict()).default([]),
   /** Ground between roads and buildings: grass (residential verges) or paving (a town centre). */
   ground:z.enum(['grass','paved']).default('grass'),
   areas:z.array(AreaSchema).default([]),
@@ -311,8 +319,9 @@ export const LocationSchema=z.object({
   streetParking:z.number().min(0).max(1).default(0),
   /** Where no car is parked at the kerb: it would stand in the way of a decision route's car or road users. */
   kerbClear:z.array(z.object({x:z.number(),z:z.number()})).optional(),
-  /** Where a route's scenarios are (`at`): people gather round them, clear of the ways its own people walk (crowd.ts). */
-  gather:z.object({at:z.array(point),clear:z.array(z.array(point))}).optional(),
+  /** Where a route's scenarios are (`at`): people gather round them, clear of the ways its own people walk (crowd.ts);
+   * and nothing solid stands on those, nor where its cars go (`driven`: routeWays.ts). */
+  gather:z.object({at:z.array(point),clear:z.array(z.array(point)),driven:z.array(z.array(point))}).optional(),
   models:z.array(PlacedModelSchema).default([]),
   bays:z.array(BaySchema).default([]),
   streetscape:StreetscapeSchema.optional(),

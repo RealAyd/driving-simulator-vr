@@ -13,6 +13,20 @@ const node=(m:string)=>import(/* @vite-ignore */ m);
  * wide enough to go round, one decision with numbered exits, and the way round on the carriageway.
  */
 describe('roundabouts',()=>{
+  it('one with a hut on its island is still a roundabout; one-way streets round a block of buildings are not',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const place=()=>parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/pembroke-dock-route-1.json.gz')).toString()).location) as Location;
+    // (The ring at the end of Western Way: a small building of no known use is mapped on its island.)
+    const at={x:-29,z:-357},there=(l:Location)=>roundaboutRings(l).find(r=>Math.hypot(r.position.x-at.x,r.position.z-at.z)<6);
+    const inside=(l:Location)=>l.buildings.filter(b=>b.footprint.some(p=>Math.hypot(p.x-at.x,p.z-at.z)<14));
+    const mapped=place();
+    expect(inside(mapped)).toHaveLength(1);expect(there(mapped)).toBeDefined();
+    prepareRoundabouts(mapped);
+    expect(inside(mapped)).toEqual([]);
+    const block=place(),b=inside(block)[0]!;
+    b.footprint=[{x:at.x-9,z:at.z-9},{x:at.x+9,z:at.z-9},{x:at.x+9,z:at.z+9},{x:at.x-9,z:at.z+9}];
+    expect(there(block)).toBeUndefined();
+  });
   it('are wide, one junction with numbered exits, and the way round stays on the road',async()=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync,readdirSync}=await node('node:fs');
     const files=(readdirSync('public/centres') as string[]).filter(f=>f.endsWith('.json.gz')).sort();

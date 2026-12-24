@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon} from './townscape';
+import {areaOf,insidePolygon} from './roadGeometry';
 import {makeRingLanes,setRingLanes} from './roundaboutLanes';
 import {joinsJunction} from './miniRoundabout';
 import {cutPassingRoads} from './passingRoads';
@@ -21,6 +21,8 @@ export interface Ring{position:Vec2;
 
 const length=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
 const found=new WeakMap<Location,Ring[]>();
+/** A ring round more building than this is a one-way system round a block: square metres, and the share of its island. */
+const BLOCK={area:120,share:.08};
 
 /** The location's roundabout rings (worked out once per location). */
 export function roundaboutRings(location:Location):Ring[]{
@@ -61,8 +63,10 @@ export function roundaboutRings(location:Location):Ring[]{
     const radius=segments.reduce((n,s)=>n+Math.hypot(s.x-c.x,s.z-c.z)*s.w,0)/total;
     // Round (a one-way loop round a block is not a roundabout): every point near the mean distance.
     if(radius<4||Math.max(...d.map(x=>Math.abs(x-radius)))>radius*.35)continue;
-    // Nor one round a building the map has (a one-way system round a block, a church in the middle of the street).
-    if(location.buildings.some(b=>b.source!=='approximate'&&b.footprint.some(p=>insidePolygon(p,points))))continue;
+    // Nor one round buildings the map has (a one-way system round a block, a church in the middle of the street); a hut
+    // or a substation on a roundabout's island is none.
+    const built=location.buildings.reduce((n,b)=>n+(b.source!=='approximate'&&b.footprint.some(p=>insidePolygon(p,points))?areaOf(b.footprint):0),0);
+    if(built>Math.min(BLOCK.area,BLOCK.share*areaOf(points)))continue;
     for(const r of chain)used.add(r);
     rings.push({position:c,radius,reach:Math.max(...d),roads:new Set(chain)});
   }
@@ -74,8 +78,9 @@ export function roundaboutRings(location:Location):Ring[]{
  * Rings made ready to build and drive (call once per location, before it is built):
  * - widened to a circulating width (about 6 m: two lanes' worth, as a single-lane roundabout's carriageway is built
  *   wide enough for a lorry), where the map gave one narrow lane;
- * - their islands cleared of the terraced houses the area builder estimated along streets with no mapped buildings
- *   (it took the ring for a street, so it lined the island with houses). A building the map has there stays;
+ * - their islands cleared of houses: those the area builder estimated along streets with no mapped buildings (it took the
+ *   ring for a street, so it lined the island with them), and a small building of no known use, taken for a home. A hut
+ *   the map has there stays;
  * - no pavement round the island (the map gives every road one each side): nobody walks there, and nothing that
  *   stands on pavements (people, bins, lamp columns) is put there;
  * - the main road that passes under or over an interchange's roundabout taken out where it does (passingRoads.ts).
@@ -92,7 +97,7 @@ export function prepareRoundabouts(location:Location):void{
     r.pavementProfile=profile.map(p=>({...p,[side]:0}));
   }
   const islands=rings.map(g=>[...g.roads].flatMap(r=>r.centreline));
-  location.buildings=location.buildings.filter(b=>b.source!=='approximate'||!islands.some(line=>b.footprint.some(p=>insidePolygon(p,line))));
+  location.buildings=location.buildings.filter(b=>b.source!=='approximate'&&b.use!=='residential'||!islands.some(line=>b.footprint.some(p=>insidePolygon(p,line))));
   cutPassingRoads(location,rings);
 }
 

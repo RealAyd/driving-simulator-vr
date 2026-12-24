@@ -7,7 +7,7 @@ const node=(m:string)=>import(/* @vite-ignore */ m);
 
 // The owner's report (Folkestone, 2026-10-26): a car out past a parked car met the learner nose to nose and stayed
 // there; the learner backed away and it still did not move. Here: each time a car is out past a parked car, the
-// learner is put nose to nose with it (in its own lane, half out, in the middle or over on the car's side), waits, backs away 12 m, then
+// learner is put nose to nose with it (in its own lane, half out, in the middle or over on the car's side), waits, backs away 12 m (or as far as a car behind it allows), then
 // stops or edges to and fro. Within 30 s of the learner backing off, the car must get going, be gone, or be out of
 // the learner's way (back in its own lane, with room to pass). (30 s: it may first reverse to a space at walking pace,
 // the owner's ask, then give the learner 5 s to come through before it goes.)
@@ -39,7 +39,9 @@ describe('Traffic meeting the learner nose to nose on a narrow street (Folkeston
         // Stopped 4 s, then back 12 m at 2 m/s, then stopped.
         let tt=0;const back={x:-Math.sin(learner.pose.heading),z:Math.cos(learner.pose.heading)};
         for(;tt<4;tt+=1/30)traffic.fixedUpdate(1/30);
-        for(;tt<10;tt+=1/30){learner.speed=-2;learner.pose.position.x+=back.x*2/30;learner.pose.position.z+=back.z*2/30;traffic.fixedUpdate(1/30)}
+        // (As far as it can: not into a car standing behind it.)
+        const behind=()=>drivers.some(o=>{const dx=o.car.pose.position.x-learner.pose.position.x,dz=o.car.pose.position.z-learner.pose.position.z,far=dx*back.x+dz*back.z;return o.car.visible&&far>0&&far<2.15+o.car.halfLength+1&&Math.abs(dx*back.z-dz*back.x)<1.9});
+        for(;tt<10;tt+=1/30){const v=behind()?0:2;learner.speed=-v;learner.pose.position.x+=back.x*v/30;learner.pose.position.z+=back.z*v/30;traffic.fixedUpdate(1/30)}
         learner.speed=0;
         let moved=false,driven=0;
         for(let k=0;k<30*30;k++){

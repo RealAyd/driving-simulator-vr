@@ -2,6 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
 import {TrafficSignals,type Aspect} from '../../src/world/trafficSignals';
 import {Traffic} from '../../src/actors/traffic';
+import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {MockTestAssessor} from '../../src/assessment/mockTest';
 import {EventLog} from '../../src/app/eventLog';
 import {layoutTownscape} from '../../src/world/townscape';
@@ -66,6 +67,37 @@ describe('traffic lights (Goodmayes, from the map)',()=>{
     // And it keeps moving: most cars covered good distances (no gridlock at the lights).
     expect(travelled.filter(d=>d>150).length).toBeGreaterThanOrEqual(10);
   },60_000);
+
+  it('held for a question, a set shows it; other sets hold green for road users on their way, never the one held',()=>{
+    const signals=new TrafficSignals(goodmayes),groups=[...new Set(signals.stops.map(s=>s.group))],of=(g:string)=>signals.stops.filter(s=>s.group===g);
+    const [mine,theirs]=groups.filter(g=>new Set(of(g).map(s=>Math.round(s.heading*2)%3)).size>0) as [string,string];
+    const own=of(mine)[0]!,other=of(theirs)[0]!;
+    // (The held set first, whatever is asked for others: here a stop of the held set, on another arm, as well.)
+    signals.hold(own.lane,'red',[other.lane,of(mine).at(-1)!.lane]);
+    for(let t=0;t<120;t+=.5){
+      signals.fixedUpdate(.5);
+      expect(of(mine).map(s=>s.state).every(s=>s==='red')).toBe(true);
+      expect(other.state).toBe('green');
+    }
+    signals.hold(null);
+    const seen=new Set<string>();for(let t=0;t<120;t+=.5){signals.fixedUpdate(.5);seen.add(other.state)}
+    expect(seen.has('red')).toBe(true);
+  });
+
+  it('a road user already over its stop line as the light turns red goes on; one short of it stops there',()=>{
+    const go=(line:number)=>{
+      const car=new PassingVehicle({id:'c',kind:'passing-vehicle',body:'car',path:[{x:0,z:0},{x:0,z:-100}],speed:8,delaySeconds:0,repeat:false,colour:'#888888',yieldsToLearner:false});
+      const light={lane:{x:0,z:-line},heading:0,state:'green'};
+      car.signals=()=>[light];
+      while(car.travelled<30)car.fixedUpdate(.05);
+      light.state='red';
+      for(let t=0;t<12;t+=.05)car.fixedUpdate(.05);
+      return car.travelled;
+    };
+    // (Its middle at 30 m: the line under it, and one 25 m ahead.)
+    expect(go(29.5)).toBeGreaterThan(95);
+    expect(go(55)).toBeGreaterThan(48);expect(go(55)).toBeLessThan(54);
+  });
 
   it('the mock test marks crossing the stop line at red as serious, and not at green',()=>{
     for(const light of ['red','green'] as const){

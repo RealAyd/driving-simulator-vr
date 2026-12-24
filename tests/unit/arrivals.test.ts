@@ -2,7 +2,6 @@ import {describe,expect,it} from 'vitest';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import type {ChallengeDef,DecisionRoute,RouteActor} from '../../src/decision/route';
 import {frameQuestion,fromCar,ownShot,shows,tallThings,type Frame,type Free,type Lens} from '../../src/decision/framing';
-import {gatherRound} from '../../src/decision/gather';
 import {layoutCrowd,personPose} from '../../src/world/crowd';
 import {drive,loadScene} from './decisionDrive';
 
@@ -18,7 +17,9 @@ import {drive,loadScene} from './decisionDrive';
 const node=(m:string)=>import(/* @vite-ignore */ m);
 const env=(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env??{};
 const wanted=env['ARRIVALS']?.split(',').map(s=>s.trim()),[part,of]=(env['PART']??'0/1').split('/').map(Number) as [number,number],traffic=Number(env['TRAFFIC']??0);
-const routes=ALL_ROUTES.filter(r=>wanted&&(wanted.includes('all')||wanted.includes(r.id))).filter((_,i)=>i%of===part);
+/** One route always, to keep what was put right; any others on request. */
+const ALWAYS='lanark-1';
+const routes=wanted?ALL_ROUTES.filter(r=>wanted.includes('all')||wanted.includes(r.id)).filter((_,i)=>i%of===part):ALL_ROUTES.filter(r=>r.id===ALWAYS);
 type Step={t:number;car:{position:{x:number;z:number};heading:number;speed:number};state:string;heldBy:string;actors:Array<{id:string;x:number;z:number;speed:number}>;traffic:Array<{id:string;x:number;z:number;heading:number;speed:number}>};
 /** How long after a decision other traffic is looked for across the car's way (seconds). */
 const ACROSS=4;
@@ -49,7 +50,6 @@ async function arrivals(route:DecisionRoute){
   // What else is in view from the car (Look ahead, 60 degrees either side), for how busy a place looks.
   let others:(k:number)=>object=()=>({});
   if(traffic){
-    const round=gatherRound(route.scene);if(round)area.gather=round;
     const crowd=layoutCrowd(area,layout,signs);
     others=k=>{
       const s=steps[k]!,c=s.car,seen=(q:{x:number;z:number},far:number)=>{const at=place(c,q),d=Math.hypot(at.ahead,at.right);return d<far&&at.ahead>d*.5};
@@ -90,6 +90,9 @@ async function arrivals(route:DecisionRoute){
       after:r1((steps[Math.min(j,steps.length-1)]?.t??p.t)-p.t),t:r1(p.t),when:p.at.place.when?.actor??null,
       users:route.actors.filter(a=>starts.has(a.id)||a.id===p.at.place.when?.actor).map(a=>{
         const seen=p.actors[a.id]!,since=steps.findIndex(s=>s.actors.some(x=>x.id===a.id)),now=steps[k]?.actors.find(x=>x.id===a.id);
+        // Stood in the road on its way there, before the first question about it (not one shown waiting at a junction).
+        let stood=0;
+        if(since>=0&&a.kind!=='pedestrian'&&!a.waits)for(let i=since+1;i<=k;i++)if((steps[i]!.actors.find(x=>x.id===a.id)?.speed??9)<.5)stood+=steps[i]!.t-steps[i-1]!.t;
         // Into the car's way, and out of it again (until the car itself has gone 45 m).
         const wide=a.kind==='pedestrian'?1.8:1.9;let reach:number|null=null,clear:number|null=null;
         for(let i=k;i<steps.length&&steps[i]!.t<p.t+30;i++){
@@ -98,16 +101,23 @@ async function arrivals(route:DecisionRoute){
           else if(reach!==null)break;
         }
         const turned=((facing(a,seen.x,seen.z)-p.car.heading)*180/Math.PI%360+540)%360-180;
-        return {id:a.id,kind:a.kind??'car',speed:a.speed,...place({position:p.car.position,heading:p.car.heading,speed:0},seen),going:Math.round(turned),mps:r1(now?.speed??0),started:seen.started,seenFor:since>=0?r1(p.t-steps[since]!.t):null,reach,clear};
+        return {id:a.id,kind:a.kind??'car',speed:a.speed,...place({position:p.car.position,heading:p.car.heading,speed:0},seen),going:Math.round(turned),stood:r1(stood),mps:r1(now?.speed??0),started:seen.started,seenFor:since>=0?r1(p.t-steps[since]!.t):null,reach,clear};
       })};
   });
 }
 
 describe('when road users arrive',()=>{
-  it.runIf(!wanted)('is measured on request only (ARRIVALS)',()=>{expect(routes).toEqual([])});
   for(const route of routes)it(route.id,async()=>{
-    const list=await arrivals(route),{appendFileSync}=await node('node:fs');
-    appendFileSync(env['OUT']??'arrivals.jsonl',list.map(x=>JSON.stringify(x)+'\n').join(''));
+    const list=await arrivals(route);
     expect(list.length).toBeGreaterThan(0);
+    if(wanted){
+      const {appendFileSync}=await node('node:fs');
+      appendFileSync(env['OUT']??'arrivals.jsonl',list.map(x=>JSON.stringify(x)+'\n').join(''));
+      return;
+    }
+    // Asked where it is written, the car on the move; not long after stopping; and no road user stood in the road on its way.
+    expect(list.filter(q=>q.late>5).map(q=>`${q.challenge} ${q.stage}: asked ${q.late} m late`)).toEqual([]);
+    expect(list.filter(q=>q.waited>12).map(q=>`${q.challenge} ${q.stage}: waited ${q.waited} s`)).toEqual([]);
+    expect(list.flatMap(q=>q.users.filter(u=>u.stood>4).map(u=>`${q.challenge} ${q.stage}: ${u.id} stood ${u.stood} s`))).toEqual([]);
   },600_000);
 });
