@@ -471,7 +471,8 @@ export const CHEETHAM_HILL_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(with
       endAt:p(-130.9,-56.0),
       quiet:[{x:-118,z:-83,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-154.6,-116.7)},when:{actor:'alderglen-pedestrian',at:p(-116.5,-82.4)},frame:{yaw:0,pitch:28},
+        // (Round the bend: they cannot be seen until there.)
+        approach:{pause:{kind:'moving',at:p(-130.4,-104.1)},when:{actor:'alderglen-pedestrian',at:p(-116.5,-82.4)},frame:{yaw:0,pitch:28},
           state:'On Alderglen Road.'},
         held:{pause:{kind:'stop',at:p(-117.7,-96.8)},when:{actor:'alderglen-pedestrian',at:p(-122.9,-85.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
