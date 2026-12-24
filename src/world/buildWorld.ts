@@ -253,9 +253,9 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
         if(w===undefined){w=reservationAt(road,s.along);wide.set(s,w)}
         return w;
       };
-      const keep=(s:Sample)=>here(s)&&reserve(s)>.12&&!inJunction(s.x,s.z,road.pavementWidth)
+      const keep=(s:Sample)=>here(s)&&reserve(s)>.05&&!inJunction(s.x,s.z,road.pavementWidth)
         &&[.1,Math.max(.1,reserve(s)-.1)].every(d=>{const v=at(s,half+d,0);return !onOtherCarriageway(location,v.x,v.z,road.id,0)&&!inJunction(v.x,v.z,.2)});
-      const top=y+road.kerbHeight,edge=(s:Sample)=>half+Math.min(reserve(s),reserve(s)<.6?9:.15);
+      const top=y+road.kerbHeight,edge=(s:Sample)=>half+(reserve(s)<.6?reserve(s)+.12:.15);// (The two halves' paving overlaps: no sliver between.)
       add(kerb,...strips(scene,`reservation-kerb-${road.id}`,samples,half,half,y,top,keep,root),...strips(scene,`reservation-edge-${road.id}`,samples,half,edge,top,top,keep,root));
       add(grass,...strips(scene,`reservation-${road.id}`,samples,edge,s=>half+reserve(s),top,top,s=>keep(s)&&reserve(s)>=.6,root));
     }
