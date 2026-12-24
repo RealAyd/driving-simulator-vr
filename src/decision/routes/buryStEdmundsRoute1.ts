@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Station Hill, at the edge of Out Northgate.'}},
   'tayfen-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(142.1,-267.5)},when:{actor:'ring-car',at:p(131.6,-280.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'kings-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-246.1,471.4)},when:{actor:'kings-car',at:p(-256.7,487.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'kings-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-246.1,471.4)},when:{actor:'kings-car',at:p(-256.7,487.5)},frame:{yaw:-50,pitch:28},
     state:'At the give way line of the roundabout.'}},
   'risbygate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-269.4,182.5)},when:{actor:'risbygate-car',at:p(-255.1,170.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},

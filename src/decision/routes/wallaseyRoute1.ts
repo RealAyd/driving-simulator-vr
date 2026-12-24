@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Brighton Street, the crossing just ahead.'}},
   'leopold-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(391.1,660.4)},when:{actor:'leopold-right-car',at:p(402.5,697.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Leopold Street.'}},
-  'borough-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(181.7,730.7)},when:{actor:'borough-right-car',at:p(148.2,725.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'borough-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(181.7,730.7)},when:{actor:'borough-right-car',at:p(148.2,725.9)},frame:{yaw:-75,pitch:28},
     state:'At the end of Edith Road, at the edge of Borough Road.'}},
   'king-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(75.8,99.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Brighton Street. They are red.'}}
