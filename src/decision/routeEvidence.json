@@ -2041,5 +2041,40 @@
    "berkeley-crossing",
    "brindley-pedestrian"
   ]
+ },
+ "lanark-1": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "acorn-roundabout",
+   "ladyacre-roundabout",
+   "ladyacre-return-roundabout",
+   "acorn-return-roundabout"
+  ]
+ },
+ "sevenoaks-1": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "argyle-lights",
+   "london-road-lights"
+  ]
+ },
+ "stoke-on-trent-cobridge-1": {
+  "share": 0.91,
+  "known": 2,
+  "challenges": [
+   "waterloo-lights",
+   "elder-right"
+  ]
+ },
+ "stoke-on-trent-newcastle-under-lyme-1": {
+  "share": 0.72,
+  "known": 3,
+  "challenges": [
+   "lyme-drive-right",
+   "clayton-roundabout",
+   "seabridge-lights"
+  ]
  }
 }

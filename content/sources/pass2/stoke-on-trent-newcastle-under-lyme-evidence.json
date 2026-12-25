@@ -1,0 +1,194 @@
+{
+ "centre": "Stoke-on-Trent (Newcastle-Under-Lyme)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.99635,
+  "lon": -2.21217
+ },
+ "address_checked": "2026-12-22",
+ "address": "Stoke-on-Trent (Newcastle-under-Lyme) Driving Test Centre, Parklands, Clayton Lane, Trent Vale, Stoke-on-Trent, Staffordshire ST4 6PQ",
+ "address_note": "Settled at Parklands, on Lyme Drive off Clayton Lane. DVSA's position (content/centres/test-centres.json, ST4 6PQ, 7,098 tests) is beside Lyme Drive; routepov.com gives Parklands, Clayton Lane, Trent Vale ST4 6PQ, and the trace read starts and ends on Lyme Drive (52.99716, -2.21239). gov.uk's centre finder is a postcode form that could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/stoke-on-trent-newcastle-under-lyme (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/stoke-on-trent-newcastle-under-lyme",
+   "published": "routes last updated 22 April 2025",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Clayton Road",
+    "Lower Street",
+    "Lyme Drive",
+    "Newcastle Road",
+    "Stone Road",
+    "Clayton Lane",
+    "Queensway",
+    "Liverpool Road"
+   ],
+   "note": "15 GPS traces of real tests, 9.9 to 14 miles, all starting and ending at the centre on Lyme Drive. Roads used most: Clayton Road, Lower Street, Lyme Drive, Newcastle Road and Stone Road 15 of 15, Clayton Lane and Queensway 14, Liverpool Road 13. The page names roads only, not which stretch of each."
+  }
+ ],
+ "places": [
+  {
+   "name": "Lyme Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.9967,
+    "lon": -2.2129,
+    "osm_way": 54828150
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 15 traces."
+  },
+  {
+   "name": "Clayton Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.993,
+    "lon": -2.21682,
+    "osm_way": 49132985
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces. The name runs from Newcastle Road past Lyme Drive, then south-west through Clayton to Clayton Road."
+  },
+  {
+   "name": "Clayton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.99091,
+    "lon": -2.22388,
+    "osm_way": 230881198
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 15 traces (the A519)."
+  },
+  {
+   "name": "Newcastle Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.99526,
+    "lon": -2.20924,
+    "osm_way": 187551284
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 15 traces (the A34 dual carriageway past the centre)."
+  },
+  {
+   "name": "Lower Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.01007,
+    "lon": -2.22892,
+    "osm_way": 3997732
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 15 traces (Newcastle town centre, 1.8 km north-west)."
+  },
+  {
+   "name": "Stone Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.96368,
+    "lon": -2.19516,
+    "osm_way": 1378173719
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 15 traces (the A34 south)."
+  },
+  {
+   "name": "Queensway",
+   "kind": "road",
+   "map": {
+    "lat": 53.01521,
+    "lon": -2.20096,
+    "osm_way": 221875824
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces (the A500)."
+  },
+  {
+   "name": "Lyme Drive at Clayton Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 52.9958044,
+    "lon": -2.2123462
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet; the way out of the centre towards Clayton."
+  },
+  {
+   "name": "Clayton Road roundabout (Clayton Road, Stafford Avenue, Dartmouth Avenue)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.99466,
+    "lon": -2.22458
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the roundabout on the traced Clayton Road between Clayton Lane and Newcastle town centre."
+  },
+  {
+   "name": "Clayton Road at Seabridge Lane (traffic lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.990525,
+    "lon": -2.223578
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the lights on the traced Clayton Road, 190 m north of Clayton Lane."
+  },
+  {
+   "name": "Clayton Lane at Clayton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.988817,
+    "lon": -2.222668
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Liverpool Road"
+ ],
+ "summary": "Likely: 7 roads from one source (routepov.com's 15 recorded traces) and 4 junctions on them (our reading); Liverpool Road is left unmatched (two roads of that name within 6 km, in Stoke and in Newcastle). Nothing confirmed. A loop on Lyme Drive, Clayton Lane and Clayton Road meets the overlap rule; a second route could use Newcastle Road."
+}

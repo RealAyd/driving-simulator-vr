@@ -85,7 +85,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 77 | Bradford (Thornbury) | 0 | 0 | 7107 | |
 | 78 | Greenford (Horsenden Lane) | 0 | 0 | 7106 | |
 | 79 | Newport (Gwent) | 0 | 0 | 7106 | |
-| 80 | Stoke-on-Trent (Newcastle-Under-Lyme) | 0 | 0 | 7098 | |
+| 80 | Stoke-on-Trent (Newcastle-Under-Lyme) | 0 | 0 | 7098 | built: route 1 (`stoke-on-trent-newcastle-under-lyme-1`), all checks pass, 25 December |
 | 81 | Speke (Liverpool) | 0 | 0 | 6986 | |
 | 82 | Taunton | 0 | 0 | 6957 | |
 | 83 | Bridgend | 0 | 0 | 6938 | |
@@ -99,9 +99,9 @@ Each build session takes the next block of rows given to it and marks each row b
 | 91 | Gloucester | 0 | 0 | 6511 | |
 | 92 | Blyth | 0 | 0 | 6493 | |
 | 93 | Southall (London) | 0 | 0 | 6461 | built: route 1 (`southall-london-1`), all checks pass, 23 December; in the next release |
-| 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | |
+| 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | built: route 1 (`stoke-on-trent-cobridge-1`), all checks pass, 25 December |
 | 95 | Oxford (Cowley) | 0 | 0 | 6449 | built: route 1 (`oxford-cowley-1`), all checks pass, 23 December; in the next release |
-| 96 | Sevenoaks | 0 | 0 | 6386 | |
+| 96 | Sevenoaks | 0 | 0 | 6386 | built: route 1 (`sevenoaks-1`), all checks pass, 25 December |
 | 97 | Nelson | 0 | 0 | 6366 | |
 | 98 | Lincoln | 0 | 0 | 6345 | |
 | 99 | Maidstone | 0 | 0 | 6330 | |
@@ -188,7 +188,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 180 | Ayr | 0 | 0 | 2015 | |
 | 181 | Skegness | 0 | 0 | 1895 | |
 | 182 | Haddington | 0 | 0 | 1890 | |
-| 183 | Lanark | 0 | 0 | 1845 | |
+| 183 | Lanark | 0 | 0 | 1845 | built: route 1 (`lanark-1`), all checks pass, 25 December |
 | 184 | Dumbarton | 0 | 0 | 1812 | |
 | 185 | Newtown | 0 | 0 | 1740 | |
 | 186 | Barrow In Furness | 0 | 0 | 1735 | |
