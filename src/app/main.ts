@@ -1,3 +1,4 @@
+import {saveCentre,savedCentre} from './savedCentre';
 import {NotArrived,OWN_PLACES,fetchOwnPlace,ownPlace,ownPlaceName} from './ownPlaces';
 import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
@@ -2646,8 +2647,6 @@ export async function boot():Promise<void>{
     byId('exercise-back').textContent=back;
   });
   // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
-  const CENTRE_KEY='dp-centre';
-  const savedCentre=():import('../generator/area').AreaRequest|null=>{try{const v=JSON.parse(localStorage.getItem(CENTRE_KEY)??'null');return v&&typeof v.lat==='number'&&typeof v.lon==='number'&&typeof v.label==='string'?v:null}catch{return null}};
   const centreName=(r:import('../generator/area').AreaRequest)=>r.centre??r.label.replace(/ test centre$/,'');
   {const c=savedCentre();void followWeather(c?{lat:c.lat,lon:c.lon}:weatherAt)}
   const driveTile=(colour:string,svg:string)=>{const t=document.createElement('span');t.className='tile icon';t.style.setProperty('--c',colour);t.innerHTML=svg;return t};
@@ -2717,7 +2716,7 @@ export async function boot():Promise<void>{
   }
   const showPicker=()=>{byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'})};
   const keepCentre=(r:import('../generator/area').AreaRequest)=>{
-    try{localStorage.setItem(CENTRE_KEY,JSON.stringify(r))}catch{/* this visit only */}
+    saveCentre(r);
     renderDrive();renderDashboard();
     const then=afterPick;afterPick=null;
     if(then)void driveAtCentreOf(r,then);
@@ -3013,7 +3012,7 @@ export async function boot():Promise<void>{
     }finally{building=false}
   };
   // A test centre chosen here becomes the learner's (when none is kept yet): next time the cards open Drive at it.
-  const firstCentre=(request:import('../generator/area').AreaRequest)=>{if((request.testCentre||request.centre)&&!savedCentre())try{localStorage.setItem(CENTRE_KEY,JSON.stringify(request))}catch{/* this visit only */}};
+  const firstCentre=(request:import('../generator/area').AreaRequest)=>{if((request.testCentre||request.centre)&&!savedCentre())saveCentre(request)};
   setUpAreaSearch(byId<HTMLInputElement>('area-query'),byId('area-results'),areaStatus,request=>{firstCentre(request);void openArea(request)});
   setUpCentreBrowser(byId('centre-browser'),request=>{firstCentre(request);byId('area-status').scrollIntoView({block:'nearest'});void openArea(request)});
 
