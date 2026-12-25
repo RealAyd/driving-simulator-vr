@@ -77,16 +77,17 @@ export function nearShape(kind:TreeKind):TreeShape{
   const card=boughs(s,LEAVES[kind],MODEL[kind],rand);
   if(kind==='conifer'){
     stem(s,[0,0,0],[0,H*.8,0],.16,.05,5);
+    // (No bough smaller than `least`: the thin ones near the top left the stem bare between them.)
     const tiers=8;
     for(let i=0;i<tiers;i++){
-      const y=base+(H-base)*(i+.3)/(tiers+.7),r=R*(1-i/(tiers+1)),n=i<4?5:3;
-      card([0,y,0],[rand()*.2-.1,1,rand()*.2-.1],r*2.1,.75);
+      const y=base+(H-base)*(i+.3)/(tiers+.7),r=R*(1-i/(tiers+1))**.85,n=i<4?5:3,least=1.15-i*.05;
+      card([0,y,0],[rand()*.2-.1,1,rand()*.2-.1],Math.max(r*2.1,least*1.25),.75);
       for(let k=0;k<n;k++){
         const a=(k+rand()*.5)/n*Math.PI*2+i;
-        card([Math.cos(a)*r*.5,y+r*.12,Math.sin(a)*r*.5],[Math.cos(a)*.75,.65,Math.sin(a)*.75],r*1.25,.85+rand()*.2);
+        card([Math.cos(a)*r*.5,y+r*.12,Math.sin(a)*r*.5],[Math.cos(a)*.75,.65,Math.sin(a)*.75],Math.max(r*1.25,least),.85+rand()*.2);
       }
     }
-    for(const [y,size] of [[H-1.35,1.7],[H-.6,1.2]] as const){card([0,y,0],[1,.1,0],size,1);card([0,y,0],[0,.1,1],size,1)}
+    for(const [y,size] of [[H-1.2,1.3],[H-.5,.8]] as const){card([0,y,0],[1,.1,0],size,1);card([0,y,0],[0,.1,1],size,1)}
     return s;
   }
   stem(s,[0,0,0],[0,base+half*.9,0],.19,.08,5);
