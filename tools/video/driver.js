@@ -11,7 +11,9 @@
     /** The manoeuvre being driven (a generator: a frame each), and the camera's shot now. */
     act:null,shot:null,
     /** What was done, and when (seconds of the film clock): `mark`s a clip's `from` can be counted from. */
-    marks:{},log:[]
+    marks:{},log:[],
+    /** Whether the film is taller than wide (record.cjs says). */
+    upright:false
   };
   Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>driver.on?[pad]:[]});
   try{localStorage.setItem('dp.controller.bindings.v1',JSON.stringify({[pad.id]:{steer:{kind:'axis',index:0,direction:1},accelerate:{kind:'axis',index:1,direction:1},brake:{kind:'axis',index:2,direction:1}}}))}catch{}
@@ -143,7 +145,8 @@
     }
     app().overhead(v);
   };
-  const upright=()=>innerHeight>innerWidth;
+  /** The film's shape (the page is small and wide until the film starts: not asked of the page). */
+  const upright=()=>driver.upright;
 
   // ---- The manoeuvres ----
   /** Straight on to the left or right by `across` metres (− left) and straight again, in `length` metres at most gentle. */

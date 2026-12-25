@@ -83,7 +83,7 @@ const bays=()=>Object.fromEntries(JSON.parse(readFileSync(join(__dirname,'../../
 const startDrill=async(c,run,step)=>{
   await run(([at,conditions])=>{const d=window.__drivingPractice;if(at)d.placeCar(...at);if(conditions&&d.conditions()!==conditions)d.setConditions(conditions)},[c.place,c.conditions]);
   for(let i=0;i<4;i++)await step();
-  await run(([act,settings,bays])=>{window.__driver.bays=bays;window.__driver.begin(act,settings)},[c.act??c.drill,c.drive??{},bays()]);
+  await run(([act,settings,bays,upright])=>{Object.assign(window.__driver,{bays,upright});window.__driver.begin(act,settings)},[c.act??c.drill,c.drive??{},bays(),(([w,h])=>+h>+w)(String(o.size??c.size).split('x'))]);
 };
 
 /** Where the car is and what is round it (the take's log). */
@@ -224,7 +224,7 @@ function cut(c,folder,seconds,from){
   const file=join(out,`${c.name}-${seconds}s.mp4`),wav=join(folder,'sound.wav'),sound=existsSync(wav)&&c.sound!==false;
   const r=spawnSync(process.env.FFMPEG??'ffmpeg',['-y','-loglevel','error','-framerate',String(FPS),'-start_number',String(Math.round(from*FPS)),'-i',join(folder,'%05d.jpg'),
     ...(sound?['-ss',String(from),'-i',wav]:[]),'-t',String(seconds),
-    '-vf','scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','18',
+    '-vf','scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','18','-maxrate','9M','-bufsize','9M',
     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',
     ...(sound?['-c:a','aac','-b:a','192k','-af',`afade=t=in:d=0.15,afade=t=out:st=${seconds-.3}:d=0.3`]:[]),'-movflags','+faststart',file],{encoding:'utf8'});
   if(r.status!==0)throw new Error(`ffmpeg: ${String(r.stderr??r.error).slice(0,400)}`);
