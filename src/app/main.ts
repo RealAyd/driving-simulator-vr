@@ -48,7 +48,7 @@ import {placeLabel,type PlaceLabel} from '../world/placeLabel';
 import {buildSignage,type BuiltSignage} from '../world/signageMesh';
 import {FOLLOWER_HALF_LENGTH,FOLLOWER_HALF_WIDTH,FollowingVehicle} from '../actors/followingVehicle';
 import {PassingVehicle} from '../actors/passingVehicle';
-import {PEDESTRIAN_RADIUS,Pedestrian,onwardPath} from '../actors/pedestrian';
+import {PEDESTRIAN_RADIUS,Pedestrian,onwardFrom,onwardPath} from '../actors/pedestrian';
 import {Soundscape,type RoadUserSound} from '../audio/soundscape';
 import {MenuMusic} from '../audio/menuMusic';
 import {Traffic} from '../actors/traffic';
@@ -2948,6 +2948,7 @@ export async function boot():Promise<void>{
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
     if(decision)for(const p of runtime.passers){
       p.followsLearner=p.def.yieldsToLearner;p.goneAtEnd=!decision.route.actors.find(a=>a.id===p.id)?.parks;
+      if(p.def.body==='pedestrian'&&p.goneAtEnd)p.onward=onwardFrom(place,p.path);
       const traffic=runtime.traffic;
       p.traffic=traffic&&(()=>traffic.cars.filter(c=>c.visible).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed})));
     }

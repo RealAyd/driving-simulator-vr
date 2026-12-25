@@ -27,13 +27,13 @@ const CROSSING_PEDESTRIAN:Appearance={top:[.12,.2,.38],legs:[.15,.15,.17],skin:[
 const waitingLook=(t:number):{look?:'left'|'right'}=>{const c=t%7;return c<1.6?{look:'right'}:c>3.5&&c<5?{look:'left'}:{}};
 
 /** A road user on foot that walks a fixed path (a decision test's pedestrian): standing until it sets off, walking
- * along its path, gone at its end where the road user is. */
-export function walkerFigure(p:{id:string;pose:import('../contracts').Pose;speed:number;started:boolean;present:boolean;travelled:number},look:Appearance,
+ * along its path and on along the pavement, drawn while it is seen. */
+export function walkerFigure(p:{id:string;pose:import('../contracts').Pose;speed:number;started:boolean;seen:boolean;walkingOn:boolean;walked:number},look:Appearance,
   groundAt:(x:number,z:number)=>number):Figure{
   return {
-    id:`actor-${p.id}`,look,visible:()=>p.present,
-    pose:()=>({x:p.pose.position.x,y:groundAt(p.pose.position.x,p.pose.position.z),z:p.pose.position.z,heading:p.pose.heading,stride:p.travelled,
-      walking:p.started&&p.speed>.05})
+    id:`actor-${p.id}`,look,visible:()=>p.seen,
+    pose:()=>({x:p.pose.position.x,y:groundAt(p.pose.position.x,p.pose.position.z),z:p.pose.position.z,heading:p.pose.heading,stride:p.walked,
+      walking:p.started&&(p.speed>.05||p.walkingOn)})
   };
 }
 

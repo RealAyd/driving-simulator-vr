@@ -2,7 +2,7 @@ import {assessStage,type Stage,type StageRule} from './assess';
 import type {ChallengeDef,DecisionRoute} from './route';
 import {WORDS_LEFT} from './doneWords';
 import {FIRST_EXITS} from './firstExits';
-import {NOT_YET_IN_ROAD,OUT_IN_ROAD,STILL_IN_ROAD} from './onFoot';
+import {NOT_YET_IN_ROAD,OUT_IN_ROAD} from './onFoot';
 import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
 
 /**
@@ -32,12 +32,7 @@ export function withOwnerRules(route:DecisionRoute):DecisionRoute{
   return {...route,challenges:route.challenges.map(c=>wordsLeft(route.id,noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(whereOnFoot(route.id,c))))))))))))};
 }
 
-/** What is said of someone on foot who is still in the road when the answer is to go, and of one well out in it when it is to
- * wait, in every text of the stage. */
-export const PASSED_YOUR_SIDE=(t:string):string=>t
-  .replace(/([Pp])edestrian was across(?= [A-Z])/g,'$1edestrian had passed your side of')
-  .replace(/([Pp])edestrian was across(?=[:.;]| and )/g,'$1edestrian had passed your side')
-  .replace(/and the crossing was clear/g,'and your side of the crossing was clear');
+/** What is said of someone on foot who is well out in the road when the answer is to wait, in every text of the stage. */
 export const OUT_ALREADY=(t:string):string=>t
   .replace(/stepping off the kerb/g,'crossing')
   .replace(/stepping on to (the (?:zebra crossing|crossing|zebra))/g,'on $1')
@@ -57,7 +52,7 @@ export const ABOUT_TO_CROSS=(t:string):string=>t
   .replace(/stepping (?:out to cross|out|into the road)/g,'about to cross')
   .replace(/about to cross across/g,'about to cross');
 function whereOnFoot(routeId:string,c:ChallengeDef):ChallengeDef{
-  const say=(id:string)=>STILL_IN_ROAD.has(id)?PASSED_YOUR_SIDE:OUT_IN_ROAD.has(id)?OUT_ALREADY:NOT_YET_IN_ROAD.has(id)?ABOUT_TO_CROSS:null;
+  const say=(id:string)=>OUT_IN_ROAD.has(id)?OUT_ALREADY:NOT_YET_IN_ROAD.has(id)?ABOUT_TO_CROSS:null;
   if(!c.stages.some(st=>say(`${routeId}/${c.id}/${st.id}`)))return c;
   const place={...c.place};
   const stages=c.stages.map(st=>{
