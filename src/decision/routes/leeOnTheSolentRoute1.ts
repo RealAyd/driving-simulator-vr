@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,DAEDALUS_WAY_ROUNDABOUT_CAR,GOSPORT_CROSSING_PEDESTRIAN,STUBBINGTON_ROUNDABOUT_CAR} from './leeOnTheSolentRoute1Paths';
 
 /**
- * Lee-on-the-Solent, Stubbington Lane and Broom Way: eight challenges on a loop from the test centre: right at the Stubbington Lane lights, pulling up and moving off, the third exit at the Stubbington roundabout, a signal crossing and the second exit at the Daedalus Way roundabout on Gosport Road, the lights and the third exit at Peel Common Roundabout, and right at the lights back into Daedalus Drive. Chosen from the map and the published evidence (content/packs/lee-on-the-solent/ROUTES.md). Scene lee-on-the-solent-route-1
+ * Lee-on-the-Solent, Stubbington Lane and Broom Way: eight challenges on a loop from the test centre: right at the Stubbington Lane lights, pulling up and moving off, right at the Stubbington roundabout, a signal crossing and the second exit at the Daedalus Way roundabout on Gosport Road, the lights and the third exit at Peel Common Roundabout, and right at the lights back into Daedalus Drive. Chosen from the map and the published evidence (content/packs/lee-on-the-solent/ROUTES.md). Scene lee-on-the-solent-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -227,9 +227,9 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {
       id:'stubbington-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (third exit)',
+      title:'Roundabout, turn right',
       where:'Stubbington Lane at the Stubbington roundabout, right on to Gosport Road',
-      instruction:'At the roundabout, take the third exit, please.',
+      instruction:'At the roundabout, turn right, please.',
       instructAt:p(-836.2,-727.4),
       starts:[{actor:'stubbington-roundabout-car',at:p(-836.2,-727.4),delay:0}],
       endAt:p(-753.4,-785.7),
@@ -247,7 +247,7 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the third exit.'}},
+              message:'Signal right on the approach: you are turning right.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
