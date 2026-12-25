@@ -1,5 +1,6 @@
 import {degToRad,type Location,type Pose,type Vec2,type Vec3} from '../contracts';
 import {groundKindAt} from '../world/ground';
+import {itemId,lampId,treeId} from '../world/leaveOut';
 import type {SignPlan} from '../world/signage';
 import type {StreetLayout} from '../world/streetscape';
 import {kindOf} from '../world/trees';
@@ -29,7 +30,9 @@ export interface Tall{x:number;z:number;halfWidth:number;halfDepth:number;headin
   /** A garden wall, hedge or fence. */
   low?:boolean;
   /** A tree's crown: seen through more than a wall is, and no wall to a picture. */
-  leaves?:boolean}
+  leaves?:boolean;
+  /** What it may be left out of the picture as (world/leaveOut.ts): a tree, a lamp post, a pole, someone of the crowd. */
+  out?:string}
 export interface Subject{
   /** The road user, or where the next one would come from; or, with nobody in the question, the place it is about. */
   at:Vec2;
@@ -60,14 +63,14 @@ export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<S
       return {x:(p.x+q.x+r.x+s.x)/4,z:(p.z+q.z+r.z+s.z)/4,halfWidth:(long(p,q)+long(r,s))/4,halfDepth:(long(q,r)+long(s,p))/4,heading:Math.atan2(q.z-p.z,q.x-p.x),height:b.y+b.height+ROOF,from:b.y+b.height-.3};
     }),
     // (A conifer is widest near the ground, its lowest branches a tenth of the way up.)
-    ...(layout?.trees??[]).map(t=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35),leaves:true}}),
+    ...(layout?.trees??[]).map((t,i)=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35),leaves:true,out:treeId(i)}}),
     ...(layout?.strips??[]).map(b=>({x:(b.a.x+b.b.x)/2,z:(b.a.z+b.b.z)/2,halfWidth:Math.hypot(b.b.x-b.a.x,b.b.z-b.a.z)/2,halfDepth:b.thickness/2,heading:Math.atan2(b.b.z-b.a.z,b.b.x-b.a.x),height:b.height,from:0,low:true,...(b.rail?{thin:true}:{})})),
     // (Under the crown its trunk; and telegraph poles.)
-    ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:.25,halfDepth:.25,heading:0,height:t.height*(kindOf(t)==='conifer'?.1:.35),from:0,thin:true})),
-    ...(layout?.items??[]).filter(m=>m.kind==='pole').map(m=>({x:m.x,z:m.z,halfWidth:.15,halfDepth:.15,heading:0,height:8.4,from:0,thin:true})),
+    ...(layout?.trees??[]).map((t,i)=>({out:treeId(i),x:t.x,z:t.z,halfWidth:.25,halfDepth:.25,heading:0,height:t.height*(kindOf(t)==='conifer'?.1:.35),from:0,thin:true})),
+    ...(layout?.items??[]).flatMap((m,i)=>m.kind==='pole'?[{out:itemId(i),x:m.x,z:m.z,halfWidth:.15,halfDepth:.15,heading:0,height:8.4,from:0,thin:true}]:[]),
     // (And the arm with the lamp, out over the road: Aberfeldy 1, Taybridge Drive, its end right at the lens.)
-    ...(layout?.lamps??[]).flatMap(l=>[{x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},
-      {x:l.x+Math.sin(l.heading)*.55,z:l.z-Math.cos(l.heading)*.55,halfWidth:.15,halfDepth:.6,heading:l.heading,height:6.05,from:5.75,small:true}]),
+    ...(layout?.lamps??[]).flatMap((l,i)=>[{out:lampId(i),x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},
+      {out:lampId(i),x:l.x+Math.sin(l.heading)*.55,z:l.z-Math.cos(l.heading)*.55,halfWidth:.15,halfDepth:.6,heading:l.heading,height:6.05,from:5.75,small:true}]),
     ...(signs?.panels??[]).filter(p=>p.posts.length).flatMap(p=>[
       {x:p.x,z:p.z,halfWidth:p.width/2,halfDepth:.08,heading:Math.atan2(p.normal.x,-p.normal.z),height:p.y+p.height/2,from:p.y-p.height/2,small:true},
       ...p.posts.map(q=>({x:q.x,z:q.z,halfWidth:.08,halfDepth:.08,heading:0,height:q.height,from:0,thin:true}))]),
@@ -77,8 +80,8 @@ export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<S
 /** The poles of traffic lights, each with its head. */
 export const lightsInTheWay=(poles:readonly Vec2[]):Tall[]=>poles.flatMap(p=>[{x:p.x,z:p.z,halfWidth:.1,halfDepth:.1,heading:0,height:3.1,from:0,thin:true},{x:p.x,z:p.z,halfWidth:.2,halfDepth:.2,heading:0,height:3.1,from:2,small:true}]);
 /** People and vehicles as things that can stand in the way: where each is, which way it faces, and its size. */
-export const inTheWay=(who:ReadonlyArray<Vec2&{heading:number;halfWidth:number;halfLength:number;height:number}>):Tall[]=>
-  who.map(w=>({x:w.x,z:w.z,halfWidth:w.halfWidth,halfDepth:w.halfLength,heading:w.heading,height:w.height,from:0,small:true}));
+export const inTheWay=(who:ReadonlyArray<Vec2&{heading:number;halfWidth:number;halfLength:number;height:number;out?:string}>):Tall[]=>
+  who.map(w=>({x:w.x,z:w.z,halfWidth:w.halfWidth,halfDepth:w.halfLength,heading:w.heading,height:w.height,from:0,small:true,...(w.out?{out:w.out}:{})}));
 /** The subject of a question and the tall things near it, as seen from the car (its own frame). */
 export function fromCar(car:Pose,s:Subject,tall:readonly Tall[]):{subject:Subject;tall:Tall[]}{
   const {position:c,heading}=car,cos=Math.cos(heading),sin=Math.sin(heading);
@@ -391,4 +394,40 @@ function cameras(up:boolean,high:number):Camera[]{
   }
   lists.set(key,all.sort((a,b)=>a.base-b.base));
   return all;
+}
+
+/** What is left out of the picture: something nearer the camera than the car and over the car, whoever is asked about or this many
+ * points of the road the next one comes along; or that takes this much of the free part (a crown or a person: of all of it; a post or a
+ * trunk: of its width). */
+const ON_ROAD=2,TAKES={crown:.06,person:.03,post:.018,trunk:.03},OUT_RAYS=[30,16] as const;
+/**
+ * What the picture is better without, once no camera is without it: the trees, lamp posts, poles and people of the crowd standing between the
+ * camera and what the question shows, by the names they are drawn as (`Tall.out`). For a picture that stands still.
+ */
+export function leaveOut(shot:Shot,subject:Subject,free:Free,usual:Lens,tall:readonly Tall[]):Set<string>{
+  const e=shotEye(shot),lens=lensOf(shot,usual),on=viewFrom(e,shot.look,lens),{at,meets}=subject,[foot,top]=subject.up??[.1,1.6],far=Math.hypot(at.x,at.z)||1,wide=subject.up?.2:.7,car=Math.hypot(e.x,e.z);
+  const boxes=tall.map(boxOf),may=boxes.filter(t=>t.out),out=new Set<string>();
+  const body:Vec3[]=[-1,1].flatMap(x=>[-2,-1,0,1,2].flatMap(z=>[.45,1.25].map(y=>({x:x*.75,y,z}))));
+  const user:Vec3[]=[-1,0,1].flatMap(k=>[.12,.5,.88].map(h=>({x:at.x-at.z/far*wide*k,y:foot+(top-foot)*h,z:at.z+at.x/far*wide*k})));
+  const road:Vec3[]=meets?[0,.17,.33,.5,.67,.83].map(k=>({x:at.x+(meets.x-at.x)*k,y:.6,z:at.z+(meets.z-at.z)*k})).filter(p=>inside(on(p),free)):[];
+  // (Nobody at the very place asked about: it may be them.)
+  for(const t of may){
+    if(out.has(t.out!)||t.small&&Math.hypot(t.x-at.x,t.z-at.z)<1)continue;
+    if([...body,...user].some(p=>hidden(e,p,[t]))||road.filter(p=>hidden(e,p,[t])).length>=ON_ROAD)out.add(t.out!);
+  }
+  const near=may.filter(t=>!out.has(t.out!)&&Math.hypot(t.x-e.x,t.z-e.z)<car);
+  if(!near.length)return out;
+  const tanX=Math.tan(lens.halfAcross),tanY=Math.tan(lens.halfUp);
+  for(const t of near)if(t.thin&&t.halfWidth*2/(Math.hypot(t.x-e.x,t.z-e.z)*tanX*(free.right-free.left))>(t.halfWidth>.2?TAKES.trunk:TAKES.post)&&POST_AT.some(y=>y<=t.height&&inside(on({x:t.x,y,z:t.z}),free)))out.add(t.out!);
+  // How much of the free part each takes, in front of everything else.
+  const f={x:shot.look.x-e.x,y:shot.look.y-e.y,z:shot.look.z-e.z},n=Math.hypot(f.x,f.y,f.z),flat=Math.hypot(f.x,f.z)||1e-9,sin=f.y/n,cos=flat/n,[across,up]=OUT_RAYS,takes=new Map<Box,number>(),before=boxes.filter(t=>Math.hypot(t.x-e.x,t.z-e.z)-t.reach<car);
+  for(let i=0;i<across;i++)for(let j=0;j<up;j++){
+    const X=(free.left+(free.right-free.left)*(i+.5)/across)*tanX,Y=(free.bottom+(free.top-free.bottom)*(j+.5)/up)*tanY,m=Math.sqrt(1+X*X+Y*Y);
+    const dx=(f.x/n-f.z/flat*X-f.x/flat*sin*Y)/m,dy=(f.y/n+cos*Y)/m,dz=(f.z/n+f.x/flat*X-f.z/flat*sin*Y)/m;
+    let d=dy<0?-e.y/dy:Infinity,what:Box|null=null;
+    for(const t of before){const k=along(e,dx,dy,dz,t);if(k<d){d=k;what=t}}
+    if(what)takes.set(what,(takes.get(what)??0)+1/across/up);
+  }
+  for(const t of near)if((takes.get(t)??0)>=(t.leaves?TAKES.crown:t.small?TAKES.person:Infinity))out.add(t.out!);
+  return out;
 }

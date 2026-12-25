@@ -2,6 +2,7 @@ import '@babylonjs/core/Materials/materialPluginManager';
 import {MaterialPluginBase} from '@babylonjs/core/Materials/materialPluginBase';
 import {Color3,Mesh,StandardMaterial,Texture,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {versioned} from '../assets/versioned';
+import {NONE,rewrite,treeId,type LeftOut} from './leaveOut';
 import {CellStream,type StreamRange} from './cellStream';
 import type {Location} from '../contracts';
 import type {Tree} from './streetscape';
@@ -179,9 +180,13 @@ const bySquare=(trees:readonly Tree[])=>{
   return out;
 };
 
+/** A copy with no size, under the ground. */
+const NOWHERE=new Float32Array([0,0,0,0, 0,0,0,0, 0,0,0,0, 0,-50,0,1]);
 export interface Woodland{
   update(x:number,z:number,until?:number):number;
   readonly timing:{cells:number;ms:number;slowestStep:number};
+  /** Not drawn until told otherwise: those trees (`treeId`). */
+  leaveOut(out:LeftOut):void;
   /** Diagnostics: the trees, and the squares drawn in full and plainly now. */
   readonly stats:{trees:number;near:number;far:number};
 }
@@ -190,6 +195,10 @@ export interface Woodland{
  * there; `range`: only those near the car. */
 export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woods'],parent:TransformNode,ground:((x:number,z:number)=>number)|null,range:StreamRange|null):Woodland{
   const squares=bySquare(trees),clumps=bySquare(woods.map((w):Tree=>({x:w.x,z:w.z,height:w.h,radius:w.r,y:-.1})));
+  // (Where each tree's copies stand: the mesh, the copy, and its place.)
+  const number=new Map(trees.map((t,i)=>[t,treeId(i)])),copies=new Map<Mesh,Map<string,{at:number;place:Float32Array}>>();
+  let out=NONE;
+  const hide=(mesh:Mesh,id:string,hidden:boolean)=>{const c=copies.get(mesh)?.get(id);if(c)rewrite(mesh,'world0',c.at,hidden?NOWHERE:c.place)};
   const material=treeMaterial(scene),shapes=new Map<string,TreeShape>();
   const drawn=new Map<string,{near:Mesh[];far:Mesh[];full:boolean;x:number;z:number}>();
   /** One mesh with a copy for each tree of `list`. */
@@ -210,6 +219,11 @@ export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woo
     mesh.thinInstanceRefreshBoundingInfo(true);
     mesh.parent=parent;mesh.material=material;mesh.isPickable=false;mesh.receiveShadows=size==='far';
     mesh.setEnabled(size==='far');mesh.freezeWorldMatrix();
+    if(kind!=='clump'){
+      copies.set(mesh,new Map(list.map((t,i)=>[number.get(t)!,{at:i*16,place:at.slice(i*16,i*16+16)}])));
+      mesh.onDisposeObservable.add(()=>copies.delete(mesh));
+      for(const id of out)hide(mesh,id,true);
+    }
     return mesh;
   };
   const cells=new CellStream(CELL,new Set([...squares.keys(),...clumps.keys()]),function*(key){
@@ -240,6 +254,10 @@ export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woo
         for(const m of c.far)m.setEnabled(!full);
       }
       return left;
+    },
+    leaveOut(now){
+      for(const mesh of copies.keys()){for(const id of out)if(!now.has(id))hide(mesh,id,false);for(const id of now)if(!out.has(id))hide(mesh,id,true)}
+      out=now;
     },
     timing:cells.timing,
     get stats(){const all=[...drawn.values()];return {trees:trees.length,near:all.filter(c=>c.full).length,far:all.filter(c=>!c.full).length}}

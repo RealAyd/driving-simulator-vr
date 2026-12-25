@@ -45,15 +45,19 @@ export function measure(F,q,shot,free,usual){
   const r={x:-f.z/flat,z:f.x/flat},sin=f.y/n,cos=flat/n,u={x:-f.x/flat*sin,y:cos,z:-f.z/flat*sin},tx=Math.tan(lens.halfAcross),ty=Math.tan(lens.halfUp);
   const at=q.subject.at,[foot,top]=q.subject.up??[.1,1.6],own=t=>t.small&&Math.hypot(t.x,t.z)<=1||(t.small||t.thin&&q.subject.up)&&Math.hypot(t.x-at.x,t.z-at.z)<=(q.subject.up?.6:1);
   const tall=q.tall.map(t=>({...t,c:Math.cos(t.heading),s:Math.sin(t.heading)}));
+  const carFar=Math.hypot(e.x,e.z),nearer=t=>Math.hypot(t.x-e.x,t.z-e.z)<carFar&&!(t.small&&!t.out);
   // Everything in the free part of the picture, by what it is.
   const near=tall.filter(t=>Math.hypot(t.x-e.x,t.z-e.z)-Math.hypot(t.halfWidth,t.halfDepth)<HOUSE);
+  // (What stands nearer the camera than the car and is neither road nor traffic: trees, walls, posts, people; `crown`: the trees of it.)
+  let front=0,crown=0;
   const n2={sky:0,road:0,pavement:0,paved:0,grass:0,far:0,wall:0,roof:0,fence:0,rail:0,tree:0,post:0,thing:0},all=ACROSS*UP;
   let house=0;
   for(let i=0;i<ACROSS;i++)for(let j=0;j<UP;j++){
     const X=(free.left+(free.right-free.left)*(i+.5)/ACROSS)*tx,Y=(free.bottom+(free.top-free.bottom)*(j+.5)/UP)*ty;
     const d={x:f.x/n+r.x*X+u.x*Y,y:f.y/n+u.y*Y,z:f.z/n+r.z*X+u.z*Y},m=Math.hypot(d.x,d.y,d.z);d.x/=m;d.y/=m;d.z/=m;
-    let best=d.y<-1e-6?-e.y/d.y:Infinity,what=null;
-    for(const t of near){const h=meets(e,d,t);if(h&&h.d<best){best=h.d;what=kind(t,h.top)}}
+    let best=d.y<-1e-6?-e.y/d.y:Infinity,what=null,by=null;
+    for(const t of near){const h=meets(e,d,t);if(h&&h.d<best){best=h.d;what=kind(t,h.top);by=t}}
+    if(by&&best<carFar&&nearer(by)){front++;if(by.leaves)crown++}
     if(what&&best<HOUSE&&['wall','roof','fence'].includes(what))house++;
     // (Over the sky line, whatever stands there far off.)
     if(best>NEAR)n2[d.y>0?'sky':'far']++;
@@ -68,11 +72,12 @@ export function measure(F,q,shot,free,usual){
   const pct=k=>+(n2[k]/all).toFixed(3);
   // (Behind the learner's own car.)
   const cs=CAR.map(p=>F.onScreen(e,shot.look,p,lens)).filter(Boolean),X=cs.map(p=>p.x),Y=cs.map(p=>p.y),behindCar=!!mid&&mid.x>Math.min(...X)&&mid.x<Math.max(...X)&&mid.y>Math.min(...Y)&&mid.y<Math.max(...Y);
-  const into=q.subject.into;
+  const into=q.subject.into,cross=q.subject.meets;
+  const road=cross&&!q.subject.up?[0,.17,.33,.5,.67,.83].map(k=>({x:at.x+(cross.x-at.x)*k,y:.6,z:at.z+(cross.z-at.z)*k})).filter(inside):[];
   return {
     ...(into?{into:inside({x:into.x,y:.3,z:into.z})?1:0}:{}),
     car:share(CAR),carBy:share(CAR,t=>t.small||t.thin),user:behindCar?1:share(user),userBy:share(user,t=>t.small||t.thin),out:+(user.filter(p=>!inside(p)).length/user.length).toFixed(2),
     high:lo&&hi?+((hi.y-lo.y)/2).toFixed(4):0,edge:mid?+Math.min(mid.x-free.left,free.right-mid.x,mid.y-free.bottom,free.top-mid.y).toFixed(2):-1,
-    built:+(pct('wall')+pct('roof')+pct('fence')).toFixed(3),house:+(house/all).toFixed(3),grass:pct('grass'),thing:pct('thing'),post:pct('post'),tree:pct('tree'),sky:pct('sky'),road:pct('road')
+    built:+(pct('wall')+pct('roof')+pct('fence')).toFixed(3),house:+(house/all).toFixed(3),front:+(front/all).toFixed(3),crown:+(crown/all).toFixed(3),next:road.length?share(road,t=>!(t.small&&!t.out)):0,grass:pct('grass'),thing:pct('thing'),post:pct('post'),tree:pct('tree'),sky:pct('sky'),road:pct('road')
   };
 }
