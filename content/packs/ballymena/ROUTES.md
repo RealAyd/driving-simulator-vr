@@ -16,7 +16,7 @@ Out of Pennybridge Industrial Estate, round on to Larne Road Link, ahead at the 
 | 1 | Roundabout, left: Larne Road at the Larne Road roundabout | A white car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 2 | Roundabout, ahead: Larne Road Link at the Ballykeel Roundabout | A grey car from the right | Interior mirror, no signal; look right, give way; look right, go |
 | 3 | Traffic lights, ahead: Larne Road Link at the retail park | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
-| 4 | Traffic lights, ahead: Bridge Street at North Road | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
+| 4 | Traffic lights, left: Larne Road Link on to Bridge Street | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 | 5 | Pedestrian crossing (lights): Larne Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 6 | Pull up on Larne Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |

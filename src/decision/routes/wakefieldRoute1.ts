@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'albert-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-362.6,-310.9)},when:{actor:'albert-car',at:p(-380.0,-272.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of The Wilfred, at the edge of Albert Drive.'}},
-  'wilfred-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-343.2,-313.6)},when:{actor:'wilfred-car',at:p(-377.4,-276.8)},frame:{yaw:-10,pitch:40,shift:-4},
+  'wilfred-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-349.1,-308.3)},when:{actor:'wilfred-car',at:p(-377.4,-276.8)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Albert Drive to turn right into The Wilfred.'}}
 };
 
@@ -426,9 +426,9 @@ export const WAKEFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-351,z:-307,radius:20},{x:-324,z:-330,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-323.5,-330.5)},frame:{yaw:0,pitch:20},state:'On Albert Drive.'},
-        centre:{pause:{kind:'stop',at:p(-343.2,-313.6)},when:{actor:'wilfred-car',at:p(-377.4,-276.8)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-349.1,-308.3)},when:{actor:'wilfred-car',at:p(-377.4,-276.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into The Wilfred.'},
-        clear:{pause:{kind:'stop',at:p(-343.2,-313.6)},when:{actor:'wilfred-car',at:p(-338.4,-322.0)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-349.1,-308.3)},when:{actor:'wilfred-car',at:p(-338.4,-322.0)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Renfrew Road. They are red.'}},
   'langlands-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(158.2,41.2)},when:{actor:'langlands-zebra-pedestrian',at:p(111.9,28.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Langlands Drive, the crossing just ahead.'}},
-  'shieldhall-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-223.4,100.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'shieldhall-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-222.0,98.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Hardgate Road. They are red.'}},
   'kings-inch-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-562.8,-255.5)},when:{actor:'ring-car',at:p(-548.0,-273.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -235,7 +235,7 @@ export const GLASGOW_SHIELDHALL_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Traffic lights, right turn',
       where:'Renfrew Road, right at the lights on to Langlands Drive',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(350.1,-505.3),
+      instructAt:p(314.8,-522.0),
       starts:[],
       lights:p(405.9,-473.6),lightsAll:true,
       endAt:p(383.5,-429.4),
@@ -359,15 +359,15 @@ export const GLASGOW_SHIELDHALL_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Traffic lights, right turn',
       where:'Hardgate Road, right at the lights on to Shieldhall Road',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(-211.3,79.0),
+      instructAt:p(-189.3,36.4),
       starts:[],
       lights:p(-243.9,139.7),lightsAll:true,
       endAt:p(-286.5,119.2),
       quiet:[{x:-244,z:140,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-223.4,100.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hardgate Road.'},
-        line:{pause:{kind:'stop',at:p(-235.0,123.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-235.0,123.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-222.0,98.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hardgate Road.'},
+        line:{pause:{kind:'stop',at:p(-233.6,120.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-233.6,120.2)},lights:'red',frame:{yaw:10,pitch:30},state:'Waiting at the lights, before the crossing. The lights have turned green.'}
       },
       stages:[
         {

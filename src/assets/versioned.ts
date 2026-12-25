@@ -11,3 +11,6 @@ export function versioned(url:string):string{
   const v=versions[key]??versions[/^(?:centres|routes)\//.exec(key)?.[0]??''];
   return v?`${url}${url.includes('?')?'&':'?'}v=${v}`:url;
 }
+
+/** Whether the app was built with this file (no, where that is not known, as in tests). For files only some places have. */
+export function hasFile(url:string):boolean{return url in versions}

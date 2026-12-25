@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'mullaghmenagh-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(33.6,-115.6)},when:{actor:'mullaghmenagh-right-car',at:p(44.8,-81.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Mullaghmenagh Park Road, at the edge of Gortrush Industrial Estate.'}},
-  'derry-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(142.4,-314.2)},when:{actor:'derry-road-roundabout-car',at:p(164.1,-321.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'derry-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(145.2,-311.7)},when:{actor:'derry-road-roundabout-car',at:p(164.1,-321.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'gortrush-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(168.3,-184.3)},when:{actor:'gortrush-turn-car',at:p(174.2,-143.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Gortrush Industrial Estate.'}}
@@ -43,7 +43,7 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Omagh: Gortrush Industrial Estate and Derry Road Roundabout: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:-52,z:-89.9,headingDeg:66},
   through:pts([[126,29],[94,256],[234,335],[336,255],[234,335],[94,256],[126,29],[90,-144],[161,-216],[148,-291],[156,-288],[161,-216],[90,-144]]),
-  shifts:[{from:p(188.4,367.5),to:p(208.1,352.2),left:.5}],
+  shifts:[{from:p(229.8,336.5),to:p(249.6,321.2),left:.5}],
   actors:[
     {id:'mullaghmenagh-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MULLAGHMENAGH_RIGHT_CAR)},
     {id:'gortrush-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GORTRUSH_PEDESTRIAN)},
@@ -60,7 +60,7 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Mullaghmenagh Park Road, right on to Gortrush Industrial Estate',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-7.0,-106.6),
+      instructAt:p(-37.1,-95.7),
       starts:[{actor:'mullaghmenagh-right-car',at:p(-7.0,-106.6),delay:0}],
       endAt:p(57.5,-64.6),
       quiet:[{x:34,z:-116,radius:18},{x:45,z:-82,radius:14}],
@@ -123,14 +123,14 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Gortrush Industrial Estate, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(46.7,109.6),
-      starts:[{actor:'gortrush-pedestrian',at:p(46.7,109.6),delay:0}],
-      endAt:p(39.4,180.4),
-      quiet:[{x:17,z:151,radius:26}],
+      instructAt:p(23.5,157.2),
+      starts:[{actor:'gortrush-pedestrian',at:p(23.5,157.2),delay:0}],
+      endAt:p(79.6,237.6),
+      quiet:[{x:56,z:209,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(36.7,116.1)},when:{actor:'gortrush-pedestrian',at:p(18.8,150.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(30.3,167.1)},when:{actor:'gortrush-pedestrian',at:p(59.0,207.3)},frame:{yaw:0,pitch:28},
           state:'On Gortrush Industrial Estate.'},
-        held:{pause:{kind:'stop',at:p(10.1,137.1)},when:{actor:'gortrush-pedestrian',at:p(12.6,153.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(48.9,195.2)},when:{actor:'gortrush-pedestrian',at:p(52.9,210.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -172,14 +172,14 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Gortrush Industrial Estate, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(164.7,352.4),
-      starts:[{actor:'cyclist',at:p(164.7,352.4),delay:0}],
-      endAt:p(208.1,352.2),
+      instructAt:p(208.1,352.5),
+      starts:[{actor:'cyclist',at:p(208.1,352.5),delay:0}],
+      endAt:p(249.6,321.2),
       selfCancel:false,
-      quiet:[{x:208,z:352,radius:36}],
+      quiet:[{x:250,z:321,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(188.4,367.5)},frame:{yaw:-15,pitch:28},state:'On Gortrush Industrial Estate.'},
-        stopped:{pause:{kind:'stop',at:p(208.1,352.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(229.8,336.5)},frame:{yaw:-15,pitch:28},state:'On Gortrush Industrial Estate.'},
+        stopped:{pause:{kind:'stop',at:p(249.6,321.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -228,15 +228,15 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Gortrush Industrial Estate, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(208.1,352.2),
-      starts:[{actor:'cyclist',at:p(164.7,352.4),delay:0}],
-      endAt:p(236.6,331.8),
+      instructAt:p(249.6,321.2),
+      starts:[{actor:'cyclist',at:p(208.1,352.5),delay:0}],
+      endAt:p(278.0,300.8),
       quietUntil:p(291.6,293.7),
-      quiet:[{x:208,z:352,radius:42},{x:325,z:265,radius:50}],
+      quiet:[{x:250,z:321,radius:42},{x:325,z:265,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(208.1,352.2)},when:{actor:'cyclist',at:p(192.2,366.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(249.6,321.2)},when:{actor:'cyclist',at:p(233.8,335.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(208.1,352.2)},when:{actor:'cyclist',at:p(236.4,331.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(249.6,321.2)},when:{actor:'cyclist',at:p(277.9,300.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -373,17 +373,17 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'derry-road-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (fourth exit)',
-      where:'the A5 at the Derry Road Roundabout, right on to the A5',
+      title:'Roundabout, all the way round (fourth exit)',
+      where:'the A5 at the Derry Road Roundabout, fourth exit, back along the A5',
       instruction:'At the roundabout, take the fourth exit, please.',
-      instructAt:p(162.6,-174.3),
+      instructAt:p(162.3,-196.5),
       starts:[{actor:'derry-road-roundabout-car',at:p(162.6,-174.3),delay:0}],
       endAt:p(157.4,-289.6),
       quiet:[{x:153,z:-336,radius:24},{x:149,z:-297,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(150.8,-287.7)},frame:{yaw:0,pitch:22},state:'On the A5, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(142.4,-314.2)},when:{actor:'derry-road-roundabout-car',at:p(164.1,-321.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(142.4,-314.2)},when:{actor:'derry-road-roundabout-car',at:p(125.3,-327.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(145.2,-311.7)},when:{actor:'derry-road-roundabout-car',at:p(164.1,-321.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(145.2,-311.7)},when:{actor:'derry-road-roundabout-car',at:p(125.3,-327.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -438,7 +438,7 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'the A5, right into Gortrush Industrial Estate',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(160.3,-232.9),
+      instructAt:p(159.1,-241.8),
       starts:[{actor:'gortrush-turn-car',at:p(160.3,-232.9),delay:0}],
       endAt:p(142.3,-163.4),
       quiet:[{x:168,z:-184,radius:14},{x:174,z:-144,radius:22},{x:160,z:-233,radius:16}],

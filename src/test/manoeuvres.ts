@@ -354,7 +354,8 @@ export class Manoeuvre{
       case 'reverse':{
         if(!k)return;
         if(l.speed<-.2&&!this.reverseFrom){
-          this.reverseFrom={along:k.along,time:now};
+          // (Standing still is counted from here: however long the look round before it.)
+          this.reverseFrom={along:k.along,time:now};this.stillFor=0;
           if(!this.lookedSince(now-6,['left-shoulder','right-shoulder']))this.fault('reverse-right-observation','minor','Reverse / right – observation: no look round (over the shoulders) before reversing.','look all round before you reverse, over both shoulders');
         }
         this.watchReversing(l);
@@ -446,7 +447,8 @@ export class Manoeuvre{
         const t=this.target!;
         if(!k)return;
         if(l.speed<-.2&&!this.reverseFrom){
-          this.reverseFrom={along:k.along,time:now};
+          // (Standing still is counted from here: however long the look round before it.)
+          this.reverseFrom={along:k.along,time:now};this.stillFor=0;
           if(!this.lookedSince(now-6,['left-shoulder','right-shoulder']))this.fault('reverse-park-observation','minor','Reverse park – observation: no look round (over the shoulders) before reversing.','look all round before you reverse, over both shoulders');
         }
         this.watchReversing(l);

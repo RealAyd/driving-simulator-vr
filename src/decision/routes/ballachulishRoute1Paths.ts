@@ -2,7 +2,7 @@
  * Ballachulish route 1's road users' paths (scene ballachulish-route-1, metres: x east, z south): lane paths planned on the scene's roads, pedestrians' straight across, and the cyclist's the car's own lane eased out round it pulled up at the kerb. Regenerate with the scene's too.
  */
 /** Along the B863 from the right, past the end of Lorn Drive. */
-export const B863_LEFT_CAR:readonly (readonly number[])[]=[[954.7,-466.1],[954.6,-461.1],[954.1,-456.1],[953.2,-451.2],[952.1,-446.3],[950.6,-441.6],[948.9,-436.9],[946.8,-432.3],[944.7,-427.8],[942.5,-423.3],[939.9,-419],[937.3,-414.8],[934.8,-410.5],[932.4,-406],[930.1,-401.6],[927.8,-397.2],[925.4,-392.8],[923.1,-388.4],[920.7,-384],[918.4,-379.5],[916.2,-375.1],[913.9,-370.6],[912.5,-365.9],[912.2,-361],[912.2,-360.9]];
+export const B863_LEFT_CAR:readonly (readonly number[])[]=[[954.5,-460.2],[953.9,-455.3],[953.1,-450.4],[951.8,-445.5],[950.1,-440.8],[948.2,-436.2],[946.2,-431.6],[944.3,-427],[942.1,-422.5],[939.4,-418.3],[936.8,-414.1],[934.2,-409.8],[931.9,-405.3],[929.7,-400.8],[927.3,-396.4],[925,-392],[922.7,-387.6],[920.3,-383.2],[918,-378.7],[915.8,-374.3],[913.5,-369.8],[912.4,-365],[912.6,-360.2],[917.4,-359.6],[922.4,-359.5],[927.4,-359.5],[932.4,-359.5],[937.4,-359.4],[942.4,-359.3],[947.4,-359.3],[952.4,-359.1],[957.4,-359],[962.4,-358.8],[964.5,-358.7]];
 /** Across the end of the village road. */
 export const VILLAGE_LEFT_PEDESTRIAN:readonly (readonly number[])[]=[[-376.3,-130.3],[-373.5,-131.2],[-370.7,-132],[-367.9,-132.8],[-365.1,-133.6]];
 /** Across Loanfern from the near footway. */

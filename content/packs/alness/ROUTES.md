@@ -16,7 +16,7 @@ From Fyrish Way: left into Teaninich Avenue, on along B817, on along Novar Road,
 | 1 | Roundabout, right: Teaninich Avenue at the roundabout | A white car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 2 | Zebra crossing: High Street | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 3 | Pedestrian crossing (lights): High Street | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 4 | Pull up on Perrins Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 4 | Pull up on Caplich Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 6 | Emerging right: Bank Lane on to High Street | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 7 | Pedestrian stepping out: Novar Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
