@@ -711,12 +711,12 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
       title:'Pedestrian stepping out',
       where:'Burton Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(439.8,98.9),
-      starts:[{actor:'burton-pedestrian',at:p(439.8,98.9),delay:0}],
+      instructAt:p(454.2,77.3),
+      starts:[{actor:'burton-pedestrian',at:p(454.2,77.3),delay:0}],
       endAt:p(378.4,190.2),
       quiet:[{x:408,z:146,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(428.6,115.5)},when:{actor:'burton-pedestrian',at:p(408.5,156.2)},frame:{yaw:0,pitch:28,shift:4},state:'On Burton Road.',panel:'right'},
+        approach:{pause:{kind:'moving',at:p(428.6,115.5)},when:{actor:'burton-pedestrian',at:p(404.9,153.8)},frame:{yaw:0,pitch:28,shift:4},state:'On Burton Road.',panel:'right'},
         held:{
           pause:{kind:'stop',at:p(411.9,140.4)},
           when:{actor:'burton-pedestrian',at:p(398.5,149.5)},

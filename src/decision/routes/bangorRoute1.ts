@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'estate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(492.0,614.4)},when:{actor:'estate-roundabout-car',at:p(507.1,612.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'fairview-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-437.7,-717.8)},when:{actor:'fairview-right-car',at:p(-467.3,-682.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'fairview-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-442.5,-711.4)},when:{actor:'fairview-right-car',at:p(-467.3,-682.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Fairview Road.'}},
   'orme-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-457.3,-944.6)},when:{actor:'orme-emerge-car',at:p(-429.1,-929.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Orme Road, at the edge of Lôn Glan Môr.'}},
@@ -233,16 +233,16 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Right turn across oncoming traffic',
       where:'Stryd Ambrose, right into Fairview Road',
-      instruction:'Take the third road on the right, please.',
-      instructAt:p(-403.7,-763.5),
+      instruction:'Take the second road on the right, please.',
+      instructAt:p(-409.5,-755.5),
       starts:[{actor:'fairview-right-car',at:p(-403.7,-763.5),delay:0}],
       endAt:p(-478.6,-737.7),
-      quiet:[{x:-438,z:-718,radius:14},{x:-467,z:-682,radius:22},{x:-404,z:-764,radius:16},{x:-362,z:-822,radius:34}],
+      quiet:[{x:-442,z:-711,radius:14},{x:-467,z:-682,radius:22},{x:-404,z:-764,radius:16},{x:-362,z:-822,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-422.8,-736.7)},frame:{yaw:0,pitch:20},state:'On Stryd Ambrose.'},
-        centre:{pause:{kind:'stop',at:p(-437.7,-717.8)},when:{actor:'fairview-right-car',at:p(-467.3,-682.2)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-442.5,-711.4)},when:{actor:'fairview-right-car',at:p(-467.3,-682.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Fairview Road.'},
-        clear:{pause:{kind:'stop',at:p(-437.7,-717.8)},when:{actor:'fairview-right-car',at:p(-427.3,-736.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-442.5,-711.4)},when:{actor:'fairview-right-car',at:p(-432.4,-730.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

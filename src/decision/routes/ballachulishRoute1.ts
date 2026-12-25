@@ -64,7 +64,7 @@ export const BALLACHULISH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(1004.8,-398.9),
       starts:[{actor:'b863-left-car',at:p(1004.8,-398.9),delay:0}],
-      endAt:p(889.5,-355.1),
+      endAt:p(912.2,-364.0),
       quiet:[{x:926,z:-380,radius:18},{x:933,z:-407,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(943.4,-378.4)},frame:{yaw:0,pitch:22},state:'On Lorn Drive, the B863 ahead.'},
@@ -393,7 +393,7 @@ export const BALLACHULISH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Emerging, right turn',
       where:'The end of the village road, right on to the A82',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-1141.7,149.8),
+      instructAt:p(-1111.6,137.8),
       starts:[{actor:'a82-right-car',at:p(-1141.7,149.8),delay:0}],
       endAt:p(-1075.7,89.0),
       quiet:[{x:-1120,z:111,radius:18},{x:-1090,z:96,radius:14},{x:-1192,z:150,radius:50}],
@@ -459,7 +459,7 @@ export const BALLACHULISH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'Take the next road on the left, please.',
       instructAt:p(815.7,-349.2),
       starts:[{actor:'b863-return-left-pedestrian',at:p(815.7,-349.2),delay:0}],
-      endAt:p(937.3,-379.3),
+      endAt:p(912.3,-374.8),
       quiet:[{x:910,z:-371,radius:20},{x:909,z:-361,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(876.0,-358.1)},frame:{yaw:0,pitch:22},state:'On the A82, the B863 ahead on the left.'},

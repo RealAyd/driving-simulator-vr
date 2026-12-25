@@ -19,7 +19,7 @@ Along Mullaghmenagh Park Road, right through Gortrush Industrial Estate, up the 
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Pedestrian stepping out: Gortrush Industrial Estate | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 6 | Pedestrian stepping out: Gortrush Industrial Estate | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 7 | Roundabout, right: the A5 at the Derry Road Roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
+| 7 | Roundabout, all the way round: the A5 at the Derry Road Roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 8 | Right turn across oncoming traffic: the A5 into Gortrush Industrial Estate | A blue car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
 **Not tested here:** lights, mini-roundabout, emerging-left, crossing: this loop has none where a challenge fits 300 m from the next, or it is driven without one (see `HOW_WE_BUILT_IT.md`).

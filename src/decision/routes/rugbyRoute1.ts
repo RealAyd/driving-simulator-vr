@@ -26,11 +26,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'addison-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(421.6,-238.7)},when:{actor:'addison-car',at:p(400.0,-202.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'addison-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(421.6,-238.7)},when:{actor:'addison-car',at:p(398.0,-203.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Somers Road, at the edge of Addison Road.'}},
   'lawford-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1006.2,-122.2)},when:{actor:'lawford-car',at:p(1030.9,-125.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Seabroke Avenue, at the edge of Lawford Road.'}},
-  'somers-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(440.9,-240.1)},when:{actor:'somers-car',at:p(402.5,-206.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'somers-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(434.1,-234.2)},when:{actor:'somers-car',at:p(402.5,-206.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Addison Road to turn right into Somers Road.'}}
 };
 
@@ -112,8 +112,8 @@ export const RUGBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:422,z:-239,radius:18},{x:416,z:-222,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(408.2,-249.1)},frame:{yaw:0,pitch:22},state:'On Somers Road, Addison Road ahead.'},
-        line:{pause:{kind:'stop',at:p(421.6,-238.7)},when:{actor:'addison-car',at:p(400.0,-202.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(421.6,-238.7)},when:{actor:'addison-car',at:p(432.7,-237.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(421.6,-238.7)},when:{actor:'addison-car',at:p(398.0,-203.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(421.6,-238.7)},when:{actor:'addison-car',at:p(432.0,-236.7)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -444,9 +444,9 @@ export const RUGBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:433,z:-234,radius:20},{x:459,z:-257,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(461.7,-261.4)},frame:{yaw:0,pitch:20},state:'On Addison Road.'},
-        centre:{pause:{kind:'stop',at:p(440.9,-240.1)},when:{actor:'somers-car',at:p(402.5,-206.2)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(434.1,-234.2)},when:{actor:'somers-car',at:p(402.5,-206.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Somers Road.'},
-        clear:{pause:{kind:'stop',at:p(440.9,-240.1)},when:{actor:'somers-car',at:p(445.4,-247.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(434.1,-234.2)},when:{actor:'somers-car',at:p(445.4,-247.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

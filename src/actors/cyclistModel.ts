@@ -31,7 +31,7 @@ export class CyclistModels{
 
   /** Loads the bicycle, the helmet and the riders, or resolves null (cyclists stay the drawn shapes). */
   static async load(scene:Scene):Promise<CyclistModels|null>{
-    const [bicycle,helmet,...riders]=await Promise.all([BICYCLE,HELMET,...RIDER_MODELS].map(url=>loadModel(scene,url)));
+    const [bicycle,helmet,...riders]=await Promise.all([BICYCLE,HELMET,...RIDER_MODELS].map((url,i)=>loadModel(scene,url,undefined,{person:i>1})));
     const people=riders.filter((r):r is AssetContainer=>r!==null);
     return bicycle&&people.length?new CyclistModels(scene,bicycle,helmet??null,people):null;
   }

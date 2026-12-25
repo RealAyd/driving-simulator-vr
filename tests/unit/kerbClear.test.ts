@@ -26,22 +26,29 @@ function inWay(kerb:readonly KerbFootprint[],line:readonly P[],room:number):Kerb
     });
   });
 }
+/** Room a post leaves the learner's car (the middle of its way to the post's side), and a road user; and the biggest a post is. */
+const POST={learner:1.05,car:.95,pedestrian:.3},POST_SIZE=.6;
 async function standing(route:DecisionRoute):Promise<{taken:P[];of:number}>{
-  const {place,kerb,furniture}=await loadScene(route,false);
+  const {place,layout,signs,kerb,furniture}=await loadScene(route,false);
+  let posts=[...(layout?.colliders??[]),...signs.colliders].filter(c=>c.kind==='wall'&&Math.max(c.size.width,c.size.depth)<=POST_SIZE)
+    .map(c=>({x:c.position.x,z:c.position.z,half:Math.max(c.size.width,c.size.depth)/2}));
   let left=kerb;const taken:P[]=[];
   const h=route.start.headingDeg*Math.PI/180,start=[-2.3,2.3].map(d=>({x:route.start.x+Math.sin(h)*d,z:route.start.z-Math.cos(h)*d}));
   // (Planned again without those taken away: the way passes parked cars wide, so it changes a little.)
   for(let n=0;n<8;n++){
-    const path=decisionPath(place,route,[...left,...furniture])!;
+    const path=decisionPath(place,route,[...left,...furniture.filter(f=>!taken.some(t=>t.x===f.x&&t.z===f.z))])!;
+    const near=(line:readonly P[],room:number)=>posts.filter(q=>line.some((p,i)=>i>0&&segDistance(line[i-1]!,p,q)<q.half+room));
+    const down=new Set([...near(path,POST.learner),...route.actors.flatMap(a=>near(a.path,a.kind==='pedestrian'?POST.pedestrian:POST.car))]);
+    taken.push(...[...down].map(q=>({x:q.x,z:q.z})));posts=posts.filter(q=>!down.has(q));
     // (And the start itself: the way is planned round a car parked on it, but the learner's car is put down there.)
     const gone=new Set([...inWay(left,path,LEARNER),...inWay(left,start,LEARNER),...route.actors.flatMap(a=>inWay(left,a.path,a.kind==='pedestrian'?.4:USER))]);
-    if(!gone.size)break;
+    if(!gone.size&&!down.size)break;
     taken.push(...[...gone].map(k=>({x:k.x,z:k.z})));left=left.filter(k=>!gone.has(k));
   }
   return {taken,of:kerb.length};
 }
 
-describe('parked cars taken out of the way of decision routes',()=>{
+describe('parked cars and posts taken out of the way of decision routes',()=>{
   it('names scenes the routes use, each place once',()=>{
     const scenes=new Set(ALL_ROUTES.map(r=>r.scene));
     for(const [scene,at] of Object.entries(kept as unknown as Record<string,[number,number][]>)){

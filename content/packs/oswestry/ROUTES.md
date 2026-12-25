@@ -19,7 +19,7 @@ Departure 52.84504, -3.04053; return 52.85230, -3.04656.
 | 2 | Move off (52.84921, -3.04315) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 3 | Emerging right: Maesbury Road on to Shrewsbury Road (52.85292, -3.04672) | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 4 | Pedestrian crossing (lights): Shrewsbury Road (52.85257, -3.04576) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 5 | Emerging right: Roft Street on to Smithfield Road (52.85721, -3.05415) | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 5 | Right turn across oncoming traffic: Roft Street into Smithfield Road (52.85721, -3.05415) | A grey car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 6 | Mini-roundabout, right: English Walls at the Leg Street mini-roundabout (52.85910, -3.05337) | A blue car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 7 | Pedestrian stepping out: Salop Road (52.85638, -3.05030) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 8 | Right turn across oncoming traffic: Shrewsbury Road into Maesbury Road (52.85310, -3.04682) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
