@@ -52,7 +52,7 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the Whitley Wood Lane roundabout, Whitley Wood Lane north-west, and back along Imperial Way.
   through:pts([[-302.1,208.3],[-162.2,-29],[99.8,-297.9],[540,50],[150,510],[-60,290],[-300.5,211],[-440,300]]),
   // Pulled in to the kerb on Whitley Wood Lane (room for the cyclist to pass).
-  shifts:[{from:p(12.2,420.2),to:p(-3.9,394.7),left:.5},{from:p(251.8,583.5),to:p(246.4,606.1),left:.5}],
+  shifts:[{from:p(53.6,460.8),to:p(30.9,441.1),left:0.5},{from:p(251.8,583.5),to:p(246.4,606.1),left:.5}],
   actors:[
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:10,path:pts(ONCOMING_CAR)},
@@ -457,15 +457,15 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Whitley Wood Lane, on the straight before Poldark Place',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(67.5,470.0),
-      starts:[{actor:'cyclist',at:p(67.5,470.0),delay:0}],
-      endAt:p(-3.9,394.7),
+      instructAt:p(117.6,499.8),
+      starts:[{actor:'cyclist',at:p(117.6,499.8),delay:0}],
+      endAt:p(30.6,441.5),
       selfCancel:false,
       // The pull-up, and First Avenue behind it.
-      quiet:[{x:-4,z:395,radius:34},{x:39,z:449,radius:18}],
+      quiet:[{x:31,z:441,radius:34},{x:39,z:449,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(12.2,420.2)},frame:{yaw:-15,pitch:28},state:'On Whitley Wood Lane at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(-3.9,394.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(53.3,461.3)},frame:{yaw:-15,pitch:28},state:'On Whitley Wood Lane at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(30.6,441.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -514,15 +514,15 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Whitley Wood Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-3.9,394.7),
+      instructAt:p(30.6,441.5),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(67.5,470.0),delay:0}],
-      endAt:p(-17.9,370.6),
-      quiet:[{x:-4,z:395,radius:40},{x:39,z:449,radius:18}],
+      starts:[{actor:'cyclist',at:p(117.6,499.8),delay:0}],
+      endAt:p(12.4,420.5),
+      quiet:[{x:31,z:441,radius:40},{x:39,z:449,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(-3.9,394.7)},when:{actor:'cyclist',at:p(10.4,415.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(30.6,441.5)},when:{actor:'cyclist',at:p(50.1,457.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-3.9,394.7)},when:{actor:'cyclist',at:p(-22.5,361.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(30.6,441.5)},when:{actor:'cyclist',at:p(7.1,411.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

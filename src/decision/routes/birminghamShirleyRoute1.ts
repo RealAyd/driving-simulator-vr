@@ -33,7 +33,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1.6,-80.5)},when:{actor:'stratford-car',at:p(-15.9,-88.5)},frame:{yaw:-60,pitch:40,shift:-4},state:'At the end of the service road, at the edge of the Stratford Road.'}},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-3.4,-72)},when:{actor:'stratford-car',at:p(-15.9,-88.5)},frame:{yaw:-60,pitch:40,shift:-4},state:'At the end of the service road, at the edge of the Stratford Road.'}},
   'stratford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(9.7,160.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(16.4,183.1)},frame:{yaw:0,pitch:48,shift:-4},state:'On the Stratford Road, the signal crossing ahead. It is red.'}},
   'stratford-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(222.4,607.6)},when:{actor:'ring-car',at:p(216.0,634.0)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Stratford Road roundabout.'}},
   'foxcote-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(394.1,411.8)},when:{actor:'foxcote-car',at:p(420.5,405.0)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Foxcote Drive roundabout.'}},
@@ -72,8 +72,8 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-8,z:-74,radius:14},{x:-22,z:-112,radius:16},{x:-8,z:-40,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-6.5,-105.0)},frame:{yaw:0,pitch:22},state:'Driving out along the test centre\'s service road.'},
-        line:{pause:{kind:'stop',at:p(-1.6,-80.5)},when:{actor:'stratford-car',at:p(-15.9,-88.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1.6,-80.5)},when:{actor:'stratford-car',at:p(-8.9,-47.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-3.4,-72)},when:{actor:'stratford-car',at:p(-15.9,-88.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-3.4,-72)},when:{actor:'stratford-car',at:p(-8.9,-47.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -31,7 +31,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting on Queen Street to turn right into Chapel Road.'}},
   'forde-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(51.6,-353.2)},when:{actor:'forde-car',at:p(53.8,-322.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Quay Road, at the edge of Forde Road.'}},
-  'brunel-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(184.2,-200.0)},when:{actor:'mini-car',at:p(193.5,-178.3)},frame:{yaw:-40,pitch:40,shift:-4},
+  'brunel-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(184.4,-201.4)},when:{actor:'mini-car',at:p(193.5,-178.3)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}}
 };
 
@@ -44,7 +44,7 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   through:pts([[-120,315],[-212,255],[-172,50],[-250,-150],[-345,-212],[-200,-198],[-12,-273],[50,-286],[150,-203],[150,0],[33,246]]),
   // (At the lights the way down Brunel Road narrows to one lane past a lamp column on its left: kept to the middle of
   // that lane, clear of the island on its right. And pulled in to the kerb to stop.)
-  shifts:[{from:p(2.8,311.6),to:p(-3.3,328.4),left:0.8},{from:p(111.9,80.4),to:p(101.5,103.2),left:.5}],
+  shifts:[{from:p(2.8,311.6),to:p(-3.3,328.4),left:0.8},{from:p(111.9,80.4),to:p(101.5,103.2),left:.5},{from:p(170.8,-200.4),to:p(185.3,-199.9),left:1.3}],
   actors:[
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ZEBRA_PEDESTRIAN)},
     {id:'queen-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(QUEEN_CAR)},
@@ -224,13 +224,13 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming red car',
-              message:'The red car was coming along Queen Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The red car was coming towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the red car coming along Queen Street towards you has priority over you turning right.'
+          explain:'Wait: the red car coming towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -259,7 +259,7 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-30.6,-336.6),
       quiet:[{x:-164,z:-214,radius:16},{x:-20,z:-307,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-11.8,-255.6)},when:{actor:'quay-pedestrian',at:p(-25.4,-305.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-10.5,-255.4)},when:{actor:'quay-pedestrian',at:p(-25.4,-305.3)},frame:{yaw:0,pitch:28},
           state:'On Quay Road.'},
         held:{pause:{kind:'stop',at:p(-15.4,-286.9)},when:{actor:'quay-pedestrian',at:p(-15.7,-308.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -375,8 +375,8 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:196,z:-196,radius:16},{x:192,z:-168,radius:16},{x:226,z:-195,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(163.6,-202.0)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
-        line:{pause:{kind:'stop',at:p(184.2,-200.0)},when:{actor:'mini-car',at:p(193.5,-178.3)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(184.2,-200.0)},when:{actor:'mini-car',at:p(229.0,-194.7)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(184.4,-201.4)},when:{actor:'mini-car',at:p(193.5,-178.3)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(184.4,-201.4)},when:{actor:'mini-car',at:p(229.0,-194.7)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
       },
       stages:[
         {
