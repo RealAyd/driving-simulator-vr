@@ -11,17 +11,17 @@ One "Decisions only" practice route (the build-all order, row 193) from the Card
 
 ## Aberystwyth Road and North Road (scene `cardigan-route-1`, 4.7 km)
 
-From Napier Street: left into Napier Gardens, on along Maes-yr-Haf, on along Rhos-y-Dre, on along Maes-Henffordd, left into Feidr Henffordd, right into Aberystwyth Road, right into A487, on along Pont-y-Cleifion, on along Finch's Square, on along Stryd y Priordy, right into Pendre, on along North Road, on along Aberystwyth Road, right into Ger-y-Meini, on along Aberystwyth Road, on along North Road, left into Napier Street.
+From Napier Street: left into Napier Gardens, on along Maes-yr-Haf, on along Rhos-y-Dre, on along Maes-Henffordd, left into Feidr Henffordd, right into Aberystwyth Road, right into A487, on along Pont-y-Cleifion, on along Finch's Square, on along Stryd y Priordy, right into Pendre, on along North Road, on along Aberystwyth Road, left into Ger-y-Meini, on along Aberystwyth Road, on along North Road, left into Napier Street.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Emerging right: Feidr Henffordd on to Aberystwyth Road | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 2 | Traffic lights, right: Aberystwyth Road on to A487 | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
 | 3 | Roundabout, right: A487 at the roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
-| 4 | Pull up on Stryd y Priordy | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 4 | Pull up on Pont-y-Cleifion | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 6 | Pedestrian crossing (lights): North Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 7 | Right turn across oncoming traffic: Aberystwyth Road into Ger-y-Meini | A blue car coming towards | Mirrors, signal right; wait; check the side road, turn |
+| 7 | Left turn: Aberystwyth Road into Ger-y-Meini | A pedestrian crossing the side road | Mirrors, signal left; wait; look left, left mirror, go |
 | 8 | Pedestrian crossing (lights): North Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 
 **The mix.** It has traffic lights, a roundabout or mini-roundabout, a pedestrian crossing and a right turn across traffic.

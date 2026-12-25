@@ -19,7 +19,7 @@ Up Bridge Street, right at the lights along Main Street and Stirling Road, left 
 | 2 | Pull up on Main Street | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 4 | Pedestrian stepping out: Stirling Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 5 | Emerging left: Glen Gardens on to Livingstone Avenue | A white car from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 5 | Left turn: Glen Gardens into Livingstone Avenue | A pedestrian crossing the side road | Mirrors, signal left; wait; look left, left mirror, go |
 | 6 | Pedestrian stepping out: Murdiston Avenue | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 7 | Emerging right: Bracklinn Road on to Main Street | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 8 | Traffic lights, left: Main Street on to Bridge Street | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
