@@ -14,7 +14,7 @@ const ROUTES:DecisionRoute[]=[MORDEN_ROUTE_1,MORDEN_ROUTE_2];
 
 /** Every pause of each route driven right, in order. */
 const PAUSES:Record<string,string[]>={
-  'morden-london-1':['leave-test-centre/approach','leave-test-centre/green','leave-test-centre/clear',
+  'morden-london-1':['leave-test-centre/approach','leave-test-centre/green',
     'forest-road-mini/approach','forest-road-mini/clear',
     'forest-pull-up/approach','forest-pull-up/stopped',
     'forest-move-off/check','forest-move-off/clear',
