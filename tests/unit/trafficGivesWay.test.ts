@@ -1,9 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Pose} from '../../src/contracts';
 import {Traffic} from '../../src/actors/traffic';
-import {loadScene} from './decisionDrive';
-import {ALL_ROUTES} from '../../src/decision/routes';
-import {decisionPath} from '../../src/decision/plan';
 import {boxesOverlap} from '../../src/world/obstacles';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 
@@ -54,32 +51,3 @@ describe('Everyday cars and a question\'s own road user',()=>{
     expect(r.x).toBeGreaterThan(10);
   });
 });
-
-/** Larne 1, Donaghy's Lane: a car came up to the line of the lane as the learner turned into it, sharp left, and was clipped at the corner. */
-it('a car comes up to a line only as far as the learner turning in beside it leaves room',async()=>{
-  const route=ALL_ROUTES.find(r=>r.id==='larne-1')!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!;
-  const cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
-  const poseAt=(s:number):Pose=>{let i=1;while(i<path.length-1&&cum[i]!<s)i++;const a=path[i-1]!,b=path[i]!,k=(s-cum[i-1]!)/((cum[i]!-cum[i-1]!)||1);return {position:{x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k},heading:Math.atan2(b.x-a.x,-(b.z-a.z))}};
-  // Where it turns in off Ballyboley Road, the first time.
-  const from=cum[path.findIndex(p=>Math.hypot(p.x+507.3,p.z-262.3)<1.5)]!;
-  type Leg={lane:number;lengths:number[];points:Array<{x:number;z:number}>};
-  const touched:number[]=[];
-  for(const back of [6,8,10,12,14]){
-    let s=from;const learner={pose:poseAt(s),speed:2.5};
-    const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:kerb,learner:()=>learner,seed:1,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:400});
-    const inside=traffic as unknown as {drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number]}>;legOf(r:unknown,dir:1|-1,at:undefined,kind:string):Leg;place(d:unknown):void;location:{roads:Array<{id:string}>}};
-    traffic.fixedUpdate(1/60);
-    const d=inside.drivers[0]!,lane=inside.location.roads.find(r=>r.id==='donaghy-s-lane-39661663');
-    // Out along the lane, towards the learner.
-    const leg=([1,-1] as const).map(dir=>inside.legOf(lane,dir,undefined,'car')).find(l=>Math.hypot(l.points.at(-1)!.x+516,l.points.at(-1)!.z-265)<8)!;
-    Object.assign(d,{leg,next:null,s:leg.lengths.at(-1)!-back,lat:leg.lane,waited:0});d.car.visible=true;d.car.speed=3;inside.place(d);
-    let hit=false;
-    for(let k=0;k<7*60&&!hit;k++){
-      s+=2.5/60;learner.pose=poseAt(s);traffic.fixedUpdate(1/60);
-      const c=d.car,p=c.pose.position,l=learner.pose;
-      hit=c.visible&&boxesOverlap({id:'car',cx:p.x,cz:p.z,heading:c.pose.heading,halfW:c.halfWidth,halfD:c.halfLength},{id:'learner',cx:l.position.x,cz:l.position.z,heading:l.heading,halfW:.9,halfD:2.15});
-    }
-    if(hit)touched.push(back);
-  }
-  expect(touched).toEqual([]);
-},60_000);

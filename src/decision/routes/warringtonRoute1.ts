@@ -330,7 +330,7 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(792.7,186.7),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'mini-car',at:p(795.7,225.8),delay:0}],
+      starts:[{actor:'mini-car',at:p(764.8,158.3),delay:0}],
       endAt:p(772.6,275.2),
       // The mini-roundabout, Padgate Lane to the right, where the green car comes from (and the car goes), Green Lane,
       // where it goes, and Station Road behind the car.
@@ -467,7 +467,7 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-263.2,370.6),
       // (Set going as the car comes up to the roundabout, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(-251.4,322.3),delay:0}],
+      starts:[{actor:'ring-car',at:p(-262.6,407.7),delay:0}],
       endAt:p(-271.1,237.6),
       // The entry, the roundabout's south and east sides, where the black car comes round from Hilden Road, and its west
       // side and the exit on to Orford Green, where it goes.
