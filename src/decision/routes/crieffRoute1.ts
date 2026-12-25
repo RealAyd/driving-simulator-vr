@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BOX_MINI_CAR,BROICH_PEDESTRIAN,BURRELL_CROSSING_PEDESTRIAN,CYCLIST,HIGH_LEFT_CAR,KING_RIGHT_CAR,TERRACE_LEFT_CAR} from './crieffRoute1Paths';
+import {BOX_MINI_CAR,BROICH_PEDESTRIAN,BURRELL_CROSSING_PEDESTRIAN,CYCLIST,HIGH_LEFT_CAR,KING_PEDESTRIAN,TERRACE_PEDESTRIAN} from './crieffRoute1Paths';
 
 /**
- * Crieff, Box Road and High Street: eight challenges on a loop from the test centre on Broich Road: pulling up and moving off, a pedestrian stepping out, on across the Box Road mini-roundabout, left on to Broich Terrace, right on to King Street, left on to High Street, and a signal crossing on Burrell Street. Chosen from the map and the published evidence (content/packs/crieff/ROUTES.md). Scene crieff-route-1
+ * Crieff, Box Road and High Street: eight challenges on a loop from the test centre on Broich Road: pulling up and moving off, a pedestrian stepping out, on across the Box Road mini-roundabout, left into Broich Terrace and right into King Street, each with someone crossing, left on to High Street, and a signal crossing on Burrell Street. Chosen from the map and the published evidence (content/packs/crieff/ROUTES.md). Scene crieff-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -30,10 +30,10 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'box-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(418.7,223.4)},when:{actor:'box-mini-car',at:p(440.2,206.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'terrace-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(324.9,-66.4)},when:{actor:'terrace-left-car',at:p(348.8,-77.1)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Box Road, at the edge of Broich Terrace.'}},
-  'king-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-135.4,-334.1)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Commissioner Street, at the edge of King Street.'}},
+  'terrace-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(325.0,-66.4)},when:{actor:'terrace-pedestrian',at:p(312.0,-73.2)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left into Broich Terrace.'}},
+  'king-right':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-pedestrian',at:p(-150.4,-318.2)},panel:'right',frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into King Street.'}},
   'high-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(112.3,-405.2)},when:{actor:'high-left-car',at:p(141.2,-413.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Church Street, at the edge of High Street.'}},
   'burrell-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-321.7,-400.0)},lights:'red',when:{actor:'burrell-crossing-pedestrian',at:p(-331.2,-355.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
@@ -52,8 +52,8 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'broich-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BROICH_PEDESTRIAN)},
     {id:'box-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(BOX_MINI_CAR)},
-    {id:'terrace-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(TERRACE_LEFT_CAR)},
-    {id:'king-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(KING_RIGHT_CAR)},
+    {id:'terrace-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(TERRACE_PEDESTRIAN)},
+    {id:'king-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(KING_PEDESTRIAN)},
     {id:'high-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(HIGH_LEFT_CAR)},
     {id:'burrell-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BURRELL_CROSSING_PEDESTRIAN)}
   ],
@@ -282,17 +282,19 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'terrace-left',
       turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of Box Road, left on to Broich Terrace',
+      title:'Left turn, someone crossing the side road',
+      where:'Box Road, left into Broich Terrace',
       instruction:'At the crossroads, turn left, please.',
-      instructAt:p(375.2,24.5),
-      starts:[{actor:'terrace-left-car',at:p(375.2,24.5),delay:0}],
+      instructAt:p(375.2,24.6),
+      starts:[{actor:'terrace-pedestrian',at:p(375.2,24.6),delay:0}],
       endAt:p(272.5,-73.6),
-      quiet:[{x:325,z:-66,radius:18},{x:349,z:-77,radius:14}],
+      quiet:[{x:312,z:-73,radius:20},{x:325,z:-66,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(332.1,-49.9)},frame:{yaw:0,pitch:22},state:'On Box Road, Broich Terrace ahead.'},
-        line:{pause:{kind:'stop',at:p(324.9,-66.4)},when:{actor:'terrace-left-car',at:p(348.8,-77.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(324.9,-66.4)},when:{actor:'terrace-left-car',at:p(293.2,-71.8)},frame:{yaw:10,pitch:26},state:'Still at the end of Box Road.'}
+        approach:{pause:{kind:'moving',at:p(335.4,-47.1)},frame:{yaw:0,pitch:22},state:'On Box Road, Broich Terrace ahead on the left.'},
+        mouth:{pause:{kind:'stop',at:p(325.0,-66.4)},when:{actor:'terrace-pedestrian',at:p(312.0,-73.2)},frame:{yaw:10,pitch:30},
+          state:'Waiting to turn left into Broich Terrace.'},
+        clear:{pause:{kind:'stop',at:p(325.0,-66.4)},when:{actor:'terrace-pedestrian',at:p(313.4,-67.4)},frame:{yaw:10,pitch:30},
+          state:'Still waiting to turn left.'}
       },
       stages:[
         {
@@ -302,108 +304,106 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Broich Terrace know where you are going.'}},
+              message:'Signal left in good time for Broich Terrace.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Broich Terrace from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along Broich Terrace from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing the end of Broich Terrace. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along Broich Terrace from the right was close.'
+          explain:'Wait: the pedestrian was crossing the end of Broich Terrace, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior','look-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and Broich Terrace was clear: this was the time to go.'}}
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Broich Terrace',
+              message:'Before you turn, look into Broich Terrace again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Broich Terrace was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-left','mirror-left','go'],['mirror-left','look-left','go'],['look-right','look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the grey car had gone by.'
+          explain:'Look into Broich Terrace again and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },
     {
       id:'king-right',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Commissioner Street, right on to King Street',
+      title:'Right turn, someone crossing the side road',
+      where:'Commissioner Street, right into King Street',
       instruction:'At the crossroads, turn right, please.',
       instructAt:p(-84.4,-228.9),
-      starts:[{actor:'king-right-car',at:p(-84.4,-228.9),delay:0}],
-      endAt:p(-123.9,-350.6),
-      quiet:[{x:-154,z:-305,radius:18},{x:-135,z:-334,radius:14},{x:10,z:-136,radius:42}],
+      starts:[{actor:'king-pedestrian',at:p(-84.4,-228.9),delay:0}],
+      endAt:p(-128.1,-346.3),
+      quiet:[{x:-150,z:-318,radius:20},{x:-154,z:-305,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-141.2,-292.4)},frame:{yaw:0,pitch:22},state:'On Commissioner Street, King Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-135.4,-334.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-172.5,-294.0)},frame:{yaw:-10,pitch:26},state:'Still at the end of Commissioner Street.'}
+        approach:{pause:{kind:'moving',at:p(-138.4,-289.5)},frame:{yaw:0,pitch:22},state:'On Commissioner Street, King Street ahead on the right.'},
+        mouth:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-pedestrian',at:p(-150.4,-318.2)},frame:{yaw:-10,pitch:30},
+          state:'Waiting to turn right into King Street.'},
+        clear:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-pedestrian',at:p(-154.7,-322.2)},frame:{yaw:-10,pitch:30},
+          state:'Still waiting to turn right.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','position-right'],
           neutral:['mirror-left'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on King Street know where you are going.'}},
+              message:'Signal right in good time so the drivers behind and coming the other way know you are turning.'}},
+            {kind:'required',id:'no-position',anyOf:['position-right'],fault:{level:'minor',heading:'Positioning - normal driving',title:'Not positioned for the right turn',
+              message:'Move to just left of the middle of the road to turn right: anyone behind can pass on your left.'}},
+            {kind:'before',id:'signal-before-position',action:'position-right',needs:['signal-right'],fault:{level:'minor',heading:'Signals - timed',title:'Moved over before signalling',
+              message:'Mirrors, signal, then position: signal before you move over.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
+          next:{then:'mouth'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','horn'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along King Street from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along King Street from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
+            {kind:'unsafe',id:'turned-into-pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned into the person crossing',
+              message:'Someone crossing the road you are turning into has priority over you. They were in the mouth of King Street, in your way. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along King Street from the right was close.'
+          explain:'Wait: someone crossing the road you are turning into has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into King Street',
+              message:'Before you turn, look into King Street again: someone else may be stepping off the kerb.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and King Street was clear: this was the time to go.'}}
+              message:'The pedestrian was across and nothing was coming along Commissioner Street: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by.'
+          explain:'Look into King Street again, then turn: the pedestrian was across and nothing was coming.'
         }
       ]
     },

@@ -149,7 +149,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'bush-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(797.4,195.3)},when:{actor:'bush-pedestrian',at:p(780,188)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Turning left into Bush Street.'}},
   // (At the line: the houses on the corner hide Laws Street to the right until there.)
-  'laws-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-235.4,17.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'laws-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-236.9,26.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Laws Street mini-roundabout.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
   'pier-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-163.8,-427.9)},when:{actor:'ring-car',at:p(-147.2,-449.7)},frame:{yaw:-55,pitch:40,shift:-4},
@@ -531,7 +531,7 @@ export const PEMBROKE_DOCK_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-242,z:45,radius:22},{x:-250,z:90,radius:30},{x:-275,z:40,radius:22},{x:-236,z:0,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-203.3,52.2)},frame:{yaw:0,pitch:22},state:'On Bush Street, approaching the mini-roundabout at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-235.4,17.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-236.9,26.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-247.6,91.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:giveWayRight({turn:'right',who:'the blue car',from:'down Laws Street',going:'going straight over'})

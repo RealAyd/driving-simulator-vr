@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Easter Street, at the edge of Currie Street.'}},
   'berrywell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(486.9,116.8)},when:{actor:'berrywell-right-car',at:p(515.9,92.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Berrywell Drive.'}},
-  'station-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(25.0,81.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'station-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(26.5,86.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'new-road-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-492.5,135.2)},when:{actor:'new-road-right-car',at:p(-481.5,102.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Langtongate, at the edge of New Road.'}}
@@ -416,7 +416,7 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:30,z:106,radius:16},{x:60,z:105,radius:14},{x:-110,z:-20,radius:42},{x:-32,z:-15,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(69.5,103.2)},frame:{yaw:0,pitch:22},state:'On Bridgend, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(25.0,81.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(26.5,86.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(32.3,115.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

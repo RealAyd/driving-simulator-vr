@@ -27,8 +27,8 @@ Jamieson Street, left down Main Street, Low Road, right on to Moss Road, left on
 
 ### Checker
 
-`node tools/centres/check_route.mjs islay-island-1`: 2.3 km; **68%** on likely roads (Low Road 348 m, Moss Road 345 m, High Street 268 m, Hawthorn Lane 225 m, School Street 220 m, Shore Street 218 m, Jamieson Street 187 m, Main Street 185 m); 2 of 8 at known junctions
-(Jamieson Street and Main Street; High Street and Main Street). All rules met.
+`node tools/centres/check_route.mjs islay-island-1`: 2.3 km; **68%** on likely roads (Low Road 348 m, Moss Road 345 m, High Street 268 m, Hawthorn Lane 225 m, School Street 220 m, Shore Street 218 m, Jamieson Street 187 m, Main Street 185 m); 3 of 8 at known junctions
+(Jamieson Street and Main Street; High Street and Main Street). 1 and 2, and 4 and 5, are 262 m apart (below).
 
 ### Drives
 
@@ -37,3 +37,5 @@ Jamieson Street, left down Main Street, Low Road, right on to Moss Road, left on
 ### After the review, 25 December 2026
 
 Challenges 4 and 5 are 262 m apart, not 300: the person steps out further along Moss Road, so the words come after the turn into it.
+
+The car pulls up (2) before Low Road narrows to one lane (3.5 m): at the old place a car at the kerb left others 1.3 m. Challenges 1 and 2 are now 262 m apart, not 300: there is no other wide, straight kerb on this road.

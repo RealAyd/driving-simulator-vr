@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Shrewsbury Road, the crossing just ahead.'}},
   'roft-emerge':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-453.7,-669.6)},when:{actor:'roft-emerge-car',at:p(-487.2,-649.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Smithfield Road.'}},
-  'leg-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-401.1,-880.1)},when:{actor:'leg-mini-car',at:p(-382.3,-868.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'leg-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-401.1,-880.1)},when:{actor:'leg-mini-car',at:p(-386.6,-876.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'maesbury-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(46.6,-205.5)},when:{actor:'maesbury-right-car',at:p(74.4,-176.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Maesbury Road.'}}
@@ -366,7 +366,7 @@ export const OSWESTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-392,z:-888,radius:16},{x:-414,z:-867,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-420.5,-860.0)},frame:{yaw:0,pitch:22},state:'On English Walls, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-401.1,-880.1)},when:{actor:'leg-mini-car',at:p(-382.3,-868.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-401.1,-880.1)},when:{actor:'leg-mini-car',at:p(-386.6,-876.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-401.1,-880.1)},when:{actor:'leg-mini-car',at:p(-401.2,-906.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

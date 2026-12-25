@@ -102,6 +102,13 @@ describe('the ground where roads meet',()=>{
     }
   });
 
+  it('the inside of a bend in one road is curved as well, clear of buildings (Blackpool, The Pavilions)',async()=>{
+    const l=await place('blackpool-route-1'),bend=kerbCorners(l).filter(c=>Math.hypot(c.at.x+626,c.at.z-138)<12);
+    expect(bend.length).toBeGreaterThan(0);
+    expect(Math.max(...bend.map(c=>c.radius))).toBeGreaterThan(4);
+    for(const c of kerbCorners(l))for(const p of c.arc)expect(l.buildings.some(b=>insidePolygon(p,b.footprint)),`${c.at.x},${c.at.z}`).toBe(false);
+  });
+
   it('goes round a corner in a curve, on both roads\' kerbs',async()=>{
     const l=await place('airdrie-route-1'),ground=new RoadGround(l),is=laid(l),at={x:435.6,z:-7.3};
     const kerbs=l.roads.flatMap(r=>ground.of(r).kerbs).filter(k=>Math.hypot(k.a.x-at.x,k.a.z-at.z)<12);
@@ -159,7 +166,9 @@ describe('small roundabouts, and roads through big ones',()=>{
       const {patches,kerbs}=ground.round(j);
       for(let k=0;k<72;k++){
         const a=k*Math.PI/36+.01,p={x:j.position.x+Math.cos(a)*(j.radius+.6),z:j.position.z+Math.sin(a)*(j.radius+.6)},road=Math.min(...l.roads.map(r=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r)));
-        if(Math.abs(road)>.1)expect(patches.some(q=>insidePolygon(p,q.ring)),`${j.id} ${k}`).toBe(surfaceAt(l,p.x,p.z)?.kind==='pavement'&&road>0);
+        // (Not on a curve's own edge, where a hair either way is the other.)
+        const kinds=[[0,0],[.1,0],[-.1,0],[0,.1],[0,-.1]].map(([u,v])=>surfaceAt(l,p.x+u!,p.z+v!)?.kind);
+        if(Math.abs(road)>.1&&kinds.every(x=>x===kinds[0]))expect(patches.some(q=>insidePolygon(p,q.ring)),`${j.id} ${k}`).toBe(surfaceAt(l,p.x,p.z)?.kind==='pavement'&&road>0);
       }
       for(const k of kerbs)expect(Math.hypot((k.a.x+k.b.x)/2-j.position.x,(k.a.z+k.b.z)/2-j.position.z)).toBeLessThan(j.radius+.01);
     }

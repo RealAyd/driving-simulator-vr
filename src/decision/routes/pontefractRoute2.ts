@@ -373,7 +373,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:49,z:-258,radius:36},{x:21,z:-300,radius:16},{x:5,z:-257,radius:16},{x:90,z:-222,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1.8,-256.9)},frame:{yaw:-15,pitch:30,shift:-2},
-          state:'On Thunderhead Ridge at the roundabout. Nothing is coming round; a car waits to come on from Colorado Way, ahead on your left.'}
+          state:'On Thunderhead Ridge at the roundabout. Nothing is coming round.'}
       },
       stages:[
         {
@@ -392,7 +392,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','look-right','go'],['mirror-interior','mirror-right','signal-right','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Interior and right mirrors, signal right, look right, then carry on without stopping: nothing was coming round, and the black car waiting on your left gives way to you. Keep the right signal on until you pass Tomahawk Trail, the exit before yours, then signal left.'
+          explain:'Interior and right mirrors, signal right, look right, then carry on without stopping: nothing was coming round. Keep the right signal on until you pass Tomahawk Trail, the exit before yours, then signal left.'
         }
       ]
     },

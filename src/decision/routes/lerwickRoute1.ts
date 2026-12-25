@@ -72,8 +72,8 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-42,z:-86,radius:18},{x:-73,z:-78,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-45.6,-104.0)},frame:{yaw:0,pitch:22},state:'On King Harald Street, Scalloway Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-41.7,-86.4)},when:{actor:'harald-right-car',at:p(-73.0,-78.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-41.7,-86.4)},when:{actor:'harald-right-car',at:p(-19.1,-74.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-41.7,-86.4)},when:{actor:'harald-right-car',at:p(-73.0,-78.2)},frame:{yaw:-60,pitch:26},state:'At the end of King Harald Street, at the edge of Scalloway Road.'},
+        clear:{pause:{kind:'stop',at:p(-41.7,-86.4)},when:{actor:'harald-right-car',at:p(-19.1,-74.0)},frame:{yaw:-10,pitch:26},state:'Still at the end of King Harald Street.'}
       },
       stages:[
         {
@@ -104,7 +104,7 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Scalloway Road from the right was close.'
+          explain:'Wait: the white car coming along Scalloway Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
