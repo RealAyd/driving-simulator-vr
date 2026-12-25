@@ -8,6 +8,9 @@ const MARK_Y=.016;
 /** A mark's width (m): this much per metre the camera is from it, within these bounds, so it reads as about as
  * thick from the raised view 20 m off as from close by; its glow this many times wider. */
 const WIDTH_PER_M=.018,MIN_WIDTH=.24,MAX_WIDTH=.6,GLOW=2.6;
+/** The bead on the car: full size from this far (m), smaller nearer, and no smaller than this share (from the driver's seat
+ * the door mirror is under a metre off: full size, it hid the car park). */
+const BEAD_FULL_FROM=4,BEAD_LEAST=.2;
 /** Seconds to fade a reference point in, and the one before it out. */
 const FADE_IN=.25,FADE_OUT=.6;
 
@@ -83,6 +86,7 @@ export class BayReferenceMarks{
   private current=0;
   private readonly point:TransformNode;
   private readonly drop:Mesh;
+  private readonly bead:Mesh;
   private shown='';
   constructor(scene:Scene,carNode:TransformNode){
     this.sets=[new MarkSet(scene,'bay-ref-a'),new MarkSet(scene,'bay-ref-b')];
@@ -90,7 +94,7 @@ export class BayReferenceMarks{
     beadMat.diffuseColor=new Color3(1,.78,.1);beadMat.emissiveColor=new Color3(.95,.66,.05);beadMat.specularColor=new Color3(.2,.2,.2);
     this.point=new TransformNode('bay-ref-point',scene);this.point.parent=carNode;
     const bead=CreateSphere('bay-ref-bead',{diameter:.28,segments:12},scene);
-    bead.material=beadMat;bead.parent=this.point;bead.isPickable=false;
+    bead.material=beadMat;bead.parent=this.point;bead.isPickable=false;this.bead=bead;
     this.drop=CreateCylinder('bay-ref-drop',{diameter:.05,height:1,tessellation:8},scene);
     this.drop.material=beadMat;this.drop.parent=this.point;this.drop.isPickable=false;
     this.point.setEnabled(false);
@@ -118,7 +122,12 @@ export class BayReferenceMarks{
   }
   /** Each frame: the fades and the gentle pulse (so the marks read as the instructor's, not the car park's paint), and
    * the widths for the camera at `eye`. */
-  update(now:number,eye:Vec3|null=null):void{for(const s of this.sets)s.update(now,eye)}
+  update(now:number,eye:Vec3|null=null):void{
+    for(const s of this.sets)s.update(now,eye);
+    if(!eye||!this.point.isEnabled())return;
+    const p=this.point.getAbsolutePosition(),k=Math.max(BEAD_LEAST,Math.min(1,Math.hypot(eye.x-p.x,eye.y-p.y,eye.z-p.z)/BEAD_FULL_FROM));
+    this.bead.scaling.setAll(k);this.drop.scaling.x=this.drop.scaling.z=k;
+  }
   get id():string{return this.shown.split(':')[0]??''}
   dispose():void{for(const s of this.sets)s.dispose();this.point.dispose(false,true)}
 }

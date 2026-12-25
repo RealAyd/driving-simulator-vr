@@ -3251,8 +3251,9 @@ export async function boot():Promise<void>{
   // The live reading while parking in a bay: the gaps to its side lines and the angle, green within tolerance.
   const bayChip=byId('hud-bay');
   const showBayReading=()=>{
-    bayHighlight.update();
-    const m=session.state==='running'?runtime?.examiner?.manoeuvre:null,fit=m?.bay&&bayHighlight.enabled?m.fit():null;
+    const m=session.state==='running'?runtime?.examiner?.manoeuvre:null;
+    bayHighlight.update(vehicle.state.position,m?.phase??'');
+    const fit=m?.bay&&bayHighlight.enabled?m.fit():null;
     // (Once the car's end is near the bay's open end: further off, the gaps say nothing yet.)
     const on=!!fit&&fit.inside>-3;
     if(bayChip.hidden===on)bayChip.hidden=!on;
@@ -4016,6 +4017,8 @@ export async function boot():Promise<void>{
     voice:()=>({...examinerVoice.stats,voice:examinerVoice.voiceName,muted:examinerVoice.muted,audio:sound.context?.state??null}),
     head:()=>({yaw:head.yaw,pitch:head.pitch}),
     look:(yaw:number,pitch:number)=>{head.recentre();head.look(yaw,pitch)},
+    /** The bay park's pin (null while it is not shown). */
+    bayPin:()=>bayHighlight.pinPlace,
     holdView:(view:ViewTarget|null)=>holdView(view,'touch'),
     /** Diagnostics: stop simulation time while views can still be turned, to compare views at one instant. */
     freezeTime:(frozen:boolean)=>{if(session.state==='running')frozen?clock.pause():clock.resume()},
