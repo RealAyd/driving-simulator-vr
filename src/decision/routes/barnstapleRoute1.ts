@@ -359,7 +359,7 @@ export const BARNSTAPLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(632.0,-105.3),
       quiet:[{x:658,z:-79,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(704.6,-64.5)},when:{actor:'pilton-pedestrian',at:p(656.7,-77.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(700.5,-64.1)},when:{actor:'pilton-pedestrian',at:p(658.1,-79)},frame:{yaw:0,pitch:28},
           state:'On Pilton Quay.'},
         held:{pause:{kind:'stop',at:p(671.4,-70.4)},when:{actor:'pilton-pedestrian',at:p(661.7,-82.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
