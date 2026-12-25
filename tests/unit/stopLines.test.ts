@@ -145,6 +145,7 @@ const EXCEPTIONS:Record<string,string>={
   'pembroke-dock-1/dimond-right':'the car it waits for turns across just past the line',
   'clacton-on-sea-1/carnarvon-crossing':'the pedestrian walks before the line',
   'chelmsford-2/primrose-emerge':'the pedestrian crosses before the line',
+  'chichester-2/oving-lights':'the pedestrian walks close by the line',
   'wrexham-1/croesnewydd-crossing':'the pedestrian walks before the line',
   'atherton-manchester-2/mealhouse-crossing':'the pedestrian walks close by the line'
 };
