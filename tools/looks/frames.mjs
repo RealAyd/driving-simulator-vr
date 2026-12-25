@@ -10,14 +10,15 @@ const values=new Set([arg('--part'),out,only]),ids=process.argv.slice(2).filter(
 if(!ids.length){console.log('node tools/looks/frames.mjs <route ids|all> [--part 1/4] [--json file] [--screen upright|side]');process.exit(1)}
 const E=await engine(),L=E.L;
 const {ALL_ROUTES}=await L('/src/decision/routes/index.ts'),F=await L('/src/decision/framing.ts'),{DecisionRunner}=await L('/src/decision/runner.ts'),{ringWays,routeParking}=await L('/src/decision/plan.ts');
-const {LEARNER_CAR}=await L('/src/vehicle/kinematics.ts'),{PassingVehicle}=await L('/src/actors/passingVehicle.ts'),{ownWays}=await L('/src/actors/ownWays.ts'),{actorDefs}=await L('/src/decision/actors.ts');
+const {LEARNER_CAR}=await L('/src/vehicle/kinematics.ts'),{PassingVehicle}=await L('/src/actors/passingVehicle.ts'),{ownWays}=await L('/src/actors/ownWays.ts'),{withStops}=await L('/src/decision/stopLines.ts'),{actorDefs}=await L('/src/decision/actors.ts');
 const {TrafficSignals}=E,{planSignalPoles}=await L('/src/world/signalLights.ts'),{surfaceAt}=await L('/src/world/roadGeometry.ts'),{layoutCrowd,personPose}=await L('/src/world/crowd.ts');
 const lens=(w,h)=>({halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*h/w)});
 /** The part of the picture the question's panel leaves free (main.ts questionShot), on a phone held upright and on its side. */
 const SCREENS={upright:{w:432,h:768,free:{left:-1,right:1,bottom:.1,top:1-120/768}},side:{w:844,h:390,free:{left:2*314/844-1,right:1,bottom:-1,top:1-120/390}}};
 const rows=[],near=(list,p,far)=>list.reduce((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
-for(const r of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1)){
-  const S=await E.loadScene(r),P=S.place,path=E.decisionPath(P,r,S.keepClear);if(!path)continue;
+for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1)){
+  const S=await E.loadScene(written),P=S.place,path=E.decisionPath(P,written,S.keepClear);if(!path)continue;
+  const r=withStops(P,written,path); // (Stood at its lines, as the app has it.)
   const stops=new TrafficSignals(P).stops,plan=planSignalPoles(stops,(x,z)=>surfaceAt(P,x,z)?.kind==='carriageway'),poles=[...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>({x:p.x,z:p.z}));
   const learner=()=>({pose:{position:{x:0,y:0,z:0},heading:0},halfWidth:.9,halfLength:2.15,speed:0}),actors=new Map(ownWays(P,actorDefs(r)).map(d=>[d.id,new PassingVehicle(d,learner)]));
   for(const a of actors.values())a.goneAtEnd=!r.actors.find(x=>x.id===a.id)?.parks;
