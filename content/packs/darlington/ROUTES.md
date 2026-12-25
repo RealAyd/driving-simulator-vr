@@ -27,7 +27,7 @@ Out of the test centre's road and left on to Yarm Road, west over the McMullen R
 | 7 | Pedestrian stepping out: Harris Street | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 8 | Roundabout, ahead: Yarm Road at the McMullen Road roundabout (not counted by number: Yarm Road Retail Park's entrance, which the scene leaves out, comes before the car's exit) | A grey car coming round from the right | Interior mirror, no signal; look right, give way; look right again, go |
 
-**The mix**: emerging right (1), the pull-up and move-off pair (2, 3), a signal pedestrian crossing (4), traffic lights with a left turn (5), a mini-roundabout (6), a pedestrian stepping out (7), a roundabout (8). **Not here: emerging left and a right turn across oncoming traffic**: the loop's turns off Yarm Road are at lights and a mini-roundabout, and its turns on to Yarm Road are both right. A second route should carry them.
+**The mix**: emerging left (1), the pull-up and move-off pair (2, 3), a signal pedestrian crossing (4), traffic lights with a left turn (5), a mini-roundabout (6), a pedestrian stepping out (7), a roundabout (8). **Not here: emerging right and a right turn across oncoming traffic**: the loop's turns off Yarm Road are at lights and a mini-roundabout, and the turn right on to Yarm Road on the way back is not asked. A second route should carry them.
 
 ### Checker
 

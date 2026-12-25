@@ -24,7 +24,7 @@ From Napier Street: left into Napier Gardens, on along Maes-yr-Haf, on along Rho
 | 7 | Left turn: Aberystwyth Road into Ger-y-Meini | A pedestrian crossing the side road | Mirrors, signal left; wait; look left, left mirror, go |
 | 8 | Pedestrian crossing (lights): North Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 
-**The mix.** It has traffic lights, a roundabout or mini-roundabout, a pedestrian crossing and a right turn across traffic.
+**The mix.** It has traffic lights, a roundabout or mini-roundabout, a pedestrian crossing and a left turn with someone crossing the side road. **Not here:** a right turn across oncoming traffic (Ger-y-Meini is on the left).
 
 **Known junctions**: 4 of 8 by the checker (our reading: the source lists roads, not junctions).
 

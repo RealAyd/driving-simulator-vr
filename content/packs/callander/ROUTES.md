@@ -24,7 +24,7 @@ Up Bridge Street, right at the lights along Main Street and Stirling Road, left 
 | 7 | Emerging right: Bracklinn Road on to Main Street | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 8 | Traffic lights, left: Main Street on to Bridge Street | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 
-**The mix**: traffic lights, turning right (1) and left (8), the pull-up and move-off pair (2, 3), pedestrians stepping out (4, 6) and emerging left (5) and right (7). **Not here:** a pedestrian crossing as a challenge (the zebra crossing by the hostel is driven over twice, 200 m from the lights each time), a mini-roundabout (two are on the A81 south of the hostel: going round by Lubnaig Drive adds 2 km and brings the traced share under half), a large roundabout (none) and a right turn across oncoming traffic (none on this loop).
+**The mix**: traffic lights, turning right (1) and left (8), the pull-up and move-off pair (2, 3), pedestrians stepping out (4, 6), a left turn with someone crossing the side road (5) and emerging right (7). **Not here:** a pedestrian crossing as a challenge (the zebra crossing by the hostel is driven over twice, 200 m from the lights each time), a mini-roundabout (two are on the A81 south of the hostel: going round by Lubnaig Drive adds 2 km and brings the traced share under half), a large roundabout (none) and a right turn across oncoming traffic (none on this loop).
 
 **Known junctions** (4 of 8): Bridge Street lights (1); Glen Gardens at Livingstone Avenue (5); Bracklinn Road at Main Street (7); Bridge Street lights (8) (*our reading*: the sources list roads, not junctions).
 
