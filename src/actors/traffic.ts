@@ -760,6 +760,13 @@ export class Traffic implements SimModule{
   }
   /** The way one is about to drive, from where it is: round the corner it is turning at, or about to, and on (metres and points as wayAhead has them). */
   way(id:string):ReadonlyArray<Vec2>{const d=this.drivers.find(x=>x.car.id===id&&x.car.visible);return d?this.wayAhead(d,WAY_SHOWN):[]}
+  /** Where one will be this many seconds from now at its speed now, as it is drawn: round the curve of a turn, as far beside its way as it is. */
+  soon(id:string,seconds:number):{x:number;z:number;heading:number}|null{
+    const d=this.drivers.find(x=>x.car.id===id&&x.car.visible);if(!d)return null;
+    const s=d.s+d.car.speed*seconds,b=this.bendOf(d),into=b?this.into(d,b,s):-1,turning=!!b&&into>=0&&!(d.leg===d.bend!.to&&s>=b.after),most=turning?b.before+b.middle+b.after:d.leg.lengths.at(-1)!;
+    const past=Math.max(0,(turning?into:s)-most),q=this.wayAt(d,turning?s:Math.min(s,most));
+    return {x:q.x+q.dir.z*d.lat+q.dir.x*past,z:q.z-q.dir.x*d.lat+q.dir.z*past,heading:headingFromDirection(q.dir)};
+  }
   /** Those whose way never comes near the learner's, or a scenario road user's: going by, as traffic does. */
   goingBy():ReadonlySet<string>{return new Set(this.drivers.filter(d=>d.car.visible&&d.goes==='never').map(d=>d.car.id))}
 

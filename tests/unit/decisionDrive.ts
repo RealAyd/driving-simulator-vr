@@ -1,3 +1,4 @@
+import {withPassedTraffic} from '../../src/decision/passing';
 /** The decision route driven headless as the app drives it (tests/unit/decisionDrive.test.ts). */
 import {useVehicleSet} from '../../src/assets/carSpecs';
 import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
@@ -64,6 +65,12 @@ export function gapBetween(a:Box,b:Box):number{
   return Math.min(...pts(a).map(p=>inside(p,b)),...pts(b).map(p=>inside(p,a)));
 }
 
+/** A route as the app drives it: standing at its lines, traffic waited for closer in, along the car's planned way. */
+export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
+  const {place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear);
+  return withPassedTraffic(withStops(place,route,path),()=>1,path);
+}
+
 /**
  * Drives the pilot route headless as the app does: the runner's pedals and steering, the scripted road users, the
  * answers given; with the scene's parked cars, its traffic lights and background traffic (`traffic` road users, two
@@ -120,6 +127,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     junctions:()=>junctions,
     narrowStop:()=>background?.learnerStop()??null,
     trafficWay:id=>background?.way(id)??[],
+    trafficSoon:(id,seconds)=>background?.soon(id,seconds)??null,
     waveOn:id=>background?.waveOn(id),
     retire:(id,inView)=>{background?.retire(id,inView);retired.push(id)},
     signals:()=>lights.stops,

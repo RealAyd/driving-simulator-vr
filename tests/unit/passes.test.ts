@@ -3,7 +3,7 @@ import {ALL_ROUTES} from '../../src/decision/routes';
 import {decisionPath} from '../../src/decision/plan';
 import {roadHalfWidth,roadsNear,sampleRoad} from '../../src/world/roadGeometry';
 import type {Location,Vec2} from '../../src/contracts';
-import {drive,gapBetween,loadScene} from './decisionDrive';
+import {asDriven,drive,gapBetween,loadScene} from './decisionDrive';
 
 /**
  * How near everyday road users come to the learner's car as they go by (not a check): routes driven with traffic, one JSON line a
@@ -46,8 +46,9 @@ function beside(path:readonly Vec2[],me:Vec2&{heading:number}):number{
 (wanted.length?it:it.skip)('passes',async()=>{
   const {appendFileSync}=await import(/* @vite-ignore */ 'node:fs' as string) as {appendFileSync:(p:string,d:string)=>void};
   for(const [id,seed='4'] of wanted){
-    const route=ALL_ROUTES.find(r=>r.id===id);
-    if(!route)throw new Error(`no route ${id}`);
+    const written=ALL_ROUTES.find(r=>r.id===id);
+    if(!written)throw new Error(`no route ${id}`);
+    const route=await asDriven(written);
     const {place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,g=globalThis as {__driveTrace?:(x:object)=>void};
     const by=new Map<string,{gap:number;note:object;trail:string[]}>(),passes:object[]=[],began=Date.now();
     let stands=0,still=0;
