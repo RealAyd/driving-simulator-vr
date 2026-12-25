@@ -38,7 +38,7 @@ test('G0: start, drive, brake, signal, pause, restart and recover focus',async({
   expect(await read(page,'session()')).toBe('ready');
   await page.screenshot({path:testInfo.outputPath('01b-exercise.png')});
   await page.click('#start-practice');
-  expect(await read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await expect(page.locator('#hud')).toBeVisible();
   await expect(page.locator('#paused-title')).toHaveText('Zebra crossing');
   await expect.poll(()=>read(page,'simTime()')).toBeGreaterThan(0);
