@@ -1,6 +1,6 @@
 import {headingFromDirection,type Block,type Building,type Location,type Vec2} from '../contracts';
 import type {Palette,StreetLayout,Tree} from './streetscape';
-import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
+import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
@@ -609,6 +609,11 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
   }
 }
 
+/** Leaves out the car-park cars a phone does not draw (fewerParked), and what stood solid for each of them. */
+export function thinCarParks(layout:Pick<StreetLayout,'cars'|'colliders'>):void{
+  const cars=fewerParked(layout.cars),kept=new Set(cars),gone=new Set(layout.cars.filter(c=>!kept.has(c)).map(c=>c.id));
+  layout.cars=cars;layout.colliders=layout.colliders.filter(c=>!gone.has(c.id));
+}
 /** A car parked at the kerb as other road users must pass it: where, which way, and its half-size (metres). */
 export interface KerbFootprint extends Vec2{heading:number;halfWidth:number;halfLength:number}
 /** The cars parked at the kerbs in a layout, with their drawn sizes. */

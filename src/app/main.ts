@@ -83,7 +83,7 @@ import {MovingOffAssessor} from '../assessment/movingOff';
 import {CAR_MODELS,CarModel,PROP_ASSETS,PropLibrary,bakeParkedCars,loadCarModels,type ParkedCar} from '../assets/models';
 import {addLPlates} from '../cockpit/lPlates';
 import {learnerCarModel,roadUserCarModels,useVehicleSet,vehicleCredit} from '../assets/carSpecs';
-import {BUS_MODELS,DEFAULT_PAINT,LEARNER_PAINT,PANEL_VAN,PARKED_CAR_COLOURS,VAN_PAINT,fewerParked,parkedSize,type CarModelId} from '../assets/carSpecs';
+import {BUS_MODELS,DEFAULT_PAINT,LEARNER_PAINT,PANEL_VAN,PARKED_CAR_COLOURS,VAN_PAINT,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
@@ -125,7 +125,7 @@ import {SteeringAssist} from '../vehicle/steeringAssist';
 import {VehicleController,type ControlSource} from '../vehicle/vehicleController';
 import {buildWorld} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
-import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
+import {kerbFootprints,layoutTownscape,thinCarParks,type KerbFootprint} from '../world/townscape';
 import {finishPlace} from '../decision/finishPlace';
 import {settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
@@ -560,15 +560,16 @@ export async function boot():Promise<void>{
     const layout=layoutStreetscape(place)??layoutTownscape(place);
     const sea=terrain?null:seas.get(place.id)??null;
     if(layout&&sea)layoutClearOfSea(layout,sea);
+    // (On a phone, every other car of a car park: left out of the plan itself, so what is not drawn is not in the way either.)
+    const phone=quality.id==='phone';
+    if(layout&&phone)thinCarParks(layout);
     streetLamps=layout?.lamps??[];
     yield [at(.25),'Building houses and gardens'];
     // (And the vehicles a decision route parks, and the cars in a car park's bays: passed as the kerb's own are.)
     kerbCars=[...kerbFootprints(layout),...place.blocks.filter(b=>b.id.startsWith('route-parked-')||b.id.startsWith('bay-car-')).map(b=>({x:b.position.x,z:b.position.z,heading:degToRad(b.headingDeg),halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
-    const phone=quality.id==='phone';
     const parked:ParkedCar[]=[
       ...place.blocks.filter(b=>b.vehicleModel&&b.vehicleModel in CAR_MODELS).map(b=>({model:b.vehicleModel as CarModelId,colour:b.colour??DEFAULT_PAINT,x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg)})),
-      // (On a phone, every other car of a car park.)
-      ...(phone?fewerParked(layout?.cars??[]):layout?.cars??[]).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading}))
+      ...(layout?.cars??[]).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading}))
     ];
     parkedList=parked.map(c=>({model:c.model,colour:c.colour,x:c.x,z:c.z}));
     const vans=place.blocks.filter(b=>b.vehicleModel===PANEL_VAN.id).map(b=>({x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg),width:b.size.width,length:b.size.depth,height:b.size.height,colour:b.colour??VAN_PAINT}));
