@@ -1,4 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {cornerRoad} from './kerbCorners';
 
 export interface RoadSample{
   roadId:string;
@@ -135,6 +136,19 @@ export function roadsNear(roads:readonly Road[],x:number,z:number):readonly Road
   return g.cells.get(`${Math.floor(x/GRID)},${Math.floor(z/GRID)}`)??[];
 }
 
+const minis=new WeakMap<object,{width:number;height:number}|null>();
+/** The pavement round a mini-roundabout: as wide as the narrowest of its roads' (null where one has none), and its height. */
+export function roundMini(location:Location,junction:Location['junctions'][number]):{width:number;height:number}|null{
+  let known=minis.get(junction);
+  if(known===undefined){
+    const roads=location.roads.filter(r=>junction.entries.includes(r.id)||[r.centreline[0]!,r.centreline.at(-1)!].some(e=>Math.hypot(e.x-junction.position.x,e.z-junction.position.z)<junction.radius));
+    const width=Math.min(3,...roads.map(r=>r.pavementWidth));
+    known=roads.length&&width>0?{width,height:roads[0]!.surfaceHeight+roads[0]!.kerbHeight}:null;
+    minis.set(junction,known);
+  }
+  return known;
+}
+
 /**
  * Surface height comes only from authored road data, never from scene
  * meshes, so the vehicle cannot snap onto roofs or decorative objects.
@@ -154,6 +168,15 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
     if(offset<=half+width&&!result&&(offset<=half+road.pavementWidth||!onOtherCarriageway(location,x,z,road.id,.4)))
       result={height:road.surfaceHeight+road.kerbHeight,kind:'pavement',roadId:road.id};
   }
+  // Beside the roads: the bit of road inside a corner's curve.
+  const corner=cornerRoad(location,x,z);
+  if(corner)return {height:corner.surfaceHeight,kind:'carriageway',roadId:corner.id};
+  // The pavement round a mini-roundabout, from one road's to the next.
+  if(!result)for(const junction of location.junctions)
+    if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+3){
+      const round=roundMini(location,junction);
+      if(round&&Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+round.width)return {height:round.height,kind:'pavement',roadId:junction.id};
+    }
   return result;
 }
 

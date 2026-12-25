@@ -4,6 +4,7 @@ import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} 
 import {baysOf} from './carParks';
 import {inTheWay,withGateways} from './routeWays';
 import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {cornerRoad} from './kerbCorners';
 import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
 import {underDeck} from './roadBridges';
 
@@ -292,6 +293,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     if(surface?.kind==='carriageway'){
       const back=roadHalfWidth(road.r)+.45-Math.abs(road.s.lateral);
       at={x:at.x+outN.x*back,z:at.z+outN.z*back};on=surfaceAt(location,at.x,at.z);
+      // (By a corner the kerb is further back, round its curve.)
+      for(let k=0;k<10&&on?.kind==='carriageway';k++){at={x:at.x+outN.x*.3,z:at.z+outN.z*.3};on=surfaceAt(location,at.x,at.z)}
     }
     town.busStops.push({id:`bus-stop-${i}`,x:at.x,z:at.z,heading:f.facingDeg*Math.PI/180,y:on?on.height:0,
       traffic,out:outN,pavement:pavementWidthAt(road.r,road.s.along,side),...(f.name?{name:f.name}:{}),...(f.indicator?{indicator:f.indicator}:{}),shelter:f.shelter});
@@ -335,6 +338,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     if(spacing>0)for(const side of [-1,1])for(let s=8;s<length-2;s+=24){
       const p=at(s,side*(half-.25));
       if(nearJunction(p,1)||onOtherCarriageway(location,p.x,p.z,road.id,.2))continue;
+      // (At the kerb: not out in the road where it curves away at a corner.)
+      const kerb=at(s,side*(half+.3));if(cornerRoad(location,kerb.x,kerb.z))continue;
       out.drains.push({x:p.x,z:p.z,heading:headingFromDirection(p.direction),y:road.surfaceHeight+.008});
     }
   }

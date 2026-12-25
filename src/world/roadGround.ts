@@ -1,5 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth} from './roadGeometry';
+import {kerbCorners,type KerbCorner} from './kerbCorners';
+import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth,roundMini} from './roadGeometry';
 
 /**
  * What the roads are made of on the ground, as flat pieces and kerb faces (pure data; buildWorld.ts makes the meshes).
@@ -10,8 +11,7 @@ import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth} from './roadGeomet
  *   not reach over that road to its far kerb.
  * - Pavements, their kerbs and central reservations run beside it, and stop exactly where any carriageway begins, their
  *   own road's round a bend included.
- * - Where two pavements meet at a corner the kerb goes round in a curve, no larger than `surfaceAt` allows for
- *   (CORNER.cut): beyond that the car would be marked for mounting a pavement drawn as road.
+ * - Where two pavements meet at a corner the kerb goes round in a curve (kerbCorners.ts, as `surfaceAt` has it).
  */
 export type GroundPart='tarmac'|'pavement'|'kerb'|'grass';
 /** A flat piece with no inside corners, facing up (its corners in order, x to z). */
@@ -20,8 +20,6 @@ export interface GroundPatch{part:GroundPart;ring:Vec2[];y:number}
 export interface KerbFace{a:Vec2;b:Vec2;out:Vec2;y0:number;y1:number}
 export interface GroundPieces{patches:GroundPatch[];kerbs:KerbFace[]}
 
-/** The kerb's curve at a corner: its largest radius (metres), and the most pavement it may take away (square metres). */
-const CORNER={radius:3,cut:.27,least:.3} as const;
 /** Pieces no longer than this (metres): the ground's shape and the pavement's changes of width are followed. */
 const PIECE=8,PIECE_VARYING=4;
 /** Pieces overlapping by less than this are only touching (metres). */
@@ -92,6 +90,7 @@ export class RoadGround{
         node(p.b).arms.push({road,ux:-p.ux,uz:-p.uz,dir:-1,along:p.along+p.length,straight:p.length,angle:Math.atan2(-p.uz,-p.ux),half,end:i===list.length-1});
       });
     }
+    for(const c of kerbCorners(location)){const j=this.corner(c),list=this.joints.get(c.road);if(list)list.push(j);else this.joints.set(c.road,[j])}
     // Mini-roundabouts are drawn as discs (buildWorld.ts): pavements stop at them.
     for(const j of location.junctions)this.lay(Array.from({length:48},(_,k)=>({x:j.position.x+Math.cos(k*Math.PI/24)*j.radius,z:j.position.z+Math.sin(k*Math.PI/24)*j.radius})));
     for(const {at,arms:all} of nodes.values()){
@@ -101,7 +100,6 @@ export class RoadGround{
       const whole=all.filter(a=>!stub(a)),arms=whole.length>1?whole:all;
       arms.sort((p,q)=>p.angle-q.angle);
       const joints:Joint[]=[],gap=(a:Arm,b:Arm)=>((b.angle-a.angle)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)||2*Math.PI;
-      arms.forEach((a,i)=>{const b=arms[(i+1)%arms.length]!,corner=this.corner(at,a,b,gap(a,b));if(corner)joints.push(corner)});
       // Round the outside of a bend as wide as the second widest road there, or as the widest where it runs on as a
       // narrower one (which it comes in to round a curve; ending at another road's side, it ends square).
       const wide=arms.reduce((p,q)=>q.half>p.half?q:p),next=Math.max(...arms.filter(a=>a!==wide).map(a=>a.half));
@@ -129,10 +127,9 @@ export class RoadGround{
 
   /** The pavement round a mini-roundabout, from one road's to the next. */
   round(junction:Location['junctions'][number]):GroundPieces{
-    const roads=this.location.roads.filter(r=>junction.entries.includes(r.id)||[r.centreline[0]!,r.centreline.at(-1)!].some(e=>this.near(junction,e))),wide=Math.min(...roads.map(r=>r.pavementWidth));
-    const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],y=0;
-    if(!roads.length||!(wide>0))return {patches,kerbs};
-    const c=junction.position,at=(k:number,r:number)=>({x:c.x+Math.cos(k*Math.PI/24)*r,z:c.z+Math.sin(k*Math.PI/24)*r}),top=y+roads[0]!.kerbHeight;
+    const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],around=roundMini(this.location,junction),y=0;
+    if(!around)return {patches,kerbs};
+    const c=junction.position,at=(k:number,r:number)=>({x:c.x+Math.cos(k*Math.PI/24)*r,z:c.z+Math.sin(k*Math.PI/24)*r}),top=around.height,wide=around.width;
     for(let k=0;k<48;k++){
       for(const ring of this.clear([at(k,junction.radius),at(k,junction.radius+wide),at(k+1,junction.radius+wide),at(k+1,junction.radius)]))patches.push({part:'pavement',ring,y:top});
       const f=face(at(k,junction.radius),at(k+1,junction.radius),c,y,top);
@@ -236,24 +233,21 @@ export class RoadGround{
     return joint;
   }
 
-  /** The curve of the kerb at the corner between two roads (`between` radians apart), where both have a pavement. */
-  private corner(at:Vec2,a:Arm,b:Arm,between:number):Joint|null{
-    if(between<.6||between>2.7||pavementWidthAt(a.road,a.along,a.dir)<=0||pavementWidthAt(b.road,b.along,-b.dir)<=0)return null;
-    // (Where the two edges meet: `ta` metres along one road and `tb` along the other.)
-    const s=Math.sin(between),c=Math.cos(between),ta=(b.half+a.half*c)/s,tb=(a.half+b.half*c)/s,cot=1/Math.tan(between/2);
-    const r=Math.min(CORNER.radius,Math.sqrt(CORNER.cut/(cot-(Math.PI-between)/2)),(a.straight-ta)/cot,(b.straight-tb)/cot);
-    if(!(r>=CORNER.least)||ta<0||tb<0)return null;
-    const p={x:at.x+a.ux*ta-a.uz*a.half,z:at.z+a.uz*ta+a.ux*a.half};
-    const middle={x:p.x+a.ux*r*cot-a.uz*r,z:p.z+a.uz*r*cot+a.ux*r};
-    // (Round from where it leaves a's edge to where it meets b's.)
-    const from=a.angle-Math.PI/2,turn=Math.PI-between,n=Math.max(2,Math.ceil(turn/.4)),y=a.road.surfaceHeight,joint:Joint={at,tarmac:[],parts:[],kerbs:[]};
-    const arc=Array.from({length:n+1},(_,k)=>{const g=from-turn*k/n;return {x:middle.x+Math.cos(g)*r,z:middle.z+Math.sin(g)*r}});
-    for(let k=0;k<n;k++){
-      const ring=[p,arc[k]!,arc[k+1]!];
-      this.lay(ring);
-      joint.parts.push({part:'tarmac',y,ring});
-      joint.kerbs.push(face(arc[k]!,arc[k+1]!,p,y,y+a.road.kerbHeight));
+  /** The curve of the kerb at a corner (kerbCorners.ts): the road out to it, from the roads' middles, and its kerb. */
+  private corner({at,centre,arc,middle,road}:KerbCorner):Joint{
+    const y=road.surfaceHeight,top=y+road.kerbHeight,joint:Joint={at,tarmac:[],parts:[],kerbs:[]};
+    const piece=(a:Vec2,b:Vec2,c:Vec2)=>{
+      const k=cross(a,b,c);
+      if(Math.abs(k)<1e-3)return;
+      const ring=k>0?[a,b,c]:[a,c,b];
+      this.lay(ring);joint.parts.push({part:'tarmac',y,ring});
+    };
+    // (A strip between the curve and the middles, whichever is behind going next.)
+    for(let i=0,j=0;i<arc.length-1||j<middle.length-1;){
+      if(j===middle.length-1||i<arc.length-1&&(i+1)*(middle.length-1)<=(j+1)*(arc.length-1)){piece(middle[j]!,arc[i]!,arc[i+1]!);i++}
+      else{piece(middle[j]!,middle[j+1]!,arc[i]!);j++}
     }
+    for(let k=0;k<arc.length-1;k++){const f=face(arc[k]!,arc[k+1]!,centre,y,top);joint.kerbs.push({...f,out:{x:-f.out.x,z:-f.out.z}})}
     return joint;
   }
 
