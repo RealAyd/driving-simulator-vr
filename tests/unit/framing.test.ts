@@ -167,4 +167,10 @@ describe('what can stand before a road user',()=>{
     // (From a camera above the eaves, over the roof, to the street beyond; and over the stacks.)
     expect(standsBetween({x:6,y:9,z:12},{x:6,y:1,z:-14},[r!])).toBe(true);expect(standsBetween({x:6,y:20,z:12},{x:6,y:14,z:-4},[r!])).toBe(false);
   });
+  it('the learner\'s car is not lost in the picture: about a twelfth of a wide one, where the road turned into is far round from who is coming',()=>{
+    // (A roundabout's line: the next one from the right, the way out to the left. All three fit from 30 m back, the car a speck.)
+    const free:Free={left:2*381/844-1,right:1,bottom:-1,top:1-120/390},subject={at:{x:26,z:-5},meets:{x:0,z:-6},into:{x:-11,z:-19}},shot=frameQuestion({yaw:-30,pitch:23},subject,free,lens(844,390))!,eye=shotEye(shot);
+    const xs=[-.95,.95].flatMap(x=>[-2.25,2.25].flatMap(z=>[0,1.8].map(y=>onScreen(eye,shot.look,{x,y,z},lensOf(shot,lens(844,390)))!.x)));
+    expect((Math.max(...xs)-Math.min(...xs))/2).toBeGreaterThan(1/12*.75);
+  });
 });

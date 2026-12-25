@@ -1,4 +1,5 @@
 import {parseLocation,type Location} from '../contracts';
+import {fetchArriving} from '../assets/arriving';
 import {centralReservations} from '../world/dualCarriageway';
 import {prepareRoundabouts} from '../world/roundabouts';
 import {oneStopLine} from '../world/signalLines';
@@ -37,7 +38,7 @@ export class NotArrived extends Error{}
 /** Before a file that did not come is asked for again (milliseconds). */
 const AGAIN=600;
 /** Fetches one of them, with the height of its ground where it has that. */
-export async function fetchOwnPlace(id:string,fetcher:typeof fetch=fetch.bind(globalThis),again=AGAIN):Promise<{location:Location;ground:Terrain|null}>{
+export async function fetchOwnPlace(id:string,fetcher:typeof fetch=fetchArriving,again=AGAIN):Promise<{location:Location;ground:Terrain|null}>{
   const files=FILES[id];
   if(!files)throw new Error(`No place ${id}`);
   const file=async(url:string):Promise<unknown>=>{

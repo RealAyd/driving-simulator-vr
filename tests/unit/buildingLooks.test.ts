@@ -15,7 +15,7 @@ import {layoutSignage} from '../../src/world/signage';
 import {bayArrows,baysOf} from '../../src/world/carParks';
 import {tallThings} from '../../src/decision/framing';
 import {groundPieces} from '../../src/world/groundAreas';
-import {farShape,loneTrees,nearShape,woodOf} from '../../src/world/trees';
+import {farShape,loneTrees,nearShape,woodFloors,woodOf} from '../../src/world/trees';
 import {locationFromMap} from '../../src/generator/area';
 import landmarks from '../../content/landmarks.json';
 
@@ -775,6 +775,15 @@ describe('grass, lone trees and kerbs, on real places',()=>{
     // A question's picture knows them where they stand, each by the number it is planted with, so that one in the way can be left out.
     const l=await served('chester-route-1'),layout=layoutTownscape(l)!,n=layout.trees.length,seen=tallThings(l,layout).filter(t=>t.leaves);
     for(const [i,t] of trees.slice(0,20).entries())expect(seen.find(q=>q.out===`tree-${n+i}`)).toMatchObject({x:t.x,z:t.z,height:t.height});
+  });
+  it('Luton: a place mapped as a wood with no wood in it has a lawn\'s ground, a wood keeps its own',async()=>{
+    const place=await served('luton-route-1'),lone=loneTrees(place.woods),floors=woodFloors(place.areas,lone.woods),was=place.areas.filter(a=>a.kind==='wood');
+    // (Stuart Place, beside the way out onto the road: three trees and a brown floor.)
+    const bare=floors[place.areas.findIndex(a=>a.kind==='wood'&&insidePolygon({x:6,z:-61},a.polygon))]!;
+    expect(bare.kind).toBe('green');
+    expect(floors.filter(a=>a.kind==='wood').length).toBeLessThan(was.length);
+    for(const a of floors.filter(a=>a.kind==='wood'))expect(lone.woods.some(w=>insidePolygon(w,a.polygon))).toBe(true);
+    expect(floors.length).toBe(place.areas.length);
   });
   it('Basildon: the kerbs of two strips of verge end where they meet, none crosses the other\'s grass',async()=>{
     const out=layoutTownscape(await served('basildon-route-1'))!,grass=out.ground!.map(g=>g.polygon),kerbs=out.pads.filter(p=>p.kind==='kerb');

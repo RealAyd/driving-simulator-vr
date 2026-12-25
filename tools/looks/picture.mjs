@@ -75,7 +75,9 @@ export function measure(F,q,shot,free,usual){
   const cs=CAR.map(p=>F.onScreen(e,shot.look,p,lens)).filter(Boolean),X=cs.map(p=>p.x),Y=cs.map(p=>p.y),behindCar=!!mid&&mid.x>Math.min(...X)&&mid.x<Math.max(...X)&&mid.y>Math.min(...Y)&&mid.y<Math.max(...Y);
   const into=q.subject.into,cross=q.subject.meets;
   const road=cross&&!q.subject.up?[0,.17,.33,.5,.67,.83].map(k=>({x:at.x+(cross.x-at.x)*k,y:.6,z:at.z+(cross.z-at.z)*k})).filter(inside):[];
-  return {
+  // (The learner's car: how much of the whole picture's width it takes.)
+  const carWide=+((Math.max(...X)-Math.min(...X))/2).toFixed(3);
+  return {own:carWide,
     ...(into?{into:inside({x:into.x,y:.3,z:into.z})?1:0}:{}),
     car:share(CAR),carBy:share(CAR,t=>t.small||t.thin),user:behindCar?1:share(user),userBy:share(user,t=>t.small||t.thin),out:+(user.filter(p=>!inside(p)).length/user.length).toFixed(2),
     high:lo&&hi?+((hi.y-lo.y)/2).toFixed(4):0,edge:mid?+Math.min(mid.x-free.left,free.right-mid.x,mid.y-free.bottom,free.top-mid.y).toFixed(2):-1,

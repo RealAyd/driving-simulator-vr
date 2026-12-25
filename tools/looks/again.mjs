@@ -32,6 +32,7 @@ export const FAULTS={
   'a tree over an eighth':r=>r.crown>=.125?r.crown:0,
   'the road the next comes along half hidden or more':r=>r.next>=.5?r.next:0,
   'the road turned into not in it':r=>r.into===0?1:0,
+  'the learner\'s car under a tenth of the width upright, a twelfth on its side':r=>r.own<(r.screen==='upright'?.1:1/12)?1:0,
   'no sky line':r=>r.sky<=0?1:0
 };
 /** One number for a picture's faults, for telling a better from a worse one. */
