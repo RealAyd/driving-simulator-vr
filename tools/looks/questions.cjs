@@ -22,7 +22,7 @@ const HIDE=`#hud,body>*:not(#sim-canvas):not(:has(#sim-canvas)){visibility:hidde
 const instant=()=>{
   const d=window.__drivingPractice,q=d.decision(),v=d.vehicle(),at=v.position,c=d.camera(),canvas=document.querySelector('#sim-canvas'),near=p=>Math.hypot(p.x-at.x,p.z-at.z)<90;
   const kinds=new Map(d.roadUsers().kinds.map(k=>[k.id,k.kind])),there=new Set(q.users.map(u=>u.id)),panel=document.querySelector('#decision-panel').getBoundingClientRect();
-  return {challenge:q.at.challenge,stage:q.at.stage,time:d.simTime(),gap:q.gap,framed:!!q.shot,
+  return {challenge:q.at.challenge,stage:q.at.stage,time:d.simTime(),gap:q.gap,framed:!!q.shot,shot:q.shot&&[Math.round(q.shot.yaw),q.shot.pitch,q.shot.back],
     car:{x:at.x,z:at.z,heading:v.heading,speed:v.speed,indicator:v.indicator},
     actors:d.passersDetail().map(p=>({id:p.id,present:there.has(p.id),started:p.started,x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,speed:p.speed})),
     traffic:d.traffic().filter(t=>t.visible&&near(t.pose.position)).map(t=>({id:t.id,kind:kinds.get(t.id)??'car',x:t.pose.position.x,z:t.pose.position.z,heading:t.pose.heading,speed:t.speed,why:t.why})),

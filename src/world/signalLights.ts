@@ -2,6 +2,7 @@ import {Color3,CreateBox,CreateCylinder,CreateDisc,StandardMaterial,TransformNod
 import {groundAt,rotationYFromHeading} from '../engine/babylonAdapter';
 import {roadHalfWidth} from './roadGeometry';
 import {LAMP_OUT,signalHoods} from './signalHood';
+import {lightId,type LeftOut} from './leaveOut';
 import type {Aspect,LiveStop} from './trafficSignals';
 
 /** Where the poles stand: a primary on each stop line's nearside; a secondary across the junction, on the opposing
@@ -58,12 +59,16 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
   return {primaries,secondaries};
 }
 
+/** A pole with its heads: where it is, and which way each head's lamps show (unit vectors). */
+export interface LightPole{id:string;x:number;z:number;faces:ReadonlyArray<{x:number;z:number}>}
 /**
  * Traffic lights drawn for running signals (trafficSignals.ts): a pole on the nearside of each stop line with a
  * three-aspect head facing the traffic, its lamps lit by the current state, and a white stop line across the lane
  * for each way in (signalLines.ts). Project-owned geometry; the lamps glow (emissive).
  */
-export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean):{update():void;poles:Array<{id:string;x:number;z:number}>;dispose():void}{
+export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean):{update():void;poles:LightPole[];
+  /** Not drawn until told otherwise: those poles with all on them (`lightId`). */
+  leaveOut(out:LeftOut):void;dispose():void}{
   const root=new TransformNode('signal-lights',scene);
   const mat=(name:string,c:Color3,lit:boolean)=>{
     const m=new StandardMaterial(name,scene);
@@ -82,7 +87,7 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
   };
   const lit:Record<Aspect,Array<'red'|'amber'|'green'>>={red:['red'],'red-amber':['red','amber'],amber:['amber'],green:['green']};
   const heads:Array<{stop:LiveStop;lenses:Record<'red'|'amber'|'green',Mesh>;shown:Aspect|null}>=[];
-  const poles:Array<{id:string;x:number;z:number}>=[];
+  const poles:Array<LightPole&{faces:Array<{x:number;z:number}>}>=[],on=new Map<string,TransformNode[]>();
   /** A three-aspect head at height on `parent`, its lamps facing local −Z, for `stop`. */
   const addHead=(parent:TransformNode,stop:LiveStop,name:string,z=0)=>{
     const head=CreateBox(`${name}-head`,{width:.34,height:.96,depth:.24},scene);
@@ -110,7 +115,7 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     // Local −Z faces the oncoming traffic.
     node.rotation.y=rotationYFromHeading(stop.heading+Math.PI);
     if(standing){
-      poles.push({id:node.name,x,z});
+      poles.push({id:node.name,x,z,faces:[{x:-fx,z:-fz}]});on.set(node.name,[node]);
       const pole=CreateCylinder(`${node.name}-pole`,{height:2.9,diameter:.11,tessellation:8},scene);
       pole.position.y=1.45;pole.material=housing;pole.parent=node;
     }
@@ -129,18 +134,21 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
   // Secondary signals: a learner stopped at the line cannot see the primary beside them, so each approach also has
   // a head across the junction, back to back with the opposing traffic's primary (as on UK junctions); where no
   // traffic comes the other way, on its own pole on the far right.
-  for(const {stop,x,z,on} of plan.secondaries){
+  for(const {stop,x,z,on:shared} of plan.secondaries){
+    const front={x:-Math.sin(stop.heading),z:Math.cos(stop.heading)};
     const node=new TransformNode(`signal-secondary-${stop.id}`,scene);
     node.parent=root;
     node.rotation.y=rotationYFromHeading(stop.heading+Math.PI);
-    if(on){
+    if(shared){
       // On the opposing pole, just behind its head.
-      node.position.set(x,primaries.get(on)!.node.position.y,z);
+      const with_=primaries.get(shared)!.node;
+      node.position.set(x,with_.position.y,z);
+      poles.find(p=>p.id===with_.name)?.faces.push(front);on.get(with_.name)?.push(node);
     }else{
       node.position.set(x,groundAt(x,z)+stop.road.surfaceHeight+stop.road.kerbHeight,z);
       const pole=CreateCylinder(`${node.name}-pole`,{height:2.9,diameter:.11,tessellation:8},scene);
       pole.position.y=1.45;pole.material=housing;pole.parent=node;
-      poles.push({id:node.name,x,z});
+      poles.push({id:node.name,x,z,faces:[front]});on.set(node.name,[node]);
     }
     addHead(node,stop,node.name);
   }
@@ -148,11 +156,16 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     for(const h of heads){
       if(h.shown===h.stop.state)continue;
       h.shown=h.stop.state;
-      const on=lit[h.stop.state];
-      for(const aspect of ['red','amber','green'] as const)h.lenses[aspect].material=on.includes(aspect)?lamps[aspect].on:lamps[aspect].off;
+      const now=lit[h.stop.state];
+      for(const aspect of ['red','amber','green'] as const)h.lenses[aspect].material=now.includes(aspect)?lamps[aspect].on:lamps[aspect].off;
     }
   };
   update();
   // (The lamps not lit just now too: no mesh has them.)
-  return {update,poles,dispose(){root.dispose(false,true);for(const m of [housing,white,...Object.values(lamps).flatMap(l=>[l.on,l.off])])m.dispose()}};
+  let away:LeftOut=new Set();
+  const leaveOut=(out:LeftOut)=>{
+    for(const [id,nodes] of on){const go=out.has(lightId(id));if(go!==away.has(lightId(id)))for(const n of nodes)n.setEnabled(!go)}
+    away=out;
+  };
+  return {update,poles,leaveOut,dispose(){root.dispose(false,true);for(const m of [housing,white,...Object.values(lamps).flatMap(l=>[l.on,l.off])])m.dispose()}};
 }
