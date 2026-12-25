@@ -1,4 +1,7 @@
 import {describe,expect,it} from 'vitest';
+import {PassingVehicle} from '../../src/actors/passingVehicle';
+import type {PassingVehicleActorDef} from '../../src/contracts';
+import {actorDefs} from '../../src/decision/actors';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import type {DecisionRoute} from '../../src/decision/route';
 import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
@@ -7,7 +10,7 @@ import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinem
 type P={x:number;z:number};
 const still=()=>{};
 /** Drives a route along `path`, its road users as `actors` say they are, until a question of `stage` is asked. */
-function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60,traffic?:(t:number)=>object[]){
+function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60,traffic?:(t:number)=>object[],each?:(z:number)=>void){
   const h=Math.atan2(path[1]!.x-path[0]!.x,-(path[1]!.z-path[0]!.z));
   let car:VehicleState={position:{x:path[0]!.x,y:0,z:path[0]!.z},heading:h,speed:0,steerAngle:0},asked=false;
   let runner:DecisionRunner,t=0;
@@ -15,7 +18,7 @@ function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:
     paused:(q:{stage:{id:string}}|null)=>{if(q?.stage.id===stage)asked=true}} as unknown as RunnerScene;
   runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
   runner.begin(null);
-  for(;t<seconds&&!asked;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update()}
+  for(;t<seconds&&!asked;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();each?.(car.position.z)}
   return {asked,z:car.position.z,t};
 }
 const line=(a:P,b:P,n:number):P[]=>Array.from({length:n+1},(_,i)=>({x:a.x+(b.x-a.x)*i/n,z:a.z+(b.z-a.z)*i/n}));
@@ -53,6 +56,36 @@ describe('road users a question is about',()=>{
       expect(one.t-none.t).toBeGreaterThan(11);
       expect(asked(()=>[car(12,-106,-Math.PI/2,6)]).asked,'nor for ever').toBe(true);
     });
+  });
+
+  it('one coming up behind is not set down near the learner\'s car (Llantrisant 1: a cyclist from nowhere in the mirror, a car\'s length off)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[at(150),at(-300)];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'cyclist',at:at(-90)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(-60),delay:0}]}]};
+    let put=NaN;
+    const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{put=150-on}};
+    drive(route,line(at(0),at(-400),40),{cyclist},go.id,30);
+    expect(put,'metres north of the car, at -60 as it is set down').toBeGreaterThan(-60+39);
+    expect(put).toBeLessThan(-60+45);
+  });
+
+  it('someone on foot stands on the pavement long before they set off, in nobody\'s way (they came from nowhere, 75 m ahead of the car)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:6,z:-306},{x:-6,z:-306}];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'walker',name:'person',colour:'#15803d',speed:1.4,kind:'pedestrian',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-300)},when:{actor:'walker',at:{x:-5,z:-306}}}},instructAt:at(-200),endAt:at(-350),quiet:[],starts:[{actor:'walker',at:at(-270),delay:0}]}]};
+    const shown=(offRoad:boolean)=>{
+      const walker=new PassingVehicle({...actorDefs(route).find(d=>d.id==='walker') as PassingVehicleActorDef,delaySeconds:1e9});walker.offRoad=offRoad;
+      let seen=NaN,solid=false;
+      drive(route,line(at(0),at(-500),50),{walker},go.id,30,undefined,z=>{if(z>-268){if(walker.seen&&Number.isNaN(seen))seen=z;solid||=walker.present}});
+      return {seen,solid};
+    };
+    const on=shown(true);
+    expect(on.seen).toBeLessThan(-40);
+    expect(on.seen,'over 200 m off').toBeGreaterThan(-100);
+    expect(on.solid,'there to be given way to').toBe(false);
+    expect(shown(false).seen,'one whose way begins in the road').toBeNaN();
   });
 
   it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{

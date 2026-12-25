@@ -45,7 +45,7 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Enniskillen: Irvinestown Road and Lower Chanterhill Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:702.6,z:-384.6,headingDeg:214},
   through:pts([[704,-389],[657,-340],[516,-247],[290,-140],[188,-214],[97,-277],[24,-216],[1,-147],[-38,-149],[-124,-314],[-313,-455],[-413,-537],[-507,-663],[-603,-795],[-603,-795],[-507,-663],[-413,-537],[-313,-455],[-124,-314],[-38,-149],[1,-147],[24,-216],[97,-277],[188,-214],[290,-140],[516,-247],[657,-340]]),
-  shifts:[{from:p(383.2,-127.4),to:p(368.3,-127.3),left:-0.35},{from:p(-285.9,-438.1),to:p(-307.9,-449.9),left:.5},{from:p(-3.8,-135.0),to:p(-24.4,-105.6),left:1.6}],
+  shifts:[{from:p(383.2,-127.4),to:p(368.3,-127.3),left:-0.35},{from:p(-285.9,-438.1),to:p(-310.5,-451.3),left:0.64},{from:p(-3.8,-135.0),to:p(-24.4,-105.6),left:1.6}],
   actors:[
     {id:'coa-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(COA_ROUNDABOUT_CAR)},
     {id:'chanterhill-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHANTERHILL_PEDESTRIAN)},

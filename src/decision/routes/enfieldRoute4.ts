@@ -157,7 +157,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(651.2,624.3)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Green Street lights.'},
         line:{pause:{kind:'stop',at:p(656.6,653.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(656.6,653.6)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        clear:{pause:{kind:'stop',at:p(656.6,653.6)},lights:'red',frame:{yaw:-20,pitch:30},state:'Waiting at the lights. They have turned green.'}
       },
       stages:[
         {
