@@ -4,11 +4,12 @@ import type {StreetLayout} from './streetscape';
 import {nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {Spots} from './spots';
-import {nearRoad,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {all,type Steps} from './steps';
+import {nearRoad,roadsNear,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
 import {hides,lightViews,type LightView} from './lightView';
-import {layoutRoundabouts} from './roundaboutLayout';
+import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
 import {toLine} from './roadParts';
 import {meetsRing,roundaboutRings} from './roundabouts';
 
@@ -138,7 +139,7 @@ export function limitChangeInto(location:Location,road:Location['roads'][number]
   if(!mph)return null;
   const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
   const into=leaving(road,atEnd);
-  const others=location.roads.flatMap(o=>o===road?[]:[false,true].flatMap(e=>{
+  const others=roadsNear(location.roads,end.x,end.z).flatMap(o=>o===road?[]:[false,true].flatMap(e=>{
     const p=e?o.centreline.at(-1)!:o.centreline[0]!;
     return Math.hypot(p.x-end.x,p.z-end.z)<3?[{road:o,out:leaving(o,e)}]:[];
   }));
@@ -153,7 +154,8 @@ export function limitChangeInto(location:Location,road:Location['roads'][number]
   return higher?higher.road:null;
 }
 
-export function layoutSignage(location:Location,layout:StreetLayout|null):SignPlan{
+export const layoutSignage=(location:Location,layout:StreetLayout|null):SignPlan=>all(signageSteps(location,layout));
+export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<SignPlan>{
   const plan:SignPlan={panels:[],shelters:[],canopies:[],colliders:[]};
   const lamps=layout?.lamps??[],trees=layout?.trees??[],stops=layout?.town?.busStops??[];
   const buildings=location.buildings;
@@ -189,12 +191,13 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const junction=location.junctions.find(j=>Math.hypot(j.position.x-end.x,j.position.z-end.z)<=j.radius+2);
       if(junction){ends.push({road,at:junction.position,into,key:`${junction.id}:${road.name}`,clearFrom:junction.radius+2.5});continue}
       // A side road's mouth on another, differently named road.
-      const main=location.roads.find(r=>r.id!==road.id&&r.name!==road.name&&nearRoad(r,end.x,end.z,roadHalfWidth(r)+.5)&&sampleRoad(r,end.x,end.z).distance<=roadHalfWidth(r)+.5);
+      const main=roadsNear(location.roads,end.x,end.z).find(r=>r.id!==road.id&&r.name!==road.name&&nearRoad(r,end.x,end.z,roadHalfWidth(r)+.5)&&sampleRoad(r,end.x,end.z).distance<=roadHalfWidth(r)+.5);
       if(main)ends.push({road,at:end,into,key:`${main.id}:${road.name}`,clearFrom:roadHalfWidth(main)+pavementWidthAt(main,sampleRoad(main,end.x,end.z).along,1)+.8});
     }
   }
   const placed=new Set<string>();
   for(const e of ends){
+    yield;
     if(placed.has(e.key))continue;
     const text=e.road.name!;
     const width=Math.min(2.6,Math.max(1.3,text.length*.13+.4));
@@ -258,7 +261,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
         const c={x:p.x+l.x*off,z:p.z+l.z*off};
         if(!onPavement(c)||!offRoad(c,.4)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1)||hidesLight(c,p.dir,size,SIGN_BOTTOM,SIGN_BOTTOM+size))continue;
         // Not on a corner: well back from every other road's kerb, where a turning car could clip the post.
-        if(location.roads.some(o=>o!==road&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+2.5))continue;
+        if(location.roads.some(o=>o!==road&&nearRoad(o,c.x,c.z,roadHalfWidth(o)+2.5)&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+2.5))continue;
         const y=height(c);
         plan.panels.push({id,face,x:c.x,y:y+SIGN_BOTTOM+size/2,z:c.z,normal:{x:-p.dir.x,z:-p.dir.z},width:size,height:size,
           twoSided:false,round:shape==='round',...(shape==='round'?{}:{shape}),
@@ -270,7 +273,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     return false;
   };
   // STOP and GIVE WAY signs, beside the line, where the map has one (unsigned give way lines have none).
+  yield;
   for(const m of junctionMouths(location)){
+    yield;
     if(!m.signed)continue;
     // (On its left; where the corner, a building or a lamp leaves no room there, on its right.)
     for(const side of [1,-1] as const)if(standing(`${m.id}-sign`,{kind:m.kind},m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8,10,12],m.kind==='stop'?OCTAGON:TRIANGLE,
@@ -280,6 +285,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // Speed limit signs where one road runs on into another with a different mapped limit, facing traffic entering it
   // (both sides of the road on a two-way road, as terminal signs are).
   for(const road of location.roads){
+    yield;
     const mph=road.speedLimitMph;
     if(!mph)continue;
     const length=roadLength(road);
@@ -311,8 +317,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
 
   // ---- Roundabouts bigger than a mini (roundaboutLayout.ts): a keep-left sign on each splitter's nose, chevrons on
   // the island facing each way in, and the warning sign on the approach. ----
-  const {islands,bollards}=layoutRoundabouts(location);
-  for(const b of bollards){
+  const rounds=layoutRoundabouts(location),{islands}=rounds;
+  for(const b of standingBollards(location,rounds)){
     plan.panels.push({id:`${b.id}-keep-left`,face:{kind:'keep-left'},x:b.at.x,y:b.y+KEEP_LEFT_BOTTOM+KEEP_LEFT/2,z:b.at.z,
       normal:{x:-b.travel.x,z:-b.travel.z},width:KEEP_LEFT,height:KEEP_LEFT,twoSided:false,round:true,
       posts:[{x:b.at.x,z:b.at.z,y:b.y,height:KEEP_LEFT_BOTTOM,radius:BOLLARD}],
@@ -370,7 +376,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // on the road side of a store set back behind its car park (and of a named church or school), a chemist's green
   // cross and a pub's hanging sign. ----
   const byId=new Map(location.buildings.map(b=>[b.id,b]));
-  for(const t of layout?.town?.buildings??[]){
+  for(const [i,t] of (layout?.town?.buildings??[]).entries()){
+    if(i%50===0)yield;
     const b=byId.get(t.id);
     const name=b?.name;
     if(!b||!name)continue;

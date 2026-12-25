@@ -238,7 +238,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-8.4,-845.6),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(110.5,-884.1),delay:0}],
+      starts:[{actor:'oncoming-car',at:p(46.7,-860.4),delay:0}],
       lights:p(87.4,-875.5),lightsAll:true,
       endAt:p(155.5,-872.4),
       // The junction, East Meadway opposite, where the oncoming car comes from, and the mouth of Mackadown Lane.

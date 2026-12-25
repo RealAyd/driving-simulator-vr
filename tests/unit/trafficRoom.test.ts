@@ -60,3 +60,11 @@ describe('An everyday car meeting the learner\'s car',()=>{
     expect(r.gap).toBeGreaterThan(.32);
   },120_000);
 });
+
+it('the gap between two cars is the shortest there is, corner to corner too',()=>{
+  const car=(x:number,z:number,heading=0)=>({x,z,heading,halfWidth:.9,halfLength:2});
+  expect(gapBetween(car(0,0),car(2.1,0))).toBeCloseTo(.3,6);
+  expect(gapBetween(car(0,0),car(0,-4.5))).toBeCloseTo(.5,6);
+  expect(gapBetween(car(0,0),car(2.1,-4.4))).toBeCloseTo(.5,6);
+  expect(gapBetween(car(0,0),car(1.5,-1,.4))).toBe(0);
+});

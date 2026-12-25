@@ -215,7 +215,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-304.8,-137.1),
       // (Set going as the car comes down Cray Road, so it comes round whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(-316.7,-108.9),delay:0}],
+      starts:[{actor:'ring-car',at:p(-283.3,-173.8),delay:0}],
       endAt:p(-339.3,71.3),
       // The entry, the roundabout's north side and the slip road, where the black car comes from, Edgington Way, where
       // it goes, and the car's way round the east and south sides to Sevenoaks Way.
@@ -472,7 +472,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(531.2,-213.5),
       // (Set going as the car comes along Edgington Way, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'ruxley-car',at:p(503.3,-204.2),delay:0}],
+      starts:[{actor:'ruxley-car',at:p(470.6,-187.4),delay:0}],
       endAt:p(563.6,-248.7),
       // The entry, the roundabout's south side and Sandy Lane, where the green car comes from, the exit on to Maidstone
       // Road, and the north side, where the green car goes.
