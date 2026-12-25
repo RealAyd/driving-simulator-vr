@@ -82,6 +82,8 @@ interface Driver{
   /** The turn at the end of this road, or the one it is coming out of (null: none there); by way of a short piece of road
    * between the two, where the corner is at one end of that and the road carries on at the other. */
   bend?:{from:Leg;via?:Leg|undefined;to:Leg;turn:Bend|null}|undefined;
+  /** The way it came: its way through the junction before this road, the road before that, and so on (the last few). */
+  came?:Leg[]|undefined;
   /** The way on at the end of this road, chosen in good time before it (to signal for it). */
   upcoming?:Leg|null|undefined;
   /** The signal for the turn coming up (worked out with the way on; kept round a roundabout). */
@@ -165,6 +167,8 @@ const PULL_IN=4;
 const NARROW=5.8;
 /** Backing up out of the learner's way: this fast (m/s), at most this far (m). */
 const BACK_SPEED=1.6,BACK_MAX=45;
+/** How many pieces of the way it came a car can back over (roads, and ways through junctions). */
+const CAME_BY=6;
 /** Parked cars this far ahead (metres) are passed: the car eases out this fast (m/s sideways) to clear them. */
 const PASS_AHEAD=24,SIDEWAYS=1.3;
 /** Behind its lane where the lane moves over, a car gains on it by this much (m/s). */
@@ -2539,6 +2543,7 @@ export class Traffic implements SimModule{
           if(this.bending(d))d.lat+=laneAt(d.next,0)-d.leg.lane;
           // (Off the junction: a roundabout's signal is kept until the car has left it.)
           if(car.kind==='bus'){d.past=[d.leg,...d.past??[]].slice(0,3);if(d.bend?.turn)d.outOf=d.bend}
+          d.came=[d.leg,...d.came??[]].slice(0,CAME_BY);
           d.leg=d.next;d.next=null;d.s=over;d.deadEnd=undefined;d.atLine=undefined;d.ringEdge=undefined;d.signal=undefined;
           if(d.leg.then){d.upcoming=d.leg.then;d.signal=this.signalFor(d.leg,d.upcoming)}
           continue;
@@ -2551,6 +2556,7 @@ export class Traffic implements SimModule{
         if(!next){if(this.seen(car.pose.position,learner)){d.s=d.leg.lengths.at(-1)!;car.speed=0;break}car.visible=false;break}
         const laneIn=laneAt(d.leg,d.leg.lengths.at(-1)!),turning=this.bending(d);
         if(car.kind==='bus')d.past=[d.leg,...d.past??[]].slice(0,3);
+        d.came=[d.leg,...d.came??[]].slice(0,CAME_BY);
         d.next=next;d.leg=d.via?.to===next?d.via.leg:this.connector(d.leg,next);d.via=undefined;d.s=over;d.deadEnd=undefined;d.atLine=undefined;d.ringEdge=undefined;
         // (Round a roundabout: signalling right while going past the exits before its own, as on the way to it.)
         if(!d.leg.ring)d.signal=undefined;
@@ -2892,6 +2898,35 @@ export class Traffic implements SimModule{
     const b=d.bend;
     return !!b?.turn&&!b.via&&b.to===d.leg&&!!b.from.road&&b.turn.middle<.1&&d.s<b.turn.after&&b.from.lengths.at(-1)!>BACK_MAX;
   }
+  /** Back at the start of a piece of road, or of its way through a junction: on to the end of the one it came by. (Pieces of a few
+   * metres are common at junctions: a bus half a metre on to its road had nowhere to back to. Brentwood 1, King's Road.) */
+  private backsOver(d:Driver):boolean{
+    const before=d.came?.[0];
+    if(!before)return false;
+    const turn=this.cameRound(d);
+    // (Off a corner: only along the curve it came round.)
+    return !turn||!!this.bending(d)&&!d.bend!.via;
+  }
+  /** The corner a car came round on to its road, if any: from the road before, by its way through the junction. */
+  private cameRound(d:Driver):Bend|null{
+    const [by,from]=d.came??[];
+    return d.leg.road&&by&&!by.road&&!by.ring&&!by.inLane&&from?.road?this.bend(from,d.leg,d.car):null;
+  }
+  private backOver(d:Driver):void{
+    const [before,...rest]=d.came!,on=d.leg,end=before!.lengths.at(-1)!,turning=!!this.bending(d);
+    if(on.road){
+      if(before!.ring||before!.inLane)d.lat-=laneAt(on,0);
+      if(turning)d.lat-=laneAt(on,0)-before!.lane;
+      d.next=on;d.upcoming=undefined;d.via=undefined;
+    }else{
+      if(on.ring||on.inLane)d.lat+=laneAt(before!,end);
+      if(turning)d.lat-=on.lane-laneAt(before!,end);
+      d.upcoming=d.next;d.next=null;d.via=d.upcoming?{to:d.upcoming,leg:on}:undefined;
+    }
+    d.leg=before!;d.s=end;d.came=rest;if(!turning)d.bend=undefined;d.deadEnd=undefined;d.atLine=undefined;d.ringEdge=undefined;
+    d.signal=d.leg.road&&d.upcoming?this.signalFor(d.leg,d.upcoming):undefined;
+    if(d.past)d.past=d.past.slice(1);
+  }
   /**
    * Backing up out of the way of one met face to face where neither could get by (a narrow street, parked cars):
    * slowly back along its way until there is a clear stretch of kerb beside it to tuck in to, with room in front for
@@ -2903,7 +2938,13 @@ export class Traffic implements SimModule{
     // (Back at the start of its road: on round the corner it came by, from the end of the road before, the same spot.)
     if(d.s<.001&&this.backsRound(d)){
       const {from,to}=d.bend!,end=from.lengths.at(-1)!;
-      d.s=end;d.lat+=laneAt(from,end)-laneAt(to,0);d.leg=from;d.upcoming=to;d.next=null;d.atLine=undefined;d.signal=this.signalFor(from,to);
+      d.s=end;d.lat+=laneAt(from,end)-laneAt(to,0);d.leg=from;d.upcoming=to;d.next=null;d.atLine=undefined;d.signal=this.signalFor(from,to);d.came=undefined;
+    }
+    else if(d.s<.001&&this.backsOver(d))this.backOver(d);
+    // (Back to where the curve it came round ends: along that from here.)
+    else if(!this.bending(d)){
+      const turn=this.cameRound(d);
+      if(turn&&d.s<turn.after&&d.s>turn.after-.1)d.bend={from:d.came![1]!,to:d.leg,turn};
     }
     const s0=d.s,lat0=d.lat,moved0=b.moved,wasPose=car.pose;
     const them=this.other(b.for,learner);
@@ -2915,7 +2956,7 @@ export class Traffic implements SimModule{
     const facing=!!them&&Math.cos(them.pose.heading-car.pose.heading)<-.5;
     const clear=facing?room>6+(b.extra??0)&&this.roomToPass(d,10+(b.extra??0)):room>4+(b.extra??0)&&b.moved>=3;
     // (Back along the way it came: its road, or its way through a junction.)
-    let stuck=d.s<=.5&&!this.backsRound(d)||b.moved>=BACK_MAX||!!b.touching;
+    let stuck=d.s<=.5&&!this.backsRound(d)&&!this.backsOver(d)||b.moved>=BACK_MAX||!!b.touching;
     for(const o of this.drivers){
       if(o===d||!o.car.visible)continue;
       const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z,side=Math.abs(dx*fwd.z-dz*fwd.x);

@@ -111,3 +111,36 @@ it("face to face with a scenario's own car it holds up, one backs for it, in sig
   expect(d.car.visible).toBe(true);
   expect(d.s).toBeLessThan(42);
 },60_000);
+
+it('one just on to a road backs on over the way it came, and drives on the same way after (Brentwood 1, King\'s Road: a bus with half a metre behind it)',async()=>{
+  type P={x:number;z:number};type Leg={road:unknown;points:P[];lengths:number[];lane:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='guildford-1')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:0};
+  const own={id:'white-car',pose:{position:{x:0,y:0,z:0},heading:0},speed:0,halfLength:2.15,halfWidth:.9,ahead:()=>[]};
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,careful:true,oncoming:true,range:20_000,others:()=>[own]}) as unknown as
+    {location:{roads:Array<{oneway?:boolean}>};drivers:Array<Record<string,unknown>&{s:number;leg:Leg;car:{id:string;visible:boolean;speed:number;pose:{position:P;heading:number}}}>;probe(r:unknown,dir:1|-1):Leg;
+      waysOn(l:Leg,kind:string):Array<{make():Leg}>;connector(a:Leg,b:Leg):Leg;bend(a:Leg,b:Leg,car:unknown):{after:number}|null;place(d:unknown):void;fixedUpdate(dt:number):void;retire(id:string,inView?:boolean,by?:string):void};
+  const d=traffic.drivers[0]!,at=()=>({...d.car.pose.position}),apart=(a:P,b:P)=>Math.hypot(a.x-b.x,a.z-b.z);
+  const ways=traffic.location.roads.flatMap(r=>(r.oneway?[1] as const:[1,-1] as const).map(dir=>traffic.probe(r,dir))).filter(l=>l.lengths.at(-1)!>25)
+    .flatMap(first=>traffic.waysOn(first,'car').map(o=>({first,next:o.make()}))).filter(w=>w.next.lengths.at(-1)!>25).slice(0,16);
+  expect(ways.length).toBeGreaterThan(3);
+  let over=0;
+  for(const {first,next} of ways){
+    // (Round a corner, from where its curve ends.)
+    const turn=traffic.bend(first,next,d.car);
+    Object.assign(d,{leg:next,s:turn?turn.after+.05:.4,lat:next.lane,next:null,upcoming:undefined,via:undefined,bend:undefined,came:[traffic.connector(first,next),first],backing:undefined,yieldTo:undefined,asked:undefined,leaving:undefined,waited:0,goes:undefined});
+    d.car.speed=0;d.car.visible=true;traffic.place(d);
+    const {position:p,heading:h}=d.car.pose,was=at(),ahead=(m:number)=>({position:{x:p.x+Math.sin(h)*m,y:0,z:p.z-Math.cos(h)*m},heading:h+Math.PI});
+    own.pose=ahead(6.5);learner.pose=ahead(14);
+    traffic.retire(d.car.id,true,'white-car');
+    let before=at(),jump=0;
+    const run=(steps:number,until=()=>false)=>{for(let i=0;i<steps&&!until();i++){traffic.fixedUpdate(1/60);const q=at();jump=Math.max(jump,apart(before,q));before=q}};
+    run(240);
+    // (On a corner the other is soon out of its way: a little back does.)
+    if(d.leg!==next){over++;expect(apart(was,at()),'metres back').toBeGreaterThan(5)}
+    // (And on again, the other gone.)
+    own.pose={position:{x:9000,y:0,z:9000},heading:0};
+    run(1200,()=>d.leg===next&&d.s>(turn?.after??0)+2);
+    expect(jump,'in a step').toBeLessThan(.12);
+  }
+  expect(over,'back off its road').toBeGreaterThan(0);
+},120_000);
