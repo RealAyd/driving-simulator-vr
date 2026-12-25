@@ -7,7 +7,7 @@ import {buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../s
 import {CAR_MODELS,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
 import {shopfrontVariant} from '../../src/assets/ukShopfronts';
 import {REGIONS,type RegionName} from '../../src/world/sceneryTextures';
-import {areaOf} from '../../src/world/roadGeometry';
+import {areaOf,insidePolygon} from '../../src/world/roadGeometry';
 import {convexPieces,sharedArea} from '../../src/world/polygons';
 import {locationFromMap} from '../../src/generator/area';
 import landmarks from '../../content/landmarks.json';
@@ -185,6 +185,15 @@ describe('the shop at a petrol station',()=>{
     const t=station({});
     expect(t).toMatchObject({levels:1,roof:'flat'});expect(t.height).toBeLessThan(5);
     expect(facesOf(buildingGeometry(t).detail,'window').flat().every(p=>p[1]!<3)).toBe(true);
+  });
+  it('stands on a forecourt that reaches its road, not on grass, and once',()=>{
+    const pump=(x:number)=>({kind:'fuel-station',position:{x,z:-18},facingDeg:180});
+    const l=place([],{furniture:[pump(6),pump(9)]});rightBuildings(l,null);
+    expect(l.furniture).toHaveLength(1);
+    expect(l.areas).toHaveLength(1);
+    for(const p of [{x:0,z:-21},{x:12,z:-15},{x:6,z:-5.3},{x:6,z:-28}])expect(insidePolygon(p,l.areas[0]!.polygon),JSON.stringify(p)).toBe(true);
+    const paved=place([],{furniture:[pump(6)],areas:[{kind:'yard',polygon:box(-20,30,-40,-4)}]});rightBuildings(paved,null);
+    expect(paved.areas).toHaveLength(1);
   });
   it('unless the map gives its storeys, or it is one of a row',()=>{
     expect(station({heightSource:'map-levels'}).levels).toBe(3);

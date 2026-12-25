@@ -1,11 +1,11 @@
 import type {Building,Location,Vec2} from '../contracts';
-import {areaOf} from './roadGeometry';
+import {areaOf,insidePolygon,surfaceAt} from './roadGeometry';
 import {convexPieces,cutToSide,distanceToOutline,sharedArea} from './polygons';
 
 /**
  * The map's buildings put right as a place opens, before anything is laid out from them: what the map marks as a church,
  * a chimney, a tank or a castle's tower and the place's file has as a home or a shop (content/landmarks.json); houses a
- * slip in the data made as tall as towers; and two outlines on the same ground.
+ * slip in the data made as tall as towers; two outlines on the same ground; and a petrol station on a lawn.
  */
 export interface Landmarks{
   /** OpenStreetMap ids of the places of worship, several to a line. */
@@ -22,10 +22,42 @@ export const loadLandmarks=():Promise<Landmarks|null>=>import('../../content/lan
 const baseId=(id:string)=>id.split('-',2).join('-');
 
 export function rightBuildings(location:Location,landmarks:Landmarks|null):void{
+  layForecourts(location);
   if(!location.buildings.length)return;
   if(landmarks)nameLandmarks(location.buildings,landmarks);
   lowerHouses(location.buildings);
   location.buildings=partOverlaps(location.buildings);
+}
+
+/** A petrol station's forecourt (metres): how wide along the road, how far behind the pumps, and the furthest it reaches to a
+ * road; and two stations this near each other are one, mapped twice. */
+const FORECOURT={wide:26,behind:12,reach:30,same:12};
+/** Its canopy (signage.ts), to see what is under it. */
+const CANOPY={length:14,width:8};
+
+/** Tarmac under each petrol station's pumps and out to its road, where the map says nothing of the ground there. */
+function layForecourts(location:Location):void{
+  const HARD=new Set(['paved','yard','parking','street','access']),stations:Location['furniture']=[];
+  location.furniture=location.furniture.filter(f=>{
+    if(f.kind!=='fuel-station')return true;
+    if(stations.some(o=>Math.hypot(o.position.x-f.position.x,o.position.z-f.position.z)<FORECOURT.same))return false;
+    stations.push(f);return true;
+  });
+  if(!stations.length)return;
+  const hard=location.areas.filter(a=>HARD.has(a.kind)).map(a=>a.polygon);
+  for(const f of stations){
+    const t=f.facingDeg*Math.PI/180,road={x:Math.sin(t),z:-Math.cos(t)},side={x:-road.z,z:road.x};
+    const at=(along:number,out:number):Vec2=>({x:f.position.x+side.x*along+road.x*out,z:f.position.z+side.z*along+road.z*out});
+    let under=0;
+    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const p=at(i*CANOPY.length/5,j*CANOPY.width/5);if(surfaceAt(location,p.x,p.z)||hard.some(a=>insidePolygon(p,a)))under++}
+    if(under>=13)continue;
+    let edge=0;
+    while(edge<FORECOURT.reach&&!surfaceAt(location,at(0,edge).x,at(0,edge).z))edge+=.5;
+    // (No road that way: the pumps' own ground.)
+    if(edge>=FORECOURT.reach)edge=CANOPY.width;
+    const w=FORECOURT.wide/2;
+    location.areas.push({kind:'access',polygon:[at(-w,edge+.5),at(w,edge+.5),at(w,-FORECOURT.behind),at(-w,-FORECOURT.behind)]});
+  }
 }
 
 function nameLandmarks(buildings:Building[],{churches,structures,towers}:Landmarks):void{

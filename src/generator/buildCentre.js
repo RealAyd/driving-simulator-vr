@@ -226,10 +226,10 @@ const businessOf=t=>{
 };
 const buildings=[];
 // Places of worship: most are mapped as a plain building=yes, and what they are only in another tag. (Worship in a house,
-// a shop or a school looks like that.)
+// a shop or a school looks like that, but a 'house' called St James' Church is one.)
 const WORSHIP=new Set(['church','chapel','cathedral','mosque','temple','synagogue','kingdom_hall','place_of_worship','meeting_house','gurdwara','shrine','gospel_hall']);
 const OTHER_SORT=new Set(['house','detached','terrace','train_station','industrial','commercial','retail','university','school','warehouse','office','apartments']);
-const isWorship=t=>WORSHIP.has(t.building)||t.amenity==='place_of_worship'&&!OTHER_SORT.has(t.building);
+const isWorship=t=>WORSHIP.has(t.building)||t.amenity==='place_of_worship'&&(!OTHER_SORT.has(t.building)||/^(house|detached)$/.test(t.building)&&/\b(church|chapel)\b/i.test(t.name??''));
 // What is no house at all, and what it is drawn as (tools/centres/real/landmarks.py has the same list).
 const STRUCTURE={chimney:'chimney',cooling_tower:'chimney',storage_tank:'tank',gasometer:'tank',water_tower:'tank',silo:'silo',obelisk:'column',
   ...Object.fromEntries(['tower','windmill','lighthouse','monument','memorial','castle','castle_wall','fort','ruins','city_gate','gatehouse','martello_tower','clock_tower','bell_tower'].map(k=>[k,'masonry']))};

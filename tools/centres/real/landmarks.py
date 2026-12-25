@@ -12,9 +12,9 @@ OpenStreetMap API, by building id, for every named or tall building; ADD and TOW
 import argparse, collections, glob, gzip, json, math, os, re, subprocess, time
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-NAMED = re.compile(r"\b(church|chapel|cathedral|minster|kirk|capel|eglwys|eaglais|tabernacle?|masjid|mosque|islamic|muslim|gurdwara|mandir|temple|synagogue|kingdom hall|meeting house|salvation army|priory|abbey|baptist|methodist|evangelical|pentecostal|gospel|presbyterian|congregational|united reformed|christadelphian|quaker|st\.?|saint|saints|sant|our lady|holy|sacred|parish|trinity|christ|bethel|ebenezer|zion|sion|jesus|god|assembly|bethany|elim|faith|worship|bethesda|jehovah'?s?|spiritualist|castle|tower|gate|monument|memorial|mill|gaol|keep|bastion|cross|obelisk|chimney|windmill|lighthouse|ruins?)\b", re.I)
+NAMED = re.compile(r"\b(church|chapel|cathedral|minster|kirk|capel|eglwys|eaglais|tabernacle?|masjid|mosque|islamic|muslim|gurdwara|mandir|temple|synagogue|kingdom hall|meeting house|salvation army|priory|abbey|baptist|methodist|evangelical|pentecostal|gospel|presbyterian|congregational|united reformed|christadelphian|quaker|st\.?|saint|saints|sant|our lady|holy|sacred|parish|trinity|christ|bethel|ebenezer|zion|sion|jesus|god|assembly|bethany|elim|faith|worship|bethesda|jehovah'?s?|spiritualist|christian|buddhist|unitarian|apexchurch|friends|fellowship|castle|tower|gate|monument|memorial|mill|gaol|keep|bastion|cross|obelisk|chimney|windmill|lighthouse|ruins?)\b", re.I)
 WORSHIP = {'church', 'chapel', 'cathedral', 'mosque', 'temple', 'synagogue', 'kingdom_hall', 'place_of_worship', 'meeting_house', 'yes;church', 'gurdwara', 'shrine', 'gospel_hall'}
-# Worship in a building of another sort looks like that sort.
+# Worship in a building of another sort looks like that sort (but a 'house' called St James' Church is one).
 OTHER_SORT = {'house', 'detached', 'terrace', 'train_station', 'industrial', 'commercial', 'retail', 'university', 'school', 'warehouse', 'office', 'apartments'}
 KIND = {'chimney': 'chimney', 'cooling_tower': 'chimney', 'storage_tank': 'tank', 'gasometer': 'tank', 'water_tower': 'tank', 'silo': 'silo', 'obelisk': 'column',
         **{k: 'masonry' for k in ('tower', 'windmill', 'lighthouse', 'monument', 'memorial', 'castle', 'castle_wall', 'fort', 'ruins', 'city_gate', 'gatehouse', 'martello_tower', 'clock_tower', 'bell_tower')}}
@@ -70,7 +70,7 @@ if __name__ == '__main__':
         t = have.get(i) or {}; k = 'osm-' + i; b = t.get('building')
         if k in structures or k in LEAVE_OUT: continue
         use, name, height, guessed, area = B[k][0]
-        if (t.get('amenity') == 'place_of_worship' and b not in OTHER_SORT) or b in WORSHIP:
+        if (t.get('amenity') == 'place_of_worship' and (b not in OTHER_SORT or b in ('house', 'detached') and re.search(r'\b(church|chapel)\b', name or '', re.I))) or b in WORSHIP:
             if any(u != 'church' for u, *_ in B[k]): churches.append(k)
             continue
         kind = structure(t, name)
