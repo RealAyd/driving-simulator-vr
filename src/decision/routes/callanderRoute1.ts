@@ -45,7 +45,7 @@ export const CALLANDER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Callander: Main Street and Stirling Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-555,z:151.5,headingDeg:16},
   through:pts([[-508.7,-24.9],[-350.4,-79.2],[-50.5,56.2],[347.9,243.5],[537.4,258.8],[519.3,167.1],[209.7,101.3],[51.7,59.7],[-100,35.1],[-380.6,-93.7],[-508.7,-24.9],[-538.2,100.6]]),
-  shifts:[{from:p(-185.8,-3.6),to:p(-162.7,5.9),left:0.5}],
+  shifts:[{from:p(-185.8,-3.6),to:p(-159.9,7.0),left:0.65}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'stirling-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STIRLING_PEDESTRIAN)},
