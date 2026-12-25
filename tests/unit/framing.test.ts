@@ -59,6 +59,14 @@ describe('the picture at a question',()=>{
   const sees=(shot:Shot,p:{x:number;y:number;z:number},free:Free,l:Lens)=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top?q:null};
   const high=(shot:Shot,at:{x:number;z:number},l:Lens,h:number,foot=0,top=1.7)=>{const u=lensOf(shot,l),e=shotEye(shot),q=(y:number)=>onScreen(e,shot.look,{...at,y},u)!.y;return (q(top)-q(foot))*h/2};
 
+  it('keeps a lamp post right at the camera out of the picture, though it covers nobody (Tilbury 1, the mini-roundabout: a bar from top to bottom)',()=>{
+    const [,free,l]=SCREENS[1]!,at={x:6,z:-14},frame={yaw:0,pitch:26},bare=frameQuestion(frame,{at},free,l)!,eye=shotEye(bare);
+    const post:Tall={x:eye.x-1.6,z:eye.z-3.5,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true};
+    const bar=(s:Shot)=>[.3,1.5,3,4.5,6].some(y=>{const q=onScreen(shotEye(s),s.look,{x:post.x,y,z:post.z},lensOf(s,l));return !!q&&Math.abs(q.x)<1&&q.y>free.bottom&&q.y<free.top});
+    expect(bar(bare)).toBe(true);
+    expect(bar(frameQuestion(frame,{at},free,l,[post])!)).toBe(false);
+  });
+
   it('draws what is far off closer: someone 45 m away on an upright phone is big enough to make out, the car still whole',()=>{
     const [,free,l]=SCREENS[1]!,at={x:-4,z:-45},shot=frameQuestion({yaw:0,pitch:28},{at},free,l)!;
     expect(high(shot,at,l,844)).toBeGreaterThan(15);
@@ -107,12 +115,5 @@ describe('what can stand before a road user',()=>{
     expect(r).toMatchObject({x:6,z:4,halfWidth:6,halfDepth:4});expect(r!.from).toBeLessThan(6);
     // (From a camera above the eaves, over the roof, to the street beyond; and over the stacks.)
     expect(standsBetween({x:6,y:9,z:12},{x:6,y:1,z:-14},[r!])).toBe(true);expect(standsBetween({x:6,y:20,z:12},{x:6,y:14,z:-4},[r!])).toBe(false);
-  });
-  it('a lamp post close to the camera is not left as a bar across the picture',()=>{
-    const frame={yaw:0,pitch:26},at={x:-3,z:-24},[,free,l]=SCREENS[0]!,subject={at,up:[2.2,3] as const,way:[{x:0,z:-4}]},bare=frameQuestion(frame,subject,free,l)!,e=shotEye(bare);
-    const post:Tall={x:e.x*.6+1,z:e.z*.6,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},shot=frameQuestion(frame,subject,free,l,[post])!,eye=shotEye(shot);
-    expect(Math.hypot(post.x-e.x,post.z-e.z)).toBeLessThan(6);
-    const across=(s:Shot)=>{const c=shotEye(s);return Math.hypot(post.x-c.x,post.z-c.z)<6&&[1.5,3,4.5].some(y=>{const q=onScreen(c,s.look,{x:post.x,y,z:post.z},lensOf(s,l));return !!q&&Math.abs(q.x)<1&&Math.abs(q.y)<1})};
-    expect(across(bare)).toBe(true);expect(across(shot)).toBe(false);expect(eye).toBeTruthy();
   });
 });

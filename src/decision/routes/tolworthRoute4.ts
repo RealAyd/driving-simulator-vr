@@ -500,7 +500,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(626.7,226.5),
       starts:[],
       // (A crossroads: its stop lines and crossings are one set, held together.)
-      lights:p(527.2,178.6),lightsAll:true,
+      lights:p(548.9,191),lightsAll:true,
       endAt:p(498.9,171.3),
       // The junction, and Ewell Road past it.
       quiet:[{x:527,z:179,radius:30},{x:500,z:170,radius:18}],

@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on New Lane. They are red.'}},
   'malton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(136.4,366.6)},when:{actor:'malton-car',at:p(150.5,369.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'monks-cross-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(247.4,-342.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(226.1,-387.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'monks-cross-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(246,-347.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(230.4,-389.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Monks Cross Drive, the crossing just ahead.'}}
 };
 
@@ -130,7 +130,7 @@ export const YORK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-282.2,-341.9),
       quiet:[{x:-232,z:-345,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-170.4,-345.9)},when:{actor:'jockey-pedestrian',at:p(-232.0,-340.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-187.5,-346.4)},when:{actor:'jockey-pedestrian',at:p(-232.3,-345.1)},frame:{yaw:0,pitch:28},
           state:'On Jockey Lane.'},
         held:{pause:{kind:'stop',at:p(-215.4,-346.0)},when:{actor:'jockey-pedestrian',at:p(-232.8,-352.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

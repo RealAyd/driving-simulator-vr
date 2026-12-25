@@ -70,8 +70,8 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:676,z:-71,radius:18},{x:712,z:-67,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(666.0,-55.7)},frame:{yaw:0,pitch:22},state:'On the test centre\'s road, Langdon Road ahead.'},
-        line:{pause:{kind:'stop',at:p(675.7,-70.9)},when:{actor:'langdon-right-car',at:p(711.6,-66.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(675.7,-70.9)},when:{actor:'langdon-right-car',at:p(665.1,-90.4)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(675.7,-70.9)},when:{actor:'langdon-right-car',at:p(711.6,-66.8)},frame:{yaw:-60,pitch:26},state:'At the end of the road.'},
+        clear:{pause:{kind:'stop',at:p(675.7,-70.9)},when:{actor:'langdon-right-car',at:p(665.1,-90.4)},frame:{yaw:-10,pitch:26},state:'Still at the end of the road.'}
       },
       stages:[
         {

@@ -330,6 +330,8 @@ def run(path, con, dry=False, complete=False):
         if use == 'residential' and area < 130 and (levels > 5 or how == 'reference-estimated' and h > 2.5 * short) and not any(
                 items[k] is not i and items[k]['g'].area >= 130 and ((items[k]['h'] or 0) > 9 or (items[k]['b'] or {}).get('levels', 2) > 3) for k in placed.query(g.buffer(.4), 'intersects')):
             levels, height, how = 2, 0, 'estimated'
+        # Nor is a garden shed or a garage (as src/world/rightBuildings.ts has it in the places made before).
+        if use == 'utility' and not given and levels == 1 and not (i['title'] or (b or {}).get('name')) and area < 200: height = min(height, 3.2 if area < 60 else 6)
         if use == 'structure' and not given: height = height or max(h or 0, min(20, max(8, 2.8 * math.sqrt(area))))
         if not height: height = levels * 3 + (1.4 if use == 'residential' else .6)
         height = r2(max(2, min(200, height)))

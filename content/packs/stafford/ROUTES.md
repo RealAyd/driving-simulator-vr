@@ -119,7 +119,9 @@ left at its end into Greyfriars Way, and back to the centre.
 | 5 | Move off | A cyclist coming along Mahogany Drive from behind, past the car | Mirror and blind spot, wait; again, go |
 | 6 | The end of Timberfields Road, right on to Doxey Road | A blue car coming along Doxey Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 7 | Doxey roundabout from Doxey Road, first exit, left on to Pans Road | A silver car coming round from Doxey Road (from Broad Eye), on the right, off up Pans Road | Mirrors, signal left; look right, give way; look right again, go |
-| 8 | The end of Greyfriars Place, left into Greyfriars Way | A yellow car coming along the arm of Greyfriars Place from the right, into Greyfriars Way | Mirrors, signal left; look right, give way; look right and left, go |
+| 8 | The end of Greyfriars Place, left into Greyfriars Way | A pedestrian crossing Greyfriars Way where the car turns in | Mirrors, signal left; wait; look right and left, left mirror, go |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning in, wait for the person crossing the road the car turns into (8).
 
 **The mix**: traffic lights with a pedestrian crossing (2), roundabouts (3, 7), emerging right (6) and left (8), a right
 turn across oncoming traffic (1) and the pull-up and move-off pair (4, 5). **Not on this route: a mini-roundabout**

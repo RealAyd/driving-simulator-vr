@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {ALBERT_PEDESTRIAN,CHARLES_CAR,CHARLES_PEDESTRIAN,CHARLES_SOUTH_CAR,CYCLIST,JANE_MURRAY_PEDESTRIAN,YORK_PEDESTRIAN} from './burgessHillRoute1Paths';
 
 /**
- * Burgess Hill, Charles Avenue and Jane Murray Way: eight challenges on a loop from the test centre off Charles Avenue: right out of Edward Way on to Charles Avenue, people stepping out on Charles Avenue, Jane Murray Way, York Road and Albert Drive, pulling up and moving off on Consort Way, and right out of Jubilee Road back on to Charles Avenue. Chosen from the map and the published evidence (content/packs/burgess-hill/ROUTES.md). Scene burgess-hill-route-1
+ * Burgess Hill, Charles Avenue and Jane Murray Way: eight challenges on a loop from the test centre off Charles Avenue: right out of Edward Way on to Charles Avenue, someone stepping out on Charles Avenue, pulling up and moving off on Jane Murray Way, people stepping out on Jane Murray Way, York Road and Albert Drive, and right out of Jubilee Road back on to Charles Avenue. Chosen from the map and the published evidence (content/packs/burgess-hill/ROUTES.md). Scene burgess-hill-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -41,7 +41,7 @@ export const BURGESS_HILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Burgess Hill: Charles Avenue and Jane Murray Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-6.09,z:-107.52,headingDeg:87.4},
   through:pts([[43.0,-108.0],[130.0,-73.0],[168.0,84.0],[185.0,269.0],[66.0,318.0],[-226.0,53.0],[-325.0,-167.0],[-156.0,-215.0],[77.0,-161.0],[131.2,-74.0],[169.5,4.5],[245.0,26.4],[437.0,25.4],[672.5,-33.7],[639.8,-109.9],[457.0,-169.4],[337.3,-158.4],[309.6,-102.8],[209.0,-61.4],[128.8,-72.0],[0.0,-103.5]]),
-  shifts:[{from:p(476.5,-169.1),to:p(451.6,-170),left:0.33},{from:p(91.6,-113.9),to:p(80.2,-116.3),left:-.35}],
+  shifts:[{from:p(591.6,-131.8),to:p(567.7,-139.0),left:.5},{from:p(91.6,-113.9),to:p(80.2,-116.3),left:-.35}],
   actors:[
     {id:'charles-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CHARLES_CAR)},
     {id:'charles-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHARLES_PEDESTRIAN)},
@@ -124,7 +124,8 @@ export const BURGESS_HILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(166.5,84.3),
       starts:[{actor:'charles-pedestrian',at:p(166.5,84.3),delay:0}],
       endAt:p(179.8,193.1),
-      quiet:[{x:178,z:153,radius:26}],
+      quietUntil:p(-239.0,34.0),
+      quiet:[{x:178,z:153,radius:26},{x:-250,z:14,radius:34},{x:-276,z:-35,radius:34},{x:-300,z:-86,radius:34},{x:-321,z:-150,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(168.3,96.1)},when:{actor:'charles-pedestrian',at:p(179.6,153.0)},frame:{yaw:0,pitch:28},
           state:'On Charles Avenue.'},
@@ -310,19 +311,19 @@ export const BURGESS_HILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       ]
     },
     {
-      id:'consort-pull-up',
+      id:'jane-murray-pull-up',
       turn:'left',
       title:'Pulling up on the left',
       where:'Consort Way, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(519.6,-155.9),
-      starts:[{actor:'cyclist',at:p(519.6,-155.9),delay:0}],
-      endAt:p(451.6,-170),
+      instructAt:p(625.5,-129.5),
+      starts:[{actor:'cyclist',at:p(625.5,-129.5),delay:0}],
+      endAt:p(567.7,-139.0),
       selfCancel:false,
-      quiet:[{x:452,z:-170,radius:36}],
+      quiet:[{x:568,z:-139,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(476.5,-169.1)},frame:{yaw:-15,pitch:28},state:'On Consort Way.'},
-        stopped:{pause:{kind:'stop',at:p(451.6,-170)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(591.6,-131.8)},frame:{yaw:-15,pitch:28},state:'On Consort Way.'},
+        stopped:{pause:{kind:'stop',at:p(567.7,-139.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -366,19 +367,20 @@ export const BURGESS_HILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       ]
     },
     {
-      id:'consort-move-off',
+      id:'jane-murray-move-off',
       turn:'right',
       title:'Moving off',
       where:'Consort Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(451.6,-170),
-      starts:[{actor:'cyclist',at:p(519.6,-155.9),delay:0}],
-      endAt:p(416.7,-168.2),
-      quiet:[{x:452,z:-170,radius:42}],
+      instructAt:p(567.7,-139.0),
+      starts:[{actor:'cyclist',at:p(625.5,-129.5),delay:0}],
+      endAt:p(534.5,-150.1),
+      quietUntil:p(496.4,-162.3),
+      quiet:[{x:568,z:-139,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(451.6,-170)},when:{actor:'cyclist',at:p(473.8,-170.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(567.7,-139.0)},when:{actor:'cyclist',at:p(588.2,-134.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(451.6,-170)},when:{actor:'cyclist',at:p(416.9,-168.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(567.7,-139.0)},when:{actor:'cyclist',at:p(534.6,-150.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

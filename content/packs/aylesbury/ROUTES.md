@@ -84,7 +84,7 @@ Close's arm, and back to the business park.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
-| 1 | Leaving the test centre: emerging, right turn | The service way out, right on to Smeaton Close (51.822243, -0.842799) | A white car coming up Smeaton Close from the right, turning in past the car | Mirrors, signal right; look right, give way; look right and left, go | gov.uk (s0); Smeaton Close 21 of 21 (s1) |
+| 1 | Leaving the test centre: right turn, someone crossing | The service way out, right on to Smeaton Close (51.822243, -0.842799) | A pedestrian crossing Smeaton Close where the car turns in | Mirrors, signal right; wait; look right and left, go | gov.uk (s0); Smeaton Close 21 of 21 (s1) |
 | 2 | Mini-roundabout, right turn | Brunel Road at the Rabans Lane mini-roundabout (51.822522, -0.845447) | A cyclist coming down Rabans Lane, on the right, going ahead into Rabans Lane west | Mirrors, signal right; look right, give way; look right again, go | Brunel Road 21/21, Rabans Lane 18/21 (s1), both 10/10 (s2): the only place they meet (our reading) |
 | 3 | Mini-roundabout, right turn | Rabans Lane at the Bicester Road mini-roundabout, on to the A41 (51.825814, -0.839088) | A red car coming along Bicester Road from the right | Mirrors, signal right; look right, give way; look right and left, go | Bicester Road 20/21, Rabans Lane 18/21 (s1); s2's sample route turns here (our reading) |
 | 4 | Pedestrian crossing at the traffic lights | Bicester Road, the signal crossing by Stonehaven Road (51.823850, -0.829839) | Red; a pedestrian crossing from the car's left | Interior mirror, slow down; wait; on green, check both ways, go | Bicester Road (s1, s2) |
@@ -92,6 +92,8 @@ Close's arm, and back to the business park.
 | 6 | Pulling up on the left | Griffin Lane, between Goldswain End and Gatehouse Way (51.821295, -0.830938) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Griffin Lane (s2's roundabout) |
 | 7 | Moving off | Griffin Lane, from the kerb | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | as 6 |
 | 8 | Roundabout, right turn (third exit) | Coldharbour Way at the Brunel Road roundabout, on to Brunel Road, right-hand lane (51.820144, -0.841288) | A blue car coming round from Arncott Way, on the right, into Pine Street | Right lane, mirrors, signal right; look right, give way; look right again, go | s2 names it (video chapter 0:52); Brunel Road and Coldharbour Way 21/21 (s1) |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning in, wait for the person crossing the road the car turns into (1).
 
 **The mix** (rule 4): traffic lights with a pedestrian crossing (4), large roundabouts (5, 8), mini-roundabouts (2, 3),
 emerging right (1) and the pull-up and move-off pair (6, 7). Not on route 1: emerging left and a right turn across

@@ -7,8 +7,8 @@ import {CYCLIST,ONCOMING_CAR,VALLEY_CAR,YORK_CAR} from './leedsOldFireStationRou
 
 /**
  * Leeds (The Old Fire Station), York Road: eight challenges from the test centre on Gipton Approach, south and east
- * where route 1 goes north: right at the end of Gipton Approach on to Wykebeck Valley Road, left on to York Road,
- * pulling up and moving off there, east to the Killingbeck lights and back along York Road over its crossing and through the Selby Road lights, and right at the
+ * where route 1 goes north: right at the end of Gipton Approach on to Wykebeck Valley Road,
+ * left on to York Road, pulling up and moving off there, east to the Killingbeck lights and back along York Road over its crossing and through the Selby Road lights, and right at the
  * Gipton Approach lights for the centre. Chosen from the map and the published evidence
  * (content/packs/leeds-old-fire-station/ROUTES.md).
  * Scene leeds-old-fire-station-route-2 (OpenStreetMap). A practice route, not a confirmed test route.
@@ -56,8 +56,8 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
   // The car park, Gipton Approach north-east, Wykebeck Valley Road south, York Road east to Oak Tree Lane and
   // back west, right at the Gipton Approach lights, and Gipton Approach to the car park.
   through:pts([[-496.6,388.9],[-401.6,323.9],[-201.6,143.9],[-40,330],[150,320],[700,10],[300,250],[-150,478],[-501.6,415.9],[-521.6,393.9]]),
-  // Out of the car park clear of the kerb tip between its way out and the gap across (as route 1). Kept out from the island tip turning right at the end of Gipton Approach (the car crossed it), and clear of the street-name post turning right off York Road into it. Pulled in to the kerb on York Road (no cars parked along it: room for the cyclist to pass).
-  shifts:[{from:p(-492,395.1),to:p(-487.3,396.6),left:1.5},{from:p(-126,80),to:p(-110.8,88.1),left:0.8},{from:p(-543.4,487.7),to:p(-548,480.6),left:1},{from:p(242.1,263.2),to:p(264.1,251.5),left:0.68}],
+  // Out of the car park clear of the kerb tip between its way out and the gap across (as route 1). Kept out from the island tip turning right at the end of Gipton Approach (the car crossed it), and clear of the street-name post turning right off York Road into it. Pulled in to the kerb on York Road.
+  shifts:[{from:p(-492,395.1),to:p(-487.3,396.6),left:1.5},{from:p(-126,80),to:p(-110.8,88.1),left:0.8},{from:p(-543.4,487.7),to:p(-548,480.6),left:1},{from:p(353.3,203.4),to:p(375.5,191.8),left:.5}],
   actors:[
     // Behind the car along York Road, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -205,20 +205,19 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       ]
     },
     {
-      id:'york-pull-up',
+      id:'gipton-pull-up',
       turn:'left',
       title:'Pulling up on the left',
       where:'York Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(217.1,276.8),
-      starts:[{actor:'cyclist',at:p(172.4,300.8),delay:0}],
-      endAt:p(264.1,251.5),
+      instructAt:p(322.6,220.1),
+      starts:[{actor:'cyclist',at:p(322.6,220.1),delay:0}],
+      endAt:p(375.5,191.8),
       selfCancel:false,
-      // The pull-up, and the road behind it.
-      quiet:[{x:287,z:239,radius:34},{x:209,z:280,radius:14}],
+      quiet:[{x:376,z:192,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(242.1,263.2)},frame:{yaw:-15,pitch:28},state:'On York Road at 40 mph.'},
-        stopped:{pause:{kind:'stop',at:p(264.1,251.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(353.3,203.4)},frame:{yaw:-15,pitch:28},state:'On York Road.'},
+        stopped:{pause:{kind:'stop',at:p(375.5,191.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -229,9 +228,9 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: on the straight, clear of the junctions.'}},
+              message:'Choose where to stop before you pull in: on the straight, well clear of the junctions.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
-              message:'Never stop within 10 metres of a junction: drivers coming out could not see past you.'}},
+              message:'Never stop within 10 metres of a junction: drivers coming out of Brander Approach could not see past you.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are turning right: to pull in on the left, signal left.'}}
           ],
@@ -262,19 +261,19 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       ]
     },
     {
-      id:'york-move-off',
+      id:'gipton-move-off',
       turn:'right',
       title:'Moving off',
       where:'York Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(264.1,251.5),
-      // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(172.4,300.8),delay:0}],
-      endAt:p(323.5,220.2),
-      quiet:[{x:287,z:239,radius:50}],
+      instructAt:p(375.5,191.8),
+      starts:[{actor:'cyclist',at:p(322.6,220.1),delay:0}],
+      endAt:p(407.6,177.9),
+      quietUntil:p(441.3,161.9),
+      quiet:[{x:376,z:192,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(264.1,251.5)},when:{actor:'cyclist',at:p(242.1,263.1)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(264.1,251.5)},when:{actor:'cyclist',at:p(294.9,235.1)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(375.5,191.8)},when:{actor:'cyclist',at:p(357.3,202.6)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(375.5,191.8)},when:{actor:'cyclist',at:p(407.5,177.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {
@@ -303,7 +302,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
             {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
               message:'Check the right mirror as well as your blind spot before moving off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The cyclist had gone by, on along York Road, and nothing else was coming: this was the time to move off.'}}
+              message:'The cyclist had gone by, on up York Road, and nothing else was coming: this was the time to move off.'}}
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},
