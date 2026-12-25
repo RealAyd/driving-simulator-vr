@@ -37,6 +37,9 @@ export class SeatedXr{
       disableTeleportation:true,
       disableNearInteraction:true,
       disablePointerSelection:true,
+      // (Hands are not used, and their model, fetched from Babylon's own site, asks for materials this app does not carry:
+      // it failed a few seconds into every drive in a headset, and the error ended the drive.)
+      disableHandTracking:true,
       optionalFeatures:false
     });
     const base=this.experience.baseExperience;
