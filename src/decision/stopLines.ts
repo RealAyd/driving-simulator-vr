@@ -183,9 +183,8 @@ export function lineFor(way:Way,lines:readonly LineOnWay[],s:number):LineOnWay|n
   let best=near.reduce((a,b)=>Math.abs(b.by)<Math.abs(a.by)?b:a);
   const crossing=(k:LineKind)=>k==='lights'||k==='crossing'||k==='zebra';
   for(const n of [...near].reverse())if(n.l.s<best.l.s&&crossing(best.l.line.kind)&&crossing(n.l.line.kind)&&best.l.s-n.l.s<TOGETHER)best=n;
-  // (Nor does the car stand across where people cross to get to its lights. At a give way line it may have to: the map has some
-  // zebras nearer the line than a car is long, and from behind the zebra the traffic it gives way to is not to be seen.)
-  if(!crossing(best.l.line.kind))return best.l;
+  // (Nor does the car stand across where people cross to get to its line, at a give way line either: no room for a car between the
+  // two, it waits before the crossing.)
   const stood=onWalk(way,lines,standAt(way,best.l),false);
   return stood&&stood.s<best.l.s?stood:best.l;
 }
@@ -269,7 +268,7 @@ const IN_JUNCTION=1.2;
 const ONWARD:ReadonlySet<LineKind>=new Set(['lights','crossing','zebra']);
 const MOVE_OFF=/-move-off$/;
 /** Said of a stop at the end of the car's own road, or at a line: where none is painted there, it is still not a turn off a road. */
-const AT_END=/\b(end|edge) of\b|\bline\b/;
+export const AT_END=/\b(end|edge) of\b|\bline\b/;
 
 /** What a stop written at `s` (path metres) is for: a line, a right turn off the road, or neither (it stands as written). */
 export function standFor(place:Location,way:Way,lines:readonly LineOnWay[],c:ChallengeDef,stage:string,s:number):Stand{

@@ -77,7 +77,7 @@ function onHardGround(areas:Location['areas']):(p:Vec2)=>boolean{
   return p=>!!cells.get(`${Math.floor(p.x/CELL)},${Math.floor(p.z/CELL)}`)?.some(b=>p.x>=b.x0&&p.x<=b.x1&&p.z>=b.z0&&p.z<=b.z1&&insidePolygon(p,b.polygon));
 }
 
-export function frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay):void{
+export function frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,between:(p:Vec2)=>boolean=()=>false):void{
   const mapped=nearBoundary(location.boundaries),hard=location.ground==='paved'?()=>true:onHardGround(location.areas);
   for(const {building:t,wall:w,road} of fronts){
     const len=Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z),u={x:(w.b.x-w.a.x)/len,z:(w.b.z-w.a.z)/len},n=w.out;
@@ -94,7 +94,8 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       return d;
     };
     const left=reach(0),right=reach(len),middle=reach(len/2);
-    if(!(Math.min(left,right,middle)>=SHALLOW)||middle>DEEP||Math.abs(left-right)>Math.max(4,len*.5))continue;
+    // (No pavement found from either end: both are endless, and their difference is no number.)
+    if(!(Math.min(left,right,middle)>=SHALLOW)||middle>DEEP||!(Math.abs(left-right)<=Math.max(4,len*.5)))continue;
     // The pavement's back edge along this front, as a line from its left to its right end.
     const edge=(s:number)=>left+(right-left)*s/len;
     // (Half way out, and across: a home beside a yard, over a shop or on a square opens straight onto it.)
@@ -138,7 +139,7 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
     const piece=(s0:number,s1:number)=>{
       if(s1-s0<.5)return;
       const start=at(s0,edge(s0)-inset),end=at(s1,edge(s1)-inset),mid={x:(start.x+end.x)/2,z:(start.z+end.z)/2};
-      if(![start,mid,end].every(free)||[start,mid,end].some(mapped))return;
+      if(![start,mid,end].every(free)||[start,mid,end].some(p=>mapped(p)||between(p)))return;
       for(const [a,b] of withGateways(start,end,inWay)){
         out.strips.push({kind:style,a,b,height:HEIGHT[style],thickness:THICKNESS[style],y:t.y});
         out.colliders.push({id:`${t.id}-front-${out.strips.length}`,kind:'hedge',position:{x:(a.x+b.x)/2,z:(a.z+b.z)/2},headingDeg:headingFromDirection({x:b.x-a.x,z:b.z-a.z})*180/Math.PI,
