@@ -9,7 +9,8 @@ import type {QualityProfile} from '../engine/quality';
 import {ISLAND_KERB,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {junctionMouths,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,triangleFinder,zigzagMarks} from './junctionControls';
+import {PAINT,roadMarks} from './mouthMarks';
+import {junctionMouths,mouthLane,mouthLineBack,mouthPoint,schoolFrontages,triangleFinder} from './junctionControls';
 import {layoutRoundabouts,splitterMarks,standingBollards} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
 import {buildSea,seaGround,type Sea} from './sea';
@@ -332,6 +333,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   const black=material(scene,'beacon-black',new Color3(.05,.05,.05));
   const amber=material(scene,'beacon-amber',new Color3(1,.6,.1));
   amber.emissiveColor=new Color3(.9,.5,.05);
+  const marks=roadMarks(location,mouths);
   for(const crossing of location.crossings){
     const road=location.roads.find(r=>r.id===crossing.roadId)!;
     const half=roadHalfWidth(road);
@@ -373,7 +375,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
         place(dash,lateral+.3,offset,y);
       }
       // Zig-zags: from just beyond the give-way line, along both kerbs and the centre line.
-      for(const {a:p,b:q,name} of zigzagMarks(location,crossing,side,mouths)){
+      for(const {a:p,b:q,name} of marks.zigzags.get(`${crossing.id}|${side}`)??[]){
         const mark=CreateGround(`${crossing.id}-zigzag-${side}-${name}`,{width:.1,height:Math.hypot(q.x-p.x,q.z-p.z)},scene);
         mark.position.set((p.x+q.x)/2,y,(p.z+q.z)/2);
         mark.rotation.y=rotationYFromHeading(Math.atan2(q.x-p.x,-(q.z-p.z)));
@@ -422,26 +424,27 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     g.parent=root;g.material=mat;
   };
   for(const m of mouths){
-    if(m.edge?.length===0)continue;
+    const own=marks.mouths.get(m);
+    if(!own)continue;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013;
     const c0=mouthPoint(m,0,0),heading=Math.atan2(c0.dir.x,-c0.dir.z);
     /** A painted line from `a` to `b`. */
     const stroke=(name:string,a:Vec2,b:Vec2,width:number)=>paint(name,width,Math.hypot(b.x-a.x,b.z-a.z),{x:(a.x+b.x)/2,z:(a.z+b.z)/2},Math.atan2(b.x-a.x,-(b.z-a.z)),y,white);
     if(m.kind==='stop'){
-      mouthLine(m,.15,1,0).forEach(([a,b],i)=>stroke(`${m.id}-stop-line-${i}`,a,b,.3));
+      own.lines.forEach(([a,b],i)=>stroke(`${m.id}-stop-line-${i}`,a,b,PAINT.stop));
       const middle=(from+to)/2;
       legend('STOP','#f4f4f0',mouthPoint(m,4.5+mouthLineBack(m,middle),middle),heading,y+.001,Math.min(2.2,to-from-.4),2.8);
       continue;
     }
     // Two rows of broken lines across the lane, along the edge of the road it gives way to, then in each lane the
     // triangle a few metres back, its point towards the driver approaching (diagrams 1003 and 1023).
-    for(const row of [.1,.55])mouthLine(m,row,.6,.3).forEach(([a,b],i)=>stroke(`${m.id}-gw-${row}-${i}`,a,b,.2));
-    if(m.short)continue;
-    for(const [apex,left,right] of mouthTriangles(location,m)){
-      ([[apex,left],[apex,right],[left,right]] as const).forEach(([a,b],i)=>stroke(`${m.id}-tri-${apex.x.toFixed(1)}-${i}`,a,b,.12));
+    own.lines.forEach(([a,b],i)=>stroke(`${m.id}-gw-${i}`,a,b,PAINT.giveWay));
+    for(const [apex,left,right] of own.triangles){
+      ([[apex,left],[apex,right],[left,right]] as const).forEach(([a,b],i)=>stroke(`${m.id}-tri-${apex.x.toFixed(1)}-${i}`,a,b,PAINT.triangle));
     }
   }
   for(const f of schoolFrontages(location)){
+    if(f.bare)continue;
     const half=roadHalfWidth(f.road),y=f.road.surfaceHeight+.012,off=f.side*(half-.35);
     const at=(along:number,lat:number)=>{const p=pointAtAlong(f.road,along);return {x:p.x-p.direction.z*lat,z:p.z+p.direction.x*lat,h:Math.atan2(p.direction.x,-p.direction.z)}};
     // Zig-zags: 1 m legs, 0.4 m across, along the kerb.

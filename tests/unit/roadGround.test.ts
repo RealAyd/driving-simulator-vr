@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,triangleFinder,zigzagMarks} from '../../src/world/junctionControls';
+import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,schoolFrontages,triangleFinder,zigzagMarks} from '../../src/world/junctionControls';
 import {kerbCorners} from '../../src/world/kerbCorners';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
 import {insidePolygon,onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
@@ -265,6 +265,12 @@ describe('markings at junctions',()=>{
     const [apex,a,b]=mouths.flatMap(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0?mouthTriangles(l,m):[])[0]!,base={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
     expect(through(apex,base)).toBe(true);
     expect(through({x:apex.x+(apex.x-base.x),z:apex.z+(apex.z-base.z)},{x:apex.x+2*(apex.x-base.x),z:apex.z+2*(apex.z-base.z)})).toBe(false);
+  });
+  it('a school\'s yellow zig-zags are not painted over a zebra\'s white ones (Aberdeen South 2, Charleston Road)',async()=>{
+    const l=await place('aberdeen-south-cove-route-2'),fronts=schoolFrontages(l),over=fronts.filter(f=>l.crossings.some(c=>c.roadId===f.road.id&&Math.abs(c.along-f.along)<f.length/2));
+    expect(over.length).toBeGreaterThan(0);
+    for(const f of over)expect(f.bare,f.id).toBe(true);
+    expect(schoolFrontages({...l,crossings:[]}).some(f=>f.bare)).toBe(false);
   });
   it('a give way triangle is not painted over a zebra just before the line (Hendon 2, the Grahame Park Way roundabout)',async()=>{
     const l=await place('hendon-london-route-2'),mouths=junctionMouths(l).filter(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0);let near=0;

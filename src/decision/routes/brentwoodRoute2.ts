@@ -25,8 +25,8 @@ const WRONG_LEFT:Fault={level:'serious',heading:'Signals - correctly',title:'Sig
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts); Brook Street keeps a third:
  * the red light, then a car blocking the turn on green, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
-  'crescent-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(534.5,-265)},when:{actor:'zebra-pedestrian',at:p(516.1,-270.9)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
-    state:'On Warley Hill, coming to Crescent Road. A zebra crossing is just inside it.'}},
+  'crescent-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(535.8,-270.8)},when:{actor:'zebra-pedestrian',at:p(517.3,-271)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
+    state:'At the corner of Crescent Road, about to turn in. A zebra crossing is just inside it.'}},
   'kavanaghs-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-357.6,-562.6)},when:{actor:'london-car',at:p(-337.2,-578.9)},frame:{yaw:-70,pitch:44,shift:-4},
     state:'At the give way line at the end of Kavanaghs Road.'}},
   'brook-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1051.5,-204.6)},lights:'red',panel:'right',frame:{yaw:10,pitch:44,shift:5},
@@ -53,7 +53,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-791,-345.5),to:p(-806.9,-337.2),left:.35},{from:p(391,437),to:p(392.2,432.8),left:1}],
   actors:[
     // Waiting at the Crescent Road zebra, the far side, then across in front of the car.
-    {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[514,-273],[521.6,-265.4],[518,-261.5]])},
+    {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[514.8,-273.5],[522.4,-265.9],[518.8,-262]])},
     {id:'london-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(LONDON_CAR)},
     // Well behind the red car (it turns off, left, behind the car).
     {id:'london-van',name:'blue van',colour:'#1e4a7a',speed:10,yields:true,path:pts(LONDON_VAN)},
@@ -79,9 +79,9 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:526,z:-272,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(527.7,-216.5)},frame:{yaw:0,pitch:20},state:'On Warley Hill at 25 mph, Crescent Road ahead on the left.'},
-        zebra:{pause:{kind:'stop',at:p(524.1,-272.7)},when:{actor:'zebra-pedestrian',at:p(517.8,-269.2)},frame:{yaw:0,pitch:30},
+        zebra:{pause:{kind:'stop',at:p(524.1,-272.7)},when:{actor:'zebra-pedestrian',at:p(518.6,-269.7)},frame:{yaw:0,pitch:30},
           state:'Turned into Crescent Road, stopped at the zebra crossing.'},
-        clear:{pause:{kind:'stop',at:p(524.1,-272.7)},when:{actor:'zebra-pedestrian',at:p(521.4,-265.6)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(524.1,-272.7)},when:{actor:'zebra-pedestrian',at:p(522.2,-266.1)},frame:{yaw:0,pitch:30},
           state:'Still at the zebra crossing.'}
       },
       stages:[
