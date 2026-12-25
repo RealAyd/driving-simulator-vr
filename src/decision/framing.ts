@@ -201,10 +201,10 @@ const inside=(q:{x:number;y:number}|null,f:Free,room=0)=>!!q&&q.x>=f.left+room&&
 /** What fills the picture a shot takes (for the tests). */
 export const filled=(shot:Shot,free:Free,usual:Lens,tall:readonly Tall[],bare:Bare)=>fills(shotEye(shot),shot.look,lensOf(shot,usual),free,tall.map(boxOf),bare);
 /** Something tall with its heading worked out once, and how far it reaches from its middle: it is asked about thousands of times. */
-interface Box extends Tall{c:number;s:number;reach:number}
-const boxOf=(t:Tall):Box=>({...t,c:Math.cos(t.heading),s:Math.sin(t.heading),reach:Math.hypot(t.halfWidth,t.halfDepth)});
+export interface Box extends Tall{c:number;s:number;reach:number}
+export const boxOf=(t:Tall):Box=>({...t,c:Math.cos(t.heading),s:Math.sin(t.heading),reach:Math.hypot(t.halfWidth,t.halfDepth)});
 /** Whether something tall stands between two points. */
-function hidden(a:Vec3,b:Vec3,tall:readonly Box[]):boolean{
+export function hidden(a:Vec3,b:Vec3,tall:readonly Box[]):boolean{
   const lx=b.x-a.x,lz=b.z-a.z,long=Math.hypot(lx,lz)||1e-9;
   return tall.some(t=>{
     if(Math.abs((t.x-a.x)*lz-(t.z-a.z)*lx)>t.reach*long)return false;
