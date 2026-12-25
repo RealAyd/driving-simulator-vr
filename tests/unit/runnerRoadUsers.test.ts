@@ -11,15 +11,19 @@ import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinem
 type P={x:number;z:number};
 const still=()=>{};
 /** Drives a route along `path`, its road users as `actors` say they are, until a question of `stage` is asked. */
-function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60,traffic?:(t:number)=>object[],each?:(z:number)=>void,retire:(id:string,inView?:boolean)=>void=still){
+function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60,traffic?:(t:number)=>object[],each?:(z:number)=>void,retire:(id:string,inView?:boolean)=>void=still,answer?:string[]){
   const h=Math.atan2(path[1]!.x-path[0]!.x,-(path[1]!.z-path[0]!.z));
   let car:VehicleState={position:{x:path[0]!.x,y:0,z:path[0]!.z},heading:h,speed:0,steerAngle:0},asked=false;
-  let runner:DecisionRunner,t=0;
+  let runner:DecisionRunner,t=0,go=false;
   const scene={...(traffic?{traffic:()=>traffic(t),retire}:{}),car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:(id:string)=>actors[id],setSignal:still,say:still,freeze:still,finished:still,
-    paused:(q:{stage:{id:string}}|null)=>{if(q?.stage.id===stage)asked=true}} as unknown as RunnerScene;
+    paused:(q:{stage:{id:string}}|null)=>{if(q?.stage.id===stage)asked=true;else if(answer&&q)go=true}} as unknown as RunnerScene;
   runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
   runner.begin(null);
-  for(;t<seconds&&!asked;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();each?.(car.position.z)}
+  for(;t<seconds&&!asked;t+=1/60){
+    // (Any other question: answered so.)
+    if(go){go=false;runner.submit(answer!);runner.continue()}
+    car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();each?.(car.position.z);
+  }
   return {asked,z:car.position.z,t};
 }
 const line=(a:P,b:P,n:number):P[]=>Array.from({length:n+1},(_,i)=>({x:a.x+(b.x-a.x)*i/n,z:a.z+(b.z-a.z)*i/n}));
@@ -164,6 +168,37 @@ describe('road users a question is about',()=>{
     expect(pace(40,-5.4,-108,6),'one driving on').toBeGreaterThan(5);
     expect(pace(40,-9.4,-111.2),'in the other lane').toBe(Infinity);
     expect(pace(5,10,-108),'before its moment').not.toBeLessThan(.1);
+  });
+
+  describe('nobody of the everyday traffic is between the car and what a question on the move is about (Cambridge 1, Kings Hedges Road, the owner\'s drive: a bus on the crossing, the lights green for it, and "go on" marked as dangerous)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...c}=from.challenges.find(q=>q.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const place=(stage:string,pause:{kind:'moving'|'stop';at:P})=>{const {when:_w,lights:_l,...rest}=c.place[stage]!;return {...rest,pause}};
+    const [near,line_]=[c.stages[0]!.id,c.stages.at(-1)!.id],stages=[c.stages[0]!,c.stages.at(-1)!];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...c,stages,place:{[near]:place(near,{kind:'moving',at:at(-100)}),[line_]:place(line_,{kind:'stop',at:at(-140)})},instructAt:at(-20),endAt:at(-200),quiet:[],starts:[]}]};
+    /** The question's moment, and where the one in front is by then: it drives at 8 m/s, and slowly from z = -95 to -160. */
+    const ask=(way:(t:number)=>number,x=0,asked:DecisionRoute=route)=>{
+      let z=0;
+      const r=drive(asked,line(at(0),at(-600),60),{},near,120,t=>[{id:'traffic-1',x,z:z=way(t),heading:0,speed:3,halfWidth:1.27,halfLength:5.5,why:''}],undefined,undefined,c.stages.at(-1)!.accepted[0] as string[]);
+      return {...r,front:z};
+    };
+    const bus=(t:number)=>t<6?-47-8*t:t<28?-95-3*(t-6):-161-8*(t-28);
+    it('it is through first: the car hangs back',()=>{
+      const r=ask(bus);
+      expect(r.asked).toBe(true);
+      expect(r.front+5.5,'all of it past the line').toBeLessThan(-142);
+      expect(r.z,'the car still on its way to the line').toBeGreaterThan(-125);
+      expect(ask(bus,3.2).t,'one in the other lane is no matter').toBeLessThan(r.t-5);
+    });
+    it('one that stands there for good does not keep the question from coming',()=>expect(ask(t=>Math.max(-47-8*t,-128)).asked).toBe(true));
+    it('hung back for from the moment the car goes on in the scenario before',()=>{
+      // (That one's question at z = -20, and its end at z = -95: from there on, 4.5 m/s is no longer slow enough.)
+      const {when:_w,lights:_l,...first}=c.place[line_]!;
+      const two:DecisionRoute={...route,challenges:[{...c,id:'before',stages:[{...c.stages.at(-1)!,id:'only'}],place:{only:{...first,pause:{kind:'stop',at:at(-20)}}},instructAt:at(-5),endAt:at(-95),quiet:[],starts:[]},route.challenges[0]!]};
+      const r=ask(bus,0,two);
+      expect(r.asked).toBe(true);
+      expect(r.front+5.5).toBeLessThan(-142);
+      expect(r.z).toBeGreaterThan(-115);
+    });
   });
 
   describe('someone on foot asked about on the move',()=>{

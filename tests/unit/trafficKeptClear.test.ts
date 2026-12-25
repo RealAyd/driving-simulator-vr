@@ -175,3 +175,24 @@ it('one in a circle kept clear, however it came to be there, is known to be only
   traffic.fixedUpdate(1/60);traffic.fixedUpdate(1/60);
   expect([...traffic.goingBy()]).toEqual([car.id]);
 },60_000);
+
+it('one ahead of the learner on the road up to a junction kept clear, out of its sight, turns off: come upon there, slowing for the lights, it was between the learner and the question (Cambridge 1, Kings Hedges Road)',async()=>{
+  type P={x:number;z:number};type Leg={points:P[];lengths:number[];lane:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='cambridge-brookmount-court-1')!),learner={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:8},zones:Array<P&{radius:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,keepClear:()=>zones,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:unknown[]};afresh():void;drivers:Array<Record<string,unknown>&{s:number;car:{visible:boolean;speed:number;pose:{position:P;heading:number}}}>;probe(r:unknown,dir:1|-1):Leg;place(d:unknown):void;fixedUpdate(dt:number):void};
+  const d=traffic.drivers[0]!,long=(l:Leg)=>l.lengths.at(-1)!,straight=(l:Leg)=>Math.hypot(l.points.at(-1)!.x-l.points[0]!.x,l.points.at(-1)!.z-l.points[0]!.z)>long(l)*.995;
+  const leg=traffic.location.roads.map(r=>traffic.probe(r,1)).find(l=>long(l)>320&&straight(l))!;
+  /** The learner this far behind it, and the circle's edge this far ahead of it: is it still there a step later? */
+  const there=(behind:number,ahead:number)=>{
+    Object.assign(d,{leg,s:165,lat:leg.lane,next:null,upcoming:undefined,via:undefined,bend:undefined,waited:0,goes:undefined});d.car.speed=6;d.car.visible=true;traffic.place(d);
+    const {position:p,heading:h}=d.car.pose,on=(m:number)=>({x:p.x+Math.sin(h)*m,y:0,z:p.z-Math.cos(h)*m});
+    learner.pose={position:on(-behind),heading:h};
+    zones.splice(0,zones.length,{...on(ahead+3),radius:3});traffic.afresh();
+    traffic.fixedUpdate(1/60);
+    return d.car.visible;
+  };
+  expect(there(135,60)).toBe(false);
+  expect(there(100,60),'in its sight').toBe(true);
+  expect(there(135,150),'a good way off the junction yet').toBe(true);
+},60_000);

@@ -114,7 +114,21 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     const at=samples(x.path,0,Infinity).reduce((best,q,i)=>{const d=far(q);return d<best.d?{d,i}:best},{d:Infinity,i:0}).i;
     return {off:Math.min(far(x.pose.position),Math.abs(at-x.travelled)),left:at-x.travelled,meets:metresToMeet(samples(path,s,s+20),x.path,x.travelled),speed:x.def.speed};
   };
-  const pauses:Array<{user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
+  /** For a question on the move: the everyday traffic on the car's way between it and what the question is about (its lights, the line the
+   * car stops at next, whoever it names), how far on (metres); and one off that way that hides whoever it names (`on` null). */
+  const inFront=(p:PausedAt):Array<{id:string;kind:string;on:number|null;speed:number;why:string}>=>{
+    if(p.place.pause.kind!=='moving')return [];
+    const s=(runner as unknown as {carS():number}).carS(),way=samples(path,s,s+90),next=p.challenge.stages.slice(p.challenge.stages.indexOf(p.stage)+1).map(x=>p.challenge.place[x.id]!.pause).find(q=>q.kind==='stop');
+    const at=(q:{x:number;z:number}|undefined,near:number)=>{let best=near,on=-1;if(q)way.forEach((w,i)=>{const d=Math.hypot(w.x-q.x,w.z-q.z);if(d<best){best=d;on=i}});return on};
+    const who=p.place.when&&actors.get(p.place.when.actor),stop=at(next?.at,3),to=Math.max(at(p.place.lights?p.challenge.lights:undefined,8),stop<0?-1:stop+2,who?at(who.pose.position,8):-1);
+    return others().flatMap(c=>{
+      const q=c.pose.position,fx=Math.sin(c.pose.heading),fz=-Math.cos(c.pose.heading),within=(x:number,z:number,side:number)=>Math.abs((x-q.x)*fx+(z-q.z)*fz)<c.halfLength+.3&&Math.abs((x-q.x)*fz-(z-q.z)*fx)<side;
+      const on=way.findIndex((w,i)=>i>2&&i<=to&&within(w.x,w.z,c.halfWidth+.7));
+      const hides=!!who&&Array.from({length:38},(_,i)=>(i+1)/39).some(k=>within(car.position.x+(who.pose.position.x-car.position.x)*k,car.position.z+(who.pose.position.z-car.position.z)*k,c.halfWidth));
+      return on>=0||hides?[{id:c.id,kind:c.kind,on:on<0?null:on,speed:c.speed,why:background!.reasons().find(x=>x.id===c.id)?.why??''}]:[];
+    });
+  };
+  const pauses:Array<{front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
     /** Everyone on the move or about then: the route's own that have set off, and the traffic within 130 m. */
     own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number}>}>=[];
   let driven=0;
@@ -141,7 +155,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       // Background traffic in the challenge's quiet circles when it stops (there should be none, but what goes by without
       // coming near anyone's way).
       // (Queued behind the car, or ahead of it going away, is not in the picture the decision is about: one coming
-      // towards it is.)
+      // towards it is. But one between the car and what a question on the move is about is: `front`, below.)
       const fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
       const by=background?.goingBy();
       const inQuiet=others().filter(c=>{
@@ -157,7 +171,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
         user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
-        quiet:inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`)});
+        quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
     },
     finished:r=>{result=r}
   },ringWays(place,path));
