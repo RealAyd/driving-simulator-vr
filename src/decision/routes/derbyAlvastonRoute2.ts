@@ -497,11 +497,11 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
               message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the pedestrian was past your side of the road: this was the time to go.'}}
+              message:'The lights were green and the pedestrian was across: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was past your side of the road.'
+          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across.'
         }
       ]
     },
