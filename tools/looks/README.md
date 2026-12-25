@@ -17,7 +17,7 @@ Run it in the background: it says a line for each route as it is done. About 2 m
 | `<route>.jsonl` | A line a question: the car (place, heading, metres over the middle line, kerb and hatching, `toLine`: metres its nose is short of the painted line), every road user within 40 m, the marks |
 | `marks.txt` | Every mark of every route in the folder |
 
-Other settings: `--phone=side` (the phone on its side; the panel's part is darkened), `--only=scenario,scenario` (some scenarios of a route), `--seed=2` (other traffic), `--passed=1` (the traffic waited for has always gone by), `--quality=phone` (drawn as a phone does: less far, and coarser).
+Other settings: `--conditions=night` (or `dusk`, `rain`), `--phone=side` (the phone on its side; the panel's part is darkened), `--only=scenario,scenario` (some scenarios of a route), `--seed=2` (other traffic), `--passed=1` (the traffic waited for has always gone by), `--quality=phone` (drawn as a phone does: less far, and coarser).
 
 ## How it works
 
@@ -83,7 +83,18 @@ node tools/looks/frames.mjs morden-london-1 --screen side  # one route, the phon
 node tools/centres/on_foot.mjs --check                     # the words of an answer still agree with where the person is
 ```
 
-`frames.mjs` works out the camera as the app does for a phone upright and on its side, and names what is hidden and by what (a building, a sign, a person, a vehicle), what is small, out of the picture, or before the car. `--later` finds the first point further on where a hidden road user is seen. `on_foot.mjs` (without `--check`) writes `src/decision/onFoot.ts`: run it after moving a pedestrian, a stop or a road.
+`frames.mjs` works out the camera as the app does for a phone upright and on its side, and names what is hidden and by what (a building, a sign, a person, a vehicle), what is small, out of the picture, or before the car. `--later` finds the first point further on where a hidden road user is seen. `picture.mjs` measures each picture: how much of the car and of the one asked about something stands before (`car`, `user`; `carBy`, `userBy` for signs, posts, people and vehicles alone), what of the free part is a wall, roof or fence within 15 m (`built`) or a house within 25 m (`house`), bare grass, a vehicle or sign (`thing`), a post, a tree or road.
+
+**Changing the camera** (`src/decision/framing.ts`): keep every question's scene once (15 minutes), then work all the cameras out again in under a minute, as often as wanted:
+
+```sh
+for k in 1 2 3; do node tools/looks/frames.mjs all --part $k/3 --keep <kept> > <log>$k & done; wait
+node tools/looks/again.mjs <kept> --json before.jsonl       # --framing <file.ts>: with another framing.ts
+node tools/looks/again.mjs <kept> --json after.jsonl        # after the change
+node tools/looks/again.mjs --table before.jsonl after.jsonl --worse worse.txt   # what came of it, and every question it made worse
+```
+
+Draw those in `worse.txt` with `questions.cjs` before keeping a change. Keep the scenes again after a change to what stands in the street (`src/world`) or to `runner.ts` `subject`. `on_foot.mjs` (without `--check`) writes `src/decision/onFoot.ts`: run it after moving a pedestrian, a stop or a road.
 
 # Pictures to judge the light and weather by
 

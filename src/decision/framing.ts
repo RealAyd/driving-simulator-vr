@@ -146,6 +146,8 @@ const CAR_AT:Vec2={x:0,z:0};
 /** What this near the camera (metres) is wall, roof, hedge or bare grass is not street: the share of the free part it may take, and
  * what more costs; and a bus, a van or a plate the same. A house counts for less the further off it is, to nothing at `FAR_FILL`. */
 const NEAR_FILL=15,FAR_FILL=28,FILL={built:.12,builtCost:7,bare:.2,bareCost:4,thing:.05,thingCost:8},FILL_RAYS=[12,8] as const;
+/** Half the length of a car asked about, about (metres), and what each corner of it cut off by the edge of the free part costs. */
+const WHOLE=1.7,CUT_COST=1.2;
 /** Whoever is asked about is this far in from the edge of the free part (as `ROOM`), and what nearer costs. */
 const EDGE=.1,EDGE_COST=12;
 const RAD=Math.PI/180;
@@ -250,6 +252,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   for(const x of [-CAR.halfWidth,CAR.halfWidth])for(const z of [-CAR.halfLength,CAR.halfLength])for(const y of [0,CAR.height])car.push({x,y,z});
   const wide=subject.up?.4:1.4;
   const user:Vec3[]=[{x:at.x,y:foot,z:at.z},{x:at.x,y:top,z:at.z},{x:at.x-at.z/far*wide,y:mean,z:at.z+at.x/far*wide},{x:at.x+at.z/far*wide,y:mean,z:at.z-at.x/far*wide}];
+  // (Whoever is coming, all round: a car near the camera is cut by the edge though its middle is well inside. Leeds 1, the Skyliner.)
+  const whole:Vec3[]=subject.up||subject.gone?[]:[-1,1].flatMap(i=>[-1,1].map(j=>({x:at.x+i*WHOLE,y:.1,z:at.z+j*WHOLE})));
   // (Only what can come between: near the car, the one asked about and the road turned into, or a camera behind them.)
   const ends=[{x:0,z:0},at,...(into?[into]:[])],x0=Math.min(...ends.map(p=>p.x))-18,x1=Math.max(...ends.map(p=>p.x))+18,z0=Math.min(...ends.map(p=>p.z))-18,z1=Math.max(...ends.map(p=>p.z))+18;
   const close=tall.filter(t=>{const r=Math.max(t.halfWidth,t.halfDepth);return t.x+r>x0&&t.x-r<x1&&t.z+r>z0&&t.z-r<z1});
@@ -312,6 +316,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     const f=Math.hypot(look.x-e.x,look.z-e.z)||1,depth=((at.x-e.x)*(look.x-e.x)+(at.z-e.z)*(look.z-e.z))/f;
     c+=SEEN_COST*Math.min(3.5,Math.max(0,large/((top-foot)/Math.max(1,depth)/Math.tan(lens.halfAcross))-1));
     if(turned){const q=on(turned);if(!inside(q,free))c+=5}
+    for(const p of whole)if(!inside(on(p),free))c+=CUT_COST;
     for(const p of others)if(!inside(on(p),free))c+=.8;
     if(extra.length)c+=extra.filter(p=>!inside(on(p),free)).length/extra.length*1.5;
     if(c>=most)return Infinity;
