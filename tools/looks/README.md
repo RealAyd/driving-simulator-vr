@@ -17,6 +17,8 @@ One command for a helper's share (part 3 of 8 of all the routes, the held ones t
 
 A phone held upright only asks to be turned: learners on a phone see the picture on its side. The upright one is a tall window without touch. A fault in the first matters more.
 
+**Not taken**: scenarios that are lights alone, red and then green, with nobody about (277 of them). They wait for the owner, are listed at the end of `doubtful.md`, and are a line without a picture on the sheets. Spend no time on them; `--plain` takes them.
+
 Look at the doubtful sheets first, then at **every** sheet of every route: most faults have no red line, and a red line is often as it should be. Open the whole picture before writing a fault down.
 
 ## Check in Each Picture
@@ -103,6 +105,9 @@ The wide lens leans people and houses outwards at the edges, and makes a car's n
 | `learner-past-line`, `learner-short` | Over 0.3 m past the painted line, or over 1.5 m short |
 | `still-crossing` | The answer is to go, and the one waited for is still on the road |
 | `subject-hidden`, `subject-out`, `subject-under-panel`, `subject-small`, `subject-missing`, `learner-under-panel` | Hidden is told from houses, trees and vehicles, not from signs and posts: those only the eye finds |
+| `traffic-between` | An everyday car, bus or cyclist on the car's way before the crossing, line or meeting place asked about. Always wrong on the move: the learner cannot judge what is behind it (Cambridge 1) |
+| `light-colour` | The lights are not the colour the words, or else the answer, say. Always wrong |
+| `light-unseen` | They say a colour, and no lamp for the car's way can be read in the picture: out of it, too small, or something before it |
 | `faces-road` | Someone in the crowd facing a road less than 6 m ahead with no crossing. The commonest, one cause: list the places, no more |
 | `on-road`, `crosses-anywhere` | On foot on a road over 6 m from a crossing: in the crowd (always wrong), or the route's own (a pedestrian question, or someone crossing a side road's end, may mean it) |
 | `vehicle-middle`, `vehicle-kerb`, `vehicle-off-road`, `overlap`, `in-building` | Traffic passing parked cars is over the middle as it should be |
