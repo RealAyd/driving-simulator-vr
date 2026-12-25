@@ -13,6 +13,7 @@ import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
 import {roadLength,toLine} from './roadParts';
 import {planSignalPoles} from './signalLights';
 import {TrafficSignals} from './trafficSignals';
+import {laneMiddle} from './roadLanes';
 import {meeting,onAlong,straightOn} from './roadRun';
 import {hiddenFrom,READ,type Reading,type Thing} from './signView';
 import {KERB_ROOM,onCrossing,roadWithin} from './zebraBeacons';
@@ -216,7 +217,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
     for(let d=READ.from;d<=READ.to;d+=READ.every){
       const p=onAlong(location,road,along,dir,-d);
       if(!p||p.dir.x*travel.x+p.dir.z*travel.z<.64)break;
-      const l=left(p.dir),half=p.road.oneway?0:p.road.lanes.width/2;
+      const l=left(p.dir),half=laneMiddle(p.road,p.way,1);
       out.push({x:p.x+l.x*half,z:p.z+l.z*half});
     }
     return out;
