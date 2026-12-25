@@ -2663,9 +2663,9 @@ export class Traffic implements SimModule{
   private bodiesNear(car:TrafficCar,learner:{pose:Pose},edging:boolean,reach:number){
     const pos=car.pose.position;
     const others=this.others;
-    // (All but past the learner's car, going the other way, on is away from it: only not to touch it. Easing back into its lane
+    // (All but past the learner's car, going the other way or standing a while, on is away from it: only not to touch it. Easing back into its lane
     // brought its tail a little nearer, so it did not go on either, and stood there for good.)
-    const p=learner.pose.position,h=car.pose.heading,passed=Math.cos(learner.pose.heading-h)<-.7&&(p.x-pos.x)*Math.sin(h)-(p.z-pos.z)*Math.cos(h)<-(car.halfLength+2.15)*PASSED;
+    const p=learner.pose.position,h=car.pose.heading,side=Math.cos(learner.pose.heading-h),passed=(side<-.7||side>.7&&this.learnerIdle>5)&&(p.x-pos.x)*Math.sin(h)-(p.z-pos.z)*Math.cos(h)<-(car.halfLength+2.15)*PASSED;
     return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(passed?PASSED_PADS:edging?this.options.careful?KEEP_OFF.edgingCareful:KEEP_OFF.edging:KEEP_OFF.learner) as readonly number[],way:false,v:0},
       ...others.map(o=>({id:o.id,pose:o.pose,halfWidth:o.halfWidth??(o.halfLength>1?.9:.3),halfLength:o.halfLength,pads:KEEP_OFF.other as readonly number[],way:false,v:o.speed})),
       // (Not where its way runs this car's way: one ahead on it is followed by it, as it follows traffic, and held back
