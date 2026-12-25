@@ -6,7 +6,8 @@ import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts} from './roundaboutLayout';
-import {roundaboutRings} from './roundabouts';
+import {toLine} from './roadParts';
+import {meetsRing,roundaboutRings} from './roundabouts';
 
 /**
  * Where signs stand: street-name plates at junctions, the mini-roundabout sign
@@ -303,10 +304,10 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
         // Ways in: the end that meets the ring, driven towards it.
         if(road.oneway&&!atEnd)continue;
         const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
-        if(Math.hypot(end.x-ring.position.x,end.z-ring.position.z)>ring.reach+4)continue;
+        if(!meetsRing(ring,end))continue;
         const toward=(back:number)=>{const p=pointAtAlong(road,atEnd?length-back:back);return {x:p.x,z:p.z,dir:atEnd?p.direction:{x:-p.direction.x,z:-p.direction.z}}};
         // The warning, far enough back to slow for it (further on faster roads).
-        const edge=Math.max(0,ring.reach+roadHalfWidth(road)-Math.hypot(end.x-ring.position.x,end.z-ring.position.z));
+        const edge=Math.max(0,roadHalfWidth(road)-toLine(end,ring.line));
         const far=(road.speedLimitMph??30)>40?[110,100,120,90]:[60,70,50,80,45];
         const backs=far.map(b=>b+edge).filter(b=>b<length-5);
         if(backs.length)standing(`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-ahead`,{kind:'roundabout-ahead'},road,toward,backs,TRIANGLE,'triangle-up',
@@ -320,8 +321,10 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
           if(along>0&&side+along*.1<bd){bd=side+along*.1;best=q}
         }
         if(!best)continue;
-        const c=island.centre,d=Math.hypot(best.x-c.x,best.z-c.z)||1,inset=Math.min(1.2,d*.3);
-        const at={x:best.x+(c.x-best.x)/d*inset,z:best.z+(c.z-best.z)/d*inset};
+        const c=island.centre,d=Math.hypot(best.x-c.x,best.z-c.z)||1,off=(inset:number)=>({x:best!.x+(c.x-best!.x)/d*inset,z:best!.z+(c.z-best!.z)/d*inset});
+        // (Further in where a road through the middle, or a corner's curve, takes the island's edge.)
+        const at=[1.2,2.4,3.6,4.8].map(k=>off(Math.min(k,d*.3))).find(q=>surfaceAt(location,q.x,q.z)?.kind!=='carriageway');
+        if(!at)continue;
         const width=island.ring.radius>14?2.4:1.6,r={x:-m.dir.z,z:m.dir.x};
         const posts=[-1,1].map(k=>({x:at.x+r.x*k*(width/2-.15),z:at.z+r.z*k*(width/2-.15),y:island.y+.12,height:CHEVRON_BOTTOM+CHEVRON_HEIGHT,radius:.04}));
         plan.panels.push({id:`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-chevrons`,face:{kind:'chevrons'},x:at.x,y:island.y+.12+CHEVRON_BOTTOM+CHEVRON_HEIGHT/2,z:at.z,

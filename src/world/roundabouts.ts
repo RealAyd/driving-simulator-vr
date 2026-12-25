@@ -2,7 +2,9 @@ import type {Location,Road,Vec2} from '../contracts';
 import {areaOf,insidePolygon} from './roadGeometry';
 import {makeRingLanes,setRingLanes} from './roundaboutLanes';
 import {joinsJunction} from './miniRoundabout';
+import {toLine} from './roadParts';
 import {cutPassingRoads} from './passingRoads';
+import {ROUNDABOUT_WAYS,STREET_WAYS,isWay} from './mapRoundabouts';
 
 /**
  * Roundabouts bigger than a mini: the map draws them as a ring of one-way roads round an island (OpenStreetMap's
@@ -17,44 +19,74 @@ export interface Ring{position:Vec2;
   radius:number;
   /** The farthest the ring's centreline goes from its middle: roads ending within it join the roundabout. */
   reach:number;
+  /** Its centreline in order round it (a closed loop, the first point not repeated). */
+  line:Vec2[];
   roads:Set<Road>}
+
+/** Whether a road ending at `p` meets the ring: at its line, not only within its reach (a long one has other roads' ends
+ * beside it and inside it). */
+export const meetsRing=(ring:Ring,p:Vec2)=>Math.hypot(p.x-ring.position.x,p.z-ring.position.z)<ring.reach+4&&toLine(p,ring.line)<4;
 
 const length=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
 const found=new WeakMap<Location,Ring[]>();
 /** A ring round more building than this is a one-way system round a block: square metres, and the share of its island. */
 const BLOCK={area:120,share:.08};
 
+/** Two ends this near (metres) follow on: the same point on the map, or either side of a short piece our roads leave out. */
+const SAME=3.5;
+/** The longest ring (metres round). */
+const LONGEST=800;
+/**
+ * The shortest loop from each of these one-way roads back to it, each road starting where the one before ends (none within
+ * LONGEST: left out), the shortest first. (A step between two ends counts double, so a piece shorter than SAME is
+ * driven, not stepped over: left out it would be a road of its own on the ring.)
+ */
+function shortestLoops(oneway:readonly Road[]):Array<{roads:Road[];length:number}>{
+  const cell=(x:number,z:number)=>`${x},${z}`,starts=new Map<string,Road[]>();
+  for(const r of oneway){const p=r.centreline[0]!,k=cell(Math.floor(p.x/SAME),Math.floor(p.z/SAME));(starts.get(k)??starts.set(k,[]).get(k)!).push(r)}
+  const long=new Map(oneway.map(r=>[r,length(r)])),next=new Map(oneway.map(r=>{
+    const e=r.centreline.at(-1)!,out:Array<{road:Road;step:number}>=[];
+    for(const i of [-1,0,1])for(const j of [-1,0,1])for(const to of starts.get(cell(Math.floor(e.x/SAME)+i,Math.floor(e.z/SAME)+j))??[]){
+      const b=to.centreline[0]!,d=Math.hypot(e.x-b.x,e.z-b.z);
+      if(d<SAME)out.push({road:to,step:2*d});
+    }
+    return [r,out];
+  }));
+  const loopFrom=(first:Road):{roads:Road[];length:number}|null=>{
+    const best=new Map<Road,{length:number;from:Road|null}>([[first,{length:long.get(first)!,from:null}]]),open=new Set([first]);
+    let back:{at:Road;length:number}|null=null;
+    while(open.size){
+      let at=first,least=Infinity;
+      for(const r of open){const l=best.get(r)!.length;if(l<least){at=r;least=l}}
+      if(least>=(back?.length??LONGEST))break;
+      open.delete(at);
+      for(const {road,step} of next.get(at)!){
+        if(road===first&&least+step<(back?.length??LONGEST))back={at,length:least+step};
+        const total=least+step+long.get(road)!;
+        if(total<(best.get(road)?.length??Infinity)){best.set(road,{length:total,from:at});open.add(road)}
+      }
+    }
+    if(!back)return null;
+    const roads:Road[]=[];
+    for(let r:Road|null=back.at;r;r=best.get(r)!.from)roads.unshift(r);
+    return {roads,length:back.length};
+  };
+  return oneway.map(loopFrom).filter(l=>l!==null).sort((p,q)=>p.length-q.length);
+}
+
 /** The location's roundabout rings (worked out once per location). */
 export function roundaboutRings(location:Location):Ring[]{
   const known=found.get(location);
   if(known)return known;
-  // (Those named as a roundabout first: started from a road on to it, a way in and out of a one-way pair can close a
-  // loop round with the ring.)
-  const oneway=location.roads.filter(r=>r.oneway&&r.centreline.length>=2).sort((p,q)=>Number(/roundabout|circus|gyratory/i.test(q.name??''))-Number(/roundabout|circus|gyratory/i.test(p.name??'')));
-  const near=(a:Vec2,b:Vec2)=>Math.hypot(a.x-b.x,a.z-b.z)<2;
+  const oneway=location.roads.filter(r=>r.oneway&&r.centreline.length>=2&&!isWay(r.id,STREET_WAYS)),named=oneway.filter(r=>isWay(r.id,ROUNDABOUT_WAYS));
+  // From each piece the shortest way on that comes back to it: a ring from any of its own pieces. (The first loop that
+  // came, as it was, often went out along an exit of the same name and back by the way in: a shape that is not round.)
+  // Those the map names first, by their own pieces only.
   const rings:Ring[]=[],used=new Set<Road>();
-  for(const first of oneway){
-    if(used.has(first))continue;
-    // Follow the one-way roads end to start, each way on in turn (at an interchange a slip road leaves where a piece of
-    // the ring ends); a ring comes back to the first (or is one closed way).
-    const loop=(chain:Road[],total:number):Road[]|null=>{
-      const at=chain.at(-1)!,end=at.centreline.at(-1)!;
-      if(chain.length===1&&near(at.centreline[0]!,end))return chain;
-      if(chain.length>16||total>800)return null;
-      // (The ring's own pieces first: those named as it is.)
-      const ways=oneway.filter(r=>r!==at&&near(r.centreline[0]!,end)).sort((p,q)=>Number(q.name===at.name)-Number(p.name===at.name));
-      for(const r of ways){
-        if(r===first)return chain;
-        if(chain.includes(r)||used.has(r))continue;
-        const found=loop([...chain,r],total+length(r));
-        if(found)return found;
-      }
-      return null;
-    };
-    const chain=loop([first],length(first));
-    if(!chain)continue;
+  for(const [loops,mapped] of [[shortestLoops(named),true],[shortestLoops(oneway),false]] as const)for(const {roads:chain} of loops){
+    if(chain.some(r=>used.has(r)))continue;
     const total=chain.reduce((n,r)=>n+length(r),0);
-    if(total<20||total>800)continue;
+    if(total<20||total>LONGEST)continue;
     // The middle and radius weighted by length (the map's points bunch on the bends).
     const points=chain.flatMap(r=>r.centreline),segments=chain.flatMap(r=>r.centreline.slice(1).map((p,i)=>{
       const q=r.centreline[i]!;return {x:(p.x+q.x)/2,z:(p.z+q.z)/2,w:Math.hypot(p.x-q.x,p.z-q.z)}}));
@@ -62,20 +94,26 @@ export function roundaboutRings(location:Location):Ring[]{
     const d=points.map(p=>Math.hypot(p.x-c.x,p.z-c.z));
     const radius=segments.reduce((n,s)=>n+Math.hypot(s.x-c.x,s.z-c.z)*s.w,0)/total;
     // Round (a one-way loop round a block is not a roundabout): every point near the mean distance.
-    if(radius<4||Math.max(...d.map(x=>Math.abs(x-radius)))>radius*.35)continue;
+    if(!mapped&&(radius<4||Math.max(...d.map(x=>Math.abs(x-radius)))>radius*.35))continue;
     // Nor one round buildings the map has (a one-way system round a block, a church in the middle of the street); a hut
     // or a substation on a roundabout's island is none.
     const built=location.buildings.reduce((n,b)=>n+(b.source!=='approximate'&&b.footprint.some(p=>insidePolygon(p,points))?areaOf(b.footprint):0),0);
-    if(built>Math.min(BLOCK.area,BLOCK.share*areaOf(points)))continue;
+    if(!mapped&&built>Math.min(BLOCK.area,BLOCK.share*areaOf(points)))continue;
     for(const r of chain)used.add(r);
-    rings.push({position:c,radius,reach:Math.max(...d),roads:new Set(chain)});
+    const line=points.filter((p,i)=>{const q=points[(i+1)%points.length]!;return Math.hypot(p.x-q.x,p.z-q.z)>.05});
+    rings.push({position:c,radius,reach:Math.max(...d),line,roads:new Set(chain)});
   }
+  // (In the order of the place's roads, those named as roundabouts first: what is numbered by it stays as it was.)
+  const order=new Map(location.roads.map((r,i)=>[r,i+(/roundabout|circus|gyratory/i.test(r.name??'')?0:location.roads.length)]));
+  const first=(g:Ring)=>Math.min(...[...g.roads].map(r=>order.get(r)!));
+  rings.sort((p,q)=>first(p)-first(q));
   found.set(location,rings);
   return rings;
 }
 
 /**
  * Rings made ready to build and drive (call once per location, before it is built):
+ * - closed, where the map's shortest pieces are not among our roads;
  * - widened to a circulating width (about 6 m: two lanes' worth, as a single-lane roundabout's carriageway is built
  *   wide enough for a lorry), where the map gave one narrow lane;
  * - their islands cleared of houses: those the area builder estimated along streets with no mapped buildings (it took the
@@ -87,6 +125,11 @@ export function roundaboutRings(location:Location):Ring[]{
  */
 export function prepareRoundabouts(location:Location):void{
   const rings=roundaboutRings(location);
+  for(const ring of rings){
+    // (Across the gap a piece left out leaves.)
+    const pieces=[...ring.roads];
+    pieces.forEach((r,i)=>{const e=r.centreline.at(-1)!,b=pieces[(i+1)%pieces.length]!.centreline[0]!;if(pieces.length>1&&Math.hypot(e.x-b.x,e.z-b.z)>.05)r.centreline.push({x:b.x,z:b.z})});
+  }
   for(const ring of rings)for(const r of ring.roads)
     if(r.lanes.count*r.lanes.width<6)r.lanes={count:2,width:Math.max(3,Math.min(4.5,r.lanes.width))};
   for(const ring of rings)for(const r of ring.roads){

@@ -131,9 +131,10 @@ describe('a roundabout\'s island',()=>{
 });
 
 describe('small roundabouts, and roads through big ones',()=>{
-  it('an island\'s grass lies on no road: a ring wider in places, one through its middle (Farnborough, Queen\'s Roundabout)',async()=>{
-    const l=await place('farnborough-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
+  it('an island\'s grass lies on no road: a ring wider in places, two roads through its middle (Farnborough, Middlesbrough)',async()=>{
     let over=0;
+    for(const id of ['farnborough-route-1','middlesbrough-route-1']){
+    const l=await place(id),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
     for(const i of islands){
       const {patches}=ground.island(i.outline,i.centre,i.y,.12);
       expect(patches.length,i.id).toBeGreaterThan(0);
@@ -148,6 +149,7 @@ describe('small roundabouts, and roads through big ones',()=>{
           expect(patches.some(q=>insidePolygon(p,q.ring)),`${i.id} ${r.id}`).toBe(false);
         }
       }
+    }
     }
     // (Its outline alone would lie on the road.)
     expect(over).toBeGreaterThan(20);

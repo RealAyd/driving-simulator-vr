@@ -1,4 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {convexPieces} from './polygons';
 import {kerbCorners,type KerbCorner} from './kerbCorners';
 import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth,roundMini} from './roadGeometry';
 
@@ -41,6 +42,8 @@ interface Arm{road:Road;ux:number;uz:number;dir:1|-1;along:number;straight:numbe
 /** A bend's outside, or a corner's curve: at a point where pieces of road meet. */
 interface Joint{at:Vec2;tarmac:Vec2[];parts:GroundPatch[];kerbs:KerbFace[]}
 
+/** An island whose edge doubles back, seen from its middle, over more than this share of it is not fanned out from there. */
+const ISLAND_FOLD=.02;
 const cross=(a:Vec2,b:Vec2,p:Vec2)=>(b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x);
 const area=(ring:readonly Vec2[])=>{let s=0;for(let i=0;i<ring.length;i++){const a=ring[i]!,b=ring[(i+1)%ring.length]!;s+=a.x*b.z-b.x*a.z}return s/2};
 /** The part of `ring` on one side of the line a→b (`inside`: the side a piece lies on whose edge it is). */
@@ -114,12 +117,17 @@ export class RoadGround{
 
   /** A roundabout's island, without what any road through it covers: its top and its kerb. */
   island(outline:readonly Vec2[],centre:Vec2,y:number,high:number):GroundPieces{
-    const patches:GroundPatch[]=[],kerbs:KerbFace[]=[];
-    outline.forEach((p,i)=>{
-      const q=outline[(i+1)%outline.length]!,ring=cross(centre,p,q)>0?[centre,p,q]:[centre,q,p];
+    const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],turn=Math.sign(area(outline))||1,next=(i:number)=>outline[(i+1)%outline.length]!;
+    // (From its middle, where the middle sees all of its edge; a long, bent one in triangles.)
+    const wedges=outline.map((p,i)=>cross(centre,p,next(i))*turn/2),back=wedges.reduce((n,a)=>n+Math.max(0,-a),0);
+    const fan=back<ISLAND_FOLD*Math.abs(area(outline));
+    for(const ring of fan?outline.map((p,i)=>(wedges[i]!>0)===turn>0?[centre,p,next(i)]:[centre,next(i),p]):convexPieces(outline))
       if(area(ring)>1e-4)for(const r of this.clear(ring))patches.push({part:'grass',ring:r,y:y+high});
+    outline.forEach((p,i)=>{
+      const q=next(i);
       if(Math.hypot(q.x-p.x,q.z-p.z)<1e-3)return;
-      const k=face(p,q,centre,y,y+high),out={x:-k.out.x,z:-k.out.z};
+      // (Its middle side: left of the way round, seen from above with z down, where the outline turns that way.)
+      const k=face(p,q,{x:p.x-(q.z-p.z)*turn,z:p.z+(q.x-p.x)*turn},y,y+high),out={x:-k.out.x,z:-k.out.z};
       for(const [a,b] of this.kerb(p,q,out))kerbs.push({...k,out,a,b});
     });
     return {patches,kerbs};
