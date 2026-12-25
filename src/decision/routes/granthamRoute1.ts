@@ -64,7 +64,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-841,-1125],[-800,-1185],[-620,-1125],[-400,-1087],[-420,-1223],[-600,-1307],[-800,-1185],[-1020,-838],[-1090,-550],[-1250,-490],[-1380,-400],
     [-1300,-50],[-1250,120],[-1235,300],[-1190,387],[-813.5,637.3],[-400,835],[850,1190],[59,1000],[55,880]]),
   // Pulled in to the kerb on Somerby Hill, past Somerby Grove (no cars parked along it: room for the cyclist to pass).
-  shifts:[{from:p(-805.4,642.5),to:p(-828.3,632.3),left:.35}],
+  shifts:[{from:p(-805.4,642.5),to:p(-831.0,631.1),left:0.64}],
   actors:[
     {id:'gate-car',name:'red car',colour:'#b91c1c',speed:14,path:pts(GATE_CAR)},
     // Behind the car down Somerby Hill, past it at the kerb, and left into Bridge End Grove.

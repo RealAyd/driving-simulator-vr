@@ -54,9 +54,10 @@ test('G19: Goodmayes free drive starts on real ground and drives off along the r
     const fx=Math.sin(v.heading),fz=-Math.cos(v.heading);
     // One that has stopped a little way off, or backed up, is letting the learner by: on past it, slowly. (Waiting for it
     // as it waited for the learner, the two stood there until the drive was over.)
-    const cars=(await read(page,'traffic()')).filter((c:{visible:boolean})=>c.visible).map((c:{speed:number;pose:{position:{x:number;z:number}}})=>{
-      const ox=c.pose.position.x-v.position.x,oz=c.pose.position.z-v.position.z;
-      return {ahead:ox*fx+oz*fz,side:Math.abs(ox*fz-oz*fx),still:Math.abs(c.speed)<.3};
+    // (One facing the same way is a queue, at lights or a junction: the learner waits behind it.)
+    const cars=(await read(page,'traffic()')).filter((c:{visible:boolean})=>c.visible).map((c:{speed:number;pose:{heading:number;position:{x:number;z:number}}})=>{
+      const ox=c.pose.position.x-v.position.x,oz=c.pose.position.z-v.position.z,queue=Math.cos(c.pose.heading-v.heading)>.5;
+      return {ahead:ox*fx+oz*fz,side:Math.abs(ox*fz-oz*fx),still:Math.abs(c.speed)<.3&&!queue};
     });
     const inWay=cars.filter((c:{ahead:number;side:number})=>c.ahead>0&&c.ahead<14&&c.side<2.1);
     // (Or alongside, going by: wait for it to clear before moving on.)
