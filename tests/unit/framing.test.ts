@@ -182,6 +182,8 @@ describe('what can stand before a road user',()=>{
     const shot:Shot={yaw:0,pitch:20,back:20,look:{x:0,y:0,z:-7}},free:Free={left:-1,right:1,bottom:-1,top:.8},away={x:0,z:-1},toward={x:0,z:1};
     const left=(faces:Array<{x:number;z:number}>,at={x:0,z:-20},z=15)=>[...leaveOut(shot,{at,up:[2,3]},free,lens(844,390),lightsInTheWay([{id:'a',x:3,z,faces}]))];
     expect(left([away])).toEqual(['light-a']);expect(left([toward])).toEqual([]);expect(left([away,toward])).toEqual([]);
+    // (Two back to back right under the camera: neither can be read from up there.)
+    expect([...leaveOut({...shot,pitch:26,back:13},{at:{x:0,z:-20},up:[2,3]},free,lens(844,390),lightsInTheWay([{id:'a',x:1.6,z:shotEye({...shot,pitch:26,back:13}).z-.8,faces:[away,toward]}]))]).toEqual(['light-a']);
     expect(left([away],{x:3,z:15})).toEqual([]);expect(left([away],{x:0,z:-20},-12)).toEqual([]);
   });
   it('the sign the car waits at is seen past the back of another',()=>{

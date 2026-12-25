@@ -463,6 +463,10 @@ const ON_ROAD=2,TAKES={crown:.06,person:.03,post:.018,trunk:.03},OUT_RAYS=[30,16
 const CUT_BY=2.4;
 /** The back of a traffic light: left out this near the camera (metres), or where it takes this much of the picture. */
 const LIGHT_BACK={near:6,takes:.02};
+/** Whether any lamps on a traffic light's pole can be read from the camera: not from behind, nor from nearly beside or above, under their hoods
+ * (Brentwood 1, the High Street: two heads back to back right under the camera). */
+export const showsLamps=(e:Vec3,t:Pick<Tall,'x'|'z'|'faces'>):boolean=>(t.faces??[]).some(f=>(f.x*(e.x-t.x)+f.z*(e.z-t.z))/(Math.hypot(e.x-t.x,e.y-LAMPS_AT,e.z-t.z)||1)>LAMPS_SEEN);
+const LAMPS_AT=2.55,LAMPS_SEEN=.42;
 /** From the camera to the nearest of something (metres). */
 const distanceTo=(e:Vec3,t:Tall)=>Math.hypot(Math.max(0,Math.hypot(t.x-e.x,t.z-e.z)-Math.max(t.halfWidth,t.halfDepth)),Math.max(0,t.from-e.y,e.y-t.height));
 /**
@@ -481,7 +485,7 @@ export function leaveOut(shot:Shot,subject:Subject,free:Free,usual:Lens,tall:rea
     if(distanceTo(e,t)<CUT_BY||[...body,...user].some(p=>hidden(e,p,[t]))||road.filter(p=>hidden(e,p,[t])).length>=(t.thin?ON_ROAD:1))out.add(t.out!);
   }
   // (Never one asked about, nor one that shows its lamps.)
-  const backs=boxes.filter(t=>t.back&&Math.hypot(t.x-at.x,t.z-at.z)>1&&Math.hypot(t.x-e.x,t.z-e.z)<car&&t.faces!.every(f=>f.x*(e.x-t.x)+f.z*(e.z-t.z)<0));
+  const backs=boxes.filter(t=>t.back&&Math.hypot(t.x-at.x,t.z-at.z)>1&&Math.hypot(t.x-e.x,t.z-e.z)<car&&!showsLamps(e,t));
   for(const t of backs)if(distanceTo(e,t)<LIGHT_BACK.near)out.add(t.back!);
   const near=may.filter(t=>!out.has(t.out!)&&Math.hypot(t.x-e.x,t.z-e.z)<car);
   if(!near.length&&!backs.length)return out;

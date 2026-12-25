@@ -1,3 +1,36 @@
+# A Round: Every Question of Every Route, Shared Out
+
+```sh
+npm ci
+node tools/looks/round.cjs --part 3/8 --out <folder> > <folder>.log 2>&1 &
+```
+
+One command for a helper's share (part 3 of 8 of all the routes, the held ones too). It copies the last commit into `<folder>/app`, builds it there once, takes every question on the phone on its side and upright, three routes side by side, and writes the sheets. Stopped, or a route failed: the same command again carries on; what is taken stays. It keeps to that first commit, whatever is merged here meanwhile. `--routes id,id` instead of `--part` for some routes, `--side=2` on a smaller machine (about 3 GB of memory each), `--conditions=night`, `--seed=2` for other traffic. Done with: `git worktree remove --force <folder>/app`.
+
+| In the folder | |
+| --- | --- |
+| `doubtful.md` | Every question the numbers doubt, worst first, and why. Written again after each route |
+| `doubtful-sheet-1.jpg` ... | The first 60 of them, large, three a sheet. Written at the end |
+| `<route>-sheet-1.jpg` ... | Every question in order, six a sheet: on its side (dark: under the question's panel) and upright, what is asked, where the car is, the right answer (green), what the numbers doubt (red). The one asked about is ringed |
+| `<route>/<route>-04.jpg`, `-04-up.jpg` | The whole pictures of question 4 |
+| `<route>.jsonl`, `marks.txt` | As below |
+
+A phone held upright only asks to be turned: learners on a phone see the picture on its side. The upright one is a tall window without touch. A fault in the first matters more.
+
+Look at the doubtful sheets first, then at **every** sheet of every route: most faults have no red line, and a red line is often as it should be. Open the whole picture before writing a fault down.
+
+## Check in Each Picture
+
+1. **The one asked about** is there and plain to see: not behind anything, not a speck, not one of several alike.
+2. **The words and the answer** fit what is seen: the colour, the kind, which side it comes from, what it is doing; "clear" and nobody comes.
+3. **The learner's car** is on the road and in its lane, up to its line and not over it, and signals when it should (the signal is written over the picture; at an `approach` it is off until the answer gives it).
+4. **Nobody and nothing** stands where nobody would: in the road, facing a wall, in a hedge, two in one another, a car across a mouth.
+5. **Lines, signs and lights** are those of a British road: a give way line has its triangle, signs face those they are for, arrows and hatching make sense, nothing is painted over anything else.
+6. **The street looks lived in**: some cars, some people, no row of the same.
+7. **Nothing is torn, floating, cut open, doubled or blank**: holes in the ground, a wall without windows, half a post at the edge.
+
+Write down the route, the question's number, scenario/stage, the number above that fails and what is wrong, by cause; for a cause that is there again, only the list of places.
+
 # Looking at Every Question
 
 A picture of every question of a Scenarios route at the moment it is asked, on sheets, with what the app knew at that moment. To be looked at, by someone who has never seen the app and knows what a British street looks like, and as an examiner.

@@ -91,7 +91,7 @@ export async function marker(){
       }
       return null;
     }
-    const solid=[...tall.filter(t=>!t.thin).map(t=>({x:t.x,z:t.z,heading:t.heading,w:t.halfWidth,l:t.halfDepth,top:t.height,from:t.from,what:t.from?'a tree':'a building'})),
+    const solid=[...tall.filter(t=>!t.thin).map(t=>({x:t.x,z:t.z,heading:t.heading,w:t.halfWidth,l:t.halfDepth,top:t.height,from:t.from,out:t.out,what:t.leaves?'a tree':'a building'})),
       ...parked.map(b=>({x:b.x,z:b.z,heading:b.heading,w:b.halfWidth,l:b.halfLength,top:1.45,from:0,what:'a parked car'}))];
 
     // (All that can stand in a picture and stays: houses, trees, posts, signs, lights, parked cars.)
@@ -169,7 +169,7 @@ export async function marker(){
         if(!u){if(set?.when?.actor===id&&stage?.safe!=='go')mark('subject-missing',id,`${id} is not there`);continue}
         const gone=stage?.safe==='go'&&(s.gap?.id!==id||/\b(gone|across|passed your side|turned off)\b/.test(stage.explain??''));
         const top=show({x:u.x,y:u.high,z:u.z}),foot=show({x:u.x,y:0,z:u.z}),mid=show({x:u.x,y:u.high*.6,z:u.z});
-        const e={x:eye[0],y:eye[1],z:eye[2]},things=[...solid,...users.filter(q=>q!==u&&q.kind!=='person').map(q=>({x:q.x,z:q.z,heading:q.heading,w:q.halfWidth,l:q.halfLength,top:q.high,from:.2,what:name(q)})),{x:car.x,z:car.z,heading:car.heading,w:CAR.halfWidth,l:CAR.halfLength,top:1.4,from:0,what:'the learner\'s car'}];
+        const e={x:eye[0],y:eye[1],z:eye[2]},things=[...solid.filter(t=>!t.out||!(s.leftOut??[]).includes(t.out)),...users.filter(q=>q!==u&&q.kind!=='person').map(q=>({x:q.x,z:q.z,heading:q.heading,w:q.halfWidth,l:q.halfLength,top:q.high,from:.2,what:name(q)})),{x:car.x,z:car.z,heading:car.heading,w:CAR.halfWidth,l:CAR.halfLength,top:1.4,from:0,what:'the learner\'s car'}];
         const px=top&&foot?Math.round((top.y-foot.y)*s.camera.high/2):0,out=!mid||Math.abs(mid.x)>1||Math.abs(mid.y)>1,under=!out&&(1-mid.y)/2*s.camera.high>s.panelTop;
         const by=out?null:[.35,.65,.95].map(k=>blocks(e,{x:u.x,y:u.high*k,z:u.z},things)),hid=by?.every(Boolean)?by[0]:null;
         seen.push({id,px,at:mid?[Math.round((mid.x+1)/2*s.camera.wide),Math.round((1-mid.y)/2*s.camera.high)]:null,...(hid?{behind:hid}:{}),...(gone?{gone:true}:{})});

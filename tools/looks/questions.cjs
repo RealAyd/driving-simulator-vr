@@ -46,6 +46,7 @@ async function shoot(browser,id,place,folder){
   // (Chance is the same each time: a route taken again is the same drive, picture for picture.)
   await page.addInitScript({content:`${['pageClock.js','autopilot.js'].map(f=>readFileSync(join(VIDEO,f),'utf8')).join('\n')}
     {let a=${(+o.seed||1)>>>0};Math.random=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+    window.__resized=0;addEventListener('resize',()=>{window.__resized++});
     try{localStorage.setItem('dp-visits-off','1');${o.conditions?`localStorage.setItem('dp-conditions','${String(o.conditions).replace(/[^a-z-]/g,'')}')`:''}}catch{}`});
   await page.goto(`${base}/?${new URLSearchParams({tiles:'0',passed:String(o.passed??0),quality:o.quality??'desktop',shadows:'1'})}`);
   await until('the app',()=>!!window.__drivingPractice);
@@ -63,18 +64,20 @@ async function shoot(browser,id,place,folder){
   const cdp=await page.context().newCDPSession(page);
   /** The question on the screen now: the camera come to rest on it, then drawn and photographed. */
   const settle=()=>run(async()=>{const c=window.__clock;for(let i=0;i<14;i++)await c.step(100);c.drawing=true;await c.step(16);await c.step(16);c.drawing=false});
+  /** The screen turned: not gone on from until the app has heard of it (its canvas is cleared then: a picture drawn before would be blank). */
+  const turn=async(width,height)=>{const n=await run(()=>window.__resized);await page.setViewportSize({width,height});await until('the screen to turn',([n,w])=>window.__resized>n&&innerWidth===w,[n,width],20)};
   const picture=async()=>{
     const t=Date.now();
     await settle();
-    const n=String(rows.length+1).padStart(2,'0'),take=async(file,w,h)=>{const s=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,clip:{x:0,y:0,width:w,height:h,scale:1}});writeFileSync(join(folder,file),Buffer.from(s.data,'base64'));return file};
+    const n=String(rows.length+1).padStart(2,'0'),take=async(file,w,h)=>{const s=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,clip:{x:0,y:0,width:w,height:h,scale:1}});const b=Buffer.from(s.data,'base64');if(b.length<9000)say(id,`${file} is blank`);writeFileSync(join(folder,file),b);return file};
     const row=place.line({...await run(instant),screen:LYING?'side':'upright',file:await take(`${id}-${n}.jpg`,W,H)});
     if(BOTH){
       // (Turned: the app frames the question anew for the other shape.)
-      await page.setViewportSize({width:UP.w,height:UP.h});await settle();
+      await turn(UP.w,UP.h);await settle();
       const up=place.line({...await run(instant),screen:'upright',file:await take(`${id}-${n}-up.jpg`,UP.w,UP.h)}),had=new Set(row.marks.map(m=>m.kind+m.who));
       row.up={file:up.file,shot:up.shot,subject:up.subject,panelTop:up.panelTop,numbers:up.numbers};
       row.marks.push(...up.marks.filter(m=>!had.has(m.kind+m.who)).map(m=>({...m,text:`upright: ${m.text}`})));
-      await page.setViewportSize({width:W,height:H});await run(async()=>{for(let i=0;i<3;i++)await window.__clock.step(16)});
+      await turn(W,H);await run(async()=>{for(let i=0;i<3;i++)await window.__clock.step(16)});
     }
     rows.push(row);
     drawn+=Date.now()-t;
@@ -149,13 +152,14 @@ const WEIGH={'never-asked':9,'subject-missing':8,'subject-hidden':6,'subject-out
   overlap:4,'vehicle-off-road':4,'subject-small':3,'learner-short':3,'crosses-anywhere':3,'on-road':3,'vehicle-kerb':2,'stood-still':2,'faces-road':.3};
 /** What the numbers find doubtful in a question, in words. (What only the shape of the picture costs is left to the eye: the road turned into, the car a little small.) */
 const QUIET=/road turned into|under a tenth of the width|sky line|post over 4%|cut open|under 12 px/;
-const doubts=r=>[...r.marks.map(m=>m.text),...new Set([...(r.numbers?.faults??[]),...(r.up?.numbers?.faults??[]).filter(f=>!(r.numbers?.faults??[]).includes(f)).map(f=>`upright: ${f}`)].filter(f=>!QUIET.test(f)))];
+const faults=r=>[...new Set([...(r.numbers?.faults??[]),...(r.up?.numbers?.faults??[]).filter(f=>!(r.numbers?.faults??[]).includes(f)).map(f=>`upright: ${f}`)])];
+const doubts=r=>[...r.marks.map(m=>m.text),...faults(r).filter(f=>!QUIET.test(f))];
 const doubt=r=>r.marks.reduce((n,m)=>n+(m.kind==='crosses-anywhere'&&r.users?.some(u=>u.id===m.who&&u.about)?.5:WEIGH[m.kind]??1)*(m.text.startsWith('upright')?.4:1)*(/passing a parked car/.test(m.text)?.3:1),0)+2*(r.numbers?.bad??0)+.6*(r.up?.numbers?.bad??0);
 const taken=()=>readdirSync(out).filter(f=>f.endsWith('.jsonl')).sort().flatMap(f=>readFileSync(join(out,f),'utf8').trim().split('\n').filter(Boolean).map((l,i)=>({...JSON.parse(l),n:i+1})));
 /** The most doubtful questions of the folder: a table, and (`browser`) their pictures large, three to a sheet. */
 async function doubtful(browser){
   const all=taken().map(r=>({...r,score:doubt(r)})),list=all.filter(r=>r.score>=1).sort((a,b)=>b.score-a.score);
-  writeFileSync(join(out,'doubtful.md'),`# Doubtful by the Numbers, Worst First\n\n${list.length} of ${all.length} questions, ${new Set(all.map(r=>r.route)).size} routes. The first ${Math.min(list.length,LARGE)} are large on \`doubtful-sheet-1.jpg\` and on.\n\n| | Route, question | Scenario / stage | Why | Picture |\n| ---: | --- | --- | --- | --- |\n${list.map(r=>`| ${r.score.toFixed(1)} | ${r.route} ${r.n} | ${r.scenario} / ${r.stage??r.question} | ${doubts(r).join('; ').replace(/\|/g,'/')} | ${r.file?`${r.route}/${r.file}`:''} |`).join('\n')}\n`);
+  writeFileSync(join(out,'doubtful.md'),`# Doubtful by the Numbers, Worst First\n\n${list.length} of ${all.length} questions, ${new Set(all.map(r=>r.route)).size} routes. The first ${Math.min(list.length,LARGE)} are large on \`doubtful-sheet-1.jpg\` and on.\n\n| | Route, question | Scenario / stage | Why | Picture |\n| ---: | --- | --- | --- | --- |\n${list.map(r=>`| ${r.score.toFixed(1)} | ${r.route} ${r.n} | ${r.scenario} / ${r.stage??r.question} | ${(doubts(r).join('; ')||faults(r).join('; ')||`the picture's shape: ${r.numbers.bad}`).replace(/\|/g,'/')} | ${r.file?`${r.route}/${r.file}`:''} |`).join('\n')}\n`);
   if(!browser)return;
   for(const f of readdirSync(out))if(/^doubtful-sheet-\d+\.jpg$/.test(f))rmSync(join(out,f));
   await pairs(browser,list.slice(0,LARGE).filter(r=>r.file),3,k=>`doubtful-sheet-${k}.jpg`,k=>`Doubtful, worst first: sheet ${k}`,1100);

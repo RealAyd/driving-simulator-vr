@@ -81,7 +81,7 @@ export function measure(F,q,shot,free,usual){
   // so near the camera that it is cut open. The backs of traffic lights within 6 m of it.)
   const signs=tall.filter(t=>t.says&&Math.hypot(t.x,t.z)<9&&(e.x-t.x)*t.says.x+(e.z-t.z)*t.says.z>0&&inside({x:t.x,y:(t.from+t.height)/2,z:t.z})),apart=t=>Math.hypot(Math.max(0,Math.hypot(t.x-e.x,t.z-e.z)-Math.max(t.halfWidth,t.halfDepth)),Math.max(0,t.from-e.y,e.y-t.height));
   const sign=Math.max(0,...signs.map(t=>{const by=tall.filter(o=>o!==t&&(o.small||o.thin)&&Math.hypot(o.x-t.x,o.z-t.z)>.6);return [-.6,0,.6].filter(k=>F.standsBetween(e,{x:t.x+Math.cos(t.heading)*t.halfWidth*k,y:(t.from+t.height)/2,z:t.z+Math.sin(t.heading)*t.halfWidth*k},by)).length/3}));
-  const cut=tall.filter(t=>(t.thin||t.out)&&!t.low&&apart(t)<1.9).length,backs=tall.filter(t=>t.faces&&t.small&&apart(t)<6&&t.faces.every(f=>f.x*(e.x-t.x)+f.z*(e.z-t.z)<0)).length;
+  const cut=tall.filter(t=>(t.thin||t.out)&&!t.low&&apart(t)<1.9).length,backs=tall.filter(t=>t.faces&&t.small&&apart(t)<6&&!(F.showsLamps?F.showsLamps(e,t):t.faces.some(f=>f.x*(e.x-t.x)+f.z*(e.z-t.z)>0))).length;
   return {own:carWide,sign:+sign.toFixed(2),cut,backs,
     ...(into?{into:inside({x:into.x,y:.3,z:into.z})?1:0}:{}),
     car:share(CAR),carBy:share(CAR,t=>t.small||t.thin),user:behindCar?1:share(user),userBy:share(user,t=>t.small||t.thin),out:+(user.filter(p=>!inside(p)).length/user.length).toFixed(2),
