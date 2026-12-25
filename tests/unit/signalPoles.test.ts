@@ -49,4 +49,18 @@ describe('traffic light poles',()=>{
     }
     expect(checked).toBeGreaterThan(30);expect(beyond).toEqual([]);
   });
+  it('one across the junction is in view of a driver stopped at the line (a quarter had none: too far aside, or none at all)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');let checked=0;const aside:string[]=[];
+    for(const id of ['boston-route-1','hereford-route-1','upton-route-1','swansea-route-1']){
+      const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${id}.json.gz`)).toString()).location);
+      oneStopLine(loc);
+      const stops=new TrafficSignals(loc).stops,plan=planSignalPoles(stops,(x,z)=>surfaceAt(loc,x,z)?.kind==='carriageway');
+      for(const s of stops){
+        const fx=Math.sin(s.heading),fz=-Math.cos(s.heading),x=s.lane.x-fx*2.7,z=s.lane.z-fz*2.7;checked++;
+        // (Within 50 degrees of straight ahead: seen without turning the head.)
+        if(!plan.secondaries.some(p=>p.stop===s&&((p.x-x)*fx+(p.z-z)*fz)>Math.hypot(p.x-x,p.z-z)*Math.cos(50*Math.PI/180)))aside.push(`${id} ${s.id}`);
+      }
+    }
+    expect(checked).toBeGreaterThan(60);expect(aside).toEqual([]);
+  });
 });

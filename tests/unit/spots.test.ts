@@ -1,7 +1,7 @@
-import {expect,it} from 'vitest';
+import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
 import {roadHalfWidth,onOtherCarriageway,sampleRoad} from '../../src/world/roadGeometry';
-import {Spots} from '../../src/world/spots';
+import {Boxes,Spots} from '../../src/world/spots';
 
 /** The same "random" numbers every time. */
 const dice=(seed:number)=>()=>(seed=seed*16807%2147483647)/2147483647;
@@ -27,4 +27,15 @@ it('a road is found from beside any of its pieces, long and bent as it may be, a
     expect(onOtherCarriageway(l,x,z,'r3',1.5)).toBe(on);
   }
   expect(hits).toBeGreaterThan(300);
+});
+describe('things found by the box round them',()=>{
+  const n=(k:number)=>(k*7919%1000)-500,all=Array.from({length:300},(_,i)=>({i,x0:n(i),x1:n(i)+(i%17)*9,z0:n(i*3+1),z1:n(i*3+1)+(i%5)*30})),by=new Boxes(all);
+  it('are the same ones, in the same order, as trying each',()=>{
+    for(let k=0;k<400;k++){
+      const p={x:n(k*11+3)*1.2,z:n(k*5+2)*1.2},b={x0:p.x,x1:p.x+k%90,z0:p.z,z1:p.z+k%70};
+      expect(by.at(p).map(q=>q.i)).toEqual(all.filter(q=>p.x>=q.x0&&p.x<=q.x1&&p.z>=q.z0&&p.z<=q.z1).map(q=>q.i));
+      expect(by.any(b)).toBe(by.over(b).length>0);
+      expect(by.over(b).map(q=>q.i)).toEqual(all.filter(q=>b.x1>=q.x0&&b.x0<=q.x1&&b.z1>=q.z0&&b.z0<=q.z1).map(q=>q.i));
+    }
+  });
 });
