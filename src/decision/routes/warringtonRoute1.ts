@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'padgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(792.3,251.6)},when:{actor:'mini-car',at:p(778.8,270.2)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'orford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(7.3,856.3)},when:{actor:'oncoming-car',at:p(-9.7,871.1)},frame:{yaw:0,pitch:32,shift:-4},
+  'orford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(8.5,857.6)},when:{actor:'oncoming-car',at:p(-9.7,871.1)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction to turn right on to Orford Road. The lights are green.'}},
   // (At the line: the roundabout's island hides the traffic coming round until there.)
   'hilden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-253.5,292.8)},when:{actor:'ring-car',at:p(-242.1,294.9)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -405,9 +405,9 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:5,z:858,radius:20},{x:-25,z:880,radius:28},{x:-30,z:836,radius:22},{x:24,z:874,radius:16},{x:30,z:815,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(28,822.9)},frame:{yaw:0,pitch:20},state:'Approaching the Orford Road lights on green.'},
-        centre:{pause:{kind:'stop',at:p(7.3,856.3)},when:{actor:'oncoming-car',at:p(-9.7,871.1)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(8.5,857.6)},when:{actor:'oncoming-car',at:p(-9.7,871.1)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right.'},
-        clear:{pause:{kind:'stop',at:p(7.3,856.3)},when:{actor:'oncoming-car',at:p(21.9,827)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(8.5,857.6)},when:{actor:'oncoming-car',at:p(21.9,827)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction. The lights are green.'}
       },
       stages:[

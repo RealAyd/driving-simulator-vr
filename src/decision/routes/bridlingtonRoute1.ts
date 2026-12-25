@@ -133,7 +133,7 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(411.5,-650.7),
       quiet:[{x:299,z:-542,radius:40},{x:300,z:-630,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(300.4,-535.0)},frame:{yaw:-15,pitch:28},state:'On Saint John\'s Avenue.'},
+        approach:{pause:{kind:'moving',at:p(298.7,-534.7)},frame:{yaw:-15,pitch:28},state:'On Saint John\'s Avenue.'},
         stopped:{pause:{kind:'stop',at:p(295.3,-559.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

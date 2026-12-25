@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Odeon Roundabout.'}},
   'van-diemans-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1007.2,-77.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Van Dieman\'s Road, the signal crossing just ahead, at red.'}},
-  'princes-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(800.2,189.8)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'princes-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Princes Road roundabout.'}},
   'princes-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',when:{actor:'princes-pedestrian',at:p(350.6,444.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Princes Road, the signal crossing just ahead, at red.'}},
@@ -391,8 +391,8 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:778.7,z:200.3,radius:24},{x:755,z:160,radius:16},{x:815,z:245,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(811.5,171)},frame:{yaw:0,pitch:22},state:'On Princes Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(800.2,189.8)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(800.2,189.8)},when:{actor:'princes-car',at:p(809.6,226.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(809.6,226.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

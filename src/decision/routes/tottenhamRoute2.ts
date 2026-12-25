@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'roundway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(63.6,347.5)},lights:'red',when:{actor:'roundway-pedestrian',at:p(93.4,358.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing at 20 mph. The lights are red.'}},
   // (At the line: the houses on the corner hide the High Road until there.)
-  'brereton-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(859.5,-47.8)},when:{actor:'high-road-car',at:p(868.7,-25.8)},frame:{yaw:-70,pitch:40,shift:-4},
+  'brereton-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(859.3,-49.5)},when:{actor:'high-road-car',at:p(868.7,-25.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Brereton Road.'}},
   'creighton-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(489.4,-238.2)},when:{actor:'zebra-pedestrian',at:p(466.3,-241.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Creighton Road at 20 mph, the zebra crossing ahead.'}},
@@ -406,8 +406,8 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:862,z:-48,radius:20},{x:870,z:-10,radius:30},{x:864,z:-80,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(829.1,-44.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Brereton Road at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(859.5,-47.8)},when:{actor:'high-road-car',at:p(868.7,-25.8)},frame:{yaw:-70,pitch:26},state:'At the end of Brereton Road.'},
-        clear:{pause:{kind:'stop',at:p(859.5,-47.8)},when:{actor:'high-road-car',at:p(864.2,-73)},frame:{yaw:-30,pitch:26},state:'Still at the end of Brereton Road.'}
+        line:{pause:{kind:'stop',at:p(859.3,-49.5)},when:{actor:'high-road-car',at:p(868.7,-25.8)},frame:{yaw:-70,pitch:26},state:'At the end of Brereton Road.'},
+        clear:{pause:{kind:'stop',at:p(859.3,-49.5)},when:{actor:'high-road-car',at:p(864.2,-73)},frame:{yaw:-30,pitch:26},state:'Still at the end of Brereton Road.'}
       },
       stages:[
         {
