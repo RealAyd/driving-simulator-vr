@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {parseLocation} from '../../src/contracts';
+import {parseLocation,type Location} from '../../src/contracts';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {RoadNetwork} from '../../src/test/route';
@@ -118,4 +118,32 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     for(const dir of [1,-1] as const)for(let i=0;i<200;i++){const exit=traffic.legOf(road,dir).exit;if(exit)into.add(exit.road.id)}
     expect([...into]).not.toContain('ingles-mews-763447279');
   },60_000);
+
+  // Every turn from one road into another, as it is driven. Before: seven in these two places took its wheels over the
+  // kerb (moving over to its lane in a two-way road while still in the one-way street before it, half as wide; or cutting a
+  // corner), or swung it round on the spot.
+  it('turns are driven in curves with the wheels on the road, all over a town (St Helens, Aberdeen South)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    type Leg={road:{id:string};exit?:unknown;lengths:number[]};
+    let turns=0;const bad:string[]=[];
+    for(const scene of ['st-helens-liverpool-routes','aberdeen-south-cove-route-1']){
+      const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location);
+      prepareRoundabouts(loc);
+      const traffic=new Traffic(loc,{count:1,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {
+        drivers:Array<{car:object}>;roadNodes:Map<Location['roads'][number],unknown>;legOf(road:object,dir:1|-1):Leg;waysOn(leg:Leg,kind:string):Array<{make():Leg}>;bendOf(d:object):{off:number}|null};
+      const car={...traffic.drivers[0]!.car,kind:'car'};
+      for(const road of traffic.roadNodes.keys())for(const dir of road.oneway?[1] as const:[1,-1] as const){
+        let leg=traffic.legOf(road,dir);for(let i=0;leg.exit&&i<20;i++)leg=traffic.legOf(road,dir);
+        if(leg.exit||leg.lengths.at(-1)!<12)continue;
+        for(const way of traffic.waysOn(leg,'car')){
+          const to=way.make(),bend=traffic.bendOf({leg,upcoming:to,car,s:0,lat:0});
+          if(!bend)continue;
+          turns++;
+          if(bend.off>3)bad.push(`${road.id} -> ${to.road.id}: ${bend.off}`);
+        }
+      }
+    }
+    expect(turns).toBeGreaterThan(900);
+    expect(bad.length,bad.join(', ')).toBeLessThan(2);
+  },120_000);
 });
