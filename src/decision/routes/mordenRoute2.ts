@@ -151,7 +151,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(129.9,246.7),
       quiet:[{x:140,z:248,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(169.7,265.2)},frame:{yaw:0,pitch:22},state:'On Tudor Drive at 20 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(169.7,265.2)},frame:{yaw:0,pitch:22},state:'On Tudor Drive, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(145.5,253.2)},when:{actor:'zebra-pedestrian',at:p(139.6,250.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(145.5,253.2)},when:{actor:'zebra-pedestrian',at:p(142,243.5)},frame:{yaw:0,pitch:30},
@@ -216,7 +216,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The roundabout's entry, and its east side, where the black car comes round from Lower Morden Lane.
       quiet:[{x:-280,z:20,radius:22},{x:-245,z:5,radius:30},{x:-300,z:-30,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-262.9,42.7)},frame:{yaw:0,pitch:22},state:'Approaching the Beverley roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-262.9,42.7)},frame:{yaw:0,pitch:22},state:'Approaching the Beverley roundabout.'},
         line:{pause:{kind:'stop',at:p(-278,25.5)},when:{actor:'bev-car',at:p(-255.3,8.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-278,25.5)},when:{actor:'bev-car',at:p(-331.1,-12.1)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -350,7 +350,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, and Camborne Road to the right, where the green car comes from.
       quiet:[{x:-190,z:-556,radius:24},{x:-170,z:-520,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-221,-547.1)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-221,-547.1)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-207.9,-551.8)},when:{actor:'camborne-car',at:p(-180.8,-534.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-207.9,-551.8)},when:{actor:'camborne-car',at:p(-183.6,-600.5)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
       },
@@ -417,7 +417,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-8,z:-475,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-28,-504.4)},frame:{yaw:15,pitch:28},state:'On Churston Drive at 20 mph, Thurleston Avenue just behind on the left, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(-28,-504.4)},frame:{yaw:15,pitch:28},state:'On Churston Drive, Thurleston Avenue just behind on the left, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(-7.8,-474.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -526,7 +526,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Hillcross Avenue to the right (south-west), where the blue van comes from.
       quiet:[{x:133,z:-247,radius:26},{x:100,z:-218,radius:36},{x:165,z:-295,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(113.1,-275.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Churston Drive at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(113.1,-275.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Churston Drive.'},
         line:{pause:{kind:'stop',at:p(129.8,-253.1)},when:{actor:'hill-car',at:p(116.5,-231.8)},frame:{yaw:-80,pitch:26},state:'At the end of Churston Drive.'},
         clear:{pause:{kind:'stop',at:p(129.8,-253.1)},when:{actor:'hill-car',at:p(164,-297.9)},frame:{yaw:-40,pitch:26},state:'Still at the end of Churston Drive.'}
       },

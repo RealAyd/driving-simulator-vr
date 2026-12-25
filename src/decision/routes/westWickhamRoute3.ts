@@ -140,7 +140,7 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       // south-east.
       quiet:[{x:-42,z:232,radius:32},{x:-90,z:300,radius:30},{x:0,z:185,radius:22},{x:0,z:262,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-149.9,140)},frame:{yaw:0,pitch:22},state:'On Glebe Way, approaching the roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-149.9,140)},frame:{yaw:0,pitch:22},state:'On Glebe Way, approaching the roundabout.'},
         line:{pause:{kind:'stop',at:p(-52.2,212.6)},when:{actor:'ring-car',at:p(-52.7,237.7)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-52.2,212.6)},when:{actor:'ring-car',at:p(-9.1,197.8)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
@@ -206,7 +206,7 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(204.6,356.9),
       quiet:[{x:140,z:376,radius:26},{x:110,z:366,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(104.6,363)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(104.6,363)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(132.6,371.9)},lights:'red',when:{actor:'croydon-pedestrian',at:p(142.3,373.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(132.6,371.9)},when:{actor:'croydon-pedestrian',at:p(141.1,380.5)},frame:{yaw:0,pitch:30},
@@ -273,7 +273,7 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       // Hill.
       quiet:[{x:793,z:-287,radius:22},{x:765,z:-260,radius:24},{x:805,z:-320,radius:22},{x:827,z:-275,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(744.3,-293.4)},frame:{yaw:0,pitch:22},state:'On Bourne Way, approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(744.3,-293.4)},frame:{yaw:0,pitch:22},state:'On Bourne Way, approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(781,-289.2)},when:{actor:'larkfield-car',at:p(774.8,-264.1)},frame:{yaw:-60,pitch:30},
           state:'At the give way line of the mini-roundabout.'},
         clear:{pause:{kind:'stop',at:p(781,-289.2)},when:{actor:'larkfield-car',at:p(822.1,-335.4)},frame:{yaw:-15,pitch:30},
@@ -343,7 +343,7 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The junction, Warren Road ahead, where the oncoming car comes from, and Prestons Road.
       quiet:[{x:1066,z:-114,radius:22},{x:1110,z:-115,radius:30},{x:1045,z:-75,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1016.3,-115.7)},frame:{yaw:0,pitch:20},state:'On Warren Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1016.3,-115.7)},frame:{yaw:0,pitch:20},state:'On Warren Road.'},
         centre:{pause:{kind:'stop',at:p(1049.3,-115.4)},when:{actor:'warren-car',at:p(1090.1,-113.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Prestons Road.'},
         clear:{pause:{kind:'stop',at:p(1049.3,-115.4)},when:{actor:'warren-car',at:p(1020.1,-112.6)},frame:{yaw:30,pitch:32},
@@ -364,7 +364,7 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:955,z:119,radius:34},{x:975,z:85,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(967.7,97.1)},frame:{yaw:-15,pitch:28},state:'On Prestons Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(967.7,97.1)},frame:{yaw:-15,pitch:28},state:'On Prestons Road.'},
         stopped:{pause:{kind:'stop',at:p(955.2,118.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -473,7 +473,7 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The junction, Croydon Road to the left, where the red car comes from, and to the right, where it goes.
       quiet:[{x:743,z:410,radius:22},{x:790,z:440,radius:30},{x:690,z:409,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(765.2,387.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Prestons Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(765.2,387.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Prestons Road.'},
         line:{pause:{kind:'stop',at:p(748.5,402.8)},when:{actor:'croydon-car',at:p(780,428.2)},frame:{yaw:70,pitch:26},state:'At the end of Prestons Road.'},
         clear:{pause:{kind:'stop',at:p(748.5,402.8)},when:{actor:'croydon-car',at:p(718.7,410.5)},frame:{yaw:10,pitch:26},state:'Still at the end of Prestons Road.'}
       },
@@ -538,7 +538,7 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The junction, and Wickham Court Road south of it.
       quiet:[{x:-955,z:-280,radius:26},{x:-941,z:-232,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-892.6,-268)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Glebe Way lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-892.6,-268)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Glebe Way lights.'},
         line:{pause:{kind:'stop',at:p(-941.8,-277.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-941.8,-277.3)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

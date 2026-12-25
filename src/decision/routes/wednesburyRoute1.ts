@@ -135,7 +135,7 @@ export const WEDNESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(153.6,197.1),
       quiet:[{x:121,z:184,radius:20},{x:138,z:148,radius:26},{x:152,z:200,radius:22},{x:144,z:193,radius:20},{x:76,z:249,radius:36},{x:100,z:215,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(95.4,223.3)},frame:{yaw:0,pitch:20},state:'On Brunswick Park Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(95.4,223.3)},frame:{yaw:0,pitch:20},state:'On Brunswick Park Road.'},
         centre:{pause:{kind:'stop',at:p(114.6,188.3)},when:{actor:'oncoming-car',at:p(133.8,154.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Crankhall Lane.'},
         clear:{pause:{kind:'stop',at:p(114.6,188.3)},when:{actor:'oncoming-car',at:p(148.3,196.9)},frame:{yaw:-40,pitch:32},

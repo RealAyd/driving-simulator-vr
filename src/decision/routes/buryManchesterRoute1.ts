@@ -262,7 +262,7 @@ export const BURY_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(428.9,-101.3),
       quiet:[{x:436,z:-136,radius:20},{x:474,z:-148,radius:26},{x:429,z:-101,radius:22},{x:431,z:-111,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(390.5,-132.1)},frame:{yaw:0,pitch:20},state:'On Bell Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(390.5,-132.1)},frame:{yaw:0,pitch:20},state:'On Bell Lane.'},
         centre:{pause:{kind:'stop',at:p(429.7,-139.5)},when:{actor:'oncoming-car',at:p(466.3,-145.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Willow Street.'},
         clear:{pause:{kind:'stop',at:p(429.7,-139.5)},when:{actor:'oncoming-car',at:p(429.9,-105.9)},frame:{yaw:-40,pitch:32},

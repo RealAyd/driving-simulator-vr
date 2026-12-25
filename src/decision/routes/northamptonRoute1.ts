@@ -153,7 +153,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // exit on to Mill Lane.
       quiet:[{x:152,z:-497,radius:14},{x:156,z:-528,radius:18},{x:110,z:-512,radius:14},{x:115,z:-484,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(182,-474.7)},frame:{yaw:0,pitch:22},state:'Approaching the Mill Lane roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(182,-474.7)},frame:{yaw:0,pitch:22},state:'Approaching the Mill Lane roundabout.'},
         line:{pause:{kind:'stop',at:p(151.7,-496.8)},when:{actor:'ring-car',at:p(154.2,-518.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(151.7,-496.8)},when:{actor:'ring-car',at:p(115.87,-500.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -219,7 +219,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the mouth of Glebeland Road just past it, where its traffic joins.
       quiet:[{x:-84,z:-295,radius:22},{x:-55,z:-312,radius:18},{x:-102,z:-288,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-50.1,-313.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-50.1,-313.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-74.8,-298.9)},lights:'red',when:{actor:'mill-lane-pedestrian',at:p(-85.3,-297.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-74.8,-298.9)},lights:'red',when:{actor:'mill-lane-pedestrian',at:p(-83.1,-291.8)},frame:{yaw:0,pitch:30},
@@ -292,7 +292,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-370,z:214,radius:12},{x:-388,z:213,radius:16},{x:-420,z:198,radius:22},{x:-362,z:248,radius:14},
         {x:-88,z:560,radius:18},{x:-58,z:534,radius:24},{x:-27,z:510,radius:24},{x:-4,z:490,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-363.2,187.6)},frame:{yaw:0,pitch:22},state:'Approaching the Harlestone Road roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-363.2,187.6)},frame:{yaw:0,pitch:22},state:'Approaching the Harlestone Road roundabout.'},
         line:{pause:{kind:'stop',at:p(-370.3,214.3)},when:{actor:'harlestone-car',at:p(-380.53,217.31)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-370.3,214.3)},when:{actor:'harlestone-car',at:p(-359.58,251.48)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -359,7 +359,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (And Warren Road behind, narrow with cars parked along the car's side: no traffic coming down it to meet.)
       quiet:[{x:147,z:340,radius:18},{x:162,z:375,radius:24},{x:132,z:300,radius:20},{x:20,z:471,radius:24},{x:49,z:445,radius:24},{x:77,z:416,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(126.7,359.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Warren Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(126.7,359.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Warren Road.'},
         line:{pause:{kind:'stop',at:p(145.3,339.6)},when:{actor:'emerge-car',at:p(152.65,352.81)},frame:{yaw:-70,pitch:26},state:'At the end of Warren Road.'},
         clear:{pause:{kind:'stop',at:p(145.3,339.6)},when:{actor:'emerge-car',at:p(141.54,315.44)},frame:{yaw:-30,pitch:26},state:'Still at the end of Warren Road.'}
       },
@@ -424,7 +424,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of the Merthyr Road loop ahead.
       quiet:[{x:240,z:72,radius:34},{x:272,z:34,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(224.6,91.4)},frame:{yaw:-15,pitch:28},state:'On Merthyr Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(224.6,91.4)},frame:{yaw:-15,pitch:28},state:'On Merthyr Road.'},
         stopped:{pause:{kind:'stop',at:p(240.3,71.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -533,7 +533,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Gladstone Road to the north, where the grey car comes from, and Heathfield Way.
       quiet:[{x:361,z:-240,radius:20},{x:345,z:-272,radius:24},{x:380,z:-258,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(380.9,-196)},frame:{yaw:0,pitch:20},state:'On Gladstone Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(380.9,-196)},frame:{yaw:0,pitch:20},state:'On Gladstone Road.'},
         centre:{pause:{kind:'stop',at:p(362.3,-234.8)},when:{actor:'oncoming-car',at:p(355.48,-255.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Heathfield Way.'},
         clear:{pause:{kind:'stop',at:p(362.3,-234.8)},when:{actor:'oncoming-car',at:p(373.89,-218.06)},frame:{yaw:40,pitch:32},

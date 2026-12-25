@@ -268,7 +268,7 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Mickleburgh Hill ahead, where the oncoming red car comes from, and King Edward Avenue.
       quiet:[{x:-256,z:-300,radius:20},{x:-290,z:-325,radius:26},{x:-330,z:-338,radius:24},{x:-240,z:-315,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-237.6,-276.7)},frame:{yaw:0,pitch:20},state:'On Mickleburgh Hill at 30 mph, King Edward Avenue ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-237.6,-276.7)},frame:{yaw:0,pitch:20},state:'On Mickleburgh Hill, King Edward Avenue ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-253.1,-294.8)},when:{actor:'kea-car',at:p(-291.5,-325)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into King Edward Avenue.'},
         clear:{pause:{kind:'stop',at:p(-253.1,-294.8)},when:{actor:'kea-car',at:p(-226.3,-268.4)},frame:{yaw:-30,pitch:32},

@@ -89,7 +89,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Union Street up to Patrick Street, its mouth, the footway across it, and Union Street on past it.
       quiet:[{x:-135.4,z:-58.6,radius:16},{x:-113,z:-36,radius:14},{x:-98.2,z:-52.4,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-135.4,-58.6)},frame:{yaw:0,pitch:20},state:'On Union Street at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-135.4,-58.6)},frame:{yaw:0,pitch:20},state:'On Union Street.'},
         give:{pause:{kind:'stop',at:p(-118.2,-43.5)},when:{actor:'patrick-walker',at:p(-108.0,-39.5)},frame:{yaw:-30,pitch:32},state:'Turning left into Patrick Street.'},
         clear:{pause:{kind:'stop',at:p(-118.2,-43.5)},when:{actor:'patrick-walker',at:p(-113.6,-45.2)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn left.'}
       },
@@ -276,7 +276,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Union Street up to Jamaica Street, its mouth, the footway across it, and Union Street on past it.
       quiet:[{x:-23.5,z:58.1,radius:16},{x:-2,z:80,radius:14},{x:16.5,z:71.1,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-23.5,58.1)},frame:{yaw:0,pitch:20},state:'On Union Street at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-23.5,58.1)},frame:{yaw:0,pitch:20},state:'On Union Street.'},
         give:{pause:{kind:'stop',at:p(-7.2,74.3)},when:{actor:'jamaica-walker',at:p(3.0,76.6)},frame:{yaw:-30,pitch:32},state:'Turning left into Jamaica Street.'},
         clear:{pause:{kind:'stop',at:p(-7.2,74.3)},when:{actor:'jamaica-walker',at:p(-2.5,70.8)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn left.'}
       },
@@ -401,7 +401,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Houston Street behind it.
       quiet:[{x:10,z:-112,radius:34},{x:41,z:-86,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(29.1,-95.5)},frame:{yaw:-15,pitch:28},state:'On Houston Street at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(29.1,-95.5)},frame:{yaw:-15,pitch:28},state:'On Houston Street.'},
         stopped:{pause:{kind:'stop',at:p(10.3,-111.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

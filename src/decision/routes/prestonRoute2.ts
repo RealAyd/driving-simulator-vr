@@ -138,7 +138,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The entry, the roundabout, Nelson Way, where the black car comes from, and Nelson Road, where it goes.
       quiet:[{x:-1128,z:296,radius:24},{x:-1114,z:230,radius:26},{x:-1140,z:350,radius:22},{x:-1170,z:302,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1079,300.8)},frame:{yaw:0,pitch:22},state:'Approaching the Nelson Way roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1079,300.8)},frame:{yaw:0,pitch:22},state:'Approaching the Nelson Way roundabout.'},
         line:{pause:{kind:'stop',at:p(-1106.5,299.3)},when:{actor:'ring-car',at:p(-1117.7,288.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-1106.5,299.3)},when:{actor:'ring-car',at:p(-1124.8,315.9)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
@@ -204,7 +204,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it through the junction, and Watery Lane past it.
       quiet:[{x:25,z:-43,radius:16},{x:-15,z:-41,radius:14},{x:55,z:-45,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-43.1,-42.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Pedders Way lights at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-43.1,-42.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Pedders Way lights.'},
         line:{pause:{kind:'stop',at:p(-13.1,-41.5)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-43.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the line before the junction, the crossing beyond it.'},
         clear:{pause:{kind:'stop',at:p(-13.1,-41.5)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-40.4)},frame:{yaw:0,pitch:30},
@@ -336,7 +336,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:250,z:101,radius:34},{x:290,z:99,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(290.7,99.7)},frame:{yaw:-15,pitch:28},state:'On Mariners Way at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(290.7,99.7)},frame:{yaw:-15,pitch:28},state:'On Mariners Way.'},
         stopped:{pause:{kind:'stop',at:p(249.7,101.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -445,7 +445,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Navigation Way to the south-west, where the grey car comes from, and Chain Caul Way.
       quiet:[{x:-111,z:123,radius:20},{x:-160,z:138,radius:26},{x:-125,z:85,radius:16},{x:-75,z:117,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-73.7,117.9)},frame:{yaw:0,pitch:20},state:'On Navigation Way at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-73.7,117.9)},frame:{yaw:0,pitch:20},state:'On Navigation Way.'},
         centre:{pause:{kind:'stop',at:p(-103.2,122.7)},when:{actor:'oncoming-car',at:p(-136.7,131.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Chain Caul Way.'},
         clear:{pause:{kind:'stop',at:p(-103.2,122.7)},when:{actor:'oncoming-car',at:p(-82.9,116)},frame:{yaw:40,pitch:32},
@@ -512,7 +512,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of Chain Caul Road, and Chain Caul Way past it.
       quiet:[{x:-558,z:152,radius:20},{x:-580,z:160,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-521.7,147.9)},frame:{yaw:0,pitch:22},state:'On Chain Caul Way at 20 mph, Chain Caul Road ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(-521.7,147.9)},frame:{yaw:0,pitch:22},state:'On Chain Caul Way, Chain Caul Road ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(-546.7,147.1)},when:{actor:'mouth-pedestrian',at:p(-556,152.2)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Chain Caul Road.'},
         clear:{pause:{kind:'stop',at:p(-546.7,147.1)},when:{actor:'mouth-pedestrian',at:p(-569,152.9)},frame:{yaw:10,pitch:30},
