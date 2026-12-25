@@ -140,6 +140,25 @@ describe('road users a question is about',()=>{
     expect(walk(4,-101,30).early,'one in the other lane').toBeGreaterThan(4);
   });
 
+  it('one whose moment is over stops behind a car on its way, and not for one in the other lane (Chesterfield 1: into the back of one at red lights)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:40,z:-108},{x:-80,z:-108}];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'blue',name:'blue car',colour:'#1e3a8a',speed:9,kind:'car',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'blue',at:{x:20,z:-108}}}},instructAt:at(-20),endAt:at(-150),quiet:[],passed:true,starts:[{actor:'blue',at:at(-20),delay:0}]}]};
+    const pace=(travelled:number,x:number,z:number,speed=0)=>{
+      const blue={started:true,present:true,travelled,speed:9,pace:null as number|null,path,pose:{position:{x:40-travelled,y:0,z:-108},heading:-Math.PI/2},setTiming:still,reset:still};
+      drive(route,line(at(0),at(-400),40),{blue},'none',.1,()=>[{id:'traffic-1',x,z,heading:-Math.PI/2,speed,halfWidth:.9,halfLength:2.2,why:'lights'}]);
+      return blue.pace??Infinity;
+    };
+    // (Its nose at x = -2.15: 5 m short of the other's back, then right behind it.)
+    expect(pace(40,-9.4,-108)).toBeGreaterThan(2);
+    expect(pace(40,-9.4,-108)).toBeLessThan(5);
+    expect(pace(40,-5.4,-108)).toBeLessThan(.1);
+    expect(pace(40,-5.4,-108,6),'one driving on').toBeGreaterThan(5);
+    expect(pace(40,-9.4,-111.2),'in the other lane').toBe(Infinity);
+    expect(pace(5,10,-108),'before its moment').not.toBeLessThan(.1);
+  });
+
   it('one stood behind a queue has the head of it make way, though it creeps up on them (Guildford 1, Old Farm Road: both there for 375 s)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:70,z:-100},{x:-20,z:-100}];
