@@ -338,7 +338,8 @@ driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:9.6,side:up?2.2:3.4,up:up?8
       const turnedIn=drive(at,wheel(first,held),first+full(held)+.1,-1),len=first+full(held)+.1+side*(t.right-from(at,h,turnedIn).right)+bay.depth/2-HALF_LENGTH-back,space=room(neighbours);
       drive(at,wheel(first,held),len,-1,space.see);
       say('reverse bay',{first,held,len,room:space.least});
-      yield* allRound({along:h,at:bay,back:up?12.5:9.5,side:up?-side*4.6:-side*7,up:up?10.5:7,lens:up?43:52,look:{ahead:up?1.4:1.8,right:-side*(up?3.7:2.7),up:0}});
+      // (Seen from beyond the bay, the back of the car coming towards the camera.)
+      yield* allRound({along:h-side*Math.PI/2,at:bay,back:up?10.5:9,side:up?1.4:3.4,up:up?8.4:5.6,lens:up?48:62,look:{ahead:up?2.6:2.6,right:up?1.6:1.4,up:0}});
       gear(true);yield* wait(.2);
       mark('back');
       yield* go(len,wheel(first,held),{speed:creep,back:true,slow:.4});
