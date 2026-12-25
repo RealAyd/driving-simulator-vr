@@ -199,6 +199,8 @@ const PASSED=.6,PASSED_PADS=[.04,0] as const;
 const BRUSH=.06;
 /** A car slips by another it is tangled with into no room at all only after this many tries (MAKE_ROOM seconds each). */
 const NO_ROOM=2;
+/** The longest single-track stretch looked along to its other end before going in (metres). */
+const SEE_ALONG=150;
 /** One that could make only some room waits there this long for the other to come by (seconds). */
 const MADE_DO=10;
 /** As slow as this (m/s), a car in the way of a scenario's road user stays put rather than edge on. */
@@ -1493,6 +1495,32 @@ export class Traffic implements SimModule{
     return best;
   }
 
+  /** The stretches of road two cars cannot pass on, each with its roads (the map draws one in pieces) and its length. */
+  private singles?:Map<Road,{roads:Set<Road>;length:number}>;
+  /** Who is coming out this way along the single-track stretch this road belongs to, if this car is not on it yet and it is
+   * short enough to see along. (Queues went in from both ends, met in the middle, and stood there for good.) */
+  private throughSingle(d:Driver,road:Road):Driver|undefined{
+    if(!this.singles){
+      this.singles=new Map();
+      const narrow=new Set([...this.roadNodes.keys()].filter(r=>!r.oneway&&roadHalfWidth(r)<SINGLE_TRACK));
+      for(const first of narrow){
+        if(this.singles.has(first))continue;
+        const s={roads:new Set([first]),length:0};
+        for(const r of s.roads){
+          s.length+=roadLength(r);this.singles.set(r,s);
+          for(const n of this.roadNodes.get(r)!)if(!this.nodes[n]!.junction)for(const e of [...this.ends[n]!,...this.comes[n]!])if(narrow.has(e.road))s.roads.add(e.road);
+        }
+      }
+    }
+    const single=this.singles.get(road);
+    if(!single||single.length>SEE_ALONG||single.roads.has(d.leg.road!))return undefined;
+    const p=d.leg.points.at(-1)!;
+    return this.drivers.find(o=>{
+      if(o===d||!o.car.visible||o.car.parked||o.car.kind==='cycle'||!o.leg.road||!single.roads.has(o.leg.road))return false;
+      const q=o.car.pose;
+      return (p.x-q.position.x)*Math.sin(q.heading)-(p.z-q.position.z)*Math.cos(q.heading)>1;
+    });
+  }
   /** Held by one standing in its way that waits for this one in turn, a while: the one with road behind it backs to make room. */
   private tangled(d:Driver,held:Driver|undefined,dt:number):void{
     // (Not from nothing each time it is held up by something else for a moment.)
@@ -2134,6 +2162,15 @@ export class Traffic implements SimModule{
           if(toEdge<8&&!(edged&&toEdge<-.5)){target=Math.min(target,Math.max(0,(toEdge-.5)*.6));if(toEdge<2)why='junction busy'}
         }
         else if(busy&&remaining<7&&!mouth&&!onward&&!d.waved){target=0;why='junction busy'}
+      }
+      // On to a short single-track stretch: not while someone comes the other way along it, with nowhere to pass.
+      if(d.leg.road&&!d.leg.exit&&remaining<30&&remaining>.5&&d.upcoming?.road&&!d.waved){
+        const by=this.throughSingle(d,d.upcoming.road),b=by&&this.bendOf(d);
+        // (Seen too late to stop short of it, on a short road: wherever it still can.)
+        if(by){
+          const stop=remaining-Math.max(b?b.before:0,car.halfLength+2);
+          target=Math.min(target,Math.max(0,(stop-.3)*.6));if(stop<2)why=`waiting for ${by.car.id}`;
+        }
       }
       // A dead end (a cul-de-sac, or the edge of the area): stop short of it, pulled in and parked, and go only once the
       // learner cannot see (below).
