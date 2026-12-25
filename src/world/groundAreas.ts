@@ -85,7 +85,7 @@ export function groundPieces(areas:Location['areas'],base:number,above:number,cu
     }
   };
   for(const a of areas){
-    const look=LOOK[a.kind],y=base+above*(1+ORDER.indexOf(a.kind)),o=a.polygon[0]!,tint=look.tints[Math.abs(Math.round(o.x*7.3+o.z*3.1))%look.tints.length]!,tris=triangulate(a.polygon);
+    const look=LOOK[a.kind],y=base+above*(1+ORDER.indexOf(a.kind)),o=a.like??a.polygon[0]!,tint=look.tints[Math.abs(Math.round(o.x*7.3+o.z*3.1))%look.tints.length]!,tris=triangulate(a.polygon);
     const faces=tris.flatMap((_,i)=>i%3?[]:[[a.polygon[tris[i]!]!,a.polygon[tris[i+1]!]!,a.polygon[tris[i+2]!]!]]);
     if(!sea)for(const t of faces)add(look.on,t,y,tint);
     else{

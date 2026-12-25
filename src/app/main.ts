@@ -34,6 +34,7 @@ import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
 import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
+import {closePavedGaps} from '../world/pavedGaps';
 import {closeRoadEnds,edgeStrips,openRoadsOut,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
@@ -2886,7 +2887,7 @@ export async function boot():Promise<void>{
         // A road that just ends is closed off, but where a route of the scene goes on.
         const routes=onScene?await onScene:[];
         if(request.scene){l.kerbClear=kerbClear(request.scene);const g=gatherRound(routes);if(g)l.gather=g}
-        closeRoadEnds(l,waysOf(routes),b.sea?.land);
+        closeRoadEnds(l,waysOf(routes),b.sea?.land);closePavedGaps(l);
         // (Where a route is driven, the roads off the map stand open.)
         if(request.scene)openRoadsOut(l);
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
@@ -3220,6 +3221,24 @@ export async function boot():Promise<void>{
   // Behind-the-car view: a camera following the car, for getting a feel for its position on the road. Not a driver's
   // view: the head (and so observations) stays in the driver's seat, and the results say how long it was used.
   let stillView:{eye:{x:number;y:number;z:number};look:{x:number;y:number;z:number};fov:number}|null=null;
+  /** Vehicles of a still picture's own (tools/stills): each the model and colour it names, whatever traffic the drive has. */
+  interface StillCar{id:string;kind:CarModelId|'bus-single'|'bus-double'|'cyclist'|'motorbike';colour:string;x:number;z:number;heading:number;signal:'left'|'right'|'off'}
+  let stillVisuals:Array<{update():void;dispose():void}>=[],stillTick:(()=>void)|null=null;
+  const stillModels=new Map<CarModelId,Promise<CarModel|null>>();
+  const showStillCars=async(list:readonly StillCar[]):Promise<void>=>{
+    stillTick?.();stillTick=null;for(const v of stillVisuals)v.dispose();stillVisuals=[];
+    const models=await Promise.all(list.map(c=>c.kind in CAR_MODELS?stillModels.get(c.kind as CarModelId)??stillModels.set(c.kind as CarModelId,CarModel.load(scene,CAR_MODELS[c.kind as CarModelId])).get(c.kind as CarModelId)!:null));
+    const lamps={time:()=>0,speed:()=>8,simTime:()=>clock.time,lightsOn:roadLightsOn},on=()=>true;
+    stillVisuals=list.map((c,i)=>{
+      const pose={position:{x:c.x,y:0,z:c.z},heading:c.heading},at=()=>pose;
+      if(c.kind==='bus-single'||c.kind==='bus-double')return busVisual(scene,{id:c.id,pose,visible:true,indicating:c.signal,def:{colour:c.colour}},BUS_SIZE,lamps,busModels[c.kind==='bus-double'?'double':'single']);
+      if(c.kind==='cyclist')return cyclistVisual(scene,c.id,c.colour,at,on,()=>cyclistModels,()=>vehicleVisual(scene,c.id,c.colour,at,'cyclist',on));
+      if(c.kind==='motorbike')return motorbikeVisual(scene,c.id,at,on,packModels.motorbike);
+      return vehicleVisual(scene,c.id,c.colour,at,'car',on,models[i]!,parkedSize(CAR_MODELS[c.kind]).length,{side:()=>c.signal,...lamps});
+    });
+    const seen=scene.onBeforeRenderObservable.add(()=>{for(const v of stillVisuals)v.update()});
+    stillTick=()=>{scene.onBeforeRenderObservable.remove(seen)};
+  };
   let behind=false,behindSeconds=0;
   /** Where the behind-the-car camera is on its circle round the car (radians: 0 straight behind; height angle). */
   const orbit={yaw:0,pitch:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)};
@@ -3991,6 +4010,7 @@ export async function boot():Promise<void>{
      * scene as it is held (the car, traffic, people, lights and the map), for the tool to pose. Not used in a drive. */
     stillView:(v:typeof stillView)=>{stillView=v;stillLamps.on=!!v;setBehind(true)},
     stillScene:()=>({scene,vehicle,place,crowd,people,parked:parkedList,cars:runtime?.traffic?.cars??[],stops:runtime?.trafficSignals?.stops??[]}),
+    stillCars:(list:readonly StillCar[])=>showStillCars(list),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest
