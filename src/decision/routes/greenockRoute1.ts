@@ -143,7 +143,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Patrick Street, left at the Brougham Street lights',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-7.1,-142.1),
+      instructAt:p(-43.6,-106.5),
       starts:[],
       lights:p(33,-179),lightsAll:true,
       endAt:p(-144.8,-179.4),
@@ -269,7 +269,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Turning left into Jamaica Street',
       where:'Union Street, left into Jamaica Street',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(-29.4,51.8),
+      instructAt:p(-57.2,20.2),
       // (Set going as the direction is given: paced to come to the mouth of Jamaica Street as the car gets there.)
       starts:[{actor:'jamaica-walker',at:p(-23.5,58.1),delay:0}],
       endAt:p(18.3,70.2),
@@ -503,7 +503,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging right',
       where:'Robertson Street, right on to Union Street',
       instruction:'Turn left into Robertson Street, then at the end of the road, turn right, please.',
-      instructAt:p(-93.0,-198.9),
+      instructAt:p(-114.2,-207.5),
       starts:[{actor:'union-car-2',at:p(-93.0,-198.9),delay:0}],
       endAt:p(-219.5,-143.6),
       // The corner into Robertson Street and Robertson Street (narrow, cars parked), the junction, Union Street to the right (north-west), where the grey car comes from, and to the north-west, where the car goes back to the test centre.

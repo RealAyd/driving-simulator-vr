@@ -66,8 +66,9 @@ test('G5: Brentwood guided route: start at S0, left at mini-roundabout 1, ahead 
   await page.click('#start-practice');
   expect(await read(page,'location()')).toBe('representative-residential-straight');
   expect(await read(page,'passers()')).toEqual([]);
-  // Not a mapped street: only the learner's car's credit (the Peugeot 208, CC BY), no map data credit.
-  await expect(page.locator('#hud-credit')).toHaveText('cars: muha692 (Sketchfab, CC BY 4.0)');
+  // Not a mapped street: only the models' credits (CC BY: the learner's car, a Peugeot 208, and the cyclists' bicycle and
+  // helmet), no map data credit.
+  await expect(page.locator('#hud-credit')).toHaveText('cars: muha692 (Sketchfab, CC BY 4.0) · bicycle: patrakeevasveta, helmet: MR.Sirapop (Sketchfab, CC BY 4.0)');
   const car=await read(page,'vehicle()');
   expect(car.position.z).toBeCloseTo(0,3);
   expect(car.surface).toBe('carriageway');

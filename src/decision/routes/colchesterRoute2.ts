@@ -313,7 +313,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Turning right, oncoming traffic',
       where:'Fingringhoe Road, right into Weir Lane',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(873.2,937.86),
+      instructAt:p(877.2,929.8),
       // (Set going as the car comes down Fingringhoe Road, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'weir-car',at:p(873.2,937.86),delay:0}],
       endAt:p(819.18,1032.46),
@@ -381,7 +381,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'Weir Lane, right on to Blackheath',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-496.09,1046.99),
+      instructAt:p(-475.1,1047.9),
       // (Set going as the car comes along Weir Lane, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'black-car',at:p(-496.09,1046.99),delay:0}],
       endAt:p(-590.96,1004.56),

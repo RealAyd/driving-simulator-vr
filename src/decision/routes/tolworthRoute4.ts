@@ -430,7 +430,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing at the traffic lights',
       where:'Tolworth Broadway, the signal crossing north of Tolworth Junction',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(851.2,529.5),
+      instructAt:p(846.2,514.5),
       // (Set going as the car comes up Tolworth Broadway, so they are on it as the car arrives, whatever held it up.)
       starts:[{actor:'broadway-pedestrian',at:p(851.2,529.5),delay:0}],
       lights:p(804.5,434.3),

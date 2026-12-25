@@ -77,6 +77,19 @@ export function personPose(p:Person,t:number):FigurePose{
   return {x:p.a.x+ux*along,y:p.y,z:p.a.z+uz*along,heading,stride,walking};
 }
 
+/** Someone walking turns back at least this far short of a road across the way they are going (metres): nearer, they look
+ * about to step out where there is nowhere to cross (the owner, 25 December 2026). */
+const SHORT_OF_ROAD=8;
+/** The stretch from `from` to `to` (metres along the road, `at` a point of it), cut back at each end from a road ahead; null when
+ * less than `least` is left. */
+function shortOfRoads(location:Location,at:(s:number)=>Vec2,from:number,to:number,least:number):[number,number]|null{
+  const a=at(from),b=at(to),l=Math.hypot(b.x-a.x,b.z-a.z)||1,ux=(b.x-a.x)/l,uz=(b.z-a.z)/l;
+  const road=(p:Vec2,way:1|-1)=>{for(let d=1;d<=SHORT_OF_ROAD;d++)if(surfaceAt(location,p.x+ux*way*d,p.z+uz*way*d)?.kind==='carriageway')return true;return false};
+  while(to-from>=least&&road(at(to),1))to--;
+  while(to-from>=least&&road(at(from),-1))from++;
+  return to-from>=least?[from,to]:null;
+}
+
 export interface CrowdOptions{
   walkers:number;seed:number;
   /** Keep the nearside pavement behind the start clear (a learner moving off from the kerb checks it for cyclists). */
@@ -175,8 +188,9 @@ export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:Sig
           runStart=-1;
         }
       }
-      if(!best)continue;
-      const a=at(best[0]),b=at(best[1]);
+      const run=best&&shortOfRoads(location,at,best[0],best[1],12);
+      if(!run)continue;
+      const a=at(run[0]),b=at(run[1]);
       // People walk the straight line between the ends: on a curved road check that line itself, body width included.
       const len=Math.hypot(b.x-a.x,b.z-a.z),ux=(b.x-a.x)/len,uz=(b.z-a.z)/len;
       let straight=true;
@@ -239,10 +253,11 @@ function gather(location:Location,{at:places,clear}:NonNullable<Location['gather
       if(!open(p(s))){s++;continue}
       const from=p(s),most=wanted.some(w=>w.want===AROUND.shops&&dist(w.at,from)<GATHER)?STRETCH.shops:STRETCH.most;
       let to=s;while(to+1<length-3&&to-s<most&&open(p(to+1))&&straight(s,to+1))to++;
-      if(to-s>=STRETCH.least){
-        const a=p(s),b=p(to),l=dist(a,b),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
+      const run=to-s>=STRETCH.least?shortOfRoads(location,p,s,to,STRETCH.least):null;
+      if(run){
+        const a=p(run[0]),b=p(run[1]),l=dist(a,b),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
         let ok=true;for(let d=0;d<=l&&ok;d+=.75)ok=open({x:a.x+u.x*d,z:a.z+u.z*d});
-        if(ok)stretches.push({a,b,y:road.surfaceHeight+road.kerbHeight,key,from:s,to,length:l,out:{x:-u.z*side,z:u.x*side},wide:wide&&lane===0,taken:false});
+        if(ok)stretches.push({a,b,y:road.surfaceHeight+road.kerbHeight,key,from:run[0],to:run[1],length:l,out:{x:-u.z*side,z:u.x*side},wide:wide&&lane===0,taken:false});
       }
       s=to+2;
     }

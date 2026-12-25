@@ -341,7 +341,7 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Traffic lights, right turn',
       where:'Birmingham Road, right at the lights on to Wedgnock Lane',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-224.9,102.9),
+      instructAt:p(-174.9,112.5),
       starts:[],
       lights:p(-294.4,90.0),lightsAll:true,
       endAt:p(-292.4,75.2),

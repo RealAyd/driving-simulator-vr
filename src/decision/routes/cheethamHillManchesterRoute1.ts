@@ -124,7 +124,7 @@ export const CHEETHAM_HILL_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(with
       title:'Traffic lights, left turn',
       where:'Queens Road, left at the lights on to Cheetham Hill Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(130.0,33.7),
+      instructAt:p(132.8,32.6),
       starts:[],
       lights:p(248.9,-5.1),lightsAll:true,
       endAt:p(245.0,-35.0),

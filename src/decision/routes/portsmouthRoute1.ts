@@ -465,7 +465,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, ahead',
       where:'Western Road, ahead at the lights on to Southampton Road',
       instruction:'At the traffic lights, follow the road ahead, please.',
-      instructAt:p(-424.8,-294.3),
+      instructAt:p(-426.9,-296.4),
       starts:[],
       lights:p(-508.4,-383.9),lightsAll:true,
       endAt:p(-539.8,-379.5),

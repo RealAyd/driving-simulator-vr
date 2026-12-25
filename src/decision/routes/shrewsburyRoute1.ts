@@ -343,7 +343,7 @@ export const SHREWSBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (fourth exit)',
       where:'Ellesmere Road at the Ellesmere Road roundabout, right on to Knights Way',
       instruction:'At the roundabout, take the fourth exit, please.',
-      instructAt:p(-372.1,2.8),
+      instructAt:p(-374.5,-15.8),
       starts:[{actor:'ellesmere-ring-car',at:p(-372.1,2.8),delay:0}],
       endAt:p(-297.7,-93.7),
       quiet:[{x:-356,z:-103,radius:21},{x:-364,z:-65,radius:10}],

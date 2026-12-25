@@ -220,7 +220,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Roundabout, turn right',
       where:'Garretts Green Lane at the Sheldon Heath Road roundabout, right (fourth exit) into Hengham Road',
       instruction:'At the roundabout, take the fourth exit, that\'s to the right.',
-      instructAt:p(-123.6,-345.1),
+      instructAt:p(-94.7,-353.1),
       starts:[{actor:'ring-car',at:p(-123.6,-345.1),delay:0}],
       endAt:p(-275.7,-356.5),
       // The entry, the roundabout to the right, where the black car comes round from Sheldon Heath Road, and the way out.

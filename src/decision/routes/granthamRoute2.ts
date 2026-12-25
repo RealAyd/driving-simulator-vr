@@ -335,7 +335,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'Station Road East, right on to London Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-696,-317.4),
+      instructAt:p(-733.1,-305.3),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'london-car',at:p(-696,-317.4),delay:0}],
       endAt:p(-647.5,-294.2),

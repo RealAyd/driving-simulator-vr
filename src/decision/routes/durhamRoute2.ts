@@ -331,7 +331,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, first exit',
       where:'Lowes Barn Bank at the Stone Bridge roundabout, first exit on to the A690',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(271,-1672.3),
+      instructAt:p(155.3,-1748.9),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'stone-car',at:p(144.2,-1737.4),delay:0}],
       endAt:p(95.9,-1671.4),

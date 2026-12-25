@@ -40,6 +40,15 @@ describe('the lane and signal before a junction',()=>{
     // (A lane picked where there is one lane is not marked.)
     expect(judgeCommit(turn,{lane:'right',signal:'left'}).faults).toEqual([]);
   });
+  it('takes a left signal as well as none straight over a roundabout by its first way out',()=>{
+    const first=commitFor('Mini-roundabout, ahead',undefined,1,true)!;
+    expect(first.first).toBe(true);
+    for(const signal of ['none','left'] as const)expect(judgeCommit(first,{lane:null,signal}).faults,signal).toEqual([]);
+    expect(judgeCommit(first,{lane:null,signal:'right'}).faults).toHaveLength(1);
+    // (With an exit on the left before it, a left signal misleads; and it is no first exit where the car turns.)
+    expect(judgeCommit(commitFor('Mini-roundabout, ahead',undefined,1)!,{lane:null,signal:'left'}).faults).toHaveLength(1);
+    expect(commitFor('Roundabout, right turn','right',1,true)?.first).toBeUndefined();
+  });
   it('keeps the answer under ids no stage rule uses',()=>{
     expect(commitSequence({lane:'left',signal:'none'})).toEqual(['commit-lane-left','commit-signal-none']);
     expect(commitSequence({lane:null,signal:'right'})).toEqual(['commit-signal-right']);

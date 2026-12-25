@@ -1,4 +1,6 @@
 import type {DecisionRoute} from '../route';
+import {centreKey,fromWritten,toTenths,type WrittenSet} from '../sets/build';
+import type {SetStatus} from '../sets/index';
 import {withOwnerRules} from '../ownerRules';
 import {BRENTWOOD_ROUTE_1} from './brentwoodRoute1';
 import {BRENTWOOD_ROUTE_2} from './brentwoodRoute2';
@@ -595,7 +597,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
 /**
  * Built, but held back until the owner decides: little or nothing recorded says tests there use these roads, or it is
  * not ready. No button, link, centre page or search opens one. To offer one, take it out of here and give it its button
- * (sim/index.html).
+ * (content/sets/list.json).
  */
 export const HELD_ROUTES:ReadonlySet<string>=new Set([
   'aberfeldy-1',
@@ -620,7 +622,29 @@ export const HELD_ROUTES:ReadonlySet<string>=new Set([
   'stranraer-1',
   'wick-1'
 ]);
-/** Every route built, the held ones too (the checking tools). */
-export const ALL_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
-/** The decision mock test routes, as offered on the home screen. */
-export const DECISION_ROUTES:readonly DecisionRoute[]=ALL_ROUTES.filter(r=>!HELD_ROUTES.has(r.id));
+/** In the app with no button in Scenarios: a link, and the centre's own list, open them. */
+export const UNLISTED_ROUTES:ReadonlySet<string>=new Set(['aberdeen-south-cove-2','bredbury-manchester-2','bristol-avonmouth-2','pontefract-2','sheffield-middlewood-road-2','west-wickham-london-4']);
+/** The same, but taken out of use: still told to the Driving Practice app (centre_routes.mjs), as retired. */
+export const RETIRED_ROUTES:ReadonlySet<string>=new Set(['enfield-innova-4']);
+
+/** The routes with the owner's rules, every position as written. */
+export const RULED_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
+const RULED=new Map(RULED_ROUTES.map(r=>[r.id,r]));
+/** The sets written as data (content/sets, tools/routes/README.md), after the TypeScript ones. */
+const WRITTEN:readonly WrittenSet[]=Object.values(import.meta.glob<WrittenSet>('../../../content/sets/*-*[0-9].json',{eager:true,import:'default'}))
+  .sort((a,b)=>centreKey(a.id)<centreKey(b.id)?-1:centreKey(a.id)>centreKey(b.id)?1:Number(a.id.match(/\d+$/))-Number(b.id.match(/\d+$/)));
+for(const s of WRITTEN)if(RULED.has(s.id))throw new Error(`${s.id}: both a TypeScript route and a file in content/sets`);
+
+/** Not on offer, and why (undefined: on offer). */
+export const setStatus=(id:string):SetStatus|undefined=>WRITTEN.find(s=>s.id===id)?.status
+  ??(HELD_ROUTES.has(id)?'held':RETIRED_ROUTES.has(id)?'retired':UNLISTED_ROUTES.has(id)?'unlisted':undefined);
+
+/**
+ * Every route built, the held ones too, as the app has them (positions to 0.1 m). For the tests and the tools: the app
+ * reads its routes from public/routes (src/decision/sets), built from these.
+ */
+export const ALL_ROUTES:readonly DecisionRoute[]=[...RULED_ROUTES.map(toTenths),...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id)))];
+/** Every route before the owner's rules (tools/centres/pull_up_junctions.mjs). */
+export const asAuthored=():DecisionRoute[]=>[...AUTHORED_ROUTES,...WRITTEN.map(s=>fromWritten(s,id=>RULED.get(id),r=>r))];
+/** The decision mock test routes a learner can open. */
+export const DECISION_ROUTES:readonly DecisionRoute[]=ALL_ROUTES.filter(r=>setStatus(r.id)!=='held');

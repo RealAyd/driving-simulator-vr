@@ -437,7 +437,7 @@ export const PETERBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Traffic lights, right turn',
       where:'Fengate, right at the lights back towards the test centre',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(886.5,-7.2),
+      instructAt:p(886.5,-7.1),
       starts:[],
       lights:p(919.7,94.4),lightsAll:true,
       endAt:p(888.8,109.5),

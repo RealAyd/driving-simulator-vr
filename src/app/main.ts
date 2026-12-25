@@ -107,7 +107,6 @@ import {applyTextSize,loadTextSize,openGlossary} from '../ui/glossary';
 import {inApp} from './inApp';
 import {drillsDone,lessonsDone,markDrillDone,markLessonDone} from '../lessons/progress';
 import {cleanRuns,recordRun,streakLabel,weakSpot} from '../lessons/coaching';
-import {routeCentre} from '../decision/routeCentres';
 import {CHAPTERS,chapterProgress,manoeuvreDrill,nextToLearn,progressLabel,type Chapter,type ChapterItem} from '../lessons/chapters';
 import {MANOEUVRE_BRIEFING,MANOEUVRE_NAMES,MOVE_OFF_WORDS,isBayPark,type ManoeuvreKind} from '../test/manoeuvres';
 import {BayHighlight} from '../world/carParkMesh';
@@ -159,10 +158,12 @@ import {reloadWhenStale} from './staleBuild';
 import {AdaptiveScale} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
-import {DECISION_ROUTES} from '../decision/routes';
+import {findSet,listedSets,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
+import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
 import {approachLanes,decisionPath,junctionDiscs,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
+import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
@@ -175,6 +176,8 @@ const LOOK_SENSITIVITY=.004;
 const SIM_STEP=1/60;
 /** Indicators flash by wall-clock time (seconds): on while the scene is paused, for a decision about a signal. */
 const flashTime=()=>performance.now()/1000;
+/** On every set's button in Scenarios. */
+const DECISION_ICON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 /** Background road users on a decision test's streets (busier than a drive's: nothing else needs the phone's time). */
 const DECISION_TRAFFIC={cars:26,buses:2,cycles:2};
 /** And kept within this far of the car (metres): a car further off comes back nearer, out of sight. */
@@ -384,7 +387,9 @@ export async function boot():Promise<void>{
   let tall:readonly Tall[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{
-    if(conditionsCar)weather.apply(conditions,streetLamps);
+    // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
+    if(!conditionsCar)return;
+    weather.apply(conditions,streetLamps);
     // (Changed to dark part-way through a drive: the headlights come on, as they are at the start of one.)
     if(conditions.time!=='day'&&runtime)carControls.switchOn('dipped');
   };
@@ -770,6 +775,7 @@ export async function boot():Promise<void>{
   // The original hands and arms are drawn; `?driver=1` tries a people model's arms reaching them instead (experimental).
   let driverBody:DriverBody|null=null;
   // ?routeSeed=N: the same mock test route every time (tests, or to drive a route again); otherwise a new one each test.
+  const sets=new SetLoader();
   const illustrations=setupIllustrations(byId('drive-map'));
   let mockPreview:{scenario:Scenario;seed:number}|null=null;
   let stagedPath:{route:DecisionRoute;location:typeof place;path:NonNullable<ReturnType<typeof decisionPath>>}|null=null;
@@ -1239,7 +1245,7 @@ export async function boot():Promise<void>{
   /** Where the result card's Next goes when the scenario names no next one: the next thing to learn. */
   let resultsNext:ChapterItem|null=null;
   /** After a whole Scenarios route: the centre's next route, if it has one. */
-  let resultsRoute:DecisionRoute|null=null;
+  let resultsRoute:SetEntry|null=null;
   /** Diagnostics: a timing variation to use instead of a random one (tests). */
   let forcedVariant:string|null=null;
   const clearHeldButtons=()=>{for(const b of document.querySelectorAll('[data-hold].held'))b.classList.remove('held')};
@@ -1330,7 +1336,7 @@ export async function boot():Promise<void>{
       const centre=TEST_CENTRES.find(t=>t.name===placeName||t.name.replace(/ \(.*\)$/,'')===placeName)?.name;
       const lessonDone=result.lesson?LESSONS.find(x=>x.number===result.lesson!.number):undefined;
       const focus=drillKey?focusOf(`drill:${drillKey}`):lessonDone?focusOf(lessonDone.id==='manoeuvres'&&chosenManoeuvre?`manoeuvre:${chosenManoeuvre}`:`lesson:${lessonDone.id}`):undefined;
-      const about:DriveSummary['about']=decided&&decisionAsked?{mode:'scenario',route:decisionAsked.title,...(routeCentre(decisionAsked.id)?{centre:routeCentre(decisionAsked.id)!}:{})}
+      const about:DriveSummary['about']=decided&&decisionAsked?{mode:'scenario',route:decisionAsked.title,...(setCentre(decisionAsked.id)?{centre:setCentre(decisionAsked.id)!}:{})}
         :result.mockTest?{mode:'test',level:difficulty,...(centre?{centre}:{})}
         :drillKey||lessonDone?{mode:'drill',...(focus?{focus}:{})}:{mode:'free'};
       paidAccess.report(paidDrive,outcome==='completed'?'completed':'ended',outcome,{seconds:Math.round(result.durationSeconds),about,
@@ -1353,7 +1359,7 @@ export async function boot():Promise<void>{
       if(decided){
         byId('results-title').textContent=decided.practice?`Practice: ${decided.challenges[0]?.title??''}`:`Scenarios: ${decided.passed?'PASS':'FAIL'}`;
         byId('results-summary').textContent=`${decided.minor} minor · ${decided.serious} serious · ${decided.dangerous} dangerous`;
-        renderDecisionResults(byId('results-sheet'),decided,practiseDecision);
+        renderDecisionResults(byId('results-sheet'),decided,decision!.route,practiseDecision);
       }
       // One way on: Next when it went cleanly (the scenario's next, or else the next thing to learn), otherwise Try again.
       const faultCount=result.findings.filter(f=>f.severity!=='advice').length;
@@ -1364,8 +1370,8 @@ export async function boot():Promise<void>{
       const next=runtime!.scenario.next;
       const learn=!next&&outcome==='completed'&&(drillKey||result.lesson)?nextToLearn(isDone):null;
       resultsNext=learn?.item??null;
-      const after=!next&&decided&&!decided.practice&&decision?nextRoute(DECISION_ROUTES.map(r=>r.id),decision.route.id):null;
-      resultsRoute=after?DECISION_ROUTES.find(r=>r.id===after)??null:null;
+      const after=!next&&decided&&!decided.practice&&decision?nextRoute(SET_IDS,decision.route.id):null;
+      resultsRoute=after?findSet(after)??null:null;
       const nextButton=byId<HTMLButtonElement>('next-button');
       nextButton.hidden=!next&&!learn&&!resultsRoute;
       nextButton.textContent=next?.label??(learn?`Next: ${itemTitle(learn.item).title}`:resultsRoute?`Next: ${resultsRoute.title}`:'');
@@ -1376,7 +1382,7 @@ export async function boot():Promise<void>{
       (advance?nextButton:retry).after(advance?retry:nextButton);
       // A review after a first pass or finished route, "What can we improve?" after the fifth drive (reviewPrompt.ts).
       const ask=parkedOnly()?null:reviewAsk({kind:decided?(decided.practice?'other':'scenario'):result.mockTest?'mock':result.lesson||drillKey||driveMode==='lesson'?'guided':'other',
-        completed:outcome==='completed',passed:result.mockTest?.passed,centre:decided&&decisionAsked?routeCentre(decisionAsked.id)??undefined:centre},reviewMemory);
+        completed:outcome==='completed',passed:result.mockTest?.passed,centre:decided&&decisionAsked?setCentre(decisionAsked.id)??undefined:centre},reviewMemory);
       const reviewPrompt=byId<HTMLButtonElement>('review-prompt');
       reviewPrompt.hidden=!ask;reviewPrompt.textContent=ask?.label??'';reviewHref=ask?.href??'';reviewIsReview=ask?.kind==='review';
       if(ask)byId('vr-prompt').hidden=true;
@@ -2216,8 +2222,21 @@ export async function boot():Promise<void>{
   let driveMode:'test'|'free'|'lesson'='free';
   const PLACE_TITLE={free:'Free Drive',lesson:'Guided Practice',test:'Mock Tests'} as const;
   /** `scenarios`: the Scenarios card's own screen (the decision routes, driven as a mock test is paid for). */
+  /** Scenarios' buttons, made the first time it is shown (there are thousands of sets). */
+  const listDecisions=()=>{
+    const list=byId('decision-list');
+    if(list.childElementCount)return;
+    list.append(...listedSets().map(set=>{
+      const b=document.createElement('button');b.className='choice';b.type='button';b.dataset['decisionRoute']=set.id;b.style.setProperty('--c',set.colour);
+      b.innerHTML=`<span class="ico">${DECISION_ICON}</span><span class="txt"><b></b></span>`;
+      b.querySelector('b')!.textContent=set.name;
+      return b;
+    }));
+    illustrations.watch();
+  };
   const showHome=(mode:typeof driveMode|null,scenarios=false)=>{
     if(mode)driveMode=mode;
+    if(scenarios)listDecisions();
     byId('home-main').hidden=mode!==null;byId('place-list').hidden=mode===null;
     byId('place-title').textContent=scenarios?'Test Route Scenarios':mode?PLACE_TITLE[mode]:'';
     byId('place-list').classList.toggle('scenarios',scenarios);byId('place-drive').hidden=scenarios;
@@ -2518,10 +2537,11 @@ export async function boot():Promise<void>{
     const id=await openArea(c);
     if(id)byId('exercise-back').textContent='← Drive';
   };
-  const openRoute=async(route:DecisionRoute)=>{
+  const openRoute=async(set:SetEntry)=>{
     driveMode='test';
-    await openDecision(route);
+    const route=await openDecision(set);
     if(!byId('exercise-detail').hidden)byId('exercise-back').textContent='← Drive';
+    return route;
   };
   /** The places Somewhere else opens: a mock test's or a free drive's (as the card that led to Drive). */
   let elsewhereMode:'test'|'free'='free';
@@ -2541,7 +2561,7 @@ export async function boot():Promise<void>{
     }
     // Every way to drive, whether or not a test centre is chosen yet (a mock test or free drive asks for one first).
     const manoeuvres=CHAPTERS.find(x=>x.id==='manoeuvres')!;
-    const routes=c?DECISION_ROUTES.filter(r=>routeCentre(r.id)===name):[];
+    const routes=c?SETS.filter(r=>r.centre===name):[];
     byId('drive-actions').replaceChildren(
       driveRow('Mock test','Marked as on the test','#f59e0b',DRIVE_ICON.test,()=>void driveAtCentre('test')),
       driveRow('Free drive','Nothing marked','#60a5fa',DRIVE_ICON.free,()=>void driveAtCentre('free')),
@@ -2552,7 +2572,7 @@ export async function boot():Promise<void>{
         button.dataset.mapRoute=r.id;
         return button;
       }),
-      driveRow('Test Route Scenarios',`Practice routes: stop and choose what to do. ${DECISION_ROUTES.length} routes, ${new Set(DECISION_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
+      driveRow('Test Route Scenarios',`Practice routes: stop and choose what to do. ${SETS.length} routes, ${new Set(SETS.map(r=>r.key)).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
         byId('drive-pane').hidden=true;byId('place-back').hidden=false;showHome('test',true)}));
     illustrations.watch();
     byId('drive-more').replaceChildren(
@@ -2666,7 +2686,7 @@ export async function boot():Promise<void>{
     const c=savedCentre();
     if(!c)return [];
     const name=centreName(c),last=lastPreview.get(name);
-    const matches=DECISION_ROUTES.filter(r=>routeCentre(r.id)===name);
+    const matches=SETS.filter(r=>r.centre===name);
     return matches.sort((a,b)=>Number(b.id===last)-Number(a.id===last));
   }
   function renderDashboard(){
@@ -2815,6 +2835,8 @@ export async function boot():Promise<void>{
     backdrop?.dispose();backdrop=null;hideTilesCredit();
     try{
       // One loading screen: the map data and the streets (the first half), then the place itself.
+      const onScene=request.scene?sets.onScene(request.scene):null;
+      onScene?.catch(()=>{/* said below, with the map's own */});
       const built=await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
@@ -2823,7 +2845,7 @@ export async function boot():Promise<void>{
         // Streets from map data (not a scene built for a decision route, which is as its route was checked): a road
         // that just ends is closed off with a hedge.
         if(!request.scene)closeRoadEnds(l);
-        else{l.kerbClear=kerbClear(request.scene);const g=gatherRound(request.scene);if(g)l.gather=g}
+        else{l.kerbClear=kerbClear(request.scene);const g=gatherRound(await onScene!);if(g)l.gather=g}
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
@@ -2835,7 +2857,7 @@ export async function boot():Promise<void>{
       });
       const {location:l}=built;
       // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
-      const begin=request.stage?.start?.position;
+      const begin=(await request.stage)?.start?.position;
       // (A prebuilt scene gives its origin in its description.)
       const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
       const origin=built.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
@@ -3364,7 +3386,7 @@ export async function boot():Promise<void>{
     commitFor:at=>{
       if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
       const first=at.challenge.place[at.challenge.stages[0]!.id]!.pause.at;
-      return commitFor(at.challenge.title,at.challenge.turn,at.challenge.lanes??approachLanes(place,decision.runner.path,first));
+      return commitFor(at.challenge.title,at.challenge.turn,at.challenge.lanes??approachLanes(place,decision.runner.path,first),FIRST_EXITS.has(`${decision.route.id}/${at.challenge.id}`));
     },
     commit:(c,answer)=>{
       // (The plan only: the signal goes on when it is chosen among the stage's actions, after the mirrors.)
@@ -3513,26 +3535,28 @@ export async function boot():Promise<void>{
     backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?80:1500,maxCachedMegabytes:quality.id==='phone'?64:400,every:quality.id==='phone'?3:1,credit});
     (window as unknown as {__tilesBackdrop?:()=>unknown}).__tilesBackdrop=()=>backdrop?.stats()??null;
   };
-  const openDecision=async(route:DecisionRoute)=>{
+  const openDecision=async(set:SetEntry):Promise<DecisionRoute|null>=>{
     decisionAsked=null;
-    const centre=TEST_CENTRES.find(t=>t.name===routeCentre(route.id));
+    // (The set comes beside its scene, not before it; if either does not, the map's own message says so.)
+    const fetched=sets.route(set);
+    const stage=fetched.then(route=>({actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}));
+    stage.catch(()=>{/* said by openArea */});
+    const centre=TEST_CENTRES.find(t=>t.name===set.centre);
     if(centre)void followWeather({lat:centre.lat,lon:centre.lon});
     // (No label: the scene's own name, which the pack is checked against.)
-    const id=await openArea({label:'',lat:0,lon:0,scene:route.scene,testCentre:true,
-      stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
+    const id=await openArea({label:'',lat:0,lon:0,scene:set.scene,testCentre:true,stage});
+    const route=id?await fetched:null;
     // (The start button as the Driving Practice app words it.)
-    if(id&&id===place.id){
-      const name=routeCentre(route.id);
-      if(name){lastPreview.set(name,route.id);renderDashboard()}
-    }
-    if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
-    if(id&&id===place.id)void illustrations.show(route.title,()=>{
+    if(id&&id===place.id){lastPreview.set(set.centre,set.id);renderDashboard()}
+    if(route&&id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
+    if(route&&id===place.id)void illustrations.show(route.title,()=>{
       const path=decisionPath(place,route,[...kerbCars,...furniture]);
       if(path)stagedPath={route,location:place,path};
       return {path,roads:place.roads};
     });
-    showStartFrom(id?route:null);
-    if(id&&tilesWanted)void startBackdrop(route);
+    showStartFrom(route);
+    if(route&&tilesWanted)void startBackdrop(route);
+    return route;
   };
   // Scenarios: the routes whose centre holds what is typed (any order of words), all of them when nothing is.
   {const query=byId<HTMLInputElement>('decision-query'),none=byId('decision-none');
@@ -3544,9 +3568,9 @@ export async function boot():Promise<void>{
       }
       none.hidden=shown>0;
     });}
-  for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]'))b.addEventListener('click',()=>{
-    const route=DECISION_ROUTES.find(r=>r.id===b.dataset['decisionRoute']);
-    if(route)void openDecision(route);
+  byId('decision-list').addEventListener('click',e=>{
+    const set=findSet((e.target as Element).closest<HTMLElement>('[data-decision-route]')?.dataset['decisionRoute']);
+    if(set)void openDecision(set);
   });
   // Links straight into training (src/app/deepLink.ts): /practice/moving-off, /scenario/brentwood-1, /test/brentwood
   // arrive as ?go=<path>; what the path names is opened ready to start, anything else stays on the home screen.
@@ -3558,13 +3582,12 @@ export async function boot():Promise<void>{
       showTab('learn');await openItem(item,c.title);return;
     }
     if(link.kind==='scenario'){
-      const route=DECISION_ROUTES.find(r=>r.id===link.route)!;
-      await openRoute(route);
-      startFrom=Math.min(link.from,route.challenges.length-1);
+      const route=await openRoute(findSet(link.route)!);
+      if(route)startFrom=Math.min(link.from,route.challenges.length-1);
       return;
     }
     if(link.kind==='scenarios'){
-      const c=savedCentre(),mine=c?DECISION_ROUTES.find(r=>routeCentre(r.id)===centreName(c)):undefined;
+      const c=savedCentre(),mine=c?SETS.find(r=>r.centre===centreName(c)):undefined;
       if(mine){await openRoute(mine);return}
       showTab('drive');byId('drive-pane').hidden=true;byId('place-back').hidden=false;showHome('test',true);
       return;
@@ -3579,7 +3602,7 @@ export async function boot():Promise<void>{
     if(path!==null){
       const q=new URLSearchParams(location.search);q.delete('go');
       history.replaceState(null,'',`${location.pathname}${q.size?`?${q}`:''}${location.hash}`);
-      const link=resolveDeepLink(path,DECISION_ROUTES.map(r=>r.id),TEST_CENTRES.map(c=>c.name));
+      const link=resolveDeepLink(path,SET_IDS,TEST_CENTRES.map(c=>c.name));
       // (Once the rest of the page is set up.)
       if(link)setTimeout(()=>void openDeepLink(link,path.toLowerCase().split('/').filter(Boolean)[1]??''),0);
     }
@@ -3876,7 +3899,7 @@ export async function boot():Promise<void>{
     placeCar:(x:number,z:number,headingDeg:number)=>{vehicle.setSpawn({position:{x,y:0,z},heading:degToRad(headingDeg)});vehicle.reset()},
     /** Diagnostics (scenario captures): open a scene built in advance (public/scenes/<id>.json.gz, named `label`). */
     /** A decision test route (src/decision/routes), opened ready to start; and how it is going. */
-    openDecision:(id:string)=>{const r=DECISION_ROUTES.find(x=>x.id===id);return r?openDecision(r):Promise.resolve()},
+    openDecision:(id:string)=>{const s=findSet(id);return s?openDecision(s).then(()=>{}):Promise.resolve()},
     /** Diagnostics: one challenge of the decision test being driven, by its place in the route or its id
      * ("wilsons-corner"), practised on its own from a little before it (choosing its camera, or checking it). */
     decisionPractise:(which:number|string)=>{if(!decision)return;const index=typeof which==='number'?which:decision.route.challenges.findIndex(c=>c.id===which);if(index<0)return;decision.practice=index;resetAttempt();if(session.state!=='running')session.to('running');clock.resume()},
