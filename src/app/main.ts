@@ -3175,6 +3175,9 @@ export async function boot():Promise<void>{
   /** Where the behind-the-car camera is on its circle round the car (radians: 0 straight behind; height angle). */
   const orbit={yaw:0,pitch:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)};
   const ORBIT_SENSITIVITY=.008;
+  /** A film's own camera behind the car (tools/video), or null: round the car and raised (degrees), how far back, how
+   * far on past the car it looks (metres), and how wide (degrees across). */
+  let filmCamera:{yaw:number;pitch:number;back:number;ahead:number;across:number}|null=null;
   const behindButton=byId('hud-behind');
   /** A bay parking drill: the behind view starts raised (the bays round the car in view). */
   const bayDrill=()=>!!runtime?.examiner&&runtime.scenario.rubricId==='lesson'&&!!chosenManoeuvre&&isBayPark(chosenManoeuvre)&&!runtime.familiarisation;
@@ -3719,6 +3722,12 @@ export async function boot():Promise<void>{
       camera.position.set(overhead.x,overhead.height,overhead.z+.01);
       const t=overhead.target;
       camera.setTarget(t?new Vector3(t.x,t.y,t.z):new Vector3(overhead.x,0,overhead.z));
+    }else if(behind&&filmCamera){
+      const f=filmCamera,yaw=degToRad(f.yaw),pitch=degToRad(f.pitch),flat=f.back*Math.cos(pitch);
+      const from=localToWorld(pose,{x:flat*Math.sin(yaw),y:f.back*Math.sin(pitch),z:flat*Math.cos(yaw)}),to=localToWorld(pose,{x:-f.ahead*Math.sin(yaw),y:0,z:-f.ahead*Math.cos(yaw)});
+      camera.fov=degToRad(f.across);
+      camera.position.set(from.x,from.y,from.z);
+      camera.setTarget(new Vector3(to.x,to.y,to.z));
     }else if(behind){
       // Turning to a decision's framing (or a look while paused), over a moment.
       if(cameraAim){
@@ -3920,6 +3929,8 @@ export async function boot():Promise<void>{
     act:(action:InputAction)=>onAction(action),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
+    /** Diagnostics (films): the camera behind the car placed by the film, or null for the app's own. */
+    filmCamera:(f:typeof filmCamera)=>{filmCamera=f},
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest
      * first; and the instances and textures. */
     meshStats:()=>{

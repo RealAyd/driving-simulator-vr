@@ -28,6 +28,13 @@ const about=()=>{
   return d.traffic().filter(c=>c.visible&&Math.hypot(c.pose.position.x-p.x,c.pose.position.z-p.z)<60).map(c=>[c.id,q(c.pose.position.x),q(c.pose.position.z),Math.round(c.pose.heading*180/Math.PI),q(c.speed*2.237),c.why]);
 };
 
+/** The film's camera at a moment of the drive: from one of the clip's placings to the next, easing. */
+const cameraAt=(shots,at)=>{
+  const next=shots.findIndex(s=>s.at>at),a=next<0?shots.at(-1):shots[Math.max(0,next-1)],b=next<0?a:shots[next];
+  const u=a===b?0:(at-a.at)/(b.at-a.at),k=u*u*(3-2*u),mix=key=>a[key]+(b[key]-a[key])*k;
+  return {yaw:mix('yaw'),pitch:mix('pitch'),back:mix('back'),ahead:mix('ahead'),across:mix('across')};
+};
+
 async function film(browser,c){
   const [W,H]=String(o.look?'640x360':o.size??c.size).split('x').map(Number),scale=o.look?.5:c.scale,view={width:Math.round(W/scale),height:Math.round(H/scale)};
   const page=await (await browser.newContext({viewport:o.look?view:{width:320,height:180},deviceScaleFactor:scale,...(c.touch?{isMobile:true,hasTouch:true}:{})})).newPage();
@@ -87,7 +94,10 @@ async function film(browser,c){
   // The clip's own actions, each at its time (seconds on the app's own clock, as `--look` prints them): signalling on the
   // approach, say.
   const acts=[...(c.acts??[])].sort((a,b)=>a.at-b.at);let now=0;
+  // (Each placing has what the one before it had, where it does not say.)
+  const shots=[];if(c.camera)for(const s of [c.camera].flat())shots.push({at:0,yaw:0,pitch:27,back:11.5,ahead:13,across:62,...shots.at(-1),...s});
   const move=async(ms=FRAME)=>{
+    if(shots.length)await run(f=>window.__drivingPractice.filmCamera(f),cameraAt(shots,now+ms/1000));
     while(acts.length&&acts[0].at<=now+.02)await run(a=>{const d=window.__drivingPractice;if(a.act)d.act(a.act);if(a.yaw!==undefined)d.behindView(true,a.yaw)},acts.shift());
     now=await run(async ms=>{await window.__clock.step(ms);await window.__filmSound.step(ms);return window.__drivingPractice.simTime()},ms);
   };
