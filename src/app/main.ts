@@ -138,7 +138,7 @@ import {buildSignalHeads} from '../world/signals';
 import {TrafficSignals} from '../world/trafficSignals';
 import {buildSignalLights} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
-import {loneTrees,plantTrees,type Woodland} from '../world/trees';
+import {loneTrees,plantTrees,woodFloors,type Woodland} from '../world/trees';
 import {NONE,personId,type LeftOut} from '../world/leaveOut';
 import {layAreas} from '../world/groundAreas';
 import {layoutClearOfSea,seaColliders,type Sea} from '../world/sea';
@@ -587,8 +587,8 @@ export async function boot():Promise<void>{
     const edges=edgeStrips(place);
     streets=layout||vans.length>0||edges.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{edges,houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
-    if(place.areas.length)scenery.push(layAreas(scene,[...place.areas,...(layout?.ground??[])],world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
     const lone=loneTrees(place.woods);
+    if(place.areas.length)scenery.push(layAreas(scene,[...woodFloors(place.areas,lone.woods),...(layout?.ground??[])],world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
     woods=layout?.trees.length||place.woods.length?plantTrees(scene,[...(layout?.trees??[]),...lone.trees],lone.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
     if(woods)scenery.push(woods);
     yield [at(.55),'Parking cars'];

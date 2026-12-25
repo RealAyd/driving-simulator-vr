@@ -2,6 +2,58 @@
 
 All 411 routes, 6,577 questions, each on a phone held upright and on its side, worked out by `again.mjs`. The scenes are without the passing traffic, which the app adds. Better and worse are by one number for each picture (`badness`).
 
+## Fourth Change: The Learner's Car Easy to Find
+
+25 December 2026, `claude/realism` at `8d95a4ee`. This table is all of it: before the second change (`d0f85751`) and now, on the same streets.
+
+|  | Upright before | after | On its side before | after |
+| --- | ---: | ---: | ---: | ---: |
+| Pictures | 6577 | 6577 | 6577 | 6577 |
+| car covered (sign, post, person, car) | 24 | 15 | 47 | 59 |
+| car covered by a quarter or more | 0 | 1 | 0 | 0 |
+| the one asked about covered (sign, post, person, car) | 33 | 1 | 38 | 2 |
+| the one asked about half hidden or more | 0 | 0 | 1 | 1 |
+| the one asked about cut or out of the picture | 0 | 0 | 0 | 0 |
+| the one asked about at the very edge | 0 | 0 | 0 | 0 |
+| the one asked about under 12 px high | 21 | 9 | 46 | 9 |
+| where the next would come from hidden or out | 6 | 3 | 4 | 7 |
+| a quarter or more walls, roofs, fences near | 13 | 1 | 1 | 0 |
+| four tenths or more houses within 25 m | 1 | 1 | 2 | 0 |
+| a third or more bare grass near | 0 | 0 | 0 | 0 |
+| half or more of the two | 0 | 0 | 0 | 0 |
+| a vehicle or sign over a tenth of the picture | 24 | 21 | 14 | 16 |
+| a post over 4% of the picture | 216 | 33 | 259 | 83 |
+| things before the car over an eighth of the picture | 121 | 8 | 44 | 11 |
+| the same over a quarter | 19 | 1 | 11 | 1 |
+| a tree over an eighth | 69 | 3 | 26 | 3 |
+| the road the next comes along half hidden or more | 19 | 3 | 9 | 5 |
+| the road turned into not in it | 9 | 16 | 458 | 104 |
+| the learner's car under a tenth of the width upright, a twelfth on its side | 140 | 187 | 140 | 236 |
+| no sky line | 0 | 3 | 5 | 11 |
+| road in the picture, mean | 16.1% | 16.0% | 29.7% | 28.5% |
+| things before the car, mean | 1.3% | 0.6% | 0.8% | 0.3% |
+| pictures with something left out | 0 | 1113 | 0 | 1028 |
+| height of the one asked about, median px | 18 | 19 | 19 | 18 |
+| working out, mean and 99th of 100 (ms) | 10.4, 62 | 12.0, 85 | 5.9, 34 | 6.7, 47 |
+| the same camera |  | 3849 |  | 4696 |
+| turned by up to 20 degrees, or only nearer or higher |  | 2415 |  | 1573 |
+| turned by 21 to 60 |  | 247 |  | 243 |
+| turned by more |  | 66 |  | 65 |
+| better (by more than .15) |  | 586 |  | 539 |
+| worse (by more than .15) |  | 84 |  | 120 |
+| worse, or with a fault it had not |  | 197 |  | 245 |
+
+- **The learner's car** is to be a tenth of the picture's width upright and a twelfth on its side; less costs. On its side:
+
+| | Before the second change | After it | After the third | Now |
+| --- | ---: | ---: | ---: | ---: |
+| Under a twelfth | 140 | 231 | 327 | 236 |
+| Under three quarters of that | 31 | 74 | 166 | 16 |
+| The road turned into not in it | 458 | 217 | 50 | 104 |
+
+- The two pull against each other (`OWN_COST`, `INTO_COST_WIDE` in `framing.ts`): the third change alone showed the road more often, with the car a speck.
+- **A place mapped as a wood where no wood is drawn** has a lawn's ground, not a brown floor (`trees.ts` `woodFloors`; Luton 1). That is 8,007 of the 14,197 mapped woods in the scenes; the rest keep theirs.
+
 ## Third Change: The Road Turned Into, and the Camera on the Move
 
 25 December 2026. Before: the second change, on `claude/realism` at `48589847`.
@@ -44,7 +96,7 @@ All 411 routes, 6,577 questions, each on a phone held upright and on its side, w
 
 ### What Changed
 
-- **The road turned into, on a phone on its side**: missing from 50 pictures, from 217. No small turn of the camera could hold it with the car and the one asked about (they are 100 degrees apart in half a screen), so the camera may go 30 or 36 m back. The learner's car is smaller in those pictures.
+- **The road turned into, on a phone on its side**: missing from 50 pictures, from 217 (104 since the fourth change). No small turn of the camera could hold it with the car and the one asked about (they are 100 degrees apart in half a screen), so the camera may go 30 or 36 m back. The learner's car is smaller in those pictures.
 - **Walls are paid for all the way to the car**, however far back the camera is; and the corner of a house or its roof over the car.
 - **On the move** (`src/decision/roomBehind.ts`: free drive, lessons, the mock test, between questions): the camera draws in and rises where a building, a wall or a bus is behind the car, quickly, and goes out again slowly.
 

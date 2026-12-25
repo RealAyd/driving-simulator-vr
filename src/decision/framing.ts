@@ -154,6 +154,8 @@ const ROOM=.05;
 const CAR={halfWidth:.95,halfLength:2.25,height:1.8};
 /** The car is no wider in the picture than this (of its whole width, 2) without cost: the picture is of the road ahead of it. */
 const CAR_WIDE=.46,CAR_WIDE_COST=9;
+/** And no narrower than this (of the whole width), or it is hard to find: what half of it costs. */
+const OWN_WIDE={tall:.1,wide:1/12},OWN_COST=6;
 /** Room round the car that whoever is asked about is clear of (as `ROOM`). */
 const BESIDE=.03;
 /** What covers the learner's car (a share of it): a name plate, a person, a van; a post covers less than it spoils. The least price is
@@ -176,7 +178,7 @@ const EDGE=.1,EDGE_COST=12;
  * thirty. */
 const INTO_COST=5,INTO_COST_WIDE=7;
 /** Where the next one would come from left out of it (or else no picture holds the car and the road turned into). */
-const GONE_COST=14;
+const GONE_COST=20;
 /** How far round the car, the one asked about and the road turned into something can stand between them and a camera (metres). */
 const AROUND=28;
 const RAD=Math.PI/180;
@@ -314,6 +316,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const others=(subject.also??[]).map(p=>({x:p.x,y:p.y,z:p.z})),turned:Vec3|null=into?{x:into.x,y:.3,z:into.z}:null;
   const large=usual.halfUp<usual.halfAcross?SEEN_WIDE:SEEN;
   const intoCost=usual.halfUp<usual.halfAcross?INTO_COST_WIDE:INTO_COST;
+  const ownWide=usual.halfUp<usual.halfAcross?OWN_WIDE.wide:OWN_WIDE.tall;
   const lenses=CLOSER.map(k=>closer(usual,k));
   /** What stands before the car, whoever is asked about and the road turned into, seen from there: its price (Infinity: no place for a
    * camera). The same however the camera there is turned, and whatever its lens. */
@@ -349,6 +352,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     for(const p of must){const q=on(p);if(!inside(q,free,ROOM))return Infinity;seen.push(q)}
     const own=seen.slice(0,car.length) as Array<{x:number;y:number}>,left=Math.min(...own.map(q=>q.x)),right=Math.max(...own.map(q=>q.x)),bottom=Math.min(...own.map(q=>q.y)),roof=Math.max(...own.map(q=>q.y));
     let c=base+Math.max(0,Math.min(right-left,1.6*(roof-bottom)*Math.tan(lens.halfUp)/Math.tan(lens.halfAcross))-CAR_WIDE)*CAR_WIDE_COST;
+    c+=OWN_COST*Math.max(0,ownWide*2/(right-left)-1);
     // (The sky line in the picture, under the buttons along the top.)
     const line=(look.y-e.y)/(Math.hypot(look.x-e.x,look.z-e.z)||1),sky=(free.top+line/Math.tan(lens.halfUp))/(free.top-free.bottom);
     if(sky<SKY)c+=(SKY-sky)*SKY_COST;
