@@ -81,6 +81,6 @@ Each in a commit of its own, with a test that fails without it.
 - **G. "Silver" that looks white:** South Yardley 2 Q11, Derby 3 Q9, Tilbury 2 Q3. `actors.ts` darkens "grey" only.
 - **H. Fields as orange as brick:** Chester 1 Q3 and 7-8, Tilbury 2 Q5-8, Lee-on-the-Solent 1 Q11. The ploughed colour in `groundAreas.ts`.
 
-## A test that fails, here and on `claude/realism`
+## A test that failed before this work
 
-`trafficFaceOff.test.ts`, "a car out past parked cars does not stay stuck in front of the learner": seed 13, traffic-0, 4.6 m after backing off. The same on `origin/claude/realism` without these commits.
+`trafficFaceOff.test.ts`, "a car out past parked cars does not stay stuck in front of the learner": seed 13, traffic-0, 4.6 m after backing off. The same at `da2b7a87`, where this branch began.
