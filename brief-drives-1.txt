@@ -1,0 +1,29 @@
+DRIVE EVERY ROUTE AGAIN: the learner's car now keeps its lane
+
+You work in RealAyd/driving-simulator-vr, a browser driving simulator (Babylon.js, TypeScript) used by British learners. Read AGENTS.md, tools/centres/README.md and tools/centres/finish/README.md first.
+
+WHAT HAS CHANGED
+The owner saw the learner's car standing on a dividing line. A new rule in the planner (src/decision/inLane.ts, commit 0fc37460 on claude/realism) now keeps the whole car off kerbs, the middle line, hatching and bollards. It moves the car up to about 2 m sideways here and there on nearly every route, so every route has to be driven again, headless, by the tests.
+
+YOUR ROUTES: git show FETCH_HEAD:drives-1.txt (same branch as this brief). One route id a line.
+
+WHAT TO DO
+1. Challenges one by one, every route:
+     ALONE=<id> npx vitest run tests/unit/decisionDrive.alone.test.ts --testTimeout=3600000 > <file> 2>&1
+   One route a process, three or four processes at once (about 1.4 GB each). About 2 minutes a route.
+2. The whole route with the right answers, every route:
+     ROUTES=<id> npx vitest run tests/unit/decisionDrive.centre.test.ts -t "to a pass" --testTimeout=5400000 > <file> 2>&1
+   with --exclude nothing left out; leave the runs with traffic (pattern 4 and 14) and Skip ahead alone: someone else measures those. tools/centres/finish/drive_queue.sh runs such a queue. Start this for a route as soon as its first check is done.
+3. For every failure, find the cause before you change anything. Run the same on the version before the rule (git worktree at ef49e47b) to tell what the rule caused from what was there already. What helps: node tools/centres/car_line.mjs <id> (where the car is over a line, kerb or bollard, as the app drives), `closest` and `profile` in tools/centres/finish.
+4. Mend it in the route (src/decision/routes/<camel>RouteN.ts and ...Paths.ts): a road user's delay or start, a `when` point, a pause a metre or two along, a `quiet` circle, an outdated `shifts` entry taken away. The smallest thing that puts the cause right; never a test loosened. Then run both checks of that route again. If the rule itself is wrong somewhere, do not change inLane.ts: write down route, place (x, z), what the car does and what it should do.
+   The next release's routes are also in the hands of four others who correct their questions (branches claude/review-fixes-a-b, -c-g, -h-n, -o-z; not every branch is there yet). Before you change such a route look at `git diff origin/claude/realism...origin/<their branch> -- <file>`; leave a challenge they have changed alone, and tell me about it instead.
+5. Merge origin/claude/realism again before your last pass: the rule may get a last small change (then drive again the routes whose line changed: compare the planned way before and after).
+
+
+RULES
+The repository is public: no secrets, no learner data in files, logs or messages. Never commit files under public/scenes or public/centres (each such commit adds 100 MB). Do not change the learner's car or its blue, or the parked cars' colours. Never skip or weaken a test. Push only to claude/drives-1 (made from claude/realism; merge origin/claude/realism into it now and then, others work there too). No deploy, no pull request, no force-push. Do not start other sessions. No helper text or taglines on any screen (AGENTS.md). 4 cores: at most three heavy processes at once; long commands in the background, writing to files. npm ci first. After changing a route (src/decision/routes) or a set (content/sets) run npm run sets and commit what it writes, once, near the end; if public/routes or src/decision/sets/index.json clash when you merge, take either side and run npm run sets again (tools/routes/README.md). Before each push: npx tsc --noEmit -p . and the unit tests that cover what you changed; before you finish, all of them once (npx vitest run --maxWorkers=4 --exclude '**/decisionDrive*' --exclude 'node_modules/**'; about 5 minutes). Commit in small steps, plain words. End commit messages with these two lines:
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015af959rJn3V8bArv4CGJ7V
+
+WHEN DONE
+Send one message with the claude-code-remote send_message tool to session_015af959rJn3V8bArv4CGJ7V: routes that pass both checks; each that failed: before the rule or because of it, the cause, what you changed; faults of the rule itself with places; anything the owner should decide. Then stop.
