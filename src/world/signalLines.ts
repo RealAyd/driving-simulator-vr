@@ -81,8 +81,9 @@ export function oneStopLine(location:Location):void{
 
 /** Two stops at one place are for the two ways along a road (metres); a junction is looked for this far from a stop, or this far where
  * people cross at it; and of two junctions the stop is for the one nearer by this much. Two ways' stops
- * this close are one set of lights; a junction of the set is looked for this far ahead. */
-const ONE_PLACE=1.5,JUNCTION=30,OUT=20,NEARER=3,BESIDE=12,AHEAD=35;
+ * this close are one set of lights; a junction of the set is looked for this far ahead; and with less than
+ * this from the middle of one road to the middle of the next, a car has no room to wait between them. */
+const ONE_PLACE=1.5,JUNCTION=30,OUT=20,NEARER=3,BESIDE=12,AHEAD=35,NO_ROOM=20;
 /** Where the map has no crossing at the lights, people cross between the two lines, this far apart (metres). */
 const BETWEEN=7;
 /** The ends of roads where another road meets them, or three or more ends come together. */
@@ -120,14 +121,31 @@ function eachWay(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Ro
   const own=[...new Set(group.stops.flatMap(s=>roads.get(s.roadId)??[]))],off=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z);
   const joins=own.flatMap(a=>[a.centreline[0]!,a.centreline.at(-1)!].filter(e=>own.some(b=>b!==a&&b.level===a.level&&nearRoad(b,e.x,e.z,2)&&sampleRoad(b,e.x,e.z).distance<2)));
   const leaving=(s:SignalStop)=>{
-    if(!two(s)||!group.stops.some(o=>o.roadId===s.roadId&&o.dir!==s.dir&&Math.abs(o.along-s.along)<BESIDE))return false;
+    // (Or with only the one going out on the map, where people cross: the one coming in is put there, `lined`.)
+    if(!two(s)||!crossed(s)&&!group.stops.some(o=>o.roadId===s.roadId&&o.dir!==s.dir&&Math.abs(o.along-s.along)<BESIDE))return false;
     const {at,dir}=place({road:roads.get(s.roadId)!,along:s.along,dir:s.dir}),join=joins.reduce<Vec2|null>((a,b)=>a&&off(a,at)<=off(b,at)?a:b,null),near=join?off(join,at):Infinity;
-    // (Not where another of the set's junctions is ahead: a slip road can end just behind the line of the main one. Llanelli, Goodmayes.)
-    if(joins.some(j=>{const d=off(j,at);return d<AHEAD&&(j.x-at.x)*dir.x+(j.z-at.z)*dir.z>.3*d}))return false;
+    // (Not where another of the set's junctions is ahead: a slip road can end just behind the line of the main one.
+    // Llanelli, Goodmayes. One street cut in two on the map is no junction.)
+    if(joins.some(j=>{const d=off(j,at);return d<AHEAD&&meet.some(m=>off(m,j)<1)&&(j.x-at.x)*dir.x+(j.z-at.z)*dir.z>.3*d}))return false;
     return near<(crossed(s)?OUT:JUNCTION)&&(join!.x-at.x)*dir.x+(join!.z-at.z)*dir.z<-.3*near;
   };
+  // Between the two halves of a dual carriageway, or two streets side by side, there is no room to wait: who gets there was let on by
+  // the lights before. (Not where those are missing, and the road runs straight on to here.)
+  const between=(s:SignalStop)=>{
+    if(!two(s)||crossed(s))return false;
+    const road=roads.get(s.roadId)!,{dir}=place({road,along:s.along,dir:s.dir});
+    const on=joins.flatMap(p=>{if(!nearRoad(road,p.x,p.z,2))return [];const q=sampleRoad(road,p.x,p.z);return q.distance<2?[{p,on:(q.along-s.along)*s.dir}]:[]}).sort((a,b)=>a.on-b.on);
+    const last=on.filter(j=>j.on<=0).at(-1),next=on.find(j=>j.on>0);
+    if(!last||!next||next.on-last.on>=NO_ROOM)return false;
+    const behind=(p:Vec2)=>{const x=last.p.x-p.x,z=last.p.z-p.z,d=Math.hypot(x,z);return d>1&&(x*dir.x+z*dir.z)>.75*d};
+    if(group.stops.some(o=>{const w=o!==s&&roads.get(o.roadId);if(!w)return false;const q=place({road:w,along:o.along,dir:o.dir});return along(q.dir,dir)>.6&&behind(q.at)&&off(q.at,last.p)<AHEAD+10}))return true;
+    return !roadsNear(location.roads,last.p.x,last.p.z).some(w=>{
+      const q=sampleRoad(w,last.p.x,last.p.z);if(q.distance>1||w.level!==road.level)return false;
+      return ([1,-1] as const).some(way=>{const to=q.along-way*12;return !(w.oneway&&way<0)&&to>0&&to<length(w)&&behind(pointAtAlong(w,to))});
+    });
+  };
   if(group.kind==='junction')return group.stops.filter(s=>{
-    if(leaving(s))return false;
+    if(leaving(s)||between(s))return false;
     if(!two(s)||!group.stops.some(o=>o.roadId===s.roadId&&o.dir!==s.dir&&Math.abs(o.along-s.along)<ONE_PLACE))return true;
     // (The junction is where the set's lights are: a slip road's end nearer by is not it.)
     const {at,dir}=place({road:roads.get(s.roadId)!,along:s.along,dir:s.dir});
