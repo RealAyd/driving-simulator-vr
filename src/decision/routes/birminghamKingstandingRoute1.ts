@@ -51,8 +51,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
   // Kingstanding Road, Hawthorn Road, Warren Farm Road, the mini-roundabout, Dulwich Road, Plumstead Road, Chingford
   // Road, Warren Farm Road, the lights again, Dyas Road, the roundabout, Birdbrook Road and Rodlington Avenue.
   through:pts([[-485,-270],[-305,-95],[45,-45],[235,72],[395,102],[485,180],[425,330],[145,120],[-25,-20],[-80,18],[-355,-140],[-480,-300],[-425,-329]]),
-  // The first exit at the Dyas Road roundabout, a small one with bollards on its splitters: the car's line kept 0.45 m
-  // left between the entry's bollards, then 1 m right on the way off (the car's body crossed the pavement's edge on
+  // The first exit at the Dyas Road roundabout, a small one: the car's line 1 m right on the way off (the car's body crossed the pavement's edge on
   // the inside of the exit). Then pulled in to the kerb on Chingford Road (no cars parked either side there: room for
   // the cyclist to pass).
   shifts:[{from:p(-483.4,-241.5),to:p(-482.4,-239.6),left:-1},{from:p(292.7,260.8),to:p(274.6,243.5),left:.5},
