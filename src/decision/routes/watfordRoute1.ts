@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'park-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(407.6,-522.5)},when:{actor:'park-right-car',at:p(373.9,-518.0)},frame:{yaw:-50,pitch:40,shift:2},
     state:'At the end of Otterspool Way, at the edge of Park Avenue.'}},
-  'park-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-90.3,-431.7)},when:{actor:'park-roundabout-car',at:p(-115.5,-440.7)},frame:{yaw:-60,pitch:40,shift:4},
+  'park-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-89.9,-430.5)},when:{actor:'park-roundabout-car',at:p(-115.5,-440.7)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
   'aldenham-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(301.8,-114.1)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Bushey Mill Lane. They are red.'}},
@@ -132,8 +132,8 @@ export const WATFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-112,z:-424,radius:22},{x:-73,z:-437,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-63.6,-440.0)},frame:{yaw:0,pitch:22},state:'On Park Avenue, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-90.3,-431.7)},when:{actor:'park-roundabout-car',at:p(-115.5,-440.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-90.3,-431.7)},when:{actor:'park-roundabout-car',at:p(-99.5,-410.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-89.9,-430.5)},when:{actor:'park-roundabout-car',at:p(-115.5,-440.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-89.9,-430.5)},when:{actor:'park-roundabout-car',at:p(-99.5,-410.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

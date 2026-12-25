@@ -41,6 +41,18 @@ fetch('/api/visits',{method:'POST',credentials:'same-origin',keepalive:true,head
 <meta name="apple-mobile-web-app-title" content="Driving Practice">
 <title>Driving Practice Simulator (preview)</title>
 <link rel="canonical" href="https://vr.drivingpractice.live/">
+<script>
+/* The app's own code did not arrive (a connection lost, or a page from before an update): said, not left at Loading. */
+addEventListener('error',function(e){
+  if(!e.target||e.target.tagName!=='SCRIPT'||e.target.type!=='module'||window.__drivingPractice)return;
+  function say(){
+    document.getElementById('screen-loading').hidden=true;document.getElementById('screen-error').hidden=false;
+    document.getElementById('error-message').textContent='Reload to try again.';
+    document.getElementById('error-reload').onclick=function(){location.reload()};
+  }
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',say);else say();
+},true);
+</script>
 <style>
 :root{color-scheme:dark;
   --ink:#f1f5f9;--soft:#94a3b8;--faint:#64748b;
@@ -153,6 +165,8 @@ body.phone .keys-box{display:none}
 .centre-group[open]{grid-column:1/-1}
 .centre-list{max-height:260px;margin:0 8px 8px}
 #area-status{font-size:13px;color:#99f6e4}
+#open-status{position:sticky;top:0;z-index:3;margin:0;padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--accent);color:var(--ink);font-size:14px}
+#open-status:empty{display:none}
 
 
 /* ---- Full screen ---- */
@@ -989,6 +1003,7 @@ start();
         <div class="head-actions"><button id="account-chip" type="button" class="account-chip" hidden>Sign in</button></div>
         
       </div>
+      <p id="open-status" role="status"></p>
       <div id="home-main" class="home-main">
         <div class="dashboard-hero">
         <div class="cockpit-frame"><img class="home-shot" src="assets/home/roundabout-view.webp" width="1536" height="710" alt="Driver’s view approaching a roundabout in the simulator" fetchpriority="high"></div>

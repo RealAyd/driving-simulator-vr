@@ -40,8 +40,6 @@ export const CHAPTERS:readonly Chapter[]=[
     lesson('mixed')]}
 ];
 
-const key=(i:ChapterItem)=>i.kind==='lesson'?`lesson:${i.id}`:i.kind==='drill'?`drill:${i.exercise}`:`drill:${manoeuvreDrill(i.manoeuvre)}`;
-
 /** The key a manoeuvre on its own is kept under with the drills driven to their end. */
 export const manoeuvreDrill=(k:ManoeuvreKind)=>`manoeuvre-${k}`;
 
@@ -59,5 +57,3 @@ export function nextToLearn(done:(i:ChapterItem)=>boolean):{chapter:Chapter;item
 
 /** "2 of 5 done", "Done"; nothing before it is started. */
 export const progressLabel=(p:{done:number;total:number})=>p.done===0?'':p.done===p.total?'Done':`${p.done} of ${p.total} done`;
-
-export const itemKey=key;

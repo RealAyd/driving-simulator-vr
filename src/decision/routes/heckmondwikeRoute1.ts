@@ -129,9 +129,9 @@ export const HECKMONDWIKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(253.9,25.5),
       quiet:[{x:296,z:12,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(339.7,6.0)},when:{actor:'birkhead-pedestrian',at:p(296.6,14.2)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(339.3,3.9)},when:{actor:'birkhead-pedestrian',at:p(296.6,14.2)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Birkhead Street.'},
-        held:{pause:{kind:'stop',at:p(315.7,8.1)},when:{actor:'birkhead-pedestrian',at:p(294.8,6.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(315.9,9.4)},when:{actor:'birkhead-pedestrian',at:p(294.8,6.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

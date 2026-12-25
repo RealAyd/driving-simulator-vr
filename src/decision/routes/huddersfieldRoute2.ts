@@ -142,9 +142,9 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       place:{
         approach:{pause:{kind:'moving',at:p(478.5,152.9)},frame:{yaw:10,pitch:26},
           state:'On Sheepridge Road, coming up to Wiggan Lane on the left.'},
-        line:{pause:{kind:'stop',at:p(496,143.2)},when:{actor:'wiggan-pedestrian',at:p(503.2,130)},frame:{yaw:25,pitch:30},
+        line:{pause:{kind:'stop',at:p(495.4,142.2)},when:{actor:'wiggan-pedestrian',at:p(503.2,130)},frame:{yaw:25,pitch:30},
           state:'At the corner of Wiggan Lane. Someone is crossing its mouth.'},
-        clear:{pause:{kind:'stop',at:p(496,143.2)},when:{actor:'wiggan-pedestrian',at:p(498.8,128.5)},frame:{yaw:20,pitch:30},
+        clear:{pause:{kind:'stop',at:p(495.4,142.2)},when:{actor:'wiggan-pedestrian',at:p(498.8,128.5)},frame:{yaw:20,pitch:30},
           state:'Still at the corner.'}
       },
       stages:[
@@ -389,7 +389,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and Ashbrow Road behind it.
       quiet:[{x:-232,z:349,radius:34},{x:-275,z:364,radius:18},{x:-410,z:344,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-253.5,358.1)},frame:{yaw:-15,pitch:28},state:'On Ashbrow Road.'},
+        approach:{pause:{kind:'moving',at:p(-254.2,356.2)},frame:{yaw:-15,pitch:28},state:'On Ashbrow Road.'},
         stopped:{pause:{kind:'stop',at:p(-232.5,348.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

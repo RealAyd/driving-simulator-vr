@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the London Road lights. They are red.'}},
   'london-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-144.4,286.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-157,308.2)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On London Road, the crossing at St Mark\'s Roundabout just ahead. The lights are red.'}},
-  'kelsey-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-222.3,729.1)},when:{actor:'kelsey-cyclist',at:p(-283.7,740.1)},frame:{yaw:0,pitch:44,shift:-4},
+  'kelsey-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-222,730.9)},when:{actor:'kelsey-cyclist',at:p(-283.7,740.1)},frame:{yaw:0,pitch:44,shift:-4},
     state:'On Kelsey Road, Manor Road just ahead on the right.'}}
 };
 
