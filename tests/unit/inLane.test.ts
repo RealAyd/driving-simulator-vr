@@ -3,6 +3,8 @@ import {parseLocation,type Vec2} from '../../src/contracts';
 import {inLane} from '../../src/decision/inLane';
 import {decisionPath,shifted,streetFurniture} from '../../src/decision/plan';
 import type {DecisionRoute} from '../../src/decision/route';
+import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
+import {prepareRoundabouts} from '../../src/world/roundabouts';
 
 /** The learner's car, 1.75 m across, keeps its whole width in its lane (inLane.ts). */
 describe('the car in its lane',()=>{
@@ -62,5 +64,27 @@ describe('the car in its lane',()=>{
   it('keeps clear of both kerbs in a street one car wide',()=>{
     const narrow=place({lanes:{count:1,width:2.5}});
     for(const x of [-.4,.4])expect(Math.abs(at(inLane(narrow,lane(x)),0))).toBeCloseTo(.125,2);
+  });
+
+  it('keeps off what is narrow between two of the points it is planned at, and adds no more points than it needs',()=>{
+    const long=(x:number)=>Array.from({length:40},(_,i)=>({x,z:180-i*9})),post={x:-.4,z:-4.5,halfWidth:.1,halfLength:.1};
+    const way=inLane(place(),long(-1.5),[post]),beside=way.flatMap((p,i)=>{const q=way[i+1];return q&&p.z>=post.z&&q.z<=post.z?[p.x+(q.x-p.x)*(p.z-post.z)/(p.z-q.z)]:[]})[0]!;
+    expect(beside).toBeCloseTo(-.4-.1-.3-.875,1);
+    expect(way.length).toBeLessThan(60);
+    expect(way.filter(p=>p.z>60).length).toBe(long(0).filter(p=>p.z>60).length);
+  });
+
+  it('goes round the left of a keep-left bollard, though it was planned through it or to its right',async()=>{
+    const node=(m:string)=>import(/* @vite-ignore */ m),{gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const town=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/birmingham-kingstanding-route-1.json.gz')).toString()).location);
+    prepareRoundabouts(town);
+    const b=layoutRoundabouts(town).bollards.find(q=>Math.hypot(q.at.x+491.1,q.at.z+251.1)<1)!;
+    for(const back of [1,-1])for(const over of [-.3,0,.4]){
+      const f={x:b.travel.x*back,z:b.travel.z*back},r={x:-f.z,z:f.x};
+      // (Not on over the roundabout's island.)
+      const way=inLane(town,Array.from({length:25},(_,i)=>i-(back>0?21:3)).map(d=>({x:b.at.x+f.x*d+r.x*over,z:b.at.z+f.z*d+r.z*over})));
+      const right=Math.max(...way.filter(p=>Math.abs((p.x-b.at.x)*f.x+(p.z-b.at.z)*f.z)<2).map(p=>(p.x-b.at.x)*r.x+(p.z-b.at.z)*r.z));
+      expect(right,`${back} ${over}`).toBeLessThan(-.875-.17);
+    }
   });
 });

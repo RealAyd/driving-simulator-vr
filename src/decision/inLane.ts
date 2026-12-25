@@ -21,6 +21,11 @@ export const VEHICLE=1.2;
 const TURNING=.5,TURN=6,ACROSS=30;
 /** The furthest over a corner is looked for room (metres). */
 const OVER=2;
+/** The way is looked at this often at least (metres): planned, a straight road has a point every 8 or 9 m, and a bollard, a kerb's
+ * corner or a street a little narrower for a stretch lay between two. A point put in is kept only where the way bends by more than FLAT there. */
+const CLOSE=1.5,FLAT=.01;
+/** A keep-left bollard is passed on its left by whoever goes along its road, either way: within this of its direction (cosine). */
+const PASSED=.7;
 
 /** The road driven along at a point: how far right of its middle the car is, and its direction, as driven. */
 interface On{road:Road;off:number;across:number;along:number;dir:Vec2}
@@ -32,8 +37,29 @@ interface On{road:Road;off:number;across:number;along:number;dir:Vec2}
  * turns as planned. Where it fits as it is, nothing moves.
  */
 export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Vec2[]{
+  if(path.length<3)return path;
+  // (`from`: where each point of the way as it came is among the closer ones.)
+  const close:Vec2[]=[path[0]!],from=[0];
+  for(let i=1;i<path.length;i++){
+    const a=path[i-1]!,b=path[i]!,k=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/CLOSE-1e-6));
+    for(let j=1;j<k;j++)close.push({x:a.x+(b.x-a.x)*j/k,z:a.z+(b.z-a.z)*j/k});
+    close.push(b);from.push(close.length-1);
+  }
+  const way=kept(place,close,parked);
+  if(way===close)return path;
+  const out=[way[0]!];
+  const between=(a:number,b:number):void=>{
+    const p=way[a]!,q=way[b]!,l=Math.hypot(q.x-p.x,q.z-p.z)||1;let far=FLAT,at=0;
+    for(let i=a+1;i<b;i++){const d=Math.abs((way[i]!.x-p.x)*(q.z-p.z)-(way[i]!.z-p.z)*(q.x-p.x))/l;if(d>far){far=d;at=i}}
+    if(at){between(a,at);between(at,b)}else out.push(q);
+  };
+  for(let i=1;i<from.length;i++)between(from[i-1]!,from[i]!);
+  return out;
+}
+
+/** The way kept in its lane at each of its points (the same way where it fits as it is). */
+function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>):Vec2[]{
   const n=path.length;
-  if(n<3)return path;
   const cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
   const ahead=path.map((_,i)=>{const a=path[Math.max(0,i-1)]!,b=path[Math.min(n-1,i+1)]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;return {x:(b.x-a.x)/l,z:(b.z-a.z)/l}});
   // (Not one crossed or turned out of.)
@@ -62,7 +88,10 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     });
   };
   const {splitters,bollards}=layoutRoundabouts(place),small=(c:Partial<KerbFootprint>)=>(c.halfLength??VEHICLE)<VEHICLE;
-  const posts=[...bollards.map(b=>({...b.at,radius:BOLLARD_RADIUS})),...parked.filter(small).map(c=>({x:c.x,z:c.z,radius:Math.max(c.halfWidth??0,c.halfLength??0)}))],vehicles=parked.filter(c=>!small(c));
+  // (A bollard has a post of its own among what is on the road: that is the bollard, with the side it is passed on.)
+  const own=(c:Vec2)=>bollards.some(b=>Math.hypot(b.at.x-c.x,b.at.z-c.z)<.5);
+  const posts:{x:number;z:number;radius:number;travel?:Vec2}[]=[...bollards.map(b=>({...b.at,radius:BOLLARD_RADIUS,travel:b.travel})),
+    ...parked.filter(c=>small(c)&&!own(c)).map(c=>({x:c.x,z:c.z,radius:Math.max(c.halfWidth??0,c.halfLength??0)}))],vehicles=parked.filter(c=>!small(c));
   // How far to the right the car must move at each point at least, and may at most (metres; negative: to the left).
   // (`line`: for the middle line, which gives way to all the rest.)
   const least=new Array<number>(n).fill(-Infinity),most=new Array<number>(n).fill(Infinity),line=new Array<number>(n).fill(Infinity),out=new Array<number>(n).fill(-Infinity),hatched=new Array<boolean>(n).fill(false);
@@ -71,7 +100,8 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     for(const b of posts){
       const dx=b.x-p.x,dz=b.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z;
       if(Math.abs(along)>LONG+.3||Math.abs(across)>2.5)continue;
-      if(across>0)most[i]=Math.min(most[i]!,across-b.radius-BOLLARD-HALF);
+      // (On the wrong side of a keep-left bollard, or through it: round the right side of it, not further over.)
+      if(across>0||(b.travel&&Math.abs(b.travel.x*f.x+b.travel.z*f.z)>PASSED))most[i]=Math.min(most[i]!,across-b.radius-BOLLARD-HALF);
       else least[i]=Math.max(least[i]!,across+b.radius+BOLLARD+HALF);
     }
     // Over a pavement, as at a corner cut short, or a roundabout's island: as little to one side as has the whole car off it.
