@@ -75,3 +75,47 @@ test('G72: the drive waits while the headset is off; left with its own button, i
   await expect.poll(()=>page.evaluate(()=>!!(window as any).headset.activeSession),{timeout:30_000}).toBe(true);
   expect(await moves()).toBe(true);
 });
+
+test('G72: driven with the headset\'s own controllers, paused from them, and its result read on the page',async({page})=>{
+  await page.route(/babylonjs\.com/,r=>r.abort());
+  await page.addInitScript(()=>localStorage.setItem('dp-tour-drive','1'));
+  await enter(page,'./?tiles=0');
+  const hand=(side:'left'|'right',what:string,...to:unknown[])=>page.evaluate(([s,w,t])=>(window as any).headset.controllers[s as string][w as string](...t as unknown[]),[side,what,to] as const);
+  const inHeadset=()=>page.evaluate(()=>!!(window as any).headset.activeSession);
+  const speed=()=>read(page,'vehicle().speed');
+  await hand('right','updateButtonValue','trigger',1);
+  await expect.poll(speed,{timeout:20_000}).toBeGreaterThan(3);
+  await hand('right','updateButtonValue','trigger',0);
+  // (The lane is followed until the stick says otherwise.)
+  expect(await read(page,'steering()')).toBe('assist');
+  await hand('left','updateAxes','thumbstick',1,0);
+  await expect.poll(()=>read(page,'vehicle().steerAngle')).toBeGreaterThan(.05);
+  await hand('left','updateAxes','thumbstick',0,0);
+  await hand('left','updateButtonValue','x-button',1);
+  await expect.poll(()=>read(page,'vehicle().indicator')).toBe('left');
+  await hand('left','updateButtonValue','x-button',0);
+  await hand('right','updateButtonValue','a-button',1);
+  await expect.poll(()=>read(page,'vehicle().indicator')).toBe('right');
+  await hand('right','updateButtonValue','a-button',0);
+  await hand('left','updateButtonValue','trigger',1);
+  await expect.poll(speed,{timeout:20_000}).toBeLessThan(.2);
+  await hand('left','updateButtonValue','trigger',0);
+  // Paused: out to the Pause menu; Resume, back in.
+  await hand('right','updateButtonValue','b-button',1);
+  await expect.poll(inHeadset).toBe(false);
+  await hand('right','updateButtonValue','b-button',0);
+  expect(await read(page,'session()')).toBe('paused');
+  await page.click('#resume-button');
+  await expect.poll(inHeadset,{timeout:20_000}).toBe(true);
+  expect(await read(page,'session()')).toBe('running');
+  // To its end (up on the pavement, say): out to the result; Try again, back in.
+  await hand('left','updateAxes','thumbstick',-1,0);
+  await hand('right','updateButtonValue','trigger',1);
+  await expect.poll(()=>read(page,'session()'),{timeout:90_000}).toBe('finished');
+  await hand('right','updateButtonValue','trigger',0);await hand('left','updateAxes','thumbstick',0,0);
+  await expect.poll(inHeadset).toBe(false);
+  await expect(page.locator('#screen-results')).toBeVisible();
+  await page.click('#retry-button');
+  await expect.poll(inHeadset,{timeout:20_000}).toBe(true);
+  expect(await read(page,'session()')).toBe('running');
+});

@@ -84,9 +84,11 @@ const unlimitedUntil=(me:Me):Date|null=>me.signedIn&&me.unlimitedUntil&&Date.par
 /** "27 Nov". */
 const day=(d:Date|string)=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 
+/** No answer for this long is no connection (the app says so, and the learner tries again). */
+const API_MS=20_000;
 async function api<T>(path:string,body?:unknown):Promise<{status:number;data:T|null}>{
   try{
-    const res=await fetch(`/api/${path}`,{method:body===undefined?'GET':'POST',credentials:'same-origin',
+    const res=await fetch(`/api/${path}`,{method:body===undefined?'GET':'POST',credentials:'same-origin',signal:AbortSignal.timeout(API_MS),
       headers:body===undefined?{}:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
     return {status:res.status,data:await res.json().catch(()=>null) as T|null};
   }catch{return {status:0,data:null}}
@@ -537,7 +539,7 @@ export class Access{
     const link=`${location.origin}${location.pathname}?ref=${this.me.signedIn?this.me.referralCode:''}`;
     const nav=navigator as Navigator&{share?:(d:{title:string;text:string;url:string})=>Promise<void>};
     if(nav.share)void nav.share({title:'Driving Practice',text,url:link}).catch(()=>{});
-    else void navigator.clipboard?.writeText(`${text} ${link}`).then(()=>{const b=document.querySelector(button);if(b)b.textContent='Copied'});
+    else void navigator.clipboard?.writeText(`${text} ${link}`).then(()=>{const b=document.querySelector(button);if(b)b.textContent='Copied'}).catch(()=>{/* not allowed: the link is there to copy */});
   }
 
   private render(){
