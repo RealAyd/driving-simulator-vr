@@ -34,7 +34,7 @@ import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
 import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
-import {closeRoadEnds,edgeStrips,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
+import {closeRoadEnds,edgeStrips,openRoadsOut,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
@@ -783,7 +783,8 @@ export async function boot():Promise<void>{
   vehicle=new VehicleController(spawn,controls,{
     surfaceHeightAt:(x,z)=>surfaceAt(place,x,z)?.height??null,
     groundHeight:0,
-    surfaceKindAt:(x,z)=>surfaceAt(place,x,z)?.kind??'none'
+    // (Up on a roundabout's island is off the road.)
+    surfaceKindAt:(x,z)=>{const kind=surfaceAt(place,x,z)?.kind;return kind&&kind!=='island'?kind:'none'}
   },new CompositeCollisions({firstCollision:(pose,w,l)=>staticObstacles.firstCollision(pose,w,l)},dynamicFootprints),events);
 
   // ---- Cockpit, mirrors, camera ----
@@ -1003,7 +1004,7 @@ export async function boot():Promise<void>{
       parked:kerbCars,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
-      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[]}:{}),
+      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
@@ -2874,6 +2875,8 @@ export async function boot():Promise<void>{
         const routes=onScene?await onScene:[];
         if(request.scene){l.kerbClear=kerbClear(request.scene);const g=gatherRound(routes);if(g)l.gather=g}
         closeRoadEnds(l,waysOf(routes),b.sea?.land);
+        // (Where a route is driven, the roads off the map stand open.)
+        if(request.scene)openRoadsOut(l);
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
@@ -3443,6 +3446,7 @@ export async function boot():Promise<void>{
       return t.cars.filter(c=>c.visible).map(c=>({id:c.id,goingBy:by.has(c.id),x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,why:why.get(c.id)??''}));
     },
     junctions:()=>decisionJunctions,
+    narrowStop:()=>runtime?.traffic?.learnerStop()??null,
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:id=>runtime?.traffic?.retire(id),
     signals:()=>runtime?.trafficSignals?.stops??[],

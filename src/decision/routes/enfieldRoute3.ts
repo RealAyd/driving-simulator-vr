@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'bullsmoor-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(484.9,-1325.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Hertford Road lights at red.'}},
   // (At the line: the blue car is set by where the car waits at the end of Hoe Lane.)
-  'hoe-lane-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-182.5,155.9)},when:{actor:'emerge-car',at:p(-192.2,192.4)},frame:{yaw:70,pitch:40,shift:4},
+  'hoe-lane-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-182,154.9)},when:{actor:'emerge-car',at:p(-192.2,192.4)},frame:{yaw:70,pitch:40,shift:4},
     state:'At the end of Hoe Lane.'}},
   // (At the line: the red car is set by where the car waits at the give way line.)
   'hertford-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-425.6,871.6)},when:{actor:'mini-car',at:p(-444.6,878)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -326,8 +326,8 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-178,z:157,radius:16},{x:-195,z:200,radius:24},{x:-166,z:132,radius:20},{x:-240,z:152,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-208,152.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hoe Lane.'},
-        line:{pause:{kind:'stop',at:p(-182.5,155.9)},when:{actor:'emerge-car',at:p(-192.2,192.4)},frame:{yaw:70,pitch:26},state:'At the end of Hoe Lane.'},
-        clear:{pause:{kind:'stop',at:p(-182.5,155.9)},when:{actor:'emerge-car',at:p(-166.2,137.1)},frame:{yaw:30,pitch:26},state:'Still at the end of Hoe Lane.'}
+        line:{pause:{kind:'stop',at:p(-182,154.9)},when:{actor:'emerge-car',at:p(-192.2,192.4)},frame:{yaw:70,pitch:26},state:'At the end of Hoe Lane.'},
+        clear:{pause:{kind:'stop',at:p(-182,154.9)},when:{actor:'emerge-car',at:p(-166.2,137.1)},frame:{yaw:30,pitch:26},state:'Still at the end of Hoe Lane.'}
       },
       stages:[
         {

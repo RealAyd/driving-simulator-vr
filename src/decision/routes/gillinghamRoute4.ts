@@ -34,7 +34,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
-  'bowaters-out':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-798.8,-819.8)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(-802.9,-858)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
+  'bowaters-out':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-795.1,-826.9)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(-802.9,-858)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Courteney Road at 30 mph, the Bowaters roundabout\'s lights ahead. They are red.'}},
   'london-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-511.8,-852.0)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-441.9,-836.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On London Road at 30 mph. The crossing\'s lights are red.'}},

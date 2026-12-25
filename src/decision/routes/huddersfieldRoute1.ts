@@ -195,7 +195,7 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quietUntil:p(33.6,-244.2),
       quiet:[{x:88,z:-280,radius:40},{x:125,z:-305,radius:18},{x:50,z:-255,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(88,-279.6)},when:{actor:'cyclist',at:p(102,-291.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(88,-279.6)},when:{actor:'cyclist',at:p(97.9,-287.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(88,-279.6)},when:{actor:'cyclist',at:p(60,-262.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

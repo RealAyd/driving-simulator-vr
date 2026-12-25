@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'old-coach-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(273.9,-152.9)},when:{actor:'exit-car',at:p(255.1,-127.1)},frame:{yaw:-70,pitch:36,shift:-4},
     state:'At the end of Bosfield Place.'}},
   // (At the line: the island and the bend of the entry hide the traffic coming round until there.)
-  'west-mains-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-356.4,245.7)},when:{actor:'wmr-car',at:p(-375.8,256.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'west-mains-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-355,245.8)},when:{actor:'wmr-car',at:p(-375.8,256.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the West Mains Road roundabout.'}},
   // (At the line: the buildings on the corner hide Main Street to the right until there.)
   'main-street-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(96.0,388.8)},when:{actor:'main-car',at:p(115.0,414.7)},frame:{yaw:-70,pitch:36,shift:-4},
@@ -355,8 +355,8 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-356.4,z:245.7,radius:14},{x:-354.6,z:249.7,radius:20},{x:-378.7,z:256.5,radius:18},{x:-323.4,z:269.0,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-357.1,220.2)},frame:{yaw:0,pitch:22},state:'On East Mains Road, the roundabout with West Mains Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-356.4,245.7)},when:{actor:'wmr-car',at:p(-375.8,256.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-356.4,245.7)},when:{actor:'wmr-car',at:p(-334.0,266.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-355,245.8)},when:{actor:'wmr-car',at:p(-375.8,256.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-355,245.8)},when:{actor:'wmr-car',at:p(-334.0,266.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
