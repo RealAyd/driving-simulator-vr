@@ -1268,8 +1268,9 @@ export class Traffic implements SimModule{
     const most=(leg:Leg,open:boolean)=>{const l=leg.lengths.at(-1)!;return open?Math.max(l/2,l-.5):l/2};
     const most0=by&&!by.first?by.gap+most(by.road,round(begins(by.road))):most(from,round(begins(from)));
     const most1=by?.first?by.gap+most(by.road,round(by.road.endNode)):most(to,round(to.endNode));
-    // (By way of a short piece: on past it, where the turn needs more of it than half.)
-    const past=(d:number)=>by&&d>by.gap/2?Math.max(d,by.gap+.4):d;
+    // (By way of a short piece: on past it, where the turn needs more of it than half; and past where the lane of the road
+    // beyond moves over, from a two-way road into a one-way street: along that its wheels were over the kerb.)
+    const past=(d:number)=>by&&d>by.gap/2?Math.max(d,by.gap+((by.first?by.road.splitStart:by.road.splitEnd)===undefined?.4:CARRY_ON)):d;
     let best:Bend|null=null,least=Infinity;
     for(const reach of x?BENDS:[CARRY_ON]){
       const wide=reach-(x?.[0]??0),far=reach+(x?.[1]??0),last=!x||reach===BENDS.at(-1),before=by&&!by.first?past(wide):wide,after=by?.first?past(far):far;
