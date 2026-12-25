@@ -334,8 +334,17 @@ export async function boot():Promise<void>{
     byId('error-message').dataset['detail']=detail;
     session.fail('Reload to try again.');
   };
-  window.addEventListener('error',event=>unexpected(event.message||'Unexpected error'));
-  window.addEventListener('unhandledrejection',event=>unexpected(String((event.reason as Error)?.message??event.reason)));
+  const failed=(e:unknown)=>unexpected(String((e as Error)?.message??e));
+  // (With no error of its own it is not this app's: another site's script, sign-in say, or a browser's notice.)
+  window.addEventListener('error',event=>{if(event.error)unexpected(event.message||'Unexpected error');else console.warn('[Driving Practice] not the app\'s:',event.message)});
+  // Something fetched or made ready in the background: a drive goes on without it, and so does a menu when it did not
+  // arrive. (What the learner asked for says itself that it failed: `failed`.)
+  const NOT_ARRIVED=/failed to fetch|load failed|networkerror|network connection|module script failed|dynamically imported module|unable to (?:pre)?load/i;
+  window.addEventListener('unhandledrejection',event=>{
+    const what=String((event.reason as Error)?.message??event.reason);
+    if(session.state==='running'||session.state==='paused'||busyBox.hidden&&NOT_ARRIVED.test(what))console.warn('[Driving Practice] went on without:',what);
+    else unexpected(what);
+  });
   byId('error-reload').addEventListener('click',()=>location.reload());
 
   const canvas=byId<HTMLCanvasElement>('sim-canvas');
@@ -1362,7 +1371,7 @@ export async function boot():Promise<void>{
     return {route:{metres,seconds:result.durationSeconds,kinds},map:{roads:place.roads.map(r=>r.centreline),track:[...driveTrack]}};
   };
   const attachRunner=()=>{
-    runtime!.runner.onEnded=async outcome=>{
+    const ended=async(outcome:Outcome)=>{
       input.clear();
       clearHeldButtons();
       head.hold(null);
@@ -1450,6 +1459,7 @@ export async function boot():Promise<void>{
       if(ask)byId('vr-prompt').hidden=true;
       showNextUp();
     };
+    runtime!.runner.onEnded=outcome=>void ended(outcome).catch(failed);
   };
 
   // Swipe/mouse look: drag to move the head relative to the seat. A swipe
@@ -1895,7 +1905,7 @@ export async function boot():Promise<void>{
       viewerHud.setVisible(true);
       viewerHud.showTargets(mode==='calibration');
       calibrationCentred=false;
-    })();
+    })().catch(failed);
   };
   byId('viewer-familiarise').addEventListener('click',()=>enterViewer('familiarisation'));
   driveButton.addEventListener('click',()=>enterViewer('driving'));
@@ -3041,9 +3051,9 @@ export async function boot():Promise<void>{
     startingPaid=true;
     // (Answered at once: the session is taken on the server before anything else shows.)
     startButton.classList.add('working');startButton.setAttribute('aria-busy','true');
-    void startPaid(chosen.scenario).finally(()=>{startingPaid=false;startButton.classList.remove('working');startButton.removeAttribute('aria-busy')});
+    void startPaid(chosen.scenario).catch(failed).finally(()=>{startingPaid=false;startButton.classList.remove('working');startButton.removeAttribute('aria-busy')});
   });
-  byId('start-intro').addEventListener('click',()=>{if(chosen?.intro)void startShowing(chosen.intro)});
+  byId('start-intro').addEventListener('click',()=>{if(chosen?.intro)void startShowing(chosen.intro).catch(failed)});
   // Watch (a bay park's briefing): the drill starts as usual, the sim parking first, then the learner.
   let viaWatch=false;
   byId('start-practice').addEventListener('click',()=>{if(!viaWatch)watchNext=false},true);
@@ -3109,7 +3119,7 @@ export async function boot():Promise<void>{
         events.emit('session.reset',{variant:runtime?.variant?.id??null});
         session.to('running');clock.resume();canvas.focus();
         paidAccess.report(drive,'loaded');
-      });
+      }).catch(failed);
       return;
     }
     resetAttempt();
@@ -3662,7 +3672,7 @@ export async function boot():Promise<void>{
     if(route&&id){decisionAsked=route;decisionPlace=locations.get(id)??null;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
     if(route&&id===place.id)void illustrations.show(route.title,()=>({path:wayOf(route),roads:place.roads}));
     showStartFrom(route);
-    if(route&&tilesWanted)void startBackdrop(route);
+    if(route&&tilesWanted)startBackdrop(route).catch(e=>console.warn('[Driving Practice] no 3D map behind the streets:',e));
     return route;
   };
   // Scenarios: the routes whose centre holds what is typed (any order of words), all of them when nothing is.
