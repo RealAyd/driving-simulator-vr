@@ -1,4 +1,7 @@
 import {describe,expect,it} from 'vitest';
+import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
+import {Scene} from '@babylonjs/core/scene';
+import {bridgeMeshes} from '../../src/world/bridgeMesh';
 import {decisionPath} from '../../src/decision/plan';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import type {DecisionRoute} from '../../src/decision/route';
@@ -80,6 +83,21 @@ describe('bridges over and under a route',()=>{
     expect(b!.ramps.map(r=>[r.bank.left,r.bank.right]).flat().filter(k=>!k)).toHaveLength(1);
     expect(l.trees).toEqual([{x:60,z:60}]);
     expect(l.buildings.map(q=>q.id)).toEqual(['real']);
+  });
+
+  it('is drawn the right way round: road and banks seen from above, the underside of the deck from below',()=>{
+    const scene=new Scene(new NullEngine()),l=place(1);prepareRoundabouts(l);
+    for(const {part,mesh} of bridgeMeshes(scene,l)){
+      const p=mesh.getVerticesData('position')!,n=mesh.getVerticesData('normal')!;
+      for(let i=0;i<p.length;i+=3){
+        if(part==='road')expect(n[i+1],`road ${i/3}`).toBeGreaterThan(0);
+        // (Upright at most, where the bank ends with its ramp.)
+        if(part==='grass')expect(n[i+1],`bank ${i/3}`).toBeGreaterThanOrEqual(0);
+        // (The deck's underside: the concrete lying flat at the height cars pass under.)
+        if(part==='concrete'&&Math.abs(n[i+1]!)>.99&&Math.abs(p[i+1]!-BRIDGE.clear)<.01)expect(n[i+1],`underside ${i/3}`).toBeLessThan(0);
+      }
+    }
+    scene.getEngine().dispose();
   });
 
   it('ends a road that passes under the street behind parapets either side',()=>{

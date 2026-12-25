@@ -3,7 +3,7 @@ import {RoadNetwork} from '../test/route';
 import {routeLanePath} from '../test/routePath';
 import {surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
-import {leaveSignal,onRing,project,ringLanes,stretchAt} from '../world/roundaboutLanes';
+import {leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
 import type {DecisionRoute} from './route';
@@ -105,12 +105,12 @@ export function shifted(path:Vec2[],shifts:DecisionRoute['shifts']&{}):Vec2[]{
 const PLAN_REACH=12000;
 
 /** The junctions the car gives way at as it drives through (mini-roundabouts and roundabouts), as discs: a
- * roundabout's reaches the outer edge of its circulating carriageway. */
-export function junctionDiscs(place:Location):Array<{x:number;z:number;radius:number}>{
+ * roundabout's reaches the outer edge of its circulating carriageway, and has its lanes with it (`ring`). */
+export function junctionDiscs(place:Location):Array<{x:number;z:number;radius:number;ring?:RingLanes}>{
   return drivingView(place).junctions.map(j=>{
     const ring=ringLanes(j);
     const outer=ring?Math.max(...ring.line.map((p,i)=>Math.hypot(p.x-j.position.x,p.z-j.position.z)+ring.stretch[i]!.count*ring.stretch[i]!.width/2)):j.radius;
-    return {x:j.position.x,z:j.position.z,radius:outer};
+    return {x:j.position.x,z:j.position.z,radius:outer,...(ring?{ring}:{})};
   });
 }
 
