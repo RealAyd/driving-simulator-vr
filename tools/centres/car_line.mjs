@@ -17,7 +17,7 @@ const skip=new Set([arg('--part'),out,kept]),ids=process.argv.slice(2).filter(a=
 if(!ids.length){console.log('node tools/centres/car_line.mjs <route ids|all> [--part 1/4] [--json file] [--all] [--quick] [--kept dir]');process.exit(1)}
 const HALF=.875,LONG=2.03,NEAR_BOLLARD=.3;
 const E=await engine();
-const {AUTHORED_ROUTES}=await E.L('/src/decision/routes/index.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
+const AUTHORED_ROUTES=(await E.L('/src/decision/routes/index.ts')).asAuthored(),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
 const inside=(p,poly)=>{let h=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)h=!h}return h};
 const routes=AUTHORED_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1),finds=[];
 for(const r of routes){

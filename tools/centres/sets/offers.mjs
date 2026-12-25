@@ -245,7 +245,7 @@ export function offers(E,C,W,X){
 
   // ---- crossings away from junctions
 const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='junction').flatMap(q=>passes(W,q,3.3));
-  const straightOn=(a,b)=>!turns.some(m=>m.s>a-4&&m.s<b+6)&&!atLights.some(s=>s>a&&s<b);
+  const straightOn=(a,b)=>Math.abs(wrap(W.head(Math.min(b,W.length))-W.head(Math.max(0,a))))<26&&!turns.some(m=>m.s>a-4&&m.s<b+6)&&!atLights.some(s=>s>a&&s<b);
   for(const k of C.F.cross)for(const s of passes(W,k,k.half+1)){
     const road=W.road(s),A=nameOf(road),z=k.kind==='zebra',tag=`${A} ${k.kind}`;if(!A||!['zebra','signals'].includes(z?'zebra':'signals')||s<90||!enough(s,30))continue;
     if(C.F.groups.some(g=>g.kind==='junction'&&dist(g,k)<34)||C.F.rings.concat(C.F.minis).some(g=>dist(g,k)<g.r+12)){why(tag,'part of a junction');continue}

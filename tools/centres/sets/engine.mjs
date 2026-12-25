@@ -11,8 +11,8 @@ export async function setEngine(){
   return Object.assign(E,{gap:await E.L('/src/decision/gap.ts'),approachLanes:plan.approachLanes,ringWays:plan.ringWays,laneOnRoad:(await E.L('/src/world/roundaboutLanes.ts')).laneOnRoad,
     sampleRoad:(await E.L('/src/world/roadGeometry.ts')).sampleRoad,surfaceAt:(await E.L('/src/world/roadGeometry.ts')).surfaceAt,routeLanePath:(await E.L('/src/test/routePath.ts')).routeLanePath});
 }
-export async function ready(E,key){
-  const C=await loadCentre(E,key),{ownWays}=await E.L('/src/actors/ownWays.ts'),{joinsJunction}=await E.L('/src/world/miniRoundabout.ts');
+export async function ready(E,key,quick=false){
+  const C=await loadCentre(E,key,quick),{ownWays}=await E.L('/src/actors/ownWays.ts'),{joinsJunction}=await E.L('/src/world/miniRoundabout.ts');
   C.F=sceneFeatures(E,C.place);C.mouths=(await mouthsOf(E,C.place)).map(m=>m);C.own=list=>ownWays(C.place,list);C.joins=joinsJunction;C.G=graphOf(C);C.drives=new Map();C.corners=new Map();
   return C;
 }

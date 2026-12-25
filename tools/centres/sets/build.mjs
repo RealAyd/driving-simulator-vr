@@ -64,7 +64,7 @@ for(const n of wanted){
       for(const v of surveys){
         // (Worked out again only where something about it has changed.)
         const out=apart.get(v.no)??new Set(),stamp=`${n}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
-        v.best??={};if(v.best[size]?.stamp!==stamp)v.best[size]={stamp,b:choose(v.W,v.offers,{count:size,used,banned,had,knownEach:knownLeft/left,exclude:out,rare,width:180})};
+        v.best??={};if(v.best[size]?.stamp!==stamp)v.best[size]={stamp,b:choose(v.W,v.offers,{count:size,used,banned,had,knownEach:knownLeft/left,exclude:out,rare,sets:loopsDone.length,width:180})};
         const b=v.best[size].b;if(!b)continue;
         // (Its own streets, where there are others; and no longer than it need be.)
         // (A way much like another set's loses to one that is not, however good its scenarios.)

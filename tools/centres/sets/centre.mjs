@@ -9,14 +9,15 @@ import {dist} from '../draft/lib.mjs';
 export const KNOWN_NEAR=60;
 const SNAP=250;
 
-export async function loadCentre(E,key){
+/** `quick`: its roads only, without what stands beside them (ten times quicker). */
+export async function loadCentre(E,key,quick=false){
   const {ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{RoadNetwork}=await E.L('/src/test/route.ts');
   const own=ALL_ROUTES.filter(r=>r.id.replace(/-\d+$/,'')===key).sort((a,b)=>num(a.id)-num(b.id)),first=own[0];
   if(!first)throw new Error(`${key}: no set yet, so no map`);
   const pack=JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${first.scene}.json.gz`)).toString()),origin=pack.origin;
   const evFile=`content/sources/pass2/${key}-evidence.json`,ev=fs.existsSync(evFile)?JSON.parse(fs.readFileSync(evFile,'utf8')):null;
   const bare={...first,actors:[],challenges:[],shifts:[],parked:[]};
-  const S=await E.loadScene(bare),place=S.place,net=new RoadNetwork(place);
+  const S=quick?{place:E.loadRoads(bare),kerb:[],keepClear:[]}:await E.loadScene(bare),place=S.place,net=new RoadNetwork(place);
   const KX=111320*Math.cos(origin.lat*Math.PI/180),spot=p=>p.map?.lat?{x:(p.map.lon-origin.lon)*KX,z:-(p.map.lat-origin.lat)*111320}:null;
   const likely=(ev?.places??[]).filter(p=>p.kind==='road'&&(p.confidence==='confirmed'||p.confidence==='likely'));
   const knownRoads=evidenceRoads(likely,place.roads,spot);

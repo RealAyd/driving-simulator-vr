@@ -22,7 +22,7 @@ const REASONS=[
 
 for(const id of ids){
   const at=Date.now(),out={},note=(k,ok,what=[])=>{out[k]=ok?'pass':{fail:what}};
-  const tmp=f=>path.join(dir,`${id}-${f}`);for(const f of ['kerb','ways','solid','arrivals'])fs.rmSync(tmp(f),{force:true});
+  const tmp=f=>path.join(dir,`${id}-${f}`);for(const f of ['arrivals'])fs.rmSync(tmp(f),{force:true});
   // Against the map.
   {const r=node('tools/centres/check_route.mjs',id);note('check_route',r.ok,wrong(r.text));const s=/likely roads: (\d+)%/.exec(r.text),k=/known junctions: (\d+) of (\d+)/.exec(r.text),l=/: ([\d.]+) km/.exec(r.text);out.km=l?+l[1]:null;out.known_roads=s?+s[1]:null;out.known_junctions=k?+k[1]:null;out.scenarios=k?+k[2]:null}
   {const r=node('tools/centres/word_checks.mjs',id,'--full'),l=r.text.split('\n').filter(x=>x.startsWith(`${id} `));note('word_checks',r.ok&&!l.length&&/1 routes, 0 to look at/.test(r.text),l)}
@@ -31,11 +31,13 @@ for(const id of ids){
   {const r=node('tools/centres/pull_up_junctions.mjs','--only',id),l=r.text.split('\n').filter(x=>x.startsWith(`${id}/`)).map(x=>x.split('\t')),bad=l.filter(x=>(x[1]==='passes a junction')!==(x[2]==='choice asked')).map(x=>x.join(' '));note('pull_up_junctions',r.ok&&l.length===1&&!bad.length,l.length===1?bad:[`${l.length} pull-ups`])}
   {const r=node('tools/centres/review_sheet.mjs',id,'--out',tmp('sheet')),l=fs.existsSync(`${tmp('sheet')}/${id}.md`)?fs.readFileSync(`${tmp('sheet')}/${id}.md`,'utf8').split('\n').filter(x=>x.startsWith('?? ')).map(x=>x.slice(3)):['no sheet'];
     const left=l.filter(x=>!REASONS.some(([re])=>re.test(x)));note('review_sheet',r.ok&&!left.length,left);if(l.length>left.length)out.explained=l.filter(x=>!left.includes(x)).map(x=>`${x} (${REASONS.find(([re])=>re.test(x))[1]})`)}
-  {const r=test('kerbClear',{KERB:id,OUT:tmp('kerb')}),k=fs.existsSync(tmp('kerb'))?JSON.parse(fs.readFileSync(tmp('kerb'),'utf8').trim().split('\n').at(-1)):null,kept=new Set((JSON.parse(fs.readFileSync('src/decision/kerbClear.json','utf8'))[k?.scene]??[]).map(String)),more=(k?.at??[null]).filter(p=>!kept.has(String(p)));note('kerbClear',r.ok&&!!k&&!more.length,more.map(p=>`a parked car in the way at ${p}`))}
+  {const r=node('tools/centres/sets/kerb.mjs',id);note('kerbClear',r.ok,r.text.split('\n').filter(x=>x.startsWith(`${id}:`)))}
   for(const [k,f,e] of [['vehicleWays','vehicleWays','WAYS'],['solidWays','solidWays','SOLID']]){const r=test(f,{[e]:id});note(k,r.ok,wrong(r.text))}
   {const r=test('arrivals',{ARRIVALS:id,OUT:tmp('arrivals')}),p=run('python3',['-I','tools/centres/arrivals.py',tmp('arrivals'),'--all']),l=p.text.split('\n').filter(x=>/^ {2,}[\d.-]+ /.test(x)).map(x=>x.trim());note('arrivals',r.ok&&p.ok&&!l.length,l);
     // (Who each question is about is in the picture the app shows of it, clear of the panel, on a phone and a computer.)
     const seen=fs.existsSync(tmp('arrivals'))?fs.readFileSync(tmp('arrivals'),'utf8').trim().split('\n').map(x=>JSON.parse(x)):[],lost=seen.flatMap(q=>Object.entries(q.picture??{}).filter(([,v])=>!v.now).map(([screen])=>`${q.challenge}/${q.stage}: not in the picture on a ${screen}`));note('in_picture',seen.length>0&&!lost.length,lost)}
+  // (Kept with it, to look at: where the learner's car runs over a line. Not one of the checks.)
+  {const l=node('tools/centres/car_line.mjs',id).text.split('\n').filter(x=>x.startsWith(`${id} `)).map(x=>x.slice(id.length+1));if(l.length)out.car_line=l}
   // Driven.
   {const r=test('decisionDrive.alone',{ALONE:id});note('alone',r.ok,wrong(r.text))}
   {const r=test('decisionDrive.centre',{ROUTES:id});note('drives',r.ok&&/6 passed/.test(r.text),wrong(r.text));fs.writeFileSync(tmp('drives.txt'),r.text)}

@@ -4,7 +4,6 @@
 //   node tools/centres/sets/put.mjs <build dir> [...]
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 
 const KERB='src/decision/kerbClear.json',kerb=JSON.parse(fs.readFileSync(KERB,'utf8'));
@@ -19,14 +18,10 @@ const keep=k=>fs.writeFileSync(KERB,`{\n${Object.keys(k).sort().map(s=>` ${JSON.
 keep(kerb);
 // Then the parked cars still in anyone's way with all of them in, as every route has them taken out: until there are none.
 const ids=process.argv.slice(2).flatMap(dir=>fs.readdirSync(dir).filter(f=>/-\d+\.json$/.test(f)).map(f=>f.slice(0,-5)));
-const run=(cmd,args,env={})=>{const r=spawnSync(cmd,args,{encoding:'utf8',env:{...process.env,...env}});if(r.status)throw new Error(`${cmd} ${args.join(' ')}: ${(r.stdout+r.stderr).slice(-600)}`)};
+const run=(cmd,args)=>{const r=spawnSync(cmd,args,{encoding:'utf8'});if(r.status)throw new Error(`${cmd} ${args.join(' ')}: ${(r.stdout+r.stderr).slice(-600)}`);return r.stdout};
 for(let n=0;n<4;n++){
   run('node',['tools/routes/sets.mjs']);
-  const out=path.join(os.tmpdir(),`kerb-${process.pid}.jsonl`);fs.rmSync(out,{force:true});
-  run('npx',['vitest','run','tests/unit/kerbClear.test.ts'],{KERB:ids.join(),OUT:out});
-  const now=JSON.parse(fs.readFileSync(KERB,'utf8')),found=[];
-  for(const line of fs.readFileSync(out,'utf8').trim().split('\n')){const r=JSON.parse(line);for(const p of r.at)if(!(now[r.scene]??[]).some(q=>String(q)===String(p))){(now[r.scene]??=[]).push(p);found.push(`${r.route} (${p})`)}}
-  fs.rmSync(out);if(!found.length)break;
-  keep(now);
-  console.log(`taken out for ${found.join(', ')}`);
+  const said=run('node',['tools/centres/sets/kerb.mjs',...ids,'--put']).split('\n').filter(l=>/: [1-9]\d* parked/.test(l));
+  if(!said.length)break;
+  console.log(said.join('\n'));
 }

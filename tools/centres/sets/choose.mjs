@@ -16,9 +16,10 @@ export const family=o=>KINDS[o.kind].family;
  * scenarios there are in all for the sets still to come (each); `rare`: the families the streets have few of, and how
  * many of those a set may have for them to go round. Null when none fits.
  */
-export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),knownEach=9,width=700,exclude=new Set(),rare={each:9,families:new Set()}}={}){
+export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),knownEach=9,width=700,exclude=new Set(),rare={each:9,families:new Set()},sets=0}={}){
   const list=offers.filter(o=>!used.has(o.key)&&!banned.has(o.key)&&!exclude.has(o.key)).sort((a,b)=>a.said-b.said),slots=count-1;
-  const most=Math.max(1,...Object.values(had)),want=o=>{const f=family(o),h=had[f]??0;return KINDS[o.kind].worth*(1+.55*(1-h/most))};
+  const most=Math.max(1,...Object.values(had)),// (In more than half the centre's sets already, there being places for it on any street: the others' turn.)
+    often=f=>f!=='pull'&&sets>1&&(had[f]??0)/sets>.5,want=o=>{const f=family(o),h=had[f]??0;return KINDS[o.kind].worth*(1+.55*(1-h/most))*(often(f)?.35:1)};
   let layer=[{l:[],sc:0,n:{},known:0,few:0,from:-Infinity,end:0,gap:false}];
   for(let k=0;k<slots;k++){
     const next=new Map();

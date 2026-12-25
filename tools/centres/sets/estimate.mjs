@@ -1,0 +1,40 @@
+// How many more sets each centre's streets and evidence have room for, without driving any: a few ways round each, their
+// scenarios, and the best sets one after another as the builder would choose them. A quick look (half a minute a centre)
+// at which centres will fall short of ten, and of what. Parked cars are not looked at, so a real build finds a little less.
+//
+//   node tools/centres/sets/estimate.mjs <centres or all> [--part 1/3] [--out <file.jsonl>] [--ways 24]
+import fs from 'node:fs';
+import {dist} from '../draft/lib.mjs';
+import {setEngine,ready,survey} from './engine.mjs';
+import {loops} from './loops.mjs';
+import {choose,family} from './choose.mjs';
+import {num} from './centre.mjs';
+
+const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),OUT=opt('out',null),WAYS=+opt('ways',24);
+const E=await setEngine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),keys=[...new Set(ALL_ROUTES.map(r=>r.id.replace(/-\d+$/,'')))].filter(k=>args.includes('all')||args.includes(k)).filter((_,i)=>i%of===part-1);
+const did=new Set(OUT&&fs.existsSync(OUT)?fs.readFileSync(OUT,'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l).key):[]);
+for(const key of keys){
+  if(did.has(key))continue;
+  const t=Date.now(),row={key};
+  try{
+    const C=await ready(E,key,true),have=C.sets.length,want=10-have,known=[];
+    const at=share=>loops(C,C.G,{want:WAYS,seed:7919,tries:WAYS*60,share});
+    let L=at(.5);Object.assign(row,{have,km:Math.round(C.place.roads.reduce((n,r)=>n+r.centreline.slice(1).reduce((l,p,i)=>l+dist(p,r.centreline[i]),0),0)/1000),known_roads:C.knownRoads.size,known_junctions:C.known.length,ways:L.length});
+    if(!L.length)row.any=at(0).length;
+    const S=L.map(r=>survey(E,C,r)).filter(Boolean),every=new Map();
+    for(const v of S)for(const o of v.offers)every.set(o.key,o);
+    const used=new Set(),had={};let made=0;
+    for(const o of every.values())if(o.known)known.push(o);
+    row.scenarios=every.size;row.at_junctions=[...every.values()].filter(o=>!['pull','walker','meeting'].includes(family(o))).length;row.at_known=known.length;
+    for(;made<want;made++){
+      const left=want-made,knownEach=known.filter(o=>!used.has(o.key)).length/left;let best=null;
+      for(const size of [8,7]){for(const v of S){const b=choose(v.W,v.offers,{count:size,used,had,knownEach,width:90,sets:have+made});if(b&&(!best||b.sc>best.sc))best={...b,size}}if(best)break}
+      if(!best)break;if(best.size===7)row.sevens=(row.sevens??0)+1;for(const o of best.l){used.add(o.key);had[family(o)]=(had[family(o)]??0)+1}
+    }
+    row.sets=have+made;
+    if(row.sets<10)row.why=!C.ev?'no evidence file':!L.length?(row.any?'no way round with half on known roads':'no way round of this length'):known.filter(o=>!used.has(o.key)).length<2?'too few scenarios at known junctions':'too few different scenarios on its streets';
+    void num;
+  }catch(e){row.failed=String(e.message).slice(0,160)}
+  row.secs=Math.round((Date.now()-t)/1000);const line=JSON.stringify(row);console.log(line);if(OUT)fs.appendFileSync(OUT,line+'\n');
+}
+await E.vite.close();process.exit(0);
