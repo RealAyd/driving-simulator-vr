@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Main Street, at the edge of the A813.'}},
   'stirling-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(137.3,-248.2)},lights:'red',when:{actor:'stirling-crossing-pedestrian',at:p(139.7,-202.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Stirling Road, the crossing just ahead.'}},
-  'stirling-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(212.8,297.7)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'stirling-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(213.9,297.6)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -481,8 +481,8 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:216,z:316,radius:17},{x:211,z:280,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(210.0,269.9)},frame:{yaw:0,pitch:22},state:'On Stirling Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(212.8,297.7)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(212.8,297.7)},when:{actor:'stirling-roundabout-car',at:p(234.3,312.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(213.9,297.6)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(213.9,297.6)},when:{actor:'stirling-roundabout-car',at:p(234.3,312.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

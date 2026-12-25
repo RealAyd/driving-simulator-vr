@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'preston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-441.2,449.9)},when:{actor:'ring-car',at:p(-463.8,424.6)},frame:{yaw:-60,pitch:22,shift:-4},
+  'preston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-441.5,451)},when:{actor:'ring-car',at:p(-463.8,424.6)},frame:{yaw:-60,pitch:22,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'thorne-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-260.1,-811.3)},when:{actor:'thorne-ring-car',at:p(-231.0,-811.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
@@ -178,8 +178,8 @@ export const YEOVIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-471,z:441,radius:15},{x:-437,z:451,radius:10}],
       place:{
         approach:{pause:{kind:'moving',at:p(-410.4,458.7)},frame:{yaw:0,pitch:22},state:'On Preston Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-441.2,449.9)},when:{actor:'ring-car',at:p(-463.8,424.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-441.2,449.9)},when:{actor:'ring-car',at:p(-473.4,474.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-441.5,451)},when:{actor:'ring-car',at:p(-463.8,424.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-441.5,451)},when:{actor:'ring-car',at:p(-473.4,474.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
