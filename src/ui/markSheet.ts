@@ -28,7 +28,7 @@ export const DL25_SECTIONS:ReadonlyArray<{label:string;rules:readonly string[]}>
   {label:'Following distance',rules:['following-distance']},
   {label:'Progress – undue hesitation',rules:['traffic-lights-hesitation']},
   {label:'Junctions – approach speed',rules:['junctions-approach-speed']},
-  {label:'Junctions – observation',rules:['junctions-observation']},
+  {label:'Junctions – observation',rules:['junctions-observation','junctions-give-way']},
   {label:'Control – steering',rules:['positioning-pavement','control-off-road']},
   {label:'Positioning – normal driving',rules:['positioning-normal']},
   {label:'Positioning – lane discipline',rules:['positioning-lane-discipline']},

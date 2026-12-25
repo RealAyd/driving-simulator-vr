@@ -10,7 +10,7 @@ import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinem
 type P={x:number;z:number};
 const still=()=>{};
 /** Drives a route along `path`, its road users as `actors` say they are, until a question of `stage` is asked. */
-function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60,traffic?:(t:number)=>object[],each?:(z:number)=>void,retire:(id:string)=>void=still){
+function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60,traffic?:(t:number)=>object[],each?:(z:number)=>void,retire:(id:string,inView?:boolean)=>void=still){
   const h=Math.atan2(path[1]!.x-path[0]!.x,-(path[1]!.z-path[0]!.z));
   let car:VehicleState={position:{x:path[0]!.x,y:0,z:path[0]!.z},heading:h,speed:0,steerAngle:0},asked=false;
   let runner:DecisionRunner,t=0;
@@ -65,7 +65,7 @@ describe('road users a question is about',()=>{
     const all=[other('in-its-way',on),other('beside-it',{x:on.x+right.x*3.4,z:on.z+right.z*3.4})];
     const user={started:true,present:true,travelled:0,speed:0,path:def.path,pose:{position:{x:def.path[0]!.x,y:0,z:def.path[0]!.z},heading:0},setTiming:still,reset:still};
     const start={x:from.start.x,z:from.start.z},stop=c.place['line']!.pause.at;
-    drive({...from,start:{...start,headingDeg:0},challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],{[def.id]:user},'line',20,()=>all,undefined,id=>sent.push(id));
+    drive({...from,start:{...start,headingDeg:0},challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],{[def.id]:user},'line',20,()=>all,undefined,(id,inView)=>{sent.push(id);expect(inView,'never gone in view').toBe(false)});
     expect(sent).toEqual(['in-its-way']);
     // (Not one in the car's mirrors, 45 m behind it: nobody sees it go.)
     const back=line(start,stop,6),h=Math.hypot(back[1]!.x-start.x,back[1]!.z-start.z),behind={x:start.x-(back[1]!.x-start.x)/h*45,z:start.z-(back[1]!.z-start.z)/h*45},seen:string[]=[];
@@ -88,6 +88,22 @@ describe('road users a question is about',()=>{
     expect(sent(30)).toEqual([]);
     expect(sent(10),'in it already').toEqual(['traffic-1']);
     expect(sent(50),'well short of it').toEqual(['traffic-1']);
+  });
+
+  it('one stood behind a queue has the head of it make way, though it creeps up on them (Guildford 1, Old Farm Road: both there for 375 s)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:70,z:-100},{x:-20,z:-100}];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'cyclist',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'cyclist',at:at(0),delay:0}]}]};
+    const asked=(why:string,creep:number)=>{
+      const ids:string[]=[],cyclist={started:true,present:true,travelled:30,speed:0,path,pose:{position:{x:40,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
+      const one=(id:string,x:number,because:string)=>({id,x,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why:because});
+      drive(route,line(at(0),at(-400),40),{cyclist},go.id,12,()=>[one('next',33,'behind head'),one('head',26,why)],()=>{cyclist.speed=creep*10%1<.5?creep:0;cyclist.travelled+=creep/60},id=>ids.push(id));
+      return ids;
+    };
+    expect(asked('junction kept clear',.02)).toEqual(['head']);
+    expect(asked('lights',.02),'at red lights').toEqual(['next']);
+    expect(asked('junction kept clear',2),'on the move').toEqual([]);
   });
 
   it("everyday traffic is told of the car's way through every circle in hand, however far on (East Kilbride 1, Markethill: one was let in 75 m ahead of the car, and met it there)",()=>{

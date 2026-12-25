@@ -41,6 +41,10 @@ describe('the API over HTTP',()=>{
     expect((await c('/api/me')).json).toEqual({signedIn:false,trial:{lesson:1,test:1,free:1}});
   });
 
+  it('a cookie badly written by something else on the domain does not stop the app',async()=>{
+    expect((await client()('/api/config',undefined,{Cookie:'other=50%; dp_session=not-ours'})).status).toBe(200);
+  });
+
   it('email code sign-in sets a signed, HttpOnly, Secure cookie; a drive needs a session; buying adds them',async()=>{
     const c=client();
     expect((await c('/api/auth/email',{email:'h@example.com'})).status).toBe(200);
