@@ -406,7 +406,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       where:'Meyrick Owen Way at the Admiralty Way mini-roundabout, right into Admiralty Way',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-724.75,346.97),
-      starts:[{actor:'admiralty-car',at:p(-724.75,346.97),delay:0}],
+      starts:[{actor:'admiralty-car',at:p(-667.5,364.2),delay:0}],
       endAt:p(-784.34,258.66),
       // The mini-roundabout, Admiralty Way to the right, where the blue car comes from, and Melville Terrace, where it goes.
       quiet:[{x:-800,z:326,radius:16},{x:-790,z:285,radius:28},{x:-808,z:360,radius:22},{x:-840,z:314,radius:24}],

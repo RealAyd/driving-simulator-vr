@@ -29,6 +29,15 @@ describe('who is drawn as a full figure',()=>{
     const before=slots.map(s=>s.owner).join();
     people.update(of('f','a','b','e','c','d'),2);expect(slots.map(s=>s.owner).join()).toBe(before);
   });
+  it('never a child\'s figure for a grown-up, nor the other way about',()=>{
+    const slots=[false,true].map((child,i)=>({model:i,child,height:1.75,owner:null as string|null,node:{setEnabled(){}}}));
+    const people=Object.assign(Object.create(AnimatedPeople.prototype) as object,{slots,place(){}}) as unknown as AnimatedPeople;
+    const one=(id:string,child=false):AnimatedFigure=>({id,height:1.75,pose:{} as AnimatedFigure['pose'],priority:false,child});
+    people.update([one('a'),one('kid',true)],0);
+    // The child is the furthest off of all, and keeps its own; the grown-up who came near has nobody's to take.
+    expect([...people.update([one('b'),one('a'),one('c'),one('d'),one('e'),one('f'),one('kid',true)],1)].sort()).toEqual(['a','kid']);
+    expect(slots.find(s=>s.owner==='kid')!.child).toBe(true);
+  });
 });
 
 describe('looking along the road',()=>{

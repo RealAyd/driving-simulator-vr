@@ -70,8 +70,8 @@ function ahead(line:Spot,to:Spot):number|null{
 export function oneStopLine(location:Location):void{
   const roads=new Map(location.roads.map(r=>[r.id,r])),byId=new Map(location.crossings.map(c=>[c.id,c]));
   for(const group of location.signals){
-    const mains=group.kind==='junction'?junctionsOf(location,group,roads):[];
-    group.stops=lined(location,{...group,stops:eachWay(location,group,roads,mains)},roads,byId,mains);
+    const {joins,mains}=group.kind==='junction'?junctionsOf(location,group,roads):{joins:[],mains:[]};
+    group.stops=lined(location,{...group,stops:eachWay(location,group,roads,mains,joins)},roads,byId,mains,joins);
   }
   // Two sets side by side, with a crossing in both: the way in belongs to the one whose line comes first.
   const all=location.signals.flatMap(group=>group.stops.map(stop=>({group,stop,at:{road:roads.get(stop.roadId)!,along:stop.along,dir:stop.dir} as Spot})));
@@ -87,8 +87,9 @@ export function oneStopLine(location:Location):void{
  * people cross at it; and of two junctions the stop is for the one nearer by this much. Two ways' stops
  * this close are one set of lights; a junction of the set is looked for this far ahead; and with less than
  * this from the middle of one road to the middle of the next, a car has no room to wait between them; a slip road is no longer than that,
- * and its other end this near the junction whose corner it cuts. */
-const ONE_PLACE=1.5,JUNCTION=30,OUT=32,NEARER=3,BESIDE=12,AHEAD=35,NO_ROOM=20,SLIP=90,CORNER=60;
+ * and its other end this near the junction whose corner it cuts; the two halves of one road come together within this; and stopped less
+ * than this past the middle of a junction, a car still stands in it. */
+const ONE_PLACE=1.5,JUNCTION=30,OUT=32,NEARER=3,BESIDE=12,AHEAD=35,NO_ROOM=20,SLIP=90,CORNER=60,HALVES=12,STANDS=10;
 /** Where the map has no crossing at the lights, people cross between the two lines, this far apart (metres). */
 const BETWEEN=7;
 /** The ends of roads where another road meets them, or three or more ends come together. */
@@ -109,7 +110,7 @@ function meetings(location:Location):Vec2[]{
 }
 const apart=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z);
 /** The junctions a set of lights is for: where its roads meet one another. */
-function junctionsOf(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road>):Vec2[]{
+function junctionsOf(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road>):{joins:Vec2[];mains:Vec2[]}{
   const own=[...new Set(group.stops.flatMap(s=>roads.get(s.roadId)??[]))],off=apart;
   const joins=own.flatMap(a=>[a.centreline[0]!,a.centreline.at(-1)!].filter(e=>own.some(b=>b!==a&&b.level===a.level&&nearRoad(b,e.x,e.z,2)&&sampleRoad(b,e.x,e.z).distance<2)));
   // Those where nothing meets the street but slip roads (one way, no longer than `SLIP`, cutting the corner of another of these places,
@@ -120,17 +121,41 @@ function junctionsOf(location:Location,group:SignalGroup,roads:ReadonlyMap<strin
       return [...(s>3?[-1]:[]),...(s<long-3?[1]:[])].map(way=>{const p=pointAtAlong(w,Math.max(0,Math.min(long,s+way*10))),d=off(p,j)||1;return {w,x:(p.x-j.x)/d,z:(p.z-j.z)/d}});
     });
     const straight=(a:{x:number;z:number},b:{x:number;z:number})=>a.x*b.x+a.z*b.z<-.8,side=arms.filter(a=>a.w.oneway&&!arms.some(b=>b!==a&&b.w.oneway&&straight(a,b)));
-    // (It joins the street nearly in line: it goes on only where another one-way road takes it on.)
-    return arms.length-side.length===2&&side.length>0&&side.every(({w})=>length(w)<SLIP&&[w.centreline[0]!,w.centreline.at(-1)!].some(e=>off(e,j)>3&&joins.some(o=>off(o,j)>3&&off(o,e)<CORNER)));
+    // (It joins the street nearly in line: it goes on only where another one-way road takes it on. And the street runs straight
+    // on past it. Grantham, Barrowby Road; King's Lynn, Scania Way.)
+    const street=arms.filter(a=>!side.includes(a));
+    if(!side.length||street.length!==2||street[0]!.x*street[1]!.x+street[0]!.z*street[1]!.z>-.6)return false;
+    return side.every(({w})=>{
+      const first=w.centreline[0]!,last=w.centreline.at(-1)!,from=off(first,j)>off(last,j),e=from?first:last;
+      if(length(w)>=SLIP||off(e,j)<=3||!joins.some(o=>off(o,j)>3&&off(o,e)<CORNER))return false;
+      // (Nor one half of a road that comes in and goes out on two: its other half joins the same street. Sale, School Road; Bromley, Tweedy Road.)
+      return !location.roads.some(o=>{
+        if(o===w||!o.oneway||o.level!==w.level||length(o)>=SLIP)return false;
+        const near=from?o.centreline.at(-1)!:o.centreline[0]!,far=from?o.centreline[0]!:o.centreline.at(-1)!;
+        return off(near,e)<HALVES&&off(far,j)>3&&joins.some(q=>off(q,far)<1)&&street.some(a=>nearRoad(a.w,far.x,far.z,2)&&sampleRoad(a.w,far.x,far.z).distance<2);
+      });
+    });
   };
-  return joins.filter((j,i)=>joins.findIndex(o=>off(o,j)<1)===i&&!slip(j));
+  const once=joins.filter((j,i)=>joins.findIndex(o=>off(o,j)<1)===i);
+  return {joins:once,mains:once.filter(j=>!slip(j))};
+}
+/** Whether whoever stops there still stands in a junction of the set, where the lights before it let them on: nobody stops there. (People
+ * cross while those are red. Sheffield, Middlewood Road; Grantham, Manthorpe Road.) */
+function stillIn(s:Pick<SignalStop,'roadId'|'along'|'dir'>,joins:readonly Vec2[],stops:readonly SignalStop[],roads:ReadonlyMap<string,Road>):boolean{
+  const road=roads.get(s.roadId)!,{at,dir}=place({road,along:s.along,dir:s.dir}),behind=(p:Vec2,far:number)=>{const x=at.x-p.x,z=at.z-p.z,d=Math.hypot(x,z);return d>.5&&d<far&&x*dir.x+z*dir.z>.8*d};
+  const from=joins.find(j=>behind(j,STANDS)&&nearRoad(road,j.x,j.z,2)&&sampleRoad(road,j.x,j.z).distance<2);
+  return !!from&&stops.some(o=>{
+    const w=o!==s&&roads.get(o.roadId);if(!w)return false;
+    const q=place({road:w,along:o.along,dir:o.dir});
+    return along(q.dir,dir)>.7&&behind(q.at,STANDS+AHEAD)&&(from.x-q.at.x)*dir.x+(from.z-q.at.z)*dir.z>0&&Math.abs((q.at.x-at.x)*dir.z-(q.at.z-at.z)*dir.x)<8;
+  });
 }
 /**
  * The map often marks the lights at a point of a road without saying for which way. At a junction that put a light on the traffic
  * leaving it too, its back to the learner before the learner's own: none is there on a road. And on a street away from any
  * junction it sometimes says one way only: people cross there, and the other way has its lights too.
  */
-function eachWay(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road>,mains:readonly Vec2[]):SignalStop[]{
+function eachWay(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road>,mains:readonly Vec2[],joins:readonly Vec2[]):SignalStop[]{
   const meet=meetings(location),crossings=location.crossings.filter(c=>c.kind==='signal');
   const nearest=(s:SignalStop,way:1|-1)=>{
     const {at,dir}=place({road:roads.get(s.roadId)!,along:s.along,dir:s.dir});let least=Infinity;
@@ -167,7 +192,7 @@ function eachWay(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Ro
     });
   };
   if(group.kind==='junction')return group.stops.filter(s=>{
-    if(leaving(s)||between(s))return false;
+    if(leaving(s)||between(s)||two(s)&&stillIn(s,joins,group.stops,roads))return false;
     if(!two(s)||!group.stops.some(o=>o.roadId===s.roadId&&o.dir!==s.dir&&Math.abs(o.along-s.along)<ONE_PLACE))return true;
     // (The junction is where the set's lights are: a slip road's end nearer by is not it.)
     const {at,dir}=place({road:roads.get(s.roadId)!,along:s.along,dir:s.dir});
@@ -186,7 +211,7 @@ function eachWay(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Ro
   });
 }
 
-function lined(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road>,crossings:ReadonlyMap<string,Location['crossings'][number]>,mains:readonly Vec2[]):SignalStop[]{
+function lined(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road>,crossings:ReadonlyMap<string,Location['crossings'][number]>,mains:readonly Vec2[],joins:readonly Vec2[]):SignalStop[]{
   const stops=group.stops.flatMap(stop=>{const road=roads.get(stop.roadId);return road?[{stop,at:{road,along:stop.along,dir:stop.dir} as Spot,line:stop.line}]:[]});
   // Where the junction is: the ends of the roads its stops stand near (a big one has several; none: the middle of the set).
   const ends=stops.flatMap(({at})=>{const long=length(at.road),left=at.dir>0?long-at.along:at.along;return left<BEFORE?[place({...at,along:at.dir>0?long:0}).at]:[]});
@@ -207,6 +232,7 @@ function lined(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road
       const main=mains.reduce<Vec2|null>((a,b)=>a&&off(a)<=off(b)?a:b,null),to=main&&off(main)<OUT?main:ends.reduce<Vec2>((a,b)=>off(b)<off(a)?b:a,ends[0]??group.position);
       const going=(q:Vec2)=>along(p.dir,{x:q.x-p.at.x,z:q.z-p.at.z});
       if(group.kind==='junction'&&going(to)<=0&&!mains.some(q=>off(q)<AHEAD&&going(q)>.3*off(q)))continue;
+      if(stillIn({roadId:line.road.id,along:line.along,dir:line.dir},joins,group.stops,roads))continue;
       stops.push({stop:{roadId:road.id,along:c.along,dir,line:true,mapped:[]},at:line,line:true});
     }
   }

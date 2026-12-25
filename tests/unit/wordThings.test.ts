@@ -34,6 +34,13 @@ describe('words that name what is not there',()=>{
     expect(kinds('Look into Mill Lane before you turn.',{named:(n:string)=>n==='Mill Lane'})).toEqual([]);
     expect(kinds('Select Park and cancel the signal.',{named:()=>false})).toEqual([]);
   });
+  it('a road user said to come along a road that is not their way',()=>{
+    const wayOn=(who:string,name:string)=>who==='black car'?name==='Randolph Terrace':name==='Mill Lane';
+    expect(kinds('Give way: the black car coming along Main Street from the right was close.',{wayOn})).toEqual(['along']);
+    expect(kinds('Give way: the black car coming along Randolph Terrace from the right was close.',{wayOn})).toEqual([]);
+    expect(kinds('So the drivers on Main Street know where you are going.',{wayOn})).toEqual(['along']);
+    expect(kinds('So the drivers on Mill Lane know where you are going.',{wayOn})).toEqual([]);
+  });
   it('reads what is heard, asked, answered and said of each wrong answer',()=>{
     const c={title:'T',where:'W',instruction:'I',place:{a:{state:'S'}},stages:[{id:'a',explain:'E',labels:{go:'Continue'},rules:[{fault:{title:'F',message:'M'}}]}]};
     expect(textsOf(c).map(t=>t.text)).toEqual(['T','W','I','S','E','Continue','F','M']);

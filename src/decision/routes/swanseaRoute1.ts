@@ -129,7 +129,7 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Langdon Road at the Langdon Road roundabout, left towards Fabian Way',
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(889.7,-89.8),
-      starts:[{actor:'langdon-roundabout-car',at:p(923.6,-104.3),delay:0}],
+      starts:[{actor:'langdon-roundabout-car',at:p(863.4,-80.8),delay:0}],
       endAt:p(959.0,-163.8),
       quiet:[{x:972,z:-129,radius:15},{x:942,z:-112,radius:14}],
       place:{
