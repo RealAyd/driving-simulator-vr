@@ -43,6 +43,8 @@ export interface RunnerActor{
   pace?:number|null;
   /** Seen waiting at the start of its path before it moves (set while its challenge is in hand). */
   shownWaiting?:boolean;
+  /** On foot, standing where they set off from (set while their challenge is in hand). */
+  standing?:boolean;
   /** On the road (false once gone at the end of its path). */
   readonly present?:boolean;
   readonly speed?:number;
@@ -115,6 +117,9 @@ const AFTER_FIRST=5;
  * car, more than START_FAR metres off, taken to come at about its cruising speed; no background traffic within
  * NEARER_CLEAR metres of where it is set down. */
 const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=30;
+/** Nor nearer the learner's car than this (metres): one coming up behind appeared in the mirror a car's length or two off, or
+ * on top of the car (Llantrisant 1, Ashford Middlesex 1). */
+const NEARER_CAR=40,DRIVING_ON=1;
 /** One set going for the challenge after (a cyclist, as the car pulls up, for when it moves off again): due this much
  * later (seconds), for the direction to be heard and the mirrors looked in. */
 const NEXT_SLACK=2.5;
@@ -869,10 +874,12 @@ export class DecisionRunner{
           if(t<ACTOR_KNOT)continue;
           for(const q of onStart)this.scene.retire?.(q.id);
         }
+        const x=this.scene.actor(st.actor),on=this.setDownAt(ch,st.actor,st.delay,s);
+        // (Nor beside the learner's car, driving on from there: once that has gone on.)
+        if(on===null)continue;
         this.startBlocked.delete(key);
         this.started.add(key);
-        const x=this.scene.actor(st.actor);
-        if(x){x.setTiming(st.delay);x.reset();this.startNearer(ch,st.actor,st.delay,s)}
+        if(x){x.setTiming(st.delay);x.reset();if(on)x.startFrom?.(on)}
       }
     }
     if(this.released){
@@ -995,25 +1002,27 @@ export class DecisionRunner{
   private endWait=0;
 
   /**
-   * A road user set going too far off to reach its moment before the car does (pacing only ever slows it): started
-   * further along its way, so it comes about as the car reaches its line rather than the car standing there for it
-   * (Bredbury 1 and 2: 12 to 24 s at a line). Still at least START_LEAD of its own travel short of its point.
+   * How far along its way a road user is set down (metres). One set going too far off to reach its moment before the car
+   * does (pacing only ever slows it) starts further along, so it comes about as the car reaches its line rather than the
+   * car standing there for it (Bredbury 1 and 2: 12 to 24 s at a line). Still at least START_LEAD of its own travel short
+   * of its point. Null: not yet, with the learner's car driving on just where it would be.
    */
-  private startNearer(c:ChallengeDef,id:string,delay:number,s:number):void{
-    const x=this.scene.actor(id),def=this.route.actors.find(a=>a.id===id),moment=this.momentOf(c,id);
-    if(!x?.startFrom||!def||!moment||def.waits)return;
+  private setDownAt(c:ChallengeDef,id:string,delay:number,s:number):number|null{
+    const x=this.scene.actor(id),def=this.route.actors.find(a=>a.id===id),moment=this.momentOf(c,id),car=this.scene.car();
+    if(!x?.startFrom||!def||!moment||def.waits)return 0;
     // (Waited for at a line after another road user has gone by there: that much later, or it was at the car's side as the first
     // was still coming. Isleworth 1, Fleming Way: "the right was clear", and the orange car 25 m off on the right.)
     const stops=moment.next?[]:Object.values(c.place).filter(q=>q.pause.kind==='stop'&&q.when),after=stops.includes(moment.place)&&stops[0]!.when!.actor!==id;
     const eta=this.carIn(moment.place,s)+(moment.place.pause.kind==='moving'?0:START_SLACK)+(moment.next?NEXT_SLACK:0)+(after?AFTER_FIRST:0);
     const mark=this.actorAt(id,moment.place.when!.at),lead=Math.max(def.speed*(eta-delay),Math.min(START_LEAD_M,def.speed*START_LEAD_S));
-    // (Not set down by background traffic: started nearer only where its way there is clear, stepping back towards the
-    // start of its path until it is. Put down beside one, the two met.)
-    const traffic=this.scene.traffic?.()??[];
-    for(let at=mark-lead;at>1;at-=10){
+    // (Not set down by background traffic or the learner's car: started nearer only where its way there is clear, stepping
+    // back towards the start of its path until it is. Put down beside one, the two met.)
+    const traffic=this.scene.traffic?.()??[],from=x.path[0]!;
+    for(let at=mark-lead;at>1;at-=2){
       const q=pointAt(x.path,at);
-      if(traffic.every(o=>Math.hypot(o.x-q.x,o.z-q.z)>NEARER_CLEAR)){x.startFrom(at);return}
+      if(Math.hypot(car.x-q.x,car.z-q.z)>NEARER_CAR&&traffic.every(o=>Math.hypot(o.x-q.x,o.z-q.z)>NEARER_CLEAR))return at;
     }
+    return def.kind!=='pedestrian'&&car.speed>DRIVING_ON&&Math.hypot(car.x-from.x,car.z-from.z)<NEARER_CAR?null:0;
   }
 
   /** The moment a road user is set going for: the first that waits for it, in the challenge that starts it or the next. */
@@ -1383,6 +1392,8 @@ export class DecisionRunner{
     for(const a of this.route.actors){
       const x=this.scene.actor(a.id);
       if(x&&a.waits&&'shownWaiting' in x)x.shownWaiting=shown.has(a.id);
+      // (Anyone on foot is there on the pavement before they set off: they came from nowhere, 75 m ahead of the car.)
+      if(x&&a.kind==='pedestrian'&&'standing' in x)x.standing=shown.has(a.id);
     }
   }
 

@@ -47,3 +47,19 @@ export function bayLines(bays:readonly Bay[]):Vec2[][]{
       x:b.x+b.row.x*(side*WIDE/2+x*.05)+f.x*y*DEEP/2,z:b.z+b.row.z*(side*WIDE/2+x*.05)+f.z*y*DEEP/2})));
   });
 }
+
+/** The arrows on the ways between the rows: one to so many spaces, on the left as one drives, where all of it is on the car park. */
+const ARROW={every:9,long:2.6,head:.95,wide:.75,stem:.09};
+/** The painted arrows: a stem and a head each, by their corners. */
+export function bayArrows(ring:readonly Vec2[],bays:readonly Bay[]):Vec2[][]{
+  let along=0;
+  return bays.flatMap((b,i)=>{
+    along=bays[i-1]?.next?along+1:0;
+    if(along%ARROW.every!==4)return [];
+    // (A car in the space points away from the way it came in by; the row is on the driver's left.)
+    const f={x:Math.sin(b.heading),z:-Math.cos(b.heading)},d={x:-f.z,z:f.x},o=DEEP/2+AISLE/4,at=(s:number,w:number):Vec2=>({x:b.x-f.x*(o+w)+d.x*s,z:b.z-f.z*(o+w)+d.z*s});
+    const h=ARROW.long/2,neck=h-ARROW.head,stem=[at(-h,-ARROW.stem),at(neck,-ARROW.stem),at(neck,ARROW.stem),at(-h,ARROW.stem)],head=[at(neck,-ARROW.wide/2),at(h,0),at(neck,ARROW.wide/2)];
+    // (Room for the way itself on its far side.)
+    return [...stem,...head,at(0,AISLE/2)].every(p=>insidePolygon(p,ring))&&!bays.some(q=>Math.abs((q.x-b.x)*b.row.x+(q.z-b.z)*b.row.z)<2&&Math.abs((q.x-b.x)*f.x+(q.z-b.z)*f.z+o)<DEEP/2)?[stem,head]:[];
+  });
+}
