@@ -115,7 +115,7 @@ export class AnimatedPeople{
     // (`named`: those asked for first, for a picture that says who is in it: tools/stills.)
     const some=(all:readonly string[],n:number)=>all.map(url=>({url,k:named.some(q=>url.endsWith(`/${q}.glb`))?-1:pick()})).sort((a,b)=>a.k-b.k).slice(0,n).map(x=>x.url);
     const urls=[...some(PERSON_MODELS,ANIMATED_AT_ONCE-CHILDREN_AT_ONCE),...some(CHILD_MODELS,CHILDREN_AT_ONCE)];
-    const containers=await Promise.all(urls.map(url=>loadModel(scene,url)));
+    const containers=await Promise.all(urls.map(url=>loadModel(scene,url,undefined,{person:true})));
     return containers.some(c=>c)?new AnimatedPeople(scene,containers,CHILDREN_AT_ONCE,urls):null;
   }
 

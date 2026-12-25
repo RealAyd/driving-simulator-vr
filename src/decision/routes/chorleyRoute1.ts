@@ -32,13 +32,13 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Rossall Road, at the edge of Eaves Lane.'}},
   'harpers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-12.8,-446.3)},when:{actor:'harpers-roundabout-car',at:p(-2.6,-469.5)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'harpers-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-462.7,-408.3)},when:{actor:'harpers-zebra-pedestrian',at:p(-513.3,-403.0)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
+  'harpers-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-462.7,-408.3)},when:{actor:'harpers-zebra-pedestrian',at:p(-513.3,-404.2)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
     state:'On Harpers Lane, the crossing just ahead.'}},
   'clifford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-670.0,210.1)},lights:'red',when:{actor:'clifford-crossing-pedestrian',at:p(-647.7,251.3)},panel:'right',frame:{yaw:-10,pitch:44,shift:4},
     state:'On Clifford Street, the crossing just ahead.'}},
   'lyons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-504.5,755.9)},when:{actor:'lyons-roundabout-car',at:p(-519.9,772.7)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'rossall-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-40.1,29.7)},when:{actor:'rossall-right-car',at:p(-34.0,-21.9)},frame:{yaw:-10,pitch:40,shift:-4},
+  'rossall-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-39.9,18.7)},when:{actor:'rossall-right-car',at:p(-34.0,-21.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Rossall Road.'}}
 };
 
@@ -65,7 +65,7 @@ export const CHORLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Emerging, right turn',
       where:'Leaving the test centre: the end of Rossall Road, right on to Eaves Lane',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(2.9,12.8),
       starts:[{actor:'eaves-right-car',at:p(2.9,12.8),delay:0}],
       endAt:p(-35.3,-41.4),
@@ -489,15 +489,15 @@ export const CHORLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Eaves Lane, right into Rossall Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-41.0,60.1),
+      instructAt:p(-40.7,73.8),
       starts:[{actor:'rossall-right-car',at:p(-41.0,60.1),delay:0}],
       endAt:p(-6.7,9.5),
       quiet:[{x:-40,z:30,radius:14},{x:-34,z:-22,radius:22},{x:-41,z:60,radius:16},{x:-36,z:8,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(-41.1,53.6)},frame:{yaw:0,pitch:20},state:'On Eaves Lane.'},
-        centre:{pause:{kind:'stop',at:p(-40.1,29.7)},when:{actor:'rossall-right-car',at:p(-34.0,-21.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-39.9,18.7)},when:{actor:'rossall-right-car',at:p(-34.0,-21.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Rossall Road.'},
-        clear:{pause:{kind:'stop',at:p(-40.1,29.7)},when:{actor:'rossall-right-car',at:p(-37.7,50.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-39.9,18.7)},when:{actor:'rossall-right-car',at:p(-37.7,50.8)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

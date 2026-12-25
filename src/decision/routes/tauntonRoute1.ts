@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,OLD_ROAD_CAR,ONCOMING_CAR,RING_CAR,ROAD_PEDESTRIAN,SOUTH_CAR,WEST_CAR} from './tauntonRoute1Paths';
+import {CYCLIST,ONCOMING_CAR,PRIORSWOOD_LEFT_PEDESTRIAN,RING_CAR,ROAD_PEDESTRIAN,SOUTH_CAR,WEST_CAR} from './tauntonRoute1Paths';
 
 /**
  * Taunton, Venture Way and Priorswood Road: eight challenges on a loop from Sovereign Way by the test centre: left out of Crown Close on to Venture Way, right at Venture Way's give way line, left on to Priorswood Road, someone stepping out on Priorswood Road, the fourth exit at the Nerrols Farm Roundabout, right across oncoming traffic on Venture Way, and pulling up and moving off on Crown Close. Chosen from the map and the published evidence (content/packs/taunton/ROUTES.md). Scene taunton-route-1
@@ -29,9 +29,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Crown Close, at the edge of Venture Way.'}},
   'venture-way-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-157.2,231.5)},when:{actor:'south-car',at:p(-174.5,195.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line on Venture Way.'}},
-  'priorswood-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-252.4,70.5)},when:{actor:'old-road-car',at:p(-233.0,48.6)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Venture Way, at the edge of Priorswood Road.'}},
-  'nerrols-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(170.9,-238.4)},when:{actor:'ring-car',at:p(187.4,-229.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'priorswood-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-252.4,70.5)},when:{actor:'priorswood-left-pedestrian',at:p(-270.3,70.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left into Priorswood Road.'}},
+  'nerrols-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(171.7,-235.4)},when:{actor:'ring-car',at:p(187.4,-229.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'venture-way-right-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(255.5,-27.1)},when:{actor:'oncoming-car',at:p(283.9,4.8)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Venture Way to turn right.'}}
@@ -48,7 +48,7 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'west-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WEST_CAR)},
     {id:'south-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SOUTH_CAR)},
-    {id:'old-road-car',name:'black car',colour:'#1f2328',speed:8,path:pts(OLD_ROAD_CAR)},
+    {id:'priorswood-left-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(PRIORSWOOD_LEFT_PEDESTRIAN)},
     {id:'road-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROAD_PEDESTRIAN)},
     {id:'ring-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR)},
@@ -186,17 +186,17 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'priorswood-left',
       turn:'left',
-      title:'Emerging, left turn',
+      title:'Left turn, someone crossing the side road',
       where:'The end of Venture Way, left on to Priorswood Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-227.3,112.6),
-      starts:[{actor:'old-road-car',at:p(-229.4,109.2),delay:0}],
+      starts:[{actor:'priorswood-left-pedestrian',at:p(-227.3,112.6),delay:0}],
       endAt:p(-286.7,79.7),
-      quiet:[{x:-256,z:66,radius:22},{x:-231,z:48,radius:16},{x:-283,z:78,radius:14}],
+      quiet:[{x:-256,z:66,radius:22},{x:-270,z:70,radius:16},{x:-283,z:78,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-238.3,93.6)},frame:{yaw:0,pitch:22},state:'On Venture Way, Priorswood Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-252.4,70.5)},when:{actor:'old-road-car',at:p(-233.0,48.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-252.4,70.5)},when:{actor:'old-road-car',at:p(-278.3,76.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        mouth:{pause:{kind:'stop',at:p(-252.4,70.5)},when:{actor:'priorswood-left-pedestrian',at:p(-270.3,70.6)},frame:{yaw:10,pitch:30},state:'Waiting to turn left into Priorswood Road.'},
+        clear:{pause:{kind:'stop',at:p(-252.4,70.5)},when:{actor:'priorswood-left-pedestrian',at:p(-267.7,75.4)},frame:{yaw:10,pitch:30},state:'Still waiting to turn left.'}
       },
       stages:[
         {
@@ -206,44 +206,41 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Priorswood Road know where you are going.'}},
+              message:'Signal left in good time for Priorswood Road.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Priorswood Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
-              message:'The black car coming along Priorswood Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the black car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing the end of Priorswood Road. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the black car coming along Priorswood Road from the right was close.'
+          explain:'Wait: the pedestrian was crossing the end of Priorswood Road, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior','look-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the black car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The black car had gone by and Priorswood Road was clear: this was the time to go.'}}
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Priorswood Road',
+              message:'Before you turn, look into Priorswood Road again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Priorswood Road was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-left','mirror-left','go'],['mirror-left','look-left','go'],['look-right','look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the black car had gone by.'
+          explain:'Look into Priorswood Road again and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },
@@ -308,8 +305,8 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:201,z:-252,radius:44},{x:157,z:-218,radius:16},{x:219,z:-212,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(145.5,-208.4)},frame:{yaw:0,pitch:22},state:'On Priorswood Road, the Nerrols Farm Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(170.9,-238.4)},when:{actor:'ring-car',at:p(187.4,-229.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(170.9,-238.4)},when:{actor:'ring-car',at:p(176.7,-269.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(171.7,-235.4)},when:{actor:'ring-car',at:p(187.4,-229.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(171.7,-235.4)},when:{actor:'ring-car',at:p(176.7,-269.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -426,7 +423,7 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Crown Close, by the test centre',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(156.3,66.3),
+      instructAt:p(157.9,65.3),
       starts:[{actor:'cyclist',at:p(156.3,66.3),delay:0}],
       endAt:p(165.3,114.4),
       selfCancel:false,

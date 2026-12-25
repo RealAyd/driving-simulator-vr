@@ -23,7 +23,7 @@ and left into Sovereign Way.
 |---|---|---|---|
 | 1 | Emerging, left turn: Crown Close on to Venture Way | A white car coming along Venture Way from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Emerging, right turn: Venture Way's give way line by Merlin Industrial Park | A blue car coming down Venture Way from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 3 | Emerging, left turn: the end of Venture Way on to Priorswood Road | A black car coming along Priorswood Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 3 | Left turn: the end of Venture Way into Priorswood Road (the map has the give way signs on Priorswood Road) | A pedestrian crossing Priorswood Road | Mirrors, signal left; wait; look left, left mirror, go |
 | 4 | Pedestrian stepping out: Priorswood Road | Someone crossing from the left | Mirror, hold back; go once they are across |
 | 5 | Roundabout, turn right (fourth exit): Priorswood Road at the Nerrols Farm Roundabout | A silver car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
 | 6 | Right turn across oncoming traffic: Venture Way, towards Crown Close | A red car coming the other way | Mirrors, signal right; wait; check the side road, turn |

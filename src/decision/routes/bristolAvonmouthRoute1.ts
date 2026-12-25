@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'kings-weston-avenue-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-923,1014)},when:{actor:'lights-car',at:p(-938.4,979)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction to turn right into Kings Weston Avenue. The lights are green.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'merebank-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1046.4,-1225.6)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32,shift:-4},
+  'merebank-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1053.4,-1229.5)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Kings Weston Lane to turn right into Merebank Road.'}}
 };
 
@@ -551,9 +551,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-1048,z:-1228,radius:18},{x:-1080,z:-1246,radius:24},{x:-1020,z:-1208,radius:22},{x:-1045,z:-1252,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1009.5,-1194.9)},frame:{yaw:0,pitch:20},state:'On Kings Weston Lane at 40 mph.'},
-        centre:{pause:{kind:'stop',at:p(-1046.4,-1225.6)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-1053.4,-1229.5)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Merebank Road.'},
-        clear:{pause:{kind:'stop',at:p(-1046.4,-1225.6)},when:{actor:'oncoming-car',at:p(-1012.4,-1202.8)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-1053.4,-1229.5)},when:{actor:'oncoming-car',at:p(-1012.4,-1202.8)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

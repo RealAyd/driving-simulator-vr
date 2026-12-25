@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'riverbank-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(389.0,-159.4)},when:{actor:'riverbank-right-car',at:p(398.8,-126.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'riverbank-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(389.0,-159.4)},when:{actor:'riverbank-right-car',at:p(398.7,-131.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Riverbank Road, at the edge of Castletown Way.'}},
-  'wessington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-186.2,241.2)},when:{actor:'wessington-roundabout-car',at:p(-183.3,264.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'wessington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-187.6,241.2)},when:{actor:'wessington-roundabout-car',at:p(-183.3,264.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'wessington-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(311.3,77.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Wessington Way. They are red.'}},
@@ -65,7 +65,7 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:389,z:-159,radius:18},{x:399,z:-127,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(371.1,-157.4)},frame:{yaw:0,pitch:22},state:'On Riverbank Road, Castletown Way ahead.'},
-        line:{pause:{kind:'stop',at:p(389.0,-159.4)},when:{actor:'riverbank-right-car',at:p(398.8,-126.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(389.0,-159.4)},when:{actor:'riverbank-right-car',at:p(398.7,-131.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(389.0,-159.4)},when:{actor:'riverbank-right-car',at:p(394.0,-181.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
@@ -278,14 +278,14 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, ahead (second exit)',
       where:'the link from Dene Road at the Wessington Way roundabout, ahead on to Wessington Way',
       instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(-232.2,168.9),
+      instructAt:p(-221.8,239.1),
       starts:[{actor:'wessington-roundabout-car',at:p(-232.2,168.9),delay:0}],
       endAt:p(-129.9,217.6),
       quiet:[{x:-160,z:255,radius:28},{x:-204,z:238,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-213.9,238.5)},frame:{yaw:0,pitch:22},state:'On the link from Dene Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-186.2,241.2)},when:{actor:'wessington-roundabout-car',at:p(-183.3,264.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-186.2,241.2)},when:{actor:'wessington-roundabout-car',at:p(-160.2,230.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-187.6,241.2)},when:{actor:'wessington-roundabout-car',at:p(-183.3,264.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-187.6,241.2)},when:{actor:'wessington-roundabout-car',at:p(-160.2,230.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -343,7 +343,7 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Wessington Way, left at the lights on to Castletown Way',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(287.4,80.2),
+      instructAt:p(258.3,86.6),
       starts:[],
       lights:p(338.8,78.1),
       endAt:p(352.5,46.8),
@@ -402,7 +402,7 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Castletown Way, left at the lights on to North Hylton Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(393.1,-192.3),
+      instructAt:p(395.6,-161.6),
       starts:[],
       lights:p(388.0,-242.7),
       endAt:p(352.3,-247.8),

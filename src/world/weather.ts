@@ -1,5 +1,5 @@
 import {
-  Color3,Color4,CreateBox,Mesh,StandardMaterial,VertexData,
+  Color3,Color4,Mesh,StandardMaterial,Vector3,VertexData,
   type DirectionalLight,type HemisphericLight,type Scene
 } from '../engine/babylon';
 import type {QualityProfile} from '../engine/quality';
@@ -8,12 +8,15 @@ import {groundAt} from '../engine/babylonAdapter';
 import {setVehicleSky,type SkyLook} from '../assets/vehicleFinish';
 import {SKIES,beforeTone,setSky,type SkyKind} from './surfaces';
 import {LampMap} from './nightLight';
+import {SUN_DIRECTION} from './buildWorld';
+import {Rain} from './rain';
+import {setWaterSky} from './water';
 
 /**
  * Driving conditions: day or night, dry or rain (driving tests run in both). Cheap enough for any phone: the light
  * levels, sky and haze change; after dark the street lamps' and headlights' light is worked out in the materials
- * (nightLight.ts), the lanterns glow (one mesh) and traffic's lamps shine; rain is one instanced mesh of streaks round
- * the camera, with a wet road (darker, the sky and lamps shining in it).
+ * (nightLight.ts), the lanterns glow (one mesh) and traffic's lamps shine; rain is one mesh of streaks round
+ * the camera (rain.ts), with a wet road (darker, the sky and lamps shining in it).
  */
 export type TimeOfDay='day'|'dusk'|'night';
 export interface Conditions{time:TimeOfDay;rain:boolean}
@@ -38,19 +41,23 @@ export function conditionsFromName(name:string|null|undefined):Conditions{
 
 interface Look{fogStart:number;fogEnd:number;hemi:number;hemiColour:Color3;ground:Color3;sun:number;sunColour:Color3;exposure:number}
 /**
- * The light in each condition. A wall in the shade gets the sky and what the street throws back: nearly two thirds of
- * a sunlit one's light on a bright hazy day, as in life (a third, as it was, looked like the Moon). Rain is flat,
+ * The light in each condition. A wall in the shade gets the sky and what the street throws back: over half of
+ * a sunlit one's light on a bright day, as in life (a third, as it was, looked like the Moon). The sun is held to what
+ * keeps the learner's car the owner's blue on its sunlit side (tools/looks). Rain is flat,
  * even light from the whole sky: duller than sunshine, not dark. (By day sky and sun add up to just under 1 on level
  * ground: more is clamped away, and shadows no longer show.)
  */
 const LOOKS:Record<SkyKind,Look>={
-  day:{fogStart:180,fogEnd:650,hemi:.66,hemiColour:new Color3(.93,.965,1),ground:new Color3(.74,.72,.68),sun:.56,sunColour:new Color3(1,.965,.89),exposure:1.4},
-  rain:{fogStart:60,fogEnd:380,hemi:.8,hemiColour:new Color3(.95,.97,1),ground:new Color3(.7,.71,.72),sun:.05,sunColour:new Color3(1,1,1),exposure:1.22},
-  dusk:{fogStart:120,fogEnd:520,hemi:.52,hemiColour:new Color3(.8,.86,1),ground:new Color3(.56,.53,.55),sun:.14,sunColour:new Color3(1,.72,.5),exposure:1.3},
-  'dusk-rain':{fogStart:50,fogEnd:300,hemi:.47,hemiColour:new Color3(.85,.89,1),ground:new Color3(.55,.55,.58),sun:.03,sunColour:new Color3(1,1,1),exposure:1.25},
-  night:{fogStart:60,fogEnd:380,hemi:.27,hemiColour:new Color3(.82,.86,1),ground:new Color3(.62,.56,.5),sun:.05,sunColour:new Color3(.75,.82,1),exposure:1.4},
-  'night-rain':{fogStart:35,fogEnd:240,hemi:.26,hemiColour:new Color3(.88,.89,1),ground:new Color3(.62,.57,.52),sun:0,sunColour:new Color3(1,1,1),exposure:1.4}
+  day:{fogStart:180,fogEnd:650,hemi:.62,hemiColour:new Color3(.93,.965,1),ground:new Color3(.84,.81,.76),sun:.58,sunColour:new Color3(1,.965,.89),exposure:1.4},
+  rain:{fogStart:60,fogEnd:380,hemi:.68,hemiColour:new Color3(.95,.97,1),ground:new Color3(.8,.81,.82),sun:.22,sunColour:new Color3(.95,.97,1),exposure:1.3},
+  dusk:{fogStart:120,fogEnd:520,hemi:.46,hemiColour:new Color3(.8,.86,1),ground:new Color3(.64,.6,.62),sun:.16,sunColour:new Color3(1,.78,.62),exposure:1.35},
+  'dusk-rain':{fogStart:50,fogEnd:300,hemi:.4,hemiColour:new Color3(.85,.89,1),ground:new Color3(.62,.62,.65),sun:.12,sunColour:new Color3(.9,.93,1),exposure:1.3},
+  night:{fogStart:60,fogEnd:380,hemi:.22,hemiColour:new Color3(.82,.86,1),ground:new Color3(.66,.6,.54),sun:.05,sunColour:new Color3(.9,.9,1),exposure:1.4},
+  'night-rain':{fogStart:35,fogEnd:240,hemi:.22,hemiColour:new Color3(.88,.89,1),ground:new Color3(.66,.61,.56),sun:.05,sunColour:new Color3(1,.95,.9),exposure:1.4}
 };
+/** With no sun out, the light comes from the whole sky: from overhead, more than from any side. It puts the soft shade
+ * under cars, people and trees that keeps them on the ground, and none of the sun's long shadows. */
+const OVERHEAD=new Vector3(.2,-1,-.24).normalize();
 const skyOf=(c:Conditions):SkyKind=>c.time==='day'?c.rain?'rain':'day':c.rain?`${c.time}-rain`:c.time;
 
 /**
@@ -104,9 +111,7 @@ export class Weather{
   private conditions:Conditions=DAY;
   private lanterns:Mesh|null=null;
   private readonly lampMap:LampMap;
-  private rain:Mesh|null=null;
-  private drops:Float32Array|null=null;
-  private seeds:Float32Array|null=null;
+  private rain:Rain|null=null;
   /** Each material's own look (the day's), kept to go back to. */
   private readonly saved=new Map<StandardMaterial,{diffuse:Color3;specular:Color3;power:number;emissive:Color3}>();
 
@@ -131,8 +136,11 @@ export class Weather{
     scene.fogStart=look.fogStart;scene.fogEnd=look.fogEnd;
     const hemi=scene.getLightByName('sky-light') as HemisphericLight|null,sun=scene.getLightByName('sun') as DirectionalLight|null;
     if(hemi){hemi.intensity=look.hemi;hemi.diffuse=look.hemiColour;hemi.groundColor=look.ground}
-    if(sun){sun.intensity=look.sun;sun.diffuse=look.sunColour}
+    if(sun){sun.intensity=look.sun;sun.diffuse=look.sunColour;sun.direction=(kind==='day'?SUN_DIRECTION:OVERHEAD).clone()}
     scene.imageProcessingConfiguration.exposure=look.exposure;
+    // (Rain flattens the water and takes the glitter off it.)
+    setWaterSky({horizon:beforeTone(sky.horizon,look.exposure),zenith:beforeTone(sky.zenith,look.exposure),light:Math.min(1,look.hemi+look.sun*.6)**1.3,
+      sun:look.sunColour.scale(look.sun*1.6),waves:wet?.75:1},sun?.direction);
     // What the vehicles' paint and glass reflect: this sky over the street (overcast and darker in rain).
     const reflected=VEHICLE_SKY[conditions.time];
     setVehicleSky(scene,wet?{...reflected,zenith:grey(reflected.zenith,.85).scale(conditions.time==='day'?1.1:1),horizon:grey(reflected.horizon,.7).scale(.9)}:reflected);
@@ -158,22 +166,8 @@ export class Weather{
     this.setRain(wet,dark);
   }
 
-  /** Moves the rain round the camera; call once per frame. */
-  update(camera:{x:number;y:number;z:number},time:number):void{
-    if(!this.rain||!this.drops||!this.seeds)return;
-    const n=this.seeds.length/3,d=this.drops;
-    for(let i=0;i<n;i++){
-      const sx=this.seeds[i*3]!,sz=this.seeds[i*3+1]!,sy=this.seeds[i*3+2]!;
-      // Fixed in the world (driving through the rain, not carrying it along: tied to the camera it looked like water
-      // washing forward), in a box 36 m across that wraps round the camera; falling 9 m/s through 12 m and round again.
-      const wrap=(v:number)=>((v%36)+36)%36-18;
-      const x=camera.x+wrap(sx*36-camera.x),z=camera.z+wrap(sz*36-camera.z),y=camera.y-3+((sy*12-time*9)%12+12)%12;
-      // (None within 4 m: they would fall inside the car, or fly past the eye as thick white bars.)
-      const near=(x-camera.x)**2+(z-camera.z)**2<16;
-      const o=i*16;d[o+12]=x;d[o+13]=near?-1000:y;d[o+14]=z;
-    }
-    this.rain.thinInstanceBufferUpdated('matrix');
-  }
+  /** Keeps the rain round the camera; call once per frame. */
+  update(camera:{x:number;y:number;z:number},time:number):void{this.rain?.update(camera,time)}
 
   private remember(m:StandardMaterial){
     let s=this.saved.get(m);
@@ -197,25 +191,9 @@ export class Weather{
   }
 
   private setRain(on:boolean,dark=false):void{
-    if(!on){this.rain?.dispose();this.rain=null;this.drops=null;this.seeds=null;return}
-    if(!this.rain){
-      const n=this.quality.id==='phone'?900:2200;
-      // Fine streaks, as the eye sees falling drops: short, thin and mostly see-through.
-      const streak=CreateBox('weather-rain',{width:.006,height:.3,depth:.006},this.scene);
-      const m=new StandardMaterial('weather-rain',this.scene);
-      m.disableLighting=true;m.fogEnabled=false;
-      streak.material=m;streak.isPickable=false;
-      this.seeds=Float32Array.from({length:n*3},()=>Math.random());
-      this.drops=new Float32Array(n*16);
-      for(let i=0;i<n;i++){const o=i*16;this.drops[o]=1;this.drops[o+5]=1;this.drops[o+10]=1;this.drops[o+15]=1}
-      streak.thinInstanceSetBuffer('matrix',this.drops,16,false);
-      // (Round the camera wherever it is: never culled.)
-      streak.alwaysSelectAsActiveMesh=true;
-      this.rain=streak;
-    }
-    // (In the dark only the lamps catch it: fainter.)
-    const m=this.rain.material as StandardMaterial;
-    m.emissiveColor=dark?new Color3(.62,.6,.57):new Color3(.86,.89,.92);m.alpha=dark?.2:.34;
+    if(!on){this.rain?.dispose();this.rain=null;return}
+    this.rain??=new Rain(this.scene,this.quality.id==='phone'?1600:4000);
+    this.rain.look(dark);
   }
 
   dispose():void{this.lampMap.dispose();this.lanterns?.dispose();this.rain?.dispose()}

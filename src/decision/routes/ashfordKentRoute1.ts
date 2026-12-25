@@ -31,14 +31,14 @@ const BEFORE:Record<string,BeforeMerge>={
   'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(446.7,542.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Station Approach. They are red.'}},
   'wellesley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(512.0,100.6)},lights:'red',when:{actor:'wellesley-crossing-pedestrian',at:p(517.9,52.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Wellesley Road, the crossing just ahead.'}},
+    state:'On Station Road, the crossing just ahead.'}},
   'magazine-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-68.6,-267.5)},when:{actor:'magazine-roundabout-car',at:p(-85.1,-279.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'chart-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-374.7,-370.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Chart Road. They are red.'}},
-  'albert-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(49.1,-392.1)},when:{actor:'albert-right-car',at:p(93.5,-433.3)},frame:{yaw:-10,pitch:40,shift:-4},
+  'albert-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(66.7,-406.8)},when:{actor:'albert-right-car',at:p(93.5,-433.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Albert Road.'}},
-  'albert-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(364.3,-243.2)},when:{actor:'albert-emerge-car',at:p(358.8,-204.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'albert-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(355.4,-250.3)},when:{actor:'albert-emerge-car',at:p(361.6,-219.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Albert Road, at the edge of Canterbury Road.'}}
 };
 
@@ -128,7 +128,7 @@ export const ASHFORD_KENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(527.0,28.6),
       quiet:[{x:524,z:53,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(512.0,100.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Wellesley Road, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(512.0,100.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Station Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(519.3,65.3)},lights:'red',when:{actor:'wellesley-crossing-pedestrian',at:p(522.7,53.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(519.3,65.3)},lights:'red',when:{actor:'wellesley-crossing-pedestrian',at:p(530.1,54.9)},frame:{yaw:0,pitch:30},
@@ -291,8 +291,9 @@ export const ASHFORD_KENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'magazine-roundabout',
-      title:'Roundabout, ahead (third exit)',
-      where:'Magazine Road at the Chart Road roundabout, ahead on to Chart Road',
+      turn:'right',
+      title:'Roundabout, turn right (third exit)',
+      where:'Magazine Road at the Chart Road roundabout, right, the third exit, on to Chart Road',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-28.8,-314.8),
       starts:[{actor:'magazine-roundabout-car',at:p(-28.8,-314.8),delay:0}],
@@ -306,20 +307,17 @@ export const ASHFORD_KENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are taking the third exit.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -359,7 +357,7 @@ export const ASHFORD_KENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Traffic lights, left turn',
       where:'Chart Road, left at the lights on to Maidstone Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-394.7,-371.5),
+      instructAt:p(-449.5,-369.4),
       starts:[],
       lights:p(-347.5,-372.9),
       endAt:p(-315.0,-398.5),
@@ -421,12 +419,12 @@ export const ASHFORD_KENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(6.4,-358.2),
       starts:[{actor:'albert-right-car',at:p(6.4,-358.2),delay:0}],
       endAt:p(95.2,-391.2),
-      quiet:[{x:49,z:-392,radius:14},{x:94,z:-433,radius:22},{x:6,z:-358,radius:16}],
+      quiet:[{x:67,z:-407,radius:14},{x:94,z:-433,radius:22},{x:6,z:-358,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(29.9,-377.6)},frame:{yaw:0,pitch:20},state:'On Magazine Road.'},
-        centre:{pause:{kind:'stop',at:p(49.1,-392.1)},when:{actor:'albert-right-car',at:p(93.5,-433.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(66.7,-406.8)},when:{actor:'albert-right-car',at:p(93.5,-433.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Albert Road.'},
-        clear:{pause:{kind:'stop',at:p(49.1,-392.1)},when:{actor:'albert-right-car',at:p(34.5,-376.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(66.7,-406.8)},when:{actor:'albert-right-car',at:p(53.1,-390.8)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -479,15 +477,15 @@ export const ASHFORD_KENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       turn:'right',
       title:'Emerging, right turn',
       where:'The end of Albert Road, right on to Canterbury Road',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(290.6,-256.3),
       starts:[{actor:'albert-emerge-car',at:p(290.6,-256.3),delay:0}],
       endAt:p(366.3,-198.4),
-      quiet:[{x:364,z:-243,radius:18},{x:359,z:-205,radius:14}],
+      quiet:[{x:355,z:-250,radius:18},{x:362,z:-219,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(351.0,-249.1)},frame:{yaw:0,pitch:22},state:'On Albert Road, Canterbury Road ahead.'},
-        line:{pause:{kind:'stop',at:p(364.3,-243.2)},when:{actor:'albert-emerge-car',at:p(358.8,-204.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(364.3,-243.2)},when:{actor:'albert-emerge-car',at:p(383.6,-246.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(355.4,-250.3)},when:{actor:'albert-emerge-car',at:p(361.6,-219.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(355.4,-250.3)},when:{actor:'albert-emerge-car',at:p(363.4,-273.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

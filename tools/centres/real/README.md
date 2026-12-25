@@ -10,11 +10,17 @@ then lined the streets with typical terraced houses that are not there. These to
 | 3. Where step 2 left typical houses (its report: `approximate`), Great Britain only | `gaps.py --db <copy of uk.duckdb> --os <folder> <built files>`, then step 2 again on the first files with that copy and `--complete` |
 | 4. Say what the ground is: car parks, yards, squares, playing fields, woods, fields, water; and the small things beside a road | `ground.py --db <work>/uk.duckdb <files>` |
 | 5. Put the trees, woods, hedges, walls and fences in | `greens.py --work <work> <files>` (also needs rasterio, scipy; keeps the tree heights it fetches in `<work>/canopy`) |
-| 6. Say again which roads pass under or over a route (needed only where the scene was built afresh) | `BRIDGES=<route ids> npx vitest run tests/unit/roadBridges.test.ts` |
+| 6. Give a place by the sea its sea, beaches and harbour walls, in a file of its own (`public/sea/`; 1 second a place, `src/world/sea.ts` draws it). Again after any change to its roads | `sea.py --db <work>/uk.duckdb <files>` |
+| 7. Say again which roads pass under or over a route (needed only where the scene was built afresh) | `BRIDGES=<route ids> npx vitest run tests/unit/roadBridges.test.ts` |
 
-In this order. Each works on the file as the one before it made it, and refuses one it has already done. Step 2 changes only
+In this order. Each of 2 to 5 works on the file as the one before it made it, and refuses one it has already done. Step 2 changes only
 `location.buildings` (and takes out trees that would stand in one); step 4 `areas` and `items`; step 5 `trees`, `woods` and
 `boundaries`. Steps 2, 4 and 5 take 2 to 20 seconds a place: run three parts of the list at once.
+
+What a building is (a church, a chimney, a castle's tower) the area builder reads from the map's tags by itself. For places
+made before it did, `landmarks.py` lists them by id in `content/landmarks.json`, and the app puts them right as a place opens
+(`src/world/rightBuildings.ts`, which also takes out doubles, lowers houses a slip made into towers, and lays a petrol
+station's forecourt). Run it again only after adding old files.
 
 ## Where it comes from
 

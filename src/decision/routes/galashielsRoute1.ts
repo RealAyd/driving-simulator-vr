@@ -824,7 +824,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
           frame:{yaw:-85,pitch:40,shift:4},
           state:'At the end of Glenfield Crescent, at the edge of Glenfield Road West.'
         },
-        clear:{pause:{kind:'stop',at:p(361.2,146.9)},when:{actor:'glenfield-right-car',at:p(373.3,164.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(361.2,146.9)},when:{actor:'glenfield-right-car',at:p(373.3,164.3)},frame:{yaw:10,pitch:26},state:'Still at the end of Glenfield Crescent.'}
       },
       stages:[
         {

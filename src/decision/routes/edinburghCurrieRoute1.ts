@@ -39,7 +39,7 @@ export const EDINBURGH_CURRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
   briefing:'Edinburgh (Currie): Lanark Road West and Curriehill Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-1.85,z:13,headingDeg:98},
   through:pts([[190,150],[100,350],[-150,430],[-330,300],[-250,85],[-70,200],[100,350],[190,150],[40,25]]),
-  shifts:[{from:p(-152.7,28.1),to:p(-138.4,23.8),left:-1},{from:p(-124.1,19.7),to:p(-120.1,18.5),left:0.5},{from:p(-95.9,47.9),to:p(-91.9,75.5),left:.5},{from:p(-93.6,62.4),to:p(-91.9,75.5),left:.25}],
+  shifts:[{from:p(-90.4,84.9),to:p(-84.9,109.3),left:0.5},{from:p(-152.7,28.1),to:p(-138.4,23.8),left:-1},{from:p(-124.1,19.7),to:p(-120.1,18.5),left:0.5},{from:p(-96.0,47.4),to:p(-94.6,59.3),left:0.62},{from:p(-85.3,24.2),to:p(-90.6,31.2),left:-0.9}],
   actors:[
     {id:'bryce-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BRYCE_PEDESTRIAN)},
     {id:'lanark-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LANARK_CAR)},
@@ -312,14 +312,14 @@ export const EDINBURGH_CURRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Pulling up on the left',
       where:'Riccarton Mains Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-88.3,10.1),
+      instructAt:p(-95.4,52.4),
       starts:[{actor:'cyclist',at:p(-101.4,2.3),delay:0}],
-      endAt:p(-91.9,75.5),
+      endAt:p(-84.9,109.3),
       selfCancel:false,
-      quiet:[{x:-92,z:76,radius:36}],
+      quiet:[{x:-85,z:109,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-95.9,47.8)},frame:{yaw:-15,pitch:28},state:'On Riccarton Mains Road.'},
-        stopped:{pause:{kind:'stop',at:p(-91.9,75.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-90.4,84.9)},frame:{yaw:-15,pitch:28},state:'On Riccarton Mains Road.'},
+        stopped:{pause:{kind:'stop',at:p(-84.9,109.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -368,15 +368,15 @@ export const EDINBURGH_CURRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Moving off',
       where:'Riccarton Mains Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-91.9,75.5),
-      starts:[{actor:'cyclist',at:p(-101.4,2.3),delay:0}],
-      endAt:p(-85.8,108),
-      quietUntil:p(-77,149),
-      quiet:[{x:-92,z:76,radius:42}],
+      instructAt:p(-84.9,109.3),
+      starts:[{actor:'cyclist',at:p(-95.4,52.4),delay:0}],
+      endAt:p(-78.2,143.6),
+      quietUntil:p(-68.9,182.5),
+      quiet:[{x:-85,z:109,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-91.9,75.5)},when:{actor:'cyclist',at:p(-95.2,54.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-84.9,109.3)},when:{actor:'cyclist',at:p(-90.8,89.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-91.9,75.5)},when:{actor:'cyclist',at:p(-85.2,110.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-84.9,109.3)},when:{actor:'cyclist',at:p(-78.2,143.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -420,7 +420,7 @@ export const EDINBURGH_CURRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Emerging, left turn',
       where:'The end of Riccarton Mains Road, left on to Lanark Road West',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-40.1,371.9),
+      instructAt:p(-39.8,341.8),
       starts:[{actor:'riccarton-mains-car',at:p(-41.0,355.4),delay:0}],
       endAt:p(8.1,379.2),
       quiet:[{x:-39,z:381,radius:18},{x:-41,z:390,radius:14}],

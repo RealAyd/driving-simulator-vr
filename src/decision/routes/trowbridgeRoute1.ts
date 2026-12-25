@@ -40,12 +40,12 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       quiet:[{x:76,z:349,radius:20},{x:102,z:335,radius:16}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(80.5,353.1)},
+          pause:{kind:'stop',at:p(80.4,354.1)},
           when:{actor:'orchard-left-car',at:p(101.9,335)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the end of Haden Road, at the edge of Orchard Road.'
         },
-        clear:{pause:{kind:'stop',at:p(80.5,353.1)},when:{actor:'orchard-left-car',at:p(44.8,343.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(80.4,354.1)},when:{actor:'orchard-left-car',at:p(44.8,343.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -191,9 +191,10 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
     },
     {
       id:'longfield-lights',
-      title:'Traffic lights, ahead',
-      where:'Longfield Road, the lights on the one-way system at Bythesea Road',
-      instruction:'Follow the road ahead, please.',
+      turn:'right',
+      title:'Traffic lights, right turn',
+      where:'Longfield Road, right at the lights at Bythesea Road, round the one-way system',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-31.1,169.3),
       starts:[],
       lights:p(-64.3,107.8),
@@ -207,54 +208,44 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       stages:[
         {
           id:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn','look-right','look-left','give-way','go'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','look-right','look-left','give-way','go'],
           go:'go',
           wait:'give-way',
           safe:'wait',
           rules:[
             {
               kind:'before',
-              id:'mirror-before-slowing',
-              action:'slow-down',
-              needs:['mirror-interior'],
+              id:'mirrors-before-signal',
+              action:'signal-right',
+              needs:['mirror-interior','mirror-right'],
               fault:{
                 level:'minor',
-                heading:'Use of mirrors - change speed',
-                title:'Slowed before the mirror',
-                message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'
+                heading:'Use of mirrors - signalling',
+                title:'Signalled before the mirrors',
+                message:'Mirrors first, then signal: you need to know who your signal is for.'
               }
             },
             {
               kind:'required',
-              id:'no-slowing',
-              anyOf:['slow-down','give-way'],
+              id:'no-signal',
+              anyOf:['signal-right'],
+              fault:{
+                level:'minor',
+                heading:'Signals - necessary',
+                title:'No signal for the right turn',
+                message:'Signal right in good time: you are turning right at the lights.'
+              },
+              scope:'challenge'
+            },
+            {
+              kind:'distractor',
+              id:'signal-left',
+              action:'signal-left',
               fault:{
                 level:'serious',
-                heading:'Response to signals - traffic lights',
-                title:'Did not slow for the red light',
-                message:'The lights were red. Slow down in good time to stop at the line.'
-              }
-            },
-            {
-              kind:'distractor',
-              id:'speed-up',
-              action:'speed-up',
-              fault:{
-                level:'dangerous',
-                heading:'Response to signals - traffic lights',
-                title:'Sped up at a red light',
-                message:'The lights were red. Slow down to stop at the line.'
-              }
-            },
-            {
-              kind:'distractor',
-              id:'horn',
-              action:'horn',
-              fault:{
-                level:'feedback',
-                heading:'Use of horn',
-                title:'Horn not needed',
-                message:'Use the horn only to warn others of your presence when they may not have seen you.'
+                heading:'Signals - correctly',
+                title:'Signal for the wrong way',
+                message:'You are turning right: a left signal tells everyone you are going the other way.'
               }
             },
             {
@@ -269,25 +260,22 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
               }
             }
           ],
-          neutral:['mirror-left','mirror-right','look-right','look-left','mirror-interior'],
+          neutral:['mirror-left','look-right','look-left'],
           accepted:[
-            ['mirror-interior','slow-down','give-way'],
-            ['mirror-interior','slow-down','look-right','give-way'],
-            ['mirror-interior','slow-down','look-left','give-way'],
-            ['mirror-interior','mirror-left','slow-down','give-way'],
-            ['mirror-interior','mirror-left','slow-down','look-right','give-way'],
-            ['mirror-interior','mirror-left','slow-down','look-left','give-way']
+            ['mirror-interior','mirror-right','signal-right','give-way'],
+            ['mirror-interior','mirror-right','signal-right','look-right','give-way'],
+            ['mirror-interior','mirror-right','signal-right','look-left','give-way']
           ],
           next:{wait:'clear',go:'clear'},
-          explain:'Interior mirror, then slow down: the lights were red. Wait at the line: the lights were red.'
+          explain:'Interior and right mirrors, then signal right. Wait at the line: the lights were red.'
         },
         {
           id:'clear',
           safe:'go',
           go:'go',
           wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-right','look-left','mirror-interior','mirror-left','mirror-right','signal-left','signal-right','give-way','go'],
+          neutral:['mirror-interior','signal-right','mirror-left','mirror-right'],
           rules:[
             {
               kind:'required',
@@ -310,6 +298,12 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
                 title:'Waited at a green light',
                 message:'The lights were green and the junction was clear: this was the time to go.'
               }
+            },
+            {
+              kind:'distractor',
+              id:'wrong-signal',
+              action:'signal-left',
+              fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',message:'You are going right: a left signal misleads everyone round you.'}
             }
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
@@ -470,12 +464,12 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       quiet:[{x:343,z:-434,radius:16},{x:363,z:-417,radius:14},{x:366,z:-442,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(349.2,-428.5)},
+          pause:{kind:'stop',at:p(351.8,-425.5)},
           when:{actor:'hilperton-roundabout-car',at:p(366,-442.2)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Hilperton Road Roundabout.'
         },
-        clear:{pause:{kind:'stop',at:p(349.2,-428.5)},when:{actor:'hilperton-roundabout-car',at:p(326,-449.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(351.8,-425.5)},when:{actor:'hilperton-roundabout-car',at:p(326,-449.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -603,13 +597,13 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
                 level:'minor',
                 heading:'Progress - undue hesitation',
                 title:'Missed a safe gap',
-                message:'The black car had gone off along Roundstone Street and nothing else was coming round: this was the time to go.'
+                message:'The black car had gone off along The Halve and nothing else was coming round: this was the time to go.'
               }
             }
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the black car had gone off along Roundstone Street.'
+          explain:'Look right again, then go: the black car had gone off along The Halve.'
         }
       ]
     },

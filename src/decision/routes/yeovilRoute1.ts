@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Larkhill Road, the crossing just ahead.'}},
   'preston-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(584.4,365.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Larkhill Road. They are red.'}},
-  'abbots-meade-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(92.3,563.9)},when:{actor:'abbots-meade-car',at:p(41.6,550.5)},frame:{yaw:-10,pitch:40,shift:-4},
+  'abbots-meade-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(83.7,561.1)},when:{actor:'abbots-meade-car',at:p(41.6,550.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Preston Road to turn right into Abbots Meade.'}}
 };
 
@@ -487,8 +487,8 @@ export const YEOVIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:79,z:558,radius:20},{x:117,z:572,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(122.6,574.0)},frame:{yaw:0,pitch:20},state:'On Preston Road.'},
-        centre:{pause:{kind:'stop',at:p(92.3,563.9)},when:{actor:'abbots-meade-car',at:p(41.6,550.5)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Abbots Meade.'},
-        clear:{pause:{kind:'stop',at:p(92.3,563.9)},when:{actor:'abbots-meade-car',at:p(121.9,570.5)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
+        centre:{pause:{kind:'stop',at:p(83.7,561.1)},when:{actor:'abbots-meade-car',at:p(41.6,550.5)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Abbots Meade.'},
+        clear:{pause:{kind:'stop',at:p(83.7,561.1)},when:{actor:'abbots-meade-car',at:p(121.9,570.5)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {

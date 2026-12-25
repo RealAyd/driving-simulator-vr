@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Waterloo Road, the crossing just ahead.'}},
   'nile-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-111.9,-465.3)},when:{actor:'nile-car',at:p(-73.6,-438.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Auckland Street, at the edge of Nile Street.'}},
-  'elder-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(117.2,-280.1)},when:{actor:'elder-car',at:p(166.0,-258.9)},frame:{yaw:-10,pitch:40,shift:-4},
+  'elder-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(124.3,-276.4)},when:{actor:'elder-car',at:p(166.0,-258.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Nile Street to turn right into Elder Road.'}}
 };
 
@@ -168,7 +168,7 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Traffic lights, right turn',
       where:'Elder Road, right at the lights on to Waterloo Road',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(268.8,459.0),
+      instructAt:p(271.8,414.3),
       starts:[],
       lights:p(261.09,518.03),lightsAll:true,
       endAt:p(214.0,501.3),
@@ -345,7 +345,7 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       place:{
         approach:{pause:{kind:'moving',at:p(-151.9,-203.5)},when:{actor:'waterloo-second-pedestrian',at:p(-175.1,-257.0)},frame:{yaw:0,pitch:28},
           state:'On Waterloo Road.'},
-        held:{pause:{kind:'stop',at:p(-171.6,-239.5)},when:{actor:'waterloo-second-pedestrian',at:p(-181.9,-253.2)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-171.6,-239.5)},when:{actor:'waterloo-second-pedestrian',at:p(-184.0,-252.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -454,12 +454,12 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       instructAt:p(65.4,-315.8),
       starts:[{actor:'elder-car',at:p(65.4,-315.8),delay:0}],
       endAt:p(128.6,-229.2),
-      quiet:[{x:117,z:-280,radius:13},{x:150,z:-264,radius:14}],
+      quiet:[{x:124,z:-276,radius:13},{x:150,z:-264,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(89.2,-297.6)},frame:{yaw:0,pitch:20},state:'On Nile Street.'},
-        centre:{pause:{kind:'stop',at:p(117.2,-280.1)},when:{actor:'elder-car',at:p(166.0,-258.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(124.3,-276.4)},when:{actor:'elder-car',at:p(166.0,-258.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Elder Road.'},
-        clear:{pause:{kind:'stop',at:p(117.2,-280.1)},when:{actor:'elder-car',at:p(106.5,-282.3)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(124.3,-276.4)},when:{actor:'elder-car',at:p(106.5,-282.3)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -483,13 +483,13 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming blue car',
-              message:'The blue car was coming along Nile Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The blue car was coming along North Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the blue car coming along Nile Street towards you has priority over you turning right.'
+          explain:'Wait: the blue car coming along North Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

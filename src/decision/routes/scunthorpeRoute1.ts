@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'centre-exit':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(211.3,-284.8)},when:{actor:'warren-car',at:p(188.5,-280.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre road, at the edge of Warren Road.'}},
-  'sheffield-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(166.6,69.8)},when:{actor:'normanby-car',at:p(180.8,106.4)},frame:{yaw:-10,pitch:40,shift:-4},
+  'sheffield-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(168.8,76.5)},when:{actor:'normanby-car',at:p(180.8,106.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Normanby Road to turn right into Sheffield Street East.'}},
   'parkinson-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-137.9,482.3)},when:{actor:'frodingham-car',at:p(-130.8,501.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Parkinson Avenue, at the edge of Frodingham Road.'}},
@@ -141,9 +141,9 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:169,z:83,radius:20},{x:190,z:122,radius:14},{x:158,z:44,radius:14},{x:-16,z:116,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(156.2,36.4)},frame:{yaw:0,pitch:20},state:'On Normanby Road.'},
-        centre:{pause:{kind:'stop',at:p(166.6,69.8)},when:{actor:'normanby-car',at:p(180.8,106.4)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(168.8,76.5)},when:{actor:'normanby-car',at:p(180.8,106.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Sheffield Street East.'},
-        clear:{pause:{kind:'stop',at:p(166.6,69.8)},when:{actor:'normanby-car',at:p(158.9,56.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(168.8,76.5)},when:{actor:'normanby-car',at:p(158.9,56.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -248,7 +248,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Parkinson Avenue, left on to Frodingham Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-207.1,492.7),
+      instructAt:p(-223.3,495.3),
       starts:[{actor:'frodingham-car',at:p(-207.1,492.7),delay:0}],
       endAt:p(-141.2,437.7),
       quiet:[{x:-132,z:483,radius:20},{x:-126,z:528,radius:16},{x:-177,z:488,radius:14}],
@@ -312,7 +312,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Frodingham Road, north of Berkeley Street',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-168.0,256.2),
+      instructAt:p(-165.6,270.9),
       starts:[{actor:'cyclist',at:p(-168.0,256.2),delay:0}],
       endAt:p(-176.8,196.8),
       selfCancel:false,

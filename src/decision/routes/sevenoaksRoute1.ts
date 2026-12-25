@@ -64,7 +64,7 @@ export const SEVENOAKS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Argyle Road, right at the lights on to London Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-103.1,235.6),
+      instructAt:p(-105.5,263.7),
       starts:[],
       lights:p(-89.9,184.3),
       endAt:p(-90.0,185.7),
@@ -420,7 +420,7 @@ export const SEVENOAKS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of The Drive, left on to London Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-224.2,-47.0),
+      instructAt:p(-212.2,-41.2),
       starts:[{actor:'the-drive-left-car',at:p(-224.2,-47.0),delay:0}],
       endAt:p(-248.7,-20.1),
       quiet:[{x:-281,z:-59,radius:18},{x:-309,z:-71,radius:14}],
@@ -437,7 +437,7 @@ export const SEVENOAKS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on London Road know where you are going.'}},
+              message:'Signal left as you come to the end, so the drivers on Tubs Hill know where you are going.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -450,15 +450,15 @@ export const SEVENOAKS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along London Road from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Tubs Hill from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along London Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The grey car coming along Tubs Hill from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along London Road from the right was close.'
+          explain:'Give way: the grey car coming along Tubs Hill from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -484,7 +484,7 @@ export const SEVENOAKS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'London Road, right at the lights on to Argyle Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-115.5,130.3),
+      instructAt:p(-134.8,109.8),
       starts:[],
       lights:p(-78.7,168.9),
       endAt:p(-93.7,201.6),

@@ -282,7 +282,7 @@ export const GATESHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, ahead',
       where:'Park Terrace, the Ellison Road and Market Lane lights, ahead into Dunston Bank',
       instruction:'At the lights, follow the road ahead, please.',
-      instructAt:p(-129.7,63.1),
+      instructAt:p(-119.4,30.4),
       starts:[],
       lights:p(-143.74,136.83),lightsAll:true,
       endAt:p(-133.9,147.3),

@@ -1,0 +1,76 @@
+import type {Vec2} from '../contracts';
+
+/** Plain geometry of outlines in the ground plane. */
+
+/** Triangles of a simple polygon in the ground plane (ear clipping); indices into `ring`. */
+export function triangulate(ring:readonly Vec2[]):number[]{
+  const area=ring.reduce((s,p,i)=>{const q=ring[(i+1)%ring.length]!;return s+p.x*q.z-q.x*p.z},0)/2;
+  const idx=ring.map((_,i)=>i);
+  if(area<0)idx.reverse();
+  const cross=(a:Vec2,b:Vec2,c:Vec2)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
+  const inTri=(p:Vec2,a:Vec2,b:Vec2,c:Vec2)=>cross(a,b,p)>=0&&cross(b,c,p)>=0&&cross(c,a,p)>=0;
+  const out:number[]=[];
+  let guard=0;
+  while(idx.length>3&&guard++<10000){
+    let clipped=false;
+    for(let i=0;i<idx.length;i++){
+      const ia=idx[(i+idx.length-1)%idx.length]!,ib=idx[i]!,ic=idx[(i+1)%idx.length]!;
+      const a=ring[ia]!,b=ring[ib]!,c=ring[ic]!;
+      if(cross(a,b,c)<=1e-9)continue;
+      if(idx.some(j=>j!==ia&&j!==ib&&j!==ic&&inTri(ring[j]!,a,b,c)))continue;
+      out.push(ia,ib,ic);idx.splice(i,1);clipped=true;break;
+    }
+    if(!clipped)break;
+  }
+  if(idx.length===3)out.push(idx[0]!,idx[1]!,idx[2]!);
+  return out;
+}
+
+/** A convex polygon cut to one side of the line through `a` and `b`: the side `keep` times the line's left (z down). */
+export function cutToSide(ring:readonly Vec2[],a:Vec2,b:Vec2,keep:1|-1):Vec2[]{
+  const side=(p:Vec2)=>((b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x))*keep,out:Vec2[]=[];
+  ring.forEach((p,i)=>{
+    const q=ring[(i+1)%ring.length]!,dp=side(p),dq=side(q);
+    if(dp>=0)out.push(p);
+    if(dp>0&&dq<0||dp<0&&dq>0){const t=dp/(dp-dq);out.push({x:p.x+(q.x-p.x)*t,z:p.z+(q.z-p.z)*t})}
+  });
+  return out;
+}
+
+export const signedArea=(ring:readonly Vec2[])=>ring.reduce((s,p,i)=>{const q=ring[(i+1)%ring.length]!;return s+p.x*q.z-q.x*p.z},0)/2;
+
+/** The outline as convex pieces that all turn the same way: itself, or its triangles. */
+export function convexPieces(ring:readonly Vec2[]):Vec2[][]{
+  const turn=signedArea(ring)<0?-1:1,one=turn<0?[...ring].reverse():[...ring];
+  const convex=one.every((b,i)=>{
+    const a=one[(i+one.length-1)%one.length]!,c=one[(i+1)%one.length]!;
+    return (b.x-a.x)*(c.z-b.z)-(b.z-a.z)*(c.x-b.x)>=-1e-6;
+  });
+  if(convex)return [one];
+  const t=triangulate(one),out:Vec2[][]=[];
+  for(let i=0;i<t.length;i+=3)out.push([one[t[i]!]!,one[t[i+1]!]!,one[t[i+2]!]!]);
+  return out;
+}
+
+/** The ground two outlines share (square metres), from their convex pieces. */
+export function sharedArea(a:readonly Vec2[][],b:readonly Vec2[][]):number{
+  let sum=0;
+  for(const p of a)for(const q of b){
+    let cut:Vec2[]=p;
+    for(let i=0;i<q.length&&cut.length>2;i++)cut=cutToSide(cut,q[i]!,q[(i+1)%q.length]!,1);
+    if(cut.length>2)sum+=Math.abs(signedArea(cut));
+  }
+  return sum;
+}
+
+/** Distance from a point to a polygon's outline. */
+export function distanceToOutline(p:Vec2,ring:readonly Vec2[]):number{
+  let best=Infinity;
+  for(let i=0;i<ring.length;i++){
+    const a=ring[i]!,b=ring[(i+1)%ring.length]!;
+    const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1;
+    const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l2));
+    best=Math.min(best,Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t));
+  }
+  return best;
+}
