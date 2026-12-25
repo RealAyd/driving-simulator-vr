@@ -14,11 +14,11 @@ Along Balmoral Road, left at the lights down Boucher Road, along Stockmans Lane 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Traffic lights, left: Balmoral Road on to Boucher Road | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
-| 2 | Pedestrian stepping out: Boucher Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 2 | Pedestrian crossing (lights): Boucher Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 3 | Traffic lights, ahead: Stockmans Lane at Lisburn Road | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
 | 4 | Pull up on the road off Lisburn Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 6 | Pedestrian stepping out: Stockmans Lane | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 6 | Traffic lights, ahead: Stockmans Lane at the slip road | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
 | 7 | Pedestrian crossing (lights): Boucher Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 8 | Right turn across oncoming traffic: Boucher Road into Balmoral Road | A white car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
