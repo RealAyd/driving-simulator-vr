@@ -72,6 +72,16 @@ describe('road users a question is about',()=>{
     expect(seen).toEqual([]);
   });
 
+  it('an everyday car stood in a circle to be kept clear goes before the learner can see it, and not after (Chelmsford 2, Waterhouse Lane)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...c}=from.challenges.find(q=>q.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=c.stages.at(-1)!,{when:__,lights:___,...place}=c.place[go.id]!;
+    const to=(line:number):DecisionRoute=>({...from,start:{x:0,z:0,headingDeg:0},challenges:[{...c,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-line)}}},instructAt:at(-line/2),endAt:at(-line-50),quiet:[{x:0,z:-line-10,radius:30}],starts:[]}]});
+    const other=(id:string,x:number,z:number)=>({id,x,z,heading:Math.PI,speed:0,halfWidth:.9,halfLength:2.2,why:'lights'});
+    const sent=(far:number,...all:object[])=>{const out=new Set<string>();drive(to(far),line(at(0),at(-400),40),{},go.id,12,()=>all,id=>out.add(id));return [...out]};
+    expect(sent(200,other('in-it',3,-215),other('outside',3,-260),{...other('going-by',-3,-205),goingBy:true})).toEqual(['in-it']);
+    expect(sent(80,other('in-sight',3,-95))).toEqual([]);
+  });
+
   it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='isleworth-fleming-way-1')!,c=from.challenges[0]!,due:Record<string,number>={};
     const user=(id:string,mark:P)=>{

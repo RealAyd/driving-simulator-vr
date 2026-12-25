@@ -178,6 +178,10 @@ const WAIT_GIVE_UP=8;
 const WAY_BESIDE=2.6,WAY_PAST=6,WAY_EVERY=15;
 /** Behind the learner's car, traffic this near is seen in its mirrors (metres). */
 const IN_MIRROR=60;
+/** Ahead of it, this near (metres). */
+const IN_SIGHT=120;
+/** Stood this long (seconds), everyday traffic in a circle to be kept clear is not just passing through. */
+const STOOD_THERE=2;
 /** The longest the car is to stand held by background traffic (seconds): near it, the one just ahead turns off. */
 export const JAM_AFTER=45;
 /** Driving back to the centre: lights this far ahead (metres) are held green for the car. */
@@ -722,12 +726,32 @@ export class DecisionRunner{
         if(this.sentOff.has(q.id))continue;
         if(!samples(x.path,x.travelled+3,to).some(p=>Math.hypot(p.x-q.x,p.z-q.z)<WAY_BESIDE))continue;
         // (In a mirror, a little way behind the car: later, once it is not. Nobody sees one go.)
-        const dx=q.x-car.x,dz=q.z-car.z,d=Math.hypot(dx,dz);
-        if(d<IN_MIRROR&&(dx*Math.sin(car.heading)-dz*Math.cos(car.heading))/d<=Math.cos(75*Math.PI/180)&&d>=30)continue;
+        if(this.inMirror(q))continue;
         this.sentOff.add(q.id);this.scene.retire?.(q.id);
       }
     }
   }
+  /** Everyday traffic that has come to a stand in a circle to be kept clear (at lights that changed as it came, at its own line)
+   * goes before the learner is near enough to see it: there it stood as the question was asked (Chelmsford 2, Waterhouse Lane). */
+  private clearCircles():void{
+    if(this.wayAge%WAY_EVERY||this.ending)return;
+    const car=this.scene.car(),zones=this.inHand().flatMap(c=>c.quiet);
+    if(!zones.length)return;
+    for(const q of this.scene.traffic?.()??[])
+      if(!q.goingBy&&(this.standing.get(q.id)??0)>STOOD_THERE&&Math.hypot(q.x-car.x,q.z-car.z)>this.sight(q)&&zones.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius))this.scene.retire?.(q.id);
+  }
+  /** Behind the learner's car, near enough to be seen in its mirrors but not otherwise. */
+  private inMirror(q:Vec2):boolean{
+    const car=this.scene.car(),d=Math.hypot(q.x-car.x,q.z-car.z);
+    return d>=30&&d<IN_MIRROR&&!this.isAheadOf(q);
+  }
+  /** Within 75 degrees of straight ahead of the learner's car, as Traffic sees it. */
+  private isAheadOf(q:Vec2):boolean{
+    const car=this.scene.car(),dx=q.x-car.x,dz=q.z-car.z;
+    return dx*Math.sin(car.heading)-dz*Math.cos(car.heading)>Math.hypot(dx,dz)*Math.cos(75*Math.PI/180);
+  }
+  /** How far off the learner sees traffic, there (metres): ahead, as Traffic has it; behind, in the mirrors. */
+  private sight(q:Vec2):number{return this.isAheadOf(q)?IN_SIGHT:IN_MIRROR}
   private wayAge=0;
   /** Everyday traffic sent off the way of a road user already: once each, so that none goes in view. */
   private readonly sentOff=new Set<string>();
@@ -760,7 +784,7 @@ export class DecisionRunner{
       else this.standing.set(q.id,(this.standing.get(q.id)??0)+1/60);
     }
     this.lastResorts();
-    this.clearWay();
+    this.clearCircles();this.clearWay();
     // A background road user stood a while blocked by, face to face with, or waiting to cross one of the route's own
     // (each waiting for the other, as on a narrow road or across a junction): it turns off, so the moment depicted still
     // comes.
