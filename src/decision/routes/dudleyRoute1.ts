@@ -446,14 +446,14 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Second Avenue, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-115.8,-121.8),
-      starts:[{actor:'step-pedestrian',at:p(-115.8,-121.8),delay:0}],
-      endAt:p(-118.8,-41.9),
-      quiet:[{x:-118,z:-85,radius:26}],
+      instructAt:p(-118.9,-37.9),
+      starts:[{actor:'step-pedestrian',at:p(-118.9,-37.9),delay:0}],
+      endAt:p(-120.7,42),
+      quiet:[{x:-121,z:-1.1,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-116.9,-101.8)},when:{actor:'step-pedestrian',at:p(-120.3,-80)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-119.9,-17.9)},when:{actor:'step-pedestrian',at:p(-123.3,3.9)},frame:{yaw:0,pitch:28},
           state:'On Second Avenue.'},
-        held:{pause:{kind:'stop',at:p(-117.3,-91.9)},when:{actor:'step-pedestrian',at:p(-112.2,-80)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-120.3,-8)},when:{actor:'step-pedestrian',at:p(-115.2,3.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

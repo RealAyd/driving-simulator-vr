@@ -14,4 +14,4 @@ export const POPPY_PEDESTRIAN:readonly (readonly number[])[]=[[107.3,576.8],[106
 /** Across Peachman Way from the west footway. */
 export const PEACHMAN_PEDESTRIAN:readonly (readonly number[])[]=[[-372.1,604.7],[-369.4,602.4],[-366.8,600.1],[-364.1,597.8],[-361.4,595.6]];
 /** Across Peachman Way from the west footway, by the Brook Road roundabout. */
-export const PEACHMAN_NORTH_PEDESTRIAN:readonly (readonly number[])[]=[[-371.2,219.7],[-367.7,220.3],[-364.3,220.9],[-360.8,221.4],[-357.4,222.0]];
+export const PEACHMAN_NORTH_PEDESTRIAN:readonly (readonly number[])[]=[[-361.6,181.6],[-358.2,182.5],[-354.8,183.1],[-351.3,183.7],[-347.9,184.4]];

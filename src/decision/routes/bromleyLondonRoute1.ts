@@ -113,7 +113,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       where:'Burnt Ash Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(-152.4,-488.6),
-      starts:[{actor:'cyclist',at:p(-75.7,-541.5),delay:0}],
+      starts:[{actor:'cyclist',at:p(-96.9,-530.3),delay:0}],
       endAt:p(-169,-458.1),
       quietUntil:p(-181.9,-420.2),
       quiet:[{x:-154,z:-490,radius:42}],
