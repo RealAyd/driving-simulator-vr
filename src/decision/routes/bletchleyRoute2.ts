@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'queensway-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(564.1,-130.8)},when:{actor:'mini-car',at:p(545.2,-108.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Queensway mini-roundabout.'}},
   // (At the line: the houses on the corner hide Duncombe Street until there.)
-  'duncombe-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(117.2,236)},when:{actor:'duncombe-car',at:p(92.1,211.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'duncombe-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(117.2,236)},when:{actor:'duncombe-car',at:p(98.7,228.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Osborne Street.'}},
   // (Where the car waits to turn: the oncoming car, not the map, sets when it gets there.)
   'church-green-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-383.2,169.1)},when:{actor:'oncoming-car',at:p(-413.2,174.1)},frame:{yaw:0,pitch:40,shift:-3},
@@ -462,7 +462,7 @@ export const BLETCHLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:102,z:240,radius:20},{x:85,z:195,radius:30},{x:115,z:270,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(140.6,226.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Osborne Street at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(117.2,236)},when:{actor:'duncombe-car',at:p(92.1,211.3)},frame:{yaw:-60,pitch:28},state:'At the end of Osborne Street.'},
+        line:{pause:{kind:'stop',at:p(117.2,236)},when:{actor:'duncombe-car',at:p(98.7,228.1)},frame:{yaw:-60,pitch:28},state:'At the end of Osborne Street.'},
         clear:{pause:{kind:'stop',at:p(117.2,236)},when:{actor:'duncombe-car',at:p(107.3,249.7)},frame:{yaw:-20,pitch:28},state:'Still at the end of Osborne Street.'}
       },
       stages:[

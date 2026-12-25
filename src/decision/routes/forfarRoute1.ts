@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Lowson Avenue, at the edge of Glamis Road.'}},
   'castle-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(326.7,-427.5)},when:{actor:'castle-mini-car',at:p(348.1,-412.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(375.5,-96.7)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(405.3,-84.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(379.3,-81.2)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(405.3,-84.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On East High Street, the crossing just ahead.'}},
   'east-port-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(791.3,-231.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on East High Street. They are red.'}}
@@ -424,7 +424,7 @@ export const FORFAR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(430.7,-83.0),
       quiet:[{x:406,z:-79,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(375.5,-96.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On East High Street, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(379.3,-81.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On East High Street, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(395.5,-78.1)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(405.9,-79.9)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(395.5,-78.1)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(406.8,-72.5)},frame:{yaw:0,pitch:30},

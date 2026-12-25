@@ -128,6 +128,13 @@ function hidden(a:Vec3,b:Vec3,tall:readonly Tall[]):boolean{
   });
 }
 
+/** Where the next one would come from, as far back along its way as is seen from the car: not from behind the corner house. */
+function whereSeen({at,meets,gone}:Subject,tall:readonly Tall[]):Vec2{
+  if(!gone||!meets)return at;
+  const solid=tall.filter(t=>!t.thin&&!t.small),to=(k:number)=>({x:at.x+(meets.x-at.x)*k,z:at.z+(meets.z-at.z)*k});
+  for(const k of [0,.15,.3,.45,.6])if(!hidden({x:0,y:1.2,z:-1},{...to(k),y:1.2},solid))return to(k);
+  return at;
+}
 const closer=(l:Lens,k:number):Lens=>k===1?l:{halfAcross:Math.atan(Math.tan(l.halfAcross)*k),halfUp:Math.atan(Math.tan(l.halfUp)*k)};
 /** The lens a shot is taken with. */
 export const lensOf=(shot:Shot,usual:Lens):Lens=>shot.halfAcross===undefined?usual:closer(usual,Math.tan(shot.halfAcross)/Math.tan(usual.halfAcross));
@@ -137,7 +144,7 @@ export const lensOf=(shot:Shot,usual:Lens):Lens=>shot.halfAcross===undefined?usu
  * of what is over the picture, and the street and the sky line round them. Null: no camera within reach shows both.
  */
 export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,tall:readonly Tall[]=[]):Shot|null{
-  const {at,into}=subject,far=Math.hypot(at.x,at.z)||1,[foot,top]=subject.up??[.1,1.6],mean=(foot+top)/2;
+  const {into}=subject,at=whereSeen(subject,tall),far=Math.hypot(at.x,at.z)||1,[foot,top]=subject.up??[.1,1.6],mean=(foot+top)/2;
   // The car's corners; the road user's middle and its two ends, side on (or the place asked about).
   const car:Vec3[]=[];
   for(const x of [-CAR.halfWidth,CAR.halfWidth])for(const z of [-CAR.halfLength,CAR.halfLength])for(const y of [0,CAR.height])car.push({x,y,z});

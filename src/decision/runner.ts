@@ -154,6 +154,8 @@ const ACTOR_KNOT=8;
 const LEAD_CLEAR=60;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
+/** Lights this far past a challenge's last question (metres) are still in its picture, close by. */
+const NOT_ASKED=15;
 /** Past its own lights by this much (metres), a challenge in hand no longer keeps other lights from changing for the car. */
 const PAST_OWN_LIGHTS=15;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
@@ -1028,12 +1030,14 @@ export class DecisionRunner{
 
   /**
    * Lights the car comes to in a challenge that is not about them (Belfast 1, Boucher Road: red at its nose, and the question
-   * about someone 50 m on): held green for it from before the first question until it is past, so that a red light is only ever
-   * seen where the question is about it.
+   * about someone 50 m on): green for it, where they stand before its last question or just past it. A red light at the car's nose
+   * is only ever there when the question is about it.
    */
   private lightsNotAsked():Vec2|null{
     const c=this.route.challenges[this.challenge];
-    return !c||c.lights||!this.inHand().includes(c)?null:this.stopAhead(LIGHTS_HOLD);
+    if(!c||c.lights||!this.inHand().includes(c))return null;
+    const at=this.stopAhead(LIGHTS_HOLD),last=Math.max(...Object.values(c.place).map(p=>this.s(p.pause.at)));
+    return at&&along(this.path,at)<last+NOT_ASKED?at:null;
   }
 
   /**

@@ -1,6 +1,8 @@
 // Every question's picture worked out without drawing it: whether the one asked about can be seen, how large, and what stands
 // before the car. For all routes in minutes, to know where to look (questions.cjs draws them).
-//   node tools/looks/frames.mjs <route ids|all> [--part 1/4] [--json file] [--screen upright|side]
+//   node tools/looks/frames.mjs <route ids|all> [--part 1/4] [--json file] [--screen upright|side] [--later]
+// --later: for one hidden by a building, the first point further along its way (`when`) where it is seen, and how long before it is in
+// the car's way.
 import fs from 'node:fs';
 import {engine} from '../centres/draft/lib.mjs';
 const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1]},out=arg('--json'),[part,of]=arg('--part','1/1').split('/').map(Number),only=arg('--screen');
@@ -29,6 +31,11 @@ for(const r of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).fil
     for(const a of actors.values()){a.setTiming(1e9);a.reset();a.shownWaiting=false}
     for(const q of c.starts){const a=actors.get(q.actor);if(a&&r.actors.find(x=>x.id===q.actor)?.waits)a.shownWaiting=true}
     if(pl.when){const a=actors.get(pl.when.actor);if(a){a.setTiming(0);a.reset();a.startFrom(runner.mark(pl))}}
+    const seenFrom=()=>{
+      const sub=runner.subject();if(!sub||sub.up)return null;
+      const sees=F.fromCar({position:{x:car.x,y:0,z:car.z},heading:car.heading},sub,fixed);
+      return Object.values(SCREENS).every(({w,h,free})=>{const u=lens(w,h),q=F.frameQuestion(pl.frame,sees.subject,free,u,sees.tall);return !!q&&!F.standsBetween(F.shotEye(q),{x:sees.subject.at.x,y:.85,z:sees.subject.at.z},sees.tall.filter(t=>!t.thin&&!t.small))});
+    };
     const subject=runner.subject();if(!subject)continue;
     const user=!subject.up,gone=user&&pl.when&&(()=>{const a=actors.get(pl.when.actor).pose.position;return Math.hypot(a.x-subject.at.x,a.z-subject.at.z)>1.5})();
     const seen=F.fromCar({position:{x:car.x,y:0,z:car.z},heading:car.heading},subject,[...fixed,...F.inTheWay([...actors.values()].filter(a=>a.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,...p.size,height:1.65})))]);
@@ -41,6 +48,16 @@ for(const r of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).fil
       const marks=[...!shot?['no camera']:[],...!inside(on(mid))?['out']:[],...by(mid,'solid')?['behind a building']:[],...by(mid,'small')?['behind a sign, person or vehicle']:[],...by({x:0,y:1.2,z:0},'solid')?['car hidden']:[],...body.filter(p=>by(p,'small')).length>1?['something before the car']:[],...body.filter(p=>by(p,'thin')).length>1?['a post before the car']:[],...seen.subject.into&&!inside(on({x:seen.subject.into.x,y:.3,z:seen.subject.into.z}))?['road turned into not in it']:[]];
       const px=a&&b?Math.round((b.y-a.y)*h/2):0,down=Math.atan2(e.y-use.look.y,Math.hypot(use.look.x-e.x,use.look.z-e.z)),sky=(free.top-Math.tan(down)/Math.tan(l.halfUp))/(free.top-free.bottom);
       if(user&&px<12)marks.push('small');
+      if(process.argv.includes('--later')&&name==='upright'&&user&&!gone&&marks.includes('behind a building')){
+        const a=actors.get(pl.when.actor),m0=runner.mark(pl);let said='nowhere further on';
+        for(let m=m0+1;m<m0+40;m++){a.reset();a.startFrom(m);const left=runner.judged()?.seconds;if(left===undefined)break;if(seenFrom()){const q=a.pose.position;said=`seen from p(${q.x.toFixed(1)},${q.z.toFixed(1)}), ${left.toFixed(1)} s before the car's way`;break}}
+        console.log(`${r.id} ${c.id}/${st.id}: ${said}`);a.reset();a.startFrom(m0);
+      }
+      if(process.argv.includes('--later')&&name==='upright'&&user&&!gone&&pl.pause.kind==='moving'&&marks.includes('behind a building')){
+        let said='nowhere nearer';const was=car;
+        for(let d=2;d<40;d+=2){car={...runner.poseAt(s+d),speed:6,steerAngle:0};runner.assist.placedAt(s+d);if(seenFrom()){said=`seen by the car from p(${car.x.toFixed(1)},${car.z.toFixed(1)}), ${d} m on`;break}}
+        console.log(`${r.id} ${c.id}/${st.id}: ${said}`);car=was;runner.assist.placedAt(s);
+      }
       rows.push({route:r.id,scenario:c.id,stage:st.id,screen:name,about:user?gone?'gone':'user':subject.up[0]>1?'lights':'place',px,far:Math.round(Math.hypot(at.x,at.z)),sky:+sky.toFixed(2),lens:Math.round(l.halfAcross*360/Math.PI),yaw:use.yaw,pitch:use.pitch,back:use.back,ms,marks});
     }
   }});
