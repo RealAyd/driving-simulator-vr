@@ -326,7 +326,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red with someone on the crossing. Speeding up to get through would put them at risk.'}},
+              message:'The lights were red with someone crossing. Speeding up to get through would put them at risk.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
@@ -355,11 +355,11 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
               message:'Green means go only if the way is clear. Check for anyone late across the road, and Common Edge Road for anyone late through the lights, before you turn.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+              message:'The lights were green and the way was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Check the crossing and Common Edge Road, then go: the lights were green and the pedestrian was across.'
+          explain:'Look both ways and into Common Edge Road, then go: the lights were green and the pedestrian was across.'
         }
       ]
     },

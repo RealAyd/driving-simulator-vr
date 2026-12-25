@@ -393,7 +393,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'oving-lights',
       turn:'left',
-      title:'Pedestrian crossing at the lights, left turn',
+      title:'Traffic lights, left turn, someone crossing',
       where:'Oving Road at the A27 lights, left on to the A27 north',
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-1402.9,864.5),
@@ -404,8 +404,8 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1200,z:854,radius:16},{x:-1234,z:861,radius:18},{x:-1202,z:808,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1238.6,861.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the A27 lights on Oving Road.'},
-        line:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1201.2,856.8)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1202.9,851.8)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1201.2,856.8)},frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
+        clear:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1202.9,851.8)},frame:{yaw:0,pitch:30},state:'Still at the lights.'}
       },
       stages:[
         {
@@ -422,7 +422,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'The lights at the A27 were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red with someone stepping on to the crossing. Speeding up to get through would put them at risk.'}},
+              message:'The lights were red with someone stepping out to cross. Speeding up to get through would put them at risk.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
@@ -448,13 +448,13 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior','mirror-left'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
+              message:'Green means go only if the way is clear. Look both ways for anyone late across before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+              message:'The lights were green and the way was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across. The left signal stays on until you are round on to the A27.'
+          explain:'Look both ways, then go: the lights were green and the pedestrian was across. The left signal stays on until you are round on to the A27.'
         }
       ]
     },

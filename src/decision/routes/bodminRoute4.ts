@@ -199,7 +199,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'fore-left',
       turn:'left',
-      title:'Turning left, pedestrian crossing the side road',
+      title:'Turning left, someone crossing the side road',
       where:'Turf Street, left into Fore Street',
       // (Given before Crinnick's Hill, the first road on the left, 43 m on.)
       instruction:'Take the second road on the left, please.',

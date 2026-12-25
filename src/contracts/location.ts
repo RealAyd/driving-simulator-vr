@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {addMappedCrossings} from './mappedCrossings';
 
 /**
  * Location definition (the physical environment). Scenarios and assessment
@@ -375,5 +376,5 @@ export function parseLocation(data:unknown):Location{
     throw new Error('Invalid location file:\n'+result.error.issues
       .map(i=>`  ${i.path.join('.')||'(root)'}: ${i.message}`).join('\n'));
   }
-  return result.data;
+  return addMappedCrossings(result.data);
 }

@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Fullers Avenue.'}},
   'princes-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(608.1,736)},frame:{yaw:60,pitch:40,shift:-4},
     state:'At the end of Cranborne Avenue.'}},
-  'broadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(824,477)},lights:'red',when:{actor:'broadway-pedestrian',at:p(803.2,440)},frame:{yaw:0,pitch:52,shift:-6},
+  'broadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(824,477)},lights:'red',when:{actor:'broadway-pedestrian',at:p(800.4,435.6)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Tolworth Broadway. The lights are red.'}},
   'ewell-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(584,203)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Ewell Road lights on Tolworth Broadway. They are red.'}}
@@ -63,7 +63,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'princes-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PRINCES_CAR)},
     // Across Tolworth Broadway on the crossing, from the far side into the car's lane.
-    {id:'broadway-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[805,438.8],[801.5,441],[798,443.2]])}
+    {id:'broadway-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[802.2,434.4],[798.7,436.6],[795.2,438.8]])}
   ],
   challenges:[
     {
@@ -439,9 +439,9 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:804,z:436,radius:20},{x:820,z:470,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(824,477)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(805.6,448.3)},lights:'red',when:{actor:'broadway-pedestrian',at:p(803.2,440)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(805.6,448.3)},lights:'red',when:{actor:'broadway-pedestrian',at:p(800.4,435.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(805.6,448.3)},lights:'red',when:{actor:'broadway-pedestrian',at:p(798,443.2)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(805.6,448.3)},lights:'red',when:{actor:'broadway-pedestrian',at:p(795.2,438.8)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

@@ -35,7 +35,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 const BEFORE:Record<string,BeforeMerge>={
   'raynesway-island':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-778.2,-477.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching Raynesway Island in the left-hand lane. The lights are red.'}},
-  'shardlow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-573.9,25)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-548.6,62)},frame:{yaw:0,pitch:52,shift:-6},
+  'shardlow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-565.3,37.3)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-545.1,67.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Shardlow Road, the signal crossing just ahead, at red.'}},
   // (At the line: the island's planting hides the traffic coming round from Snelsmoor Lane until there.)
   'snelsmoor-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(609.3,876.2)},when:{actor:'ring-car',at:p(602.8,899)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -69,7 +69,7 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'move-off-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(MOVE_OFF_CAR)},
     // On the signal crossing on Shardlow Road, from the left kerb across the car's lane.
     {id:'shardlow-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,
-      path:pts([[-544.9,59.5],[-546.4,60.5],[-548.6,62],[-550.8,63.5],[-552.1,64.4]])},
+      path:pts([[-541.4,64.6],[-542.9,65.6],[-545.1,67.1],[-547.3,68.6],[-548.6,69.5]])},
     {id:'thulston-car',name:'green car',colour:'#166534',speed:9,path:pts(THULSTON_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing at the bypass's entry to the Raynesway Park roundabout, from the left kerb across the car's lane.
@@ -207,15 +207,15 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       instructAt:p(-606.8,-24.5),
       // (Set going as the car comes down Shardlow Road, so they are on it as the car arrives.)
       starts:[{actor:'shardlow-pedestrian',at:p(-606.8,-24.5),delay:0}],
-      lights:p(-555.7,54.3),
-      endAt:p(-542,71.6),
+      lights:p(-550.2,61),
+      endAt:p(-535.9,80.6),
       // The crossing, the approach to it, and the way on past it.
       quiet:[{x:-550,z:62,radius:14},{x:-570,z:32,radius:16},{x:-535,z:84,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-580.7,15.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(-557.8,48.5)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-546.4,60.5)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-572.1,27.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
+        line:{pause:{kind:'stop',at:p(-548.4,62)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-542.9,65.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-557.8,48.5)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-552.1,64.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-548.4,62)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-548.6,69.5)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

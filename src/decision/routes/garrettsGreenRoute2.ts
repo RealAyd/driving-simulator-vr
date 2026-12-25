@@ -275,7 +275,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
           neutral:['look-right'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before turning',
-              message:'Green means go only if the way is clear. Look left along the crossing and into Queens Road before you turn: someone may be late across.'}},
+              message:'Green means go only if the way is clear. Look left and into Queens Road before you turn: someone may be late across.'}},
             {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror',
               message:'Check the left mirror before you turn left: a cyclist can come up on your left while you wait at the lights.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
@@ -283,7 +283,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
           ],
           accepted:[['mirror-left','look-left','go'],['look-left','mirror-left','go'],['look-right','mirror-left','look-left','go']],
           next:{go:'done'},
-          explain:'Left mirror and a look left along the crossing, then go: the lights were green and the pedestrian was across your side.'
+          explain:'Left mirror and a look left, then go: the lights were green and the pedestrian was across your side.'
         }
       ]
     },
