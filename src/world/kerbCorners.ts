@@ -98,20 +98,25 @@ function corners(location:Location):KerbCorner[]{
   };
   /** The circle of radius `r` touching the kerb along `a` (on its right going away) and whatever `b` says is how far off. */
   const touching=(a:Side,b:(p:Vec2)=>number,r:number):Vec2|null=>{
-    let was:Vec2|null=null,before=-1;
     const fit=(c:Vec2)=>Math.min(nearest(a,c).off,b(c))-r;
+    // (Where its middle can be: beside each piece, and swung round the point between two on the outside of a bend.)
+    let was:Vec2|null=null,turned=0;
+    const look=(c:Vec2):Vec2|null=>{
+      if(fit(c)<-.01){was=c;return null}
+      // (Clear from the very start: it touches only this kerb, not both.)
+      if(!was)return fit(c)<.05?c:null;
+      let lo:Vec2=was,hi=c;
+      for(let m=0;m<12;m++){const x={x:(lo.x+hi.x)/2,z:(lo.z+hi.z)/2};if(fit(x)>=-.01)hi=x;else lo=x}
+      return Math.abs(b(hi)-r)<.06&&Math.abs(nearest(a,hi).off-r)<.06?hi:null;
+    };
     for(let i=1;i<a.line.length;i++){
-      const p=a.line[i-1]!,q=a.line[i]!,l=gap(p,q),u={x:(q.x-p.x)/l,z:(q.z-p.z)/l},o=a.half[i-1]!+r,n=Math.max(1,Math.ceil(l/.5));
-      for(let k=0;k<=n;k++){
-        const c={x:p.x+u.x*l*k/n-u.z*o,z:p.z+u.z*l*k/n+u.x*o},f=fit(c);
-        if(f>=-.01){
-          if(!was||before>=0)return c;
-          let lo=was,hi=c;
-          for(let m=0;m<12;m++){const x={x:(lo.x+hi.x)/2,z:(lo.z+hi.z)/2};if(fit(x)>=-.002)hi=x;else lo=x}
-          return hi;
-        }
-        was=c;before=f;
+      const p=a.line[i-1]!,q=a.line[i]!,l=gap(p,q),g=Math.atan2(q.z-p.z,q.x-p.x),u={x:Math.cos(g),z:Math.sin(g)},o=a.half[i-1]!+r,n=Math.max(1,Math.ceil(l/.5));
+      if(i>1){
+        const d=Math.atan2(Math.sin(g-turned),Math.cos(g-turned)),m=Math.ceil(Math.abs(d)/.05);
+        for(let k=1;k<m;k++){const h=turned+d*k/m,c=look({x:p.x-Math.sin(h)*o,z:p.z+Math.cos(h)*o});if(c)return c}
       }
+      turned=g;
+      for(let k=0;k<=n;k++){const c=look({x:p.x+u.x*l*k/n-u.z*o,z:p.z+u.z*l*k/n+u.x*o});if(c)return c}
     }
     return null;
   };
