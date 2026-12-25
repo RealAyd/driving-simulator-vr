@@ -11,7 +11,7 @@ const segD=(a,b,p)=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,t=Math.max(0,M
 export async function judgeKit(E){
   const [D,passing,build,routes,assess,actors,obstacles]=await Promise.all(['/tests/unit/decisionDrive.ts','/src/decision/passing.ts','/src/decision/sets/build.ts','/src/decision/routes/index.ts','/src/decision/assess.ts','/src/actors/ownWays.ts','/src/world/obstacles.ts'].map(p=>E.L(p)));
   const ruled=new Map(routes.RULED_ROUTES.map(r=>[r.id,r]));
-  return {E,D,lineKit:await lineKit(E),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
+  return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
 }
 const whose=(route,actor)=>route.challenges.find(c=>c.starts.some(s=>s.actor===actor))?.id??null;
 
@@ -75,7 +75,7 @@ export function drivenWrong(K,r,route,path,{traffic=false,skip=false}={}){
 
 /** The set driven: `how`: plain, 4 or 14 (traffic patterns), skip, or alone (each scenario by itself). */
 export async function driven(K,route,how){
-  const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=K.withPassedTraffic(route,()=>1,path);
+  const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=K.withPassedTraffic(K.withStops(place,route,path),()=>1,path);
   if(how==='alone'){
     const out=[];
     for(let i=1;i<as.challenges.length;i++){

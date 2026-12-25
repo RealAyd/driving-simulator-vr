@@ -12,7 +12,7 @@ describe('standing in a queue at red lights',()=>{
     const real=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,first=real.challenges[0]!,on=(z:number)=>({x:0,z});
     const far={...first,instructAt:on(-300),endAt:on(-380),quietUntil:undefined,lights:undefined,starts:[],place:Object.fromEntries(first.stages.map(q=>[q.id,{...first.place[q.id]!,when:undefined,pause:{kind:'stop' as const,at:on(-350)}}]))};
     const route={...real,start:{x:0,z:0,headingDeg:0},challenges:[far],actors:[]} as unknown as typeof real;
-    const own={id:'own',lane:{x:0,z:-22},heading:0,state:'red'},queues={id:'queue',lane:{x:-6,z:-18},heading:-.5,state:'red'};
+    const own={id:'own',group:'a',lane:{x:0,z:-22},heading:0,state:'red'},queues={id:'queue',group:'a',lane:{x:-6,z:-18},heading:-.5,state:'red'};
     let green:Vec2|null=null,queue=false,gone=false;const still=()=>{};
     const ahead=(id:string,x:number,z:number,why:string,heading=0)=>({id,x,z,heading,speed:0,halfWidth:.9,halfLength:2.15,why});
     const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,signals:()=>[own,queues],
@@ -22,12 +22,12 @@ describe('standing in a queue at red lights',()=>{
     runner.begin(null);
     const stand=(seconds:number)=>{for(let i=0;i<seconds*60;i++){runner.controls();runner.update()}};
     stand(14);
-    expect(green).toEqual(own.lane);
+    expect(green).toMatchObject(own.lane);
     // (One has pulled in ahead since, waiting at the other line.)
     queue=true;stand(14);
-    expect(green).toEqual(queues.lane);
+    expect(green).toMatchObject(queues.lane);
     // (The queue has gone, and the car is at its own line, red all the while: that turns green, or it stood there for good.)
     gone=true;stand(14);
-    expect(green).toEqual(own.lane);
+    expect(green).toMatchObject(own.lane);
   });
 });

@@ -29,11 +29,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
   'divinity-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(270.6,-373.2)},when:{actor:'divinity-right-car',at:p(285.1,-404.8)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Divinity Drive, at the edge of Carn Road.'}},
+    state:'At the end of Diviny Drive, at the edge of Carn Road.'}},
   'carn-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-257.0,-209.1)},when:{actor:'carn-roundabout-car',at:p(-272.3,-228.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'divinity-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(257.8,-371.6)},when:{actor:'divinity-turn-car',at:p(283.6,-402.7)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting to turn right into Divinity Drive.'}}
+    state:'Waiting to turn right into Diviny Drive.'}}
 };
 
 export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -58,14 +58,14 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'divinity-right',
       turn:'right',
       title:'Emerging, right turn',
-      where:'The end of Divinity Drive, right on to Carn Road',
+      where:'The end of Diviny Drive, right on to Carn Road',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(342.1,-307.7),
       starts:[{actor:'divinity-right-car',at:p(342.1,-307.7),delay:0}],
       endAt:p(293.3,-421.6),
       quiet:[{x:271,z:-373,radius:18},{x:285,z:-405,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(283.7,-360.9)},frame:{yaw:0,pitch:22},state:'On Divinity Drive, Carn Road ahead.'},
+        approach:{pause:{kind:'moving',at:p(283.7,-360.9)},frame:{yaw:0,pitch:22},state:'On Diviny Drive, Carn Road ahead.'},
         line:{pause:{kind:'stop',at:p(270.6,-373.2)},when:{actor:'divinity-right-car',at:p(285.1,-404.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(270.6,-373.2)},when:{actor:'divinity-right-car',at:p(254.2,-359.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
@@ -436,7 +436,7 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'divinity-turn',
       turn:'right',
       title:'Right turn across oncoming traffic',
-      where:'Carn Road, right into Divinity Drive',
+      where:'Carn Road, right into Diviny Drive',
       instruction:'Take the next road on the right, please.',
       instructAt:p(216.5,-316.6),
       starts:[{actor:'divinity-turn-car',at:p(216.5,-316.6),delay:0}],
@@ -445,7 +445,7 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(239.3,-345.4)},frame:{yaw:0,pitch:20},state:'On Carn Road.'},
         centre:{pause:{kind:'stop',at:p(257.8,-371.6)},when:{actor:'divinity-turn-car',at:p(283.6,-402.7)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Divinity Drive.'},
+          state:'Waiting to turn right into Diviny Drive.'},
         clear:{pause:{kind:'stop',at:p(257.8,-371.6)},when:{actor:'divinity-turn-car',at:p(243.9,-346.0)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
@@ -483,14 +483,14 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-left','look-right','mirror-right','give-way','go'],
           neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Divinity Drive',
-              message:'Look into Divinity Drive before you turn: someone may be walking across its mouth.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Diviny Drive',
+              message:'Look into Diviny Drive before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The blue car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Divinity Drive is clear, then turn: the blue car had gone by.'
+          explain:'Check Diviny Drive is clear, then turn: the blue car had gone by.'
         }
       ]
     }

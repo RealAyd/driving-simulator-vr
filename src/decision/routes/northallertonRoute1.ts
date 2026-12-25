@@ -1,9 +1,9 @@
 import type {Vec2} from '../../contracts';
 import type {DecisionRoute} from '../route';
-import {BULLAMOOR_MINI_CAR,CYCLIST,EAST_ROAD_ROUNDABOUT_CAR,HIGH_STREET_CROSSING_PEDESTRIAN,TURKER_LEFT_CAR,VALLEY_MINI_CAR} from './northallertonRoute1Paths';
+import {BULLAMOOR_MINI_CAR,CYCLIST,EAST_ROAD_ROUNDABOUT_CAR,HIGH_STREET_CROSSING_PEDESTRIAN,LINK_PEDESTRIAN,TURKER_LEFT_CAR,VALLEY_MINI_CAR} from './northallertonRoute1Paths';
 
 /**
- * Northallerton, East Road, Brompton Road and High Street: eight challenges on a loop from the test centre on East Road: right at the Bullamoor Road mini-roundabout, ahead at the Valley Road mini-roundabout, left out of Oak Grove on to Turker Lane, pulling up and moving off on Brompton Road, the signal crossing on High Street, left at the High Street and East Road roundabout, and the lights on East Road. Chosen from the map and the published evidence
+ * Northallerton, East Road, Brompton Road and High Street: eight challenges on a loop from the test centre on East Road: right at the Bullamoor Road mini-roundabout, ahead at the Valley Road mini-roundabout, left out of Oak Grove on to Turker Lane, pulling up and moving off on Brompton Road, the signal crossing on High Street, left at the High Street and East Road roundabout, and the signal crossing on East Road. Chosen from the map and the published evidence
  * (content/packs/northallerton/ROUTES.md). Scene northallerton-route-1 (OpenStreetMap). A practice route, not a confirmed test route.
  *
  * Each challenge is the finished form of one already in use (its stages as withTurnButtons and withBeforeAfter leave
@@ -26,7 +26,8 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
     {id:'turker-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(TURKER_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'high-street-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(HIGH_STREET_CROSSING_PEDESTRIAN)},
-    {id:'east-road-roundabout-car',name:'grey car',colour:'#555b63',speed:8,path:pts(EAST_ROAD_ROUNDABOUT_CAR)}
+    {id:'east-road-roundabout-car',name:'grey car',colour:'#555b63',speed:8,path:pts(EAST_ROAD_ROUNDABOUT_CAR)},
+    {id:'link-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(LINK_PEDESTRIAN)}
   ],
   challenges:[
     {
@@ -1087,18 +1088,18 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
     },
     {
       id:'link-lights',
-      title:'Traffic lights, ahead',
-      where:'East Road, the lights at The Link',
+      title:'Pedestrian crossing',
+      where:'East Road, the signal crossing before The Link',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(220.9,409.5),
-      starts:[],
+      instructAt:p(213.1,434.9),
+      starts:[{actor:'link-pedestrian',at:p(213.1,434.9),delay:0}],
       lights:p(219.1,368.2),
       lightsAll:true,
-      endAt:p(210.8,344.7),
-      quiet:[{x:217,z:361,radius:24}],
+      endAt:p(218.6,365.9),
+      quiet:[{x:217,z:361,radius:24},{x:223,z:383,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(221.6,395)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on East Road. They are red.'},
-        clear:{pause:{kind:'stop',at:p(220.4,374.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(216.5,427.3)},lights:'red',when:{actor:'link-pedestrian',at:p(217.3,383.4)},panel:'right',frame:{yaw:0,pitch:28,shift:4},state:'On East Road, the crossing just ahead.'},
+        clear:{pause:{kind:'stop',at:p(221.6,391.6)},lights:'red',when:{actor:'link-pedestrian',at:p(229.8,382.1)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {
@@ -1128,7 +1129,7 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
                 level:'serious',
                 heading:'Response to signals - traffic lights',
                 title:'Did not slow for the red light',
-                message:'The lights were red. Slow down in good time to stop at the line.'
+                message:'The crossing lights were red. Slow down in good time to stop at the line.'
               }
             },
             {
@@ -1137,9 +1138,9 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
               action:'speed-up',
               fault:{
                 level:'dangerous',
-                heading:'Response to signals - traffic lights',
-                title:'Sped up at a red light',
-                message:'The lights were red. Slow down to stop at the line.'
+                heading:'Pedestrian crossings',
+                title:'Sped up at a crossing',
+                message:'Someone was crossing. Speeding up to get through first puts them at risk.'
               }
             },
             {
@@ -1147,35 +1148,35 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
               id:'horn',
               action:'horn',
               fault:{
-                level:'feedback',
+                level:'serious',
                 heading:'Use of horn',
-                title:'Horn not needed',
-                message:'Use the horn only to warn others of your presence when they may not have seen you.'
+                title:'Horn at a pedestrian',
+                message:'Sounding the horn at someone crossing can startle them into a fall. Wait for them to cross.'
               }
             },
             {
               kind:'unsafe',
-              id:'red-light',
+              id:'line',
               action:'go',
               fault:{
                 level:'dangerous',
-                heading:'Response to signals - traffic lights',
-                title:'Went through a red light',
-                message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'
+                heading:'Pedestrian crossings',
+                title:'Drove on with someone crossing',
+                message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'
               }
             }
           ],
-          neutral:['mirror-left','mirror-right','look-right','look-left','mirror-interior'],
+          neutral:['mirror-left','mirror-right','look-right','look-left'],
           accepted:[
             ['mirror-interior','slow-down','give-way'],
-            ['mirror-interior','slow-down','look-right','give-way'],
             ['mirror-interior','slow-down','look-left','give-way'],
+            ['mirror-interior','slow-down','look-right','give-way'],
             ['mirror-interior','mirror-left','slow-down','give-way'],
-            ['mirror-interior','mirror-left','slow-down','look-right','give-way'],
-            ['mirror-interior','mirror-left','slow-down','look-left','give-way']
+            ['mirror-interior','mirror-left','slow-down','look-left','give-way'],
+            ['mirror-interior','mirror-left','slow-down','look-right','give-way']
           ],
           next:{wait:'clear',go:'clear'},
-          explain:'Interior mirror, then slow down: the lights were red. Wait at the line: the lights were red.'
+          explain:'Interior mirror, then slow down: the crossing lights were red. Wait: the pedestrian was on the crossing in front of you.'
         },
         {
           id:'clear',
@@ -1187,14 +1188,14 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
           rules:[
             {
               kind:'required',
-              id:'check-junction',
+              id:'check-crossing',
               anyOf:['look-right','look-left'],
               when:'go',
               fault:{
                 level:'minor',
-                heading:'Junctions - observation',
+                heading:'Pedestrian crossings',
                 title:'No check before going',
-                message:'Green means go only if the way is clear. Check the junction for anyone late through before you move off.'
+                message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'
               }
             },
             {
@@ -1203,14 +1204,14 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
               fault:{
                 level:'minor',
                 heading:'Progress - undue hesitation',
-                title:'Waited at a green light',
-                message:'The lights were green and the junction was clear: this was the time to go.'
+                title:'Waited at a clear crossing',
+                message:'The pedestrian was across and no one else was waiting: this was the time to go.'
               }
             }
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left, then go: the lights were green and the way was clear.'
+          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
         }
       ]
     }

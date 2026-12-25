@@ -34,6 +34,15 @@ function settle(d){
   const cx=(x0+x1)/2;for(let i=0;i<d.pos.length;i+=3){d.pos[i]-=cx;d.pos[i+1]-=y0}
   return {width:x1-x0,height:y1-y0,z0,z1};
 }
+/** The white house's window surrounds are painted a glaring green in the pack, and look torn against the wall: pale stone. */
+async function stoneTrim(file){
+  const {data,info}=await sharp(fs.readFileSync(file)).raw().toBuffer({resolveWithObject:true});
+  const {width:w,height:h,channels:c}=info,strip=[];
+  for(let y=Math.round(h*.452);y<h*.531;y++)for(let x=0;x<w*.69;x++){const i=(y*w+x)*c,l=Math.max(data[i],data[i+1],data[i+2]);if(l>12)strip.push([i,(data[i]+data[i+1]+data[i+2])/3])}
+  const low=Math.min(...strip.map(p=>p[1]).slice(0,5000)),high=Math.max(...strip.map(p=>p[1]).slice(0,5000))||1;
+  for(const [i,l] of strip){const k=Math.max(0,Math.min(1,(l-low)/(high-low||1)));data[i]=176+k*34;data[i+1]=172+k*33;data[i+2]=160+k*32}
+  await sharp(data,{raw:info}).webp({quality:88}).toFile(file);
+}
 const manifest={};
 // One GLB per house shape (the house and its mirror image, no picture: the finishes share it), and one picture per
 // finish. The app loads the picture itself, as plain colours.
@@ -43,6 +52,7 @@ for(const f of fs.readdirSync(path.join(src,'Models')).sort()){
   const shape=m[1].replace('terraced','terrace-').replace('cornerterrace','corner-'),key=shape+m[2];
   if(ONLY&&!ONLY.includes(key))continue;
   await sharp(path.join(src,'Textures',m[1]+m[2]+'_d.png')).resize(SIZE,SIZE).removeAlpha().webp({quality:82}).toFile(path.join(out,`${key}${process.env.SUFFIX??''}.webp`));
+  if(key==='terrace-6a')await stoneTrim(path.join(out,`${key}${process.env.SUFFIX??''}.webp`));
   if(shapes.has(shape)||process.env.SUFFIX)continue;
   shapes.add(shape);
   const a=soup(path.join(src,'Models',f)),bm=soup(path.join(src,'Models',f.replace('.FBX','m.FBX')));

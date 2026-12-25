@@ -2,6 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {decisionPath} from '../../src/decision/plan';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {withPassedTraffic} from '../../src/decision/passing';
+import {withStops} from '../../src/decision/stopLines';
 import {drive,loadScene,misplaced} from './decisionDrive';
 
 /**
@@ -16,7 +17,7 @@ const ROUTES=ALL_ROUTES.filter(r=>wanted.includes(r.id));
 (ROUTES.length?describe:describe.skip)('decision challenges practised on their own',()=>{
   for(const authored of ROUTES)it(`${authored.id}: every challenge comes as depicted`,async()=>{
     const {place,keepClear}=await loadScene(authored);
-    const route=withPassedTraffic(authored,()=>1,decisionPath(place,authored,keepClear));
+    const path=decisionPath(place,authored,keepClear),route=withPassedTraffic(withStops(place,authored,path),()=>1,path);
     const wrong:string[]=[];
     // (The first challenge starts where the route does: driven by decisionDrive.centre.test.ts.)
     for(let i=1;i<route.challenges.length;i++){

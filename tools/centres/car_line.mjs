@@ -19,13 +19,13 @@ const inside=(p,poly)=>{let h=false;for(let i=0,j=poly.length-1;i<poly.length;j=
 const SAY={kerb:'over the kerb',middle:'over the middle line',hatching:'on the hatched island',bollard:'too near a bollard',marker:'the marker is off the way driven'};
 /** The app's own modules this needs. */
 export async function lineKit(E){
-  const {placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
-  return {placeRoutePoints,routeParking,layoutRoundabouts,splitterOutline,G};
+  const {placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{withStops}=await E.L('/src/decision/stopLines.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
+  return {placeRoutePoints,withStops,routeParking,layoutRoundabouts,splitterOutline,G};
 }
 /** A find in words. */
 export const sayLine=f=>f.text??`${SAY[f.kind]??SAY[f.kind.replace('stands: ','')]} by ${f.most} m${f.length?` for ${f.length} m`:''} at p(${f.x},${f.z})`;
 /** What the car runs over on a route's way (`path`, planned with `clear` kept out of the way): one find a stretch. */
-export function carLine({placeRoutePoints,routeParking,layoutRoundabouts,splitterOutline,G},r,place,clear,path,ALL=false){
+export function carLine({placeRoutePoints,withStops,routeParking,layoutRoundabouts,splitterOutline,G},r,place,clear,path,ALL=false){
   const finds=[];
   const beside=[...clear,...routeParking(r)];
   if(!path)return [{route:r.id,challenge:'',kind:'no way',text:'no way planned'}];
@@ -33,10 +33,11 @@ export function carLine({placeRoutePoints,routeParking,layoutRoundabouts,splitte
   const roads=new Map(place.roads.map(q=>[q.id,q])),long=new Map();
   const lengthOf=q=>long.get(q)??long.set(q,cumOf(q.centreline).at(-1)).get(q);
   // The scenarios along the way: where each is said, stops and ends.
-  const points=placeRoutePoints(r,path),stops=[],spans=[];
-  for(const c of r.challenges){
+  // (Where the car stands: at its line. The marker is where the route has it.)
+  const points=placeRoutePoints(r,path),there=withStops(place,r,path),stood=placeRoutePoints(there,path),stops=[],spans=[];
+  for(const [n,c] of r.challenges.entries()){
     const a=points.get(c.instructAt);let end=a;
-    for(const st of c.stages){const p=c.place[st.id].pause.at,s=points.get(p);stops.push({c:c.id,st:st.id,s,off:dist(p,at(path,cum,s))});end=Math.max(end,s)}
+    for(const st of c.stages){const p=c.place[st.id].pause.at,s=stood.get(there.challenges[n].place[st.id].pause.at);stops.push({c:c.id,st:st.id,s,off:dist(p,at(path,cum,points.get(p)))});end=Math.max(end,s)}
     spans.push({c:c.id,a,b:end+25});
   }
   const whose=s=>(spans.findLast(x=>s>=x.a&&s<=x.b)??spans.findLast(x=>s>=x.a)??spans[0])?.c??'';
