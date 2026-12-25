@@ -1000,7 +1000,10 @@ export class Traffic implements SimModule{
       if(this.nodes[off]?.junction)options=options.filter(o=>!(o.road.oneway&&this.roadNodes.get(o.road)![1]===off&&roadLength(o.road)<SHORT_WAY_OUT));
     }
     // Never into a private way (a test centre's way in, built only for the drive that starts there).
-    options=options.filter(o=>!this.privateWay(o.road));
+    // (The road a drive starts on is a way on where it is the only one: a main road, as often as not. Cars stood at it as at a
+    // dead end, in front of the learner, one after another: Castle Douglas 1, Carlingwark Street.)
+    const open=options.filter(o=>!this.privateWay(o.road));
+    options=open.length?open:options.filter(o=>this.options.offLimits?.has(o.road.id));
     // Nor along a road one lane wide for both ways, where there is another way on (two meeting there are stuck).
     if(options.some(o=>!singleTrack(o.road)))options=options.filter(o=>!singleTrack(o.road));
     // Buses keep to the through roads where they can.
