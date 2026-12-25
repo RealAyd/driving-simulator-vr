@@ -173,7 +173,7 @@ import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
-import {frameQuestion,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
+import {bareRound,frameQuestion,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
 
@@ -3336,19 +3336,19 @@ export async function boot():Promise<void>{
       ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL})),
       ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:1.65}))];
     const seen=fromCar(vehicle.state,s,[...tall,...lightsInTheWay(lightPoles),...inTheWay(standing)]);
-    return frameQuestion(frame,seen.subject,free,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},seen.tall);
+    return frameQuestion(frame,seen.subject,free,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},seen.tall,bareRound(place,vehicle.state));
   };
   /** The framing of a decision: from behind the car, turned and raised. */
   const showFrame=(frame:Frame)=>{
     forwardView();
     if(!behind)setBehind(true);
-    const at=frame===decisionFrame?questionShot(frame):null;
+    const at=frame===decisionFrame||frame===COMMIT_FRAME?questionShot(frame):null;
     aimCamera(at?.yaw??frame.yaw,at?.pitch??frame.pitch,frame.shift,at);
   };
   /** The view while the mock test drives on: the driver's seat, or behind the car if chosen. */
   const driveView=()=>{forwardView();setBehind(decisionBehind);if(decisionBehind)aimCamera(0,null)};
   /** The picture while the lane and signal are chosen: from above and behind, the approach's lanes in view. */
-  const COMMIT_FRAME={yaw:0,pitch:58};
+  const COMMIT_FRAME:Frame={yaw:0,pitch:58,high:35};
   let lookTimer=0;
   /** The decision panel put away, with its picture and the look it was holding. */
   const clearDecisionPanel=()=>{clearTimeout(lookTimer);decisionFrame=null;decisionPanel.hide()};
@@ -3935,7 +3935,7 @@ export async function boot():Promise<void>{
     scene.render();
     perfOverlay?.end();
   });
-  window.addEventListener('resize',()=>{engine.resize();viewer.layout();if(decision?.frozen&&behind&&decisionFrame&&!decisionPanel.asked)showFrame(decisionFrame)});
+  window.addEventListener('resize',()=>{engine.resize();viewer.layout();if(decision?.frozen&&behind&&decisionFrame)showFrame(decisionPanel.asked?COMMIT_FRAME:decisionFrame)});
   // Turning the phone, or opening from the Home Screen, can report the new size only after the resize event: the
   // picture is resized whenever the canvas itself changes size, so it is never drawn small and stretched.
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>{engine.resize();viewer.layout()}).observe(canvas);

@@ -1,0 +1,74 @@
+// What a picture is made of, by looking along rays through the part of it that nothing covers: how much of the learner's car and
+// of the one asked about something stands before, what fills the picture near the camera, how large the one asked about is.
+// Measured, not weighed: src/decision/framing.ts chooses the camera, this says what came of it (frames.mjs, again.mjs).
+export const lens=(w,h)=>({halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*h/w)});
+/** The part of the picture the question's panel leaves free (main.ts questionShot), on a phone held upright and on its side, where the
+ * panel is on the right for some places. */
+export const screens=panel=>({upright:{w:432,h:768,free:{left:-1,right:1,bottom:.1,top:1-120/768}},side:{w:844,h:390,free:{left:panel==='right'?-1:2*381/844-1,right:panel==='right'?1-2*381/844:1,bottom:-1,top:1-120/390}}});
+const ACROSS=40,UP=30,NEAR=15;
+const CAR=[-.8,-.27,.27,.8].flatMap(x=>[-2,-1,0,1,2].flatMap(z=>[.35,.9,1.35].map(y=>({x,y,z}))));
+
+/** How far along a ray (from `e`, by `d`) it meets a box, and whether by its top; null: it does not. */
+function meets(e,d,t){
+  const c=t.c,s=t.s,x=e.x-t.x,z=e.z-t.z,o=[x*c+z*s,-x*s+z*c,e.y],v=[d.x*c+d.z*s,-d.x*s+d.z*c,d.y],lo=[-t.halfWidth,-t.halfDepth,t.from],hi=[t.halfWidth,t.halfDepth,t.height];
+  let a=0,b=Infinity,by=-1;
+  for(let i=0;i<3;i++){
+    if(Math.abs(v[i])<1e-9){if(o[i]<lo[i]||o[i]>hi[i])return null;continue}
+    let p=(lo[i]-o[i])/v[i],q=(hi[i]-o[i])/v[i];if(p>q)[p,q]=[q,p];
+    if(p>a){a=p;by=i}if(q<b)b=q;
+    if(a>=b)return null;
+  }
+  return {d:a,top:by===2};
+}
+/** The ground round the car, in its own frame, a letter a cell: road, pavement, paved, water or bare grass. */
+const CELL=1.5,REACH=24,GROUND={r:'road',p:'pavement',d:'paved',g:'grass'};
+export const groundOf=cells=>{const n=2*REACH+1,f=(x,z)=>GROUND[cells[(Math.round(z/CELL)+REACH)*n+Math.round(x/CELL)+REACH]]??'paved';f.cells=cells;return f};
+export function groundRound(place,car,surfaceAt,insidePolygon){
+  const far=(REACH+1)*CELL*1.5,areas=place.areas.filter(a=>{const xs=a.polygon.map(p=>p.x),zs=a.polygon.map(p=>p.z);return Math.min(...xs)<car.x+far&&Math.max(...xs)>car.x-far&&Math.min(...zs)<car.z+far&&Math.max(...zs)>car.z-far});
+  const cos=Math.cos(car.heading),sin=Math.sin(car.heading);let cells='';
+  for(let j=-REACH;j<=REACH;j++)for(let i=-REACH;i<=REACH;i++){
+    const u=i*CELL,v=j*CELL,p={x:car.x+u*cos-v*sin,z:car.z+u*sin+v*cos},s=surfaceAt(place,p.x,p.z);
+    if(s){cells+=s.kind==='carriageway'?'r':'p';continue}
+    const on=areas.filter(a=>insidePolygon(p,a.polygon)).map(a=>a.kind);
+    cells+=on.some(k=>['yard','parking','access','street','paved'].includes(k))?'d':on.length||place.ground!=='paved'?'g':'d';
+  }
+  return groundOf(cells);
+}
+const kind=(t,top)=>t.low&&t.thin?'rail':t.thin?'post':t.small?'thing':t.leaves?'tree':t.low?'fence':top||t.from>0?'roof':'wall';
+
+/**
+ * `q`: a question's {subject, tall, ground} in the car's own frame (`ground(x,z)`: 'road', 'pavement', 'paved' or 'grass'), `shot` its
+ * camera, `free` the part of the picture nothing covers, `usual` its lens; F: framing.ts.
+ */
+export function measure(F,q,shot,free,usual){
+  const lens=F.lensOf(shot,usual),e=F.shotEye(shot),f={x:shot.look.x-e.x,y:shot.look.y-e.y,z:shot.look.z-e.z},n=Math.hypot(f.x,f.y,f.z),flat=Math.hypot(f.x,f.z)||1e-9;
+  const r={x:-f.z/flat,z:f.x/flat},sin=f.y/n,cos=flat/n,u={x:-f.x/flat*sin,y:cos,z:-f.z/flat*sin},tx=Math.tan(lens.halfAcross),ty=Math.tan(lens.halfUp);
+  const at=q.subject.at,[foot,top]=q.subject.up??[.1,1.6],own=t=>t.small&&(Math.hypot(t.x,t.z)<=1||!q.subject.up&&Math.hypot(t.x-at.x,t.z-at.z)<=1);
+  const tall=q.tall.map(t=>({...t,c:Math.cos(t.heading),s:Math.sin(t.heading)}));
+  // Everything in the free part of the picture, by what it is.
+  const near=tall.filter(t=>Math.hypot(t.x-e.x,t.z-e.z)-Math.hypot(t.halfWidth,t.halfDepth)<NEAR);
+  const n2={sky:0,road:0,pavement:0,paved:0,grass:0,far:0,wall:0,roof:0,fence:0,rail:0,tree:0,post:0,thing:0},all=ACROSS*UP;
+  for(let i=0;i<ACROSS;i++)for(let j=0;j<UP;j++){
+    const X=(free.left+(free.right-free.left)*(i+.5)/ACROSS)*tx,Y=(free.bottom+(free.top-free.bottom)*(j+.5)/UP)*ty;
+    const d={x:f.x/n+r.x*X+u.x*Y,y:f.y/n+u.y*Y,z:f.z/n+r.z*X+u.z*Y},m=Math.hypot(d.x,d.y,d.z);d.x/=m;d.y/=m;d.z/=m;
+    let best=d.y<-1e-6?-e.y/d.y:Infinity,what=null;
+    for(const t of near){const h=meets(e,d,t);if(h&&h.d<best){best=h.d;what=kind(t,h.top)}}
+    // (Over the sky line, whatever stands there far off.)
+    if(best>NEAR)n2[d.y>0?'sky':'far']++;
+    else n2[what??q.ground(e.x+d.x*best,e.z+d.z*best)]++;
+  }
+  const before=(p,only)=>tall.some(t=>{if(own(t)||only&&!only(t))return false;const d={x:p.x-e.x,y:p.y-e.y,z:p.z-e.z},h=meets(e,d,t);return !!h&&h.d<.98&&h.d>0});
+  // (Of what is in the free part, how much is covered; whoever is out of it is not in the picture at all.)
+  const inside=p=>{const s=F.onScreen(e,shot.look,p,lens);return !!s&&s.x>=free.left&&s.x<=free.right&&s.y>=free.bottom&&s.y<=free.top};
+  const far=Math.hypot(at.x,at.z)||1,wide=q.subject.up?.3:.7,user=[-1,0,1].flatMap(k=>[.12,.5,.88].map(h=>({x:at.x-at.z/far*wide*k,y:foot+(top-foot)*h,z:at.z+at.x/far*wide*k})));
+  const share=(ps,only)=>+(ps.filter(p=>before(p,only)).length/ps.length).toFixed(2);
+  const lo=F.onScreen(e,shot.look,{...at,y:foot},lens),hi=F.onScreen(e,shot.look,{...at,y:top},lens),mid=F.onScreen(e,shot.look,{...at,y:(foot+top)/2},lens);
+  const pct=k=>+(n2[k]/all).toFixed(3);
+  // (Behind the learner's own car.)
+  const cs=CAR.map(p=>F.onScreen(e,shot.look,p,lens)).filter(Boolean),X=cs.map(p=>p.x),Y=cs.map(p=>p.y),behindCar=!!mid&&mid.x>Math.min(...X)&&mid.x<Math.max(...X)&&mid.y>Math.min(...Y)&&mid.y<Math.max(...Y);
+  return {
+    car:share(CAR),carBy:share(CAR,t=>t.small||t.thin),user:behindCar?1:share(user),userBy:share(user,t=>t.small||t.thin),out:+(user.filter(p=>!inside(p)).length/user.length).toFixed(2),
+    high:lo&&hi?+((hi.y-lo.y)/2).toFixed(4):0,edge:mid?+Math.min(mid.x-free.left,free.right-mid.x,mid.y-free.bottom,free.top-mid.y).toFixed(2):-1,
+    built:+(pct('wall')+pct('roof')+pct('fence')).toFixed(3),grass:pct('grass'),thing:pct('thing'),post:pct('post'),tree:pct('tree'),sky:pct('sky'),road:pct('road')
+  };
+}
