@@ -169,6 +169,8 @@ const NARROW=5.8;
 const BACK_SPEED=1.6,BACK_MAX=45;
 /** How many pieces of the way it came a car can back over (roads, and ways through junctions). */
 const CAME_BY=6;
+/** Two pieces further apart than this where it backs from one to the other (metres) do not meet. */
+const BACK_APART=.3;
 /** Parked cars this far ahead (metres) are passed: the car eases out this fast (m/s sideways) to clear them. */
 const PASS_AHEAD=24,SIDEWAYS=1.3;
 /** Behind its lane where the lane moves over, a car gains on it by this much (m/s). */
@@ -2900,13 +2902,7 @@ export class Traffic implements SimModule{
   }
   /** Back at the start of a piece of road, or of its way through a junction: on to the end of the one it came by. (Pieces of a few
    * metres are common at junctions: a bus half a metre on to its road had nowhere to back to. Brentwood 1, King's Road.) */
-  private backsOver(d:Driver):boolean{
-    const before=d.came?.[0];
-    if(!before)return false;
-    const turn=this.cameRound(d);
-    // (Off a corner: only along the curve it came round.)
-    return !turn||!!this.bending(d)&&!d.bend!.via;
-  }
+  private backsOver(d:Driver):boolean{return !!d.came?.length&&!d.bend?.via}
   /** The corner a car came round on to its road, if any: from the road before, by its way through the junction. */
   private cameRound(d:Driver):Bend|null{
     const [by,from]=d.came??[];
@@ -2940,7 +2936,13 @@ export class Traffic implements SimModule{
       const {from,to}=d.bend!,end=from.lengths.at(-1)!;
       d.s=end;d.lat+=laneAt(from,end)-laneAt(to,0);d.leg=from;d.upcoming=to;d.next=null;d.atLine=undefined;d.signal=this.signalFor(from,to);d.came=undefined;
     }
-    else if(d.s<.001&&this.backsOver(d))this.backOver(d);
+    else if(d.s<.001&&this.backsOver(d)){
+      const on={...d},pose=car.pose,at=pos;
+      this.backOver(d);this.place(d);
+      // (Not where the two do not meet, as off a corner it did not go round the way it is drawn: no further back than this.)
+      if(Math.hypot(car.pose.position.x-at.x,car.pose.position.z-at.z)>BACK_APART){Object.assign(d,on);d.came=undefined}
+      car.pose=pose;
+    }
     // (Back to where the curve it came round ends: along that from here.)
     else if(!this.bending(d)){
       const turn=this.cameRound(d);
