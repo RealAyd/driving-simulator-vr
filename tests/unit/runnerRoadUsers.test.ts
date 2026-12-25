@@ -75,6 +75,34 @@ describe('road users a question is about',()=>{
     expect(seen).toEqual([]);
   });
 
+  it('one in sight coming to a circle kept clear is not waved on into it, though it is on the way of the one asked about (Chertsey 2, the Knoll Road roundabout)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:70,z:-100},{x:-20,z:-100}];
+    const sent=(x:number)=>{
+      const ids:string[]=[],route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
+        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'cyclist',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'cyclist',at:at(0),delay:0}]}]};
+      const cyclist={started:true,present:true,travelled:0,speed:0,path,pose:{position:{x:70,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
+      drive(route,line(at(0),at(-400),40),{cyclist},go.id,3,()=>[{id:'traffic-1',x,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why:'junction kept clear'}],undefined,id=>ids.push(id));
+      return ids;
+    };
+    expect(sent(30)).toEqual([]);
+    expect(sent(10),'in it already').toEqual(['traffic-1']);
+    expect(sent(50),'well short of it').toEqual(['traffic-1']);
+  });
+
+  it("everyday traffic is told of the car's way through every circle in hand, however far on (East Kilbride 1, Markethill: one was let in 75 m ahead of the car, and met it there)",()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-150)}}},instructAt:at(-100),endAt:at(-260),quiet:[{x:0,z:-230,radius:20}],starts:[]}]};
+    const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,setSignal:still,say:still,freeze:still,finished:still,paused:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,line(at(0),at(-400),40),LEARNER_CAR,scene);
+    runner.begin(null);runner.update();
+    const ways=runner.waysAhead().map(q=>q.z);
+    expect(ways.some(z=>z<-245)).toBe(true);
+    expect(ways.some(z=>z<-205&&z>-215)).toBe(true);
+    expect(ways.some(z=>z<-255),'past the last circle').toBe(false);
+  });
+
   it('an everyday car stood in a circle to be kept clear goes before the learner can see it, and not after (Chelmsford 2, Waterhouse Lane)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...c}=from.challenges.find(q=>q.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=c.stages.at(-1)!,{when:__,lights:___,...place}=c.place[go.id]!;

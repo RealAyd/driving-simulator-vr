@@ -112,7 +112,7 @@ const across=([a,b,c,d]:readonly [Vec2,Vec2,Vec2,Vec2],tint:RGB)=>{
   const from=(p:Vec2,q:Vec2)=>{const l=Math.hypot(q.x-p.x,q.z-p.z)||1;return (e:Vec2)=>Math.abs((q.x-p.x)*(e.z-p.z)-(q.z-p.z)*(e.x-p.x))/l},out=from(a,b),in_=from(d,c);
   return (p:Vec2)=>{const o=out(p),i=in_(p);return mixed(OPEN_GROUND,tint,o+i>0?o/(o+i):1)};
 };
-const triangles=(ring:readonly Vec2[])=>{const t=triangulate(ring);return t.flatMap((_,i)=>i%3?[]:[[ring[t[i]!]!,ring[t[i+1]!]!,ring[t[i+2]!]!]])};
+const triangles=(ring:readonly Vec2[])=>{const t=triangulate(ring,true);return t.flatMap((_,i)=>i%3?[]:[[ring[t[i]!]!,ring[t[i+1]!]!,ring[t[i+2]!]!]])};
 
 /**
  * The areas cut into pieces by section and surface. `base`: the open ground's height; `above`: how much higher each kind

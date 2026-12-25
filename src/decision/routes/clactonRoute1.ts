@@ -334,7 +334,7 @@ export const CLACTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:476,z:259,radius:34},{x:503,z:244,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(523.3,231.1)},frame:{yaw:-15,pitch:28},state:'On Marine Parade East, past St Pauls Road.'},
+        approach:{pause:{kind:'moving',at:p(523.3,231.1)},frame:{yaw:-15,pitch:28},state:'On Marine Parade East.'},
         stopped:{pause:{kind:'stop',at:p(480.6,257.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

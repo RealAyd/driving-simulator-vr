@@ -89,11 +89,11 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // left (the Meadow Lane lights), where the blue car comes from.
       quiet:[{x:510,z:-1219,radius:22},{x:540,z:-1198,radius:30},{x:478,z:-1232,radius:28}],
       place:{
-        line:{pause:{kind:'stop',at:p(502.3,-1208.3)},when:{actor:'boulevard-car',at:p(522,-1209.4)},frame:{yaw:-70,pitch:32},
+        line:{pause:{kind:'stop',at:p(502.4,-1208.5)},when:{actor:'boulevard-car',at:p(522,-1209.4)},frame:{yaw:-70,pitch:32},
           state:'At the end of Gordon Road, at the edge of Station Boulevard.'},
-        left:{pause:{kind:'stop',at:p(502.3,-1208.3)},when:{actor:'lights-car',at:p(500.3,-1225.8)},frame:{yaw:60,pitch:32},
+        left:{pause:{kind:'stop',at:p(502.4,-1208.5)},when:{actor:'lights-car',at:p(500.3,-1225.8)},frame:{yaw:60,pitch:32},
           state:'Still at the end of Gordon Road.'},
-        clear:{pause:{kind:'stop',at:p(502.3,-1208.3)},when:{actor:'lights-car',at:p(538.4,-1201.9)},frame:{yaw:-30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(502.4,-1208.5)},when:{actor:'lights-car',at:p(538.4,-1201.9)},frame:{yaw:-30,pitch:32},
           state:'Still at the end of Gordon Road.'}
       },
       stages:[

@@ -479,12 +479,12 @@ it('a bus stop mapped on the road where a side road joins stands at the kerb, no
 });
 
 describe('things that stand on the road',()=>{
-  it('a wall or hedge the map runs across a road stops at each edge of it',()=>{
-    const l=place([{id:'far',footprint:box(-90,-80,-19,-11)}],{boundaries:[{kind:'wall',height:1.2,line:[{x:40,z:-20},{x:40,z:20}]},{kind:'hedge',height:1.4,line:[{x:60,z:-20},{x:60,z:-4}]},{kind:'wall',height:1,line:[{x:80,z:-2},{x:90,z:-2}]}]});
+  it('a wall or hedge the map runs across a road stops at the back of each pavement',()=>{
+    const l=place([{id:'far',footprint:box(-90,-80,-19,-11)}],{boundaries:[{kind:'wall',height:1.2,line:[{x:40,z:-20},{x:40,z:20}]},{kind:'hedge',height:1.4,line:[{x:60,z:-20},{x:60,z:-5.2}]},{kind:'wall',height:1,line:[{x:80,z:-2},{x:90,z:-2}]}]});
     const out=layoutTownscape(l)!,strips=out.strips.map(s=>[s.a,s.b]),length=(x:number)=>strips.filter(([a])=>Math.abs(a!.x-x)<.1).reduce((n,[a,b])=>n+Math.hypot(a!.x-b!.x,a!.z-b!.z),0);
-    for(const [a,b] of strips)for(let k=0;k<=1;k+=.02)expect(surfaceAt(l,a!.x+(b!.x-a!.x)*k,a!.z+(b!.z-a!.z)*k)?.kind).not.toBe('carriageway');
-    // (Both its ends are left, the hedge that never touches the road is whole, and nothing of the wall along it.)
-    expect(length(40)).toBeGreaterThan(32);expect(length(60)).toBeCloseTo(16);expect(strips.filter(([a])=>a!.x>79)).toHaveLength(0);
+    for(const [a,b] of strips)for(let k=0;k<=1;k+=.02)expect(surfaceAt(l,a!.x+(b!.x-a!.x)*k,a!.z+(b!.z-a!.z)*k)).toBeNull();
+    // (Both its ends are left, the hedge up to the pavement is whole, and nothing of the wall along the road.)
+    expect(length(40)).toBeGreaterThan(28);expect(length(60)).toBeCloseTo(14.8);expect(strips.filter(([a])=>a!.x>79)).toHaveLength(0);
     for(const c of out.colliders.filter(c=>c.id.startsWith('boundary')))expect(surfaceAt(l,c.position.x,c.position.z)?.kind).not.toBe('carriageway');
     expect(new Set(out.colliders.map(c=>c.id)).size).toBe(out.colliders.length);
   });
