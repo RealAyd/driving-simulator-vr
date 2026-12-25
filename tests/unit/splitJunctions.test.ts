@@ -35,6 +35,17 @@ describe('a side road where the map splits the main road',()=>{
     expect(lines(roads('High Street'))).toEqual([]);
     expect(lines(roads('High Street',{start:'give-way'}))).toEqual(['mouth-b-1-start']);
   });
+  it('not where the two halves of a road round a traffic island come together again: there is nobody to give way to',()=>{
+    // From the main road (or a roundabout) at the top, Mill Lane goes in on one side of the island and comes out on the
+    // other; below the island it is one road, both ways.
+    const roads=(ends?:object)=>place([{id:'mill-in',name:'Mill Lane',oneway:true,at:[[14,-30],[8,-14],[0,0]],ends},{id:'mill-out',name:'Mill Lane',oneway:true,at:[[0,0],[-8,-14],[-14,-30]]},{id:'mill',name:'Mill Lane',at:south}]);
+    expect(lines(roads())).toEqual([]);
+    expect(lines(roads({end:'give-way'}))).toEqual(['mouth-mill-in-end']);
+  });
+  it('but a one-way road into the side of a road that carries traffic both ways, or one way past it, still gives way',()=>{
+    for(const oneway of [false,true])
+      expect(lines(place([{id:'high-1',name:'High Street',at:west,oneway},{id:'high-2',name:'High Street',at:east,oneway},{id:'slip-1',name:'Mill Lane',oneway:true,at:[[-60,90],[-30,45],[0,0]]}])),String(oneway)).toEqual(['mouth-slip-1-end']);
+  });
   it('at a crossroads, only the roads that are not the one going through',()=>{
     const north:Point[]=[[0,-120],[0,-60],[0,0]];
     expect(lines(place([{id:'a-1',name:'High Street',at:west},{id:'a-2',name:'High Street',at:east},{id:'b-1',name:'Mill Lane',at:south},{id:'c-1',name:'Church Lane',at:north}])).sort())
