@@ -10,7 +10,10 @@ import data from './kerbClear.json';
  * (passing it left the car too near an oncoming one); birmingham-garretts-green-route-2 (-400.6, 353.8), just past where
  * the car pulls up (it stopped out in the road, a cyclist 0.8 m away); birmingham-south-yardley-route-1 (291.2, -620.3), at the
  * stop line of the Coventry Road lights (the car waited beside it, on the wrong side of the road); cardiff-llanishen-route-3
- * (-112.8, 343.8), opposite Lambourne Crescent (a bus passing the waiting car went through it).
+ * (-112.8, 343.8), opposite Lambourne Crescent (a bus passing the waiting car went through it); bodmin-route-1
+ * (-248.5, 111.9) and bodmin-route-3 (-437.8, -789.4), 12 to 15 m before a give way line (still out past it, the car waited astride the middle); enniskillen-route-1
+ * (633.4, -311.8), a speed limit sign's post the car's front corner caught on the mini-roundabout, and stood there for good;
+ * kirkcaldy-route-1 (-600.6, 550.9) and (-605.8, 552.8), which hid the pedestrian stepping out in Miller Street.
  * Where a parked car a few metres off had the car standing out over the middle at a line, at a pull-up or for someone crossing
  * (25 December 2026): huddersfield-route-1 (79.2, -272.8); birmingham-kingstanding-route-3 (-792.1, -766.5);
  * cambridge-brookmount-court-route-1 (-558.9, -215.4); chesterfield-route-2 (141.7, 142), (139.4, 147);

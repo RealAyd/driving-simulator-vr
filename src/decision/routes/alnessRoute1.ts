@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'b817-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-161.8,-200.9)},when:{actor:'b817-roundabout-car',at:p(-165.0,-228.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'b817-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-162.8,-199.9)},when:{actor:'b817-roundabout-car',at:p(-165.0,-228.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'high-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(539.4,-629.8)},when:{actor:'high-zebra-pedestrian',at:p(590.1,-625.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On High Street, the crossing just ahead.'}},
@@ -62,7 +62,7 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'b817-roundabout',
       turn:'right',
       title:'Roundabout, turn right (third exit)',
-      where:'Teaninich Avenue at the roundabout, right on to B817',
+      where:'Teaninich Avenue at the roundabout, right on to the B817',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-33.9,-78.4),
       starts:[{actor:'b817-roundabout-car',at:p(-33.9,-78.4),delay:0}],
@@ -70,8 +70,8 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-177,z:-216,radius:20},{x:-149,z:-188,radius:14},{x:8,z:-30,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(-141.7,-181.5)},frame:{yaw:0,pitch:22},state:'On Teaninich Avenue, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-161.8,-200.9)},when:{actor:'b817-roundabout-car',at:p(-165.0,-228.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-161.8,-200.9)},when:{actor:'b817-roundabout-car',at:p(-184.0,-196.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-162.8,-199.9)},when:{actor:'b817-roundabout-car',at:p(-165.0,-228.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-162.8,-199.9)},when:{actor:'b817-roundabout-car',at:p(-184.0,-196.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

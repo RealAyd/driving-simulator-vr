@@ -238,11 +238,11 @@ export const CHELTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Cromwell Road',
               message:'Look into Cromwell Road before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and nothing else was coming: this was the time to turn.'}}
+              message:'The blue car had turned in ahead of you and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Cromwell Road is clear, then turn: the blue car had gone by.'
+          explain:'Check Cromwell Road is clear, then turn: the blue car had turned in ahead of you.'
         }
       ]
     },

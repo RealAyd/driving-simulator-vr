@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the hedges on the corner hide Blackheath to the right until there.)
   'blackheath-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-546.61,1038.83)},when:{actor:'black-car',at:p(-578.1,1013.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Weir Lane.'}},
-  'mersea-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-879.41,184.61)},when:{actor:'zebra-pedestrian',at:p(-876,157.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'mersea-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-879.41,184.61)},when:{actor:'zebra-pedestrian',at:p(-874.9,157.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Mersea Road, the zebra crossing just ahead.'}},
   // (At the line: the houses on the corner hide Abbot's Road to the right until there.)
   'abbots-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-786.1,-767.56)},when:{actor:'abbot-car',at:p(-766.3,-786.3)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -71,7 +71,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'weir-car',name:'red car',colour:'#b91c1c',speed:11,path:pts(WEIR_CAR)},
     {id:'black-car',name:'black car',colour:'#1f2328',speed:10,path:pts(BLACK_CAR)},
     // Waiting at the Mersea Road zebra on the left, then across in front of the car.
-    {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-877,157],[-867.4,159.8]])},
+    {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-876,157.3],[-867.4,159.8]])},
     {id:'abbot-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ABBOT_CAR)}
   ],
   challenges:[

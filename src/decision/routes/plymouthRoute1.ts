@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Victoria Road. They are red.'}},
   'fletemoor-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-250.1,913.6)},when:{actor:'fletemoor-mini-car',at:p(-234.3,937.0)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the mini-roundabout.'}},
-  'roman-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(285.4,106.6)},when:{actor:'roman-zebra-pedestrian',at:p(283.7,55.8)},panel:'right',frame:{yaw:-20,pitch:44,shift:8},
+  'roman-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(285.4,106.6)},when:{actor:'roman-zebra-pedestrian',at:p(287,56.2)},panel:'right',frame:{yaw:-20,pitch:44,shift:8},
     state:'On Roman Way, the crossing just ahead.'}},
   'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-365.9,-801.0)},when:{actor:'centre-right-car',at:p(-382.5,-834.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into the test centre\'s road.'}}

@@ -113,11 +113,11 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'Look left too before you go: someone may be overtaking towards you, or walking across the way out.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The van had gone by and Arrowe Park Road was clear: this was the time to go.'}}
+              message:'The van had gone by and your side of Arrowe Park Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the van had gone by and Arrowe Park Road was clear.'
+          explain:'Look right and left again, then go: the van had gone by and your side of Arrowe Park Road was clear.'
         }
       ]
     },
