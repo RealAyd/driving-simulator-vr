@@ -93,8 +93,9 @@ export function inLaneAtLights(place:Location,path:Vec2[],beside:ReadonlyArray<V
       const wrong=(from:number,to:number)=>path.some((p,i)=>{
         const at=s[i]!-l.at,q=out[i]!,d=way(i);
         if(at<from||at>to||q===p)return false;
-        const now=room(q,d);
-        return now<0&&now<room(p,d)-.05||off(q,d)>off(p,d);
+        // (As it points there on the way as moved: into a sharp turn just beyond the line a corner was off the road by that. Loughborough 1.)
+        const u=out[Math.max(0,i-1)]!,v=out[Math.min(n,i+1)]!,step=Math.hypot(v.x-u.x,v.z-u.z)||1,points={x:(v.x-u.x)/step,z:(v.z-u.z)/step},now=room(q,points);
+        return now<0&&now<room(p,d)-.05||off(q,points)>off(p,d);
       });
       const sooner=(by:number,k:number|undefined)=>{l.off||=!k;return Math.max(LANE_EASE_LEAST,over(by)*(k??1))};
       const before=wrong(-l.from-l.into,0),after=wrong(0,LANE_AFTER+l.out);

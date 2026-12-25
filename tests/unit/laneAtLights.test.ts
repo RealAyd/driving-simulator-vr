@@ -72,8 +72,8 @@ describe('the lane the car waits in at the lights (the owner, 25 December 2026: 
   });
 
   // (The A10 at White Hart Lane is a few metres after a right turn into it, Ewell Road after a hairpin; York Road and Farnborough Road were
-  // driven between two lanes, and are narrower just past the line.)
-  it.each(['tottenham-1','leeds-old-fire-station-2','farnborough-2','tolworth-london-1'])('%s: at no line does the car stand over the line between two lanes, and no corner of it leaves the road for that',async id=>{
+  // driven between two lanes, and are narrower just past the line; Nottingham Road is left by a sharp turn just past it.)
+  it.each(['tottenham-1','leeds-old-fire-station-2','farnborough-2','tolworth-london-1','loughborough-1'])('%s: at no line does the car stand over the line between two lanes, and no corner of it leaves the road for that',async id=>{
     const route=DECISION_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,lines=lanesAt(place,path);
     expect(lines.length).toBeGreaterThan(1);
     expect(lines.filter(l=>l.over>0).map(l=>`${l.id} ${l.off.toFixed(2)}`)).toEqual([]);

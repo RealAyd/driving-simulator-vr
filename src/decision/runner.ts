@@ -168,6 +168,8 @@ const STREAM_RADIUS=24;
 const RETIRE_AFTER=25;
 /** Still held by it this long (seconds), the car backs up this far (metres) to make room. */
 const BACK_AFTER=12,BACK_DISTANCE=3.5;
+/** Having backed to make room, it is on its way again once this much (metres) further on than it stood. */
+const ON_AGAIN=2;
 /** On the way back, the junctions within this far ahead (metres) are kept clear. */
 const RETURN_CLEAR=90;
 /** Skip ahead (the learner's choice, on a long way between challenges): offered with more than SKIP_MIN path metres
@@ -330,7 +332,7 @@ export class DecisionRunner{
   skipped():void{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
-    this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
+    this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.backedFrom=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
     this.standing.clear();this.standAt.clear();this.actorStand.clear();
   }
 
@@ -359,7 +361,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.backedFrom=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     if(only)this.assist.placedAt(this.startS(only));
@@ -572,6 +574,8 @@ export class DecisionRunner{
   private stuckTime=0;
   /** Backing up to here (path metres) to make room, or null. */
   private backTo:number|null=null;
+  /** How far along it stood as it last did; null once it is on its way again. */
+  private backedFrom:number|null=null;
 
   /** Anything just behind the car (the way it would back): a road user, background traffic. */
   private blockedBehind(s:number):boolean{
@@ -615,11 +619,15 @@ export class DecisionRunner{
       this.heldFor=by&&by===this.heldWho&&car0.speed<.1?this.heldFor+1/60:0;this.heldWho=by;
       if(by&&this.heldFor>WAVE_AFTER&&!this.waved){this.scene.waveOn?.(by);this.waved=true}
       // Still face to face a while later (it cannot get by either): the car backs up a little to make room.
-      if(by&&this.heldFor>BACK_AFTER){this.scene.waveOn?.(by);this.backTo=this.carS()-BACK_DISTANCE;this.heldFor=0;this.waved=false}
+      if(by&&this.heldFor>BACK_AFTER){this.scene.waveOn?.(by);this.backTo=this.carS()-BACK_DISTANCE;this.backedFrom=Math.max(this.backedFrom??0,this.carS());this.heldFor=0;this.waved=false}
       if(!by&&car0.speed>1)this.waved=false;
+      // (On its way again: not coming up once more after backing to make room, to stand before the same one. Counted from anew
+      // each time, the two stood there, it backing and coming up, for good: Norwich Peachman Way 1, Atherton 2.)
+      const on=car0.speed>1&&(this.backedFrom===null||this.carS()>this.backedFrom+ON_AGAIN);
+      if(on)this.backedFrom=null;
       // Stuck with it longer still (no room behind to back into either): as a last resort it turns off, rather than
       // the test standing still for good.
-      if(by){this.stuckTime=by===this.stuckWho?this.stuckTime+1/60:0;this.stuckWho=by}else if(car0.speed>1){this.stuckTime=0;this.stuckWho=''}
+      if(by){this.stuckTime=by===this.stuckWho?this.stuckTime+1/60:0;this.stuckWho=by}else if(on){this.stuckTime=0;this.stuckWho=''}
       if(by&&this.stuckTime>RETIRE_AFTER){this.scene.retire?.(by);this.stuckTime=0}
       // (One itself waiting for one of the route's own road users, standing (a car waiting at a junction's mouth, for the
       // car): neither goes; it turns off too, as a last resort.)
@@ -630,16 +638,16 @@ export class DecisionRunner{
       // (Counted until the car moves on: one creeping to and fro, now and then not waiting as such, still counts.)
       if(forActor&&held!==this.actorStuckWho){this.actorStuckWho=held;this.actorStuck=0}
       else if(this.actorStuckWho&&held===this.actorStuckWho)this.actorStuck+=1/60;
-      if(car0.speed>1){this.actorStuck=0;this.actorStuckWho=''}
+      if(on){this.actorStuck=0;this.actorStuckWho=''}
       if(this.actorStuckWho&&this.actorStuck>RETIRE_AFTER){this.scene.retire?.(this.actorStuckWho);this.actorStuck=0;this.actorStuckWho=''}
       // (Held by background traffic, standing, a long while whatever it waits for (a jam of traffic at a junction ahead):
       // the one holding it turns off as a last resort, rather than the test standing still for good. Counted from when
       // the car stopped, whoever holds it: two in a knot, holding it by turns, otherwise restarted the count, and the car
       // stood on past it: Avonmouth 2, pattern 14.)
-      if(held&&car0.speed<.1){this.jamTime+=1/60;this.jamWho=held}else if(car0.speed>1){this.jamTime=0;this.jamWho=''}
+      if(held&&car0.speed<.1){this.jamTime+=1/60;this.jamWho=held}else if(on){this.jamTime=0;this.jamWho=''}
       if(this.jamWho&&this.jamTime>JAM_AFTER){this.scene.retire?.(this.jamWho);this.jamTime=0;this.jamWho=''}
       // (Held standing by traffic, whoever holds it from one moment to the next: counted until the car moves on.)
-      this.streamTime=held&&car0.speed<.1?this.streamTime+1/60:car0.speed>1?0:this.streamTime;
+      this.streamTime=held&&car0.speed<.1?this.streamTime+1/60:on?0:this.streamTime;
     }
     // A background road user stood a while blocked by, face to face with, or waiting to cross one of the route's own
     // (each waiting for the other, as on a narrow road or across a junction): it turns off, so the moment depicted still
