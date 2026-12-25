@@ -284,7 +284,8 @@ const CLEARING_SPEED=1;
 const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=Math.PI/5;
 /** Traffic going away from the car and this far from it (metres) has driven off. */
 const DRIVEN_OFF=14;
-/** Longest wait at a line for those about to come across the car's way (seconds). */
+/** Longest wait at a line for those about to come across the car's way (seconds): kept back until now, they come one behind another
+ * (Aylesbury 2, Thame Road: for 9 s), and after CLEARING the next was at the car's nose. */
 const ACROSS_WAIT=25;
 /** At a roundabout's line the car's middle is no further than this from the edge of the ring (metres). */
 const AT_RING=12;
