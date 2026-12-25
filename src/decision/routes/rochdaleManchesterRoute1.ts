@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'kingsway-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(22.0,395.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the Kingsway lights on Moss Bridge Road. They are red.'}},
   'milnrow-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(473.9,-529.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the Milnrow Road lights on Kingsway. They are red.'}},
   'milnrow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(239.8,-530.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(215.9,-525.4)},panel:'right',frame:{yaw:0,pitch:48,shift:4},state:'On Milnrow Road, the signal crossing ahead. It is red.'}},
-  'channing-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-291.3,80.7)},when:{actor:'channing-car',at:p(-309.8,92.3)},frame:{yaw:-60,pitch:40,shift:-4},state:'At the end of Church Road, at the edge of Channing Street.'}},
+  'channing-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-290,80.3)},when:{actor:'channing-car',at:p(-309.8,92.3)},frame:{yaw:-60,pitch:40,shift:-4},state:'At the end of Church Road, at the edge of Channing Street.'}},
   'vavasour-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-87.5,204.2)},when:{actor:'mini-car',at:p(-76.5,225.7)},frame:{yaw:-60,pitch:40,shift:-4},state:'At the give way line of the mini-roundabout.'}}
 };
 
@@ -406,8 +406,8 @@ export const ROCHDALE_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:-289,z:88,radius:14},{x:-320,z:95,radius:18},{x:-262,z:80,radius:14},{x:-222,z:190,radius:22},{x:-190,z:210,radius:22},{x:-150,z:210,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-299.6,62.5)},frame:{yaw:0,pitch:22},state:'On Church Road, Channing Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-291.3,80.7)},when:{actor:'channing-car',at:p(-309.8,92.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-291.3,80.7)},when:{actor:'channing-car',at:p(-263.5,79.8)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-290,80.3)},when:{actor:'channing-car',at:p(-309.8,92.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-290,80.3)},when:{actor:'channing-car',at:p(-263.5,79.8)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

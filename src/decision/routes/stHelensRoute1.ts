@@ -474,7 +474,7 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the stretch before it; and the end of Higher Parr Street on Park Road.
       quiet:[{x:512,z:-84,radius:24},{x:490,z:-74,radius:18},{x:654,z:-94,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(472.5,-64.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(472.5,-64.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(503.7,-81.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(511.8,-87.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(503.7,-81.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(514.8,-80)},frame:{yaw:0,pitch:30},

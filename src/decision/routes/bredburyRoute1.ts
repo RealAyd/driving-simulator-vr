@@ -278,7 +278,7 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Stockport Road East ahead, and Lower Bents Lane, whose traffic crosses in front.
       quiet:[{x:315,z:270,radius:22},{x:350,z:255,radius:24},{x:330,z:290,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(257.7,282.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(257.7,282.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(301,270.8)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(301,270.8)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

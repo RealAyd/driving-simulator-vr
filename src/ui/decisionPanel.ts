@@ -52,7 +52,7 @@ export class DecisionPanel{
     byId('decision-undo').addEventListener('click',()=>{if(this.flash||this.asking)return;this.undo();this.render()});
     byId('decision-continue').addEventListener('click',()=>{this.hide();this.hooks.continue()});
     // Hidden to see the whole road while paused; the tab on the left brings it back.
-    byId('decision-replay').addEventListener('click',()=>{if(this.at)this.hooks.replay(this.at.challenge.instruction)});
+    byId('decision-replay').addEventListener('click',()=>{if(this.at)this.hooks.replay(this.at.challenge.still??this.at.challenge.instruction)});
     byId('decision-minimise').addEventListener('click',()=>this.minimise(true));
     byId('decision-expand').addEventListener('click',()=>this.minimise(false));
     for(const b of byId('decision-commit').querySelectorAll<HTMLButtonElement>('button[data-lane],button[data-signal]'))
@@ -78,7 +78,7 @@ export class DecisionPanel{
   show(at:PausedAt,practice:boolean):void{
     this.at=at;this.practice=practice;this.sequence=[];this.counts=[];
     byId('decision-step').textContent=practice?'Practice':`Scenario ${at.index+1} of ${at.of}`;
-    byId('decision-instruction').textContent=`“${at.challenge.instruction}”`;
+    byId('decision-instruction').textContent=`“${at.challenge.still??at.challenge.instruction}”`;
     byId('decision-state').textContent=at.place.state;
     byId('decision-after').hidden=true;byId('decision-choose').hidden=false;
     // At a junction's first decision: the lane and the signal, asked once the mirrors are chosen.

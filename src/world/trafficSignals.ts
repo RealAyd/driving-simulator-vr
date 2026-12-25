@@ -34,6 +34,8 @@ const CYCLE_MOST=2*(RED_AMBER+GREEN.junction+AMBER+ALL_RED)+PEOPLE.junction,MIN_
 
 /** A held set's every stop green. */
 const ALL_GREEN=-2;
+/** Two ways into a set face each other when their headings are more than this far apart (cosine: 120°). */
+const FACING=-.5;
 
 interface Segment{until:number;stage:number;aspect:Aspect}
 
@@ -88,36 +90,42 @@ export class TrafficSignals implements SimModule{
     this.update();
   }
 
-  /** A set held showing green for one approach (a decision test's lights: the moment depicted), by set. */
-  private readonly held=new Map<number,number>();
+  /** The stages a held set shows green (a decision test's lights: the moment depicted), by set. */
+  private readonly held=new Map<number,number[]>();
 
   /**
    * Holds the lights whose stop line is nearest `at` (within 15 m) on green for that approach and red for the rest of
    * its set (or red for all of it: people crossing; or green for all of it: a set of crossings no one is using), until
-   * released (null releases it). `others`: stop lines in other sets, green for a road user on its way (never the set
-   * held at `at`). Each call replaces the last.
+   * released (null releases it). `others`: stop lines in other sets, green for a road user on its way; in the set held
+   * at `at`, only one facing it. Each call replaces the last.
    */
   hold(at:{x:number;z:number}|null,aspect:'green'|'red'|'all-green'='green',others:ReadonlyArray<{x:number;z:number}>=[]):void{
     this.held.clear();
     // (Red: every stop of the set red, as while people cross. All green: no one crossing anywhere in it.)
     const own=at&&this.nearest(at);
-    if(own)this.held.set(own.set,aspect==='red'?-1:aspect==='all-green'?ALL_GREEN:own.stage);
-    for(const p of others){const b=this.nearest(p);if(b&&!this.held.has(b.set))this.held.set(b.set,b.stage)}
+    if(own)this.held.set(own.set,[aspect==='red'?-1:aspect==='all-green'?ALL_GREEN:own.stage]);
+    for(const p of others){
+      const b=this.nearest(p),green=b&&this.held.get(b.set);
+      if(b&&!green)this.held.set(b.set,[b.stage]);
+      // (Coming the other way as the car waits to turn right, on a road not quite in line with the car's, it stood at red:
+      // Grantham 2, Springfield Road.)
+      else if(b&&green&&own&&b.set===own.set&&aspect==='green'&&Math.cos(b.heading-own.heading)<FACING)green.push(b.stage);
+    }
     this.update();
   }
 
-  private nearest(at:{x:number;z:number}):{set:number;stage:number}|null{
-    let best:{set:number;stage:number}|null=null,least=15;
+  private nearest(at:{x:number;z:number}):{set:number;stage:number;heading:number}|null{
+    let best:{set:number;stage:number;heading:number}|null=null,least=15;
     this.sets.forEach((set,k)=>set.stops.forEach((st,i)=>{
       const d=Math.hypot(st.lane.x-at.x,st.lane.z-at.z);
-      if(d<least){least=d;best={set:k,stage:set.stages[i]!}}
+      if(d<least){least=d;best={set:k,stage:set.stages[i]!,heading:st.heading}}
     }));
     return best;
   }
 
   /** The state of every stop now. */
   private update(){
-    for(const [k,stage] of this.held){const set=this.sets[k]!;set.stops.forEach((stop,i)=>{stop.state=stage===ALL_GREEN||set.stages[i]===stage?'green':'red'})}
+    for(const [k,green] of this.held){const set=this.sets[k]!;set.stops.forEach((stop,i)=>{stop.state=green.includes(ALL_GREEN)||green.includes(set.stages[i]!)?'green':'red'})}
     for(const [k,set] of this.sets.entries()){
       if(this.held.has(k))continue;
       const t=(this.time+set.offset)%set.cycle;

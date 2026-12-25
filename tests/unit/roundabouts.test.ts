@@ -27,6 +27,19 @@ describe('roundabouts',()=>{
     b.footprint=[{x:at.x-9,z:at.z-9},{x:at.x+9,z:at.z-9},{x:at.x+9,z:at.z+9},{x:at.x-9,z:at.z+9}];
     expect(there(block)).toBeUndefined();
   });
+  it('are found where an exit has the ring\'s own name, where long, cut through, or with a piece missing; one-way streets that close are not',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const rings=(scene:string)=>roundaboutRings(parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location) as Location);
+    const at=(scene:string,x:number,z:number)=>rings(scene).find(r=>Math.hypot(r.position.x-x,r.position.z-z)<6);
+    // (How many pieces of road each is: none stepped over, none of an exit's.)
+    for(const [scene,x,z,pieces] of [['elgin-route-1',-517,545,8],['dundee-route-1',-242,274,8],['swindon-route-1',-497,-379,8],
+      ['haddington-route-1',-241,-207,9],['nelson-route-1',-332,-1042,10],['skegness-route-1',645,289,1],['enfield-innova-route-4',1580,-911,4],
+      ['middlesbrough-route-1',-906,-408,10],['enniskillen-route-1',-1029,569,6],['aberdeen-north-route-1',426,-190,8]] as const)
+      expect(at(scene,x,z)?.roads.size,scene).toBe(pieces);
+    // Two dual carriageways crossing; the way round by the sea front; a town centre's one-way system.
+    for(const [scene,x,z] of [['wellingborough-route-1',589,790],['weston-super-mare-route-1',-569,-413],['stevenage-route-1',52,-310]] as const)
+      expect(at(scene,x,z),scene).toBeUndefined();
+  });
   it('are wide, one junction with numbered exits, and the way round stays on the road',async()=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync,readdirSync}=await node('node:fs');
     const files=(readdirSync('public/centres') as string[]).filter(f=>f.endsWith('.json.gz')).sort();

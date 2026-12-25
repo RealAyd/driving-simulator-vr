@@ -125,8 +125,8 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'bridport-crossing',
       title:'Pedestrian crossing',
-      where:'Bridport Road, the signal crossing',
-      instruction:'At the roundabout, follow the road ahead, please.',
+      where:'Bridport Road, second exit at the St John Way roundabout, the signal crossing past it',
+      instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(893.0,82.8),
       starts:[{actor:'bridport-crossing-pedestrian',at:p(949.7,77.0),delay:0}],
       lights:p(1015.5,85.6),

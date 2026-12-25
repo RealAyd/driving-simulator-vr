@@ -413,7 +413,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Kiln Road on the way to it.
       quiet:[{x:187,z:246,radius:34},{x:232,z:254,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(229.3,243.1)},frame:{yaw:-15,pitch:28},state:'On Leeswood Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(229.3,243.1)},frame:{yaw:-15,pitch:28},state:'On Leeswood Road.'},
         stopped:{pause:{kind:'stop',at:p(186.4,245.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -522,7 +522,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Arrowe Park Road to the right (north), where the grey car comes from, and to the left.
       quiet:[{x:-112,z:288,radius:20},{x:-121,z:255,radius:24},{x:-104,z:316,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-81.7,286.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Leeswood Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-81.7,286.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Leeswood Road.'},
         line:{pause:{kind:'stop',at:p(-100.5,289.5)},when:{actor:'emerge-car',at:p(-115.2,268.3)},frame:{yaw:-60,pitch:28},state:'At the end of Leeswood Road.'},
         clear:{pause:{kind:'stop',at:p(-100.5,289.5)},when:{actor:'emerge-car',at:p(-102,311.1)},frame:{yaw:-20,pitch:28},state:'Still at the end of Leeswood Road.'}
       },
