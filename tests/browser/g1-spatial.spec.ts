@@ -79,6 +79,8 @@ test('G1: road sits under the car, kerb raises it, and braking from 30 mph stops
     const tick=(t:number)=>{const c=dp.vehicle();log.push({t,speed:c.speed,x:c.position.x,z:c.position.z,brake:dp.lastControls()?.brake??0});if(c.speed>0||log.length<3)requestAnimationFrame(tick)};
     requestAnimationFrame(tick);
   });
+  // (A frame logged before the brake: frames can be a second apart.)
+  await page.waitForFunction(()=>(window as any).__brakeLog.length>0);
   await page.keyboard.up('KeyW');
   await page.keyboard.down('Space');
   await page.waitForFunction(()=>(window as any).__drivingPractice.vehicle().speed===0,null,{timeout:60_000});

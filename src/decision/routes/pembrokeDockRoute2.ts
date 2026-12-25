@@ -201,7 +201,8 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       where:'Admiralty Way at the mini-roundabout, left into Meyrick Owen Way',
       instruction:'At the mini-roundabout, turn left, please.',
       instructAt:p(-775.72,236.72),
-      starts:[{actor:'whites-car',at:p(-775.72,236.72),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'whites-car',at:p(-786.2,278.3),delay:0}],
       endAt:p(-761.19,333.29),
       // The mini-roundabout, Whites Farm Way to the right, where the red car comes from, and Melville Terrace, where it goes.
       quiet:[{x:-800,z:326,radius:16},{x:-840,z:314,radius:30},{x:-808,z:360,radius:22},{x:-770,z:332,radius:18}],
@@ -406,7 +407,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       where:'Meyrick Owen Way at the Admiralty Way mini-roundabout, right into Admiralty Way',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-724.75,346.97),
-      starts:[{actor:'admiralty-car',at:p(-724.75,346.97),delay:0}],
+      starts:[{actor:'admiralty-car',at:p(-667.5,364.2),delay:0}],
       endAt:p(-784.34,258.66),
       // The mini-roundabout, Admiralty Way to the right, where the blue car comes from, and Melville Terrace, where it goes.
       quiet:[{x:-800,z:326,radius:16},{x:-790,z:285,radius:28},{x:-808,z:360,radius:22},{x:-840,z:314,radius:24}],

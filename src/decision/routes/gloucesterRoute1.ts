@@ -63,7 +63,8 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Falcon Close at the Merlin Drive roundabout, right on to Merlin Drive',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(74.8,-524.9),
-      starts:[{actor:'merlin-roundabout-car',at:p(159.1,-510.5),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'merlin-roundabout-car',at:p(73.5,-518.8),delay:0}],
       endAt:p(146.5,-574.8),
       quiet:[{x:111,z:-591,radius:16},{x:95,z:-559,radius:14}],
       place:{

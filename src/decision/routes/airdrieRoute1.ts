@@ -323,15 +323,15 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic coming along Alexander Street from the right is the nearest, and you cross its lane.'}},
+              message:'Look right first: the traffic coming from the right is the nearest, and you cross its lane.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Alexander Street from the right was close. The examiner had to stop the car.'}},
+              message:'The white car coming from the right was close. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Alexander Street from the right was close.'
+          explain:'Give way: the white car coming from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

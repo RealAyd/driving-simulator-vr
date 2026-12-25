@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick,openSettings} from './home';
+import {driving,pick,openSettings} from './home';
 
 // Phone-sized landscape viewport with touch, like an iPhone 14 Pro Max.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
@@ -59,6 +59,7 @@ test('G4: tilt on the exercise screen: enable, live status, calibrate, then the 
 
   await lean(page,12);
   await page.click('#start-practice');
+  await driving(page);
   await expect(page.locator('#hud-tilt')).toBeVisible();
   await expect(page.locator('[data-hold=left]')).toBeVisible();   // fallback
   for(let i=0;i<8;i++){await lean(page,12);await page.waitForTimeout(50)}
@@ -127,6 +128,7 @@ test('G4: with no sensor readings, tilt says so, cannot be calibrated, and the S
   await expect(page.locator('#tilt-readings')).toHaveText('no readings');
   await expect(page.locator('#tilt-calibrate')).toBeDisabled();
   await page.click('#start-practice');
+  await driving(page);
   await expect(page.locator('#hud-tilt-state')).toHaveText('no tilt: use Steer');
   await page.locator('[data-hold=left]').dispatchEvent('pointerdown');
   await expect.poll(async()=>(await read(page,'vehicle()')).steerAngle).toBeLessThan(-.1);

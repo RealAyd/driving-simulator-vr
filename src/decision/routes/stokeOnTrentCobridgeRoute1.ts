@@ -62,7 +62,7 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       where:'Elder Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(156.6,-138),
-      starts:[{actor:'cyclist',at:p(156.6,-138),delay:0}],
+      starts:[{actor:'cyclist',at:p(175.8,-99.8),delay:0}],
       endAt:p(190.6,-51.9),
       selfCancel:false,
       quiet:[{x:190,z:-52,radius:36}],
@@ -118,7 +118,7 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       where:'Elder Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(190.6,-51.9),
-      starts:[{actor:'cyclist',at:p(156.6,-138),delay:0}],
+      starts:[{actor:'cyclist',at:p(175.8,-99.8),delay:0}],
       endAt:p(195.4,-17.2),
       quiet:[{x:190,z:-52,radius:42}],
       place:{
