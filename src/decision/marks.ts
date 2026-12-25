@@ -39,14 +39,14 @@ const MARKS:ReadonlyArray<{what:string;level:FaultLevel;fits:(q:Slip)=>boolean}>
     fits:q=>never(q)==='look-right'&&!q.challenge.lights&&ROUNDABOUT.test(q.challenge.title??'')},
   {what:'turns, leaves a roundabout or moves off without a signal at all',level:'serious',
     fits:q=>/^signal-(?:left|right)$/.test(never(q)??'')&&!!q.challenge.turn&&!PULL_UP.test(q.challenge.id)},
-  {what:'moves off, or goes over a mini-roundabout, without ever looking in the interior mirror',level:'serious',
-    fits:q=>never(q)==='mirror-interior'&&(MOVE_OFF.test(q.challenge.id)||!q.challenge.turn&&/mini-roundabout/i.test(q.challenge.title??''))},
-  {what:'signals both ways with no turn to make',level:'serious',
-    fits:q=>isSignal(q)&&!askedSignals(q.challenge).length&&SIGNALS.every(s=>q.done.has(s))},
-  {what:'signals with no turn to make',level:'minor',
-    fits:q=>isSignal(q)&&!askedSignals(q.challenge).length},
-  {what:'signals the wrong way, then puts it right',level:'minor',
-    fits:q=>isSignal(q)&&askedSignals(q.challenge).some(s=>q.after.includes(s))}
+  {what:'moves off without ever looking in the interior mirror, someone coming up behind',level:'serious',
+    fits:q=>never(q)==='mirror-interior'&&MOVE_OFF.test(q.challenge.id)},
+  {what:'signals both ways, and the wrong one last',level:'serious',
+    fits:q=>isSignal(q)&&SIGNALS.every(s=>q.done.has(s))&&!askedSignals(q.challenge).some(s=>q.after.includes(s))},
+  {what:'signals the wrong way, or with no turn to make',level:'minor',
+    fits:isSignal},
+  {what:'looks in a door mirror first, then the interior one',level:'feedback',
+    fits:q=>q.rule.kind==='before'&&/^mirror-(?:left|right)$/.test(q.rule.action)&&q.rule.needs.every(n=>n==='mirror-interior'&&q.after.includes(n))}
 ];
 
 export const levelOf=(q:Slip):FaultLevel=>q.rule.fault.level==='feedback'?'feedback':MARKS.find(m=>m.fits(q))?.level??q.rule.fault.level;
@@ -76,22 +76,25 @@ export function missedBy(rule:StageRule,pressed:readonly string[]):{missed?:read
   return never.length&&!(rule.kind==='before'&&rule.any&&never.length<needs.length)?{missed:never}:{};
 }
 
+/** What makes two minor faults the same one, whatever a set calls them: the interior mirror missed, a signal the wrong way, or the rule. */
+const WRONG_SIGNAL=/^(?:wrong-signal|signal-(?:left|right))$/;
+const same=(f:RecordedFault)=>f.missed?.includes('mirror-interior')?'mirror-interior':WRONG_SIGNAL.test(f.ruleId)?'wrong-signal':f.ruleId;
+
 /**
  * What a question's faults count for, after all marked so far in the drive (`before`). One slip counts once in a scenario: a check never
- * made is said once in a question, at its worst (but a signal given without it is a slip of its own), and a minor one is only a reminder in
- * the scenario's next question. The same minor in a third scenario is serious.
+ * made is said once in a question, at its worst, and a minor one is only a reminder in the scenario's next question, or where the signal
+ * given without it is marked already. The same minor in a third scenario is serious.
  */
 export function counted(faults:readonly RecordedFault[],before:readonly RecordedFault[]):RecordedFault[]{
   const about=(f:RecordedFault)=>f.missed??[f.ruleId],worst=faults.filter(f=>f.level==='serious'&&f.missed),here=new Set(worst.flatMap(about));
   return faults.flatMap((f):RecordedFault[]=>{
     if(worst.some((w,i)=>worst.indexOf(f)>i&&about(f).every(k=>about(w).includes(k))))return [];
     if(f.level!=='minor')return [f];
-    const earlier=new Set(before.filter(b=>b.challengeId===f.challengeId&&b.stageId!==f.stageId&&b.level!=='feedback').flatMap(about));
-    const signal=/signal/.test(f.ruleId);
-    if(!signal&&about(f).every(k=>here.has(k)))return [];
-    if(!signal)about(f).forEach(k=>here.add(k));
-    if(about(f).every(k=>earlier.has(k)))return [{...f,level:'feedback'}];
-    return before.filter(b=>b.ruleId===f.ruleId&&b.level!=='feedback').length>=SAME_AGAIN-1
-      ?[{...f,level:'serious',message:`${f.message} The third time in this drive.`}]:[f];
+    if(about(f).every(k=>here.has(k)))return f.ruleId===INTERIOR.id?[{...f,level:'feedback'}]:[];
+    about(f).forEach(k=>here.add(k));
+    if(before.some(b=>b.challengeId===f.challengeId&&b.stageId!==f.stageId&&b.level!=='feedback'&&about(f).every(k=>about(b).includes(k))))return [{...f,level:'feedback'}];
+    const scenarios=new Set(before.filter(b=>b.level!=='feedback'&&same(b)===same(f)).map(b=>b.challengeId));
+    scenarios.delete(f.challengeId);
+    return scenarios.size>=SAME_AGAIN-1?[{...f,level:'serious',message:`${f.message} The third time in this drive.`}]:[f];
   });
 }

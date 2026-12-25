@@ -25,13 +25,14 @@ describe('how much each slip counts',()=>{
     }
     expect(nobody).toBeGreaterThan(50);expect(somebody).toBeGreaterThan(100);
   });
-  it('a signal: not needed, a minor; the wrong way and put right, a minor; the wrong way and left, serious',()=>{
+  it('a signal: not needed, or the wrong way, a minor; the turn never signalled, or both ways and the wrong one last, serious',()=>{
     const turn=find('brentwood-1/king-edward-emerge'),st=turn.stages[0]!,right=st.accepted[0]!;
     const wrong=turn.turn==='left'?'signal-right':'signal-left',at=right.indexOf(`signal-${turn.turn}`);
     expect(at).toBeGreaterThan(0);
     const level=(seq:string[])=>assessStage(turn,st.id,seq).faults.filter(f=>f.level!=='feedback').map(f=>f.level);
     expect(level([...right.slice(0,at),wrong,...right.slice(at)])).toEqual(['minor']);
     expect(level(right.map(a=>a===`signal-${turn.turn}`?wrong:a))).toContain('serious');
+    expect(level([...right.slice(0,at+1),wrong,...right.slice(at+1)])).toEqual(['serious']);
     const ahead=find('brentwood-2/the-drive-mini');
     expect(assessStage(ahead,'approach',['look-right','signal-right','go']).faults.map(f=>f.level)).toEqual(['minor']);
   });
@@ -47,12 +48,15 @@ describe('how much each slip counts',()=>{
     expect(run(out,new RegExp(`^mirror-${find(out).turn}`))).toEqual(['minor','serious']);
     expect(run(off,/^blind-spot-right/)).toContain('serious');expect(run(off,/^blind-spot-left/)).toEqual(['minor']);
     expect(run(off,/^mirror-interior/)).toContain('serious');
-    // (The interior mirror: two minors where a signal is given without it, one at a red light straight on, serious at a mini-roundabout ahead.)
-    expect(run(out,/^mirror-interior/)).toEqual(['minor','minor']);
-    expect(run('brentwood-1/chatham-mini',/^mirror-interior/)).toEqual(['serious']);
+    // (The interior mirror anywhere else: one minor, whether a signal is given without it or not.)
+    expect(run(out,/^mirror-interior/)).toEqual(['minor']);
+    expect(run('brentwood-1/chatham-mini',/^mirror-interior/)).toEqual(['minor']);
+    expect(run('sheffield-middlewood-road-1/middlewood-crossing',/^mirror-interior/)).toEqual(['minor']);
   });
   const fault=(ruleId:string,challengeId:string,level:RecordedFault['level']='minor'):RecordedFault=>({level,heading:'',title:'',message:'M.',challengeId,stageId:'s',ruleId,at:0});
   it('the same minor for the third time is serious; reminders never count',()=>{
+    // (The same, whatever the sets call it: a signal the wrong way.)
+    expect(counted([fault('signal-left','3')],[fault('wrong-signal','1'),fault('signal-right','2')])[0]!.level).toBe('serious');
     expect(counted([fault('a','3')],[fault('a','1')])[0]!.level).toBe('minor');
     expect(counted([fault('a','3')],[fault('a','1'),fault('b','2')])[0]!.level).toBe('minor');
     expect(counted([fault('a','3')],[fault('a','1'),fault('a','2')])[0]!.level).toBe('serious');

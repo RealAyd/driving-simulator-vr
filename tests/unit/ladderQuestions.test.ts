@@ -195,11 +195,11 @@ describe('the car\'s way round a stopped bus',()=>{
 });
 
 describe('the trial is one set',()=>{
-  it('no other set has any of it',()=>{
+  it('no other set has an amber question or a bus',()=>{
     for(const r of ALL_ROUTES){
       if(r===trial)continue;
       expect(r.actors.some(a=>a.kind==='bus'),r.id).toBe(false);
-      for(const c of r.challenges){expect(c.passes,r.id).toBeUndefined();for(const p of Object.values(c.place))expect([undefined,'red'],`${r.id} ${c.id}`).toContain(p.lights)}
+      for(const c of r.challenges){expect(c.passes,r.id).toBeUndefined();for(const p of Object.values(c.place))expect([undefined,'red','green'],`${r.id} ${c.id}`).toContain(p.lights)}
     }
   });
 });

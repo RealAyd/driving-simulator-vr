@@ -244,7 +244,8 @@ describe('turn buttons',()=>{
   });
   it('a wrong-way signal at a later stage is serious; the right way and the mirrors are harmless',()=>{
     const c=BRENTWOOD_ROUTE_2.challenges.find(x=>x.id==='kavanaghs-emerge')!;
-    expect(assessStage(c,'clear',['look-right','look-left','signal-right','go']).faults.map(f=>f.level)).toEqual(['serious']);
+    const before=new Map([[c.stages[0]!.id,c.stages[0]!.accepted[0]!]]);
+    expect(assessStage(c,'clear',['look-right','look-left','signal-right','go'],before).faults.map(f=>f.level)).toEqual(['serious']);
     expect(assessStage(c,'clear',['mirror-left','mirror-right','signal-left','look-right','look-left','go']).faults).toEqual([]);
   });
 });
