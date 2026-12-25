@@ -41,6 +41,9 @@
   {"name":"meeting-traffic-queens-road-brentwood","like":"road","route":"brentwood-1","challenge":"queens-road-meeting","from":5,"cuts":{"20":0,"10":9,"5":12.5},"query":{"shadows":"1","traffic":"30,130,.6"}},
   {"name":"dual-carriageway-york-road-leeds","like":"road","route":"leeds-old-fire-station-2","challenge":"gipton-turn","from":7.5,"cuts":{"20":0,"10":10,"5":13},"acts":[{"at":10.5,"act":"indicator-right"}]},
   {"name":"leaving-the-test-centre-belvedere","like":"road","route":"belvedere-london-1","challenge":"leave-test-centre","from":19.5,"cuts":{"20":0,"10":8,"5":12},"acts":[{"at":20,"act":"say-again"},{"at":22,"act":"indicator-left"}],"query":{"shadows":"1","traffic":"30,130,.6"}},
-  {"name":"stepping-out-plaistow-lane-bromley","like":"road","route":"bromley-london-1","challenge":"plaistow-pedestrian","from":4.5,"cuts":{"20":0,"10":3.5,"5":5},"camera":[{"pitch":25,"back":14,"ahead":15,"across":58},{"at":7},{"at":10,"pitch":17,"back":13,"ahead":28,"across":38},{"at":15.5},{"at":18,"pitch":25,"back":14,"ahead":15,"across":58}]}
+  {"name":"stepping-out-plaistow-lane-bromley","like":"road","route":"bromley-london-1","challenge":"plaistow-pedestrian","from":4.5,"cuts":{"20":0,"10":3.5,"5":5},"camera":[{"pitch":25,"back":14,"ahead":15,"across":58},{"at":7},{"at":10,"pitch":17,"back":13,"ahead":28,"across":38},{"at":15.5},{"at":18,"pitch":25,"back":14,"ahead":15,"across":58}]},
+  {"name":"right-turn-oncoming-traffic-young-street-peebles","like":"road","route":"peebles-1","challenge":"young-right","from":5.8,"cuts":{"20":0,"10":9,"5":13},"acts":[{"at":12,"act":"indicator-right"}]},
+  {"name":"traffic-lights-left-thomas-street-llanelli","like":"road","route":"llanelli-1","challenge":"thomas-lights","from":5.5,"cuts":{"20":0,"10":8.5,"5":10.5}},
+  {"name":"zebra-crossing-in-the-rain-london-road-sevenoaks","like":"road","route":"sevenoaks-1","challenge":"london-road-zebra","from":9,"cuts":{"20":0,"10":8,"5":12},"acts":[{"at":9.5,"act":"say-again"}],"conditions":"rain"}
  ]
 }
