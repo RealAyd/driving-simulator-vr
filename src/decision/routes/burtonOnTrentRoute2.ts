@@ -8,7 +8,7 @@ import {MAIN_CAR,MINI_CYCLIST,PARK_CYCLIST,PASS_CAR,YARD_CAR} from './burtonOnTr
 /**
  * Burton on Trent, Clays Lane and Branston: eight challenges from the test centre on Wellington Park: the third exit at
  * the Wellington Park roundabout with a cyclist coming round, left at the Wellington Road lights with a car coming
- * straight across, left at the Eighth Avenue mini-roundabout behind a cyclist, pulling up and moving off on Clays Lane,
+ * straight across, left at the Eighth Avenue roundabout behind a cyclist, pulling up and moving off on Clays Lane,
  * right at the end of Clays Lane on to Main Street, Branston, ahead at the First Avenue lights with someone crossing,
  * and right at the test centre crossroads with someone still crossing Wellington Park. Chosen from the map and the
  * published evidence (content/packs/burton-on-trent/ROUTES.md). Scene burton-on-trent-route-2 (OpenStreetMap). A
@@ -34,10 +34,10 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the garden centre's hedge hides Wellington Park's way in until there.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(408.3,-274.7)},when:{actor:'park-cyclist',at:p(394.5,-272.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Wellington Park roundabout.'}},
-  // (At the line: the cyclist is on the mini-roundabout, in the way the car is going, far enough on that the car can
+  // (At the line: the cyclist is on the roundabout, in the way the car is going, far enough on that the car can
   // draw up to the line behind it.)
   'eighth-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-132.4,-321.3)},frame:{yaw:-10,pitch:36,shift:-3},
-    state:'At the give way line of the mini-roundabout, a cyclist on it ahead.'}},
+    state:'At the give way line of the roundabout, a cyclist on it ahead.'}},
   // (At the line: the houses on the corner hide Main Street to the left until there.)
   'main-street-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-220.8,426.5)},when:{actor:'main-car',at:p(-200.9,431.7)},frame:{yaw:30,pitch:40,shift:4},
     state:'At the give way line at the end of Clays Lane.'}},
@@ -55,11 +55,11 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
   briefing:'Burton on Trent, Clays Lane and Branston: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:493.0,z:-392.2,headingDeg:216.9},
   // The test centre's way out, the Wellington Park roundabout, Wellington Park to the Wellington Road lights, Wellington
-  // Road south-west to its roundabout, the way down to the Eighth Avenue mini-roundabout, Eighth Avenue, Clays Lane south
+  // Road south-west to its roundabout, the way down to the Eighth Avenue roundabout, Eighth Avenue, Clays Lane south
   // to Main Street, Branston, Main Street to the A5121, Wellington Road north through the First Avenue lights and the
   // roundabout, east to the test centre crossroads, Wellington Park, the roundabout, and the way back in.
   through:pts([[428.9,-310.0],[330.1,-313.1],[215.0,-392.0],[-145.0,-360.0],[-84.0,-325.0],[-200.0,300.0],[-290.0,447.0],[-461.0,364.0],[-499.0,295.0],[-410.0,-39.0],[-110.0,-407.0],[180.0,-378.0],[330.1,-313.1],[459.5,-350.3],[484.2,-382.8]]),
-  shifts:[
+  shifts:[{from:p(-12.8,79.4),to:p(-21.9,91.3),left:.25},
     // Round the small Wellington Park roundabout to the third exit: kept in from the kerb on the way off (as route 1).
     {from:p(394.0,-255.2),to:p(386.6,-263.7),left:-1.4},
     {from:p(388.2,-272.4),to:p(384.6,-275.9),left:-.6},
@@ -69,7 +69,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
     {from:p(396.4,-274.2),to:p(401,-273.7),left:-1.2},
     // Right into Wellington Park at the lights: round the corner of the middle island, not across it (as route 1).
     {from:p(241.2,-402.4),to:p(250.4,-404.7),left:1.1},
-    // Left at the Eighth Avenue mini-roundabout: into Eighth Avenue's own lane, clear of the bollard on its splitter.
+    // Left at the Eighth Avenue roundabout: into Eighth Avenue's own lane, clear of the bollard on its splitter.
     {from:p(-133.5,-319.6),to:p(-115.0,-320.2),left:1.0}
   ],
   // (No pull-in to the kerb for the stop on Clays Lane: the car stops in its lane, and the grey car goes out round it.)
@@ -192,15 +192,15 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
     {
       id:'eighth-mini',
       turn:'left',
-      title:'Mini-roundabout, left turn',
-      where:'The way down from the Wellington Road roundabout at the Eighth Avenue mini-roundabout, left on to Eighth Avenue',
-      instruction:'At the mini-roundabout, turn left, please.',
+      title:'Roundabout, left turn',
+      where:'The way down from the Wellington Road roundabout at the Eighth Avenue roundabout, left on to Eighth Avenue',
+      instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(-144.9,-377.3),
       starts:[{actor:'mini-cyclist',at:p(-144.9,-377.3),delay:0}],
       endAt:p(-110.0,-320.5),
       quiet:[{x:-146,z:-313,radius:22},{x:-120,z:-320,radius:18},{x:-145,z:-355,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-146.2,-353.6)},frame:{yaw:0,pitch:24},state:'Coming down to the mini-roundabout, a cyclist ahead.'},
+        approach:{pause:{kind:'moving',at:p(-146.2,-353.6)},frame:{yaw:0,pitch:24},state:'Coming down to the roundabout, a cyclist ahead.'},
         line:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-132.4,-321.3)},frame:{yaw:-10,pitch:30},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-98.2,-322.6)},frame:{yaw:20,pitch:30},state:'Still at the give way line.'}
       },
@@ -215,7 +215,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
               message:'Signal left on the way in: you are taking the first exit, on to Eighth Avenue.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Hazard awareness',title:'Sped up behind a cyclist',
-              message:'A cyclist was just ahead, going into the mini-roundabout: speeding up closes the gap. Hang back.'}},
+              message:'A cyclist was just ahead, going into the roundabout: speeding up closes the gap. Hang back.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -228,15 +228,15 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: at a mini-roundabout you give way to traffic from the right.'}},
+              message:'Look right first: at a roundabout you give way to traffic from the right.'}},
             {kind:'unsafe',id:'cut-in',action:'go',fault:{level:'dangerous',heading:'Hazard awareness',title:'Went in close behind the cyclist',
-              message:'The cyclist was on the mini-roundabout, turning the same way as you. Going now puts you alongside them in the turn, where they can wobble or swing out. The examiner had to stop the car.'}},
+              message:'The cyclist was on the roundabout, turning the same way as you. Going now puts you alongside them in the turn, where they can wobble or swing out. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Hazard awareness',title:'Crept up on the cyclist',
               message:'Creeping forward only closes on the cyclist in the turn. Wait at the line until they are clear.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the cyclist was still on the mini-roundabout, turning left ahead of you.'
+          explain:'Wait at the line: the cyclist was still on the roundabout, turning left ahead of you.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -244,7 +244,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
           neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right before going',
-              message:'Look right again just before you go: at a mini-roundabout, traffic from the right has priority.'}},
+              message:'Look right again just before you go: at a roundabout, traffic from the right has priority.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The cyclist was well along Eighth Avenue and nothing was coming from the right: this was the time to go.'}}
           ],

@@ -52,7 +52,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-539.8,-180.5),to:p(-544.6,-175.2),left:-.3},{from:p(-112.6,315.9),to:p(-88.7,308.7),left:.5}],
   actors:[
     {id:'avroe-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AVROE_CAR)},
-    {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(ONCOMING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'vickers-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts(VICKERS_PEDESTRIAN)},
     {id:'common-edge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COMMON_EDGE_PEDESTRIAN)},
@@ -161,14 +161,14 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
           neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming red car',
-              message:'The red car was coming along Amy Johnson Way towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming white car',
+              message:'The white car was coming along Amy Johnson Way towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the red car coming along Amy Johnson Way towards you has priority over you turning right.'
+          explain:'Wait: the white car coming along Amy Johnson Way towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -178,11 +178,11 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into the side road',
               message:'Look into the road you are turning into before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The red car had gone by and nothing else was coming: this was the time to turn.'}}
+              message:'The white car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the side road is clear, then turn: the red car had gone by.'
+          explain:'Check the side road is clear, then turn: the white car had gone by.'
         }
       ]
     },
@@ -332,7 +332,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, signal left, then slow down: the lights were red, with someone crossing.'
+          explain:'Interior and left mirrors, signal left, then slow down: the lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -340,12 +340,12 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-interior'],
           rules:[
             {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red and the pedestrian was crossing the road you were turning into. The examiner had to stop the car.'}},
+              message:'The lights were red. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
+          explain:'Wait at the line: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -373,7 +373,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(465.0,-134.3),
       quiet:[{x:480,z:-85,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(492.2,-46.5)},when:{actor:'common-edge-pedestrian',at:p(476.4,-83.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(492.2,-46.5)},when:{actor:'common-edge-pedestrian',at:p(479.4,-84.3)},frame:{yaw:0,pitch:28},
           state:'On Common Edge Road.'},
         held:{pause:{kind:'stop',at:p(485.7,-67.5)},when:{actor:'common-edge-pedestrian',at:p(487.9,-86.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -450,7 +450,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, signal left, then slow down: the lights were red, with someone crossing.'
+          explain:'Interior and left mirrors, signal left, then slow down: the lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -463,7 +463,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
+          explain:'Wait at the line: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

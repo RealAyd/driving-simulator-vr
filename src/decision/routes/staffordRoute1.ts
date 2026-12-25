@@ -67,13 +67,13 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // left too little room for the oncoming car going by).
   // And 0.8 m right through the left turn from Greyfriars Way into the way in at the end (as planned, the car's corner
   // crossed the inside kerb).
-  shifts:[{from:p(-696.7,-364.6),to:p(-700.3,-384.3),left:.5},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
+  shifts:[{from:p(-690.6,-333),to:p(-700.3,-384.3),left:1.9},{from:p(-698.8,-374),to:p(-700.3,-384.3),left:2.15},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
     {from:p(-429,1062.6),to:p(-416,1069.1),left:-.8}],
   actors:[
     {id:'greyfriars-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GREYFRIARS_CAR)},
     // On the crossing at the North Avenue lights, from the pavement on the car's left across to the far one.
     {id:'north-avenue-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-621.1,-80.7],[-618.5,-81.8],[-612.7,-84.6],[-611.8,-85]])},
-    // Along Stone Road from behind the car at the kerb, past it in the second lane, and on north.
+    // Along Stone Road from behind the car at the kerb, past it in the left lane, and on north.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:10,path:pts(ONCOMING_CAR)},
@@ -162,7 +162,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the junction past it.
       quiet:[{x:-618,z:-84,radius:22},{x:-605,z:-55,radius:18},{x:-630,z:-110,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-605.9,-55)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-605.9,-55)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-615.7,-75.8)},lights:'red',when:{actor:'north-avenue-pedestrian',at:p(-618.5,-81.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-615.7,-75.8)},lights:'red',when:{actor:'north-avenue-pedestrian',at:p(-612.7,-84.6)},frame:{yaw:0,pitch:30},
@@ -288,9 +288,9 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-704.8,-408.9),
       quiet:[{x:-700,z:-384,radius:40},{x:-692,z:-340,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-695.9,-368.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-698.9,-368.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-701.2,-404.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-705.4,-404.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -410,7 +410,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Parkside Avenue.
       quiet:[{x:-731,z:-1150,radius:20},{x:-690,z:-1160,radius:26},{x:-775,z:-1140,radius:22},{x:-742,z:-1182,radius:16},{x:-722,z:-1128,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-765.6,-1142.6)},frame:{yaw:0,pitch:20},state:'On Beaconside at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-765.6,-1142.6)},frame:{yaw:0,pitch:20},state:'On Beaconside.'},
         centre:{pause:{kind:'stop',at:p(-738.9,-1151.1)},when:{actor:'oncoming-car',at:p(-690.6,-1159)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Parkside Avenue.'},
         clear:{pause:{kind:'stop',at:p(-738.9,-1151.1)},when:{actor:'oncoming-car',at:p(-765.2,-1139)},frame:{yaw:-40,pitch:32},
@@ -548,7 +548,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // car's way.)
       quiet:[{x:-25,z:1026,radius:16},{x:-70,z:1047,radius:22},{x:-23,z:1065,radius:24},{x:57,z:924,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-6.6,1001.8)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-6.6,1001.8)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-19.3,1018.6)},when:{actor:'mini-car',at:p(-49.5,1036)},frame:{yaw:-70,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-19.3,1018.6)},when:{actor:'mini-car',at:p(-22.5,1062.7)},frame:{yaw:-20,pitch:36},

@@ -1098,7 +1098,7 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
       endAt:p(218.6,365.9),
       quiet:[{x:217,z:361,radius:24},{x:223,z:383,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(216.5,427.3)},lights:'red',when:{actor:'link-pedestrian',at:p(221.7,383)},panel:'right',frame:{yaw:0,pitch:28,shift:4},state:'On East Road, the crossing just ahead.'},
+        approach:{pause:{kind:'moving',at:p(219.8,415.6)},lights:'red',when:{actor:'link-pedestrian',at:p(221.7,383)},panel:'right',frame:{yaw:0,pitch:28,shift:4},state:'On East Road, the crossing just ahead.'},
         clear:{pause:{kind:'stop',at:p(221.6,391.6)},lights:'red',when:{actor:'link-pedestrian',at:p(229.8,382.1)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[

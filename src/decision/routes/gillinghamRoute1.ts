@@ -39,8 +39,8 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the ring's island and the crossing's railings hide the traffic coming round until there.)
   'will-adams-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-380.5,186.4)},when:{actor:'ito-car',at:p(-386.6,178)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the give way line of the Will Adams Roundabout.'}},
-  'featherby-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(71.8,-840.2)},when:{actor:'beechings-car',at:p(134.1,-803.6)},frame:{yaw:0,pitch:44,shift:-4},
-    state:'On Beechings Way, the gap into Featherby Road just ahead on the right.'}},
+  'featherby-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(100.1,-826.4)},when:{actor:'beechings-car',at:p(134.1,-803.6)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Waiting in the gap to turn right into Featherby Road.'}},
   // (At the line: the bushes on the corner hide Sovereign Boulevard to the right until there.)
   'featherby-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-119.5,242.8)},when:{actor:'sovereign-car',at:p(-137.9,244.3)},frame:{yaw:-65,pitch:40,shift:-4},
     state:'At the end of Featherby Road.'}}

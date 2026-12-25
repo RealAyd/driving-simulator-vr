@@ -203,7 +203,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the red car had gone off along Lingard Lane.'
+          explain:'Look right and left again, then go: the red car had gone round, clear of your way.'
         }
       ]
     },

@@ -52,7 +52,7 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Hill, Sheepridge Road and back into Chestnut Street.
   through:pts([[390,-215],[494,-400],[430,-530],[155,-332],[-294,-73],[-466,201],[-348,510],[72,108],[240,-90],[330,-118]]),
   // Pulled in to the kerb on Bradley Boulevard (no cars parked on that side there: room for the cyclist to pass).
-  shifts:[{from:p(108.8,-293.5),to:p(88,-279.6),left:.5},
+  shifts:[{from:p(108.8,-293.5),to:p(88,-279.6),left:1.95},
     // Waiting to turn right into Chestnut Street: kept 0.5 m left (Sheepridge Road is 6 m wide; the black car coming
     // the other way keeps 0.6 m nearer its own kerb to pass).
     {from:p(248.5,-103.8),to:p(260,-117.7),left:.5}],

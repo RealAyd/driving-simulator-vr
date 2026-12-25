@@ -192,7 +192,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-190.8,z:-143.4,radius:16},{x:-211.4,z:-126.6,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-212.9,-125.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-212.9,-125.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-198.3,-138.9)},lights:'red',when:{actor:'southborough-pedestrian',at:p(-192.6,-145.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-198.3,-138.9)},lights:'red',when:{actor:'southborough-pedestrian',at:p(-187.3,-139.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -325,7 +325,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:1004.7,z:-78.5,radius:16},{x:1020.2,z:-100.9,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(1008.1,-87.9)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1007.2,-77.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(1008.1,-87.9)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(999.8,-80.8)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -458,7 +458,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:350.3,z:443.6,radius:16},{x:376.5,z:431,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(360.2,438.7)},lights:'red',when:{actor:'princes-pedestrian',at:p(350.6,444.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(360.2,438.7)},lights:'red',when:{actor:'princes-pedestrian',at:p(348.2,438.6)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },

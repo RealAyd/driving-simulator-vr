@@ -487,7 +487,7 @@ export const CHINGFORD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       endAt:p(51.3,-322.8),
       quiet:[{x:95,z:-352,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(125.8,-373.3)},when:{actor:'station-pedestrian',at:p(91.8,-343.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(125.8,-373.3)},when:{actor:'station-pedestrian',at:p(89.3,-347.2)},frame:{yaw:0,pitch:28},
           state:'On Station Road.'},
         held:{pause:{kind:'stop',at:p(100.8,-356.8)},when:{actor:'station-pedestrian',at:p(84.9,-353.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
