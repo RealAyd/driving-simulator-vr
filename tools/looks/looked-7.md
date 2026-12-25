@@ -1,12 +1,12 @@
 # Looked At: List 7
 
-Every question of these routes looked at as a picture, 25 December 2026. "Words" is the rule in `ownerRules.ts` for someone still walking up to the road. 796 questions: 669 right as they were, 71 mended, 58 left (two are both). Four more never came.
+Every question of these routes looked at as a picture, 25 December 2026. "Words" is the rule in `ownerRules.ts` for someone still walking up to the road. 796 questions: 670 right as they were, 70 mended, 58 left (two are both). Four more never came.
 
 | Route | Questions | Right | Mended | Left |
 | --- | --- | --- | --- | --- |
 | aberdeen-south-cove-1 | 16 | 14 | 2: an everyday car came across the nose as the answer was to go (code) | 9: zig-zags run on across a side road |
 | aylesbury-1 | 16 | 15 | | 1: name plate over the learner's car |
-| aylesbury-2 | 16 | 15 | 2: an everyday car across the nose (code) | |
+| aylesbury-2 | 16 | 16 | | |
 | borehamwood-london-1 | 14 | 14 | | |
 | chadderton-1 | 16 | 13 | 7, 11, 12: a garden path laid over the road (code) | 11: name plate over the learner's car |
 | chadderton-2 | 16 | 16 | | |
@@ -61,7 +61,7 @@ Mended here, each in a commit of its own with a test:
 
 | Cause | Where seen |
 | --- | --- |
-| An everyday car whose way "never comes near" is let through a junction kept clear, and came across the learner's nose as the answer was to go (`runner.ts` `trafficAhead` leaves out `goingBy`). At a roundabout: whoever is coming round, by `ringGiveWay` | Aberdeen South Cove 1 Q2 `wellington-roundabout` p(-368,149.2), Aylesbury 2 Q2 `leave-test-centre`, Crawley 1 Q14 `horsham-road-return` p(184.6,-211.6) |
+| An everyday car whose way "never comes near" is let through a junction kept clear, and came across the learner's nose as the answer was to go (`runner.ts` `trafficAhead` leaves out `goingBy`). At a roundabout: whoever is coming round, by `ringGiveWay` | Aberdeen South Cove 1 Q2 `wellington-roundabout` p(-368,149.2), Crawley 1 Q14 `horsham-road-return` p(184.6,-211.6) |
 | A question never came: the road user it waits for sets off at a point past where the car now stands (`stopLines.ts` `withStops` moved the stop, not the start) | Gillingham 1 Q8-9 `will-adams-roundabout` p(-375.4,185.4); by the numbers also Sheffield Middlewood Road 1 `leave-test-centre`, 0.8 m past |
 | A corner house's path or drive laid across the side road (`frontGardens.ts`) | Chadderton 1 Q7, 11, 12 `mainway`; Gillingham 2 Q8 `pump-lane-mini` |
 | A school's yellow zig-zags painted over a zebra's white ones (`schoolFrontages`) | Aberdeen South Cove 2 Q12 `charleston-zebra` |
