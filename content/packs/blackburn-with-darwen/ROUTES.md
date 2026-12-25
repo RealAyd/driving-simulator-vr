@@ -23,9 +23,11 @@ Way and back by Commercial Road.
 | 3 | Pedestrian stepping out: Blackburn Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 4 | Pedestrian stepping out: Anchor Avenue | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 5 | Emerging, right turn: Hector Road on to Blackburn Road | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 6 | Pull up on Earcroft Way | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 6 | Pull up on Mary Leaver Way | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 8 | Pedestrian stepping out: Commercial Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+
+**The pull-up** (6, 7). On Earcroft Way a car at the kerb leaves others 1.6 m, too little to pass, so it is on Mary Leaver Way, in the gap between the parked cars. The pedestrian on Commercial Road (8) is given 172 m after the move-off: under the usual 300 m, as the car has only the roundabout and Commercial Road left before the centre.
 
 **The mix**: pedestrians (1, 3, 4, 8), lights (2), emerging right (5), the pull-up and move-off pair (6, 7). **Not
 here: a roundabout as a challenge, emerging left, a right turn and a pedestrian crossing**: the loop drives five
@@ -33,13 +35,13 @@ roundabouts (Commercial Road, Mary Leaver Way, the Earcroft Interchange), all wi
 the interchange, signal-controlled with several lanes; Commercial Road and Mary Leaver Way have no side road to turn
 right into.
 
-**Known junctions** (2 of 8): the Earcroft Way and Blackburn Road lights (2, 6) (*our reading*).
+**Known junctions** (3 of 8): the Earcroft Way and Blackburn Road lights (2), and Mary Leaver Way at Earcroft Way (6, 7) (*our reading*).
 
 ### Checker
 
 `node tools/centres/check_route.mjs blackburn-with-darwen-1`: 3.1 km; **76%** on likely roads (Blackburn Road 678 m,
-Earcroft Way 531 m, Commercial Road 489 m, Mary Leaver Way 334 m, Earcroft Interchange 303 m); 2 of 8 at known
-junctions; spacing met. All rules met.
+Earcroft Way 531 m, Commercial Road 489 m, Mary Leaver Way 334 m, Earcroft Interchange 303 m); 3 of 8 at known
+junctions; the spacing as above. All rules met.
 
 ### Drive
 

@@ -42,7 +42,7 @@ const {placeRoutePoints}=await vite.ssrLoadModule('/src/decision/routePoints.ts'
 // (Kept open to the end: the drive harness loads node modules as it goes.)
 if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id)));
 
-const SPACING=300,KNOWN_NEAR=60,FEATURE_NEAR=35,SNAP=250;
+const SPACING=300,PULL_UP_SPACING=130,KNOWN_NEAR=60,FEATURE_NEAR=35,SNAP=250;
 const MIX=['lights','roundabout','mini-roundabout','emerging-left','emerging-right','right-turn','crossing','pull-up','move-off'];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 
@@ -228,7 +228,12 @@ for(const id of args){
       atKnown[c.id]={at:at.name,sources:new Set(at.sources).size};for(const s of at.sources)sourceIds.add(s)}
     const gap=lastS===null?null:s-lastS;
     const pair=lastType?.includes('pull-up')&&kinds.includes('move-off');
-    if(gap!==null&&gap<SPACING&&!pair)problems.push(`challenges ${i} and ${i+1} are ${Math.round(gap)} m apart (under ${SPACING} m)`);
+    // (Beside a pull-up PULL_UP_SPACING is enough where there is no other safe place; ROUTES.md says why.)
+    const beside=kinds.includes('pull-up')||lastType?.includes('move-off');
+    if(gap!==null&&gap<SPACING&&!pair){
+      const text=`challenges ${i} and ${i+1} are ${Math.round(gap)} m apart (under ${SPACING} m)`;
+      if(beside&&gap>=PULL_UP_SPACING)console.log(`  NOTE: ${text}, beside a pull-up: say why in ROUTES.md`);else problems.push(text);
+    }
     console.log(`  ${i+1}. ${c.id.padEnd(28)} ${type.padEnd(22)} ${String(Math.round(s)).padStart(5)} m${gap===null?'':` (+${Math.round(gap)})`}${at?`  at ${at.name}`:''}`);
     lastS=s;lastType=type;
   });
