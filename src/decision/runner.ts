@@ -721,7 +721,9 @@ export class DecisionRunner{
     // way or turns off (the one just ahead gone, the next is as stuck); and, near JAM_AFTER, the one just ahead after all.
     if(this.standFor>RETIRE_AFTER+this.asked*RETIRE_AGAIN){
       this.asked++;
-      this.scene.retire?.(this.standFor>JAM_AFTER-RETIRE_AGAIN?held:this.headOf(held));
+      // (The one just ahead in time to be asked twice before then: in the learner's sight it first makes way, and is only gone the
+      // second time. Asked once by then, the car stood 49 s.)
+      this.scene.retire?.(this.standFor>JAM_AFTER-2*RETIRE_AGAIN?held:this.headOf(held));
     }
   }
 
