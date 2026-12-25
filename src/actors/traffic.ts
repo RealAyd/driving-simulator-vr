@@ -937,7 +937,13 @@ export class Traffic implements SimModule{
    * is in where there is no room any more. */
   private takeLane(d:Driver,learner:{pose:Pose}):void{
     const {leg,car}=d,to=d.upcoming,road=leg.road;
-    if(!road||!to||leg.laneFor===to||car.kind==='cycle'||lanesOn(road,leg.dir)<2)return;
+    if(!road||!to||car.kind==='cycle'||lanesOn(road,leg.dir)<2)return;
+    const turn=this.bendOf(d),into=turn?this.into(d,turn):-Infinity,reach=car.kind==='bus'?wheelsOf('bus')[0]+1:0;
+    // (Come to its turn still between two lanes: round from where it is, as the curve is drawn from its lane.)
+    if(into<-reach&&into>-reach-2&&Math.abs(d.lat-leg.lane)>.5){leg.lane=d.lat;leg.laneFor=to;d.via=undefined;d.bend=undefined;return}
+    if(leg.laneFor===to)return;
+    // (Not in a turn, into this road or out of it: the curve it is on goes from lane to lane. Nor a bus with one axle in it.)
+    if(into>=-reach||car.kind==='bus'&&d.s<reach+1+(d.outOf?.to===leg?d.outOf.turn?.after??0:0))return;
     const lane=this.laneTo(leg,to,road);
     if(Math.abs(lane-leg.lane)>.1){
       // (Slowing for the line as it goes over: about .7 of the way it would cover at this speed.)
@@ -1491,7 +1497,9 @@ export class Traffic implements SimModule{
       at-=leg.lengths.at(-1)!;from=leg;leg=on;
     }
     const most=leg.lengths.at(-1)!,k=Math.max(0,Math.min(most,at)),turn=[this.bendOf(d)?d.bend:undefined,d.outOf].find(b=>b?.turn&&(leg===b.from||leg===b.to||!leg.road&&from===b.from)&&intoTurn(b,leg,k)>=0&&intoTurn(b,leg,k)<=b.turn.before+b.turn.middle+b.turn.after);
-    const p=turn?this.onTurn(turn.turn!,intoTurn(turn,leg,k),leg.lane):this.at(leg,k),lat=turn?leg.lane+beside:laneOn(leg,k)+beside;
+    const p=turn?this.onTurn(turn.turn!,intoTurn(turn,leg,k),leg.lane):this.at(leg,k),plain=!turn&&leg!==d.leg&&![this.bendOf(d)?d.bend:undefined,d.outOf].some(b=>b?.turn&&(b.to===leg||b.to===d.leg)&&(b.from===leg||b.from===d.leg||b.via===leg||b.via===d.leg||!leg.road||!d.leg.road))&&[leg,d.leg].every(l=>!l.ring&&!l.inLane);
+    // (Straight on into a road where it will take another lane, or out of one (a turn's curve goes from lane to lane): where the two meet it is as far over on the one as on the other.)
+    const onward=s>0,meets=plain?laneOn(d.leg,onward?d.leg.lengths.at(-1)!:0)-laneOn(leg,onward?0:most):0,lat=beside+(turn?leg.lane:laneOn(leg,k)+meets);
     return {x:p.x+p.dir.z*lat+p.dir.x*(at-k),z:p.z-p.dir.x*lat+p.dir.z*(at-k)};
   }
 
@@ -1575,8 +1583,8 @@ export class Traffic implements SimModule{
   private bending(d:Driver):Bend|null{const b=this.bendOf(d);return b&&this.into(d,b)>=0?b:null}
   private readonly bends=new Map<string,Bend|null>();
   private bend(from:Leg,to:Leg,car:Pick<TrafficCar,'kind'>,via?:Leg,first=true):Bend|null{
-    // (With how long each is driven: its points are spaced by that, so the corners in it fall a little differently.)
-    const key=`${from.road!.id},${from.dir},${from.endAlong?.toFixed(1)},${from.lengths.at(-1)!.toFixed(0)}|${to.road!.id},${to.dir},${to.lengths.at(-1)!.toFixed(0)}|${car.kind}${via?`|${via.road!.id},${via.dir}`:''}`;
+    // (By the lanes it goes from and to: a curve kept from a car in another lane put this one metres to the side.) (With how long each is driven: its points are spaced by that, so the corners in it fall a little differently.)
+    const key=`${from.road!.id},${from.dir},${from.endAlong?.toFixed(1)},${from.lengths.at(-1)!.toFixed(0)}|${to.road!.id},${to.dir},${to.lengths.at(-1)!.toFixed(0)}|${car.kind}|${from.lane.toFixed(1)},${to.lane.toFixed(1)}${via?`|${via.road!.id},${via.dir},${via.lane.toFixed(1)}`:''}`;
     let b=this.bends.get(key);
     if(b===undefined){b=via?this.curveBy(from,via,to,car,first):this.curve(from,to,car);this.bends.set(key,b)}
     return b;
