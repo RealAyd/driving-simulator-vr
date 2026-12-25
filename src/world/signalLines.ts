@@ -1,5 +1,5 @@
 import type {Location,Road,SignalGroup,SignalStop,Vec2} from '../contracts';
-import {pointAtAlong,roadsNear,sampleRoad} from './roadGeometry';
+import {pointAtAlong,roadsNear,sampleRoad,roadsChanged} from './roadGeometry';
 
 /**
  * One stop line for each way in at traffic lights. The map gives the lights a point each (or none: 10 m back from the junction)
@@ -75,6 +75,7 @@ export function oneStopLine(location:Location):void{
     if(first)s.group.stops=s.group.stops.filter(q=>q!==s.stop);
   }
   location.signals=location.signals.filter(g=>g.stops.length>0);
+  roadsChanged(location);
 }
 
 /** Two stops at one place are for the two ways along a road (metres); a junction is looked for this far from a stop, or this far where

@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {areaOf,insidePolygon} from './roadGeometry';
+import {areaOf,insidePolygon,roadsChanged} from './roadGeometry';
 import {makeRingLanes,setRingLanes} from './roundaboutLanes';
 import {joinsJunction} from './miniRoundabout';
 import {toLine} from './roadParts';
@@ -145,6 +145,7 @@ export function prepareRoundabouts(location:Location):void{
   location.buildings=location.buildings.filter(b=>b.source!=='approximate'&&b.use!=='residential'||!islands.some(line=>b.footprint.some(p=>insidePolygon(p,line))));
   cutPassingRoads(location,rings);
   layIslands(location,rings);
+  roadsChanged(location);
 }
 
 const views=new WeakMap<Location['roads'],Location>();

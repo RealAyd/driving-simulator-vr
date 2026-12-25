@@ -1,6 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths} from '../world/junctionControls';
-import {nearRoad,pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
+import {nearRoad,pointAtAlong,roadHalfWidth,sampleRoad,roadsChanged} from '../world/roadGeometry';
 import {cutRoad,roadLength as lengthOf} from '../world/roadParts';
 import {meetsRing,roundaboutRings} from '../world/roundabouts';
 import type {DecisionRoute} from './route';
@@ -168,4 +168,5 @@ export function giveWayWhereWaited(location:Location,routes:readonly DecisionRou
   }
   for(const e of unlinedEntries(location,routes,mouths))if('mini' in e)e.mini.entries=[...e.mini.entries,e.road];else put(e,[e.to]);
   if(lines.size)location.giveWay=[...lines.values()];
+  roadsChanged(location);
 }

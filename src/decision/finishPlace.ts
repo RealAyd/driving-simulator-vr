@@ -3,7 +3,6 @@ import {centralReservations} from '../world/dualCarriageway';
 import {choosePassing} from '../world/roadBridges';
 import {closeRoadEnds,openRoadsOut} from '../world/roadEnds';
 import {prepareRoundabouts} from '../world/roundabouts';
-import {roadsChanged} from '../world/roadGeometry';
 import {clearOfSea,type Sea} from '../world/sea';
 import {oneStopLine} from '../world/signalLines';
 import {gatherRound,waysOf} from './gather';
@@ -29,10 +28,10 @@ export function finishPlace(l:Location,{scene,routes=[],sea=null,clear=true,afte
   const step=(name:string,change:()=>void)=>{change();after?.(name)};
   // (Which road passes at a bridge: a scene has it in its file.)
   if(!scene)step('bridges',()=>choosePassing(l));
-  step('roundabouts',()=>{prepareRoundabouts(l);roadsChanged(l)});
-  step('give way lines',()=>{giveWayWhereWaited(l,routes);roadsChanged(l)});
+  step('roundabouts',()=>prepareRoundabouts(l));
+  step('give way lines',()=>giveWayWhereWaited(l,routes));
   step('dual carriageways',()=>centralReservations(l));
-  step('stop lines',()=>{oneStopLine(l);roadsChanged(l)});
+  step('stop lines',()=>oneStopLine(l));
   if(scene){
     if(clear)l.kerbClear=kerbClear(scene);
     const round=gatherRound(routes);if(round)l.gather=round;
@@ -41,5 +40,5 @@ export function finishPlace(l:Location,{scene,routes=[],sea=null,clear=true,afte
   // stand open. Only hedges, walls and bollards: nothing kept goes by those.)
   step('road ends',()=>{closeRoadEnds(l,waysOf(routes),sea?.land);if(scene)openRoadsOut(l)});
   // (It takes houses that were only made up out of the water, and a kerb's curve keeps clear of houses.)
-  if(sea)step('sea',()=>{clearOfSea(l,sea);roadsChanged(l)});
+  if(sea)step('sea',()=>clearOfSea(l,sea));
 }
