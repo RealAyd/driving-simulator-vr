@@ -1,5 +1,6 @@
 import {degToRad,type Location,type Pose,type Vec2,type Vec3} from '../contracts';
 import {groundKindAt} from '../world/ground';
+import {insidePolygon} from '../world/roadGeometry';
 import {itemId,lampId,treeId} from '../world/leaveOut';
 import type {SignPlan} from '../world/signage';
 import type {StreetLayout} from '../world/streetscape';
@@ -32,7 +33,9 @@ export interface Tall{x:number;z:number;halfWidth:number;halfDepth:number;headin
   /** A tree's crown: seen through more than a wall is, and no wall to a picture. */
   leaves?:boolean;
   /** What it may be left out of the picture as (world/leaveOut.ts): a tree, a lamp post, a pole, someone of the crowd. */
-  out?:string}
+  out?:string;
+  /** A flat roof: its outline, from its middle and along its own heading (the sizes are those round it). */
+  ring?:readonly Vec2[]}
 export interface Subject{
   /** The road user, or where the next one would come from; or, with nobody in the question, the place it is about. */
   at:Vec2;
@@ -52,6 +55,8 @@ export interface Subject{
 
 /** A pitched roof with its chimney stacks, over the eaves (metres). */
 const ROOF=3.4;
+/** How thick a flat roof is taken to be (metres). */
+const LID=.2;
 /** What a place has that can stand between the camera and a road user: buildings, trees, lamp posts and poles, and
  * (given them) its signs and name plates with their posts, and bus shelters. */
 export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<SignPlan,'panels'|'shelters'>|null):Tall[]{
@@ -61,6 +66,11 @@ export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<S
     ...(layout?.town?.buildings??[]).filter(b=>b.roof==='pitched'&&b.ring.length===4).map(b=>{
       const [p,q,r,s]=b.ring as [Vec2,Vec2,Vec2,Vec2],long=(u:Vec2,v:Vec2)=>Math.hypot(v.x-u.x,v.z-u.z);
       return {x:(p.x+q.x+r.x+s.x)/4,z:(p.z+q.z+r.z+s.z)/4,halfWidth:(long(p,q)+long(r,s))/4,halfDepth:(long(q,r)+long(s,p))/4,heading:Math.atan2(q.z-p.z,q.x-p.x),height:b.y+b.height+ROOF,from:b.y+b.height-.3};
+    }),
+    // (Any other is its walls and a flat roof: from above, not open down to the ground. Blyth 1, Union Street.)
+    ...(layout?.town?.buildings??[]).filter(b=>!(b.roof==='pitched'&&b.ring.length===4)&&b.ring.length>2).map(b=>{
+      const xs=b.ring.map(p=>p.x),zs=b.ring.map(p=>p.z),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs),x=(x0+x1)/2,z=(z0+z1)/2;
+      return {x,z,halfWidth:(x1-x0)/2,halfDepth:(z1-z0)/2,heading:0,height:b.y+b.height,from:b.y+b.height-LID,ring:b.ring.map(p=>({x:p.x-x,z:p.z-z}))};
     }),
     // (A conifer is widest near the ground, its lowest branches a tenth of the way up.)
     ...(layout?.trees??[]).map((t,i)=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35),leaves:true,out:treeId(i)}}),
@@ -198,7 +208,11 @@ function hidden(a:Vec3,b:Vec3,tall:readonly Box[]):boolean{
     }
     if(lo>=hi)return false;
     const y0=a.y+(b.y-a.y)*lo,y1=a.y+(b.y-a.y)*hi;
-    return Math.min(y0,y1)<t.height&&Math.max(y0,y1)>t.from;
+    if(!(Math.min(y0,y1)<t.height&&Math.max(y0,y1)>t.from))return false;
+    if(!t.ring)return true;
+    // (Where the line goes through a flat roof, its outline is there.)
+    const k=Math.abs(b.y-a.y)<1e-9?lo:Math.min(hi,Math.max(lo,(t.height-a.y)/(b.y-a.y)));
+    return insidePolygon({x:p.u+(q.u-p.u)*k,z:p.v+(q.v-p.v)*k},t.ring);
   });
 }
 
@@ -212,6 +226,7 @@ function along(e:Vec3,dx:number,dy:number,dz:number,t:Box):number{
   slab(x*t.c+z*t.s,dx*t.c+dz*t.s,-t.halfWidth,t.halfWidth);
   if(a<b)slab(-x*t.s+z*t.c,-dx*t.s+dz*t.c,-t.halfDepth,t.halfDepth);
   if(a<b)slab(e.y,dy,t.from,t.height);
+  if(a<b&&t.ring){const u=x+dx*a,v=z+dz*a;if(!insidePolygon({x:u*t.c+v*t.s,z:-u*t.s+v*t.c},t.ring))return Infinity}
   return a<b?a:Infinity;
 }
 /** What fills the free part of the picture near the camera: the shares that are walls, roofs, hedges and crowns, bare ground, and

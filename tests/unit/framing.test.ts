@@ -155,9 +155,13 @@ describe('what can stand before a road user',()=>{
     expect(a!.from).toBeLessThan(1.3);expect(a!.halfWidth).toBeCloseTo(2,5);
     expect(b!.from).toBeGreaterThan(3);
   });
-  it('the pitched roof of a building in the town, over its walls; a flat one has none',()=>{
+  it('the pitched roof of a building in the town, over its walls; a flat one its outline at the top of them',()=>{
     const ring=[{x:0,z:0},{x:12,z:0},{x:12,z:8},{x:0,z:8}],of=(roof:string)=>tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{ring,roof,height:6,y:0}]}} as unknown as StreetLayout);
-    expect(of('flat')).toEqual([]);
+    const [lid]=of('flat');expect(of('flat')).toHaveLength(1);
+    // (Seen down on from above it, and through the open side of an L, but not from the pavement.)
+    expect(standsBetween({x:6,y:12,z:14},{x:6,y:0,z:-2},[lid!])).toBe(true);expect(standsBetween({x:6,y:1.6,z:14},{x:6,y:1,z:-14},[lid!])).toBe(false);expect(standsBetween({x:6,y:9,z:12},{x:6,y:7,z:-4},[lid!])).toBe(false);
+    const L=[{x:0,z:0},{x:12,z:0},{x:12,z:4},{x:4,z:4},{x:4,z:8},{x:0,z:8}],[bent]=tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{ring:L,roof:'flat',height:6,y:0}]}} as unknown as StreetLayout);
+    expect(standsBetween({x:10,y:12,z:7},{x:10,y:0,z:7.1},[bent!])).toBe(false);expect(standsBetween({x:2,y:12,z:7},{x:2,y:0,z:7.1},[bent!])).toBe(true);
     const [r]=of('pitched');
     expect(r).toMatchObject({x:6,z:4,halfWidth:6,halfDepth:4});expect(r!.from).toBeLessThan(6);
     // (From a camera above the eaves, over the roof, to the street beyond; and over the stacks.)

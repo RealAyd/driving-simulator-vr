@@ -18,6 +18,7 @@ function meets(e,d,t){
     if(p>a){a=p;by=i}if(q<b)b=q;
     if(a>=b)return null;
   }
+  if(t.ring){const u=o[0]+v[0]*a,w=o[1]+v[1]*a;if(!t.ring.reduce((hit,p,i)=>{const q=t.ring[(i||t.ring.length)-1];return (p.z>w)!==(q.z>w)&&u<p.x+(w-p.z)*(q.x-p.x)/(q.z-p.z)?!hit:hit},false))return null}
   return {d:a,top:by===2};
 }
 /** The ground round the car, in its own frame, a letter a cell: road, pavement, paved, water or bare grass. */
@@ -45,7 +46,7 @@ export function measure(F,q,shot,free,usual){
   const r={x:-f.z/flat,z:f.x/flat},sin=f.y/n,cos=flat/n,u={x:-f.x/flat*sin,y:cos,z:-f.z/flat*sin},tx=Math.tan(lens.halfAcross),ty=Math.tan(lens.halfUp);
   const at=q.subject.at,[foot,top]=q.subject.up??[.1,1.6],own=t=>t.small&&Math.hypot(t.x,t.z)<=1||(t.small||t.thin&&q.subject.up)&&Math.hypot(t.x-at.x,t.z-at.z)<=(q.subject.up?.6:1);
   const tall=q.tall.map(t=>({...t,c:Math.cos(t.heading),s:Math.sin(t.heading)}));
-  const carFar=Math.hypot(e.x,e.z),nearer=t=>Math.hypot(t.x-e.x,t.z-e.z)<carFar&&!(t.small&&!t.out);
+  const carFar=Math.hypot(e.x,e.z),nearer=t=>(t.ring||Math.hypot(t.x-e.x,t.z-e.z)<carFar)&&!(t.small&&!t.out);
   // Everything in the free part of the picture, by what it is.
   const near=tall.filter(t=>Math.hypot(t.x-e.x,t.z-e.z)-Math.hypot(t.halfWidth,t.halfDepth)<HOUSE);
   // (What stands nearer the camera than the car and is neither road nor traffic: trees, walls, posts, people; `crown`: the trees of it.)
