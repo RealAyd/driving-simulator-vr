@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Stapleford Lane. They are red.'}},
   'swiney-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-164.9,23.3)},lights:'red',when:{actor:'swiney-crossing-pedestrian',at:p(-148.7,63.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Swiney Way, the crossing just ahead.'}},
-  'ranson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(96.7,211.3)},when:{actor:'ranson-roundabout-car',at:p(118.5,225.3)},frame:{yaw:-60,pitch:40,shift:2},
+  'ranson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(96.1,210.3)},when:{actor:'ranson-roundabout-car',at:p(118.5,225.3)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -477,8 +477,8 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:116,z:208,radius:12},{x:81,z:219,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(71.0,221.8)},frame:{yaw:0,pitch:22},state:'On Swiney Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(96.7,211.3)},when:{actor:'ranson-roundabout-car',at:p(118.5,225.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(96.7,211.3)},when:{actor:'ranson-roundabout-car',at:p(106.1,191.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(96.1,210.3)},when:{actor:'ranson-roundabout-car',at:p(118.5,225.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(96.1,210.3)},when:{actor:'ranson-roundabout-car',at:p(106.1,191.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

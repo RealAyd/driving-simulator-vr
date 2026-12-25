@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'merthyr-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-152.8,55.5)},when:{actor:'merthyr-pedestrian',at:p(-152.6,40.3)},frame:{yaw:20,pitch:40,shift:4},
     state:'Waiting on Dallington Road to turn right into Merthyr Road.'}},
   // (At the line: the roundabout is small, and the cars coming round it are in view only there.)
-  'merthyr-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(147.9,-282)},when:{actor:'ring-car',at:p(171.87,-283.27)},frame:{yaw:-70,pitch:40,shift:-4},
+  'merthyr-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(147.1,-283)},when:{actor:'ring-car',at:p(171.87,-283.27)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line of the Merthyr Road roundabout.'}}
 };
 
@@ -526,8 +526,8 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:150,z:-284,radius:12},{x:176,z:-283,radius:16},{x:184,z:-262,radius:16},{x:160,z:-322,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(128.2,-266.6)},frame:{yaw:0,pitch:22},state:'Approaching the Merthyr Road roundabout.'},
-        line:{pause:{kind:'stop',at:p(147.9,-282)},when:{actor:'ring-car',at:p(171.87,-283.27)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(147.9,-282)},when:{actor:'ring-car',at:p(162.65,-312.03)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(147.1,-283)},when:{actor:'ring-car',at:p(171.87,-283.27)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(147.1,-283)},when:{actor:'ring-car',at:p(162.65,-312.03)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'sandy-lane-emerge':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(1140.9,735.0)},when:{actor:'sandy-lane-emerge-pedestrian',at:p(1125.9,735.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left on to Sandy Lane.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'coach-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-633,-881.5)},when:{actor:'oncoming-car',at:p(-611.9,-853.7)},frame:{yaw:0,pitch:32,shift:-4},
+  'coach-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-632.2,-882.3)},when:{actor:'oncoming-car',at:p(-611.9,-853.7)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Shireoaks Common to turn right into Coach Road.'}}
 };
 
@@ -541,9 +541,9 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-628,z:-872,radius:20},{x:-600,z:-835,radius:26},{x:-660,z:-905,radius:22},{x:-650,z:-850,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-665.5,-915.7)},frame:{yaw:0,pitch:20},state:'On Shireoaks Common.'},
-        centre:{pause:{kind:'stop',at:p(-633,-881.5)},when:{actor:'oncoming-car',at:p(-611.9,-853.7)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-632.2,-882.3)},when:{actor:'oncoming-car',at:p(-611.9,-853.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Coach Road.'},
-        clear:{pause:{kind:'stop',at:p(-633,-881.5)},when:{actor:'oncoming-car',at:p(-666.3,-912.3)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-632.2,-882.3)},when:{actor:'oncoming-car',at:p(-666.3,-912.3)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

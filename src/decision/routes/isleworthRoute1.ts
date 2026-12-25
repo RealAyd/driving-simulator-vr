@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'mogden-crossing':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(568.9,236)},when:{actor:'mogden-pedestrian',at:p(559.1,278.9)},frame:{yaw:-10,pitch:44,shift:-4},
     state:'Approaching the Mogden Lane lights on green.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
-  'mogden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(9.8,401)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'mogden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.5,402)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Mogden Lane roundabout.'}},
   // (At the line: the corner hides Hall Road until there.)
   'hall-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-719.6,526)},when:{actor:'hall-car',at:p(-732.7,505.9)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -304,8 +304,8 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:8,z:400,radius:22},{x:-15,z:395,radius:26},{x:-40,z:420,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(34.1,385.4)},frame:{yaw:0,pitch:22},state:'Approaching the Mogden Lane roundabout.'},
-        line:{pause:{kind:'stop',at:p(9.8,401)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(9.8,401)},when:{actor:'ring-car',at:p(4.5,425.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(10.5,402)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(10.5,402)},when:{actor:'ring-car',at:p(4.5,425.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -136,7 +136,7 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       selfCancel:false,
       quiet:[{x:190,z:63,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(174.4,64)},frame:{yaw:-15,pitch:28},state:'On Stotfold Road.'},
+        approach:{pause:{kind:'moving',at:p(174.4,62.2)},frame:{yaw:-15,pitch:28},state:'On Stotfold Road.'},
         stopped:{pause:{kind:'stop',at:p(195.4,61.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

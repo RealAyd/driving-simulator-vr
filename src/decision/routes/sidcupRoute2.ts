@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'foots-cray-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(58.2,-578.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Foots Cray lights. They are red.'}},
   // (At the line: the roundabout's island and the slip road's bank hide the traffic coming round until there.)
-  'crittalls-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-322.3,-55.5)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'crittalls-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-319.7,-56.2)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of Crittall\'s Corner.'}},
   'sevenoaks-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-364.4,123.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-369.6,148.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Sevenoaks Way. The lights are red.'}},
@@ -223,8 +223,8 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-300,z:58,radius:16},{x:-335,z:68,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-319.8,-90.4)},frame:{yaw:0,pitch:22},state:'Coming down Cray Road, Crittall\'s Corner ahead.'},
-        line:{pause:{kind:'stop',at:p(-322.3,-55.5)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-322.3,-55.5)},when:{actor:'ring-car',at:p(-296.6,-33)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-319.7,-56.2)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-319.7,-56.2)},when:{actor:'ring-car',at:p(-296.6,-33)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

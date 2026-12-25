@@ -37,11 +37,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of City Fields Way, at the edge of Meadow Way.'}},
   'portfield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1457.8,506.3)},when:{actor:'portfield-car',at:p(-1465.2,488.8)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Portfield Roundabout.'}},
-  'resort-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1563.7,50.3)},when:{actor:'resort-car',at:p(-1547.6,39.4)},frame:{yaw:-45,pitch:40,shift:-4},
+  'resort-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1564.6,50.9)},when:{actor:'resort-car',at:p(-1547.6,39.4)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Resort Hotel roundabout.'}},
   'westhampnett-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1743.1,326.5)},when:{actor:'westhampnett-car',at:p(-1758.9,340.2)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Westhampnett Road roundabout.'}},
-  'portfield-third-exit':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1544.3,485.6)},when:{actor:'bypass-car',at:p(-1544.4,508.3)},frame:{yaw:-45,pitch:40,shift:-4},
+  'portfield-third-exit':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1544.5,483)},when:{actor:'bypass-car',at:p(-1544.4,508.3)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Portfield Roundabout, from Portfield Way.'}},
   'western-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1217.4,718.4)},when:{actor:'longacres-car',at:p(-1198.0,729.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Western Road, at the edge of Longacres Way.'}}
@@ -209,8 +209,8 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1565,z:48,radius:12},{x:-1548,z:30,radius:16},{x:-1530,z:10,radius:18},{x:-1588,z:38,radius:16},{x:-1612,z:55,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1551.7,72.6)},frame:{yaw:0,pitch:22},state:'On the old bypass road, the Resort Hotel roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-1563.7,50.3)},when:{actor:'resort-car',at:p(-1547.6,39.4)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1563.7,50.3)},when:{actor:'resort-car',at:p(-1588.5,39.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-1564.6,50.9)},when:{actor:'resort-car',at:p(-1547.6,39.4)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-1564.6,50.9)},when:{actor:'resort-car',at:p(-1588.5,39.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -338,8 +338,8 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1541,z:484,radius:12},{x:-1532,z:505,radius:16},{x:-1520,z:535,radius:18},{x:-1495,z:560,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1566.5,487.7)},frame:{yaw:0,pitch:22},state:'On Portfield Way, the Portfield Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-1544.3,485.6)},when:{actor:'bypass-car',at:p(-1544.4,508.3)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1544.3,485.6)},when:{actor:'bypass-car',at:p(-1526.7,469.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-1544.5,483)},when:{actor:'bypass-car',at:p(-1544.4,508.3)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-1544.5,483)},when:{actor:'bypass-car',at:p(-1526.7,469.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

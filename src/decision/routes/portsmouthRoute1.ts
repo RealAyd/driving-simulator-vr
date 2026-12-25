@@ -300,8 +300,8 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:781,z:6,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(784.6,-18.3)},frame:{yaw:-15,pitch:28},state:'On Northern Road.'},
-        stopped:{pause:{kind:'stop',at:p(780.7,6.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(786.7,-18.2)},frame:{yaw:-15,pitch:28},state:'On Northern Road.'},
+        stopped:{pause:{kind:'stop',at:p(782.8,6.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -356,9 +356,9 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(769.1,80.4),
       quiet:[{x:781,z:6,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(780.7,6.4)},when:{actor:'cyclist',at:p(783.6,-15.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(782.8,6.9)},when:{actor:'cyclist',at:p(783.6,-15.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(780.7,6.4)},when:{actor:'cyclist',at:p(775.3,40.8)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(782.8,6.9)},when:{actor:'cyclist',at:p(775.3,40.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

@@ -14,4 +14,4 @@ export const STEP_PEDESTRIAN:readonly (readonly number[])[]=[[-297.5,190.0],[-29
 /** Over the zebra on Joel Street from the west footway. */
 export const ZEBRA_PEDESTRIAN:readonly (readonly number[])[]=[[-493.5,-709.2],[-490.0,-709.2],[-486.5,-709.1],[-483.0,-709.0],[-479.5,-709.0]];
 /** Across the mouth of the test centre's arm of Tolcarne Drive. */
-export const ARM_PEDESTRIAN:readonly (readonly number[])[]=[[137.0,-446.2],[136.0,-442.9],[135.0,-439.5],[134.0,-436.1],[133.0,-432.8]];
+export const ARM_PEDESTRIAN:readonly (readonly number[])[]=[[137.0,-446.2],[136.0,-442.9],[135.0,-439.5],[134.0,-436.1],[133.0,-432.8],[129.5,-421.4]];

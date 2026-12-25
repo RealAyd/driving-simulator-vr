@@ -64,7 +64,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(-1521,293),to:p(-1525,294.7),left:-.3}],
   actors:[
     {id:'meadow-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEADOW_CAR)},
-    {id:'longacres-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-917.9,563.2],[-916.1,562.9],[-914.0,562.4],[-911.1,561.8],[-908.9,561.4],[-907.1,561.0]])},
+    {id:'longacres-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-917.9,563.2],[-916.1,562.9],[-914.0,562.4],[-911.1,561.8],[-908.9,561.4],[-907.1,561.0],[-905.2,560.6]])},
     {id:'portfield-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(PORTFIELD_CAR)},
     {id:'james-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(JAMES_CAR)},
     {id:'oving-car',name:'black car',colour:'#1f2328',speed:7,path:pts(OVING_CAR)},

@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'north-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(98.9,-91.8)},lights:'red',when:{actor:'north-crossing-pedestrian',at:p(136.7,-114.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On North Road, the crossing just ahead.'}},
-  'ger-y-meini-right':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(688.2,-416.9)},when:{actor:'ger-y-meini-pedestrian',at:p(695.8,-428.0)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+  'ger-y-meini-right':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(687.7,-417.8)},when:{actor:'ger-y-meini-pedestrian',at:p(695.8,-428.0)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Ger-y-Meini.'}},
   'north-crossing-2':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(179.8,-123.8)},lights:'red',when:{actor:'north-crossing-2-pedestrian',at:p(141.4,-103.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On North Road, the crossing just ahead.'}}
@@ -136,8 +136,8 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:923,z:-466,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(887.3,-486.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Aberystwyth Road.'},
-        line:{pause:{kind:'stop',at:p(907.7,-482.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(907.7,-482.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(907.5,-479.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(907.5,-479.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -430,9 +430,9 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:696,z:-428,radius:20},{x:688,z:-417,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(670.2,-408.3)},frame:{yaw:0,pitch:22},state:'On Aberystwyth Road, Ger-y-Meini ahead on the left.'},
-        mouth:{pause:{kind:'stop',at:p(688.2,-416.9)},when:{actor:'ger-y-meini-pedestrian',at:p(695.8,-428.0)},frame:{yaw:10,pitch:30},
+        mouth:{pause:{kind:'stop',at:p(687.7,-417.8)},when:{actor:'ger-y-meini-pedestrian',at:p(695.8,-428.0)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Ger-y-Meini.'},
-        clear:{pause:{kind:'stop',at:p(688.2,-416.9)},when:{actor:'ger-y-meini-pedestrian',at:p(689.4,-424.7)},frame:{yaw:10,pitch:30},
+        clear:{pause:{kind:'stop',at:p(687.7,-417.8)},when:{actor:'ger-y-meini-pedestrian',at:p(689.4,-424.7)},frame:{yaw:10,pitch:30},
           state:'Still waiting to turn left.'}
       },
       stages:[
