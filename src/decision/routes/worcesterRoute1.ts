@@ -41,7 +41,7 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Worcester: Brindley Road and Berkeley Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:115,z:-90.1,headingDeg:280},
   through:pts([[70.6,-46.0],[227.0,62.4],[638.4,140.4],[1043.0,165.4],[783.0,-32.4],[325.2,-174.6],[84.5,-146.4],[100.0,-95.9]]),
-  shifts:[{from:p(1099.3,50.3),to:p(1093.4,47.5),left:-1.2},{from:p(1121.3,116.6),to:p(1119.8,91.7),left:0.5},{from:p(1088.2,29.9),to:p(1083.8,21.9),left:-.8},{from:p(113.6,-209.9),to:p(106.4,-206.7),left:-.7},{from:p(75.8,-104.7),to:p(79.2,-99.6),left:-.7}],
+  shifts:[{from:p(1121.3,116.6),to:p(1119.8,91.7),left:0.5},{from:p(75.8,-104.7),to:p(79.2,-99.6),left:-.7}],
   actors:[
     {id:'berkeley-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(BERKELEY_CROSSING_PEDESTRIAN)},
     {id:'berkeley-east-pedestrian',name:'pedestrian',colour:'#be123c',speed:1.3,kind:'pedestrian',waits:true,path:pts(BERKELEY_EAST_PEDESTRIAN)},

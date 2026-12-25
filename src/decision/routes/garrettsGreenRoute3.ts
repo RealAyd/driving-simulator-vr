@@ -67,7 +67,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
   // along it here: room for the cyclist to pass). And kept off the inside corner turning from Granby Avenue into the
   // test centre (as route 2).
   shifts:[{from:p(-692.5,-25.9),to:p(-705.3,-38.4),left:.8},{from:p(-777.2,-248.9),to:p(-799.9,-259.3),left:.8},
-    {from:p(-819.5,-287.9),to:p(-812.6,-287),left:-.6},{from:p(-797.4,-289.8),to:p(-789.4,-295.8),left:.5},{from:p(-568.1,-474.2),to:p(-551.8,-493.1),left:.8},
+    {from:p(-797.4,-289.8),to:p(-789.4,-295.8),left:.5},{from:p(-568.1,-474.2),to:p(-551.8,-493.1),left:.8},
     {from:p(30.9,-148),to:p(1.5,-167),left:.5},{from:p(-70.2,612.5),to:p(-63.9,611.9),left:-.8}],
   actors:[
     // (Each paced to reach its point as the car reaches the line, as a driver easing up to it would.)

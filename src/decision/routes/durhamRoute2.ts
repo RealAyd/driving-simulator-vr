@@ -57,8 +57,8 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // kept left of the bollards on the Stone Bridge roundabout's splitter islands, on the way on to it from Lowes Barn
   // Bank and the way off down the A690 (each came within reach of the car's side on the planned line).
   // Wide on the ring before that sharp way off, as the car cuts its corner.
-  shifts:[{from:p(-86.9,-1470.5),to:p(-107.8,-1455),left:.6},
-    {from:p(121.9,-1718.8),to:p(116.2,-1713.6),left:.6},{from:p(113.2,-1694.8),to:p(106.7,-1692.2),left:-1.3},{from:p(103.5,-1691.7),to:p(101,-1686.5),left:.35}],
+  shifts:[{from:p(-86.9,-1470.5),to:p(-107.8,-1455),left:.6}
+    ],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'browney-car',name:'black car',colour:'#1f2328',speed:6.5,path:pts(BROWNEY_CAR)},

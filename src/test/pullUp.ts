@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,zigzagsAt,zigzagsOf} from '../world/junctionControls';
 import {roadHalfWidth,sampleRoad} from '../world/roadGeometry';
+import type {LiveStop} from '../world/trafficSignals';
 
 /**
  * Pulling up on the left at the end of a mock test: where the car stopped, measured for the examiner (has it
@@ -31,6 +32,14 @@ export function stopPlace(location:Location,x:number,z:number,heading:number):St
   const right=best.s.lateral*dir;
   const half=roadHalfWidth(best.road);
   return {road:best.road,kerbGap:half+right-HALF_WIDTH,rightSide:!best.road.oneway&&right>.5};
+}
+
+/** Whether a car stands at lights that hold it: a line just ahead on its side of the road, not at green. */
+export function atRedLight(stops:readonly LiveStop[],x:number,z:number,heading:number):boolean{
+  return stops.some(s=>{
+    const fx=Math.sin(s.heading),fz=-Math.cos(s.heading),dx=s.x-x,dz=s.z-z,on=dx*fx+dz*fz,right=dx*fz-dz*fx,half=roadHalfWidth(s.road);
+    return s.state!=='green'&&Math.cos(s.heading-heading)>.8&&on>0&&on<30&&Math.abs(right)<half+1;
+  });
 }
 
 /** Places where two roads meet: road ends that join another road, and mini-roundabouts. */

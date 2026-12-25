@@ -1,4 +1,6 @@
 import {describe,expect,it} from 'vitest';
+import {openFreeDrive} from './freeDrivePlace';
+import {auditTraffic} from '../stress/freeDriveAudit';
 import {parseLocation} from '../../src/contracts';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
@@ -118,4 +120,13 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     for(const dir of [1,-1] as const)for(let i=0;i<200;i++){const exit=traffic.legOf(road,dir).exit;if(exit)into.add(exit.road.id)}
     expect([...into]).not.toContain('ingles-mews-763447279');
   },60_000);
+});
+
+// Since cars take the lane for where they go next: a curve kept from a car in another lane, a lane changed in the middle of a turn, and
+// a bus with one axle on the next road, where it was to take another lane, put them metres to the side in one step (78 places).
+describe('taking another lane',()=>{
+  it.each(['Kendal (Oxenholme Road)','Fraserburgh','Arbroath'])('never moves a vehicle by a jump, nor turns it on the spot (%s)',async centre=>{
+    const {faults}=auditTraffic(await openFreeDrive(centre),1,80);
+    expect(faults.filter(f=>f.what==='a car jumps'||f.what==='a car turns on the spot')).toEqual([]);
+  },120_000);
 });
