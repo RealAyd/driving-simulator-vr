@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the corner houses hide Moulsham Street until there.)
   'hamlet-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(298.3,85.2)},when:{actor:'hamlet-car',at:p(300.9,68.9)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the end of Hamlet Road. Moulsham Street is one-way, from the right.'}},
-  'moulsham-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(215.4,159.4)},when:{actor:'zebra-pedestrian',at:p(204.2,177.7)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
+  'moulsham-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(215.4,159.4)},when:{actor:'zebra-pedestrian',at:p(202.3,175.9)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On Moulsham Street, the zebra crossing just ahead.'}}
 };
 
@@ -70,7 +70,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'hamlet-car',name:'grey car',colour:'#555b63',speed:10,path:pts(HAMLET_CAR)},
     // Waiting at the Moulsham Street zebra on the left, then across in front of the car.
-    {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[205.3,178.8],[197.3,171.2]])}
+    {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[203,176.6],[197.3,171.2]])}
   ],
   challenges:[
     {

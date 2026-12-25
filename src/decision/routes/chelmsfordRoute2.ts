@@ -33,7 +33,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-90.6,981.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights at the end of Cromar Way. They are red.'}},
-  'primrose-emerge':{first:'approach',second:'pedestrian',place:{pause:{kind:'moving',at:p(191.7,-26.8)},when:{actor:'primrose-pedestrian',at:p(173.8,-32)},panel:'right',frame:{yaw:0,pitch:30},
+  'primrose-emerge':{first:'approach',second:'pedestrian',place:{pause:{kind:'moving',at:p(191.7,-26.8)},when:{actor:'primrose-pedestrian',at:p(174,-33.3)},panel:'right',frame:{yaw:0,pitch:30},
     state:'Approaching the end of Primrose Hill. Someone is crossing it.'}},
   'chignal-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-714.9,-196.9)},when:{actor:'roxwell-car',at:p(-773.9,-200.4)},frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Chignal Road lights on green.'}},
@@ -145,7 +145,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:172,z:-40,radius:26},{x:230,z:-46,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(209.8,-18.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Primrose Hill at 15 mph.'},
-        pedestrian:{pause:{kind:'moving',at:p(191.7,-26.8)},when:{actor:'primrose-pedestrian',at:p(173.8,-32)},frame:{yaw:0,pitch:30},state:'Someone is crossing the end of Primrose Hill.'},
+        pedestrian:{pause:{kind:'moving',at:p(191.7,-26.8)},when:{actor:'primrose-pedestrian',at:p(174,-33.3)},frame:{yaw:0,pitch:30},state:'Someone is crossing the end of Primrose Hill.'},
         line:{pause:{kind:'stop',at:p(179.5,-30.9)},when:{actor:'rainsford-car',at:p(202,-47.4)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(179.5,-30.9)},when:{actor:'rainsford-car',at:p(125.4,-37.8)},frame:{yaw:-55,pitch:26},state:'Still at the give way line.'}
       },

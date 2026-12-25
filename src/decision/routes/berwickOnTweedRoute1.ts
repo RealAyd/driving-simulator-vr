@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'northumberland-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(29.1,-100.5)},lights:'red',when:{actor:'northumberland-crossing-pedestrian',at:p(34.4,-142.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'northumberland-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(29.1,-100.5)},lights:'red',when:{actor:'northumberland-crossing-pedestrian',at:p(37.1,-142.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Northumberland Road, the crossing just ahead.'}},
   'ord-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-684.2,-961.1)},when:{actor:'ord-mini-car',at:p(-706.0,-937.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},

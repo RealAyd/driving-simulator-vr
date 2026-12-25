@@ -66,7 +66,7 @@ export const HORSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(247.3,-118.8),
       quiet:[{x:218,z:-153,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(177.8,-197.5)},when:{actor:'low-lane-pedestrian',at:p(222.5,-156.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(177.8,-197.5)},when:{actor:'low-lane-pedestrian',at:p(219.3,-154.1)},frame:{yaw:0,pitch:28},
           state:'On Low Lane.'},
         held:{pause:{kind:'stop',at:p(205.0,-168.1)},when:{actor:'low-lane-pedestrian',at:p(213.5,-149.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -410,7 +410,7 @@ export const HORSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(18.6,60.1),
       quiet:[{x:-25,z:48,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-67.2,33.8)},when:{actor:'broadgate-pedestrian',at:p(-18.7,44.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-67.2,33.8)},when:{actor:'broadgate-pedestrian',at:p(-19.9,49.2)},frame:{yaw:0,pitch:28},
           state:'On Broadgate Lane.'},
         held:{pause:{kind:'stop',at:p(-39.5,45.2)},when:{actor:'broadgate-pedestrian',at:p(-21.7,56.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

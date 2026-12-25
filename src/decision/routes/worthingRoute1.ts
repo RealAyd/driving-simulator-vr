@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Shaftesbury Avenue. They are red.'}},
   'george-v-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(366.9,764.4)},when:{actor:'george-v-car',at:p(387.5,777.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'shaftesbury-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-5.3,549.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-16.3,506.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'shaftesbury-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-5.3,549.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-13,506.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Shaftesbury Avenue, the crossing just ahead.'}},
   'strand-parade-return':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-75.5,78.3)},when:{actor:'strand-car',at:p(-58.3,62.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
@@ -370,7 +370,7 @@ export const WORTHING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(183.9,608.9),
       quiet:[{x:224,z:605,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(278.4,600.1)},when:{actor:'trent-pedestrian',at:p(223.9,608.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(278.4,600.1)},when:{actor:'trent-pedestrian',at:p(223.8,606.7)},frame:{yaw:0,pitch:28},
           state:'On Trent Road.'},
         held:{pause:{kind:'stop',at:p(240.6,603.6)},when:{actor:'trent-pedestrian',at:p(223.5,602.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

@@ -30,13 +30,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'dover-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(86.4,-266.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on New Dover Road. They are red.'}},
-  'watling-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-346.5,-334.7)},when:{actor:'watling-zebra-pedestrian',at:p(-391.7,-359.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'watling-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-346.5,-334.7)},when:{actor:'watling-zebra-pedestrian',at:p(-389.7,-361.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Watling Street, the crossing just ahead.'}},
   'castle-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-706.0,-238.2)},when:{actor:'castle-emerge-car',at:p(-735.6,-240.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Castle Row, at the edge of Pin Hill.'}},
   'rhodaus-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-346.7,-307.3)},when:{actor:'rhodaus-roundabout-car',at:p(-329.4,-294.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'georges-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-42.4,-386.1)},lights:'red',when:{actor:'georges-crossing-pedestrian',at:p(-4.5,-361.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'georges-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-42.4,-386.1)},lights:'red',when:{actor:'georges-crossing-pedestrian',at:p(-6.3,-358.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On St. George\'s Place, the crossing just ahead.'}}
 };
 

@@ -236,7 +236,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(43.7,254.7),
       quiet:[{x:3,z:262,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-53.0,270.5)},when:{actor:'lilycroft-pedestrian',at:p(2.8,258.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-53.0,270.5)},when:{actor:'lilycroft-pedestrian',at:p(3.1,260.5)},frame:{yaw:0,pitch:28},
           state:'On Lilycroft Road.'},
         held:{pause:{kind:'stop',at:p(-12.6,263.7)},when:{actor:'lilycroft-pedestrian',at:p(3.9,265.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -392,7 +392,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(308.4,-175.6),
       quiet:[{x:336,z:-146,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(371.8,-100.9)},when:{actor:'heaton-road-pedestrian',at:p(333.7,-143.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(371.8,-100.9)},when:{actor:'heaton-road-pedestrian',at:p(335,-144.5)},frame:{yaw:0,pitch:28},
           state:'On Heaton Road.'},
         held:{pause:{kind:'stop',at:p(345.7,-132.6)},when:{actor:'heaton-road-pedestrian',at:p(339.3,-147.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -440,7 +440,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(67.7,-174.1),
       quiet:[{x:101,z:-198,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(149.3,-228.5)},when:{actor:'scotchman-pedestrian',at:p(103.0,-195.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(149.3,-228.5)},when:{actor:'scotchman-pedestrian',at:p(102.3,-196.1)},frame:{yaw:0,pitch:28},
           state:'On Scotchman Road.'},
         held:{pause:{kind:'stop',at:p(115.0,-205.9)},when:{actor:'scotchman-pedestrian',at:p(99.1,-200.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

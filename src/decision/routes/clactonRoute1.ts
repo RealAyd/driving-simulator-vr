@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting on Holland Road to turn right into St Pauls Road.'}},
   'st-pauls-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(725.1,67.2)},when:{actor:'parade-car',at:p(700.3,98)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of St Pauls Road, at the edge of Marine Parade East.'}},
-  'carnarvon-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(152.8,-93.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(131.2,-119.7)},frame:{yaw:0,pitch:52,shift:-6},
+  'carnarvon-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(152.8,-93.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(132.8,-120.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Carnarvon Road, the signal crossing ahead. Its lights are red.'}},
   'carnarvon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-16.4,-328.5)},when:{actor:'ring-car',at:p(-15,-339.9)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Carnarvon Road roundabout.'}}
@@ -441,7 +441,7 @@ export const CLACTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:134,z:-121,radius:14},{x:130,z:-119,radius:18},{x:139,z:-125,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(152.8,-93.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(137.2,-116.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(131.2,-119.7)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(137.2,-116.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(132.8,-120.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(137.2,-116.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(138.7,-124.6)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}

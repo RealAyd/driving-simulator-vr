@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the Lowes Barn Bank lights on green, turning left. Someone is on the crossing in Lowes Barn Bank.'}},
   'stone-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101.3,-1713.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stone Bridge roundabout.'}},
-  'whitfield-left':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-589.7,532)},when:{actor:'whitfield-pedestrian',at:p(-581.5,560.5)},frame:{yaw:30,pitch:44,shift:4},
+  'whitfield-left':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-589.7,532)},when:{actor:'whitfield-pedestrian',at:p(-581.5,561.4)},frame:{yaw:30,pitch:44,shift:4},
     state:'On St. John\'s Road, Whitfield Court ahead on the left. Someone is crossing its mouth.'}}
 };
 
@@ -69,7 +69,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Behind the car along the A690, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // Along St. John's Road's footway, across the mouth of Whitfield Court in front of the car.
-    {id:'whitfield-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-581.5,558.5],[-581.5,568.5]])}
+    {id:'whitfield-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-581.5,560.4],[-581.5,568.5]])}
   ],
   challenges:[
     {
@@ -516,7 +516,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-584,z:563,radius:12},{x:-590,z:540,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-593.7,502.3)},frame:{yaw:0,pitch:22},state:'On St. John\'s Road, Whitfield Court ahead on the left.'},
-        line:{pause:{kind:'stop',at:p(-587.5,551.9)},when:{actor:'whitfield-pedestrian',at:p(-581.5,560.5)},panel:'right',frame:{yaw:30,pitch:30},
+        line:{pause:{kind:'stop',at:p(-587.5,551.9)},when:{actor:'whitfield-pedestrian',at:p(-581.5,561.4)},panel:'right',frame:{yaw:30,pitch:30},
           state:'At the mouth of Whitfield Court, someone crossing it.'},
         clear:{pause:{kind:'stop',at:p(-587.5,551.9)},when:{actor:'whitfield-pedestrian',at:p(-581.5,566.5)},frame:{yaw:30,pitch:30},
           state:'Still waiting to turn into Whitfield Court.'}

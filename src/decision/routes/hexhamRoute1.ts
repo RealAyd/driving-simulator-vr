@@ -32,11 +32,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Haugh Lane Industrial Estate, at the edge of Haugh Lane.'}},
   'allendale-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-41.5,513.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Burnland Terrace. They are red.'}},
-  'hencotes-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(264.2,505.4)},lights:'red',when:{actor:'hencotes-crossing-pedestrian',at:p(307.4,514.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'hencotes-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(264.2,505.4)},lights:'red',when:{actor:'hencotes-crossing-pedestrian',at:p(306.9,517.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Hencotes, the crossing just ahead.'}},
   'corbridge-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(824.2,475.9)},when:{actor:'corbridge-mini-car',at:p(842.9,499.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'station-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(955.7,225.5)},when:{actor:'station-zebra-pedestrian',at:p(933.0,181.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'station-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(955.7,225.5)},when:{actor:'station-zebra-pedestrian',at:p(935.1,180)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Station Road, the crossing just ahead.'}},
   'haugh-lane-industrial-estate-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(441.8,155.1)},when:{actor:'haugh-lane-industrial-estate-right-car',at:p(412.8,131.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Haugh Lane Industrial Estate.'}}

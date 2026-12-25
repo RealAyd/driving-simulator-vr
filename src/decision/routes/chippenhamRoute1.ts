@@ -108,7 +108,7 @@ export const CHIPPENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(137.1,-385.0),
       quiet:[{x:98,z:-398,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(43.2,-411.8)},when:{actor:'bristol-road-pedestrian',at:p(99.3,-401.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(43.2,-411.8)},when:{actor:'bristol-road-pedestrian',at:p(99,-400.2)},frame:{yaw:0,pitch:28},
           state:'On Bristol Road.'},
         held:{pause:{kind:'stop',at:p(83.2,-403.2)},when:{actor:'bristol-road-pedestrian',at:p(97.2,-394.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -392,7 +392,7 @@ export const CHIPPENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(632.8,-47.1),
       quiet:[{x:672,z:-34,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(724.3,-12.1)},when:{actor:'bristol-road-east-pedestrian',at:p(670.4,-30.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(724.3,-12.1)},when:{actor:'bristol-road-east-pedestrian',at:p(670.8,-31.6)},frame:{yaw:0,pitch:28},
           state:'On Bristol Road.'},
         held:{pause:{kind:'stop',at:p(686.2,-27.2)},when:{actor:'bristol-road-east-pedestrian',at:p(672.9,-37.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -440,7 +440,7 @@ export const CHIPPENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(191.3,-351.2),
       quiet:[{x:226,z:-329,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(271.4,-294.7)},when:{actor:'bristol-road-west-pedestrian',at:p(223.8,-326.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(271.4,-294.7)},when:{actor:'bristol-road-west-pedestrian',at:p(224.4,-327)},frame:{yaw:0,pitch:28},
           state:'On Bristol Road.'},
         held:{pause:{kind:'stop',at:p(238.2,-318.9)},when:{actor:'bristol-road-west-pedestrian',at:p(227.9,-331.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
