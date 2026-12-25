@@ -63,6 +63,16 @@ describe('fixed step clock',()=>{
     expect(steps).toBe(4);
   });
 
+  it('runs only once nothing holds it: a tour closed over a question leaves the question still',()=>{
+    const clock=new FixedStepClock(.01);
+    clock.hold('question');clock.hold('tour');clock.hold('tour',false);
+    expect([clock.isPaused,clock.advance(.05,()=>{})]).toEqual([true,0]);
+    clock.resume();
+    expect(clock.isPaused).toBe(true);
+    clock.hold('question',false);
+    expect(clock.advance(.05,()=>{})).toBeGreaterThan(0);
+  });
+
   it('caps catch-up after a long hitch instead of fast-forwarding',()=>{
     const clock=new FixedStepClock(1/60,5);
     expect(clock.advance(10,()=>{})).toBe(5);

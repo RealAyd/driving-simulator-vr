@@ -30,7 +30,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'holywell-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(467.4,379.2)},frame:{yaw:-30,pitch:44,shift:-4},
+  'holywell-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(467.4,379.2)},frame:{yaw:-30,pitch:44,shift:-4},
     state:'At the give way line of the Holywell Cross mini-roundabout.'}},
   'saltergate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,567.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Saltergate. The lights are red.'}},
@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting on Saltergate to turn right into St Margaret\'s Drive.'}},
   // (Slowed to turn: the pedestrian, not the map, sets when the car gets there.)
   'approach-road-turn':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(542,-207.9)},when:{actor:'approach-pedestrian',at:p(540.8,-219.6)},panel:'right',frame:{yaw:-20,pitch:40,shift:-3},
-    state:'Slowed to turn into Approach Road.'}}
+    state:'Slowed to turn into the test centre\'s road.'}}
 };
 
 export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -76,7 +76,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       id:'leave-test-centre',
       turn:'right',
       title:'Leaving the test centre',
-      where:'Approach Road, right on to Sheffield Road',
+      where:'The test centre\'s road, right on to Sheffield Road',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(455,-226),
       // (Set going as the car moves off, so it comes down Sheffield Road as the car reaches the line.)
@@ -88,7 +88,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:545,z:-221,radius:18},{x:556,z:-250,radius:26},{x:540,z:-192,radius:22},{x:481,z:385,radius:28},{x:498,z:408,radius:20},{x:515,z:428,radius:18},{x:530,z:455,radius:18},{x:440,z:355,radius:26},{x:400,z:325,radius:24}],
       place:{
         line:{pause:{kind:'stop',at:p(540.9,-223.2)},when:{actor:'leave-car',at:p(552.69,-233.99)},frame:{yaw:60,pitch:32},
-          state:'At the end of Approach Road, at the edge of Sheffield Road.'},
+          state:'At the end of the test centre\'s road, at the edge of Sheffield Road.'},
         clear:{pause:{kind:'stop',at:p(540.9,-223.2)},when:{actor:'leave-car',at:p(540.36,-190.72)},frame:{yaw:-30,pitch:32},
           state:'Still at the edge of Sheffield Road.'}
       },
@@ -143,8 +143,8 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:481,z:385,radius:28},{x:455,z:370,radius:26},{x:498,z:408,radius:20},{x:515,z:428,radius:18},{x:530,z:455,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(484.5,346.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
-        line:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(473.48,381.11)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(494.9,401.4)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(473.48,381.11)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(494.9,401.4)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -502,7 +502,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       id:'approach-road-turn',
       turn:'left',
       title:'Turning left into the test centre',
-      where:'Sheffield Road, left into Approach Road',
+      where:'Sheffield Road, left into the test centre\'s road',
       instruction:'Take the next road on the left, please.',
       instructAt:p(517.8,-138),
       starts:[{actor:'approach-pedestrian',at:p(517.8,-138),delay:0}],
@@ -512,7 +512,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       place:{
         approach:{pause:{kind:'moving',at:p(531.4,-175.6)},frame:{yaw:0,pitch:22},state:'On Sheffield Road.'},
         line:{pause:{kind:'stop',at:p(542,-207.9)},when:{actor:'approach-pedestrian',at:p(540.8,-219.6)},panel:'right',frame:{yaw:-20,pitch:34,shift:-3},
-          state:'Slowed to turn into Approach Road.'},
+          state:'Slowed to turn into the test centre\'s road.'},
         clear:{pause:{kind:'stop',at:p(542,-207.9)},when:{actor:'approach-pedestrian',at:p(541.7,-224.5)},panel:'right',frame:{yaw:-30,pitch:34,shift:-3},
           state:'Still waiting to turn in.'}
       },
@@ -527,7 +527,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
               message:'Signal left in good time, so the traffic behind knows you are slowing to turn in.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the turn',
-              message:'Slow down for the turn: someone was walking towards the mouth of Approach Road.'}}
+              message:'Slow down for the turn: someone was walking towards the mouth of the test centre\'s road.'}}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
@@ -541,26 +541,26 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking',
               message:'Look into the road you are turning into first, so you know who you are waiting for.'}},
             {kind:'unsafe',id:'turned-into-pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in on the pedestrian',
-              message:'The pedestrian was crossing the mouth of Approach Road. People crossing the road you turn into have priority. The examiner had to stop the car.'}},
+              message:'The pedestrian was crossing the mouth of the test centre\'s road. People crossing the road you turn into have priority. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['look-left','give-way'],['look-left','look-right','give-way'],['look-right','look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the pedestrian was crossing the mouth of Approach Road, and they have priority over you turning in.'
+          explain:'Wait: the pedestrian was crossing the mouth of the test centre\'s road, and they have priority over you turning in.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-left','look-right','mirror-left','give-way','go'],
           neutral:['look-right','mirror-left'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Approach Road',
-              message:'Look into Approach Road again before you turn: the pedestrian may not be the only one crossing.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into the test centre\'s road',
+              message:'Look into the test centre\'s road again before you turn: the pedestrian may not be the only one crossing.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The pedestrian was across and nothing was coming: this was the time to turn.'}}
           ],
           accepted:[['look-left','go'],['look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look into Approach Road again, then turn in: the pedestrian was across.'
+          explain:'Look into the test centre\'s road again, then turn in: the pedestrian was across.'
         }
       ]
     }

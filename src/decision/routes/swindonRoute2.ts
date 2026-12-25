@@ -424,7 +424,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the stretch of Mustang Way behind it.
       quiet:[{x:399,z:-418,radius:34},{x:376,z:-385,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(381.5,-406.5)},frame:{yaw:-15,pitch:28},state:'On Mustang Way, past Eriskay Place.'},
+        approach:{pause:{kind:'moving',at:p(380.5,-408)},frame:{yaw:-15,pitch:28},state:'On Mustang Way, past Eriskay Place.'},
         stopped:{pause:{kind:'stop',at:p(399.0,-418.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

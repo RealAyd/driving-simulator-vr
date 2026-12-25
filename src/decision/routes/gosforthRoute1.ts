@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Sandy Lane. They are red.'}},
   'havannah-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-831.6,-352.4)},when:{actor:'havannah-right-car',at:p(-841.2,-402.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Havannah Drive.'}},
-  'havannah-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-822.9,-360.1)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-45,pitch:36},
+  'havannah-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-822.7,-358.8)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-45,pitch:36},
     state:'At the end of Havannah Drive, at the edge of Great North Road.'}},
   'sandy-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-828.9,170.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Great North Road. They are red.'}}
@@ -319,8 +319,8 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-823,z:-360,radius:18},{x:-840,z:-396,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-805.3,-363.7)},frame:{yaw:0,pitch:22},state:'On Havannah Drive, Great North Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-822.9,-360.1)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-822.9,-360.1)},when:{actor:'havannah-left-car',at:p(-823.3,-329.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-822.7,-358.8)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-822.7,-358.8)},when:{actor:'havannah-left-car',at:p(-823.3,-329.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -442,7 +442,7 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-392,z:-28,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-416.6,-26.1)},frame:{yaw:-15,pitch:28},state:'On Sandy Lane.'},
+        approach:{pause:{kind:'moving',at:p(-416.6,-28.3)},frame:{yaw:-15,pitch:28},state:'On Sandy Lane.'},
         stopped:{pause:{kind:'stop',at:p(-391.6,-28.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

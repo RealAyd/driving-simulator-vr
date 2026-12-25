@@ -3,7 +3,8 @@ import {takenAway} from './routeWays';
 import type {StreetLayout} from './streetscape';
 import {nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
-import {clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {Spots} from './spots';
+import {nearRoad,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
 import {hides,lightViews,type LightView} from './lightView';
@@ -156,8 +157,10 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   const plan:SignPlan={panels:[],shelters:[],canopies:[],colliders:[]};
   const lamps=layout?.lamps??[],trees=layout?.trees??[],stops=layout?.town?.busStops??[];
   const buildings=location.buildings;
+  // (`margin`: 1.2 m at most.)
+  const lit=new Spots(4,lamps),trunks=new Spots(4,trees);
   const clearOfFurniture=(p:Vec2,margin:number)=>
-    !lamps.some(l=>Math.hypot(l.x-p.x,l.z-p.z)<margin)&&!trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<margin+.3)&&
+    !lit.near(p,margin)&&!trunks.near(p,margin+.3)&&
     !stops.some(s=>Math.hypot(s.x-p.x,s.z-p.z)<margin+.5)&&
     !plan.panels.some(s=>s.posts.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<margin+.3));
   const onPavement=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='pavement';
@@ -186,7 +189,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const junction=location.junctions.find(j=>Math.hypot(j.position.x-end.x,j.position.z-end.z)<=j.radius+2);
       if(junction){ends.push({road,at:junction.position,into,key:`${junction.id}:${road.name}`,clearFrom:junction.radius+2.5});continue}
       // A side road's mouth on another, differently named road.
-      const main=location.roads.find(r=>r.id!==road.id&&r.name!==road.name&&sampleRoad(r,end.x,end.z).distance<=roadHalfWidth(r)+.5);
+      const main=location.roads.find(r=>r.id!==road.id&&r.name!==road.name&&nearRoad(r,end.x,end.z,roadHalfWidth(r)+.5)&&sampleRoad(r,end.x,end.z).distance<=roadHalfWidth(r)+.5);
       if(main)ends.push({road,at:end,into,key:`${main.id}:${road.name}`,clearFrom:roadHalfWidth(main)+pavementWidthAt(main,sampleRoad(main,end.x,end.z).along,1)+.8});
     }
   }
@@ -269,8 +272,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // STOP and GIVE WAY signs, beside the line, where the map has one (unsigned give way lines have none).
   for(const m of junctionMouths(location)){
     if(!m.signed)continue;
-    standing(`${m.id}-sign`,{kind:m.kind},m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8],m.kind==='stop'?OCTAGON:TRIANGLE,
-      m.kind==='stop'?'octagon':'triangle-down',`${m.kind==='stop'?'STOP':'GIVE WAY'} at the ${m.road.name??m.road.id} mouth`);
+    // (On its left; where the corner, a building or a lamp leaves no room there, on its right.)
+    for(const side of [1,-1] as const)if(standing(`${m.id}-sign`,{kind:m.kind},m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8,10,12],m.kind==='stop'?OCTAGON:TRIANGLE,
+      m.kind==='stop'?'octagon':'triangle-down',`${m.kind==='stop'?'STOP':'GIVE WAY'} at the ${m.road.name??m.road.id} mouth`,side))break;
   }
   const SPEED_BACK=[4,6,8,10,12,15,18,22];
   // Speed limit signs where one road runs on into another with a different mapped limit, facing traffic entering it

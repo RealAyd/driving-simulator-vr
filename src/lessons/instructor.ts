@@ -394,6 +394,11 @@ export class Instructor implements SimModule,ExaminerListener{
       if(s.distance>5)continue;
       const ahead=(c.along-s.along)*(s.direction.x*fwd.x+s.direction.z*fwd.z>=0?1:-1);
       if(ahead>15&&ahead<50){
+        // (On the way out of a junction, people cross there but no lights face the learner.)
+        if(c.kind!=='zebra'&&!this.input.signals().some(st=>{
+          const dx=st.lane.x-l.x,dz=st.lane.z-l.z,a=dx*fwd.x+dz*fwd.z;
+          return Math.cos(st.heading-l.heading)>.8&&a>ahead-30&&a<ahead+4&&Math.abs(dx*fwd.z-dz*fwd.x)<8;
+        }))continue;
         this.crossingsWarned.add(c.id);
         this.input.say(c.kind==='zebra'?'Zebra crossing ahead: look for people waiting, and be ready to stop.':'Crossing with lights ahead: be ready to stop.');
       }

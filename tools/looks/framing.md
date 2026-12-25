@@ -1,6 +1,69 @@
 # The Camera at a Question: Before and After
 
-25 December 2026, `claude/looks-framing`. All 411 routes, 6,577 questions, each on a phone held upright and on its side. Before: `claude/realism` at `38d0927`. The scenes are without the passing traffic, which the app adds. Ten pairs of pictures: branch `claude/looks-framing-pictures`.
+All 411 routes, 6,577 questions, each on a phone held upright and on its side, worked out by `again.mjs`. The scenes are without the passing traffic, which the app adds. Better and worse are by one number for each picture (`badness`).
+
+## Second Change: What Stands in the Picture
+
+25 December 2026. Before: `claude/realism` at `af64549e`. Ten pairs of pictures: branch `claude/looks-framing-pictures-2`.
+
+|  | Upright before | after | On its side before | after |
+| --- | ---: | ---: | ---: | ---: |
+| Pictures | 6577 | 6577 | 6577 | 6577 |
+| car covered (sign, post, person, car) | 25 | 15 | 47 | 49 |
+| car covered by a quarter or more | 0 | 1 | 0 | 0 |
+| the one asked about covered (sign, post, person, car) | 31 | 1 | 36 | 1 |
+| the one asked about half hidden or more | 1 | 1 | 2 | 2 |
+| the one asked about cut or out of the picture | 0 | 0 | 0 | 0 |
+| the one asked about at the very edge | 0 | 0 | 0 | 0 |
+| the one asked about under 12 px high | 21 | 9 | 45 | 7 |
+| where the next would come from hidden or out | 6 | 4 | 3 | 2 |
+| a quarter or more walls, roofs, fences near | 14 | 1 | 1 | 0 |
+| four tenths or more houses within 25 m | 1 | 1 | 2 | 0 |
+| a third or more bare grass near | 0 | 0 | 0 | 0 |
+| half or more of the two | 0 | 0 | 0 | 0 |
+| a vehicle or sign over a tenth of the picture | 25 | 21 | 15 | 16 |
+| a post over 4% of the picture | 213 | 33 | 253 | 81 |
+| things before the car over an eighth of the picture | 125 | 15 | 46 | 6 |
+| the same over a quarter | 20 | 0 | 10 | 0 |
+| a tree over an eighth | 71 | 4 | 24 | 0 |
+| the road the next comes along half hidden or more | 20 | 4 | 9 | 5 |
+| the road turned into not in it | 7 | 11 | 459 | 216 |
+| no sky line | 0 | 4 | 5 | 3 |
+| road in the picture, mean | 16.1% | 16.0% | 29.7% | 29.0% |
+| things before the car, mean | 1.3% | 0.6% | 0.8% | 0.3% |
+| pictures with something left out | 0 | 1112 | 0 | 981 |
+| height of the one asked about, median px | 18 | 19 | 19 | 19 |
+| working out, mean and 99th of 100 (ms) | 8.2, 48 | 9.6, 71 | 4.7, 27 | 5.0, 34 |
+| the same camera |  | 3881 |  | 4883 |
+| turned by up to 20 degrees, or only nearer or higher |  | 2382 |  | 1483 |
+| turned by 21 to 60 |  | 257 |  | 184 |
+| turned by more |  | 57 |  | 27 |
+| better (by more than .15) |  | 585 |  | 517 |
+| worse (by more than .15) |  | 83 |  | 95 |
+| worse, or with a fault it had not |  | 108 |  | 110 |
+
+"Things before the car": nearer the camera than the learner's car and neither road nor traffic, as a share of the picture outside the panel.
+
+### What Changed
+
+- **The camera moves first** (`src/decision/framing.ts`): walls and houses nearer than the car cost more, it may go 25 m back, and it draws closer for someone under about 12 pixels high.
+- **Then some things are left out** (`leaveOut`, `src/world/leaveOut.ts`): trees, lamp posts, telegraph poles and people of the crowd that stand before the car, the one asked about or the road the next one comes along, or that take much of the picture. Only while the picture stands still for a question; they are drawn again in the same frame the drive goes on. Nothing is left out while the car moves. A few numbers are written to the graphics card at each change, and nothing more is drawn. Signs, lights, buildings, walls and traffic are never left out.
+- **What the camera did not know of**: flat roofs (it looked down through them to the ground: Blyth 1), the clumps of a wood, containers in yards.
+
+### Looked At
+
+The questions worse by more than .15 (178 by the last table), most of them drawn one build earlier with the same camera; and the 16 places named beforehand.
+
+### Left
+
+- **The road turned into, on a phone on its side**: out of 216 pictures, from 459.
+- **The car partly covered, on its side**: 49, from 47: name plates, signs and vehicles, which are never left out.
+- **Upright, 15 pictures** still have things before the car over an eighth of the picture; none over a quarter.
+- **Under 12 pixels high**: 16 pictures, from 66.
+
+## First Change
+
+25 December 2026. Before: `claude/realism` at `38d0927`. Ten pairs of pictures: branch `claude/looks-framing-pictures`.
 
 |  | Upright before | after | On its side before | after |
 | --- | ---: | ---: | ---: | ---: |
@@ -32,24 +95,24 @@
 | worse (by more than .15) |  | 61 |  | 102 |
 | worse, or with a fault it had not |  | 107 |  | 338 |
 
-Better and worse are by one number for each picture (`badness` in `again.mjs`). "Worse, or with a fault it had not" is mostly the road turned into, below.
+"Worse, or with a fault it had not" is mostly the road turned into, below.
 
-## What Changed
+### What Changed
 
 - **Name plates** (`src/world/signage.ts`), at every place at once: 4.5 m further from the corner where there is room, at the back of the pavement or at its kerb. They stood right beside the car waiting at the line.
 - **The camera** (`src/decision/framing.ts`): the price of something over the car, or over the one asked about, goes by how much it covers; walls, houses, hedges, bare grass and vehicles that fill the picture cost by their share of it. It may turn a little aside to leave a post out, and go right round the car where nothing nearer will do.
 - **At a roundabout's line with nobody in the question** the picture shows the right (`runner.ts` `focus`; East Kilbride 1). A car waited for that turns off before the learner is the one asked about (Pontefract 2).
 - **"Which lane, which signal"** has its picture fitted too, and shows whoever is coming (West Wickham 2).
 
-## Looked At
+### Looked At
 
 Every question worse by more than .15 (163 pictures), and 60 others at random, 12 of them at night; the ones at random on a phone on its side only. The worse ones were drawn just before the last small changes to the camera, or just after.
 
-## How Long It Takes
+### How Long It Takes
 
 Every tenth route, one at a time on the same machine (not a phone): half the questions take under 3 ms, as before, and the slowest of 658 takes 14 ms more than it did.
 
-## Left
+### Left
 
 - **The road turned into is out of the picture more often on a phone on its side** (273 to 425). The free part is half as wide as the screen, and it cannot hold both: where the next car would come from, hidden or out in 205 before and 5 now, was put first.
 - **Blyth 1 `union-left`, upright:** a wall and the corner house still fill nearly half; the street is narrow.

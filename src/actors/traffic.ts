@@ -43,6 +43,8 @@ export interface TrafficCar{id:string;kind:'car'|'bus'|'cycle'|'motorbike';pose:
 interface Leg{points:Vec2[];lengths:number[];road:Road|null;dir:1|-1;cruise:number;lane:number;
   /** The road after it, chosen before the car is on it (a short one: null, no way on). */
   then?:Leg|null;
+  /** The way through the junction to that. */
+  thenVia?:{to:Leg;leg:Leg};
   /** The node this leg ends at (a road end or a junction), or −1. */
   endNode:number;
   /** Where it turns off into a side road part-way along (the leg ends there). */
@@ -290,6 +292,8 @@ const CORNER=3.5;
  * else's (metres, middle to middle, for a car), or past it this long before them (seconds); looked at again this often
  * (seconds). */
 const THROUGH_REACH=95,WAY_APART=2.6,WELL_BEFORE=2,THROUGH_EVERY=.2;
+/** Its way through is followed over no more pieces of road and junctions than this. */
+const THROUGH_LEGS=10;
 /** How far ahead of a car its way is told (metres). */
 const WAY_SHOWN=45;
 /** Going on to a mini-roundabout or a small one: this much of its way on to it (metres) is kept clear for anyone going
@@ -628,6 +632,11 @@ export class Traffic implements SimModule{
       if(d.via?.to!==d.upcoming)d.via={to:d.upcoming,leg:this.connector(d.leg,d.upcoming)};
       legs.push(d.via.leg,d.upcoming);
     }else if(d.next)legs.push(d.next);
+    // (And on, where the pieces of road after it are chosen already.)
+    for(let last=legs.at(-1)!,far=legs.reduce((l,g)=>l+g.lengths.at(-1)!,-d.s);legs.length>1&&last.road&&last.then&&far<reach&&legs.length<THROUGH_LEGS;last=legs.at(-1)!){
+      if(last.thenVia?.to!==last.then)last.thenVia={to:last.then,leg:this.connector(last,last.then)};
+      legs.push(last.thenVia.leg,last.then);far+=last.thenVia.leg.lengths.at(-1)!+last.then.lengths.at(-1)!;
+    }
     let base=-d.s;
     for(const [k,leg] of legs.entries()){
       const end=leg.lengths.at(-1)!,on=k===0&&this.runsOn(leg,d.upcoming),corner=!leg.road&&(!!leg.ring||!!leg.inLane||Math.abs(turnBetween(startDir(leg),endDir(leg)))>BEND_TURN);
@@ -669,15 +678,34 @@ export class Traffic implements SimModule{
     return this.due.zones;
   }
   private due:{of:ReadonlyArray<TimedPoint>;zones:ReadonlyArray<{x:number;z:number;radius:number;t:number}>}|null=null;
+  /**
+   * Chooses a car's way on through the circles kept clear, one short piece of road after another, until it is out of them: a
+   * mini-roundabout is drawn in pieces of a few metres, and a way known only as far as the next one came near nobody's (Pembroke
+   * Dock 2, the Tremeyrick Street mini-roundabout). False where there is none.
+   */
+  private knowsWay(d:Driver,learner:{pose:Pose}):boolean{
+    let leg=d.leg.road?d.upcoming:d.next,far=d.leg.lengths.at(-1)!-d.s;
+    for(let k=0;leg?.road&&k<THROUGH_LEGS/2&&far+leg.lengths.at(-1)!<THROUGH_REACH&&this.inQuiet(leg.points.at(-1)!);k++){
+      far+=leg.lengths.at(-1)!;
+      leg.then??=this.choose(leg,d.car.kind,learner);
+      if(!leg.then)return false;
+      leg=leg.then;
+    }
+    return true;
+  }
   /** Whether a car may go on through the circles kept clear, as its way is now (worked out a few times a second). */
   private goesOn(d:Driver,learner:{pose:Pose}):boolean{
     if(!this.options.ways)return false;
     if(d.goes===undefined||(d.goesAge??Infinity)>=THROUGH_EVERY){
-      // (The road it takes at the junction chosen in good time: its way through is what is asked about.)
-      if(d.leg.road&&d.upcoming===undefined&&d.leg.lengths.at(-1)!-d.s<THROUGH_REACH*.7){
+      // (The road it takes at the junction chosen in good time: its way through is what is asked about. Chosen again with none
+      // found, the junction in a circle; and not let in without one: taken for one that stops there and meets nobody, it chose its
+      // way in the middle, and stood there at the question. Pembroke Dock 2, Warrington 2.)
+      const kept=!!d.leg.road&&this.inQuiet(d.leg.points.at(-1)!);
+      if(d.leg.road&&(d.upcoming===undefined||d.upcoming===null&&kept)&&d.leg.lengths.at(-1)!-d.s<THROUGH_REACH*.7){
         d.upcoming=this.choose(d.leg,d.car.kind,learner,d.car.pose);
         d.signal=this.signalFor(d.leg,d.upcoming);
       }
+      if(d.upcoming===null&&kept||!this.knowsWay(d,learner)){d.goes='meets';d.goesAge=0;return false}
       d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1));d.goesAge=0;
       // (Its lights red: it will not be through before anyone.)
       if(d.goes==='before'&&d.red)d.goes='meets';
@@ -918,7 +946,12 @@ export class Traffic implements SimModule{
     if(this.options.keepClear||this.options.others){
       const clear=pick.filter(o=>!this.closedTo(o.road,o.dir));
       if(clear.length)pick=clear;
-      else{const others=options.filter(o=>!this.closedTo(o.road,o.dir));if(others.length)pick=others;else if(!this.seen(end,learner))return null}
+      else{
+        // (Not up a dead end instead, with a way on that is only closed for now: it parked there, on the learner's way back into the
+        // centre. Swindon 2, 9 m short of the end.)
+        const others=options.filter(o=>!this.closedTo(o.road,o.dir)&&(!keeps.length||this.keepsGoing(o.road,o.dir)));
+        if(others.length)pick=others;else if(!this.seen(end,learner))return null;
+      }
     }
     // Leading the learner into a junction kept clear (let in, as it is no part of the picture): straight on through it
     // where it can, out of it the way it came in. Turning there, it waited in the junction (across the oncoming lane,
