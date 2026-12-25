@@ -64,7 +64,7 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Spital Bridge, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-144.5,134.6),
+      instructAt:p(-132.5,113.8),
       starts:[{actor:'cyclist',at:p(-144.5,134.6),delay:0}],
       endAt:p(-154.4,179.2),
       selfCancel:false,
@@ -436,8 +436,8 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-138,z:434,radius:24},{x:-135,z:501,radius:30},{x:-161,z:634,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-133.9,400.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Spital Bridge.'},
-        line:{pause:{kind:'stop',at:p(-138.3,420.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-138.3,420.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-137.2,417.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-137.2,417.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -488,9 +488,9 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'abbots-lights',
       title:'Traffic lights, ahead',
-      where:'Larpool Lane, the lights at Abbots Road',
+      where:'Larpool Lane, the lights at Helredale Road',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-139.1,491.1),
+      instructAt:p(-142.1,521.7),
       starts:[],
       lights:p(-144.5,440.3),
       endAt:p(-134.7,407.1),
@@ -498,8 +498,8 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-138,z:434,radius:24},{x:-128,z:103,radius:30},{x:43,z:46,radius:30},{x:-20,z:-32,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-142.0,467.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Larpool Lane.'},
-        line:{pause:{kind:'stop',at:p(-144.0,446.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-144.0,446.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-143.8,449.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-143.8,449.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

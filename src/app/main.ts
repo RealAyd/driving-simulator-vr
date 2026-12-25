@@ -126,7 +126,7 @@ import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townsc
 import {kerbClear} from '../decision/kerbClear';
 import {gatherRound} from '../decision/gather';
 import {settleSpawn} from '../world/settleSpawn';
-import {buildStreetscape,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
+import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
 import {CompositeCollisions,pointToBox,type DynamicFootprint} from '../world/collisions';
 import {StaticObstacles} from '../world/obstacles';
@@ -138,6 +138,7 @@ import {buildSignalLights} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {plantTrees} from '../world/trees';
 import {layAreas} from '../world/groundAreas';
+import {clearOfSea,layoutClearOfSea,seaColliders,type Sea} from '../world/sea';
 import {HouseModels} from '../world/houseModels';
 import {StreetKit} from '../world/streetKit';
 import {SunShadows,rendererName,shadowsWanted} from '../world/shadows';
@@ -421,6 +422,8 @@ export async function boot():Promise<void>{
   let terrain=terrainFor(place.id);
   setGround(terrain?(x,z)=>terrain!.heightAt(x,z):null);
   let world=buildWorld(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null);
+  /** The sea at the places that have it (public/sea), by location. */
+  const seas=new Map<string,Sea>();
   // Sun shadows near the car (the sun belongs to the world, so they are remade with it).
   const shadowsOn=shadowsWanted(location.search,rendererName(engine._gl as WebGLRenderingContext|null));
   let shadows=shadowsOn?new SunShadows(scene,world.sun,quality):null;
@@ -454,7 +457,7 @@ export async function boot():Promise<void>{
     terrain=terrainFor(place.id);
     setGround(terrain?(x,z)=>terrain!.heightAt(x,z):null);
     yield [8,'Laying the roads and buildings'];
-    world=buildWorld(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null);
+    world=buildWorld(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null,terrain?null:seas.get(place.id)??null);
     if(shadowsOn){shadows=new SunShadows(scene,world.sun,quality);shadows.castOnlyUnder(cockpit.root)}
     placeModels();
     yield* dressStages(40,97);
@@ -486,7 +489,7 @@ export async function boot():Promise<void>{
   let boarding:BusStopBoarding|null=null;
   /** Cars parked at the kerb (generated areas): background traffic passes them. */
   let kerbCars:KerbFootprint[]=[];
-  /** The roadside furniture a decision test's lane path keeps clear of (lamp columns, posts, island bollards). */
+  /** The posts and bollards on the road itself (traffic islands), which a decision test's way keeps clear of. */
   let furniture:ReturnType<typeof streetFurniture>=[];
   let people!:PeopleRenderer;
   let animatedPeople:AnimatedPeople|null=null,cyclistModels:CyclistModels|null=null;
@@ -515,6 +518,8 @@ export async function boot():Promise<void>{
     const at=(k:number)=>from+(to-from)*k;
     yield [at(0),'Planning houses, shops and parked cars'];
     const layout=layoutStreetscape(place)??layoutTownscape(place);
+    const sea=terrain?null:seas.get(place.id)??null;
+    if(layout&&sea)layoutClearOfSea(layout,sea);
     streetLamps=layout?.lamps??[];
     tall=tallThings(place,layout);
     yield [at(.25),'Building houses and gardens'];
@@ -532,9 +537,9 @@ export async function boot():Promise<void>{
     // (a small street is all near: nothing changes there); the roads themselves only in a large area.
     const near=!terrain,start=spawnOf(place).position;
     scenery=world.roads?[world.roads]:[];
-    streets=layout||vans.length>0?buildStreetscape(scene,layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
+    streets=layout||vans.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
-    if(place.areas.length)scenery.push(layAreas(scene,place.areas,world.root,{paved:place.ground==='paved',hills:!!terrain},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
+    if(place.areas.length)scenery.push(layAreas(scene,place.areas,world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
     const woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
     if(woods)scenery.push(woods);
     yield [at(.55),'Parking cars'];
@@ -561,9 +566,9 @@ export async function boot():Promise<void>{
     people.animated=animatedPeople;
     for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       ...(p.kind==='stander'?{visible:()=>boarding?.visible(p.id)??true}:{})});
-    const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders];
+    const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(sea?seaColliders(sea):[])];
     staticObstacles=new StaticObstacles(colliders);
-    furniture=streetFurniture(colliders);
+    furniture=streetFurniture(place,colliders);
     sceneryStats={houses:(layout?.houses.length??0)+(layout?.town?.buildings.length??0),parkedCars:parked.length,colliders:colliders.length};
     yield [at(.88),'Laying it on the ground'];
     if(terrain)drape(world.root,terrain);
@@ -2849,6 +2854,7 @@ export async function boot():Promise<void>{
         // that just ends is closed off with a hedge.
         if(!request.scene)closeRoadEnds(l);
         else{l.kerbClear=kerbClear(request.scene);const g=gatherRound(await onScene!);if(g)l.gather=g}
+        if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);

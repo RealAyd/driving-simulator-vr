@@ -30,13 +30,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'kings-mill-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-177.7,346.5)},when:{actor:'kings-mill-right-car',at:p(-209.0,336.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Kings Mill Lane, at the edge of Mason\'s Bridge Road.'}},
-  'three-arch-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-988.0,-290.7)},when:{actor:'three-arch-roundabout-car',at:p(-979.7,-314.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'three-arch-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-986.7,-290.0)},when:{actor:'three-arch-roundabout-car',at:p(-979.7,-314.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'bushfield-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-838.9,-180.0)},when:{actor:'bushfield-turn-car',at:p(-795.5,-162.8)},frame:{yaw:-10,pitch:40,shift:-4},
+  'bushfield-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-830.1,-177.4)},when:{actor:'bushfield-turn-car',at:p(-795.5,-162.8)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Bushfield Drive.'}},
   'spencer-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-483.1,103.1)},when:{actor:'spencer-right-car',at:p(-460.4,148.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Spencer Way, at the edge of Mason\'s Bridge Road.'}},
-  'test-centre-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(558.7,-251.8)},when:{actor:'test-centre-turn-car',at:p(604.1,-276.3)},frame:{yaw:-10,pitch:40,shift:-4},
+  'test-centre-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(576.2,-255.8)},when:{actor:'test-centre-turn-car',at:p(604.1,-276.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into the test centre.'}}
 };
 
@@ -233,8 +233,8 @@ export const REDHILL_AERODROME_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {
       id:'three-arch-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (fourth exit)',
-      where:'Three Arch Road at the hospital roundabout, right on to Three Arch Road',
+      title:'Roundabout, all the way round (fourth exit)',
+      where:'Three Arch Road at the hospital roundabout, fourth exit, back along Three Arch Road',
       instruction:'At the roundabout, take the fourth exit, please.',
       instructAt:p(-915.2,-229.2),
       starts:[{actor:'three-arch-roundabout-car',at:p(-915.2,-229.2),delay:0}],
@@ -242,8 +242,8 @@ export const REDHILL_AERODROME_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-999,z:-310,radius:22},{x:-974,z:-279,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-967.7,-271.5)},frame:{yaw:0,pitch:22},state:'On Three Arch Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-988.0,-290.7)},when:{actor:'three-arch-roundabout-car',at:p(-979.7,-314.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-988.0,-290.7)},when:{actor:'three-arch-roundabout-car',at:p(-1009.6,-294.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-986.7,-290.0)},when:{actor:'three-arch-roundabout-car',at:p(-979.7,-314.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-986.7,-290.0)},when:{actor:'three-arch-roundabout-car',at:p(-1009.6,-294.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -298,15 +298,15 @@ export const REDHILL_AERODROME_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Right turn across oncoming traffic',
       where:'Three Arch Road, right into Bushfield Drive',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-901.6,-220.9),
+      instructAt:p(-894.5,-218.3),
       starts:[{actor:'bushfield-turn-car',at:p(-901.6,-220.9),delay:0}],
       endAt:p(-828.2,-145.2),
-      quiet:[{x:-839,z:-180,radius:14},{x:-796,z:-163,radius:22},{x:-902,z:-221,radius:16}],
+      quiet:[{x:-830,z:-177,radius:14},{x:-796,z:-163,radius:22},{x:-902,z:-221,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-859.3,-192.5)},frame:{yaw:0,pitch:20},state:'On Three Arch Road.'},
-        centre:{pause:{kind:'stop',at:p(-838.9,-180.0)},when:{actor:'bushfield-turn-car',at:p(-795.5,-162.8)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-830.1,-177.4)},when:{actor:'bushfield-turn-car',at:p(-795.5,-162.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Bushfield Drive.'},
-        clear:{pause:{kind:'stop',at:p(-838.9,-180.0)},when:{actor:'bushfield-turn-car',at:p(-857.8,-189.0)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-830.1,-177.4)},when:{actor:'bushfield-turn-car',at:p(-857.8,-189.0)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -474,13 +474,13 @@ export const REDHILL_AERODROME_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instruction:'Take the next road on the right, please.',
       instructAt:p(470.8,-232.3),
       starts:[{actor:'test-centre-turn-car',at:p(470.8,-232.3),delay:0}],
-      endAt:p(590.5,-229.4),
-      quiet:[{x:559,z:-252,radius:14},{x:604,z:-276,radius:22},{x:471,z:-232,radius:16}],
+      endAt:p(593.9,-211.7),
+      quiet:[{x:576,z:-256,radius:14},{x:604,z:-276,radius:22},{x:471,z:-232,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(535.3,-246.5)},frame:{yaw:0,pitch:20},state:'On Kings Mill Lane.'},
-        centre:{pause:{kind:'stop',at:p(558.7,-251.8)},when:{actor:'test-centre-turn-car',at:p(604.1,-276.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(576.2,-255.8)},when:{actor:'test-centre-turn-car',at:p(604.1,-276.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
-        clear:{pause:{kind:'stop',at:p(558.7,-251.8)},when:{actor:'test-centre-turn-car',at:p(538.8,-244.0)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(576.2,-255.8)},when:{actor:'test-centre-turn-car',at:p(538.8,-244.0)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
