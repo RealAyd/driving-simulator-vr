@@ -155,9 +155,14 @@ function corners(location:Location):KerbCorner[]{
     for(const o of roadsNear(location.roads,centre.x,centre.z))if(!own.has(o)&&arc.some(p=>sampleRoad(o,p.x,p.z).distance<roadHalfWidth(o)-.05))return null;
     return {at,centre,radius,arc,middle,pave:Math.min(pave,radius,PAVE_MOST),road};
   };
+  // Squares and shops' paving close by: the pavement behind a curve goes on to it, with no scrap of grass in between.
+  const squares=location.areas.filter(a=>a.kind==='paved').map(({polygon:ring})=>({ring,x0:Math.min(...ring.map(p=>p.x)),x1:Math.max(...ring.map(p=>p.x)),z0:Math.min(...ring.map(p=>p.z)),z1:Math.max(...ring.map(p=>p.z))}));
+  const paved=({centre:c,arc,radius}:KerbCorner)=>squares.some(({ring,x0,x1,z0,z1})=>c.x+radius>x0&&c.x-radius<x1&&c.z+radius>z0&&c.z-radius<z1
+    &&(insidePolygon(c,ring)||arc.some(p=>insidePolygon({x:(p.x+c.x)/2,z:(p.z+c.z)/2},ring))));
   // The curves laid so far, by square.
   const laid=new Map<number,KerbCorner[]>();
   const lay=(c:KerbCorner)=>{
+    if(paved(c))c.pave=Math.min(c.radius,PAVE_MOST);
     out.push(c);
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const k=(Math.floor(c.at.x/CELL)+i)*65537+Math.floor(c.at.z/CELL)+j,list=laid.get(k);if(list)list.push(c);else laid.set(k,[c])}
   };
