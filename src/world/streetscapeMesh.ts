@@ -4,12 +4,13 @@ import {BAY,EAVES,framePoint,type Frame,type House,type HouseUnit,type StreetIte
 import {rollerDoors,type Obelisk,type TownBuilding} from './townscape';
 import {brickTexture,detailTexture,REGIONS,roofTexture,type Region} from './sceneryTextures';
 import {applyPhoto} from './photoTextures';
-import {shopDisplay,shopfrontVariant} from '../assets/ukShopfronts';
+import {SHOP_LIGHTS,shopWindows,shopfrontVariant,type ShopWindow} from '../assets/ukShopfronts';
 import {CAR_MODELS,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {CellStream,type StreamRange} from './cellStream';
 import {hashOf,planHouseModels,type HouseModels,type HousePlacement} from './houseModels';
 import {isDark} from './nightLight';
 import {triangulate} from './polygons';
+import {areaOf} from './roadGeometry';
 import {churchMesh,structureMesh} from './churchMesh';
 import {planStreetKit,type GroundAt,type KitPlacement,type StreetKit} from './streetKit';
 
@@ -319,6 +320,12 @@ function flatArea(g:Geometry,ring:readonly Vec2[],y:number,colour:RGB):void{
   for(let i=0;i<tris.length;i+=3)g.flat([tris[i]!,tris[i+1]!,tris[i+2]!].map(k=>[ring[k]!.x,y,ring[k]!.z] as V3),colour,[0,1,0]);
 }
 
+/** The picture in a shop unit's window (the other way round for some), and the light in it. */
+function windowOf(t:TownBuilding,k:number):[Region,RGB]{
+  const all=t.windows??shopWindows({id:t.id,name:t.name,units:k+1},[]),{display,flip,light}:ShopWindow=all[k%all.length]!,r=REGIONS[display];
+  return [flip?{...r,u0:r.u1,u1:r.u0}:r,[...SHOP_LIGHTS[light]!] as RGB];
+}
+
 /** How high a shop's doorway is (metres). */
 const DOORWAY=2.3;
 /** The doors along a shop front `length` metres long, one to each unit of about 5.5 m: from, to (metres along the wall). */
@@ -365,10 +372,11 @@ function townBuilding(b:Builders,t:TownBuilding):void{
     // Parapet coping (flat roofs).
     if(!pitched)b.detail.flat(q(0,len,H-.22,H,.04),sheet?COLOURS['sheet-dark']:COLOURS.stone,o);
     if(t.use==='utility'){if(w.facesRoad)shedDoors(b,t,q,len,o,sheet);continue}
-    if(t.store){if(w.front)storeFront(b,t,P,q,len,o,[dir.x,0,dir.z]);continue}
-    if(len<1.6)continue;
+    if((t.store||t.entrance)&&w.front)storeFront(b,t,P,q,len,o,[dir.x,0,dir.z]);
+    if(t.store||len<1.6)continue;
     // Far from the centre ('low'), only walls that face a road are detailed: the fronts a driver sees from it.
-    if(t.detail==='low'&&!w.facesRoad&&!w.front&&!w.shopfront)continue;
+    // (Not a tall block: it stands clear above what is in front of it.)
+    if(t.detail==='low'&&!w.facesRoad&&!w.front&&!w.shopfront&&(t.levels<TALL||isThin(t)))continue;
     const f=.02;
     if(t.use==='parking'){
       // Open decks: a dark opening along each level, with the deck edge between.
@@ -383,7 +391,7 @@ function townBuilding(b:Builders,t:TownBuilding):void{
       if(glow)b.lights.flat(q(s-width/2+.05,s+width/2-.05,sill+.05,sill+height-.05,f+.01),glow,o);
       if(!plain)b.detail.flat(q(s-width/2-.08,s+width/2+.08,sill-.08,sill,.06),COLOURS.stone,o);
     };
-    if(w.front){
+    if(w.front&&!t.entrance){
       // A home's front: per house along it (about 5 m each, pairs mirrored), a front door with a stone surround and a
       // small window over it, and the main windows beside it on each floor.
       const units=Math.max(1,Math.round(len/5.2)),uw=len/units,door=hex(t.doorColour);
@@ -402,12 +410,15 @@ function townBuilding(b:Builders,t:TownBuilding):void{
       }
       continue;
     }
-    const bays=Math.floor((len-.8)/2.8);
+    // (One window fits a wall of two metres.)
+    const bays=Math.max(len>=2?1:0,Math.floor((len-.8)/2.8));
     for(let level=0;bays>0&&level<t.levels;level++){
       const sill=y0+level*STOREY+.95;
       if(sill+1.6>H-.2)break;
       if(level===0&&w.shopfront)continue;
-      for(let i=0;i<bays;i++)windowAt((i+.5)*len/bays,sill);
+      // (None behind a way in, its canopy and the name over it.)
+      const clear=t.entrance&&w.front&&level<2?level?signWidth(len)/2+.8:entranceWidth(len)/2+1.2:0;
+      for(let i=0;i<bays;i++){const s=(i+.5)*len/bays;if(Math.abs(s-len/2)>=clear)windowAt(s,sill,Math.min(1.2,len-.7))}
     }
     if(w.shopfront){
       // Shop units about 5.5 m wide: stall riser, glazing with mullions, a door, a fascia and cornice.
@@ -427,11 +438,11 @@ function townBuilding(b:Builders,t:TownBuilding):void{
         const g0=doorLeft?d1+.1:s0,g1=doorLeft?s1:d0-.1;
         if(g1-g0<.4)continue;
         b.detail.flat(q(g0,g1,y0,y0+variant.stallHeight,f),fascia,o);
-        // Glazing: each pane shows the business's window display (shopDisplay: from its mapped name).
+        // Glazing: each pane shows the business's window display (townscape.ts: from its name or trade, unlike the shop's next door).
         const panes=Math.max(1,Math.round((g1-g0)/variant.mullionSpacing));
-        const display=REGIONS[shopDisplay(t.name,t.id,k)];
+        const [display,light]=windowOf(t,k);
         if(lit(`${t.id},${k}`,.8))b.lights.flat(q(g0,g1,y0+variant.stallHeight,y0+2.7,f+.012),SHOP_LIT,o);
-        for(let m=0;m<panes;m++)b.detail.regionQuad(q(g0+(g1-g0)*m/panes,g0+(g1-g0)*(m+1)/panes,y0+variant.stallHeight,y0+2.7,f),display,[1,1,1],o);
+        for(let m=0;m<panes;m++)b.detail.regionQuad(q(g0+(g1-g0)*m/panes,g0+(g1-g0)*(m+1)/panes,y0+variant.stallHeight,y0+2.7,f),display,light,o);
         for(let m=1;m<panes;m++){
           const s=g0+(g1-g0)*m/panes;
           b.detail.flat(q(s-.04,s+.04,y0+variant.stallHeight,y0+2.7,f+.01),fascia,o);
@@ -457,17 +468,24 @@ export function buildingGeometry(t:TownBuilding):Builders{
   return b;
 }
 
+/** A building with this many storeys keeps its windows wherever it stands; not a thin one (a chimney, a monument). */
+const TALL=3;
+const isThin=(t:TownBuilding)=>t.height>=12&&t.height>1.5*Math.sqrt(areaOf(t.ring));
+/** How wide a way in is along a wall, and the name board over it (signage.ts), metres. */
+const entranceWidth=(len:number)=>Math.min(len-1,Math.max(5,Math.min(18,len*.45)));
+export const signWidth=(len:number)=>Math.min(len-1,len>12?Math.min(10,len*.5):4.5);
+
 /** A store's way in (a supermarket, a retail shed): the middle of the wall glazed, sliding doors in it, a canopy over it.
  * Its name goes above that (signage.ts). */
 function storeFront(b:Builders,t:TownBuilding,P:(s:number,h:number,off?:number)=>V3,q:(s0:number,s1:number,h0:number,h1:number,off:number)=>[V3,V3,V3,V3],len:number,o:V3,along:V3):void{
-  const y0=t.y,wide=Math.min(len-1,Math.max(5,Math.min(18,len*.45))),s0=(len-wide)/2,s1=s0+wide,top=y0+3.1;
-  const panes=Math.max(3,Math.round(wide/1.6)),pane=wide/panes,door=Math.floor((panes-1)/2),frame=COLOURS['sheet-dark'],shows=REGIONS[shopDisplay(t.name,t.id,0)];
+  const y0=t.y,wide=entranceWidth(len),s0=(len-wide)/2,s1=s0+wide,top=y0+3.1;
+  const panes=Math.max(3,Math.round(wide/1.6)),pane=wide/panes,door=Math.floor((panes-1)/2),frame=COLOURS['sheet-dark'],[shows,light]=windowOf(t,0);
   b.detail.flat(q(s0-.12,s1+.12,y0,top+.12,.05),frame,o);
   for(let i=0;i<panes;i++){
     const a=s0+i*pane+.05,c=a+pane-.1;
     // (The doors: clear dark glass, down to the ground, a rail across each.)
-    if(i===door||i===door+1){b.detail.flat(q(a,c,y0+.03,y0+2.35,.07),DOOR_GLASS,o);b.detail.flat(q(a,c,y0+1,y0+1.07,.08),COLOURS.stone,o);b.detail.regionQuad(q(a,c,y0+2.45,top,.07),shows,[1,1,1],o)}
-    else b.detail.regionQuad(q(a,c,y0+.3,top,.07),shows,[1,1,1],o);
+    if(i===door||i===door+1){b.detail.flat(q(a,c,y0+.03,y0+2.35,.07),DOOR_GLASS,o);b.detail.flat(q(a,c,y0+1,y0+1.07,.08),COLOURS.stone,o);b.detail.regionQuad(q(a,c,y0+2.45,top,.07),shows,light,o)}
+    else b.detail.regionQuad(q(a,c,y0+.3,top,.07),shows,light,o);
   }
   b.lights.flat(q(s0,s1,y0+.1,top,.085),SHOP_LIT,o);
   const c0=s0-.5,c1=s1+.5,low=top+.25,high=low+.28,out=1.8,trim=hex(t.fascia);

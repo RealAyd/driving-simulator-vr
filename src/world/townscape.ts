@@ -7,6 +7,7 @@ import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roa
 import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
 import {underDeck} from './roadBridges';
 import {distanceToOutline} from './polygons';
+import {shopWindows,type ShopWindow} from '../assets/ukShopfronts';
 import {planChurch,type ChurchPlan} from './churches';
 
 /**
@@ -51,6 +52,10 @@ export interface TownBuilding{
   /** A church's roofs, tower and door (churches.ts); a chimney, a tank, a castle's tower: drawn without house windows. */
   church?:ChurchPlan;
   structure?:NonNullable<Building['structure']>;
+  /** A hotel, offices or an old mill with a business at its foot: storeys of windows, and the way in a store has. */
+  entrance?:true;
+  /** What each of a shop's windows shows, unit by unit along its front. */
+  windows?:ShopWindow[];
   roof:'flat'|'pitched';
   detail:'full'|'low';
   roofColour:'slate'|'clay';
@@ -84,6 +89,8 @@ const FACING_GAP=6;
 export const HOME_GAP=26;
 /** The same for a works building, across its yard; one smaller than SMALL_SHED (square metres) is a garage or a store. */
 const SHED_GAP=45,SMALL_SHED=45;
+/** One under this is brick (a garage, a workshop in a back lane), not steel (square metres). */
+const BRICK_SHED=90;
 /** The same for a shop with nothing at the pavement: across a wider one, a forecourt or a few parking spaces; and for a store
  * (one covering STORE_AREA square metres or more), across its car park. STORE_HEIGHT: one with no height on the map; STORE_TALLEST: one
  * only measured (from the air, a tree or a mast over it counts). */
@@ -139,7 +146,7 @@ function paletteFor(b:Building):TownBuilding['palette']{
     case 'parking':return 'concrete';
     case 'school':return 'red-brick';
     // (A garage or a store is brick.)
-    case 'utility':return areaOf(b.footprint)<SMALL_SHED?pick(['brown-brick','red-brick','buff-brick'] as const)
+    case 'utility':return areaOf(b.footprint)<BRICK_SHED?pick(['brown-brick','red-brick','buff-brick'] as const)
       :pick(['sheet-grey','sheet-pale','sheet-grey','sheet-green','sheet-blue','sheet-pale','sheet-dark'] as const);
     case 'residential':return pick(['red-brick','brown-brick','buff-brick','red-brick'] as const);
     case 'shop':return pick(['buff-brick','red-brick','render-white','render-cream','brown-brick','red-brick'] as const);
@@ -224,20 +231,21 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       if(gaps[k]!<Infinity&&wallLength(walls[k]!)>=2.5)walls[k]!.front=true;
     }
     // A shop with no wall at the pavement: its front is the wall nearest its road; a store's, the widest one near it.
-    let store=false;
+    let store=false,entrance=false;
     if(b.use==='shop'&&!walls.some(w=>w.shopfront)){
       const worth=(i:number)=>wallLength(walls[i]!)<(large?6:2.5)||gaps[i]===Infinity?-Infinity:large?wallLength(walls[i]!)/(1+gaps[i]!/20):-gaps[i]!;
       const k=walls.reduce((best,_,i)=>worth(i)>worth(best)?i:best,0);
-      if(walls.length&&worth(k)>-Infinity){if(large)store=walls[k]!.front=true;else walls[k]!.shopfront=true}
+      if(walls.length&&worth(k)>-Infinity){if(large){walls[k]!.front=true;if(isBlock(b))entrance=true;else store=true}else walls[k]!.shopfront=true}
     }
-    const kiosk=forecourt.has(b),pitched=b.use==='shop'&&!store&&!kiosk&&ring.length===4&&(b.levels??3)<=3&&areaOf(b.footprint)<SHOP_HOUSE;
+    const kiosk=forecourt.has(b),pitched=b.use==='shop'&&!store&&!entrance&&!kiosk&&ring.length===4&&(b.levels??3)<=3&&areaOf(b.footprint)<SHOP_HOUSE;
     const street=`${Math.round(ring[0]!.x/70)},${Math.round(ring[0]!.z/70)}`,low=pitched&&b.heightSource==='estimated'&&b.levels===3&&(hash(street)%100<55)!==(hash(`${b.id}-height`)%6===0);
-    town.buildings.push({id:b.id,...(store?{store}:{}),doorColour:DOOR_COLOURS[hash(`${b.id}-door`)%DOOR_COLOURS.length]!,use:b.use,...(b.name?{name:b.name}:{}),ring,walls,height:kiosk?areaOf(b.footprint)>700?6:FORECOURT.height:store&&b.heightSource!=='map-levels'?Math.min(b.height,b.heightSource==='estimated'?STORE_HEIGHT:STORE_TALLEST):low?6:pitched?b.height-.4:b.height,
+    town.buildings.push({id:b.id,...(store?{store}:{}),...(entrance?{entrance}:{}),doorColour:DOOR_COLOURS[hash(`${b.id}-door`)%DOOR_COLOURS.length]!,use:b.use,...(b.name?{name:b.name}:{}),ring,walls,height:kiosk?areaOf(b.footprint)>700?6:FORECOURT.height:store&&b.heightSource!=='map-levels'?Math.min(b.height,b.heightSource==='estimated'?STORE_HEIGHT:STORE_TALLEST):low?6:pitched?b.height-.4:b.height,
       levels:store||kiosk?1:low?2:b.levels??Math.max(1,Math.round((b.height-.6)/STOREY)),
       palette:store?STORE_WALLS[hash(b.id)%STORE_WALLS.length]!:paletteFor(b),fascia:FASCIAS[hash(b.id)%FASCIAS.length]!,roof:pitched?'pitched':kiosk?'flat':b.roof,...(b.use==='church'?{church:planChurch(b,ring,besideTower(ring))}:{}),...(b.structure?{structure:b.structure}:{}),detail:b.detail,roofColour:hash(b.id)%3===0?'clay':'slate',y:-.02});
     const k=walls.findIndex(w=>w.front);
     if(k>=0&&nearest[k])fronts.push({building:town.buildings.at(-1)!,wall:walls[k]!,road:nearest[k]});
   }
+  dressWindows(town.buildings,new Map(location.buildings.map(b=>[b.id,b.business])));
   const inBuilding=nearBuildings(location.buildings),inWay=inTheWay(location);
   frontGardens(location,fronts,out,inBuilding,inWay);
 
@@ -293,6 +301,11 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     const outN={x:-dir.z*side,z:dir.x*side};
     // A stop mapped on the road itself (often on the road's line): the pole just behind the kerb on its side.
     let at={x:f.position.x,z:f.position.z},on=surface;
+    // (Mapped to the metre, and pavements vary: out in the middle of one, it stands behind the kerb as the rest do.)
+    if(surface?.kind==='pavement'&&!f.shelter&&Math.abs(road.s.lateral)-roadHalfWidth(road.r)>.9){
+      const back=roadHalfWidth(road.r)+.45-Math.abs(road.s.lateral),p={x:at.x+outN.x*back,z:at.z+outN.z*back};
+      if(surfaceAt(location,p.x,p.z)?.kind==='pavement')at=p;
+    }
     if(surface?.kind==='carriageway'){
       const back=roadHalfWidth(road.r)+.45-Math.abs(road.s.lateral);
       at={x:at.x+outN.x*back,z:at.z+outN.z*back};on=surfaceAt(location,at.x,at.z);
@@ -353,6 +366,31 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
   }
   return out;
+}
+
+/** Whether a large building with a shop in it is a block of storeys and no shed: the map says it has them, or it is far
+ * taller than a store and named as what it is. (A supermarket's upper floor is its own offices and stock.) */
+const CHAIN_STORE=/tesco|\basda\b|sainsbury|morrisons|\baldi\b|\blidl\b|b&q|b&m|waitrose|matalan|dunelm|homebase|wickes/i,NAMED_BLOCK=/hotel|\binn\b|travelodge|\bmills?\b|maltings|offices?\b|house\b|court\b|college|hospital|apartments/i;
+const isBlock=(b:Building)=>{
+  const shed=b.business==='supermarket'||CHAIN_STORE.test(b.name??'');
+  return b.heightSource==='map-levels'?(b.levels??1)>(shed?2:1):b.height>STORE_TALLEST&&!shed&&NAMED_BLOCK.test(b.name??'');
+};
+
+/** What the shops' windows show: each unlike those beside it. */
+const NEXT_DOOR=5;
+function dressWindows(buildings:readonly TownBuilding[],trades:ReadonlyMap<string,string|undefined>):void{
+  const CELL=25,done=new Map<number,Array<{at:Vec2;reach:number;windows:ShopWindow[]}>>(),cell=(x:number,z:number)=>Math.floor(x/CELL)*65537+Math.floor(z/CELL);
+  for(const t of buildings){
+    const fronts=t.walls.filter(w=>w.shopfront||(t.store||t.entrance)&&w.front);
+    if(!fronts.length)continue;
+    const w=fronts.reduce((a,b)=>wallLength(b)>wallLength(a)?b:a),at={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2},reach=wallLength(w)/2,beside:ShopWindow[]=[];
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of done.get(cell(at.x+i*CELL,at.z+j*CELL))??[])
+      if(Math.hypot(o.at.x-at.x,o.at.z-at.z)<reach+o.reach+NEXT_DOOR)beside.push(...o.windows);
+    const business=trades.get(t.id);
+    t.windows=shopWindows({id:t.id,name:t.name,business,units:Math.max(1,Math.round(reach*2/5.5))},beside);
+    const k=cell(at.x,at.z),list=done.get(k),entry={at,reach,windows:t.windows};
+    if(list)list.push(entry);else done.set(k,[entry]);
+  }
 }
 
 /** Each petrol station's own shop: the nearest to its pumps, standing by itself, unless the map says how many storeys it has. */
