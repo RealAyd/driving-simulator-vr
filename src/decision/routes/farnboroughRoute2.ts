@@ -78,7 +78,9 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // (Off the kerb on the right where Elles Road narrows to one lane south-west of Sulzers Roundabout.)
     {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-373.2,910.7),to:p(-375.3,907.7),left:-1.3},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-376.5,894.5),to:p(-376,892.3),left:-1.2}],
+    {from:p(-376.5,894.5),to:p(-376,892.3),left:-1.2},
+    // (In to the kerb on Beverley Crescent, so the cyclist goes by with room.)
+    {from:p(-770,-712),to:p(-745,-716),left:.3}],
   actors:[
     {id:'aerospace-car',name:'silver car',colour:'#9ca3af',speed:7,waits:true,path:pts(AEROSPACE_CAR)},
     {id:'pinehurst-car',name:'red car',colour:'#dc2626',speed:9,path:pts(PINEHURST_CAR)},

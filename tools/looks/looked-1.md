@@ -13,7 +13,7 @@
 | bury-st-edmunds-1 | 16 | 6: a cyclist still crossing in front (runner). 12: "gone off on King's Road" while still on the ring |  |
 | erith-london-1 | 16 |  |  |
 | farnborough-1 | 16 |  |  |
-| farnborough-2 | 16 | 1-2: the silver car 0.9 to 1.2 m over the middle |  |
+| farnborough-2 | 16 | 1-2: the silver car 0.9 to 1.2 m over the middle. Pulled up 0.6 m from the kerb, the cyclist passing at 2.0 m: 0.3 m nearer |  |
 | grangemouth-1 | 16 |  | 3: a bus 1.3 m over the kerb (cause 2) |
 | ipswich-1 | 16 | 12: stopped over the middle beside parked cars | 15: a bus through two parked cars (cause 2) |
 | knaresborough-1 | 16 | 1-2: the van up to 1.1 m over the middle |  |
