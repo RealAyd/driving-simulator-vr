@@ -7,7 +7,7 @@ import {buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../s
 import {CAR_MODELS,fewerParked,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
 import {shopfrontVariant} from '../../src/assets/ukShopfronts';
 import {REGIONS,type RegionName} from '../../src/world/sceneryTextures';
-import {areaOf,insidePolygon} from '../../src/world/roadGeometry';
+import {areaOf,insidePolygon,surfaceAt} from '../../src/world/roadGeometry';
 import {convexPieces,sharedArea} from '../../src/world/polygons';
 import {layoutSignage} from '../../src/world/signage';
 import {locationFromMap} from '../../src/generator/area';
@@ -464,4 +464,10 @@ describe('the parked cars a phone draws',()=>{
     for(const k of new Set(cars.map(square)))for(const m of ['van','small','saloon']){const of=(l:typeof cars)=>l.filter(c=>c.id.startsWith('park')&&square(c)===k&&c.model===m).length;expect(Math.abs(of(drawn)-of(cars)/2)).toBeLessThanOrEqual(.5)}
     expect(fewerParked(cars.slice(1)).map(c=>c.id)).toEqual(drawn.map(c=>c.id).filter(id=>id!=='drive-car-0'));
   });
+});
+it('a bus stop mapped on the road where a side road joins stands at the kerb, not in the side road (Colchester 2, Weir Lane)',()=>{
+  const street={id:'street',name:'Mill Lane',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},side={...street,id:'side',name:'Weir Lane',centreline:[{x:0,z:0},{x:0,z:80}]};
+  const l=place([],{roads:[street,side],furniture:[{kind:'bus-stop',position:{x:.9,z:.5},facingDeg:180,shelter:false}]}),{x,z}=layoutTownscape(l)!.town!.busStops[0]!;
+  expect(surfaceAt(l,x,z)?.kind).not.toBe('carriageway');
+  expect(Math.hypot(x,z)).toBeLessThan(12);
 });

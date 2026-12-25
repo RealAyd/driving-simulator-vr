@@ -311,7 +311,14 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       const back=roadHalfWidth(road.r)+.45-Math.abs(road.s.lateral);
       at={x:at.x+outN.x*back,z:at.z+outN.z*back};on=surfaceAt(location,at.x,at.z);
       // (By a corner the kerb is further back, round its curve.)
+      const kerb=at;
       for(let k=0;k<10&&on?.kind==='carriageway';k++){at={x:at.x+outN.x*.3,z:at.z+outN.z*.3};on=surfaceAt(location,at.x,at.z)}
+      // (In the mouth of a side road: along the kerb, whichever way is nearer, to where it begins again. Colchester 2, Weir Lane:
+      // it stood in the middle of the side road, and the car steered round it.)
+      for(let k=1;k<=24&&on?.kind==='carriageway';k++){
+        const d=(k%2?-1:1)*Math.ceil(k/2)*1.5,p={x:kerb.x+traffic.x*d,z:kerb.z+traffic.z*d},s=surfaceAt(location,p.x,p.z);
+        if(s?.kind!=='carriageway'){at=p;on=s}
+      }
     }
     // (In someone's way: a step further back along the kerb.)
     if(cleared(at,CLEARED))at={x:at.x-traffic.x*STOP_BACK,z:at.z-traffic.z*STOP_BACK};
