@@ -1,4 +1,4 @@
-import {saveCentre,savedCentre} from './savedCentre';
+import {goneTown,saveCentre,savedCentre} from './savedCentre';
 import {NotArrived,OWN_PLACES,fetchOwnPlace,ownPlace,ownPlaceName} from './ownPlaces';
 import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
@@ -2731,7 +2731,12 @@ export async function boot():Promise<void>{
       driveRow('Goodmayes','Ready now','#a3e635',DRIVE_ICON.place,()=>{driveMode='free';showExercise('goodmayes');byId('exercise-back').textContent='← Drive'}),
       driveRow('Somewhere else','Any town, postcode or test centre','#94a3b8',DRIVE_ICON.place,()=>{byId('drive-pane').hidden=true;showHome(elsewhereMode)}));
   }
-  const showPicker=()=>{byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'})};
+  const showPicker=()=>{
+    byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'});
+    // (Their centre was taken off the list: its town typed for them.)
+    const town=goneTown(),query=byId<HTMLInputElement>('drive-query');
+    if(town){query.value=town;query.dispatchEvent(new Event('input'))}
+  };
   const keepCentre=(r:import('../generator/area').AreaRequest)=>{
     saveCentre(r);
     renderDrive();renderDashboard();
