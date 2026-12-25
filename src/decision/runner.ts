@@ -10,6 +10,7 @@ import type {Subject} from './framing';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
 import type {RingLanes} from '../world/roundaboutLanes';
+import {COMES_BY,HeldUp,atLights,inTheWay} from './heldUp';
 import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
 
 /** The record of the lane and signal chosen before a junction (not one of the challenge's stages). */
@@ -144,6 +145,8 @@ const WAVE_AFTER=8;
 const ACTOR_KNOT=8;
 /** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
 const LEAD_CLEAR=60;
+/** Held up too long (HELD_MOST), the traffic within this of the way ahead (metres; and that far along it) gives up its place. */
+const GIVE_WAY_BESIDE=3.2,GIVE_WAY_AHEAD=22;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
 /** Past its own lights by this much (metres), a challenge in hand no longer keeps other lights from changing for the car. */
@@ -336,7 +339,7 @@ export class DecisionRunner{
   skipped():void{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
-    this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
+    this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;this.heldUp.reset();this.waitedFor.reset();
     this.standing.clear();this.standAt.clear();this.actorStand.clear();
   }
 
@@ -365,7 +368,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;this.heldUp.reset();this.waitedFor.reset();
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -566,6 +569,9 @@ export class DecisionRunner{
   /** Seconds each of the route's road users has stood (started, not held, not at its path's end). */
   private readonly actorStand=new Map<string,number>();
   private jamTime=0;
+  /** Held up on the way to the next question, and at its line for a road user held up itself (heldUp.ts). */
+  private readonly heldUp=new HeldUp();
+  private readonly waitedFor=new HeldUp();
   private jamWho='';
   /** Seconds the car has stood held by background traffic (STREAM_CLEAR). */
   private streamTime=0;
@@ -645,6 +651,14 @@ export class DecisionRunner{
       if(this.jamWho&&this.jamTime>JAM_AFTER){this.scene.retire?.(this.jamWho);this.jamTime=0;this.jamWho=''}
       // (Held standing by traffic, whoever holds it from one moment to the next: counted until the car moves on.)
       this.streamTime=held&&car0.speed<.1?this.streamTime+1/60:car0.speed>1?0:this.streamTime;
+      // (Whoever holds it, and however it moves to and fro: added up from the last question. Red lights are waited at:
+      // RED_WAIT.)
+      const traffic=this.scene.traffic?.()??[],backing=this.heldBy==='backing to make room';
+      if(this.heldUp.step(1/60,backing||!!held&&!atLights(held,traffic),backing?0:car0.speed)){
+        const from=this.carS();
+        for(const q of new Set([...traffic.filter(o=>o.id===held),...inTheWay(traffic,samples(this.path,Math.max(0,from-4),from+GIVE_WAY_AHEAD),GIVE_WAY_BESIDE)]))this.scene.retire?.(q.id);
+        this.backTo=null;
+      }
     }
     // A background road user stood a while blocked by, face to face with, or waiting to cross one of the route's own
     // (each waiting for the other, as on a narrow road or across a junction): it turns off, so the moment depicted still
@@ -758,6 +772,12 @@ export class DecisionRunner{
         // it is put at its point, so the moment comes as depicted rather than the test standing for good.)
         if(pause.kind==='stop'&&x.started&&x.pace!==0&&(this.actorStand.get(place.when.actor)??0)>WAIT_GIVE_UP&&x.placeAt){
           x.placeAt(mark);this.actorStand.delete(place.when.actor);
+        }
+        // (Held up itself, creeping on and stopping again: the traffic in its way gives up its place; and at the last it is
+        // put at its point.)
+        if(pause.kind==='stop'&&x.started&&this.waitedFor.step(1/60,true)){
+          for(const q of inTheWay(this.scene.traffic?.()??[],samples(x.path,x.travelled,x.travelled+GIVE_WAY_AHEAD),GIVE_WAY_BESIDE))this.scene.retire?.(q.id);
+          if(this.waitedFor.seconds>COMES_BY)x.placeAt?.(mark);
         }
         return;
       }
@@ -1201,7 +1221,7 @@ export class DecisionRunner{
     const {verdict}=this.last;
     if(verdict.next==='done')this.released=true;
     else this.stage=verdict.next;
-    this.phase='drive';
+    this.phase='drive';this.heldUp.reset();this.waitedFor.reset();
     this.scene.paused(null);
     this.scene.freeze(false);
   }
