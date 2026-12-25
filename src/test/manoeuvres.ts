@@ -4,6 +4,7 @@ import {BAY_TURN,aislePosition,bayFit,bayPaths,freeBays,type BayFit} from '../wo
 import {nearRoad,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {judgeMoveOff,judgeTurn,type Look} from '../assessment/routine';
 import {junctionPoints} from './pullUp';
+import {ownWay} from './ownWay';
 import {routeLanePath} from './routePath';
 
 /**
@@ -289,7 +290,7 @@ export class Manoeuvre{
           // Along the lane (out past any parked cars before the gap, as the lane path does), then in to the kerb
           // within the gap, ending in its middle: room in front to pull out again.
           const stopAt=spot.start+k.dir*11;
-          const path=routeLanePath([{road:k.road,dir:k.dir,from:k.along,to:stopAt}],this.input.parked).map(p=>{
+          const path=ownWay(this.input.location,routeLanePath([{road:k.road,dir:k.dir,from:k.along,to:stopAt}],this.input.parked),this.input.parked).map(p=>{
             const s=sampleRoad(k.road,p.x,p.z).along,f=Math.min(1,Math.max(0,((s-spot.start)*k.dir-1)/8)),e=f*f*(3-2*f);
             const q=at(k.road,s,k.dir,kerb);
             return {x:p.x+(q.x-p.x)*e,z:p.z+(q.z-p.z)*e};

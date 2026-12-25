@@ -29,7 +29,7 @@ export async function freeDriveCentres():Promise<string[]>{
 export async function openFreeDrive(centre:string){
   await filesKnown();
   const {readFileSync,existsSync}=await node('node:fs'),base=`${await root()}/public/`;
-  const [{buildArea},{choosePassing},{prepareRoundabouts},{giveWayWhereWaited},{centralReservations},{oneStopLine},{closeRoadEnds},{clearOfSea,layoutClearOfSea,seaColliders},{settleSpawn},
+  const [{buildArea},{choosePassing},{prepareRoundabouts},{giveWayWhereWaited},{centralReservations},{oneStopLine},{closeRoadEnds},{clearOfSea,layoutClearOfSea,seaColliders},{clearStart},
     {layoutStreetscape},{layoutTownscape,kerbFootprints},{layoutSignage},{StaticObstacles},{streetFurniture},{TrafficSignals},{planSignalPoles},{surfaceAt},{RoadNetwork},{useVehicleSet}]=await Promise.all([
     import('../../src/generator/area'),import('../../src/world/roadBridges'),import('../../src/world/roundabouts'),import('../../src/decision/giveWay'),import('../../src/world/dualCarriageway'),
     import('../../src/world/signalLines'),import('../../src/world/roadEnds'),import('../../src/world/sea'),import('../../src/world/settleSpawn'),import('../../src/world/streetscape'),
@@ -46,7 +46,7 @@ export async function openFreeDrive(centre:string){
   closeRoadEnds(place,[],sea?.land);
   if(sea)clearOfSea(place,sea);
   const mapped={...place.spawn,position:{...place.spawn.position}};
-  settleSpawn(place);
+  clearStart(place);
   const layout=layoutStreetscape(place)??layoutTownscape(place);
   if(layout&&sea)layoutClearOfSea(layout,sea);
   const signs=layoutSignage(place,layout),colliders=[...place.blocks,...(layout?.colliders??[]),...signs.colliders,...(sea?seaColliders(sea):[])];

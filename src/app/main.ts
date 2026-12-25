@@ -52,6 +52,7 @@ import {Soundscape,type RoadUserSound} from '../audio/soundscape';
 import {MenuMusic} from '../audio/menuMusic';
 import {Traffic} from '../actors/traffic';
 import {RoadNetwork} from '../test/route';
+import {ownWay} from '../test/ownWay';
 import {routeLanePath} from '../test/routePath';
 import {registerCorridor} from '../experiments/corridorMask';
 import {FreeDriveAssist} from '../test/freeDriveAssist';
@@ -128,7 +129,7 @@ import {buildWorld} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
 import {finishPlace} from '../decision/finishPlace';
-import {settleSpawn} from '../world/settleSpawn';
+import {clearStart,settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
 import {CompositeCollisions,pointToBox,type DynamicFootprint} from '../world/collisions';
@@ -470,6 +471,8 @@ export async function boot():Promise<void>{
   let staticObstacles=new StaticObstacles(place.blocks);
   /** Whether (x, z) is on a carriageway of the place being driven (the assisted steering's path keeps the car on it). */
   const onCarriageway=(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway';
+  /** The way along a planned mock test's or lesson's roads, as the assisted car drives it: past parked cars and islands' bollards. */
+  const lanesOf=(legs:Parameters<typeof routeLanePath>[0])=>{const standing=[...kerbCars,...furniture];return ownWay(place,routeLanePath(legs,standing,drivingView(place).junctions,onCarriageway),standing)};
   // Streets from map data: a start facing somewhere to go (RoadNetwork.startNear), worked out once per place.
   // Set as the place's own start before its streets are laid out, so parked cars keep clear of where the car is.
   const settled=new WeakSet<typeof place>();
@@ -752,9 +755,9 @@ export async function boot():Promise<void>{
     // Assisted steering also eases off for a bend too tight for the speed (only what keeps the car on the road: the
     // speed a test expects is slower, and still the learner's to judge).
     const bendBrake=mode==='assist'&&c.steer===0&&assistNow&&vehicle.state.speed>0&&!keys.reverse?assistNow.brakeFor(vehicle.pose,vehicle.state.speed):0;
-    // And stops before the end of a road that only ends (a cul-de-sac, the edge of the area), with no route to follow.
+    // And stops before the end of a road that only ends (a cul-de-sac, the edge of the area), with no route to follow; and keeps a sharp turn slow until it is round.
     const roadEnd=mode==='assist'?endWatch():null;
-    const endBrake=roadEnd&&c.steer===0&&vehicle.state.speed>=0&&!keys.reverse?roadEnd.brakeForEnd(vehicle.pose,vehicle.state.speed):0;
+    const endBrake=roadEnd&&c.steer===0&&vehicle.state.speed>=0&&!keys.reverse?Math.max(roadEnd.brakeForEnd(vehicle.pose,vehicle.state.speed),roadEnd.brakeForTurn(vehicle.pose,vehicle.state.speed)):0;
     const assistBrake=Math.max(bendBrake,endBrake);
     lastControls=viewerDrive??{throttle:assistBrake>0?0:c.throttle,brake:Math.max(c.brake,assistBrake),steer,reverse:!!keys.reverse,...(assistBrake>0?{driverBrake:c.brake}:{})};
     // The tell me question comes before the drive: the car stays where it is until it is answered. A parked
@@ -1172,7 +1175,7 @@ export async function boot():Promise<void>{
         askTellMe(q,testSeed,answer);
       },
       say:text=>{examinerVoice.say(text);hud.setTask(text)},onComplete:()=>finishTest(),
-      onPlan:()=>{const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);if(path.length>1)routeAssist?.setPath(path,vehicle.pose);routeAssist?.setReversePath(null)},
+      onPlan:()=>{const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path,vehicle.pose);routeAssist?.setReversePath(null)},
       // The manoeuvres (DVSA: one of them on every test, the emergency stop on about one in three); a lesson's own.
       manoeuvres:onlyManoeuvre?[onlyManoeuvre]:lesson?lesson.manoeuvres??[]:[...(testSeed%3===0?['emergency-stop' as const]:[]),testSeed%2===0?'parallel-park' as const:'pull-up-right' as const],
       ...(onlyManoeuvre?{manoeuvresOnly:true}:{}),
@@ -1190,12 +1193,12 @@ export async function boot():Promise<void>{
         },
         setPath:(forward,reverse,tight)=>{
           if(forward)routeAssist?.setPath(forward);
-          else if(!reverse){const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);if(path.length>1)routeAssist?.setPath(path,vehicle.pose)}
+          else if(!reverse){const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path,vehicle.pose)}
           routeAssist?.setReversePath(reverse,tight?BAY_REVERSE_LOOKAHEAD:undefined);
         }}}):null;
     if(examiner){
       examiner.reset();
-      const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);
+      const path=lanesOf(examiner!.legs);
       if(path.length>1)routeAssist=new SteeringAssist(path,vehicle.params);
     }
     // A lesson about something these streets do not have (no mini-roundabout, no lights): said once at the start.
@@ -1204,9 +1207,9 @@ export async function boot():Promise<void>{
     if(lessonMissing&&lessonWords)lessonWords.briefing+=` ${lessonMissing}`;
     const zones=new ZoneTracker(place,scenario.zones,()=>({x:vehicle.state.position.x,z:vehicle.state.position.z,speed:vehicle.state.speed}),events);
     const assist=scenario.assistPath?new SteeringAssist(scenario.assistPath,vehicle.params):routeAssist;
-    // Free driving (no route): the assistance keeps to the lane, past parked cars, and takes the turning signalled.
-    const freeAssist=assist?null:new FreeDriveAssist(net,kerbCars,vehicle.params);
-    const afterRoute=routeAssist&&assist===routeAssist?new FreeDriveAssist(net,kerbCars,vehicle.params):null;
+    // Free driving (no route): the assistance keeps to the lane, past parked cars and islands' bollards, and takes the turning signalled.
+    const inWay=[...kerbCars,...furniture],freeAssist=assist?null:new FreeDriveAssist(net,inWay,vehicle.params);
+    const afterRoute=routeAssist&&assist===routeAssist?new FreeDriveAssist(net,inWay,vehicle.params):null;
     const road=place.roads[0]!;
     let lastCollision:string|null=null;
     // A mock test lasts as long as the level says (the examiner ends it when the route is done).
@@ -2461,7 +2464,7 @@ export async function boot():Promise<void>{
       const seed=routeSeed??Math.floor(Math.random()*1e9);
       mockPreview={scenario,seed};
       const plan=pos&&planMock(net,pos,DIFFICULTIES[difficulty].mockMetres,seed);
-      return {path:plan?routeLanePath(plan.legs,kerbCars,drivingView(place).junctions,onCarriageway):null,roads:place.roads};
+      return {path:plan?lanesOf(plan.legs):null,roads:place.roads};
     });
   };
   /** Shows the scene of an exercise behind its settings, with the car at its start. */
@@ -2943,6 +2946,7 @@ export async function boot():Promise<void>{
         const routes=onScene?await onScene:[];
         finishPlace(l,{scene:request.scene,routes,sea:b.sea});
         if(b.sea)seas.set(l.id,b.sea);else seas.delete(l.id);
+        if(!request.scene)clearStart(l);
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
         openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene,request.lat,request.lon])));

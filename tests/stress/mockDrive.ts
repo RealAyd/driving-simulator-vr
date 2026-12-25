@@ -8,6 +8,7 @@ import {Examiner} from '../../src/test/examiner';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {kerbPosition,type ManoeuvreKind} from '../../src/test/manoeuvres';
 import {atRedLight,judgePullUp,junctionPoints,stopPlace} from '../../src/test/pullUp';
+import {ownWay} from '../../src/test/ownWay';
 import {routeLanePath} from '../../src/test/routePath';
 import {SHOW_ME,TELL_ME,pick} from '../../src/test/vehicleChecks';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
@@ -63,7 +64,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
   const showMe=pick(SHOW_ME,Math.floor(seed/7)),tellMe=pick(TELL_ME,seed);
   let assist:SteeringAssist|null=null;const after=new FreeDriveAssist(net,kerb,LEARNER_CAR);
   const kinds:ManoeuvreKind[]=[...(seed%3===0?['emergency-stop' as const]:[]),seed%2===0?'parallel-park' as const:'pull-up-right' as const];
-  const routeOf=()=>routeLanePath(examiner.legs,kerb,drivingView(place).junctions,onRoad);
+  const standing=[...kerb,...fd.furniture],routeOf=()=>ownWay(place,routeLanePath(examiner.legs,standing,drivingView(place).junctions,onRoad),standing);
   const examiner:Examiner=new Examiner(net,()=>{
     const f=fwd(car.heading),{x,z}=car.position;
     const blocked=vehicles().some(c=>{const dx=c.pose.position.x-x,dz=c.pose.position.z-z,a=dx*f.x+dz*f.z;return a>0&&a<12&&Math.abs(dx*f.z-dz*f.x)<2});
@@ -240,7 +241,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       }else if(time-backed<9){want=0;why='waiting for someone to come by'}
     }
     // The app's own braking: for bends, and at the end of a road that only ends.
-    const bend=from.brakeFor(car as Pose,v),endOf=a===after.assist?after.brakeForEnd(car as Pose,v):0;
+    const bend=from.brakeFor(car as Pose,v),endOf=a===after.assist?Math.max(after.brakeForEnd(car as Pose,v),after.brakeForTurn(car as Pose,v)):0;
     if(examiner.phase==='tell-me')want=0;
     // Moving off from the side of the road (the start): a look all round first, and nobody coming up behind.
     if(out.metres<.5&&examiner.phase!=='tell-me'){
