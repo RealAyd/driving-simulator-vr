@@ -314,9 +314,9 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-384,z:-187,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-415.8,-219.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On Larne Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-387.1,-192.3)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-382.8,-187.7)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-388.6,-193.6)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-382.8,-187.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-387.1,-192.3)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-387.8,-182.2)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-388.6,-193.6)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-387.8,-182.2)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
