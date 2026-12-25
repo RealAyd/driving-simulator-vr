@@ -18,10 +18,11 @@ export const spots=o=>[o.key.slice(o.key.indexOf('|')+1),`${family(o)}|${o.stree
  * The best set of `count` (pulling up and moving off are two) from a way's offers. `used`: keys taken; `had`: how many
  * of each family the centre's sets have so far; `banned`: keys not to use on any way; `scarce`: how many known-junction
  * scenarios there are in all for the sets still to come (each); `rare`: the families the streets have few of, and how
- * many of those a set may have for them to go round; `seen`: how often the centre's sets have been at each of `spots`.
+ * many of those a set may have for them to go round; `seen`: how often the centre's sets have been at each of `spots`;
+ * `atKnown`: how many must be at known junctions (the owner's bar: two).
  * Null when none fits.
  */
-export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),knownEach=9,width=700,exclude=new Set(),rare={each:9,families:new Set()},sets=0,most:many=MOST,seen=new Map()}={}){
+export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),knownEach=9,width=700,exclude=new Set(),rare={each:9,families:new Set()},sets=0,most:many=MOST,seen=new Map(),atKnown=2}={}){
   const list=offers.filter(o=>!used.has(o.key)&&!banned.has(o.key)&&!exclude.has(o.key)).sort((a,b)=>a.said-b.said),slots=count-1;
   const most=Math.max(1,...Object.values(had)),// (In more than half the centre's sets already, there being places for it on any street: the others' turn.)
     often=f=>f!=='pull'&&sets>1&&(had[f]??0)/sets>.5,want=o=>{const f=family(o),h=had[f]??0;return KINDS[o.kind].worth*(1+.55*(1-h/most))*(often(f)?.35:1)};
@@ -48,6 +49,6 @@ export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),
     layer=[0,1,2].flatMap(q=>layer.filter(b=>Math.min(2,b.known)===q).slice(0,width/3));
     if(!layer.length)return null;
   }
-  const whole=layer.filter(b=>b.n.pull&&b.known>=2&&(b.gap||W.length-b.end>SKIP+20)).sort((a,b)=>b.sc-a.sc)[0];
+  const whole=layer.filter(b=>b.n.pull&&b.known>=atKnown&&(b.gap||W.length-b.end>SKIP+20)).sort((a,b)=>b.sc-a.sc)[0];
   return whole??null;
 }

@@ -26,13 +26,20 @@ for(const key of keys){
     const used=new Set(),had={};let made=0;
     for(const o of every.values())if(o.known)known.push(o);
     row.scenarios=every.size;row.at_junctions=[...every.values()].filter(o=>!['pull','walker','meeting'].includes(family(o))).length;row.at_known=known.length;
-    for(;made<want;made++){
-      const left=want-made,knownEach=known.filter(o=>!used.has(o.key)).length/left;let best=null;
-      for(const [size,most] of [[8,TWO],[7,TWO]]){for(const v of S){const b=choose(v.W,v.offers,{count:size,most,used,had,knownEach,width:90,sets:have+made});if(b&&(!best||b.sc>best.sc))best={...b,size}}if(best)break}
-      if(!best)break;if(best.size===7)row.sevens=(row.sevens??0)+1;for(const o of best.l){used.add(o.key);had[family(o)]=(had[family(o)]??0)+1}
-    }
+    // (By the owner's bar; then on from there without its two at known junctions, to say how many more there would be.)
+    const more=atKnown=>{
+      for(;made<want;made++){
+        const left=want-made,knownEach=known.filter(o=>!used.has(o.key)).length/left;let best=null;
+        for(const [size,most] of [[8,TWO],[7,TWO]]){for(const v of S){const b=choose(v.W,v.offers,{count:size,most,used,had,knownEach,atKnown,width:90,sets:have+made});if(b&&(!best||b.sc>best.sc))best={...b,size}}if(best)break}
+        if(!best)break;if(best.size===7)row.sevens=(row.sevens??0)+1;for(const o of best.l){used.add(o.key);had[family(o)]=(had[family(o)]??0)+1}
+      }
+    };
+    more(2);
     row.sets=have+made;
-    if(row.sets<10)row.why=!C.ev?'no evidence file':!L.length?(row.any?'no way round with half on known roads':'no way round of this length'):known.filter(o=>!used.has(o.key)).length<2?'too few scenarios at known junctions':'too few different scenarios on its streets';
+    if(row.sets<10){
+      if(L.length){more(0);row.without_known=have+made}
+      row.why=!C.ev?'no evidence file':!L.length?(row.any?'no way round with half on known roads':'no way round of this length'):row.without_known>row.sets?'too few scenarios at known junctions':'too few different scenarios on its streets';
+    }
     void num;
   }catch(e){row.failed=String(e.message).slice(0,160)}
   row.secs=Math.round((Date.now()-t)/1000);const line=JSON.stringify(row);console.log(line);if(OUT)fs.appendFileSync(OUT,line+'\n');
