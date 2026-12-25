@@ -412,8 +412,8 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(173.2,384.1),
       starts:[{actor:'foldgate-pedestrian',at:p(173.2,384.1),delay:0}],
       endAt:p(267.9,358),
-      quietUntil:p(330.1,371.4),
-      quiet:[{x:232.7,z:365.4,radius:26},{x:328.9,z:385.9,radius:32}],
+      quietUntil:p(413.0,347.0),
+      quiet:[{x:232.7,z:365.4,radius:26},{x:404,z:363,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(194.1,377.3)},when:{actor:'foldgate-pedestrian',at:p(231.8,363.8)},frame:{yaw:0,pitch:28},
           state:'On Foldgate Lane.'},

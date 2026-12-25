@@ -30,6 +30,8 @@ const ON_IT=1.5;
 const NEAR={path:9,shop:22,stop:35,side:22,parked:9,home:25,post:15,park:12};
 /** Worth moving somebody to: right by it (metres), not just within reach. */
 const CLOSE={path:5,shop:12,stop:12,side:16,home:14,park:5};
+/** Nobody is moved to within this of a roundabout to come: its traffic is kept clear of another question (metres). */
+const ROUND_CLEAR=110;
 const ROUND_NEAR=12,WIDE=11,SLANT=35,WIDE_ROAD=8.5;
 const SLIDE=14,MOVE=90,APART=300;
 export const SAID=/\b(?:the|signal|zebra|a) crossing\b(?! (?:the|over|its|[A-Z]))|zebra|crossing(?:'s)? lights|^(?:.*, )?Pedestrian crossing|, pedestrian crossing/;
@@ -106,14 +108,16 @@ export const reasons=s=>Object.entries(NEAR).filter(([k,d])=>s.by[k]<=d).map(([k
 /** Slides a scenario along the car's way to where somebody would cross. */
 function move(place,G,rings,r,c,who,way,parked,within=MOVE){
   const cum=cumOf(way),actor=r.actors.find(a=>a.id===who),W=inOrder(way,cum,r),i=r.challenges.indexOf(c),here=W[i],from=here.said,to=here.end,mid=project(way,cum,actor.path.reduce((a,p)=>({x:a.x+p.x/actor.path.length,z:a.z+p.z/actor.path.length}),{x:0,z:0}),from,to+30).s;
-  const by=(p,d)=>{const s=project(way,cum,p,from-30,to+30),q=at(way,cum,s.s+d);return {x:r1(q.x-q.dz*s.across),z:r1(q.z+q.dx*s.across)}};
+  // (What is kept clear for the place after it stays where it is.)
+  const by=(p,d)=>{const s=project(way,cum,p,from-30,to+150);if(s.s>to+10||s.d>30)return p;const q=at(way,cum,s.s+d);return {x:r1(q.x-q.dz*s.across),z:r1(q.z+q.dx*s.across)}};
   const crossedAt=k=>{const w=W[k],q=r.challenges[k];return w&&q?w[q.stages.at(-1).id]:null},before=crossedAt(i-1),after=crossedAt(i+1),stop=here[c.stages.at(-1).id];
   const straight=(a,b)=>{const p=at(way,cum,a),q=at(way,cum,b);return p.dx*q.dx+p.dz*q.dz>.94},named=s=>{const p=at(way,cum,s);return place.roads.map(o=>({o,d:project(o.centreline,cumOf(o.centreline),p)?.d??99})).sort((x,y)=>x.d-y.d)[0]?.o.name};
-  const road=named(mid),ask=here[c.stages[0].id],lit=place.signals.map(g=>project(way,cum,g.position,from-within-60,to+within+60)).filter(q=>q&&q.d<20).map(q=>q.s);
+  const road=named(mid),ask=here[c.stages[0].id],round=rings.map(g=>project(way,cum,g.position,from-within-60,to+within+60)).filter(q=>q&&q.d<30).map(q=>q.s),lit=place.signals.map(g=>project(way,cum,g.position,from-within-60,to+within+60)).filter(q=>q&&q.d<20).map(q=>q.s);
   for(let k=1;k<=within/3;k++)for(const d of [3*k,-3*k]){
     if(from+d<(W[i-1]?.end??0)+5||W[i+1]&&to+d>W[i+1].said-5||named(mid+d)!==road||!straight(ask+d-5,mid+d+5))continue;
     // (Nobody steps out by lights they could cross at, and no lights come between the question and them.)
     if(lit.some(s=>s>ask+d-15&&s<mid+d+35))continue;
+    if(round.some(s=>s>ask+d-10&&s<mid+d+ROUND_CLEAR))continue;
     // (No nearer the scenarios either side than they may be; or than they were.)
     if(before!==null&&d<0&&stop+d-before<APART||after!==null&&d>0&&after-stop-d<APART)continue;
     const s=spot(place,G,rings,actor.path.map(p=>by(p,d)),parked);

@@ -362,7 +362,7 @@ export const DUNOON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(532.9,-189.1),
       starts:[{actor:'ferry-pedestrian',at:p(532.9,-189.1),delay:0}],
       endAt:p(539.3,-90.4),
-      quiet:[{x:537.4,z:-126.9,radius:26},{x:529.2,z:-233.7,radius:42}],
+      quiet:[{x:537.4,z:-126.9,radius:26},{x:536,z:-147,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(534.6,-172)},when:{actor:'ferry-pedestrian',at:p(537.4,-127.3)},frame:{yaw:0,pitch:28},
           state:'Approaching Ferry Road.'},
