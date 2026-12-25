@@ -1,7 +1,7 @@
+import {NotArrived,OWN_PLACES,fetchOwnPlace,ownPlace,ownPlaceName} from './ownPlaces';
 import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
 import {withPassedTraffic} from '../decision/passing';
-import {oneStopLine} from '../world/signalLines';
 import {withStops} from '../decision/stopLines';
 import {withStepsOff} from '../decision/onFootAt';
 import {Viewport} from '@babylonjs/core/Maths/math.viewport';
@@ -11,13 +11,9 @@ import movingOffJson from '../../content/scenarios/moving-off-safely.json';
 import movingOffIntroJson from '../../content/scenarios/moving-off-intro.json';
 import movingOffLocationJson from '../../content/locations/residential-moving-off.json';
 import movingOffRubric from '../../content/rubrics/moving-off.json';
-import brentwoodJson from '../../content/locations/brentwood-paired-mini-roundabouts.json';
 import brentwoodGuidedJson from '../../content/scenarios/brentwood-guided-traversal.json';
-import kingsRoadJson from '../../content/locations/brentwood-kings-road-zebra.json';
 import kingsRoadZebraJson from '../../content/scenarios/brentwood-kings-road-zebra.json';
-import goodmayesJson from '../../content/locations/goodmayes.json';
 import goodmayesFreeDriveJson from '../../content/scenarios/goodmayes-free-drive.json';
-import carParkJson from '../../content/locations/practice-car-park.json';
 import carParkLessonJson from '../../content/scenarios/car-park-lesson.json';
 import {
   INFO,degToRad,headingDelta,localDirectionToWorld,localToWorld,parseLocation,parseScenario,
@@ -30,9 +26,8 @@ import {preloadPhotos} from '../world/photoTextures';
 import {VehicleLights,findLamps,type LampLayout,stillLamps} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE,BUS_TALL} from '../actors/bus';
 import {appearance,crowdSteps,personPose,type Person} from '../world/crowd';
-import {drivingView,prepareRoundabouts} from '../world/roundabouts';
+import {drivingView} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
-import {centralReservations} from '../world/dualCarriageway';
 import {edgeStrips,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
@@ -146,7 +141,7 @@ import {layoutClearOfSea,seaColliders,type Sea} from '../world/sea';
 import {HouseModels} from '../world/houseModels';
 import {StreetKit} from '../world/streetKit';
 import {SunShadows,rendererName,shadowsWanted} from '../world/shadows';
-import {drape,terrainFor} from '../world/terrain';
+import {drape,type Terrain} from '../world/terrain';
 import {SeatedXr,detectXr} from '../xr/xrSession';
 import {yawPitch} from '../xr/headOrientation';
 import {HeadTracker,PhoneViewer} from '../xr/phoneViewer';
@@ -306,7 +301,11 @@ export async function boot():Promise<void>{
     try{return await inStretches(steps,stage)}finally{laying--}
   };
   /** Builds a place with the loading screen's percent going from `from` to `to`. */
-  const loadLocation=(id:string,rep:Report,from=0,to=100)=>paced(locationStages(id),(p,step)=>rep(from+(to-from)*p/100,step));
+  let streetKitLoading:Promise<void>|null=null;
+  const loadLocation=async(id:string,rep:Report,from=0,to=100)=>{
+    await streetKitLoading;
+    await paced(locationStages(id),(p,step)=>rep(from+(to-from)*p/100,step));
+  };
   // ---- Tutorial: the home and driving tours, first time by themselves, and from the Tutorial buttons ----
   const tutorial=new Tutorial();
   /** The driving tour with the drive held still (the clock stops until it is finished). */
@@ -448,16 +447,25 @@ export async function boot():Promise<void>{
   };
   /** Other road users drive with their lights on after dark and in rain. */
   const roadLightsOn=()=>conditions.time!=='day'||conditions.rain;
-  const locations=new Map([locationJson,brentwoodJson,kingsRoadJson,goodmayesJson,movingOffLocationJson,carParkJson].map(raw=>{const l=parseLocation(raw);prepareRoundabouts(l);centralReservations(l);oneStopLine(l);return [l.id,l] as const}));
+  /** The places there are so far: the small streets, and each map once it is fetched (ownPlaces.ts) or built (openArea). */
+  const locations=new Map([locationJson,movingOffLocationJson].map(raw=>{const l=ownPlace(raw);return [l.id,l] as const}));
+  /** Real ground heights where a place has them (content/terrain); the world is laid on them once dressed. */
+  const grounds=new Map<string,Terrain>();
+  const coming=new Map<string,Promise<void>>();
+  const fetchPlace=(id:string):Promise<void>|undefined=>{
+    if(locations.has(id))return;
+    let c=coming.get(id);
+    if(!c)coming.set(id,c=fetchOwnPlace(id).then(({location,ground})=>{if(ground)grounds.set(id,ground);locations.set(id,location)}).finally(()=>coming.delete(id)));
+    return c;
+  };
   const scenarios=new Map([crossingJson,movingOffJson,movingOffIntroJson,brentwoodGuidedJson,kingsRoadZebraJson,goodmayesFreeDriveJson,goodmayesMockTestJson,goodmayesLessonJson,carParkLessonJson].map(raw=>{
     const s=parseScenario(raw);
-    if(!locations.has(s.locationId))throw new Error(`Scenario ${s.id} is for unknown location ${s.locationId}`);
+    if(!locations.has(s.locationId)&&!OWN_PLACES.includes(s.locationId))throw new Error(`Scenario ${s.id} is for unknown location ${s.locationId}`);
     return [s.id,s] as const;
   }));
   // The world is rebuilt when an exercise takes place somewhere else.
   let place=locations.get(parseLocation(locationJson).id)!;
-  // Real ground heights where a location has them (content/terrain); the world is laid on them once dressed.
-  let terrain=terrainFor(place.id);
+  let terrain=grounds.get(place.id)??null;
   setGround(terrain?(x,z)=>terrain!.heightAt(x,z):null);
   let world=buildWorld(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null);
   /** The sea at the places that have it (public/sea), by location. */
@@ -500,7 +508,7 @@ export async function boot():Promise<void>{
     world.dispose();
     place=locations.get(id)!;
     yield* settleStart(place);
-    terrain=terrainFor(place.id);
+    terrain=grounds.get(place.id)??null;
     setGround(terrain?(x,z)=>terrain!.heightAt(x,z):null);
     yield [8,'Laying the roads and buildings'];
     world=yield* worldSteps(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null,terrain?null:seas.get(place.id)??null);
@@ -648,8 +656,8 @@ export async function boot():Promise<void>{
   // (The surfaces' photos load alongside: the first place shows its drawn textures until they come.)
   preloadPhotos(scene);
   const drawnHouses=new URLSearchParams(location.search).get('houses')==='drawn';
-  const [loadedParked,loadedStreet,loadedHouses,loadedKit]=await Promise.all([loadCarModels(scene),StreetModels.load(scene),
-    drawnHouses?null:HouseModels.load(scene,quality.id==='phone'),drawnHouses?null:StreetKit.load(scene,quality.id==='phone')]);
+  const [loadedParked,loadedStreet,loadedHouses]=await Promise.all([loadCarModels(scene),StreetModels.load(scene),
+    drawnHouses?null:HouseModels.load(scene,quality.id==='phone')]);
   let singleDecker:CarModel|null=null,doubleDecker:CarModel|null=null;
   // Red buses (asset Batch A): each deck falls back to the other, then to the drawn bus.
   const busModels:{single:CarModel|null;double:CarModel|null}={single:null,double:null};
@@ -680,8 +688,10 @@ export async function boot():Promise<void>{
   carModels=loadedParked;
   streetModels=loadedStreet;
   houseModels=loadedHouses;
-  streetKit=loadedKit;
   dressLocation();
+  // (The pub, the restaurant and what stands outside them are for mapped streets (planStreetKit): fetched after the first place, a
+  // small street with none, and waited for by the next, `loadLocation`.)
+  streetKitLoading=drawnHouses?null:StreetKit.load(scene,quality.id==='phone').then(kit=>{streetKit=kit});
 
   const clock=new FixedStepClock(SIM_STEP);
   const events=new EventLog(()=>clock.time);
@@ -2467,9 +2477,20 @@ export async function boot():Promise<void>{
   const preview=async(scenario:Scenario)=>{
     // A different place: its streets, buildings and traffic are built now (a few seconds).
     // Real streets take seconds: built in stages behind the loading screen. Small practice streets: at once.
-    if(scenario.locationId!==place.id&&(locations.get(scenario.locationId)?.streetParking??0)>0){
-      placeLoading=withLoading(`Loading ${locations.get(scenario.locationId)?.name??'the streets'}…`,rep=>loadLocation(scenario.locationId,rep));
-      try{await placeLoading}finally{placeLoading=null}
+    // (And a place whose map is fetched first: ownPlaces.ts.)
+    const id=scenario.locationId,known=locations.get(id);
+    if(id!==place.id&&(!known||known.streetParking>0)){
+      placeLoading=withLoading(`Loading ${known?.name??ownPlaceName(id)??'the streets'}…`,async rep=>{
+        if(!known)await rep(2,'Getting the streets…');
+        await fetchPlace(id);
+        await loadLocation(id,rep,known?0:5);
+      });
+      try{await placeLoading}
+      catch(e){
+        if(!(e instanceof NotArrived))throw e;
+        if(chosen?.scenario===scenario.id){leaveSheet();openStatus.textContent='Could not open this place (no connection). Try again or pick another place.'}
+        return;
+      }finally{placeLoading=null}
     }
     // (Started meanwhile: the drive has placed the car.)
     if(session.state!=='ready')return;
@@ -3030,6 +3051,8 @@ export async function boot():Promise<void>{
     clock.hold('settling');
     try{await settleSharpness()}finally{clock.hold('settling',false)}
   };
+  /** (A place whose map did not come has been said where it was opened, `preview`; a session taken for it is given back.) */
+  const notDriven=(e:unknown)=>{if(!(e instanceof NotArrived))failed(e)};
   const startShowing=async(id:string):Promise<void>=>{
     // (The moving cars, buses and the learner's car: usually loaded long before, while the home screen was up.)
     if(!drivingModelsReady)await withLoading('Starting…',async()=>{await drivingModels});
@@ -3059,9 +3082,9 @@ export async function boot():Promise<void>{
     startingPaid=true;
     // (Answered at once: the session is taken on the server before anything else shows.)
     startButton.classList.add('working');startButton.setAttribute('aria-busy','true');
-    void startPaid(chosen.scenario).catch(failed).finally(()=>{startingPaid=false;startButton.classList.remove('working');startButton.removeAttribute('aria-busy')});
+    void startPaid(chosen.scenario).catch(notDriven).finally(()=>{startingPaid=false;startButton.classList.remove('working');startButton.removeAttribute('aria-busy')});
   });
-  byId('start-intro').addEventListener('click',()=>{if(chosen?.intro)void startShowing(chosen.intro).catch(failed)});
+  byId('start-intro').addEventListener('click',()=>{if(chosen?.intro)void startShowing(chosen.intro).catch(notDriven)});
   // Watch (a bay park's briefing): the drill starts as usual, the sim parking first, then the learner.
   let viaWatch=false;
   byId('start-practice').addEventListener('click',()=>{if(!viaWatch)watchNext=false},true);
