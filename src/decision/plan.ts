@@ -65,7 +65,7 @@ export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
       // Its own exit: the road out it is on past the ring (the next way out, or the last, can be a few metres from it).
       const past10=point(off+10),outs=view.roads.flatMap(o=>[...joinsJunction(found!.junction,o.centreline[0]!)?[{o,p:o.centreline[0]!}]:[],...!o.oneway&&joinsJunction(found!.junction,o.centreline.at(-1)!)?[{o,p:o.centreline.at(-1)!}]:[]])
         .map(({o,p})=>({d:round(r,first,project(r,p).along),far:sampleRoad(o,past10.x,past10.z).distance}));
-      const mine=outs.reduce<{d:number;far:number}|null>((b,o)=>!b||o.far<b.far?o:b,null),own=mine&&mine.far<4&&Math.min(Math.abs(mine.d-span),r.length-Math.abs(mine.d-span))<20?(mine.d<4?r.length:mine.d):span;
+      const mine=outs.reduce<{d:number;far:number}|null>((b,o)=>!b||o.far<b.far?o:b,null),own=mine&&mine.far<4&&Math.min(Math.abs(mine.d-span),r.length-Math.abs(mine.d-span))<20?(mine.d<4&&span>r.length/2?r.length:mine.d):span;
       const before=r.exits.map(e=>round(r,first,e)).filter(d=>d>4&&d<own-1).sort((x,y)=>x-y),exit=before.length+1;
       const leave=before.length?leaveSignal(r,path,i,k,before.at(-1)!):null;
       // How far past straight ahead: where it leaves the ring, seen from the middle (0: straight across from the way in), and the
@@ -76,7 +76,7 @@ export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
       let start=on;
       while(start>1&&on-start<RING_SIGNAL&&Math.abs(wrap(heading(start-1)-heading(on-10)))<LAST_TURN)start--;
       const last=out.at(-1);
-      out.push({on,off,...leave?{left:s[leave.from]!}:exit===1&&approach!=='left'?{left:Math.min(on+3,off)}:{},exit,approach,from:Math.min(on,Math.max(start,last?last.off:0))});
+      out.push({on,off,...leave?{left:s[leave.from]!}:exit===1&&!approach?{left:Math.min(on+3,off)}:{},exit,approach,from:Math.min(on,Math.max(start,last?last.off:0))});
     }
     i=k;
   }
