@@ -241,6 +241,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'newport-isle-of-wight-1/river-mini/approach',
   'norris-green-liverpool-1/east-lancs-lights/approach',
   'norris-green-liverpool-2/broad-lane-left/approach',
+  'norris-green-liverpool-2/lorenzo-lights/approach',
   'northallerton-1/high-street-crossing/approach',
   'northallerton-1/link-lights/approach',
   'northampton-1/mill-lane-crossing/approach',
