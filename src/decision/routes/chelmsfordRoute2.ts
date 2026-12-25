@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the end of Primrose Hill. Someone is crossing it.'}},
   'chignal-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-714.9,-196.9)},when:{actor:'roxwell-car',at:p(-773.9,-200.4)},frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Chignal Road lights on green.'}},
-  'melbourne-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-244,-1124.5)},when:{actor:'zebra-pedestrian',at:p(-217,-1130.4)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
+  'melbourne-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-244,-1124.5)},when:{actor:'zebra-pedestrian',at:p(-216.9,-1129.4)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On Melbourne Avenue, the zebra crossing just ahead.'}},
   // (At the line, as Kings Road below: the corner houses hide the road from the right until there.)
   'north-avenue-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(8.2,-1148.8)},when:{actor:'north-car',at:p(22.7,-1136.9)},frame:{yaw:-60,pitch:44,shift:-4},

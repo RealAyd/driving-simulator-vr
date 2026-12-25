@@ -53,9 +53,9 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Kettering, Windmill Avenue and London Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-454.5,z:789,headingDeg:340},
   // The test centre's way out, Orion Way, the Orion Way roundabout, Pytchley Lane, Pytchley Road north, the Barton Road
-  // mini-roundabout, Barton Road, Windmill Avenue, Piper's Hill Road, London Road and its roundabout, the mini-roundabout
+  // mini-roundabout, Barton Road, the left slip at the lights, Windmill Avenue, Piper's Hill Road, London Road and its roundabout, the mini-roundabout
   // again, Pytchley Road south, the Pytchley Road roundabout (A509), Orion Way and its roundabout.
-  through:pts([[-297,702],[-107,717],[-8,433],[59,223],[234,2],[281,-237],[370,-339],[486,-314],[551,-589],[453,-831],[232,-904],[-107,-872],
+  through:pts([[-297,702],[-107,717],[-8,433],[59,223],[234,2],[281,-237],[370,-339],[486,-314],[552,-302.5],[551,-589],[453,-831],[232,-904],[-107,-872],
     [-121,-767],[-24,-686],[179,-453],[234,2],[-8,433],[-45,780],[-297,702]]),
   // Pulled in to the kerb on Windmill Avenue (no cars parked along it: room for the cyclist to pass). And wide round
   // the sharp left where the line turned before the tip of the pavement between the two roads.
@@ -266,14 +266,14 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(449.2,-327.2),
       starts:[],
-      lights:p(548.3,-293.8),
+      lights:p(550.5,-302),
       endAt:p(573.1,-333),
       // The junction, Windmill Avenue, and Barton Road beyond.
       quiet:[{x:560,z:-300,radius:28},{x:574,z:-340,radius:20},{x:590,z:-290,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(519.7,-305)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Windmill Avenue lights on red.'},
-        line:{pause:{kind:'stop',at:p(545.4,-296.7)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(545.4,-296.7)},lights:'red',frame:{yaw:20,pitch:28},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(546,-300.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(546,-300.9)},lights:'red',frame:{yaw:20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

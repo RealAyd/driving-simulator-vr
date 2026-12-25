@@ -440,7 +440,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(67.7,-174.1),
       quiet:[{x:101,z:-198,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(149.3,-228.5)},when:{actor:'scotchman-pedestrian',at:p(102.3,-196.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(149.3,-228.5)},when:{actor:'scotchman-pedestrian',at:p(102,-196.6)},frame:{yaw:0,pitch:28},
           state:'On Scotchman Road.'},
         held:{pause:{kind:'stop',at:p(115.0,-205.9)},when:{actor:'scotchman-pedestrian',at:p(99.1,-200.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

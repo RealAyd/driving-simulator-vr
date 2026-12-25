@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the corner houses hide Moulsham Street until there.)
   'hamlet-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(298.3,85.2)},when:{actor:'hamlet-car',at:p(300.9,68.9)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the end of Hamlet Road. Moulsham Street is one-way, from the right.'}},
-  'moulsham-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(215.4,159.4)},when:{actor:'zebra-pedestrian',at:p(202.3,175.9)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
+  'moulsham-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(215.4,159.4)},when:{actor:'zebra-pedestrian',at:p(201.8,175.5)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On Moulsham Street, the zebra crossing just ahead.'}}
 };
 

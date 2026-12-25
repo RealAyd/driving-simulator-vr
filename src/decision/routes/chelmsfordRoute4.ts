@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Van Dieman\'s Road, the signal crossing just ahead, at red.'}},
   'princes-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(800.2,189.8)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Princes Road roundabout.'}},
-  'princes-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',when:{actor:'princes-pedestrian',at:p(350.9,444.9)},frame:{yaw:0,pitch:52,shift:-6},
+  'princes-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',when:{actor:'princes-pedestrian',at:p(350.6,444.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Princes Road, the signal crossing just ahead, at red.'}},
   'britvic-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-907.4,508.8)},when:{actor:'britvic-car',at:p(-929.7,498.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Britvic Roundabout.'}}
@@ -459,7 +459,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:350.3,z:443.6,radius:16},{x:376.5,z:431,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(360.2,438.7)},lights:'red',when:{actor:'princes-pedestrian',at:p(350.9,444.9)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        line:{pause:{kind:'stop',at:p(360.2,438.7)},lights:'red',when:{actor:'princes-pedestrian',at:p(350.6,444.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(360.2,438.7)},lights:'red',when:{actor:'princes-pedestrian',at:p(348.2,438.6)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[

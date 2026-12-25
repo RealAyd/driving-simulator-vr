@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Nottingham Road. They are red.'}},
   'swiney-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-858.4,-123.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Stapleford Lane. They are red.'}},
-  'swiney-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-164.9,23.3)},lights:'red',when:{actor:'swiney-crossing-pedestrian',at:p(-148.1,63.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'swiney-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-164.9,23.3)},lights:'red',when:{actor:'swiney-crossing-pedestrian',at:p(-148.7,63.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Swiney Way, the crossing just ahead.'}},
   'ranson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(96.7,211.3)},when:{actor:'ranson-roundabout-car',at:p(118.5,225.3)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}}

@@ -30,11 +30,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'sovereign-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(385.2,-291.0)},when:{actor:'sovereign-roundabout-car',at:p(401.1,-272.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'royal-parade-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(276.4,-11.3)},when:{actor:'royal-parade-zebra-pedestrian',at:p(243.7,27.2)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
+  'royal-parade-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(276.4,-11.3)},when:{actor:'royal-parade-zebra-pedestrian',at:p(243.3,26.8)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Royal Parade, the crossing just ahead.'}},
   'seaside-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-599.2,409.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Beamsley Road. They are red.'}},
-  'seaside-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-424.6,-11.2)},lights:'red',when:{actor:'seaside-crossing-pedestrian',at:p(-405.8,-50.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'seaside-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-424.6,-11.2)},lights:'red',when:{actor:'seaside-crossing-pedestrian',at:p(-405.2,-50.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Seaside, the crossing just ahead.'}},
   'seaside-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-26.8,-616.0)},when:{actor:'seaside-roundabout-car',at:p(-2.3,-614.7)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}}

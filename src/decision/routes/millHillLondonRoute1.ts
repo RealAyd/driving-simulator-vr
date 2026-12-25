@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'broadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-159.3,-403.9)},lights:'red',when:{actor:'broadway-crossing-pedestrian',at:p(-116.6,-431.7)},panel:'right',frame:{yaw:0,pitch:48,shift:4},
+  'broadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-159.3,-403.9)},lights:'red',when:{actor:'broadway-crossing-pedestrian',at:p(-116.1,-430.9)},panel:'right',frame:{yaw:0,pitch:48,shift:4},
     state:'On The Broadway. The crossing\'s lights are red.'}},
-  'broadway-north-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(84.9,-545.4)},lights:'red',when:{actor:'broadway-north-crossing-pedestrian',at:p(105.6,-568.8)},panel:'right',frame:{yaw:0,pitch:48,shift:4},
+  'broadway-north-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(84.9,-545.4)},lights:'red',when:{actor:'broadway-north-crossing-pedestrian',at:p(106.4,-568.2)},panel:'right',frame:{yaw:0,pitch:48,shift:4},
     state:'On The Broadway. The crossing\'s lights are red.'}},
   'parkside-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(530.7,77.1)},when:{actor:'parkside-car',at:p(536.8,106.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of The Rise, at the edge of Parkside.'}},

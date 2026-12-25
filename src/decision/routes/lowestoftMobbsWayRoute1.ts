@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'mobbs-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.0,-10.0)},when:{actor:'mobbs-right-car',at:p(40.5,-26.9)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of the way out of the test centre, at the edge of Mobbs Way.'}},
-  'gorleston-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(213.9,-263.7)},lights:'red',when:{actor:'gorleston-crossing-pedestrian',at:p(208.9,-309)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'gorleston-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(213.9,-263.7)},lights:'red',when:{actor:'gorleston-crossing-pedestrian',at:p(209.5,-309)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Gorleston Road, the crossing just ahead.'}},
   'hall-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(286.3,-616.8)},when:{actor:'hall-lane-roundabout-car',at:p(311.1,-625.4)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},

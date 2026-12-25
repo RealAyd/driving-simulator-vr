@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Poplar Grove, at the edge of Hope Road.'}},
   'marsland-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.7,173.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Hope Road. They are red.'}},
-  'marsland-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(273.0,192.2)},when:{actor:'marsland-zebra-pedestrian',at:p(323.6,191.1)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
+  'marsland-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(273.0,192.2)},when:{actor:'marsland-zebra-pedestrian',at:p(323.6,191.7)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
     state:'On Marsland Road, the crossing just ahead.'}},
   'wardle-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(377.5,-429.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Northenden Road. They are red.'}},

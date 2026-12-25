@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'seabridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-370.1,500.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Clayton Road. They are red.'}},
-  'clayton-lane-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-124.5,665.4)},when:{actor:'zebra-pedestrian',at:p(-86.4,637.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'clayton-lane-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-124.5,665.4)},when:{actor:'zebra-pedestrian',at:p(-86,638.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Clayton Lane, the crossing just ahead.'}}
 };
 
