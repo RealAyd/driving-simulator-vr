@@ -5,6 +5,7 @@ import {Color3,Mesh,StandardMaterial,Texture,VertexData,type Scene,type Transfor
 import {versioned} from '../assets/versioned';
 import {NONE,rewrite,treeId,type LeftOut} from './leaveOut';
 import {CellStream,type StreamRange} from './cellStream';
+import {insidePolygon} from './roadGeometry';
 import type {Location} from '../contracts';
 import type {Tree} from './streetscape';
 
@@ -183,6 +184,15 @@ export function loneTrees(woods:Location['woods']):{woods:Location['woods'];tree
     return false;
   });
   return {woods:rest,trees};
+}
+/** The places mapped as a wood where none is drawn (`woods`: the clumps there are): a lawn with a few trees, not the brown floor of a wood
+ * lying bare on the green (Luton 1, Stuart Place). */
+export function woodFloors(areas:Location['areas'],woods:Location['woods']):Location['areas']{
+  return areas.map(a=>{
+    if(a.kind!=='wood')return a;
+    const xs=a.polygon.map(p=>p.x),zs=a.polygon.map(p=>p.z),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
+    return woods.some(w=>w.x>x0&&w.x<x1&&w.z>z0&&w.z<z1&&insidePolygon(w,a.polygon))?a:{...a,kind:'green'};
+  });
 }
 /** The greens of a wood: beech and oak, ash, holly and ivy. */
 const WOOD:readonly V3[]=[[1.02,1,.82],[.86,1.02,.86],[.74,.86,.76],[1.12,1.08,.78]];

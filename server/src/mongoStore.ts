@@ -148,12 +148,13 @@ export class MongoStore implements Store{
   }
   async updateLoginCode(id:string,set:Partial<Omit<LoginCode,'id'>>){await this.codes.updateOne({_id:id},{$set:set})}
   async rateHit(key:string,windowMs:number,max:number){
-    const now=new Date();
-    const r=await this.rates.findOneAndUpdate({_id:key,until:{$gt:now}},{$inc:{n:1}},{returnDocument:'after'});
-    if(r)return r.n<=max;
-    try{await this.rates.updateOne({_id:key},{$set:{until:new Date(now.getTime()+windowMs),n:1}},{upsert:true})}
-    catch(e){if(!duplicate(e))throw e}
-    return true;
+    // One step, the first of a window too: many at the same moment are each counted.
+    const now=new Date(),open={$gt:['$until',now]};
+    const hit=()=>this.rates.findOneAndUpdate({_id:key},[{$set:{n:{$cond:[open,{$add:['$n',1]},1]},until:{$cond:[open,'$until',new Date(now.getTime()+windowMs)]}}}],
+      {upsert:true,returnDocument:'after'});
+    // (Two making the very first at once: one is refused by the database, and counts itself again.)
+    const r=await hit().catch(e=>{if(duplicate(e))return hit();throw e});
+    return (r?.n??1)<=max;
   }
   async flag(kind:string,data:Record<string,unknown>){
     await this.flagged.insertOne({_id:randomUUID(),kind,data,createdAt:new Date()});

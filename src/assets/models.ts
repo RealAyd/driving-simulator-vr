@@ -8,6 +8,7 @@ import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
 
 import {CAR_MODELS,PART_LOOK,parkedModelIds,parkedSize,partMaterialName,vehiclePart,type CarModelId,type CarModelSpec,type VehiclePart} from './carSpecs';
+import {fetchArriving,whileArriving} from './arriving';
 import {versioned} from './versioned';
 import {ClothPlugin} from './cloth';
 import {applyFinish,applyParkedFinish,reflectivity,type FinishKind,cloneSharing} from './vehicleFinish';
@@ -50,7 +51,7 @@ export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string}
       import('@babylonjs/loaders/glTF/2.0/Extensions/EXT_meshopt_compression'),
       import('@babylonjs/core/Meshes/Compression/meshoptCompression').then(({MeshoptCompression})=>{MeshoptCompression.Configuration={decoder:{url:meshoptDecoderUrl}}})
     ]);
-    const container=await LoadAssetContainerAsync(versioned(url),scene,{pluginExtension:'.glb'});
+    const container=await whileArriving(more=>LoadAssetContainerAsync(versioned(url),scene,{pluginExtension:'.glb',onProgress:e=>more(e.loaded>=e.total)}));
     // Vertex colours (textures baked into them) are linear in glTF; StandardMaterial expects gamma space, as for the
     // material colours below. Converted once here, so moving and parked copies match (moving ones were too dark).
     const done=new Set<unknown>();
@@ -458,7 +459,7 @@ export class PropLibrary{
     if(!this.loaded.has(assetId))this.loaded.set(assetId,(async()=>{
       // A private asset is often simply not deployed: check first so a missing file is quiet.
       if(asset.storage==='private'){
-        const head=await fetch(versioned(asset.url),{method:'HEAD'}).catch(()=>null);
+        const head=await fetchArriving(versioned(asset.url),{method:'HEAD'}).catch(()=>null);
         if(!head?.ok||/text\/html/.test(head.headers.get('content-type')??''))return null;
       }
       const c=await loadModel(this.scene,asset.url);
