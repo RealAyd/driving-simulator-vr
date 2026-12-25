@@ -1,0 +1,43 @@
+NOTHING IN FRONT OF THE CAMERA (25 December 2026)
+
+The app: a driving test simulator for UK learners on real streets from the map. On a "route" (a set of 7 or 8 scenarios) the car
+drives itself; at each scenario the scene stops, a camera behind the car takes the picture for the question, and the learner says what
+they would look at and do. Learners do this on a phone, mostly held on its side. There are about 6,240 questions in 411 routes, and
+eight helpers are looking at a picture of every one. This is about the camera alone.
+
+READ FIRST: AGENTS.md; src/decision/framing.ts (all of it); tools/looks/frames.mjs (every question's picture worked out without drawing
+it, for all routes in minutes); tools/looks/questions.cjs (draws them, about 40 s a route); tools/looks/looked-3.md (causes C3 and C5)
+and the other tools/looks/looked-*.md as they come; the latest commits to framing.ts (NEAR_POST, buses as tall as they are drawn).
+
+WHAT IS WRONG
+C3. A street name plate stands across the learner's car, or across the one asked about. framing.ts takes .6 for each point of the car a
+    plate covers, less than turning the camera costs. The worst: stirling-1 randolph-left (question 5). Also brentwood-2
+    kavanaghs-emerge; brentwood-4 warley-hill-emerge, warley-road-emerge; chesterfield-1 tapton-emerge; darlington-1 yarm-right;
+    girvan-1 old-street-left; heckmondwike-1 church-lane-left; larne-1 cairncastle-left; merthyr-tydfil-1 merthyr-left;
+    brodick-isle-of-arran-1 glencloy-left-return.
+C5. A wall, or grass over a garden wall, fills half of the picture; or the one asked about is half behind a house. Nothing is taken off
+    for how much of the picture a building fills. belvedere-london-2 centre-left p(27.5,-129); brentwood-4 junction-road-left
+    p(222.2,-477.1); blyth-1 union-left p(169.3,-60.4); brentwood-4 question 16.
+
+WHAT IS WANTED
+1. frames.mjs says it too: how much of the car, and of the one asked about, is covered by a sign, a plate, a post, a tree or a person;
+   how much of the free part of the picture is a wall, a roof, a hedge or bare grass near the camera; how large the one asked about is.
+   Run it over all routes, both ways of holding the phone, before you change anything, and keep the table.
+2. The camera takes the better place: the plate beside the car, not over it; most of the picture road and street; the one asked about
+   whole, not cut by the edge or by the panel with the question. A plain view from behind is worth keeping where nothing is wrong: how
+   many pictures move, and by how much, belongs in your table. No picture that was good may become worse: compare before and after for
+   every question, and draw and look at every one whose numbers got worse, and 60 others at random (day, 6 at night).
+3. If no camera place is good because a plate stands badly, the plate may stand elsewhere on the same corner (src/world: where name
+   plates are put up; .4 m from the road's edge at least, never in a pavement's middle or in front of a door), for the whole place at
+   once, not by hand for one route.
+4. The working out must stay quick on a phone: at most 20 ms for a question more than today; measure it.
+
+Other helpers at the same time look at pictures route by route (claude/looks-q1 to -q8) and may change framing.ts for one thing each:
+merge claude/realism often. Do not change routes' words or ways.
+
+CHECKS: tests/unit/framing.test.ts and saidAndSeen.test.ts pass; a unit test for C3 and one for C5 with real scenes from the lists;
+npx tsc --noEmit -p .; the whole unit suite once at the end (npx vitest run --maxWorkers=3 --exclude '**/decisionDrive*').
+Never skip, weaken or delete a test to get green. This repository is public: no secrets, no names or e-mail addresses.
+
+At the end send me: the table before and after, ten pairs of pictures on a branch of their own (claude/looks-framing-pictures), anything
+left and why. If everything above is done and pushed, your work is finished: do not look for more.

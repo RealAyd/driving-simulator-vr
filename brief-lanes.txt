@@ -1,0 +1,51 @@
+THE RIGHT LANE AT EVERY JUNCTION (25 December 2026)
+
+The app: a driving test simulator for UK learners on real streets from the map. On a "route" (a set of 7 or 8 scenarios) the car
+drives itself; at each scenario the scene stops and the learner says what they would look at and do. An examiner marks lane choice,
+so the learner's car must stand in the right lane when the picture is taken. The owner looked at the first pictures and said:
+"Learner Car on the divider line" and "There's still a lot to review it seems".
+
+READ FIRST: AGENTS.md; src/test/routePath.ts (laneFor and what comes after it); src/world/roundaboutLanes.ts; src/decision/inLane.ts
+(the one lane rule: kerb, corners, middle line); src/decision/stopLines.ts; src/decision/routePath's callers in src/decision/plan*.ts;
+tools/looks/looked-3.md (cause C4); tools/centres/finish/README.md (how a route is made and tested).
+
+What is wrong. laneFor chooses a lane only on ONE-WAY roads of two lanes or more; on a two-way road with two or three lanes coming
+up to the junction the car always keeps to the left one, whatever it does next. Seen by a helper who looked at 50 of the 411 routes:
+  ahead from the right-hand lane: brentwood-3 queens-roundabout p(11,3.7), darlington-1 mcmullen-roundabout p(-194,-333.2)
+  first exit from the middle of three: chesterfield-1 sheffield-roundabout p(333.6,-207.1), swindon-1 tewkesbury-cross p(-82.8,881.1)
+     (its words say "in the left lane")
+  a right turn from the left lane: ashford-kent-1 station-lights p(422.5,539.6)
+  one give way triangle for two lanes, the car between them: bishopbriggs-1 cadder-roundabout
+  known from before: kendal-1 burton-lights (the arrows of the real lanes are not known to us)
+
+WHAT IS WANTED
+1. A count over ALL routes (tools/centres/lanes.mjs, kept in the repository): every line the learner's car comes to (scenario or not)
+   with two lanes or more on its side: which lane it is in, or between which two; what it does next (left, ahead, right, exit number);
+   which lane it should be in; what the scenario's words say about the lane; and where it is changing lanes when the picture is taken.
+   Which lane it should be in: the map's own turn:lanes where there is one; otherwise the Highway Code: left lane for left and for
+   ahead, right-hand lane for right; at a roundabout left lane for the first exit and for ahead, right-hand lane for later exits
+   (rules 184 to 187), never a middle lane unless the map's arrows give it.
+2. The car in that lane, in good time: across after the last junction, gently (1 in 16 or easier), done before the queue at the line,
+   with nobody beside it, and round a roundabout in its lane until its exit. The words must agree with the picture.
+   If the learner has to move across, the way that scenarios are written today does not ask about it: do not add questions.
+3. The other cars too: those waiting or driving beside the learner stand in lanes that fit where they go next.
+4. Each lane has its own give way triangle and stop line; lane lines run up to the line and do not go on across the junction.
+5. If the map has turn:lanes for more than a handful of these places, propose (do not build) painting the arrows: say how many places
+   and how large the extra data would be. The scene files in public/scenes and public/centres must NOT be written again
+   (100 MB each time): anything new goes in one small file of its own, asked for from the map once.
+
+Other helpers at the same time: roundabouts the code does not know and their lanes (claude/realism-rounds; do not touch how rings are
+found), one stop line for each lane at lights (claude/realism-stops, signalLights.ts), give way lines (claude/live-words-h-z,
+junctionControls.ts), traffic in narrow streets (claude/realism-knots, traffic.ts). Keep your changes to their files as small as you
+can, merge claude/realism often, one commit for each cause.
+
+CHECKS: a unit test for each cause (a real scene of the list above, by id and place); npx tsc --noEmit -p .; for every route whose way
+moves: node tools/centres/car_line.mjs <id> (no wheel over a kerb or the middle line, not worse than before),
+node tools/centres/check_route.mjs <id>, node tools/centres/word_checks.mjs <id> --full,
+ROUTES=<ids> npx vitest run tests/unit/decisionDrive.centre.test.ts -t "to a pass" --testTimeout=3600000; `npm run sets` after a change
+to a route, its output committed. Pictures before and after of the places above (tools/looks/questions.cjs <route>), looked at by you.
+Never skip, weaken or delete a test to get green. No em dashes in words a learner sees. This repository is public: no secrets, no
+names or e-mail addresses.
+
+At the end run the count again and send me: before and after, the routes that changed, anything left and why, and what is not tested.
+If everything above is done and pushed, your work is finished: do not look for more.
