@@ -149,7 +149,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the black car is in view coming round only from there.)
   'ferry-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(679.48,-494.09)},when:{actor:'ferry-car',at:p(708,-478.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Pembroke Ferry roundabout.'}},
-  'london-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(585.74,240.56)},lights:'red',when:{actor:'london-pedestrian',at:p(536.7,230.8)},panel:'right',frame:{yaw:0,pitch:50,shift:4},
+  'london-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(585.74,240.56)},lights:'red',when:{actor:'london-pedestrian',at:p(523.6,227.7)},panel:'right',frame:{yaw:0,pitch:50,shift:4},
     state:'Approaching the crossing. The lights are red.'}},
   // (At the line: the walls on the corner hide Admiralty Way to the right until there.)
   'admiralty-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-789.4,329.7)},when:{actor:'admiralty-car',at:p(-794.1,309)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -190,7 +190,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
     // Behind the car down Waterloo Road, to its pull-up, out round it and on.
     {id:'pass-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(PASS_CAR)},
     // Across the London Road signal crossing from the left, on the red.
-    {id:'london-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[536.4,231.8],[539.6,220.2]])},
+    {id:'london-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[523.3,228.7],[526.5,217.1]])},
     {id:'admiralty-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ADMIRALTY_CAR)}
   ],
   challenges:[
@@ -393,9 +393,9 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:540,z:227,radius:26},{x:570,z:236,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(585.74,240.56)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(560.2,233.2)},lights:'red',when:{actor:'london-pedestrian',at:p(538,226)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(560.2,233.2)},lights:'red',when:{actor:'london-pedestrian',at:p(524.9,222.9)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(560.2,233.2)},when:{actor:'london-pedestrian',at:p(539.6,220.2)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(560.2,233.2)},when:{actor:'london-pedestrian',at:p(526.5,217.1)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing. The lights have turned green.'}
       },
       stages:signalCrossing('London Road')

@@ -107,6 +107,8 @@ export interface DecisionRunResult extends DecisionResult{
   practice:boolean;
 }
 
+/** A route's start this near its way (metres), facing along it, is on it. */
+const START_BESIDE=4;
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
 /** The fastest it goes with the wheel right over (m/s). */
@@ -443,7 +445,12 @@ export class DecisionRunner{
 
   /** Where the car starts: the route's start, or a little before the challenge practised. */
   startPose(only:number|null=null):{x:number;z:number;heading:number}{
-    if(only===null||only===0){const st=this.route.start;return {x:st.x,z:st.z,heading:st.headingDeg*Math.PI/180}}
+    if(only===null||only===0){
+      // (On its way, where the start as written is beside it: put down on the middle of the road, it set off over the line and across.
+      // Moving off from the kerb, it stands there as written: Tilbury 1 and 2.)
+      const st=this.route.start,heading=st.headingDeg*Math.PI/180,on=this.poseAt(this.standAtS(.5));
+      return !/^moving off/i.test(this.route.challenges[0]!.title)&&Math.hypot(on.x-st.x,on.z-st.z)<START_BESIDE&&Math.cos(on.heading-heading)>.5?on:{x:st.x,z:st.z,heading};
+    }
     return this.poseAt(this.startS(only));
   }
   /** On the way at path metre `s`, facing along it. */

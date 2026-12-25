@@ -62,14 +62,14 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Mainsforth Terrace, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(286.6,309.9),
-      starts:[{actor:'mainsforth-pedestrian',at:p(286.6,309.9),delay:0}],
-      endAt:p(287.7,184.9),
-      quiet:[{x:287,z:230,radius:26}],
+      instructAt:p(286.1,279.9),
+      starts:[{actor:'mainsforth-pedestrian',at:p(286.1,279.9),delay:0}],
+      endAt:p(288.2,154.9),
+      quiet:[{x:287.5,z:200,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(286.3,289.9)},when:{actor:'mainsforth-pedestrian',at:p(282.0,229.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(286.4,259.9)},when:{actor:'mainsforth-pedestrian',at:p(282.5,199.8)},frame:{yaw:0,pitch:28},
           state:'On Mainsforth Terrace.'},
-        held:{pause:{kind:'stop',at:p(286.6,249.9)},when:{actor:'mainsforth-pedestrian',at:p(292.0,229.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(287.1,219.9)},when:{actor:'mainsforth-pedestrian',at:p(292.5,199.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
