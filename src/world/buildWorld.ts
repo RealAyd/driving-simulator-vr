@@ -12,6 +12,7 @@ import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {paintSteps,type Marking} from './roadPaint';
 import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
+import {zebraBeacons} from './zebraBeacons';
 import {bridgeMeshes} from './bridgeMesh';
 import {buildSea,seaGround,type Sea} from './sea';
 import type {Terrain} from './terrain';
@@ -289,27 +290,12 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
   const black=material(scene,'beacon-black',new Color3(.05,.05,.05));
   const amber=material(scene,'beacon-amber',new Color3(1,.6,.1));
   amber.emissiveColor=new Color3(.9,.5,.05);
-  for(const crossing of location.crossings){
-    if(crossing.kind!=='zebra')continue;
-    const road=location.roads.find(r=>r.id===crossing.roadId)!;
-    const half=roadHalfWidth(road);
-    const at=pointAtAlong(road,crossing.along);
-    const heading=Math.atan2(at.direction.x,-at.direction.z);
-    const rx=-at.direction.z,rz=at.direction.x; // right of travel
-    const place=(mesh:Mesh,lateral:number,alongOffset:number,h:number)=>{
-      mesh.position.set(at.x+rx*lateral+at.direction.x*alongOffset,h,at.z+rz*lateral+at.direction.z*alongOffset);
-      mesh.rotation.y=rotationYFromHeading(heading);
-      mesh.parent=root;
-    };
-    for(const side of [-1,1]){
-      const poleLateral=side*(half+.5);
-      const pole=CreateCylinder(`${crossing.id}-beacon-pole-${side}`,{height:2.6,diameter:.1},scene);
-      pole.material=black;
-      place(pole,poleLateral,-crossing.width/2-.3,road.surfaceHeight+road.kerbHeight+1.3);
-      const globe=CreateSphere(`${crossing.id}-beacon-${side}`,{diameter:.32,segments:8},scene);
-      globe.material=amber;
-      place(globe,poleLateral,-crossing.width/2-.3,road.surfaceHeight+road.kerbHeight+2.7);
-    }
+  for(const b of zebraBeacons(location)){
+    const road=location.roads.find(r=>r.id===b.crossing.roadId)!,foot=road.surfaceHeight+road.kerbHeight;
+    const pole=CreateCylinder(`${b.crossing.id}-beacon-pole-${b.side}`,{height:2.6,diameter:.1},scene);
+    pole.material=black;pole.position.set(b.x,foot+1.3,b.z);pole.parent=root;
+    const globe=CreateSphere(b.id,{diameter:.32,segments:8},scene);
+    globe.material=amber;globe.position.set(b.x,foot+2.7,b.z);globe.parent=root;
   }
 
   // ---- The paint but the lines along the roads: crossings, junctions, roundabouts, outside schools (yellow) ----

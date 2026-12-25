@@ -1,6 +1,7 @@
 import type {Location,Vec2} from '../contracts';
 import {pointAtAlong,surfaceAt} from './roadGeometry';
 import {planSignalPoles,type SignalPolePlan} from './signalLights';
+import {onCrossing} from './zebraBeacons';
 import {TrafficSignals,type LiveStop} from './trafficSignals';
 
 /**
@@ -34,7 +35,7 @@ const plans=new WeakMap<Location['roads'],SignalPolePlan>();
 /** Where a place's lights stand (once a place: its signals are settled before it is built). */
 export function polesOf(location:Location):SignalPolePlan{
   let p=plans.get(location.roads);
-  if(!p)plans.set(location.roads,p=planSignalPoles(new TrafficSignals(location).stops,(x,z)=>surfaceAt(location,x,z)?.kind==='carriageway'));
+  if(!p)plans.set(location.roads,p=planSignalPoles(new TrafficSignals(location).stops,(x,z)=>surfaceAt(location,x,z)?.kind==='carriageway',onCrossing(location)));
   return p;
 }
 /** From how many of the places a lamp is hidden by it. */

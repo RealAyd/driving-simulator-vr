@@ -3,6 +3,8 @@ import type {Palette,StreetLayout,Tree} from './streetscape';
 import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
+import {polesOf} from './lightView';
+import {KERB_ROOM,roadWithin,zebraBeacons} from './zebraBeacons';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
@@ -90,6 +92,8 @@ export interface BusStop{
   name?:string;indicator?:string;shelter:boolean;
 }
 export interface Obelisk{id:string;x:number;z:number;width:number;height:number;colour:string;y:number}
+/** A bus stop mapped no further behind the kerb than this is one at the kerb (metres). */
+const BEHIND=8;
 export interface TownLayout{buildings:TownBuilding[];areas:TownArea[];busStops:BusStop[];obelisks:Obelisk[]}
 
 const STOREY=3.2;
@@ -374,6 +378,17 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
         if(s?.kind!=='carriageway'){at=p;on=s}
       }
     }
+    // (Mapped behind the pavement, in someone's drive or garden: at the kerb, as the rest are. One in four stood there.)
+    if(!surface&&Math.abs(road.s.lateral)-roadHalfWidth(road.r)<BEHIND){
+      const back=roadHalfWidth(road.r)+.45-Math.abs(road.s.lateral),p={x:at.x+outN.x*back,z:at.z+outN.z*back},s=surfaceAt(location,p.x,p.z);
+      if(s?.kind==='pavement'){at=p;on=s}
+    }
+    // (And none right on the kerb's edge, where a bus's mirror goes.)
+    for(let k=0;k<6&&on?.kind==='pavement'&&roadWithin(location,at,KERB_ROOM);k++){
+      const p={x:at.x+outN.x*.1,z:at.z+outN.z*.1},s=surfaceAt(location,p.x,p.z);
+      if(s?.kind!=='pavement')break;
+      at=p;on=s;
+    }
     // (In someone's way: a step further back along the kerb.)
     if(cleared(at,CLEARED))at={x:at.x-traffic.x*STOP_BACK,z:at.z-traffic.z*STOP_BACK};
     // (Still on a road, at a junction's wide mouth or where two meet: the nearest place off it.)
@@ -394,6 +409,9 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   const trunks=new Spots(4,out.trees),lit=new Spots(Math.max(1,spacing*.6));
   const crossingsOn=(roadId:string)=>location.crossings.filter(c=>c.roadId===roadId);
   const nearJunction=(p:Vec2,extra:number)=>location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius+extra);
+  // (What else has a post of its own: a lamp stands beside it, not in it.)
+  const lights=location.signals.length?polesOf(location):null,posts=new Spots<Vec2>(4,[...town.busStops,...out.items,...zebraBeacons(location),...(lights?[...lights.primaries,...lights.secondaries]:[])]);
+  const stands=(p:Vec2)=>!posts.near(p,.9)&&!roadWithin(location,p,KERB_ROOM);
   for(const road of location.roads){
     yield;
     if(road.pavementWidth<=0)continue;
@@ -417,8 +435,9 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       return p;
     };
     if(spacing>0)for(const side of [-1,1])for(let s=side<0?6:6+spacing/2;s<length-4;s+=spacing){
-      const p=clear(s,side,half+.45);
+      let p=clear(s,side,half+.45);
       if(!p||lit.near(p,spacing*.6))continue;
+      if(!stands(p))p=[[0,.6],[0,.8],[1.5,.45],[-1.5,.45],[1.5,.7],[-1.5,.7],[3,.45],[-3,.45]].map(([d,back])=>clear(s+d!,side,half+back!)).find(q=>q&&stands(q))??p;
       const heading=headingFromDirection({x:p.direction.z*side,z:-p.direction.x*side});
       lit.add(p);
       out.lamps.push({x:p.x,z:p.z,heading,y:road.surfaceHeight+road.kerbHeight});
