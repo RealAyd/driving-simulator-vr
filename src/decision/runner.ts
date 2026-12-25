@@ -266,8 +266,9 @@ const LINE_ASKED=14,LINE_ASKED_PAST=8;
 /** Over a give way line at this speed (m/s); looked from this near it (m), its front this short of it; the way on over the road looked at
  * for this far (m), whoever comes this near to it (m). */
 const LINE_SPEED=3.5,LINE_LOOK=12,LINE_SHORT=.5,LINE_ACROSS=16,LINE_NEAR=1.8;
-/** A gap to go out in (seconds); and, having stood so long (s), the least. */
-const GAP=4.5,LINE_LONG=15,GAP_LEAST=3;
+/** A gap to go out in (seconds), as everyday traffic's. Having stood so long (s) for a stream of them, the next ones are kept back; and so
+ * long, it goes whoever comes: they brake for it. */
+const GAP=4,LINE_LONG=12,LINE_MOST=25;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
 /** Stood this long (seconds, backing up and all), the road user holding the car turns off as a last resort. */
@@ -497,15 +498,15 @@ export class DecisionRunner{
    * Who comes along the road the car is about to come out on to, too near to go in front of. (Between questions it went out over give way
    * lines without looking: in front of a car 28 m off at 10.7 m/s, both then nose to nose for good. Durham 3, St John's Road.)
    */
-  private comesAlong(line:number,s:number):string|null{
+  private comesAlong(line:number):string|null{
     const way:Vec2[]=[];for(let d=line;d<=Math.min(line+LINE_ACROSS,this.assist.length);d++)way.push(this.assist.pointAt(d));
-    const a=this.assist.pointAt(line-6),b=this.assist.pointAt(line-2),mine=Math.atan2(b.x-a.x,a.z-b.z),spare=this.lineWait>LINE_LONG?GAP_LEAST:GAP;
+    const a=this.assist.pointAt(line-6),b=this.assist.pointAt(line-2),mine=Math.atan2(b.x-a.x,a.z-b.z);
     for(const q of this.scene.traffic?.()??[]){
       // (Not one of the car's own road, behind it or ahead of it; nor one going on along its way already, ahead of it: followed.)
       if(q.speed<1||Math.cos(q.heading-mine)>.8&&Math.hypot(q.x-b.x,q.z-b.z)<20)continue;
       if(way.some((p,k)=>{const n=way[k+1];return k>3&&!!n&&Math.hypot(p.x-q.x,p.z-q.z)<LINE_NEAR&&Math.cos(q.heading-Math.atan2(n.x-p.x,p.z-n.z))>.8}))continue;
-      // (Where it is going, as far as it gets before the car is out and away; straight on where that is not known.)
-      const reach=q.speed*(spare+Math.max(0,line-s-HALF_LENGTH)/LINE_SPEED)+(q.halfLength??HALF_LENGTH),known=this.scene.trafficWay?.(q.id)??[];
+      // (Where it is going, as far as it gets in that time; straight on where that is not known.)
+      const reach=q.speed*GAP+(q.halfLength??HALF_LENGTH),known=this.scene.trafficWay?.(q.id)??[];
       const from=known.at(-2)??q,to=known.at(-1)??q,h=known.length>1?Math.atan2(to.x-from.x,from.z-to.z):q.heading;
       const on=[...known.length>1?known:[{x:q.x,z:q.z}],{x:to.x+Math.sin(h)*reach,z:to.z-Math.cos(h)*reach}];
       let gone=0;
@@ -762,9 +763,10 @@ export class DecisionRunner{
     const line=this.lines.find(l=>l>s+HALF_LENGTH);
     if(line!==undefined&&line-s<40){
       const room=line-s-HALF_LENGTH-LINE_SHORT;
-      this.lineWait=room<2&&car.speed<.3?this.lineWait+1/60:car.speed>1?0:this.lineWait;
+      this.lineWait=room<2?this.lineWait+(car.speed<.3?1/60:0):0;
       v=lim(v,Math.sqrt(LINE_SPEED**2+2*BRAKING*Math.max(0,room)),'line');
-      const by=room<LINE_LOOK?this.comesAlong(line,s):null;
+      const by=room<LINE_LOOK&&this.lineWait<LINE_MOST?this.comesAlong(line):null;
+      if(by&&this.lineWait>LINE_LONG)this.stream=true;
       if(by)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,room)),`junction busy (${by})`);
     }
     // Traffic lights on the way: stopped for at red (and red and amber), and at amber unless too close to stop.
