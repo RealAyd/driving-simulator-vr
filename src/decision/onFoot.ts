@@ -181,6 +181,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'uxbridge-london-1/greenway-zebra/approach',
   'uxbridge-london-1/hillingdon-lights/approach',
   'uxbridge-london-2/rockingham-zebra/approach',
+  'uxbridge-london-2/test-centre-lights/approach',
   'wanstead-london-1/high-street-zebra/approach',
   'wanstead-london-1/hollybush-pedestrian/approach',
   'west-wickham-london-3/croydon-crossing/approach',
