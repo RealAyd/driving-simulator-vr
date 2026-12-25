@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the road users the decision waits for are set going as the car comes to its stop.)
   'gpw-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(102.7,196)},when:{actor:'ring-car',at:p(80.9,181.2)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the Grahame Park Way roundabout.'}}
+    state:'Waiting at the zebra crossing before the Grahame Park Way roundabout.'}}
 };
 
 export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -558,8 +558,8 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:557,z:443,radius:20},{x:562,z:400,radius:30},{x:563,z:345,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(119.3,184.8)},frame:{yaw:0,pitch:22},state:'Approaching the Grahame Park Way roundabout.'},
-        line:{pause:{kind:'stop',at:p(102.7,196)},when:{actor:'ring-car',at:p(80.9,181.2)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(102.7,196)},when:{actor:'ring-car',at:p(96.7,218.3)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(102.7,196)},when:{actor:'ring-car',at:p(80.9,181.2)},frame:{yaw:-55,pitch:28},state:'Waiting at the zebra crossing before the roundabout.'},
+        clear:{pause:{kind:'stop',at:p(102.7,196)},when:{actor:'ring-car',at:p(96.7,218.3)},frame:{yaw:-20,pitch:28},state:'Still waiting at the zebra crossing.'}
       },
       stages:[
         {

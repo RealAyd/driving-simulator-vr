@@ -825,7 +825,12 @@ export async function boot():Promise<void>{
   const sets=new SetLoader();
   const illustrations=setupIllustrations(byId('drive-map'));
   let mockPreview:{scenario:Scenario;seed:number}|null=null;
-  let stagedPath:{route:DecisionRoute;location:typeof place;path:NonNullable<ReturnType<typeof decisionPath>>}|null=null;
+  let planned:{route:DecisionRoute;location:typeof place;cars:typeof kerbCars;path:ReturnType<typeof decisionPath>}|null=null;
+  /** The way a set is driven on the place as it stands, worked out once: its pictures, its start and every "Try again" ask for it. */
+  const wayOf=(route:DecisionRoute)=>{
+    if(planned?.route!==route||planned.location!==place||planned.cars!==kerbCars)planned={route,location:place,cars:kerbCars,path:decisionPath(place,route,[...kerbCars,...furniture])};
+    return planned.path;
+  };
   const routeSeed=Number(new URLSearchParams(location.search).get('routeSeed'))||null;
   if(new URLSearchParams(location.search).get('driver')==='1')
     void DriverBody.load(scene,cockpit.root,head.seat.eye,...(new URLSearchParams(location.search).get('driverModel')?[`assets/models/people/${new URLSearchParams(location.search).get('driverModel')}.glb`]:[])).then(d=>{driverBody=d;if(d)cockpit.hideSimpleArms()});
@@ -2486,7 +2491,7 @@ export async function boot():Promise<void>{
   /** Each built place's origin on the Earth: scene metres are measured from it. */
   const placeOrigin=new Map<string,Geo>();
   const showExercise=(key:string|null)=>{
-    illustrations.reset();mockPreview=null;stagedPath=null;
+    illustrations.reset();mockPreview=null;
     shownKey=key;
     const entry=key?EXERCISES[key]!:null;
     // (The weather there, not where the last drive was: a place of its own on the Earth, else the driver's centre, else London.)
@@ -2550,7 +2555,7 @@ export async function boot():Promise<void>{
         const k=sceneScale(origin.lat),centre={x:(at.lon-origin.lon)*111320*Math.cos(origin.lat*Math.PI/180),z:(origin.lat-at.lat)*111320};
         const rel=(p:{x:number;z:number})=>({x:(p.x-centre.x)/k.x,z:(p.z-centre.z)/k.z});
         const begin=sc.start?.position??spawnOf(place).position;
-        const route=decisionAsked&&onDecisionPlace(sc)?decisionPath(place,decisionAsked,[...kerbCars,...furniture]):null;
+        const route=decisionAsked&&onDecisionPlace(sc)?wayOf(decisionAsked):null;
         marks={start:rel(begin),...(route?{path:route.map(rel)}:{})};
       }
       placeView.show(at,marks);
@@ -2954,8 +2959,7 @@ export async function boot():Promise<void>{
     // A decision test on this place: the way it drives is planned first (the steering assistance and the off-route
     // check follow it).
     const written=decisionAsked&&onDecisionPlace(scenario)?decisionAsked:null,asked=written&&withStepsOff(place,written);
-    const path=written?(stagedPath?.route===written&&stagedPath.location===place?stagedPath.path:decisionPath(place,written,[...kerbCars,...furniture])):null;
-    stagedPath=null;
+    const path=written?wayOf(written):null;
     if(asked)decisionJunctions=junctionDiscs(place);
     // (People who step off the kerb set off from it: their ways are the asked route's, not the scene's.)
     const ways=new Map(asked?.actors.map(a=>[a.id,a.path]));
@@ -3612,10 +3616,11 @@ export async function boot():Promise<void>{
     backdrop?.dispose();backdrop=null;
     hideTilesCredit();
     const key=paidAccess.mapsKey,at=placeOrigin.get(place.id);
-    const path=decisionPath(place,route,[...kerbCars,...furniture]);
     // (Once a slow phone has given the 3D map up, it stays off for the visit: loading it again on the next route ran
     // the phone out of memory, and the page reloaded to the home screen.)
-    if(!key||!at||!path||tilesDropped)return;
+    if(!key||!at||tilesDropped)return;
+    const path=wayOf(route);
+    if(!path)return;
     slowSeconds=0;driveSeconds=0;shed=0;
     let credit=document.getElementById('tiles-backdrop-credit');
     if(!credit){
@@ -3650,11 +3655,7 @@ export async function boot():Promise<void>{
     // (The start button as the Driving Practice app words it.)
     if(id&&id===place.id){lastPreview.set(set.centre,set.id);renderDashboard()}
     if(route&&id){decisionAsked=route;decisionPlace=locations.get(id)??null;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
-    if(route&&id===place.id)void illustrations.show(route.title,()=>{
-      const path=decisionPath(place,route,[...kerbCars,...furniture]);
-      if(path)stagedPath={route,location:place,path};
-      return {path,roads:place.roads};
-    });
+    if(route&&id===place.id)void illustrations.show(route.title,()=>({path:wayOf(route),roads:place.roads}));
     showStartFrom(route);
     if(route&&tilesWanted)void startBackdrop(route);
     return route;

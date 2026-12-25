@@ -7,7 +7,9 @@ import {boundaryGeometry,buildingGeometry,parkedFootprints,shadeSize,type Geomet
 import {CAR_MODELS,fewerParked,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
 import {shopfrontVariant} from '../../src/assets/ukShopfronts';
 import {REGIONS,type RegionName} from '../../src/world/sceneryTextures';
-import {areaOf,insidePolygon,surfaceAt} from '../../src/world/roadGeometry';
+import {areaOf,insidePolygon,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {centralReservations,inTheMiddle} from '../../src/world/dualCarriageway';
+import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {convexPieces,sharedArea} from '../../src/world/polygons';
 import {layoutSignage} from '../../src/world/signage';
 import {locationFromMap} from '../../src/generator/area';
@@ -572,6 +574,11 @@ const served=async(scene:string,kind='scenes')=>{
 const middle=(s:{a:Vec2;b:Vec2})=>({x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2});
 const within=(p:Vec2,kinds:readonly string[],l:Awaited<ReturnType<typeof served>>)=>l.areas.some(a=>kinds.includes(a.kind)&&insidePolygon(p,a.polygon));
 
+it('a churchyard has railings, a garden its boards',()=>{
+  const l=place([{id:'church',use:'church',name:'St John',levels:2,height:11,footprint:box(0,30,-50,-35)}],{boundaries:[{kind:'fence',height:1.4,line:[{x:0,z:-29},{x:30,z:-29}]},{kind:'fence',height:1.4,line:[{x:60,z:-29},{x:90,z:-29}]}]});
+  expect(layoutTownscape(l)!.strips.map(s=>!!s.rail)).toEqual([true,false]);
+});
+
 describe('odd things standing about, on real places',()=>{
   it('Airdrie: a fence on a pavement or a paved square is a steel rail',async()=>{
     const l=await served('airdrie-route-1'),fences=layoutTownscape(l)!.strips.filter(s=>s.kind==='fence'),on=fences.filter(s=>surfaceAt(l,middle(s).x,middle(s).z)?.kind==='pavement'||within(middle(s),['paved'],l));
@@ -581,6 +588,23 @@ describe('odd things standing about, on real places',()=>{
     const bench=l.boundaries.filter(b=>b.kind==='fence'&&b.line.length===2&&Math.hypot(b.line[1]!.x-b.line[0]!.x,b.line[1]!.z-b.line[0]!.z)<8&&within({x:(b.line[0]!.x+b.line[1]!.x)/2,z:(b.line[0]!.z+b.line[1]!.z)/2},['yard'],l));
     expect(bench.length).toBeGreaterThan(0);
     expect(fences.filter(s=>s.rail&&within(middle(s),['yard'],l)).length).toBeGreaterThan(0);
+  });
+  it('Buckie and Nottingham: a fence on a roundabout or between the halves of a road is a steel rail, and no garden reaches there',async()=>{
+    for(const scene of ['buckie-route-1','nottingham-chilwell-route-1','chorley-route-1']){
+      const l=await served(scene);prepareRoundabouts(l);centralReservations(l);
+      const there=inTheMiddle(l),out=layoutTownscape(l)!,on=out.strips.filter(s=>there(middle(s)));
+      if(scene!=='chorley-route-1')expect(on.filter(s=>s.rail).length,scene).toBeGreaterThan(2);
+      expect(on.filter(s=>s.kind==='fence'&&!s.rail).map(middle),scene).toEqual([]);
+      expect(out.colliders.filter(c=>c.id.includes('-front-')&&there(c.position)).map(c=>c.id),scene).toEqual([]);
+    }
+  },30_000);
+  it('no made-up container stands beside a road, where it would fill the view from behind a car: Atherton',async()=>{
+    const l=await served('atherton-manchester-route-1'),boxes=layoutTownscape(l)!.items.filter(i=>i.kind==='container');
+    for(const b of boxes)for(const r of l.roads)expect(sampleRoad(r,b.x,b.z).distance-roadHalfWidth(r)).toBeGreaterThan(13.9);
+  });
+  it('Aylesbury: every wall, path and car has a place (a home whose garden reaches no pavement at either end had none)',async()=>{
+    const out=layoutTownscape(await served('aylesbury-route-1'))!,at=[...out.strips.flatMap(s=>[s.a,s.b]),...out.pads.flatMap(p=>p.corners),...out.cars,...out.colliders.map(c=>c.position)];
+    expect(at.filter(p=>!Number.isFinite(p.x)||!Number.isFinite(p.z))).toHaveLength(0);
   });
   it('Llanelli: a parapet between the pavement and the water, and a foot of stone under a house in it',async()=>{
     const l=await served('llanelli-route-1'),out=layoutTownscape(l)!,near=(p:Vec2)=>out.strips.some(s=>s.kind==='wall'&&Math.hypot(middle(s).x-p.x,middle(s).z-p.z)<14);

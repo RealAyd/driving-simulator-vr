@@ -32,6 +32,14 @@ describe('junction mouths',()=>{
     }
     expect(new Set(mouths.map(m=>m.id)).size).toBe(mouths.length);
   });
+  it('are worked out once for a place, and again when its roads or its lights are others',()=>{
+    const location=structuredClone(goodmayes),was=junctionMouths(location),m=was.find(m=>m.atEnd&&!m.short)!;
+    expect(junctionMouths(location)).toBe(was);
+    location.signals=[...location.signals,{id:'new-lights',kind:'junction',position:m.main.centreline[0]!,crossings:[],stops:[{roadId:m.road.id,along:m.lineAlong,dir:m.dir,line:true}]}];
+    const now=junctionMouths(location).map(m=>m.id);
+    expect(now).not.toContain(m.id);
+    expect(now).toEqual(junctionMouths({...location}).map(m=>m.id));
+  });
   it('a mapped STOP sign makes that mouth a STOP line with a sign facing the traffic coming out',()=>{
     const {location,id}=withStop();
     const m=junctionMouths(location).find(m=>m.id===id)!;
