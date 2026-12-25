@@ -133,6 +133,7 @@ import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {buildGuide} from '../world/guide';
 import {buildSignalHeads} from '../world/signals';
 import {TrafficSignals} from '../world/trafficSignals';
+import {lookFirst} from '../actors/stepOut';
 import {buildSignalLights,type LightPole} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {loneTrees,plantTrees,woodFloors,type Woodland} from '../world/trees';
@@ -1089,6 +1090,7 @@ export async function boot():Promise<void>{
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
+      wants:p.wants?{step:p.wants,for:p.wanting}:null,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))}):null;
     boarding=traffic&&level.traffic.buses>0?new BusStopBoarding(busStops,crowd.filter(p=>p.kind==='stander')):null;
@@ -3045,6 +3047,7 @@ export async function boot():Promise<void>{
       p.offRoad=!onCarriageway(p.path[0]!.x,p.path[0]!.z);
       if(p.def.body==='pedestrian'&&p.goneAtEnd)p.onward=onwardFrom(place,p.path,q=>!staticObstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:0},PEDESTRIAN_RADIUS,PEDESTRIAN_RADIUS));
       const traffic=runtime.traffic;
+      if(p.def.body==='pedestrian')lookFirst(p,place,{learner:()=>({pose:vehicle.pose,halfLength:vehicle.halfLength,speed:vehicle.state.speed}),learnerWay:()=>decision?.runner.way()??null,traffic:()=>traffic,lights:()=>runtime?.trafficSignals?.stops??[]});
       p.traffic=traffic&&(()=>traffic.cars.filter(c=>c.visible).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed})));
     }
     document.body.classList.toggle('decision',!!decision);if(!decision)document.body.classList.remove('deciding');

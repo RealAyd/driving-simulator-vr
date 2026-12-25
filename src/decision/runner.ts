@@ -42,6 +42,11 @@ export interface RunnerActor{
   startFrom?(travelled:number):void;
   /** Its speed held to at most this now (m/s), or null: paced to meet the car at the moment depicted. */
   pace?:number|null;
+  /** On foot: how far along their way they next step out into the road (null: they have), and kept at the kerb there. */
+  readonly kerb?:number|null;
+  waitAtKerb?:boolean;
+  /** At lights, there: they step out only while the traffic has red. */
+  readonly crossesAtLights?:boolean;
   /** Seen waiting at the start of its path before it moves (set while its challenge is in hand). */
   shownWaiting?:boolean;
   /** On foot, standing where they set off from (set while their challenge is in hand). */
@@ -269,6 +274,10 @@ const MARK_NEAR=1;
 const PACE_HOLDABLE=Math.sqrt(2*1.5*(HOLD_SHORT-.5));
 /** A pedestrian may be paced down further: people dawdle (a share of their speed). */
 const PACE_LEAST_ON_FOOT=.15;
+/** Out in the road, no less than this share. */
+const PACE_LEAST_IN_ROAD=.6;
+/** From standing at the kerb to walking (seconds). */
+const STEPPING_OUT=.8;
 /** Within this far of the start of their path (metres) someone on foot may stand and wait. */
 const KERB_WAIT=1.5;
 /** The car's half-width (metres). */
@@ -681,16 +690,23 @@ export class DecisionRunner{
     // the last of it in time, and the moment would come only once the car had reached the line.)
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
+    // (Someone on foot who has yet to step out goes up to the kerb as they walk, and waits there for the car to be near enough: out
+    // in the road they walk on. Slowed instead, they dawdled across it, or stood in the middle.)
+    const kerb=def.kind==='pedestrian'?x.kerb??null:null;
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
     const v=Math.max(speed,2),brake=v*v/(2*BRAKING);
     const eta=place.pause.kind==='moving'?d/v:d<=brake?2*d/v:(d-brake)/v+v/BRAKING;
     // (Someone on foot not yet off the kerb waits there while the car is held up well short of the junction: its
     // time to get there is unknown.)
     // (So does a car shown waiting at a junction, edging out.)
+    if(kerb!==null&&kerb<this.mark(place)){
+      x.waitAtKerb=speed<.5&&d>15||eta+(place.pause.kind==='moving'?0:PACE_MARGIN)>(this.mark(place)-kerb)/def.speed+STEPPING_OUT;
+      x.pace=null;return;
+    }
     if((def.kind==='pedestrian'?x.travelled<KERB_WAIT:!!def.waits)&&speed<.5&&d>15){x.pace=0;return}
     // (Someone on foot not yet stepped off the kerb waits there, as people do, rather than crossing early.)
     // (A car shown waiting at a junction edges out as slowly as it needs to, as drivers do, rather than early.)
-    const least=def.kind==='pedestrian'?(x.travelled<KERB_WAIT?0:PACE_LEAST_ON_FOOT):def.waits?0:PACE_LEAST;
+    const least=def.kind==='pedestrian'?(x.travelled<KERB_WAIT||kerb!==null?0:x.kerb===null?PACE_LEAST_IN_ROAD:PACE_LEAST_ON_FOOT):def.waits?0:PACE_LEAST;
     // (No faster than it can stop from within HOLD_SHORT, should it be held there: a fast road user eased to its
     // least would slide past its point, and the moment would be lost.)
     // (On the move, there as the car is: the car does not wait.)
@@ -900,7 +916,7 @@ export class DecisionRunner{
     const car=this.scene.car(),s=this.carS();
     // Paced: the road user the stage in hand waits for, and that of the next challenge's first stage (already on its
     // way while this one finishes).
-    for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x&&'pace' in x)x.pace=null}
+    for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x&&'pace' in x)x.pace=null;if(x&&'waitAtKerb' in x)x.waitAtKerb=false}
     if(!this.ending){
       const c=this.route.challenges[this.challenge];
       if(c&&!this.released)this.paceFor(c,this.stage,s,car.speed);
@@ -1475,6 +1491,8 @@ export class DecisionRunner{
    */
   private redNow(c:ChallengeDef):boolean{
     const place=c.place[this.stage];
+    // (Someone "still on the crossing" as the car's lights are green stepped out while they were red: red until they have.)
+    if(place?.when&&place.lights!=='red'&&this.phase==='drive'&&this.scene.actor(place.when.actor)?.crossesAtLights)return true;
     if(place?.lights!=='red')return false;
     if(place.pause.kind==='moving')return true;
     if(place.when){const x=this.scene.actor(place.when.actor);return !(x?.started&&x.travelled>=this.mark(place))}

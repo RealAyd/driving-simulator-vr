@@ -35,8 +35,8 @@ const meets=(way,line)=>{
   }
   return null;
 };
-const all=[];
-const sum={drives:0,out:0,late:0,lateAtCrossing:0,lateAway:0,lateLearner:0,green:0,stood:0,standers:0,dawdled:0,back:0};
+const all={list:[],push(x){this.list.push(x);if(where)console.log(JSON.stringify(x))}};
+const sum={drives:0,out:0,late:0,lateAtCrossing:0,lateAway:0,lateLearner:0,green:0,missed:0,misplaced:0,touched:0,long:0,longest:0,stood:0,standers:0,dawdled:0,back:0};
 for(const route of list){
   const {place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),ready=withPassedTraffic(withStops(place,route,path),()=>1,path),cum=cumOf(path);
   const road=p=>surfaceAt(place,p.x,p.z)?.kind==='carriageway';
@@ -71,15 +71,19 @@ for(const route of list){
         }
       }
     };
-    await D.drive({},null,seed===null?0:30,seed??undefined,ready);sum.drives++;
+    const r=await D.drive({},null,seed===null?0:30,seed??undefined,ready);sum.drives++;
+    const asked=ready.challenges.reduce((n,c)=>n+c.stages.length,0);if(r.pauses.length<asked||!r.result?.passed){sum.missed++;all.push({route:route.id,seed,questions:`${r.pauses.length} of ${asked}`,passed:!!r.result?.passed,heldBy:r.heldBy})}
+    for(const q of r.pauses)if(q.at.place.when&&!q.at.challenge.passed){const m=D.misplaced(q);if(m){sum.misplaced++;all.push({route:route.id,seed,misplaced:m})}}
+    if(r.metWho.length||r.redRun){sum.touched++;all.push({route:route.id,seed,met:r.metWho[0]??'',red:r.redRun})}
+    if(r.longestStand>47){sum.long++;all.push({route:route.id,seed,stand:+r.longestStand.toFixed(0),at:r.standAt})}
+    sum.longest=Math.max(sum.longest,r.longestStand);
     for(const [id,k] of stands){sum.stood+=k.stood;sum.dawdled+=k.dawdled;if(k.stood>.5){sum.standers++;all.push({route:route.id,seed,who:id,stood:+k.stood.toFixed(1)})}else if(k.dawdled>1)all.push({route:route.id,seed,who:id,dawdled:+k.dawdled.toFixed(1)})}
   }
 }
 // (Turned back on themselves on their way, by more than 120 degrees.)
 for(const r of list)for(const a of r.actors)if(a.kind==='pedestrian')for(let i=2;i<a.path.length;i++){const [p,q,s]=a.path.slice(i-2),d=Math.atan2(q.x-p.x,q.z-p.z)-Math.atan2(s.x-q.x,s.z-q.z);if(Math.cos(d)<-.5){sum.back++;all.push({route:r.id,who:a.id,back:i})}}
-const late=all.filter(x=>x.by),each=l=>new Set(l.map(x=>`${x.route} ${x.seed} ${x.who} ${x.t}`)).size,others=late.filter(x=>x.by!=='learner');
+const late=all.list.filter(x=>x.by),each=l=>new Set(l.map(x=>`${x.route} ${x.seed} ${x.who} ${x.t}`)).size,others=late.filter(x=>x.by!=='learner');
 Object.assign(sum,{late:each(others),lateAtCrossing:each(others.filter(x=>x.kind!=='none')),lateAway:each(others.filter(x=>x.kind==='none')),lateLearner:each(late.filter(x=>x.by==='learner'))});
-if(where)for(const x of all)console.log(JSON.stringify(x));
-if(out)fs.writeFileSync(out,JSON.stringify({sum,all}));
-console.log(`${sum.drives} drives, out into the road ${sum.out} times: ${sum.late} with everyday traffic that could not stop at ${BRAKING} m/s² (${sum.lateAtCrossing} at a crossing, ${sum.lateAway} away from one), ${sum.lateLearner} with the learner's car; ${sum.green} at lights not red for the traffic; stood in the road ${sum.standers} (${sum.stood.toFixed(0)} s in all), dawdled ${sum.dawdled.toFixed(0)} s, turned back ${sum.back}`);
+if(out)fs.writeFileSync(out,JSON.stringify({sum,all:all.list}));
+console.log(`${sum.drives} drives, out into the road ${sum.out} times: ${sum.late} with everyday traffic that could not stop at ${BRAKING} m/s² (${sum.lateAtCrossing} at a crossing, ${sum.lateAway} away from one), ${sum.lateLearner} with the learner's car; ${sum.green} at lights not red for the traffic; stood in the road ${sum.standers} (${sum.stood.toFixed(0)} s in all), dawdled ${sum.dawdled.toFixed(0)} s, turned back ${sum.back}; ${sum.missed} drives with a question that never came, ${sum.misplaced} questions with their road user out of place, ${sum.touched} drives with one touched by the traffic or a red light run, ${sum.long} with the car stood over 47 s (longest ${sum.longest.toFixed(0)} s)`);
 process.exit(0);
