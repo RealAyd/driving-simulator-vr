@@ -2295,8 +2295,11 @@ export async function boot():Promise<void>{
     }));
     illustrations.watch();
   };
+  /** Why a place did not open, on whichever screen it was opened from (#area-status, by the search box, where that shows). */
+  const openStatus=byId('open-status');
   /** `scenarios`: the Scenarios card's own screen (the decision routes, driven as a mock test is paid for). */
   const showHome=(mode:typeof driveMode|null,scenarios=false)=>{
+    openStatus.textContent='';
     if(mode)driveMode=mode;
     if(scenarios)listDecisions();
     byId('home-main').hidden=mode!==null;byId('place-list').hidden=mode===null;
@@ -2495,6 +2498,7 @@ export async function boot():Promise<void>{
   const showExercise=(key:string|null)=>{
     illustrations.reset();mockPreview=null;
     shownKey=key;
+    openStatus.textContent='';
     const entry=key?EXERCISES[key]!:null;
     // (The weather there, not where the last drive was: a place of its own on the Earth, else the driver's centre, else London.)
     if(key){
@@ -2877,11 +2881,13 @@ export async function boot():Promise<void>{
   const showTextSize=()=>{applyTextSize(textSize);byId('text-size').setAttribute('aria-label',`Text size: ${textSize}. Tap to change`)};
   byId('text-size').addEventListener('click',()=>{textSize=textSize==='normal'?'large':textSize==='large'?'larger':'normal';showTextSize()});
   showTextSize();
-  byId('exercise-back').addEventListener('click',()=>{
+  /** The start sheet put away: back to the screen it was opened from. */
+  const leaveSheet=()=>{
     showExercise(null);
     // (Opened from Home's Next up: back to Home.)
     if(['home-main','place-list','learn-pane','chapter-pane','drive-pane','me-pane'].every(id=>byId(id).hidden))showTab('home');
-  });
+  };
+  byId('exercise-back').addEventListener('click',leaveSheet);
 
   // ---- Full screen (or, on iPhone, how to add the app to the Home Screen) ----
   let pausedForHowTo=false;
@@ -2940,6 +2946,9 @@ export async function boot():Promise<void>{
       return l.id;
     }catch(error){
       areaStatus.textContent=error instanceof Error&&/OpenStreetMap|dense|road/.test(error.message)?error.message:'Could not build this area (no connection, or no roads there). Try again or pick another place.';
+      // (The sheet of the place before, as after a drive's results: put away, or its Start would drive that place instead.)
+      if(!byId('exercise-detail').hidden)leaveSheet();
+      if(!areaStatus.offsetParent)openStatus.textContent=areaStatus.textContent;
       console.warn('[Driving Practice] area not built',error);
     }finally{building=false}
   };

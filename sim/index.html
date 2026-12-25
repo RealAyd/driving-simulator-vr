@@ -153,6 +153,8 @@ body.phone .keys-box{display:none}
 .centre-group[open]{grid-column:1/-1}
 .centre-list{max-height:260px;margin:0 8px 8px}
 #area-status{font-size:13px;color:#99f6e4}
+#open-status{position:sticky;top:0;z-index:3;margin:0;padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--accent);color:var(--ink);font-size:14px}
+#open-status:empty{display:none}
 
 
 /* ---- Full screen ---- */
@@ -989,6 +991,7 @@ start();
         <div class="head-actions"><button id="account-chip" type="button" class="account-chip" hidden>Sign in</button></div>
         
       </div>
+      <p id="open-status" role="status"></p>
       <div id="home-main" class="home-main">
         <div class="dashboard-hero">
         <div class="cockpit-frame"><img class="home-shot" src="assets/home/roundabout-view.webp" width="1536" height="710" alt="Driver’s view approaching a roundabout in the simulator" fetchpriority="high"></div>
