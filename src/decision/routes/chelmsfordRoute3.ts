@@ -58,7 +58,8 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // point met the car);
   // 1 m left on Victoria Road South at the Market Road split, where its two-way stretch is 7.5 m long (with traffic,
   // the car's line there kept too near the middle for cars coming the other way).
-  shifts:[{from:p(716.4,-25),to:p(717.5,0),left:1.2},{from:p(113.6,-194),to:p(115,-207),left:1},{from:p(-500.9,-387.6),to:p(-484.3,-410.1),left:.5},{from:p(-217.4,-308.1),to:p(-163.5,-256.5),left:-0.8},{from:p(120.9,-385.4),to:p(127.8,-397.9),left:-1},{from:p(615.6,311.6),to:p(583.4,365.6),left:0.8}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-500.9,-387.6),to:p(-484.3,-410.1),left:.5},{from:p(120.9,-385.4),to:p(127.8,-397.9),left:-1}],
   actors:[
     // On the crossing on Waterhouse Lane south of Beeches Road, from the pavement on the car's left across to the far one.
     {id:'waterhouse-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-774.6,-16.2],[-772.2,-14.8],[-769.9,-13.5],[-767.6,-12.2],[-765.2,-10.8]])},

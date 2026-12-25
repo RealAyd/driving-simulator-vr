@@ -67,8 +67,9 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Kept off the splitter island leaving the Asda roundabout, and clear of the chevrons and bollards the scene puts
   // round the one-way streets by North Street, Brownlow Street and Brook Street (mapped as one large roundabout): the
   // line ran over them.
-  shifts:[{from:p(-1830.2,-797.5),to:p(-1804.6,-828.3),left:.5},{from:p(-433.9,-1058.3),to:p(-410.6,-1056.3),left:1},
-    {from:p(-326.9,-1079.6),to:p(-305.3,-1089.6),left:1.5},{from:p(-198.1,-1081.5),to:p(-196.8,-1080),left:-.9},{from:p(-187.2,-1080.1),to:p(-185.7,-1081.5),left:1.2}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-1830.2,-797.5),to:p(-1804.6,-828.3),left:.5},
+    {from:p(-198.1,-1081.5),to:p(-196.8,-1080),left:-.9},{from:p(-187.2,-1080.1),to:p(-185.7,-1081.5),left:1.2}],
   actors:[
     {id:'dysart-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(DYSART_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

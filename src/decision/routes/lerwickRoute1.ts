@@ -49,7 +49,7 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Lerwick: South Road and Clickimin Loch: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-88,z:-275,headingDeg:165},
   through:pts([[-70,-190],[-150,-68],[-500,140],[-600,197],[-690,225],[-720,0],[-690,-400],[-600,-660],[-409,-672],[-198,-647],[-150,-500],[-88,-280]]),
-  shifts:[{from:p(-732.2,244.2),to:p(-725.0,231.2),left:-0.6},{from:p(-688.7,150.9),to:p(-685.2,126.2),left:.5},{from:p(-689.3,231.1),to:p(-704.5,243.7),left:1.7},{from:p(-221.0,-656.5),to:p(-213.1,-657.5),left:0.6}],
+  shifts:[{from:p(-688.7,150.9),to:p(-685.2,126.2),left:.5},{from:p(-689.3,231.1),to:p(-704.5,243.7),left:1.7},{from:p(-221.0,-656.5),to:p(-213.1,-657.5),left:0.6}],
   actors:[
     {id:'harald-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HARALD_RIGHT_CAR)},
     {id:'south-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SOUTH_CROSSING_PEDESTRIAN)},

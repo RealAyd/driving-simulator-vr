@@ -47,7 +47,7 @@ export const BLYTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Blyth, Plessey Road and Broadway Circle: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:342.1,z:-430.5,headingDeg:133},
   through:pts([[291.2,-116.4],[38.8,269.1],[-304.3,362.2],[-369.9,176.0],[-251.3,91.6],[159.9,-55.4],[117.1,-231.9],[220.1,-439.8],[321.9,-410.5]]),
-  shifts:[{from:p(-161.0,526.1),to:p(-165.5,521.1),left:0.6},{from:p(-315.4,82.4),to:p(-301.7,84.4),left:0.6},{from:p(92.1,199.0),to:p(77.2,219.2),left:.5}],
+  shifts:[{from:p(-315.4,82.4),to:p(-301.7,84.4),left:0.6},{from:p(92.1,199.0),to:p(77.2,219.2),left:.5}],
   actors:[
     {id:'plessey-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(PLESSEY_ZEBRA_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

@@ -50,7 +50,8 @@ export const CAMBORNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-345,z:200.8,headingDeg:50.5},
   through:pts([[-200,130],[-125,105],[-221,-16],[-270,-170],[-100,-205],[200,-232],[362,-240],[410,-110],[300,-17],[-80,115],[-111,250],[-213,465],[-390,500],[-402,380],[-410,262],[-380,228]]),
   // (At the small roundabout: eased to the left coming in, clear of the bollard on Wilson Way's island, and a little to the right going out, where the way cut the kerb of Dudnance Lane's mouth. Then pulled in to the kerb to stop.)
-  shifts:[{from:p(-77.7,115.2),to:p(-89.3,117.8),left:.5},{from:p(-102.8,133.4),to:p(-105.2,141.3),left:-.3},{from:p(-108.9,287.5),to:p(-109.1,312.5),left:.65}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-77.7,115.2),to:p(-89.3,117.8),left:.5},{from:p(-108.9,287.5),to:p(-109.1,312.5),left:.65}],
   actors:[
     {id:'wilson-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WILSON_CAR)},
     {id:'agar-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AGAR_CAR)},

@@ -60,7 +60,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
     {from:p(257.8,481.2),to:p(266.0,481.9),left:.5},
     // Off the roundabout on the way back, a tight left between the pavement's corner and the bollard on Springhill
     // Parkway's splitter: wide round the ring (toward the island), then to the left of the way off.
-    {from:p(276.0,496.9),to:p(271.0,490.0),left:-1.4},{from:p(264.0,483.7),to:p(257.6,483.4),left:1.2},
+    {from:p(264.0,483.7),to:p(257.6,483.4),left:1.2},
     // Pulled in to the kerb on Westerhouse Road, past the bus stop.
     {from:p(346,-355.1),to:p(339.7,-356.5),left:.35}
   ],

@@ -49,7 +49,7 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Swansea: Langdon Road and Fabian Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:653,z:-35.3,headingDeg:33},
   through:pts([[748,-61.6],[891,-90.6],[182,-300],[-412,-288],[-570,-213],[-312,-174.6],[11,-154.6],[397,-136.6],[598,-121],[660,-42]]),
-  shifts:[{from:p(956.3,-121.5),to:p(958.8,-124.5),left:-0.3},{from:p(35.4,-153.6),to:p(60.4,-152.6),left:0.5}],
+  shifts:[{from:p(35.4,-153.6),to:p(60.4,-152.6),left:0.5}],
   actors:[
     {id:'langdon-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LANGDON_RIGHT_CAR)},
     {id:'langdon-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(LANGDON_ROUNDABOUT_CAR)},

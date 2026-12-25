@@ -2,7 +2,8 @@ import {describe,expect,it} from 'vitest';
 import {openFreeDrive} from './freeDrivePlace';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
-import {surfaceAt} from '../../src/world/roadGeometry';
+import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {lanesOn,leftLane} from '../../src/world/roadLanes';
 import {auditDrive,auditStart} from '../stress/freeDriveAudit';
 
 // A free drive at each of 350 test centres (tests/stress/freeDriveAll.test.ts) found the car set down in junctions, on
@@ -11,7 +12,7 @@ import {auditDrive,auditStart} from '../stress/freeDriveAudit';
 const faults=async(centre:string,seconds=90)=>{const fd=await openFreeDrive(centre);return {start:auditStart(fd),drive:auditDrive(fd,1,seconds)}};
 
 describe('a free drive begins where a car could stand',()=>{
-  for(const [centre,was] of [['Salisbury','in a side road\'s mouth'],['Fort William','on a roundabout'],['Cardigan','half on the pavement'],['Northallerton','on a crossing'],['Crawley','in the middle lane of three'],['Herne Bay','on the line between two lanes']] as const)
+  for(const [centre,was] of [['Salisbury','in a side road\'s mouth'],['Fort William','on a roundabout'],['Cardigan','half on the pavement'],['Northallerton','on a crossing'],['Crawley','in the middle lane of three'],['Herne Bay','on the line between two lanes'],['Mallusk','in the lane by the middle of four'],['Birmingham (Shirley)','in the lane by the middle of four']] as const)
     it(`${centre} (it began ${was})`,async()=>{expect(auditStart(await openFreeDrive(centre))).toEqual([])},60_000);
   it('Goodmayes stays where it was: it was clear',async()=>{
     const {start}=await openFreeDrive('Goodmayes (London)');
@@ -31,6 +32,26 @@ it('signalled as the car goes into an S of a junction, it finishes that first (M
   }
   expect(off).toBeLessThan(.1);
 },60_000);
+
+describe('it keeps to the left-hand lane of a wide road (it drove beside the middle)',()=>{
+  // (As long as it goes on ahead: it then moves over for a right turn.)
+  for(const [centre,seconds] of [['Mallusk',17],['Birmingham (Shirley)',4]] as const)it(centre,async()=>{
+    const {place,net,start,kerb}=await openFreeDrive(centre),assist=new FreeDriveAssist(net,kerb,LEARNER_CAR);
+    let car:VehicleState={...start,speed:0,steerAngle:0},wide=0,off=0;
+    for(let t=0;t<seconds;t+=1/60){
+      assist.update(car,'off',car.speed);
+      const brake=Math.max(assist.assist.brakeFor(car,car.speed),assist.brakeForTurn(car,car.speed));
+      car=stepVehicle(car,{throttle:brake>0||car.speed>10?0:1,brake,steer:assist.assist.steer(car,car.speed)},LEARNER_CAR,1/60);
+      const {x,z}=car.position,fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
+      const on=roadsNear(place.roads,x,z).map(road=>({road,s:sampleRoad(road,x,z)})).filter(q=>q.s.distance<roadHalfWidth(q.road)&&Math.abs(q.s.direction.x*fx+q.s.direction.z*fz)>.97).sort((a,b)=>a.s.distance-b.s.distance)[0];
+      const dir=on&&on.s.direction.x*fx+on.s.direction.z*fz<0?-1:1;
+      if(!on||on.road.oneway||lanesOn(on.road,dir)<2)continue;
+      wide++;if(Math.abs(-on.s.lateral*dir-leftLane(on.road,dir))>1.2)off++;
+    }
+    expect(wide).toBeGreaterThan(200);
+    expect(off).toBe(0);
+  },60_000);
+});
 
 describe('and drives on for its 90 seconds',()=>{
   // (Isleworth began 3 m before the end of a road; Upton came to a hairpin after 132 m, with another way beside it; Swindon LGV and

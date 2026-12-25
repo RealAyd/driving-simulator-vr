@@ -36,6 +36,7 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    the same as it is really driven: `DRIVEN=<ids> OUT=<folder> … drivenLine.test.ts`, then `car_line.mjs <ids> --driven <folder>`
    (the car cuts inside a corner planned too tight for it: `src/test/drivable.ts`),
    `node tools/centres/reds_seen.mjs <ids|all>` (lights it would go through at red: none),
+   `node tools/centres/needless_shifts.mjs <ids|all>` (a route's `shifts` its lane has made needless; `--mend` takes them out),
    `node tools/centres/over_at_line.mjs <ids|all>` (where it waits over the middle, or astride two lanes),
    `WAYS=<ids> npx vitest run tests/unit/vehicleWays.test.ts` (no wheel off the road), `KERB=<ids> … kerbClear.test.ts`
    (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),

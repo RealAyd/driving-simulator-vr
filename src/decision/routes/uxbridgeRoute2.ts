@@ -60,7 +60,7 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Cowley Mill Road, between Wallingford Road and Ashley Road (room for the cyclist to pass).
   shifts:[{from:p(-166.8,312.2),to:p(-184.5,310.1),left:.5},
     // Into the test centre's little roundabout: kept left of the splitter island's bollard (the route ends before it on the way back).
-    {from:p(1,377.5),to:p(-18.1,395.4),left:1.6},
+    
     // The sharp left turn from How's Road into Wellington Road, kept off the inside corner's pavement.
     {from:p(239.3,-291.3),to:p(248.8,-277.1),left:-1}],
   actors:[
