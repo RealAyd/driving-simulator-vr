@@ -10,7 +10,7 @@ type Inside={drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number]}>
 
 /**
  * One everyday car on `road`, some `far` m ahead of the learner's, coming towards it at `speed`: how near it comes, whether it gets by,
- * how slowly at its slowest. The learner's car stands on its way at the point of it nearest `at`, `over` m towards the middle.
+ * how slowly at its slowest, how near it comes to one parked (its sides .15 m in). The learner's car stands on its way at the point of it nearest `at`, `over` m towards the middle.
  */
 async function meet(id:string,at:{x:number;z:number},over:number,road:string,far:number,speed:number,bus=false){
   const route=ALL_ROUTES.find(r=>r.id===id)!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!;
@@ -23,20 +23,23 @@ async function meet(id:string,at:{x:number;z:number},over:number,road:string,far
   const d=inside.drivers[0]!,on=inside.location.roads.find(r=>r.id===road)!,ahead=()=>{const p=d.car.pose.position;return (p.x-me.x)*Math.sin(heading)-(p.z-me.z)*Math.cos(heading)};
   const put=(leg:Leg,s:number)=>{Object.assign(d,{leg,next:null,upcoming:undefined,s,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d)};
   let from:[Leg,number]|undefined;
-  for(const dir of [1,-1] as const){
+  // (Its way may turn off before there, by chance: another, until it goes so far.)
+  for(let k=0;k<9&&!from;k++)for(const dir of [1,-1] as const){
     const leg=inside.legOf(on,dir,undefined,bus?'bus':'car');
     for(let s=0;s<leg.lengths.at(-1)!;s++){put(leg,s);if(Math.abs(ahead()-far)<=1&&Math.cos(d.car.pose.heading-heading)<-.95)from=[leg,s]}
   }
   expect(from).toBeDefined();
   put(...from!);d.car.visible=true;d.car.speed=speed;
-  let gap=Infinity,slowest=Infinity,by=false;
+  const stood=[...kerb,...routeParking(route)];
+  let gap=Infinity,slowest=Infinity,by=false,parked=Infinity;
   for(let k=0;k<15*60&&!by;k++){
     traffic.fixedUpdate(1/60);
     const {pose,halfWidth,halfLength,speed:v}=d.car;
     gap=Math.min(gap,gapBetween({...me,heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
     slowest=Math.min(slowest,v);by=ahead()<-6;
+    for(const q of stood)if(Math.hypot(q.x-pose.position.x,q.z-pose.position.z)<9)parked=Math.min(parked,gapBetween({x:q.x,z:q.z,heading:q.heading??0,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth:halfWidth-.15,halfLength}));
   }
-  return {gap,slowest,by};
+  return {gap,slowest,by,parked};
 }
 
 describe('An everyday car meeting the learner\'s car',()=>{
@@ -72,6 +75,13 @@ describe('An everyday car meeting the learner\'s car',()=>{
   },120_000);
 });
 
+// Guildford 1, Old Farm Road: a van parked on its side and the learner's car standing beside it leave 1.5 m, and it went by through the van.
+it('does not go by the learner\'s car through one parked at its side',async()=>{
+  const r=await meet('guildford-1',{x:-152.7,z:162.3},0,'old-farm-road-14814377',7,.6);
+  expect(r.parked).toBeGreaterThan(0);
+  expect(r.gap).toBeGreaterThan(.25);
+},120_000);
+
 it('the gap between two cars is the shortest there is, corner to corner too',()=>{
   const car=(x:number,z:number,heading=0)=>({x,z,heading,halfWidth:.9,halfLength:2});
   expect(gapBetween(car(0,0),car(2.1,0))).toBeCloseTo(.3,6);
@@ -79,3 +89,29 @@ it('the gap between two cars is the shortest there is, corner to corner too',()=
   expect(gapBetween(car(0,0),car(2.1,-4.4))).toBeCloseTo(.5,6);
   expect(gapBetween(car(0,0),car(1.5,-1,.4))).toBe(0);
 });
+
+// Durham 2, the A690: its turn begins short of the end of its lane, and it waited there with its nose round in the learner's way.
+it('waits to turn right with its nose out of the way the learner\'s car will go',async()=>{
+  const route=ALL_ROUTES.find(r=>r.id==='durham-2')!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,along=[0];
+  for(let i=1;i<path.length;i++)along.push(along[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
+  const near=path.reduce((best,p,i)=>Math.hypot(p.x-85.1,p.z+1650.8)<Math.hypot(path[best]!.x-85.1,path[best]!.z+1650.8)?i:best,0);
+  const on=(s:number)=>{const i=Math.max(1,along.findIndex(l=>l>=s)),a=path[i-1]!,b=path[i]!,k=(s-along[i-1]!)/(along[i]!-along[i-1]!);return {position:{x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k},heading:Math.atan2(b.x-a.x,a.z-b.z)}};
+  let s=along[near]!-45;
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[...kerb,...routeParking(route)],learner:()=>({pose:on(s),speed:9}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:180}),inside=traffic as unknown as Inside&{sideRoads:Map<Road,Array<{road:Road;dir:1|-1;along:number}>>};
+  traffic.fixedUpdate(1/60);
+  const d=inside.drivers[0]!,road=inside.location.roads.find(r=>r.id==='a690-8132430')!;
+  // (Its way by chance: until it is the one that turns off there.)
+  let leg:Leg&{rightTurn?:boolean;exit?:{road:Road}};
+  let tries=0;do leg=([1,-1] as const).map(dir=>inside.legOf(road,dir,undefined,'car') as typeof leg).find(l=>l.rightTurn&&l.exit?.road.id==='residential-433169899')??leg!;while(!leg&&++tries<200);
+  expect(leg).toBeDefined();
+  Object.assign(d,{leg,next:null,upcoming:undefined,s:Math.max(0,leg.lengths.at(-1)!-20),lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=8;
+  let gap=Infinity;
+  for(let k=0;k<11*60;k++){
+    s+=9/60;traffic.fixedUpdate(1/60);
+    const me=on(s),{pose,halfWidth,halfLength}=d.car;
+    gap=Math.min(gap,gapBetween({x:me.position.x,z:me.position.z,heading:me.heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+  }
+  expect(gap).toBeGreaterThan(.25);
+  // (And goes once it is by.)
+  expect(d.leg===leg).toBe(false);
+},120_000);
