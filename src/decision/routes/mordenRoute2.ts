@@ -417,7 +417,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-8,z:-475,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-28,-504.4)},frame:{yaw:15,pitch:28},state:'On Churston Drive, Thurleston Avenue just behind on the left, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(-26.3,-505.6)},frame:{yaw:15,pitch:28},state:'On Churston Drive, Thurleston Avenue just behind on the left, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(-7.8,-474.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'parkway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(262.0,135.9)},when:{actor:'ring-car',at:p(263.3,106.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'parkway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(261.7,138.9)},when:{actor:'ring-car',at:p(263.3,106.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'yeading-fork-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-316.9,160.2)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Yeading Fork, at the edge of Yeading Lane.'}},
@@ -71,8 +71,8 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:254,z:137,radius:14},{x:262,z:112,radius:10},{x:215,z:140,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(285.1,143.1)},frame:{yaw:0,pitch:22},state:'On Willow Tree Lane, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(262.0,135.9)},when:{actor:'ring-car',at:p(263.3,106.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(262.0,135.9)},when:{actor:'ring-car',at:p(242.5,145.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(261.7,138.9)},when:{actor:'ring-car',at:p(263.3,106.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(261.7,138.9)},when:{actor:'ring-car',at:p(242.5,145.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

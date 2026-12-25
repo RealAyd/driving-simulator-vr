@@ -136,8 +136,8 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:923,z:-466,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(887.3,-486.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Aberystwyth Road.'},
-        line:{pause:{kind:'stop',at:p(907.7,-482.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(907.7,-482.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(907.5,-479.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(907.5,-479.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
