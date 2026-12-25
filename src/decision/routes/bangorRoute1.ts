@@ -124,7 +124,7 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'glan-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Lon Glan Mor, on the straight',
+      where:'Lôn Glan Môr, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-128.9,-722.1),
       starts:[{actor:'cyclist',at:p(-128.9,-722.1),delay:0}],
@@ -132,7 +132,7 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-190,z:-746,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-167.8,-734.5)},frame:{yaw:-15,pitch:28},state:'On Lon Glan Mor.'},
+        approach:{pause:{kind:'moving',at:p(-167.8,-734.5)},frame:{yaw:-15,pitch:28},state:'On Lôn Glan Môr.'},
         stopped:{pause:{kind:'stop',at:p(-190.3,-745.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -180,7 +180,7 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'glan-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Lon Glan Mor, from the kerb',
+      where:'Lôn Glan Môr, from the kerb',
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(-190.3,-745.6),
       starts:[{actor:'cyclist',at:p(-128.9,-722.1),delay:0}],
@@ -421,7 +421,7 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'glan-pedestrian',
       title:'Pedestrian stepping out',
-      where:'Lon Glan Mor, someone stepping out',
+      where:'Lôn Glan Môr, someone stepping out',
       instruction:'Follow the road ahead, please.',
       instructAt:p(-78.6,-722.2),
       starts:[{actor:'glan-pedestrian',at:p(-78.6,-722.2),delay:0}],
@@ -429,7 +429,7 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-19,z:-708,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-66.6,-721.3)},when:{actor:'glan-pedestrian',at:p(-17.9,-710.0)},frame:{yaw:0,pitch:28},
-          state:'On Lon Glan Mor.'},
+          state:'On Lôn Glan Môr.'},
         held:{pause:{kind:'stop',at:p(-33.6,-714.0)},when:{actor:'glan-pedestrian',at:p(-20.7,-703.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },

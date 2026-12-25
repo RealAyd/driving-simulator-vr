@@ -83,7 +83,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(427.9,-1187.9),
       // (The orange car near enough to be there as the car comes to the line; the blue car set going only once the car is
       // stopping there, so it comes out of the lights after the orange car has passed, not before.)
-      starts:[{actor:'boulevard-car',at:p(427.9,-1187.9),delay:0},{actor:'lights-car',at:p(500.8,-1205.7),delay:0}],
+      starts:[{actor:'boulevard-car',at:p(427.9,-1187.9),delay:0},{actor:'lights-car',at:p(500.8,-1205.7),delay:4}],
       endAt:p(534.8,-1205.1),
       // The end of Gordon Road, Station Boulevard to the right (the station), where the orange car comes from, and to the
       // left (the Meadow Lane lights), where the blue car comes from.
