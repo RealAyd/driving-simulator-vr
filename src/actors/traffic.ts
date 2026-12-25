@@ -1372,6 +1372,18 @@ export class Traffic implements SimModule{
     return best||carryOn||by?best:this.curve(from,to,car,true);
   }
 
+  /** The one a car says it is held up by. */
+  private heldUpBy(d:Driver):Driver|undefined{
+    const by=/(?:blocked by|crossing|waiting for|behind|letting|facing) (\S+)/.exec(d.why??'')?.[1];
+    return by===undefined?undefined:this.drivers.find(x=>x.car.id===by);
+  }
+  /** Whether a car waits for this one, or for one that does (three on a narrow bend, each waiting for the next, stood there). */
+  private waitsOn(d:Driver,id:string):boolean{
+    let on:Driver|undefined=d;
+    for(let k=0;k<4&&on;k++){on=this.heldUpBy(on);if(on?.car.id===id)return true}
+    return false;
+  }
+
   /**
    * A knot at a junction: every car at it has stood a while, each giving way to another (as at a busy mini-roundabout
    * where a bus going round cannot get by the car waiting to come on). As drivers do, the one waiting longest (one
@@ -1396,8 +1408,7 @@ export class Traffic implements SimModule{
       // And the one it is held up by (and so on): that one may be able to drive away from it.
       for(let k=0;k<4&&pick&&!pick.waved;k++){
         pick.waved=6;
-        const by:string|undefined=/(?:blocked by|crossing|waiting for|behind|letting|facing) (\S+)/.exec(pick.why??'')?.[1];
-        pick=by?this.drivers.find(x=>x.car.id===by):undefined;
+        pick=this.heldUpBy(pick);
       }
     }
   }
@@ -2189,7 +2200,7 @@ export class Traffic implements SimModule{
         }
         // Held by one standing in its way at a junction (a bus swinging out past a car at its line): the one on its road backs
         // to make room. Or on a bend, that one waiting for this one in turn.
-        d.heldBy=held&&held.car.speed<.3&&car.speed<.3&&(!d.leg.road||!held.leg.road||held.why?.split(' ').at(-1)===car.id)?(d.heldBy??0)+dt:0;
+        d.heldBy=held&&held.car.speed<.3&&car.speed<.3&&(!d.leg.road||!held.leg.road||this.waitsOn(held,car.id))?(d.heldBy??0)+dt:0;
         if(held&&d.heldBy>MAKE_ROOM&&!held.backing&&!d.yieldTo){
           d.heldBy=0;d.tries=(d.tries??0)+1;
           // (Room made twice and still not by, two buses and a car on a small mini each in the next one's way: it slips by,
