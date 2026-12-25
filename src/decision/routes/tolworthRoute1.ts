@@ -70,7 +70,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Up Raeburn Avenue from behind the car at the kerb, past it, and on towards Elgar Avenue.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // Along Raeburn Avenue's pavement, across the end of Alexandra Drive towards the car.
-    {id:'mouth-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[503.9,-425.6],[506.1,-425.4],[504.6,-420.6],[502.3,-413.6],[502.8,-406.5]])},
+    {id:'mouth-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[502.9,-426.3],[504.6,-420.6],[502.3,-413.6],[502.8,-406.5]])},
     {id:'ewell-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EWELL_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:7,path:pts(ONCOMING_CAR)}
   ],

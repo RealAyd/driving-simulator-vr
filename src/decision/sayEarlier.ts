@@ -50,6 +50,8 @@ export const SAY_EARLIER:ReadonlyMap<string,number>=new Map([
   ['barrow-in-furness-1/cheltenham-lights',8],
   ['barrow-in-furness-1/devonshire-pull-up',66],
   ['barrow-in-furness-1/ramsden-zebra',76],
+  ['barry-1/broad-lights',66],
+  ['barry-1/mileniwm-pull-up',48],
   ['basildon-1/christopher-martin-pull-up',22],
   ['basildon-1/cranes-farm-lights',46],
   ['basingstoke-1/brighton-way-pull-up',22],

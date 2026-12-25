@@ -493,6 +493,18 @@ describe('road users a question is about',()=>{
     expect(run.asked).toBe(true);
   });
 
+  it('someone the car stands at its line for sets off, whatever queues beyond them (Castle Douglas 1, St Andrew Street: the car stood there for good)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:14,z:-107},{x:-4,z:-107}];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'walker',name:'person',colour:'#15803d',speed:1.4,kind:'pedestrian',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'walker',at:{x:-2,z:-107}}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'walker',at:at(-20),delay:0}]}]};
+    const walker=new PassingVehicle({...actorDefs(route)[0] as PassingVehicleActorDef,delaySeconds:1e9});let was=0;
+    const queue=(now:number)=>{walker.fixedUpdate(now-was);was=now;return [{id:'traffic-1',x:0,z:-107.5,heading:0,speed:0,halfWidth:.9,halfLength:2.2,why:''}]};
+    const run=drive(route,line(at(0),at(-400),40),{walker},go.id,90,queue);
+    expect(walker.started).toBe(true);
+    expect(run.asked).toBe(true);
+  });
+
   it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='isleworth-fleming-way-1')!,c=from.challenges[0]!,due:Record<string,number>={};
     const user=(id:string,mark:P)=>{

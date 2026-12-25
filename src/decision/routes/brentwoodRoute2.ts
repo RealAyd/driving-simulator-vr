@@ -65,7 +65,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'warley-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(WARLEY_CAR)},
     {id:'drive-car',name:'black car',colour:'#1f2328',speed:9,path:pts(DRIVE_CAR)},
     // Along the footway past the test centre's way in, from ahead.
-    {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[513,32.5],[514.6,31],[514.6,-2]])}
+    {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[514.6,24.4],[514.6,-2]])}
   ],
   challenges:[
     {

@@ -27,8 +27,24 @@
    389
   ],
   [
-   -233,
-   387
+   -90,
+   626
+  ],
+  [
+   -47,
+   621
+  ],
+  [
+   46,
+   584
+  ],
+  [
+   -9,
+   437
+  ],
+  [
+   -90,
+   585
   ],
   [
    -241,
@@ -106,17 +122,17 @@
   {
    "type": "lights",
    "id": "mileniwm-lights",
-   "at": 1170,
-   "I": 1115,
+   "at": 2134,
+   "I": 2079,
    "road": "Ffordd Y Mileniwm",
    "to": "Ffordd Y Mileniwm",
-   "end": 1250
+   "end": 2214
   },
   {
    "type": "pullup",
    "id": "mileniwm-pull-up",
-   "I": 1610,
-   "stop": 1680,
+   "I": 2574,
+   "stop": 2644,
    "road": "Ffordd Y Mileniwm"
   },
   {
@@ -138,8 +154,8 @@
      -256
     ]
    ],
-   "at": 2101,
-   "I": 2030,
+   "at": 3065,
+   "I": 2994,
    "road": "Ffordd y Mileniwm",
    "to": "Ffordd y Mileniwm",
    "name": "the Heol Ceiniog roundabout"
@@ -160,8 +176,8 @@
      -440
     ]
    ],
-   "at": 3206,
-   "I": 3130,
+   "at": 4170,
+   "I": 4094,
    "road": "Gladstone Bridge",
    "to": "Broad Street",
    "name": "the Gladstone Bridge roundabout"
@@ -170,8 +186,8 @@
    "type": "lights",
    "id": "broad-lights",
    "dir": "left",
-   "at": 3845,
-   "I": 3790,
+   "at": 4809,
+   "I": 4754,
    "road": "Broad Street",
    "to": "Island Road"
   }
@@ -183,13 +199,8 @@
    "left": 0.6
   },
   {
-   "fromS": 908,
-   "toS": 928,
-   "left": 0.7
-  },
-  {
-   "fromS": 2780,
-   "toS": 2786,
+   "fromS": 3744,
+   "toS": 3750,
    "left": 0.5
   }
  ],

@@ -261,6 +261,8 @@ const STREAM_RADIUS=24;
 const RETIRE_AFTER=25;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
 const BACK_AFTER=12,BACK_DISTANCE=3.5,BACKS=2,BACK_FACED=4;
+/** The way back is laid this much further than the car backs (metres): it steers by a point behind it. */
+const BACK_BEYOND=8.5;
 /** The car has moved on once this far (metres) from where it stood; and still held this long (seconds) after one turned off,
  * the next does. */
 const STOOD_BY=5,RETIRE_AGAIN=8,ASK_SOON=3;
@@ -592,10 +594,10 @@ export class DecisionRunner{
   /** Pedals and steering for this step (assisted throughout). */
   controls():Controls{
     const car=this.scene.car(),s=this.assist.progress(car.x,car.z);
-    // Backing up a few metres to make room (face to face with a road user at a junction): straight back, slowly, and
-    // only while the way behind is clear.
+    // Backing up a few metres to make room (face to face with a road user at a junction): back along the way it came (straight
+    // back from a bend, it left the road: Castle Douglas 1), slowly, and only while the way behind is clear.
     if(this.backTo!==null){
-      if(s>this.backTo&&!this.blockedBehind(s)&&this.phase==='drive'){this.heldBy='backing to make room';return {throttle:.25,brake:0,steer:0,reverse:true}}
+      if(s>this.backTo&&!this.blockedBehind(s)&&this.phase==='drive'){this.heldBy='backing to make room';return {throttle:.25,brake:0,steer:this.assist.steerReverse({position:{x:car.x,y:0,z:car.z},heading:car.heading},car.speed),reverse:true}}
       this.backTo=null;
     }
     const steer=this.assist.steer({position:{x:car.x,y:0,z:car.z},heading:car.heading,steerAngle:car.steerAngle},car.speed);
@@ -938,6 +940,7 @@ export class DecisionRunner{
     this.faceToFace=forCar&&this.heldBy.startsWith('traffic ')?this.faceToFace+1/60:0;
     if(this.faceToFace>BACK_FACED&&this.standFor>BACK_AFTER*(this.backs+1)&&this.backs<BACKS){
       this.scene.waveOn?.(held);this.backs++;this.backTo=this.carS()-BACK_DISTANCE;
+      this.assist.setReversePath(Array.from({length:BACK_DISTANCE+BACK_BEYOND+1},(_,d)=>this.assist.pointAt(s-d)));
     }
     // Longer still (no room behind to back into either): the one at the head of the jam, which holds all the others, makes
     // way or turns off (the one just ahead gone, the next is as stuck); and, near JAM_AFTER, the one just ahead after all.
@@ -1127,7 +1130,10 @@ export class DecisionRunner{
         if([...this.started].some(k=>k.endsWith(`/${st.actor}`))){this.started.add(key);continue}
         // (Nor someone on foot in front of the everyday car the learner follows, which would stand there for them: once it is by.)
         const moment=this.route.actors.find(a=>a.id===st.actor)?.kind==='pedestrian'?this.momentOf(ch,st.actor):null;
-        if(moment&&this.oneBetween(s,this.s(moment.place.when!.at)))continue;
+        // (Not once the car stands at its line for them: a queue beyond it kept them, and the car, there for good. Castle Douglas 1, St
+        // Andrew Street.)
+        const atLine=moment?.place.pause.kind==='stop'&&car.speed<.05&&this.s(moment.place.pause.at)-s<=SHORT_FOR;
+        if(moment&&!atLine&&this.oneBetween(s,this.s(moment.place.when!.at)))continue;
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
         const onStart=from&&!this.route.actors.find(a=>a.id===st.actor)?.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)):[];

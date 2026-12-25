@@ -91,6 +91,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'hornchurch-london':'Hornchurch (London)',
   'cheltenham':'Cheltenham',
   'blyth':'Blyth',
+  barry:'Barry',
   'stoke-on-trent-cobridge':'Stoke-On-Trent (Cobridge)',
   'heysham':'Heysham',
   'merthyr-tydfil':'Merthyr Tydfil',
