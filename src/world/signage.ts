@@ -160,7 +160,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // Free-standing plates on two posts, set along the street they name so traffic on the other road reads them.
   const ends:Array<{road:Location['roads'][number];at:Vec2;into:Vec2;key:string;clearFrom:number}>=[];
   for(const road of location.roads){
-    if(!road.name)continue;
+    // (A number is not a name: no street has a plate that says C13 or A487.)
+    if(!road.name||/^[ABCDMU]\d+(\(M\))?$/.test(road.name))continue;
     const length=roadLength(road);
     for(const start of [true,false]){
       const end=start?road.centreline[0]!:road.centreline.at(-1)!;

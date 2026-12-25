@@ -144,7 +144,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Rainsford Road to the right, where the green car comes from.
       quiet:[{x:172,z:-40,radius:26},{x:230,z:-46,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(209.8,-18.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Primrose Hill at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(209.8,-18.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Primrose Hill.'},
         pedestrian:{pause:{kind:'moving',at:p(191.7,-26.8)},when:{actor:'primrose-pedestrian',at:p(174,-33.3)},frame:{yaw:0,pitch:30},state:'Someone is crossing the end of Primrose Hill.'},
         line:{pause:{kind:'stop',at:p(179.5,-30.9)},when:{actor:'rainsford-car',at:p(202,-47.4)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(179.5,-30.9)},when:{actor:'rainsford-car',at:p(125.4,-37.8)},frame:{yaw:-55,pitch:26},state:'Still at the give way line.'}
@@ -290,7 +290,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-745,z:-1025,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-831.8,-1015.6)},frame:{yaw:15,pitch:28},state:'On Melbourne Avenue at 25 mph, Pines Road ahead on the left, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(-831.8,-1015.6)},frame:{yaw:15,pitch:28},state:'On Melbourne Avenue, Pines Road ahead on the left, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(-732.3,-1026.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -399,7 +399,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-184.5,-1132.2),
       quiet:[{x:-216,z:-1127,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-244,-1124.5)},frame:{yaw:0,pitch:22},state:'On Melbourne Avenue at 25 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-244,-1124.5)},frame:{yaw:0,pitch:22},state:'On Melbourne Avenue, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-227.2,-1126.9)},when:{actor:'zebra-pedestrian',at:p(-216.6,-1127.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-227.2,-1126.9)},when:{actor:'zebra-pedestrian',at:p(-215.9,-1122.4)},frame:{yaw:0,pitch:30},
@@ -463,7 +463,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The roundabout, and North Avenue to the right, where the orange car comes up.
       quiet:[{x:38,z:-1140,radius:30},{x:60,z:-1095,radius:32}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-15.5,-1147.3)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-15.5,-1147.3)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout.'},
         line:{pause:{kind:'stop',at:p(8.2,-1148.8)},when:{actor:'north-car',at:p(43.5,-1122.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(8.2,-1148.8)},when:{actor:'north-car',at:p(89,-1161.3)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
@@ -529,7 +529,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Kings Road to the right, where the black car comes from.
       quiet:[{x:305,z:-655,radius:28},{x:245,z:-622,radius:45}],
       place:{
-        approach:{pause:{kind:'moving',at:p(279.7,-717.2)},frame:{yaw:0,pitch:22},state:'Approaching the end of North Avenue at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(279.7,-717.2)},frame:{yaw:0,pitch:22},state:'Approaching the end of North Avenue.'},
         line:{pause:{kind:'stop',at:p(306.9,-668.2)},when:{actor:'kings-car',at:p(258.7,-631.6)},frame:{yaw:-80,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(306.9,-668.2)},when:{actor:'kings-car',at:p(361.3,-686.4)},frame:{yaw:-60,pitch:26},state:'Still at the give way line.'}
       },

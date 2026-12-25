@@ -87,7 +87,7 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-769.9,z:-13.5,radius:16},{x:-786.3,z:11.3,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-787.3,13.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-787.3,13.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-777.3,-4.3)},lights:'red',when:{actor:'waterhouse-pedestrian',at:p(-772.2,-14.8)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-777.3,-4.3)},lights:'red',when:{actor:'waterhouse-pedestrian',at:p(-765.2,-10.8)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -330,7 +330,7 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:785.5,z:-439.2,radius:16},{x:765.3,z:-458.7,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(763.8,-460)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(763.8,-460)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(779.1,-447.1)},lights:'red',when:{actor:'victoria-pedestrian',at:p(787.5,-441)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(779.1,-447.1)},lights:'red',when:{actor:'victoria-pedestrian',at:p(781.5,-435.6)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -463,7 +463,7 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-127.8,z:513.5,radius:16},{x:-106.6,z:497.9,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-105.1,496.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-105.1,496.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-120.4,509.5)},lights:'red',when:{actor:'london-road-pedestrian',at:p(-126.1,515.6)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-120.4,509.5)},lights:'red',when:{actor:'london-road-pedestrian',at:p(-131.3,509.4)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -529,7 +529,7 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-962.7,z:272.8,radius:16},{x:-975.4,z:297.2,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-976.1,299)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-976.1,299)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-968.3,280.6)},lights:'red',when:{actor:'forest-pedestrian',at:p(-965.1,271.6)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-968.3,280.6)},lights:'red',when:{actor:'forest-pedestrian',at:p(-957.9,275.2)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
