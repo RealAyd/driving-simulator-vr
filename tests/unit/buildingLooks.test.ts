@@ -531,6 +531,15 @@ describe('petrol stations',()=>{
     expect(canopies([kiosk],station({x:0,z:-15})).s.canopies[0]!.x).toBeGreaterThan(12);
     expect(s.canopies[0]!.x).toBeLessThan(-13);
   });
+  it('its shop looks at the pumps, not away from them to the road (High Wycombe)',async()=>{
+    const l=await served('high-wycombe-route-1'),pumps=l.furniture.find(f=>f.kind==='fuel-station'&&Math.hypot(f.position.x-315,f.position.z+513)<3)!.position,t=layoutTownscape(l)!.town!.buildings.find(t=>t.id==='osm-628646192')!,fronts=t.walls.filter(w=>w.shopfront);
+    expect(fronts).toHaveLength(1);
+    const m=middle(fronts[0]!),d=Math.hypot(pumps.x-m.x,pumps.z-m.z);
+    expect(((pumps.x-m.x)*fronts[0]!.out.x+(pumps.z-m.z)*fronts[0]!.out.z)/d).toBeGreaterThan(.35);
+    // (A shop with no pumps by it still looks at its road.)
+    const corner=drawn(place([{id:'shop',use:'shop',levels:1,height:4,footprint:box(10,24,-20,-8)}]))[0]!;
+    expect(corner.walls.filter(w=>w.shopfront).map(w=>Math.round(w.out.z))).toEqual([1]);
+  });
   it('its shop is low though a small part of it is mapped by itself',()=>{
     const l=place([{id:'shop',use:'shop',levels:2,height:6.6,footprint:box(10,24,-28,-16)},{id:'part',use:'shop',levels:2,height:6.6,footprint:box(24,29,-26,-18)}],station({x:0,z:-15}));
     expect(drawn(l).map(t=>[t.levels,t.height])).toEqual([[1,4.2],[1,4.2]]);

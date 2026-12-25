@@ -249,6 +249,13 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       const k=walls.reduce((best,_,i)=>worth(i)>worth(best)?i:best,0);
       if(walls.length&&worth(k)>-Infinity){if(large){walls[k]!.front=true;if(isBlock(b))entrance=true;else store=true}else walls[k]!.shopfront=true}
     }
+    // A petrol station's shop looks at its pumps: that is where its customers come from, whichever way the road is.
+    const pumps=forecourt.get(b);
+    if(pumps&&!store&&!entrance){
+      const toPumps=(w:TownWall)=>{const m={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2},d=Math.hypot(pumps.x-m.x,pumps.z-m.z)||1;return wallLength(w)<2.5?-1:((pumps.x-m.x)*w.out.x+(pumps.z-m.z)*w.out.z)/d};
+      const at=walls.reduce((a,w)=>toPumps(w)>toPumps(a)?w:a,walls[0]!);
+      if(at&&toPumps(at)>.35){for(const w of walls)w.shopfront=false;at.shopfront=true}
+    }
     // Offices, a school, a hall (the test centre itself is one): the way in is on the widest wall near a road, else the widest.
     if(hasWayIn(b)&&walls.length){
       const worth=(i:number)=>wallLength(walls[i]!)*(gaps[i]===Infinity?.3:1/(1+gaps[i]!/20)),k=walls.reduce((best,_,i)=>worth(i)>worth(best)?i:best,0);
@@ -538,9 +545,10 @@ function dressWindows(buildings:readonly TownBuilding[],mapped:ReadonlyMap<strin
   }
 }
 
-/** Each petrol station's own shop: the nearest to its pumps, standing by itself, unless the map says how many storeys it has. */
-function forecourtShops({furniture,buildings}:Location):Set<Building>{
-  const out=new Set<Building>();
+/** Each petrol station's own shop: the nearest to its pumps, standing by itself, unless the map says how many storeys it has; and where
+ * those pumps are. */
+function forecourtShops({furniture,buildings}:Location):Map<Building,Vec2>{
+  const out=new Map<Building,Vec2>();
   for(const f of furniture){
     if(f.kind!=='fuel-station')continue;
     const reach=(b:Building)=>insidePolygon(f.position,b.footprint)?0:distanceToOutline(f.position,b.footprint);
@@ -553,7 +561,7 @@ function forecourtShops({furniture,buildings}:Location):Set<Building>{
     const part=(b:Building)=>b.use==='shop'&&!b.name&&b.heightSource!=='map-levels'&&areaOf(b.footprint)<areaOf(s.footprint)*.35;
     const joined=round.filter(b=>b!==s&&(b.footprint.some(p=>insidePolygon(p,s.footprint)||distanceToOutline(p,s.footprint)<FORECOURT.room)||s.footprint.some(p=>insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<FORECOURT.room)));
     if(!joined.every(part))continue;
-    for(const b of [s,...joined])out.add(b);
+    for(const b of [s,...joined])out.set(b,f.position);
   }
   return out;
 }
