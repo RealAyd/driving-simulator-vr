@@ -4,7 +4,7 @@
 /** Across Rothesay Road from the near footway. */
 export const ROTHESAY_PEDESTRIAN:readonly (readonly number[])[]=[[-86.7,499.6],[-87.3,503],[-87.9,506.5],[-88.6,509.9],[-89.2,513.4]];
 /** Across Middleton Road, stepping out ahead of the car. */
-export const MIDDLETON_PEDESTRIAN:readonly (readonly number[])[]=[[276.9,372.8],[280.3,372.9],[281.7,372.9],[283.1,373],[286.5,373.1]];
+export const MIDDLETON_PEDESTRIAN:readonly (readonly number[])[]=[[276.5,381.7],[279.9,381.9],[281.3,381.9],[282.7,382.1],[286.1,382.2]];
 /** Across Middleton Way on the signal crossing. */
 export const MIDDLETON_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[281.4,67.5],[284.9,67.9],[288.3,68.3],[291.8,68.7],[295.3,69.1]];
 /** Along Middleton Road towards the car waiting to turn right. */

@@ -356,14 +356,14 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       title:'Pedestrian stepping out',
       where:'Cambridge Science Park, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(250.3,140.3),
-      starts:[{actor:'park-pedestrian',at:p(250.3,140.3),delay:0}],
-      endAt:p(138.5,101.8),
-      quiet:[{x:180,z:124,radius:26}],
+      instructAt:p(279.8,136.1),
+      starts:[{actor:'park-pedestrian',at:p(279.8,136.1),delay:0}],
+      endAt:p(164.3,117.1),
+      quiet:[{x:208.1,z:133.4,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(212.5,137.1)},when:{actor:'park-pedestrian',at:p(172.3,123.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(242.3,141)},when:{actor:'park-pedestrian',at:p(200.5,134.4)},frame:{yaw:0,pitch:28},
           state:'On the Science Park road.'},
-        held:{pause:{kind:'stop',at:p(192.1,128.3)},when:{actor:'park-pedestrian',at:p(175.6,115.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(220.7,135.7)},when:{actor:'park-pedestrian',at:p(202.5,125.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

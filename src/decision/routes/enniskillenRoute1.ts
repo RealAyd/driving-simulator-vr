@@ -407,14 +407,14 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Irvinestown Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-326.7,-466.2),
-      starts:[{actor:'irvinestown-pedestrian',at:p(-326.7,-466.2),delay:0}],
-      endAt:p(-240.7,-417.3),
-      quiet:[{x:-273,z:-435,radius:26}],
+      instructAt:p(-295.8,-447.8),
+      starts:[{actor:'irvinestown-pedestrian',at:p(-295.8,-447.8),delay:0}],
+      endAt:p(-209.2,-399.9),
+      quiet:[{x:-241.4,z:-417.7,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-316.7,-459.6)},when:{actor:'irvinestown-pedestrian',at:p(-272.3,-436.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-285.3,-441.9)},when:{actor:'irvinestown-pedestrian',at:p(-240.7,-419.2)},frame:{yaw:0,pitch:28},
           state:'On Irvinestown Road.'},
-        held:{pause:{kind:'stop',at:p(-287.1,-442.9)},when:{actor:'irvinestown-pedestrian',at:p(-275.7,-430.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-255.6,-425.4)},when:{actor:'irvinestown-pedestrian',at:p(-244,-413.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

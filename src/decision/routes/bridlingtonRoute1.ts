@@ -422,15 +422,15 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Bessingby Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(373.8,-190.9),
-      starts:[{actor:'bessingby-pedestrian',at:p(373.8,-190.9),delay:0}],
-      endAt:p(257.4,-236.4),
-      quietUntil:p(154.0,-195.3),
-      quiet:[{x:299,z:-220,radius:26},{x:166,z:-228,radius:16},{x:157,z:-205,radius:14}],
+      instructAt:p(334.6,-206.1),
+      starts:[{actor:'bessingby-pedestrian',at:p(334.6,-206.1),delay:0}],
+      endAt:p(218,-250.6),
+      quietUntil:p(216.6,-208.7),
+      quiet:[{x:259.9,z:-235.3,radius:26},{x:186.9,z:-220.5,radius:16},{x:207.8,z:-212.2,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(355.2,-198.1)},when:{actor:'bessingby-pedestrian',at:p(298.8,-218.9)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(316.1,-213.4)},when:{actor:'bessingby-pedestrian',at:p(259.7,-234.2)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Bessingby Road.'},
-        held:{pause:{kind:'stop',at:p(317.9,-212.7)},when:{actor:'bessingby-pedestrian',at:p(301.5,-225.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(278.8,-228)},when:{actor:'bessingby-pedestrian',at:p(262.4,-240.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

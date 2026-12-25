@@ -409,15 +409,15 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Foldgate Lane, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(110.5,404.7),
-      starts:[{actor:'foldgate-pedestrian',at:p(110.5,404.7),delay:0}],
-      endAt:p(205.0,375.4),
-      quietUntil:p(413.0,347.0),
-      quiet:[{x:170,z:386,radius:26},{x:404,z:363,radius:32}],
+      instructAt:p(173.2,384.1),
+      starts:[{actor:'foldgate-pedestrian',at:p(173.2,384.1),delay:0}],
+      endAt:p(267.9,358),
+      quietUntil:p(330.1,371.4),
+      quiet:[{x:232.7,z:365.4,radius:26},{x:328.9,z:385.9,radius:32}],
       place:{
-        approach:{pause:{kind:'moving',at:p(131.4,397.9)},when:{actor:'foldgate-pedestrian',at:p(169.1,384.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(194.1,377.3)},when:{actor:'foldgate-pedestrian',at:p(231.8,363.8)},frame:{yaw:0,pitch:28},
           state:'On Foldgate Lane.'},
-        held:{pause:{kind:'stop',at:p(154.2,390.4)},when:{actor:'foldgate-pedestrian',at:p(170.9,391.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(216.9,369.8)},when:{actor:'foldgate-pedestrian',at:p(233.6,370.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

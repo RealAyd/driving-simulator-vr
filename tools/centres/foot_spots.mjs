@@ -28,6 +28,8 @@ const ON_IT=1.5;
 /** Near: a path or shop, a bus stop, a side road's mouth, a parked car; somebody's door, or any other building; a post box, bench or
  * bin; a park, a pitch or a car park (metres). */
 const NEAR={path:9,shop:22,stop:35,side:22,parked:9,home:25,post:15,park:12};
+/** Worth moving somebody to: right by it (metres), not just within reach. */
+const CLOSE={path:5,shop:12,stop:12,side:16,home:14,park:5};
 const ROUND_NEAR=12,WIDE=11,SLANT=35,WIDE_ROAD=8.5;
 const SLIDE=14,MOVE=90,APART=300;
 export const SAID=/\b(?:the|signal|zebra|a) crossing\b(?! (?:the|over|its|[A-Z]))|zebra|crossing(?:'s)? lights|^(?:.*, )?Pedestrian crossing|, pedestrian crossing/;
@@ -95,7 +97,8 @@ export function against(s){
   if(s.wide>WIDE)out.push('wide');
   // (Nearly along it: they cross the road that joins, not this one.)
   if(s.slant>SLANT&&s.slant<75)out.push('slant');
-  if(!reasons(s).length)out.push('nowhere');
+  // (Over the mouth of the road the car turns into, or out of, they are walking on along the pavement.)
+  if(!s.turn&&!reasons(s).length)out.push('nowhere');
   return out;
 }
 export const reasons=s=>Object.entries(NEAR).filter(([k,d])=>s.by[k]<=d).map(([k])=>`${k} ${s.by[k]}`);
@@ -112,9 +115,9 @@ function move(place,G,rings,r,c,who,way,parked){
     // (No nearer the scenarios either side than they may be; or than they were.)
     if(before!==null&&d<0&&stop+d-before<APART||after!==null&&d>0&&after-stop-d<APART)continue;
     const s=spot(place,G,rings,actor.path.map(p=>by(p,d)),parked);
-    if(!s||Math.abs(s.wide-0)>WIDE||s.crossing&&s.crossing.off<25||s.arm&&s.arm.far<14||against(s).length)continue;
+    if(!s||Math.abs(s.wide-0)>WIDE||s.crossing&&s.crossing.off<25||s.arm&&s.arm.far<14||against(s).length||!Object.entries(CLOSE).some(([k,m])=>s.by[k]<=m))continue;
     if(!rewrite(r.id,c.id,who,p=>by(p,d)))return 'NOT moved, by hand';
-    return `moved ${d} m: ${reasons(s).join(', ')}`;
+    return `moved ${d} m: ${Object.entries(CLOSE).filter(([k,m])=>s.by[k]<=m).map(([k])=>`${k} ${s.by[k]}`).join(', ')}`;
   }
   return 'NOT moved: nowhere better on its road';
 }
@@ -161,9 +164,9 @@ async function main(){
       const st=c.stages.find(q=>r.actors.find(a=>a.id===c.place[q.id]?.when?.actor)?.kind==='pedestrian');if(!st)continue;
       const who=r.actors.find(a=>a.id===c.place[st.id].when.actor),s=spot(place,G,rings,who.path,routeParking(r));
       if(!s){rows.push({id:`${r.id}/${c.id}`,none:true});continue}
-      s.lights=!!c.lights;
+      s.lights=!!c.lights;s.turn=c.turn??null;
       const on=s.crossing&&s.crossing.off<=ON_IT,said=SAID.test(`${c.title} ${c.stages.map(q=>`${c.place[q.id]?.state} ${q.explain}`).join(' ')}`);
-      rows.push({id:`${r.id}/${c.id}`,scene:r.scene,who:who.id,on,said,odd:on?[]:against(s),why:reasons(s),turn:c.turn??null,title:c.title,...s});
+      rows.push({id:`${r.id}/${c.id}`,scene:r.scene,who:who.id,on,said,odd:on?[]:against(s),why:reasons(s),title:c.title,...s});
       if(way&&!on&&rows.at(-1).odd.length&&!c.turn)console.log(`${r.id}/${c.id}\t${move(place,G,rings,w,w.challenges.find(q=>q.id===c.id),who.id,way,routeParking(r))}`);
     }
   }
