@@ -34,3 +34,16 @@ Every question of these routes looked at as a picture, 25 December 2026. "Words"
 | ballater-1 | 16 | 13 | | 11: the pedestrian before a cafe's tables; 13: behind a lamp post, between red cars; 15: name plate over the red car |
 | barrow-in-furness-1 | 16 | 13 | 13: at the crossing when asked, was behind a bush; 15: words | 16: zebra lines over one another at an island |
 | bishops-stortford-1 | 16 | 13 | 3, 13: at the kerb when asked | 15: name plates over the red car |
+| cardigan-1 | 14 | 11 | 3, 4: right-hand lane to turn right; 15: words | `aberystwyth-right` never came, twice (cars nose to nose, known) |
+| crawley-1 | 16 | 13 | 9, 11: at the kerb when asked | 14: a bus comes on to the ring from the right as the answer is to go |
+| dumbarton-1 | 16 | 13 | 9: the grey car stood beside a parked grey one, now orange; 13: words | 9: name plate before it |
+| edinburgh-musselburgh-1 | 16 | 13 | 13: at the kerb when asked | 1: a tree in the corner, name plate at the white car; 11: name plate at the blue car |
+| fraserburgh-1 | 14 | 13 | 13: words | `mid-lights` never came, twice (cars nose to nose, known) |
+| hereford-1 | 16 | 15 | 11: words | |
+| inverurie-1 | 16 | 14 | 6: words | 15: name plate over the learner's car; `bainzie-right` came at the second try only (known) |
+| leighton-buzzard-stanbridge-road-1 | 16 | 15 | 7: at the kerb when asked | |
+| llantrisant-1 | 16 | 16 | | |
+| monmouth-1 | 16 | 12 | 9: at the kerb when asked; 11, 13: words | 15: a tree's trunk across the picture |
+| newton-stewart-1 | 16 | 13 | 13: on the crossing when asked, was behind the light's pole; 15: 4 m nearer, was behind the corner house | 11: name plate at the red car |
+| nuneaton-1 | 16 | 13 | | 4: a tree's crown in the corner; 11: a trunk; 15: no give way line at the end of Beaumont Road |
+| rugby-1 | 16 | 15 | (1, 5: moved to the kerb, were 1 m short) | 13: name plate at the grey car |
