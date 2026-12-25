@@ -57,7 +57,7 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
   // Lambourne Crescent to the finish.
   through:pts([[-59,200],[-150,-87],[-330,-140],[-200,-247],[200,-360],[360,-345],[480,-230],[400,-143],[0,-89],[-59,150],[-110,348],[-90,414]]),
   // 1 m left into the Heol Hir roundabout (the line touched the keep-left bollard at the island's nose); 1.2 m left through the Station Road / Fidlas Road junction (as planned, the line ran over the pavement at the island, and by the street name's post); and pulled in to the kerb on Fidlas Road (room for the cyclist to pass).
-  shifts:[{from:p(71.6,-344.3),to:p(79.7,-350),left:1},{from:p(302,-415),to:p(316,-413),left:1.2},{from:p(368.7,-337.2),to:p(376.8,-323.4),left:0.5}],
+  shifts:[{from:p(71.6,-344.3),to:p(79.7,-350),left:1},{from:p(302,-415),to:p(316,-413),left:1.2},{from:p(365.9,-342.4),to:p(373.8,-328.5),left:0.5}],
   actors:[
     {id:'parc-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PARC_CAR)},
     {id:'avenue-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(AVENUE_CAR)},
@@ -276,16 +276,16 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pulling up on the left',
       where:'Fidlas Road, south of Station Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(343.5,-375.5),
+      instructAt:p(339.4,-379.8),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(377.3,-323.6),
+      endAt:p(374.2,-328.7),
       selfCancel:false,
       // The pull-up, and the stretch of Fidlas Road behind it.
-      quiet:[{x:377.3,z:-323.6,radius:34},{x:355.4,z:-359.5,radius:30}],
+      quiet:[{x:374.2,z:-328.7,radius:34},{x:352.1,z:-364.4,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(364.9,-344.2)},frame:{yaw:-15,pitch:28},state:'On Fidlas Road.'},
-        stopped:{pause:{kind:'stop',at:p(377.3,-323.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(362,-349.4)},frame:{yaw:-15,pitch:28},state:'On Fidlas Road.'},
+        stopped:{pause:{kind:'stop',at:p(374.2,-328.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -334,16 +334,16 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       title:'Moving off',
       where:'Fidlas Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(377.3,-323.6),
+      instructAt:p(374.2,-328.7),
       // (Set going as the car stops at the kerb, 70 m behind it.)
-      starts:[{actor:'cyclist',at:p(377.3,-323.6),delay:0}],
-      endAt:p(388.7,-302.6),
+      starts:[{actor:'cyclist',at:p(374.2,-328.7),delay:0}],
+      endAt:p(385.7,-307.6),
       // (Kept to until the car is through the Fidlas Road mini-roundabout: with traffic (pattern 4) a car crept past it 0.25 m off as it waited there)
       quietUntil:p(533.4,-161.8),
-      quiet:[{x:377.3,z:-323.6,radius:40},{x:355.4,z:-359.5,radius:30},{x:553,z:-184,radius:20},{x:532,z:-205,radius:14}],
+      quiet:[{x:374.2,z:-328.7,radius:40},{x:352.1,z:-364.4,radius:30},{x:553,z:-184,radius:20},{x:532,z:-205,radius:14}],
       place:{
-        check:{pause:{kind:'stop',at:p(377.3,-323.6)},when:{actor:'cyclist',at:p(366.7,-337.6)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(377.3,-323.6)},when:{actor:'cyclist',at:p(385.3,-307.4)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(374.2,-328.7)},when:{actor:'cyclist',at:p(363.8,-342.9)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(374.2,-328.7)},when:{actor:'cyclist',at:p(382.3,-312.5)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {

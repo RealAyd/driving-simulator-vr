@@ -9,7 +9,7 @@ import {CYCLIST,GGL_S_CAR,QUEENS_CAR,RING_CAR} from './garrettsGreenRoute2Paths'
  * Birmingham (Garretts Green) route 2, Meadway and Queens Road: eight challenges from the test centre on Granby Avenue,
  * out along Granby Avenue and right at its end on to Garretts Green Lane, left at the Meadway roundabout on to Meadway
  * west, over the Meadway signal crossing, left at the Queens Road lights, left at the Sedgemere Road mini-roundabout,
- * Sedgemere Road and Cockshut Hill (pulling up and moving off), left on to Garretts Green Lane, right at the Sheldon
+ * Sedgemere Road and Cockshut Hill (pulling up and moving off), left on to Garretts Green Lane, ahead at the Sheldon
  * Heath Road roundabout, and home up Garretts Green Lane, right into Granby Avenue and left into the test centre. Chosen
  * from the map and the published evidence (content/packs/birmingham-garretts-green/ROUTES.md).
  * Scene birmingham-garretts-green-route-2 (OpenStreetMap). A practice route, not a confirmed test route.

@@ -432,7 +432,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
               message:'Check the right mirror as well as your blind spot before moving off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The cyclist had gone by, on along Warley Gap, and nothing else was coming: this was the time to move off.'}}
+              message:'The cyclist had gone by, on along Clive Road, and nothing else was coming: this was the time to move off.'}}
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},

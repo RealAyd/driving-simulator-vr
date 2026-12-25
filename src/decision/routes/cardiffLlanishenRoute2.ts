@@ -8,7 +8,7 @@ import {CYCLIST,MAES_CAR,MINI_CAR,ONCOMING_CAR,RING_CAR} from './cardiffLlanishe
 /**
  * Cardiff (Llanishen) route 2, Fidlas Road and Heath: eight challenges from the test centre on Lambourne Crescent in
  * Cardiff Business Park, right at the Parc Tŷ Glas lights on to Tŷ Glas Avenue, over its signal crossing by Kimberley
- * Terrace, ahead at the Fidlas Road mini-roundabout, down Fidlas Road to the Rhydypenau roundabout and right on to
+ * Terrace, right at the Fidlas Road mini-roundabout, down Fidlas Road to the Rhydypenau roundabout and right on to
  * Heathwood Road, right into Heathway, St Isan Road and right out on to Maes-y-coed Road; back by Heathwood Road and Fidlas
  * Road (pulling up and moving off), Tŷ Glas Avenue and Parc Tŷ Glas. Chosen from the map and the published evidence
  * (content/packs/cardiff-llanishen/ROUTES.md). Scene cardiff-llanishen-route-2 (OpenStreetMap). A practice route, not a

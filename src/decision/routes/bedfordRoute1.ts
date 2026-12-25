@@ -64,7 +64,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-409,345],[-341,302],[-275,292],[-15,110],[394,-210],[387,-390],[284,-521],[137,-437],[125,-312],[149,-191],[61,-6],
     [-30,330],[-98,445],[-292,440],[-290,350],[-272,308],[-341,302],[-409,345],[-402,361],[-386,359]]),
   // Pulled in to the kerb on Brickhill Drive (no side roads on the left along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(-129.4,208.8),to:p(-110.6,191.6),left:.5}],
+  shifts:[{from:p(-120.4,201),to:p(-108.4,190.4),left:0.5}],
   actors:[
     // Along Brickhill Drive from behind the car at the kerb, past it, and on north-east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -144,16 +144,16 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Brickhill Drive, south-west of Gainsborough Rise',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-163.1,238.5),
+      instructAt:p(-160.3,235.9),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(-111,192),
+      endAt:p(-108.7,190),
       selfCancel:false,
       // The pull-up, and the stretch of Brickhill Drive behind it.
-      quiet:[{x:-111,z:192,radius:34},{x:-130,z:209,radius:30}],
+      quiet:[{x:-108.7,z:190,radius:34},{x:-140,z:218.1,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-129.4,208.8)},frame:{yaw:-15,pitch:28},state:'On Brickhill Drive.'},
-        stopped:{pause:{kind:'stop',at:p(-111,192)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-126.4,206.2)},frame:{yaw:-15,pitch:28},state:'On Brickhill Drive.'},
+        stopped:{pause:{kind:'stop',at:p(-108.7,190)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -202,15 +202,15 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Brickhill Drive, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-111,192),
+      instructAt:p(-108.7,190),
       // (Set going as the car stops at the kerb, 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(-111,192),delay:0}],
-      endAt:p(-90.5,174.2),
-      quiet:[{x:-111,z:192,radius:40},{x:-130,z:209,radius:30}],
+      starts:[{actor:'cyclist',at:p(-108.7,190),delay:0}],
+      endAt:p(-88.4,172.3),
+      quiet:[{x:-108.7,z:190,radius:40},{x:-140,z:218.1,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-111,192)},when:{actor:'cyclist',at:p(-122.5,202.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-108.7,190)},when:{actor:'cyclist',at:p(-120.4,203.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-111,192)},when:{actor:'cyclist',at:p(-97.9,180.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-108.7,190)},when:{actor:'cyclist',at:p(-94.6,178.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

@@ -56,7 +56,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Will Adams Roundabout, Ito Way, the Cornwallis Roundabout, Beechings Way, Featherby Road, Sovereign Boulevard, the
   // Bowaters roundabout, Courteney Road and back into the way out.
   through:pts([[332,757],[382,566],[45,310],[-392,-40],[70,-838],[49,-715],[-100,-221],[-106,52],[381,617]]),
-  // Pulled in to the kerb on Featherby Road, past Chilham Road (no cars parked for 30 m behind and 70 m ahead).
+  // Pulled in to the kerb on Featherby Road, past Chilham Road (short of the bus stop before Elmfield).
   shifts:[{from:p(-87.2,-302.9),to:p(-88.8,-289),left:0.35},
     // (Right from Beechings Way into the link to Featherby Road, both one lane: off the inside corner, which the line cut.)
     {from:p(94.9,-828.9),to:p(98.6,-813.2),left:1.4}],
@@ -509,7 +509,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
               message:'Check the right mirror as well as your blind spot before moving off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The blue van had gone by, turning into Elmfield, and nothing else was coming: this was the time to move off.'}}
+              message:'The blue van had gone by, on along Featherby Road, and nothing else was coming: this was the time to move off.'}}
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},
