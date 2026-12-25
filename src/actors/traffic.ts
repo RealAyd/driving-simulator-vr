@@ -1007,6 +1007,11 @@ export class Traffic implements SimModule{
   private narrowTurn(d:Driver,pos:Vec2,fwd:Vec2,stopAt:()=>number):Turn{
     // (A cyclist takes less room: passed, and passing, as before.)
     if(d.car.kind==='cycle')return FREE;
+    // (Nor one meeting a learner who drives for themselves: they take no turns, and the rules for meeting them hold.)
+    if(!this.options.learnerWay){
+      const l=this.options.learner().pose,dx=l.position.x-pos.x,dz=l.position.z-pos.z,along=dx*fwd.x+dz*fwd.z;
+      if(Math.cos(l.heading-d.car.pose.heading)<-.5&&along>0&&along<60&&Math.abs(dx*fwd.z-dz*fwd.x)<6)return FREE;
+    }
     const ways:Stretch[]=[],left=d.leg.lengths.at(-1)!-d.s;
     const add=(leg:Leg|null|undefined,off:number,mouth?:number)=>{
       if(!leg?.road)return;
@@ -1939,8 +1944,6 @@ export class Traffic implements SimModule{
         if(isLearner)learnerToPass={along,left};
       }
       if(!pass)d.heldBack=false;
-      // (A learner driving for themselves takes no turns: held back for, whoever's turn it is.)
-      const meetsLearner=!planned&&(!!d.yieldTo||Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>0&&learnerAlong<60&&Math.abs(learnerLeft)<6);
       if(pass){
         const {q,along,left,isLearner,qHalfLength}=pass;
         // Not yet out, and someone coming: wait behind it until they have passed. Once out alongside it, carry on
@@ -1948,7 +1951,7 @@ export class Traffic implements SimModule{
         // Out but not yet alongside it, and no room to squeeze by a car coming: back into the lane behind it, and wait
         // there until nothing is coming (not edging out again into the same squeeze: held back).
         const behind=along>qHalfLength+car.halfLength+.8;
-        d.heldBack=behind&&!alongside&&!(place.going&&!meetsLearner)&&((oncoming.some(o=>o.along<along+25)&&(d.lat>d.leg.lane-.2||!!d.heldBack))||blocked);
+        d.heldBack=behind&&!alongside&&!place.going&&((oncoming.some(o=>o.along<along+25)&&(d.lat>d.leg.lane-.2||!!d.heldBack))||blocked);
         if(d.heldBack){target=Math.min(target,Math.max(0,(along-qHalfLength-car.halfLength-2.5)*.5));car.speed=Math.min(car.speed,target+.5);if(target<.5&&!why)why='held back'}
         else if(!isLearner){
           // Out far enough to clear its side (its own width, not a typical car's) with a little room.
@@ -2517,6 +2520,8 @@ export class Traffic implements SimModule{
     // picture (Chelmsford 2). That step is not taken: held there, it is stuck (as behind traffic, above), so it gives
     // up backing after a while and goes on as before.
     if(d.s!==s0||d.lat!==lat0||d.leg!==was.leg){
+      // (Straight back without tucking in, where that alone is clear.)
+      if(this.intoAnother(d,wasPose)&&d.leg===was.leg&&d.lat!==lat0){d.lat=lat0;this.place(d)}
       b.touching=!!this.intoAnother(d,wasPose)||this.intoTouch(car,wasPose,car.pose,learner,false);
       if(b.touching){Object.assign(d,was);d.s=s0;d.lat=lat0;car.pose=wasPose;b.moved=moved0}
     }
