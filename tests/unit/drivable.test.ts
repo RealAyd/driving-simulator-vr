@@ -2,7 +2,9 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation,type Vec2} from '../../src/contracts';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {decisionPath} from '../../src/decision/plan';
+import {DecisionRunner} from '../../src/decision/runner';
 import {drivable,Line,MOST} from '../../src/test/drivable';
+import {LEARNER_CAR} from '../../src/vehicle/kinematics';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import {loadScene} from './decisionDrive';
 
@@ -49,11 +51,24 @@ describe('a way the car can drive',()=>{
   });
 
   // (On to a mini-roundabout and off it, where the way had a kink at each end of the ring; the car cut inside, over the kerb.)
-  it.each([['brentwood-1',1108,-995],['brentwood-1',751,-783],['loughborough-2',-570,-439],['pembroke-dock-1',-749,90]] as const)('%s at %i, %i',async(id,x,z)=>{
+  it.each([['brentwood-1',1108,-995],['brentwood-1',751,-783],['loughborough-2',-570,-439],['pembroke-dock-1',-749,90],['west-wickham-london-3',798,-288],['gateshead-1',183,811]] as const)('%s at %i, %i',async(id,x,z)=>{
     const {place:p,keepClear}=await loadScene(ALL_ROUTES.find(r=>r.id===id)!),way=decisionPath(p,ALL_ROUTES.find(r=>r.id===id)!,keepClear)!,l=new Line(way);
     let at=0;for(let s=0;s<l.length;s+=1){const a=l.at(s),b=l.at(at);if(Math.hypot(a.x-x,a.z-z)<Math.hypot(b.x-x,b.z-z))at=s}
     expect(Math.hypot(l.at(at).x-x,l.at(at).z-z)).toBeLessThan(6);
     expect(sharpest(way,at-12,at+12)).toBeLessThan(MOST+.05);
+    // (Nor for a moment: over any 2 m no more than full lock takes it round, and a little. Past that the steering cuts across.)
+    let moment=0;for(let s=at-12;s<at+12;s+=.25){const f=l.dir(s-1),g=l.dir(s+1);moment=Math.max(moment,Math.abs(Math.atan2(f.x*g.z-f.z*g.x,f.x*g.x+f.z*g.z)))}
+    expect(moment).toBeLessThan(.6);
     expect(off(p,way,at-12,at+12)).toBe('');
+  });
+
+  // (Put down on the middle of the road, it set off over the line and across to its lane: 72 of the 172 places on 411 routes where
+  // the car as driven was over a line or a kerb.)
+  it.each(['belfast-1','slough-london-1','brecon-1','macclesfield-1'])('%s: starts on its way, along it',async id=>{
+    const r=ALL_ROUTES.find(r=>r.id===id)!,{place:p,keepClear}=await loadScene(r),way=decisionPath(p,r,keepClear)!,l=new Line(way);
+    const at=new DecisionRunner(r,way,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,setSignal(){},say(){},freeze(){},paused(){},finished(){}}).startPose();
+    let off=Infinity,f=l.dir(1);for(let s=0;s<20;s+=.1){const q=l.at(s),d=Math.hypot(q.x-at.x,q.z-at.z);if(d<off){off=d;f=l.dir(Math.max(1,s))}}
+    expect(off).toBeLessThan(.15);
+    expect(Math.sin(at.heading)*f.x-Math.cos(at.heading)*f.z).toBeGreaterThan(.95);
   });
 });
