@@ -130,7 +130,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(328.7,29.1),
       quiet:[{x:300,z:57,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(239.8,53.6)},when:{actor:'pellon-new-pedestrian',at:p(300.0,51.5)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(239.8,53.6)},when:{actor:'pellon-new-pedestrian',at:p(299.8,56.2)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Pellon New Road.'},
         held:{pause:{kind:'stop',at:p(279.7,56.3)},when:{actor:'pellon-new-pedestrian',at:p(299.4,63.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -473,7 +473,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(29.7,41.8),
       quiet:[{x:14,z:68,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-44.4,83.8)},when:{actor:'stretchgate-pedestrian',at:p(11.9,62.5)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-44.4,83.8)},when:{actor:'stretchgate-pedestrian',at:p(12.7,65.2)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Stretchgate Lane.'},
         held:{pause:{kind:'stop',at:p(-5.9,73.1)},when:{actor:'stretchgate-pedestrian',at:p(15.1,74.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

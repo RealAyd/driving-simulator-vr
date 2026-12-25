@@ -142,7 +142,7 @@ export const CLACTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(283.4,44.4),
       quiet:[{x:250,z:67,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(222.3,84.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Carnarvon Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(222.3,84.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Carnarvon Road lights.'},
         line:{pause:{kind:'stop',at:p(245.8,69.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(245.8,69.3)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -440,7 +440,7 @@ export const CLACTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(125.1,-135.3),
       quiet:[{x:134,z:-121,radius:14},{x:130,z:-119,radius:18},{x:139,z:-125,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(152.8,-93.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(152.8,-93.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(137.2,-116.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(133.3,-121.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(137.2,-116.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(138.7,-124.6)},frame:{yaw:0,pitch:30},

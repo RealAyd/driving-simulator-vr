@@ -21,11 +21,11 @@ function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:
 const line=(a:P,b:P,n:number):P[]=>Array.from({length:n+1},(_,i)=>({x:a.x+(b.x-a.x)*i/n,z:a.z+(b.z-a.z)*i/n}));
 
 describe('road users a question is about',()=>{
-  it('someone walking across just beyond the line does not keep the car short of it (Derby 2, Blue Peter Island: the question never came)',()=>{
+  for(const [where,beyond] of [['Derby 2, Blue Peter Island',5.5],['Boston 1, Market Place',3.6]] as const)it(`someone walking across just beyond the line does not keep the car short of it (${where}: the question never came)`,()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const clear=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[clear.id]!;
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},challenges:[{...first,stages:[clear],place:{[clear.id]:{...place,pause:{kind:'stop',at:at(-100)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'island-pedestrian',at:at(-20),delay:0}]}]};
-    const walker={started:true,present:true,travelled:3,path:[{x:4,z:-105.5},{x:-4,z:-105.5}],pose:{position:{x:1,y:0,z:-105.5},heading:0},setTiming:still,reset:still};
+    const walker={started:true,present:true,travelled:3,path:[{x:4,z:-100-beyond},{x:-4,z:-100-beyond}],pose:{position:{x:1,y:0,z:-100-beyond},heading:0},setTiming:still,reset:still};
     expect(drive(route,line(at(0),at(-400),40),{'island-pedestrian':walker},clear.id)).toMatchObject({asked:true});
   });
 

@@ -32,8 +32,6 @@ Avenue, Fontwell Road), up Springfield Lane, east along Greenfield Lane and left
 | 7 | Emerging right: Fontwell Road on to Springfield Lane | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 8 | Emerging left: Greenfield Lane on to Cat and Kittens Lane | A silver car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 
-**The pull-up** (1, 2). Cat and Kittens Lane is 60 mph by the centre, too fast to be asked to stop on: the pull-up is further down, on its 30 mph part.
-
 **The mix** (rule 4): the pull-up and move-off pair (1, 2), a roundabout (3), a pedestrian stepping out (4), right turns
 (5, 6), emerging right (7) and left (8). **Not here: traffic lights, a mini-roundabout and a pedestrian crossing**: the
 scene's roads near the traced ones have none on a loop of the usual length.

@@ -187,8 +187,10 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   // a wall in the lane would stop the car, and traffic, where nothing should.
   const intoRoad=(ring:readonly Vec2[])=>ring.some((a,i)=>{
     const c=ring[(i+1)%ring.length]!,L=Math.hypot(c.x-a.x,c.z-a.z);
-    for(let t=.5;t<L;t+=1)if(surfaceAt(location,a.x+(c.x-a.x)*t/L,a.z+(c.z-a.z)*t/L)?.kind==='carriageway')return true;
-    return false;
+    const on=(t:number)=>surfaceAt(location,a.x+(c.x-a.x)*t/L,a.z+(c.z-a.z)*t/L)?.kind==='carriageway';
+    for(let t=.5;t<L;t+=1)if(on(t))return true;
+    // (A short wall's middle falls between those.)
+    return L>.05&&on(L/2);
   });
   const fronts:HomeFront[]=[],forecourt=forecourtShops(location);
   const besideTower=(ring:readonly Vec2[])=>location.buildings.some(o=>o.use==='structure'&&areaOf(o.footprint)<130&&Math.abs(o.footprint[0]!.x-ring[0]!.x)<120&&Math.abs(o.footprint[0]!.z-ring[0]!.z)<120&&o.footprint.some(p=>distanceToOutline(p,ring)<BESIDE));
@@ -268,7 +270,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   location.boundaries.forEach((b,i)=>b.line.slice(1).forEach((end,k)=>{
     const start=b.line[k]!,thickness=THICKNESS[b.kind];
     if(Math.hypot(end.x-start.x,end.z-start.z)<.3)return;
-    withGateways(start,end,inWay).forEach(([p,q],n)=>{
+    // (Cut where a road goes through it, as the road is drawn: a garden wall mapped to the middle of a street's corner.)
+    offRoad(location,start,end,thickness/2).flatMap(([p,q])=>withGateways(p,q,inWay)).forEach(([p,q],n)=>{
       out.strips.push({kind:b.kind,a:p,b:q,height:b.height,thickness,y:-.02});
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
         size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height:b.height},occludes:false,shape:'box'});
@@ -311,10 +314,22 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       const back=roadHalfWidth(road.r)+.45-Math.abs(road.s.lateral);
       at={x:at.x+outN.x*back,z:at.z+outN.z*back};on=surfaceAt(location,at.x,at.z);
       // (By a corner the kerb is further back, round its curve.)
+      const kerb=at;
       for(let k=0;k<10&&on?.kind==='carriageway';k++){at={x:at.x+outN.x*.3,z:at.z+outN.z*.3};on=surfaceAt(location,at.x,at.z)}
+      // (In the mouth of a side road: along the kerb, whichever way is nearer, to where it begins again. Colchester 2, Weir Lane:
+      // it stood in the middle of the side road, and the car steered round it.)
+      for(let k=1;k<=24&&on?.kind==='carriageway';k++){
+        const d=(k%2?-1:1)*Math.ceil(k/2)*1.5,p={x:kerb.x+traffic.x*d,z:kerb.z+traffic.z*d},s=surfaceAt(location,p.x,p.z);
+        if(s?.kind!=='carriageway'){at=p;on=s}
+      }
     }
     // (In someone's way: a step further back along the kerb.)
     if(cleared(at,CLEARED))at={x:at.x-traffic.x*STOP_BACK,z:at.z-traffic.z*STOP_BACK};
+    // (Still on a road, at a junction's wide mouth or where two meet: the nearest place off it.)
+    if(surfaceAt(location,at.x,at.z)?.kind==='carriageway'){
+      const from=at,off=[...Array(160).keys()].map(k=>{const r=(Math.floor(k/16)+1)*.8,t=k%16*Math.PI/8;return {x:from.x+Math.cos(t)*r,z:from.z+Math.sin(t)*r}}).find(p=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'&&!cleared(p,CLEARED)&&!inBuilding(p,.3));
+      if(off){at=off;on=surfaceAt(location,at.x,at.z)}
+    }
     town.busStops.push({id:`bus-stop-${i}`,x:at.x,z:at.z,heading:f.facingDeg*Math.PI/180,y:on?on.height:0,
       traffic,out:outN,pavement:pavementWidthAt(road.r,road.s.along,side),...(f.name?{name:f.name}:{}),...(f.indicator?{indicator:f.indicator}:{}),shelter:f.shelter});
     out.colliders.push({id:`bus-stop-${i}`,kind:'wall',position:at,headingDeg:0,size:{width:.2,depth:.2,height:3.1},occludes:false,shape:'box'});
@@ -375,6 +390,21 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   return out;
 }
 
+/** The parts of a wall that stand clear of the carriageways, `half` its thickness: each half metre of it tested. */
+function offRoad(location:Location,a:Vec2,b:Vec2,half:number):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(1,Math.ceil(l/.5)),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l},at=(k:number):Vec2=>({x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n});
+  const clear=Array.from({length:n+1},(_,k)=>{const p=at(k);return [-half,half].every(d=>surfaceAt(location,p.x-u.z*d,p.z+u.x*d)?.kind!=='carriageway')});
+  if(clear.every(Boolean))return [[a,b]];
+  const out:Array<[Vec2,Vec2]>=[];
+  let from=-1;
+  for(let k=0;k<=n+1;k++){
+    if(clear[k]){if(from<0)from=k;continue}
+    if(from>=0&&(k-1-from)*l/n>=.5)out.push([at(from),at(k-1)]);
+    from=-1;
+  }
+  return out;
+}
+
 /** Whether a large building with a shop in it is a block of storeys and no shed: the map says it has them, or it is far
  * taller than a store and named as what it is. (A supermarket's upper floor is its own offices and stock.) */
 const CHAIN_STORE=/tesco|\basda\b|sainsbury|morrisons|\baldi\b|\blidl\b|b&q|b&m|waitrose|matalan|dunelm|homebase|wickes/i,NAMED_BLOCK=/hotel|\binn\b|travelodge|\bmills?\b|maltings|offices?\b|house\b|court\b|college|hospital|apartments/i;
@@ -412,8 +442,11 @@ function forecourtShops({furniture,buildings}:Location):Set<Building>{
     for(const b of round)if(b.use==='shop'){const d=reach(b);if(d<=near){near=d;shop=b}}
     const s=shop;
     if(!s||s.heightSource==='map-levels')continue;
-    if(round.some(b=>b!==s&&(b.footprint.some(p=>insidePolygon(p,s.footprint)||distanceToOutline(p,s.footprint)<FORECOURT.room)||s.footprint.some(p=>insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<FORECOURT.room))))continue;
-    out.add(s);
+    // (A small one with no name joined on to it is a part of it.)
+    const part=(b:Building)=>b.use==='shop'&&!b.name&&b.heightSource!=='map-levels'&&areaOf(b.footprint)<areaOf(s.footprint)*.35;
+    const joined=round.filter(b=>b!==s&&(b.footprint.some(p=>insidePolygon(p,s.footprint)||distanceToOutline(p,s.footprint)<FORECOURT.room)||s.footprint.some(p=>insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<FORECOURT.room)));
+    if(!joined.every(part))continue;
+    for(const b of [s,...joined])out.add(b);
   }
   return out;
 }
@@ -452,7 +485,7 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
       if(areaOf(area.polygon)>LARGE_YARD){
         // A container lies along three spaces in a row.
         const at=bays.findIndex((b,i)=>b.next&&bays[i+1]?.next&&hash(`box-${b.x.toFixed(1)},${b.z.toFixed(1)}`)%5===0),mid=bays[at+1];
-        if(mid&&seen(mid)&&!near(mid,location.items,4)){
+        if(mid&&seen(mid)&&!near(mid,location.items,4)&&![-2.8,0,2.8].some(k=>surfaceAt(location,mid.x+mid.row.x*k,mid.z+mid.row.z*k)?.kind==='carriageway')){
           const heading=headingFromDirection(mid.row);
           out.items.push({kind:'container',x:mid.x,z:mid.z,y:-.02,heading});
           out.colliders.push({id:`container-${out.items.length}`,kind:'building',position:{x:mid.x,z:mid.z},headingDeg:heading*180/Math.PI,size:{width:CONTAINER.width,depth:CONTAINER.length,height:2.6},occludes:true,shape:'box'});
