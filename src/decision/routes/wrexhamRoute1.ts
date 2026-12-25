@@ -31,7 +31,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'croesnewydd-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.1,-39.1)},when:{actor:'croesnewydd-roundabout-car',at:p(191.0,-22.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'croesnewydd-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(604.9,228.8)},lights:'red',panel:'right',when:{actor:'croesnewydd-crossing-pedestrian',at:p(644.8,242.5)},frame:{yaw:0,pitch:44,shift:4},
-    state:'On Croesnewydd Road, the crossing just ahead.'}},
+    state:'On Croesnewydd Road, the lights just ahead, at red.'}},
   'bradley-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(932.9,489.4)},when:{actor:'bradley-right-car',at:p(928.7,529.9)},frame:{yaw:-50,pitch:26,shift:0},
     state:'At the end of Villiers Street, at the edge of Bradley Road.'}},
   'centenary-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(551.3,624.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
@@ -125,8 +125,8 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'croesnewydd-crossing',
-      title:'Pedestrian crossing',
-      where:'Croesnewydd Road, the signal crossing',
+      title:'Traffic lights, someone crossing',
+      where:'Croesnewydd Road, the traffic lights',
       instruction:'Follow the road ahead, please.',
       instructAt:p(576.8,218.4),
       starts:[{actor:'croesnewydd-crossing-pedestrian',at:p(576.8,218.4),delay:0}],
@@ -134,9 +134,9 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(676.4,255.5),
       quiet:[{x:644,z:246,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(604.9,228.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Croesnewydd Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(635.6,241.0)},lights:'red',when:{actor:'croesnewydd-crossing-pedestrian',at:p(643.9,244.8)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(635.6,241.0)},lights:'red',when:{actor:'croesnewydd-crossing-pedestrian',at:p(642.3,249.1)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        approach:{pause:{kind:'moving',at:p(604.9,228.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Croesnewydd Road, the lights ahead, at red.'},
+        line:{pause:{kind:'stop',at:p(635.6,241.0)},lights:'red',when:{actor:'croesnewydd-crossing-pedestrian',at:p(643.9,244.8)},frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
+        clear:{pause:{kind:'stop',at:p(635.6,241.0)},lights:'red',when:{actor:'croesnewydd-crossing-pedestrian',at:p(642.3,249.1)},frame:{yaw:0,pitch:30},state:'Still at the lights.'}
       },
       stages:[
         {
@@ -147,14 +147,14 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
               message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The crossing lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
+              message:'The lights were red. Slow down in good time to stop at the line.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a red light',
               message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the crossing lights were red.'
+          explain:'Interior mirror, then slow down: the lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -162,12 +162,12 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left'],
           rules:[
             {kind:'unsafe',id:'line',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
-              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
+              message:'The pedestrian was crossing in front of you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the pedestrian was on the crossing in front of you.'
+          explain:'Wait: the pedestrian was crossing in front of you.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -175,13 +175,13 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
+              message:'Before you drive on, look both ways for anyone else about to step out.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
               message:'The pedestrian was across and no one else was waiting: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
+          explain:'Look both ways, then go: the pedestrian was across.'
         }
       ]
     },
