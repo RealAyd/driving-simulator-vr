@@ -311,9 +311,9 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(67.6,584.4),
       quiet:[{x:106,z:572,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(141.2,558.8)},when:{actor:'poppy-pedestrian',at:p(106.1,573.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(141.9,560.5)},when:{actor:'poppy-pedestrian',at:p(106.1,573.5)},frame:{yaw:0,pitch:28},
           state:'On Poppy Way.'},
-        held:{pause:{kind:'stop',at:p(120.6,566.5)},when:{actor:'poppy-pedestrian',at:p(103.8,566.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(121.2,568.2)},when:{actor:'poppy-pedestrian',at:p(103.8,566.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

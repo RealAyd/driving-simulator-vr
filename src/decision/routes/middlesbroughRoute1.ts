@@ -224,8 +224,8 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-857,z:-262,radius:24},{x:-840,z:-211,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-783.6,-246.6)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Cargo Fleet Lane lights on South Bank Road.'},
-        line:{pause:{kind:'stop',at:p(-822.1,-253.0)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-822.1,-253.0)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-822.4,-251.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-822.4,-251.5)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'aberystwyth-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(623.3,-372.5)},when:{actor:'aberystwyth-right-car',at:p(648.7,-393.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Feidr Henffordd, at the edge of Aberystwyth Road.'}},
-  'a487-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(887.3,-486.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'a487-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(886.8,-484.8)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Aberystwyth Road. They are red.'}},
   'pont-y-cleifion-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(336.3,243.9)},when:{actor:'pont-y-cleifion-roundabout-car',at:p(311.5,252.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -135,9 +135,9 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(935.0,-453.5),
       quiet:[{x:923,z:-466,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(887.3,-486.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Aberystwyth Road.'},
-        line:{pause:{kind:'stop',at:p(907.7,-482.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(907.7,-482.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(886.8,-484.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Aberystwyth Road.'},
+        line:{pause:{kind:'stop',at:p(907.6,-479)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(907.6,-479)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

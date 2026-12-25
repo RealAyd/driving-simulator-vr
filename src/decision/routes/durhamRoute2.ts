@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(703.7,-103.4)},when:{actor:'cock-car',at:p(726.8,-116)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Cock o\' the North roundabout.'}},
   // (On the move, at the stop line on green: the crossing in Lowes Barn Bank is in view to the left.)
-  'lowes-barn-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(612.2,-1664.2)},when:{actor:'lowes-pedestrian',at:p(596.6,-1677.5)},frame:{yaw:30,pitch:44,shift:4},
+  'lowes-barn-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(608.6,-1663.9)},when:{actor:'lowes-pedestrian',at:p(596.6,-1677.5)},frame:{yaw:30,pitch:44,shift:4},
     state:'At the Lowes Barn Bank lights on green, turning left. Someone is on the crossing in Lowes Barn Bank.'}},
   'stone-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101.3,-1713.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stone Bridge roundabout.'}},

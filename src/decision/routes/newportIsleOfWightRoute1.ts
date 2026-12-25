@@ -46,7 +46,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
   start:{x:10,z:-521,headingDeg:75},
   through:pts([[60,-495],[30,-430],[0,-405],[-120,-250],[-190,-60],[-224,36],[-150,213],[40,460],[186,553],[170,514],[158,440],[142,330],[200,130],[250,-60],[150,-110],[-60,-145],[-110,-260],[-50,-395],[0,-407],[60,-497],[20,-519]]),
   // (Along Parkhurst Road to the lights, in the left-hand of its three lanes for the left turn.)
-  shifts:[{from:p(-206,7.2),to:p(-223.7,12.3),left:2.6},{from:p(-195.7,-61.3),to:p(-201.2,-40.0),left:0.3},{from:p(-200.4,-26.2),to:p(-198.6,-22.7),left:0.75},{from:p(216.8,62.1),to:p(220.4,53.9),left:0.47},{from:p(228.9,15.0),to:p(228.9,15.0),left:-1.1},{from:p(236.3,11.1),to:p(238.4,5.5),left:0.9},{from:p(62.2,-485.7),to:p(62.3,-493.7),left:-0.5},{from:p(139.3,274.3),to:p(142.1,249.4),left:0.5}],
+  shifts:[{from:p(-195.7,-61.3),to:p(-201.2,-40.0),left:0.3},{from:p(-200.4,-26.2),to:p(-198.6,-22.7),left:0.75},{from:p(216.8,62.1),to:p(220.4,53.9),left:0.47},{from:p(228.9,15.0),to:p(228.9,15.0),left:-1.1},{from:p(236.3,11.1),to:p(238.4,5.5),left:0.9},{from:p(62.2,-485.7),to:p(62.3,-493.7),left:-0.5},{from:p(139.3,274.3),to:p(142.1,249.4),left:0.5}],
   actors:[
     {id:'dodnor-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DODNOR_LEFT_CAR)},
     {id:'river-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(RIVER_PEDESTRIAN)},

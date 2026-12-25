@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the Harvey Road lights. They are red.'}},
   'harvey-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(3.5,371)},lights:'red',when:{actor:'harvey-pedestrian',at:p(33.2,360.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Harvey Road. The lights are red.'}},
-  'blue-peter-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(437.5,179.3)},lights:'red',when:{actor:'island-pedestrian',at:p(461.4,168.2)},frame:{yaw:0,pitch:52,shift:-6},
+  'blue-peter-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(438.2,181)},lights:'red',when:{actor:'island-pedestrian',at:p(461.4,168.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing at Blue Peter Island. The lights are red.'}}
 };
 
@@ -518,10 +518,10 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing and the approach to it (not the roundabout: traffic goes on round it).
       quiet:[{x:462,z:170,radius:20},{x:440,z:180,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(437.5,179.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
-        line:{pause:{kind:'stop',at:p(454.3,170.4)},lights:'red',when:{actor:'island-pedestrian',at:p(461.4,168.2)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(438.2,181)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
+        line:{pause:{kind:'stop',at:p(455.6,173.2)},lights:'red',when:{actor:'island-pedestrian',at:p(461.4,168.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(454.3,170.4)},lights:'red',when:{actor:'island-pedestrian',at:p(459.8,164.8)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(455.6,173.2)},lights:'red',when:{actor:'island-pedestrian',at:p(459.8,164.8)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

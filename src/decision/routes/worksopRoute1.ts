@@ -342,9 +342,9 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:1330,z:557,radius:22},{x:1315,z:530,radius:18},{x:1345,z:575,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(1311.2,523.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(1325.3,547.7)},lights:'red',when:{actor:'babbage-pedestrian',at:p(1330.8,557.5)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(1326.7,546.7)},lights:'red',when:{actor:'babbage-pedestrian',at:p(1330.8,557.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(1325.3,547.7)},lights:'red',when:{actor:'babbage-pedestrian',at:p(1324.9,561.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(1326.7,546.7)},lights:'red',when:{actor:'babbage-pedestrian',at:p(1324.9,561.4)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

@@ -67,7 +67,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // left too little room for the oncoming car going by).
   // And 0.8 m right through the left turn from Greyfriars Way into the way in at the end (as planned, the car's corner
   // crossed the inside kerb).
-  shifts:[{from:p(-690.6,-333),to:p(-700.3,-384.3),left:1.9},{from:p(-698.8,-374),to:p(-700.3,-384.3),left:2.15},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
+  shifts:[{from:p(-696.7,-364.6),to:p(-700.3,-384.3),left:.7},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
     {from:p(-429,1062.6),to:p(-416,1069.1),left:-.8}],
   actors:[
     {id:'greyfriars-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GREYFRIARS_CAR)},
@@ -232,8 +232,8 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the stretch of Stone Road behind it.
       quiet:[{x:-700,z:-384,radius:34},{x:-692,z:-340,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-694.9,-354.8)},frame:{yaw:-15,pitch:28},state:'On Stone Road, past the Gordon Avenue turning.'},
-        stopped:{pause:{kind:'stop',at:p(-700.3,-384.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-698.6,-353.9)},frame:{yaw:-15,pitch:28},state:'On Stone Road, past the Gordon Avenue turning.'},
+        stopped:{pause:{kind:'stop',at:p(-704.5,-383.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -288,9 +288,9 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-704.8,-408.9),
       quiet:[{x:-700,z:-384,radius:40},{x:-692,z:-340,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-698.9,-368.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-704.5,-383.5)},when:{actor:'cyclist',at:p(-698.9,-368.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-705.4,-404.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-704.5,-383.5)},when:{actor:'cyclist',at:p(-705.4,-404.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

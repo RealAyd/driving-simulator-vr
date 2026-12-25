@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the units on the corner hide Tŷ Glas Avenue to the right until there.)
   'avenue-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-60.6,-77.9)},when:{actor:'avenue-car',at:p(-32.8,-87.5)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line at the end of Parc Tŷ Glas.'}},
-  'heol-hir-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(74.5,-341.4)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'heol-hir-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(72,-343.7)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Heol Hir roundabout.'}},
   'avenue-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(452.3,-148.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(423.5,-144.7)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Tŷ Glas Avenue, the crossing just ahead, at red.'}},
@@ -216,8 +216,8 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:88,z:-343,radius:16},{x:125,z:-332,radius:20},{x:96,z:-385,radius:18},{x:60,z:-330,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(57.9,-330)},frame:{yaw:0,pitch:22},state:'On Tŷ Glas Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(74.5,-341.4)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(74.5,-341.4)},when:{actor:'ring-car',at:p(98.4,-392.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(72,-343.7)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(72,-343.7)},when:{actor:'ring-car',at:p(98.4,-392.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

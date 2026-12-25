@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Henlow Road, at the edge of Sladepool Farm Road.'}},
   'ars-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-3.1,-57.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-2.0,-43.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Alcester Road South, the crossing just ahead.'}},
-  'maypole-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(89.1,238.9)},when:{actor:'ring-car',at:p(68.4,251.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'maypole-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(91.5,237.6)},when:{actor:'ring-car',at:p(68.4,251.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of The Maypole.'}},
   'hawkhurst-mouth-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(289.2,-40.5)},when:{actor:'mouth-pedestrian',at:p(271.4,-43.3)},panel:'right',frame:{yaw:15,pitch:40,shift:-2},
     state:'Waiting to turn left into Hawkhurst Road.'}}
@@ -427,8 +427,8 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       quiet:[{x:92,z:246,radius:16},{x:66,z:254,radius:18},{x:110,z:262,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(85.6,230.0)},frame:{yaw:0,pitch:22},state:'On Alcester Road South, The Maypole ahead.'},
-        line:{pause:{kind:'stop',at:p(89.1,238.9)},when:{actor:'ring-car',at:p(68.4,251.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(89.1,238.9)},when:{actor:'ring-car',at:p(110.6,261.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(91.5,237.6)},when:{actor:'ring-car',at:p(68.4,251.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(91.5,237.6)},when:{actor:'ring-car',at:p(110.6,261.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

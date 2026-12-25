@@ -32,13 +32,13 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Redstone Road, at the edge of Spalding Road.'}},
   'liquorpond-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(158.0,-403.3)},when:{actor:'liquorpond-roundabout-car',at:p(183.9,-405.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'queen-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(71.6,-490.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'queen-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(70.8,-488.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Liquorpond Street. They are red.'}},
   'market-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(433.8,-790.6)},panel:'right',when:{actor:'market-zebra-pedestrian',at:p(453.4,-770.5)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Market Place, the crossing round the bend to the right.'}},
   'london-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.0,516.9)},when:{actor:'london-road-roundabout-car',at:p(188.7,493.6)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'spalding-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(159.6,424)},lights:'red',panel:'right',when:{actor:'spalding-crossing-pedestrian',at:p(143.6,384.6)},frame:{yaw:0,pitch:44,shift:4},
+  'spalding-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(157.9,424.6)},lights:'red',panel:'right',when:{actor:'spalding-crossing-pedestrian',at:p(143.6,384.6)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Spalding Road, the crossing just ahead.'}}
 };
 
@@ -196,9 +196,9 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(12.8,-530.7),
       quiet:[{x:27,z:-511,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(71.6,-490.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Liquorpond Street.'},
-        line:{pause:{kind:'stop',at:p(49.2,-501.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(49.2,-501.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(70.8,-488.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Liquorpond Street.'},
+        line:{pause:{kind:'stop',at:p(48.4,-499.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(48.4,-499.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -485,9 +485,9 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(134.7,351.9),
       quiet:[{x:147,z:383,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(159.6,424.0)},lights:'red',frame:{yaw:0,pitch:24},state:'On Spalding Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(148.5,392.9)},lights:'red',when:{actor:'spalding-crossing-pedestrian',at:p(146.0,383.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(148.5,392.9)},lights:'red',when:{actor:'spalding-crossing-pedestrian',at:p(152.4,381.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        approach:{pause:{kind:'moving',at:p(157.9,424.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Spalding Road, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(146.8,393.5)},lights:'red',when:{actor:'spalding-crossing-pedestrian',at:p(146.0,383.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(146.8,393.5)},lights:'red',when:{actor:'spalding-crossing-pedestrian',at:p(152.4,381.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {

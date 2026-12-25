@@ -200,8 +200,8 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-380,z:653,radius:24},{x:-524,z:429,radius:30},{x:-482,z:405,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-362.8,686.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Castlegate.'},
-        line:{pause:{kind:'stop',at:p(-374.2,668.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-374.2,668.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-375.6,669.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-375.6,669.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

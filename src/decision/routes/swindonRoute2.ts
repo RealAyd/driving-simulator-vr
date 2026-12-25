@@ -38,10 +38,10 @@ const BEFORE:Record<string,BeforeMerge>={
   'buffer-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-273.8,-415.2)},frame:{yaw:70,pitch:40,shift:4},
     state:'At the end of The Buffer, at the edge of Cowleaze.'}},
   // (At the line: the island's planting hides the traffic coming round from Mead Way until there.)
-  'sparcells-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(134.5,-216.3)},when:{actor:'sparcells-car',at:p(132.6,-196.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sparcells-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(134.9,-217.8)},when:{actor:'sparcells-car',at:p(132.6,-196.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Sparcells roundabout.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'mustang-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(451,-495.9)},when:{actor:'oncoming-car',at:p(497.1,-521.3)},frame:{yaw:0,pitch:32,shift:-4},
+  'mustang-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(451.5,-494.7)},when:{actor:'oncoming-car',at:p(497.1,-521.3)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Purton Road to turn right into Mustang Way.'}},
   // (At the line: the island's planting hides the traffic coming round from Peatmoor Way until there.)
   'century-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-90.5,503.2)},when:{actor:'century-car',at:p(-59.8,496)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -294,8 +294,8 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:136,z:-216,radius:12},{x:134,z:-200,radius:14},{x:128,z:-172,radius:16},{x:172,z:-243,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(110,-221.1)},frame:{yaw:0,pitch:22},state:'On Cowleaze, the Sparcells roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(134.5,-216.3)},when:{actor:'sparcells-car',at:p(132.6,-196.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(134.5,-216.3)},when:{actor:'sparcells-car',at:p(170.8,-240.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(134.9,-217.8)},when:{actor:'sparcells-car',at:p(132.6,-196.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(134.9,-217.8)},when:{actor:'sparcells-car',at:p(170.8,-240.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -360,9 +360,9 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:460,z:-498,radius:14},{x:500,z:-523,radius:26},{x:410,z:-472,radius:22},{x:472,z:-482,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(429.1,-484.4)},frame:{yaw:0,pitch:20},state:'On Purton Road, past the crossing, Mustang Way ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(451,-495.9)},when:{actor:'oncoming-car',at:p(497.1,-521.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(451.5,-494.7)},when:{actor:'oncoming-car',at:p(497.1,-521.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Mustang Way.'},
-        clear:{pause:{kind:'stop',at:p(451,-495.9)},when:{actor:'oncoming-car',at:p(406.1,-469.4)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(451.5,-494.7)},when:{actor:'oncoming-car',at:p(406.1,-469.4)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

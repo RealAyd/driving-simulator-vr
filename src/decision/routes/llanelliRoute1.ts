@@ -491,8 +491,8 @@ export const LLANELLI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:42,z:387,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1.7,398.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Gelli Onn.'},
-        line:{pause:{kind:'stop',at:p(18.6,392.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(18.6,392.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(17.9,391.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(17.9,391.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

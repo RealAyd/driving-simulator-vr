@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Yarm Road. They are red.'}},
   'harris-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-839.3,-132.7)},when:{actor:'mini-car',at:p(-858.5,-118.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'mcmullen-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-193.5,-334.6)},when:{actor:'ring-car',at:p(-183.1,-312.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'mcmullen-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-193.7,-336.1)},when:{actor:'ring-car',at:p(-183.1,-312.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -473,8 +473,8 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-170,z:-325,radius:20},{x:-209,z:-331,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-215.2,-331.8)},frame:{yaw:0,pitch:22},state:'On Yarm Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-193.5,-334.6)},when:{actor:'ring-car',at:p(-183.1,-312.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-193.5,-334.6)},when:{actor:'ring-car',at:p(-182.7,-357.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-193.7,-336.1)},when:{actor:'ring-car',at:p(-183.1,-312.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-193.7,-336.1)},when:{actor:'ring-car',at:p(-182.7,-357.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

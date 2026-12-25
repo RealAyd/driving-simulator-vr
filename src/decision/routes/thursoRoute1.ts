@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Pennyland Drive, at the edge of Castlegreen Road.'}},
   'castlegreen-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(216.7,-635.4)},when:{actor:'castlegreen-right-car',at:p(250.5,-637.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Castlegreen Road, at the edge of Smith Terrace.'}},
-  'traill-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(878.3,-176.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'traill-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(877.2,-177)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Traill Street. They are red.'}},
   'castlegreen-into':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(494.8,198.3)},when:{actor:'castlegreen-into-car',at:p(461.6,214.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Castlegreen Road.'}}
@@ -303,9 +303,9 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(848.7,-136.9),
       quiet:[{x:850,z:-136,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(878.3,-176.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Traill Street.'},
-        line:{pause:{kind:'stop',at:p(865.5,-159.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(865.5,-159.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(877.2,-177)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Traill Street.'},
+        line:{pause:{kind:'stop',at:p(864,-160.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(864,-160.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

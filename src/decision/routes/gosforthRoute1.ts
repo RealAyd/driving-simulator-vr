@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'sandy-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-11.6,114.0)},when:{actor:'sandy-right-car',at:p(-47.9,110.0)},frame:{yaw:-40,pitch:36,shift:-2},
     state:'At the end of the test centre\'s road, at the edge of Sandy Lane.'}},
-  'sandy-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-495.2,-11.2)},lights:'red',when:{actor:'sandy-crossing-pedestrian',at:p(-537.6,4.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'sandy-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-494.8,-9.5)},lights:'red',when:{actor:'sandy-crossing-pedestrian',at:p(-537.6,4.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Sandy Lane, the crossing just ahead.'}},
   'great-north-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-775.5,200.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Sandy Lane. They are red.'}},
@@ -133,10 +133,10 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-561.6,11.7),
       quiet:[{x:-539,z:1,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-495.2,-11.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Sandy Lane, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-529.6,-0.6)},lights:'red',when:{actor:'sandy-crossing-pedestrian',at:p(-538.6,1.7)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-494.8,-9.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Sandy Lane, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(-529.1,1)},lights:'red',when:{actor:'sandy-crossing-pedestrian',at:p(-538.6,1.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-529.6,-0.6)},lights:'red',when:{actor:'sandy-crossing-pedestrian',at:p(-541.0,-5.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-529.1,1)},lights:'red',when:{actor:'sandy-crossing-pedestrian',at:p(-541.0,-5.4)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

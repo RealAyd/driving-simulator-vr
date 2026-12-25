@@ -36,10 +36,10 @@ const BEFORE:Record<string,BeforeMerge>={
   'roughmoor-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-505.6,-337.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-511.1,-307)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Roughmoor Way, the signal crossing just ahead, at red.'}},
   // (At the line: the island's planting hides the traffic coming round from Tewkesbury Way until there.)
-  'tewkesbury-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-621,258.1)},when:{actor:'tewkesbury-car',at:p(-641,256.9)},frame:{yaw:-50,pitch:40,shift:-4},
+  'tewkesbury-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-619.4,258)},when:{actor:'tewkesbury-car',at:p(-641,256.9)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Tewkesbury Way roundabout.'}},
   // (At the line: the island's planting hides the traffic coming round from Whitehill Way until there.)
-  'tewkesbury-cross':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-81.8,881.9)},when:{actor:'cross-car',at:p(-94.5,906.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'tewkesbury-cross':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-80.4,879.8)},when:{actor:'cross-car',at:p(-94.5,906.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of Tewkesbury Cross, in the left lane.'}},
   // (At the line: the island's planting hides the traffic coming round from Forest Park Road until there.)
   'hillmead-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(155.9,-666.1)},when:{actor:'hillmead-car',at:p(178.4,-682.2)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -230,8 +230,8 @@ export const SWINDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-621,z:258,radius:12},{x:-640,z:257,radius:14},{x:-665,z:254,radius:16},{x:-650,z:280,radius:14},{x:-598,z:290,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-619.7,230.5)},frame:{yaw:0,pitch:22},state:'On Roughmoor Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-621,258.1)},when:{actor:'tewkesbury-car',at:p(-641,256.9)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-621,258.1)},when:{actor:'tewkesbury-car',at:p(-589.3,295)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-619.4,258)},when:{actor:'tewkesbury-car',at:p(-641,256.9)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-619.4,258)},when:{actor:'tewkesbury-car',at:p(-589.3,295)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -298,8 +298,8 @@ export const SWINDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-82,z:882,radius:12},{x:-90,z:900,radius:14},{x:-105,z:915,radius:16},{x:-70,z:888,radius:12},{x:-62,z:905,radius:14},{x:-48,z:870,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-99.1,868.8)},frame:{yaw:0,pitch:22},state:'On Tewkesbury Way, Tewkesbury Cross ahead.'},
-        line:{pause:{kind:'stop',at:p(-81.8,881.9)},when:{actor:'cross-car',at:p(-94.5,906.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-81.8,881.9)},when:{actor:'cross-car',at:p(-53.9,920.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-80.4,879.8)},when:{actor:'cross-car',at:p(-94.5,906.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-80.4,879.8)},when:{actor:'cross-car',at:p(-53.9,920.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -39,10 +39,10 @@ const BEFORE:Record<string,BeforeMerge>={
   'westminster-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(4.7,636.8)},when:{actor:'westminster-car',at:p(2.6,621.6)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the island's planting hides the traffic coming round from the Blaby Bypass until there.)
-  'blaby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-911.4,630.2)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:40,shift:-4},
+  'blaby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-917.8,629.2)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Blaby Bypass roundabout.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'glen-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-873.4,320.6)},when:{actor:'oncoming-car',at:p(-864.6,289.6)},frame:{yaw:0,pitch:32,shift:-4},
+  'glen-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-871.6,320.9)},when:{actor:'oncoming-car',at:p(-864.6,289.6)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Leicester Road to turn right into Little Glen Road.'}},
   // (At the line: the units on the corner hide Saffron Road to the right until there.)
   'tigers-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(795.3,88)},when:{actor:'tigers-mini-car',at:p(784.7,52.2)},frame:{yaw:-40,pitch:40,shift:-4},
@@ -406,8 +406,8 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-912,z:632,radius:12},{x:-925,z:630,radius:12},{x:-945,z:643,radius:18},{x:-905,z:656,radius:18},{x:-924,z:640,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-907.1,602.6)},frame:{yaw:0,pitch:22},state:'On Leicester Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-911.4,630.2)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-911.4,630.2)},when:{actor:'ring-car',at:p(-904.8,656.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-917.8,629.2)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-917.8,629.2)},when:{actor:'ring-car',at:p(-904.8,656.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -474,9 +474,9 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-870,z:312,radius:16},{x:-862,z:280,radius:24},{x:-878,z:350,radius:20},{x:-850,z:309,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-879.8,355.4)},frame:{yaw:0,pitch:20},state:'On Leicester Road at 40 mph.'},
-        centre:{pause:{kind:'stop',at:p(-873.4,320.6)},when:{actor:'oncoming-car',at:p(-864.6,289.6)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-871.6,320.9)},when:{actor:'oncoming-car',at:p(-864.6,289.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Little Glen Road.'},
-        clear:{pause:{kind:'stop',at:p(-873.4,320.6)},when:{actor:'oncoming-car',at:p(-877,359.2)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-871.6,320.9)},when:{actor:'oncoming-car',at:p(-877,359.2)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

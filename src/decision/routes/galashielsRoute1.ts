@@ -208,12 +208,12 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       quiet:[{x:-242,z:-49,radius:16},{x:-245,z:-24,radius:14},{x:-218,z:-49,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(-241.4,-38.1)},
+          pause:{kind:'stop',at:p(-243.6,-38.8)},
           when:{actor:'paton-roundabout-car',at:p(-217.8,-49)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Paton Street Roundabout.'
         },
-        clear:{pause:{kind:'stop',at:p(-241.4,-38.1)},when:{actor:'paton-roundabout-car',at:p(-257.3,-63.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-243.6,-38.8)},when:{actor:'paton-roundabout-car',at:p(-257.3,-63.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

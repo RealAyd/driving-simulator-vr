@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Belton Road, the zebra crossing just ahead.'}},
   // (In position at the turn: the car comes there through the North Road lights, held at red for a time no one can
   // know, so the blue car is timed to the car waiting rather than to the car on the move.)
-  'gordon-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1136.4,-92.6)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:40,shift:-4},
+  'gordon-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1137,-94.1)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:40,shift:-4},
     state:'In position to turn right into Gordon Road.'}}
 };
 
@@ -524,9 +524,9 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:1150,z:-84,radius:20},{x:1175,z:-62,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(1092.4,-105.5)},frame:{yaw:0,pitch:20},state:'On Station Boulevard at 30 mph, Gordon Road ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(1136.4,-92.6)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(1137,-94.1)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Gordon Road.'},
-        clear:{pause:{kind:'stop',at:p(1136.4,-92.6)},when:{actor:'return-car',at:p(1111.5,-97.6)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(1137,-94.1)},when:{actor:'return-car',at:p(1111.5,-97.6)},frame:{yaw:30,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'crest-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-93.2,-79.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'crest-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-92.1,-76.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on John Hall Way. They are red.'}},
   'holmers-farm-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-546.1,-38.2)},when:{actor:'holmers-farm-roundabout-car',at:p(-549.7,-66.6)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
@@ -68,9 +68,9 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-171.6,-45.8),
       quiet:[{x:-132,z:-57,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-93.2,-79.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on John Hall Way.'},
-        line:{pause:{kind:'stop',at:p(-116.4,-70.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-116.4,-70.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-92.1,-76.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on John Hall Way.'},
+        line:{pause:{kind:'stop',at:p(-114.9,-67)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-114.9,-67)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

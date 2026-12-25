@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Garrison Road, at the edge of Ferry Road.'}},
   'basin-view-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-583.5,-665.4)},when:{actor:'basin-view-roundabout-car',at:p(-558.6,-663.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'basin-view-roundabout-2':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-638.4,-1207.2)},when:{actor:'basin-view-roundabout-2-car',at:p(-615.6,-1214.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'basin-view-roundabout-2':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-635.3,-1206.5)},when:{actor:'basin-view-roundabout-2-car',at:p(-615.6,-1214.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'hume-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-536.1,-600.1)},when:{actor:'hume-mini-car',at:p(-538.8,-570.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -307,8 +307,8 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-626,z:-1218,radius:15},{x:-641,z:-1189,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-645.3,-1180.2)},frame:{yaw:0,pitch:22},state:'On Basin View, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-638.4,-1207.2)},when:{actor:'basin-view-roundabout-2-car',at:p(-615.6,-1214.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-638.4,-1207.2)},when:{actor:'basin-view-roundabout-2-car',at:p(-640.6,-1229.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-635.3,-1206.5)},when:{actor:'basin-view-roundabout-2-car',at:p(-615.6,-1214.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-635.3,-1206.5)},when:{actor:'basin-view-roundabout-2-car',at:p(-640.6,-1229.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
