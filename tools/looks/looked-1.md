@@ -1,6 +1,6 @@
 # Fifty Routes Looked At, 1 of 8
 
-25 December 2026, `claude/realism` at `da2b7a87`. Every sheet opened at full size; the mended scenarios taken again. Numbers are the questions on the route's sheets.
+25 December 2026, `claude/realism` at `da2b7a87`. 800 questions: 733 right at once, 49 mended, 18 left. Every sheet opened at full size; the mended scenarios taken again. Numbers are the questions on the route's sheets. Six before and after: `examples-1.jpg`.
 
 | Route | Questions | Mended | Left |
 | --- | --- | --- | --- |
@@ -74,5 +74,5 @@ Three routes (Ballachulish 1, Kingussie 1, Medway Ambley Road 1) are held back a
 3. **A left turn waited for about 10 m before the corner.** Ballachulish 4-5 `village-left` p(-364.58,-145.7), 16-17 `b863-return-left` p(900.18,-359.19). `stopLines.ts` `openingAfter` brings the car up for right turns only.
 4. **The app asks earlier than the route says.** Knaresborough 2 12 `chain-lane-mini`, Bredbury 2 4 `essex-mini`: the "clear" question comes as soon as the road user no longer meets the car's way, so words such as "had gone off along ..." are not yet true. Mended in those two by the words.
 5. **0.25 to 0.3 m over the kerb, standing.** Bredbury 1 13-14 `ashton-lights` p(-159.17,414.67), Galashiels 15-16 `gala-water-roundabout` p(-148.88,-143.29).
-6. **Known, more places.** No line drawn: Medway 7-8 `sovereign-roundabout` p(-414.47,-662.36). Knots: Garretts Green 3 `lea-village-roundabout` p(-730.2,-73.3), never in four tries; Ballachulish `b863-left` p(1110.5,-445.8), once in two. Two sets of lights: Knaresborough 2 6 `king-james-crossing` p(-290,62.79).
+6. **Known, more places.** No line drawn: Medway 7-8 `sovereign-roundabout` p(-414.47,-662.36). Knots: Garretts Green 3 `lea-village-roundabout` p(-730.2,-73.3), never in four tries; Ballachulish `b863-left` p(1110.5,-445.8), once in two. Two sets of lights: Knaresborough 2 6 `king-james-crossing` p(-290,62.79), Hartlepool 11-12 `burn-road-crossing` p(-168.26,148.16), 25 m apart.
 7. **Lamp posts across the picture**, the commonest small thing: among others Duns 5-6, Stornoway 4 and 7, Bredbury 2 14. `framing.ts` counts them where they cover the car, not beside it.
