@@ -129,7 +129,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(-292.9,-100.4),
       quiet:[{x:-327,z:-87,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-376.0,-76.4)},when:{actor:'woodpark-pedestrian',at:p(-327.7,-88.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-366.0,-77.7)},when:{actor:'woodpark-pedestrian',at:p(-327.7,-88.2)},frame:{yaw:0,pitch:28},
           state:'On Woodpark Road.'},
         held:{pause:{kind:'stop',at:p(-342.4,-81.8)},when:{actor:'woodpark-pedestrian',at:p(-325.5,-81.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -239,7 +239,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(297.3,33.5),
       quiet:[{x:281,z:0,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(260.7,-45.3)},when:{actor:'home-farm-pedestrian',at:p(282.8,-0.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(265.8,-36.6)},when:{actor:'home-farm-pedestrian',at:p(282.8,-0.6)},frame:{yaw:0,pitch:28},
           state:'On Home Farm Road.'},
         held:{pause:{kind:'stop',at:p(273.9,-13.9)},when:{actor:'home-farm-pedestrian',at:p(276.7,2.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Station Road. They are red.'}},
   'spencer-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(498.4,-255.6)},when:{actor:'spencer-roundabout-car',at:p(486.5,-278.9)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
-  'trelawney-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-466.1,-137.7)},when:{actor:'trelawney-zebra-pedestrian',at:p(-516.0,-148.0)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
+  'trelawney-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-471.8,-139.4)},when:{actor:'trelawney-zebra-pedestrian',at:p(-514.5,-152.6)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
     state:'On Trelawney Avenue, the crossing just ahead.'}},
   'high-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(394.7,825.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on London Road. They are red.'}},

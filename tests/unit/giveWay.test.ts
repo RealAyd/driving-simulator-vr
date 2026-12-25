@@ -16,9 +16,8 @@ const lines=(l:Parameters<typeof junctionMouths>[0],name:string)=>junctionMouths
 
 describe('give way lines where scenarios wait (every route: tools/centres/give_way.mjs)',()=>{
   // The road the car comes out of; the road it waits for.
-  for(const [id,own,main] of [['kettering-2','Pytchley Lane','Pytchley Road'],['pembroke-dock-3','Military Road','Ferry Road'],['southall-london-1','Mansell Road','Fermoy Road'],
-    ['west-wickham-london-1','Rose Walk','Glebe Way'],['bedford-2','Warwick Avenue','Shakespeare Road'],
-    ['brentwood-1','King Edward Road','Kings Road'],['west-wickham-london-4','Rose Walk','Glebe Way']] as const)
+  for(const [id,own,main] of [['kettering-2','Pytchley Lane','Pytchley Road'],['norris-green-liverpool-1','Parthenon Drive','Townsend Avenue'],['mallaig-1','Loch Nevis Terrace','Mallaigvaig Road'],
+    ['west-wickham-london-2','Rose Walk','Glebe Way'],['bedford-2','Warwick Avenue','Shakespeare Road'],['brentwood-1','King Edward Road','Kings Road']] as const)
     it(`${id}: a line at the end of ${own}, none on ${main} there`,async()=>{
       const route=ALL_ROUTES.find(r=>r.id===id)!,routes=ALL_ROUTES.filter(r=>r.scene===route.scene),l=await place(route.scene);
       const was=wrongLines(l,waitsOf(l,routes)).find(w=>w.route===id&&l.roads.find(r=>r.id===w.own.road)!.name===own)!;
@@ -45,9 +44,9 @@ describe('give way lines where scenarios wait (every route: tools/centres/give_w
       expect(unlinedEntries(l,routes)).toEqual([]);
     });
   it('a crossroads has the line on both sides, and a scene with nothing to settle is left alone',async()=>{
-    const l=await place('southall-london-route-1');giveWayWhereWaited(l,ALL_ROUTES.filter(r=>r.id==='southall-london-1'));
+    const l=await place('lochgilphead-route-1');giveWayWhereWaited(l,ALL_ROUTES.filter(r=>r.id==='lochgilphead-1'));
     expect(l.giveWay!.filter(g=>g.to.length)).toHaveLength(2);
-    const bare=await place('southall-london-route-1'),roads=bare.roads.map(r=>r.id);giveWayWhereWaited(bare,[]);
+    const bare=await place('lochgilphead-route-1'),roads=bare.roads.map(r=>r.id);giveWayWhereWaited(bare,[]);
     expect(bare.giveWay).toBeUndefined();expect(bare.roads.map(r=>r.id)).toEqual(roads);
   });
 });

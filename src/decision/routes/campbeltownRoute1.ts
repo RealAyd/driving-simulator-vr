@@ -300,7 +300,7 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-145.2,-493.8),
       quiet:[{x:-112,z:-478,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-66.7,-456.2)},when:{actor:'dalaruan-pedestrian',at:p(-112.3,-476.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-71.3,-458.4)},when:{actor:'dalaruan-pedestrian',at:p(-111.5,-478.4)},frame:{yaw:0,pitch:28},
           state:'On Dalaruan Street.'},
         held:{pause:{kind:'stop',at:p(-97.2,-471.2)},when:{actor:'dalaruan-pedestrian',at:p(-109.4,-483.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -412,7 +412,7 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-302.7,-216.7),
       quiet:[{x:-323,z:-248,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-349.7,-290.0)},when:{actor:'millknowe-pedestrian',at:p(-321.2,-248.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-346.8,-285.5)},when:{actor:'millknowe-pedestrian',at:p(-322.7,-247.8)},frame:{yaw:0,pitch:28},
           state:'On Millknowe Road.'},
         held:{pause:{kind:'stop',at:p(-331.3,-261.3)},when:{actor:'millknowe-pedestrian',at:p(-327.1,-245.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

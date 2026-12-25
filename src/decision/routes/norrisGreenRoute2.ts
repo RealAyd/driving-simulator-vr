@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BROAD_LANE_PEDESTRIAN,CYCLIST,LOOP_CAR,LORENZO_PEDESTRIAN,PARTHENON_CAR,RING_CAR,TOWNSEND_CAR} from './norrisGreenRoute2Paths';
+import {BROAD_LANE_PEDESTRIAN,CYCLIST,LOOP_CAR,LORENZO_PEDESTRIAN,PARTHENON_PEDESTRIAN,RING_CAR,TOWNSEND_CAR} from './norrisGreenRoute2Paths';
 
 /**
  * Norris Green (Liverpool), the Broadway roundabouts and Lorenzo Drive: eight challenges from the test centre off
@@ -38,15 +38,14 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the edge of Townsend Avenue\'s south-going carriageway.'}},
   'broadway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-127.6,32.1)},when:{actor:'ring-car',at:p(-140.3,43.7)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the north Broadway roundabout.'}},
-  // (At the line: the houses on the corner hide Parthenon Drive to the right until there.)
-  'strawberry-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-247.6,-521.9)},when:{actor:'parthenon-car',at:p(-262.4,-538.9)},frame:{yaw:-80,pitch:40,shift:-4},
-    state:'At the end of Parthenon Drive\'s north-west arm, at the edge of Parthenon Drive and Strawberry Road.'}},
+  'strawberry-emerge':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-247.6,-521.9)},when:{actor:'strawberry-emerge-pedestrian',at:p(-252.4,-510.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left into Strawberry Road.'}},
   // (Close in: the pedestrian steps off the corner as the car comes to the turn.)
   'broad-lane-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-330.4,141.2)},when:{actor:'broad-lane-pedestrian',at:p(-334,150.5)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'On Utting Avenue at the mouth of Broad Lane, someone crossing it.'}},
   'lorenzo-loop':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(357.4,249.3)},when:{actor:'loop-car',at:p(373.8,262.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Lorenzo Drive loop.'}},
-  'lorenzo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(139.2,-52.8)},frame:{yaw:0,pitch:52,shift:-6},
+  'lorenzo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(140.7,-54.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Lorenzo Drive, the Utting Avenue East lights ahead. They are red.'}}
 };
 
@@ -69,7 +68,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   shifts:[{from:p(-202.5,-345.2),to:p(-195.1,-321.3),left:.5},{from:p(-1.4,-149.2),to:p(13.5,-149.7),left:-1.2},{from:p(-120.4,-128.4),to:p(-107.1,-121.8),left:1.5},{from:p(372.3,237),to:p(371.5,225.1),left:1.2}],
   actors:[
     {id:'townsend-car',name:'red car',colour:'#dc2626',speed:10,path:pts(TOWNSEND_CAR)},
-    {id:'parthenon-car',name:'green car',colour:'#16a34a',speed:8,path:pts(PARTHENON_CAR)},
+    {id:'strawberry-emerge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PARTHENON_PEDESTRIAN)},
     // Along Strawberry Road from behind the car at the kerb, past it, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
@@ -153,20 +152,17 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     {
       id:'strawberry-emerge',
       turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of Parthenon Drive\'s north-west arm, left on to Strawberry Road',
+      title:'Left turn, someone crossing the road',
+      where:'Parthenon Drive\'s north-west arm, left into Strawberry Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-90.5,-337),
-      // (Set going as the car comes along Parthenon Drive, so it comes down from the north as the car reaches the end.)
-      starts:[{actor:'parthenon-car',at:p(-199.2,-467.1),delay:0}],
+      starts:[{actor:'strawberry-emerge-pedestrian',at:p(-199.2,-467.1),delay:0}],
       endAt:p(-247.5,-493.5),
-      // The end of the arm, Parthenon Drive to the right, where the green car comes from, and Strawberry Road to the left,
-      // where it goes.
       quiet:[{x:-257,z:-522,radius:10},{x:-266,z:-548,radius:14},{x:-250,z:-500,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-219,-489.6)},frame:{yaw:0,pitch:22},state:'On Parthenon Drive, the end of the road ahead.'},
-        line:{pause:{kind:'stop',at:p(-247.6,-521.9)},when:{actor:'parthenon-car',at:p(-262.4,-538.9)},frame:{yaw:-80,pitch:26},state:'At the end of the road.'},
-        clear:{pause:{kind:'stop',at:p(-247.6,-521.9)},when:{actor:'parthenon-car',at:p(-251,-504.7)},frame:{yaw:-40,pitch:26},state:'Still at the end of the road.'}
+        mouth:{pause:{kind:'stop',at:p(-247.6,-521.9)},when:{actor:'strawberry-emerge-pedestrian',at:p(-252.4,-510.6)},frame:{yaw:10,pitch:30},state:'Waiting to turn left into Strawberry Road.'},
+        clear:{pause:{kind:'stop',at:p(-247.6,-521.9)},when:{actor:'strawberry-emerge-pedestrian',at:p(-260.2,-508.1)},frame:{yaw:10,pitch:30},state:'Still waiting to turn left into Strawberry Road.'}
       },
       stages:[
         {
@@ -176,44 +172,43 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Parthenon Drive know where you are going.'}},
+              message:'Signal left in good time: you are turning left, into Strawberry Road.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic coming down Parthenon Drive, into the lane you join, comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the green car',
-              message:'The green car coming down Parthenon Drive from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the green car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the green car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing Strawberry Road. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the green car coming down Parthenon Drive from the right was close, in the lane you join.'
+          explain:'Wait: the pedestrian was crossing Strawberry Road, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the green car went by. Look right again just before you go.'}},
-            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: traffic coming up Strawberry Road, and anyone crossing the end of the road.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The green car had gone by and the road was clear both ways: this was the time to go.'}}
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right too before you go: someone may be coming along from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Before you turn, look into Strawberry Road again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Strawberry Road was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','look-left','mirror-left','go'],['look-left','look-right','mirror-left','go'],['mirror-left','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the green car had gone by and the road was clear both ways.'
+          explain:'Look right and left and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },

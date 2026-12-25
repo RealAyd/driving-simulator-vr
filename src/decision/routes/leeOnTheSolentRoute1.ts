@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Daedalus Drive. They are red.'}},
   'stubbington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-799.5,-796.3)},when:{actor:'stubbington-roundabout-car',at:p(-773.9,-793.9)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'gosport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-301.1,-454.1)},lights:'red',when:{actor:'gosport-crossing-pedestrian',at:p(-252.1,-450.3)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
+  'gosport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-297,-453.6)},lights:'red',when:{actor:'gosport-crossing-pedestrian',at:p(-252.9,-445.8)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Gosport Road, the crossing just ahead.'}},
   'daedalus-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(122.8,-471.1)},when:{actor:'daedalus-way-roundabout-car',at:p(146.4,-469.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},

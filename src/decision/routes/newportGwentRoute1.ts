@@ -27,11 +27,11 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'stephenson-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(95.5,345.3)},when:{actor:'north-car',at:p(98.0,376.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Stephenson Street, at the edge of Corporation Road.'}},
-  'corporation-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(114.9,155.4)},when:{actor:'zebra-pedestrian',at:p(114.0,107.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'corporation-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(114.9,155.4)},when:{actor:'zebra-pedestrian',at:p(117.6,108)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Corporation Road, the crossing just ahead.'}},
   'lysaght-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(136.2,-199.1)},when:{actor:'lysaght-car',at:p(138.5,-159.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lysaght Way, at the edge of Corporation Road.'}},
-  'corporation-zebra-south':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(125.1,60.9)},when:{actor:'zebra-pedestrian-2',at:p(114.0,107.7)},frame:{yaw:0,pitch:44,shift:-4},
+  'corporation-zebra-south':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(125.1,60.9)},when:{actor:'zebra-pedestrian-2',at:p(117.6,108)},frame:{yaw:0,pitch:44,shift:-4},
     state:'On Corporation Road, the crossing just ahead.'}},
   'stephenson-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(104.0,337.1)},when:{actor:'oncoming-car',at:p(97.2,388.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Corporation Road to turn right into Stephenson Street.'}}
@@ -301,7 +301,7 @@ export const NEWPORT_GWENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quietUntil:p(-49.8,-270.3),
       quiet:[{x:-104,z:-147,radius:30},{x:19,z:-126,radius:45},{x:-59,z:-121,radius:50},{x:-130,z:-172,radius:40},{x:-91,z:-200,radius:40},{x:-43,z:-222,radius:45}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-81.3,-124.1)},when:{actor:'avenue-pedestrian',at:p(-107.7,-142.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-81.3,-124.1)},when:{actor:'avenue-pedestrian',at:p(-106.2,-144.3)},frame:{yaw:0,pitch:28},
           state:'On Lysaght Avenue.'},
         held:{pause:{kind:'stop',at:p(-90.4,-131.9)},when:{actor:'avenue-pedestrian',at:p(-99.7,-151.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

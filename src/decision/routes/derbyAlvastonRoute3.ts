@@ -35,7 +35,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 const BEFORE:Record<string,BeforeMerge>={
   'raynesway-island':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-778.2,-477.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching Raynesway Island in the left-hand lane. The lights are red.'}},
-  'shardlow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-580.7,15.1)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-546.4,60.5)},frame:{yaw:0,pitch:52,shift:-6},
+  'shardlow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-573.9,25)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-548.6,62)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Shardlow Road, the signal crossing just ahead, at red.'}},
   // (At the line: the island's planting hides the traffic coming round from Snelsmoor Lane until there.)
   'snelsmoor-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(609.3,876.2)},when:{actor:'ring-car',at:p(602.8,899)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island's planting hides the traffic coming round from the B5010 until there.)
   'thulston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(789.5,972)},when:{actor:'thulston-car',at:p(802.5,997.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of Thulston Island.'}},
-  'raynesway-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-618.7,-772.4)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-643.3,-746.2)},frame:{yaw:0,pitch:52,shift:-6},
+  'raynesway-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-618.7,-772.4)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-644.7,-747.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On the Alvaston Bypass, the lights and crossing at the Raynesway Park roundabout just ahead, at red.'}}
 };
 

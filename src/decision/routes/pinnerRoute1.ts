@@ -32,11 +32,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the test centre\'s arm, at the edge of Tolcarne Drive.'}},
   'cuckoo-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(394.0,-315.2)},when:{actor:'cuckoo-car',at:p(411.3,-297.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Chamberlain Way, at the edge of Cuckoo Hill.'}},
-  'joel-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-135.0,681.8)},when:{actor:'mini-car',at:p(-153.2,675.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'joel-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-135.0,681.8)},when:{actor:'mini-car',at:p(-149.8,677.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'joel-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-491.8,-675.5)},when:{actor:'zebra-pedestrian',at:p(-492.5,-709.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Joel Street, the crossing just ahead.'}},
-  'test-centre-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(111.3,-450.9)},when:{actor:'arm-pedestrian',at:p(135,-439.5)},panel:'right',frame:{yaw:15,pitch:40,shift:-2},
+  'test-centre-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(121.6,-446.4)},when:{actor:'arm-pedestrian',at:p(135,-439.5)},panel:'right',frame:{yaw:15,pitch:40,shift:-2},
     state:'Waiting to turn left into the test centre\'s arm.'}}
 };
 
@@ -305,7 +305,7 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-140,z:688,radius:14},{x:-165,z:660,radius:18},{x:-144,z:730,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-123.3,663.1)},frame:{yaw:0,pitch:22},state:'On High Road Eastcote, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-135.0,681.8)},when:{actor:'mini-car',at:p(-153.2,675.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-135.0,681.8)},when:{actor:'mini-car',at:p(-149.8,677.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-135.0,681.8)},when:{actor:'mini-car',at:p(-140.8,735.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -480,9 +480,9 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:133,z:-441,radius:10},{x:112,z:-451,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(76.6,-466.3)},frame:{yaw:0,pitch:22},state:'On Tolcarne Drive, the test centre\'s arm ahead on the left.'},
-        mouth:{pause:{kind:'stop',at:p(111.3,-450.9)},when:{actor:'arm-pedestrian',at:p(135,-439.5)},frame:{yaw:15,pitch:30},
+        mouth:{pause:{kind:'stop',at:p(121.6,-446.4)},when:{actor:'arm-pedestrian',at:p(135,-439.5)},frame:{yaw:15,pitch:30},
           state:'Waiting to turn left into the test centre\'s arm.'},
-        clear:{pause:{kind:'stop',at:p(111.3,-450.9)},when:{actor:'arm-pedestrian',at:p(133.2,-433.3)},frame:{yaw:15,pitch:30},
+        clear:{pause:{kind:'stop',at:p(121.6,-446.4)},when:{actor:'arm-pedestrian',at:p(133.2,-433.3)},frame:{yaw:15,pitch:30},
           state:'Still waiting to turn left.'}
       },
       stages:[

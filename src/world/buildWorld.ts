@@ -16,6 +16,7 @@ import {buildSea,seaGround,type Sea} from './sea';
 import type {Terrain} from './terrain';
 import {CellStream,type StreamRange} from './cellStream';
 import {carParkMarkings} from './carParkMesh';
+import {roadWords} from './roadWords';
 
 export interface BuiltWorld{
   root:TransformNode;
@@ -417,8 +418,8 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
       mat.freeze();
       legends.set(text,mat);
     }
-    const g=CreateGround(`legend-${text}-${p.x.toFixed(1)}`,{width:w,height:h},scene);
-    g.position.set(p.x,y,p.z);g.rotation.y=rotationYFromHeading(heading);g.parent=root;g.material=mat;
+    const g=roadWords(`legend-${text}-${p.x.toFixed(1)}`,{width:w,height:h},p,heading,y,scene);
+    g.parent=root;g.material=mat;
   };
   for(const m of mouths){
     if(m.edge?.length===0)continue;

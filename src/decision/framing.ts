@@ -85,8 +85,12 @@ const CLOSER=[1,.7,.5],CLOSER_COST=[0,.3,.6];
 const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3;
 /** The sky line this far down the free part of the picture at least (a share of its height), and what a picture without costs. */
 const SKY=.08,SKY_COST=7;
+/** The camera keeps this far from the sides and the roof of a vehicle (metres). */
+const AGAINST=.5;
 /** What stands this near the camera fills the picture (metres). */
 const NEAR_LENS=5.5;
+/** A post this near the camera (metres) is a bar across the picture; what it costs from half that near, and the heights it is looked for at. */
+const NEAR_POST=8,NEAR_POST_COST=1,POST_AT=[.3,1.5,3,4.5,6];
 /** The height looked for: the street and the sky line in the picture, the road markings still clear (degrees). */
 const LOW=22;
 /** Room kept round the car and the road user inside the free part (fractions of half the picture). */
@@ -187,6 +191,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(extra.length)c+=extra.filter(p=>!inside(onScreen(e,look,p,lens),free)).length/extra.length*1.5;
     if(c>=most)return Infinity;
     if(solid.some(t=>{const u=Math.cos(t.heading),s=Math.sin(t.heading),dx=e.x-t.x,dz=e.z-t.z;return Math.abs(dx*u+dz*s)<t.halfWidth+.6&&Math.abs(-dx*s+dz*u)<t.halfDepth+.6&&e.y<t.height&&e.y>t.from-.5}))return Infinity;
+    // (Nor inside a bus standing behind, or up against it.)
+    if(small.some(t=>{const u=Math.cos(t.heading),s=Math.sin(t.heading),dx=e.x-t.x,dz=e.z-t.z;return Math.abs(dx*u+dz*s)<t.halfWidth+AGAINST&&Math.abs(-dx*s+dz*u)<t.halfDepth+AGAINST&&e.y<t.height+AGAINST&&e.y>t.from-AGAINST}))return Infinity;
     if(car.filter((p,i)=>i%2===0&&hidden(e,{...p,y:.5},solid)).length>1||hidden(e,{x:0,y:1.2,z:0},solid))return Infinity;
     // Behind the learner's own car, or behind a building: not seen.
     const mid=onScreen(e,look,middle,lens),low=onScreen(e,look,{x:at.x,y:foot,z:at.z},lens);
@@ -194,7 +200,9 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(hidden(e,middle,solid))c+=4;
     if(turned&&hidden(e,{...turned,y:1},solid))c+=1.5;
     if(c>=most)return Infinity;
-    if(thin.length)c+=body.filter(p=>hidden(e,p,thin)).length*.4+(hidden(e,middle,thin)?1:0);
+    if(thin.length)c+=body.filter(p=>hidden(e,p,thin)).length*.4+(hidden(e,middle,thin)?1:0)
+      // (A post right at the camera is a bar down the whole picture, though it covers nobody.)
+      +thin.reduce((s,t)=>{const d=Math.hypot(t.x-e.x,t.z-e.z);return d<NEAR_POST&&POST_AT.some(y=>y<=t.height&&inside(onScreen(e,look,{x:t.x,y,z:t.z},lens),free))?s+NEAR_POST_COST*Math.min(1,(NEAR_POST-d)/4):s},0);
     // Signs, people and vehicles: not before the car or the one asked about, nor right in front of the camera.
     if(small.length)c+=body.filter(p=>hidden(e,p,small)).length*.6+(hidden(e,middle,small)?4.5:0)+covered.filter(p=>hidden(e,p,small)).length*1.2
       +small.filter(t=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>NEAR_LENS+Math.max(t.halfWidth,t.halfDepth))return false;const q=onScreen(e,look,{x:t.x,y:(t.from+t.height)/2,z:t.z},lens);return !!q&&Math.abs(q.x)<1.25&&q.y<free.top&&q.y>free.bottom-.6}).length*1.5;

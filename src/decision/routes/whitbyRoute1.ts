@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'helredale-gardens-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(142.6,739.6)},when:{actor:'helredale-gardens-right-car',at:p(147.8,777.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Helredale Gardens.'}},
-  'helredale-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-59.5,449.7)},lights:'red',when:{actor:'helredale-crossing-pedestrian',at:p(-105.0,441.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'helredale-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-61.4,448.9)},lights:'red',when:{actor:'helredale-crossing-pedestrian',at:p(-104.4,437)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Helredale Road, the crossing just ahead.'}},
   'green-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(192.4,-46.5)},when:{actor:'green-right-car',at:p(170.3,-21.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Saint Mary\'s Crescent, at the edge of Green Lane.'}},
