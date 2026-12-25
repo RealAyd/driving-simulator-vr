@@ -62,15 +62,20 @@ interface Leg{points:Vec2[];lengths:number[];road:Road|null;dir:1|-1;cruise:numb
 /** A turn from one road into another at a plain junction (not round a roundabout), as it is driven: a curve from the lane in to
  * the lane out, in place of the last `before` metres of the one leg, the `middle` between them and the first `after` of the
  * other. */
-interface Bend{before:number;middle:number;after:number;points:Vec2[];headings:number[];lengths:number[];signal:'left'|'right'|'off'}
+interface Bend{before:number;middle:number;after:number;points:Vec2[];headings:number[];lengths:number[];signal:'left'|'right'|'off';
+  /** How often a wheel is off the road on it, or the car turns on the spot (20 for each time). */
+  off:number;
+  /** By way of a short piece of road: how much of the middle is before that. */
+  first?:number}
 /** A point of a car's way ahead: how far off, and the most it goes there (m/s). */
 interface WayPoint{x:number;z:number;d:number;v:number}
 interface Driver{
   /** The parked cars near it, and where it was when they were picked out. */
   parked?:{x:number;z:number;cars:TrafficOptions['parked']};
   car:TrafficCar;leg:Leg;s:number;lat:number;next:Leg|null;
-  /** The turn at the end of this road, or the one it is coming out of (null: none there). */
-  bend?:{from:Leg;to:Leg;turn:Bend|null}|undefined;
+  /** The turn at the end of this road, or the one it is coming out of (null: none there); by way of a short piece of road
+   * between the two, where the corner is at one end of that and the road carries on at the other. */
+  bend?:{from:Leg;via?:Leg|undefined;to:Leg;turn:Bend|null}|undefined;
   /** The way on at the end of this road, chosen in good time before it (to signal for it). */
   upcoming?:Leg|null|undefined;
   /** The signal for the turn coming up (worked out with the way on; kept round a roundabout). */
@@ -207,6 +212,8 @@ const wheelsOf=(kind:TrafficCar['kind']):readonly [number,number]=>kind==='bus'?
 /** Where the way on turns less than this (radians), it is a road carrying on: from one lane to the next over this far each
  * way (metres). */
 const BEND_TURN=.45,CARRY_ON=6;
+/** Between a corner and a road that carries on, a piece of road shorter than this is driven as part of the corner (metres). */
+const SHORT=12;
 /** A learner standing in the road is passed only this far to one side, centre to centre (metres): two half-widths
  * and room between. */
 const PASS_SIDE=2.45;
@@ -1108,7 +1115,10 @@ export class Traffic implements SimModule{
       const road=roads[Math.floor(this.rand()*roads.length)]!;
       const dir:1|-1=road.oneway||this.rand()<.5?1:-1;
       const leg=this.legOf(road,dir,undefined,kind);
-      const s=10+this.rand()*(leg.lengths.at(-1)!-20);
+      // (Ten metres from either end: on a road too short for that it came in half-way round the corner, and jumped to it.)
+      const room=leg.lengths.at(-1)!-20;
+      if(room<0)continue;
+      const s=10+this.rand()*room;
       const p=this.at(leg,s);
       const dist=Math.hypot(p.x-position.x,p.z-position.z);
       if(dist<60||dist>this.bringIn||this.seen(p,learner))continue;
@@ -1189,26 +1199,59 @@ export class Traffic implements SimModule{
     return [[half,wheel],[half,-wheel],[-half,wheel],[-half,-wheel]].every(([a,b])=>surfaceAt(this.location,x+p.dir.x*a!-p.dir.z*b!,z+p.dir.z*a!+p.dir.x*b!)?.kind==='carriageway');
   }
   /** How far into its turn a car is at `s` along its leg (metres; below 0 before it). */
-  private into(d:Driver,b:Bend,s=d.s):number{const {from,to}=d.bend!;return d.leg===from?s-(from.lengths.at(-1)!-b.before):d.leg===to?b.before+b.middle+s:b.before+Math.min(s,b.middle)}
+  private into(d:Driver,b:Bend,s=d.s):number{
+    const {from,via,to}=d.bend!;
+    if(d.leg===from)return s-(from.lengths.at(-1)!-b.before);
+    if(d.leg===to)return b.before+b.middle+s;
+    // (The piece between is the end of the middle, but for the way through on to the next road.)
+    const l=via?.lengths.at(-1)??0,first=b.first??0;
+    return b.before+(d.leg===via?Math.min(first+s,b.middle):via&&d.next===to?Math.min(first+l+s,b.middle):Math.min(s,via?first:b.middle));
+  }
   /** The turn at the end of a car's road, or the one it is coming out of. */
   private bendOf(d:Driver):Bend|null{
     const b=d.bend;
     // (Still on the way out of the last one; or on the way to one, unless it has since chosen another road.)
-    if(b&&(d.leg===b.to?!!b.turn&&d.s<b.turn.after:d.leg===b.from?!d.upcoming||d.upcoming===b.to:d.next===b.to))return b.turn;
-    d.bend=d.leg.road&&d.upcoming?{from:d.leg,to:d.upcoming,turn:this.bend(d.leg,d.upcoming,d.car)}:undefined;
-    return d.bend?.turn??null;
+    if(b&&(d.leg===b.to?!!b.turn&&d.s<b.turn.after:d.leg===b.from?!d.upcoming||d.upcoming===(b.via??b.to):d.leg===b.via?!d.upcoming||d.upcoming===b.to:!!d.next&&(d.next===b.via||d.next===b.to)))return b.turn;
+    d.bend=undefined;
+    if(!d.leg.road||!d.upcoming)return null;
+    const via=d.upcoming,through=this.through(d.leg,via,d.car);
+    d.bend=through?{from:d.leg,via,to:via.then!,turn:through}:{from:d.leg,to:via,turn:this.bend(d.leg,via,d.car)};
+    return d.bend.turn;
+  }
+  /** The turn by way of a short piece of road: a corner at one end of it, the road carrying on at the other (the map draws a
+   * road in pieces, some 3 m long). Within the piece alone there is no room for it: cars swung round on the spot. */
+  private through(from:Leg,via:Leg,car:TrafficCar):Bend|null{
+    if(!via.road||via.exit||from.exit||via.lengths.at(-1)!>=SHORT)return null;
+    if(via.then===undefined)via.then=this.choose(via,car.kind,this.options.learner());
+    const to=via.then;
+    if(!to?.road)return null;
+    const corner=(a:Leg,b:Leg)=>Math.abs(turnBetween(endDir(a),startDir(b)))>=BEND_TURN,first=corner(from,via);
+    if(first===corner(via,to))return null;
+    const by=this.bend(from,to,car,via,first),plain=this.bend(first?from:via,first?via:to,car);
+    return by&&(!plain||by.off<=plain.off)?by:null;
   }
   /** The turn a car is in now, if any. */
   private bending(d:Driver):Bend|null{const b=this.bendOf(d);return b&&this.into(d,b)>=0?b:null}
   private readonly bends=new Map<string,Bend|null>();
-  private bend(from:Leg,to:Leg,car:TrafficCar):Bend|null{
+  private bend(from:Leg,to:Leg,car:TrafficCar,via?:Leg,first=true):Bend|null{
     // (With how long each is driven: its points are spaced by that, so the corners in it fall a little differently.)
-    const key=`${from.road!.id},${from.dir},${from.endAlong?.toFixed(1)},${from.lengths.at(-1)!.toFixed(0)}|${to.road!.id},${to.dir},${to.lengths.at(-1)!.toFixed(0)}|${car.kind}`;
+    const key=`${from.road!.id},${from.dir},${from.endAlong?.toFixed(1)},${from.lengths.at(-1)!.toFixed(0)}|${to.road!.id},${to.dir},${to.lengths.at(-1)!.toFixed(0)}|${car.kind}${via?`|${via.road!.id},${via.dir}`:''}`;
     let b=this.bends.get(key);
-    if(b===undefined){b=this.curve(from,to,car);this.bends.set(key,b)}
+    if(b===undefined){b=via?this.curveBy(from,via,to,car,first):this.curve(from,to,car);this.bends.set(key,b)}
     return b;
   }
-  private curve(from:Leg,to:Leg,car:TrafficCar,carryOn=false):Bend|null{
+  /** The turn by way of `via` (through): the corner at its start (`first`) or at its end. None where the plain turn has room. */
+  private curveBy(from:Leg,via:Leg,to:Leg,car:TrafficCar,first:boolean):Bend|null{
+    const on=first?this.connector(via,to):this.connector(from,via);
+    if(on.ring||on.inLane)return null;
+    // (The piece, the way on through its other end, and the road beyond as one road.)
+    const piece=via.lengths.at(-1)!,gap=piece+on.lengths.at(-1)!,road=first?to:from,l=road.lengths.at(-1)!;
+    const b=this.curve(first?from:via,first?via:to,car,false,{first,road,gap,at:s=>s<=piece?[via,first?s:piece-s]:[road,first?Math.max(0,s-gap):Math.min(l,l-(s-gap))]});
+    if(!b)return null;
+    const rest={before:first?b.before:b.before-gap,after:first?b.after-gap:b.after,middle:b.middle+gap};
+    return {...b,...rest,first:first?b.middle:on.lengths.at(-1)!};
+  }
+  private curve(from:Leg,to:Leg,car:TrafficCar,carryOn=false,by?:{first:boolean;road:Leg;gap:number;at(s:number):[Leg,number]}):Bend|null{
     const way=this.connector(from,to);
     if(way.ring||way.inLane)return null;
     const L=from.lengths.at(-1)!,M=to.lengths.at(-1)!,din=endDir(from),dout=startDir(to),turn=turnBetween(din,dout);
@@ -1221,13 +1264,17 @@ export class Traffic implements SimModule{
     const [half,wheel]=wheelsOf(car.kind);
     // (Half of each road, the other half being for the turn at its other end; all of one that comes from, or goes to, a
     // roundabout, where there is none.)
-    const round=(n:number|undefined)=>n!==undefined&&!!this.nodes[n]?.junction,starts=this.roadNodes.get(from.road!)![from.dir>0?0:1];
-    const most0=round(starts)?Math.max(L/2,L-.5):L/2,most1=round(to.endNode)?Math.max(M/2,M-.5):M/2;
+    const round=(n:number|undefined)=>n!==undefined&&!!this.nodes[n]?.junction,begins=(leg:Leg)=>this.roadNodes.get(leg.road!)![leg.dir>0?0:1];
+    const most=(leg:Leg,open:boolean)=>{const l=leg.lengths.at(-1)!;return open?Math.max(l/2,l-.5):l/2};
+    const most0=by&&!by.first?by.gap+most(by.road,round(begins(by.road))):most(from,round(begins(from)));
+    const most1=by?.first?by.gap+most(by.road,round(by.road.endNode)):most(to,round(to.endNode));
+    // (By way of a short piece: on past it, where the turn needs more of it than half.)
+    const past=(d:number)=>by&&d>by.gap/2?Math.max(d,by.gap+.4):d;
     let best:Bend|null=null,least=Infinity;
     for(const reach of x?BENDS:[CARRY_ON]){
-      const before=reach-(x?.[0]??0),after=reach+(x?.[1]??0),last=!x||reach===BENDS.at(-1);
-      if(before<.4||after<.4||!last&&(before>most0||after>most1))continue;
-      const b0=Math.min(before,most0),a0=Math.min(after,most1),B=lane(from,L-b0),A=lane(to,a0),m=meet(B,B.dir,A,A.dir);
+      const wide=reach-(x?.[0]??0),far=reach+(x?.[1]??0),last=!x||reach===BENDS.at(-1),before=by&&!by.first?past(wide):wide,after=by?.first?past(far):far;
+      if(by&&(by.first?after:before)<=by.gap||before<.4||after<.4||!last&&(before>most0||after>most1))continue;
+      const b0=Math.min(before,most0),a0=Math.min(after,most1),B=by&&!by.first?lane(...by.at(b0)):lane(from,L-b0),A=by?.first?lane(...by.at(a0)):lane(to,a0),m=meet(B,B.dir,A,A.dir);
       const on=x&&m&&m[0]>0&&m[1]<0,span=Math.hypot(A.x-B.x,A.z-B.z),k=(4/3)*Math.tan(Math.abs(turn)/4)/Math.tan(Math.abs(turn)/2);
       const h0=on?m[0]*k:span*.4,h1=on?-m[1]*k:span*.4,P1={x:B.x+B.dir.x*h0,z:B.z+B.dir.z*h0},P2={x:A.x-A.dir.x*h1,z:A.z-A.dir.z*h1};
       const points:Vec2[]=[],headings:number[]=[],lengths:number[]=[];
@@ -1240,11 +1287,11 @@ export class Traffic implements SimModule{
         points.push(q);headings.push(headingFromDirection(f));lengths.push(i?lengths[i-1]!+Math.hypot(q.x-points[i-1]!.x,q.z-points[i-1]!.z):0);
         for(const [a,c] of [[half,wheel],[half,-wheel],[-half,wheel],[-half,-wheel]] as const)if(surfaceAt(this.location,q.x+f.x*a-f.z*c,q.z+f.z*a+f.x*c)?.kind!=='carriageway')off++;
       }
-      if(off<least){least=off;best={before:b0,middle:way.lengths.at(-1)!,after:a0,points,headings,lengths,signal:sideOf(turn)}}
+      if(off<least){least=off;best={before:b0,middle:way.lengths.at(-1)!,after:a0,points,headings,lengths,signal:sideOf(turn),off}}
       if(!off)break;
     }
     // (The lanes meet too far from the junction, their ends some way apart: from the one road's end to the other's.)
-    return best||carryOn?best:this.curve(from,to,car,true);
+    return best||carryOn||by?best:this.curve(from,to,car,true);
   }
 
   /**
