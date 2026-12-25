@@ -85,7 +85,8 @@ describe('the car in its lane',()=>{
       // (Not on over the roundabout's island.)
       const way=inLane(town,Array.from({length:25},(_,i)=>i-(back>0?21:3)).map(d=>({x:b.at.x+f.x*d+r.x*over,z:b.at.z+f.z*d+r.z*over})));
       const right=Math.max(...way.filter(p=>Math.abs((p.x-b.at.x)*f.x+(p.z-b.at.z)*f.z)<2).map(p=>(p.x-b.at.x)*r.x+(p.z-b.at.z)*r.z));
-      expect(right,`${back} ${over}`).toBeLessThan(-.875-.17);
+      // (With the .3 m, and the .1 m its front corner loses coming off the ring.)
+      expect(right,`${back} ${over}`).toBeLessThan(-.875-.17-.4);
     }
   });
 

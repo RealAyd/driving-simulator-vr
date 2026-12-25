@@ -52,6 +52,8 @@ const BLUNT=1.9;
 const ACUTE=1.3;
 /** The furthest from the junction a curve may begin (metres). */
 const REACH=16;
+/** Where people walk is looked at this often (metres). */
+const STEP=.4;
 /** Corners and buildings are looked up by squares this big (metres). */
 const CELL=25;
 const service=(r:Road)=>!r.name&&/^(service|track|living|pedestrian|footway|driveway)/.test(r.id);
@@ -177,6 +179,22 @@ function* corners(location:Location):Steps<KerbCorner[]>{
     const i=Math.floor(c.centre.x/CELL),j=Math.floor(c.centre.z/CELL),ring=[c.centre,...c.middle];
     return ![-1,0,1].some(m=>[-1,0,1].some(n=>things.get((i+m)*65537+j+n)?.some(p=>gap(p,c.centre)>c.radius-.4&&insidePolygon(p,ring))));
   };
+  // Where the routes' people walk beside the roads, a step apart: they wait there, and come to it from across the road.
+  const feet=new Map<number,Vec2[]>();
+  for(const way of location.gather?.clear??[])way.forEach((b,i)=>{
+    const a=way[i-1]??b,n=Math.max(1,Math.ceil(gap(a,b)/STEP));
+    for(let k=i?1:0;k<=n;k++){
+      const p={x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n};
+      if(roadsNear(location.roads,p.x,p.z).some(r=>sampleRoad(r,p.x,p.z).distance<=roadHalfWidth(r)))continue;
+      const c=Math.floor(p.x/CELL)*65537+Math.floor(p.z/CELL),list=feet.get(c);if(list)list.push(p);else feet.set(c,[p]);
+    }
+  });
+  /** Whether a curve leaves them the pavement they walk on. */
+  const clearOfPeople=(c:KerbCorner)=>{
+    if(!feet.size)return true;
+    const i=Math.floor(c.centre.x/CELL),j=Math.floor(c.centre.z/CELL),ring=[c.centre,...c.middle];
+    return ![-1,0,1].some(m=>[-1,0,1].some(n=>feet.get((i+m)*65537+j+n)?.some(p=>gap(p,c.centre)>c.radius&&insidePolygon(p,ring))));
+  };
   /** Whether no building stands on the road out to a curve, or on the first metre of pavement behind it. */
   const clearOfBuildings=(c:KerbCorner)=>{
     const in1=c.arc.map(p=>{const k=Math.min(1,RADIUS.behind/c.radius);return {x:p.x+(c.centre.x-p.x)*k,z:p.z+(c.centre.z-p.z)*k}});
@@ -277,7 +295,7 @@ function* corners(location:Location):Steps<KerbCorner[]>{
         const ma=nearest(sa,c).at,mb=nearest(sb,c).at,la=upTo(sa.line,ma),lb=upTo(sb.line,mb);
         if(along(la)>sa.most||along(lb)>sb.most)continue;
         const got=curve(c,r,edge(c,ma,r),edge(c,mb,r),[...la.reverse(),...lb.slice(1)],at,acute?Math.max(pave,RADIUS.behind):pave,a.road,own);
-        if(got&&(acute?clearOfBuildings(got)&&clearOfThings(got):behind(got))&&apart(got)){lay(got);break}
+        if(got&&(acute?clearOfBuildings(got)&&clearOfThings(got)&&clearOfPeople(got):behind(got))&&apart(got)){lay(got);break}
       }
     });
   }
@@ -300,7 +318,7 @@ function* corners(location:Location):Steps<KerbCorner[]>{
       const ma=nearest(sa,c).at,mb=nearest(sb,c).at,la=upTo(sa.line,ma),lb=upTo(sb.line,mb);
       if(along(la)>sa.most||along(lb)>sb.most)continue;
       const got=curve(c,r,edge(c,ma,r),edge(c,mb,r),[...la.reverse(),...lb],at,pave,a.road,own);
-      if(got&&(between>BLUNT?behind(got):clearOfBuildings(got)&&clearOfThings(got))&&(!island||goesOn(got))&&apart(got)){lay(got);break}
+      if(got&&(between>BLUNT?behind(got):clearOfBuildings(got)&&clearOfThings(got)&&clearOfPeople(got))&&(!island||goesOn(got))&&apart(got)){lay(got);break}
     }
   }
   // The inside of a bend, in one road or where one goes on as another: the sharpest point of each first, the others of the

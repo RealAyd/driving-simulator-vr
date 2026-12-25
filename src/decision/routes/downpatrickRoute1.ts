@@ -63,7 +63,7 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Cloonagh Road, left on to Flying Horse Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-24.0,423.7),
-      starts:[{actor:'cloonagh-left-car',at:p(-24.0,423.7),delay:0}],
+      starts:[{actor:'cloonagh-left-car',at:p(-12.4,458.6),delay:0}],
       endAt:p(-92.1,419.5),
       quiet:[{x:-51,z:387,radius:18},{x:-36,z:363,radius:14}],
       place:{

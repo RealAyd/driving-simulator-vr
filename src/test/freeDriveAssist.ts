@@ -24,7 +24,8 @@ export class FreeDriveAssist{
   private turnAt:number|null=null;
 
   constructor(private readonly net:RoadNetwork,private readonly parked:readonly KerbFootprint[],params:VehicleParams){
-    this.assist=new SteeringAssist([{x:0,z:0},{x:0,z:1}],params);
+    // (The assistance slows the car for the bends itself, brakeFor: each is taken at the speed it will have there, not cut early.)
+    this.assist=new SteeringAssist([{x:0,z:0},{x:0,z:1}],params,SLOWING);
   }
 
   /** Once a frame: the way ahead kept up to date. `speed` (m/s): a turning signalled is not one too near to slow for. */
@@ -39,7 +40,8 @@ export class FreeDriveAssist{
     const turning=onPath&&this.assist.length-along>TURN_AHEAD&&[4,8,12].some(d=>Math.abs(this.assist.turnBetween(along-TURN_BEHIND,along+d))>TURNING);
     if(signal!==this.signal&&!turning){this.signal=signal;this.spent=false}
     else if(this.turnAt!==null&&along>this.turnAt+15){this.spent=true;this.turnAt=null}
-    else if(this.assist.length-along>60&&onPath)return;
+    // (Nor is a way running short worked out again there: from halfway round, the new one left the turn half made too.)
+    else if(onPath&&(turning||this.assist.length-along>60))return;
     const turn=this.signal==='off'||this.spent?null:this.signal;
     // From where the car is; at the very end of a road (the map has the street carry on as another road that the
     // junctions do not join), from the road just ahead of the car instead.
@@ -130,6 +132,8 @@ export class FreeDriveAssist{
 const TURNING=.5,TURN_BEHIND=4,TURN_AHEAD=12;
 /** A turn of more than ROUND_TURN radians between ROUND_BEHIND metres back and ROUND_AHEAD on is driven at ROUND_SPEED (m/s). */
 const ROUND_TURN=1.75,ROUND_BEHIND=7,ROUND_AHEAD=5,ROUND_SPEED=3.4;
+/** The braking the car is taken to slow for a bend with (m/s²). */
+const SLOWING=1.5;
 /** The road just ahead carries on the car's way when it starts within about 60° of the car's heading (the cosine). */
 const CARRIES_ON=.5;
 /** A path starting more than this far ahead of the car (metres) is joined to the car. */

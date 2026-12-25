@@ -38,6 +38,11 @@ const ROOMS=[60,35,20] as const;
 /** And as far as this before the way comes to the end of a road (metres; a free drive's 90 s are 700 or so), or failing that less. */
 const WAYS=[900,600,220] as const;
 
+/** Within this far of the middle of its lane (metres). */
+const IN_LANE=.7;
+/** The middle of a one-way road's left-hand lane (metres left of the road's middle). */
+const leftLane=(r:Road)=>(r.lanes.count-1)*r.lanes.width/2;
+
 const lengthOf=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
 /** Points of a car's box, `room` wider all round (its ends, middle and between). */
 const outline=(p:Pose,wide:number,long:number)=>{
@@ -48,7 +53,9 @@ const outline=(p:Pose,wide:number,long:number)=>{
 /** Whether a car may stand at `pose` to begin a drive: wholly in its lane, not in a junction or a side road's mouth, on a
  * roundabout, a crossing, a painted island or just before traffic lights. */
 export function standsClear(l:Location,road:Road,pose:Pose):boolean{
-  const {x,z}=pose.position,half=roadHalfWidth(road),along=sampleRoad(road,x,z).along;
+  const {x,z}=pose.position,half=roadHalfWidth(road),{along,lateral}=sampleRoad(road,x,z);
+  // (One-way, more lanes than one: in the left-hand one, not on the line between them.)
+  if(road.oneway&&Math.abs(-lateral-leftLane(road))>IN_LANE)return false;
   if(!outline(pose,HALF_WIDTH+(half>=WIDE?ROOM:0),HALF_LENGTH).every(p=>surfaceAt(l,p.x,p.z)?.kind==='carriageway'))return false;
   const round=outline(pose,HALF_WIDTH,HALF_LENGTH+JUNCTION);
   for(const other of roadsNear(l.roads,x,z)){
@@ -90,7 +97,7 @@ export function* clearSteps(l:Location):Steps{
       if(road.oneway&&dir<0)continue;
       const p=pointAtAlong(road,along),away=Math.hypot(p.x-from.x,p.z-from.z);
       if(away>NEAR)continue;
-      const dx=p.direction.x*dir,dz=p.direction.z*dir,lane=road.oneway?0:road.lanes.count>=2?road.lanes.width/2:road.lanes.width*road.lanes.count/4;
+      const dx=p.direction.x*dir,dz=p.direction.z*dir,lane=road.oneway?leftLane(road):road.lanes.count>=2?road.lanes.width/2:road.lanes.width*road.lanes.count/4;
       places.push({road,dir,along,away,room:net.roomToJunction({road,dir,along}),wide:half>=WIDE,pose:{position:{x:p.x+dz*lane,y:0,z:p.z-dx*lane},heading:Math.atan2(dx,-dz)}});
     }
   }
