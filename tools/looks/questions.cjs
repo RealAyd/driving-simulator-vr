@@ -1,12 +1,12 @@
 // A picture of every question of a Scenarios route at the moment it is asked, on sheets to be looked at, and what the app
 // knew at that moment as a line of JSON each. How to run it and what to look for: README.md.
 //   NODE_PATH=$(npm root -g) node tools/looks/questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario,scenario]
-//     [--phone=side] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--longest=150] [--conditions=night]
+//     [--phone=side] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--panel] [--longest=150] [--conditions=night]
 const {chromium}=require('playwright');const {spawn}=require('child_process');
 const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync}=require('fs');const {join,resolve}=require('path');
 const o={},ids=[];
 for(let i=2;i<process.argv.length;i++){const a=process.argv[i];if(!a.startsWith('--')){ids.push(...a.split(',').filter(Boolean));continue}const [k,...v]=a.slice(2).split('=');o[k]=v.length?v.join('='):process.argv[i+1]&&!process.argv[i+1].startsWith('--')?process.argv[++i]:true}
-if(!ids.length||!o.out){console.log('questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario] [--base=url] [--phone=side] [--quality=desktop] [--passed=0] [--seed=1]');process.exit(2)}
+if(!ids.length||!o.out){console.log('questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario] [--base=url] [--phone=side] [--quality=desktop] [--passed=0] [--panel] [--seed=1]');process.exit(2)}
 const ROOT=resolve(__dirname,'../..'),VIDEO=join(ROOT,'tools/video'),out=resolve(o.out);process.chdir(ROOT);
 // The app as on a phone held upright; three pictures across a sheet, two rows, each cut where the question's panel begins
 // at its lowest (CUT of the picture's height; the whole picture is kept beside it).
@@ -33,17 +33,18 @@ const instant=()=>{
 
 async function shoot(browser,id,place,folder){
   const t0=Date.now();
-  const page=await (await browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:SCALE,isMobile:true,hasTouch:true})).newPage();
+  const page=await (await browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:SCALE})).newPage();
   let crashed=null,busy=0,quiet=Date.now();
   page.on('crash',()=>{crashed=new Error('the page crashed (out of memory?)')});
   page.on('pageerror',e=>say(id,'page error',String(e).slice(0,200)));
   page.on('request',()=>{busy++});for(const e of ['requestfinished','requestfailed'])page.on(e,()=>{busy--;quiet=Date.now()});
   const run=(f,a)=>{if(crashed)throw crashed;return page.evaluate(f,a)};
   const until=async(what,f,a,seconds=300)=>{const end=Date.now()+seconds*1000;while(!await run(f,a)){if(Date.now()>end)throw new Error(`waited ${seconds} s for ${what}`);await sleep(100)}};
+  // (Without touch: an upright phone with it is asked to turn, and the drive waits.)
   // (Chance is the same each time: a route taken again is the same drive, picture for picture.)
   await page.addInitScript({content:`${['pageClock.js','autopilot.js'].map(f=>readFileSync(join(VIDEO,f),'utf8')).join('\n')}
     {let a=${(+o.seed||1)>>>0};Math.random=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
-    try{localStorage.setItem('dp-visits-off','1');${o.conditions?`localStorage.setItem('dp-conditions','${String(o.conditions).replace(/[^a-z-]/g,'')}')`:''}}catch{}`});
+    try{localStorage.setItem('dp-visits-off','1');for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-scenario-view'])localStorage.setItem(k,'1');${o.conditions?`localStorage.setItem('dp-conditions','${String(o.conditions).replace(/[^a-z-]/g,'')}')`:''}}catch{}`});
   await page.goto(`${base}/?${new URLSearchParams({tiles:'0',passed:String(o.passed??0),quality:o.quality??'desktop',shadows:'1'})}`);
   await until('the app',()=>!!window.__drivingPractice);
   await run(r=>window.__drivingPractice.openDecision(r),id);
@@ -54,7 +55,7 @@ async function shoot(browser,id,place,folder){
   for(let i=0;i<600&&await run(()=>window.__drivingPractice.session()!=='running');i++){await run(()=>window.__clock.step(33));await sleep(10)}
   // (Under way: a scenario practised before the drive's own clock has begun stands still.)
   for(let i=0;i<200&&!await run(()=>window.__drivingPractice.simTime()>.5);i++)await run(()=>window.__clock.step(100));
-  await page.addStyleTag({content:HIDE});
+  if(!o.panel)await page.addStyleTag({content:HIDE});
   const loaded=Date.now()-t0,rows=[];let drawn=0;
   const about=place.def.challenges.map(c=>c.id).filter(c=>!o.only||String(o.only).split(',').includes(c));
   const cdp=await page.context().newCDPSession(page);
@@ -62,6 +63,7 @@ async function shoot(browser,id,place,folder){
   const picture=async()=>{
     const t=Date.now();
     await run(async()=>{const c=window.__clock;for(let i=0;i<14;i++)await c.step(100);c.drawing=true;await c.step(16);await c.step(16);c.drawing=false});
+    if(o.panel)await sleep(500);
     const n=rows.length+1,file=`${id}-${String(n).padStart(2,'0')}.jpg`;
     const s=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,clip:{x:0,y:0,width:W,height:H,scale:SCALE}});
     writeFileSync(join(folder,file),Buffer.from(s.data,'base64'));

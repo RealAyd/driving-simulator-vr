@@ -38,7 +38,7 @@ let apartBy=STRAIGHT;
 const near=(W,o)=>STRAIGHTS.has(family(o))&&stood.some(t=>t.f===family(o)&&dist(W.at(o.stops.at(-1)),t.at)<apartBy);
 const corners_=new Set(),surveys=[],every=new Map();
 // (All the ways there will be, first: the parked cars they squeeze by are taken out once, before anything is set up.)
-const waysOf=C=>[0,1,2,3].map(i=>loops(C,C.G,{want:i?Math.round(WAYS/2):WAYS,seed:(SEED+i)*7919,tries:WAYS*60}));
+const waysOf=C=>[0,1,2,3,4,5].map(i=>loops(C,C.G,{want:i?Math.round(WAYS/2):WAYS,seed:(SEED+i)*7919,tries:WAYS*60}));
 C=await clearWays(E,key,C,c=>waysOf(c).flat(),say);
 const batches=waysOf(C);
 function look(){

@@ -18,4 +18,10 @@ node tools/centres/sets/check.mjs worksop-3 worksop-4 [--part 1/3]             #
 5. `judge.mjs`: the set against the map, then driven, whole and each scenario alone. A scenario that fails is taken out and another put in; one that fails twice is not used again; a corner the car cuts, or a stretch where it runs over a line, is not driven again. No `shifts` but the one in to the kerb to pull up, and the published route's own at a corner the car leaves the road at without it: the planner keeps the car in its lane.
 6. `kinds.mjs`: the words. Every marking is one in the app already (`like`) with the names changed, and every direction one that is recorded.
 
+`check.mjs` runs what a reader used to look for too: words that do not fit who and what is there (`word_reads`), or name what is behind the car (`passed_names`); a direction still being said as its question comes (`said_late`); a wait over the middle of the road (`over_at_line`); people crossing aslant (`crossing_way`); a missing give way line (`give_way`). Give it a whole centre at once: most of its tools then start once for all the sets.
+
+What a person still reads: the pictures of every question (`tools/looks/README.md`), for what no number says, such as whoever is asked about hidden behind something.
+
+A set not made: `--only 10 --seed 5 --ways 120` looks at other ways round.
+
 `<scratch>/<centre>.log.json` has every try and why it failed. A scenario's key (the junction, the way through it, the road user) is what "the same scenario" means.
