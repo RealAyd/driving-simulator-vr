@@ -365,10 +365,11 @@ export function mouthLinePoint(m:JunctionMouth,row:number,left:number):Vec2&{dir
  * once, and marked once. (Traffic keeps both: each is the end of its own piece.) */
 export function sameLine(a:JunctionMouth,b:JunctionMouth):boolean{
   if(a.road.level!==b.road.level)return false;
-  const mid=(m:JunctionMouth)=>{const [from,to]=mouthLane(m);return mouthLinePoint(m,0,(from+to)/2)},p=mid(a),q=mid(b);
-  return Math.hypot(p.x-q.x,p.z-q.z)<ONE_LINE&&p.dir.x*q.dir.x+p.dir.z*q.dir.z>.9;
+  // (From kerb to kerb: one that only begins at the same place is a line of its own.)
+  const ends=(m:JunctionMouth)=>mouthLane(m).map(left=>mouthLinePoint(m,0,left)),p=ends(a),q=ends(b);
+  return p.every((e,i)=>Math.hypot(e.x-q[i]!.x,e.z-q[i]!.z)<ONE_LINE&&e.dir.x*q[i]!.dir.x+e.dir.z*q[i]!.dir.z>.9);
 }
-const ONE_LINE=2;
+const ONE_LINE=1.5;
 
 /** The line as it is painted, `row` metres back from the main road's edge, from one side of the lane to the other:
  * marks `mark` metres long with `gap` between them (none: one line all the way). */

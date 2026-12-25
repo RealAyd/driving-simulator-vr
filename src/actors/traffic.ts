@@ -175,6 +175,8 @@ const SPLIT_EASE=25;
 const MINI_EDGE=1;
 /** Two standing this long (seconds) at a junction with others going by: a knot, undone as one with all standing is. */
 const KNOT_WAIT=20;
+/** So much of a road past its last turning is a stub: nobody drives on to the end of it (metres). */
+const STUB_END=40;
 /** A road that begins this near another's end leads on from it (metres). */
 const NEAR_END=8;
 /** The shortest dead end a car turns into (metres, from the middle of the road it comes off): half that road, and the car clear
@@ -746,10 +748,10 @@ export class Traffic implements SimModule{
       // (Nor into a cul-de-sac behind another: it would stand in the mouth of it, behind the one parked at its end.)
       if((this.rand()<.3||back)&&(this.keepsGoing(e.road,e.dir)||!this.drivers.some(o=>o.car.visible&&o.leg.road===e.road))){a1=e.along;exit={road:e.road,dir:e.dir};break}
     }
-    // Where the road's own end leads nowhere, by the last side road off it that does: a car stood parked at the end, just past the
+    // Where the road's own end leads nowhere and is only a few metres on, by the last side road off it that does: a car stood parked at the end, just past the
     // turning, in front of the learner about to take it.
     if(!exit&&!bus&&!this.options.careful&&this.sideRoads.get(road)?.length&&!this.waysOn(this.probe(road,dir),kind).some(o=>roadLength(o.road)>=STANDING_ROOM||this.waysOn(this.probe(o.road,o.dir),kind).length>0)){
-      const last=this.sideRoads.get(road)!.filter(e=>(e.along-a0)*dir>10&&this.keepsGoing(e.road,e.dir)&&!this.closedTo(e.road,e.dir)&&!this.privateWay(e.road)).sort((p,q)=>dir*(q.along-p.along))[0];
+      const last=this.sideRoads.get(road)!.filter(e=>(e.along-a0)*dir>10&&(a1-e.along)*dir<STUB_END&&this.keepsGoing(e.road,e.dir)&&!this.closedTo(e.road,e.dir)&&!this.privateWay(e.road)).sort((p,q)=>dir*(q.along-p.along))[0];
       if(last){a1=last.along;exit={road:last.road,dir:last.dir}}
     }
     // At a roundabout bigger than a mini: from and to the ring's edge, not its middle line (the way round begins and
