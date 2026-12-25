@@ -1,5 +1,5 @@
 import type {Location,Road,SignalGroup,SignalStop,Vec2} from '../contracts';
-import {nearRoad,pointAtAlong,roadsNear,sampleRoad} from './roadGeometry';
+import {nearRoad,onOtherCarriageway,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad} from './roadGeometry';
 
 /**
  * One stop line for each way in at traffic lights. The map gives the lights a point each (or none: 10 m back from the junction)
@@ -77,7 +77,61 @@ export function oneStopLine(location:Location):void{
     if(first)s.group.stops=s.group.stops.filter(q=>q!==s.stop);
   }
   location.signals=location.signals.filter(g=>g.stops.length>0);
+  for(const g of location.signals)if(g.kind==='crossing'&&!g.studs)studded(location,g,roads);
 }
+
+/** Studs at least this far apart (metres), and this far where there is room; a line belongs to the other way's this far on at most. */
+const STUDS=2.4,STUDS_WIDE=3.2,PAIR=18;
+/** Lights in mid-road are for people crossing: where the map has no crossing at them, its studs go between the two ways' lines, or
+ * beyond the only one. Lines with no room between them (the map had both ways' lights at one point) are drawn back to make it. */
+function studded(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road>):void{
+  const spot=(s:SignalStop):Spot=>({road:roads.get(s.roadId)!,along:s.along,dir:s.dir}),out:NonNullable<SignalGroup['studs']>=[],done=new Set<SignalStop>();
+  for(const s of group.stops){
+    if(done.has(s))continue;
+    const here=place(spot(s));
+    if(location.crossings.some(c=>{const road=roads.get(c.roadId);if(c.kind!=='signal'||!road)return false;const q=pointAtAlong(road,c.along),x=q.x-here.at.x,z=q.z-here.at.z,on=x*here.dir.x+z*here.dir.z;return on>-3&&on<14&&Math.abs(x*here.dir.z-z*here.dir.x)<roadHalfWidth(roads.get(s.roadId)!)+1}))continue;
+    const gap=(o:SignalStop)=>{const q=place(spot(o));if(along(q.dir,here.dir)>-.8)return null;const x=q.at.x-here.at.x,z=q.at.z-here.at.z,on=x*here.dir.x+z*here.dir.z;return Math.abs(x*here.dir.z-z*here.dir.x)<4&&on>-PAIR/2&&on<PAIR?on:null};
+    const other=group.stops.filter(o=>!done.has(o)&&gap(o)!==null).sort((a,b)=>Math.abs(gap(a)!)-Math.abs(gap(b)!))[0];
+    done.add(s);if(other)done.add(other);
+    let between=other?gap(other)!:0;
+    if(other&&between<2*BEFORE_STUDS+STUDS){
+      const more=(BETWEEN-between)/2;
+      for(const q of [s,other]){const to=back(location,spot(q),more);q.mapped??=[{roadId:q.roadId,along:q.along}];q.roadId=to.road.id;q.along=to.along}
+      between=BETWEEN;
+    }
+    // (Forward from the line, on to the next piece of the road where this one ends: that way is back for traffic coming the other way.)
+    const line=spot(s),width=other?Math.max(STUDS,Math.min(STUDS_WIDE,between-2*BEFORE_STUDS)):STUDS_WIDE,middle=back(location,{...line,dir:line.dir>0?-1:1},other?between/2:BEFORE_STUDS+width/2);
+    out.push({roadId:middle.road.id,along:middle.along,width});
+  }
+  if(out.length)group.studs=out;
+}
+
+/** Zig-zags at lights in mid-road: so many marks of 2 m back from each line (the law has 2 to 18), clear of the cars parked beyond. */
+const MARKS=4,MARK=2,FROM_LINE=.3;
+/** One mark: which (from the line), its ends, and where along its road it is. */
+export interface ZigzagMark{mark:number;a:Vec2;b:Vec2;roadId:string;along:number}
+/** The zig-zags on the way to each line at lights in mid-road (none at a junction's): along both kerbs and the middle. They end
+ * before a junction. */
+export function lightZigzags(location:Location):Array<{id:string;stop:SignalStop;level:number;marks:ZigzagMark[]}>{
+  const roads=new Map(location.roads.map(r=>[r.id,r])),meet=meetings(location);
+  return location.signals.filter(g=>g.kind==='crossing').flatMap(g=>g.stops.flatMap((stop,i)=>{
+    const road=roads.get(stop.roadId);if(!road||!stop.line)return [];
+    const marks:ZigzagMark[]=[],from:Spot={road,along:stop.along,dir:stop.dir};
+    for(let m=0;m<MARKS;m++){
+      const ends=[0,1].map(k=>back(location,from,FROM_LINE+(m+k)*MARK)),[p,q]=ends.map(place) as [ReturnType<typeof place>,ReturnType<typeof place>],half=roadHalfWidth(ends[1]!.road);
+      // (No further where another road comes in, or this one ends.)
+      if(Math.hypot(p.at.x-q.at.x,p.at.z-q.at.z)<MARK*.8||meet.some(j=>Math.hypot(j.x-q.at.x,j.z-q.at.z)<half+2))break;
+      const middles=ends[1]!.road.oneway?Array.from({length:ends[1]!.road.lanes.count-1},(_,k)=>-half+(k+1)*ends[1]!.road.lanes.width):[0];
+      for(const line of [-half+.35,...middles,half-.35]){
+        const w=(middles.includes(line)?.15:.25)*(m%2?1:-1),to=({at,dir}:typeof p,off:number):Vec2=>({x:at.x-dir.z*off,z:at.z+dir.x*off}),a=to(p,line+w),b=to(q,line-w);
+        if(!onOtherCarriageway(location,(a.x+b.x)/2,(a.z+b.z)/2,ends[1]!.road.id,.3)||same(ends[1]!.road,location,(a.x+b.x)/2,(a.z+b.z)/2))marks.push({mark:m,a,b,roadId:ends[1]!.road.id,along:(ends[0]!.road===ends[1]!.road?(ends[0]!.along+ends[1]!.along)/2:ends[1]!.along)});
+      }
+    }
+    return marks.length?[{id:`${g.id}-${i}`,stop,level:road.level,marks}]:[];
+  }));
+}
+/** On the next piece of the same road, that is, not on another. */
+const same=(road:Road,location:Location,x:number,z:number)=>!!road.name&&roadsNear(location.roads,x,z).every(o=>o===road||o.name===road.name||sampleRoad(o,x,z).distance>roadHalfWidth(o)+.3);
 
 /** Two stops at one place are for the two ways along a road (metres); a junction is looked for this far from a stop, or this far where
  * people cross at it; and of two junctions the stop is for the one nearer by this much. Two ways' stops

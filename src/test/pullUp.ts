@@ -1,5 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {roadHalfWidth,sampleRoad} from '../world/roadGeometry';
+import {lightZigzags} from '../world/signalLines';
 
 /**
  * Pulling up on the left at the end of a mock test: where the car stopped, measured for the examiner (has it
@@ -52,6 +53,11 @@ export function junctionPoints(location:Location):Vec2[]{
 export const safeToStop=(location:Location,x:number,z:number,heading:number):boolean=>
   !judgePullUp(location,junctionsOf(location),[],x,z,heading).some(f=>f.key==='junction'||f.key==='zig-zags'||f.key==='bus-stop');
 
+/** This near the middle of a zig-zag mark the car is on it or beside it (metres). */
+const ON_ZIGZAG=2.6;
+const zigzagKnown=new WeakMap<Location['signals'],Vec2[]>();
+const zigzagsOf=(location:Location):Vec2[]=>{let z=zigzagKnown.get(location.signals);if(!z)zigzagKnown.set(location.signals,z=lightZigzags(location).flatMap(w=>w.marks.map(({a,b})=>({x:(a.x+b.x)/2,z:(a.z+b.z)/2}))));return z};
+
 export interface PullUpFault{key:string;severity:'minor'|'serious';text:string}
 
 /** The faults in where the car pulled up (none: a good place, close to the kerb). */
@@ -69,13 +75,15 @@ export function judgePullUp(location:Location,junctions:Vec2[],parked:Vec2[],x:n
     if(!road)continue;
     const s=sampleRoad(road,x,z);
     if(s.distance>roadHalfWidth(road)+1)continue;
-    // The zig-zag area: the marks either side (2 m each), or 15 m where they are not recorded (signal crossings).
-    const reach=c.width/2+(c.zigzagMarks>0?c.zigzagMarks*2:15);
-    if(Math.abs(s.along-c.along)<reach){
-      out.push({key:'zig-zags',severity:'serious',text:`Normal stops: stopped on the zig-zag lines of the ${c.kind==='zebra'?'zebra':'signal'} crossing on ${name} (an offence; it hides people crossing).`});
+    // The zig-zag area: the marks either side (2 m each).
+    if(c.kind==='zebra'&&Math.abs(s.along-c.along)<c.width/2+(c.zigzagMarks>0?c.zigzagMarks*2:15)){
+      out.push({key:'zig-zags',severity:'serious',text:`Normal stops: stopped on the zig-zag lines of the zebra crossing on ${name} (an offence; it hides people crossing).`});
       break;
     }
   }
+  // At lights in mid-road, where they are painted (none at a junction's: too near it to stop is said above).
+  if(zigzagsOf(location).some(m=>Math.hypot(m.x-x,m.z-z)<ON_ZIGZAG))
+    out.push({key:'zig-zags',severity:'serious',text:`Normal stops: stopped on the zig-zag lines of the signal crossing on ${name} (an offence; it hides people crossing).`});
   const fwd={x:Math.sin(heading),z:-Math.cos(heading)};
   for(const f of location.furniture){
     if(f.kind!=='bus-stop')continue;

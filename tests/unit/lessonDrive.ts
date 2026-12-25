@@ -253,6 +253,8 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
     const pull=()=>{
       const k=kerbPosition(location,x,z,car.heading),spot=k?Manoeuvre.kerbGapAhead(location,parked,k):null;
       if(!spot||!k||k.angle>.2||k.left>4.5)return false;
+      // (Past the lights first, if there are any on the way there.)
+      if(lines.some(l=>(l.line.kind==='lights'||l.line.kind==='crossing')&&l.s>s-3&&l.s<s+Math.abs(spot.start-k.along)+14))return false;
       const half=roadHalfWidth(k.road),to=spot.start+k.dir*12;
       const p=routeLanePath([{road:k.road,dir:k.dir,from:k.along,to}],parked).map(p=>{const a=sampleRoad(k.road,p.x,p.z).along,f=Math.min(1,Math.max(0,((a-spot.start)*k.dir-1)/8)),e=f*f*(3-2*f),q=pointAtAlong(k.road,a),lx=q.direction.z*k.dir,lz=-q.direction.x*k.dir,w=half-1.2;return {x:p.x+(q.x+lx*w-p.x)*e,z:p.z+(q.z+lz*w-p.z)*e}});
       const from=onAfter?null:s;follow(p,false);routeS=from===null?null:from+assist.length;glance('interior','left-door');signal('left',time+1.4);return true;
