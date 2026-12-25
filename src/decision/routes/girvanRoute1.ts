@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'piedmont-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(135.8,537.9)},when:{actor:'piedmont-right-car',at:p(144.6,480.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'piedmont-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(138.4,521.1)},when:{actor:'piedmont-right-car',at:p(144.6,480.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Piedmont Road.'}},
   'coalpots-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(624.1,861.3)},when:{actor:'coalpots-left-car',at:p(612.6,884.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Piedmont Road, at the edge of Coalpots Road.'}},
@@ -175,9 +175,9 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:136,z:538,radius:14},{x:145,z:480,radius:22},{x:128,z:624,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(133.4,561.8)},frame:{yaw:0,pitch:20},state:'On Glendoune Street.'},
-        centre:{pause:{kind:'stop',at:p(135.8,537.9)},when:{actor:'piedmont-right-car',at:p(144.6,480.2)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(138.4,521.1)},when:{actor:'piedmont-right-car',at:p(144.6,480.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Piedmont Road.'},
-        clear:{pause:{kind:'stop',at:p(135.8,537.9)},when:{actor:'piedmont-right-car',at:p(137.3,559.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(138.4,521.1)},when:{actor:'piedmont-right-car',at:p(137.3,559.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -201,13 +201,13 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The white car was coming along Glendoune Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The white car was coming along Dalrymple Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the white car coming along Glendoune Street towards you has priority over you turning right.'
+          explain:'Wait: the white car coming along Dalrymple Street towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -422,15 +422,15 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Old Street from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Vicarton Street from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Old Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The blue car coming along Vicarton Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Old Street from the right was close.'
+          explain:'Give way: the blue car coming along Vicarton Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -456,7 +456,7 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Bridge Street, right at the lights on to Knockcushan Street',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(179.1,-283.6),
+      instructAt:p(196.6,-334.7),
       starts:[],
       lights:p(166.6,-237.8),
       endAt:p(131.7,-222.3),

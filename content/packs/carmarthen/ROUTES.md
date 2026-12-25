@@ -12,7 +12,7 @@ Every road counted is on those traces; none has a second source.
 
 ## Priory Street and Bronwydd Road (scene `carmarthen-route-1`, 5.4 km)
 
-Carmarthen, Priory Street and Bronwydd Road: eight challenges on a loop from the test centre on Old Station Road: left at the lights on to Carmarthen Bridge, a signal crossing on Priory Street, pulling up and moving off on Abbey Mead, left at the Abergwili Road roundabout, right on to Bronwydd Road, back through the roundabout, and a signal crossing on Spilman Street.
+Carmarthen, Priory Street and Bronwydd Road: eight challenges on a loop from the test centre on Old Station Road: left at the lights on to Carmarthen Bridge, a signal crossing on Priory Street, pulling up and moving off on Abbey Mead, left at the Abergwili Road roundabout, right on to Bronwydd Road, right at the roundabout, and a signal crossing on Spilman Street.
 Departure 51.85597, -4.30227; return 51.85540, -4.30363.
 
 | # | Challenge | Road users | Right answer |
@@ -23,7 +23,7 @@ Departure 51.85597, -4.30227; return 51.85540, -4.30363.
 | 4 | Move off (51.86299, -4.29405) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Roundabout, left: Tanerdy at the Abergwili Road roundabout (51.86573, -4.28994) | A white car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 6 | Emerging right: Hafod Cwnin on to Bronwydd Road (51.86851, -4.28694) | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 7 | Roundabout, ahead: Bronwydd Road at the Abergwili Road roundabout (51.86589, -4.28958) | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 7 | Roundabout, turn right: Bronwydd Road at the Abergwili Road roundabout (51.86589, -4.28958) | A blue car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 8 | Pedestrian crossing (lights): Spilman Street (51.85649, -4.30425) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 
 **The mix.** Lights turning left (1), signal crossings (2, 8), the pull-up and move-off pair (3, 4), a large roundabout turning left (5) and again coming back (7), and emerging right (6). Not here: a right turn across traffic, emerging left, and a mini-roundabout as a challenge (the two on Priory Street are driven, but no road user there crosses the way of the car). 
