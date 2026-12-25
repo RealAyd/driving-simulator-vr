@@ -244,6 +244,9 @@ export function buildSky(scene:Scene):Mesh{
   showAsIs(m);
   m.backFaceCulling=false;
   m.fogEnabled=false;
+  // Behind everything, however far. (It is drawn before the place. The ground gives way in depth to what lies on it, the more the flatter
+  // it is seen: from some 200 m on it came to lie behind the dome, and far houses stood over a white strip.)
+  m.disableDepthWrite=true;
   sky.material=m;
   setSky(scene,'day');
   sky.isPickable=false;

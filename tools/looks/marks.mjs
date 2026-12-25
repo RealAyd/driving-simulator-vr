@@ -31,7 +31,7 @@ export async function marker(){
   const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),G=await E.L('/src/world/roadGeometry.ts');
   const {layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),F=await E.L('/src/decision/framing.ts'),{tallThings}=F;
   const {planSignalPoles}=await E.L('/src/world/signalLights.ts');
-  const {junctionMouths,mouthLane,mouthLinePoint}=await E.L('/src/world/junctionControls.ts');
+  const {junctionMouths,mouthLane,mouthLanes,mouthLinePoint}=await E.L('/src/world/junctionControls.ts');
   const {routeParking}=await E.L('/src/decision/plan.ts'),{TrafficSignals}=E;
   const route=id=>ALL_ROUTES.find(r=>r.id===id);
 
@@ -43,16 +43,17 @@ export async function marker(){
     const crossings=P.crossings.flatMap(c=>{const r=roads.get(c.roadId);if(!r)return [];const q=G.pointAtAlong(r,c.along);return [{x:q.x,z:q.z,road:r,along:c.along,half:c.width/2,giveWayOffset:c.giveWayOffset,kind:c.kind}]});
     /** The lines painted across a lane, as buildWorld.ts draws them: the middle of each, the way traffic goes over it, half its width. */
     const lines=[
-      ...junctionMouths(P).map(m=>{const [a,b]=mouthLane(m),q=mouthLinePoint(m,0,(a+b)/2);return {x:q.x,z:q.z,f:q.dir,half:(b-a)/2,what:m.kind==='stop'?'STOP line':'give way line'}}),
+      // (Lane by lane: along a roundabout's edge the line of the left-hand lane is metres from that of the right-hand one.)
+      ...junctionMouths(P).flatMap(m=>mouthLanes(m).map((left,_,all)=>{const [a,b]=mouthLane(m),q=mouthLinePoint(m,0,left);return {x:q.x,z:q.z,f:q.dir,half:(b-a)/2/all.length,what:m.kind==='stop'?'STOP line':'give way line'}})),
       ...P.junctions.flatMap(j=>G.waysIn(P,j).map(({road:r,x,z,direction:d})=>{const h=G.roadHalfWidth(r),v=r.oneway?0:-h/2;return {x:x-d.z*v,z:z+d.x*v,f:d,half:r.oneway?h:h/2,what:'give way line'}})),
       ...crossings.flatMap(c=>[-1,1].map(side=>{const q=G.pointAtAlong(c.road,c.along+side*(c.half+c.giveWayOffset)),d={x:-side*q.direction.x,z:-side*q.direction.z},h=G.roadHalfWidth(c.road);return {x:q.x+d.z*h/2,z:q.z-d.x*h/2,f:d,half:h/2,what:c.kind==='zebra'?'zebra\'s line':'stop line'}})),
-      ...new TrafficSignals(P).stops.map(q=>({x:q.lane.x,z:q.lane.z,f:axes(q.heading).f,half:1.6,what:'stop line'}))
+      ...new TrafficSignals(P).stops.map(q=>({x:q.lane.x,z:q.lane.z,f:axes(q.heading).f,half:q.reach-.9,what:'stop line'}))
     ];
     /** The painted line the learner's car is at: how far its nose is short of it (metres; negative: past it). */
     const toLine=b=>lines.flatMap(l=>{
       const {f}=axes(b.heading),nose=point(b,b.halfLength,0),dx=l.x-nose.x,dz=l.z-nose.z,to=dx*l.f.x+dz*l.f.z,aside=Math.abs(-dx*l.f.z+dz*l.f.x);
-      return f.x*l.f.x+f.z*l.f.z>.7&&aside<l.half+.5&&to>-6&&to<10?[{to:r2(to),what:l.what}]:[];
-    }).sort((a,b)=>Math.abs(a.to)-Math.abs(b.to))[0];
+      return f.x*l.f.x+f.z*l.f.z>.7&&aside<l.half+.5&&to>-6&&to<10?[{to:r2(to),what:l.what,aside}]:[];
+    }).sort((a,b)=>Math.abs(a.to)+a.aside-Math.abs(b.to)-b.aside)[0];
     /** Metres from the nearest crossing's striped ground (across the whole of its road). */
     const toCrossing=p=>Math.min(Infinity,...crossings.map(c=>{const s=G.sampleRoad(c.road,p.x,p.z);return Math.hypot(Math.max(0,Math.abs(s.along-c.along)-c.half),Math.max(0,s.distance-G.roadHalfWidth(c.road)-3))}));
     const on=p=>G.surfaceAt(P,p.x,p.z),surface=p=>on(p)?.kind??'off the road';

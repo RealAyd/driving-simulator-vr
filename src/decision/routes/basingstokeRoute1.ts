@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Brighton Hill, at the edge of Sullivan Road.'}},
   'hatch-warren-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(637.1,112.9)},when:{actor:'hatch-warren-car',at:p(629.4,141.8)},frame:{yaw:-45,pitch:20},
     state:'At the end of Sullivan Road, at the edge of Hatch Warren Way.'}},
-  'woods-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(190.8,744.5)},when:{actor:'woods-lane-ring-car',at:p(170.0,742.1)},frame:{yaw:-65,pitch:16},
+  'woods-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(190.1,744.4)},when:{actor:'woods-lane-ring-car',at:p(170.0,742.1)},frame:{yaw:-65,pitch:16},
     state:'At the give way line of the roundabout.'}},
   'brighton-way-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-202.8,-4.8)},lights:'red',when:{actor:'brighton-way-crossing-pedestrian',at:p(-174.1,-36.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Brighton Way, the crossing just ahead.'}},
@@ -247,8 +247,8 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:190,z:759,radius:18},{x:134,z:761,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(202.9,717.7)},frame:{yaw:0,pitch:22},state:'On Hatch Warren Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(190.8,744.5)},when:{actor:'woods-lane-ring-car',at:p(170.0,742.1)},frame:{yaw:-65,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(190.8,744.5)},when:{actor:'woods-lane-ring-car',at:p(194.5,775.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(190.1,744.4)},when:{actor:'woods-lane-ring-car',at:p(170.0,742.1)},frame:{yaw:-65,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(190.1,744.4)},when:{actor:'woods-lane-ring-car',at:p(194.5,775.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
