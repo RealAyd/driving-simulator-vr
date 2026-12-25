@@ -56,10 +56,16 @@ for(const n of wanted){
   const id=`${key}-${n}`,start=Date.now(),tries=[],apart=new Map();let good=null,sinceNew=0;
   for(let t=0;t<60&&!good;t++){
     const left=wanted.length-wanted.indexOf(n),knownLeft=new Set([...every.values()].filter(o=>o.known&&!used.has(o.key)&&!banned.has(o.key)).map(o=>o.key)).size;
+    // (Lights, crossings and roundabouts are few in most places: shared out, so the last sets have some too.)
+    const supply={};for(const o of every.values())if(!used.has(o.key)&&!banned.has(o.key))supply[family(o)]=(supply[family(o)]??0)+1;
+    const scarce=Object.keys(supply).filter(f=>supply[f]/left<1.3),rare={families:new Set(scarce),each:Math.max(1,Math.ceil(scarce.reduce((s,f)=>s+supply[f],0)/left))};
     let best=null;
     for(const size of [8,7]){
       for(const v of surveys){
-        const b=choose(v.W,v.offers,{count:size,used,banned,had,knownEach:knownLeft/left,exclude:apart.get(v.no)??new Set(),width:240});if(!b)continue;
+        // (Worked out again only where something about it has changed.)
+        const out=apart.get(v.no)??new Set(),stamp=`${n}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
+        v.best??={};if(v.best[size]?.stamp!==stamp)v.best[size]={stamp,b:choose(v.W,v.offers,{count:size,used,banned,had,knownEach:knownLeft/left,exclude:out,rare,width:180})};
+        const b=v.best[size].b;if(!b)continue;
         // (Its own streets, where there are others; and no longer than it need be.)
         // (A way much like another set's loses to one that is not, however good its scenarios.)
         const like=Math.max(0,...loopsDone.map(done=>v.round.legs.reduce((s,l)=>s+(done.has(`${l.road.id}|${l.dir}`)?Math.abs(l.to-l.from):0),0)/v.W.length)),sc=b.sc-12*like*like-.55*Math.max(0,v.W.length/1000-4)-(v.tried??0)*1.2;
@@ -70,7 +76,7 @@ for(const n of wanted){
     if(!best||best.size<8&&sinceNew<2&&batches.length){if(!batches.length){tries.push({why:'nothing left that fits'});break}look();sinceNew++;continue}
     const {v}=best;
     // (A corner on it has been eased since it was looked at: looked at again first.)
-    if(v.stale){v.stale=false;const now=survey(E,C,v.round,{carFrom:v.no});if(now){v.W=now.W;v.offers=now.offers.filter(o=>!isThere(v.W,o))}else v.offers=[];continue}
+    if(v.stale){v.stale=false;v.version=(v.version??0)+1;t--;const now=survey(E,C,v.round,{carFrom:v.no});if(now){v.W=now.W;v.offers=now.offers.filter(o=>!isThere(v.W,o))}else v.offers=[];continue}
     v.tried=(v.tried??0)+1;
     // Set up again with the car moved over where it waits too near the middle of its road.
     let W=v.W,chosen=best.b.l;const over=chosen.flatMap(o=>o.over?[{from:{x:o.over[0],z:o.over[1]},to:{x:o.over[2],z:o.over[3]},left:o.over[4]}]:[]),out=(keys,faults)=>{const set=apart.get(v.no)??new Set();keys.forEach(k=>{set.add(k);const c=(failed.get(k)??0)+1;failed.set(k,c);if(c>=2)banned.add(k)});apart.set(v.no,set);tries.push({way:v.no,size:best.size,faults})};

@@ -31,7 +31,9 @@ for(const id of ids){
     const left=l.filter(x=>!REASONS.some(([re])=>re.test(x)));note('review_sheet',r.ok&&!left.length,left);if(l.length>left.length)out.explained=l.filter(x=>!left.includes(x)).map(x=>`${x} (${REASONS.find(([re])=>re.test(x))[1]})`)}
   {const r=test('kerbClear',{KERB:id,OUT:tmp('kerb')}),k=fs.existsSync(tmp('kerb'))?JSON.parse(fs.readFileSync(tmp('kerb'),'utf8').trim().split('\n').at(-1)):null,kept=new Set((JSON.parse(fs.readFileSync('src/decision/kerbClear.json','utf8'))[k?.scene]??[]).map(String)),more=(k?.at??[null]).filter(p=>!kept.has(String(p)));note('kerbClear',r.ok&&!!k&&!more.length,more.map(p=>`a parked car in the way at ${p}`))}
   for(const [k,f,e] of [['vehicleWays','vehicleWays','WAYS'],['solidWays','solidWays','SOLID']]){const r=test(f,{[e]:id});note(k,r.ok,wrong(r.text))}
-  {const r=test('arrivals',{ARRIVALS:id,OUT:tmp('arrivals')}),p=run('python3',['-I','tools/centres/arrivals.py',tmp('arrivals'),'--all']),l=p.text.split('\n').filter(x=>/^ {2,}[\d.-]+ /.test(x)).map(x=>x.trim());note('arrivals',r.ok&&p.ok&&!l.length,l)}
+  {const r=test('arrivals',{ARRIVALS:id,OUT:tmp('arrivals')}),p=run('python3',['-I','tools/centres/arrivals.py',tmp('arrivals'),'--all']),l=p.text.split('\n').filter(x=>/^ {2,}[\d.-]+ /.test(x)).map(x=>x.trim());note('arrivals',r.ok&&p.ok&&!l.length,l);
+    // (Who each question is about is in the picture the app shows of it, clear of the panel, on a phone and a computer.)
+    const seen=fs.existsSync(tmp('arrivals'))?fs.readFileSync(tmp('arrivals'),'utf8').trim().split('\n').map(x=>JSON.parse(x)):[],lost=seen.flatMap(q=>Object.entries(q.picture??{}).filter(([,v])=>!v.now).map(([screen])=>`${q.challenge}/${q.stage}: not in the picture on a ${screen}`));note('in_picture',seen.length>0&&!lost.length,lost)}
   // Driven.
   {const r=test('decisionDrive.alone',{ALONE:id});note('alone',r.ok,wrong(r.text))}
   {const r=test('decisionDrive.centre',{ROUTES:id});note('drives',r.ok&&/6 passed/.test(r.text),wrong(r.text));fs.writeFileSync(tmp('drives.txt'),r.text)}

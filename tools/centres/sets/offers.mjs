@@ -93,6 +93,8 @@ export function offers(E,C,W,X){
     if(lights||!B||centre(B)&&!A)continue;
     const dir=m.goes>0?'right':'left',arms=armsAt(C,m.at,m.from.road.level).map(a=>({...a,rel:wrap(a.out-h)})),side=(lo,hi,ok)=>arms.filter(a=>a.rel>lo&&a.rel<hi&&ok(a)).sort((a,b)=>half(b.road)-half(a.road))[0];
     const mouth=C.mouths.map(q=>({q,o:W.near(q.at,Math.max(0,m.s-30),m.s+4)})).filter(q=>q.o&&q.o.d<2.2&&Math.abs(wrap(q.q.heading-W.head(q.o.s)))<40).sort((a,b)=>b.o.s-a.o.s)[0];
+    // (Lights or a crossing between where the car would wait and the road it takes: another question than the one asked.)
+    if(C.F.stops.some(q=>passes(W,q,3.4).some(s=>s>m.s-32&&s<m.s+15))||C.F.cross.some(q=>passes(W,q,q.half+1).some(s=>s>m.s-24&&s<m.s+15))){why(tag,'lights or a crossing in it');continue}
     const starting=turns[0]===m&&m.s<75,ahead=side(-38,38,a=>a.canOut);
     if(mouth){ // ---- out of a road that gives way
       if(Math.abs(m.goes)<50||mouth.q.kind==='stop')continue;
@@ -267,7 +269,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
   const bus=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position??f);
   for(let s=95;s<W.length-60;s+=9){
     const road=W.road(s),A=nameOf(road);if(!A||centre(A)||road.oneway||(road.speedLimitMph??30)>40||half(road)<2.6||W.road(s-55)?.name!==A||W.road(s+38)?.name!==A)continue;
-    if([-28,-14,0,14,28].some(k=>Math.abs(W.turned(s+k,8))>7)||turns.some(m=>m.s>s-64&&m.s<s+42))continue;
+    if([-28,-14,0,14,28].some(k=>Math.abs(W.turned(s+k,8))>7)||turns.some(m=>m.s>s-64&&m.s<s+52))continue;
     const P=W.at(s),clear=(a,b,room,both)=>!W.kerb.some(k=>{const q=W.near(k,s+a,s+b);return q&&q.s>s+a+.1&&q.s<s+b-.1&&q.d<room&&(both||q.across<0)});
     const feature=d=>C.F.cross.some(q=>dist(q,P)<d+8)||C.F.stops.some(q=>dist(q,P)<d+10)||C.F.minis.concat(C.F.rings).some(q=>dist(q,P)<q.r+d+12),mouth=(a,b)=>W.sides.some(q=>q.s>s+a&&q.s<s+b),cell=`${Math.round(P.x/70)},${Math.round(P.z/70)}|${Math.round(W.head(s)/90)}`;
     const left=W.left(s),gap=half(road)-left-.9;
@@ -304,7 +306,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
     if(half(road)>=2.7&&half(road)<4.2&&s>170&&s%27<9&&!feature(24)&&!mouth(-34,24)&&!bus.some(b=>dist(b,P)<30)&&clear(-62,40,11,true)&&straightOn(s-95,s+45)&&[-60,-45,40].every(k=>Math.abs(W.turned(s+k,8))<9)&&W.road(s-85)?.name===A){
       const off=half(road)-left-1.12,van={x:P.x+P.dz*off,z:P.z-P.dx*off},ask=s-51,stop=s-25,end=s+38,said=Math.max(4,ask-34),[who,colour]=nextCar(),id=`${slug(A)}-meeting`,actor=`${id}-car`,path=[];
       // (Down its own lane, the other side of the middle.)
-      const c=road.centreline;void c;for(let q=Math.min(W.length-3,s+105);q>Math.max(3,s-120);q-=3){const v=W.at(q),l=W.left(q);if(l===null)break;path.push({x:v.x-v.dz*(l+half(W.road(q))/2),z:v.z+v.dx*(l+half(W.road(q))/2)})}
+      const c=road.centreline;void c;for(let q=Math.min(W.length-3,s+105);q>Math.max(3,s-120);q-=3){const v=W.at(q),l=W.left(q);if(l===null)break;const h=half(W.road(q)),o=l+Math.max(h/2,Math.min(h-1.05,2.7-l));path.push({x:v.x-v.dz*o,z:v.z+v.dx*o})}
       const pc=cumOf(path),spot=q=>{const v=W.at(q),o=project(path,pc,v),p=at(path,pc,o.s);return {x:p.x,z:p.z}};
       if(path.length>60&&turns.every(m=>m.s<s-100||m.s>s+110)&&!W.kerb.some(k=>path.some(q=>dist(q,k)<k.halfWidth+1.3)))add({id,kind:'meeting',key:`meeting|${cell}`,said,stops:[ask,stop],end,parked:[[r1(van.x),r1(van.z),r1(W.head(s)),'van','#1e4a7a']],vanAt:s,
         challenge:{id,turn:'right',title:'Meeting traffic',where:`${cap(the(A))}, a van parked on your side`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[[actor,...pt(W.at(said)),0]],endAt:pt(W.at(end)),quiet:[[Math.round(P.x),Math.round(P.z),40],[Math.round(W.at(s+62).x),Math.round(W.at(s+62).z),36]],

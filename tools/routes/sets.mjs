@@ -13,6 +13,9 @@ import {build} from 'vite';
 
 const root=fileURLToPath(new URL('../..',import.meta.url)),DIR=path.join(root,'public/routes'),INDEX=path.join(root,'src/decision/sets/index.json');
 const [mode,...rest]=process.argv.slice(2);
+// (The unit tests keep what they last loaded, the list of files in content/sets with it: a set added since would be left
+// out of every check, which then passes with nothing looked at.)
+if(!mode)fs.rmSync(path.join(root,'node_modules/.vitest-cache'),{recursive:true,force:true});
 
 // (Bundled, then run: a few seconds, where loading 800 route files one by one takes fifteen.)
 const cache=fs.mkdtempSync(path.join(root,'node_modules/.routes-'));

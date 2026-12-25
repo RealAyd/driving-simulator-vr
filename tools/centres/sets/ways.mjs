@@ -24,7 +24,10 @@ export function measured(C,path){
   };
   // Where the app would ease the car over between two places (plan.ts shifted: each at the nearest point of the whole way):
   // on a road driven twice they can fall on two passes, and the car be moved over all the way between them.
-  W.spans=(a,b,s)=>{const p=W.near(a)?.s,q=W.near(b)?.s;return q>p&&q-p<60&&Math.abs(p-s)<45};
+W.spans=(a,b,s)=>{
+    const here=p=>{let n=0,last=-99,at=0;for(let i=1;i<path.length;i++){const u=path[i-1],v=path[i],dx=v.x-u.x,dz=v.z-u.z,t=Math.max(0,Math.min(1,((p.x-u.x)*dx+(p.z-u.z)*dz)/(dx*dx+dz*dz||1e-9)));if(Math.hypot(u.x+dx*t-p.x,u.z+dz*t-p.z)<1.4){if(cum[i]-last>12){n++;at=cum[i]}last=cum[i]}}return n===1?at:null};
+    const p=here(a),q=here(b);return p!==null&&q!==null&&q>=p&&q-p<60&&Math.abs(p-s)<45;
+  };
   // (Which 20 m squares it goes through: most of the map is nowhere near it.)
   const cells=new Set();for(const p of path){const x=Math.floor(p.x/20),z=Math.floor(p.z/20);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)cells.add(`${x+i},${z+j}`)}
   W.close=p=>cells.has(`${Math.floor(p.x/20)},${Math.floor(p.z/20)}`);
