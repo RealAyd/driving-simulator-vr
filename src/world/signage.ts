@@ -6,6 +6,7 @@ import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
+import {hides,lightViews,type LightView} from './lightView';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {toLine} from './roadParts';
 import {meetsRing,roundaboutRings} from './roundabouts';
@@ -104,6 +105,8 @@ const KEEP_LEFT=.45,KEEP_LEFT_BOTTOM=.75,BOLLARD=.2;
 const CHEVRON_HEIGHT=.6,CHEVRON_BOTTOM=.5;
 /** Its posts stand this far in from the island's kerb (metres): a car round the edge has its corners over it. */
 const CHEVRON_ROOM=.65;
+/** A sign is this much wider for the drivers who are to read the lights beyond it (metres each side). */
+const BESIDE_LIGHT=.15;
 /** Petrol station canopy: the depth of its edge fascia, and where the pump islands stand (share of its length out
  * from the middle; metres either side of the centre line). */
 export const CANOPY_FASCIA=.9,PUMP_ALONG=.32,PUMP_APART=1;
@@ -155,6 +158,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   const onPavement=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='pavement';
   /** No road within `room` of it on any side: at a bend or a corner the kerb is nearer than the road's width says. */
   const offRoad=(p:Vec2,room:number)=>[0,1,2,3,4,5,6,7].every(k=>surfaceAt(location,p.x+Math.cos(k*Math.PI/4)*room,p.z+Math.sin(k*Math.PI/4)*room)?.kind!=='carriageway');
+  // Not between the drivers coming to lights and the near one, nor right beside it as they see it (lightView.ts).
+  const views:LightView[]=location.signals.length?lightViews(location):[];
+  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number)=>views.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>0);
   const nearBuilding=nearBuildings(buildings),clearOfBuildings=(p:Vec2,margin:number)=>!nearBuilding(p,margin);
   const height=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.height??0;
   const post=(p:Vec2,h:number,radius:number):Post=>({x:p.x,z:p.z,y:height(p),height:h,radius});
@@ -194,7 +200,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const p=pointAtAlong(e.road,s.along);
       const c={x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral};
       const ends2=[-1,1].map(k=>({x:c.x+e.into.x*k*(width/2-.08),z:c.z+e.into.z*k*(width/2-.08)}));
-      if(![c,...ends2].every(p=>onPavement(p)&&clearOfBuildings(p,.5)&&clearOfFurniture(p,1)))continue;
+      if(![c,...ends2].every(p=>onPavement(p)&&clearOfBuildings(p,.5)&&clearOfFurniture(p,1))||hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT))continue;
       const y=height(c);
       plan.panels.push({id:`street-name-${plan.panels.length}`,face:{kind:'street-name',text},x:c.x,y:y+PLATE_BOTTOM+PLATE_HEIGHT/2,z:c.z,
         normal:left(e.into),width,height:PLATE_HEIGHT,twoSided:true,round:false,
@@ -221,7 +227,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
         const l=left(travel);
         const off=half+.55;
         const c={x:p.x+l.x*off,z:p.z+l.z*off};
-        if(!onPavement(c)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1.2))continue;
+        if(!onPavement(c)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1.2)||hidesLight(c,travel,DISC,DISC_BOTTOM,DISC_BOTTOM+DISC))continue;
         const y=height(c);
         plan.panels.push({id:`mini-roundabout-${j.id}-${road.id}`,face:{kind:'mini-roundabout'},x:c.x,y:y+DISC_BOTTOM+DISC/2,z:c.z,
           normal:{x:-travel.x,z:-travel.z},width:DISC,height:DISC,twoSided:false,round:true,
@@ -240,7 +246,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const p=at(back),l0=left(p.dir),l={x:l0.x*side,z:l0.z*side};
       for(const off of [half+.55,half+.9]){
         const c={x:p.x+l.x*off,z:p.z+l.z*off};
-        if(!onPavement(c)||!offRoad(c,.4)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1))continue;
+        if(!onPavement(c)||!offRoad(c,.4)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1)||hidesLight(c,p.dir,size,SIGN_BOTTOM,SIGN_BOTTOM+size))continue;
         // Not on a corner: well back from every other road's kerb, where a turning car could clip the post.
         if(location.roads.some(o=>o!==road&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+2.5))continue;
         const y=height(c);
@@ -259,6 +265,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     standing(`${m.id}-sign`,{kind:m.kind},m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8],m.kind==='stop'?OCTAGON:TRIANGLE,
       m.kind==='stop'?'octagon':'triangle-down',`${m.kind==='stop'?'STOP':'GIVE WAY'} at the ${m.road.name??m.road.id} mouth`);
   }
+  const SPEED_BACK=[4,6,8,10,12,15,18,22];
   // Speed limit signs where one road runs on into another with a different mapped limit, facing traffic entering it
   // (both sides of the road on a two-way road, as terminal signs are).
   for(const road of location.roads){
@@ -275,8 +282,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const enter=(back:number)=>{const p=pointAtAlong(road,atEnd?length-back:back);return {x:p.x,z:p.z,dir:atEnd?{x:-p.direction.x,z:-p.direction.z}:p.direction}};
       const face:SignFace={kind:'speed-limit',mph};
       const why=`${mph} mph from ${before.speedLimitMph} mph on ${road.name??road.id}`;
-      standing(`speed-${road.id}-${atEnd?'end':'start'}-l`,face,road,enter,[4,6,8,10,12],DISC,'round',why);
-      if(!road.oneway)standing(`speed-${road.id}-${atEnd?'end':'start'}-r`,face,road,enter,[4,6,8,10,12],DISC,'round',why,-1);
+      standing(`speed-${road.id}-${atEnd?'end':'start'}-l`,face,road,enter,SPEED_BACK,DISC,'round',why);
+      if(!road.oneway)standing(`speed-${road.id}-${atEnd?'end':'start'}-r`,face,road,enter,SPEED_BACK,DISC,'round',why,-1);
     }
   }
   // School warning signs (children going to or from school) on each approach to a school's frontage.
