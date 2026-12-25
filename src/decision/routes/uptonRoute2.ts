@@ -113,11 +113,11 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'Look left too before you go: someone may be overtaking towards you, or walking across the way out.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The van had gone by and Arrowe Park Road was clear: this was the time to go.'}}
+              message:'The van had gone by and your side of Arrowe Park Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the van had gone by and Arrowe Park Road was clear.'
+          explain:'Look right and left again, then go: the van had gone by and your side of Arrowe Park Road was clear.'
         }
       ]
     },
@@ -134,7 +134,7 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, and the approach to it.
       quiet:[{x:-338,z:-52,radius:22},{x:-338,z:-25,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-338.1,-25.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-338.1,-25.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-339.2,-45.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-336.8,-52.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-339.2,-45.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-342.6,-52.5)},frame:{yaw:0,pitch:30},
@@ -271,7 +271,7 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Ford Road ahead.
       quiet:[{x:44,z:-251,radius:34},{x:90,z:-254,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-5.9,-253.1)},frame:{yaw:-15,pitch:28},state:'On Ford Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-5.9,-253.1)},frame:{yaw:-15,pitch:28},state:'On Ford Road.'},
         stopped:{pause:{kind:'stop',at:p(43.9,-250.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -444,7 +444,7 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(163.4,70.3),
       quiet:[{x:190,z:56,radius:32}],
       place:{
-        approach:{pause:{kind:'moving',at:p(222.1,32.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(222.1,32.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(205.1,44.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(205.1,44.6)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -512,7 +512,7 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // and the exit on to Arrowe Park Road south.
       quiet:[{x:-302,z:130,radius:12},{x:-314,z:108,radius:16},{x:-330,z:80,radius:18},{x:-318,z:165,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-279.3,122.5)},frame:{yaw:0,pitch:22},state:'Approaching the Upton roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-279.3,122.5)},frame:{yaw:0,pitch:22},state:'Approaching the Upton roundabout.'},
         line:{pause:{kind:'stop',at:p(-300.9,129.7)},when:{actor:'ring-car',at:p(-312.47,108.71)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-300.9,129.7)},when:{actor:'ring-car',at:p(-331.43,144.89)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },

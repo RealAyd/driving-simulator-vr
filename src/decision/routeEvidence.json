@@ -2617,12 +2617,13 @@
   ]
  },
  "stirling-1": {
-  "share": 0.83,
-  "known": 3,
+  "share": 0.88,
+  "known": 4,
   "challenges": [
    "clifford-mini",
    "lennox-right",
-   "wellgreen-lights"
+   "wellgreen-lights",
+   "wellgreen-right"
   ]
  },
  "wrexham-1": {

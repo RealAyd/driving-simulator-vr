@@ -64,21 +64,19 @@ async function openExercise(page:Page){
   await page.click('#viewer-details > summary');
 }
 
-/**
- * The input check: remap each control to this controller's layout, press each once, Done.
- * `slowScene`: when frames are slow (a full route, or a busy machine) a remap press can also count as working.
- */
-async function checkController(page:Page,slowScene=false){
+/** The input check: remap each control to this controller's layout, press each once, Done. */
+async function checkController(page:Page){
   await unplug(page,true);
   await page.click('#controller-check-open');
   await expect(page.locator('#controller-raw')).toContainText('Test controller (odd layout)');
   for(const [action,index] of Object.entries(LAYOUT)){
+    // (Off until every control has been shown to work. The press that sets one shows it too, so before each is set.)
+    await expect(page.locator('#controller-done')).toBeDisabled();
     await page.click(`[data-remap="${action}"]`);
     await pad(page,index,true);
     await expect(page.locator('#controller-actions tr',{hasText:''}).filter({has:page.locator(`[data-remap="${action}"]`)})).toContainText(`button ${index}`);
     await pad(page,index,false);
   }
-  if(!slowScene)await expect(page.locator('#controller-done')).toBeDisabled();
   // Press each one until the check has seen it (the controller is read once per frame).
   for(const [action,index] of Object.entries(LAYOUT)){
     await pad(page,index,true);
@@ -365,7 +363,7 @@ test('G10: mock test in the headset: the tell me question and its answers are sh
   await expect(page.locator('#busy')).toBeHidden({timeout:300_000});
   await openSettings(page);
   await page.click('#viewer-details > summary');
-  await checkController(page,true);
+  await checkController(page);
   await page.click('#viewer-drive');
   await expect.poll(()=>read(page,'viewer().mode')).toBe('driving');
   await look(page,0,0);
@@ -393,7 +391,7 @@ test('G10: mock test in the headset: the tell me question and its answers are sh
 test('G10: steering in the headset: chosen on the controller screen or with Signal left/right before the start and while paused; the stick steers, also from behind the car (Change view); settings say they are saved',async({page})=>{
   await wearPhone(page);
   await openExercise(page);
-  await checkController(page,true);
+  await checkController(page);
   await expect(page.locator('#viewer-status')).toContainText('✓ Controller settings saved on this phone for Test controller (odd layout)');
   // Back on the controller screen: what is saved is listed, and each change says it was saved.
   await page.click('#controller-check-open');
@@ -458,7 +456,7 @@ test('G10: a controller checked before: Done is ready straight away; on the scre
   test.setTimeout(400_000);
   await wearPhone(page);
   await openExercise(page);
-  await checkController(page,true);
+  await checkController(page);
   // Back to the settings: its saved controls loaded and already shown to work, so Done is ready.
   await page.click('#controller-check-open');
   await expect(page.locator('#controller-done')).toBeEnabled();

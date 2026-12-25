@@ -203,7 +203,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the red car had gone off along Lingard Lane.'
+          explain:'Look right and left again, then go: the red car had gone round, clear of your way.'
         }
       ]
     },
@@ -218,7 +218,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-174.2,-3),
       quiet:[{x:-160,z:-45,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-137.4,-95.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-137.4,-95.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(-150.2,-63.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-150.2,-63.4)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -286,7 +286,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Brinnington Road just past it; then the mouth of Brindale Road.
       quiet:[{x:-256,z:160,radius:26},{x:-236,z:122,radius:20},{x:-268,z:186,radius:14},{x:-370,z:316,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-238.2,127.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-238.2,127.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-251.4,154.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-254.4,160.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-251.4,154.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-259.4,157.7)},frame:{yaw:0,pitch:30},

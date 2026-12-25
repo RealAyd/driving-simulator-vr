@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'foots-cray-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(58.2,-578.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Foots Cray lights. They are red.'}},
   // (At the line: the roundabout's island and the slip road's bank hide the traffic coming round until there.)
-  'crittalls-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-322.3,-55.5)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'crittalls-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-318.9,-54.6)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of Crittall\'s Corner.'}},
   'sevenoaks-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-364.4,123.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-369.6,148.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Sevenoaks Way. The lights are red.'}},
@@ -63,7 +63,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Kept on Cray Road's one-lane way down to Crittall's Corner (the lane path takes the far lane of the three at the
   // roundabout too early, over the kerb); pulled in to the kerb on Midfield Way, past the bus stop (no cars parked along
   // it: room for the cyclist to pass); kept wide of the kerb turning left out of Midfield Way and right into the way in.
-  shifts:[{from:p(-320.3,-88.6),to:p(-324.9,-66.3),left:2.2},{from:p(-456.5,450.8),to:p(-474.3,452.2),left:.5},
+  shifts:[{from:p(-323.3,-58.2),to:p(-321.5,-50.5),left:3.5},{from:p(-320.3,-88.6),to:p(-324.9,-66.3),left:2.2},{from:p(-456.5,450.8),to:p(-474.3,452.2),left:.5},
     {from:p(-368,442.5),to:p(-358.6,439.1),left:-.5},{from:p(284.9,-454.6),to:p(293,-461),left:-.35}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},
@@ -155,7 +155,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Cray Road, where the car goes.
       quiet:[{x:12,z:-610,radius:30},{x:-10,z:-585,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(58.2,-578.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(58.2,-578.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(25,-605.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(25,-605.6)},lights:'red',frame:{yaw:-30,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -223,8 +223,8 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-300,z:58,radius:16},{x:-335,z:68,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-319.8,-90.4)},frame:{yaw:0,pitch:22},state:'Coming down Cray Road, Crittall\'s Corner ahead.'},
-        line:{pause:{kind:'stop',at:p(-322.3,-55.5)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-322.3,-55.5)},when:{actor:'ring-car',at:p(-296.6,-33)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-318.9,-54.6)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-318.9,-54.6)},when:{actor:'ring-car',at:p(-296.6,-33)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -290,7 +290,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-366,z:146,radius:20},{x:-364,z:120,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-364.4,123.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-364.4,123.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-365.9,139.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-367.6,148.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-365.9,139.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-362.6,147.7)},frame:{yaw:0,pitch:30},
@@ -544,7 +544,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The way in, Maidstone Road ahead, where the oncoming grey car comes from, and the junction.
       quiet:[{x:292,z:-445,radius:20},{x:258,z:-465,radius:26},{x:222,z:-483,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(314.6,-419.6)},frame:{yaw:0,pitch:20},state:'On Maidstone Road at 30 mph, the test centre\'s way in ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(314.6,-419.6)},frame:{yaw:0,pitch:20},state:'On Maidstone Road, the test centre\'s way in ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(289.6,-444.2)},when:{actor:'oncoming-car',at:p(250.2,-469.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(289.6,-444.2)},when:{actor:'oncoming-car',at:p(317.1,-422.1)},frame:{yaw:-30,pitch:32},

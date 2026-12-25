@@ -2,14 +2,20 @@ name: Simulator checks
 
 on:
   push:
-    paths: ['src/**','sim/**','content/**','public/**','tests/**','package.json','package-lock.json','tsconfig.json','playwright.config.ts','vitest.config.ts','.github/workflows/sim-ci.yml']
+    paths: ['src/**','server/**','sim/**','content/**','public/**','tests/**','package.json','package-lock.json','tsconfig.json','playwright.config.ts','vitest.config.ts','.github/workflows/sim-ci.yml']
   pull_request:
 
 permissions:
   contents: read
 
+# A newer push to a branch replaces the checks of the one before. Where everybody's work comes together the running ones finish.
+concurrency:
+  group: simulator-checks-${{github.ref}}
+  cancel-in-progress: ${{github.ref!='refs/heads/main'&&github.ref!='refs/heads/claude/realism'}}
+
 jobs:
-  check:
+  # Every unit test but the whole drives: the first answer, in a few minutes.
+  unit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,17 +25,63 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      - run: npx vitest run --exclude '**/decisionDrive.*' --exclude '**/node_modules/**'
+        env:
+          MONGO_TESTS: '1'
+      - run: node --test tests/migration.test.mjs
+
+  # The whole drives of the scenario sets, by what is on the road. The last takes all that the others do not name.
+  # (Four machines for most of an hour: for a branch of its own, where the work comes together. There are 20 machines.)
+  drives:
+    if: github.event_name=='pull_request'||github.ref=='refs/heads/main'||github.ref=='refs/heads/claude/realism'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tests: ['pattern 4\b','pattern 14\b','Skip ahead','^(?!.*(pattern 4\b|pattern 14\b|Skip ahead))']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run tests/unit/decisionDrive -t "$TESTS"
+        env:
+          TESTS: ${{matrix.tests}}
+
+  # The app in a browser: whatever the unit tests say, and side by side.
+  browser:
+    if: github.event_name=='pull_request'||github.ref=='refs/heads/main'||github.ref=='refs/heads/claude/realism'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1,2,3,4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - run: npx vite build --config sim/vite.config.ts
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
-      # The preview build is kept as an artifact only. This workflow never
-      # deploys and never touches the production site.
+      - run: npx playwright test --shard=${{matrix.shard}}/4
+      # Kept as artifacts only. This workflow never deploys and never touches the production site.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: simulator-preview
-          path: |
-            dist-sim
-            test-results
+          name: browser-results-${{matrix.shard}}
+          path: test-results
           retention-days: 14
+
+  # One answer for all of it.
+  check:
+    needs: [unit,drives,browser]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$RESULT" = false
+        env:
+          RESULT: ${{contains(needs.*.result,'failure')||contains(needs.*.result,'cancelled')}}

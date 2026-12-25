@@ -60,9 +60,10 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
     {from:p(257.8,481.2),to:p(266.0,481.9),left:.5},
     // Off the roundabout on the way back, a tight left between the pavement's corner and the bollard on Springhill
     // Parkway's splitter: wide round the ring (toward the island), then to the left of the way off.
-    {from:p(276.0,496.9),to:p(271.0,490.0),left:-1.4},{from:p(264.0,483.7),to:p(257.6,483.4),left:1.2}
+    {from:p(276.0,496.9),to:p(271.0,490.0),left:-1.4},{from:p(264.0,483.7),to:p(257.6,483.4),left:1.2},
+    // Pulled in to the kerb on Westerhouse Road, past the bus stop.
+    {from:p(346,-355.1),to:p(339.7,-356.5),left:.35}
   ],
-  // (No pull-in to the kerb for the stop on Westerhouse Road: the car stops in its lane, and the blue car goes out round it.)
   actors:[
     {id:'parkway-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(PARKWAY_CAR)},
     {id:'lights-cyclist',name:'cyclist',colour:'#15803d',speed:5,kind:'cyclist',waits:true,path:pts(LIGHTS_CYCLIST)},
@@ -193,14 +194,14 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       title:'Pulling up on the left',
       where:'Westerhouse Road, past Easterhouse Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(411.4,-340.3),
+      instructAt:p(409.5,-340.8),
       starts:[],
       selfCancel:false,
-      endAt:p(341.7,-356.1),
-      quiet:[{x:342,z:-356,radius:40},{x:375,z:-349,radius:30}],
+      endAt:p(339.7,-356.5),
+      quiet:[{x:340,z:-356,radius:40},{x:373,z:-349,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(370.8,-349.5)},frame:{yaw:-15,pitch:28},state:'On Westerhouse Road at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(341.7,-356.1)},frame:{yaw:20,pitch:30},state:'Stopped at the side of the road.'}
+        approach:{pause:{kind:'moving',at:p(368.8,-349.9)},frame:{yaw:-15,pitch:28},state:'On Westerhouse Road.'},
+        stopped:{pause:{kind:'stop',at:p(339.7,-356.5)},frame:{yaw:20,pitch:30},state:'Stopped at the side of the road.'}
       },
       stages:[
         {
@@ -249,17 +250,17 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       title:'Moving off',
       where:'Westerhouse Road, from the side of the road',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(341.7,-356.1),
-      starts:[{actor:'pass-car',at:p(341.7,-356.1),delay:0}],
-      endAt:p(318.4,-361.3),
+      instructAt:p(339.7,-356.5),
+      starts:[{actor:'pass-car',at:p(339.7,-356.5),delay:0}],
+      endAt:p(316.4,-361.7),
       // (And the side roads on along Westerhouse Road to Bogbain Road, kept clear until the car is there: with traffic,
       // cars pulling out of Dubton Street and Aberdalgie Road came within touching distance of it.)
       quietUntil:p(-156.6,-468.2),
-      quiet:[{x:342,z:-356,radius:40},{x:375,z:-349,radius:30},{x:300,z:-366,radius:24},{x:266,z:-370,radius:18},{x:154,z:-404,radius:20},{x:57,z:-420,radius:22}],
+      quiet:[{x:340,z:-356,radius:40},{x:373,z:-349,radius:30},{x:300,z:-366,radius:24},{x:266,z:-370,radius:18},{x:154,z:-404,radius:20},{x:57,z:-420,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(341.7,-356.1)},when:{actor:'pass-car',at:p(359.7,-354.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(339.7,-356.5)},when:{actor:'pass-car',at:p(357.8,-355.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the side of the road.'},
-        clear:{pause:{kind:'stop',at:p(341.7,-356.1)},when:{actor:'pass-car',at:p(318.4,-361.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(339.7,-356.5)},when:{actor:'pass-car',at:p(316.4,-361.7)},frame:{yaw:-170,pitch:26},
           state:'Still stopped at the side of the road.'}
       },
       stages:[

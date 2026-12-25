@@ -61,7 +61,7 @@ export const BODMIN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Out from the kerb round the tight left corner from Omaha Road on to Castle Canyke Road (the inside wheels crossed
   // the pavement there), pulled in to the kerb on St Nicholas Street, past St. Petroc's Close, and kept left of the
   // bollards on the splitter islands into the Launceston Road and Gilbert Road roundabouts on Priory Road.
-  shifts:[{from:p(-237.2,92),to:p(-244.6,72.2),left:-1.3},{from:p(-857.9,-515.3),to:p(-865.4,-554.6),left:.6},
+  shifts:[{from:p(-857.9,-515.3),to:p(-865.4,-554.6),left:.6},
     {from:p(-409.2,-580.4),to:p(-393.4,-574.2),left:.6},{from:p(-277.5,-510.4),to:p(-258,-506.1),left:1},
     // (Off the Turf Street mini-roundabout on to Priory Road, in its lane clear of the island at its mouth.)
     {from:p(-368.9,-556.9),to:p(-356.8,-545.7),left:.6}],
@@ -278,7 +278,7 @@ export const BODMIN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of St. Petroc's Close behind.
       quiet:[{x:-866,z:-554,radius:34},{x:-846,z:-466,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-856.9,-510.4)},frame:{yaw:-15,pitch:28},state:'On St Nicholas Street at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-856.9,-510.4)},frame:{yaw:-15,pitch:28},state:'On St Nicholas Street.'},
         stopped:{pause:{kind:'stop',at:p(-866,-554.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -387,7 +387,7 @@ export const BODMIN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the mouth of Church Lane past it.
       quiet:[{x:-695,z:-792,radius:22},{x:-726,z:-796,radius:18},{x:-662,z:-793,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-731.6,-796.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-731.6,-796.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-702.8,-793.8)},lights:'red',when:{actor:'priory-pedestrian',at:p(-695.3,-790.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-702.8,-793.8)},lights:'red',when:{actor:'priory-pedestrian',at:p(-695,-797.6)},frame:{yaw:0,pitch:30},
@@ -524,7 +524,7 @@ export const BODMIN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // just behind where the white car starts (in traffic, a car turning there met it when it came out of Respryn Road).
       quiet:[{x:132,z:808,radius:20},{x:95,z:810,radius:26},{x:124,z:780,radius:20},{x:56,z:818,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(168.6,802.3)},frame:{yaw:0,pitch:20},state:'On Carminow Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(168.6,802.3)},frame:{yaw:0,pitch:20},state:'On Carminow Road.'},
         centre:{pause:{kind:'stop',at:p(139.3,808.4)},when:{actor:'oncoming-car',at:p(101.9,808.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Normandy Way.'},
         clear:{pause:{kind:'stop',at:p(139.3,808.4)},when:{actor:'oncoming-car',at:p(166.2,800.2)},frame:{yaw:-40,pitch:32},

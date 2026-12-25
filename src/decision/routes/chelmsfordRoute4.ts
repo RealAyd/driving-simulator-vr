@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Odeon Roundabout.'}},
   'van-diemans-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1007.2,-77.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Van Dieman\'s Road, the signal crossing just ahead, at red.'}},
-  'princes-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(800.2,189.8)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'princes-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Princes Road roundabout.'}},
   'princes-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',when:{actor:'princes-pedestrian',at:p(350.6,444.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Princes Road, the signal crossing just ahead, at red.'}},
@@ -192,7 +192,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-190.8,z:-143.4,radius:16},{x:-211.4,z:-126.6,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-212.9,-125.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-212.9,-125.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-198.3,-138.9)},lights:'red',when:{actor:'southborough-pedestrian',at:p(-192.6,-145.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-198.3,-138.9)},lights:'red',when:{actor:'southborough-pedestrian',at:p(-187.3,-139.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -325,7 +325,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:1004.7,z:-78.5,radius:16},{x:1020.2,z:-100.9,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(1008.1,-87.9)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1007.2,-77.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(1008.1,-87.9)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(999.8,-80.8)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -391,8 +391,8 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:778.7,z:200.3,radius:24},{x:755,z:160,radius:16},{x:815,z:245,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(811.5,171)},frame:{yaw:0,pitch:22},state:'On Princes Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(800.2,189.8)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(800.2,189.8)},when:{actor:'princes-car',at:p(809.6,226.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(809.6,226.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -458,7 +458,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:350.3,z:443.6,radius:16},{x:376.5,z:431,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(378.3,430)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(360.2,438.7)},lights:'red',when:{actor:'princes-pedestrian',at:p(350.6,444.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(360.2,438.7)},lights:'red',when:{actor:'princes-pedestrian',at:p(348.2,438.6)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },

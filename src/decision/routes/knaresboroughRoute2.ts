@@ -158,7 +158,7 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       // Where the pedestrian crosses, in front of the stop line, and Wetherby Road behind the car.
       quiet:[{x:121,z:108,radius:4},{x:150,z:132,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(166.9,148.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the York Road lights on Wetherby Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(166.9,148.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the York Road lights on Wetherby Road.'},
         line:{pause:{kind:'stop',at:p(126.1,116.2)},lights:'red',when:{actor:'york-pedestrian',at:p(122.4,110.9)},frame:{yaw:-30,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(126.1,116.2)},lights:'red',when:{actor:'york-pedestrian',at:p(126.1,109.0)},frame:{yaw:-30,pitch:30},state:'Still at the lights.'}
       },
@@ -224,7 +224,7 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-317.4,48.6),
       quiet:[{x:-292.5,z:59,radius:6},{x:-268,z:72,radius:18},{x:-316,z:48,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-245.1,82.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the King James Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-245.1,82.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the King James Road lights.'},
         line:{pause:{kind:'stop',at:p(-288.1,63.7)},lights:'red',when:{actor:'king-james-pedestrian',at:p(-293,58.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-288.1,63.7)},lights:'red',when:{actor:'king-james-pedestrian',at:p(-290.7,53.7)},frame:{yaw:0,pitch:30},
@@ -473,11 +473,11 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
             {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
               message:'Look right too before you go: at a mini-roundabout the traffic from the right has priority.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone off along Stockwell Lane behind you and nothing more was coming: this was the time to go.'}}
+              message:'The blue car had gone round, clear of your way, and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look left and right again, then go: the blue car had gone round and off along Stockwell Lane behind you.'
+          explain:'Look left and right again, then go: the blue car had gone round, clear of your way.'
         }
       ]
     },

@@ -58,11 +58,9 @@ export const STILL_IN_ROAD:ReadonlySet<string>=new Set([
   'gateshead-1/wellington-pedestrian/held',
   'gillingham-1/sovereign-lights/clear',
   'gillingham-2/london-road-lights/clear',
-  'glasgow-anniesland-1/anniesland-pedestrian/held',
   'golspie-1/main-pedestrian/held',
   'goodmayes-london-1/goodmayes-lights/clear',
   'goodmayes-london-1/high-road-crossing/clear',
-  'grantham-somerby-2/wharf-road-lights/clear',
   'guildford-1/moorfield-lights/clear',
   'halifax-1/pellon-new-pedestrian/held',
   'heysham-1/rothesay-pedestrian/held',
@@ -97,7 +95,6 @@ export const STILL_IN_ROAD:ReadonlySet<string>=new Set([
   'southport-liverpool-1/scarisbrick-pedestrian/held',
   'tilbury-2/dock-road-zebra/clear',
   'tottenham-1/wilbury-crossing/clear',
-  'tottenham-2/a10-lights/clear',
   'trowbridge-1/county-way-crossing/clear',
   'upton-1/ford-road-lights/clear',
   'uxbridge-london-2/rockingham-zebra/clear',
@@ -244,6 +241,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'newport-isle-of-wight-1/river-mini/approach',
   'norris-green-liverpool-1/east-lancs-lights/approach',
   'norris-green-liverpool-2/broad-lane-left/approach',
+  'norris-green-liverpool-2/lorenzo-lights/approach',
   'northallerton-1/high-street-crossing/approach',
   'northallerton-1/link-lights/approach',
   'northampton-1/mill-lane-crossing/approach',
@@ -269,6 +267,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'rhyl-1/vale-crossing/approach',
   'rochdale-manchester-1/milnrow-crossing/approach',
   'rothesay-1/castle-left/approach',
+  'rothesay-1/castle-right/approach',
   'scarborough-1/asquith-left/approach',
   'scunthorpe-1/frodingham-crossing/approach',
   'sheffield-handsworth-1/retford-crossing/approach',
@@ -312,4 +311,13 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'worksop-1/babbage-crossing/approach',
   'york-1/jockey-pedestrian/approach',
   'york-1/monks-cross-crossing/approach'
+]);
+/** The answer is to wait, and they are still walking up to the road: not stepping off the kerb, nor on the crossing. */
+export const NOT_YET_IN_ROAD:ReadonlySet<string>=new Set([
+  'atherton-manchester-2/test-centre-turn/approach',
+  'brentwood-1/leave-test-centre/footway',
+  'brentwood-2/test-centre-entry/approach',
+  'chadderton-2/eaves-crossing/approach',
+  'colchester-2/leave-test-centre/line',
+  'wood-green-london-2/lordship-lights/approach'
 ]);

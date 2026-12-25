@@ -23,7 +23,7 @@ Along Weavers Drive, up Haden Road, left into Orchard Road and right up Brown St
 
 **Not here**: emerging right, and a right turn across traffic away from lights. Mini-roundabouts are driven through (The Halve at Union Street, Stallard Street at Bythesea Road) but are not challenges: they come too close to the ones before.
 
-**Closer than 300 m**: moving off on Stallard Street and the crossing on Bythesea Road are 135 m apart. The streets before are one lane wide, where nobody could pass a car at the kerb, and nowhere wider is 300 m from the scenarios on both sides.
+**Closer than 300 m**: moving off on Stallard Street and the crossing on Bythesea Road are 147 m apart. The streets before are one lane wide, where nobody could pass a car at the kerb, and nowhere wider is 300 m from the scenarios on both sides.
 
 **Known junctions** (2 of 8): the Hilperton Road Roundabout (4) and the Union Street and Church Street lights (5).
 

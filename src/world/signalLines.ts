@@ -1,0 +1,123 @@
+import type {Location,Road,SignalGroup,SignalStop,Vec2} from '../contracts';
+import {pointAtAlong} from './roadGeometry';
+
+/**
+ * One stop line for each way in at traffic lights. The map gives the lights a point each (or none: 10 m back from the junction)
+ * and the people's crossing another, so a lane had two lines, or its only stop beyond the crossing, with the cars waiting on it.
+ * As on a real road (Traffic Signs Manual, chapter 6) everybody stops at one line, the first a driver comes to, clear of the
+ * crossing's studs, and nothing is painted beyond it. The stops themselves are put there: the paint (signalLights.ts), the poles,
+ * the traffic, the learner's car and the marking all go by them.
+ */
+
+/** The middle of the line is this far before the studs (metres): 1.7 m clear of the paint, on a bend too. */
+const BEFORE_STUDS=2;
+/** A stop is for a crossing this far beyond it, or this far before it (metres, along the road). */
+const BEYOND=12,BEFORE=25;
+/** With this much from the crossing to the next line (metres) a car can wait there clear of it: at a crossing with lights of its
+ * own, both lines stay. */
+const CAR_ROOM=5.5;
+/** Stops this close together on one way in are one (metres): along a street, and at a junction (the map often has one each side of
+ * its middle). */
+const SAME=8,TOGETHER=12;
+
+interface Spot{road:Road;along:number;dir:1|-1}
+const length=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
+const place=(s:Spot):{at:Vec2;dir:Vec2}=>{const p=pointAtAlong(s.road,s.along);return {at:{x:p.x,z:p.z},dir:{x:p.direction.x*s.dir,z:p.direction.z*s.dir}}};
+const along=(a:Vec2,b:Vec2)=>a.x*b.x+a.z*b.z;
+
+/** The road carried on the way traffic came from, at the end of a piece of it: the one that joins there and runs straight on. */
+function before(location:Location,s:Spot):Spot|null{
+  const end=s.dir>0?s.road.centreline[0]!:s.road.centreline.at(-1)!,here=place({...s,along:s.dir>0?0:length(s.road)}).dir;
+  let best:{spot:Spot;straight:number}|null=null;
+  for(const road of location.roads){
+    if(road===s.road||road.level!==s.road.level)continue;
+    for(const dir of [1,-1] as const){
+      if(road.oneway&&dir<0)continue;
+      const last=dir>0?road.centreline.at(-1)!:road.centreline[0]!;
+      if(Math.hypot(last.x-end.x,last.z-end.z)>.5)continue;
+      const spot:Spot={road,along:dir>0?length(road):0,dir},straight=along(place(spot).dir,here)+(road.name===s.road.name?.1:0);
+      if(straight>.85&&(!best||straight>best.straight))best={spot,straight};
+    }
+  }
+  return best?.spot??null;
+}
+
+/** `metres` further back from a spot, on to the piece of road before it where this one is too short (or at its end). */
+function back(location:Location,s:Spot,metres:number):Spot{
+  let at=s,left=metres;
+  for(let k=0;k<4;k++){
+    const room=at.dir>0?at.along:length(at.road)-at.along;
+    if(left<=room-.5)return {...at,along:at.along-at.dir*left};
+    const prev=before(location,at);
+    if(!prev)return {...at,along:at.dir>0?Math.min(.5,at.along):Math.max(length(at.road)-.5,at.along)};
+    left-=room;at=prev;
+  }
+  return at;
+}
+
+/** How far `to` is ahead of a line going its way (metres), when it is on the same way in; null when it is not. */
+function ahead(line:Spot,to:Spot):number|null{
+  const a=place(line),b=place(to);
+  if(along(a.dir,b.dir)<.8)return null;
+  const x=b.at.x-a.at.x,z=b.at.z-a.at.z,on=x*a.dir.x+z*a.dir.z,off=Math.abs(x*a.dir.z-z*a.dir.x);
+  return off>3+Math.abs(on)*.12||line.road.level!==to.road.level?null:on;
+}
+
+/** Puts the stops of a place's lights where their one line is, and leaves the crossings of those sets without lines of their own. Once
+ * a place, before it is built (a second time changes nothing). */
+export function oneStopLine(location:Location):void{
+  const roads=new Map(location.roads.map(r=>[r.id,r])),byId=new Map(location.crossings.map(c=>[c.id,c]));
+  for(const group of location.signals)group.stops=lined(location,group,roads,byId);
+  // Two sets side by side, with a crossing in both: the way in belongs to the one whose line comes first.
+  const all=location.signals.flatMap(group=>group.stops.map(stop=>({group,stop,at:{road:roads.get(stop.roadId)!,along:stop.along,dir:stop.dir} as Spot})));
+  for(const [i,s] of all.entries()){
+    const first=all.find((o,k)=>{if(o.group===s.group)return false;const by=ahead(o.at,s.at);return by!==null&&by<SAME&&(by>.01||Math.abs(by)<=.01&&k<i)});
+    if(first)s.group.stops=s.group.stops.filter(q=>q!==s.stop);
+  }
+  location.signals=location.signals.filter(g=>g.stops.length>0);
+}
+
+function lined(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road>,crossings:ReadonlyMap<string,Location['crossings'][number]>):SignalStop[]{
+  const stops=group.stops.flatMap(stop=>{const road=roads.get(stop.roadId);return road?[{stop,at:{road,along:stop.along,dir:stop.dir} as Spot,line:stop.line}]:[]});
+  // Where the junction is: the ends of the roads its stops stand near (a big one has several; none: the middle of the set).
+  const ends=stops.flatMap(({at})=>{const long=length(at.road),left=at.dir>0?long-at.along:at.along;return left<BEFORE?[place({...at,along:at.dir>0?long:0}).at]:[]});
+  for(const id of group.crossings){
+    const c=crossings.get(id),road=c&&roads.get(c.roadId);
+    if(!c||!road||c.kind!=='signal')continue;
+    c.line=false;
+    for(const dir of [1,-1] as const){
+      if(road.oneway&&dir<0)continue;
+      const middle:Spot={road,along:c.along,dir},line=back(location,middle,c.width/2+BEFORE_STUDS),far=c.width+BEFORE_STUDS;
+      const near=stops.flatMap(s=>{const by=ahead(line,s.at);return by===null?[]:[{s,by}]});
+      const beyond=near.filter(({by})=>by>.01&&by<(group.kind==='crossing'?far+CAR_ROOM:BEFORE));
+      for(const {s} of beyond){s.at=line;s.line=true}
+      if(beyond.length||near.some(({by})=>by<=.01&&by>-BEYOND))continue;
+      // (No stop for it that way. Coming from the junction, none is wanted: its lights have let that traffic go. Going to it, or at a
+      // crossing on its own, the traffic has to stop.)
+      const p=place(middle),off=(q:Vec2)=>Math.hypot(q.x-p.at.x,q.z-p.at.z);
+      const to=ends.reduce<Vec2>((a,b)=>off(b)<off(a)?b:a,ends[0]??group.position);
+      if(group.kind==='junction'&&along(p.dir,{x:to.x-p.at.x,z:to.z-p.at.z})<=0)continue;
+      stops.push({stop:{roadId:road.id,along:c.along,dir,line:true,mapped:[]},at:line,line:true});
+    }
+  }
+  // The first of those close together on one way in stands for them all.
+  const same=group.kind==='crossing'?SAME:TOGETHER,kept=new Map<(typeof stops)[number],Array<{roadId:string;along:number}>>();
+  const first=(s:(typeof stops)[number])=>{
+    let to=s;
+    for(let k=0;k<4;k++){const next=stops.find((o,i)=>{const by=o===to?null:ahead(o.at,to.at);return by!==null&&by<same&&(by>.01||Math.abs(by)<=.01&&i<stops.indexOf(to))});if(!next)break;to=next}
+    return to;
+  };
+  for(const s of stops)if(first(s)===s)kept.set(s,[]);
+  for(const s of stops){
+    const to=first(s),{roadId,along}=s.stop;
+    if(to!==s||s.at.road.id!==roadId||Math.abs(s.at.along-along)>.01)(kept.get(to)??[]).push(...s.stop.mapped??[{roadId,along}]);
+    else if(s.stop.mapped)kept.get(to)?.push(...s.stop.mapped);
+  }
+  return [...kept].map(([s,mapped])=>({roadId:s.at.road.id,along:s.at.along,dir:s.at.dir,line:s.line,...(mapped.length||s.stop.mapped?{mapped}:{})}));
+}
+
+/** Whether lights stand at an end of a road: a stop is within reach of there, where the map has it. */
+export const lightsAtEnd=(location:Location,road:Road,atEnd:boolean,dir?:1|-1):boolean=>{
+  const end=atEnd?length(road):0;
+  return location.signals.some(g=>g.stops.some(s=>(dir===undefined||s.dir===dir)&&(s.mapped??[s]).some(p=>p.roadId===road.id&&Math.abs(p.along-end)<25)));
+};

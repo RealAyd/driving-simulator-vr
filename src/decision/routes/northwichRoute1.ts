@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Penrhyn Road, at the edge of Moss Road.'}},
   'chester-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-80.1,410.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Moss Road. They are red.'}},
-  'castle-street-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(217.1,309.3)},lights:'red',when:{actor:'castle-street-crossing-pedestrian',at:p(253.9,286.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'castle-street-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(217.1,309.3)},lights:'red',when:{actor:'castle-street-crossing-pedestrian',at:p(255.2,289.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Castle Street, the crossing just ahead.'}},
   'castle-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(489.9,117.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Castle Street. They are red.'}},

@@ -292,7 +292,7 @@ export const FARNBOROUGH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Canterbury Road to the right, where the red car comes from, and to the left, where it goes.
       quiet:[{x:1432,z:-476,radius:20},{x:1430,z:-450,radius:22},{x:1440,z:-505,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1405.4,-481.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Boundary Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1405.4,-481.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Boundary Road.'},
         line:{pause:{kind:'stop',at:p(1425,-480.3)},when:{actor:'cant-car',at:p(1429.7,-459.3)},frame:{yaw:-70,pitch:26},state:'At the end of Boundary Road.'},
         clear:{pause:{kind:'stop',at:p(1425,-480.3)},when:{actor:'cant-car',at:p(1438.9,-503.1)},frame:{yaw:-20,pitch:26},state:'Still at the end of Boundary Road.'}
       },
@@ -357,7 +357,7 @@ export const FARNBOROUGH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:1408,z:-215,radius:34},{x:1438,z:-217,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1437.9,-217.4)},frame:{yaw:-15,pitch:28},state:'On Church Road East at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1437.9,-217.4)},frame:{yaw:-15,pitch:28},state:'On Church Road East.'},
         stopped:{pause:{kind:'stop',at:p(1408.1,-214.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -466,7 +466,7 @@ export const FARNBOROUGH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Farnborough Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:842,z:-166,radius:20},{x:845,z:-195,radius:22},{x:837,z:-135,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(867,-167.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Church Road West at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(867,-167.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Church Road West.'},
         line:{pause:{kind:'stop',at:p(848,-166.6)},when:{actor:'farn-car',at:p(844.4,-191.2)},frame:{yaw:-70,pitch:26},state:'At the end of Church Road West.'},
         clear:{pause:{kind:'stop',at:p(848,-166.6)},when:{actor:'farn-car',at:p(837,-131.8)},frame:{yaw:-30,pitch:26},state:'Still at the end of Church Road West.'}
       },

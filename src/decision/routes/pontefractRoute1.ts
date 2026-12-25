@@ -144,7 +144,7 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // exit on to Colorado Way.
       quiet:[{x:298,z:103,radius:40},{x:288,z:150,radius:14},{x:352,z:83,radius:18},{x:252,z:129,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(283.6,163.2)},frame:{yaw:0,pitch:22},state:'Approaching the Colorado Way roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(283.6,163.2)},frame:{yaw:0,pitch:22},state:'Approaching the Colorado Way roundabout.'},
         line:{pause:{kind:'stop',at:p(288.3,135.9)},when:{actor:'ring-car',at:p(309.6,128.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(288.3,135.9)},when:{actor:'ring-car',at:p(270.8,119.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -210,7 +210,7 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the road just past it.
       quiet:[{x:16,z:135,radius:22},{x:42,z:143,radius:18},{x:-12,z:128,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(43.1,143.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(43.1,143.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(26.5,139.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(15.6,132.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(26.5,139.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(13.9,139.7)},frame:{yaw:0,pitch:30},
@@ -285,7 +285,7 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-300,z:-308,radius:22},{x:-309,z:-270,radius:26},{x:-296,z:-228,radius:26},{x:-270,z:-188,radius:26},{x:-240,z:-165,radius:18},
         {x:-222,z:-195,radius:22},{x:-240,z:-135,radius:26},{x:-247,z:-100,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-219.8,-198.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of the road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-219.8,-198.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of the road.'},
         line:{pause:{kind:'stop',at:p(-210.3,-217.4)},when:{actor:'keystone-car',at:p(-190,-217.3)},frame:{yaw:-60,pitch:28},state:'At the end of the road.'},
         clear:{pause:{kind:'stop',at:p(-210.3,-217.4)},when:{actor:'keystone-car',at:p(-225,-229.1)},frame:{yaw:-20,pitch:28},state:'Still at the end of the road.'}
       },
@@ -351,7 +351,7 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the roundabout's exit behind it, where the cyclist comes from.
       quiet:[{x:-180,z:21,radius:34},{x:-215,z:-15,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-199.8,2.6)},frame:{yaw:-15,pitch:28},state:'On Colorado Way at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-199.8,2.6)},frame:{yaw:-15,pitch:28},state:'On Colorado Way.'},
         stopped:{pause:{kind:'stop',at:p(-180.2,21.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -461,7 +461,7 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // where it goes.
       quiet:[{x:298,z:103,radius:40},{x:252,z:128,radius:16},{x:276,z:170,radius:18},{x:290,z:150,radius:14},{x:266,z:55,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(249.3,128.2)},frame:{yaw:0,pitch:22},state:'Approaching the Colorado Way roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(249.3,128.2)},frame:{yaw:0,pitch:22},state:'Approaching the Colorado Way roundabout.'},
         line:{pause:{kind:'stop',at:p(264.1,111.9)},when:{actor:'ring2-car',at:p(288,133.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(264.1,111.9)},when:{actor:'ring2-car',at:p(271.9,83.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -527,7 +527,7 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The way in, Whistler Drive ahead, where the oncoming grey car comes from, and behind, where it goes.
       quiet:[{x:45,z:350,radius:20},{x:10,z:340,radius:24},{x:-22,z:330,radius:22},{x:42,z:333,radius:14},{x:82,z:352,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(90.3,353.6)},frame:{yaw:0,pitch:20},state:'On Whistler Drive at 30 mph, the test centre\'s way in ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(90.3,353.6)},frame:{yaw:0,pitch:20},state:'On Whistler Drive, the test centre\'s way in ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(49.4,351.9)},when:{actor:'centre-car',at:p(28.3,343.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(49.4,351.9)},when:{actor:'centre-car',at:p(70.1,350.6)},frame:{yaw:40,pitch:32},

@@ -282,7 +282,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(444.0,-224.3),
       quiet:[{x:444,z:-224,radius:40},{x:480,z:-217,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(479.4,-217.6)},frame:{yaw:-15,pitch:28},state:'On Haycroft Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(479.4,-217.6)},frame:{yaw:-15,pitch:28},state:'On Haycroft Road.'},
         stopped:{pause:{kind:'stop',at:p(444.0,-224.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

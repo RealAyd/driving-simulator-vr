@@ -450,7 +450,7 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
       place:{
         approach:{
           pause:{kind:'moving',at:p(262.4,-45.3)},
-          when:{actor:'scalford-pedestrian',at:p(265.2,-90.6)},
+          when:{actor:'scalford-pedestrian',at:p(270,-89.6)},
           frame:{yaw:0,pitch:28,shift:4},
           state:'On Scalford Road.',
           panel:'right'
@@ -575,7 +575,7 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
       place:{
         approach:{
           pause:{kind:'moving',at:p(107.4,-562.3)},
-          when:{actor:'tennyson-zebra-pedestrian',at:p(60.5,-545.4)},
+          when:{actor:'tennyson-zebra-pedestrian',at:p(59.6,-548.5)},
           panel:'right',
           frame:{yaw:0,pitch:28,shift:4},
           state:'On Tennyson Way, the crossing just ahead.'
@@ -870,7 +870,7 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
       place:{
         approach:{
           pause:{kind:'moving',at:p(-187.5,-152.7)},
-          when:{actor:'nottingham-pedestrian',at:p(-170.2,-110.7)},
+          when:{actor:'nottingham-pedestrian',at:p(-174.9,-109.5)},
           frame:{yaw:0,pitch:28,shift:4},
           state:'On Nottingham Road.',
           panel:'right'

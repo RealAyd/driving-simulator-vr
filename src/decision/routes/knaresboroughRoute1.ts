@@ -294,7 +294,7 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // Road on both sides of the junction.
       quiet:[{x:-743,z:-307,radius:10},{x:-762,z:-304,radius:4},{x:-715,z:-306,radius:20},{x:-785,z:-307,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-686.8,-306.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Wetherby Road lights on York Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-686.8,-306.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Wetherby Road lights on York Road.'},
         line:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-760.7,-301.0)},frame:{yaw:-20,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-763.8,-299.4)},frame:{yaw:-20,pitch:30},state:'Still at the lights.'}
       },
@@ -471,7 +471,7 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The bridge and both ends of it, and the stretch before the lights.
       quiet:[{x:-405,z:272,radius:20},{x:-385,z:292,radius:20},{x:-430,z:248,radius:20},{x:-445,z:236,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-437.1,239.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Grimbald Bridge lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-437.1,239.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Grimbald Bridge lights.'},
         line:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-398.8,280.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-433.6,247.1)},frame:{yaw:0,pitch:30},

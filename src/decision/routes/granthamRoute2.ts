@@ -34,14 +34,14 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
   'bridge-end-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-538.5,-33.1)},when:{actor:'springfield-car',at:p(-576.3,-24.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right on to London Road. The lights are green.'}},
-  'wharf-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-774.4,-592.2)},when:{actor:'wharf-pedestrian',at:p(-811.9,-618.2)},frame:{yaw:-10,pitch:44,shift:-4},
+  'wharf-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-774.4,-592.2)},when:{actor:'wharf-pedestrian',at:p(-811.2,-617.5)},frame:{yaw:-10,pitch:44,shift:-4},
     state:'Approaching the Wharf Road lights on green.'}},
   // (At the line: the mini-roundabout's corner hides Station Road East until there.)
   'station-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-923.8,-235.6)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the corner hides London Road until there.)
   'station-road-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-662.5,-327.8)},when:{actor:'london-car',at:p(-651.7,-299.8)},frame:{yaw:-75,pitch:40,shift:-4},
-    state:'At the end of Station Road East.'}},
+    state:'At the stop line at the end of Station Road East.'}},
   'bridge-end-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-365.4,0.2)},when:{actor:'zebra-pedestrian',at:p(-331.7,-4.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Bridge End Road, the zebra crossing just ahead.'}}
 };
@@ -58,14 +58,13 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [388.3,253.1],[1086.8,568.3],[1082.8,448.3]]),
   // Kept left on the narrow one-way link from Wharf Road into Station Road (3 m wide, a crossing on it): stopped there
   // on the bend in traffic, the car stood with its middle over the kerb on the right.
-  shifts:[{from:p(-1174,-605.2),to:p(-1183,-593.6),left:.6}],
-  // (No shift to the kerb for the pull-up: Somerby Hill is driven both ways, and a stop point moved off the way back
-  // lies nearer the way out, where the runner would look for it.)
+  shifts:[{from:p(-1174,-605.2),to:p(-1183,-593.6),left:.6},{from:p(149,172.2),to:p(155,175.5),left:.45}],
   actors:[
     {id:'gate-car',name:'white car',colour:'#e5e7eb',speed:14,path:pts(GATE_CAR)},
     {id:'springfield-car',name:'green car',colour:'#15803d',speed:9,path:pts(SPRINGFIELD_CAR)},
-    // On the Wharf Road crossing, from the far kerb across the car's lane, late on the lights.
-    {id:'wharf-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-817.4,-623.7],[-808.4,-614.7]])},
+    // On the Wharf Road crossing, late on the lights: from the kerb across the road, towards the car's lane (from the car's own
+    // side the shop on the corner hid them until the car had turned).
+    {id:'wharf-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-808.4,-614.7],[-817.4,-623.7]])},
     {id:'mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MINI_CAR)},
     {id:'london-car',name:'black car',colour:'#1f2328',speed:9,path:pts(LONDON_CAR)},
     // On the Bridge End Road zebra, from the left kerb.
@@ -213,9 +212,9 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-790,z:-612,radius:26},{x:-812,z:-619,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-774.4,-592.2)},frame:{yaw:0,pitch:20},state:'Approaching the Wharf Road lights on green.'},
-        turn:{pause:{kind:'stop',at:p(-805.7,-623.9)},when:{actor:'wharf-pedestrian',at:p(-811.9,-618.2)},frame:{yaw:0,pitch:32},
+        turn:{pause:{kind:'stop',at:p(-805.7,-623.9)},when:{actor:'wharf-pedestrian',at:p(-811.2,-617.5)},frame:{yaw:0,pitch:32},
           state:'Turning left into Wharf Road. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(-805.7,-623.9)},when:{actor:'wharf-pedestrian',at:p(-809.3,-615.6)},frame:{yaw:0,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-805.7,-623.9)},when:{actor:'wharf-pedestrian',at:p(-817,-623.3)},frame:{yaw:0,pitch:32},
           state:'Waiting short of the crossing on Wharf Road.'}
       },
       stages:[
@@ -243,12 +242,12 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking',
               message:'Look into Wharf Road, the way you are turning, first, so you know who you are waiting for.'}},
             {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove at someone still crossing',
-              message:'Someone was still on the crossing just round the corner in Wharf Road, in your lane. Your green does not make them vanish: wait until they are clear. The examiner had to stop the car.'}},
+              message:'Someone was still on the crossing just round the corner in Wharf Road, coming into your lane. Your green does not make them vanish: wait until they are clear. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['look-left','give-way'],['mirror-interior','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: someone was still on the crossing just round the corner, in your lane.'
+          explain:'Give way: someone was still on the crossing just round the corner, coming into your lane.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -278,7 +277,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, and Station Road East, where the blue car comes from.
       quiet:[{x:-929,z:-235,radius:20},{x:-890,z:-252,radius:30},{x:-955,z:-265,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-951.6,-264.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-951.6,-264.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-923.8,-235.6)},frame:{yaw:-20,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-906.3,-246.5)},frame:{yaw:10,pitch:28},state:'Still at the give way line.'}
       },
@@ -343,8 +342,8 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-654,z:-327,radius:20},{x:-650,z:-285,radius:34},{x:-662,z:-355,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-683.6,-321.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Station Road East.'},
-        line:{pause:{kind:'stop',at:p(-662.5,-327.8)},when:{actor:'london-car',at:p(-651.7,-299.8)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-662.5,-327.8)},when:{actor:'london-car',at:p(-662,-345.3)},frame:{yaw:-40,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-662.5,-327.8)},when:{actor:'london-car',at:p(-651.7,-299.8)},frame:{yaw:-75,pitch:26},state:'At the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-662.5,-327.8)},when:{actor:'london-car',at:p(-662,-345.3)},frame:{yaw:-40,pitch:26},state:'Still at the stop line.'}
       },
       stages:[
         {
@@ -403,7 +402,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-305.9,-7.4),
       quiet:[{x:-332,z:-3,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-365.4,0.2)},frame:{yaw:0,pitch:22},state:'On Bridge End Road at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-365.4,0.2)},frame:{yaw:0,pitch:22},state:'On Bridge End Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-341.6,-3)},when:{actor:'zebra-pedestrian',at:p(-331.7,-4.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-341.6,-3)},when:{actor:'zebra-pedestrian',at:p(-331.1,1.5)},frame:{yaw:0,pitch:30},
@@ -464,13 +463,13 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(82.4,134.3),
       starts:[{actor:'hill-car',at:p(82.4,134.3),delay:0}],
-      endAt:p(151.9,173.8),
+      endAt:p(153.2,174.5),
       selfCancel:false,
       // The pull-up, and Hillside Drive on the way to it.
       quiet:[{x:151,z:176,radius:34},{x:120,z:156,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(116.9,154.6)},frame:{yaw:-15,pitch:28},state:'Going up Somerby Hill at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(151.9,173.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(116.9,154.6)},frame:{yaw:-15,pitch:28},state:'Going up Somerby Hill.'},
+        stopped:{pause:{kind:'stop',at:p(153.2,174.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -519,15 +518,15 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Somerby Hill, from the kerb (a hill start)',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(151.9,173.8),
+      instructAt:p(153.2,174.5),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'hill-car',at:p(82.4,134.3),delay:0}],
       endAt:p(214.5,204.7),
       quiet:[{x:151,z:176,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(151.9,173.8)},when:{actor:'hill-car',at:p(144,175.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(153.2,174.5)},when:{actor:'hill-car',at:p(144,175.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(151.9,173.8)},when:{actor:'hill-car',at:p(183.4,190.7)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(153.2,174.5)},when:{actor:'hill-car',at:p(183.4,190.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

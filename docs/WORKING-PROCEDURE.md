@@ -29,7 +29,7 @@ Run what covers the change, one file at a time (the machine has 4 cores and litt
 npx tsc --noEmit -p .
 npx vitest run tests/unit/<file>.test.ts
 npm run build
-PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test tests/browser/<file>.spec.ts --workers=1 --trace off
+PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test tests/browser/<file>.spec.ts --trace off
 ```
 
 - The browser tests serve `dist-sim`: do not rebuild while one is running.
