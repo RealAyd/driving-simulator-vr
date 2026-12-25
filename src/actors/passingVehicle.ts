@@ -1,4 +1,4 @@
-import {headingFromDirection,type EventSink,type PassingVehicleActorDef,type Pose,type Seconds,type SimModule} from '../contracts';
+import {headingFromDirection,type EventSink,type PassingVehicleActorDef,type Pose,type Seconds,type SimModule,type Vec2} from '../contracts';
 import {pointToBox} from '../world/collisions';
 
 export const BODY_SIZE={car:{halfWidth:.9,halfLength:2.15},cyclist:{halfWidth:.3,halfLength:.9},pedestrian:{halfWidth:.3,halfLength:.3}} as const;
@@ -147,6 +147,8 @@ export class PassingVehicle implements SimModule{
 
   /** Metres driven along its path. */
   get travelled():number{return this.s}
+  /** Metres walked in all, on along the pavement too. */
+  get walked():number{return this.s+this.on}
 
   /** The path it drives. */
   get path(){return this.def.path}
@@ -158,7 +160,15 @@ export class PassingVehicle implements SimModule{
    * there. Set by the app. */
   goneAtEnd=false;
 
-  /** Drawn and solid now: on its way (or at its path's end, unless gone), or waiting where it is shown waiting. */
+  /** On foot, the way on along the pavement from its path's end (`onwardFrom`): walked in sight, gone for everyone else. Set by the app. */
+  onward:readonly Vec2[]=[];
+  /** Metres walked along it. */
+  private on=0;
+  get walkingOn():boolean{return this.started&&this.s>=this.length&&this.on<this.onward.length-1}
+  /** Drawn now: someone who has crossed is still there, on the pavement. */
+  get seen():boolean{return this.present||this.started&&this.def.body==='pedestrian'}
+
+  /** On the road and solid now: on its way (or at its path's end, unless gone), or waiting where it is shown waiting. */
   get present():boolean{return this.started?!(this.goneAtEnd&&!this.def.repeat&&this.s>=this.length):this.shownWaiting}
 
   /** Timing for this attempt (variants); takes effect from the next reset. */
@@ -212,6 +222,13 @@ export class PassingVehicle implements SimModule{
 
   fixedUpdate(dt:Seconds):void{
     if(this.waited<this.delay){this.waited+=dt;return}
+    if(this.walkingOn){
+      // (`onward` has a point a metre.)
+      this.on+=this.cruise*dt;
+      const i=Math.min(this.onward.length-2,Math.floor(this.on)),a=this.onward[i]!,b=this.onward[i+1]!,k=Math.min(1,this.on-i);
+      this.pose={position:{x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k},heading:headingFromDirection({x:b.x-a.x,z:b.z-a.z})};
+      return;
+    }
     // (One shown waiting moves off from standing, not at its cruising speed.)
     if(!this.moving){
       this.moving=true;if(this.shownWaiting)this.speed=0;
@@ -305,6 +322,7 @@ export class PassingVehicle implements SimModule{
 
   reset():void{
     this.s=0;
+    this.on=0;
     this.pace=null;
     this.waited=0;
     this.speed=this.cruise;

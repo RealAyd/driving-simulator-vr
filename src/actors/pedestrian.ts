@@ -1,5 +1,5 @@
 import type {EventSink,Location,PedestrianActorDef,Seconds,SimModule,Vec2} from '../contracts';
-import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {pavementWidthAt,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
 
 export type PedestrianState='waiting'|'preparing'|'crossing'|'clear';
 
@@ -9,6 +9,8 @@ export type PathBlocked=(point:Vec2,radius:number)=>boolean;
 export const PEDESTRIAN_RADIUS=.3;
 /** After crossing: a step up onto the pavement, then on along it (metres), so nobody is left standing at the kerb. */
 const STEP_ON=.8,WALK_ON=30;
+/** Over to the middle of the pavement within so many metres. */
+const STEPS_OVER=3;
 
 /**
  * Scripted pedestrian: waiting → preparing to cross → crossing → clear.
@@ -135,4 +137,29 @@ export function onwardPath(location:Location,def:PedestrianActorDef):Vec2[]{
     path.push(q);
   }
   return path;
+}
+
+/**
+ * The way on from where someone's written way ends (a decision test's pedestrian): the longest of straight ahead and either way
+ * along the road beside them, on the pavement all the way and clear of what stands on it (`open`); none where there is no pavement.
+ */
+export function onwardFrom(location:Location,way:readonly Vec2[],open:(p:Vec2)=>boolean=()=>true):Vec2[]{
+  const end=way.at(-1)!,from=way.filter(p=>Math.hypot(end.x-p.x,end.z-p.z)>.1).at(-1);
+  const [near]=roadsNear(location.roads,end.x,end.z).map(road=>({road,at:sampleRoad(road,end.x,end.z)})).sort((a,b)=>a.at.distance-roadHalfWidth(a.road)-(b.at.distance-roadHalfWidth(b.road)));
+  if(!from||!near)return [];
+  const {road,at}=near,l=Math.hypot(end.x-from.x,end.z-from.z),side=Math.sign(at.lateral)||1,half=roadHalfWidth(road),lateral=Math.abs(at.lateral);
+  const free=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='pavement'&&open(p);
+  const paved=(on:(d:number)=>Vec2)=>{
+    const out:Vec2[]=[];
+    // (A point a metre, looked at every quarter: a corner's edge can come between two.)
+    for(let d=1,was:Vec2=end;d<=WALK_ON;d++){const p=on(d);if(![.25,.5,.75,1].every(k=>free({x:was.x+(p.x-was.x)*k,z:was.z+(p.z-was.z)*k})))break;out.push(was=p)}
+    return out;
+  };
+  // (Over to the middle of the pavement, as people walk, within a few steps.)
+  const beside=(sign:number)=>paved(d=>{
+    const along=at.along+sign*d,p=pointAtAlong(road,along),middle=half+Math.max(STEP_ON,Math.min(pavementWidthAt(road,along,side)*.62,2.4)),k=lateral+(middle-lateral)*Math.min(1,d/STEPS_OVER);
+    return {x:p.x-p.direction.z*side*k,z:p.z+p.direction.x*side*k};
+  });
+  const on=[paved(d=>({x:end.x+(end.x-from.x)/l*d,z:end.z+(end.z-from.z)/l*d})),beside(1),beside(-1)].reduce((a,b)=>b.length>a.length?b:a);
+  return on.length?[{...end},...on]:[];
 }

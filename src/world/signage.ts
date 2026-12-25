@@ -444,10 +444,11 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   }
   // (None in the way of a route's own people and cars.)
   // (Nor where it would stand in the way of the learner's or a road user's line: kerbClear.)
-  const taken=takenAway(location),gone=plan.panels.filter(p=>p.posts.some(taken)).flatMap(p=>p.posts);
+  const taken=takenAway(location),off=plan.panels.filter(p=>p.posts.some(taken)||p.id.endsWith('-totem')&&taken(p)),gone=off.flatMap(p=>p.posts),ids=new Set(off.map(p=>p.id));
   if(gone.length){
     plan.panels=plan.panels.filter(p=>!p.posts.some(q=>gone.includes(q)));
-    plan.colliders=plan.colliders.filter(c=>!gone.some(q=>q.x===c.position.x&&q.z===c.position.z));
+    // (What is solid of one is each of its posts, or the whole of it, a price board's.)
+    plan.colliders=plan.colliders.filter(c=>!ids.has(c.id)&&!gone.some(q=>q.x===c.position.x&&q.z===c.position.z));
   }
   return plan;
 }

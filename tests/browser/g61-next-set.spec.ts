@@ -1,4 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
+import {mostSets} from './sets';
 
 // A second set of the same test centre, opened without reloading the page: its own streets, signs and parked cars, as when it is
 // the first one opened. (Every set of a centre has the same place id: the first one's streets were kept.)
@@ -29,11 +30,11 @@ for(const [first,second] of [['salisbury-1','salisbury-2'],['brentwood-1','brent
   expect(await read(page,'builds()')).toBe(builds+1);
 });
 
-// Three sets of a centre with ten, one after another in one page: each with its own streets, parked vehicles and title.
-test('G61: three of a centre\'s ten sets, one after another, are each as on their own',async({page,context})=>{
+// Three sets of the centre with the most, one after another in one page: each with its own streets, parked vehicles and title.
+test('G61: three of a centre\'s sets, one after another, are each as on their own',async({page,context})=>{
   test.setTimeout(900_000);
   await context.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'])localStorage.setItem(k,'1')}catch{}});
-  const ids=['goodmayes-london-2','goodmayes-london-5','goodmayes-london-9'];
+  const all=mostSets(),ids=[all[0]!,all[all.length>>1]!,all.at(-1)!];
   const fresh=async()=>{await page.goto('./?tiles=0');await page.reload();await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000})};
   const seen=async(id:string)=>({...await open(page,id),title:await page.locator('#exercise-title').textContent()});
   const alone=[];
