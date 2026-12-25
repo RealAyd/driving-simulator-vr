@@ -168,6 +168,9 @@ const LIGHTS_HOLD=90;
 const STANDING_WAITS=4;
 /** Stood this long (seconds), the car waves on the road user holding it. */
 const WAVE_AFTER=8;
+/** An everyday car stood this long (seconds) for the one a question waits for, its nose in that one's way this near ahead of it (metres):
+ * each stops for the other. */
+const NOSE_IN=1,NOSE_AHEAD=24;
 /** A background road user stood this long (seconds) blocked by a route's road user turns off. */
 const ACTOR_KNOT=8;
 /** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
@@ -766,13 +769,21 @@ export class DecisionRunner{
       const to=this.mark(place)+WAY_PAST;
       if(x.travelled>=to)continue;
       for(const q of this.scene.traffic?.()??[]){
-        if(this.sentOff.has(q.id))continue;
-        if(!samples(x.path,x.travelled+3,to).some(p=>Math.hypot(p.x-q.x,p.z-q.z)<WAY_BESIDE))continue;
+        // (One already asked, in the learner's sight, drove on and has stopped again with its nose in the way: taken off out of it.)
+        const nose=Math.hypot(q.x-car.x,q.z-car.z)>=this.sight(q)&&this.noseIn(q,def.id,samples(x.path,x.travelled+3,Math.min(to,x.travelled+NOSE_AHEAD)));
+        if(!nose&&(this.sentOff.has(q.id)||!samples(x.path,x.travelled+3,to).some(p=>Math.hypot(p.x-q.x,p.z-q.z)<WAY_BESIDE)))continue;
         // (In a mirror, a little way behind the car: later, once it is not. Nobody sees one go.)
         if(this.inMirror(q))continue;
         this.sentOff.add(q.id);this.scene.retire?.(q.id);
       }
     }
+  }
+  /** Stood giving way to a road user (`id`) with its nose in that one's way: a queue came out across Scotchman Road one after another,
+   * each stopping for the car the question waits for and that car for it (Bradford Heaton 1: 38 s at the line). */
+  private noseIn(q:ReturnType<NonNullable<RunnerScene['traffic']>>[number],id:string,way:readonly Vec2[]):boolean{
+    if(q.speed>=.5||(this.standing.get(q.id)??0)<=NOSE_IN||!q.why?.includes(`crossing ${id}`))return false;
+    const body={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2};
+    return way.some((p,i)=>{const n=way[i+1];return !!n&&nearer({x:p.x,z:p.z,heading:Math.atan2(n.x-p.x,p.z-n.z),halfWidth:HALF_WIDTH,halfLength:.5},body,.2)});
   }
   /** Everyday traffic that has come to a stand in a circle to be kept clear (at lights that changed as it came, at its own line)
    * goes before the learner is near enough to see it: there it stood as the question was asked (Chelmsford 2, Waterhouse Lane). */
@@ -796,7 +807,7 @@ export class DecisionRunner{
   /** How far off the learner sees traffic, there (metres): ahead, as Traffic has it; behind, in the mirrors. */
   private sight(q:Vec2):number{return this.isAheadOf(q)?IN_SIGHT:IN_MIRROR}
   private wayAge=0;
-  /** Everyday traffic sent off the way of a road user already: once each, so that none goes in view. */
+  /** Everyday traffic sent off the way of a road user already: once each (but out of the learner's sight), so that none goes in view. */
   private readonly sentOff=new Set<string>();
 
   /** Whoever holds the one that holds this one, and so on: the head of a jam. (Two or more in a ring: the last of them.) */

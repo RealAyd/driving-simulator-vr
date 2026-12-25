@@ -75,6 +75,24 @@ describe('road users a question is about',()=>{
     expect(seen).toEqual([]);
   });
 
+  it('nor does a queue come out across their road one after another, each with its nose in the way (Bradford Heaton 1: asked in view, it drove on and stopped there again)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='isleworth-fleming-way-1')!,c=from.challenges[0]!,when=c.place['line']!.when!,def=from.actors.find(a=>a.id===when.actor)!;
+    const far=(q:P)=>Math.hypot(q.x-when.at.x,q.z-when.at.z),mark=def.path.findIndex(q=>far(q)===Math.min(...def.path.map(far))),i=Math.floor(mark/2),on=def.path[i]!,next=def.path[i+1]!,l=Math.hypot(next.x-on.x,next.z-on.z);
+    const go={x:(next.x-on.x)/l,z:(next.z-on.z)/l},right={x:-go.z,z:go.x},start={x:from.start.x,z:from.start.z},stop=c.place['line']!.pause.at;
+    // (The road user 12 m short of there; the everyday car to the side, facing its way.)
+    let gone=0;for(let k=1;k<=i;k++)gone+=Math.hypot(def.path[k]!.x-def.path[k-1]!.x,def.path[k]!.z-def.path[k-1]!.z);
+    const user={started:true,present:true,travelled:gone-12,speed:0,path:def.path,pose:{position:{x:on.x-go.x*12,y:0,z:on.z-go.z*12},heading:0},setTiming:still,reset:still};
+    const sent=(side:number,why:string)=>{
+      const ids:string[]=[];
+      drive({...from,start:{...start,headingDeg:0},challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],{[def.id]:user},'line',4,
+        ()=>[{id:'traffic-4',x:on.x+right.x*side,z:on.z+right.z*side,heading:Math.atan2(-right.x,right.z),speed:0,halfWidth:.9,halfLength:2.2,why}],undefined,id=>ids.push(id));
+      return ids.length>0;
+    };
+    expect(sent(3,`crossing ${def.id}`)).toBe(true);
+    expect(sent(6,`crossing ${def.id}`),'waiting clear of its way').toBe(false);
+    expect(sent(3,'lights'),'stood there for another reason').toBe(false);
+  });
+
   it('an everyday car stood in a circle to be kept clear goes before the learner can see it, and not after (Chelmsford 2, Waterhouse Lane)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...c}=from.challenges.find(q=>q.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=c.stages.at(-1)!,{when:__,lights:___,...place}=c.place[go.id]!;
