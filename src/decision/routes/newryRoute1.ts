@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'hilltown-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(448.8,-377.6)},when:{actor:'hilltown-roundabout-car',at:p(449.2,-351.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'crieve-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(847.4,-77.5)},when:{actor:'crieve-turn-car',at:p(879.2,-33.5)},frame:{yaw:-10,pitch:40,shift:-4},
+  'crieve-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(856.3,-68.2)},when:{actor:'crieve-turn-car',at:p(879.2,-33.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Crieve Road.'}},
   'crieve-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(533.1,68.4)},when:{actor:'crieve-roundabout-car',at:p(521.9,45.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -47,7 +47,7 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Newry: Crieve Road and Windsor Hill: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:209.8,z:-467.8,headingDeg:102},
   through:pts([[281,-450],[406,-407],[572,-297],[731,-168],[816,-49],[742,-21],[645,36],[560,75],[449,57],[339,46],[205,40],[44,3],[-63,-29],[-260,-20],[-430,82],[-510,164],[-616,253],[-712,405],[-802,497],[-816,430],[-780,325],[-723,274],[-616,253],[-510,164],[-430,82],[-356,-33],[-297,-139],[-245,-206],[-205,-284],[-178,-342],[-157,-385],[-124,-429],[-37,-486],[46,-497],[140,-481]]),
-  shifts:[{from:p(437.9,-385.5),to:p(450.9,-376.2),left:0.85},{from:p(202.9,40.3),to:p(178.5,43.8),left:.5}],
+  shifts:[{from:p(437.9,-385.5),to:p(450.9,-376.2),left:0.85},{from:p(173.6,42.4),to:p(149.8,34.8),left:0.5},{from:p(850.8,-74.0),to:p(856.3,-68.2),left:0.6}],
   actors:[
     {id:'hilltown-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(HILLTOWN_ROUNDABOUT_CAR)},
     {id:'crieve-turn-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CRIEVE_TURN_CAR)},
@@ -127,15 +127,15 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'the B8, right into Crieve Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(795.3,-118.3),
+      instructAt:p(722.6,-177.6),
       starts:[{actor:'crieve-turn-car',at:p(795.3,-118.3),delay:0}],
       endAt:p(837.1,-49.8),
-      quiet:[{x:847,z:-77,radius:14},{x:879,z:-34,radius:22},{x:795,z:-118,radius:16},{x:850,z:-55,radius:28}],
+      quiet:[{x:856,z:-68,radius:14},{x:879,z:-34,radius:22},{x:795,z:-118,radius:16},{x:850,z:-55,radius:28}],
       place:{
         approach:{pause:{kind:'moving',at:p(828.6,-92.3)},frame:{yaw:0,pitch:20},state:'On the B8.'},
-        centre:{pause:{kind:'stop',at:p(847.4,-77.5)},when:{actor:'crieve-turn-car',at:p(879.2,-33.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(856.3,-68.2)},when:{actor:'crieve-turn-car',at:p(879.2,-33.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Crieve Road.'},
-        clear:{pause:{kind:'stop',at:p(847.4,-77.5)},when:{actor:'crieve-turn-car',at:p(828.7,-88.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(856.3,-68.2)},when:{actor:'crieve-turn-car',at:p(842.8,-77.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -255,12 +255,12 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(231.9,32.6),
       starts:[{actor:'cyclist',at:p(231.9,32.6),delay:0}],
-      endAt:p(178.5,43.8),
+      endAt:p(149.8,34.8),
       selfCancel:false,
-      quiet:[{x:178,z:44,radius:36},{x:298,z:29,radius:36}],
+      quiet:[{x:150,z:35,radius:36},{x:298,z:29,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(202.9,40.3)},frame:{yaw:-15,pitch:28},state:'On Crieve Road.'},
-        stopped:{pause:{kind:'stop',at:p(178.5,43.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(173.6,42.4)},frame:{yaw:-15,pitch:28},state:'On Crieve Road.'},
+        stopped:{pause:{kind:'stop',at:p(149.8,34.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -309,15 +309,15 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Crieve Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(178.5,43.8),
+      instructAt:p(149.8,34.8),
       starts:[{actor:'cyclist',at:p(231.9,32.6),delay:0}],
-      endAt:p(145.6,31.6),
-      quietUntil:p(106.7,22.6),
-      quiet:[{x:178,z:44,radius:42}],
+      endAt:p(116.8,24.2),
+      quietUntil:p(77.7,15.0),
+      quiet:[{x:150,z:35,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(178.5,43.8)},when:{actor:'cyclist',at:p(199.5,40.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(149.8,34.8)},when:{actor:'cyclist',at:p(170.2,40.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(178.5,43.8)},when:{actor:'cyclist',at:p(145.3,31.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(149.8,34.8)},when:{actor:'cyclist',at:p(116.6,24.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

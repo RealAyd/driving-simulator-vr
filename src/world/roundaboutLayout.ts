@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {pointAtAlong,roadHalfWidth} from './roadGeometry';
+import {onOtherCarriageway,pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {toLine} from './roadParts';
 import {roundaboutRings,type Ring} from './roundabouts';
 
@@ -34,6 +34,8 @@ export interface RoundaboutLayout{islands:Island[];splitters:Splitter[];bollards
 const length=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
 /** A splitter's length, and the most it narrows each lane to (a car's half-width and a margin from the lane's middle). */
 const SPLITTER_LENGTH=14,LANE_KEEP=.9+.35;
+/** A bollard at an island's nose stands at least this far from every carriageway (metres). */
+const NOSE_ROOM=.4;
 
 /** The ring's centreline in order round it (its pieces end to start). */
 function ringLine(ring:Ring):Vec2[]{
@@ -136,8 +138,10 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
           if(!q||qd>18||(q.x-a.x)*lx+(q.z-a.z)*lz>=0)continue;
           const gap=qd-(roadHalfWidth(into)+roadHalfWidth(away));
           if(gap<1.2)continue;
-          const k=roadHalfWidth(into)+gap/2;
-          nose={at:{x:a.x+(q.x-a.x)/qd*k,z:a.z+(q.z-a.z)/qd*k},travel};
+          const k=roadHalfWidth(into)+gap/2,at={x:a.x+(q.x-a.x)/qd*k,z:a.z+(q.z-a.z)/qd*k};
+          // (On the island: where the way out is that of another arm, what lies between the two is the ring itself, or a third road.)
+          if(onOtherCarriageway(location,at.x,at.z,'',NOSE_ROOM))continue;
+          nose={at,travel};
           break;
         }
       }
@@ -157,4 +161,24 @@ export function splitterOutline(s:Splitter,steps=8):Vec2[]{
     left.push({x:p.x-rx*w,z:p.z-rz*w});right.push({x:p.x+rx*w,z:p.z+rz*w});
   }
   return [...left,...right.reverse()];
+}
+
+/** The lines painted for a splitter: its two edges, which meet in one line where it is too narrow for two, its nose, and
+ * short stripes slanting across between them where there is room (each painted once, clear of the others). */
+export function splitterMarks(s:Splitter):Array<{a:Vec2;b:Vec2;width:number}>{
+  const EDGE=.1,STRIPE=.15,EVERY=1.6,length=Math.abs(s.tailAlong-s.noseAlong),way=Math.sign(s.tailAlong-s.noseAlong),out:Array<{a:Vec2;b:Vec2;width:number}>=[];
+  const half=(d:number)=>s.width/2*(1-d/length),at=(d:number,off:number):Vec2=>{const p=pointAtAlong(s.road,s.noseAlong+way*d);return {x:p.x-p.direction.z*off,z:p.z+p.direction.x*off}};
+  // (As far as two edges have a gap between them as wide as a line; then one, down the middle.)
+  const two=length*(1-3*EDGE/s.width),n=Math.max(1,Math.ceil(two/2));
+  for(let k=0;k<n;k++)for(const side of [-1,1]){const d=two*k/n,e=two*(k+1)/n;out.push({a:at(d,side*(half(d)-EDGE/2)),b:at(e,side*(half(e)-EDGE/2)),width:EDGE})}
+  out.push({a:at(EDGE/2,-half(0)+EDGE),b:at(EDGE/2,half(0)-EDGE),width:EDGE});
+  for(let d=two;d<length-1e-6;d+=2)out.push({a:at(d,0),b:at(Math.min(length,d+2),0),width:EDGE});
+  for(let d=.7;d<two;d+=EVERY){
+    const w=half(d)-EDGE*1.5;
+    if(w<.09)break;
+    // (At about 45 degrees: as far along as across.)
+    const w2=Math.min(w,half(d+2*w)-EDGE*1.5);
+    out.push({a:at(d,-w),b:at(d+w+w2,w2),width:STRIPE});
+  }
+  return out;
 }

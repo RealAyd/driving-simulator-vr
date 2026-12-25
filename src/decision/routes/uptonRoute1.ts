@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'ford-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-201,-380.4)},when:{actor:'ford-pedestrian',at:p(-178.4,-367.5)},frame:{yaw:-25,pitch:44,shift:-4},
     state:'Approaching the Arrowe Park Road lights on green.'}},
   // (At the line: the Arrowe Park Road entry curves in to the roundabout, which comes into view only there.)
-  'upton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.4,65.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'upton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.5,65.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Upton roundabout.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
   'houghton-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(328.6,38.7)},when:{actor:'oncoming-car',at:p(362,23.3)},frame:{yaw:0,pitch:40,shift:-4},
@@ -60,7 +60,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Wide of the car parked at the kerb on Houghton Road just short of the Leeswood Road roundabout, and pulled in to
   // the kerb on Leeswood Road (room for the cyclist to pass). Wide of the inside kerb leaving the Leeswood Road
   // roundabout west (its exit swings north then sharply west: the car cut the corner on to the pavement).
-  shifts:[{from:p(354.4,182.6),to:p(355.6,199.6),left:-.65},{from:p(356.5,210.5),to:p(356.6,214.5),left:.8},{from:p(348,243.7),to:p(343.6,237.2),left:-1.6},{from:p(340.4,234),to:p(339,234.2),left:1.4},{from:p(332.4,235.5),to:p(329.1,235.4),left:-.8},{from:p(269.3,239.6),to:p(216.5,243.7),left:.5}],
+  shifts:[{from:p(347.1,243),to:p(344.4,239.4),left:-1.4},{from:p(354.4,182.6),to:p(355.6,199.6),left:-.65},{from:p(356.5,210.5),to:p(356.6,214.5),left:.8},{from:p(348,243.7),to:p(343.6,237.2),left:-1.6},{from:p(340.4,234),to:p(339,234.2),left:1.4},{from:p(332.4,235.5),to:p(329.1,235.4),left:-.8},{from:p(269.3,239.6),to:p(216.5,243.7),left:.5}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-g-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_G_CAR)},
@@ -278,7 +278,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-152,z:70,radius:20},{x:-188,z:80,radius:18},{x:-132,z:92,radius:16},{x:-120,z:78,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-157.2,37.9)},frame:{yaw:0,pitch:22},state:'Approaching the Upton roundabout.'},
-        line:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.4,65.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.5,65.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-131.9,89.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
