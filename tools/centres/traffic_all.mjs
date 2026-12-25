@@ -20,7 +20,7 @@ const lines=files=>files.flatMap(f=>fs.existsSync(f)?fs.readFileSync(f,'utf8').s
 /** The arguments after `n`, up to the next one that starts with --. */
 const list=n=>{const i=args.indexOf(n);if(i<0)return [];const rest=args.slice(i+1),k=rest.findIndex(a=>a.startsWith('--'));return k<0?rest:rest.slice(0,k)};
 if(args.includes('--sum')){
-  const now=lines(list('--sum')),then=lines(list('--than')),worst=+arg('--worst',15),both=then.length?now.filter(p=>then.some(q=>q.place===p.place)):now;
+  const once=l=>[...new Map(l.map(p=>[p.place,p])).values()],now=once(lines(list('--sum'))),then=once(lines(list('--than'))),worst=+arg('--worst',15),both=then.length?now.filter(p=>then.some(q=>q.place===p.place)):now;
   const row=(name,l)=>`${name.padEnd(8)}${String(l.length).padStart(7)}${KINDS.map(k=>String(Math.round(l.reduce((n,p)=>n+(p.n[k]??0),0)*10)/10).padStart(9)).join('')}${String(l.reduce((n,p)=>n+p.n.seen,0)).padStart(10)}`;
   console.log(`${''.padEnd(8)} places${KINDS.map(k=>k.padStart(9)).join('')}      seen`);
   if(then.length)console.log(row('before',then.filter(p=>both.some(q=>q.place===p.place))));

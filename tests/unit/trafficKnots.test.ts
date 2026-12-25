@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {Traffic} from '../../src/actors/traffic';
+import {centralReservations} from '../../src/world/dualCarriageway';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import goodmayesJson from '../../content/locations/goodmayes.json';
@@ -114,5 +115,49 @@ describe('two tangled on a roundabout',()=>{
     traffic.slipBy(front,back);
     expect(back.slip??0).toBe(0);
     expect(front.stay).toBeUndefined();
+  });
+});
+
+/**
+ * Found by the measure of every place (tools/centres/traffic_all.mjs): a road that ends a few metres on, at the edge of the
+ * area, in the learner's sight. The cars that took it stood there, the next ones behind them, back across the junction, and the
+ * whole roundabout with them (Exeter, Alphinbrook Road; Bridgend, Quarella Road). And at Blackpool a bus backed for cars on the
+ * other side of a dual carriageway, which it could never meet.
+ */
+describe('a junction beside the edge of the area',()=>{
+  type Leg={road:{id:string}|null;lengths:number[]};
+  type Driver={car:{id:string;visible:boolean;speed:number;kind:string;halfLength:number;pose:{position:{x:number;y:number;z:number};heading:number}};leg:Leg;next?:Leg|null;upcoming?:Leg|null|undefined;s:number;lat:number;why?:string};
+  type Inside={drivers:Driver[];legOf(r:object,dir:1|-1,at:undefined,kind:string):Leg;place(d:Driver):void;fixedUpdate(dt:number):void;apart(a:Driver,b:Driver):boolean;choose():Leg|null};
+  const at=async(id:string,learner:{x:number;z:number})=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${id}.json.gz`)).toString()).location);
+    prepareRoundabouts(loc);centralReservations(loc);
+    const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:learner.x,y:0,z:learner.z},heading:0},speed:0}),seed:1}) as unknown as Inside;
+    const put=(d:Driver,road:string,fromEnd:number)=>{
+      d.leg=traffic.legOf(loc.roads.find(r=>r.id===road)!,1,undefined,'car');d.next=null;d.upcoming=undefined;d.car.visible=true;d.car.speed=0;d.lat=0;
+      d.s=d.leg.lengths.at(-1)!-fromEnd;traffic.place(d);
+    };
+    return {traffic,put};
+  };
+  it('one stands short of the junction, not across it, while there is no room behind another at the edge',async()=>{
+    const {traffic,put}=await at('bridgend-route-1',{x:512,z:-318}),[first,second]=traffic.drivers as [Driver,Driver];
+    put(first,'quarella-road-1243848700',12);put(second,'quarella-road-24201036',18);
+    // (As if it were the only way on.)
+    traffic.choose=()=>first.leg;
+    for(let t=0;t<25;t+=1/30)traffic.fixedUpdate(1/30);
+    expect(first.why).toBe('dead end');
+    expect(second.car.visible).toBe(true);
+    expect(second.leg.road?.id).toBe('quarella-road-24201036');
+    // (Nose short of the junction, and up to it.)
+    const left=second.leg.lengths.at(-1)!-second.s-second.car.halfLength;
+    expect(left).toBeGreaterThan(2);expect(left).toBeLessThan(12);
+  });
+  it('nobody gives way to the other side of a dual carriageway',async()=>{
+    const {traffic,put}=await at('blackpool-route-1',{x:-550,z:-125}),[a,b]=traffic.drivers as [Driver,Driver];
+    put(a,'squires-gate-lane-1362954241',14.2);put(b,'squires-gate-lane-622882830',12.6);
+    expect(traffic.apart(a,b)).toBe(true);
+    // On the one road, it is ahead of it.
+    put(a,'squires-gate-lane-622882830',30);
+    expect(traffic.apart(a,b)).toBe(false);
   });
 });
