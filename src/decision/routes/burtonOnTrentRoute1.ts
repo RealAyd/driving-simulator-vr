@@ -65,11 +65,11 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {from:p(-79.3,607.4),to:p(-73.9,611.8),left:.35},
     // Parkway's splitter islands at the Fourth Avenue roundabout (in and out) and the Third Avenue roundabout (in): out
     // from the bollards on their noses.
-    {from:p(-162.9,-225.3),to:p(-163.9,-210.6),left:.8},
-    {from:p(-170.9,-178.9),to:p(-178,-169),left:.8},
-    {from:p(-507.4,216.7),to:p(-518.1,228.5),left:.8},
+    
+    
+    
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-59,616.4),to:p(-55.8,616.6),left:-.6},
+    
     // In to the kerb for the stop on Parkway: room for the cyclist to go by.
     {from:p(152.6,-625.7),to:p(146.9,-625.3),left:.3}],
   actors:[

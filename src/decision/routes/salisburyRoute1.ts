@@ -60,10 +60,11 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Wide of the corner from Fairview Road into Kelsey Road; clear of the island nose in the entry to St Mark's
   // Roundabout, and of the corner leaving it for St Mark's Avenue; pulled in to the kerb on Denison Rise, past Linkway
   // (the cars parked there are on the far side).
-  shifts:[{from:p(-166.2,714.7),to:p(-162.3,717.9),left:-.6},{from:p(-157.8,353.5),to:p(-161.6,354.8),left:.8},{from:p(-209,306),to:p(-205.2,304),left:-1.2},{from:p(-80.5,-510.9),to:p(-36.8,-529.2),left:0.35},
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-166.2,714.7),to:p(-162.3,717.9),left:-.6},{from:p(-157.8,353.5),to:p(-161.6,354.8),left:.8},{from:p(-80.5,-510.9),to:p(-36.8,-529.2),left:0.35},
     // Wide of the island turning right out of Barrington Road on to London Road, of the lamp column in the narrow
     // one-way piece of Kelsey Road by Bourne Avenue, and of the corner from Manor Road into Rougemont Close.
-    {from:p(205.1,-375.2),to:p(207.2,-367.7),left:.6},{from:p(15.1,729.1),to:p(11.2,730),left:-.35},{from:p(-231.8,620.6),to:p(-233.6,618.2),left:-.5}],
+    {from:p(15.1,729.1),to:p(11.2,730),left:-.35},{from:p(-231.8,620.6),to:p(-233.6,618.2),left:-.5}],
   actors:[
     // Along Kelsey Road and up Manor Road, past the end of Rougemont Close as the car comes out.
     {id:'manor-car',name:'orange car',colour:'#cc5a14',speed:10,path:pts(MANOR_CAR)},

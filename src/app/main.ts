@@ -63,6 +63,7 @@ import {DIFFICULTIES,savedDifficulty,saveDifficulty,type Difficulty} from './dif
 import type {ExaminerListener} from '../test/examiner';
 import {setupIllustrations} from '../ui/routeIllustration';
 import {Examiner,planMock} from '../test/examiner';
+import {atRedLight} from '../test/pullUp';
 import {ExaminerVoice} from '../test/voice';
 import {MockTestAssessor} from '../assessment/mockTest';
 import goodmayesMockTestJson from '../../content/scenarios/goodmayes-mock-test.json';
@@ -1210,7 +1211,7 @@ export async function boot():Promise<void>{
       const {x,z}=vehicle.state.position,h=vehicle.state.heading,fx=Math.sin(h),fz=-Math.cos(h);
       // Traffic stopped just in front: queueing, not pulling up.
       const blocked=(traffic?.cars??[]).some(c=>{const dx=c.pose.position.x-x,dz=c.pose.position.z-z,a=dx*fx+dz*fz;return c.visible&&a>0&&a<12&&Math.abs(dx*fz-dz*fx)<2});
-      return {x,z,heading:h,speed:Math.abs(vehicle.state.speed),blocked};
+      return {x,z,heading:h,speed:Math.abs(vehicle.state.speed),blocked,atLights:atRedLight(trafficSignals?.stops??[],x,z,h)};
     },{
       target:lesson?.length??level.mockMetres,seed:testSeed,events,listener,
       // A lesson: its own route (the topic's junctions), the instructor's words, no vehicle safety questions.
@@ -1226,7 +1227,7 @@ export async function boot():Promise<void>{
         askTellMe(q,testSeed,answer);
       },
       say:text=>{examinerVoice.say(text);hud.setTask(text)},onComplete:()=>finishTest(),
-      onPlan:()=>{const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path);routeAssist?.setReversePath(null)},
+      onPlan:()=>{const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path,vehicle.pose);routeAssist?.setReversePath(null)},
       // The manoeuvres (DVSA: one of them on every test, the emergency stop on about one in three); a lesson's own.
       manoeuvres:onlyManoeuvre?[onlyManoeuvre]:lesson?lesson.manoeuvres??[]:[...(testSeed%3===0?['emergency-stop' as const]:[]),testSeed%2===0?'parallel-park' as const:'pull-up-right' as const],
       ...(onlyManoeuvre?{manoeuvresOnly:true}:{}),
@@ -1244,7 +1245,7 @@ export async function boot():Promise<void>{
         },
         setPath:(forward,reverse,tight)=>{
           if(forward)routeAssist?.setPath(forward);
-          else if(!reverse){const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path)}
+          else if(!reverse){const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path,vehicle.pose)}
           routeAssist?.setReversePath(reverse,tight?BAY_REVERSE_LOOKAHEAD:undefined);
         }}}):null;
     if(examiner){

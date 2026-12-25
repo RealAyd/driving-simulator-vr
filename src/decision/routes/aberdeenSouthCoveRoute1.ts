@@ -57,10 +57,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   // Charlestown Circle, Cove Road west, the Charleston Drive loop back to Cove Road, and Wellington Road south towards
   // the roundabout and the test centre.
   through:pts([[-370,25],[-150,-104],[400,-355],[287,-357],[337,-302],[390,-288],[170,-160],[124,-390],[-22,-427],[-100,-295],[-190,-125],[-376,90]]),
-  // Kept clear of the splitter island's bollard going on to the Wellington Road roundabout, round the tight
-  // corner of Charlestown Circle, and
-  // pulled in to the kerb on Cove Road, past Blackhill Road (room for the cyclist to pass).
-  shifts:[{from:p(-357.5,153.7),to:p(-371.7,146.4),left:.8},
+  shifts:[
     {from:p(247.6,-285.3),to:p(250.1,-273.3),left:-.6},
     {from:p(-19,-83.4),to:p(19.6,-79.2),left:.6}],
   actors:[
