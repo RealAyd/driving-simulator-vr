@@ -12,6 +12,7 @@ import {colourOf,type ColourName} from '../actors/colourNames';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
 import {signalOffAt} from './signalOff';
+import {AMBER,RED_AMBER} from '../world/trafficSignals';
 import {laneOffset,onRing,pointAt as ringPoint,project,type RingLanes} from '../world/roundaboutLanes';
 import {commitFor,commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
 
@@ -270,8 +271,13 @@ const LINE_NEARER=3;
 const BRAKING_LATE=.5;
 /** At red lights the car stops this far behind the middle of the line (metres): with the paint, as at any line (stopLines.ts). */
 const RED_BEHIND=.6;
-/** Stopped at red lights with no one crossing, they change after this long (seconds). */
+/** Stopped at red lights with no one crossing, they are green after this long (seconds): red and amber for the last of it. */
 const RED_AT_LINE=2.5;
+/** Lights a question says are red are red by then: they turn to amber so much sooner, coming to it (metres). And the longest that question
+ * waits for them (seconds), a car it let through having kept them green. */
+const RED_BY=AMBER*CRUISE,RED_WITHIN=AMBER+1;
+/** The lights a point is for are at the stop line nearest it, no further off than this (metres), as TrafficSignals.hold has it. */
+const ITS_LIGHTS=15;
 /** Practising one challenge, the car pulls up this far past it (metres). */
 const PRACTICE_RUNOUT=30;
 /** The test can end with the car pulled up this far short of the route's end (path metres). */
@@ -602,7 +608,9 @@ export class DecisionRunner{
       const c=this.ending||this.released&&this.only!==null?undefined:this.route.challenges[this.challenge+(this.released?1:0)],place=c?.place[this.released?c.stages[0]!.id:this.stage];
       if(c&&place?.pause.kind==='moving'){
         const to=this.s(place.pause.at)-s;
-        if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(FIRST_SLOWEST,to/f.clear),`behind ${f.id}`);
+        if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(FIRST_SLOWEST,to/(f.clear+(place.lights==='red'?AMBER:0))),`behind ${f.id}`);
+        // (Its lights at amber still: red by the time the car is there.)
+        if(to>0&&place.lights==='red'&&this.amberFor>0)v=lim(v,Math.max(FIRST_SLOWEST,to/Math.max(.1,AMBER-this.amberFor)),'amber');
       }
     }
     // Road users ahead on the way: the route's own (by where they are), and background traffic (by its outline: one
@@ -1071,6 +1079,7 @@ export class DecisionRunner{
     }
     const c=this.route.challenges[this.challenge];
     if(!c){this.ending=true;return}
+    this.amberFor=!this.released&&c.lights&&this.shows(c)==='amber'?this.amberFor+1/60:0;
     if(this.said<this.challenge&&s>=this.sayS(c)){this.said=this.challenge;this.scene.say(c.instruction)}
     // Road users set going: the challenge's, and those of the next one in hand (already on their way while this one
     // finishes, where junctions come close together).
@@ -1135,8 +1144,11 @@ export class DecisionRunner{
     // about people crossing at red, and "go on" was marked as dangerous: Cambridge 1, Kings Hedges Road, the owner's drive.)
     if(pause.kind==='moving'&&this.firstWait<FIRST_WAIT&&this.stopAt()!==null&&this.canWait(place)&&this.inFront(c,place,s).length){this.firstWait+=1/60;return}
     this.firstWait=0;
-    // (Stopped at red lights: the decision comes once they change.)
-    if(pause.kind==='stop'&&this.redNow(c))return;
+    // (Said to be red, the lights are: amber first, as the car comes up to them.)
+    if(pause.kind==='moving'&&place.lights==='red'&&this.redWaited<RED_WITHIN&&(this.shows(c)??'red')!=='red'){this.redWaited+=1/60;return}
+    this.redWaited=0;
+    // (Stopped at red lights: the decision comes once they have changed to green.)
+    if(pause.kind==='stop'&&(this.redNow(c)||place.lights==='red'&&(this.shows(c)??'green')!=='green'))return;
     if(place.when){
       const x=this.scene.actor(place.when.actor),mark=this.mark(place);
       // (On the move, within MARK_NEAR of it will do: paced to meet the car, a road user eased to a walk may be a step
@@ -1530,7 +1542,7 @@ export class DecisionRunner{
     // Aerodrome Road lights, Enfield's Ordnance Road lights. Until then they change as lights do, and it goes.)
     const s=this.carS();
     // (Or from a little before its first pause, where that is further back: Salisbury's Manor Road, 130 m off.)
-    const from=(x:ChallengeDef)=>Math.min(this.s(x.lights!)-LIGHTS_HOLD,...Object.values(x.place).map(pl=>this.s(pl.pause.at)-30));
+    const from=(x:ChallengeDef)=>Math.min(this.s(x.lights!)-LIGHTS_HOLD,...Object.values(x.place).map(pl=>this.s(pl.pause.at)-30-(pl.pause.kind==='moving'&&pl.lights==='red'?RED_BY:0)));
     const c=this.phase==='finished'?null:this.inHand().find(x=>x.lights&&s>=from(x))??null;
     // (Driving back to the centre, nothing left to decide: lights the car comes to are held green for it, rather than it
     // standing through a long cycle at a big junction.)
@@ -1699,9 +1711,27 @@ export class DecisionRunner{
     const place=c.place[this.stage];
     if(place?.lights!=='red')return false;
     if(place.pause.kind==='moving')return true;
-    if(place.when){const x=this.scene.actor(place.when.actor);return !(x?.started&&x.travelled>=this.mark(place))}
-    return this.atLine<RED_AT_LINE;
+    // (Red and amber before it: green as whoever it is about comes to their point.)
+    if(place.when){const x=this.scene.actor(place.when.actor),def=this.route.actors.find(a=>a.id===place.when!.actor);return !(x?.started&&x.travelled>=this.mark(place)-(RED_AMBER+this.closing(c,x))*(def?.speed??0))}
+    return this.atLine<RED_AT_LINE-RED_AMBER;
   }
+  /** How long the other ways in at the challenge's lights take to come to red once the car's are to be green (seconds): amber, where any
+   * is open; not while the road user it waits for (`x`) has a line of the set still ahead of it. */
+  private closing(c:ChallengeDef,x:RunnerActor):number{
+    const own=this.ownLight(c),place=c.place[this.stage];
+    if(!own||!(this.scene.signals?.()??[]).some(st=>st.group===own.group&&st.id!==own.id&&(st.state==='green'||st.state==='amber')))return 0;
+    return place?.when&&this.lightsOn(place.when.actor,x.path).some(l=>l.s>x.travelled-LIGHTS_OVER&&l.s<this.mark(place))?0:AMBER;
+  }
+  /** What a challenge's lights show the car now; null: it has none. */
+  private shows(c:ChallengeDef):string|null{return this.ownLight(c)?.state??null}
+  private ownLight(c:ChallengeDef):{id:string;group:string;state:string}|null{
+    let best:{id:string;group:string;state:string}|null=null,least=ITS_LIGHTS;
+    if(c.lights)for(const st of this.scene.signals?.()??[]){const d=Math.hypot(st.lane.x-c.lights.x,st.lane.z-c.lights.z);if(d<least){least=d;best=st}}
+    return best;
+  }
+  /** Seconds the lights of the challenge in hand have been at amber; and how long its question has waited for them to be red. */
+  private amberFor=0;
+  private redWaited=0;
   /** Seconds the car has stood at the stop of the stage in hand. */
   private atLine=0;
 
