@@ -2,6 +2,57 @@
 
 All 411 routes, 6,577 questions, each on a phone held upright and on its side, worked out by `again.mjs`. The scenes are without the passing traffic, which the app adds. Better and worse are by one number for each picture (`badness`).
 
+## Fifth Change: Posts at the Lens, Signs' Backs, and the Camera on Its Way
+
+25 December 2026. Before: `claude/realism` at `8aec06a0`.
+
+|  | Upright before | after | On its side before | after |
+| --- | ---: | ---: | ---: | ---: |
+| Pictures | 6577 | 6577 | 6577 | 6577 |
+| car covered (sign, post, person, car) | 16 | 5 | 57 | 28 |
+| car covered by a quarter or more | 1 | 0 | 0 | 0 |
+| the one asked about covered (sign, post, person, car) | 0 | 0 | 1 | 2 |
+| the one asked about half hidden or more | 0 | 0 | 1 | 1 |
+| the one asked about cut or out of the picture | 0 | 0 | 0 | 0 |
+| the one asked about at the very edge | 0 | 0 | 0 | 0 |
+| the one asked about under 12 px high | 9 | 10 | 8 | 8 |
+| where the next would come from hidden or out | 1 | 1 | 7 | 7 |
+| a quarter or more walls, roofs, fences near | 0 | 0 | 0 | 0 |
+| four tenths or more houses within 25 m | 1 | 1 | 0 | 0 |
+| a third or more bare grass near | 0 | 0 | 0 | 0 |
+| half or more of the two | 0 | 0 | 0 | 0 |
+| a vehicle or sign over a tenth of the picture | 19 | 20 | 15 | 15 |
+| a post over 4% of the picture | 34 | 34 | 81 | 80 |
+| things before the car over an eighth of the picture | 8 | 7 | 13 | 11 |
+| the same over a quarter | 1 | 1 | 1 | 1 |
+| a tree over an eighth | 3 | 3 | 3 | 2 |
+| the road the next comes along half hidden or more | 2 | 2 | 5 | 5 |
+| the road turned into not in it | 16 | 16 | 107 | 110 |
+| the learner's car under a tenth of the width upright, a twelfth on its side | 193 | 200 | 239 | 252 |
+| the sign it waits at behind another | 3 | 3 | 0 | 0 |
+| a post cut open by the near plane | 255 | 31 | 347 | 72 |
+| the back of a traffic light within 6 m of the camera | 8 | 0 | 7 | 0 |
+| no sky line | 2 | 3 | 8 | 10 |
+| road in the picture, mean | 16.1% | 16.1% | 28.6% | 28.7% |
+| things before the car, mean | 0.6% | 0.6% | 0.3% | 0.3% |
+| pictures with something left out | 1113 | 1487 | 1035 | 1486 |
+| height of the one asked about, median px | 19 | 19 | 18 | 18 |
+| working out, mean and 99th of 100 (ms) | 11.7, 91 | 9.8, 71 | 6.6, 45 | 5.6, 38 |
+| the same camera |  | 6441 |  | 6368 |
+| turned by up to 20 degrees, or only nearer or higher |  | 96 |  | 163 |
+| turned by 21 to 60 |  | 36 |  | 39 |
+| turned by more |  | 4 |  | 7 |
+| better (by more than .15) |  | 35 |  | 83 |
+| worse (by more than .15) |  | 12 |  | 24 |
+| worse, or with a fault it had not |  | 23 |  | 49 |
+
+- **A lamp post, pole, tree or arm within 2.4 m of the camera** is left out, whatever it hides (Swindon 2, question 8). The posts still counted as cut open are sign posts and traffic lights, which are kept; most are below the picture.
+- **The back of a traffic light** within 6 m of the camera, or over 2% of the picture, is left out with its pole (`signalLights.ts` `leaveOut`): only where every head on the pole has its back to the camera, never the one asked about.
+- **The GIVE WAY or STOP sign the car waits at** is to be seen past other signs (Swindon 2, question 5).
+- **What covers the learner's car** is looked for to its very corners: a name plate over the back bumper went unnoticed (Morden 2 `hillcross-emerge`).
+- **On the way to a question's picture and back** the camera stays this side of a wall (`roomBehind.ts` `way`). Worked out for 1,660 such moves on every eighth route: 453 frames with a wall between before, 114 now, about two at a time in the 49 moves that still have any.
+- **Bay parking** (`roomBehind.ts` `clear`): clean at its own height; dragged down low it went into the buildings behind the bays. Of 5,208 views worked out in the practice car park, 152 had a wall between before, 3 now.
+
 ## Fourth Change: The Learner's Car Easy to Find
 
 25 December 2026, `claude/realism` at `8d95a4ee`. This table is all of it: before the second change (`d0f85751`) and now, on the same streets.
@@ -116,9 +167,6 @@ A touch phone held upright is asked to be turned and the drive waits, so on a ph
 
 ### Left
 
-- **A name plate over the back of the car**: Morden 2 `hillcross-emerge/clear`, on its side.
-- **On the way to a question's picture and back** (about a second) the camera is not kept out of buildings.
-- **Bay parking** has its own raised camera, not looked at here.
 - **The car partly covered, on its side**: 52, from 50.
 
 ## Second Change: What Stands in the Picture
