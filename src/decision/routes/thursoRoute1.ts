@@ -300,7 +300,7 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(890.4,-191.8),
       starts:[],
       lights:p(861.5,-154.2),
-      endAt:p(840.2,-126.4),
+      endAt:p(848.7,-136.9),
       quiet:[{x:850,z:-136,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(878.3,-176.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Traill Street.'},

@@ -467,7 +467,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Skipton Road, left at the lights on to Station Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(147.3,202.5),
+      instructAt:p(151.2,203.1),
       starts:[],
       lights:p(211.2,211.8),lightsAll:true,
       endAt:p(231.1,180.9),
