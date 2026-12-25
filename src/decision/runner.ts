@@ -8,6 +8,8 @@ import {pointAt} from './passing';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import type {Subject} from './framing';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
+import {ringGiveWay} from './ringGiveWay';
+import type {RingLanes} from '../world/roundaboutLanes';
 import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
 
 /** The record of the lane and signal chosen before a junction (not one of the challenge's stages). */
@@ -66,8 +68,8 @@ export interface RunnerScene{
   /** Takes a background road user off the road (it comes back elsewhere): the last resort when it and the car are
    * stuck face to face with no way past. */
   retire?(id:string):void;
-  /** The junctions on the place's roads (mini-roundabouts and roundabouts, as discs). */
-  junctions?():ReadonlyArray<{x:number;z:number;radius:number}>;
+  /** The junctions on the place's roads (mini-roundabouts and roundabouts, as discs; a roundabout with its lanes). */
+  junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
   /** Traffic lights (each stop line's lane, the heading it stops and its aspect): the car stops at red, and at amber
    * when it can. */
   signals?():ReadonlyArray<{id:string;lane:{x:number;z:number};heading:number;state:string}>;
@@ -366,8 +368,9 @@ export class DecisionRunner{
     this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
-    if(only)this.assist.placedAt(this.startS(only));
-    else if(from)this.assist.placedAt(this.startS(from));
+    // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
+    // and every question was asked at the start.)
+    this.assist.placedAt(only?this.startS(only):from?this.startS(from):0);
     this.showWaiting();
     this.heldKey='-';this.holdLights();
     this.scene.setSignal('off');
@@ -470,7 +473,13 @@ export class DecisionRunner{
     // A mini-roundabout or roundabout on the way (one the car is not already on): given way to traffic on it, or coming
     // on to it, before going on. (One standing on it a while is waiting for the car, so is not waited for.)
     for(const j of this.scene.junctions?.()??[]){
-      if(Math.hypot(car.x-j.x,car.z-j.z)<j.radius+2||!within(j.x,j.z,42+j.radius))continue;
+      if(!within(j.x,j.z,42+j.radius))continue;
+      if(j.ring){
+        const held=ringGiveWay(j.ring,ahead,{x:car.x,z:car.z,halfLength:HALF_LENGTH},this.scene.traffic?.()??[],id=>(this.standing.get(id)??0)>=STANDING_WAITS);
+        if(held)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,held.at-HALF_LENGTH-1)),`junction busy (${held.by})`);
+        continue;
+      }
+      if(Math.hypot(car.x-j.x,car.z-j.z)<j.radius+2)continue;
       let at=-1;
       for(let d=0;d<=40;d+=1.5){const p=ahead(d);if(Math.hypot(p.x-j.x,p.z-j.z)<j.radius+1){at=d;break}}
       if(at<0)continue;
