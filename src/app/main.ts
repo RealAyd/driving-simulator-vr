@@ -710,6 +710,20 @@ export async function boot():Promise<void>{
   streetKitLoading=drawnHouses?null:StreetKit.load(scene,quality.id==='phone').then(kit=>{streetKit=kit});
 
   const clock=new FixedStepClock(SIM_STEP);
+  // The phone may take the graphics card back (an iPhone does, from a page put away) and mostly gives it back at once: the
+  // drive waits for it. Not given back in five seconds of being looked at, it is said, with Reload, not left dark.
+  let lostTimer=0;
+  engine.onContextLostObservable.add(()=>{
+    clock.hold('lost');
+    const loading=!drivingModelsReady;let seconds=0;
+    clearInterval(lostTimer);
+    lostTimer=window.setInterval(()=>{if(!document.hidden&&++seconds>=5){clearInterval(lostTimer);session.fail('Reload to try again.')}},1000);
+    engine.onContextRestoredObservable.addOnce(()=>{
+      clearInterval(lostTimer);
+      // (What was on its way to it comes back as something else: the mirrors showed a wall. Nothing is under way yet.)
+      if(loading&&session.state==='ready')location.reload();else clock.hold('lost',false);
+    });
+  });
   const events=new EventLog(()=>clock.time);
   /** The car's position about once a second during the attempt (the mock test report draws it). */
   const driveTrack:Array<{t:number;x:number;z:number}>=[];
