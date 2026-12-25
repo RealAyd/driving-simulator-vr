@@ -2,7 +2,7 @@
  * Peterborough route 1's road users' paths (scene peterborough-route-1, metres: x east, z south): lane paths planned on the scene's roads, pedestrians' straight across, and the cyclist's the car's own lane eased out round it pulled up at the kerb. Regenerate with the scene's too.
  */
 /** Across Fengate from the south footway. */
-export const FENGATE_PEDESTRIAN:readonly (readonly number[])[]=[[109.0,55.5],[111.0,52.6],[112.9,49.7],[114.9,46.8],[116.9,43.9]];
+export const FENGATE_PEDESTRIAN:readonly (readonly number[])[]=[[150.2,80.9],[152,77.8],[153.6,74.8],[155.3,71.7],[157,68.6]];
 /** Over the signal crossing on Bishop's Road. */
 export const BISHOPS_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-182.3,-48.2],[-181.7,-51.6],[-181.1,-55.1],[-180.6,-58.5],[-180.0,-62.0]];
 /** South down Vineyard Road, round the mini-roundabout and on along Bishop's Road. */

@@ -357,16 +357,16 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       title:'Pedestrian stepping out',
       where:'Waterside Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(107.8,335.5),
-      starts:[{actor:'waterside-pedestrian',at:p(107.8,335.5),delay:0}],
-      endAt:p(134.6,244.6),
+      instructAt:p(125.6,281.3),
+      starts:[{actor:'waterside-pedestrian',at:p(125.6,281.3),delay:0}],
+      endAt:p(142.5,188.1),
       // (And the two tight bends further on, where there is no room to meet a car.)
       quietUntil:p(-1.5,167),
-      quiet:[{x:128,z:274,radius:26},{x:141,z:160,radius:18},{x:2,z:157,radius:18}],
+      quiet:[{x:140.9,z:218.2,radius:26},{x:141,z:160,radius:18},{x:2,z:157,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(111.3,326.1)},when:{actor:'waterside-pedestrian',at:p(126.5,273.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(128.5,271.7)},when:{actor:'waterside-pedestrian',at:p(139.3,217.7)},frame:{yaw:0,pitch:28},
           state:'On Waterside Road.'},
-        held:{pause:{kind:'stop',at:p(122.5,288.8)},when:{actor:'waterside-pedestrian',at:p(133.1,275.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(137,233.6)},when:{actor:'waterside-pedestrian',at:p(146.2,219.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
