@@ -43,6 +43,9 @@ describe('and drives on for its 90 seconds',()=>{
     },120_000);
   for(const centre of ['Plymouth','Isle of Skye (Portree)'])
     it(`${centre}: past the bollard of a traffic island`,async()=>{expect((await faults(centre)).drive.faults.filter(f=>f.what==='hits something fixed')).toEqual([])},120_000);
+  // (A car parked just past a bend was taken to stand on the other side of the road, and the way went over to it.)
+  for(const centre of ['Ballachulish','Gillingham'])
+    it(`${centre}: round a car parked at a bend`,async()=>{expect((await faults(centre)).drive.faults.filter(f=>f.what==='hits something fixed')).toEqual([])},120_000);
   for(const centre of ['Llantrisant','Greenford (Horsenden Lane)'])
     it(`${centre}: round a sharp turn on the road`,async()=>{expect((await faults(centre)).drive.faults.filter(f=>f.what==='a wheel over the kerb')).toEqual([])},120_000);
 });

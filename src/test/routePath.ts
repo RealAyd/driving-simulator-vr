@@ -1,7 +1,7 @@
 import {forwardFromHeading,rightFromHeading,type Vec2} from '../contracts';
 import {aroundMini,miniBetween,roundMinis,type MiniRoundabout} from '../world/miniRoundabout';
 import {ahead as ringAhead,aroundRing,onRing,project,ringLanes} from '../world/roundaboutLanes';
-import {keepLeftOffset,pointAtAlong,roadHalfWidth} from '../world/roadGeometry';
+import {keepLeftOffset,pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
 import type {KerbFootprint} from '../world/townscape';
 import type {RouteLeg} from './route';
 
@@ -182,6 +182,7 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
   const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean}>=[];
   for(const [legIndex,leg] of legs.entries()){
     const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3)),lane=laneFor(leg,legs[legIndex+1],minis);
+    const line=leg.road.centreline,long=line.slice(1).reduce((s,q,i)=>s+Math.hypot(q.x-line[i]!.x,q.z-line[i]!.z),0);
     for(let k=0;k<=n;k++){
       const p=pointAtAlong(leg.road,leg.from+(leg.to-leg.from)*k/n),dx=p.direction.x*leg.dir,dz=p.direction.z*leg.dir;
       let hi=lane,lo=-Infinity;
@@ -189,6 +190,10 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
         const ox=c.x-p.x,oz=c.z-p.z,along=ox*dx+oz*dz,left=ox*dz-oz*dx;
         // (On the centre line, such as a traffic island's bollard: passed on the right, keeping left.)
         if(Math.abs(along)>12||Math.abs(left)>4.5)continue;
+        // (Beside another part of the road, round a bend from here: from here it can seem to stand on the other side of the way, and
+        // the way went over to it instead of round it. Passed where it is.)
+        const by=sampleRoad(leg.road,c.x,c.z);
+        if(by.distance<4.5&&by.along>.1&&by.along<long-.1&&(-by.lateral*leg.dir>=.3)!==(left>=.3))continue;
         // The parked car's extent along the road and across it.
         const hw=c.halfWidth??.9,hl=c.halfLength??2.2;
         const f=c.heading===undefined?{x:dx,z:dz}:forwardFromHeading(c.heading),r=c.heading===undefined?{x:-dz,z:dx}:rightFromHeading(c.heading);

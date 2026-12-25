@@ -24,7 +24,8 @@ export class FreeDriveAssist{
   private turnAt:number|null=null;
 
   constructor(private readonly net:RoadNetwork,private readonly parked:readonly KerbFootprint[],params:VehicleParams){
-    this.assist=new SteeringAssist([{x:0,z:0},{x:0,z:1}],params);
+    // (The assistance slows the car for the bends itself, brakeFor: each is taken at the speed it will have there, not cut early.)
+    this.assist=new SteeringAssist([{x:0,z:0},{x:0,z:1}],params,SLOWING);
   }
 
   /** Once a frame: the way ahead kept up to date. `speed` (m/s): a turning signalled is not one too near to slow for. */
@@ -130,6 +131,8 @@ export class FreeDriveAssist{
 const TURNING=.5,TURN_BEHIND=4,TURN_AHEAD=12;
 /** A turn of more than ROUND_TURN radians between ROUND_BEHIND metres back and ROUND_AHEAD on is driven at ROUND_SPEED (m/s). */
 const ROUND_TURN=1.75,ROUND_BEHIND=7,ROUND_AHEAD=5,ROUND_SPEED=3.4;
+/** The braking the car is taken to slow for a bend with (m/s²). */
+const SLOWING=1.5;
 /** The road just ahead carries on the car's way when it starts within about 60° of the car's heading (the cosine). */
 const CARRIES_ON=.5;
 /** A path starting more than this far ahead of the car (metres) is joined to the car. */

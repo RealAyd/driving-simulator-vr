@@ -137,7 +137,7 @@ export function auditTraffic(fd:FreeDrivePlace,seed:number,seconds:number):{faul
 
 const GAP=2.2,SOFT=2.2;
 /** 1c: the drive itself: assisted steering, no signal, and a driver who obeys lights, lines and the cars ahead. */
-export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t:number;car:VehicleState;held:string})=>void):{faults:Fault[];metres:number}{
+export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t:number;car:VehicleState;held:string;assist:FreeDriveAssist})=>void):{faults:Fault[];metres:number}{
   const {place,start,net}=fd,out:Fault[]=[],dt=1/60;
   let car:VehicleState={position:{...start.position},heading:start.heading,speed:0,steerAngle:0};
   const me={get pose():Pose{return {position:car.position,heading:car.heading}},get speed(){return car.speed}};
@@ -180,7 +180,7 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
     const over=car.speed-limit,brake=Math.max(keep,limit===0?1:over>.2?Math.min(1,over*.4):0);
     car=stepVehicle(car,{throttle:brake>0||car.speed>limit-.3?0:Math.min(1,(limit-car.speed)*.5),brake,steer:a.steer(car,car.speed)},LEARNER_CAR,dt);
     metres+=car.speed*dt;
-    watch?.({t,car,held:by});
+    watch?.({t,car,held:by,assist});
     if(car.speed<.1){stood+=dt;held=end<1.5?'the end of the road':by||'nothing seen'}else stood=0;
     waited=car.speed<1.5?waited+dt:0;
     if(stood>longest.s)longest={s:stood,by:held,where:say(place,car.position)};
