@@ -219,7 +219,7 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-251,z:-112,radius:20},{x:-247,z:-135,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-246.3,-140.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-246.3,-140.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-248.3,-120.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-251,-111.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-248.3,-120.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-256.2,-111.8)},frame:{yaw:0,pitch:30},

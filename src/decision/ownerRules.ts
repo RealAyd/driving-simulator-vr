@@ -1,5 +1,6 @@
 import {assessStage,type Stage,type StageRule} from './assess';
 import type {ChallengeDef,DecisionRoute} from './route';
+import {WORDS_LEFT} from './doneWords';
 import {FIRST_EXITS} from './firstExits';
 import {NOT_YET_IN_ROAD,OUT_IN_ROAD,STILL_IN_ROAD} from './onFoot';
 import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
@@ -23,11 +24,12 @@ import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
  *   to the stop (the owner, 18 December 2026: Bredbury 1, Stockport Road East, has none).
  * - The answer says where someone on foot is (onFoot.ts, from the map): "was across" only once they are off the road, "had passed
  *   your side" while they are still in it; "stepping off the kerb" only at the kerb, "about to cross" while they walk up to it.
+ * - The direction at a question is what is still to do of it (wordsLeft).
  * - Straight over a roundabout by its first way out: a left signal on the approach is not needed, and no fault
  *   (firstExitAhead). What is said at lights is true at every light (lightsFaults).
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(whereOnFoot(route.id,c)))))))))))};
+  return {...route,challenges:route.challenges.map(c=>wordsLeft(route.id,noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(whereOnFoot(route.id,c))))))))))))};
 }
 
 /** What is said of someone on foot who is still in the road when the answer is to go, and of one well out in it when it is to
@@ -94,6 +96,12 @@ function lightsFaults(c:ChallengeDef):ChallengeDef{
       'Green means go only if the way is clear: turning right, give way to anyone coming towards you. Check the junction before you move off.'):red;
   };
   return {...c,stages:c.stages.map(st=>({...st,rules:st.rules.map(r=>({...r,fault:{...r.fault,message:say(r.fault.message)}}))}))};
+}
+
+/** By the question, the direction shown is only what is still to do: past the roundabout it named, the road ahead. */
+function wordsLeft(routeId:string,c:ChallengeDef):ChallengeDef{
+  const still=WORDS_LEFT.get(`${routeId}/${c.id}`);
+  return still?{...c,still}:c;
 }
 
 /** A pull-up with no side road on the left on the way to the stop: no choice of stopping past or at "the junction". */

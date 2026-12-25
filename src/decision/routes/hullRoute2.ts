@@ -159,7 +159,7 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, Air Street, where the yellow car comes from, and Wincolmlee, where it goes.
       quiet:[{x:430,z:452,radius:12},{x:405,z:449,radius:20},{x:421,z:475,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(442.4,420.6)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(442.4,420.6)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(435.1,438.2)},when:{actor:'mini-car',at:p(419.7,449.8)},frame:{yaw:-45,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(435.1,438.2)},when:{actor:'mini-car',at:p(419.6,477.9)},frame:{yaw:-10,pitch:36},
@@ -334,7 +334,7 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Beverley Road both ways from it, and Queens Road opposite.
       quiet:[{x:-483,z:350,radius:22},{x:-495,z:322,radius:20},{x:-470,z:378,radius:20},{x:-505,z:356,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-446,337.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Beverley Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-446,337.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Beverley Road lights.'},
         line:{pause:{kind:'stop',at:p(-468.2,346.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-468.2,346.9)},lights:'red',frame:{yaw:20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -399,7 +399,7 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Beverley Road past it.
       quiet:[{x:-619,z:-8,radius:18},{x:-608,z:22,radius:18},{x:-630,z:-38,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-607.5,24)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-607.5,24)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-616.9,-1.3)},lights:'red',when:{actor:'beverley-pedestrian',at:p(-619.7,-8.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-616.9,-1.3)},lights:'red',when:{actor:'beverley-pedestrian',at:p(-614.1,-10.9)},frame:{yaw:0,pitch:30},
@@ -531,7 +531,7 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of Reservoir Road, and Clough Road up to it.
       quiet:[{x:590,z:-290,radius:16},{x:562,z:-287,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(543.6,-287.7)},frame:{yaw:0,pitch:22},state:'On Clough Road at 30 mph, Reservoir Road ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(543.6,-287.7)},frame:{yaw:0,pitch:22},state:'On Clough Road, Reservoir Road ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(573.5,-284.9)},when:{actor:'mouth-pedestrian',at:p(590,-292.1)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Reservoir Road.'},
         clear:{pause:{kind:'stop',at:p(573.5,-284.9)},when:{actor:'mouth-pedestrian',at:p(602,-292.4)},frame:{yaw:10,pitch:30},

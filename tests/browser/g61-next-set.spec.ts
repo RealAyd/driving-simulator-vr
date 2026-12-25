@@ -28,3 +28,17 @@ for(const [first,second] of [['salisbury-1','salisbury-2'],['brentwood-1','brent
   expect(await open(page,second)).toEqual(alone);
   expect(await read(page,'builds()')).toBe(builds+1);
 });
+
+// Three sets of a centre with ten, one after another in one page: each with its own streets, parked vehicles and title.
+test('G61: three of a centre\'s ten sets, one after another, are each as on their own',async({page,context})=>{
+  test.setTimeout(900_000);
+  await context.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'])localStorage.setItem(k,'1')}catch{}});
+  const ids=['goodmayes-london-2','goodmayes-london-5','goodmayes-london-9'];
+  const fresh=async()=>{await page.goto('./?tiles=0');await page.reload();await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000})};
+  const seen=async(id:string)=>({...await open(page,id),title:await page.locator('#exercise-title').textContent()});
+  const alone=[];
+  for(const id of ids){await fresh();alone.push(await seen(id))}
+  expect(new Set(alone.map(a=>a.title)).size).toBe(ids.length);
+  await fresh();
+  for(const [i,id] of ids.entries())expect(await seen(id),id).toEqual(alone[i]);
+});

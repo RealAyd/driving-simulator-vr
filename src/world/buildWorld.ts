@@ -509,6 +509,8 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     dispose(){
       roads?.dispose();
       root.dispose(false,true);
+      // (Those nothing here is drawn with too.)
+      for(const m of [black,amber,yellow])m.dispose();
       hemi.dispose();
       sun.dispose();
     }

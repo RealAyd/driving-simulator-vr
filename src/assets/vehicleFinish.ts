@@ -50,6 +50,19 @@ export function vehicleSky(scene:Scene):DynamicTexture{
   return tex;
 }
 
+/**
+ * A material's copy with the same pictures. (Babylon's own `clone` copies those too: each copy's sky and cloth stayed when it
+ * was thrown away, some twenty more every drive, and a copied sky was never repainted for the dark.)
+ */
+export function cloneSharing(material:StandardMaterial,name:string):StandardMaterial{
+  const copy=material.clone(name);
+  for(const k of ['diffuseTexture','ambientTexture','opacityTexture','reflectionTexture','emissiveTexture','specularTexture','bumpTexture','lightmapTexture','refractionTexture'] as const){
+    const own=copy[k],shared=material[k];
+    if(own!==shared){copy[k]=shared;own?.dispose()}
+  }
+  return copy;
+}
+
 /** What the reflection shows: the sky overhead and at the horizon, the houses' and the road's colours; lamps after dark. */
 export interface SkyLook{zenith:Color3;horizon:Color3;houses:Color3;ground:Color3;lamps:boolean}
 const DAY_SKY:SkyLook={zenith:new Color3(.42,.6,.84),horizon:new Color3(.86,.9,.93),houses:new Color3(.4,.33,.3),ground:new Color3(.3,.3,.31),lamps:false};
