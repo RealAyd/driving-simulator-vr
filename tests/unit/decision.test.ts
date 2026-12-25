@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {assessStage,summarise,type ChallengeLogic} from '../../src/decision/assess';
 import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import {BRENTWOOD_ROUTE_2} from '../../src/decision/routes/brentwoodRoute2';
-import {DECISION_ROUTES} from '../../src/decision/routes';
+import {ALL_ROUTES,DECISION_ROUTES} from '../../src/decision/routes';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 
 const challenge=(route:typeof BRENTWOOD_ROUTE_1,id:string)=>route.challenges.find(c=>c.id===id)!;
@@ -30,6 +30,27 @@ describe('decision challenges as authored',()=>{
     // (Every route: wherever the lights are red for the car, the wait reads Stop.)
     for(const r of DECISION_ROUTES)for(const x of r.challenges)for(const st of x.stages)
       if(x.lights&&st.wait&&x.place[st.id]?.lights==='red')expect(st.labels?.[st.wait],`${r.id} ${x.id}/${st.id}`).toBe('Stop');
+  });
+  it('what is said at lights is true at all of them: no traffic crossing in front, no junction, where there may be none; right on green speaks of traffic coming',()=>{
+    let right=0;
+    for(const r of DECISION_ROUTES)for(const c of r.challenges)if(c.lights)for(const st of c.stages)for(const x of st.rules){
+      const said=x.fault.message,where=`${r.id} ${c.id}/${st.id} ${x.id}`;
+      expect(said,where).not.toMatch(/red, with traffic crossing in front|junction was clear|the crossing for anyone late across, before/);
+      if(c.turn==='right'&&/^Green means go only if the way is clear: turning right/.test(said)){right++;expect(said,where).toContain('give way to anyone coming towards you')}
+      if(c.turn==='right')expect(said,where).not.toBe('Green means go only if the way is clear. Check the junction for anyone late through before you move off.');
+    }
+    expect(right).toBeGreaterThan(60);
+  });
+  it('straight over a roundabout by its first way out, a left signal is no fault; with an exit on the left before it, it is',async()=>{
+    const {FIRST_EXITS}=await import('../../src/decision/firstExits');
+    const level=(id:string)=>{
+      const [route,name]=id.split('/'),c=ALL_ROUTES.find(r=>r.id===route)!.challenges.find(x=>x.id===name)!,st=c.stages[0]!;
+      return assessStage(c,st.id,['mirror-interior','signal-left',...st.accepted[0]!.filter(b=>b!=='mirror-interior')]).faults.map(f=>f.level);
+    };
+    for(const id of FIRST_EXITS)expect(level(id),id).toEqual(['feedback']);
+    expect(FIRST_EXITS.has('lanark-1/ladyacre-roundabout')).toBe(true);
+    expect(FIRST_EXITS.has('brentwood-4/drive-mini')).toBe(false);
+    expect(['minor','serious']).toContain(level('brentwood-4/drive-mini')[0]);
   });
   it('a right turn never asks to position to the right, on any route',()=>{
     for(const r of DECISION_ROUTES)for(const c of r.challenges)for(const st of c.stages)

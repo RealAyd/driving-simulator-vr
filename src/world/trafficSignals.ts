@@ -6,7 +6,7 @@ import {pointAtAlong} from './roadGeometry';
  * red → red and amber → green → amber → red, with an all-red gap between stages. At a junction the approaches
  * along one line (both ways along one road, or roads straight across from each other) share a stage; each other
  * direction has its own. Where people cross (a signal crossing, or one at the junction), there is a stage when
- * all traffic waits. Timings are typical fixed-time values (estimates, not the real controllers' plans); each set
+ * all traffic waits. At a crossing along one road both ways go together. Timings are typical fixed-time values (estimates, not the real controllers' plans); each set
  * starts at its own point in the cycle.
  */
 
@@ -59,7 +59,11 @@ export class TrafficSignals implements SimModule{
       // way along the line).
       const axes:number[][]=[];
       const apart=(a:number,b:number)=>{const d=Math.abs(a-b)%Math.PI;return Math.min(d,Math.PI-d)};
+      // (A crossing on one road stops both ways along it at once, though the road bends there.)
+      const street=(r:Road)=>r.name??r.id.replace(/-\d+$/,'');
+      const together=group.kind==='crossing'&&live.every(s=>street(s.road)===street(live[0]!.road));
       const stages=live.map(s=>{
+        if(together){axes[0]??=[];return 0}
         const a=((s.heading%Math.PI)+Math.PI)%Math.PI;
         let k=axes.findIndex(members=>members.every(b=>apart(a,b)<.5));
         if(k<0){axes.push([]);k=axes.length-1}
