@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'high-street-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(162.9,-12.5)},when:{actor:'zebra-pedestrian',at:p(171.1,12.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On High Street, the zebra crossing just ahead.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'test-centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(120.7,109.1)},when:{actor:'oncoming-car',at:p(126.2,140)},frame:{yaw:0,pitch:32,shift:-4},
+  'test-centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(120.3,106.8)},when:{actor:'oncoming-car',at:p(126.2,140)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Primett Road to turn right into the test centre car park.'}}
 };
 
@@ -537,8 +537,8 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:120,z:112,radius:14},{x:128,z:145,radius:24},{x:115,z:88,radius:18},{x:110,z:116,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(117.8,95.4)},frame:{yaw:0,pitch:22},state:'On Primett Road, the way in to the test centre car park ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(120.7,109.1)},when:{actor:'oncoming-car',at:p(126.2,140)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into the test centre car park.'},
-        clear:{pause:{kind:'stop',at:p(120.7,109.1)},when:{actor:'oncoming-car',at:p(116,99.3)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn right.'}
+        centre:{pause:{kind:'stop',at:p(120.3,106.8)},when:{actor:'oncoming-car',at:p(126.2,140)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into the test centre car park.'},
+        clear:{pause:{kind:'stop',at:p(120.3,106.8)},when:{actor:'oncoming-car',at:p(116,99.3)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {

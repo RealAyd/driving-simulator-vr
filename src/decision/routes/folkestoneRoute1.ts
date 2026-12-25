@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'castle-hill-north-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.1,-213.7)},when:{actor:'castle-hill-north-roundabout-car',at:p(192.0,-227.2)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'cheriton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-440.7,-634.6)},lights:'red',panel:'right',when:{actor:'cheriton-crossing-pedestrian',at:p(-480.9,-647.9)},frame:{yaw:0,pitch:44,shift:4},
+  'cheriton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-440.7,-634.6)},lights:'red',panel:'right',when:{actor:'cheriton-crossing-pedestrian',at:p(-480.2,-649.9)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Cheriton Road, the crossing just ahead.'}},
   'beachborough-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-818.8,-754.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Cheriton Road. They are red.'}},

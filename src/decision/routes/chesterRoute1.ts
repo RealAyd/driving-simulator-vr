@@ -66,7 +66,7 @@ export const CHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(95.5,120.5),
       quiet:[{x:125,z:147,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(162.7,187.7)},when:{actor:'chester-gates-pedestrian',at:p(123.2,149.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(155.5,180.2)},when:{actor:'chester-gates-pedestrian',at:p(124.3,148.3)},frame:{yaw:0,pitch:28},
           state:'On Chester Gates.'},
         held:{pause:{kind:'stop',at:p(136.2,160.4)},when:{actor:'chester-gates-pedestrian',at:p(127.0,145.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

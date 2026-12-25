@@ -24,15 +24,15 @@ the centre's way in).
 |---|---|---|---|
 | 1 | Emerging left: Monks Brook on to Dodnor Lane (50.71186, -1.29677) | A white car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Traffic lights, left: Parkhurst Road on to Medina Way (50.70809, -1.29948) | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
-| 3 | Mini-roundabout, right: the slip road at the River Way mini-roundabout (50.70362, -1.29374) | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
+| 3 | Pedestrian stepping out: River Way, past the mini-roundabout | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 4 | Pull up on River Way (50.70601, -1.29407) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off (50.70603, -1.29406) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 6 | Pedestrian stepping out: Manners View (50.70924, -1.29429) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 7 | Mini-roundabout, right: Daish Way at the Dodnor Lane mini-roundabout (50.70956, -1.29827) | A blue car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 8 | Right turn across oncoming traffic: Dodnor Lane into Monks Brook (50.71181, -1.29698) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
-**The mix**: emerging left (1), lights (2), mini-roundabouts (3, 7), the pull-up and move-off pair (4, 5), a
-pedestrian stepping out (6), a right turn across traffic (8). **Not here: a roundabout, emerging right and a
+**The mix**: emerging left (1), lights (2), a mini-roundabout (7), the pull-up and move-off pair (4, 5),
+pedestrians stepping out (3, 6), a right turn across traffic (8). **Not here: a roundabout, emerging right and a
 pedestrian crossing challenge.** Two small roundabouts are driven with no challenge (Dodnor Lane by the lights, and
 River Way at Manners View): each is planned close to its splitter bollards, so the car's line is moved there. The room
 there is tight: at the River Way roundabout's entry 0.02 m more or less leaves a wheel on the footway or a bollard
@@ -49,8 +49,8 @@ an unnamed road under 40 m, so each is named: the first as the road it leaves, t
 
 ### Checker
 
-`node tools/centres/check_route.mjs newport-isle-of-wight-1`: 3.2 km; **78%** on likely roads; 5 of 8 at known
-junctions; the review checks pass. 3 and 4 are 250 m apart (below).
+`node tools/centres/check_route.mjs newport-isle-of-wight-1`: 3.2 km; **78%** on likely roads; 4 of 8 at known
+junctions; the review checks pass. 3 and 4 are 174 m apart (below).
 
 ### Drive
 
@@ -69,6 +69,6 @@ All four drives, every challenge on its own, the checker and the pull-up check p
 
 ### After the review, 25 December 2026
 
-Challenges 3 and 4 are said 250 m apart, not 300: the words for the mini-roundabout come after the fork before it, and those for pulling up 80 m before the place. The two places are 290 m apart.
+Challenge 3 was the River Way mini-roundabout, with a car from the right that had to go straight on under the Medina Way bridge, through its walls. There is no other way in or out for a car the learner must give way to. The car still turns right there; the question is now someone stepping out on River Way after it. Its words come 174 m before those for pulling up (4), not 300: there is no more room between the mini-roundabout and that place.
 
 At the Parkhurst Road lights (2) the car turned left from a lane marked ahead only. It now takes the slip road for left turns, and waits at its lights.

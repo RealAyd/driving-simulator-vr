@@ -23,8 +23,10 @@ Mornington Road and right at the mini-roundabout back on to Allenby Road.
 | 4 | Signal crossing: Ruislip Road | A pedestrian crossing | Slow, stop at the line; go once clear and green |
 | 5 | Pedestrian stepping out: Ruislip Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 6 | Right turn across oncoming traffic: The Broadway into Mansell Road | A white car oncoming | Mirrors, signal right; wait; check the side road, turn |
-| 7 | Emerging right: Mansell Road on to Fermoy Road | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 7 | Crossroads, right turn across oncoming traffic: Mansell Road into Fermoy Road | A blue car coming from the road ahead | Mirrors, signal right; wait; look right and left, go |
 | 8 | Mini-roundabout, turn right: Mornington Road to Allenby Road | A black car coming round from the right | Mirrors, signal right; look right, give way; look right, go |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning right, wait for the car coming the other way (7).
 
 **The mix**: the pull-up and move-off pair (1, 2), pedestrians stepping out (3, 5), a signal crossing with its lights
 (4), a right turn across oncoming traffic (6), emerging right (7) and a mini-roundabout (8). **Not here: a roundabout
