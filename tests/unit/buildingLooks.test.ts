@@ -748,6 +748,8 @@ describe('where a free drive starts, on real places',()=>{
   });
   it('Orkney: a field has posts and rails, not boards',async()=>{
     const l=await served('orkney','centres'),rails=layoutTownscape(l)!.strips.filter(s=>s.rail==='timber');
+    // (Along 111 m of a meadow too, though its middle passes a house.)
+    expect(rails.some(s=>Math.hypot(s.a.x-s.b.x,s.a.z-s.b.z)>100&&Math.hypot(middle(s).x+10,middle(s).z-13)<3)).toBe(true);
     expect(rails.length).toBeGreaterThan(3);for(const s of rails)expect(s.height).toBeLessThanOrEqual(1.2);
   });
   it('Gairloch: a home seen across a field has windows on that side, and every home a front',async()=>{

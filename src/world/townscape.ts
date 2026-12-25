@@ -331,7 +331,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     // (Nor does one stand across the pavement; a guard rail runs along it. On an island or a reservation it is as mapped.)
     const across=(p:Vec2,q:Vec2):Array<[Vec2,Vec2]>=>island||middle({x:(p.x+q.x)/2,z:(p.z+q.z)/2})?[[p,q]]:offFootway(location,p,q);
     offRoad(location,start,end,thickness/2).flatMap(([p,q])=>across(p,q)).flatMap(([p,q])=>withGateways(p,q,inWay)).forEach(([p,q],n)=>{
-      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},guard=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m)),own=guard||b.kind!=='fence'?null:fences(m),rail=guard?'guard' as const:own,height=guard?GUARD_RAIL.height:own==='steel'?Math.max(b.height,FENCE.tall):own?Math.min(b.height,FENCE.low):b.height;
+      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},guard=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m)),own=guard||b.kind!=='fence'?null:fences(p,q),rail=guard?'guard' as const:own,height=guard?GUARD_RAIL.height:own==='steel'?Math.max(b.height,FENCE.tall):own?Math.min(b.height,FENCE.low):b.height;
       out.strips.push({kind:b.kind,a:p,b:q,height,thickness,y:-.02,...(rail?{rail}:{})});
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
         size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height},occludes:false,shape:'box'});
@@ -465,13 +465,20 @@ const boxAround=(ring:readonly Vec2[]):Box=>({x0:Math.min(...ring.map(p=>p.x)),x
 const inRing=(p:Vec2,{ring,x0,x1,z0,z1}:Box&{ring:readonly Vec2[]})=>p.x>=x0&&p.x<=x1&&p.z>=z0&&p.z<=z1&&insidePolygon(p,ring);
 
 /** Boards are a garden's. A fence with no home within `home` metres, on or within `by` of a yard or a car park of at least `yard`
- * square metres, is a works' steel one, `tall`; beside a field, a meadow, a wood or a green it is posts and rails, `low`. */
-const FENCE={yard:600,by:1.5,home:22,tall:1.8,low:1.2};
-function fenceAt(areas:Location['areas'],buildings:readonly TownBuilding[]):(p:Vec2)=>'steel'|'timber'|null{
+ * square metres, is a works' steel one, `tall`; beside a field, a meadow, a wood or a green it is posts and rails, `low`. (A long one is
+ * a garden's when homes are by half of it, looked at every `step` metres: not when its middle happens to pass one.) */
+const FENCE={yard:600,by:1.5,home:22,step:10,tall:1.8,low:1.2};
+function fenceAt(areas:Location['areas'],buildings:readonly TownBuilding[]):(a:Vec2,b:Vec2)=>'steel'|'timber'|null{
   const boxed=(rings:ReadonlyArray<readonly Vec2[]>)=>rings.map(ring=>({ring,...boxAround(ring)})),of=(...kinds:string[])=>areas.filter(a=>kinds.includes(a.kind)).map(a=>a.polygon);
   const works=boxed(of('yard','parking').filter(ring=>areaOf(ring)>=FENCE.yard)),open=boxed(of('field','meadow','wood','green')),homes=boxed(buildings.filter(t=>t.use==='residential').map(t=>t.ring));
   const by=(p:Vec2,list:ReadonlyArray<{ring:readonly Vec2[]}&Box>,d:number)=>list.some(b=>p.x>b.x0-d&&p.x<b.x1+d&&p.z>b.z0-d&&p.z<b.z1+d&&(insidePolygon(p,b.ring)||distanceToOutline(p,b.ring)<d));
-  return p=>{const steel=by(p,works,FENCE.by);return (steel||by(p,open,FENCE.by))&&!by(p,homes,FENCE.home)?steel?'steel':'timber':null};
+  return (a,b)=>{
+    const m={x:(a.x+b.x)/2,z:(a.z+b.z)/2},steel=by(m,works,FENCE.by);
+    if(!steel&&!by(m,open,FENCE.by))return null;
+    const n=Math.max(1,Math.round(Math.hypot(b.x-a.x,b.z-a.z)/FENCE.step));let garden=0;
+    for(let i=0;i<n;i++){const t=(i+.5)/n;if(by({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t},homes,FENCE.home))garden++}
+    return garden*2>=n?null:steel?'steel':'timber';
+  };
 }
 
 /** The map has a road's guard rails as fences too: a stretch as near a kerb as `kerb`, or on a pavement or a paved square; and a
