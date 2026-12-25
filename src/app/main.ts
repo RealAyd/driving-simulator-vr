@@ -1632,8 +1632,11 @@ export async function boot():Promise<void>{
     const checked=!!checkedDevice&&(checkedDevice==='keyboard'||!!controllerState?.connected&&controllerState.device===checkedDevice);
     // Lessons: the lesson is chosen first (as for Start lesson).
     const lessonChosen=byId('lesson-list').hidden;
-    const ready=checked&&lessonChosen;
-    const text=checked&&!lessonChosen?'Choose a lesson first, then drive it with the controller.'
+    // (A set's questions are on the page, which cannot be seen in the holder: the drive would stand at the first for ever.)
+    const onSet=!!chosen&&onDecisionPlace(scenarios.get(chosen.scenario)!);
+    const ready=checked&&lessonChosen&&!onSet;
+    byId<HTMLButtonElement>('viewer-familiarise').disabled=onSet;
+    const text=onSet?'Scenarios are answered on the screen, not in the headset.':checked&&!lessonChosen?'Choose a lesson first, then drive it with the controller.'
       :ready?`Controller checked: ${checkedDevice} (saved on this phone).`
       :checkedDevice?`Checked before: ${checkedDevice}. Connect it (or press one of its controls) to drive, or check another.`
       :'Not available yet: run the controller check first.';
