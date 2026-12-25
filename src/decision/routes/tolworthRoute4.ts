@@ -495,7 +495,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'ewell-lights',
       title:'Traffic lights, ahead',
-      where:'Tolworth Broadway at the Ewell Road lights, ahead on Ewell Road',
+      where:'Ewell Road at the Princes Avenue and Elgar Avenue lights, ahead',
       instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(626.7,226.5),
       starts:[],

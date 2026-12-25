@@ -30,9 +30,7 @@ const mph=(v:number)=>v*2.237;
 const SAME_JUNCTION=20;
 /** On to a roundabout, a car is in the lane it means to take this far on (metres): it turns in over the first ten. */
 const INTO_LANE=12;
-/** A signal, its mirrors first, is in good time where there are this many seconds between the direction and the turn. */
-const TIME_TO_SIGNAL=5;
-/** And in less than this from the turn before there is no time for either (seconds). */
+/** In less than this from the turn before there is no time for mirrors or a signal (seconds). */
 const AT_ONCE=2;
 /** Looks from this long before a direction still count for its junction (seconds). */
 const LOOKS_BEFORE=16;
@@ -190,7 +188,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     if(turning&&!atOnce){
       const turn=step.turn as 'left'|'right';
       // A mirror check just before the direction counts too (planning ahead).
-      const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now());
+      const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now(),w.givenAt);
       if(!j.interior&&!j.side){
         if(j.mirrorsAfterSignal)this.fault('mirrors-signalling',`${id}-mirrors`,'minor',
           `Use of mirrors – signalling: the mirrors were checked only after signalling ${turn} for ${into}. Check them first, then signal.`,ev);
@@ -200,8 +198,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
         `Use of mirrors – change direction: no check of the ${turn} mirror before ${w.signalled?'signalling and ':''}turning ${turn} into ${into} (the interior mirror alone does not show what is beside you).`,ev);
       else if(!j.interior)this.advice.push(`${IMPROVE}Turning ${turn} into ${into}: check the interior mirror first, then the ${turn} mirror, then signal.`);
       else if(!j.inOrder)this.advice.push(`${IMPROVE}Turning ${turn} into ${into}: the interior mirror comes first, then the ${turn} mirror.`);
-      // (Not where the junction came up as soon as the last one was behind: there was no signalling sooner.)
-      if(w.signalled&&j.signalLate&&(w.turnAt??Infinity)-w.givenAt>=TIME_TO_SIGNAL)this.fault('signals-timed',`${id}-late-signal`,'minor',
+      if(w.signalled&&j.signalLate)this.fault('signals-timed',`${id}-late-signal`,'minor',
         `Signals – timed: the ${turn} signal for ${into} came only as you turned; signal in good time, after the mirrors.`,ev);
     }
     if(turning&&!w.signalled&&!atOnce)this.fault('signals-necessary',`${id}-signal`,'minor',
@@ -229,7 +226,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     const where=`at the roundabout (${exit})`;
     if(step.turn!=='ahead'){
       const turn=step.turn as 'left'|'right';
-      const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now());
+      const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now(),w.givenAt);
       if(!j.interior&&!j.side)this.fault('mirrors-change-direction',`${id}-mirrors`,'minor',
         `Use of mirrors – change direction: no mirror check before ${w.signalled?'signalling and ':''}going ${turn} ${where}.`,ev);
       if(!w.signalled)this.fault('signals-necessary',`${id}-signal`,'minor',
@@ -450,7 +447,8 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       if(l.indicator==='off'){w.carried=false;w.leftover=undefined}
       if(l.indicator!=='off'){
         if(turn!=='ahead'&&l.indicator===turn){w.signalled=true;if(!w.carried)w.signalAt??=now}
-        else if(l.indicator!==w.leftover&&Math.hypot(x-w.step.at.x,z-w.step.at.z)<40)w.wrongSignal=true;
+        // (Left to leave a mini-roundabout, whichever way was signalled on the approach: right, not wrong.)
+        else if(l.indicator!==w.leftover&&Math.hypot(x-w.step.at.x,z-w.step.at.z)<40&&!(w.step.kind==='roundabout'&&w.turnAt!==null&&l.indicator==='left'))w.wrongSignal=true;
       }
       if(Math.hypot(x-w.step.at.x,z-w.step.at.z)<12)w.maxSpeed=Math.max(w.maxSpeed,speed);
     }
