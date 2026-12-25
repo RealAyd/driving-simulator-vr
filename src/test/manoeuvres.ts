@@ -459,6 +459,8 @@ export class Manoeuvre{
     const half=roadHalfWidth(k.road),len=roadLength(k.road);
     let best:{road:Road;dir:1|-1;along:number;left:number}|null=null;
     for(const c of parked){
+      // (Not behind roadworks, which are among them.)
+      if('works' in c)continue;
       const s=sampleRoad(k.road,c.x,c.z);
       if(s.distance>half+2)continue;
       const ahead=(s.along-k.along)*k.dir;
