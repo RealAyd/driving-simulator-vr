@@ -666,7 +666,7 @@ export class DecisionRunner{
     // the last of it in time, and the moment would come only once the car had reached the line.)
     // (Nor off the kerb with an everyday car still between the learner's and them: it stood for them, the learner's behind it, and they
     // for the learner's, for good. Chesterfield 1, Highfield Road; South Yardley 1, Pierce Avenue.)
-    if(def.kind==='pedestrian'&&place.pause.kind==='stop'&&!arrived&&x.travelled<KERB_WAIT&&this.oneBetween(s,this.s(place.when.at))){x.pace=0;return}
+    if(def.kind==='pedestrian'&&!arrived&&x.travelled<KERB_WAIT&&this.oneBetween(s,this.s(place.when.at))){x.pace=0;return}
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
