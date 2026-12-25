@@ -219,6 +219,8 @@ export function offers(E,C,W,X){
     const G=C.F.groups.find(g=>g.id===st.group);if(G.kind!=='junction')continue;
     for(const s of passes(W,st,3.3)){
       if(Math.abs(wrap(st.heading-W.head(s)))>45||s<60)continue;
+      // (A second line of the same lights, further into a big junction: the car would stand at the first for good, red for the question at this one.)
+      if(C.F.stops.some(q=>q!==st&&q.group===st.group&&Math.abs(wrap(q.heading-W.head(s)))<60&&passes(W,q,3.3).some(b=>b<s-4&&b>s-70)))continue;
       const m=W.moves.find(q=>q.turns&&!q.ring&&q.s>s-4&&q.s<s+42),A=nameOf(W.road(s-10));if(!A||W.moves.some(q=>q.ring&&Math.abs(q.s-s)<45))continue;
       const dir=m?(m.goes>0?'right':'left'):null,B=m?nameOf(m.to.road):null,tag=`${A} lights ${dir??'ahead'}`;if(m&&(!B||centre(B)||!sameOn(m,B)))continue;
       const other=B??W.sides.filter(q=>q.name&&q.name!==A&&q.s>s-4&&q.s<s+40).map(q=>q.name)[0]??C.place.roads.filter(r=>r.name&&r.name!==A&&r.centreline.some(p=>dist(p,G)<22)).map(r=>r.name)[0];if(!other)continue;
