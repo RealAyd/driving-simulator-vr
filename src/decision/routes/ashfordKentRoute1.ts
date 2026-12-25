@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(446.7,542.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Station Approach. They are red.'}},
-  'wellesley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(512.0,100.6)},lights:'red',when:{actor:'wellesley-crossing-pedestrian',at:p(517.9,52.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'wellesley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(514.4,88.8)},lights:'red',when:{actor:'wellesley-crossing-pedestrian',at:p(521.6,53.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Station Road, the crossing just ahead.'}},
   'magazine-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-68.6,-267.5)},when:{actor:'magazine-roundabout-car',at:p(-85.1,-279.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},

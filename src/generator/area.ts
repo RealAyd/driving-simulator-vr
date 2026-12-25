@@ -23,6 +23,8 @@ export interface AreaRequest{
   /** A scene built in advance (tools/scenes/build_scene.mjs), served under scenes/: its pack, named `label` (or any
    * name when `label` is empty: the pack's own is used). */
   scene?:string;
+  /** The scenario set the scene is opened for (what it parks and closes is its own). */
+  set?:string;
   /**
    * A staged scene (scenario captures, tools/scenes/capture.cjs): road users scripted for it (scenario actors) and the
    * streets quiet otherwise (no background traffic or kerbside parking: what is there is what the decision needs).

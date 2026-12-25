@@ -231,7 +231,7 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(94.2,-49.9),
       quiet:[{x:70,z:-88,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(32.3,-134.3)},when:{actor:'keighley-pedestrian',at:p(71.6,-88.8)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(42.6,-122.1)},when:{actor:'keighley-pedestrian',at:p(71.6,-88.8)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Keighley Road.'},
         held:{pause:{kind:'stop',at:p(58.1,-103.8)},when:{actor:'keighley-pedestrian',at:p(65.1,-84.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -465,7 +465,7 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-561.9,-931.9),
       quiet:[{x:-575,z:-889,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-572.8,-829.4)},when:{actor:'carleton-pedestrian',at:p(-577.1,-889.2)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-575.4,-845.2)},when:{actor:'carleton-pedestrian',at:p(-576.5,-889.1)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Carleton Road.'},
         held:{pause:{kind:'stop',at:p(-577.0,-869.1)},when:{actor:'carleton-pedestrian',at:p(-569.4,-888.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

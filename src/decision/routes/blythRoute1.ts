@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'plessey-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(291.2,-112.1)},when:{actor:'plessey-zebra-pedestrian',at:p(277.3,-68.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'plessey-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(287.5,-99.7)},when:{actor:'plessey-zebra-pedestrian',at:p(275.1,-69.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Plessey Road, the crossing just ahead.'}},
   'rotary-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-139.6,523.8)},when:{actor:'rotary-car',at:p(-164.3,519.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -361,7 +361,7 @@ export const BLYTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-65.4,38.2),
       quiet:[{x:-106,z:58,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-159.2,80.7)},when:{actor:'louise-pedestrian',at:p(-107.2,54.9)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-143.8,73.7)},when:{actor:'louise-pedestrian',at:p(-106.9,55.7)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Princess Louise Road.'},
         held:{pause:{kind:'stop',at:p(-121.9,63.8)},when:{actor:'louise-pedestrian',at:p(-104.2,61.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
