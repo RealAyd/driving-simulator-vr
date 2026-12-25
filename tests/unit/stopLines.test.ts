@@ -1,8 +1,9 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
+import {giveWayWhereWaited} from '../../src/decision/giveWay';
 import {decisionPath,routeBlocks} from '../../src/decision/plan';
 import {placeRoutePoints} from '../../src/decision/routePoints';
-import {AUTHORED_ROUTES} from '../../src/decision/routes';
+import {ALL_ROUTES,AUTHORED_ROUTES} from '../../src/decision/routes';
 import type {DecisionRoute,RouteActor,StagePlace} from '../../src/decision/route';
 import {STOP_BEHIND,behind,linesOn,openingAfter,shortOf,standFor,Way,withStops} from '../../src/decision/stopLines';
 import {roadHalfWidth} from '../../src/world/roadGeometry';
@@ -62,6 +63,11 @@ describe('the car stands at its line',()=>{
       const s=stood(place,route({line:{at:{x:-LANE,z}}}),OUT)['line']!;
       expect(behind(way,s,line!.line),`written at ${z}`).toBeCloseTo(STOP_BEHIND,1);
     }
+  });
+  it('the next line on its way, however far back it was written, where it is said to be at one',()=>{
+    const place=streets(false,false),way=new Way(OUT),[line]=linesOn(place,way),at={x:-LANE,z:30};
+    expect(behind(way,stood(place,route({line:{at,state:'At the give way line of the roundabout.'}}),OUT)['line']!,line!.line)).toBeCloseTo(STOP_BEHIND,1);
+    expect(way.at(stood(place,route({held:{at,state:'Waiting behind the van.'}}),OUT)['held']!).z).toBeCloseTo(30,1);
   });
   it.each(ways)('a STOP line (%s, %s)',(a,b)=>{
     const place=streets(a,b,(_,__,side)=>{side.ends={[b?'end':'start']:'stop'} as Road['ends'] & {}}),way=new Way(OUT),[line]=linesOn(place,way);
@@ -197,7 +203,7 @@ describe('on the routes',()=>{
   it.each(ROUTES.map(r=>r.id))('%s: every question at a line stands within a metre of it, and none past it',async id=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs'),written=AUTHORED_ROUTES.find(r=>r.id===id)!;
     const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${written.scene}.json.gz`)).toString()).location);
-    place.blocks.push(...routeBlocks(written));prepareRoundabouts(place);centralReservations(place);oneStopLine(place);settleSpawn(place);
+    place.blocks.push(...routeBlocks(written));prepareRoundabouts(place);giveWayWhereWaited(place,ALL_ROUTES.filter(r=>r.scene===written.scene));centralReservations(place);oneStopLine(place);settleSpawn(place);
     const path=decisionPath(place,written)!,way=new Way(path),lines=linesOn(place,way),was=placeRoutePoints(written,path),app=withStops(place,written,path),now=placeRoutePoints(app,path),wrong:string[]=[];
     expect(junctionMouths(place).length).toBeGreaterThan(0);
     written.challenges.forEach((c,n)=>{

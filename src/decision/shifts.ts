@@ -23,12 +23,12 @@ export function shifted(path:Vec2[],shifts:DecisionRoute['shifts']&{}):Vec2[]{
   const spans=shifts.flatMap(h=>{
     const far=Math.hypot(h.to.x-h.from.x,h.to.z-h.from.z);let best:{a:number;b:number;off:number}|null=null;
     for(const a of passes(h.from))for(const b of passes(h.to)){const off=a.off+b.off+Math.abs(b.s-a.s-far);if(!best||off<best.off-1e-6)best={a:a.s,b:b.s,off}}
-    return best?[{a:Math.min(best.a,best.b),b:Math.max(best.a,best.b),left:h.left}]:[];
+    return best?[{a:Math.min(best.a,best.b),b:Math.max(best.a,best.b),left:h.left,ease:h.ease??SHIFT_EASE}]:[];
   });
   const smooth=(t:number)=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
   return path.map((p,i)=>{
     const s=cum[i]!;let left=0;
-    for(const sp of spans)left+=sp.left*Math.min(smooth((s-sp.a+SHIFT_EASE)/SHIFT_EASE),smooth((sp.b+SHIFT_EASE-s)/SHIFT_EASE));
+    for(const sp of spans)left+=sp.left*Math.min(smooth((s-sp.a+sp.ease)/sp.ease),smooth((sp.b+sp.ease-s)/sp.ease));
     if(!left)return p;
     const q=path[Math.min(path.length-1,i+1)]!,o=path[Math.max(0,i-1)]!,dx=q.x-o.x,dz=q.z-o.z,l=Math.hypot(dx,dz)||1;
     // (Left of the direction of travel: x east, z south.)
@@ -83,7 +83,7 @@ export function toKerb(place:Location,route:DecisionRoute,lane:Vec2[],beside:Rea
     // (The way in starts where the route's own shift does, the longest where it has two; how far is worked out here.)
     const far=(h:{from:Vec2})=>Math.hypot(h.from.x-at.x,h.from.z-at.z),own=shifts.filter(h=>h.left>0&&Math.hypot(h.to.x-at.x,h.to.z-at.z)<OWN).sort((a,b)=>far(b)-far(a));
     shifts=shifts.filter(h=>!own.includes(h));
-    const pull={from:own[0]?.from??lane[along(-PULLS_IN)]!,to:lane[along(HOLDS)]!,left:0},a=along(-AROUND),b=along(AROUND)+1;
+    const pull={from:own[0]?.from??lane[along(-PULLS_IN)]!,to:lane[along(HOLDS)]!,left:0,...own[0]?.ease?{ease:own[0].ease}:{}},a=along(-AROUND),b=along(AROUND)+1;
     // (Twice: eased round something parked near by, the first can fall short.)
     for(let k=0;k<2;k++){
       const piece=inLane(place,shifted(lane,[...shifts,pull]).slice(a,b),beside),i=besideStop(piece,at,c.instructAt),gap=i<0?null:kerbGap(place,piece,i);
