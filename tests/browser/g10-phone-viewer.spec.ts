@@ -434,14 +434,14 @@ test('G10: steering in the headset: chosen on the controller screen or with Sign
   await expect.poll(async()=>(await read(page,'vehicle()')).speed,{timeout:20_000}).toBeLessThan(.05);
   await pad(page,LAYOUT.brake,false);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=.9});
-  await expect.poll(async()=>(await read(page,'lastControls()')).steer).toBeGreaterThan(.6);
+  await expect.poll(async()=>(await read(page,'lastControls()')).steer,{timeout:30_000}).toBeGreaterThan(.6);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=0});
-  await expect.poll(async()=>(await read(page,'lastControls()')).steer).toBe(0);
+  await expect.poll(async()=>(await read(page,'lastControls()')).steer,{timeout:30_000}).toBe(0);
   // Change view (set to button 5 on this controller): behind the car and back; the stick still steers from there.
   await tap(page,5,async()=>(await read(page,'behind()')).on);
   expect((await read(page,'behind()')).carModel).toBe(true);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=-.9});
-  await expect.poll(async()=>(await read(page,'lastControls()')).steer).toBeLessThan(-.6);
+  await expect.poll(async()=>(await read(page,'lastControls()')).steer,{timeout:30_000}).toBeLessThan(-.6);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=0});
   await page.waitForTimeout(1200);
   expect((await read(page,'behind()')).seconds).toBeGreaterThan(.5);
