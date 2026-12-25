@@ -2,6 +2,56 @@
 
 All 411 routes, 6,577 questions, each on a phone held upright and on its side, worked out by `again.mjs`. The scenes are without the passing traffic, which the app adds. Better and worse are by one number for each picture (`badness`).
 
+## Sixth Change: Signs' Backs, Plates, and Corners of Buildings
+
+25 December 2026. Before: `b266f9e4`. The scenes are those of whole drives now (`frames.mjs --drive`): who is where when each question really comes. As written, someone set going early stood nearer than the app has them, and Uxbridge 2's pedestrian, hidden by the corner shop, was counted as seen.
+
+|  | Upright before | after | On its side before | after |
+| --- | ---: | ---: | ---: | ---: |
+| Pictures | 6577 | 6577 | 6577 | 6577 |
+| car covered (sign, post, person, car) | 14 | 9 | 49 | 35 |
+| car covered by a quarter or more | 0 | 0 | 0 | 0 |
+| the one asked about covered (sign, post, person, car) | 1 | 0 | 1 | 1 |
+| a sign or plate over a tenth of the one asked about | 5 | 1 | 18 | 8 |
+| a building over a quarter of the one asked about | 9 | 1 | 10 | 2 |
+| the one asked about half hidden or more | 0 | 0 | 2 | 0 |
+| the one asked about cut or out of the picture | 0 | 0 | 0 | 0 |
+| the one asked about at the very edge | 0 | 0 | 0 | 0 |
+| the one asked about under 12 px high | 6 | 6 | 10 | 11 |
+| where the next would come from hidden or out | 3 | 2 | 7 | 6 |
+| a quarter or more walls, roofs, fences near | 0 | 0 | 0 | 0 |
+| four tenths or more houses within 25 m | 1 | 1 | 0 | 0 |
+| a third or more bare grass near | 0 | 0 | 0 | 0 |
+| half or more of the two | 0 | 0 | 0 | 0 |
+| a vehicle or sign over a tenth of the picture | 14 | 14 | 16 | 16 |
+| a post over 4% of the picture | 36 | 36 | 91 | 91 |
+| things before the car over an eighth of the picture | 10 | 10 | 8 | 7 |
+| the same over a quarter | 1 | 1 | 2 | 2 |
+| a tree over an eighth | 3 | 3 | 0 | 0 |
+| the road the next comes along half hidden or more | 3 | 2 | 6 | 5 |
+| the road turned into not in it | 16 | 16 | 108 | 107 |
+| the learner's car under a tenth of the width upright, a twelfth on its side | 194 | 193 | 244 | 243 |
+| the sign it waits at behind another | 1 | 1 | 0 | 0 |
+| a post cut open by the near plane | 11 | 10 | 44 | 40 |
+| the back of a light or a sign within 6 m of the camera | 0 | 0 | 0 | 0 |
+| no sky line | 3 | 2 | 10 | 14 |
+| road in the picture, mean | 15.8% | 15.8% | 29.0% | 28.9% |
+| things before the car, mean | 0.6% | 0.6% | 0.3% | 0.3% |
+| pictures with something left out | 1478 | 1595 | 1479 | 1635 |
+| height of the one asked about, median px | 19 | 19 | 19 | 19 |
+| working out, mean and 99th of 100 (ms) | 11.8, 91 | 11.4, 85 | 6.6, 44 | 6.4, 41 |
+| the same camera |  | 6469 |  | 6456 |
+| turned by up to 20 degrees, or only nearer or higher |  | 73 |  | 94 |
+| turned by 21 to 60 |  | 24 |  | 17 |
+| turned by more |  | 11 |  | 10 |
+| better (by more than .15) |  | 35 |  | 60 |
+| worse (by more than .15) |  | 7 |  | 10 |
+| worse, or with a fault it had not |  | 8 |  | 17 |
+
+- **The grey back of a sign** goes, with its post, as a light's back does: over the learner's car or the one asked about, within 6 m of the camera, or over 2% of the picture (`signageMesh.ts` `leaveOut`). Name plates and bus stop flags read from both sides and stay.
+- **A sign or plate over a tenth of the one asked about**: 23 pictures before, 9 now. A car is looked at from end to end; before, only 1.4 m at its middle.
+- **A building over a quarter of them**: 19 before, 3 now, Uxbridge 2 `test-centre-lights` mended since by the route (its pedestrian is 2 m further over). Left: Morden 2 `churston-mini` upright and Pembroke Dock 4 `laws-mini` on its side, where no camera shows all of the car.
+
 ## Fifth Change: Posts at the Lens, Signs' Backs, and the Camera on Its Way
 
 25 December 2026. Before: `claude/realism` at `8aec06a0`.
