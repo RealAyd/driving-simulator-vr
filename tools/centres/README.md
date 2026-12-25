@@ -47,6 +47,9 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    marking is written once, in `sets.md`. Someone other than the builder reads them. `node tools/centres/word_checks.mjs
    <ids|all>` looks for what reviewers kept finding by hand (its header lists the kinds): settle every line, or say why it is right.
    `node tools/centres/done_words.mjs` writes what a question shows once part of its direction is done (`src/decision/doneWords.ts`).
+   `node tools/centres/traffic_all.mjs all --out <file> --part 1/4` drives 30 vehicles for 5 minutes at every scene and counts
+   turns on the spot, jumps, long stands, overlaps, wrong way and wheels off the road; `--sum <files> --than <older files>`: the
+   worst places, before and after.
    `node tools/centres/paint.mjs` counts the metres of one road marking lying on another in every scene (`--list`: where); the
    markings are all in `src/world/roadPaint.ts`.
 8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the
