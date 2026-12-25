@@ -38,3 +38,20 @@ describe('red lights the car has stood at a while, that change for it',()=>{
     expect(r.z).toBeLessThan(-250);
   });
 });
+
+describe('a question that says the lights are red',()=>{
+  it('shows them red with a car ahead of the learner\'s, let through until then (Worcester 1, Berkeley Way: green, and someone stepping out)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='worcester-1')!,c=from.challenges[0]!,asked=c.stages[0]!.id,line={x:0,z:-100};
+    const place=Object.fromEntries(Object.entries(c.place).map(([k,v])=>[k,{...v,when:undefined,pause:k===asked?{kind:'moving' as const,at:{x:0,z:-60}}:{kind:'stop' as const,at:{x:0,z:-97}}}]));
+    const route={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...c,place,lights:line,instructAt:{x:0,z:-20},endAt:{x:0,z:-150},quiet:[],starts:[]}]} as unknown as DecisionRoute;
+    let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},shown='',at:string|null=null,driving='';
+    const still=()=>{};
+    const scene={car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:()=>undefined,setSignal:still,say:still,freeze:still,finished:still,signals:()=>[],
+      traffic:()=>[{id:'ahead',x:0,z:-90,heading:0,speed:3}],holdLights:(_:unknown,aspect?:string)=>{shown=aspect??''},paused:(p:unknown)=>{if(p)at=shown}} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,Array.from({length:71},(_,i)=>({x:0,z:-i*10})),LEARNER_CAR,scene);
+    runner.begin(null);
+    for(let t=0;t<40&&at===null;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);driving=shown;runner.update()}
+    expect(driving).toBe('green');
+    expect(at).toBe('red');
+  });
+});
