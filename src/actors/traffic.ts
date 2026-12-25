@@ -2245,7 +2245,7 @@ export class Traffic implements SimModule{
   private canBackOut(d:Driver):boolean{return !!d.came&&(d.leg===d.came.to||d.leg===d.came.via)}
   /** Backed over the start of its road, or of its way through the junction: on back along what it came by. */
   private backOut(d:Driver):void{
-    const {from,via,to}=d.came!,turning=!!d.bend?.turn&&d.bend.from===from&&d.bend.to===to;
+    const {from,via,to}=d.came!,turning=!!d.bend?.turn;
     if(d.leg===to){
       if(turning)d.lat-=laneAt(to,0)-via.lane;
       d.next=to;d.leg=via;d.upcoming=undefined;
@@ -2267,6 +2267,11 @@ export class Traffic implements SimModule{
     const b=d.backing!,car=d.car,pos=car.pose.position,fwd={x:Math.sin(car.pose.heading),z:-Math.cos(car.pose.heading)};
     const s0=d.s,lat0=d.lat,moved0=b.moved,wasPose=car.pose,was={leg:d.leg,next:d.next,upcoming:d.upcoming,via:d.via,signal:d.signal,atLine:d.atLine};
     const them=this.other(b.for,learner);
+    // (On the curve it came round by, still or again: back along that.)
+    if(this.canBackOut(d)&&d.bend?.to!==d.came!.to){
+      const turn=this.bend(d.came!.from,d.came!.to,car);
+      if(d.leg!==d.came!.to||turn&&d.s<turn.after)d.bend={from:d.came!.from,to:d.came!.to,turn};
+    }
     const room=them?(them.pose.position.x-pos.x)*fwd.x+(them.pose.position.z-pos.z)*fwd.z-car.halfLength-them.halfLength:Infinity;
     // Done: the other is no longer in its way (gone by, turned away, moved aside); or there is room now. Face to face,
     // room for it beside a clear kerb; side on (in a junction), a few metres back out of its way.

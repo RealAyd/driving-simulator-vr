@@ -262,7 +262,7 @@ export class NarrowPlaces{
       const l=p.learner!,front=this.at+HALF_LENGTH;
       if(this.at-HALF_LENGTH>l.to+3||l.line-front>reach)return false;
       // (Standing well short of it for something else, as lights: not coming.)
-      return !(this.still>LAPSE&&l.line-front>4);
+      return !(this.still>LAPSE&&l.line-front>8);
     });
   }
   /** Where the learner is to wait for those in a narrow place ahead of it (metres along its way, its front), and for whom. */

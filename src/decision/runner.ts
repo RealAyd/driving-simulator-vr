@@ -176,7 +176,7 @@ const STREAM_RADIUS=24;
 /** Stood this long (seconds, backing up and all), the road user holding the car turns off as a last resort. */
 const RETIRE_AFTER=25;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
-const BACK_AFTER=12,BACK_DISTANCE=3.5,BACKS=2;
+const BACK_AFTER=12,BACK_DISTANCE=3.5,BACKS=2,BACK_FACED=4;
 /** The car has moved on once this far (metres) from where it stood; and still held this long (seconds) after one turned off,
  * the next does. */
 const STOOD_BY=5,RETIRE_AGAIN=10;
@@ -599,6 +599,8 @@ export class DecisionRunner{
   private standFor=0;
   private stoodAt:Vec2|null=null;
   private backs=0;
+  /** Seconds held by one standing for the car, whichever, just now. */
+  private faceToFace=0;
   private wavedOn=new Set<string>();
   private moved():void{this.standFor=0;this.backs=0;this.wavedOn.clear()}
 
@@ -621,7 +623,8 @@ export class DecisionRunner{
     // One waiting in turn for the car is waved on.
     if(forCar&&this.standFor>WAVE_AFTER&&!this.wavedOn.has(held)){this.scene.waveOn?.(held);this.wavedOn.add(held)}
     // Still face to face a while later (it cannot get by either): the car backs up a little to make room.
-    if(forCar&&this.heldBy.startsWith('traffic ')&&this.standFor>BACK_AFTER*(this.backs+1)&&this.backs<BACKS){
+    this.faceToFace=forCar&&this.heldBy.startsWith('traffic ')?this.faceToFace+1/60:0;
+    if(this.faceToFace>BACK_FACED&&this.standFor>BACK_AFTER*(this.backs+1)&&this.backs<BACKS){
       this.scene.waveOn?.(held);this.backs++;this.backTo=this.carS()-BACK_DISTANCE;
     }
     // Longer still (no room behind to back into either): it turns off. So does one itself waiting for one of the route's
