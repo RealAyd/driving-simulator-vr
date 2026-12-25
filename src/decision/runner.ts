@@ -139,6 +139,8 @@ const SETTING_OFF=2.5;
 const GONE_NEAR=2.4,GONE_PAST=8;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
 const FOLLOW=7;
+/** Beyond the front of the car at its stop by this much (metres), someone on foot is no reason to stop sooner. */
+const ON_FOOT_CLEAR=.8;
 /** The car's front is this far ahead of its middle (metres). */
 const HALF_LENGTH=2.15;
 /** Background traffic keeps out of a challenge's quiet circles from this far (path metres) before its direction is
@@ -436,14 +438,19 @@ export class DecisionRunner{
     if(stop!==null&&!this.ending&&car.speed<.05&&s>=stop-1.2)v=lim(v,0,'stop');
     // Road users ahead on the way: the route's own (by where they are), and background traffic (by its outline: one
     // alongside, cutting in or turning across is kept clear of too).
-    for(const a of this.route.actors){
-      const x=this.scene.actor(a.id);
+    for(const def of this.route.actors){
+      const x=this.scene.actor(def.id);
       if(!x?.started||x.present===false)continue;
       const q=x.pose.position;
       if(!within(q.x,q.z,48))continue;
       for(let d=HALF_LENGTH;d<=45;d+=1.5){
         const p=ahead(d);
-        if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');break}
+        if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){
+          // (Someone on foot crossing beyond the stop the car is coming to: it stands up to its line, as drivers do, not
+          // FOLLOW short of them. Held back there it never came near enough for the question: Chelmsford 1, Cromar Way.)
+          if(!(def.kind==='pedestrian'&&stop!==null&&s+d>=stop+HALF_LENGTH+ON_FOOT_CLEAR))v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');
+          break;
+        }
       }
     }
     const cycleSpeeds=new Map<string,number>();
