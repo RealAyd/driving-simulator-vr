@@ -1,9 +1,10 @@
 import type {Block,Location,Vec2} from '../contracts';
 import {RoadNetwork} from '../test/route';
 import {routeLanePath} from '../test/routePath';
-import {surfaceAt} from '../world/roadGeometry';
+import {sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
-import {leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
+import {joinsJunction} from '../world/miniRoundabout';
+import {ahead as round,leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
 import {inLane,VEHICLE} from './inLane';
@@ -23,26 +24,58 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   return inLane(place,shifted(lane,route.shifts??[]),[...parked,...routeParking(route)]);
 }
 
-/** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it crosses on to the
- * ring's carriageway; `left`, from where it signals left to leave (just past the exit before its own; absent leaving
- * by the first exit, signalled on the approach); `off`, where it is off the ring. */
-export function ringWays(place:Location,path:readonly Vec2[]):Array<{on:number;off:number;left?:number}>{
-  const rings=drivingView(place).junctions.map(j=>ringLanes(j)).filter(r=>!!r),out:Array<{on:number;off:number;left?:number}>=[];
-  if(!rings.length)return out;
+/** The car's way round a roundabout bigger than a mini on its path (path metres). */
+export interface RingWay{
+  /** Where it crosses on to the ring's carriageway, and where it is off the ring. */
+  on:number;off:number;
+  /** From where it signals left to leave (just past the exit before its own; absent leaving by the first exit). */
+  left?:number;
+  /** Its exit (1: the first), and the signal on the way in: right for an exit past twelve o'clock, left for a first exit to
+   * the left, none going ahead (Highway Code 186). */
+  exit:number;approach:'left'|'right'|null;
+  /** From where that signal is given. */
+  from:number;
+}
+/** The signal on the way in is given this far before the roundabout (metres), or after the last turn before it (radians). */
+const RING_SIGNAL=45,LAST_TURN=.7;
+/** An exit this far past straight ahead, both by where it is on the ring and by the way it leads, is past twelve o'clock; one
+ * this far short of it, by the way it leads, is to the left (radians). */
+const PAST_TWELVE=.6,TO_THE_LEFT=.6;
+export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
+  const view=drivingView(place),junctions=view.junctions.flatMap(j=>{const ring=ringLanes(j);return ring?[{ring,at:j.position,junction:j}]:[]}),out:RingWay[]=[];
+  if(!junctions.length)return out;
   const s=[0];
   for(let i=1;i<path.length;i++)s.push(s[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
+  const wrap=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a)),way=(a:Vec2,b:Vec2)=>Math.atan2(b.x-a.x,-(b.z-a.z));
+  /** The way it is going at `d` metres along, over a car's length. */
+  const point=(d:number)=>{const k=Math.max(1,Math.min(path.length-1,s.findIndex(v=>v>=Math.min(d,s.at(-1)!)))),t=Math.max(0,Math.min(1,(d-s[k-1]!)/(s[k]!-s[k-1]!||1))),a=path[k-1]!,b=path[k]!;return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}};
+  const heading=(d:number)=>way(point(Math.max(0,d-4)),point(d+4));
   for(let i=0;i<path.length;i++){
-    const r=rings.find(x=>onRing(x,path[i]!,.5));
+    const found=junctions.find(x=>onRing(x.ring,path[i]!,.5)),r=found?.ring;
     if(!r)continue;
     let k=i;while(k+1<path.length&&onRing(r,path[k+1]!,.5))k++;
     if(k-i>2){
-      const leave=leaveSignal(r,path,i,k);
       // (Where the path crosses the carriageway's outer edge, between the last point outside it and the first on it.)
       const outside=(p:Vec2)=>{const q=project(r,p),w=stretchAt(r,q.along);return q.left-w.count*w.width/2};
       let j=i;while(j>0&&s[i]!-s[j]!<8&&outside(path[j]!)<0)j--;
       const a=outside(path[j]!),b=j<path.length-1?outside(path[j+1]!):a;
-      const edge=a>0&&b<a?s[j]!+(s[j+1]!-s[j]!)*Math.min(1,a/(a-b)):s[i]!;
-      out.push({on:edge,off:s[k]!,...leave?{left:s[leave.from]!}:{}});
+      const on=a>0&&b<a?s[j]!+(s[j+1]!-s[j]!)*Math.min(1,a/(a-b)):s[i]!,off=s[k]!;
+      const first=project(r,path[i]!).along,span=round(r,first,project(r,path[k]!).along);
+      // Its own exit: the road out it is on past the ring (the next way out, or the last, can be a few metres from it).
+      const past10=point(off+10),outs=view.roads.flatMap(o=>[...joinsJunction(found!.junction,o.centreline[0]!)?[{o,p:o.centreline[0]!}]:[],...!o.oneway&&joinsJunction(found!.junction,o.centreline.at(-1)!)?[{o,p:o.centreline.at(-1)!}]:[]])
+        .map(({o,p})=>({d:round(r,first,project(r,p).along),far:sampleRoad(o,past10.x,past10.z).distance}));
+      const mine=outs.reduce<{d:number;far:number}|null>((b,o)=>!b||o.far<b.far?o:b,null),own=mine&&mine.far<4&&Math.min(Math.abs(mine.d-span),r.length-Math.abs(mine.d-span))<20?(mine.d<4?r.length:mine.d):span;
+      const before=r.exits.map(e=>round(r,first,e)).filter(d=>d>4&&d<own-1).sort((x,y)=>x-y),exit=before.length+1;
+      const leave=before.length?leaveSignal(r,path,i,k,before.at(-1)!):null;
+      // How far past straight ahead: where it leaves the ring, seen from the middle (0: straight across from the way in), and the
+      // way the road out goes against the way in.
+      const from=point(on-7),to=point(off+7),c=found!.at,turned=((way(c,to)-way(c,from))%(2*Math.PI)+2*Math.PI)%(2*Math.PI),past=turned<.35?Math.PI:turned-Math.PI;
+      const leads=wrap(heading(off+18)-heading(on-18)),back=Math.abs(leads)>2.6;
+      const approach=past>PAST_TWELVE&&(leads>PAST_TWELVE||back)?'right':exit===1&&leads<-TO_THE_LEFT?'left':null;
+      let start=on;
+      while(start>1&&on-start<RING_SIGNAL&&Math.abs(wrap(heading(start-1)-heading(on-10)))<LAST_TURN)start--;
+      const last=out.at(-1);
+      out.push({on,off,...leave?{left:s[leave.from]!}:{},exit,approach,from:Math.min(on,Math.max(start,last?last.off:0))});
     }
     i=k;
   }
