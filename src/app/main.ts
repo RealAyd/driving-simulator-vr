@@ -32,9 +32,8 @@ import {Bus,BUS_SIZE,BUS_TALL} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
-import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
-import {closeRoadEnds,edgeStrips,openRoadsOut,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
+import {edgeStrips,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
@@ -127,9 +126,7 @@ import {VehicleController,type ControlSource} from '../vehicle/vehicleController
 import {buildWorld} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
-import {kerbClear} from '../decision/kerbClear';
-import {gatherRound,waysOf} from '../decision/gather';
-import {giveWayWhereWaited} from '../decision/giveWay';
+import {finishPlace} from '../decision/finishPlace';
 import {settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
@@ -144,7 +141,7 @@ import {StreetModels} from '../world/streetModels';
 import {loneTrees,plantTrees,type Woodland} from '../world/trees';
 import {NONE,personId,type LeftOut} from '../world/leaveOut';
 import {layAreas} from '../world/groundAreas';
-import {clearOfSea,layoutClearOfSea,seaColliders,type Sea} from '../world/sea';
+import {layoutClearOfSea,seaColliders,type Sea} from '../world/sea';
 import {HouseModels} from '../world/houseModels';
 import {StreetKit} from '../world/streetKit';
 import {SunShadows,rendererName,shadowsWanted} from '../world/shadows';
@@ -2929,15 +2926,9 @@ export async function boot():Promise<void>{
       const built=await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
-        if(!request.scene)choosePassing(l);
         const routes=onScene?await onScene:[];
-        prepareRoundabouts(l);giveWayWhereWaited(l,routes);centralReservations(l);oneStopLine(l);
-        // (A road that just ends is closed off, but where a route of the scene goes on.)
-        if(request.scene){l.kerbClear=kerbClear(request.scene);const g=gatherRound(routes);if(g)l.gather=g}
-        closeRoadEnds(l,waysOf(routes),b.sea?.land);
-        // (Where a route is driven, the roads off the map stand open.)
-        if(request.scene)openRoadsOut(l);
-        if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
+        finishPlace(l,{scene:request.scene,routes,sea:b.sea});
+        if(b.sea)seas.set(l.id,b.sea);else seas.delete(l.id);
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
         openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene,request.lat,request.lon])));

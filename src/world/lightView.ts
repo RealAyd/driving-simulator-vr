@@ -30,11 +30,11 @@ const wayIn=(location:Location,stop:LiveStop):Vec2[]=>{
 export function lightViews(location:Location,plan:SignalPolePlan=polesOf(location)):LightView[]{
   return plan.primaries.map(({stop,x,z})=>({stop,light:{x,z},eyes:wayIn(location,stop)}));
 }
-const plans=new WeakMap<Location['signals'],SignalPolePlan>();
+const plans=new WeakMap<Location['roads'],SignalPolePlan>();
 /** Where a place's lights stand (once a place: its signals are settled before it is built). */
 export function polesOf(location:Location):SignalPolePlan{
-  let p=plans.get(location.signals);
-  if(!p)plans.set(location.signals,p=planSignalPoles(new TrafficSignals(location).stops,(x,z)=>surfaceAt(location,x,z)?.kind==='carriageway'));
+  let p=plans.get(location.roads);
+  if(!p)plans.set(location.roads,p=planSignalPoles(new TrafficSignals(location).stops,(x,z)=>surfaceAt(location,x,z)?.kind==='carriageway'));
   return p;
 }
 /** From how many of the places a lamp is hidden by it. */
