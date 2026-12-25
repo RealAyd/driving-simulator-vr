@@ -29,11 +29,12 @@ for(const key of keys){
     for(const o of every.values())if(o.known)known.push(o);
     row.scenarios=every.size;row.at_junctions=[...every.values()].filter(o=>!['pull','walker','meeting'].includes(family(o))).length;row.at_known=known.length;
     // (By the owner's bar; then on from there without its two at known junctions, to say how many more there would be.)
+    const stood=[],near=v=>new Set(v.offers.filter(o=>STRAIGHTS.has(family(o))&&stood.some(t=>t.f===family(o)&&dist(t.at,v.W.at(o.stops.at(-1)))<60)).map(o=>o.key));
     const more=atKnown=>{
       for(;made<want;made++){
         const left=want-made,knownEach=known.filter(o=>!used.has(o.key)).length/left;let best=null;
-        for(const [size,most] of [[8,TWO],[7,TWO]]){for(const v of S){const b=choose(v.W,v.offers,{count:size,most,used,had,knownEach,atKnown,width:90,sets:have+made});if(b&&(!best||b.sc>best.sc))best={...b,size,W:v.W}}if(best)break}
-        if(!best)break;if(best.size===7)row.sevens=(row.sevens??0)+1;for(const v of S)for(const o of v.offers)if(STRAIGHTS.has(family(o))&&best.l.some(q=>family(q)===family(o)&&dist(best.W.at(q.stops.at(-1)),v.W.at(o.stops.at(-1)))<60))used.add(o.key);
+        for(const [size,most] of [[8,TWO],[7,TWO]]){for(const v of S){const b=choose(v.W,v.offers,{count:size,most,used,had,knownEach,atKnown,exclude:near(v),width:90,sets:have+made});if(b&&(!best||b.sc>best.sc))best={...b,size,W:v.W}}if(best)break}
+        if(!best)break;if(best.size===7)row.sevens=(row.sevens??0)+1;for(const o of best.l)if(STRAIGHTS.has(family(o)))stood.push({f:family(o),at:best.W.at(o.stops.at(-1))});
         for(const o of best.l){used.add(o.key);had[family(o)]=(had[family(o)]??0)+1}
       }
     };

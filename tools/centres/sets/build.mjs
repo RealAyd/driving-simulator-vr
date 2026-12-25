@@ -70,8 +70,8 @@ for(const n of wanted){
     for(const [size,many] of [[8,undefined],[8,TWO],[7,undefined]]){
       for(const v of surveys){
         // (Worked out again only where something about it has changed.)
-        for(const o of v.offers)if(near(v.W,o))used.add(o.key);
-        const out=apart.get(v.no)??new Set(),stamp=`${n}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
+        // (By where each is on this way: its key stands for a longer stretch of the road, free elsewhere on another way.)
+        const out=new Set([...apart.get(v.no)??[],...v.offers.filter(o=>near(v.W,o)).map(o=>o.key)]),stamp=`${n}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
         v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,rare,seen,sets:loopsDone.length,width:180})};
         const b=v.best[slot].b;if(!b)continue;
         // (Its own streets, where there are others; and no longer than it need be.)
