@@ -360,6 +360,8 @@ const WAY_SHOWN=45;
 const ON_IT=7.5,COMES_BY=3;
 /** Held up this long (seconds) by one standing in its way at a junction: one of the two backs. */
 const MAKE_ROOM=4;
+/** One turning right that has set off waits after all for whoever comes on at this speed or more (m/s). */
+const COMING_ON=2;
 /** A car with no way on chosen looks for one again this far before the end of its road (metres). */
 const TURN_ROOM=14;
 /** It backs at least this far (metres): less, and the next one of a ring is in the same place again. */
@@ -2339,6 +2341,10 @@ export class Traffic implements SimModule{
           const toLine=remaining-Math.abs((d.leg.endAlong??0)-mouth.lineAlong)-car.halfLength;
           if(toLine>car.speed*car.speed/(2*BRAKE)&&this.mainRoadComing(d,mouth.main,mouth.point,learner))d.atLine=mouth.kind==='stop'&&car.speed<.15?'stopped':undefined;
         }
+        // (So for one turning right off its road: held up before the turn by another, it went on all the same, across the learner's bows.
+        // Tolworth 3, a cycle, the learner 9 m off at 11 m/s.)
+        const right=d.leg.rightTurn||!node?.junction&&turnOn>SIGNAL_TURN&&this.facing(d.leg).length>0;
+        if(!mouth&&right&&d.atLine==='going'&&!d.waved&&!d.slip&&remaining-1.5>car.speed*car.speed/(2*BRAKE)&&this.oncomingComing(d,learner,COMING_ON))d.atLine=undefined;
         if(mouth&&d.atLine!=='going'){
           // (Careful: with its nose short of the main road's edge, wherever the line is drawn, never out into its lane.)
           const nose={x:pos.x+fwd.x*car.halfLength,z:pos.z+fwd.z*car.halfLength};
@@ -2351,7 +2357,7 @@ export class Traffic implements SimModule{
           // (Slowing in good time, gently, then creeping up to the line.)
           else if(toLine<20){target=Math.min(target,Math.max(0,(toLine-.3)*.6));if(toLine<4)why=clear?'stop line':'giving way'}
         }
-        else if((d.leg.rightTurn||!node?.junction&&turnOn>SIGNAL_TURN&&this.facing(d.leg).length)&&d.atLine!=='going'&&remaining<25){
+        else if(right&&d.atLine!=='going'&&remaining<25){
           const clear=!this.oncomingComing(d,learner);
           if(clear&&remaining<8)d.atLine='going';
           else if(!clear){target=Math.min(target,Math.max(0,(remaining-1.5)*.6));if(remaining<5)why='turning right'}
@@ -3213,7 +3219,7 @@ export class Traffic implements SimModule{
   }
 
   /** Oncoming traffic (or the learner) that makes turning right off the main road unsafe now. */
-  private oncomingComing(d:Driver,learner:{pose:Pose;speed:number}):boolean{
+  private oncomingComing(d:Driver,learner:{pose:Pose;speed:number},least=0):boolean{
     const point=d.leg.points.at(-1)!,road=d.leg.road,far=this.facing(d.leg);
     const onRoad=(p:Vec2)=>[...(road?[road]:[]),...far.map(e=>e.road)].some(r=>sampleRoad(r,p.x,p.z).distance<roadHalfWidth(r)+1);
     const coming=(p:Vec2,heading:number,speed:number,halfLength:number)=>{
@@ -3226,13 +3232,16 @@ export class Traffic implements SimModule{
       if(o===d||!o.car.visible||!(o.leg.road===road?o.leg.dir!==d.leg.dir:far.some(e=>e.road===o.leg.road&&e.dir===o.leg.dir)))continue;
       // (Not one standing there because of this car, as at a give way line; nor, waved on out of a knot, one standing.)
       if(o.car.speed<.3&&(d.waved||o.why?.split(' ').at(-1)===d.car.id))continue;
+      // (Looked for again: only one that comes on. Not one that turns right too, each to stop for the other.)
+      if(least&&(o.car.speed<least||o.signal==='right'))continue;
       if(coming(o.car.pose.position,o.car.pose.heading,o.car.speed,o.car.halfLength))return true;
     }
     for(const o of this.others){
+      if(o.speed<least)continue;
       const op=o.pose.position;
       if(Math.cos(o.pose.heading-d.car.pose.heading)<-.5&&onRoad(op)&&coming(op,o.pose.heading,o.speed,o.halfLength))return true;
     }
-    if((Math.abs(learner.speed)<.3||this.learnerIdle>5)&&d.waited>5)return false;
+    if((Math.abs(learner.speed)<.3||this.learnerIdle>5)&&d.waited>5||Math.abs(learner.speed)<least)return false;
     const lp=learner.pose.position,facing=Math.cos(learner.pose.heading-d.car.pose.heading)<-.5;
     return facing&&onRoad(lp)&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
   }
