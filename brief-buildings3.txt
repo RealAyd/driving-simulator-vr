@@ -20,3 +20,12 @@ in the file second-look-faults.md on this same branch (claude/review-5). Mend th
 As before: work on claude/looks-buildings with claude/realism merged in first (it will be pushed within the hour; until then start on
 what is there), count before and after for each, unit tests, tsc, the full unit suite, speed on three routes, and pictures before and
 after of the clearest place of each. Look at each picture yourself. Then tell me. Y in the list (false give way lines) is done.
+
+7. Walls and fences standing in the road. In 7 scenes taken at random, 2 garden walls (kind "boundary") have their middle on the
+   carriageway: halifax-route-1 boundary-11-0 at (201.3,357.2) on Beckenham Place; hexham-route-1 boundary-89-0 at (1214.5,-408.4) on
+   an unnamed road. check-inroad.txt on this branch is the check (a unit test file: copy it to tests/unit/zz-inroad.test.ts, run with
+   PART=1/4 OUT=/tmp/x1.json): every fixed thing but parked cars whose middle lies on the carriageway by surfaceAt, which now knows the
+   round kerbs. Bollards of splitter islands are meant to be there. Roundabout chevrons on the carriageway are being mended by the
+   roundabouts helper (claude/realism-rounds). Walls, hedges, fences, lamps, trees, bins, benches, signs and anything else are yours:
+   count over all 413 scenes and the 350 free-drive centres, mend at the cause (cut the wall where a road crosses it, or leave it out),
+   count again, and add a unit test.

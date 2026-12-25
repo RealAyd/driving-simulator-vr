@@ -1,0 +1,23 @@
+import {it} from 'vitest';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import {loadScene} from './decisionDrive';
+import {surfaceAt} from '../../src/world/roadGeometry';
+const env=(globalThis as any).process.env,[k,n]=(env.PART??'1/1').split('/').map(Number);
+it('things that stand on the road',async()=>{
+  const {writeFileSync}=await import(/* @vite-ignore */ 'node:fs' as string);
+  const seen=new Set<string>(),out:any[]=[];let i=0;
+  for(const r of ALL_ROUTES){
+    if(seen.has(r.scene))continue;seen.add(r.scene);
+    if(i++%n!==k-1)continue;
+    const {place,signs,layout}=await loadScene(r);
+    const all=[...signs.colliders.map((c:any)=>({...c,from:'sign'})),...((layout as any)?.colliders??[]).map((c:any)=>({...c,from:'street'}))];
+    const list:any[]=[];
+    for(const c of all){
+      const p=c.position??c.center??c.pose?.position??c;const x=p.x,z=p.z;
+      if(x===undefined)continue;
+      const g=c.kind==='parked-vehicle'?null:surfaceAt(place,x,z);if(g?.kind==='carriageway')list.push([c.id??'?',c.from,+x.toFixed(1),+z.toFixed(1),g.roadId]);
+    }
+    out.push({scene:r.scene,all:all.length,list});
+  }
+  writeFileSync(env.OUT,JSON.stringify(out));
+},3_600_000);
