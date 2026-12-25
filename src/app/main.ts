@@ -160,7 +160,7 @@ import {Session} from './session';
 import {Access,type DriveSummary,type PaidDrive} from '../access/access';
 import {setUpTheme} from '../ui/theme';
 import {reloadWhenStale} from './staleBuild';
-import {AdaptiveScale} from '../engine/renderScale';
+import {AdaptiveScale,settleLevel} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {findSet,listedSets,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
@@ -198,6 +198,9 @@ const PHONE_STREET_RANGE:StreamRange={near:200,far:290},PHONE_PARKED_RANGE:Strea
 const TREE_RANGE:StreamRange={near:360,far:440},PHONE_TREE_RANGE:StreamRange={near:220,far:290};
 /** The most frames a second a phone draws. */
 const FRAME_CAP=30;
+/** Settling the picture's sharpness while loading: a frame may take this long (ms), two thirds of one at FRAME_CAP (a drive is dearer
+ * than its first moments), and no level is waited for longer than this. */
+const SETTLE_BUDGET_MS=22,SETTLE_LATE_MS=2500;
 /** Milliseconds a frame spent building a large area's scenery as the car moves. */
 const STREAM_MS=4;
 /** Whether a place is large enough to build its scenery near the car only (and has no terrain to drape it on). */
@@ -361,6 +364,23 @@ export async function boot():Promise<void>{
   // (Sharper while the phone keeps up. Struggling at the start's level, one step coarser rather than half the frame
   // rate; never as coarse as one device pixel in three, which was too blurry.)
   const sharpness=quality.id==='phone'?new AdaptiveScale(quality.hardwareScaling,2.5,{cap:new URLSearchParams(location.search).get('fps')!=='60'?FRAME_CAP:0}):null;
+
+  /** While set, each frame is drawn at once (no cap) and to its end, and its cost (ms) goes here: settleSharpness. */
+  let frameCost:((ms:number)=>void)|null=null;
+  /** What a frame costs at a level: the dearest of three (the mirrors take turns, one a frame), after three to warm up. */
+  const costAt=(level:number)=>new Promise<number>(done=>{
+    setSharpness(level);
+    const costs:number[]=[],end=()=>{clearTimeout(late);frameCost=null;done(Math.max(...costs.slice(-3)))},late=setTimeout(()=>{costs.push(Infinity);end()},SETTLE_LATE_MS);
+    frameCost=ms=>{costs.push(ms);if(costs.length===6)end()};
+  });
+  /** Behind the loading screen: the picture as sharp as this phone can draw it, from the drive's first frame. */
+  const settleSharpness=async():Promise<void>=>{
+    if(!sharpness)return;
+    // (Its shaders and textures first: they are not the cost of a frame.)
+    await Promise.race([scene.whenReadyAsync(),new Promise(r=>setTimeout(r,SETTLE_LATE_MS))]);
+    sharpness.settle(await settleLevel(quality.hardwareScaling,costAt,SETTLE_BUDGET_MS));
+    setSharpness(sharpness.level);
+  };
 
   installNightLight();
   const scene=new Scene(engine);
@@ -2812,8 +2832,8 @@ export async function boot():Promise<void>{
     }
   }
   // ---- Upright phone during a drive: ask for landscape, and hold the drive still until then ----
-  let heldForRotate=false;
-  const checkRotate=()=>{
+  let heldForRotate=false,heldUpright=()=>{};
+  const checkRotate=heldUpright=()=>{
     const ask=portraitTouch()&&!viewer.active&&(session.state==='running'||session.state==='paused');
     byId('rotate-hint').hidden=!ask;
     if(ask&&session.state==='running'&&!heldForRotate&&!clock.isPaused){heldForRotate=true;clock.pause()}
@@ -2961,6 +2981,13 @@ export async function boot():Promise<void>{
   };
   // Real streets (traffic, people, lights to set up) take a moment: the loading screen first. The small practice
   // streets start at once.
+  // (Its clock held until the picture has settled; a phone still upright then holds it on.)
+  const startSettled=async(id:string)=>{
+    start(id);
+    if(!sharpness||session.state!=='running')return;
+    clock.pause();
+    try{await settleSharpness()}finally{if(session.state==='running')clock.resume();heldUpright()}
+  };
   const startShowing=async(id:string):Promise<void>=>{
     // (The moving cars, buses and the learner's car: usually loaded long before, while the home screen was up.)
     if(!drivingModelsReady)await withLoading('Starting…',async()=>{await drivingModels});
@@ -2969,8 +2996,9 @@ export async function boot():Promise<void>{
     if(sc&&(locations.get(sc.locationId)?.streetParking??0)>0)await withLoading('Starting…',async rep=>{
       await loadLocation(sc.locationId,rep,0,40);
       await rep(45,'Traffic, people, lights and your route');
-      start(id);
+      await startSettled(id);
     });
+    else if(sharpness)await withLoading('Starting…',()=>startSettled(id));
     else start(id);
   };
   /** A drive that uses a session: started only once the session is taken; given back if it fails to load. */
@@ -3729,7 +3757,7 @@ export async function boot():Promise<void>{
   engine.runRenderLoop(()=>{
     const now=performance.now();
     // (A few milliseconds' grace: the display's own ticks are not exact.)
-    if(frameCap&&!viewer.active&&now-lastDrawn<1000/frameCap-4)return;
+    if(frameCap&&!frameCost&&!viewer.active&&now-lastDrawn<1000/frameCap-4)return;
     frameMs=lastDrawn?Math.min(1000,now-lastDrawn):engine.getDeltaTime();lastDrawn=now;
     drawnFps+=(1000/Math.max(1,frameMs)-drawnFps)*Math.min(1,frameMs/500);
     perfOverlay?.begin();
@@ -3944,6 +3972,8 @@ export async function boot():Promise<void>{
       }
     }
     scene.render();
+    // (Reading a pixel back waits for the graphics chip to finish.)
+    if(frameCost){void engine.readPixels(0,0,1,1);frameCost(performance.now()-now)}
     perfOverlay?.end();
   });
   window.addEventListener('resize',()=>{engine.resize();viewer.layout();if(decision?.frozen&&behind&&decisionFrame&&!decisionPanel.asked)showFrame(decisionFrame)});
