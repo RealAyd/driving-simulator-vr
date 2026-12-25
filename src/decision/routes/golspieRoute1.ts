@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Back Road.'}},
   'main-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(513.9,-194.0)},when:{actor:'main-right-car',at:p(483.5,-182.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Back Road, at the edge of Main Street.'}},
-  'main-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(96.2,5.7)},lights:'red',when:{actor:'main-crossing-pedestrian',at:p(60.1,33.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'main-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(96.2,5.7)},lights:'red',when:{actor:'main-crossing-pedestrian',at:p(61.1,34.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Main Street, the crossing just ahead.'}},
   'seaforth-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-102.9,137.5)},when:{actor:'seaforth-right-car',at:p(-123.1,163.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Seaforth Road, at the edge of Main Street.'}}
@@ -344,7 +344,7 @@ export const GOLSPIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Main Street, the signal crossing',
       instruction:'Follow the road ahead, please.',
       instructAt:p(116.9,-8.3),
-      starts:[{actor:'main-crossing-pedestrian',at:p(116.9,-8.3),delay:0}],
+      starts:[{actor:'main-crossing-pedestrian',at:p(116.9,-8.3),delay:2.2}],
       lights:p(57.72,29.70),
       endAt:p(37.7,44.7),
       quiet:[{x:58,z:30,radius:18}],

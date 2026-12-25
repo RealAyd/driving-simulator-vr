@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'carn-brea-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-140.4,113.0)},when:{actor:'wilson-car',at:p(-115.7,122.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'carn-brea-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-140.4,113.0)},when:{actor:'wilson-car',at:p(-117.3,122.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Carn Brea Lane, at the edge of Wilson Way.'}},
   'agar-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-271.1,-172.7)},when:{actor:'agar-car',at:p(-237.1,-188.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Wilson Way, at the edge of Agar Road.'}},
@@ -72,7 +72,7 @@ export const CAMBORNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-225,z:142,radius:19},{x:-135,z:108,radius:14},{x:-160,z:121,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-172.0,124.6)},frame:{yaw:0,pitch:22},state:'On Carn Brea Lane, Wilson Way ahead.'},
-        line:{pause:{kind:'stop',at:p(-140.4,113.0)},when:{actor:'wilson-car',at:p(-115.7,122.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-140.4,113.0)},when:{actor:'wilson-car',at:p(-117.3,122.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-140.4,113.0)},when:{actor:'wilson-car',at:p(-162.7,68.8)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

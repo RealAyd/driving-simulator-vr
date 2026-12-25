@@ -404,9 +404,9 @@ export const GRANTHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(139.9,-907.4),
       quiet:[{x:76.8,z:-956.4,radius:50},{x:132.0,z:-913.4,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(76.8,-956.4)},when:{actor:'cyclist',at:p(62.5,-965.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(76.8,-956.4)},when:{actor:'cyclist',at:p(62.6,-966.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(76.8,-956.4)},when:{actor:'cyclist',at:p(99.5,-935.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(76.8,-956.4)},when:{actor:'cyclist',at:p(101.1,-937.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
