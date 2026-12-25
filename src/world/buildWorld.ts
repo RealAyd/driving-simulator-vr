@@ -417,7 +417,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     if(m.edge?.length===0)continue;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013;
     const c0=mouthPoint(m,0,0),heading=Math.atan2(c0.dir.x,-c0.dir.z);
-    /** A painted line (a little long, so that the pieces of a bent one meet). */
+    /** A painted line from `a` to `b`. */
     const stroke=(name:string,a:Vec2,b:Vec2,width:number)=>paint(name,width,Math.hypot(b.x-a.x,b.z-a.z),{x:(a.x+b.x)/2,z:(a.z+b.z)/2},Math.atan2(b.x-a.x,-(b.z-a.z)),y,white);
     if(m.kind==='stop'){
       mouthLine(m,.15,1,0).forEach(([a,b],i)=>stroke(`${m.id}-stop-line-${i}`,a,b,.3));
