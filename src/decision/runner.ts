@@ -176,6 +176,8 @@ const WAIT_GIVE_UP=8;
 /** Everyday traffic this near the way of the road user a question waits for (metres) is on it, up to this far past its point
  * (metres); looked for once in this many steps. */
 const WAY_BESIDE=2.6,WAY_PAST=6,WAY_EVERY=15;
+/** Behind the learner's car, traffic this near is seen in its mirrors (metres). */
+const IN_MIRROR=60;
 /** The longest the car is to stand held by background traffic (seconds): near it, the one just ahead turns off. */
 export const JAM_AFTER=45;
 /** Driving back to the centre: lights this far ahead (metres) are held green for the car. */
@@ -710,7 +712,7 @@ export class DecisionRunner{
   private clearWay():void{
     if(this.wayAge++%WAY_EVERY)return;
     const c=this.ending||this.released?undefined:this.route.challenges[this.challenge],next=this.route.challenges[this.challenge+(c?1:0)];
-    const places=[c?.place[this.stage],...(c?c.stages.slice(c.stages.findIndex(x=>x.id===this.stage)+1).map(x=>c.place[x.id]):[]),next&&this.inHand().includes(next)?next.place[next.stages[0]!.id]:undefined];
+    const car=this.scene.car(),places=[c?.place[this.stage],...(c?c.stages.slice(c.stages.findIndex(x=>x.id===this.stage)+1).map(x=>c.place[x.id]):[]),next&&this.inHand().includes(next)?next.place[next.stages[0]!.id]:undefined];
     for(const place of places){
       const id=place?.when?.actor,x=id?this.scene.actor(id):undefined,def=this.route.actors.find(a=>a.id===id);
       if(!place||!x?.started||x.present===false||!def||def.kind==='pedestrian')continue;
@@ -719,6 +721,9 @@ export class DecisionRunner{
       for(const q of this.scene.traffic?.()??[]){
         if(this.sentOff.has(q.id))continue;
         if(!samples(x.path,x.travelled+3,to).some(p=>Math.hypot(p.x-q.x,p.z-q.z)<WAY_BESIDE))continue;
+        // (In a mirror, a little way behind the car: later, once it is not. Nobody sees one go.)
+        const dx=q.x-car.x,dz=q.z-car.z,d=Math.hypot(dx,dz);
+        if(d<IN_MIRROR&&(dx*Math.sin(car.heading)-dz*Math.cos(car.heading))/d<=Math.cos(75*Math.PI/180)&&d>=30)continue;
         this.sentOff.add(q.id);this.scene.retire?.(q.id);
       }
     }

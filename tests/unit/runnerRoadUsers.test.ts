@@ -64,6 +64,12 @@ describe('road users a question is about',()=>{
     const start={x:from.start.x,z:from.start.z},stop=c.place['line']!.pause.at;
     drive({...from,start:{...start,headingDeg:0},challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],{[def.id]:user},'line',20,()=>all,id=>sent.push(id));
     expect(sent).toEqual(['in-its-way']);
+    // (Not one in the car's mirrors, 45 m behind it: nobody sees it go.)
+    const back=line(start,stop,6),h=Math.hypot(back[1]!.x-start.x,back[1]!.z-start.z),behind={x:start.x-(back[1]!.x-start.x)/h*45,z:start.z-(back[1]!.z-start.z)/h*45},seen:string[]=[];
+    const m=def.path[i]!,k=Math.hypot(m.x-behind.x,m.z-behind.z),to={x:(m.x-behind.x)/k,z:(m.z-behind.z)/k};
+    const near={...user,path:[...line(behind,m,40),...def.path.slice(i+1)],pose:{position:{x:behind.x,y:0,z:behind.z},heading:0}};
+    drive({...from,start:{...start,headingDeg:0},challenges:[{...c,instructAt:start}]},[start,...line(start,stop,40).slice(1)],{[def.id]:near},'line',.5,()=>[other('in-the-mirror',{x:behind.x+to.x*8,z:behind.z+to.z*8})],id=>seen.push(id));
+    expect(seen).toEqual([]);
   });
 
   it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{
