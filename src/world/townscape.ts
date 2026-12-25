@@ -696,6 +696,10 @@ const JUNCTION_CLEAR=10;
  * own side by the line only from here on (Bury 1, Kenyon Street: it waited .9 m over the middle). */
 const BEFORE_LINE=18;
 
+/** Nor on the way up to a crossing, its zig-zags and this far before them (metres): gone out past it, a car is back on its own side
+ * before the first of them (Tottenham 2 went over the zebra .8 m past the middle). */
+const BEFORE_CROSSING=24;
+
 function* parkAtKerbs(location:Location,out:StreetLayout):Steps{
   const sp=location.spawn.position;
   // (Each street's own run of chance, and the same draws for a place left empty: a change on one street moves no car on
@@ -753,6 +757,11 @@ function* parkAtKerbs(location:Location,out:StreetLayout):Steps{
         // A side road joins here (its carriageway at the kerb, or just ahead or behind): keep the mouth clear.
         if([p,...ends].some(q=>{const k=kerbOf(q);return onOtherCarriageway(location,k.x,k.z,road.id,6)}))continue;
         if(location.crossings.some(x=>x.roadId===road.id&&Math.abs(x.along-along)<(x.kind==='zebra'?x.zigzagMarks*2+8:14)))continue;
+        // (On its own side it faces the way the traffic there goes: what is ahead of it is what a car passing it comes to.)
+        if(location.crossings.some(x=>{
+          const ahead=(x.along-along)*(side<0?1:-1);
+          return x.roadId===road.id&&ahead>0&&ahead-size.length/2-x.width/2<x.zigzagMarks*2+BEFORE_CROSSING;
+        }))continue;
         // (Nor at traffic lights: their line, and where people cross beyond it, are not always a crossing of the place's own.)
         if(location.signals.some(g=>g.stops.some(q=>q.roadId===road.id&&Math.abs(q.along-along)<14)))continue;
         if(stops.near(c,22))continue;
