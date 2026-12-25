@@ -13,6 +13,7 @@ import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {convexPieces,sharedArea} from '../../src/world/polygons';
 import {layoutSignage} from '../../src/world/signage';
 import {bayArrows,baysOf} from '../../src/world/carParks';
+import {tallThings} from '../../src/decision/framing';
 import {groundPieces} from '../../src/world/groundAreas';
 import {farShape,loneTrees,nearShape,woodOf} from '../../src/world/trees';
 import {locationFromMap} from '../../src/generator/area';
@@ -762,6 +763,9 @@ describe('grass, lone trees and kerbs, on real places',()=>{
       expect(here.length).toBeGreaterThanOrEqual(3);expect(here.every(t=>t.radius<4.5)).toBe(true);
     }
     for(const w of rest)expect(woods.filter(o=>o!==w&&Math.hypot(o.x-w.x,o.z-w.z)<15).length).toBeGreaterThan(0);
+    // A question's picture knows them where they stand, each by the number it is planted with, so that one in the way can be left out.
+    const l=await served('chester-route-1'),layout=layoutTownscape(l)!,n=layout.trees.length,seen=tallThings(l,layout).filter(t=>t.leaves);
+    for(const [i,t] of trees.slice(0,20).entries())expect(seen.find(q=>q.out===`tree-${n+i}`)).toMatchObject({x:t.x,z:t.z,height:t.height});
   });
   it('Basildon: the kerbs of two strips of verge end where they meet, none crosses the other\'s grass',async()=>{
     const out=layoutTownscape(await served('basildon-route-1'))!,grass=out.ground!.map(g=>g.polygon),kerbs=out.pads.filter(p=>p.kind==='kerb');

@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'dyas-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-161.6,-31.2)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-135.2,-27)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights on Dyas Road. They are red.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
-  'plumstead-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(434.8,100.7)},when:{actor:'oncoming-car',at:p(455.7,100.3)},frame:{yaw:0,pitch:40,shift:-4},
+  'plumstead-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(442.7,99.3)},when:{actor:'oncoming-car',at:p(455.7,100.3)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Dulwich Road to turn right into Plumstead Road.'}},
   // (At the line: the island and the houses on the corner hide the traffic coming round from Birdbrook Road until there.)
   'birdbrook-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-477.1,-228)},when:{actor:'ring-car',at:p(-490.8,-246.1)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -132,7 +132,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       id:'dyas-crossing',
       title:'Pedestrian crossing at the traffic lights',
       where:'Dyas Road at the Kingstanding Road lights, ahead over the signal crossing into Hawthorn Road',
-      instruction:'At the traffic lights, follow the road ahead, please.',
+      instruction:'At the traffic lights, follow the road ahead, then take the next road on the left, please.',
       instructAt:p(-337.7,-127.9),
       // (Set going as the car comes up to the lights, so they are on the crossing as the car arrives, whatever held it up.)
       starts:[{actor:'dyas-pedestrian',at:p(-178.1,-38.3),delay:0}],
@@ -258,9 +258,9 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
         {x:483,z:180,radius:25},{x:505,z:215,radius:22},{x:488,z:248,radius:22},{x:470,z:275,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(403.3,103)},frame:{yaw:0,pitch:20},state:'On Dulwich Road.'},
-        centre:{pause:{kind:'stop',at:p(434.8,100.7)},when:{actor:'oncoming-car',at:p(455.7,100.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(442.7,99.3)},when:{actor:'oncoming-car',at:p(455.7,100.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Plumstead Road.'},
-        clear:{pause:{kind:'stop',at:p(434.8,100.7)},when:{actor:'oncoming-car',at:p(418.5,104.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(442.7,99.3)},when:{actor:'oncoming-car',at:p(418.5,104.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
