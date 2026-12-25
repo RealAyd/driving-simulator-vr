@@ -1003,7 +1003,7 @@ export async function boot():Promise<void>{
       parked:kerbCars,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
-      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[]}:{}),
+      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[]}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
@@ -1029,7 +1029,7 @@ export async function boot():Promise<void>{
         ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible&&drawn(c.pose)},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
         :c.kind==='cycle'?cyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),()=>cyclistModels,()=>Math.random()<.25?deliveryCyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.deliveryCyclist):vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible&&drawn(c.pose)))
         :c.kind==='motorbike'?motorbikeVisual(scene,c.id,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.motorbike)
-        :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
+        :vehicleVisual(scene,c.id,()=>c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
       ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),routeCarModel(p.def.name,i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),

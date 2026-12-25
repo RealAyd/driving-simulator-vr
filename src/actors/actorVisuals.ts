@@ -381,10 +381,10 @@ function lampsOn(scene:Scene,root:TransformNode,id:string,key:string,options:Lam
  * `visible`: hidden until the road user sets off, so a waiting actor never sits in the road.
  * `lamps`: what drives a car's lamps (indicators, brake, head and tail lamps): see Lamps.
  */
-export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>import('../contracts').Pose,shape:'car'|'cyclist'='car',visible:()=>boolean=()=>true,model:CarModel|null=null,length=4.3,
+export function vehicleVisual(scene:Scene,id:string,colourNow:string|(()=>string),pose:()=>import('../contracts').Pose,shape:'car'|'cyclist'='car',visible:()=>boolean=()=>true,model:CarModel|null=null,length=4.3,
   lamps?:Lamps){
-  const root=new TransformNode(`actor-${id}`,scene);
-  let drive:(()=>void)|null=null;
+  const root=new TransformNode(`actor-${id}`,scene),paintNow=()=>typeof colourNow==='string'?colourNow:colourNow();
+  let drive:(()=>void)|null=null,colour=paintNow();
   const flash=()=>{if(drive&&visible())drive()};
   if(shape==='car'&&model){
     const copy=model.instantiate(root,id,colour,length);
@@ -394,6 +394,7 @@ export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>impor
     return {
       update(){
         root.setEnabled(visible());
+        if(paintNow()!==colour)model.repaint(copy,colour=paintNow());
         const p=pose();
         // Wheels turn with the distance moved (road users only go forwards).
         travelled+=Math.hypot(p.position.x-last.x,p.position.z-last.z);
