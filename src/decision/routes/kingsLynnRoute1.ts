@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the test centre\'s way out, at the edge of Rollesby Road.'}},
   'jubilee-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(50.1,709.6)},when:{actor:'jubilee-car',at:p(45.6,726.5)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Jubilee Roundabout.'}},
-  'gayton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1465.7,-663.6)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:40,shift:-4},
+  'gayton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1464.7,-663.2)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Gayton Road roundabout.'}},
   'elvington-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(977.4,-832.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Elvington mini-roundabout.'}},
@@ -215,8 +215,8 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:1465,z:-667,radius:12},{x:1500,z:-668,radius:18},{x:1540,z:-672,radius:20},{x:1450,z:-685,radius:16},{x:1425,z:-703,radius:24},{x:1470,z:-678,radius:30},{x:1459,z:-623,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(1463.5,-637.1)},frame:{yaw:0,pitch:22},state:'On Queen Elizabeth Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(1465.7,-663.6)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(1465.7,-663.6)},when:{actor:'gayton-car',at:p(1454.0,-682.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(1464.7,-663.2)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(1464.7,-663.2)},when:{actor:'gayton-car',at:p(1454.0,-682.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

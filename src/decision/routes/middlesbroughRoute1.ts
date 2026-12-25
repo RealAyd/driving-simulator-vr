@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'sotherby-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-62.9,-106.1)},when:{actor:'sotherby-car',at:p(-39.9,-122.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Maxwell Road, at the edge of Sotherby Road.'}},
-  'cargo-fleet-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-783.6,-246.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'cargo-fleet-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-783.7,-245.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Cargo Fleet Lane lights on South Bank Road. They are red.'}}
 };
 
@@ -223,7 +223,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-839.5,-210.8),
       quiet:[{x:-857,z:-262,radius:24},{x:-840,z:-211,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-783.6,-246.6)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Cargo Fleet Lane lights on South Bank Road.'},
+        approach:{pause:{kind:'moving',at:p(-783.7,-245.6)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Cargo Fleet Lane lights on South Bank Road.'},
         line:{pause:{kind:'stop',at:p(-822.4,-251.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-822.4,-251.5)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

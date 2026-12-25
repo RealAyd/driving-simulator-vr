@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'wellington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-606.5,456.5)},when:{actor:'a5121-car',at:p(-621.1,456.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Wellington Road roundabout.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'park-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-216.7,485.1)},when:{actor:'oncoming-car',at:p(-181.2,469.9)},frame:{yaw:0,pitch:32,shift:-4},
+  'park-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-216.1,486.1)},when:{actor:'oncoming-car',at:p(-181.2,469.9)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction on Wellington Road to turn right into Wellington Park. The lights are green.'}}
 };
 
@@ -533,9 +533,9 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       quiet:[{x:-210,z:486,radius:24},{x:-172,z:460,radius:28},{x:-242,z:504,radius:24},{x:-193,z:500,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-283.3,514.3)},frame:{yaw:0,pitch:20},state:'On Wellington Road, the lights ahead on green.'},
-        centre:{pause:{kind:'stop',at:p(-216.7,485.1)},when:{actor:'oncoming-car',at:p(-181.2,469.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-216.1,486.1)},when:{actor:'oncoming-car',at:p(-181.2,469.9)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(-216.7,485.1)},when:{actor:'oncoming-car',at:p(-236.9,503)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-216.1,486.1)},when:{actor:'oncoming-car',at:p(-236.9,503)},frame:{yaw:-40,pitch:32},
           state:'Still waiting in the junction.'}
       },
       stages:[

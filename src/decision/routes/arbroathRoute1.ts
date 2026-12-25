@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Arbirlot Road.'}},
   'infirmary-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(681.9,48.2)},when:{actor:'infirmary-mini-car',at:p(680.0,77.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'westway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-63.8,506.8)},lights:'red',when:{actor:'westway-crossing-pedestrian',at:p(-92.6,470.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'westway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-64.6,507.4)},lights:'red',when:{actor:'westway-crossing-pedestrian',at:p(-92.6,470.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Westway, the crossing just ahead.'}}
 };
 
@@ -412,7 +412,7 @@ export const ARBROATH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-102.6,447.2),
       quiet:[{x:-87,z:467,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-63.8,506.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Westway, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-64.6,507.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Westway, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-83.6,476.7)},lights:'red',when:{actor:'westway-crossing-pedestrian',at:p(-88.4,467.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-83.6,476.7)},lights:'red',when:{actor:'westway-crossing-pedestrian',at:p(-82.0,463.8)},frame:{yaw:0,pitch:30},

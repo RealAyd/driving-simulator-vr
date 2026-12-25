@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Riverbank Road, at the edge of Castletown Way.'}},
   'wessington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-187.6,241.2)},when:{actor:'wessington-roundabout-car',at:p(-183.3,264.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'wessington-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(311.3,77.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'wessington-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(311.1,76)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Wessington Way. They are red.'}},
   'castletown-way-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(391.2,-215.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Castletown Way. They are red.'}}
@@ -349,7 +349,7 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(352.5,46.8),
       quiet:[{x:362,z:92,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(311.3,77.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wessington Way.'},
+        approach:{pause:{kind:'moving',at:p(311.1,76)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wessington Way.'},
         line:{pause:{kind:'stop',at:p(332.1,73.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(332.1,73.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

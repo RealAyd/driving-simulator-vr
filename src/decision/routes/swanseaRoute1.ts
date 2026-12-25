@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the test centre\'s road, at the edge of Langdon Road.'}},
   'langdon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(956.0,-120.4)},when:{actor:'langdon-roundabout-car',at:p(979.9,-118.9)},frame:{yaw:-35,pitch:40,shift:-2},
     state:'At the give way line of the roundabout.'}},
-  'fabian-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-40,-287.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'fabian-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-40.4,-291.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Fabian Way. They are red.'}},
   'kings-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-538.8,-288.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Fabian Way. They are red.'}},
@@ -195,9 +195,9 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-154.6,-265.2),
       quiet:[{x:-99,z:-285,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-40,-287.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Fabian Way.'},
-        line:{pause:{kind:'stop',at:p(-60.9,-283.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-60.9,-283.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-40.4,-291.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Fabian Way.'},
+        line:{pause:{kind:'stop',at:p(-61.6,-287.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-61.6,-287.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

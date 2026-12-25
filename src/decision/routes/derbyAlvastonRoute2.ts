@@ -144,8 +144,8 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
         {x:-152,z:-157,radius:9},{x:-162,z:-125,radius:16},{x:-178,z:-88,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(486.6,-84.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching Raynesway Island.'},
-        line:{pause:{kind:'stop',at:p(466.1,-51)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(466.1,-51)},lights:'red',frame:{yaw:-30,pitch:28},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(467.2,-50.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(467.2,-50.5)},lights:'red',frame:{yaw:-30,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

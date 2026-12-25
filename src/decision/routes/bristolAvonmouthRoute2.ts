@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Avonmouth Road to the right until there.)
   'avonmouth-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-633.9,924.8)},when:{actor:'mini-car',at:p(-647.5,930.9)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'crowley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-623.9,528.6)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:52,shift:-6},
+  'crowley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-624.3,530.6)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Crowley Way, the crossing before the St Andrews roundabout just ahead, at red.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
   'kwl-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-463.4,-826.5)},when:{actor:'sta-car',at:p(-453.9,-858.9)},frame:{yaw:0,pitch:32,shift:-4},
@@ -473,10 +473,10 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // The crossing, the approach to it, and the roundabout past it.
       quiet:[{x:-675,z:516,radius:16},{x:-640,z:524,radius:18},{x:-740,z:510,radius:24},{x:-770,z:480,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-623.9,528.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(-668.5,517.7)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-624.3,530.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
+        line:{pause:{kind:'stop',at:p(-669.2,520.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-668.5,517.7)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-675.9,513.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-669.2,520.2)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-675.9,513.4)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

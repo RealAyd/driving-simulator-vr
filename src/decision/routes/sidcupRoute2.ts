@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'sevenoaks-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-364.4,123.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-369.6,148.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Sevenoaks Way. The lights are red.'}},
   // (At the line: the roundabout's island hides the traffic coming round from Sandy Lane until there.)
-  'ruxley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(570.8,-218.8)},when:{actor:'ruxley-car',at:p(588.8,-198.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ruxley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(570.4,-219.8)},when:{actor:'ruxley-car',at:p(588.8,-198.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Ruxley Corner roundabout.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(289.6,-444.2)},when:{actor:'oncoming-car',at:p(250.2,-469.3)},frame:{yaw:0,pitch:40,shift:-4},
@@ -478,8 +478,8 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:572,z:-220,radius:14},{x:586,z:-200,radius:16},{x:594,z:-176,radius:16},{x:570,z:-240,radius:14},{x:600,z:-246,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(551.2,-216.4)},frame:{yaw:0,pitch:22},state:'Approaching the Ruxley Corner roundabout on Edgington Way.'},
-        line:{pause:{kind:'stop',at:p(570.8,-218.8)},when:{actor:'ruxley-car',at:p(588.8,-198.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(570.8,-218.8)},when:{actor:'ruxley-car',at:p(593.2,-241.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(570.4,-219.8)},when:{actor:'ruxley-car',at:p(588.8,-198.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(570.4,-219.8)},when:{actor:'ruxley-car',at:p(593.2,-241.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'spalding-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(104.3,276.5)},when:{actor:'spalding-left-car',at:p(119.7,309.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Redstone Road, at the edge of Spalding Road.'}},
-  'liquorpond-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(158.0,-403.3)},when:{actor:'liquorpond-roundabout-car',at:p(183.9,-405.0)},frame:{yaw:-75,pitch:26,shift:0},
+  'liquorpond-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(157.1,-403.7)},when:{actor:'liquorpond-roundabout-car',at:p(183.9,-405.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'queen-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(70.8,-488.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Liquorpond Street. They are red.'}},
@@ -135,8 +135,8 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:175,z:-413,radius:13},{x:210,z:-421,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(144.4,-373.4)},frame:{yaw:0,pitch:22},state:'On Spalding Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(158.0,-403.3)},when:{actor:'liquorpond-roundabout-car',at:p(183.9,-405.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(158.0,-403.3)},when:{actor:'liquorpond-roundabout-car',at:p(146.9,-443.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(157.1,-403.7)},when:{actor:'liquorpond-roundabout-car',at:p(183.9,-405.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(157.1,-403.7)},when:{actor:'liquorpond-roundabout-car',at:p(146.9,-443.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
