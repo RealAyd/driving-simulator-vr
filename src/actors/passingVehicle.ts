@@ -28,6 +28,8 @@ const LIGHTS_DECEL=2.5;
 
 /** Someone on foot waits this far short of the kerb (metres), and stops for it from this near (a step or two). */
 const AT_KERB=.3,TO_KERB=.7;
+/** Turning to face the road (radians a second). */
+const TURNS=3;
 
 /**
  * Drives a fixed lane path (an overtaking car, a cyclist). If it yields to the
@@ -178,6 +180,8 @@ export class PassingVehicle implements SimModule{
   get kerb():number|null{return this.step?.at??null}
   /** Whether they step out there at lights. */
   get crossesAtLights():boolean{return !!this.step?.lights}
+  /** Standing at the kerb: facing the road, looking both ways. */
+  get atKerb():boolean{return this.started&&this.speed<.05&&!!this.step&&this.step.at-this.s<TO_KERB}
   /** Seconds at the kerb, wanting to cross. */
   wanting=0;
   /** Where they are about to cross: at the kerb, looking for a way over (traffic lets them). */
@@ -336,7 +340,13 @@ export class PassingVehicle implements SimModule{
     this.s+=this.speed*dt;
     // (At the end of its path it stands there: stopped, not still at speed to those following it.)
     if(this.s>this.length){this.s=this.def.repeat?0:this.length;if(!this.def.repeat)this.speed=0}
+    const was=this.pose.heading;
     this.pose=this.sample(this.s);
+    // (Turning to face the road there, where they came along the pavement to it.)
+    if(this.atKerb){
+      const [a,b]=[step!.line[0]!,step!.line.at(-1)!],turn=headingFromDirection({x:b.x-a.x,z:b.z-a.z})-was,by=Math.atan2(Math.sin(turn),Math.cos(turn));
+      this.pose.heading=was+Math.sign(by)*Math.min(Math.abs(by),TURNS*dt);
+    }
   }
 
   /** Put it this far along its path (metres), standing: a decision test's last resort for one held up for good. */

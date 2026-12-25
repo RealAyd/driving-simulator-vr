@@ -36,19 +36,21 @@ const meets=(way,line)=>{
   return null;
 };
 const all={list:[],push(x){this.list.push(x);if(where)console.log(JSON.stringify(x))}};
-const sum={drives:0,out:0,late:0,lateAtCrossing:0,lateAway:0,lateLearner:0,green:0,missed:0,misplaced:0,touched:0,long:0,longest:0,stood:0,standers:0,dawdled:0,back:0};
+const sum={drives:0,out:0,late:0,lateAtCrossing:0,lateAway:0,lateLearner:0,green:0,missed:0,kerb:0,kerbLong:0,lets:0,misplaced:0,touched:0,long:0,longest:0,stood:0,standers:0,dawdled:0,back:0};
 for(const route of list){
   const {place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),ready=withPassedTraffic(withStops(place,route,path),()=>1,path),cum=cumOf(path);
   const road=p=>surfaceAt(place,p.x,p.z)?.kind==='carriageway';
   const crossings=place.crossings.map(c=>{const r=place.roads.find(x=>x.id===c.roadId);return r&&{...at(r.centreline,cumOf(r.centreline),c.along),kind:c.kind}}).filter(Boolean);
   for(const seed of patterns.length?patterns:[null]){
-    const on=new Map(),stands=new Map();let carS=0;traffic=null;
+    const on=new Map(),stands=new Map(),kerbs=new Map(),lets=new Map();let carS=0;traffic=null;
     globalThis.__driveTrace=({t,car,actors,everywhere})=>{
       const s=project(path,cum,car.position,Math.max(0,carS-10),carS+40);if(s&&s.d<4)carS=s.s;else{const q=project(path,cum,car.position);if(q)carS=q.s}
+      if(traffic)for(const q of traffic.reasons()){const m=/^letting (.*-?[a-z].*)$/.exec(q.why??'');if(m&&route.actors.some(x=>x.id===m[1]&&x.kind==='pedestrian'))lets.set(`${m[1]} ${q.id}`,Math.round(t))}
       for(const a of actors){
         const def=route.actors.find(x=>x.id===a.id);if(def?.kind!=='pedestrian')continue;
         const c=cumOf(def.path);if(a.travelled>=c.at(-1)-.01){on.set(a.id,false);continue}
         const was=on.get(a.id),now=road(a);on.set(a.id,now);
+        {const k=kerbs.get(a.id)??{now:0,most:0,from:0,to:0};kerbs.set(a.id,k);if(!now&&a.speed<STANDS){k.now+=1/60;if(k.now>k.most){k.most=k.now;k.from=t-k.now;k.to=t}}else k.now=0}
         if(now&&was!==undefined){
           const k=stands.get(a.id)??{stood:0,dawdled:0};stands.set(a.id,k);
           if(a.speed<STANDS)k.stood+=1/60;else if(a.speed<DAWDLES)k.dawdled+=1/60;
@@ -77,6 +79,11 @@ for(const route of list){
     if(r.metWho.length||r.redRun){sum.touched++;all.push({route:route.id,seed,met:r.metWho[0]??'',red:r.redRun})}
     if(r.longestStand>47){sum.long++;all.push({route:route.id,seed,stand:+r.longestStand.toFixed(0),at:r.standAt})}
     sum.longest=Math.max(sum.longest,r.longestStand);
+    for(const [id,k] of kerbs)if(k.most>5){
+      sum.kerb=Math.max(sum.kerb,k.most);if(k.most>20)sum.kerbLong++;
+      all.push({route:route.id,seed,who:id,atKerb:+k.most.toFixed(0),from:+k.from.toFixed(0),asked:r.pauses.filter(p=>p.t>=k.from-.1&&p.t<=k.to+1).map(p=>`${p.at.challenge.id}/${p.at.stage.id}`)});
+    }
+    for(const [who,at] of lets){sum.lets++;all.push({route:route.id,seed,lets:who,t:at})}
     for(const [id,k] of stands){sum.stood+=k.stood;sum.dawdled+=k.dawdled;if(k.stood>.5){sum.standers++;all.push({route:route.id,seed,who:id,stood:+k.stood.toFixed(1)})}else if(k.dawdled>1)all.push({route:route.id,seed,who:id,dawdled:+k.dawdled.toFixed(1)})}
   }
 }
@@ -85,5 +92,5 @@ for(const r of list)for(const a of r.actors)if(a.kind==='pedestrian')for(let i=2
 const late=all.list.filter(x=>x.by),each=l=>new Set(l.map(x=>`${x.route} ${x.seed} ${x.who} ${x.t}`)).size,others=late.filter(x=>x.by!=='learner');
 Object.assign(sum,{late:each(others),lateAtCrossing:each(others.filter(x=>x.kind!=='none')),lateAway:each(others.filter(x=>x.kind==='none')),lateLearner:each(late.filter(x=>x.by==='learner'))});
 if(out)fs.writeFileSync(out,JSON.stringify({sum,all:all.list}));
-console.log(`${sum.drives} drives, out into the road ${sum.out} times: ${sum.late} with everyday traffic that could not stop at ${BRAKING} m/s² (${sum.lateAtCrossing} at a crossing, ${sum.lateAway} away from one), ${sum.lateLearner} with the learner's car; ${sum.green} at lights not red for the traffic; stood in the road ${sum.standers} (${sum.stood.toFixed(0)} s in all), dawdled ${sum.dawdled.toFixed(0)} s, turned back ${sum.back}; ${sum.missed} drives with a question that never came, ${sum.misplaced} questions with their road user out of place, ${sum.touched} drives with one touched by the traffic or a red light run, ${sum.long} with the car stood over 47 s (longest ${sum.longest.toFixed(0)} s)`);
+console.log(`${sum.drives} drives, out into the road ${sum.out} times: ${sum.late} with everyday traffic that could not stop at ${BRAKING} m/s² (${sum.lateAtCrossing} at a crossing, ${sum.lateAway} away from one), ${sum.lateLearner} with the learner's car; ${sum.green} at lights not red for the traffic; stood in the road ${sum.standers} (${sum.stood.toFixed(0)} s in all), dawdled ${sum.dawdled.toFixed(0)} s, turned back ${sum.back}; waited at the kerb ${sum.kerb.toFixed(0)} s at most (over 20 s: ${sum.kerbLong}), let over by traffic where there is no crossing ${sum.lets} times; ${sum.missed} drives with a question that never came, ${sum.misplaced} questions with their road user out of place, ${sum.touched} drives with one touched by the traffic or a red light run, ${sum.long} with the car stood over 47 s (longest ${sum.longest.toFixed(0)} s)`);
 process.exit(0);

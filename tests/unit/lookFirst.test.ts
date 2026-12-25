@@ -1,5 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
+import {walkerFigure} from '../../src/actors/actorVisuals';
+import {appearance} from '../../src/world/crowd';
 import {lookFirst,stepsOut} from '../../src/actors/stepOut';
 import {Traffic} from '../../src/actors/traffic';
 import type {PassingVehicleActorDef,Vec2} from '../../src/contracts';
@@ -32,6 +34,10 @@ describe('people look before they step into the road',()=>{
     expect(inRoad()).toBe(false);expect(walker.speed).toBe(0);
     expect(walker.kerb!-walker.travelled).toBeLessThan(.5);
     expect(walker.wants?.zebra).toBe(true);
+    // (Facing the road, looking along it both ways.)
+    expect(Math.cos(walker.pose.heading-Math.atan2(b.x-a.x,a.z-b.z))).toBeGreaterThan(.98);
+    const figure=walkerFigure(walker,appearance(1),()=>0);
+    expect(new Set([0,1,2,3,4,5,6].map(s=>figure.pose(s).look??'ahead'))).toEqual(new Set(['left','right','ahead']));
     car.speed=0;walk(3);
     expect(inRoad()).toBe(true);expect(walker.wants).toBeNull();
   },120_000);
@@ -53,6 +59,19 @@ describe('people look before they step into the road',()=>{
     let stopped=false;
     for(let t=0;t<240&&!stopped;t+=DT){traffic.fixedUpdate(DT);stopped=traffic.cars.some(c=>c.visible&&c.speed<.05&&Math.hypot(c.pose.position.x-at.x,c.pose.position.z-at.z)<14&&traffic.reasons().find(r=>r.id===c.id)?.why==='zebra')}
     expect(stopped).toBe(true);
+  },240_000);
+
+  it('traffic lets someone over where there is no crossing, but not on a road of 40 mph or more (Brentwood 4)',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='brentwood-4')!,{place,kerb}=await loadScene(route),def=actorDefs(route).find(d=>d.id==='eagle-pedestrian')!,[step]=stepsOut(place,def.path),at=step!.line[0]!;
+    expect(step).toMatchObject({zebra:false,lights:null});
+    const lets=(fast:boolean)=>{
+      const traffic=new Traffic(place,{count:30,buses:0,cycles:0,busStops:[],parked:kerb,learner:()=>({pose:{position:{x:at.x,y:0,z:at.z},heading:0},speed:0}),seed:4,range:180,oncoming:true,
+        others:()=>[{id:'person',pose:{position:{x:at.x,y:0,z:at.z},heading:0},speed:0,halfLength:.3,halfWidth:.3,wants:{step:{...step!,fast},for:9}}]});
+      traffic.reset();
+      for(let t=0;t<180;t+=DT){traffic.fixedUpdate(DT);if(traffic.reasons().some(r=>r.why==='letting person'))return true}
+      return false;
+    };
+    expect([lets(false),lets(true)]).toEqual([true,false]);
   },240_000);
 
   /** How a question's walker crosses, its challenge driven alone: slowest in the road, and the lights as they step out. */

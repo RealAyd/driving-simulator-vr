@@ -2060,7 +2060,7 @@ export class Traffic implements SimModule{
       // Someone who has stood at the kerb a while, with no crossing there: let over, where it can stop for them gently.
       for(const o of this.others){
         const w=o.wants;
-        if(!w||w.step.zebra||w.step.lights||w.for<LETS_AFTER||Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)>50)continue;
+        if(!w||w.step.zebra||w.step.lights||w.step.fast||w.for<LETS_AFTER||Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)>50)continue;
         const s=wayMeets([pos,...this.wayAhead(d,50)],w.step.line,50),front=s===null?-1:s-car.halfLength-SHORT_OF_WAY;
         if(front<0||car.speed**2/(2*LETS_CROSS)>front)continue;
         if(front+GAP<gap){gap=front+GAP;why=`letting ${o.id}`;leadSpeed=0;following=false}

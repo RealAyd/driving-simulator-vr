@@ -5,6 +5,8 @@ import {pointAtAlong,surfaceAt} from '../world/roadGeometry';
  * far side, or to an island. */
 export interface StepOut{
   at:number;line:readonly Vec2[];zebra:boolean;
+  /** A fast road (40 mph or more): no one stops there to let them over. */
+  fast:boolean;
   /** At a crossing with lights: where, and which way the road runs there. */
   lights:{x:number;z:number;dir:Vec2}|null;
 }
@@ -25,6 +27,8 @@ const GENTLE=2.5,ORDINARY=3;
 export const SHORT_OF_WAY=1;
 /** Looked at this far off (metres). */
 const LOOKS=80;
+/** A fast road (mph). */
+const FAST=40;
 
 /** Each place someone steps into the road on their way. */
 export function stepsOut(place:Location,path:readonly Vec2[]):StepOut[]{
@@ -38,7 +42,8 @@ export function stepsOut(place:Location,path:readonly Vec2[]):StepOut[]{
     if(!road[i]||road[i-1])continue;
     let j=i;while(j<pts.length-1&&road[j])j++;
     const line=pts.slice(i-1,j+1),crossing=place.crossings.map(c=>{const r=place.roads.find(q=>q.id===c.roadId);return r?{kind:c.kind,...pointAtAlong(r,c.along)}:null}).find(c=>c&&line.some(p=>Math.hypot(p.x-c.x,p.z-c.z)<ON_CROSSING));
-    out.push({at:s,line,zebra:crossing?.kind==='zebra',lights:crossing?.kind==='signal'?{x:crossing.x,z:crossing.z,dir:crossing.direction}:null});
+    const id=surfaceAt(place,line[line.length>>1]!.x,line[line.length>>1]!.z)?.roadId;
+    out.push({at:s,line,fast:(place.roads.find(r=>r.id===id)?.speedLimitMph??30)>=FAST,zebra:crossing?.kind==='zebra',lights:crossing?.kind==='signal'?{x:crossing.x,z:crossing.z,dir:crossing.direction}:null});
   }
   return out;
 }
