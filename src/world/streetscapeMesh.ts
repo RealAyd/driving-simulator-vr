@@ -9,7 +9,7 @@ import {CAR_MODELS,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {CellStream,type StreamRange} from './cellStream';
 import {hashOf,planHouseModels,type HouseModels,type HousePlacement} from './houseModels';
 import {isDark} from './nightLight';
-import {drawnIn,signedArea,triangulate} from './polygons';
+import {drawnIn,plainer,signedArea,triangulate} from './polygons';
 import {areaOf} from './roadGeometry';
 import {churchMesh,structureMesh} from './churchMesh';
 import {planStreetKit,type GroundAt,type KitPlacement,type StreetKit} from './streetKit';
@@ -316,8 +316,9 @@ function streetItem(g:Geometry,{kind,x,z,y,heading}:StreetItem):void{
 
 /** A flat, horizontal polygon (any simple shape) at height y, facing up. */
 function flatArea(g:Geometry,ring:readonly Vec2[],y:number,colour:RGB):void{
-  const tris=triangulate(ring);
-  for(let i=0;i<tris.length;i+=3)g.flat([tris[i]!,tris[i+1]!,tris[i+2]!].map(k=>[ring[k]!.x,y,ring[k]!.z] as V3),colour,[0,1,0]);
+  // (Without corners mapped twice: they leave holes in it.)
+  const line=plainer(ring,.01),tris=triangulate(line);
+  for(let i=0;i<tris.length;i+=3)g.flat([tris[i]!,tris[i+1]!,tris[i+2]!].map(k=>[line[k]!.x,y,line[k]!.z] as V3),colour,[0,1,0]);
 }
 
 /** The picture in a shop unit's window (the other way round for some), and the light in it. */
@@ -377,13 +378,13 @@ function townBuilding(b:Builders,t:TownBuilding):void{
     if(!pitched&&!hip)b.detail.flat(q(0,len,H-.22,H,.04),sheet?COLOURS['sheet-dark']:COLOURS.stone,o);
     // (A row round a corner has front doors along each of its streets.)
     const homes=w.front||!!hip&&w.facesRoad&&len>=LONG;
-    if(hip)b.detail.flat(q(0,len,H-.14,H+.02,.1),GUTTER,o);
+    if(hip)b.detail.flat(q(0,len,H-.14,H+.02,.13),GUTTER,o);
     // A long row's wall: a course of stone between the floors, and a pipe down from the gutter to every other house.
     if(t.use==='residential'&&len>=LONG&&t.levels<=3&&(t.detail==='full'||w.facesRoad)){
-      for(let l=1;l<t.levels;l++)b.detail.flat(q(0,len,y0+l*STOREY+.28,y0+l*STOREY+.46,.03),COLOURS.stone,o);
+      for(let l=1;l<t.levels;l++)b.detail.flat(q(0,len,y0+l*STOREY+.28,y0+l*STOREY+.46,.06),COLOURS.stone,o);
       // (On the lines between the houses, where no window is.)
       const houses=homes?Math.max(1,Math.round(len/5.2)):Math.floor((len-.8)/2.8);
-      for(let k=1,step=homes?2:4;k<houses;k+=step){const s=k*len/houses;b.detail.flat(q(s-.05,s+.05,y0+.1,H-.1,.07),GUTTER,o)}
+      for(let k=1,step=homes?2:4;k<houses;k+=step){const s=k*len/houses;b.detail.flat(q(s-.05,s+.05,y0+.1,H-.1,.1),GUTTER,o)}
     }
     if(t.use==='utility'){if(w.facesRoad)shedDoors(b,t,q,len,o,sheet);continue}
     if(t.store&&len>=LONG)storeWall(b,t,q,len,o,w.front,sheet);
@@ -532,17 +533,17 @@ function storeWall(b:Builders,t:TownBuilding,q:(s0:number,s1:number,h0:number,h1
   const y0=t.y,H=y0+t.height,half=front?Math.max(entranceWidth(len)/2+.7,signWidth(len)/2+.3):0,clear=(s:number,r:number)=>!front||Math.abs(s-len/2)>half+r;
   const bays=Math.max(2,Math.round(len/COLUMNS)),steel=y0+Math.max(2.6,t.height*.5),trim=hex(t.fascia);
   // (Lighter than the brick under it, as the newer ones are.)
-  if(!sheet&&hashOf(t.id)%4)for(let k=0,n=Math.ceil(len/SHEET_WIDTH/1.3);k<n;k++)b.detail.regionQuad(q(k*len/n,(k+1)*len/n,steel,H-.2,.012),REGIONS.cladding,COLOURS['sheet-pale'],o);
-  b.detail.flat(q(0,len,H-.95,H-.22,.03),trim,o);
+  if(!sheet&&hashOf(t.id)%4)for(let k=0,n=Math.ceil(len/SHEET_WIDTH/1.3);k<n;k++)b.detail.regionQuad(q(k*len/n,(k+1)*len/n,steel,H-.2,.05),REGIONS.cladding,COLOURS['sheet-pale'],o);
+  b.detail.flat(q(0,len,H-.95,H-.22,.09),trim,o);
   for(let k=0;k<=bays;k++){
     const s=Math.min(len-.16,Math.max(.16,k*len/bays));
-    if(clear(s,.2))b.detail.flat(q(s-.16,s+.16,y0,H-.95,.05),sheet?COLOURS['sheet-dark']:COLOURS['brown-brick'],o);
+    if(clear(s,.2))b.detail.flat(q(s-.16,s+.16,y0,H-.95,.1),sheet?COLOURS['sheet-dark']:COLOURS['brown-brick'],o);
   }
   for(let k=0,n=Math.max(1,Math.round(len/WAYS_OUT));k<n;k++){
     const s=(Math.floor((k+.5)*bays/n)+.5)*len/bays;
     if(!clear(s,.6))continue;
-    b.detail.flat(q(s-.62,s+.62,y0,y0+2.2,.04),COLOURS['sheet-dark'],o);
-    b.detail.regionQuad(q(s-.5,s+.5,y0,y0+2.1,.05),REGIONS.shutter,COLOURS['sheet-grey'],o);
+    b.detail.flat(q(s-.62,s+.62,y0,y0+2.2,.06),COLOURS['sheet-dark'],o);
+    b.detail.regionQuad(q(s-.5,s+.5,y0,y0+2.1,.1),REGIONS.shutter,COLOURS['sheet-grey'],o);
   }
 }
 /** The windows of a long wall away from the roads: fewer and wider than close by, for what can be made out from there. */
@@ -591,20 +592,23 @@ function roofPlane(b:Builders,t:TownBuilding,pts:V3[],out:V3):void{
   b.roof.polygon(pts,uvs,COLOURS[t.roofColour],out);
 }
 
-/** The roof of a row of homes that is no plain rectangle (an L, a crescent): how far its slopes run in from the walls, and
- * the outline of the level top between them. */
-interface Hip{run:number;top:Vec2[]}
+/** The roof of a row of homes that is no plain rectangle (an L, a crescent): the line of its eaves (the walls' own, past the
+ * small steps in them), how far its slopes run in from there, and the outline of the level top between them. */
+interface Hip{eaves:Vec2[];run:number;top:Vec2[]}
 function hipOf(ring:readonly Vec2[]):Hip|null{
-  if(ring.length<5)return null;
-  for(let run=4.4;run>1;run-=.4){const top=drawnIn(ring,run);if(top)return {run,top}}
+  const eaves=plainer(ring,SMALL_STEP);
+  for(let run=4.4;run>1;run-=.4){const top=drawnIn(eaves,run);if(top)return {eaves,run,top}}
   return null;
 }
+const SMALL_STEP=.6;
 /** How steep it is, and metres between its chimneys. */
 const HIP_PITCH=.7,STACKS=10.4;
-function hippedRoof(b:Builders,t:TownBuilding,{run,top}:Hip,colour:RGB,brick:boolean):void{
-  const H=t.y+t.height,rise=run*HIP_PITCH,n=t.ring.length,turn=signedArea(t.ring)<0?-1:1;
-  t.ring.forEach((p,i)=>{
-    const q=t.ring[(i+1)%n]!,a=top[i]!,c=top[(i+1)%n]!,l=Math.hypot(q.x-p.x,q.z-p.z),d={x:(q.x-p.x)/l,z:(q.z-p.z)/l},out={x:d.z*turn,z:-d.x*turn};
+function hippedRoof(b:Builders,t:TownBuilding,{eaves,run,top}:Hip,colour:RGB,brick:boolean):void{
+  const H=t.y+t.height,rise=run*HIP_PITCH,n=eaves.length,turn=signedArea(eaves)<0?-1:1;
+  // (What a step in the wall leaves open behind the gutter.)
+  if(eaves.length<t.ring.length)flatArea(b.detail,t.ring,H-.05,COLOURS.felt);
+  eaves.forEach((p,i)=>{
+    const q=eaves[(i+1)%n]!,a=top[i]!,c=top[(i+1)%n]!,l=Math.hypot(q.x-p.x,q.z-p.z),d={x:(q.x-p.x)/l,z:(q.z-p.z)/l},out={x:d.z*turn,z:-d.x*turn};
     roofPlane(b,t,[[p.x,H,p.z],[q.x,H,q.z],[c.x,H+rise,c.z],[a.x,H+rise,a.z]],[out.x,1,out.z]);
     if(t.detail!=='full'||l<8)return;
     // Chimneys along the houses' fronts and backs, just over the top of the slope.

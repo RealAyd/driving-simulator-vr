@@ -313,6 +313,17 @@ describe('parked cars and what is built on a drive',()=>{
   });
 });
 
+describe('a garden wall',()=>{
+  it('never runs across the front of a shop or a wing that stands before the house',()=>{
+    const homes=Array.from({length:14},(_,i)=>({id:`behind-${i}`,footprint:box(-170+i*24,-154+i*24,-26,-17)}));
+    const shops=homes.map((_,i)=>({id:`before-${i}`,use:'shop' as const,footprint:box(-166+i*24,-158+i*24,-14,-9)}));
+    const strips=(b:Rough[])=>layoutTownscape(place(b))!.strips,crosses=(s:{a:Vec2;b:Vec2})=>homes.some((_,i)=>Math.min(s.a.x,s.b.x)<-159.5+i*24&&Math.max(s.a.x,s.b.x)>-164.5+i*24);
+    expect(strips(homes).some(crosses)).toBe(true);
+    const left=strips([...homes,...shops]);
+    expect(left.length).toBeGreaterThan(0);expect(left.filter(crosses)).toEqual([]);
+  });
+});
+
 describe('garden sheds and garages',()=>{
   it('are no taller than one, whatever was measured over them',()=>{
     const shed=(id:string,side:number,more:Partial<Building>={})=>({id,use:'utility' as const,levels:1,height:10.9,heightSource:'reference-estimated' as const,footprint:box(0,side,-30-side,-30),...more});
@@ -360,6 +371,13 @@ describe('a row of homes that is no plain rectangle',()=>{
     const top=flatFaces(g.detail).filter(f=>Math.abs(f.y-Math.max(...ys))<.01).map(f=>f.ring);
     expect([...cover,...top].reduce((s,r)=>s+areaOf(r),0)).toBeCloseTo(areaOf(l),0);
     expect(Math.max(...heights(g.brick))).toBeGreaterThan(Math.max(...ys)+.8);
+  });
+  it('has one past the small steps and rounded corners of its walls, with nothing open under it',()=>{
+    const steps=[{x:0,z:-40},{x:0,z:-40},{x:36,z:-40},{x:36,z:-12},{x:35.8,z:-11.5},{x:35.5,z:-11.2},{x:35,z:-11},{x:27,z:-11},{x:27,z:-31},{x:13,z:-31},{x:13,z:-30.6},{x:0,z:-30.6}];
+    const t=drawn(place([{id:'steps',footprint:steps}]))[0]!,g=buildingGeometry(t);
+    expect(Math.max(...heights(g.roof))).toBeGreaterThan(t.y+t.height+1.5);
+    const lid=flatFaces(g.detail).filter(f=>f.y>t.y+t.height-.1&&f.y<t.y+t.height);
+    expect(lid.reduce((s,f)=>s+areaOf(f.ring),0)).toBeCloseTo(areaOf(steps),0);
   });
   it('keeps a flat one where it is a block of flats, or too thin for a slope',()=>{
     const roofs=(b:Rough)=>buildingGeometry(drawn(place([b]))[0]!).roof.indices.length;
@@ -414,7 +432,7 @@ describe('the long wall of a row of homes',()=>{
       const d=buildingGeometry(t).detail,u={x:(w.b.x-w.a.x)/len,z:(w.b.z-w.a.z)/len},boxes=[] as Array<{s0:number;s1:number;y0:number;y1:number}>;
       for(let k=0;k<d.positions.length;k+=12){
         const c=[0,3,6,9].map(n=>({s:(d.positions[k+n]!-w.a.x)*u.x+(d.positions[k+n+2]!-w.a.z)*u.z,y:d.positions[k+n+1]!,off:(d.positions[k+n]!-w.a.x)*w.out.x+(d.positions[k+n+2]!-w.a.z)*w.out.z}));
-        if(c.every(p=>Math.abs(p.off-.07)<.005))boxes.push({s0:Math.min(...c.map(p=>p.s)),s1:Math.max(...c.map(p=>p.s)),y0:Math.min(...c.map(p=>p.y)),y1:Math.max(...c.map(p=>p.y))});
+        if(c.every(p=>Math.abs(p.off-.1)<.005))boxes.push({s0:Math.min(...c.map(p=>p.s)),s1:Math.max(...c.map(p=>p.s)),y0:Math.min(...c.map(p=>p.y)),y1:Math.max(...c.map(p=>p.y))});
       }
       expect(boxes.length,`wall ${i}`).toBeGreaterThan(0);
       const panes=facesOf(d,'window').filter(f=>f.every(p=>Math.abs((p[0]!-w.a.x)*w.out.x+(p[2]!-w.a.z)*w.out.z)<.05)).map(f=>f.map(p=>(p[0]!-w.a.x)*u.x+(p[2]!-w.a.z)*u.z));

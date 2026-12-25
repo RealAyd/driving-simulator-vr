@@ -76,6 +76,21 @@ export function distanceToOutline(p:Vec2,ring:readonly Vec2[]):number{
   return best;
 }
 
+/** An outline without the corners that hardly change it: each left out is within `off` metres of the line past it. */
+export function plainer(ring:readonly Vec2[],off:number):Vec2[]{
+  const out=[...ring];
+  while(out.length>4){
+    let least=off,at=-1;
+    out.forEach((p,i)=>{
+      const a=out[(i+out.length-1)%out.length]!,b=out[(i+1)%out.length]!,l=Math.hypot(b.x-a.x,b.z-a.z),d=l<.01?Math.hypot(p.x-a.x,p.z-a.z):Math.abs((b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x))/l;
+      if(d<least){least=d;at=i}
+    });
+    if(at<0)break;
+    out.splice(at,1);
+  }
+  return out;
+}
+
 /** An outline drawn in on itself, `d` metres from each side, corner for corner; none where a side would be used up or two would cross. */
 export function drawnIn(ring:readonly Vec2[],d:number):Vec2[]|null{
   const n=ring.length,turn=signedArea(ring)<0?-1:1;

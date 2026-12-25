@@ -97,7 +97,7 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
     if([.15,.5,.85].some(k=>hard(at(len*k,edge(len*k)/2))))continue;
     const free=(p:Vec2)=>!surfaceAt(location,p.x,p.z)&&!inBuilding(p,.1);
     // Whether a porch, a wing or the house next door stands on a drive between `s0` and `s1`: each metre of it, middle and sides.
-    const builtOn=(s0:number,s1:number)=>[s0,(s0+s1)/2,s1].some(s=>{
+    const builtOn=(s0:number,s1:number)=>(s0===s1?[s0]:[s0,(s0+s1)/2,s1]).some(s=>{
       const end=edge(s);
       for(let d=AT_WALL;d<end;d++)if(inBuilding(at(s,d),0))return true;
       return false;
@@ -118,6 +118,8 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       gaps.push([s0-.05,s1+.05]);
     }
     if(!style||middle<1.6&&style==='hedge')continue;
+    // (None across the front of a wing, or of a shop that stands before the house: that one has doors of its own.)
+    for(let s=.5;s<len;s++)if(builtOn(s,s))gaps.push([s-.5,s+.5]);
     // The boundary itself, between the openings.
     const inset=THICKNESS[style]/2+.05;
     gaps.sort((a,b)=>a[0]-b[0]);
