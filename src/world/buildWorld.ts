@@ -1,6 +1,6 @@
 import {GROUND_BEHIND} from './groundAreas';
 import {
-  Color3,CreateBox,CreateCylinder,CreateDisc,CreateGround,CreateRibbon,CreateSphere,DynamicTexture,Mesh,DirectionalLight,HemisphericLight,StandardMaterial,TransformNode,Vector3,
+  Color3,CreateBox,CreateCylinder,CreateDisc,CreateGround,CreateRibbon,CreateSphere,Mesh,DirectionalLight,HemisphericLight,StandardMaterial,TransformNode,Vector3,
   VertexData,Scene
 } from '../engine/babylon';
 import {degToRad,type Location,type Road,type Vec2} from '../contracts';
@@ -9,6 +9,7 @@ import type {QualityProfile} from '../engine/quality';
 import {onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
+import {paintOnRoad,roadLegends} from './roadLegend';
 import {junctionMouths,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,triangleFinder,zigzagMarks} from './junctionControls';
 import {layoutRoundabouts,splitterMarks} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
@@ -66,16 +67,6 @@ function markings(scene:Scene,road:Road,offset:number,dash:number,gap:number,wid
     out.push(line);
   }
   return out;
-}
-
-/**
- * Paint lies a few millimetres above the road: further off than about 70 m the depth buffer cannot tell them apart and
- * the lines flicker in and out of the tarmac. Drawn nearer by a little more than the surface's own depth slope, they
- * always win (a road seen at a grazing angle, where it matters, has a steep slope; nothing else lies that close).
- */
-function paintOnRoad(m:StandardMaterial):void{
-  m.zOffset=-1;
-  m.zOffsetUnits=-4;
 }
 
 /** The roads' ground (roadGround.ts) gathered per material: flat pieces facing up and kerb faces, as one mesh each. */
@@ -397,29 +388,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     const g=CreateGround(name,{width:w,height:h},scene);
     g.position.set(p.x,y,p.z);g.rotation.y=rotationYFromHeading(heading);g.parent=root;add(mat,g);
   };
-  const legends=new Map<string,StandardMaterial>();
-  /** Words painted on the road (STOP, SCHOOL KEEP CLEAR), tall and narrow as UK road legends are, read on approach. */
-  const legend=(text:string,colour:string,p:{x:number;z:number},heading:number,y:number,w:number,h:number)=>{
-    let mat=legends.get(text);
-    if(!mat){
-      mat=new StandardMaterial(`legend-${text}`,scene);
-      const tex=new DynamicTexture(`legend-${text}`,{width:256,height:512},scene,true);
-      const ctx=tex.getContext() as unknown as CanvasRenderingContext2D;
-      ctx.clearRect(0,0,256,512);
-      ctx.fillStyle=colour;ctx.textAlign='center';ctx.textBaseline='middle';
-      const lines=text.split(' ');
-      lines.forEach((line,i)=>{ctx.save();ctx.translate(128,512*(i+.5)/lines.length);ctx.scale(1,2.2);ctx.font='700 64px Arial,sans-serif';
-        let size=64;while(size>16&&ctx.measureText(line).width>240){size-=4;ctx.font=`700 ${size}px Arial,sans-serif`}
-        ctx.fillText(line,0,0);ctx.restore()});
-      tex.update(true);tex.hasAlpha=true;
-      mat.diffuseTexture=tex;mat.useAlphaFromDiffuseTexture=true;mat.specularColor=new Color3(0,0,0);mat.emissiveColor=new Color3(.25,.25,.25);
-      paintOnRoad(mat);
-      mat.freeze();
-      legends.set(text,mat);
-    }
-    const g=CreateGround(`legend-${text}-${p.x.toFixed(1)}`,{width:w,height:h},scene);
-    g.position.set(p.x,y,p.z);g.rotation.y=rotationYFromHeading(heading);g.parent=root;g.material=mat;
-  };
+  const legend=roadLegends(scene,root);
   for(const m of mouths){
     if(m.edge?.length===0)continue;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013;
