@@ -65,6 +65,7 @@ function cut(ring:readonly Vec2[],a:Vec2,b:Vec2,inside:boolean):Vec2[]{
   }
   return out;
 }
+const NONE:Array<Tarmac&{through:ReadonlySet<Road>}>=[];
 /** A piece (no inside corners) without what the others cover. */
 function without(ring:Vec2[],covers:readonly Tarmac[]):Vec2[][]{
   let left=[ring];
@@ -101,14 +102,12 @@ export class RoadGround{
   private readonly joints=new Map<Road,Joint[]>();
   private asked=0;
   /** The roundabouts' islands, in pieces: a road that comes to one, and its pavement, stop at its kerb. */
-  private readonly islands:Array<Tarmac&{through:ReadonlySet<Road>}>=[];
+  private readonly islands:Array<{x0:number;x1:number;z0:number;z1:number;through:ReadonlySet<Road>;pieces:Array<Tarmac&{through:ReadonlySet<Road>}>}>=[];
 
   constructor(private readonly location:Location){
-    for(const {outline,centre,through} of layoutRoundabouts(location).islands)for(const ring of islandPieces(outline,centre)){
-      if(area(ring)<=1e-4)continue;
-      const xs=ring.map(p=>p.x),zs=ring.map(p=>p.z);
-      this.islands.push({ring,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),asked:0,through});
-    }
+    const box=(ring:readonly Vec2[])=>{const xs=ring.map(p=>p.x),zs=ring.map(p=>p.z);return {x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)}};
+    for(const {outline,centre,through} of layoutRoundabouts(location).islands)
+      this.islands.push({...box(outline),through,pieces:islandPieces(outline,centre).filter(ring=>area(ring)>1e-4).map(ring=>({ring,...box(ring),asked:0,through}))});
     const nodes=new Map<string,{at:Vec2;arms:Arm[]}>();
     const node=(p:Vec2)=>{const k=`${Math.round(p.x*50)}|${Math.round(p.z*50)}`;return nodes.get(k)??nodes.set(k,{at:p,arms:[]}).get(k)!};
     for(const road of location.roads){
@@ -219,8 +218,14 @@ export class RoadGround{
     return without(ring,[...only?over.filter(t=>t.road&&only.has(t.road)):over,...islands?this.islandsBy(ring):[]]);
   }
   /** The pieces of island that may lie under a piece of ground. */
-  private islandsBy(ring:readonly Vec2[]){
-    return this.islands.length?this.islands.filter(t=>ring.some(p=>p.x>t.x0+TOUCH)&&ring.some(p=>p.x<t.x1-TOUCH)&&ring.some(p=>p.z>t.z0+TOUCH)&&ring.some(p=>p.z<t.z1-TOUCH)):[];
+  private islandsBy(ring:readonly Vec2[]):Array<Tarmac&{through:ReadonlySet<Road>}>{
+    if(!this.islands.length)return NONE;
+    let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
+    for(const p of ring){if(p.x<x0)x0=p.x;if(p.x>x1)x1=p.x;if(p.z<z0)z0=p.z;if(p.z>z1)z1=p.z}
+    const by=(t:{x0:number;x1:number;z0:number;z1:number})=>x1>t.x0+TOUCH&&x0<t.x1-TOUCH&&z1>t.z0+TOUCH&&z0<t.z1-TOUCH;
+    let out=NONE;
+    for(const i of this.islands)if(by(i)){const near=i.pieces.filter(by);if(near.length)out=out.length?[...out,...near]:near}
+    return out;
   }
   /** A road's tarmac as far as the kerb of the island it comes to (all of it, where it goes through). `joint`: laid where
    * roads meet, any of them. */

@@ -21,7 +21,11 @@ export interface RingIsland{ring:Ring;
 const EDGE_STEP=2,SMALLEST=1.5,THROUGH=1;
 
 /** How far `p` is from the ring's carriageway (metres; less than nothing on it), as wide as it is there. */
-export const offRing=(ring:Ring,p:Vec2)=>Math.min(...[...ring.roads].map(r=>toLine(p,r.centreline,false)-roadHalfWidth(r)));
+export function offRing(ring:Ring,p:Vec2):number{
+  let best=Infinity;
+  for(const r of ring.roads){const d=toLine(p,r.centreline,false)-roadHalfWidth(r);if(d<best)best=d}
+  return best;
+}
 
 /**
  * The inner edge of the ring's carriageway: from each place on its centreline towards the middle, as far as the whole
