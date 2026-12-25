@@ -9,13 +9,12 @@ practice route, not a confirmed test route. How it was chosen and built: `HOW_WE
 Randolph Terrace 9, Wellgreen 9, Main Street 8, Raploch Road 8 (of 15)); drivingtesttips.biz (free route sheets;
 intensivelessons.co.uk repeats them, counted once). Every source is about the present site.
 
-## Newhouse, Randolph Terrace and Wellgreen Road (scene `stirling-route-1`, 3.3 km)
+## Newhouse, Randolph Terrace and Wellgreen Road (scene `stirling-route-1`, 3.0 km)
 
 South along St Ninians Road and Newhouse, ahead at the Clifford Road mini-roundabout, over the Randolph Terrace
 crossing, right into Lennox Avenue, round by Berkeley Street and Williamfield Avenue, left back on to Randolph
-Terrace, north up Newhouse and St Ninians Road through the Snowdon Place and Wellgreen Road lights to Port Street,
-right at the lights into Upper Craigs, right on to Wellgreen and Wellgreen Road, left at the lights and back down St
-Ninians Road.
+Terrace, north up Newhouse and St Ninians Road through the Snowdon Place lights, right at the lights into Wellgreen
+Road, round the Wellgreen roundabout and back, left at the same lights and down St Ninians Road.
 
 | # | Challenge | Road users | Right answer | Where |
 |---|---|---|---|---|
@@ -25,27 +24,31 @@ Ninians Road.
 | 4 | Pulling up on the left: Newhouse, on the straight | A cyclist behind | Mirrors, place, signal left; Park, cancel the signal | 56.10741, -3.94054 |
 | 5 | Moving off: Newhouse, from the kerb | The cyclist coming past | All-round checks, wait; again, go | 56.10763, -3.94046 |
 | 6 | Traffic lights, ahead: St Ninians Road, ahead at the Snowdon Place lights | Red lights, then green | Interior mirror, slow and stop at the line; look right and left, go | 56.11145, -3.93858 |
-| 7 | Traffic lights, ahead: St Ninians Road, ahead at the Wellgreen Road lights | Red lights, then green | Interior mirror, slow and stop at the line; look right and left, go | 56.11487, -3.93788 |
-| 8 | Emerging, right turn: The end of Upper Craigs, right on to Wellgreen | A green car from the right | Mirrors, signal right; look right, give way; look right and left, go | 56.11559, -3.93427 |
+| 7 | Traffic lights, right turn: St Ninians Road, right at the lights on to Wellgreen Road | Red lights, then green | Mirrors, signal right; wait at the line; look right and left, go | 56.11487, -3.93788 |
+| 8 | Traffic lights, left turn: Wellgreen Road, left at the lights on to St Ninians Road | Red lights, then green | Mirrors, signal left; wait at the line; look right and left, go | 56.11511, -3.93703 |
 
 Starts at 56.11040, -3.93879, ends at 56.11121, -3.93853. It ends on St Ninians Road about 100 m short of the centre,
 where the planner stops (the map has no way in to turn into).
 
-**The mix**: a mini-roundabout (1), a right turn across traffic (2), emerging left (3) and right (8), the pull-up and
-move-off pair (4, 5) and two sets of lights (6, 7). **Not here: a large roundabout or a crossing**: the Randolph
+**The mix**: a mini-roundabout (1), a right turn across traffic (2), emerging left (3), the pull-up and move-off pair
+(4, 5) and lights ahead (6), right (7) and left (8). **Not here: emerging right, a large roundabout or a crossing**: the Randolph
 Terrace signal crossing is driven over twice, but too close to challenges 2 and 3 for the 300 m spacing, and the large
 roundabouts are on Burghmuir Road, which the traces' page does not name.
 
-**Speed limits**: 30 mph on the main roads, 20 mph on Williamfield Avenue, Port Street and Upper Craigs.
+**Speed limits**: 30 mph on the main roads, 20 mph on Williamfield Avenue.
 
-**Known junctions** (3 of 8): St Ninians Road at Clifford Road mini-roundabout (1); Randolph Terrace signal crossing
-(2); Wellgreen Road and St Ninians Road lights (7).
+**Known junctions** (4 of 8): St Ninians Road at Clifford Road mini-roundabout (1); Randolph Terrace signal crossing
+(2); Wellgreen Road and St Ninians Road lights (7, 8).
+
+**Not by Upper Craigs** (25 December 2026): the route used to turn right out of Upper Craigs on to Wellgreen, which the map
+bans (OpenStreetMap relation 17976797). Turning left there leads only away: the right turn from Wellgreen into Goosecroft
+Road is banned too (4800415). No ban on the map touches the turns the route makes now.
 
 **Examiner sentences needing a voice clip**: none new.
 
 ### Checker
 
-`node tools/centres/check_route.mjs stirling-1`: 3.3 km; **80%** on traced roads (the eight the traces use most), 83% on those and the published route sheets' roads; 3 of 8 at known junctions. All rules met. Roads: St Ninians Road 1312 m, Newhouse 742 m, Randolph Terrace 302 m, Upper Craigs 200 m, Wellgreen Road 192 m, Lennox Avenue 141 m, Williamfield Avenue 129 m, Port Street 92 m.
+`node tools/centres/check_route.mjs stirling-1`: 3.0 km; **88%** on traced roads and the published route sheets' roads; 4 of 8 at known junctions. All rules met. Roads: St Ninians Road 1255 m, Newhouse 742 m, Randolph Terrace 302 m, Wellgreen Road 215 m, Lennox Avenue 141 m, Williamfield Avenue 129 m, Wellgreen 106 m, Berkeley Street 72 m.
 
 ### Drive
 
@@ -54,7 +57,6 @@ roundabouts are on Burghmuir Road, which the traces' page does not name.
 The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
 at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.
 
-Fixed on the way: this loop replaces the first one, by Burghmuir Road, which had only 43% on traced roads. The stop at
-the end of Upper Craigs moved back 10 m, before Wellgreen; a quiet circle where Berkeley Street meets Williamfield
-Avenue; the car's line moved 0.5 m out at the turn into Upper Craigs, where a wheel touched the pavement. The known
+Fixed on the way: this loop replaces the first one, by Burghmuir Road, which had only 43% on traced roads. A quiet circle
+where Berkeley Street meets Williamfield Avenue. The known
 junction shown for challenge 2 is the Randolph Terrace crossing 90 m before the turn, not Lennox Avenue itself.

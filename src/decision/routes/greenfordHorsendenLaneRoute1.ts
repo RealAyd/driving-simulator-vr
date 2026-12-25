@@ -390,7 +390,7 @@ export const GREENFORD_HORSENDEN_LANE_ROUTE_1:DecisionRoute=withTurnButtons(with
       selfCancel:false,
       quiet:[{x:-202,z:105,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-212.5,106.8)},frame:{yaw:-15,pitch:28},state:'On Horsenden Lane North.'},
+        approach:{pause:{kind:'moving',at:p(-212.8,104.7)},frame:{yaw:-15,pitch:28},state:'On Horsenden Lane North.'},
         stopped:{pause:{kind:'stop',at:p(-187.3,100.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

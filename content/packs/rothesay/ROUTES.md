@@ -21,9 +21,9 @@ By Castlehill Street and High Street to Castle Street, down Bishop Street, along
 | 5 | Right turn across oncoming traffic: Mountstuart Road into Leopold Road | A white car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 6 | Emerging left: Fauldtrees Road on to Mountstuart Road | A grey car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 7 | Pedestrian stepping out: Battery Place | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 8 | Emerging right: Bishop Street on to Castle Street | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 8 | Right turn, someone crossing the side road: Bishop Street into Castle Street | A pedestrian crossing Castle Street | Mirrors, signal right; wait; look right and left, go |
 
-**The mix:** a left turn with someone crossing (1), pedestrians stepping out (2, 7), the pull-up and move-off pair (3, 4), a right turn across traffic (5), emerging left (6) and emerging right (8). Not here: lights and a crossing (none on the loop), and the East Princes Street mini-roundabout is driven but is not a challenge: road users pass too close to the give way line there.
+**The mix:** a left turn with someone crossing (1), a right turn with someone crossing (8), pedestrians stepping out (2, 7), the pull-up and move-off pair (3, 4), a right turn across traffic (5), and emerging left (6). **At the end of Bishop Street** the main road (the B881) itself turns the corner and the map shows no give way line, so who has priority is not known: a person crossing has it either way. Not here: emerging right; lights and a crossing (none on the loop), and the East Princes Street mini-roundabout is driven but is not a challenge: road users pass too close to the give way line there.
 
 ### Checker
 

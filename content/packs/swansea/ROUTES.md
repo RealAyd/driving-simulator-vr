@@ -25,10 +25,14 @@ Right out of the test centre's road on to Langdon Road, by its east roundabout t
 
 **The mix:** emerging right (1), roundabouts (2, 5), lights ahead and left (3, 4), the pull-up and move-off pair (6, 7) and a right turn across traffic (8). Not here: a mini-roundabout and a crossing on its own (none on the loop), and emerging left.
 
+**Closer than 300 m**: the words for the Langdon Road roundabout come 263 m after the route's first words, so that they are heard 73 m before the line, not 36 m. The first words are at the very start and cannot come earlier.
+
+**Lane on Fabian Way**: ahead at Port Tennant Road from the middle lane; the left lane is marked for turning left only (OpenStreetMap way 28998687).
+
 ### Checker
 
 `node tools/centres/check_route.mjs swansea-1`: 3.5 km; **93%** on likely roads (Fabian Way 1568 m, Langdon Road 1408 m, King's Road 263 m, unclassified-13860645 127 m, unclassified-363743699 46 m, tertiary-10304643 21 m, tertiary-160132546 14 m, tertiary-160132548 11 m); 3 of 8 at known junctions
-(Fabian Way and Langdon Road roundabout; Fabian Way at King's Road; King's Road and Langdon Road roundabout). All rules met.
+(Fabian Way and Langdon Road roundabout; Fabian Way at King's Road; King's Road and Langdon Road roundabout). All rules met but the spacing above.
 
 ### Drives
 
