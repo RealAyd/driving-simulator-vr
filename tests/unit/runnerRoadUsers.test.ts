@@ -300,6 +300,20 @@ describe('road users a question is about',()=>{
     expect(ways.some(z=>z<-255),'past the last circle').toBe(false);
   });
 
+  it("everyday traffic is told of the car's way as it is now, however long since anyone asked (Glasgow Anniesland 1, Ryvra Road: let into the junction on the way of 100 m before)",()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-600)}}},instructAt:at(-500),endAt:at(-650),quiet:[{x:0,z:-620,radius:20}],starts:[]}]};
+    let z=0;
+    const scene={car:()=>({x:0,z,heading:0,speed:10,steerAngle:0}),actor:()=>undefined,setSignal:still,say:still,freeze:still,finished:still,paused:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,line(at(0),at(-900),90),LEARNER_CAR,scene);
+    runner.begin(null);runner.update();
+    const from0=()=>Math.max(...runner.waysAhead().map(q=>q.z));
+    expect(from0()).toBeCloseTo(0);
+    for(;z>-400;z-=10/60)runner.update();
+    expect(from0()).toBeLessThan(-390);
+  });
+
   it('nor is anyone let on to the ring to the right of the car as "go" is asked: they are given way to there (Knaresborough 1, the A59 roundabout: asked 5 s late)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;

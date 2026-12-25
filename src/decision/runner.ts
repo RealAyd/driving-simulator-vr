@@ -996,6 +996,7 @@ export class DecisionRunner{
   /** Once a simulation step (after the car and the road users have moved). */
   update():void{
     if(this.phase!=='drive')return;
+    this.steps++;
     // At a roundabout: the signal for its exit on the way in; past the exit before its own, left; and off once the car has
     // left (LEAVE_OFF metres on).
     {
@@ -1428,7 +1429,10 @@ export class DecisionRunner{
    */
   waysAhead():ReadonlyArray<{x:number;z:number;t:number}>{
     if(this.phase==='finished')return [];
-    if(this.waysAge++%WAYS_EVERY)return this.ways;
+    // (By the steps gone by, not by how often it is asked for: with nobody near to ask, the next was told of the way as it had been
+    // long before, and let into the junction on it. Glasgow Anniesland 1, Ryvra Road.)
+    if(this.steps-this.waysAt<WAYS_EVERY)return this.ways;
+    this.waysAt=this.steps;
     const s=this.carS(),out:Array<{x:number;z:number;t:number}>=[];
     const c=this.ending||this.released?undefined:this.route.challenges[this.challenge],place=c?.place[this.stage];
     // (When the next decision comes: the car there, and the road user it waits for at its point.)
@@ -1484,7 +1488,9 @@ export class DecisionRunner{
   }
   private readonly ringsBefore=new Map<number,Vec2[]>();
   private ways:ReadonlyArray<{x:number;z:number;t:number}>=[];
-  private waysAge=0;
+  /** Steps so far, and the one the ways were last worked out at. */
+  private steps=0;
+  private waysAt=-Infinity;
 
   /** Driving back to the centre, nothing left to decide: the road just ahead, kept clear of traffic coming the other
    * way (met face to face on a narrow street with cars parked along it, there is no room to pass). */
