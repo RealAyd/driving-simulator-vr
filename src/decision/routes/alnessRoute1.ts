@@ -47,7 +47,7 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Alness: Novar Road and High Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-49.1,z:-8.2,headingDeg:143},
   through:pts([[-13,-6],[-46,-94],[-128,-171],[-156,-196],[-70,-283],[188,-419],[418,-566],[533,-628],[614,-615],[879,-565],[1157,-560],[1262,-595],[1256,-655],[1106,-670],[835,-710],[696,-695],[751,-649],[806,-609],[740,-590],[614,-615],[533,-628],[418,-566],[188,-419],[-70,-283],[-156,-196],[-128,-171],[-46,-94],[-13,-6],[-47,-5]]),
-  shifts:[{from:p(8.2,-26.0),to:p(8.1,-28.8),left:-0.2},{from:p(-168.9,-230.9),to:p(-165.9,-231.2),left:-0.5},{from:p(1281.6,-603.7),to:p(1282.8,-605.3),left:-0.35},{from:p(1235.4,-710.9),to:p(1233.5,-711.0),left:-0.2},{from:p(704.1,-729.5),to:p(701.2,-728.9),left:-0.35},{from:p(692.4,-660.3),to:p(694.6,-659.0),left:-0.35},{from:p(1252.0,-662.0),to:p(1243.9,-685.7),left:0.5}],
+  shifts:[{from:p(8.2,-26.0),to:p(8.1,-28.8),left:-0.2},{from:p(-168.9,-230.9),to:p(-165.9,-231.2),left:-0.5},{from:p(1281.6,-603.7),to:p(1282.8,-605.3),left:-0.35},{from:p(1235.4,-710.9),to:p(1233.5,-711.0),left:-0.2},{from:p(704.1,-729.5),to:p(701.2,-728.9),left:-0.35},{from:p(692.4,-660.3),to:p(694.6,-659.0),left:-0.35},{from:p(1253.1,-659.2),to:p(1244.8,-682.8),left:0.5}],
   actors:[
     {id:'b817-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(B817_ROUNDABOUT_CAR)},
     {id:'high-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HIGH_ZEBRA_PEDESTRIAN)},
@@ -254,14 +254,14 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Caplich Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(1277.9,-618.3),
-      starts:[{actor:'cyclist',at:p(1277.9,-618.3),delay:0}],
-      endAt:p(1243.9,-685.7),
+      instructAt:p(1279.4,-615.7),
+      starts:[{actor:'cyclist',at:p(1279.4,-615.7),delay:0}],
+      endAt:p(1244.8,-682.8),
       selfCancel:false,
-      quiet:[{x:1244,z:-686,radius:36}],
+      quiet:[{x:1245,z:-683,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1252.0,-662.0)},frame:{yaw:-15,pitch:28},state:'On Caplich Road.'},
-        stopped:{pause:{kind:'stop',at:p(1243.9,-685.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(1253.1,-659.2)},frame:{yaw:-15,pitch:28},state:'On Caplich Road.'},
+        stopped:{pause:{kind:'stop',at:p(1244.8,-682.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -310,15 +310,15 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Caplich Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(1243.9,-685.7),
+      instructAt:p(1244.8,-682.8),
       starts:[{actor:'cyclist',at:p(1277.9,-618.3),delay:0}],
-      endAt:p(1239.7,-704.2),
-      quietUntil:p(1190.3,-696.1),
-      quiet:[{x:1244,z:-686,radius:42},{x:700,z:-728,radius:30},{x:692,z:-661,radius:30},{x:811,z:-636,radius:30},{x:799,z:-581,radius:30}],
+      endAt:p(1240.5,-701.4),
+      quietUntil:p(1193.1,-697.1),
+      quiet:[{x:1245,z:-683,radius:42},{x:703,z:-730,radius:30},{x:691,z:-664,radius:30},{x:809,z:-638,radius:30},{x:802,z:-583,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(1243.9,-685.7)},when:{actor:'cyclist',at:p(1252.0,-666.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(1244.8,-682.8)},when:{actor:'cyclist',at:p(1252.4,-663.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(1243.9,-685.7)},when:{actor:'cyclist',at:p(1228.8,-709.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(1244.8,-682.8)},when:{actor:'cyclist',at:p(1231.7,-710.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

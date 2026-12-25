@@ -21,6 +21,7 @@ export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
   'craigavon-1/carn-pull-up',
   'grantham-somerby-2/somerby-pull-up',
   'herne-bay-2/margate-pull-up',
+  'islay-island-1/low-pull-up',
   'leeds-colton-mill-1/colton-pull-up',
   'letchworth-1/pixmore-pull-up',
   'montrose-1/wharf-pull-up',
