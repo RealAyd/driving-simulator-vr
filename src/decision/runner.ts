@@ -1009,8 +1009,9 @@ export class DecisionRunner{
       // it had a stage of its own, red for as long as the car's was held green, and both stood there for good: Green Lane
       // and Goodmayes Lane. Looked at again each time the car has stood that long: others may have joined since.)
       if(this.redWait>RED_WAIT){
-        const line=queued?this.lineOf(ahead!):null;
-        if(line||!this.greenAt){this.greenAt=line??this.stopAhead(RETURN_LIGHTS);this.redWait=line?0:this.redWait}
+        // (The queue gone, and the car at its own line, red while the queue's is held: its own again.)
+        const line=queued?this.lineOf(ahead!):this.heldBy==='lights'?this.stopAhead(RETURN_LIGHTS):null;
+        if(line){this.greenAt=line;this.redWait=0}else this.greenAt??=this.stopAhead(RETURN_LIGHTS);
       }
     }
     if(this.greenAt&&car.speed>1){const ahead=this.stopAhead(RETURN_LIGHTS);if(!ahead||ahead.x!==this.greenAt.x||ahead.z!==this.greenAt.z){this.greenAt=null;this.redWait=0}}
