@@ -816,17 +816,23 @@ export class Traffic implements SimModule{
     return way.points.length<2?'off':sideOf(turnBetween(startDir(way),endDir(way)));
   }
 
+  /** Where the lane is for going from one road of several lanes on to the next. */
+  private laneTo(leg:Leg,to:Leg,road:Road):number{
+    const ring=leg.endNode>=0?this.ringAt(leg.endNode):undefined,end=leg.points.at(-1)!,out=to.points[0]!;
+    const turn=turnBetween(endDir(leg),startDir(to)),part=ring?round(ring,project(ring,end).along,project(ring,out).along)/ring.length:0;
+    const move=ring?roundPoints(part<.02?1:part):turn>LANE_TURN?'right':turn<-LANE_TURN?'left':'ahead';
+    return laneMiddle(road,leg.dir,lanesFor(road,leg.dir,move)[0]!);
+  }
+
   /** On a road of several lanes, over to the one for where the car goes at its end, once nobody is beside it there; from the lane it
    * is in where there is no room any more. */
   private takeLane(d:Driver,learner:{pose:Pose}):void{
     const {leg,car}=d,to=d.upcoming,road=leg.road;
     if(!road||!to||leg.laneFor===to||car.kind==='cycle'||lanesOn(road,leg.dir)<2)return;
-    const ring=leg.endNode>=0?this.ringAt(leg.endNode):undefined,end=leg.points.at(-1)!,out=to.points[0]!;
-    const turn=turnBetween(endDir(leg),startDir(to)),part=ring?round(ring,project(ring,end).along,project(ring,out).along)/ring.length:0;
-    const move=ring?roundPoints(part<.02?1:part):turn>LANE_TURN?'right':turn<-LANE_TURN?'left':'ahead';
-    const lane=laneMiddle(road,leg.dir,lanesFor(road,leg.dir,move)[0]!);
+    const lane=this.laneTo(leg,to,road);
     if(Math.abs(lane-leg.lane)>.1){
-      if(leg.lengths.at(-1)!-d.s<LANE_LAST)return;
+      // (Slowing for the line as it goes over: about .7 of the way it would cover at this speed.)
+      if(leg.lengths.at(-1)!-d.s<Math.max(LANE_LAST,Math.abs(lane-d.lat)/SIDEWAYS*car.speed*.7+2))return;
       const h=car.pose.heading,fx=Math.sin(h),fz=-Math.cos(h),over=lane-d.lat;
       const beside=(p:Vec2,long:number)=>{const dx=p.x-car.pose.position.x,dz=p.z-car.pose.position.z,along=dx*fx+dz*fz,left=dx*fz-dz*fx;return Math.abs(along)<car.halfLength+long+LANE_ROOM&&left*over>0&&Math.abs(left-over)<road.lanes.width*.8};
       if(beside(learner.pose.position,HALF_LENGTH)||this.drivers.some(o=>o!==d&&o.car.visible&&beside(o.car.pose.position,o.car.halfLength))||this.others.some(o=>beside(o.pose.position,o.halfLength)))return;
@@ -929,9 +935,22 @@ export class Traffic implements SimModule{
       const size=kind==='bus'?BUS:kind==='cycle'?CYCLE:{halfLength:HALF_LENGTH,halfWidth:HALF_WIDTH};
       const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH),size,leg.cruise,Math.max(leg.cruise,1))}});
       const by=ways.filter(w=>w.goes==='never'),from=by.length?by:ways;
-      return from[Math.floor(this.rand()*from.length)]!.to;
+      return this.inItsLane(leg,from[Math.floor(this.rand()*from.length)]!.to,kind,learner);
     }
-    return pick[Math.floor(this.rand()*pick.length)]!.make();
+    return this.inItsLane(leg,pick[Math.floor(this.rand()*pick.length)]!.make(),kind,learner);
+  }
+
+  /** Turned (or come off a roundabout) into a road of several lanes too short to change lane in: straight into the lane for where
+   * it goes at the far end, chosen now. */
+  private inItsLane(from:Leg,to:Leg,kind:TrafficCar['kind'],learner:{pose:Pose}):Leg{
+    const road=to.road;
+    if(!road||kind==='cycle'||this.ahead>1||lanesOn(road,to.dir)<2||to.lengths.at(-1)!>=LANE_AHEAD)return to;
+    if(!(from.endNode>=0&&(this.ringAt(from.endNode)||this.minis[from.endNode]))&&Math.abs(turnBetween(endDir(from),startDir(to)))<LANE_TURN)return to;
+    this.ahead++;
+    if(to.then===undefined)to.then=this.choose(to,kind,learner);
+    this.ahead--;
+    if(to.then){to.lane=this.laneTo(to,to.then,road);to.laneFor=to.then}
+    return to;
   }
 
   /** Whether the learner is just round the corner into a road: on the side a car turning into it comes out on. */
@@ -974,6 +993,8 @@ export class Traffic implements SimModule{
     }
     return this.keeps.has(`${road.id}/${dir}`);
   }
+  /** How many roads ahead a way on is being chosen for. */
+  private ahead=0;
   private keeps:Set<string>|null=null;
 
   /** The end of a road driven one way, as a leg (to ask what way on there is from it). */
