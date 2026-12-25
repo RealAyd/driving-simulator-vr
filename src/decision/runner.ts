@@ -13,7 +13,6 @@ import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
 import {signalOffAt} from './signalOff';
 import type {RingLanes} from '../world/roundaboutLanes';
-import {COMES_BY,HeldUp,inTheWay} from './heldUp';
 import {commitFor,commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
 
 /** The record of the lane and signal chosen before a junction (not one of the challenge's stages). */
@@ -181,8 +180,6 @@ const ACTOR_KNOT=8;
 const ACTOR_CREEP=.5;
 /** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
 const LEAD_CLEAR=60;
-/** Traffic within this of the way of a road user held up (metres; and that far along it) gives up its place. */
-const GIVE_WAY_BESIDE=3.2,GIVE_WAY_AHEAD=22;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
 /** A second stop line of the same set this near the first (metres) goes with it: they stay green until the car is past both. */
@@ -440,7 +437,7 @@ export class DecisionRunner{
   skipped():void{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
-    this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;this.behindUser.reset();this.waitedFor.reset();
+    this.stoodAt=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
     this.standing.clear();this.standAt.clear();this.actorStand.clear();this.actorFrom.clear();
   }
 
@@ -475,7 +472,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;this.behindUser.reset();this.waitedFor.reset();
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -554,7 +551,7 @@ export class DecisionRunner{
         let over=d;
         if(a.kind==='pedestrian')for(let e=d+.5,least=Math.hypot(p.x-q.x,p.z-q.z);e<=d+3;e+=.5){const w=ahead(e),g=Math.hypot(w.x-q.x,w.z-q.z);if(g>=least)break;least=g;over=e}
         const upTo=stop!==null&&a.kind==='pedestrian'&&s+over>stop+HALF_LENGTH+WALKER_CLEAR?Math.max(d-FOLLOW,stop-s):d-FOLLOW;
-        const was=v;v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,upTo)),'road user');if(v<was)this.heldUser=a.id;break;
+        v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,upTo)),'road user');break;
       }
     }
     // A narrow place ahead with someone coming through: waited for short of it, where they can come by.
@@ -731,16 +728,6 @@ export class DecisionRunner{
   private standFor=0;
   private stoodAt:number|null=null;
   private backs=0;
-  /** Stood behind one of the route's own, or at its line for one, that is held up itself (heldUp.ts). */
-  private readonly behindUser=new HeldUp();
-  private readonly waitedFor=new HeldUp();
-  /** The route's road user the car was last held behind (heldBy: 'road user'). */
-  private heldUser='';
-  /** The traffic within a car's width of a route's road user's way ahead gives up its place; at the last it is put at its place. */
-  private freeUser(x:RunnerActor,since:HeldUp,to:number):void{
-    for(const q of inTheWay(this.scene.traffic?.()??[],samples(x.path,x.travelled,x.travelled+GIVE_WAY_AHEAD),GIVE_WAY_BESIDE))this.scene.retire?.(q.id);
-    if(since.seconds>COMES_BY)x.placeAt?.(to);
-  }
   /** How often another has been asked to make way or turn off since it stopped. */
   private asked=0;
   /** How long of the stand was in a queue at red lights (seconds). */
@@ -884,13 +871,6 @@ export class DecisionRunner{
       else this.standing.set(q.id,(this.standing.get(q.id)??0)+1/60);
     }
     this.lastResorts();
-    {
-      const id=this.heldUser,x=this.heldBy==='road user'?this.scene.actor(id):undefined;
-      if(x&&this.behindUser.step(1/60,(x.speed??1)<.3,this.scene.car().speed)){
-        const next=this.route.challenges.slice(this.challenge).flatMap(q=>Object.values(q.place)).find(q=>q.when?.actor===id);
-        this.freeUser(x,this.behindUser,Math.max(x.travelled+GIVE_WAY_AHEAD,next?this.mark(next):0));
-      }
-    }
     this.clearCircles();this.clearWay();
     // A background road user stood a while blocked by, face to face with, or waiting to cross one of the route's own
     // (each waiting for the other, as on a narrow road or across a junction): it turns off, so the moment depicted still
@@ -1012,8 +992,6 @@ export class DecisionRunner{
         if(pause.kind==='stop'&&x.started&&x.pace!==0&&(this.actorStand.get(place.when.actor)??0)>WAIT_GIVE_UP&&x.placeAt){
           x.placeAt(mark);this.actorStand.delete(place.when.actor);
         }
-        // (Held up itself, creeping on and stopping again, so that the count above never ends.)
-        if(pause.kind==='stop'&&x.started&&this.waitedFor.step(1/60,true))this.freeUser(x,this.waitedFor,mark);
         return;
       }
     }
@@ -1688,7 +1666,7 @@ export class DecisionRunner{
     const {verdict}=this.last;
     if(verdict.next==='done'){this.released=true;this.offAt=this.signalOff()}
     else this.stage=verdict.next;
-    this.phase='drive';this.behindUser.reset();this.waitedFor.reset();
+    this.phase='drive';
     this.scene.paused(null);
     this.scene.freeze(false);
   }
