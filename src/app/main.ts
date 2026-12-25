@@ -137,7 +137,7 @@ import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {buildGuide} from '../world/guide';
 import {buildSignalHeads} from '../world/signals';
 import {TrafficSignals} from '../world/trafficSignals';
-import {buildSignalLights} from '../world/signalLights';
+import {buildSignalLights,type LightPole} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {loneTrees,plantTrees,woodFloors,type Woodland} from '../world/trees';
 import {NONE,personId,type LeftOut} from '../world/leaveOut';
@@ -428,7 +428,8 @@ export async function boot():Promise<void>{
     .filter(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<18)
     .map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfDepth:BUS_SIZE.halfLength,height:BUS_TALL,from:0}));
   /** The poles of the traffic lights running now. */
-  let lightPoles:ReadonlyArray<{id:string;x:number;z:number}>=[];
+  let lightPoles:readonly LightPole[]=[];
+  let lights:ReturnType<typeof buildSignalLights>|null=null;
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{
     // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
@@ -1049,7 +1050,7 @@ export async function boot():Promise<void>{
     // (A scenario's own road users stop at red too.)
     if(trafficSignals)for(const p of passers)p.signals=()=>trafficSignals.stops;
     const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops,(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway'):null;
-    lightPoles=signalLights?.poles??[];
+    lights=signalLights;lightPoles=signalLights?.poles??[];
     for(const pole of lightPoles)dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     // Background traffic on generated areas' roads: solid, never assessed.
     // (A decision test's streets are busier: the car drives itself, and the traffic is what is to be read.)
@@ -3442,7 +3443,7 @@ export async function boot():Promise<void>{
   const showLeftOut=()=>{
     const out=shot&&behind&&decision?.frozen&&session.state==='running'?shotOut:NONE;
     if(out===leftOut)return;
-    leftOut=out;streets?.leaveOut(out);woods?.leaveOut(out);
+    leftOut=out;streets?.leaveOut(out);woods?.leaveOut(out);lights?.leaveOut(out);
   };
   /** The framing of the decision paused at (the camera goes back to it after a look). */
   let decisionFrame:Frame|null=null;
@@ -3909,7 +3910,8 @@ export async function boot():Promise<void>{
         // Parking in a bay: further out, framed on the car and the bay to park in (bayFraming.ts), swung round by a drag.
         const m=runtime?.examiner?.manoeuvre,aspect=engine.getAspectRatio(camera),across=camera.fov/2;
         const f=bayFraming.update(dt,pose,m?.bay&&bayHighlight.enabled?m.bay:null,{halfAcross:across,halfUp:Math.atan(Math.tan(across)/aspect),pitch:orbit.pitch},orbit.yaw,r*1.3,bayRefNow?.marks.flat());
-        camera.position.set(f.eye.x,f.eye.y,f.eye.z);
+        const e=roomBehind.clear({...f.target,y:1.2},f.eye);
+        camera.position.set(e.x,e.y,e.z);
         camera.setTarget(new Vector3(f.look.x,f.look.y,f.look.z));
       }else{
         // On a circle round the car (straight behind at first): looking at the car, and on past it when behind it.
@@ -3918,7 +3920,7 @@ export async function boot():Promise<void>{
         const k=lastShot?shotNow:0,toward=(a:number,b:number|undefined)=>a+((b??a)-a)*k;
         // (Driving: nearer where a wall or a bus is behind.)
         const room=roomBehind.update(dt,flat,vehicle.state.speed,orbit.yaw,orbit.pitch,r,busesNear(flat.position));
-        const pitch=toward(room.pitch,orbit.pitch),back=toward(room.back,lastShot?.back),off=back*Math.cos(pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
+        const pitch=toward(room.pitch,orbit.pitch),back=roomBehind.way(dt,flat,orbit.yaw,pitch,toward(room.back,lastShot?.back),k,busesNear(flat.position)),off=back*Math.cos(pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
         const from=localToWorld(pose,{x:off*Math.sin(orbit.yaw),y:back*Math.sin(pitch),z:off*Math.cos(orbit.yaw)});
         shiftNow+=((decision?cameraShift:0)-shiftNow)*Math.min(1,dt*4);
         const to=localToWorld(pose,{x:toward(shiftNow,lastShot?.look.x),y:toward(.6*(1-ahead),lastShot?.look.y),z:toward(-7*ahead*ahead,lastShot?.look.z)});

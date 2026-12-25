@@ -187,4 +187,20 @@ describe('what can stand before a road user',()=>{
     const xs=[-.95,.95].flatMap(x=>[-2.25,2.25].flatMap(z=>[0,1.8].map(y=>onScreen(eye,shot.look,{x,y,z},lensOf(shot,lens(844,390)))!.x)));
     expect((Math.max(...xs)-Math.min(...xs))/2).toBeGreaterThan(1/12*.75);
   });
+  it('a post the near plane would cut is left out though it hides nothing',()=>{
+    const shot:Shot={yaw:0,pitch:20,back:8.15,look:{x:0,y:0,z:-7}},eye=shotEye(shot),free:Free={left:-1,right:1,bottom:-1,top:.8},post=(x:number):Tall=>({x,z:eye.z-.4,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true,out:'lamp-1'});
+    expect([...leaveOut(shot,{at:{x:0,z:-20}},free,lens(844,390),[post(eye.x-1.6)])]).toEqual(['lamp-1']);
+    expect([...leaveOut(shot,{at:{x:0,z:-20}},free,lens(844,390),[post(eye.x-12)])]).toEqual([]);
+  });
+  it('a traffic light with its back to the camera is left out near it; never one that shows its lamps, or the one asked about',()=>{
+    const shot:Shot={yaw:0,pitch:20,back:20,look:{x:0,y:0,z:-7}},free:Free={left:-1,right:1,bottom:-1,top:.8},away={x:0,z:-1},toward={x:0,z:1};
+    const left=(faces:Array<{x:number;z:number}>,at={x:0,z:-20},z=15)=>[...leaveOut(shot,{at,up:[2,3]},free,lens(844,390),lightsInTheWay([{id:'a',x:3,z,faces}]))];
+    expect(left([away])).toEqual(['light-a']);expect(left([toward])).toEqual([]);expect(left([away,toward])).toEqual([]);
+    expect(left([away],{x:3,z:15})).toEqual([]);expect(left([away],{x:0,z:-20},-12)).toEqual([]);
+  });
+  it('the sign the car waits at is seen past the back of another',()=>{
+    const free:Free={left:2*381/844-1,right:1,bottom:-1,top:1-120/390},sign:Tall={x:-2.6,z:-1,halfWidth:.4,halfDepth:.08,heading:0,height:2.6,from:1.8,small:true,says:{x:0,z:1}},back:Tall={x:-2.6,z:1.5,halfWidth:.4,halfDepth:.08,heading:0,height:3,from:2,small:true};
+    const subject={at:{x:20,z:-8},meets:{x:0,z:-6}},of=(t:Tall[])=>shotEye(frameQuestion({yaw:-15,pitch:22},subject,free,lens(844,390),t)!);
+    expect(standsBetween(of([sign,back]),{x:-2.6,y:2.2,z:-1},[back])).toBe(false);
+  });
 });
