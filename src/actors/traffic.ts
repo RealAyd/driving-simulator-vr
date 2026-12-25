@@ -1237,6 +1237,13 @@ export class Traffic implements SimModule{
     return to.at!==undefined&&[to.road.centreline[0]!,to.road.centreline.at(-1)!].some(p=>{const at=sampleRoad(road,p.x,p.z);return at.distance<1&&(dir>0?L-at.along:at.along)<TURNING_HEAD});
   }
 
+  /** Whether a road, from where another meets it (`along`), is only the arm of a turning head: a few metres on, and nothing there. */
+  private isArm(road:Road,dir:1|-1,along:number,from:Road):boolean{
+    if((dir>0?roadLength(road)-along:along)>=TURNING_HEAD)return false;
+    const end=dir>0?road.centreline.at(-1)!:road.centreline[0]!,other=(r:Road)=>r!==road&&r!==from&&r.level===road.level;
+    return !this.ends[this.roadNodes.get(road)![dir>0?1:0]]!.some(e=>other(e.road))&&!this.location.roads.some(r=>other(r)&&this.nearBox(r,end,7)&&sampleRoad(r,end.x,end.z).distance<=7);
+  }
+
   /** The ways on at the end of a leg (none: a dead end, such as a road leaving the area, or only a U-turn). */
   private waysOn(leg:Leg,kind:TrafficCar['kind']):Array<{road:Road;dir:1|-1;at?:number;make:()=>Leg}>{
     const bus=kind==='bus';
@@ -1254,12 +1261,15 @@ export class Traffic implements SimModule{
       if(junction>=0&&this.roadNodes.get(road)?.includes(junction))continue;
       const at=sampleRoad(road,end.x,end.z);
       if(at.distance>7||at.along<3||at.along>roadLength(road)-3||leg.road&&(this.beyond(road,leg.road,end)||this.goesBy(road,leg.road,leg.dir>0?-1:1,end)))continue;
-      options.push({road,dir:1,at:at.along,make:()=>this.legOf(road,1,at.along,kind)});
-      if(!road.oneway)options.push({road,dir:-1,at:at.along,make:()=>this.legOf(road,-1,at.along,kind)});
+      // (Not into the arm of a turning head.)
+      for(const dir of road.oneway?[1] as const:[1,-1] as const)if(!this.isArm(road,dir,at.along,leg.road))options.push({road,dir,at:at.along,make:()=>this.legOf(road,dir,at.along,kind)});
     }
+    // Nor back on to a road it met just before (the arm of a turning head, or a loop at the end of a close, too short to come round in).
+    options=options.filter(o=>!this.justMet(leg.road!,leg.dir,o));
     // A road that leaves this one just before its end (the lane of a split for one way out): a way on, joined a little way along it. By
     // neither its end nor its side, traffic stood parked there as at a dead end, in front of the learner.
-    if(!options.length&&!this.options.careful)for(const road of this.location.roads){
+    // (Nor one that is all turning head: back by where it came in.)
+    if(!options.length&&!this.options.careful&&roadLength(leg.road)>=2*TURNING_HEAD)for(const road of this.location.roads){
       if(road===leg.road||road.level!==leg.road.level||!this.nearBox(road,end,NEAR_END))continue;
       for(const dir of road.oneway?[1] as const:[1,-1] as const){
         const from=dir>0?road.centreline[0]!:road.centreline.at(-1)!,L=roadLength(road);
@@ -1282,8 +1292,6 @@ export class Traffic implements SimModule{
     if(options.some(o=>!singleTrack(o.road)))options=options.filter(o=>!singleTrack(o.road));
     // Buses keep to the through roads where they can.
     if(bus&&options.some(o=>busRoad(o.road)))options=options.filter(o=>busRoad(o.road));
-    // Nor back on to a road it met just before (the arm of a turning head, or a loop at the end of a close, too short to come round in).
-    options=options.filter(o=>!this.justMet(leg.road!,leg.dir,o));
     // Never back the way it came (a U-turn): the other carriageway of a split road, or a road leaving almost straight
     // back. Where that is the only way on, it is a dead end.
     const prev=leg.points.at(-2);
