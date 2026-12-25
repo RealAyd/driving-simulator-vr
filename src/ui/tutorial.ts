@@ -17,7 +17,7 @@ export const HOME_TOUR:readonly TourStep[]=[
   {target:'[data-drive-mode=free]',title:'Free Drive',text:'Drive anywhere at your own pace: any test centre or postcode. Nothing is marked.'},
   {target:'[data-drive-mode=lesson]',title:'Guided Practice',text:'Lessons with an instructor, one topic at a time, and short scored drills. As you drive, the steps for what is coming up are shown and ticked off.'},
   {target:'[data-drive-mode=test]',title:'Mock Tests',text:'An examiner gives directions and marks you as on the real test.'},
-  {target:'.devices',title:'Phone, computer or VR headset',text:'On a phone: quick drills anywhere, on screen. On a computer: a bigger view. In a VR headset: the full experience, turning your head to check mirrors and look over your shoulder.'},
+  {target:'.devices',title:'Phone, computer or VR headset',text:'On a phone: quick drills anywhere, on screen. On a computer: a bigger view. In a VR headset: the full experience, turning your head to check mirrors and look over your shoulder. With its own controllers: right trigger to go, left trigger to brake, left stick to steer, X and A to signal left and right, Y or B to pause.'},
   {target:'#view-passes',title:'Passes',text:'After the free try, a pass keeps you driving.'},
   {target:'#account-chip',title:'Your account',text:'Sign in to keep your progress and your drives on any device.'},
   {target:'[data-tab=me]',title:'Me',text:'Your account and passes, and the settings: tutorial, words explained, ways to use it, help, light or dark, music, text size, full screen and keyboard controls.'}
@@ -53,11 +53,11 @@ export const DRIVE_TOUR:readonly TourStep[]=[
   {target:'#hud-tutorial',title:'See this again',text:'Tap ? at any time to replay this tour.'}
 ];
 
-/** A decision mock test, the first time it pauses for a decision. */
 /** The Scenarios screen, once: what a learner coming from the Driving Practice app is looking at. */
 export const SCENARIOS_TOUR:readonly TourStep[]=[
   {target:'#place-title',title:'Just like the Driving Practice app',text:'The same scenarios, now in 3D on the roads around the test centre. The examiner gives an instruction, the scene stops, and you choose what to do, one step at a time. Your review comes at the end.'}
 ];
+/** A decision mock test, the first time it pauses for a decision. */
 export const DECISION_TOUR:readonly TourStep[]=[
   {target:'#decision-instruction',title:'The examiner',text:'As in the Driving Practice app: the examiner gives the instruction. Replay says it again.'},
   {target:'#decision-buttons',title:'One step at a time',text:'Choose what you would do first, then next, then your decision. Tapping a mirror or a look shows you that view. Undo takes the last one back. The scene stays still while you decide: time spent thinking never counts against you.'},

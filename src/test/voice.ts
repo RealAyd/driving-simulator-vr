@@ -1,4 +1,6 @@
 import {phraseFile,sentences} from '../audio/clips';
+import {versioned} from '../assets/versioned';
+import {fetchArriving} from '../assets/arriving';
 
 /**
  * The examiner's and the instructor's voice: recorded clips in British neural voices (Azure's Ryan for the examiner,
@@ -54,7 +56,7 @@ export class ExaminerVoice{
   /** Loads the list of clips recorded in a folder (none: the device speaks everything). */
   async loadClips(base='voice/'):Promise<void>{
     try{
-      const r=await fetch(`${base}index.json`);
+      const r=await fetchArriving(versioned(`${base}index.json`));
       if(!r.ok)return;
       const index=await r.json() as {voice?:string;files?:string[]};
       this.sets.set(base,{files:new Set(index.files??[]),voice:index.voice??''});
@@ -92,7 +94,7 @@ export class ExaminerVoice{
   private fetchClip(path:string):Promise<ArrayBuffer>{
     let bytes=this.bytes.get(path);
     if(!bytes){
-      bytes=fetch(path).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.arrayBuffer()});
+      bytes=fetchArriving(path).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.arrayBuffer()});
       this.bytes.set(path,bytes);
       bytes.catch(()=>this.bytes.delete(path));
     }

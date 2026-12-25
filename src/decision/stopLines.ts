@@ -53,10 +53,10 @@ const TWO_ROWS=.65,STOP_LINE=.3,SOLID=.15,ONE_ROW=.1;
 
 /** The line of its lights is this far before a crossing at most (metres). */
 const LINE_BEFORE=13;
-const known=new WeakMap<Location,RoadLine[]>();
+const known=new WeakMap<Location['roads'],RoadLine[]>();
 /** Every line painted across a lane of the place's roads. */
 export function roadLines(place:Location):RoadLine[]{
-  const had=known.get(place);
+  const had=known.get(place.roads);
   if(had)return had;
   const out:RoadLine[]=[],roads=new Map(place.roads.map(r=>[r.id,r]));
   const put=(id:string,kind:LineKind,road:Road,along:number,way:1|-1,edge:number,more:Pick<RoadLine,'walk'|'mapped'>={})=>{
@@ -87,7 +87,7 @@ export function roadLines(place:Location):RoadLine[]{
     const half=roadHalfWidth(w.road),d=w.direction;
     out.push({id:`${j.id}-${w.road.id}`,kind:'mini',at:{x:w.x-d.x*TWO_ROWS,z:w.z-d.z*TWO_ROWS},dir:d,from:w.road.oneway?-half:0,to:half});
   }
-  known.set(place,out);
+  known.set(place.roads,out);
   return out;
 }
 
@@ -186,6 +186,8 @@ export function lineFor(way:Way,lines:readonly LineOnWay[],s:number):LineOnWay|n
     const by=behind(way,s,l.line),give=l.line.kind==='give-way'||l.line.kind==='roundabout';
     // (A line round the corner, though the front is level with it where it stands, is not one the car has come to.)
     if(by<0&&l.s-s>FRONT+ROUND_CORNER)return [];
+    // (Past it by the way the car has come: once it has turned, the line it turned at is still level with it, metres behind.)
+    if(s+FRONT-l.s>PAST_GIVE_WAY+FRONT)return [];
     // (Lights and crossings on the road the car is turning into are not what it waits at.)
     if(by>AHEAD||by<-(give?PAST_GIVE_WAY:PAST)||(!give&&l.line.kind!=='mini'&&by>0&&h.x*l.line.dir.x+h.z*l.line.dir.z<.8))return [];
     return [{l,by}];
@@ -281,7 +283,7 @@ const MOVE_OFF=/-move-off$/;
 /** Said of a stop at the end of the car's own road, or at a line: where none is painted there, it is still not a turn off a road. */
 export const AT_END=/\b(end|edge) of\b|\bline\b/;
 
-/** Said of a stop at a line, which is this far ahead of the car's front at most (metres). */
+/** Said of a stop at a line, which is this far on along the way from the car's front at most (metres). */
 const A_LINE=/\bline\b/,NEXT_LINE=36;
 /** Every stage of a challenge asked at the same place. */
 const standing=(c:ChallengeDef,here:ChallengeDef['place'][string])=>Object.values(c.place).filter(p=>Math.hypot(p.pause.at.x-here.pause.at.x,p.pause.at.z-here.pause.at.z)<.5);
@@ -292,7 +294,7 @@ export function standFor(place:Location,way:Way,lines:readonly LineOnWay[],c:Cha
   if(MOVE_OFF.test(c.id))return {s};
   // (Said to be at a line, with none by it: it is the next one on its way. On to a big roundabout some were written where its
   // lanes begin.)
-  const here=c.place[stage]!,line=lineFor(way,lines,s)??(standing(c,here).some(p=>A_LINE.test(p.state))?lines.find(l=>l.s>s&&behind(way,s,l.line)<NEXT_LINE):undefined)??null;
+  const here=c.place[stage]!,line=lineFor(way,lines,s)??(standing(c,here).some(p=>A_LINE.test(p.state))?lines.find(l=>l.s>s&&l.s-s<NEXT_LINE+FRONT):undefined)??null;
   // (Stopped for the lights alone, it is at them, not in the junction.)
   const opening=c.turn==='right'&&!(c.lights&&!here.when)?openingAfter(place,way,s):null;
   // (Between the car and its turn a line comes first; past the line, in the junction, it is the turn that it waits for.)
@@ -308,8 +310,10 @@ export function standFor(place:Location,way:Way,lines:readonly LineOnWay[],c:Cha
   return line?{s:standAt(way,line),line}:{s};
 }
 
-/** The lights held for a challenge are the nearest within this of its point for them (metres; as trafficSignals.ts `hold`). */
-const HOLD_WITHIN=15;
+/** The lights held for a challenge are at the nearest line on the car's way within this of its point for them (metres). Further than
+ * trafficSignals.ts `hold` looks: the point may be the middle of a wide junction (Northwich 1, Winnington Lane: held by nothing, they
+ * showed red where the words had them green). */
+const HOLD_WITHIN=30;
 /** The stop line on the way of the lights a challenge is about: the nearest its point for them, where the line is or where the map had it. */
 export function lightsFor(way:Way,lines:readonly LineOnWay[],c:ChallengeDef):LineOnWay|null{
   const p=c.lights;

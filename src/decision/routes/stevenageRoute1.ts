@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(112.6,115.2)},when:{actor:'primett-car',at:p(127,142.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the car park\'s way out, at the edge of Primett Road.'}},
   // (At the line: the buildings on the corner hide Letchmore Road to the right until there.)
-  'letchmore-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(324.4,291.4)},when:{actor:'letchmore-car',at:p(329.8,309.9)},frame:{yaw:-45,pitch:40,shift:-4},
+  'letchmore-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(324.6,290.1)},when:{actor:'letchmore-car',at:p(329.8,309.9)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the planting on the island hides the traffic coming round from Lytton Way until there.)
   'lytton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(189.9,431.8)},when:{actor:'ring-car',at:p(182.8,417.8)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -160,8 +160,8 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:334,z:296,radius:14},{x:329,z:322,radius:24},{x:348,z:275,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(312.6,289.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout on Letchmore Road.'},
-        line:{pause:{kind:'stop',at:p(324.4,291.4)},when:{actor:'letchmore-car',at:p(329.8,309.9)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(324.4,291.4)},when:{actor:'letchmore-car',at:p(347.8,275.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(324.6,290.1)},when:{actor:'letchmore-car',at:p(329.8,309.9)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(324.6,290.1)},when:{actor:'letchmore-car',at:p(347.8,275.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

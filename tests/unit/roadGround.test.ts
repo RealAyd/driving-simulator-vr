@@ -312,6 +312,15 @@ describe('markings at junctions',()=>{
     const near=({x,z}:Vec2)=>Array.from({length:32},(_,k)=>k*Math.PI/16).some(a=>surfaceAt(l,x+Math.cos(a)*.3,z+Math.sin(a)*.3)?.kind==='carriageway');
     expect(posts.filter(c=>near(c.position)).map(c=>c.id)).toEqual([]);
   },60_000);
+  it('the middle of a crossroads of two dual carriageways is road all over (Loughborough, Meadow Lane); the island of a road in halves stays (Ipswich, Ashfield)',async()=>{
+    const l=await place('loughborough-route-2'),ground=new RoadGround(l),patches=l.roads.filter(r=>/^(meadow-lane|station-boulevard)/.test(r.id)).flatMap(r=>ground.of(r).patches);
+    for(const p of [{x:1036.4,z:-113.1},{x:1038.8,z:-111.6}]){
+      expect(surfaceAt(l,p.x,p.z)?.kind).toBe('carriageway');
+      expect(patches.filter(t=>insidePolygon(p,t.ring)).map(t=>t.part).filter(t=>t!=='tarmac')).toEqual([]);
+    }
+    expect(surfaceAt(await place('ipswich-route-1'),-977.4,79.1)?.kind).not.toBe('carriageway');
+    expect(surfaceAt(await place('ashfield-route-1'),811.2,217.3)?.kind).not.toBe('carriageway');
+  });
   it('a scrap of ground between three roads is road, driven and drawn (Morden, Epsom Road); an island between the halves of a road stays (Ballymena, Granville Drive)',async()=>{
     const morden=await place('morden-route-1'),ground=new RoadGround(morden),tarmac=morden.roads.flatMap(r=>ground.of(r).patches);
     for(const p of [{x:-719.3,z:147},{x:-719.1,z:147.5}]){
@@ -321,4 +330,11 @@ describe('markings at junctions',()=>{
     }
     expect(surfaceAt(await place('ballymena-route-1'),-202.3,-1040.1)?.kind).not.toBe('carriageway');
   });
+  it('a scrap cut off a pavement with road all round it is road, and no kerb stands there (Greenford, Whitton Avenue West; Enfield, Great Cambridge Road)',async()=>{
+    for(const [scene,x,z] of [['greenford-horsenden-lane-route-1',-333.5,-248.3],['enfield-innova-route-4',-1460.5,1429.7]] as const){
+      const l=await place(scene),ground=new RoadGround(l),laid=l.roads.map(r=>ground.of(r)),near=(p:Vec2)=>Math.hypot(p.x-x,p.z-z)<2;
+      expect(laid.flatMap(g=>g.patches).filter(p=>p.part!=='tarmac'&&p.ring.every(near)).length,scene).toBe(0);
+      expect(laid.flatMap(g=>g.kerbs).filter(k=>near(k.a)&&near(k.b)).length,scene).toBe(0);
+    }
+  },60_000);
 });

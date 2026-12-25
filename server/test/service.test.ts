@@ -45,6 +45,14 @@ describe('accounts and sign-in',()=>{
     expect(await service.verifyEmailCode('learner@example.com',code2)).toBeNull();
   });
 
+  it('five guesses a code, sent one after another or all at once',async()=>{
+    const {service,mail}=setup();
+    await service.requestEmailCode('burst@example.com','1.1.1.1');
+    const code=/(\d{6})/.exec(mail.sent.at(-1)!.subject)![1]!,wrong=code==='123456'?'654321':'123456';
+    const all=await Promise.all([...Array.from({length:20},()=>wrong),code].map(c=>service.verifyEmailCode('burst@example.com',c)));
+    expect(all.filter(Boolean)).toEqual([]);
+  });
+
   it('the link in the email signs in once',async()=>{
     const {service,mail}=setup();
     await service.requestEmailCode('a@example.com','1.1.1.1');

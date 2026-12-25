@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Kingsland Square.'}},
   'edinburgh-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(294.6,208.9)},when:{actor:'edinburgh-right-car',at:p(319.3,231.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of March Street, at the edge of Edinburgh Road.'}},
-  'innerleithen-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(598.6,631.8)},when:{actor:'innerleithen-roundabout-car',at:p(580.5,649.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'innerleithen-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(600.6,631.5)},when:{actor:'innerleithen-roundabout-car',at:p(580.5,649.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(355.4,605.9)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(312.4,619)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Eastgate, the High Street crossing just ahead.'}},
@@ -305,8 +305,8 @@ export const PEEBLES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:601,z:647,radius:6},{x:595,z:614,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(593.1,604.4)},frame:{yaw:0,pitch:22},state:'On Edinburgh Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(598.6,631.8)},when:{actor:'innerleithen-roundabout-car',at:p(580.5,649.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(598.6,631.8)},when:{actor:'innerleithen-roundabout-car',at:p(611.4,649.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(600.6,631.5)},when:{actor:'innerleithen-roundabout-car',at:p(580.5,649.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(600.6,631.5)},when:{actor:'innerleithen-roundabout-car',at:p(611.4,649.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

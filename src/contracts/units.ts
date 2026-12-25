@@ -19,4 +19,3 @@ export function mphToMps(mph:number):MetresPerSecond{
 }
 
 export const degToRad=(degrees:number):Radians=>degrees*Math.PI/180;
-export const radToDeg=(radians:Radians):number=>radians*180/Math.PI;

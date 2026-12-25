@@ -2,29 +2,35 @@
 // paved square; water up to a pavement with no parapet, or to a house wall with no foot; garden paths and drives over paving or a
 // road; and thin towers of flats that are silos or trees. Changes nothing.
 //
-//   node tools/centres/standing.mjs <scene ids|all> [--part 1/4] [--list]
+// And how the yards, the woods and the long rows look; what stands on a road or in a house; places with hardly a building.
 //
-// --list: each of them, with its place. Counts of several parts add up.
-import {readFileSync,readdirSync} from 'node:fs';import {gunzipSync} from 'node:zlib';
+//   node tools/centres/standing.mjs <ids|all> [--from centres] [--part 1/4] [--list]
+//
+// --from centres: the places of a free drive (public/centres), opened as the app opens them, instead of the sets' scenes.
+// --list: each of them, with its place. Counts of several parts add up; `in` is how many places have one.
+import {existsSync,readFileSync,readdirSync} from 'node:fs';import {gunzipSync} from 'node:zlib';
 import {engine} from './draft/lib.mjs';
-const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1]},LIST=process.argv.includes('--list'),[part,of]=arg('--part','1/1').split('/').map(Number),skip=arg('--part');
-const ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&a!==skip).flatMap(a=>a.split(','));
-if(!ids.length){console.log('node tools/centres/standing.mjs <scene ids|all> [--part 1/4] [--list]');process.exit(1)}
+const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1]},LIST=process.argv.includes('--list'),[part,of]=arg('--part','1/1').split('/').map(Number),skip=arg('--part'),FROM=arg('--from','scenes');
+const ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&a!==skip&&(a!==FROM||!process.argv.includes('--from'))).flatMap(a=>a.split(','));
+if(!ids.length){console.log('node tools/centres/standing.mjs <ids|all> [--from centres] [--part 1/4] [--list]');process.exit(1)}
 const {L}=await engine(),{parseLocation}=await L('/src/contracts/index.ts'),{rightBuildings}=await L('/src/world/rightBuildings.ts'),{prepareRoundabouts,roundaboutRings}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts');
 const G=await L('/src/world/roadGeometry.ts'),{layoutTownscape}=await L('/src/world/townscape.ts'),{useVehicleSet}=await L('/src/assets/carSpecs.ts');
+const {choosePassing}=await L('/src/world/roadBridges.ts'),{closeRoadEnds}=await L('/src/world/roadEnds.ts'),{oneStopLine}=await L('/src/world/signalLines.ts'),{Sea,clearOfSea,layoutClearOfSea}=await L('/src/world/sea.ts'),{woodOf}=await L('/src/world/trees.ts'),{buildingGeometry}=await L('/src/world/streetscapeMesh.ts');
 useVehicleSet('traffic');
-const landmarks=JSON.parse(readFileSync('content/landmarks.json','utf8')),scenes=readdirSync('public/scenes').filter(f=>f.endsWith('.json.gz')).map(f=>f.slice(0,-8)).filter(s=>ids.includes('all')||ids.includes(s)).filter((_,i)=>i%of===part-1);
+const landmarks=JSON.parse(readFileSync('content/landmarks.json','utf8')),scenes=readdirSync(`public/${FROM}`).filter(f=>f.endsWith('.json.gz')).map(f=>f.slice(0,-8)).filter(s=>ids.includes('all')||ids.includes(s)).filter((_,i)=>i%of===part-1);
 const total={scenes:0,boards:0,'pavement by water, metres':0,'  of it open':0,'house walls in water':0,'  of them bare':0,'paths and drives':0,'  over paving or a road':0,'thin towers':0};
 // (By kind, once there are any: what stands on roundabout islands and between the halves of dual carriageways.)
-const more=k=>total[k]=(total[k]??0)+1;
+const places={};let one='';const more=(k,n=1)=>{total[k]=(total[k]??0)+n;(places[k]??=new Set()).add(one)};
 const HARD=new Set(['paved','yard','parking','street','access']),box=ring=>({ring,x0:Math.min(...ring.map(p=>p.x)),x1:Math.max(...ring.map(p=>p.x)),z0:Math.min(...ring.map(p=>p.z)),z1:Math.max(...ring.map(p=>p.z))});
 const inside=(p,list)=>list.some(b=>p.x>b.x0&&p.x<b.x1&&p.z>b.z0&&p.z<b.z1&&G.insidePolygon(p,b.ring));
 for(const scene of scenes){
-  const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`))).location);
-  rightBuildings(place,landmarks);prepareRoundabouts(place);centralReservations(place);
+  const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/${FROM}/${scene}.json.gz`))).location),wet=`public/sea/${scene}.json.gz`,sea=existsSync(wet)?new Sea(JSON.parse(gunzipSync(readFileSync(wet)))):null;
+  rightBuildings(place,landmarks);if(FROM==='centres')choosePassing(place);prepareRoundabouts(place);centralReservations(place);oneStopLine(place);
+  if(FROM==='centres')closeRoadEnds(place,[],sea?.land);if(sea)clearOfSea(place,sea);
   const out=layoutTownscape(place);if(!out)continue;
-  total.scenes++;
-  const say=(what,p)=>{if(LIST)console.log(what,scene,p.x.toFixed(0),p.z.toFixed(0))};
+  if(sea)layoutClearOfSea(out,sea);
+  total.scenes++;one=scene;
+  const say=(what,p)=>{(places[what]??=new Set()).add(scene);if(LIST)console.log(what,scene,p.x.toFixed(0),p.z.toFixed(0))};
   const paved=place.areas.filter(a=>a.kind==='paved').map(a=>box(a.polygon)),hard=place.areas.filter(a=>HARD.has(a.kind)).map(a=>box(a.polygon)),water=place.areas.filter(a=>a.kind==='water').map(a=>box(a.polygon));
   const mid=s=>({x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2}),road=p=>G.surfaceAt(place,p.x,p.z);
   // (The map's fences: a front garden's own, which the layout makes up, may stand beside a square.)
@@ -69,6 +75,44 @@ for(const scene of scenes){
     for(let k=1;k<l-.3;k++){const m={x:s.x+(e.x-s.x)*k/l,z:s.z+(e.z-s.z)*k/l};if(road(m)||inside(m,hard)){total['  over paving or a road']++;say('path',m);break}}
   }
   for(const t of out.town.buildings)if((t.use==='other'||t.use==='shop')&&!t.name&&t.height>=12&&G.areaOf(t.ring)<60&&t.height>2.2*Math.sqrt(G.areaOf(t.ring))){total['thin towers']++;say('thin tower',t.ring[0])}
+  // How it looks: road along large yards, and how much of it has a verge; trees of a wood as tall as the next; long rows of one brick.
+  const km=place.roads.reduce((n,r)=>n+r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i].x,p.z-r.centreline[i].z),0),0)/1000;
+  total['road, km']=(total['road, km']??0)+km;
+  const yards=place.areas.filter(a=>a.kind==='yard'&&G.areaOf(a.polygon)>=1500).map(a=>box(a.polygon)),verges=(out.ground??[]).map(a=>box(a.polygon));
+  if(yards.length)for(const r of place.roads){
+    const b=box(r.centreline);if(r.pavementWidth<=0||!yards.some(y=>y.x0<b.x1+12&&y.x1>b.x0-12&&y.z0<b.z1+12&&y.z1>b.z0-12))continue;
+    const length=r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i].x,p.z-r.centreline[i].z),0);
+    for(const side of [-1,1])for(let s=2;s<length-2;s+=2){
+      const q=G.pointAtAlong(r,s),off=side*(G.roadHalfWidth(r)+G.pavementWidthAt(r,s,side)+1.5),p={x:q.x-q.direction.z*off,z:q.z+q.direction.x*off};
+      if(!inside(p,yards)||road(p))continue;more('road along a yard, metres',2);if(!inside(p,verges))more('  with no verge',2);
+    }
+  }
+  const wood=woodOf(place.woods),cells=new Map(),cell=v=>Math.floor(v/15);
+  for(const c of wood){const k=`${cell(c.x)},${cell(c.z)}`;(cells.get(k)??cells.set(k,[]).get(k)).push(c)}
+  for(const c of wood){
+    let next=null,d=15;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const q of cells.get(`${cell(c.x)+i},${cell(c.z)+j}`)??[]){const e=Math.hypot(q.x-c.x,q.z-c.z);if(q!==c&&e<d){d=e;next=q}}
+    if(next){more('trees of a wood');if(Math.abs(next.height-c.height)<.1*c.height)more('  as tall as the next')}
+  }
+  const homes=out.town.buildings;
+  for(const t of homes){
+    const area=G.areaOf(t.ring),c={x:t.ring.reduce((n,p)=>n+p.x,0)/t.ring.length,z:t.ring.reduce((n,p)=>n+p.z,0)/t.ring.length};
+    more('buildings');
+    if(t.use==='residential'&&t.palette.endsWith('brick')&&!t.structure&&!t.church&&t.walls.some(w=>Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)>=22)){
+      const {colors}=buildingGeometry(t).brick,tones=new Set();for(let i=0;i<colors.length;i+=4)tones.add(colors[i].toFixed(3)+colors[i+1].toFixed(3));
+      if(tones.size){more('long rows');if(tones.size<2)more('  of one brick')}
+    }
+    if(t.height>30&&!t.church&&!t.structure){more('over 30 m high');say('high',c)}
+    if(area>3000&&t.use==='residential'){more('homes of over 3000 m2');say('huge home',c)}
+    const on=t.ring.filter(p=>road(p)?.kind==='carriageway').length;
+    if(on){more('buildings with a corner on a carriageway');say('house on a road',c)}
+  }
+  const solid=homes.map(t=>box(t.ring));
+  for(const t of out.trees){if(inside(t,solid)){more('trees in a building');say('tree in a building',t)}if(road(t)?.kind==='carriageway'){more('trees on a carriageway');say('tree on a road',t)}}
+  for(const c of out.cars){if(inside(c,solid)){more('parked cars in a building');say('car in a building',c)}}
+  for(const s of out.strips){const m=mid(s);if(road(m)?.kind==='carriageway'){more(`${s.kind} on a carriageway`);say(`${s.kind} on a road`,m)}}
+  for(const i of out.items){if(inside(i,solid)){more('street things in a building');say(`${i.kind} in a building`,i)}if(road(i)?.kind==='carriageway'){more('street things on a carriageway');say(`${i.kind} on a road`,i)}}
+  if(homes.length/km<25){more('places with few buildings');say(`few buildings (${homes.length})`,place.spawn.position)}
 }
+total.in=Object.fromEntries(Object.entries(places).map(([k,v])=>[k,v.size]));
 console.log('SUM'+JSON.stringify(total));
 process.exit(0);
