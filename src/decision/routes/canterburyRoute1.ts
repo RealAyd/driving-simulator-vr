@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Watling Street, the crossing just ahead.'}},
   'castle-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-706.0,-238.2)},when:{actor:'castle-emerge-car',at:p(-735.6,-240.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Castle Row, at the edge of Pin Hill.'}},
-  'rhodaus-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-346.7,-307.3)},when:{actor:'rhodaus-roundabout-car',at:p(-329.4,-294.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'rhodaus-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-347.6,-308.8)},when:{actor:'rhodaus-roundabout-car',at:p(-329.4,-294.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'georges-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-42.4,-386.1)},lights:'red',when:{actor:'georges-crossing-pedestrian',at:p(-6.7,-358.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On St. George\'s Place, the crossing just ahead.'}}
@@ -257,8 +257,8 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-324,z:-309,radius:21},{x:-363,z:-299,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-371.3,-294.0)},frame:{yaw:0,pitch:22},state:'On Rhodaus Town, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-346.7,-307.3)},when:{actor:'rhodaus-roundabout-car',at:p(-329.4,-294.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-346.7,-307.3)},when:{actor:'rhodaus-roundabout-car',at:p(-343.7,-330.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-347.6,-308.8)},when:{actor:'rhodaus-roundabout-car',at:p(-329.4,-294.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-347.6,-308.8)},when:{actor:'rhodaus-roundabout-car',at:p(-343.7,-330.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

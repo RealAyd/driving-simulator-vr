@@ -4,6 +4,7 @@ import {centralReservations} from '../../src/world/dualCarriageway';
 import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,schoolFrontages,zigzagMarks} from '../../src/world/junctionControls';
 import {RoadPaint,overlaps} from '../../src/world/roadPaint';
 import {kerbCorners} from '../../src/world/kerbCorners';
+import {kerbPoints} from '../../src/world/kerbPoints';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
 import {insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
@@ -335,6 +336,22 @@ describe('markings at junctions',()=>{
       const l=await place(scene),ground=new RoadGround(l),laid=l.roads.map(r=>ground.of(r)),near=(p:Vec2)=>Math.hypot(p.x-x,p.z-z)<2;
       expect(laid.flatMap(g=>g.patches).filter(p=>p.part!=='tarmac'&&p.ring.every(near)).length,scene).toBe(0);
       expect(laid.flatMap(g=>g.kerbs).filter(k=>near(k.a)&&near(k.b)).length,scene).toBe(0);
+    }
+  },60_000);
+  it('no road\'s kerb stands on a roundabout\'s island it does not go through (Crawley, Brighton Road and Pease Pottage)',async()=>{
+    const l=await place('crawley-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l),by=islands.filter(i=>[{x:228,z:-619},{x:287,z:-321}].some(p=>i.outline.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<8)));
+    expect(by.length).toBe(2);
+    const on=l.roads.flatMap(r=>ground.of(r).kerbs).filter(k=>{const m={x:(k.a.x+k.b.x)/2+k.out.x*.3,z:(k.a.z+k.b.z)/2+k.out.z*.3},n={x:(k.a.x+k.b.x)/2-k.out.x*.05,z:(k.a.z+k.b.z)/2-k.out.z*.05};return by.some(i=>!i.through.size&&insidePolygon(m,i.outline)&&insidePolygon(n,i.outline))});
+    expect(on.map(k=>k.a)).toEqual([]);
+  });
+  it('no kerb comes to a point where two roads meet at two places on the map, or in halves (Tolworth, Knaresborough, Fort William, Cardiff, Enfield)',async()=>{
+    for(const [scene,x,z] of [['tolworth-route-1',-447.2,77.6],['knaresborough-route-1',-758.3,-305.3],['carmarthen-route-1',-604.3,618.4],['scunthorpe-route-1',85.9,-276.3],['fort-william-route-1',-169.2,10.8],['cardiff-llanishen-route-1',-260,852],['enfield-innova-route-1',583,-271.5]] as const){
+      const l=await place(scene),near=kerbPoints(l).filter(p=>p.between<1.3&&Math.hypot(p.at.x-x,p.at.z-z)<3);
+      const sharp=near.filter(({at,a,b})=>{
+        const way=(w:typeof a)=>{const p=w.road.centreline[w.piece-1]!,q=w.road.centreline[w.piece]!,k=Math.hypot(q.x-p.x,q.z-p.z);return {x:(q.x-p.x)/k*w.dir,z:(q.z-p.z)/k*w.dir}},u=way(a),v=way(b),k=Math.hypot(u.x+v.x,u.z+v.z);
+        return surfaceAt(l,at.x+(u.x+v.x)/k*.6,at.z+(u.z+v.z)/k*.6)?.kind!=='carriageway';
+      });
+      expect(sharp.map(p=>p.at),scene).toEqual([]);
     }
   },60_000);
 });

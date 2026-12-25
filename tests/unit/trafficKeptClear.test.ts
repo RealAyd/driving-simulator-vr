@@ -112,6 +112,91 @@ it("face to face with a scenario's own car it holds up, one backs for it, in sig
   expect(d.s).toBeLessThan(42);
 },60_000);
 
+it('one leading the learner into a junction kept clear goes straight on out of it, though that way is kept clear too (Durham 2, Cock o\' the North: all the way round, and back past the car\'s line)',async()=>{
+  type P={x:number;z:number};type Way={road:{centreline:P[]};dir:1|-1;at?:number;make():{points:P[]}};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='durham-2')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:5},zones:Array<P&{radius:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,keepClear:()=>zones,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:Array<{oneway?:boolean}>};afresh():void;probe(r:unknown,dir:1|-1):{points:P[];lengths:number[]};waysOn(l:unknown,kind:string):Way[];keepsGoing(r:unknown,dir:1|-1):boolean;choose(l:unknown,kind:string,q:unknown,from?:unknown):{road:unknown}|null};
+  const turn=(a:P,b:P)=>Math.abs(Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z)),dir=(a:P,b:P)=>({x:b.x-a.x,z:b.z-a.z});
+  let met=0;
+  for(const r of traffic.location.roads)for(const way of r.oneway?[1] as const:[1,-1] as const){
+    const leg=traffic.probe(r,way),end=leg.points.at(-1)!,before=leg.points.at(-2)!;
+    if(leg.lengths.at(-1)!<40)continue;
+    const ways=traffic.waysOn(leg,'car').filter(w=>w.at===undefined&&traffic.keepsGoing(w.road,w.dir)&&traffic.waysOn(traffic.probe(w.road,w.dir),'car').length),heads=ways.map(w=>{const l=w.dir>0?w.road.centreline:[...w.road.centreline].reverse();return turn(dir(before,end),dir(l[0]!,l[1]!))});
+    const on=ways.filter((_,i)=>heads[i]!<.4),off=ways.filter((_,i)=>heads[i]!>1);
+    if(on.length!==1||!off.length||ways.length!==on.length+off.length)continue;
+    const far=(w:Way)=>w.dir>0?w.road.centreline.at(-1)!:w.road.centreline[0]!;
+    if(Math.hypot(far(on[0]!).x-end.x,far(on[0]!).z-end.z)<60||off.some(w=>Math.hypot(far(w).x-far(on[0]!).x,far(w).z-far(on[0]!).z)<60||Math.hypot(far(w).x-end.x,far(w).z-end.z)<60))continue;
+    const h=Math.atan2(end.x-before.x,before.z-end.z),back=(m:number)=>({x:end.x-Math.sin(h)*m,y:0,z:end.z+Math.cos(h)*m});
+    learner.pose={position:back(30),heading:h};
+    zones.splice(0,zones.length,{x:end.x,z:end.z,radius:10},{...far(on[0]!),radius:10});traffic.afresh();
+    met++;
+    expect(traffic.choose(leg,'car',learner,{position:back(8),heading:h})!.road).toBe(on[0]!.road);
+  }
+  expect(met).toBeGreaterThan(0);
+},60_000);
+
+it('one waved on short of a junction kept clear goes on into it, ahead of the learner behind it',async()=>{
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='pembroke-dock-2')!);
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>({pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0}),seed:4,careful:true,oncoming:true,range:20_000}),d=(traffic as unknown as {drivers:Array<{why?:string;letOut?:number;car:{id:string}}>}).drivers[0]!;
+  d.why='lights';traffic.waveOn(d.car.id);
+  expect(d.letOut??0).toBe(0);
+  d.why='junction kept clear';traffic.waveOn(d.car.id);
+  expect(d.letOut).toBeGreaterThan(0);
+},60_000);
+
+it('nobody is brought in on a road that ends just short of a junction kept clear, only to stand there (Chertsey 2, The Knoll: one after another, in the way of the black car)',async()=>{
+  type P={x:number;z:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='chertsey-london-2')!),zones=[{x:-62,z:449,radius:12},{x:-80,z:449,radius:12},{x:-93,z:461,radius:12},{x:-70,z:478,radius:14}];
+  // (The learner on Guildford Road, 100 m short of the roundabout: the road from the west is out of its sight.)
+  const learner={pose:{position:{x:26,y:0,z:399},heading:-1.05},speed:8};
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,ways:()=>[],keepClear:()=>zones,careful:true,oncoming:true}) as unknown as
+    {afresh():void;closedTo(r:unknown,dir:1|-1):boolean;intoQuiet(r:unknown,dir:1|-1):boolean;nearPlace(d:null,i:number,kind:string,l:unknown):{leg:{road:unknown;dir:1|-1;exit?:unknown;points:P[]}}|null};
+  traffic.afresh();
+  let placed=0;
+  for(let k=0;k<300;k++){
+    const at=traffic.nearPlace(null,0,'car',learner);
+    if(!at||at.leg.exit||traffic.intoQuiet(at.leg.road,at.leg.dir))continue;
+    placed++;
+    expect(traffic.closedTo(at.leg.road,at.leg.dir)).toBe(false);
+  }
+  expect(placed).toBeGreaterThan(20);
+},60_000);
+
+it('one in a circle kept clear, however it came to be there, is known to be only going by (Pembroke Dock 2, the Ferry Road roundabout: waved on into it, and "go" waited for it)',async()=>{
+  const route=ALL_ROUTES.find(r=>r.id==='pembroke-dock-2')!,{place}=await loadScene(route),start={pose:{position:{x:route.start.x,y:0,z:route.start.z},heading:0},speed:0},zones:Array<{x:number;z:number;radius:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>start,seed:4,ways:()=>[],keepClear:()=>zones,careful:true,oncoming:true}),car=traffic.cars[0]!;
+  for(let k=0;k<6000&&!car.visible;k++)traffic.fixedUpdate(1/60);
+  expect(car.visible).toBe(true);
+  zones.push({x:car.pose.position.x,z:car.pose.position.z,radius:60});
+  Object.assign((traffic as unknown as {drivers:object[]}).drivers[0]!,{goes:undefined,letOut:3,waved:3});
+  // (In the learner's sight, 45 m ahead: out of it, it is looked at anyway.)
+  start.pose={position:{x:car.pose.position.x,y:0,z:car.pose.position.z+45},heading:0};
+  traffic.fixedUpdate(1/60);traffic.fixedUpdate(1/60);
+  expect([...traffic.goingBy()]).toEqual([car.id]);
+},60_000);
+
+it('one ahead of the learner on the road up to a junction kept clear, out of its sight, turns off: come upon there, slowing for the lights, it was between the learner and the question (Cambridge 1, Kings Hedges Road)',async()=>{
+  type P={x:number;z:number};type Leg={points:P[];lengths:number[];lane:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='cambridge-brookmount-court-1')!),learner={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:8},zones:Array<P&{radius:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,keepClear:()=>zones,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:unknown[]};afresh():void;drivers:Array<Record<string,unknown>&{s:number;car:{visible:boolean;speed:number;pose:{position:P;heading:number}}}>;probe(r:unknown,dir:1|-1):Leg;place(d:unknown):void;fixedUpdate(dt:number):void};
+  const d=traffic.drivers[0]!,long=(l:Leg)=>l.lengths.at(-1)!,straight=(l:Leg)=>Math.hypot(l.points.at(-1)!.x-l.points[0]!.x,l.points.at(-1)!.z-l.points[0]!.z)>long(l)*.995;
+  const leg=traffic.location.roads.map(r=>traffic.probe(r,1)).find(l=>long(l)>320&&straight(l))!;
+  /** The learner this far behind it, and the circle's edge this far ahead of it: is it still there a step later? */
+  const there=(behind:number,ahead:number)=>{
+    Object.assign(d,{leg,s:165,lat:leg.lane,next:null,upcoming:undefined,via:undefined,bend:undefined,waited:0,goes:undefined});d.car.speed=6;d.car.visible=true;traffic.place(d);
+    const {position:p,heading:h}=d.car.pose,on=(m:number)=>({x:p.x+Math.sin(h)*m,y:0,z:p.z-Math.cos(h)*m});
+    learner.pose={position:on(-behind),heading:h};
+    zones.splice(0,zones.length,{...on(ahead+3),radius:3});traffic.afresh();
+    traffic.fixedUpdate(1/60);
+    return d.car.visible;
+  };
+  expect(there(135,60)).toBe(false);
+  expect(there(100,60),'in its sight').toBe(true);
+  expect(there(135,150),'a good way off the junction yet').toBe(true);
+},60_000);
+
 it('one just on to a road backs on over the way it came, and drives on the same way after (Brentwood 1, King\'s Road: a bus with half a metre behind it)',async()=>{
   type P={x:number;z:number};type Leg={road:unknown;points:P[];lengths:number[];lane:number};
   const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='guildford-1')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:0};

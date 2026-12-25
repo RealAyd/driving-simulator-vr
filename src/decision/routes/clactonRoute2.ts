@@ -266,7 +266,7 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'St Osyth Road at the Alton Park Road mini-roundabout, first exit, into Alton Park Road',
       instruction:'At the mini-roundabout, take the first exit, please.',
       instructAt:p(-391.2,-178.6),
-      starts:[{actor:'alton-car',at:p(-438.6,-173.4),delay:0}],
+      starts:[{actor:'alton-car',at:p(-376,-184.4),delay:0}],
       endAt:p(-480,-164.7),
       quiet:[{x:-472,z:-179,radius:14},{x:-501,z:-194,radius:18},{x:-478,z:-166,radius:16}],
       place:{

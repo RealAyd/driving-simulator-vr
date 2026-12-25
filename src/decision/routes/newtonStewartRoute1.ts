@@ -392,15 +392,15 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Wigtown Road from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Wigtown Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The red car coming from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Wigtown Road from the right was close.'
+          explain:'Give way: the red car coming from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -520,15 +520,15 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Victoria Street from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
-              message:'The black car coming along Victoria Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The black car coming from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the black car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the black car coming along Victoria Street from the right was close.'
+          explain:'Give way: the black car coming from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

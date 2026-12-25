@@ -1,5 +1,6 @@
 import {forwardFromHeading,rightFromHeading,type Location,type Road,type Vec2} from '../contracts';
 import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {dividerOf} from '../world/roadLanes';
 import {linesAlong} from '../world/junctionControls';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
 import type {KerbFootprint} from '../world/townscape';
@@ -7,10 +8,11 @@ import type {KerbFootprint} from '../world/townscape';
 /** Half the learner's car across, and half its length (metres). */
 export const HALF=.875;
 const LONG=2.05;
-/** Room kept beside it (metres): to a kerb, and to one at a corner; to the middle line or a hatched island; to an island's
- * bollard or post; to something parked (what kerbClear.test.ts takes to be out of its way, and a little more). */
+/** Room kept beside it (metres): to a kerb, and to one at a corner; to the middle line or a hatched island; to a post on the
+ * road; to an island's bollard (.3, and what the front corner loses coming off a roundabout, still turning: 18 of the 19 passed
+ * nearer were there); to something parked (what kerbClear.test.ts takes to be out of its way, and a little more). */
 export const KERB=.25;
-const CORNER=.1,LINE=.1,BOLLARD=.34,PARKED=.5;
+const CORNER=.1,LINE=.1,POST=.34,BOLLARD=.46,PARKED=.5;
 const BOLLARD_RADIUS=.17;
 /** Moved across by at most this much for each metre driven: no swerve, and no bend to brake for. */
 const EASE=1/12;
@@ -42,7 +44,7 @@ const CLOSE=1.5,FLAT=.01;
 const PASSED=.7;
 
 /** The road driven along at a point: how far right of its middle the car is, and its direction, as driven. */
-interface On{road:Road;way:1|-1;off:number;across:number;along:number;dir:Vec2;same:number;
+interface On{road:Road;way:1|-1;off:number;across:number;/** How far right of its middle the line between the two ways is. */middle:number;along:number;dir:Vec2;same:number;
   /** Whether the whole car is well within this road there, away from any roundabout: nothing else need be looked for under it. */
   within:boolean}
 
@@ -92,7 +94,7 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
       const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z,k=same>0?1:-1;
       if(s.distance>roadHalfWidth(road)+.6||Math.abs(same)<.94||(on&&on.off<=s.distance))continue;
       const within=s.distance+HALF+LONG*(Math.sqrt(Math.max(0,1-same*same))+.1)<roadHalfWidth(road)&&!islands.some(l=>Math.hypot(l.centre.x-p.x,l.centre.z-p.z)<60);
-      on={road,way:k,off:s.distance,across:k*s.lateral,along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k},same:Math.abs(same),within};
+      on={road,way:k,off:s.distance,across:k*s.lateral,middle:-k*dividerOf(road),along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k},same:Math.abs(same),within};
     }
     return on;
   });
@@ -148,18 +150,18 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
       seen.set(p,{f,on,least:least[i]!,most:most[i]!});
     }
     for(const b of posts){
-      const dx=b.x-p.x,dz=b.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z;
-      if(Math.abs(along)>LONG+b.radius+BOLLARD||Math.abs(across)>2.5)continue;
+      const dx=b.x-p.x,dz=b.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z,room=b.travel?BOLLARD:POST;
+      if(Math.abs(along)>LONG+b.radius+room||Math.abs(across)>2.5)continue;
       // (On the wrong side of a keep-left bollard, or through it: round the right side of it, not further over.)
-      if(across>0||(b.travel&&Math.abs(b.travel.x*f.x+b.travel.z*f.z)>PASSED))most[i]=Math.min(most[i]!,across-b.radius-BOLLARD-HALF);
-      else least[i]=Math.max(least[i]!,across+b.radius+BOLLARD+HALF);
+      if(across>0||(b.travel&&Math.abs(b.travel.x*f.x+b.travel.z*f.z)>PASSED))most[i]=Math.min(most[i]!,across-b.radius-room-HALF);
+      else least[i]=Math.max(least[i]!,across+b.radius+room+HALF);
     }
     if(!on||again)return;
     const {road,across}=on;
-    if(road.oneway||road.lanes.count%2)return;
+    if(road.oneway||road.lanes.count<2)return;
     const island=splitters.find(s=>s.road===road&&(on.along-s.noseAlong)*(on.along-s.tailAlong)<=0);
     hatched[i]=!!island;
-    if(island||beforeLine(on)||!turning(i))line[i]=-across-(island?island.width/2*(1-(on.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0)-HALF-LINE;
+    if(island||beforeLine(on)||!turning(i))line[i]=on.middle-across-(island?island.width/2*(1-(on.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0)-HALF-LINE;
   });
   const wanted=path.map((_,i)=>least[i]!>1e-3||most[i]!<-1e-3||line[i]!<-1e-3);
   if(!wanted.some(Boolean))return path;

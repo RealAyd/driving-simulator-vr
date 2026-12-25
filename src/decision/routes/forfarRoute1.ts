@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Lentlands Road.'}},
   'glamis-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-257.2,338.4)},when:{actor:'glamis-right-car',at:p(-228.7,315.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lowson Avenue, at the edge of Glamis Road.'}},
-  'castle-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(326.7,-427.5)},when:{actor:'castle-mini-car',at:p(348.1,-412.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'castle-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(327.3,-426.2)},when:{actor:'castle-mini-car',at:p(348.1,-412.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'east-port-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(791.3,-231.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on East High Street. They are red.'}}
@@ -361,8 +361,8 @@ export const FORFAR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:338,z:-432,radius:16},{x:311,z:-419,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(302.0,-414.4)},frame:{yaw:0,pitch:22},state:'On Queenswell Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(326.7,-427.5)},when:{actor:'castle-mini-car',at:p(348.1,-412.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(326.7,-427.5)},when:{actor:'castle-mini-car',at:p(336.8,-449.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(327.3,-426.2)},when:{actor:'castle-mini-car',at:p(348.1,-412.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(327.3,-426.2)},when:{actor:'castle-mini-car',at:p(336.8,-449.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
