@@ -5,6 +5,7 @@ import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,parkedSize} from '../assets
 import type {BoundaryKind,StreetLayout} from './streetscape';
 import type {TownBuilding,TownWall} from './townscape';
 import {withGateways,type InTheWay} from './routeWays';
+import {boxesMeet,standsOn} from './parkedCars';
 
 /**
  * What stands between a mapped home and the pavement: a path to each front door, a drive where there is room (most
@@ -39,6 +40,9 @@ function parkOn(id:string,s:number,deep:number,at:(s:number,off:number)=>Vec2,ou
   const model=models[roll('model')%models.length]!,size=parkedSize(CAR_MODELS[model]),spare=deep-CAR_ROOM*2-size.length;
   const c=at(s,CAR_ROOM+size.length/2+Math.min(spare,3)*(roll('where')%100)/100),heading=headingFromDirection(roll('way')%5?{x:-out.x,z:-out.z}:out);
   if([-.5,0,.5].some(k=>inWay({x:c.x+out.x*k*size.length,z:c.z+out.z*k*size.length},1.3,1.9)))return;
+  // (Nor on the car of the drive next to it, where two homes stand at an angle. Wallasey 1.)
+  const box=standsOn({model,x:c.x,z:c.z,heading});
+  if(layout.cars.some(o=>Math.hypot(o.x-c.x,o.z-c.z)<7&&boxesMeet(standsOn(o),box)))return;
   layout.cars.push({id:`drive-car-${id}`,model,colour:PARKED_CAR_COLOURS[roll('colour')%PARKED_CAR_COLOURS.length]!,x:c.x,z:c.z,heading,y});
   layout.colliders.push({id:`drive-car-${id}`,kind:'parked-vehicle',position:c,headingDeg:heading*180/Math.PI,size:{width:size.width,depth:size.length,height:size.height},occludes:true,shape:'box'});
 }

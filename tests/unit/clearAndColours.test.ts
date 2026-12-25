@@ -1,14 +1,13 @@
 import {describe,expect,it} from 'vitest';
 import {colourOf} from '../../src/actors/colourNames';
 import {Traffic} from '../../src/actors/traffic';
-import {CAR_MODELS,parkedSize} from '../../src/assets/carSpecs';
 import {actorDefs} from '../../src/decision/actors';
 import {HAD_GONE_BY} from '../../src/decision/ownerRules';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
 import {fieldPaint} from '../../src/world/groundAreas';
-import {boxesMeet} from '../../src/world/townscape';
+import {boxesMeet,standsOn} from '../../src/world/parkedCars';
 import {loadScene} from './decisionDrive';
 
 const route=(id:string)=>ALL_ROUTES.find(r=>r.id===id)!;
@@ -45,10 +44,10 @@ describe('a clear question is clear, and a colour is that colour',()=>{
     for(const r of ALL_ROUTES)for(const s of light(r.id,'silver'))for(const g of light(r.id,'grey'))expect(s-g,r.id).toBeGreaterThan(0x18);
   });
 
-  it('no two parked cars stand in one another (Northallerton 1: the car park spaces mapped twice)',async()=>{
-    const {layout}=await loadScene(route('northallerton-1')),boxes=layout!.cars.map(c=>{const s=parkedSize(CAR_MODELS[c.model]);return {x:c.x,z:c.z,heading:c.heading,halfWidth:s.width/2,halfLength:s.length/2}});
+  for(const [id,where] of [['northallerton-1','a car park mapped over another'],['wallasey-1','two drives side by side']] as const)it(`no two parked cars stand in one another (${id}: ${where})`,async()=>{
+    const {layout}=await loadScene(route(id)),boxes=layout!.cars.map(standsOn).sort((a,b)=>a.x-b.x);
     expect(boxes.length).toBeGreaterThan(50);
-    expect(boxes.flatMap((a,i)=>boxes.slice(i+1).filter(b=>Math.hypot(a.x-b.x,a.z-b.z)<7&&boxesMeet(a,b)))).toHaveLength(0);
+    expect(boxes.filter((a,i)=>{for(let j=i+1;j<boxes.length&&boxes[j]!.x-a.x<7;j++)if(Math.abs(boxes[j]!.z-a.z)<7&&boxesMeet(a,boxes[j]!))return true;return false})).toHaveLength(0);
   },60000);
 
   it('a ploughed field is earth, not brick (Chester 1)',async()=>{
