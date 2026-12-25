@@ -214,7 +214,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       // Road, the way off.
       quiet:[{x:117,z:-64,radius:16},{x:113,z:-85,radius:14},{x:140,z:-70,radius:14},{x:128,z:-40,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(93.8,-56)},frame:{yaw:-10,pitch:30,shift:-2},
+        approach:{pause:{kind:'moving',at:p(93.3,-57.6)},frame:{yaw:-10,pitch:30,shift:-2},
           state:'On Warren Farm Road at the mini-roundabout. Nothing is coming from the right; a car waits at Cranbourne Road, ahead on your left.'}
       },
       stages:[

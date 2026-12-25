@@ -311,7 +311,7 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       endAt:p(41.6,-291.5),
       quiet:[{x:48,z:-310,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(61.7,-339.4)},when:{actor:'ars-pedestrian',at:p(50.0,-307.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(62.7,-338.8)},when:{actor:'ars-pedestrian',at:p(50.0,-307.4)},frame:{yaw:0,pitch:28},
           state:'On Alcester Road South.'},
         held:{pause:{kind:'stop',at:p(53.0,-321.4)},when:{actor:'ars-pedestrian',at:p(43.9,-310)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
