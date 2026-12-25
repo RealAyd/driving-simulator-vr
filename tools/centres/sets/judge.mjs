@@ -5,7 +5,10 @@ import {wordChecks,mouthsOf,appOf} from '../word_checks.mjs';
 import {pullUpProblems} from '../pullUpPlace.mjs';
 import {borrowed} from './kinds.mjs';
 import {carLine,lineKit,sayLine} from '../car_line.mjs';
+import {sheet,sheetKit} from '../review_sheet.mjs';
 
+/** The gear, which review_sheet.mjs takes for a road: check.mjs lets it by too (REASONS). */
+export const GEAR=/^names "Select Drive": not a road in this scene$/;
 const fault=(challenge,check,text)=>({challenge,check,text});
 const segD=(a,b,p)=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));return Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)};
 
@@ -13,7 +16,7 @@ export async function judgeKit(E){
   const stale=borrowed((await E.L('/src/decision/routes/index.ts')).RULED_ROUTES);if(stale.length)throw new Error(`kinds.mjs borrows markings that have changed:\n${stale.join('\n')}`);
   const [D,passing,build,routes,assess,actors,obstacles]=await Promise.all(['/tests/unit/decisionDrive.ts','/src/decision/passing.ts','/src/decision/sets/build.ts','/src/decision/routes/index.ts','/src/decision/assess.ts','/src/actors/ownWays.ts','/src/world/obstacles.ts'].map(p=>E.L(p)));
   const ruled=new Map(routes.RULED_ROUTES.map(r=>[r.id,r]));
-  return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
+  return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),sheetKit:await sheetKit(E),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
 }
 const whose=(route,actor)=>route.challenges.find(c=>c.starts.some(s=>s.actor===actor))?.id??null;
 
@@ -27,16 +30,7 @@ export async function onTheMap(K,route){
     const history=new Map();
     for(const st of c.stages){for(const seq of st.accepted){const bad=K.assessStage(c,st.id,seq,history).faults;if(bad.length)out.push(fault(c.id,'marking',`${st.id}: ${seq.join(' ')}: ${bad[0].title}`))}history.set(st.id,st.accepted[0])}
   }
-  // (As review_sheet.mjs: told to go, whoever it was about does not come across the car's way again, round a roundabout.)
-  const cum0=cumOf(path);let from=0;
-  for(const c of route.challenges){
-    const sI=project(path,cum0,c.instructAt,from,cum0.at(-1)).s,sE=project(path,cum0,c.endAt,sI,Math.min(cum0.at(-1),sI+400)).s;from=Math.max(0,sI-5);
-    for(const st of c.stages){
-      const pl=c.place[st.id],who=st.safe==='go'&&pl.when&&route.actors.find(a=>a.id===pl.when.actor);if(!who||who.kind==='pedestrian')continue;
-      const sQ=project(path,cum0,pl.pause.at,Math.max(0,sI-5),sE+20).s,meet=E.gap.metresToMeet(E.gap.samples(path.map(v=>({x:v.x,z:v.z})),sQ,Math.max(sE,sQ+35)),who.path,project(who.path,cumOf(who.path),pl.when.at).s),t=meet===null?null:meet/who.speed;
-      if(t!==null&&t>.5&&t<4)out.push(fault(c.id,'comes again',`${st.id}: going is right with the ${who.name} ${t.toFixed(1)} s away`));
-    }
-  }
+  for(const f of (await sheet(K.sheetKit,route,{path,scene:S})).found)if(!GEAR.test(f.text))out.push(fault(f.challenge,'review sheet',f.text));
   const line=(p,k)=>p.some((q,i)=>i&&segD(p[i-1],q,k)<k.halfWidth+1.2),cum=cumOf(path);
   for(const k of kerb)if(line(path,k)){const s=project(path,cum,k).s;out.push(fault(nearest(route,at(path,cum,s)),'parked',`a car parked in the way, ${Math.round(s)} m on`))}
   const road=p=>E.surfaceAt(place,p.x,p.z)?.kind==='carriageway',ways=K.ownWays(place,route.actors.map(a=>({id:a.id,body:a.kind??'car',path:a.path.map(p=>({x:p.x,z:p.z}))})));
