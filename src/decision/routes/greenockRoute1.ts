@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (Where the car waits to turn: the person walking, not the map, sets when it gets there.)
   'patrick-street-left':{first:'approach',second:'give',place:{pause:{kind:'stop',at:p(-118.2,-43.5)},when:{actor:'patrick-walker',at:p(-108.0,-39.5)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'On Union Street, turning left into Patrick Street.'}},
-  'brougham-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(8.8,-159.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'brougham-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(10.1,-158.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Brougham Street lights on Patrick Street. They are red.'}},
   // (At the line: the tenements on the corner hide Union Street to the right until there.)
   'union-street-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-195.1,-128.9)},when:{actor:'union-car',at:p(-219.8,-147.9)},frame:{yaw:-70,pitch:36,shift:-4},
@@ -150,9 +150,9 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Brougham Street both ways and Grey Place, and Robertson Street just after (narrow, cars parked: kept clear of traffic coming up it).
       quiet:[{x:33,z:-179,radius:22},{x:16.6,z:-195.3,radius:16},{x:60,z:-200,radius:16},{x:-59,z:-263,radius:18},{x:-88,z:-235,radius:16},{x:-122,z:-200,radius:16},{x:-158,z:-167,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(8.8,-159.9)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Brougham Street lights on Patrick Street.'},
-        line:{pause:{kind:'stop',at:p(22.7,-173.2)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(22.7,-173.2)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(10.1,-158.5)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Brougham Street lights on Patrick Street.'},
+        line:{pause:{kind:'stop',at:p(23.5,-172.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(23.5,-172.6)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

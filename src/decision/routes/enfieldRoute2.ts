@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'bullsmoor-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-506.6,408.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'bullsmoor-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-507.7,410.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Bullsmoor Lane lights. They are red.'}},
   // (At the line: the roundabout is small and tucked behind the corner, and the car coming round is in view only there.)
   'monarchs-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-488.7,4.5)},when:{actor:'ring-car',at:p(-474.52,-1.89)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -145,8 +145,8 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-545,z:390,radius:30},{x:-546,z:350,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-495.3,419.6)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Bullsmoor Lane lights.'},
-        line:{pause:{kind:'stop',at:p(-527.1,399.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-527.1,399.9)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-528.4,402.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-528.4,402.1)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
