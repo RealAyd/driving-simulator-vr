@@ -75,7 +75,7 @@ describe('people look before they step into the road',()=>{
   },240_000);
 
   /** How a question's walker crosses, its challenge driven alone: slowest in the road, and the lights as they step out. */
-  async function crosses(routeId:string,challenge:string){
+  async function crosses(routeId:string,challenge:string,traffic=0,seed?:number){
     const route=ALL_ROUTES.find(r=>r.id===routeId)!,i=route.challenges.findIndex(c=>c.id===challenge),{place}=await loadScene(route),id=Object.values(route.challenges[i]!.place).find(p=>p.when)!.when!.actor;
     const change=TrafficSignals.prototype.fixedUpdate;let lights:TrafficSignals|null=null,slowest=Infinity,out=0,states:string[]=[],was=false;
     TrafficSignals.prototype.fixedUpdate=function(dt){lights=this;change.call(this,dt)};
@@ -86,7 +86,7 @@ describe('people look before they step into the road',()=>{
       if(now&&!was)states=lights!.stops.filter(s=>Math.hypot(s.lane.x-a.x,s.lane.z-a.z)<20).map(s=>s.state);
       out=now?out+DT:0;if(out>1.5)slowest=Math.min(slowest,a.speed);was=now;
     };
-    try{const r=await drive({},i,0,undefined,route);return {slowest,states,asked:r.pauses.length,stages:route.challenges[i]!.stages.length}}
+    try{const r=await drive({},i,traffic,seed,route);return {slowest,states,asked:r.pauses.length,stages:route.challenges[i]!.stages.length}}
     finally{TrafficSignals.prototype.fixedUpdate=change;delete g.__driveTrace}
   }
   it('they wait at the kerb for the car to come, not out in the road (Salisbury 2, Castle Road)',async()=>{
@@ -97,5 +97,9 @@ describe('people look before they step into the road',()=>{
   it('"still on the crossing" as the car has green, they stepped out on red (Isleworth Fleming Way 1, Mogden Lane)',async()=>{
     const r=await crosses('isleworth-fleming-way-1','mogden-crossing');
     expect(r.asked).toBe(r.stages);expect(r.states.length).toBeGreaterThan(0);expect(new Set(r.states)).toEqual(new Set(['red']));
+  },240_000);
+  it('they cross in front of the car standing at those lights, the two not waiting for one another (Durham 2, Lowes Barn Bank)',async()=>{
+    const r=await crosses('durham-2','lowes-barn-lights',30,4);
+    expect(r.asked).toBe(r.stages);
   },240_000);
 });

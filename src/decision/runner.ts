@@ -707,7 +707,9 @@ export class DecisionRunner{
     // time to get there is unknown.)
     // (So does a car shown waiting at a junction, edging out.)
     if(kerb!==null&&kerb<this.mark(place)){
-      x.waitAtKerb=speed<.5&&d>15||eta+(place.pause.kind==='moving'?0:PACE_MARGIN)>(this.mark(place)-kerb)/def.speed+STEPPING_OUT;
+      // (The car standing at lights held red until they are out: they go. Each waited for the other for good: Durham 2, Lowes Barn Bank.)
+      const forThem=speed<.5&&this.heldBy==='lights'&&!!x.crossesAtLights;
+      x.waitAtKerb=!forThem&&(speed<.5&&d>15||eta+(place.pause.kind==='moving'?0:PACE_MARGIN)>(this.mark(place)-kerb)/def.speed+STEPPING_OUT);
       x.pace=null;return;
     }
     if((def.kind==='pedestrian'?x.travelled<KERB_WAIT:!!def.waits)&&speed<.5&&d>15){x.pace=0;return}
