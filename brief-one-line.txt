@@ -1,0 +1,61 @@
+ONE STOP LINE FOR EACH LANE AT THE LIGHTS (for the helper of "the car stops at its line"; 25 December 2026, 03:10Z)
+
+What is wrong. Looking at the new still pictures as an examiner would, I see two solid stop lines, one a metre or two behind the
+other, across the learner's lane at the lights (St Albans London Road, Forfar East High Street), and at Upton Ford Road a second
+stop line BEYOND the crossing, with the other cars waiting on the crossing. It is not three places: 4,481 of the 9,043 approaches
+to lights in the 413 route scenes have two, at 333 of them; 595 of 1,274 in the free-drive centres. It is on the live app too.
+
+Why. The junction's own line (place.signals stops, `line: true`, drawn in signalLights.ts at `along`) and the crossing's line
+(buildWorld.ts, both ways, always) are both painted. Where the map gives no place for the junction's line it stands 10 m from the
+middle, so it can come before the crossing's (negative below) or after it:
+
+  metres from the crossing's line to the junction's, how many approaches
+  -8:51 -7:92 -6:134 -5:150 -4:189 -3:545 -2:1199 -1:1048 0:270 1:55 2:264 3:121 4:38 5:54 6:49 7:52 8:37 9:41 10:21 11:23 12:18
+  (and about 10 at each metre further out)
+
+What is wanted, as on a real road (Traffic Signs Manual chapter 6): one stop line for each approach, the first one a driver comes
+to, before the crossing's studs (1.7 m at least, 3 m as a rule); nothing beyond the crossing; and everybody stops at it: the
+learner, the other cars (none standing on the crossing) and the marking (a red light is run by passing that line).
+  - Made once where a place is loaded (as prepareRoundabouts and settleSpawn are), not in the scene files: those must not be
+    written again (100 MB each time).
+  - A junction's stop with a crossing before it on the same approach (use the set's own `crossings`, and the same street carried
+    on in the next piece of road) moves back to that crossing's line; a crossing that comes just after the junction's line has no
+    line of its own that way. A crossing well away from the junction, with a car's length or more between them, that has lights
+    of its own (a set of kind 'crossing') keeps its line and its stop.
+  - The pole with the lights for that approach stands with its line: just past it and before the studs, not beyond the crossing.
+  - Your own roadLines() must see the same lines; the ways, holds and marks (runner.ts, assessor.ts, mockTest.ts, traffic.ts,
+    trafficSignals.ts `hold` within 15 m) must still find the right set.
+  - A count before and after with the script below, a unit test (one line for each approach at every lights of a few scenes; no
+    stop on a crossing), a picture before and after of the three places above, and your measure of where the learner's car stands
+    again. Then "to a pass" for every route whose stop at lights moved by more than a metre.
+
+And, in the same file (signalLights.ts): at Glasgow Easterhouse Road the red lamp is drawn broken, like a torn disc. The lamp is
+only 5 mm in front of the box. Let it stand well clear (3 cm or so), and give each lamp its hood, as real ones have; keep it cheap
+(one shared shape, no new texture).
+
+The script that counts (run it from the repository's root):
+// Stop lines at lights: where one approach has two (a junction's own and a crossing's).
+import fs from 'node:fs';import {gunzipSync} from 'node:zlib';
+const dirs=process.argv[2]||'public/scenes';
+const cum=c=>{const o=[0];for(let i=1;i<c.length;i++)o.push(o[i-1]+Math.hypot(c[i].x-c[i-1].x,c[i].z-c[i-1].z));return o};
+const at=(r,s)=>{const c=r.centreline,k=r._c??=cum(c);s=Math.max(0,Math.min(k.at(-1),s));let i=1;while(i<c.length-1&&k[i]<s)i++;const a=c[i-1],b=c[i],l=k[i]-k[i-1]||1e-9,t=(s-k[i-1])/l;return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,dx:(b.x-a.x)/l,dz:(b.z-a.z)/l}};
+let places=0,lights=0;const hist={};const ex={};let hit=0,placesHit=new Set();
+for(const f of fs.readdirSync(dirs).filter(f=>f.endsWith('.json.gz'))){
+  const j=JSON.parse(gunzipSync(fs.readFileSync(`${dirs}/${f}`)).toString()),L=j.location??j;places++;
+  const roads=new Map(L.roads.map(r=>[r.id,r]));
+  const cl=[];
+  for(const c of L.crossings){if(c.kind!=='signal')continue;const r=roads.get(c.roadId);if(!r)continue;
+    for(const way of [1,-1]){if(r.oneway&&way<0)continue;const p=at(r,c.along-way*(c.width/2+c.giveWayOffset)),m=at(r,c.along);cl.push({id:c.id,x:p.x,z:p.z,dx:p.dx*way,dz:p.dz*way,mx:m.x,mz:m.z,w:c.width})}}
+  for(const g of L.signals??[])for(const [i,s] of g.stops.entries()){
+    if(!s.line)continue;const r=roads.get(s.roadId);if(!r)continue;lights++;
+    const p=at(r,s.along),dx=p.dx*s.dir,dz=p.dz*s.dir;
+    let best=null;
+    for(const c of cl){if(c.dx*dx+c.dz*dz<.8)continue;const ax=p.x-c.x,az=p.z-c.z,ahead=ax*dx+az*dz,off=Math.abs(ax*dz-az*dx);if(off>3||Math.abs(ahead)>25)continue;if(!best||Math.abs(ahead)<Math.abs(best.ahead))best={ahead,c}}
+    if(!best)continue;
+    const k=Math.round(best.ahead);hist[k]=(hist[k]??0)+1;(ex[k]??=[]).push(`${f.replace('.json.gz','')} ${g.id}-${i} (${p.x.toFixed(0)},${p.z.toFixed(0)}) ${best.c.id}`);
+    if(Math.abs(best.ahead)<12){hit++;placesHit.add(f)}
+  }
+}
+console.log({places,lights,hit,placesHit:placesHit.size});
+console.log(Object.entries(hist).sort((a,b)=>a[0]-b[0]).map(([k,v])=>`${k}:${v}`).join(' '));
+for(const k of ['-8','-4','-1','0','1','2','4','5','6','8'])if(ex[k])console.log(k,ex[k].slice(0,3).join(' | '));
