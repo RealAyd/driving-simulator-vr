@@ -1,9 +1,9 @@
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
 import {insidePolygon} from './roadGeometry';
-import {GROUND_BEHIND,clipToSquare} from './groundAreas';
+import {GROUND_BEHIND} from './groundAreas';
 import type {StreetLayout} from './streetscape';
-import {triangulate} from './polygons';
+import {clipToSquare,triangulate} from './polygons';
 import {macroTexture,mapWorldUVs,texture} from './surfaces';
 import {waterMaterial} from './water';
 

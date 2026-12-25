@@ -53,11 +53,11 @@ export const DRIVE_TOUR:readonly TourStep[]=[
   {target:'#hud-tutorial',title:'See this again',text:'Tap ? at any time to replay this tour.'}
 ];
 
-/** A decision mock test, the first time it pauses for a decision. */
 /** The Scenarios screen, once: what a learner coming from the Driving Practice app is looking at. */
 export const SCENARIOS_TOUR:readonly TourStep[]=[
   {target:'#place-title',title:'Just like the Driving Practice app',text:'The same scenarios, now in 3D on the roads around the test centre. The examiner gives an instruction, the scene stops, and you choose what to do, one step at a time. Your review comes at the end.'}
 ];
+/** A decision mock test, the first time it pauses for a decision. */
 export const DECISION_TOUR:readonly TourStep[]=[
   {target:'#decision-instruction',title:'The examiner',text:'As in the Driving Practice app: the examiner gives the instruction. Replay says it again.'},
   {target:'#decision-buttons',title:'One step at a time',text:'Choose what you would do first, then next, then your decision. Tapping a mirror or a look shows you that view. Undo takes the last one back. The scene stays still while you decide: time spent thinking never counts against you.'},

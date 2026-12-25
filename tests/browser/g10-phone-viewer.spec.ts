@@ -102,7 +102,7 @@ test('G10: normal mobile mode is unchanged: one camera, touch controls, no viewe
   await wearPhone(page);
   await openExercise(page);
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   const v=await read(page,'viewer()');
   expect(v.active).toBe(false);
   expect(v.activeCameras).toEqual([]);

@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'beacon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-279.3,945.1)},when:{actor:'beacon-cyclist',at:p(-280.8,927.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Beacon Road roundabout.'}},
   'forest-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-704.9,659.3)},when:{actor:'forest-car',at:p(-703.2,645.2)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the Forest Road roundabout.'}}
+    state:'At the edge of the Forest Road roundabout.'}}
 };
 
 export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -89,11 +89,11 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // left (the Meadow Lane lights), where the blue car comes from.
       quiet:[{x:510,z:-1219,radius:22},{x:540,z:-1198,radius:30},{x:478,z:-1232,radius:28}],
       place:{
-        line:{pause:{kind:'stop',at:p(502.3,-1208.3)},when:{actor:'boulevard-car',at:p(522,-1209.4)},frame:{yaw:-70,pitch:32},
+        line:{pause:{kind:'stop',at:p(502.4,-1208.5)},when:{actor:'boulevard-car',at:p(522,-1209.4)},frame:{yaw:-70,pitch:32},
           state:'At the end of Gordon Road, at the edge of Station Boulevard.'},
-        left:{pause:{kind:'stop',at:p(502.3,-1208.3)},when:{actor:'lights-car',at:p(500.3,-1225.8)},frame:{yaw:60,pitch:32},
+        left:{pause:{kind:'stop',at:p(502.4,-1208.5)},when:{actor:'lights-car',at:p(500.3,-1225.8)},frame:{yaw:60,pitch:32},
           state:'Still at the end of Gordon Road.'},
-        clear:{pause:{kind:'stop',at:p(502.3,-1208.3)},when:{actor:'lights-car',at:p(538.4,-1201.9)},frame:{yaw:-30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(502.4,-1208.5)},when:{actor:'lights-car',at:p(538.4,-1201.9)},frame:{yaw:-30,pitch:32},
           state:'Still at the end of Gordon Road.'}
       },
       stages:[
@@ -553,8 +553,8 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-704,z:656,radius:22},{x:-700,z:640,radius:24},{x:-675,z:628,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-655.7,685.7)},frame:{yaw:0,pitch:22},state:'Approaching the Forest Road roundabout.'},
-        line:{pause:{kind:'stop',at:p(-704.9,659.3)},when:{actor:'forest-car',at:p(-703.2,645.2)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-704.9,659.3)},when:{actor:'forest-car',at:p(-739.2,652.9)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-704.9,659.3)},when:{actor:'forest-car',at:p(-703.2,645.2)},frame:{yaw:-70,pitch:28},state:'At the edge of the roundabout.'},
+        clear:{pause:{kind:'stop',at:p(-704.9,659.3)},when:{actor:'forest-car',at:p(-739.2,652.9)},frame:{yaw:-30,pitch:28},state:'Still at the edge of the roundabout.'}
       },
       stages:[
         {

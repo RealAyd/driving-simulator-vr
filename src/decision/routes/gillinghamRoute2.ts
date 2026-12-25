@@ -338,7 +338,7 @@ export const GILLINGHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:506,z:-101,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(529,-127.1)},frame:{yaw:15,pitch:28},state:'On Pump Lane, Aylward Way behind on the left, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(529,-127.1)},frame:{yaw:15,pitch:28},state:'On Pump Lane, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(505.6,-101)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

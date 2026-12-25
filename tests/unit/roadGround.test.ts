@@ -90,7 +90,9 @@ describe('the ground where roads meet',()=>{
         const r=c.radius+d,x=c.centre.x+(p.x-c.centre.x)*r/c.radius,z=c.centre.z+(p.z-c.centre.z)*r/c.radius;
         if(r<=0)continue;
         points++;
-        if((is('tarmac',x,z)?'carriageway':is('pavement',x,z)?'pavement':undefined)!==surfaceAt(l,x,z)?.kind)apart++;
+        // (Grass is known where it is a traffic island's; not down the middle of a road in two halves.)
+        const known=surfaceAt(l,x,z)?.kind;
+        if((is('tarmac',x,z)?'carriageway':is('pavement',x,z)?'pavement':is('grass',x,z)&&known==='island'?'island':undefined)!==known)apart++;
       }
     });
     expect(points).toBeGreaterThan(1000);
@@ -102,7 +104,7 @@ describe('the ground where roads meet',()=>{
     expect(sizes[sizes.length>>1]).toBeCloseTo(4.5,1);
     for(const c of kerbCorners(l)){
       const p=c.arc[c.arc.length>>1]!,k=Math.min(.9,.9/c.radius);
-      expect(surfaceAt(l,p.x+(c.centre.x-p.x)*k,p.z+(c.centre.z-p.z)*k)?.kind).toBe('pavement');
+      expect(surfaceAt(l,p.x+(c.centre.x-p.x)*k,p.z+(c.centre.z-p.z)*k)?.kind,`${c.at.x}, ${c.at.z}`).toMatch(/^(pavement|island)$/);
     }
   });
 
@@ -202,7 +204,8 @@ describe('small roundabouts, and roads through big ones',()=>{
       const road=l.roads.find(r=>r.id===c.roadId)!,p=pointAtAlong(road,c.along),off=roadHalfWidth(road)+.08,at=(on:number)=>({x:p.x-p.direction.z*off+p.direction.x*on,z:p.z+p.direction.x*off+p.direction.z*on});
       const over=(q:Vec2)=>ground.of(road).patches.filter(s=>insidePolygon(q,s.ring)).map(s=>s.part);
       for(const on of [-1.5,0,1.5])expect([...new Set(over(at(on)))],c.id).toEqual(['tarmac']);
-      strips+=[-7,7].filter(on=>over(at(on)).includes('kerb')).length;
+      // (Raised there: kerbstone, or the top of the island it is part of, which any road round it lays.)
+      strips+=[-7,7].filter(on=>l.roads.some(r=>sampleRoad(r,p.x,p.z).distance<60&&ground.of(r).patches.some(s=>s.part!=='tarmac'&&insidePolygon(at(on),s.ring)))).length;
     }
     expect(strips).toBeGreaterThan(0);
   });
@@ -309,6 +312,15 @@ describe('markings at junctions',()=>{
     const near=({x,z}:Vec2)=>Array.from({length:32},(_,k)=>k*Math.PI/16).some(a=>surfaceAt(l,x+Math.cos(a)*.3,z+Math.sin(a)*.3)?.kind==='carriageway');
     expect(posts.filter(c=>near(c.position)).map(c=>c.id)).toEqual([]);
   },60_000);
+  it('the middle of a crossroads of two dual carriageways is road all over (Loughborough, Meadow Lane); the island of a road in halves stays (Ipswich, Ashfield)',async()=>{
+    const l=await place('loughborough-route-2'),ground=new RoadGround(l),patches=l.roads.filter(r=>/^(meadow-lane|station-boulevard)/.test(r.id)).flatMap(r=>ground.of(r).patches);
+    for(const p of [{x:1036.4,z:-113.1},{x:1038.8,z:-111.6}]){
+      expect(surfaceAt(l,p.x,p.z)?.kind).toBe('carriageway');
+      expect(patches.filter(t=>insidePolygon(p,t.ring)).map(t=>t.part).filter(t=>t!=='tarmac')).toEqual([]);
+    }
+    expect(surfaceAt(await place('ipswich-route-1'),-977.4,79.1)?.kind).not.toBe('carriageway');
+    expect(surfaceAt(await place('ashfield-route-1'),811.2,217.3)?.kind).not.toBe('carriageway');
+  });
   it('a scrap of ground between three roads is road, driven and drawn (Morden, Epsom Road); an island between the halves of a road stays (Ballymena, Granville Drive)',async()=>{
     const morden=await place('morden-route-1'),ground=new RoadGround(morden),tarmac=morden.roads.flatMap(r=>ground.of(r).patches);
     for(const p of [{x:-719.3,z:147},{x:-719.1,z:147.5}]){

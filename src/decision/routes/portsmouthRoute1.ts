@@ -47,7 +47,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Portsmouth: Southampton Road, Northern Road and Western Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-599.66,z:-423.08,headingDeg:312.21},
   through:pts([[-801.0,-510.0],[-629.0,-540.0],[-351.0,-467.0],[-126.0,-557.0],[165.0,-596.0],[818.0,-309.0],[797.0,-88.0],[772.0,48.0],[731.0,311.0],[711.0,371.0],[433.0,366.0],[195.0,56.0],[-374.0,-258.0],[-453.0,-329.0],[-669.0,-467.0]]),
-  shifts:[{from:p(784.6,-18.3),to:p(780.7,6.4),left:2.2},{from:p(869.8,-444.1),to:p(862.3,-434.3),left:-1.4}],
+  shifts:[{from:p(784.6,-18.3),to:p(780.2,9.4),left:2.34},{from:p(869.8,-444.1),to:p(862.3,-434.3),left:-1.4}],
   actors:[
     {id:'compass-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COMPASS_PEDESTRIAN)},
     {id:'southampton-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(SOUTHAMPTON_CROSSING_PEDESTRIAN)},
@@ -300,8 +300,8 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:781,z:6,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(784.6,-18.3)},frame:{yaw:-15,pitch:28},state:'On Northern Road.'},
-        stopped:{pause:{kind:'stop',at:p(780.7,6.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(786.7,-18.2)},frame:{yaw:-15,pitch:28},state:'On Northern Road.'},
+        stopped:{pause:{kind:'stop',at:p(782.8,6.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -356,9 +356,9 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(769.1,80.4),
       quiet:[{x:781,z:6,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(780.7,6.4)},when:{actor:'cyclist',at:p(783.6,-15.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(782.8,6.9)},when:{actor:'cyclist',at:p(783.6,-15.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(780.7,6.4)},when:{actor:'cyclist',at:p(775.3,40.8)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(782.8,6.9)},when:{actor:'cyclist',at:p(775.3,40.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

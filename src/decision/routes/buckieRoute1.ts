@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Steinbeck Road, at the edge of High Street.'}},
   'fairway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(732.3,389.1)},when:{actor:'fairway-roundabout-car',at:p(719.6,409.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'munro-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(657.7,244.1)},when:{actor:'munro-left-car',at:p(675.7,266.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'munro-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(658.1,245.1)},when:{actor:'munro-left-car',at:p(675.7,266.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Munro Way, at the edge of High Street.'}},
   'high-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(338.2,-386.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on High Street. They are red.'}}
@@ -425,8 +425,8 @@ export const BUCKIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:658,z:244,radius:18},{x:676,z:267,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(640.4,248.9)},frame:{yaw:0,pitch:22},state:'On Munro Way, High Street ahead.'},
-        line:{pause:{kind:'stop',at:p(657.7,244.1)},when:{actor:'munro-left-car',at:p(675.7,266.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(657.7,244.1)},when:{actor:'munro-left-car',at:p(650.8,215.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(658.1,245.1)},when:{actor:'munro-left-car',at:p(675.7,266.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(658.1,245.1)},when:{actor:'munro-left-car',at:p(650.8,215.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

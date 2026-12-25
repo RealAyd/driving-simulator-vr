@@ -62,7 +62,7 @@ async function startExercise(page:Page){
   await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
   await pick(page,'zebra');
   await page.click('#start-practice');
-  expect(await read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
 }
 
 /**

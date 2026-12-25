@@ -121,8 +121,7 @@ test('G40: the admin hub counts Premium drives as recorded and shows the test-ce
   const premium=page.locator('.stat',{hasText:'Practical Premium drives'});
   await expect(premium.locator('b')).toHaveText('1',{timeout:30_000});
   await page.screenshot({path:test.info().outputPath('g40-05-admin-overview.png')});
-  // Test-centre requests: the local mock's invented totals, most requested first; every centre from one request
-  // (the owner's decision, 4 December 2026: MIN_DEMAND in server/src/practical.ts).
+  // Test-centre requests: the local mock's invented totals, most wanted first; a centre asked for once counts too (the owner, 4 December 2026).
   await page.click('[data-tab=centres]');
   const rows=page.locator('#centre-rows tr');
   await expect(rows).toHaveCount(3);
