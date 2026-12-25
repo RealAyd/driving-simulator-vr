@@ -294,6 +294,8 @@ export class NarrowPlaces{
     for(const w of m.ways)for(const part of this.on(w.road)){
       const start=w.off+(w.dir>0?part.from-w.at:w.at-part.to),end=w.off+(w.dir>0?part.to-w.at:w.at-part.from);
       if(end<-m.halfLength-1&&!this.stillCrossing(part.place,m.id)||start>90)continue;
+      // (Behind where it comes on to this road.)
+      if(w.off>0&&end<=w.off)continue;
       // (It turns off, or this road ends, before it.)
       if(w.off+(w.end-w.at)*w.dir<start)continue;
       const dir=(w.dir*part.way) as Dir;
