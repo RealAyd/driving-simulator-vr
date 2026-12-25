@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'alexandra-turn':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(511.1,-407.6)},when:{actor:'mouth-pedestrian',at:p(504.6,-420.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Alexandra Drive.'}},
   // (At the line: the houses on the corner hide Ewell Road to the right until there.)
-  'hollyfield-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-444.7,73.4)},when:{actor:'ewell-car',at:p(-459.8,60.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hollyfield-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-443.5,74.3)},when:{actor:'ewell-car',at:p(-459.8,60.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Hollyfield Road.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-246.4,251.5)},when:{actor:'oncoming-car',at:p(-257.7,280)},frame:{yaw:0,pitch:40,shift:-4},
@@ -473,8 +473,8 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-405,z:122,radius:20},{x:-375,z:140,radius:20},{x:-345,z:154,radius:20},{x:-315,z:168,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-423.8,60.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hollyfield Road.'},
-        line:{pause:{kind:'stop',at:p(-444.7,73.4)},when:{actor:'ewell-car',at:p(-459.8,60.3)},frame:{yaw:-60,pitch:28},state:'At the end of Hollyfield Road.'},
-        clear:{pause:{kind:'stop',at:p(-444.7,73.4)},when:{actor:'ewell-car',at:p(-428.3,98.6)},frame:{yaw:-20,pitch:28},state:'Still at the end of Hollyfield Road.'}
+        line:{pause:{kind:'stop',at:p(-443.5,74.3)},when:{actor:'ewell-car',at:p(-459.8,60.3)},frame:{yaw:-60,pitch:28},state:'At the end of Hollyfield Road.'},
+        clear:{pause:{kind:'stop',at:p(-443.5,74.3)},when:{actor:'ewell-car',at:p(-428.3,98.6)},frame:{yaw:-20,pitch:28},state:'Still at the end of Hollyfield Road.'}
       },
       stages:[
         {
