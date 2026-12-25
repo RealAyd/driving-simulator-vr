@@ -166,13 +166,14 @@ function at(road:Road,along:number,dir:1|-1,left:number):Vec2{
 const headingOn=(road:Road,along:number,dir:1|-1)=>{const d=pointAtAlong(road,along).direction;return Math.atan2(d.x*dir,-d.z*dir)};
 /** In a free stretch of kerb, the car stops this far along it (metres). */
 const GAP_STOP=11;
-/** Room beside the car past anything parked (metres), and past its ends, for a way to be clear. */
-const BESIDE=.2,PAST_ENDS=.3;
+/** Room beside the car past anything parked (metres), and past its ends, for a way to be clear; and beside it going across to the
+ * other kerb, where it is not yet slow and straight. */
+const BESIDE=.2,PAST_ENDS=.3,ACROSS=.6;
 /** Pulling up on the right: over in RIGHT_ACROSS metres, RIGHT_ALONG along the kerb, then back RIGHT_BACK; and RIGHT_AHEAD in front
  * to drive out again. */
 const RIGHT_ACROSS=20,RIGHT_ALONG=12,RIGHT_BACK=CAR_LENGTH*2.2,RIGHT_AHEAD=8;
 /** Whether the car keeps to the road, clear of every parked car, along a way. */
-function wayClear(location:Location,way:readonly Vec2[],parked:readonly Vec2[]):boolean{
+function wayClear(location:Location,way:readonly Vec2[],parked:readonly Vec2[],beside=BESIDE):boolean{
   return way.every((p,i)=>{
     if(surfaceAt(location,p.x,p.z)?.kind!=='carriageway')return false;
     const q=way[i+1]??p,o=way[i+1]?p:way[i-1]??p,l=Math.hypot(q.x-o.x,q.z-o.z)||1,f={x:(q.x-o.x)/l,z:(q.z-o.z)/l};
@@ -181,7 +182,7 @@ function wayClear(location:Location,way:readonly Vec2[],parked:readonly Vec2[]):
       if(Math.abs(dx)>9||Math.abs(dz)>9)return false;
       const {halfWidth=.9,halfLength=2.2,heading}=c as Vec2&Partial<KerbFootprint>,h=heading===undefined?f:{x:Math.sin(heading),z:-Math.cos(heading)};
       const cos=Math.abs(h.x*f.x+h.z*f.z),sin=Math.abs(h.x*f.z-h.z*f.x);
-      return Math.abs(dx*f.x+dz*f.z)<halfLength*cos+halfWidth*sin+CAR_LENGTH/2+PAST_ENDS&&Math.abs(dx*f.z-dz*f.x)<halfWidth*cos+halfLength*sin+HALF_WIDTH+BESIDE;
+      return Math.abs(dx*f.x+dz*f.z)<halfLength*cos+halfWidth*sin+CAR_LENGTH/2+PAST_ENDS&&Math.abs(dx*f.z-dz*f.x)<halfWidth*cos+halfLength*sin+HALF_WIDTH+beside;
     });
   });
 }
@@ -398,8 +399,9 @@ export class Manoeuvre{
     switch(this.phase){
       case 'start':{
         this.input.say(RIGHT_ASK);this.askedAt=now;
-        // Assisted: across to the right kerb and along it, then straight back along it.
-        const way=k&&(Manoeuvre.rightWay(this.input.location,this.input.parked,k,l.speed)??Manoeuvre.rightWay(this.input.location,[],k,l.speed,false));
+        // Assisted: across to the right kerb and along it, then straight back along it. (A place that was just there when it was
+        // asked for may be missed by a hair a moment later: then the nearest one from a slower start.)
+        const way=k&&(Manoeuvre.rightWay(this.input.location,this.input.parked,k,l.speed)??Manoeuvre.rightWay(this.input.location,this.input.parked,k)??Manoeuvre.rightWay(this.input.location,[],k,l.speed,false));
         if(way)this.input.setPath?.(way,null);
         this.go('crossing');return;
       }
@@ -490,7 +492,7 @@ export class Manoeuvre{
       const kerbside:Vec2[]=[];
       for(let d=stop-RIGHT_BACK;d<=stop+RIGHT_AHEAD;d+=2)kerbside.push(at(k.road,k.along+k.dir*d,k.dir,kerb));
       const stops=[stop,stop-RIGHT_BACK].map(d=>k.along+k.dir*d);
-      if(way.length>1&&wayClear(location,way.filter(p=>(sampleRoad(k.road,p.x,p.z).along-k.along)*k.dir>=from),parked)&&straightKerb(k.road,stops)&&wayClear(location,kerbside,parked)&&!bends(k.road,k.along,stops[0]!)&&!crossed(location,k.road,k.along+k.dir*(first+8),k.along+k.dir*(stop+RIGHT_AHEAD))
+      if(way.length>1&&wayClear(location,way.filter(p=>(sampleRoad(k.road,p.x,p.z).along-k.along)*k.dir>=from),parked,ACROSS)&&straightKerb(k.road,stops)&&wayClear(location,kerbside,parked)&&!bends(k.road,k.along,stops[0]!)&&!crossed(location,k.road,k.along+k.dir*(first+8),k.along+k.dir*(stop+RIGHT_AHEAD))
         &&stops.every(a=>{const p=at(k.road,a,k.dir,kerb);return safeToStop(location,p.x,p.z,headingOn(k.road,a,k.dir))}))return way;
     }
     return null;
@@ -526,7 +528,7 @@ export class Manoeuvre{
       if(behindEnd<15||(k.dir>0?len-t.along:t.along)<15)continue;
       const target={road:k.road,dir:k.dir,along:t.along,left:t.left,wide:(t.c as Partial<KerbFootprint>).halfWidth??.9,long:(t.c as Partial<KerbFootprint>).halfLength??CAR_LENGTH/2},{fwd,rev}=parkWays(target,k.along,parked),end=rev.at(-1)!;
       const space=[t.along-k.dir*CAR_LENGTH*3,t.along];
-      if(straightKerb(k.road,space)&&!crossed(location,k.road,space[0]!,space[1]!)&&wayClear(location,fwd,parked)&&wayClear(location,rev.slice(-1),parked)&&safeToStop(location,end.x,end.z,headingOn(k.road,t.along-k.dir*CAR_LENGTH*2,k.dir)))return target;
+      if(straightKerb(k.road,space)&&!crossed(location,k.road,space[0]!,space[1]!+k.dir*CAR_LENGTH*2)&&wayClear(location,fwd,parked)&&wayClear(location,rev.slice(-1),parked)&&safeToStop(location,end.x,end.z,headingOn(k.road,t.along-k.dir*CAR_LENGTH*2,k.dir)))return target;
     }
     return null;
   }
