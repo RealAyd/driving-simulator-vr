@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {BERKELEY_CROSSING_PEDESTRIAN,BERKELEY_EAST_PEDESTRIAN,BRINDLEY_PEDESTRIAN,CYCLIST,WAINWRIGHT_NORTH_PEDESTRIAN,WAINWRIGHT_PEDESTRIAN,WAINWRIGHT_WEST_PEDESTRIAN} from './worcesterRoute1Paths';
 
 /**
- * Worcester, Brindley Road and Berkeley Way: eight challenges on a loop from the test centre on Stanier Road: the two Berkeley Way signal crossings, pulling up and moving off on Berkeley Way, people stepping out on Wainwright Road, and someone stepping out on Brindley Road by Stanier Road. Chosen from the map and the published evidence (content/packs/worcester/ROUTES.md). Scene worcester-route-1
+ * Worcester, Brindley Road and Berkeley Way: eight challenges on a loop from the test centre on Stanier Road: the two Berkeley Way signal crossings, pulling up and moving off on Wainwright Road, people stepping out on Wainwright Road, and someone stepping out on Brindley Road by Stanier Road. Chosen from the map and the published evidence (content/packs/worcester/ROUTES.md). Scene worcester-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -41,7 +41,7 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Worcester: Brindley Road and Berkeley Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:115,z:-90.1,headingDeg:280},
   through:pts([[70.6,-46.0],[227.0,62.4],[638.4,140.4],[1043.0,165.4],[783.0,-32.4],[325.2,-174.6],[84.5,-146.4],[100.0,-95.9]]),
-  shifts:[{from:p(779.4,162.4),to:p(804.4,162.6),left:.5},{from:p(1088.2,29.9),to:p(1083.8,21.9),left:-.8},{from:p(113.6,-209.9),to:p(106.4,-206.7),left:-.7},{from:p(75.8,-104.7),to:p(79.2,-99.6),left:-.7}],
+  shifts:[{from:p(1121.3,116.6),to:p(1119.8,91.7),left:0.5},{from:p(1088.2,29.9),to:p(1083.8,21.9),left:-.8},{from:p(113.6,-209.9),to:p(106.4,-206.7),left:-.7},{from:p(75.8,-104.7),to:p(79.2,-99.6),left:-.7}],
   actors:[
     {id:'berkeley-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(BERKELEY_CROSSING_PEDESTRIAN)},
     {id:'berkeley-east-pedestrian',name:'pedestrian',colour:'#be123c',speed:1.3,kind:'pedestrian',waits:true,path:pts(BERKELEY_EAST_PEDESTRIAN)},
@@ -184,16 +184,16 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'berkeley-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Berkeley Way, on the straight',
+      where:'Wainwright Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(734.6,158.1),
-      starts:[{actor:'cyclist',at:p(734.6,158.1),delay:0}],
-      endAt:p(804.4,162.6),
+      instructAt:p(1104.6,155.4),
+      starts:[{actor:'cyclist',at:p(1104.6,155.4),delay:0}],
+      endAt:p(1119.3,91.7),
       selfCancel:false,
-      quiet:[{x:804,z:162,radius:36}],
+      quiet:[{x:1120,z:92,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(779.4,162.4)},frame:{yaw:-15,pitch:28},state:'On Berkeley Way.'},
-        stopped:{pause:{kind:'stop',at:p(804.4,162.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(1120.8,116.6)},frame:{yaw:-15,pitch:28},state:'On Wainwright Road.'},
+        stopped:{pause:{kind:'stop',at:p(1119.3,91.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -240,17 +240,17 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'berkeley-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Berkeley Way, from the kerb',
+      where:'Wainwright Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(804.4,162.6),
-      starts:[{actor:'cyclist',at:p(734.6,158.1),delay:0}],
-      endAt:p(839.4,161.9),
-      quietUntil:p(879.4,162.4),
-      quiet:[{x:804,z:162,radius:42}],
+      instructAt:p(1119.3,91.7),
+      starts:[{actor:'cyclist',at:p(1104.6,155.4),delay:0}],
+      endAt:p(1111.1,57.9),
+      quietUntil:p(1088.4,32.3),
+      quiet:[{x:1120,z:92,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(804.4,162.6)},when:{actor:'cyclist',at:p(782.1,163.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(1119.3,91.7)},when:{actor:'cyclist',at:p(1122.3,113.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(804.4,162.6)},when:{actor:'cyclist',at:p(838.9,161.8)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(1119.3,91.7)},when:{actor:'cyclist',at:p(1111.2,58.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

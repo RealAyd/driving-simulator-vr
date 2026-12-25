@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Birmingham New Road, the Walton Road lights just ahead, at red.'}},
   'birmingham-new-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-459.1,898.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-439.0,911.6)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Birmingham New Road, the crossing just ahead, at red.'}},
-  'rookery-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-289.4,987.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-264.2,988.5)},frame:{yaw:0,pitch:52,shift:-6},
+  'rookery-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-289.4,987.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-266.7,978.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Birmingham New Road, the Manor Road lights just ahead, at red.'}}
 };
 
@@ -57,12 +57,12 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
   shifts:[{from:p(-622.3,-302.2),to:p(-642.2,-304.3),left:0.6}],
   actors:[
     {id:'spring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SPRING_CAR)},
-    {id:'parkfield-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-310.4,-252.4],[-310.2,-254.4],[-310.0,-256.4],[-309.8,-258.4],[-309.6,-260.4],[-309.3,-262.3]])},
+    {id:'parkfield-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-310.4,-252.4],[-310.2,-254.4],[-310.0,-256.4],[-309.8,-258.4],[-309.6,-260.4],[-309.3,-262.3],[-309.0,-265.2]])},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(PARKFIELD_CYCLIST)},
-    {id:'bnr-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1262.3,-290.1],[-1264.1,-290.2],[-1265.9,-290.2],[-1267.7,-290.3],[-1269.5,-290.3],[-1271.3,-290.4]])},
-    {id:'walton-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1088.0,191.6],[-1086.4,190.6],[-1084.9,189.7],[-1083.4,188.8],[-1081.8,187.8],[-1080.3,186.9]])},
-    {id:'crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-436.4,906.8],[-437.3,908.4],[-438.2,910.0],[-439.0,911.6],[-439.9,913.1],[-440.8,914.7]])},
-    {id:'manor-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-269.5,989.5],[-267.8,989.1],[-266.0,988.8],[-264.2,988.5],[-262.5,988.2],[-260.7,987.9]])}
+    {id:'bnr-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1262.3,-290.1],[-1264.1,-290.2],[-1265.9,-290.2],[-1267.7,-290.3],[-1269.5,-290.3],[-1271.3,-290.4],[-1273.3,-290.4]])},
+    {id:'walton-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1088.9,192.1],[-1088.0,191.6],[-1086.4,190.6],[-1084.9,189.7],[-1083.4,188.8],[-1081.8,187.8],[-1080.3,186.9]])},
+    {id:'crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-436.4,906.8],[-437.3,908.4],[-438.2,910.0],[-439.0,911.6],[-439.9,913.1],[-440.8,914.7],[-441.4,915.8]])},
+    {id:'manor-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-269.7,978.5],[-267.7,978.2],[-265.7,978.0],[-263.7,977.7],[-261.8,977.4],[-260.4,977.2]])}
   ],
   challenges:[
     {
@@ -527,8 +527,8 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-265,z:989,radius:16},{x:-300,z:982,radius:18},{x:-269,z:961,radius:18},{x:-266,z:1001,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-299.9,982.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Manor Road lights on Birmingham New Road at 40 mph.'},
-        line:{pause:{kind:'stop',at:p(-275.6,995.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-264.2,988.5)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-275.6,995.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-260.7,987.9)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-275.6,995.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-266.7,978.1)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-275.6,995.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-262.2,977.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {

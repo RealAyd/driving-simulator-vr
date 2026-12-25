@@ -151,7 +151,7 @@ export function wordChecks(E,route,place,path,mouths,app){
       const q=at(path,cum,line),mine=mouths.some(m=>dist(m.at,q)<11&&Math.abs(wrap(m.heading-head(line)))<55);
       if(!mine){const theirs=mouths.filter(m=>dist(m.at,q)<30).map(m=>named(m.road)).filter(Boolean);flag('line',`waits at a give way line, but its road has none there${theirs.length?` (${[...new Set(theirs)].join(', ')} has)`:''}`)}
     }
-    if(signal==='right'&&!round&&stops.length&&goes>30&&!/emerg|leaving|lights/i.test(c.title)){
+    if(signal==='right'&&!round&&!moving&&stops.length&&goes>30&&!/emerg|leaving|lights/i.test(c.title)){
       let s=line;while(s<line+45&&Math.abs(wrap(head(s,2)-head(line,2)))<12)s+=1;
       if(s-line>TURN_SHORT)flag('short',`waits to turn right ${r0(s-line)} m short of where it turns`,spot(s-7));
     }
