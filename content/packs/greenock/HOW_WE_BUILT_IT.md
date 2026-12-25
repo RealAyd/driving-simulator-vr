@@ -20,7 +20,7 @@ lights).
 The grid's north-south streets are one-way (West Blackhall Street and West Stewart Street north, Jamaica Street east,
 Argyle Street west), so the loop is shaped by them: Union Street and Patrick Street as the list leaves, left at the
 Brougham Street lights, down Robertson Street to Union Street, left into Jamaica Street, up West Blackhall Street to
-Dalrymple Street, round by Laird Street and Argyle Street to West Stewart Street (the pull-up), and back by Houston
+Dalrymple Street, round by Laird Street and Argyle Street to West Stewart Street, and back by Houston
 Street and Robertson Street. Turning from Campbell Street on to Union Street, the list's way back, is not open to the
 route planner, so the route comes back by Robertson Street.
 

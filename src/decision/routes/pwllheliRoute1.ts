@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'ffordd-caerdydd-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(119.1,-510.5)},when:{actor:'ffordd-caerdydd-mini-car',at:p(138.2,-525.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ffordd-caerdydd-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(118.5,-509.3)},when:{actor:'ffordd-caerdydd-mini-car',at:p(138.2,-525.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'yr-ala-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(256.5,-804.6)},when:{actor:'yr-ala-left-car',at:p(286.4,-810.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Ffordd Caerdydd, at the edge of Yr Ala.'}},
@@ -177,8 +177,8 @@ export const PWLLHELI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:125,z:-517,radius:16},{x:108,z:-496,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(101.1,-489.3)},frame:{yaw:0,pitch:22},state:'On Ffordd Caerdydd, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(119.1,-510.5)},when:{actor:'ffordd-caerdydd-mini-car',at:p(138.2,-525.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(119.1,-510.5)},when:{actor:'ffordd-caerdydd-mini-car',at:p(123.4,-531.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(118.5,-509.3)},when:{actor:'ffordd-caerdydd-mini-car',at:p(138.2,-525.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(118.5,-509.3)},when:{actor:'ffordd-caerdydd-mini-car',at:p(123.4,-531.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
