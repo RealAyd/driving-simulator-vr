@@ -292,6 +292,8 @@ const LINE_NEARER=3;
 const BRAKING_LATE=.5;
 /** At red lights the car stops this far behind the middle of the line (metres): with the paint, as at any line (stopLines.ts). */
 const RED_BEHIND=.6;
+/** Its middle stands this far before a line at red (metres). */
+export const RED_STANDS=HALF_LENGTH+RED_BEHIND;
 /** Stopped at red lights with no one crossing, they change after this long (seconds). */
 const RED_AT_LINE=2.5;
 /** Practising one challenge, the car pulls up this far past it (metres). */
