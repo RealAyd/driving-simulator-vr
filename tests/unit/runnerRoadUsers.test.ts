@@ -300,6 +300,20 @@ describe('road users a question is about',()=>{
     expect(ways.some(z=>z<-255),'past the last circle').toBe(false);
   });
 
+  it("everyday traffic is told of the car's way as it is now, however long since anyone asked (Glasgow Anniesland 1, Ryvra Road: let into the junction on the way of 100 m before)",()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-600)}}},instructAt:at(-500),endAt:at(-650),quiet:[{x:0,z:-620,radius:20}],starts:[]}]};
+    let z=0;
+    const scene={car:()=>({x:0,z,heading:0,speed:10,steerAngle:0}),actor:()=>undefined,setSignal:still,say:still,freeze:still,finished:still,paused:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,line(at(0),at(-900),90),LEARNER_CAR,scene);
+    runner.begin(null);runner.update();
+    const from0=()=>Math.max(...runner.waysAhead().map(q=>q.z));
+    expect(from0()).toBeCloseTo(0);
+    for(;z>-400;z-=10/60)runner.update();
+    expect(from0()).toBeLessThan(-390);
+  });
+
   it('nor is anyone let on to the ring to the right of the car as "go" is asked: they are given way to there (Knaresborough 1, the A59 roundabout: asked 5 s late)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
@@ -322,6 +336,25 @@ describe('road users a question is about',()=>{
     expect(near(left,all)).toBe(false);
     expect(near(right,ways([]))).toBe(false);
     expect(near(right,ways([{x:0,z:-130,radius:22,ring}],early))).toBe(true);
+  });
+
+  it('the road user of the next question does not set off while one at the same place is still to be asked (Stafford 2, Mahogany Drive: the cyclist 16 m past)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z}),path=[{x:3,z:0},{x:3,z:-200}];
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,stand={...place,pause:{kind:'stop' as const,at:at(-100)}},check={...go,id:'check'};
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],challenges:[
+      {...first,id:'pull-up',stages:[go],place:{[go.id]:stand},instructAt:at(-20),endAt:at(-100),quiet:[{x:0,z:-120,radius:30}],starts:[]},
+      {...first,id:'move-off',stages:[check],place:{check:{...stand,when:{actor:'cyclist',at:{x:3,z:-85}}}},instructAt:at(-99),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(-99),delay:0}]}]};
+    let steps=0,off=0;
+    const cyclist={started:false,present:false,travelled:0,speed:0,path,pose:{position:{x:3,y:0,z:0},heading:0},setTiming:still,reset:()=>{off=steps}};
+    // (One comes towards the car for as long as the first question waits for it.)
+    const r=drive(route,line(at(0),at(-400),40),{cyclist},go.id,60,()=>[{id:'traffic-1',x:3,z:-125,heading:Math.PI,speed:8,halfWidth:.9,halfLength:2.2,why:''}],()=>{steps++});
+    expect(r.asked).toBe(true);
+    expect(r.t,'the first question waits for it').toBeGreaterThan(17);
+    expect(off,'set going').toBe(0);
+    // (On its way already, as the car behind at a pull-up is: the first question does not wait for one that only drives off. Morden 2,
+    // Churston Drive.)
+    const away=(started:boolean)=>drive(route,line(at(0),at(-400),40),{cyclist:{...cyclist,started,present:started}},go.id,60,()=>[{id:'traffic-1',x:0,z:-122,heading:0,speed:5,halfWidth:.9,halfLength:2.2,why:''}]).t;
+    expect(away(false)-away(true)).toBeGreaterThan(5);
   });
 
   it('one waiting short of a junction kept clear with the car stood behind it is waved on (Gillingham 2, Twydall Lane: each waited for the other, 25 s)',()=>{

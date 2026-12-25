@@ -1060,6 +1060,7 @@ export class DecisionRunner{
   /** Once a simulation step (after the car and the road users have moved). */
   update():void{
     if(this.phase!=='drive')return;
+    this.steps++;
     // At a roundabout: the signal for its exit on the way in; past the exit before its own, left; and off once the car has
     // left (LEAVE_OFF metres on).
     {
@@ -1140,6 +1141,9 @@ export class DecisionRunner{
     // finishes, where junctions come close together).
     for(const ch of new Set([c,...this.inHand()]))for(const st of ch.starts){
       const key=`${ch.id}/${st.actor}`;
+      // (Not while a question at the very place the car stands for that one is still to be asked: at the kerb the one before waited for
+      // traffic to go by, and the cyclist of the next had gone by with it. Stafford 2, Mahogany Drive.)
+      if(ch!==c&&!this.released&&!this.started.has(key)&&this.sameStand(c,ch,st.actor)){if(s>=this.s(st.at))this.setBack.add(st.actor);continue}
       if(!this.started.has(key)&&(s>=this.s(st.at)&&!this.tooSoon(ch,st,s)||this.setOffNow(ch,st,s))){
         // (One already set going by another challenge, as a road user that two challenges share, goes on as it is.)
         if([...this.started].some(k=>k.endsWith(`/${st.actor}`))){this.started.add(key);continue}
@@ -1223,7 +1227,7 @@ export class DecisionRunner{
     // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
-    if(pause.kind==='stop'&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when))){this.clearing+=1/60;return}
+    if(pause.kind==='stop'&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when||this.nextComing(c)))){this.clearing+=1/60;return}
     // (Not once whoever it is about has gone by: they were 15 to 54 m on by the time a bus only passing was off the junction. Brentwood 1
     // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
     if(pause.kind==='stop'&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
@@ -1402,6 +1406,17 @@ export class DecisionRunner{
     return def.kind!=='pedestrian'&&car.speed>DRIVING_ON&&Math.hypot(car.x-from.x,car.z-from.z)<NEARER_CAR?null:0;
   }
 
+  /** Whether the car is to stand for the question it is at where it stands for the one a road user of the next challenge is about. */
+  private sameStand(c:ChallengeDef,next:ChallengeDef,id:string):boolean{
+    const here=c.place[this.stage]?.pause,then=this.momentOf(next,id)?.place.pause;
+    return here?.kind==='stop'&&then?.kind==='stop'&&Math.abs(this.s(here.at)-this.s(then.at))<AT_LINE;
+  }
+  /** Whether one the next question is about, asked where the car stands now, is on its way already: this one is not kept for traffic
+   * that only drives off, or that one has gone by (Morden 2, Churston Drive: 14 m past, the car just behind at the pull-up). */
+  private nextComing(c:ChallengeDef):boolean{
+    const next=this.route.challenges[this.route.challenges.indexOf(c)+1];
+    return this.only===null&&!!next&&next.starts.some(st=>this.scene.actor(st.actor)?.started&&this.sameStand(c,next,st.actor));
+  }
   /** The moment a road user is set going for: the first that waits for it, in the challenge that starts it or the next. */
   private momentOf(c:ChallengeDef,id:string):{place:StagePlace;next:boolean}|null{
     const at=this.route.challenges.indexOf(c);
@@ -1506,7 +1521,10 @@ export class DecisionRunner{
    */
   waysAhead():ReadonlyArray<{x:number;z:number;t:number}>{
     if(this.phase==='finished')return [];
-    if(this.waysAge++%WAYS_EVERY)return this.ways;
+    // (By the steps gone by, not by how often it is asked for: with nobody near to ask, the next was told of the way as it had been
+    // long before, and let into the junction on it. Glasgow Anniesland 1, Ryvra Road.)
+    if(this.steps-this.waysAt<WAYS_EVERY)return this.ways;
+    this.waysAt=this.steps;
     const s=this.carS(),out:Array<{x:number;z:number;t:number}>=[];
     const c=this.ending||this.released?undefined:this.route.challenges[this.challenge],place=c?.place[this.stage];
     // (When the next decision comes: the car there, and the road user it waits for at its point.)
@@ -1562,7 +1580,9 @@ export class DecisionRunner{
   }
   private readonly ringsBefore=new Map<number,Vec2[]>();
   private ways:ReadonlyArray<{x:number;z:number;t:number}>=[];
-  private waysAge=0;
+  /** Steps so far, and the one the ways were last worked out at. */
+  private steps=0;
+  private waysAt=-Infinity;
 
   /** Driving back to the centre, nothing left to decide: the road just ahead, kept clear of traffic coming the other
    * way (met face to face on a narrow street with cars parked along it, there is no room to pass). */
