@@ -14,6 +14,9 @@ them. Its header says how to run it (the app built and served; every picture, or
   the line of the kerb, with room for their next ten steps, or stand at a stop, a window or in a pair talking, or use a
   crossing that is there. The one exception is a scenario about someone in the road (`out`). A child walks beside an adult,
   on the side away from the kerb. No two people the same; the lighter clothes further off.
+- The learner's car has clear road to be seen between it and any middle line, hatching or bollard: 0.3 m at least.
+- In a manoeuvre (pulling up, parking, moving off) nothing comes at it nearer than 80 m. What keeps the street busy goes the
+  same way, or is parked.
 - At least six vehicles and eight people whole in the picture, none cut off at its edge.
 - A busy street: other traffic, people on the pavements, parked cars, shops or houses; nothing in front of what the
   picture is about.

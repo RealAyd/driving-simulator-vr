@@ -119,55 +119,55 @@
   {
    "id": "bay-car-aisle-a-w1",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-hatchback",
+   "colour": "#2b4a80",
    "position": {
-    "x": -5.9,
+    "x": -5.925,
     "z": -37.494
    },
    "headingDeg": 269.243,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-w3",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#3f444b",
    "position": {
-    "x": -5.9,
+    "x": -6.25,
     "z": -32.534
    },
    "headingDeg": 449.874,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-a-w4",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#6b4226",
    "position": {
-    "x": -5.9,
+    "x": -6.7,
     "z": -29.949
    },
    "headingDeg": 269.992,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-w5",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#8e1f1f",
    "position": {
     "x": -5.9,
@@ -175,15 +175,15 @@
    },
    "headingDeg": 270.109,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-a-w6",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#3f444b",
    "position": {
     "x": -5.9,
@@ -191,79 +191,79 @@
    },
    "headingDeg": 269.615,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-a-w8",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#3f444b",
    "position": {
-    "x": -5.9,
+    "x": -6.25,
     "z": -19.953
    },
    "headingDeg": 270.678,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-a-w10",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#2f4a3a",
    "position": {
-    "x": -5.9,
+    "x": -6.7,
     "z": -14.996
    },
    "headingDeg": 449.235,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-w11",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#2f4a3a",
    "position": {
-    "x": -5.9,
+    "x": -6.7,
     "z": -12.528
    },
    "headingDeg": 270.522,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-w12",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-hatchback",
    "colour": "#2f4a3a",
    "position": {
-    "x": -5.9,
+    "x": -5.925,
     "z": -9.958
    },
    "headingDeg": 449.928,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-w13",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback-2",
    "colour": "#2f4a3a",
    "position": {
     "x": -6.05,
@@ -271,127 +271,127 @@
    },
    "headingDeg": 269.619,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-a-w15",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#17191c",
+   "vehicleModel": "tc-hatchback",
+   "colour": "#24476b",
    "position": {
-    "x": -5.9,
+    "x": -5.925,
     "z": -2.444
    },
    "headingDeg": 450.443,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-w16",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback",
    "colour": "#2f4a3a",
    "position": {
-    "x": -6.05,
+    "x": -5.925,
     "z": -0.013
    },
    "headingDeg": 269.308,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-w18",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-saloon",
    "colour": "#6b4226",
    "position": {
-    "x": -6.05,
+    "x": -5.9,
     "z": 5.07
    },
    "headingDeg": 270.048,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-a-w19",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
-   "colour": "#17191c",
+   "vehicleModel": "tc-hatchback-2",
+   "colour": "#24476b",
    "position": {
     "x": -6.05,
     "z": 7.452
    },
    "headingDeg": 450.553,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-a-w20",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#1f4a47",
    "position": {
-    "x": -5.9,
+    "x": -6.7,
     "z": 10.007
    },
    "headingDeg": 270.352,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-w21",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-hatchback",
    "colour": "#2f4a3a",
    "position": {
-    "x": -5.9,
+    "x": -5.925,
     "z": 12.562
    },
    "headingDeg": 270.724,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-w22",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#1f4a47",
    "position": {
-    "x": -5.9,
+    "x": -6.7,
     "z": 14.978
    },
    "headingDeg": 269.48,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-w24",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback-2",
    "colour": "#8e1f1f",
    "position": {
     "x": -6.05,
@@ -399,271 +399,271 @@
    },
    "headingDeg": 450.829,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-a-w26",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#17191c",
+   "vehicleModel": "tc-smart",
+   "colour": "#24476b",
    "position": {
-    "x": -5.9,
+    "x": -6.7,
     "z": 24.925
    },
    "headingDeg": 269.944,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-w27",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback",
    "colour": "#1f4a47",
    "position": {
-    "x": -6.05,
+    "x": -5.925,
     "z": 27.445
    },
    "headingDeg": 270.527,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-w29",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-coupe",
+   "colour": "#2b4a80",
    "position": {
     "x": -5.9,
     "z": 32.508
    },
    "headingDeg": 269.906,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-a-w31",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-minivan",
    "colour": "#2f4a3a",
    "position": {
-    "x": -6.05,
+    "x": -6.2,
     "z": 37.433
    },
    "headingDeg": 270.12,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.846,
+    "depth": 3.7,
+    "height": 1.648
    }
   },
   {
    "id": "bay-car-aisle-a-e1",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-smart",
+   "colour": "#2b4a80",
    "position": {
-    "x": 5.9,
+    "x": 6.7,
     "z": -37.46
    },
    "headingDeg": 270.607,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-e3",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#4d5f73",
    "position": {
-    "x": 5.9,
+    "x": 6.7,
     "z": -32.451
    },
    "headingDeg": 89.97,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-e4",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
-   "colour": "#17191c",
+   "vehicleModel": "tc-hatchback-2",
+   "colour": "#24476b",
    "position": {
     "x": 6.05,
     "z": -30.065
    },
    "headingDeg": 90.472,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-a-e6",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-saloon",
    "colour": "#4d5f73",
    "position": {
-    "x": 6.05,
+    "x": 5.9,
     "z": -25.076
    },
    "headingDeg": 269.931,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-a-e7",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#3f444b",
    "position": {
-    "x": 5.9,
+    "x": 6.7,
     "z": -22.503
    },
    "headingDeg": 89.576,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-e8",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#3f444b",
    "position": {
-    "x": 5.9,
+    "x": 6.25,
     "z": -20.036
    },
    "headingDeg": 90.393,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-a-e10",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#1f4a47",
    "position": {
-    "x": 5.9,
+    "x": 6.25,
     "z": -15.037
    },
    "headingDeg": 270.082,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-a-e11",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#3f444b",
    "position": {
-    "x": 5.9,
+    "x": 6.25,
     "z": -12.512
    },
    "headingDeg": 270.764,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-a-e12",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-minivan",
    "colour": "#6b4226",
    "position": {
-    "x": 6.05,
+    "x": 6.2,
     "z": -9.945
    },
    "headingDeg": 90.083,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.846,
+    "depth": 3.7,
+    "height": 1.648
    }
   },
   {
    "id": "bay-car-aisle-a-e13",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback",
    "colour": "#3f444b",
    "position": {
-    "x": 6.05,
+    "x": 5.925,
     "z": -7.494
    },
    "headingDeg": 89.213,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-e14",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#1f4a47",
    "position": {
-    "x": 5.9,
+    "x": 6.25,
     "z": -4.921
    },
    "headingDeg": 90.784,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-a-e15",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-saloon",
    "colour": "#8e1f1f",
    "position": {
-    "x": 6.05,
+    "x": 5.9,
     "z": -2.492
    },
    "headingDeg": 270.838,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-a-e16",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback-2",
    "colour": "#8e1f1f",
    "position": {
     "x": 6.05,
@@ -671,63 +671,63 @@
    },
    "headingDeg": 90.127,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-a-e17",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-minivan",
    "colour": "#4d5f73",
    "position": {
-    "x": 6.05,
+    "x": 6.2,
     "z": 2.445
    },
    "headingDeg": 270.288,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.846,
+    "depth": 3.7,
+    "height": 1.648
    }
   },
   {
    "id": "bay-car-aisle-a-e18",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-minivan",
+   "colour": "#8e1f1f",
    "position": {
-    "x": 6.05,
+    "x": 6.2,
     "z": 5.038
    },
    "headingDeg": 269.075,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.846,
+    "depth": 3.7,
+    "height": 1.648
    }
   },
   {
    "id": "bay-car-aisle-a-e20",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-saloon",
+   "colour": "#2f4a3a",
    "position": {
     "x": 5.9,
     "z": 9.925
    },
    "headingDeg": 90.623,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-a-e22",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback-2",
    "colour": "#1f4a47",
    "position": {
     "x": 6.05,
@@ -735,95 +735,95 @@
    },
    "headingDeg": 90.021,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-a-e24",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-city",
+   "colour": "#2b4a80",
    "position": {
-    "x": 5.9,
+    "x": 6.25,
     "z": 19.99
    },
    "headingDeg": 89.37,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-a-e25",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-hatchback",
    "colour": "#3f444b",
    "position": {
-    "x": 5.9,
+    "x": 5.925,
     "z": 22.471
    },
    "headingDeg": 89.369,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-e26",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-hatchback",
    "colour": "#4d5f73",
    "position": {
-    "x": 5.9,
+    "x": 5.925,
     "z": 25.063
    },
    "headingDeg": 89.615,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-e27",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#1f4a47",
    "position": {
-    "x": 5.9,
+    "x": 6.7,
     "z": 27.474
    },
    "headingDeg": 89.934,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-a-e28",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-city",
+   "colour": "#2b4a80",
    "position": {
-    "x": 5.9,
+    "x": 6.25,
     "z": 30.026
    },
    "headingDeg": 269.586,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-a-e29",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#4d5f73",
    "position": {
     "x": 5.9,
@@ -831,47 +831,47 @@
    },
    "headingDeg": 89.127,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-a-e30",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback",
    "colour": "#3f444b",
    "position": {
-    "x": 6.05,
+    "x": 5.925,
     "z": 34.948
    },
    "headingDeg": 270.207,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-a-e31",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-saloon",
+   "colour": "#2b4a80",
    "position": {
-    "x": 6.05,
+    "x": 5.9,
     "z": 37.467
    },
    "headingDeg": 269.037,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-b-w1",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#1f4a47",
    "position": {
     "x": 21.1,
@@ -879,31 +879,31 @@
    },
    "headingDeg": 270.908,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-b-w2",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#17191c",
+   "vehicleModel": "tc-hatchback",
+   "colour": "#24476b",
    "position": {
-    "x": 21.1,
+    "x": 21.075,
     "z": -34.932
    },
    "headingDeg": 450.854,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-b-w3",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback-2",
    "colour": "#6b4226",
    "position": {
     "x": 20.95,
@@ -911,31 +911,31 @@
    },
    "headingDeg": 450.719,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-b-w4",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-smart",
+   "colour": "#2b4a80",
    "position": {
-    "x": 21.1,
+    "x": 20.3,
     "z": -30.053
    },
    "headingDeg": 269.991,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-w5",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#8e1f1f",
    "position": {
     "x": 21.1,
@@ -943,63 +943,63 @@
    },
    "headingDeg": 269.152,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-b-w6",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#4d5f73",
    "position": {
-    "x": 21.1,
+    "x": 20.3,
     "z": -25.074
    },
    "headingDeg": 450.046,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-w7",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#2f4a3a",
    "position": {
-    "x": 21.1,
+    "x": 20.3,
     "z": -22.526
    },
    "headingDeg": 269.107,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-w8",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-smart",
+   "colour": "#2b4a80",
    "position": {
-    "x": 21.1,
+    "x": 20.3,
     "z": -19.994
    },
    "headingDeg": 450.076,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-w9",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#3f444b",
    "position": {
     "x": 21.1,
@@ -1007,79 +1007,79 @@
    },
    "headingDeg": 270.61,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-b-w10",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#4d5f73",
    "position": {
-    "x": 21.1,
+    "x": 20.3,
     "z": -15.072
    },
    "headingDeg": 270.465,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-w12",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-smart",
+   "colour": "#2b4a80",
    "position": {
-    "x": 21.1,
+    "x": 20.3,
     "z": -9.971
    },
    "headingDeg": 449.334,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-w13",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-saloon",
    "colour": "#2f4a3a",
    "position": {
-    "x": 20.95,
+    "x": 21.1,
     "z": -7.565
    },
    "headingDeg": 270.219,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-b-w15",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-minivan",
+   "colour": "#2b4a80",
    "position": {
-    "x": 20.95,
+    "x": 20.8,
     "z": -2.501
    },
    "headingDeg": 450.325,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.846,
+    "depth": 3.7,
+    "height": 1.648
    }
   },
   {
    "id": "bay-car-aisle-b-w16",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback-2",
    "colour": "#6b4226",
    "position": {
     "x": 20.95,
@@ -1087,47 +1087,47 @@
    },
    "headingDeg": 270.311,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-b-w17",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-city",
+   "colour": "#2b4a80",
    "position": {
-    "x": 21.1,
+    "x": 20.75,
     "z": 2.513
    },
    "headingDeg": 270.538,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-b-w19",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-minivan",
    "colour": "#1f4a47",
    "position": {
-    "x": 20.95,
+    "x": 20.8,
     "z": 7.574
    },
    "headingDeg": 270.356,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.846,
+    "depth": 3.7,
+    "height": 1.648
    }
   },
   {
    "id": "bay-car-aisle-b-w20",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback-2",
    "colour": "#1f4a47",
    "position": {
     "x": 20.95,
@@ -1135,95 +1135,95 @@
    },
    "headingDeg": 270.658,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-b-w21",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback",
    "colour": "#8e1f1f",
    "position": {
-    "x": 20.95,
+    "x": 21.075,
     "z": 12.555
    },
    "headingDeg": 270.606,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-b-w22",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-hatchback-2",
+   "colour": "#2b4a80",
    "position": {
     "x": 20.95,
     "z": 14.925
    },
    "headingDeg": 270.502,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-b-w23",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#17191c",
+   "vehicleModel": "tc-city",
+   "colour": "#24476b",
    "position": {
-    "x": 21.1,
+    "x": 20.75,
     "z": 17.472
    },
    "headingDeg": 270.937,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-b-w24",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#4d5f73",
    "position": {
-    "x": 21.1,
+    "x": 20.3,
     "z": 20.035
    },
    "headingDeg": 270.796,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-w26",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-saloon",
    "colour": "#6b4226",
    "position": {
-    "x": 20.95,
+    "x": 21.1,
     "z": 25.054
    },
    "headingDeg": 450.212,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-b-w27",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#4d5f73",
    "position": {
     "x": 21.1,
@@ -1231,143 +1231,143 @@
    },
    "headingDeg": 450.422,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-b-w28",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-hatchback",
    "colour": "#4d5f73",
    "position": {
-    "x": 21.1,
+    "x": 21.075,
     "z": 30.075
    },
    "headingDeg": 270.283,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-b-w29",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#17191c",
+   "vehicleModel": "tc-smart",
+   "colour": "#24476b",
    "position": {
-    "x": 21.1,
+    "x": 20.3,
     "z": 32.503
    },
    "headingDeg": 449.867,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-w30",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
-   "colour": "#17191c",
+   "vehicleModel": "tc-saloon",
+   "colour": "#24476b",
    "position": {
-    "x": 20.95,
+    "x": 21.1,
     "z": 35.031
    },
    "headingDeg": 269.526,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-b-w31",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#3f444b",
    "position": {
-    "x": 21.1,
+    "x": 20.75,
     "z": 37.568
    },
    "headingDeg": 449.145,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-b-e1",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#2f4a3a",
    "position": {
-    "x": 32.9,
+    "x": 33.25,
     "z": -37.431
    },
    "headingDeg": 90.658,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-b-e2",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-saloon",
    "colour": "#2f4a3a",
    "position": {
-    "x": 33.05,
+    "x": 32.9,
     "z": -34.989
    },
    "headingDeg": 89.509,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-b-e3",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#4d5f73",
    "position": {
-    "x": 32.9,
+    "x": 33.25,
     "z": -32.423
    },
    "headingDeg": 90.887,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-b-e4",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback",
    "colour": "#2f4a3a",
    "position": {
-    "x": 33.05,
+    "x": 32.925,
     "z": -29.992
    },
    "headingDeg": 90.126,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-b-e8",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback-2",
    "colour": "#3f444b",
    "position": {
     "x": 33.05,
@@ -1375,47 +1375,47 @@
    },
    "headingDeg": 269.376,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-b-e9",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#3f444b",
    "position": {
-    "x": 32.9,
+    "x": 33.7,
     "z": -17.505
    },
    "headingDeg": 90.849,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-e10",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#1f4a47",
    "position": {
-    "x": 32.9,
+    "x": 33.7,
     "z": -15.051
    },
    "headingDeg": 90.011,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-e11",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback-2",
    "colour": "#3f444b",
    "position": {
     "x": 33.05,
@@ -1423,15 +1423,15 @@
    },
    "headingDeg": 270.879,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-b-e12",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#8e1f1f",
    "position": {
     "x": 32.9,
@@ -1439,63 +1439,63 @@
    },
    "headingDeg": 269.01,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-b-e14",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-hatchback-2",
+   "colour": "#2b4a80",
    "position": {
     "x": 33.05,
     "z": -5.049
    },
    "headingDeg": 90.247,
    "size": {
-    "width": 1.899,
+    "width": 1.895,
     "depth": 4,
-    "height": 1.319
+    "height": 1.43
    }
   },
   {
    "id": "bay-car-aisle-b-e15",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-minivan",
    "colour": "#4d5f73",
    "position": {
-    "x": 33.05,
+    "x": 33.2,
     "z": -2.531
    },
    "headingDeg": 269.032,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.846,
+    "depth": 3.7,
+    "height": 1.648
    }
   },
   {
    "id": "bay-car-aisle-b-e16",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#17191c",
+   "vehicleModel": "tc-coupe",
+   "colour": "#24476b",
    "position": {
     "x": 32.9,
     "z": -0.041
    },
    "headingDeg": 270.917,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-b-e18",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#4d5f73",
    "position": {
     "x": 32.9,
@@ -1503,79 +1503,79 @@
    },
    "headingDeg": 90.941,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-b-e19",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-hatchback",
    "colour": "#8e1f1f",
    "position": {
-    "x": 32.9,
+    "x": 32.925,
     "z": 7.56
    },
    "headingDeg": 89.979,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-b-e20",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-hatchback",
    "colour": "#6b4226",
    "position": {
-    "x": 33.05,
+    "x": 32.925,
     "z": 9.984
    },
    "headingDeg": 89.227,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 2.213,
+    "depth": 4.25,
+    "height": 1.53
    }
   },
   {
    "id": "bay-car-aisle-b-e21",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-minivan",
    "colour": "#3f444b",
    "position": {
-    "x": 33.05,
+    "x": 33.2,
     "z": 12.53
    },
    "headingDeg": 89.313,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.846,
+    "depth": 3.7,
+    "height": 1.648
    }
   },
   {
    "id": "bay-car-aisle-b-e23",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-smart",
    "colour": "#1f4a47",
    "position": {
-    "x": 32.9,
+    "x": 33.7,
     "z": 17.532
    },
    "headingDeg": 89.686,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.809,
+    "depth": 2.7,
+    "height": 1.633
    }
   },
   {
    "id": "bay-car-aisle-b-e24",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#4d5f73",
    "position": {
     "x": 32.9,
@@ -1583,31 +1583,31 @@
    },
    "headingDeg": 89.376,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-b-e25",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-compact-hatchback",
+   "vehicleModel": "tc-saloon",
    "colour": "#2f4a3a",
    "position": {
-    "x": 33.05,
+    "x": 32.9,
     "z": 22.501
    },
    "headingDeg": 89.632,
    "size": {
-    "width": 1.899,
-    "depth": 4,
-    "height": 1.319
+    "width": 1.911,
+    "depth": 4.75,
+    "height": 1.689
    }
   },
   {
    "id": "bay-car-aisle-b-e28",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-coupe",
    "colour": "#3f444b",
    "position": {
     "x": 32.9,
@@ -1615,41 +1615,41 @@
    },
    "headingDeg": 89.62,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.978,
+    "depth": 4.3,
+    "height": 1.324
    }
   },
   {
    "id": "bay-car-aisle-b-e30",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
+   "vehicleModel": "tc-city",
    "colour": "#1f4a47",
    "position": {
-    "x": 32.9,
+    "x": 33.25,
     "z": 35.054
    },
    "headingDeg": 90.132,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   },
   {
    "id": "bay-car-aisle-b-e31",
    "kind": "parked-vehicle",
-   "vehicleModel": "batch-b-saloon",
-   "colour": "#1f2f4f",
+   "vehicleModel": "tc-city",
+   "colour": "#2b4a80",
    "position": {
-    "x": 32.9,
+    "x": 33.25,
     "z": 37.448
    },
    "headingDeg": 89.03,
    "size": {
-    "width": 1.807,
-    "depth": 4.6,
-    "height": 1.369
+    "width": 1.755,
+    "depth": 3.6,
+    "height": 1.436
    }
   }
  ],
