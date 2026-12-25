@@ -528,6 +528,15 @@ describe('a school measured as tall as a tower',()=>{
   });
 });
 
+it('a bank has one cash machine, whichever way round its window is',()=>{
+  const r=REGIONS.bank,machine=r.u0+(r.u1-r.u0)*.9;
+  for(let i=0;i<8;i++){
+    const g=buildingGeometry(drawn(place([{id:`bank-${i}`,use:'shop',business:'bank',footprint:box(0,16.5,-15,-5)}]))[0]!).detail,panes=new Set<number>();
+    for(let k=0;k<g.uvs.length;k+=8){const u=[0,2,4,6].map(n=>g.uvs[k+n]!),v=[1,3,5,7].map(n=>g.uvs[k+n]!);if(Math.min(...v)>=r.v0-1e-6&&Math.max(...v)<=r.v1+1e-6&&Math.max(...u)<=r.u1+1e-6&&Math.max(...u)>machine)panes.add(k)}
+    expect(panes.size).toBe(1);
+  }
+});
+
 describe('a fence the map has beside a road',()=>{
   // (An island between two halves of a road, and gardens beyond the pavement.)
   const l=place([{id:'far',footprint:box(-90,-80,-59,-51)}],{roads:[{id:'street',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},{id:'other',centreline:[{x:-200,z:12},{x:200,z:12}],lanes:{count:2,width:3},pavementWidth:0}],
