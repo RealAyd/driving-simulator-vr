@@ -20,9 +20,9 @@ export interface DecisionRoute{
   /** Vehicles parked for the route (a van on the car's side of the road, to be passed): drawn, solid, and passed by
    * the car and by traffic, as the cars parked at the kerb are. */
   parked?:readonly {x:number;z:number;headingDeg:number;kind:'van'|'car';colour?:string}[];
-  /** The car's way moved this far to the left of its lane (metres) from one point to the other, easing in and out
-   * (over `ease` metres at each end; 14 without it): pulled in to the kerb to stop. */
-  shifts?:readonly {from:Vec2;to:Vec2;left:number;ease?:number}[];
+  /** The car's way moved this far to the left of its lane (metres) from one point to the other, easing in and out:
+   * pulled in to the kerb to stop. */
+  shifts?:readonly {from:Vec2;to:Vec2;left:number}[];
 }
 
 export interface RouteActor{

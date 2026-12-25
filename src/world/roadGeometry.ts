@@ -1,4 +1,5 @@
 import {islandAt} from './roundaboutIslands';
+import {trafficIslandAt} from './trafficIslands';
 import type {Location,Road,Vec2} from '../contracts';
 import {atCorner} from './kerbCorners';
 
@@ -80,7 +81,7 @@ export function sampleRoad(road:Road,x:number,z:number):RoadSample{
 }
 
 /** Point and travel direction at a distance along a road centreline. */
-export function pointAtAlong(road:Road,along:number):{x:number;z:number;direction:Vec2}{
+export function pointAtAlong(road:Road,along:number):{x:number;z:number;direction:Vec2;/** Which piece of the road. */piece:number}{
   let remaining=along;
   for(let i=0;i<road.centreline.length-1;i++){
     const a=road.centreline[i]!,b=road.centreline[i+1]!;
@@ -88,14 +89,14 @@ export function pointAtAlong(road:Road,along:number):{x:number;z:number;directio
     const last=i===road.centreline.length-2;
     if(remaining<=length||last){
       const ux=(b.x-a.x)/length,uz=(b.z-a.z)/length;
-      return {x:a.x+ux*remaining,z:a.z+uz*remaining,direction:{x:ux,z:uz}};
+      return {x:a.x+ux*remaining,z:a.z+uz*remaining,direction:{x:ux,z:uz},piece:i};
     }
     remaining-=length;
   }
   throw new Error(`Road ${road.id} has no segments`);
 }
 
-/** ('island': the raised island in the middle of a roundabout.) */
+/** ('island': the raised grass in the middle of a roundabout, or on a traffic island.) */
 export type SurfaceKind='carriageway'|'pavement'|'island';
 
 /** How high a roundabout's island stands above the road (metres). */
@@ -183,6 +184,9 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
   // Beside the roads: round a corner's curve.
   const corner=atCorner(location,x,z);
   if(corner?.kind==='carriageway')return {height:corner.road.surfaceHeight,kind:'carriageway',roadId:corner.road.id};
+  // A traffic island: paved, or grass, whatever the roads round it have on their sides.
+  const between=trafficIslandAt(location,x,z);
+  if(between)return {height:between.road.surfaceHeight+between.road.kerbHeight,kind:between.part==='grass'?'island':'pavement',roadId:result?.roadId??between.road.id};
   if(corner&&!result)return {height:corner.road.surfaceHeight+corner.road.kerbHeight,kind:'pavement',roadId:corner.road.id};
   // The pavement round a mini-roundabout, from one road's to the next.
   if(!result)for(const junction of location.junctions)
