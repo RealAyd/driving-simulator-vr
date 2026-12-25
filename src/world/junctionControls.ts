@@ -24,6 +24,8 @@ export interface JunctionMouth{
   main:Road;
   /** The main road's other piece, where the map splits it at this junction (a new speed limit, a new name). */
   main2?:Road;
+  /** It goes over the main road here, to come out on another just beyond (`main2`): the line is before the first. */
+  crosses?:true;
   /** The road's last piece is too short for the triangle before the line (and for traffic to stop on). */
   short?:true;
   kind:'give-way'|'stop';
@@ -265,6 +267,10 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
         if(ba===null||bc===null)continue;
         skew=(bc-ba)/(c-a);back=ba-skew*a;
       }
+      // The near half of a dual carriageway, say, crossed with no room for a car between it and the road it comes out on: the line is
+      // before that one, not alone out in the middle of the road.
+      const over=ring?.roads.has(main)?null:crossedBefore(location,road,atEnd,atEnd?len-back:back,[main,main2,piece,whole?.on]);
+      if(over){back=(atEnd?len-over.along:over.along)+roadHalfWidth(over.road)+.5;main2=main;main=over.road}
       // (On the last piece, where it is long enough for the line; otherwise on the one before.)
       const short=own<12&&back<own-1;
       if(back>len-(short||told?1:6)||whole&&!short&&whole.on.oneway!==piece.oneway)continue;
@@ -274,10 +280,31 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       // (`road` runs the way of the last piece, that piece at its junction end; the one before may run the other way.)
       const lineAlong=on?(end2?on.rest+own-back:back-own):atEnd?own-back:back;
       out.push({id:`mouth-${piece.id}-${atEnd?'end':'start'}`,road:on?on.on:piece,atEnd:end2,dir:end2?1:-1,lineAlong,main,
-        ...(main2?{main2}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{}),span});
+        ...(main2?{main2}:{}),...(over?{crosses:true as const}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{}),span});
     }
   }
   return oneGivesWay(out,armsOf,new Set(location.giveWay?.filter(g=>g.to.length).map(g=>`mouth-${g.road}-${g.atEnd?'end':'start'}`)));
+}
+
+/** Room for a car to stand between a road it has crossed and its line (metres). */
+const STANDS=6;
+/** The first road that another goes over just before its line, with no room to stand after it: and how far along it is crossed. */
+export function crossedBefore(location:Location,road:Road,atEnd:boolean,line:number,not:readonly (Road|undefined)[]):{road:Road;along:number}|null{
+  const dir=atEnd?1:-1,long=roadLength(road),at=pointAtAlong(road,line);
+  let first:{road:Road;along:number}|null=null;
+  for(const o of location.roads){
+    if(o===road||not.includes(o)||o.level!==road.level||!nearRoad(o,at.x,at.z,roadHalfWidth(o)+STANDS+2))continue;
+    const half=roadHalfWidth(o);
+    for(let b=0;b<half+STANDS&&line-dir*b>0&&line-dir*b<long;b+=.5){
+      const a=pointAtAlong(road,line-dir*b),n=pointAtAlong(road,line-dir*(b+.5)),s=sampleRoad(o,a.x,a.z),t=sampleRoad(o,n.x,n.z);
+      // (Its other side from one step to the next, square enough across it, and not where either only begins or ends.)
+      if(s.lateral*t.lateral>0||s.distance>.6||Math.abs(s.direction.x*a.direction.x+s.direction.z*a.direction.z)>ALONGSIDE||s.along<1||s.along>roadLength(o)-1)continue;
+      const along=line-dir*(b+.25);
+      if(!first||(first.along-along)*dir>0)first={road:o,along};
+      break;
+    }
+  }
+  return first;
 }
 
 /** The street itself, going straight on past the end of a slip road that joins it (its end a few metres from a cut in the street on the
@@ -380,6 +407,16 @@ export function mouthLineBack(m:JunctionMouth,left:number):number{
 export function mouthLinePoint(m:JunctionMouth,row:number,left:number):Vec2&{dir:Vec2}{
   return mouthPoint(m,row+mouthLineBack(m,left),left);
 }
+
+/** Whether two mouths' lines are one line to a driver: the map brings two pieces of road to the same place, one over the other. Painted
+ * once, and marked once. (Traffic keeps both: each is the end of its own piece.) */
+export function sameLine(a:JunctionMouth,b:JunctionMouth):boolean{
+  if(a.road.level!==b.road.level)return false;
+  // (From kerb to kerb: one that only begins at the same place is a line of its own.)
+  const ends=(m:JunctionMouth)=>mouthLane(m).map(left=>mouthLinePoint(m,0,left)),p=ends(a),q=ends(b);
+  return p.every((e,i)=>Math.hypot(e.x-q[i]!.x,e.z-q[i]!.z)<ONE_LINE&&e.dir.x*q[i]!.dir.x+e.dir.z*q[i]!.dir.z>.9);
+}
+const ONE_LINE=1.5;
 
 /** The line as it is painted, `row` metres back from the main road's edge, from one side of the lane to the other:
  * marks `mark` metres long with `gap` between them (none: one line all the way). */

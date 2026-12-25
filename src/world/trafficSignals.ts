@@ -13,6 +13,13 @@ import {dividerOf} from './roadLanes';
 
 export type Aspect='green'|'amber'|'red'|'red-amber';
 
+/** Whether a light is for those on another road than this one, going the way of `dir`: this one has a light of its own beside it (a
+ * lane that turns off by itself just at the line). Both were obeyed, and with no green in common a car stood there for good. */
+export function forAnotherRoad(stop:LiveStop,stops:readonly LiveStop[],road:Road,dir:1|-1):boolean{
+  return stop.road!==road&&stops.some(o=>o.road===road&&o.dir===dir&&o.group===stop.group&&Math.hypot(o.x-stop.x,o.z-stop.z)<BESIDE_IT);
+}
+const BESIDE_IT=8;
+
 export interface LiveStop{
   id:string;
   group:string;

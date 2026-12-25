@@ -49,7 +49,7 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Wrexham, Croesnewydd Road, Bradley Road and Ruthin Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:48.1,z:7.5,headingDeg:37},
   through:pts([[93.4,-30.5],[256.5,26.6],[381.2,122.6],[511.2,203.6],[661.1,251.9],[813.1,292],[855.1,380.4],[892.5,482.5],[935.8,505.7],[929.4,535.2],[917.1,613.2],[868,662.6],[786.8,640.8],[723.6,630.7],[605.9,624.3],[438.6,617.9],[293.8,610.5],[148.9,607.3],[4,602.7],[-140.3,590.8],[-161.6,510.2],[-48.4,386.5],[28.7,264.5],[27.4,139.5],[21,98],[-3,-10]]),
-  shifts:[{from:p(202.6,-35.3),to:p(208.6,-24.0),left:-0.6},{from:p(210.9,610.9),to:p(185.9,610.2),left:0.5}],
+  shifts:[{from:p(210.9,610.9),to:p(185.9,610.2),left:0.5}],
   actors:[
     {id:'croesnewydd-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CROESNEWYDD_ROUNDABOUT_CAR)},
     {id:'croesnewydd-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CROESNEWYDD_CROSSING_PEDESTRIAN)},
