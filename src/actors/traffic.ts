@@ -1868,6 +1868,8 @@ export class Traffic implements SimModule{
         // comes; waited for, it would be waiting for this car, and the learner behind it for both.)
         // (Someone on foot dawdling there, eased to meet the learner, is as good as waiting.)
         if(o.speed<(o.halfLength<.5?.5:.1)&&Math.abs((op.x-pos.x)*fwd.z-(op.z-pos.z)*fwd.x)>car.halfWidth+.6)continue;
+        // (Nor someone on foot standing straight ahead, off its way round the bend: South Yardley 1, Pierce Avenue, 240 s.)
+        if(o.halfLength<.5&&o.speed<.5&&this.goesClearOf(d,op,car.halfWidth+.6))continue;
         // (Nor, after a while, one standing at a junction's mouth, waiting for the learner to come: it is gone by, as a
         // parked car is, kept from touching it below.)
         if(o.speed<.1&&d.waited>OTHER_STANDING&&facing<=.3)continue;
@@ -2871,6 +2873,11 @@ export class Traffic implements SimModule{
     return Infinity;
   }
 
+  /** Whether a car's way, known as far as somebody, goes by at least this far from them (metres). */
+  private goesClearOf(d:Driver,p:Vec2,clear:number):boolean{
+    const at=d.car.pose.position,way=this.wayAhead(d,50);
+    return (way.at(-1)?.d??0)>Math.hypot(p.x-at.x,p.z-at.z)+2&&!way.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<clear);
+  }
   /** Whether this car is about to turn off, or go round a bend into its next road, clear of another it now points at. */
   private pastTurn(d:Driver,o:Driver):boolean{
     if(!d.leg.road||!d.upcoming||d.leg.lengths.at(-1)!-d.s>12)return false;

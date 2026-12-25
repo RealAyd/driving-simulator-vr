@@ -123,6 +123,13 @@ const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=3
 /** Nor nearer the learner's car than this (metres): one coming up behind appeared in the mirror a car's length or two off, or
  * on top of the car (Llantrisant 1, Ashford Middlesex 1). */
 const NEARER_CAR=40,DRIVING_ON=1;
+/** Everyday traffic this near the learner's way (metres) is on it. */
+const LEARNER_BESIDE=2.6;
+/** One of the route's own, its moments over, looks this far ahead of its nose for traffic (metres), stops this far short of it, braking so
+ * (m/s2). */
+const BEHIND_REACH=35,BEHIND_GAP=1.5,BEHIND_BRAKE=2.5;
+/** Someone on foot this little on their way (metres) has not set off. */
+const NOT_OFF=.5;
 /** One set going for the challenge after (a cyclist, as the car pulls up, for when it moves off again): due this much
  * later (seconds), for the direction to be heard and the mirrors looked in. */
 const NEXT_SLACK=2.5;
@@ -698,6 +705,15 @@ export class DecisionRunner{
     // (Someone on foot stops in a step: held at the point itself, and only for a car stopping at a line. For one on
     // the move they are paced, not held: let go a moment before the car is there, from standing they would not cover
     // the last of it in time, and the moment would come only once the car had reached the line.)
+    // (Nor off the kerb with an everyday car still between the learner's and them: it stood for them, the learner's behind it, and they
+    // for the learner's, for good. Chesterfield 1, Highfield Road; South Yardley 1, Pierce Avenue.)
+    if(def.kind==='pedestrian'&&!arrived&&x.travelled<KERB_WAIT&&this.oneBetween(s,this.s(place.when.at))){
+      x.pace=0;
+      // (Hardly moved yet: only standing there again, not setting off. A car that had turned in after they did stood there for them. South
+      // Yardley 1, Pierce Avenue.)
+      if(x.travelled<NOT_OFF){x.setTiming(1e9);x.reset();for(const k of [...this.started])if(k.endsWith(`/${def.id}`))this.started.delete(k)}
+      return;
+    }
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
@@ -714,6 +730,46 @@ export class DecisionRunner{
     // least would slide past its point, and the moment would be lost.)
     // (On the move, there as the car is: the car does not wait.)
     x.pace=Math.max(Math.min(def.speed*least,PACE_HOLDABLE),Math.min(def.speed,left/(eta+(place.pause.kind==='moving'?0:PACE_MARGIN)+1e-3)));
+  }
+
+  /**
+   * A road user on wheels whose moments are over goes on as traffic does: no faster than it can stop behind whoever is on its way.
+   * (It kept to its path at its own speed, into the back of a car at red lights: Chesterfield 1, the way out of the Sheffield Road
+   * roundabout.)
+   */
+  private behindTraffic():void{
+    const all=this.scene.traffic?.()??[];
+    if(!all.length)return;
+    for(const a of this.route.actors){
+      const x=this.scene.actor(a.id);
+      if(a.kind==='pedestrian'||!x?.started||x.present===false||!('pace' in x)||x.travelled<=this.lastMark(a.id))continue;
+      const own=a.kind==='cyclist'?.9:HALF_LENGTH,wide=a.kind==='cyclist'?.3:.9,way=samples(x.path,x.travelled+own,x.travelled+own+BEHIND_REACH);
+      for(const q of all){
+        const i=way.findIndex(p=>Math.hypot(p.x-q.x,p.z-q.z)<(q.halfLength??HALF_LENGTH)+.5);
+        if(i<0)continue;
+        // (Its middle that near the way, or its body over it: one in the other lane is no matter.)
+        const from=way[Math.max(0,i-1)]!,to=way[Math.min(way.length-1,i+1)]!,l=Math.hypot(to.x-from.x,to.z-from.z)||1,fx=(to.x-from.x)/l,fz=(to.z-from.z)/l;
+        const cos=Math.sin(q.heading)*fx-Math.cos(q.heading)*fz,reach=Math.abs(cos)*(q.halfWidth??.9)+Math.sqrt(Math.max(0,1-cos*cos))*(q.halfLength??HALF_LENGTH);
+        if(!way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<wide+reach+.2))continue;
+        // (Never quite nothing: that is one held for its moment, which nobody makes room for.)
+        x.pace=Math.min(x.pace??Infinity,Math.max(.01,q.speed*cos+Math.sqrt(2*BEHIND_BRAKE*Math.max(0,i-BEHIND_GAP))));
+      }
+    }
+  }
+  /** How far along its way a road user's last moment is (metres); it has none: 0. */
+  private lastMark(id:string):number{
+    let to=this.lastMarks.get(id);
+    if(to===undefined){to=Math.max(0,...this.route.challenges.flatMap(c=>Object.values(c.place)).filter(p=>p.when?.actor===id).map(p=>this.mark(p)));this.lastMarks.set(id,to)}
+    return to;
+  }
+  private readonly lastMarks=new Map<string,number>();
+
+  /** Whether everyday traffic is on the car's way between it and somewhere further on (path metres), and going on there: not one
+   * waiting at red lights. */
+  private oneBetween(s:number,to:number):boolean{
+    const way=samples(this.path,s+HALF_LENGTH,to);
+    const all=this.scene.traffic?.()??[],atRed=(id:string)=>all.find(o=>o.id===this.queueOf(id).at(-1))?.why==='lights';
+    return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id));
   }
 
   /** At each stop line now at amber: whether the car was too close to stop when it changed (on through). */
@@ -927,6 +983,7 @@ export class DecisionRunner{
       if(c&&!this.released)this.paceFor(c,this.stage,s,car.speed);
       for(const n of this.inHand())if(this.route.challenges.indexOf(n)>this.challenge)this.paceFor(n,n.stages[0]!.id,s,car.speed);
     }
+    this.behindTraffic();
     this.showWaiting();
     this.holdLights();
     // At the end of the route: pulled up at its end, or stood a moment short of it (behind traffic there).
@@ -953,6 +1010,9 @@ export class DecisionRunner{
       if(!this.started.has(key)&&(s>=this.s(st.at)&&!this.tooSoon(ch,st,s)||this.setOffNow(ch,st,s))){
         // (One already set going by another challenge, as a road user that two challenges share, goes on as it is.)
         if([...this.started].some(k=>k.endsWith(`/${st.actor}`))){this.started.add(key);continue}
+        // (Nor someone on foot in front of the everyday car the learner follows, which would stand there for them: once it is by.)
+        const moment=this.route.actors.find(a=>a.id===st.actor)?.kind==='pedestrian'?this.momentOf(ch,st.actor):null;
+        if(moment&&this.oneBetween(s,this.s(moment.place.when!.at)))continue;
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
         const onStart=from&&!this.route.actors.find(a=>a.id===st.actor)?.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)):[];
