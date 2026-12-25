@@ -23,7 +23,7 @@ const wanted=env['CLEAR']?.split(',').map(s=>s.trim()).filter(Boolean)??[];
 const ROUTES=ALL_ROUTES.filter((r,i)=>wanted.includes(r.id)||wanted.includes('all')&&i%parts===part-1);
 const TRAFFIC=+(env['TRAFFIC']??0);
 const COMING=3.5,NEAR=45;
-const GONE_OFF=/\bhad (?:gone (?!by\b|across\b|ahead\b|\.|and\b|clear)|turned (?:in|off)|crossed and gone)/;
+const GONE_OFF=/\bhad (?:gone (?!by\b|across\b|ahead\b|on ahead\b|\.|and\b|clear)|turned (?:in|off)|crossed and gone)/;
 
 (ROUTES.length?describe:describe.skip)('go questions, as they come',()=>{
   for(const route of ROUTES)it(route.id,async()=>{

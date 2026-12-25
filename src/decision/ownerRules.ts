@@ -70,10 +70,13 @@ function whereOnFoot(routeId:string,c:ChallengeDef):ChallengeDef{
 }
 
 /** What is said of a road user just waited for, as the answer turns to go: "had gone off along Wigan Road" was said with it still
- * on the roundabout in front, up to 57 m short of Wigan Road. (One gone the car's own way, "ahead of you", is there to be seen.) */
+ * on the roundabout in front, up to 57 m short of Wigan Road. (One turned into the car's own road, "ahead of you", is there to be seen.) */
 export const HAD_GONE_BY=(t:string):string=>{
-  const m=/\bhad (?:crossed and )?(?:gone(?! by| across| ahead)|turned(?! in(?:to)?\b))((?: [^ .,;:]+)*?)(, off [^.]*)?(?=[.,;:]| and (?:nothing|no one|[A-Z][^.]* was clear)|$)(, (?:ahead of you|up |the way you))?/.exec(t);
-  if(!m||m[3]||!m[2]&&/ ahead of you$/.test(m[1]!))return t;
+  // (The way the car is going itself: on ahead of it, on the roundabout still or off it.)
+  const on=/\bhad gone (?! by| across)(?:(?! and )[^.,;:])*?(?:,? ahead of you(?:, (?:off )?(?:up|down|along|into) [^.;:]*?)?|, the way you are going)(?=[.,;:]| and )/.exec(t);
+  if(on)return `${t.slice(0,on.index)}had gone ${/ahead of you, off /.test(on[0])?'by':'on ahead of you'}${t.slice(on.index+on[0].length)}`;
+  const m=/\bhad (?:crossed and )?(?:gone(?! by| across| ahead)|turned(?! in(?:to)?\b))((?: [^ .,;:]+)*?)(?=[.,;:]| and (?:nothing|no one|[A-Z][^.]* was clear)|$)/.exec(t);
+  if(!m)return t;
   // ("Signal left once you pass it": the road named, as nothing before it is now.)
   const road=/ (?:along|down|up|into|on to|on) ((?:the )?[A-Z].*)$/.exec(m[1]!)?.[1],after=t.slice(m.index+m[0].length);
   return `${t.slice(0,m.index)}had gone by${road?after.replace(/\byou pass it\b/,`you pass ${road}`):after}`;

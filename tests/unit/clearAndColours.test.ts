@@ -21,7 +21,9 @@ describe('a clear question is clear, and a colour is that colour',()=>{
     expect(HAD_GONE_BY('the green car had gone off down Springhill Drive South. Signal left once you pass it, the exit before yours.'))
       .toBe('the green car had gone by. Signal left once you pass Springhill Drive South, the exit before yours.');
     expect(HAD_GONE_BY('The grey car had gone off along York Road and nothing more was coming round.')).toBe('The grey car had gone by and nothing more was coming round.');
-    for(const same of ['the red car had gone off up Sutton Road, the way you are going.','the red car had gone on along Oving Road ahead of you.','the red car had turned into Park Road ahead of you.'])expect(HAD_GONE_BY(same)).toBe(same);
+    for(const ahead of ['off up Sutton Road, the way you are going','on along Oving Road ahead of you','off ahead of you, up Stoneferry Road','on ahead of you'])expect(HAD_GONE_BY(`the red car had gone ${ahead}.`)).toBe('the red car had gone on ahead of you.');
+    expect(HAD_GONE_BY('the red car had gone round ahead of you, off up Purton Road.')).toBe('the red car had gone by.');
+    expect(HAD_GONE_BY('the red car had turned into Park Road ahead of you.')).toBe('the red car had turned into Park Road ahead of you.');
   });
 
   it('everyday cars out of sight take another colour than the one asked about (Basingstoke 1, Brighton Hill: another orange car close by)',async()=>{
