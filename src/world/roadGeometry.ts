@@ -120,7 +120,7 @@ export const nearRoad=(road:Road,x:number,z:number,reach:number)=>{
  */
 const grids=new WeakMap<readonly Road[],{count:number;cells:Map<string,Road[]>}>();
 const GRID=25;
-function roadsNear(roads:readonly Road[],x:number,z:number):readonly Road[]{
+export function roadsNear(roads:readonly Road[],x:number,z:number):readonly Road[]{
   let g=grids.get(roads);
   if(!g||g.count!==roads.length){
     g={count:roads.length,cells:new Map()};
