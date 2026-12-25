@@ -369,7 +369,9 @@ export function zigzagMarks(location:Location,crossing:Location['crossings'][num
 /** Outside a school: its stretch of kerb (yellow zig-zags, SCHOOL KEEP CLEAR) and the road it is on. */
 export interface SchoolFrontage{id:string;road:Road;along:number;
   /** Which side of the centreline (along the road's direction): +1 right, −1 left. */
-  side:1|-1;length:number;name?:string}
+  side:1|-1;length:number;name?:string;
+  /** Nothing painted: a crossing's own markings are on that stretch, and its zig-zags keep it clear. */
+  bare?:true}
 
 /** The road outside each school building (the nearest one passing within 40 m of it). */
 export function schoolFrontages(location:Location):SchoolFrontage[]{
@@ -385,7 +387,9 @@ export function schoolFrontages(location:Location):SchoolFrontage[]{
     const len=roadLength(best.road);
     if(len<40||best.s.along<15||best.s.along>len-15)continue;
     if(out.some(f=>f.road===best!.road&&Math.abs(f.along-best!.s.along)<60))continue;
-    out.push({id:`school-${b.id}`,road:best.road,along:best.s.along,side:best.s.lateral>=0?1:-1,length:Math.min(30,len-30),...(b.name?{name:b.name}:{})});
+    const {road,s:{along}}=best,length=Math.min(30,len-30);
+    const bare=location.crossings.some(c=>c.roadId===road.id&&Math.abs(c.along-along)<length/2+c.width/2+c.giveWayOffset+c.zigzagMarks*2+1);
+    out.push({id:`school-${b.id}`,road,along,side:best.s.lateral>=0?1:-1,length,...(b.name?{name:b.name}:{}),...(bare?{bare}:{})});
   }
   return out;
 }

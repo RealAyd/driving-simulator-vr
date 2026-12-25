@@ -442,6 +442,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     }
   }
   for(const f of schoolFrontages(location)){
+    if(f.bare)continue;
     const half=roadHalfWidth(f.road),y=f.road.surfaceHeight+.012,off=f.side*(half-.35);
     const at=(along:number,lat:number)=>{const p=pointAtAlong(f.road,along);return {x:p.x-p.direction.z*lat,z:p.z+p.direction.x*lat,h:Math.atan2(p.direction.x,-p.direction.z)}};
     // Zig-zags: 1 m legs, 0.4 m across, along the kerb.
