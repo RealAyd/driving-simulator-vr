@@ -251,8 +251,8 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Miller Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-540.3,526.3),
-      starts:[{actor:'miller-pedestrian',at:p(-538.1,525.3),delay:0}],
+      instructAt:p(-543,527.5),
+      starts:[{actor:'miller-pedestrian',at:p(-540.9,526.6),delay:0}],
       endAt:p(-654.9,569.6),
       quiet:[{x:-613,z:553,radius:26}],
       place:{
