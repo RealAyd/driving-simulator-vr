@@ -60,8 +60,8 @@ export interface ChallengeDef extends ChallengeLogic{
   starts:readonly {actor:string;at:Vec2;delay:number}[];
   /** How each stage is set up in the scene. */
   place:Record<string,StagePlace>;
-  /** The challenge is over once the car passes here: the signal cancels itself, as after a turn (not after pulling up:
-   * `selfCancel` false, where cancelling it is the learner's to do). */
+  /** The challenge is over once the car passes here. (The signal goes off by itself before, once the turn is done: signalOff.ts;
+   * not after pulling up, `selfCancel` false, where cancelling it is the learner's to do.) */
   endAt:Vec2;
   /** Background traffic kept out of `quiet` until the car passes here (by default, endAt): a narrow street just past
    * the challenge, with no room to meet traffic. */

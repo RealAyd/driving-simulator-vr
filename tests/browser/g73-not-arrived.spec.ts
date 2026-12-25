@@ -65,3 +65,38 @@ test('G73: a scenario set is not offered in the phone\'s holder, where its quest
   await pick(page,'moving-off');
   await expect(page.locator('#viewer-familiarise')).toBeEnabled();
 });
+
+test('G73: a download that stalls counts as failed: the app opens without the model, and a set says it did not open',async({page})=>{
+  // (Answered never: 20 seconds each.)
+  await page.route(u=>/traffic-car-01-parked/.test(u.pathname),()=>{});
+  await page.goto('./?tiles=0');
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+  await page.route('**/scenes/**',()=>{});
+  await page.click('[data-tab=drive]');
+  await page.evaluate(()=>void (window as any).__drivingPractice.openDecision('lanark-1'));
+  await expect(page.locator('#open-status')).toHaveText(/Could not build this area/,{timeout:40_000});
+  await expect(page.locator('#busy')).toBeHidden();
+});
+
+test('G73: the lists of recorded sentences are asked for by what is in them, so a new release never meets an old list',async({page})=>{
+  const asked:string[]=[];
+  page.on('request',r=>{if(/voice\/.*index\.json/.test(r.url()))asked.push(new URL(r.url()).search)});
+  await page.goto('./?tiles=0');
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
+  expect(asked).toHaveLength(2);
+  for(const q of asked)expect(q).toMatch(/^\?v=[0-9a-f]{8}$/);
+  expect(asked[0]).not.toBe(asked[1]);
+});
+
+test('G73: a browser that will not let the invite link be copied does not end the visit',async({page})=>{
+  await page.addInitScript(()=>{Object.defineProperty(navigator,'share',{value:undefined});Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new DOMException('Write permission denied.','NotAllowedError'))}})});
+  await page.route('**/access.json',r=>r.fulfill({json:{gate:true}}));
+  await page.route('**/api/config',r=>r.fulfill({json:{gate:true,googleClientId:null,appleServicesId:null,appleRedirect:'',packs:[],devCheckout:false}}));
+  await page.route('**/api/me',r=>r.fulfill({json:{signedIn:true,id:'a',email:'a@example.com',balance:1,allowances:{lesson:0,test:0,free:0},starterBought:false,referralCode:'ABCDEF',invited:0,rewarded:0,history:[],trial:{lesson:1,test:1,free:1}}}));
+  await page.goto('./?tiles=0');
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
+  await page.click('#invite-home');
+  await expect(page.locator('#screen-account')).toBeVisible();
+  await page.waitForTimeout(500);
+  await expect(page.locator('#screen-error')).toBeHidden();
+});
