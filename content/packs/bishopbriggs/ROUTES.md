@@ -15,7 +15,7 @@ East along Crosshill Road to the roundabout at its far end, all the way round an
 | 1 | Pedestrian crossing (lights): Crosshill Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 2 | Pull up on Crosshill Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 4 | Roundabout, left (first exit): Crosshill Road at the Cole Road roundabout | A white car from the right | Mirrors, signal left; look right, give way; look right, go |
+| 4 | Roundabout, ahead: Crosshill Road at the Cole Road roundabout | A white car from the right | Interior mirror, no signal; look right, give way; look right, go |
 | 5 | Traffic lights, ahead: Crosshill Road at the works entrance | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
 | 6 | Roundabout, right: Crosshill Road at the Cadder Roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 7 | Pedestrian stepping out: Kirkintilloch Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |

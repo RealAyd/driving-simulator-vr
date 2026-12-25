@@ -122,9 +122,8 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'ballykeel-roundabout',
-      turn:'left',
-      title:'Roundabout, turn left (first exit)',
-      where:'Larne Road Link at the Ballykeel Roundabout, the first exit, on to Larne Road Link',
+      title:'Roundabout, ahead (first exit)',
+      where:'Larne Road Link at the Ballykeel Roundabout, ahead on to Larne Road Link',
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(277.7,94.8),
       starts:[{actor:'ballykeel-roundabout-car',at:p(277.7,94.8),delay:0}],
@@ -138,17 +137,20 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach: you are taking the first exit.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
+              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
+              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

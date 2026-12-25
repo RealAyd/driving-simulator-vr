@@ -21,7 +21,7 @@ Departure 55.48148, -4.60259; return 55.48004, -4.60364.
 | 4 | Traffic lights, ahead: Marchfield Road at Heathfield Road (55.48332, -4.61841) | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
 | 5 | Pull up on Heathfield Road (55.48120, -4.61049) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 6 | Move off (55.48119, -4.61045) | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 7 | Roundabout, left (first exit): Heathfield Road at the Heathfield roundabout (55.47829, -4.59949) | A blue car from the right | Mirrors, signal left; look right, give way; look right, go |
+| 7 | Roundabout, ahead: Heathfield Road at the Heathfield roundabout (55.47829, -4.59949) | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
 | 8 | Right turn across oncoming traffic: Heathfield Road into Boundary Road (55.47934, -4.60404) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
 **The mix.** Emerging right (1), a signal crossing (2), right turns across traffic (3, 8), traffic lights ahead (4), the pull-up and move-off pair (5, 6) and a large roundabout (7). Not here: a mini-roundabout (none on the way) and emerging left. The way goes round Liberator Roundabout to turn back, so it passes the Heathfield roundabout twice.
