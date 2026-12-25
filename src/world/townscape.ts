@@ -528,6 +528,7 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
   }
   spaces.sort((a,b)=>a.turn-b.turn);
   const models=kerbCarModels(),count=new Map<string,number>();
+  const standing:KerbFootprint[]=out.cars.map(c=>{const size=parkedSize(CAR_MODELS[c.model]);return {x:c.x,z:c.z,heading:c.heading,halfWidth:size.width/2,halfLength:size.length/2}});
   for(const [i,s] of spaces.entries()){
     const key=`${Math.floor(s.x/SQUARE)},${Math.floor(s.z/SQUARE)}`,here=count.get(key)??0;
     if(here>=CARS_A_SQUARE)continue;
@@ -536,9 +537,22 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
     // (Its corners too: a space mapped up to a wall is no place for a long car.)
     const f={x:Math.sin(heading)*size.length/2,z:-Math.cos(heading)*size.length/2},r={x:-f.z*size.width/size.length,z:f.x*size.width/size.length};
     if([-1,0,1].some(i=>[-1,1].some(j=>inBuilding({x:s.x+f.x*j+r.x*i,z:s.z+f.z*j+r.z*i},0))))continue;
+    // (Nor where another stands: two car parks mapped over one another, a row of spaces across a yard's. Northallerton 1.)
+    const box={x:s.x,z:s.z,heading,halfWidth:size.width/2,halfLength:size.length/2};
+    if(standing.some(o=>Math.hypot(o.x-box.x,o.z-box.z)<7&&boxesMeet(o,box)))continue;
+    standing.push(box);
     out.cars.push({id:`park-car-${i}`,model,colour:PARKED_CAR_COLOURS[(h>>>5)%PARKED_CAR_COLOURS.length]!,x:s.x,z:s.z,heading,y:-.004});
     out.colliders.push({id:`park-car-${i}`,kind:'parked-vehicle',position:{x:s.x,z:s.z},headingDeg:heading*180/Math.PI,size:{width:size.width*.9,depth:size.length,height:size.height},occludes:true,shape:'box'});
   }
+}
+
+/** Whether two cars stand in one another (their sides may as good as touch). */
+export function boxesMeet(a:KerbFootprint,b:KerbFootprint):boolean{
+  const axes=(h:number)=>[{x:Math.sin(h),z:-Math.cos(h)},{x:Math.cos(h),z:Math.sin(h)}] as const;
+  return [...axes(a.heading),...axes(b.heading)].every(n=>{
+    const reach=(c:KerbFootprint)=>{const [f,r]=axes(c.heading);return c.halfLength*Math.abs(f.x*n.x+f.z*n.z)+c.halfWidth*Math.abs(r.x*n.x+r.z*n.z)};
+    return reach(a)+reach(b)-Math.abs((a.x-b.x)*n.x+(a.z-b.z)*n.z)>.1;
+  });
 }
 
 /** A car parked at the kerb as other road users must pass it: where, which way, and its half-size (metres). */
