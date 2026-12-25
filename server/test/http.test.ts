@@ -1,9 +1,9 @@
 import {createServer,type Server} from 'node:http';
 import type {AddressInfo} from 'node:net';
-import {afterAll,beforeAll,describe,expect,it} from 'vitest';
+import {afterAll,beforeAll,describe,expect,it,vi} from 'vitest';
 import {loadConfig} from '../src/config.js';
 import {handler,readSession} from '../src/http.js';
-import {OutboxMailer,fakeIdentities,fakeStripe} from '../src/providers.js';
+import {OutboxMailer,fakeIdentities,fakeStripe,resendMailer} from '../src/providers.js';
 import {Service} from '../src/service.js';
 import {MemoryStore} from '../src/store.js';
 
@@ -125,5 +125,16 @@ describe('the API over HTTP',()=>{
     expect((await c('/api/me')).json).toMatchObject({signedIn:true,email:'link@example.com'});
     const again=await client()(`/api/auth/email/verify?token=${token}`);
     expect(again.headers.get('location')).toBe('https://staging.example/?signin=expired');
+  });
+});
+
+describe('sending an email',()=>{
+  it('waits ten seconds for the email service, then fails as a refused one does',async()=>{
+    const limit=vi.spyOn(AbortSignal,'timeout').mockImplementation(()=>AbortSignal.abort(new Error('timed out')));
+    const asked=vi.spyOn(globalThis,'fetch').mockImplementation((_,o)=>new Promise((ok,no)=>{if(o?.signal?.aborted)no(o.signal.reason);else setTimeout(()=>ok(new Response('{}')),50)}));
+    try{
+      await expect(resendMailer(config).send({to:'a@example.com',subject:'s',text:'t',html:'t'})).rejects.toThrow('timed out');
+      expect(limit).toHaveBeenCalledWith(10_000);
+    }finally{limit.mockRestore();asked.mockRestore()}
   });
 });
