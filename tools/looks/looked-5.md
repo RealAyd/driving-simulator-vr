@@ -1,6 +1,6 @@
 # Fifty Routes Looked at, Every Question (looks-5)
 
-25 December 2026, `claude/looks-q5` from `claude/realism` at `da2b7a8`. 801 questions: 682 right, 62 mended, 57 left (a question mended in one thing and left in another counts as mended). "Left" is for the code, or for a map file; the causes are below. What was known already (two stop lines, roundabouts without signs, knots of cars, walls without windows, women in black) is not listed.
+25 December 2026, `claude/looks-q5` from `claude/realism` at `da2b7a8`. 801 questions: 678 right, 60 mended, 63 left (a question mended in one thing and left in another counts as mended). "Left" is for the code, or for a map file; the causes are below. What was known already (two stop lines, roundabouts without signs, knots of cars, walls without windows, women in black) is not listed.
 
 Grantown-on-Spey 1, Islay 1 and Wick 1 are held: nothing in the app opens them. They were looked at in a build on this machine that does.
 
@@ -33,7 +33,7 @@ Grantown-on-Spey 1, Islay 1 and Wick 1 are held: nothing in the app opens them. 
 | wood-green-london-2 | 16 | 15 |  | 16 zig-zags painted across the zebra; scenarios 4 and 5 are 291 m apart, as they were |
 | ashfield-1 | 16 | 15 |  | 13 name plate over the blue car |
 | banff-1 | 16 | 9 | 1 at the kerb; 3, 5 hidden by a house and a parked car; 11, 12 a stop line called a give way line | 9, 10 the line painted across the way out, not the car's way in |
-| berwick-on-tweed-1 | 16 | 12 | 1, 2 named a roundabout already passed; 1 at the kerb | 3, 15 name plate over the car |
+| berwick-on-tweed-1 | 16 | 12 | 1 at the kerb | 2 the words name a roundabout already passed; 3, 15 name plate over the car |
 | bristol-kingswood-1 | 16 | 14 |  | 1, 7 name plate over the car |
 | canterbury-1 | 16 | 13 | 3, 9 at the kerb | 3, 4 the words name a roundabout already passed: the way needs them |
 | chippenham-1 | 16 | 12 | 3, 13, 15 at the kerb | 11 name plate over the grey car |
@@ -41,21 +41,21 @@ Grantown-on-Spey 1, Islay 1 and Wick 1 are held: nothing in the app opens them. 
 | eastbourne-1 | 16 | 13 | 3, 11 at the kerb | 13 name plate over the grey car |
 | forfar-1 | 16 | 16 |  |  |
 | gosforth-1 | 16 | 13 | 3 at the kerb | 9 name plate over the car; 12 someone faces the road |
-| hexham-1 | 16 | 13 | 9, 13 at the kerb; 13, 14 named a mini-roundabout already passed |  |
+| hexham-1 | 16 | 11 | 9, 13 at the kerb | 14 the words name a mini-roundabout already passed; 11, 12 said just before another mini-roundabout |
 | leeds-colton-mill-1 | 16 | 14 |  | 1 name plate over the white car; 4 a bus fills a third of the picture |
 | llanelli-1 | 16 | 11 | 13 at the kerb | 1, 2 name plate over the car; 1, 2, 9, 10 water up to a house wall and the pavement |
 | newport-gwent-1 | 16 | 11 | 3, 9, 13 at the kerb | 1 name plate over the white car; 8 the camera far off to the side, half the picture grass |
 | nottingham-chilwell-1 | 16 | 15 | 13 at the kerb |  |
 | peterhead-1 | 16 | 16 |  |  |
 | pwllheli-1 | 16 | 13 | 11, 13 at the kerb | 12 the near light is hidden by the back of another |
-| sale-1 | 16 | 14 | 5 at the kerb | 3 the red light behind a walker |
+| sale-1 | 16 | 13 | 5 at the kerb | 3 the red light behind a walker; 13 the direction is said 0.7 s before the question: 40 m earlier it would be under 300 m from the scenario before |
 | stoke-on-trent-newcastle-under-lyme-1 | 16 | 13 | 11 at the kerb | 5, 6 torn edges of grass and pavement between two mouths |
 | thurso-1 | 16 | 15 |  | 15 a lamp post down the middle of the picture |
 | worthing-1 | 16 | 13 | 11, 13 at the kerb | 12 a lamp post near the camera |
 | grantown-on-spey-1 | 16 | 15 |  | 12 name plate over the car |
 | islay-island-1 | 16 | 12 | 11 behind a lamp post | 10 a roof fills half the picture and covers the car; 15, 16 no give way line |
 | pontefract-2 | 14 | 10 | 9, 10 the car waited 13 m short of the line; 6 stopped 0.85 m from the kerb | 1 the white car asked about is out of the picture |
-| wick-1 | 16 | 15 | 15 at the kerb |  |
+| wick-1 | 16 | 14 | 15 at the kerb | 1 the white car comes along the A99, the words say North Road |
 
 Also mended, words only: the line under the examiner's words gave a speed ("On Colorado Way at 40 mph") while the car was doing 10 to 25 mph, often much less than it said. The speed is gone from all of them on these fifty (17 files). The same words stand on other routes.
 
@@ -153,10 +153,16 @@ Likely: the pavement round each mouth is cut on its own (`roadGround.ts`).
 
 One instruction covers the roundabout and the crossing after it, and it is still on the screen at the crossing. The way needs it said; the screen could drop what is done.
 
-4 places: canterbury-1 3 `watling-zebra/approach` p(-346.7,-334.6); canterbury-1 4 `watling-zebra/clear` p(-384.2,-359.6); dumfries-1 9 `lockerbie-pedestrian/approach` p(-206.5,-370.9); dumfries-1 10 `lockerbie-pedestrian/held` p(-167.2,-378.7).
+6 places: canterbury-1 3 `watling-zebra/approach` p(-346.7,-334.6); canterbury-1 4 `watling-zebra/clear` p(-384.2,-359.6); dumfries-1 9 `lockerbie-pedestrian/approach` p(-206.5,-370.9); dumfries-1 10 `lockerbie-pedestrian/held` p(-167.2,-378.7); berwick-on-tweed-1 2 `northumberland-crossing/clear` p(38.5,-137.2); hexham-1 14 `station-zebra/clear` p(939.4,183.4).
 
 ### Someone in the crowd faces a road with no crossing
 
 As in `FINDINGS.md` 3: one is left.
 
 1 places: gosforth-1 12 `sandy-lights/clear` p(-814.5,190.2).
+
+### A direction said too late
+
+`word_checks.mjs` asks for it at p(441.8,-396.5); there the scenario starts 238 m after the one before. The pull-up and moving off before it would have to move back too.
+
+1 places: sale-1 13 `wardle-lights/approach` p(377.4,-429.9).
