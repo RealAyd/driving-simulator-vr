@@ -39,7 +39,7 @@ export const EDINBURGH_CURRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
   briefing:'Edinburgh (Currie): Lanark Road West and Curriehill Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-1.85,z:13,headingDeg:98},
   through:pts([[190,150],[100,350],[-150,430],[-330,300],[-250,85],[-70,200],[100,350],[190,150],[40,25]]),
-  shifts:[{from:p(-90.4,84.9),to:p(-84.9,109.3),left:0.5},{from:p(-152.7,28.1),to:p(-138.4,23.8),left:-1},{from:p(-124.1,19.7),to:p(-120.1,18.5),left:0.5},{from:p(-96.0,47.4),to:p(-94.6,59.3),left:0.62}],
+  shifts:[{from:p(-90.4,84.9),to:p(-84.9,109.3),left:0.5},{from:p(-152.7,28.1),to:p(-138.4,23.8),left:-1},{from:p(-124.1,19.7),to:p(-120.1,18.5),left:0.5},{from:p(-96.0,47.4),to:p(-94.6,59.3),left:0.62},{from:p(-85.3,24.2),to:p(-90.6,31.2),left:-0.9}],
   actors:[
     {id:'bryce-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BRYCE_PEDESTRIAN)},
     {id:'lanark-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LANARK_CAR)},
