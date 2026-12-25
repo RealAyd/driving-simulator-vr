@@ -40,7 +40,7 @@ function toRoad(path:readonly Vec2[],at:Vec2,inRoad:(p:Vec2)=>boolean):number{
 
 /** Seen on the move, someone on foot to be waited for sets off this far back from the road, and is this far out in it when the
  * question comes (metres; less than STEPPED_OFF, and the question may come MARK_NEAR (runner.ts) before that). */
-const AT_KERB=.6,STEPPING_OFF=1.4;
+const AT_KERB=.6,STEPPING_OFF=1.2;
 const STEP=.1;
 
 /**
