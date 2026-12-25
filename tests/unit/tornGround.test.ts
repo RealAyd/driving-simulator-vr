@@ -77,13 +77,15 @@ describe('the ground is not torn',()=>{
     expect(bad.length,bad.slice(0,5).join('; ')).toBeLessThan(4);
   });
   it('a corner\'s curve touches both kerbs: none stands out where a slip road leaves (Wolverhampton, Birmingham New Road)',async()=>{
-    const l=await place('wolverhampton-route-1'),at={x:-278.9,z:991};
-    const curves=kerbCorners(l).filter(c=>Math.hypot(c.at.x-at.x,c.at.z-at.z)<8);
-    expect(curves.length).toBeGreaterThan(0);
-    // How far each end of a curve is from the kerb of the road it runs into.
-    const off=(p:Vec2)=>Math.min(...l.roads.map(r=>Math.abs(sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r))));
-    for(const c of curves)for(const p of [c.arc[0]!,c.arc.at(-1)!])expect(off(p),`${p.x.toFixed(1)}, ${p.z.toFixed(1)}`).toBeLessThan(.1);
-  });
+    const l=await place('wolverhampton-route-1');
+    const curves=kerbCorners(l);
+    expect(curves.length).toBeGreaterThan(100);
+    // How far each end of a curve is from the kerb of the road (or the mini-roundabout) it runs into.
+    const off=(p:Vec2)=>Math.min(...l.roads.map(r=>Math.abs(sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r))),...l.junctions.map(j=>Math.abs(Math.hypot(p.x-j.position.x,p.z-j.position.z)-j.radius)));
+    const out:string[]=[];
+    for(const c of curves)for(const p of [c.arc[0]!,c.arc.at(-1)!])if(off(p)>.1)out.push(`${p.x.toFixed(1)}, ${p.z.toFixed(1)}: ${off(p).toFixed(2)}`);
+    expect(out).toEqual([]);
+  },30_000);
   it('no central reservation beside a road whose other half is past another road (Folkestone, Augusta Gardens)',async()=>{
     const l=await place('folkestone-route-1'),g=near(l,{x:248.8,z:124.4},4);
     expect(kinds(g,248.8,124.4).has('grass')).toBe(false);
