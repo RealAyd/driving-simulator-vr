@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Daedalus Drive. They are red.'}},
   'stubbington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-799.5,-796.3)},when:{actor:'stubbington-roundabout-car',at:p(-773.9,-793.9)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'gosport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-301.1,-454.1)},lights:'red',when:{actor:'gosport-crossing-pedestrian',at:p(-252.1,-450.3)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
+  'gosport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-297,-453.6)},lights:'red',when:{actor:'gosport-crossing-pedestrian',at:p(-252.9,-445.8)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Gosport Road, the crossing just ahead.'}},
   'daedalus-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(122.8,-471.1)},when:{actor:'daedalus-way-roundabout-car',at:p(146.4,-469.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
@@ -352,8 +352,9 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     },
     {
       id:'daedalus-way-roundabout',
-      title:'Roundabout, ahead (second exit)',
-      where:'Gosport Road at the Daedalus Way roundabout, ahead on to Gosport Road',
+      turn:'right',
+      title:'Roundabout, right (second exit)',
+      where:'Gosport Road at the Daedalus Way roundabout, right on to Gosport Road',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(57.0,-434.6),
       starts:[{actor:'daedalus-way-roundabout-car',at:p(57.0,-434.6),delay:0}],
@@ -367,20 +368,17 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: the second exit is past straight ahead.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

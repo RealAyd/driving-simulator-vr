@@ -304,7 +304,7 @@ export const SPEKE_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(-445.4,143.1),
       quiet:[{x:-433,z:149,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-406.6,167.8)},when:{actor:'york-pedestrian',at:p(-435.9,154.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-406.6,167.8)},when:{actor:'york-pedestrian',at:p(-434.2,151.6)},frame:{yaw:0,pitch:28},
           state:'On York Street.'},
         held:{pause:{kind:'stop',at:p(-416.6,161.2)},when:{actor:'york-pedestrian',at:p(-429.9,144.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

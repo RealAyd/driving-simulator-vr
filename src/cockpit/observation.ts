@@ -55,6 +55,9 @@ export class ObservationTracker implements SimModule{
     }
   }
 
+  /** How long the view has rested on a target, up to now (seconds; 0 when it is elsewhere). */
+  rested(id:string):Seconds{return this.dwell.get(id)??0}
+
   reset():void{
     this.dwell.clear();
     this.reported.clear();

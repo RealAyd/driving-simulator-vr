@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line at the end of Parc Tŷ Glas.'}},
   'heol-hir-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(74.5,-341.4)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Heol Hir roundabout.'}},
-  'avenue-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(452.3,-148.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(423.6,-143.4)},frame:{yaw:0,pitch:52,shift:-6},
+  'avenue-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(452.3,-148.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(423.5,-144.7)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Tŷ Glas Avenue, the crossing just ahead, at red.'}},
   'parc-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-54.1,-86.1)},when:{actor:'parc-pedestrian',at:p(-58.8,-78)},panel:'right',frame:{yaw:-20,pitch:40,shift:-3},
     state:'Slowed to turn into Parc Tŷ Glas.'}},

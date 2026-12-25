@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'baldock-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(236.1,256.9)},when:{actor:'baldock-car',at:p(213.9,276.9)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Jackmans Place, at the edge of Baldock Road.'}},
-  'baldock-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-262.3,605.2)},lights:'red',when:{actor:'baldock-crossing-pedestrian',at:p(-299.8,627.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'baldock-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-262.3,605.2)},lights:'red',when:{actor:'baldock-crossing-pedestrian',at:p(-301.1,623.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Baldock Road, the crossing just ahead.'}},
   'norton-way-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-539.2,713.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Baldock Road. They are red.'}},

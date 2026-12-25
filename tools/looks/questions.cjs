@@ -1,7 +1,7 @@
 // A picture of every question of a Scenarios route at the moment it is asked, on sheets to be looked at, and what the app
 // knew at that moment as a line of JSON each. How to run it and what to look for: README.md.
 //   NODE_PATH=$(npm root -g) node tools/looks/questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario,scenario]
-//     [--phone=side] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0]
+//     [--phone=side] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0] [--longest=150]
 const {chromium}=require('playwright');const {spawn}=require('child_process');
 const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync}=require('fs');const {join,resolve}=require('path');
 const o={},ids=[];
@@ -14,7 +14,7 @@ const ROOT=resolve(__dirname,'../..'),VIDEO=join(ROOT,'tools/video'),out=resolve
 const LYING=o.phone==='side',[W,H,ACROSS,ROWS,CUT]=LYING?[844,390,2,3,1]:[432,768,3,2,.75],SCALE=LYING?1:1.25;
 /** The drive between questions: this much time at a step (ms), and no longer than this for one scenario (s; tried twice, the
  * traffic different the second time). */
-const STEP=200,LONGEST=150;
+const STEP=200,LONGEST=+(o.longest??150);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),say=(id,...a)=>console.log(new Date().toISOString().slice(11,19),id,...a);
 const HIDE=`#hud,body>*:not(#sim-canvas):not(:has(#sim-canvas)){visibility:hidden!important}#hud *{visibility:hidden!important}`;
 

@@ -20,8 +20,13 @@ for(const [first,second] of [['salisbury-1','salisbury-2'],['brentwood-1','brent
   await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
   const before=await open(page,first);
   expect(before).not.toEqual(alone);
+  // (The same set again, as from "Try again": its streets stand, there is nothing to wait for.)
+  const builds=await read(page,'builds()');
+  expect(await open(page,first)).toEqual(before);
+  expect(await read(page,'builds()')).toBe(builds);
   if(first==='brentwood-1')expect([before.van,alone.van]).toEqual([expect.any(String),null]);
   expect(await open(page,second)).toEqual(alone);
+  expect(await read(page,'builds()')).toBe(builds+1);
 });
 
 // Three sets of a centre with ten, one after another in one page: each with its own streets, parked vehicles and title.

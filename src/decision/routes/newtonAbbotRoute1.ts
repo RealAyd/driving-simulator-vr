@@ -25,7 +25,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'torquay-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(8.9,300.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Brunel Road. They are red.'}},
-  'station-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-174.7,-19.3)},when:{actor:'zebra-pedestrian',at:p(-177.7,-69.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'station-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-174.5,-37.4)},when:{actor:'zebra-pedestrian',at:p(-177.7,-69.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Station Road, the crossing just ahead.'}},
   'chapel-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-366.7,-171.5)},when:{actor:'queen-car',at:p(-403.7,-176.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Queen Street to turn right into Chapel Road.'}},
@@ -259,7 +259,7 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-30.6,-336.6),
       quiet:[{x:-164,z:-214,radius:16},{x:-20,z:-307,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-10.5,-255.4)},when:{actor:'quay-pedestrian',at:p(-25.4,-305.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-11.3,-263.2)},when:{actor:'quay-pedestrian',at:p(-23.7,-305.8)},frame:{yaw:0,pitch:28},
           state:'On Quay Road.'},
         held:{pause:{kind:'stop',at:p(-15.4,-286.9)},when:{actor:'quay-pedestrian',at:p(-15.7,-308.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

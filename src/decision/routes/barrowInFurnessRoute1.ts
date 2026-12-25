@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'cheltenham-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(724.1,-239.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Cheltenham Street. They are red.'}},
-  'abbey-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(581.9,11.7)},lights:'red',when:{actor:'abbey-crossing-pedestrian',at:p(556.3,49.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'abbey-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(581.9,11.7)},lights:'red',when:{actor:'abbey-crossing-pedestrian',at:p(553.7,47.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Abbey Road, the crossing just ahead.'}},
   'ramsden-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(62.2,509.4)},when:{actor:'ramsden-zebra-pedestrian',at:p(32.7,547.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Abbey Road, the crossing just ahead.'}}

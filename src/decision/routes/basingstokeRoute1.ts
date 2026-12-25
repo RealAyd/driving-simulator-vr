@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Sullivan Road, at the edge of Hatch Warren Way.'}},
   'woods-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(191.8,744.8)},when:{actor:'woods-lane-ring-car',at:p(170.0,742.1)},frame:{yaw:-65,pitch:16},
     state:'At the give way line of the roundabout.'}},
-  'brighton-way-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-202.8,-4.8)},lights:'red',when:{actor:'brighton-way-crossing-pedestrian',at:p(-176.3,-39.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'brighton-way-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-202.8,-4.8)},lights:'red',when:{actor:'brighton-way-crossing-pedestrian',at:p(-174.1,-36.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Brighton Way, the crossing just ahead.'}},
   'brighton-hill-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-16.8,-22.3)},when:{actor:'brighton-hill-car',at:p(15.3,-6.3)},frame:{yaw:-10,pitch:30,shift:-4},
     state:'Waiting on Sullivan Road to turn right into Brighton Hill.'}}
@@ -133,7 +133,7 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(617.6,-232.0),
       quiet:[{x:364,z:-439,radius:26},{x:290,z:-409,radius:24},{x:330,z:-436,radius:22},{x:420,z:-414,radius:24},{x:448,z:-402,radius:24},{x:578,z:-351,radius:20},{x:629,z:-296,radius:24},{x:628,z:-264,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(305.6,-427.7)},when:{actor:'sullivan-pedestrian',at:p(365.1,-444.5)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(305.6,-427.7)},when:{actor:'sullivan-pedestrian',at:p(364,-440.4)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Sullivan Road.'},
         held:{pause:{kind:'stop',at:p(343.7,-438.8)},when:{actor:'sullivan-pedestrian',at:p(362.1,-433.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

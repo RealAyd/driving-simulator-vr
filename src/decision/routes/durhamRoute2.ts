@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the Lowes Barn Bank lights on green, turning left. Someone is on the crossing in Lowes Barn Bank.'}},
   'stone-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101.3,-1713.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stone Bridge roundabout.'}},
-  'whitfield-left':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-589.7,532)},when:{actor:'whitfield-pedestrian',at:p(-581.5,560.5)},frame:{yaw:30,pitch:44,shift:4},
+  'whitfield-left':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-589.7,532)},when:{actor:'whitfield-pedestrian',at:p(-581.5,562)},frame:{yaw:30,pitch:44,shift:4},
     state:'On St. John\'s Road, Whitfield Court ahead on the left. Someone is crossing its mouth.'}}
 };
 
@@ -69,7 +69,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Behind the car along the A690, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // Along St. John's Road's footway, across the mouth of Whitfield Court in front of the car.
-    {id:'whitfield-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-581.5,558.5],[-581.5,568.5]])}
+    {id:'whitfield-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-581.5,560.4],[-581.5,568.5]])}
   ],
   challenges:[
     {
@@ -141,7 +141,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The entry, the ring to the right, where the black car comes round from the A167 south, and the A167 north.
       quiet:[{x:866,z:1770,radius:14},{x:878,z:1800,radius:16},{x:880,z:1830,radius:16},{x:880,z:1740,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(732,1818.4)},frame:{yaw:0,pitch:22},state:'On Browney Lane at 60 mph, the A167 roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(732,1818.4)},frame:{yaw:0,pitch:22},state:'On Browney Lane, the A167 roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(854.2,1769.2)},when:{actor:'browney-car',at:p(863,1786)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(854.2,1769.2)},when:{actor:'browney-car',at:p(882.7,1732.7)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -274,7 +274,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, the crossing in Lowes Barn Bank, and Lowes Barn Bank just past it.
       quiet:[{x:610,z:-1678,radius:14},{x:596,z:-1681,radius:8},{x:578,z:-1676,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(609.2,-1576.3)},frame:{yaw:0,pitch:22},state:'On the A167 at 40 mph, the Lowes Barn Bank lights ahead on green.'},
+        approach:{pause:{kind:'moving',at:p(609.2,-1576.3)},frame:{yaw:0,pitch:22},state:'On the A167, the Lowes Barn Bank lights ahead on green.'},
         line:{pause:{kind:'stop',at:p(603,-1679.1)},when:{actor:'lowes-pedestrian',at:p(596.6,-1677.5)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Turning into Lowes Barn Bank, the crossing just ahead.'},
         clear:{pause:{kind:'stop',at:p(603,-1679.1)},when:{actor:'lowes-pedestrian',at:p(596.6,-1682.5)},frame:{yaw:0,pitch:30},
@@ -340,7 +340,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // A690 and Neville's Cross Bank junction just before it.
       quiet:[{x:106,z:-1706,radius:14},{x:85,z:-1722,radius:16},{x:100,z:-1680,radius:14},{x:150,z:-1748,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(191.1,-1732.4)},frame:{yaw:0,pitch:22},state:'On Lowes Barn Bank at 30 mph, the Stone Bridge roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(191.1,-1732.4)},frame:{yaw:0,pitch:22},state:'On Lowes Barn Bank, the Stone Bridge roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101.3,-1713.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101,-1686.4)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -406,7 +406,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the A690 behind it.
       quiet:[{x:-108,z:-1455,radius:34},{x:-80,z:-1476,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-86.9,-1470.5)},frame:{yaw:-15,pitch:28},state:'On the A690 at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-86.9,-1470.5)},frame:{yaw:-15,pitch:28},state:'On the A690.'},
         stopped:{pause:{kind:'stop',at:p(-107.8,-1455)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -516,7 +516,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-584,z:563,radius:12},{x:-590,z:540,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-593.7,502.3)},frame:{yaw:0,pitch:22},state:'On St. John\'s Road, Whitfield Court ahead on the left.'},
-        line:{pause:{kind:'stop',at:p(-587.5,551.9)},when:{actor:'whitfield-pedestrian',at:p(-581.5,560.5)},panel:'right',frame:{yaw:30,pitch:30},
+        line:{pause:{kind:'stop',at:p(-587.5,551.9)},when:{actor:'whitfield-pedestrian',at:p(-581.5,562)},panel:'right',frame:{yaw:30,pitch:30},
           state:'At the mouth of Whitfield Court, someone crossing it.'},
         clear:{pause:{kind:'stop',at:p(-587.5,551.9)},when:{actor:'whitfield-pedestrian',at:p(-581.5,566.5)},frame:{yaw:30,pitch:30},
           state:'Still waiting to turn into Whitfield Court.'}

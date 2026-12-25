@@ -34,11 +34,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'queen-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(71.6,-490.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Liquorpond Street. They are red.'}},
-  'market-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(433.8,-790.6)},panel:'right',when:{actor:'market-zebra-pedestrian',at:p(455.1,-771.5)},frame:{yaw:0,pitch:44,shift:4},
+  'market-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(433.8,-790.6)},panel:'right',when:{actor:'market-zebra-pedestrian',at:p(453.4,-770.5)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Market Place, the crossing round the bend to the right.'}},
   'london-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.0,516.9)},when:{actor:'london-road-roundabout-car',at:p(188.7,493.6)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'spalding-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(159.6,424.0)},lights:'red',panel:'right',when:{actor:'spalding-crossing-pedestrian',at:p(141.7,385.3)},frame:{yaw:0,pitch:44,shift:4},
+  'spalding-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(159.6,424)},lights:'red',panel:'right',when:{actor:'spalding-crossing-pedestrian',at:p(143.6,384.6)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Spalding Road, the crossing just ahead.'}}
 };
 

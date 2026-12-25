@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Southampton Road. They are red.'}},
   'southampton-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-129.2,-553.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Southampton Road. They are red.'}},
-  'southampton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(208.8,-600.4)},lights:'red',when:{actor:'southampton-crossing-pedestrian',at:p(249.2,-600.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'southampton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(208.8,-600.4)},lights:'red',when:{actor:'southampton-crossing-pedestrian',at:p(249.2,-599.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Southampton Road, the crossing just ahead.'}},
   'northern-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(732.3,311.4)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(720.9,352.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Northern Road, the crossing just ahead.'}},
@@ -125,7 +125,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-402.3,-469.2),
       quiet:[{x:-582,z:-528,radius:44},{x:-438,z:-485,radius:32}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-656.4,-544.8)},when:{actor:'compass-pedestrian',at:p(-600.0,-533.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-644.1,-541.4)},when:{actor:'compass-pedestrian',at:p(-600.3,-531.5)},frame:{yaw:0,pitch:28},
           state:'On Compass Road.'},
         held:{pause:{kind:'stop',at:p(-616.0,-534.2)},when:{actor:'compass-pedestrian',at:p(-600.9,-526.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
