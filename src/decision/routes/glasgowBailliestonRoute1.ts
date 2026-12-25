@@ -64,8 +64,8 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   // cyclist to pass).
   shifts:[
     // Out from the bollards on the splitter islands' noses: into and out of the Springhill Parkway roundabout, and into
-    // the Rhindmuir Road loop (the car's line ran down the middle); out of the roundabout clear of the corner's kerb first.
-    {from:p(-124.3,-277.5),to:p(-140.2,-276.9),left:.8},{from:p(-168.4,-267),to:p(-172.6,-272.2),left:-1.1},{from:p(-173.8,-272.3),to:p(-178.8,-272.1),left:1.1},
+    // the Rhindmuir Road loop (the car's line ran down the middle); out of the roundabout clear of the corner's kerb first. Wide before the sharp bends, as the car cuts them.
+    {from:p(-124.3,-277.5),to:p(-140.2,-276.9),left:.8},{from:p(-168.4,-267),to:p(-172.6,-272.2),left:-1.1},{from:p(-173.8,-272.3),to:p(-178.8,-272.1),left:1.1},{from:p(-156.7,-264),to:p(-165.7,-265.6),left:-1.4},{from:p(299.7,-268.4),to:p(294,-276.2),left:-.9},{from:p(553.1,60.1),to:p(550.5,55.9),left:-1.4},
     {from:p(555.8,76.8),to:p(558.8,64.2),left:.3},
     {from:p(373,-63),to:p(362.5,-90),left:.5},
     {from:p(553.5,58),to:p(549.5,52),left:-.9},{from:p(547.5,50.8),to:p(532,49.6),left:.6},{from:p(331.5,-254.2),to:p(318,-266.5),left:.6},{from:p(298.9,-268.9),to:p(291,-281.4),left:-.5},{from:p(286,-282.1),to:p(276,-283.5),left:1}],

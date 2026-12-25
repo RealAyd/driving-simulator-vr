@@ -62,7 +62,7 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[113,115],[140,63],[200,115],[260,265],[330,355],[240,420],[115,420],[65,139],[-20,-25],[-270,-35],[-300,-285],[-210,-425],[-40,-380],[0,-400],[60,-440],[95,-335],[150,-85],[140,63],[115,95],[113,115],[110,125],[107,160]]),
   // Pulled in to the kerb on Fairview Road (driven once only, no side roads along this stretch, and room for the cyclist
   // to pass).
-  shifts:[{from:p(-306.2,-326.2),to:p(-311.4,-347.6),left:.5},
+  shifts:[{from:p(116.7,71.9),to:p(113.3,73.8),left:-.6},{from:p(-306.2,-326.2),to:p(-311.4,-347.6),left:.5},
     // (Round the Pound Avenue mini-roundabout a little tighter: the speed limit sign's post stands at the kerb on the way out.)
     {from:p(340.3,298.2),to:p(334.0,304.5),left:-.7},
     // (Wider round the corner from Drapers Way into High Street, and off the inside of the bend into Letchmore Road: the

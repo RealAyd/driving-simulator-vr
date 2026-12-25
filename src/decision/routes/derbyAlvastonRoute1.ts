@@ -70,6 +70,8 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     [-428,748],[-373,817],[-257,849],[-125,743],[37,674],[127,637],[211,460],[300,285],[283,169],[208,28],[166,-28],[115,-105],[79,-175],[106,-321],
     [195,-448],[159,-539],[72,-680],[55,-780]]),
   shifts:[
+    // And wider of the first of them, on the bend before it.
+    {from:p(63.7,-622.7),to:p(66,-614),left:-.6},
     // Past the cars parked on Belmore Way's bend: a little wider of the last of them.
     {from:p(77,-590),to:p(84,-580),left:-.25},
     // Joining the Raynesway Park roundabout from Belmore Way: out from the chevron signs on the middle island.
