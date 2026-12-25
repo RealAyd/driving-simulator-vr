@@ -60,6 +60,17 @@ describe('the lane the car waits in at the lights (the owner, 25 December 2026: 
     expect(at(path,-81)).toBeLessThan(at(inLaneAtLights(place,straight(2)),-81)-.2);
   });
 
+  it('on a road that begins just before its line, and bends there, it does not jump sideways',()=>{
+    // (The road from z=-94, first 20 degrees to the right, then north; the lights 6.5 m along it. The way comes from the south-west.)
+    const short={...road,id:'short',centreline:[{x:-2,z:-94},{x:0,z:-99.5},{x:0,z:-300}]};
+    const there={...place,roads:[short],signals:[{id:'lights',kind:'junction',stops:[{roadId:'short',along:6.5,dir:1,line:true}],crossings:[]}]} as unknown as Location;
+    const way=[...Array.from({length:31},(_,i)=>({x:-14.5+i*.36,z:-64-i})),...Array.from({length:80},(_,i)=>({x:-3.5+Math.min(1.8,i*.36),z:-95-i}))];
+    const path=inLaneAtLights(there,way);
+    expect(at(path,-100)).toBeCloseTo(3.5,1);
+    const right=(i:number)=>path[i]!.x-way[i]!.x;
+    for(let i=1;i<path.length;i++)expect(Math.abs(right(i)-right(i-1))/Math.hypot(way[i]!.x-way[i-1]!.x,way[i]!.z-way[i-1]!.z)).toBeLessThan(.2);
+  });
+
   // (The A10 at White Hart Lane is a few metres after a right turn into it, Ewell Road after a hairpin; York Road and Farnborough Road were
   // driven between two lanes, and are narrower just past the line.)
   it.each(['tottenham-1','leeds-old-fire-station-2','farnborough-2','tolworth-london-1'])('%s: at no line does the car stand over the line between two lanes, and no corner of it leaves the road for that',async id=>{

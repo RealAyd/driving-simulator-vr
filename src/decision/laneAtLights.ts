@@ -39,8 +39,15 @@ export function inLaneAtLights(place:Location,path:Vec2[],beside:ReadonlyArray<V
     if(!road||lanes<2)continue;
     const p=pointAtAlong(road,stop.along),dir={x:p.direction.x*stop.dir,z:p.direction.z*stop.dir},half=roadHalfWidth(road),width=road.lanes.width;
     const length=road.centreline.reduce((l,q,i,c)=>i?l+Math.hypot(q.x-c[i-1]!.x,q.z-c[i-1]!.z):0,0);
-    // (Left of the road's line at the point beside it; before the road begins or after it ends, of its line drawn on.)
-    const leftOf=(q:Vec2)=>{const r=sampleRoad(road,q.x,q.z);return r.along>.01&&r.along<length-.01?-r.lateral*stop.dir:(q.x-p.x)*dir.z-(q.z-p.z)*dir.x};
+    // (Left of the road's line at the point beside it; before the road begins or after it ends, of its line drawn on from there.)
+    const leftOf=(q:Vec2)=>{
+      const r=sampleRoad(road,q.x,q.z);
+      if(r.along>.01&&r.along<length-.01)return -r.lateral*stop.dir;
+      const e=pointAtAlong(road,r.along>.01?length:0);
+      return ((q.x-e.x)*e.direction.z-(q.z-e.z)*e.direction.x)*stop.dir;
+    };
+    // (No sooner in its lane than there is one, but where it stands.)
+    const from=Math.max(LANE_LATE,Math.min(LANE_BEFORE,stop.dir>0?stop.along:length-stop.along));
     const on=(q:Vec2)=>(q.x-p.x)*dir.x+(q.z-p.z)*dir.z;
     for(let i=1;i<=n;i++){
       const a=path[i-1]!,b=path[i]!,u=on(a),v=on(b);
@@ -54,8 +61,8 @@ export function inLaneAtLights(place:Location,path:Vec2[],beside:ReadonlyArray<V
       const mine=Math.max(0,Math.min(lanes-1,part<.3?between:part>.7||turned(way(i),way(k))>NEXT_RIGHT?between+1:between)),middle=half-(mine+.5)*width;
       const point=(at:number)=>{let j=1;while(j<n&&s[j]!<at)j++;const a=path[j-1]!,b=path[j]!,t=Math.max(0,Math.min(1,(at-s[j-1]!)/(s[j]!-s[j-1]!||1)));return middle-leftOf({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t})};
       if(Math.abs(left-middle)<IN_LANE&&Math.abs(point(at-STANDS))<IN_LANE)continue;
-      const first=point(at-LANE_BEFORE),last=point(at+LANE_AFTER);
-      lines.push({at,left:j=>middle-leftOf(path[j]!),point,from:LANE_BEFORE,first,last,dir,into:over(first),out:over(last),tried:{into:0,out:0},off:false});
+      const first=point(at-from),last=point(at+LANE_AFTER);
+      lines.push({at,left:j=>middle-leftOf(path[j]!),point,from,first,last,dir,into:over(first),out:over(last),tried:{into:0,out:0},off:false});
     }
   }
   lines.sort((a,b)=>a.at-b.at);
