@@ -5,7 +5,7 @@ npm ci
 node tools/looks/round.cjs --part 3/8 --out <folder> > <folder>.log 2>&1 &
 ```
 
-One command for a helper's share (part 3 of 8 of all the routes, the held ones too). It copies the last commit into `<folder>/app`, builds it there once, takes every question on the phone on its side and upright, three routes side by side, and writes the sheets. Stopped, or a route failed: the same command again carries on; what is taken stays. It keeps to that first commit, whatever is merged here meanwhile. `--routes id,id` instead of `--part` for some routes, `--side=2` on a smaller machine (about 3 GB of memory each), `--conditions=night`, `--seed=2` for other traffic. Done with: `git worktree remove --force <folder>/app`.
+One command for a helper's share (part 3 of 8 of all the routes, the held ones too). It copies the last commit into `<folder>/app`, builds it there once, takes every question on the phone on its side and upright, three routes side by side, and writes the sheets. Stopped, or a route failed: the same command again carries on; what is taken stays. It keeps to that first commit, whatever is merged here meanwhile. Measured on 12 routes, 4 processors and 15 GB: 47 to 50 seconds a route with three side by side, so 41 to 45 minutes for a share of 52, and about 160 sheets to look at; the first are there after two or three minutes. `--routes id,id` instead of `--part` for some routes, `--side=2` on a smaller machine (about 3 GB of memory each), `--conditions=night`, `--seed=2` for other traffic. Done with: `git worktree remove --force <folder>/app`.
 
 | In the folder | |
 | --- | --- |

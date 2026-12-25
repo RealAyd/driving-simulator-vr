@@ -79,6 +79,8 @@ export async function marker(){
     /** What stands in a line of sight, or null. */
     function blocks(eye,p,things){
       for(const t of things){
+        // (A flat roof: by its outline, not the box round it.)
+        if(t.roof){if(F.standsBetween(eye,p,[t.roof]))return t.what;continue}
         const {f,r}=axes(t.heading),to=q=>({u:(q.x-t.x)*r.x+(q.z-t.z)*r.z,v:(q.x-t.x)*f.x+(q.z-t.z)*f.z}),a=to(eye),b=to(p);
         let lo=0,hi=1,miss=false;
         for(const [m,d,h] of [[a.u,b.u-a.u,t.w],[a.v,b.v-a.v,t.l]]){
@@ -91,7 +93,7 @@ export async function marker(){
       }
       return null;
     }
-    const solid=[...tall.filter(t=>!t.thin).map(t=>({x:t.x,z:t.z,heading:t.heading,w:t.halfWidth,l:t.halfDepth,top:t.height,from:t.from,out:t.out,what:t.leaves?'a tree':'a building'})),
+    const solid=[...tall.filter(t=>!t.thin).map(t=>({x:t.x,z:t.z,heading:t.heading,w:t.halfWidth,l:t.halfDepth,top:t.height,from:t.from,out:t.out,roof:t.ring?t:null,what:t.leaves?'a tree':'a building'})),
       ...parked.map(b=>({x:b.x,z:b.z,heading:b.heading,w:b.halfWidth,l:b.halfLength,top:1.45,from:0,what:'a parked car'}))];
 
     // (All that can stand in a picture and stays: houses, trees, posts, signs, lights, parked cars.)
@@ -180,7 +182,7 @@ export async function marker(){
         else if(px<12)mark('subject-small',id,`${name(u)} is ${px} pixels high, ${Math.round(u.away)} m off`);
       }
       return {route:id,scenario:s.challenge,title:challenge?.title,stage:s.stage,said:challenge?.still??challenge?.instruction,state:set?.state,safe:stage?.safe,answer:stage?.explain,model:s.model,
-        panelTop:Math.round(s.panelTop),panel:s.panel,file:s.file,shot:s.shot,simTime:r1(s.time),car:{x:r2(car.x),z:r2(car.z),headingDeg:r1((car.heading/RAD%360+360)%360),mph:r1(s.car.speed*2.237),signal:s.car.indicator,on:surface(car),middle:own.middle??null,kerb:own.kerb??0,hatching:own.hatching??0,toLine:line_?.to??null},
+        panelTop:Math.round(s.panelTop),panel:s.panel,file:s.file,shot:s.shot,leftOut:s.leftOut,simTime:r1(s.time),car:{x:r2(car.x),z:r2(car.z),headingDeg:r1((car.heading/RAD%360+360)%360),mph:r1(s.car.speed*2.237),signal:s.car.indicator,on:surface(car),middle:own.middle??null,kerb:own.kerb??0,hatching:own.hatching??0,toLine:line_?.to??null},
         lights:s.lights,subject:seen,users:rows,marks,numbers:measured({...s,gone:seen.some(q=>q.gone)},s.screen??'upright',users)};
     };
   }

@@ -87,7 +87,7 @@ async function shoot(browser,id,place,folder){
       // (Turned: the app frames the question anew for the other shape.)
       await turn(UP.w,UP.h);await settle();
       const up=place.line({...await run(instant),screen:'upright',file:await take(`${id}-${n}-up.jpg`,UP.w,UP.h)}),had=new Set(row.marks.map(m=>m.kind+m.who));
-      row.up={file:up.file,shot:up.shot,subject:up.subject,panelTop:up.panelTop,numbers:up.numbers};
+      row.up={file:up.file,shot:up.shot,leftOut:up.leftOut,subject:up.subject,panelTop:up.panelTop,numbers:up.numbers};
       row.marks.push(...up.marks.filter(m=>!had.has(m.kind+m.who)).map(m=>({...m,text:`upright: ${m.text}`})));
       await turn(W,H);await run(async()=>{for(let i=0;i<3;i++)await window.__clock.step(16)});
     }
@@ -123,7 +123,6 @@ async function shoot(browser,id,place,folder){
   }
   say(id,`loading ${Math.round(loaded/1000)} s, pictures ${Math.round(drawn/1000)} s, driving ${Math.round((Date.now()-t0-loaded-drawn)/1000)} s`);
   await page.context().close();
-  writeFileSync(join(out,`${id}.jsonl`),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
   return rows;
 }
 
@@ -203,6 +202,8 @@ let base=o.base??'http://localhost:4173';
     const browser=await open();
     try{
       const rows=await shoot(browser,id,{def:M.route(id),line:await M.place(id)},folder),made=await sheets(browser,id,rows,folder);
+      // (Last: a route with its line file is done, --keep.)
+      writeFileSync(join(out,`${id}.jsonl`),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
       list();if(BOTH)await doubtful(null);
       say(id,`${rows.length} questions, ${made.length} sheets, ${rows.reduce((n,r)=>n+r.marks.length,0)} marks, ${Math.round((Date.now()-began)/1000)} s`);
     }catch(e){bad=1;say(id,'FAILED',String(e.stack??e).slice(0,600))}
