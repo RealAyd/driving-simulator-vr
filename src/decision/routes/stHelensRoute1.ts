@@ -156,7 +156,7 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the fifth exit, that\'s to the right. At the mini-roundabout, take the second exit, please.',
       instructAt:p(-592,-261),
       // (Set going as the car comes off The Landings, so it comes round as the car reaches the line.)
-      starts:[{actor:'mini-car',at:p(-623.6,-280.4),delay:0}],
+      starts:[{actor:'mini-car',at:p(-643.6,-272.6),delay:0}],
       endAt:p(-568.2,-260.8),
       // The mini-roundabout, Corporation Street, where the red car comes from, and College Street towards the lights,
       // where it goes.
@@ -400,7 +400,7 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(158,4.1),
       // (Set going as the car comes down Phoenix Brow, so it comes round as the car reaches the line.)
-      starts:[{actor:'ring-car',at:p(122.2,65.4),delay:0}],
+      starts:[{actor:'ring-car',at:p(160.4,32.3),delay:0}],
       endAt:p(147.3,79.7),
       // The way in, the roundabout's north side, where the green car comes round from the west, and Parr Street, where
       // the car goes.

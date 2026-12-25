@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
-  'bell-bridge-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',when:{actor:'bell-pedestrian',at:p(-42.6,403.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'bell-bridge-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',when:{actor:'bell-pedestrian',at:p(-40.1,399.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Guildford Road. The crossing\'s lights are red.'}},
   // (At the line: the slip's end, where the traffic leaving the roundabout is in view.)
   'pyrcroft-slip':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-44.5,103.9)},when:{actor:'pyrcroft-car',at:p(-29.6,111.2)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -66,7 +66,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(-124.4,-691),to:p(-109,-688.2),left:1.4},{from:p(328,-496.3),to:p(338.3,-480),left:.5}],
   actors:[
     // Across Bell Bridge Road at its crossing lights, from the car's left, on the red.
-    {id:'bell-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-44.3,402.9],[-34.7,408.4],[-28.4,412]])},
+    {id:'bell-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-41.8,398.5],[-32.2,404]])},
     {id:'pyrcroft-car',name:'green car',colour:'#15803d',speed:9,path:pts(PYRCROFT_CAR)},
     // Behind the car along Chilsey Green Road, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',yields:true,path:pts(CYCLIST)},
@@ -95,9 +95,9 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-20,z:705,radius:25},{x:-50,z:688,radius:30},{x:-68,z:640,radius:30},{x:-78,z:580,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Guildford Road, the crossing lights ahead.'},
-        line:{pause:{kind:'stop',at:p(-44.7,416.7)},lights:'red',when:{actor:'bell-pedestrian',at:p(-42.6,403.9)},panel:'right',frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-44.7,416.7)},lights:'red',when:{actor:'bell-pedestrian',at:p(-40.1,399.5)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-44.7,416.7)},when:{actor:'bell-pedestrian',at:p(-36.5,407.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-44.7,416.7)},when:{actor:'bell-pedestrian',at:p(-34,403)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing. The lights have turned green.'}
       },
       stages:[

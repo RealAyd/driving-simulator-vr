@@ -84,9 +84,11 @@ const unlimitedUntil=(me:Me):Date|null=>me.signedIn&&me.unlimitedUntil&&Date.par
 /** "27 Nov". */
 const day=(d:Date|string)=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 
+/** No answer for this long is no connection (the app says so, and the learner tries again). */
+const API_MS=20_000;
 async function api<T>(path:string,body?:unknown):Promise<{status:number;data:T|null}>{
   try{
-    const res=await fetch(`/api/${path}`,{method:body===undefined?'GET':'POST',credentials:'same-origin',
+    const res=await fetch(`/api/${path}`,{method:body===undefined?'GET':'POST',credentials:'same-origin',signal:AbortSignal.timeout(API_MS),
       headers:body===undefined?{}:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
     return {status:res.status,data:await res.json().catch(()=>null) as T|null};
   }catch{return {status:0,data:null}}
@@ -101,6 +103,7 @@ const PAID_HOSTS=new Set(['vr.drivingpractice.live','staging.drivingpractice.liv
 
 import {lessonsDone,mergeLessonsDone} from '../lessons/progress';
 import {inApp} from '../app/inApp';
+import {DriveReports} from './driveReports';
 import {renderProfile,type Profile} from './profileView';
 import {renderBoard,ordinal,type Board} from './boardView';
 
@@ -143,6 +146,8 @@ export class Access{
     byId('account-board').hidden=!this.boardOn;
     await this.refresh();
     byId('account-chip').hidden=false;
+    void this.tellAgain();
+    addEventListener('online',()=>void this.tellAgain());
     if(signin==='expired'||signin==='failed')this.open(signin==='expired'?'That sign-in link has expired or was used already: ask for a new code.':'Sign-in did not finish. Please try again.');
     else if(signin==='done')this.open();
     if(checkout)void this.awaitPayment();
@@ -412,9 +417,13 @@ export class Access{
    */
   report(drive:PaidDrive|null,status:'loaded'|'failed'|'completed'|'ended',outcome?:string,result?:DriveSummary):void{
     if(!drive)return;
+    if(status==='loaded'){void api(`drives/${drive.id}/loaded`,{});return}
     // (A completed drive has just used its session: the balance is shown again.)
-    void api(`drives/${drive.id}/${status}`,{...(outcome?{outcome}:{}),...(result?{result}:{})}).then(()=>{if(status==='completed'||status==='failed')void this.refresh()});
+    void this.reports.tell({id:drive.id,status,...(outcome?{outcome}:{}),...(result?{result}:{})}).then(told=>{if(told&&status!=='ended')void this.refresh()});
   }
+  private readonly reports=new DriveReports(async r=>(await api(`drives/${r.id}/${r.status}`,{...(r.outcome?{outcome:r.outcome}:{}),...(r.result?{result:r.result}:{})})).status);
+  /** Drives that ended without a connection, told now. */
+  private async tellAgain():Promise<void>{if(await this.reports.flush())await this.refresh()}
 
   // ---- The account screen ----
 
@@ -537,7 +546,7 @@ export class Access{
     const link=`${location.origin}${location.pathname}?ref=${this.me.signedIn?this.me.referralCode:''}`;
     const nav=navigator as Navigator&{share?:(d:{title:string;text:string;url:string})=>Promise<void>};
     if(nav.share)void nav.share({title:'Driving Practice',text,url:link}).catch(()=>{});
-    else void navigator.clipboard?.writeText(`${text} ${link}`).then(()=>{const b=document.querySelector(button);if(b)b.textContent='Copied'});
+    else void navigator.clipboard?.writeText(`${text} ${link}`).then(()=>{const b=document.querySelector(button);if(b)b.textContent='Copied'}).catch(()=>{/* not allowed: the link is there to copy */});
   }
 
   private render(){

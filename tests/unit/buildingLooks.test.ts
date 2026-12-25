@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Building,type Vec2} from '../../src/contracts';
-import {layoutTownscape,type TownBuilding} from '../../src/world/townscape';
+import {layoutTownscape,thinCarParks,type TownBuilding} from '../../src/world/townscape';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import {planChurch} from '../../src/world/churches';
 import {boundaryGeometry,buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../src/world/streetscapeMesh';
@@ -15,7 +15,7 @@ import {layoutSignage} from '../../src/world/signage';
 import {bayArrows,baysOf} from '../../src/world/carParks';
 import {tallThings} from '../../src/decision/framing';
 import {groundPieces} from '../../src/world/groundAreas';
-import {farShape,loneTrees,nearShape,woodOf} from '../../src/world/trees';
+import {farShape,loneTrees,nearShape,woodFloors,woodOf} from '../../src/world/trees';
 import {locationFromMap} from '../../src/generator/area';
 import landmarks from '../../content/landmarks.json';
 
@@ -471,6 +471,15 @@ describe('the parked cars a phone draws',()=>{
     for(const k of new Set(cars.map(square)))for(const m of ['van','small','saloon']){const of=(l:typeof cars)=>l.filter(c=>c.id.startsWith('park')&&square(c)===k&&c.model===m).length;expect(Math.abs(of(drawn)-of(cars)/2)).toBeLessThanOrEqual(.5)}
     expect(fewerParked(cars.slice(1)).map(c=>c.id)).toEqual(drawn.map(c=>c.id).filter(id=>id!=='drive-car-0'));
   });
+  it('are the only ones that stop the learner: what is not drawn is not solid',()=>{
+    const l=place([{id:'home',footprint:box(100,110,-20,-12)}],{areas:[{kind:'parking',polygon:box(-60,60,-60,-20)}]}),layout=layoutTownscape(l)!,ids=(list:ReadonlyArray<{id:string}>)=>list.map(c=>c.id).filter(id=>id.startsWith('park-car')).sort();
+    const all=ids(layout.colliders),others=layout.colliders.filter(c=>!c.id.startsWith('park-car')).length;
+    expect(all.length).toBeGreaterThan(5);expect(ids(layout.cars)).toEqual(all);
+    thinCarParks(layout);
+    expect(ids(layout.cars).length).toBeLessThan(all.length*.7);
+    expect(ids(layout.colliders)).toEqual(ids(layout.cars));
+    expect(layout.colliders.filter(c=>!c.id.startsWith('park-car'))).toHaveLength(others);
+  });
 });
 it('a bus stop mapped on the road where a side road joins stands at the kerb, not in the side road (Colchester 2, Weir Lane)',()=>{
   const street={id:'street',name:'Mill Lane',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},side={...street,id:'side',name:'Weir Lane',centreline:[{x:0,z:0},{x:0,z:80}]};
@@ -662,12 +671,16 @@ describe('yards, woods and long rows, on real places',()=>{
   /** How far a point is from the middle of the nearest road. */
   const fromRoad=(l:Awaited<ReturnType<typeof served>>,p:Vec2)=>Math.min(...l.roads.map(r=>sampleRoad(r,p.x,p.z).distance));
   for(const scene of ['basildon-route-1','telford-route-1','worcester-route-1'])it(`${scene}: an estate has verges with ways in, not one sheet of tarmac`,async()=>{
-    const l=await served(scene),out=layoutTownscape(l)!,verges=out.ground!.map(g=>g.polygon),count=(kind:string)=>out.pads.filter(p=>p.kind===kind).length;
+    // (Its roundabouts laid first, as the app does: finishPlace.)
+    const l=await served(scene);prepareRoundabouts(l);
+    const out=layoutTownscape(l)!,verges=out.ground!.map(g=>g.polygon),count=(kind:string)=>out.pads.filter(p=>p.kind===kind).length;
     expect(verges.length).toBeGreaterThan(300);expect(out.ground!.every(g=>g.kind==='verge')).toBe(true);
     for(const kind of ['kerb','patch','concrete','joint','line'])expect(count(kind),kind).toBeGreaterThan(5);
     // On the yard and on nothing else: no road, no pavement, no building; and no car parked on the grass.
     for(const v of verges){const c={x:v.reduce((n,p)=>n+p.x,0)/v.length,z:v.reduce((n,p)=>n+p.z,0)/v.length};
       expect(surfaceAt(l,c.x,c.z)).toBeNull();expect(within(c,['yard'],l)).toBe(true);expect(within(c,['parking','access','street'],l)).toBe(false)}
+    // (On under the pavement, which has no back: no rim of the yard's tarmac is seen below it.)
+    expect(verges.filter(v=>!v.some(p=>surfaceAt(l,p.x,p.z)?.kind==='pavement'))).toEqual([]);
     expect(out.cars.filter(c=>verges.some(v=>insidePolygon(c,v)))).toEqual([]);
     for(const p of out.pads.filter(p=>['concrete','line','patch'].includes(p.kind)))expect(p.corners.some(c=>surfaceAt(l,c.x,c.z)?.kind==='carriageway'),p.kind).toBe(false);
     // What stands up is well back from the road.
@@ -766,6 +779,15 @@ describe('grass, lone trees and kerbs, on real places',()=>{
     // A question's picture knows them where they stand, each by the number it is planted with, so that one in the way can be left out.
     const l=await served('chester-route-1'),layout=layoutTownscape(l)!,n=layout.trees.length,seen=tallThings(l,layout).filter(t=>t.leaves);
     for(const [i,t] of trees.slice(0,20).entries())expect(seen.find(q=>q.out===`tree-${n+i}`)).toMatchObject({x:t.x,z:t.z,height:t.height});
+  });
+  it('Luton: a place mapped as a wood with no wood in it has a lawn\'s ground, a wood keeps its own',async()=>{
+    const place=await served('luton-route-1'),lone=loneTrees(place.woods),floors=woodFloors(place.areas,lone.woods),was=place.areas.filter(a=>a.kind==='wood');
+    // (Stuart Place, beside the way out onto the road: three trees and a brown floor.)
+    const bare=floors[place.areas.findIndex(a=>a.kind==='wood'&&insidePolygon({x:6,z:-61},a.polygon))]!;
+    expect(bare.kind).toBe('green');
+    expect(floors.filter(a=>a.kind==='wood').length).toBeLessThan(was.length);
+    for(const a of floors.filter(a=>a.kind==='wood'))expect(lone.woods.some(w=>insidePolygon(w,a.polygon))).toBe(true);
+    expect(floors.length).toBe(place.areas.length);
   });
   it('Basildon: the kerbs of two strips of verge end where they meet, none crosses the other\'s grass',async()=>{
     const out=layoutTownscape(await served('basildon-route-1'))!,grass=out.ground!.map(g=>g.polygon),kerbs=out.pads.filter(p=>p.kind==='kerb');

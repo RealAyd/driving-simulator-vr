@@ -29,4 +29,22 @@ describe('steering along a line',()=>{
     expect(furthest(1.6)).toBeLessThan(.4);
     expect(furthest(0)).toBeGreaterThan(furthest(1.6)+.2);
   });
+
+  // (Castle Douglas 1: at the start of the loop the car took the way out of it for the way in, turned to it, and left the road.)
+  it('goes right round a small green where the way comes back to where it went in',()=>{
+    const path:Vec2[]=[{x:0,z:0}];let x=0,z=0,h=0;
+    const go=(metres:number,radius:number)=>{for(let s=0;s<metres;s+=.5){h+=radius?.5/radius:0;x+=Math.sin(h)*.5;z-=Math.cos(h)*.5;path.push({x,z})}};
+    go(30,0);go(2*Math.PI*5.5,-5.5);go(30,0);
+    const assist=new SteeringAssist(path,LEARNER_CAR,1.6);
+    let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:4,steerAngle:0},off=0,was=0,most=0;
+    for(let t=0;t<30&&was<80;t+=1/60){
+      const at=assist.progress(car.position.x,car.position.z),on=assist.pointAt(at);
+      off=Math.max(off,Math.hypot(on.x-car.position.x,on.z-car.position.z));most=Math.max(most,at-was);was=at;
+      const steer=assist.steer({position:car.position,heading:car.heading,steerAngle:car.steerAngle},car.speed);
+      car=stepVehicle(car,{throttle:car.speed<3?.4:0,brake:car.speed>3.1?.25:0,steer},LEARNER_CAR,1/60);
+    }
+    expect(was).toBeGreaterThan(80);
+    expect(most,'metres on in one step').toBeLessThan(1);
+    expect(off).toBeLessThan(.5);
+  });
 });

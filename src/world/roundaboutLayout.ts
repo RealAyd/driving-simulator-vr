@@ -154,8 +154,26 @@ export function splitterMarks(s:Splitter):Array<{a:Vec2;b:Vec2;width:number}>{
   return out;
 }
 
-/** The bollards that stand: none where its keep-left sign is left out (`takenAway`), so neither is there without the other. */
+/** How far back along the splitter from its nose a bollard in the way there may stand instead (metres: nearer, a car leaving the ring
+ * is still turning and its corner sweeps over the middle), looked for this often; the hatching at least this wide there. */
+const FURTHER=4,OFTEN=.5,HATCHED=.3;
+
+/**
+ * The bollards that stand, each with its keep-left sign. One that would be in the way of a car at the nose (`takenAway`: turning in
+ * from the ring, or on to it, a car cuts closest there) stands further back in the hatching, where cars are in their lanes;
+ * none where there is no such place, so neither bollard nor sign is there without the other.
+ */
 export function standingBollards(location:Location,layout=layoutRoundabouts(location)):Bollard[]{
   const taken=takenAway(location);
-  return layout.bollards.filter(b=>!taken(b.at));
+  return layout.bollards.flatMap(b=>{
+    if(!taken(b.at))return [b];
+    const s=layout.splitters.find(q=>`${q.id}-bollard`===b.id);
+    if(!s)return [];
+    const long=Math.abs(s.tailAlong-s.noseAlong),way=Math.sign(s.tailAlong-s.noseAlong);
+    for(let back=FURTHER;s.width*(1-back/long)>=HATCHED;back+=OFTEN){
+      const p=pointAtAlong(s.road,s.noseAlong+way*back),at={x:p.x,z:p.z};
+      if(!taken(at))return [{...b,at}];
+    }
+    return [];
+  });
 }

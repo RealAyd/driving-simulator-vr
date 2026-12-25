@@ -37,7 +37,9 @@ export const SET_IDS:readonly string[]=SETS.map(s=>s.id);
 export const listedSets=():SetEntry[]=>[...INDEX.centres].filter(c=>c.place!==undefined).sort((a,b)=>a.place!-b.place!).flatMap(entries).filter(s=>s.status==='offered');
 
 const BY_ID=new Map(ALL_SETS.map(s=>[s.id,s]));
+/** A build made to look at every question (tools/looks/round.cjs) opens the held ones too; never one that is served. */
+const HELD_TOO=import.meta.env?.['VITE_HELD_SETS']==='1';
 /** A set a learner can open, by its id. */
-export const findSet=(id:string|undefined):SetEntry|undefined=>{const s=BY_ID.get(id??'');return s?.status==='held'?undefined:s};
+export const findSet=(id:string|undefined):SetEntry|undefined=>{const s=BY_ID.get(id??'');return s?.status==='held'&&!HELD_TOO?undefined:s};
 /** The test centre a set is at. */
 export const setCentre=(id:string):string|null=>BY_ID.get(id)?.centre??null;

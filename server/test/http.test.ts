@@ -1,9 +1,9 @@
 import {createServer,type Server} from 'node:http';
 import type {AddressInfo} from 'node:net';
-import {afterAll,beforeAll,describe,expect,it} from 'vitest';
+import {afterAll,beforeAll,describe,expect,it,vi} from 'vitest';
 import {loadConfig} from '../src/config.js';
 import {handler,readSession} from '../src/http.js';
-import {OutboxMailer,fakeIdentities,fakeStripe} from '../src/providers.js';
+import {OutboxMailer,fakeIdentities,fakeStripe,resendMailer} from '../src/providers.js';
 import {Service} from '../src/service.js';
 import {MemoryStore} from '../src/store.js';
 
@@ -39,6 +39,10 @@ describe('the API over HTTP',()=>{
     expect(cfg.json).toMatchObject({gate:true,devCheckout:true,leaderboard:false});
     expect((cfg.json!['packs'] as Array<{id:string}>).map(p=>p.id)).toEqual(['black-friday-week','monthly']);
     expect((await c('/api/me')).json).toEqual({signedIn:false,trial:{lesson:1,test:1,free:1}});
+  });
+
+  it('a cookie badly written by something else on the domain does not stop the app',async()=>{
+    expect((await client()('/api/config',undefined,{Cookie:'other=50%; dp_session=not-ours'})).status).toBe(200);
   });
 
   it('email code sign-in sets a signed, HttpOnly, Secure cookie; a drive needs a session; buying adds them',async()=>{
@@ -115,11 +119,34 @@ describe('the API over HTTP',()=>{
     const c=client();
     await c('/api/auth/email',{email:'link@example.com'});
     const token=/token=([\w-]+)/.exec(outbox.sent.at(-1)!.text)![1]!;
-    const r=await c(`/api/auth/email/verify?token=${token}`);
+    const press=(who:ReturnType<typeof client>)=>who('/api/auth/email/verify',`token=${token}`,{'Content-Type':'application/x-www-form-urlencoded'});
+    // Opened (by a mail scanner first, then by the learner): one button, nothing used, nobody signed in.
+    for(const who of [client(),c]){
+      const page=await who(`/api/auth/email/verify?token=${token}`);
+      expect(page.status).toBe(200);
+      expect(page.headers.get('content-type')).toContain('text/html');
+      expect(page.headers.getSetCookie()).toEqual([]);
+    }
+    expect((await c('/api/me')).json).toMatchObject({signedIn:false});
+    // Not from another site.
+    expect((await client()('/api/auth/email/verify',`token=${token}`,{'Content-Type':'application/x-www-form-urlencoded',Origin:'https://evil.example'})).status).toBe(403);
+    const r=await press(c);
     expect(r.status).toBe(303);
     expect(r.headers.get('location')).toBe('https://staging.example/?signin=done');
     expect((await c('/api/me')).json).toMatchObject({signedIn:true,email:'link@example.com'});
     const again=await client()(`/api/auth/email/verify?token=${token}`);
     expect(again.headers.get('location')).toBe('https://staging.example/?signin=expired');
+    expect((await press(client())).headers.get('location')).toBe('https://staging.example/?signin=expired');
+  });
+});
+
+describe('sending an email',()=>{
+  it('waits ten seconds for the email service, then fails as a refused one does',async()=>{
+    const limit=vi.spyOn(AbortSignal,'timeout').mockImplementation(()=>AbortSignal.abort(new Error('timed out')));
+    const asked=vi.spyOn(globalThis,'fetch').mockImplementation((_,o)=>new Promise((ok,no)=>{if(o?.signal?.aborted)no(o.signal.reason);else setTimeout(()=>ok(new Response('{}')),50)}));
+    try{
+      await expect(resendMailer(config).send({to:'a@example.com',subject:'s',text:'t',html:'t'})).rejects.toThrow('timed out');
+      expect(limit).toHaveBeenCalledWith(10_000);
+    }finally{limit.mockRestore();asked.mockRestore()}
   });
 });

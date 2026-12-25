@@ -189,14 +189,14 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Union Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(152.6,-159.1),
-      starts:[{actor:'union-pedestrian',at:p(152.6,-159.1),delay:0}],
-      endAt:p(77.6,-223.7),
-      quiet:[{x:106,z:-200,radius:26}],
+      instructAt:p(111.9,-194.6),
+      starts:[{actor:'union-pedestrian',at:p(111.9,-194.6),delay:0}],
+      endAt:p(33.2,-254.4),
+      quiet:[{x:63.9,z:-233.8,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(134.5,-174.9)},when:{actor:'union-pedestrian',at:p(104.7,-198.4)},frame:{yaw:0,pitch:28,shift:2},
+        approach:{pause:{kind:'moving',at:p(93.6,-210.1)},when:{actor:'union-pedestrian',at:p(62.8,-232.1)},frame:{yaw:0,pitch:28,shift:2},
           state:'On Union Street.'},
-        held:{pause:{kind:'stop',at:p(117.9,-189.3)},when:{actor:'union-pedestrian',at:p(109.2,-203.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(76.9,-224.4)},when:{actor:'union-pedestrian',at:p(66.7,-237.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

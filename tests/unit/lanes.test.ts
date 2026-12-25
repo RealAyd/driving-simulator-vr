@@ -3,6 +3,7 @@ import {parseLocation,type Location,type Vec2} from '../../src/contracts';
 import {decisionPath,laneGates,routeBlocks} from '../../src/decision/plan';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {giveWayWhereWaited} from '../../src/decision/giveWay';
+import {lightLine} from '../../src/decision/runner';
 import {linesOn,Way} from '../../src/decision/stopLines';
 import {junctionMouths,mouthTriangles} from '../../src/world/junctionControls';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../../src/world/roadGeometry';
@@ -10,7 +11,9 @@ import {dividerOf,giveLanes,laneMiddle,lanesEach,lanesFor,lanesOn} from '../../s
 import {Traffic} from '../../src/actors/traffic';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {prepareRoundabouts} from '../../src/world/roundabouts';
+import {RoadNetwork} from '../../src/test/route';
+import {routeLanePath} from '../../src/test/routePath';
+import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
 import {oneStopLine} from '../../src/world/signalLines';
 import {settleSpawn} from '../../src/world/settleSpawn';
 import roadLanes from '../../content/roadLanes.json';
@@ -95,6 +98,20 @@ describe('the lanes each way',()=>{
     const {place,path}=await roadsOf('west-wickham-london-4'),stop=new TrafficSignals(place).stops.find(q=>Math.hypot(q.x+886.9,q.z-364.2)<2)!;
     const over=path.find((p,i)=>i>0&&Math.hypot(p.x-stop.x,p.z-stop.z)<8&&(p.x-stop.x)*Math.sin(stop.heading)-(p.z-stop.z)*Math.cos(stop.heading)>=0)!;
     expect(Math.hypot(over.x-stop.lane.x,over.z-stop.lane.z)).toBeLessThan(stop.reach);
+  },60000);
+
+  it('are seen in time from the lane at the side of a wide road, and turning left at the line',async()=>{
+    const seen=(path:Vec2[],stop:{x:number;z:number;lane:{x:number;z:number};reach?:number;heading:number},back:number)=>{
+      const way=new Way(path);let at=0,least=Infinity;for(let s=0;s<way.length;s+=.5){const p=way.at(s),d=Math.hypot(p.x-stop.x,p.z-stop.z);if(d<least){least=d;at=s}}
+      return lightLine(d=>way.at(Math.min(way.length,at-back+d)),stop);
+    };
+    const {place,path}=await roadsOf('tottenham-1'),wide=new TrafficSignals(place).stops.find(q=>q.id==='signals-7-0')!;
+    expect(seen(path,wide,30)).not.toBeNull();
+    expect(seen(path,{x:wide.x,z:wide.z,lane:wide.lane,heading:wide.heading},30),'by its lanes\' middle alone').toBeNull();
+    // (Goodmayes Road north, left into High Road.)
+    const {place:goodmayes}=await roadsOf('goodmayes-london-1'),stop=new TrafficSignals(goodmayes).stops.find(q=>q.id==='signals-4-0')!,f={x:Math.sin(stop.heading),z:-Math.cos(stop.heading)};
+    const net=new RoadNetwork(goodmayes),plan=net.planThrough(net.locate(stop.x-f.x*60,stop.z-f.z*60,stop.heading)!,[{x:stop.x+f.x*12+f.z*40,z:stop.z+f.z*12-f.x*40}],20,600)!;
+    for(const back of [25,40])expect(Math.abs(seen(routeLanePath(plan.legs,[],drivingView(goodmayes).junctions),stop,back)!-back)).toBeLessThan(6);
   },60000);
 });
 

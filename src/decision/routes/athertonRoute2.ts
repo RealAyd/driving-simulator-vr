@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island and the bend of the entry hide the traffic coming round until there.)
   'talbot-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-478,372)},when:{actor:'talbot-car',at:p(-483.4,382.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Talbot Roundabout.'}},
-  'mealhouse-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(237,306.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(318.4,292.6)},panel:'right',frame:{yaw:0,pitch:48,shift:4},
+  'mealhouse-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(237,306.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(321.5,292.2)},panel:'right',frame:{yaw:0,pitch:48,shift:4},
     state:'On Mealhouse Lane. The crossing\'s lights are red.'}},
   'flapper-fold-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(524.6,271)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Flapper Fold Lane lights on Mealhouse Lane. They are red.'}},
@@ -68,7 +68,7 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'talbot-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(TALBOT_CAR)},
     // On the crossing on Mealhouse Lane, from the kerb on the car's left, across in front of it.
-    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[318.5,290.6],[318.4,292.6],[318,298],[317.6,303.5],[317.4,305.6]])},
+    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[321.6,290.2],[321.5,292.2],[321.1,297.6],[320.7,303.1],[320.5,305.2]])},
     // On the crossing on Flapper Fold Lane, from the kerb on the right, across the lane the car turns into.
     {id:'flapper-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[585.6,245.9],[584.2,245.8],[580.1,245.4],[575.6,245],[574.4,244.9]])},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(MINI_CAR)},
@@ -332,9 +332,9 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:318,z:298,radius:22},{x:290,z:301,radius:16},{x:345,z:294,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(237,306.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Mealhouse Lane, the signal crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(311.6,298.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(318,298)},panel:'right',frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(311.6,298.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(321.1,297.6)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(311.6,298.5)},when:{actor:'crossing-pedestrian',at:p(317.4,305.6)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(311.6,298.5)},when:{actor:'crossing-pedestrian',at:p(320.5,305.2)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing. The lights have turned green.'}
       },
       stages:[

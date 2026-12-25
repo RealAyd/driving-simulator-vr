@@ -1,8 +1,9 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,nearRoad,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
+import {insidePolygon,nearRoad,roadsNear,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {dividerOf} from './roadLanes';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
+import {all,type Steps} from './steps';
 
 /**
  * Where a side road meets another road (a T-junction or crossroads mouth) and how traffic coming out is
@@ -187,18 +188,20 @@ const known=new WeakMap<Location,{of:readonly unknown[];mouths:readonly Junction
 
 /** Where every side road of a place meets another. (Kept: the paint, the signs, the traffic, the parked cars and the way a set is
  * driven all ask, and it takes a moment to work out.) */
-export function junctionMouths(location:Location):readonly JunctionMouth[]{
+export const junctionMouths=(location:Location):readonly JunctionMouth[]=>all(mouthSteps(location));
+export function* mouthSteps(location:Location):Steps<readonly JunctionMouth[]>{
   const of=[location.roads,location.signals,location.junctions,location.crossings,location.giveWay],was=known.get(location);
   if(was?.of.every((list,i)=>list===of[i]))return was.mouths;
-  const mouths=findMouths(location);
+  const mouths=yield* findMouths(location);
   known.set(location,{of,mouths});
   return mouths;
 }
 
-function findMouths(location:Location):JunctionMouth[]{
+function* findMouths(location:Location):Steps<JunctionMouth[]>{
   const out:JunctionMouth[]=[];
   const rings=roundaboutRings(location),armsOf=armsAt(location),joined=armsAt(location,true);
   for(const piece of location.roads){
+    yield;
     const own=roadLength(piece);
     if(own<.5)continue;
     for(const atEnd of [false,true]){
@@ -216,7 +219,7 @@ function findMouths(location:Location):JunctionMouth[]{
       if(location.signals.some(g=>g.stops.some(s=>(s.mapped??[s]).some(p=>p.roadId===piece.id&&Math.abs(p.along-(atEnd?own:0))<25||whole&&p.roadId===whole.on.id&&own+Math.abs(p.along-(whole.onEnd?whole.rest:0))<25))))continue;
       // The road it meets, at its side (not its end: that is the same street carrying on, or a bend).
       let main:Road|null=null,mainHalf=0;
-      for(const o of location.roads){
+      for(const o of roadsNear(location.roads,end.x,end.z)){
         if(o===piece||o===whole?.on||o.level!==road.level||!nearRoad(o,end.x,end.z,roadHalfWidth(o)+1.5))continue;
         const s=sampleRoad(o,end.x,end.z),half=roadHalfWidth(o);
         if(s.distance>half+1.5||s.along<3||s.along>roadLength(o)-3)continue;
@@ -389,7 +392,7 @@ export function mouthTriangles(location:Location,m:JunctionMouth):Array<[Vec2&{d
       const from=9.75+back-nearer,tip=m.lineAlong-m.dir*from,base=m.lineAlong-m.dir*(from-3.75);
       if(tip<-2||tip>long+2||location.crossings.some(c=>c.roadId===m.road.id&&([tip,base].some(at=>Math.abs(at-c.along)<c.width/2+c.giveWayOffset+.5)||(tip-c.along)*(base-c.along)<0))||[from,from-1.75,from-3.75].some(b=>{
         const p=mouthPoint(m,b,lane);
-        return location.roads.some(o=>{
+        return roadsNear(location.roads,p.x,p.z).some(o=>{
           if(o===m.road||o.level!==m.road.level||!nearRoad(o,p.x,p.z,roadHalfWidth(o)))return false;
           const s=sampleRoad(o,p.x,p.z);
           return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*p.dir.x+s.direction.z*p.dir.z)<ALONGSIDE;
@@ -401,31 +404,78 @@ export function mouthTriangles(location:Location,m:JunctionMouth):Array<[Vec2&{d
   });
 }
 
-/** A zebra's zigzags end this far before a give way or stop line (metres). */
+/** A crossing's zigzags end this far before a give way or stop line (metres). */
 const ZIGZAG_CLEAR=1;
-/** The zigzags on one side of a zebra (`side`: +1 on along its road), from just beyond its give way line: along both
- * kerbs and the middle (a one-way road's lane lines: none where it has one lane), round the road's bends. */
-export function zigzagMarks(location:Location,crossing:Location['crossings'][number],side:number,mouths:readonly JunctionMouth[]):Array<{mark:number;a:Vec2;b:Vec2}>{
-  const road=location.roads.find(r=>r.id===crossing.roadId)!,half=roadHalfWidth(road),out:Array<{mark:number;a:Vec2;b:Vec2}>=[];
-  const middles=road.oneway?Array.from({length:road.lanes.count-1},(_,k)=>-half+(k+1)*road.lanes.width):[-dividerOf(road)];
+/** On each side of a crossing: eight marks, each this long (metres), as on a real one (Traffic Signs Manual, chapter 6). They start this
+ * far beyond the middle of its line, which is at most so far from the crossing's. */
+const ZIGZAGS=8,ZIGZAG=2,PAST_LINE=.3,LINE_AT=12;
+type Crossing=Location['crossings'][number];
+/** How many zigzags a crossing has on each side, where nothing comes first: a zebra (the number it is mapped with is only what its own piece
+ * of road had room for), and one with lights of its own, always have them. None where a junction's lights stop the traffic. */
+export const zigzagsOf=(location:Location,crossing:Crossing):number=>
+  crossing.zigzagMarks>0||location.signals.some(g=>g.kind==='crossing'&&g.crossings.includes(crossing.id))?Math.max(ZIGZAGS,crossing.zigzagMarks):0;
+
+/** A piece of road on the way along a street: from `from` to `to` metres of that way, which is at `start` on the piece where it begins and
+ * goes on along it (`way` 1) or back. */
+interface Stretch{road:Road;from:number;to:number;start:number;way:1|-1}
+/** A street followed from a point of a road, on along it (`side` 1) or back (-1), for `reach` metres: on to the next piece where the map
+ * cuts it and that one carries straight on, with as many lanes. */
+function followed(location:Location,road:Road,along:number,side:1|-1,reach:number):Stretch[]{
+  const out:Stretch[]=[],long=(r:Road)=>{const end=r.centreline.at(-1)!;return sampleRoad(r,end.x,end.z).along};
+  for(let at=along,way=side,from=0;;){
+    const total=long(road),to=from+(way>0?total-at:at),here=road;
+    out.push({road,from,to,start:at,way});
+    if(to>=reach)return out;
+    const end=way>0?road.centreline.at(-1)!:road.centreline[0]!,d=pointAtAlong(road,way>0?total:0).direction;
+    let next:{road:Road;way:1|-1}|null=null,most=.9;
+    for(const o of location.roads)if(!out.some(s=>s.road===o)&&o.level===here.level&&o.oneway===here.oneway&&o.lanes.count===here.lanes.count)for(const w of [1,-1] as const){
+      const p=w>0?o.centreline[0]!:o.centreline.at(-1)!;
+      if((o.oneway&&w!==way)||Math.hypot(p.x-end.x,p.z-end.z)>.5)continue;
+      const q=pointAtAlong(o,w>0?0:long(o)).direction,straight=(q.x*d.x+q.z*d.z)*w*way+(o.name===here.name?.05:0);
+      if(straight>most){most=straight;next={road:o,way:w}}
+    }
+    if(!next)return out;
+    ({road,way}=next);at=way>0?0:long(road);from=to;
+  }
+}
+/** The zigzags on one side of a crossing (`side`: +1 on along its road), from just beyond its line: along both kerbs and the middle (a
+ * one-way road's lane lines: none where it has one lane), round the road's bends. `line`: the line of its lights they start beside
+ * (`<set>-<stop>`). `over(n)`: the road under the first `n` of them and the crossing itself, piece by piece (metres along each). */
+export function zigzagsAt(location:Location,crossing:Crossing,side:1|-1,mouths:readonly JunctionMouth[]):{marks:Array<{mark:number;a:Vec2;b:Vec2}>;line?:string;over:(n:number)=>Array<{road:string;from:number;to:number}>}{
+  const count=zigzagsOf(location,crossing),marks:Array<{mark:number;a:Vec2;b:Vec2}>=[];
+  if(!count)return {marks,over:()=>[]};
+  const way=followed(location,location.roads.find(r=>r.id===crossing.roadId)!,crossing.along,side,LINE_AT+PAST_LINE+count*ZIGZAG),ids=way.map(w=>w.road.id);
+  // (Its lights' line, wherever that was put: signalLines.ts.)
+  const lights=location.signals.flatMap(g=>g.crossings.includes(crossing.id)?g.stops.flatMap((s,i)=>s.line?way.filter(w=>w.road.id===s.roadId).map(w=>({id:`${g.id}-${i}`,at:w.from+(s.along-w.start)*w.way})):[]):[]);
+  const line=lights.filter(l=>l.at>0&&l.at<LINE_AT).sort((a,b)=>a.at-b.at)[0],from=(line?.at??crossing.width/2+crossing.giveWayOffset)+PAST_LINE;
+  const at=(d:number)=>{const w=way.find(w=>d<=w.to)??way.at(-1)!;return {...w,along:w.start+w.way*(d-w.from)}};
   // (None in the middle where a roundabout's splitter island is painted.)
-  const splitters=layoutRoundabouts(location).splitters.filter(p=>p.road===road);
-  const split=(along:number)=>splitters.some(p=>along>Math.min(p.noseAlong,p.tailAlong)-1&&along<Math.max(p.noseAlong,p.tailAlong)+1);
-  const point=(along:number,lateral:number):Vec2=>{const p=pointAtAlong(road,crossing.along+along);return {x:p.x-p.direction.z*lateral,z:p.z+p.direction.x*lateral}};
-  for(let m=0;m<crossing.zigzagMarks;m++){
-    const a0=side*(crossing.width/2+crossing.giveWayOffset+.3+m*2),a1=a0+side*2;
-    // (Ended before the line where this road gives way.)
-    if(mouths.some(o=>o.road===road&&Math.max(a0*o.dir,a1*o.dir)>(o.lineAlong-crossing.along)*o.dir-Math.max(0,...o.edge??[])-ZIGZAG_CLEAR))break;
-    for(const line of [-half+.35,...middles,half-.35]){
-      const middle=middles.includes(line);
-      if(middle&&split(crossing.along+(a0+a1)/2))continue;
-      const w=middle?.15:.25,a=point(a0,line+(m%2?w:-w)),b=point(a1,line+(m%2?-w:w));
+  const splitters=layoutRoundabouts(location).splitters;
+  const split=({road,along}:{road:Road;along:number})=>splitters.some(p=>p.road===road&&along>Math.min(p.noseAlong,p.tailAlong)-1&&along<Math.max(p.noseAlong,p.tailAlong)+1);
+  const rows=(road:Road)=>{const half=roadHalfWidth(road);return [-half+.35,...road.oneway?Array.from({length:road.lanes.count-1},(_,k)=>-half+(k+1)*road.lanes.width):[-dividerOf(road)],half-.35]};
+  const last=rows(way[0]!.road).length-1;
+  // (Left to right going on along the crossing's own road: a piece the map has the other way round is taken from its other side.)
+  const point=({road,along,way:w}:ReturnType<typeof at>,row:number,off:number):Vec2=>{
+    const p=pointAtAlong(road,along),turned=side!==w,lateral=turned?rows(road)[last-row]!-off:rows(road)[row]!+off;
+    return {x:p.x-p.direction.z*lateral,z:p.z+p.direction.x*lateral};
+  };
+  for(let m=0;m<count;m++){
+    const d=from+m*ZIGZAG,ends=[at(d),at(d+ZIGZAG)] as const,middle=at(d+ZIGZAG/2);
+    // (Ended before the line where this road gives way, and where it ends.)
+    if(d+ZIGZAG>way.at(-1)!.to||ends.some(e=>mouths.some(o=>o.road===e.road&&e.along*o.dir>o.lineAlong*o.dir-Math.max(0,...o.edge??[])-ZIGZAG_CLEAR)))break;
+    for(let row=0;row<=last;row++){
+      const inside=row>0&&row<last,w=inside?.15:.25;
+      if(inside&&split(middle))continue;
+      const a=point(ends[0],row,m%2?w:-w),b=point(ends[1],row,m%2?-w:w);
       // Interrupted where a side road meets the kerb.
-      if(!onOtherCarriageway(location,(a.x+b.x)/2,(a.z+b.z)/2,road.id,.3))out.push({mark:m,a,b});
+      if(!onOtherCarriageway(location,(a.x+b.x)/2,(a.z+b.z)/2,ids,.3))marks.push({mark:m,a,b});
     }
   }
-  return out;
+  const over=(n:number)=>n?way.filter(w=>w.from<from+n*ZIGZAG).map(w=>{const e=w.start+w.way*(Math.min(w.to,from+n*ZIGZAG+.5)-w.from);return {road:w.road.id,from:Math.min(w.start,e),to:Math.max(w.start,e)}}):[];
+  return {marks,...line?{line:line.id}:{},over};
 }
+/** Its marks alone. */
+export const zigzagMarks=(location:Location,crossing:Crossing,side:1|-1,mouths:readonly JunctionMouth[]):Array<{mark:number;a:Vec2;b:Vec2}>=>zigzagsAt(location,crossing,side,mouths).marks;
 
 /** Outside a school: its stretch of kerb (yellow zig-zags, SCHOOL KEEP CLEAR) and the road it is on. */
 export interface SchoolFrontage{id:string;road:Road;along:number;

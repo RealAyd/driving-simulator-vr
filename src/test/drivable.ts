@@ -14,6 +14,10 @@ import type {KerbFootprint} from '../world/townscape';
 /** Turning this much (radians) over SPAN metres of the way is as tight as the car goes round (4.7 m, its middle: 0.85), with a little
  * for how a way is drawn. */
 export const SPAN=4,MOST=.95;
+/** The most it may turn (radians) over any 2 m. A curve no tighter than that over SPAN metres but sharper for a moment had the
+ * steering take it for a corner it cannot follow, and cut across the next bend too: 1.6 m off its way, going straight from round a
+ * mini-roundabout into the way off it (West Wickham 3, Station Road; Gateshead 1, Knightside Gardens). */
+const PINCH=.55;
 /** Half the car across and what is looked at of its length (metres); the room it keeps from a kerb, the first of these that fits;
  * from something parked, and from a post or bollard. */
 const HALF=.875,LONG=1.62,ROOM=[.32,.15,.02],PARKED=.45,POST=.32,BOLLARD=.17;
@@ -42,8 +46,9 @@ export class Line{
   }
   /** Which way it goes, over the 1.6 m round a place on it. */
   dir(s:number):Vec2{const a=this.at(s-.8),b=this.at(s+.8),l=Math.hypot(b.x-a.x,b.z-a.z)||1;return {x:(b.x-a.x)/l,z:(b.z-a.z)/l}}
-  /** How much it turns over the SPAN metres round a place on it (radians, either way). */
-  turn(s:number):number{return between(this.dir(s-SPAN/2),this.dir(s+SPAN/2))}
+  /** How much it turns over the SPAN metres round a place on it (radians, either way); or over the sharpest 2 m of them, as much as
+   * MOST is where that is PINCH. */
+  turn(s:number):number{return Math.max(between(this.dir(s-SPAN/2),this.dir(s+SPAN/2)),between(this.dir(s-1),this.dir(s+1))*MOST/PINCH)}
 }
 const between=(a:Vec2,b:Vec2)=>Math.abs(Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z));
 

@@ -75,10 +75,47 @@ export function measure(F,q,shot,free,usual){
   const cs=CAR.map(p=>F.onScreen(e,shot.look,p,lens)).filter(Boolean),X=cs.map(p=>p.x),Y=cs.map(p=>p.y),behindCar=!!mid&&mid.x>Math.min(...X)&&mid.x<Math.max(...X)&&mid.y>Math.min(...Y)&&mid.y<Math.max(...Y);
   const into=q.subject.into,cross=q.subject.meets;
   const road=cross&&!q.subject.up?[0,.17,.33,.5,.67,.83].map(k=>({x:at.x+(cross.x-at.x)*k,y:.6,z:at.z+(cross.z-at.z)*k})).filter(inside):[];
-  return {
+  // (The learner's car: how much of the whole picture's width it takes.)
+  const carWide=+((Math.max(...X)-Math.min(...X))/2).toFixed(3);
+  // (The GIVE WAY or STOP sign the car waits at, its face to the camera: how much of it is behind another sign or a post. A post or a lamp
+  // so near the camera that it is cut open. The backs of traffic lights within 6 m of it.)
+  const signs=tall.filter(t=>t.says&&Math.hypot(t.x,t.z)<9&&(e.x-t.x)*t.says.x+(e.z-t.z)*t.says.z>0&&inside({x:t.x,y:(t.from+t.height)/2,z:t.z})),apart=t=>Math.hypot(Math.max(0,Math.hypot(t.x-e.x,t.z-e.z)-Math.max(t.halfWidth,t.halfDepth)),Math.max(0,t.from-e.y,e.y-t.height));
+  const sign=Math.max(0,...signs.map(t=>{const by=tall.filter(o=>o!==t&&(o.small||o.thin)&&Math.hypot(o.x-t.x,o.z-t.z)>.6);return [-.6,0,.6].filter(k=>F.standsBetween(e,{x:t.x+Math.cos(t.heading)*t.halfWidth*k,y:(t.from+t.height)/2,z:t.z+Math.sin(t.heading)*t.halfWidth*k},by)).length/3}));
+  const cut=tall.filter(t=>(t.thin||t.out)&&!t.low&&apart(t)<1.9).length,backs=tall.filter(t=>t.faces&&t.small&&apart(t)<6&&!(F.showsLamps?F.showsLamps(e,t):t.faces.some(f=>f.x*(e.x-t.x)+f.z*(e.z-t.z)>0))).length;
+  return {own:carWide,sign:+sign.toFixed(2),cut,backs,
     ...(into?{into:inside({x:into.x,y:.3,z:into.z})?1:0}:{}),
     car:share(CAR),carBy:share(CAR,t=>t.small||t.thin),user:behindCar?1:share(user),userBy:share(user,t=>t.small||t.thin),out:+(user.filter(p=>!inside(p)).length/user.length).toFixed(2),
     high:lo&&hi?+((hi.y-lo.y)/2).toFixed(4):0,edge:mid?+Math.min(mid.x-free.left,free.right-mid.x,mid.y-free.bottom,free.top-mid.y).toFixed(2):-1,
     built:+(pct('wall')+pct('roof')+pct('fence')).toFixed(3),house:+(house/all).toFixed(3),front:+(front/all).toFixed(3),crown:+(crown/all).toFixed(3),next:road.length?share(road,t=>!(t.small&&!t.out)):0,grass:pct('grass'),thing:pct('thing'),post:pct('post'),tree:pct('tree'),sky:pct('sky'),road:pct('road')
   };
 }
+
+/** What is wrong with a picture, each with how bad (0: nothing), from its numbers. */
+export const FAULTS={
+  'car covered (sign, post, person, car)':r=>r.carBy>=.1?r.carBy:0,
+  'car covered by a quarter or more':r=>r.car>=.25?r.car:0,
+  'the one asked about covered (sign, post, person, car)':r=>r.about!=='gone'&&r.userBy>=.3?r.userBy:0,
+  'the one asked about half hidden or more':r=>r.about!=='gone'&&r.user>=.45?r.user:0,
+  'the one asked about cut or out of the picture':r=>r.about!=='gone'&&r.out>0?r.out:0,
+  'the one asked about at the very edge':r=>r.about!=='gone'&&r.out===0&&r.edge<.05?1:0,
+  'the one asked about under 12 px high':r=>r.about==='user'&&r.px<12?1:0,
+  'where the next would come from hidden or out':r=>r.about==='gone'&&(r.user>=.45||r.out>.4)?1:0,
+  'a quarter or more walls, roofs, fences near':r=>r.built>=.25?r.built:0,
+  'four tenths or more houses within 25 m':r=>r.house>=.4?r.house:0,
+  'a third or more bare grass near':r=>r.grass>=.33?r.grass:0,
+  'half or more of the two':r=>r.built+r.grass>=.5?r.built+r.grass:0,
+  'a vehicle or sign over a tenth of the picture':r=>r.thing>=.1?r.thing:0,
+  'a post over 4% of the picture':r=>r.post>=.04?r.post:0,
+  'things before the car over an eighth of the picture':r=>r.front>=.125?r.front:0,
+  'the same over a quarter':r=>r.front>=.25?r.front:0,
+  'a tree over an eighth':r=>r.crown>=.125?r.crown:0,
+  'the road the next comes along half hidden or more':r=>r.next>=.5?r.next:0,
+  'the road turned into not in it':r=>r.into===0?1:0,
+  'the learner\'s car under a tenth of the width upright, a twelfth on its side':r=>r.own<(r.screen==='upright'?.1:1/12)?1:0,
+  'the sign it waits at behind another':r=>r.sign>=.5?1:0,
+  'a post cut open by the near plane':r=>r.cut>0?1:0,
+  'the back of a traffic light within 6 m of the camera':r=>r.backs>0?1:0,
+  'no sky line':r=>r.sky<=0?1:0
+};
+/** One number for a picture's faults, for telling a better from a worse one. */
+export const badness=r=>4*r.carBy+3*Math.max(0,r.car-r.carBy)+(r.about==='gone'?1.5:5)*Math.min(1,Math.max(r.user,r.out))+3*Math.max(0,r.built-.12)+2.5*Math.max(0,r.house-.25)+2*Math.max(0,r.grass-.2)+4*Math.max(0,r.thing-.04)+6*Math.max(0,r.post-.02)+3*Math.max(0,r.front-.08)+2*r.next+(r.about==='user'?1.2*Math.max(0,1-r.px/16):0);

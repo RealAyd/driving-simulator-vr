@@ -77,6 +77,20 @@ describe('the picture at a question',()=>{
   const sees=(shot:Shot,p:{x:number;y:number;z:number},free:Free,l:Lens)=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top?q:null};
   const high=(shot:Shot,at:{x:number;z:number},l:Lens,h:number,foot=0,top=1.7)=>{const u=lensOf(shot,l),e=shotEye(shot),q=(y:number)=>onScreen(e,shot.look,{...at,y},u)!.y;return (q(top)-q(foot))*h/2};
 
+  it('keeps the light whose colour the question says in the picture, with nothing before it (Chertsey 2, Abbots Way)',()=>{
+    const [,free,l]=SCREENS[0]!,at={x:-9,z:-26},lamp={x:4,z:-30,y:2.6},frame={yaw:0,pitch:40,shift:4},s=(told:boolean)=>({at,way:[{x:0,z:-4},{x:0,z:-8}],also:[{...lamp,...(told?{told}:{})}]});
+    const eye=shotEye(frameQuestion(frame,s(false),free,l)!),van:Tall={x:eye.x+(lamp.x-eye.x)*.75,z:eye.z+(lamp.z-eye.z)*.75,halfWidth:.7,halfDepth:.7,heading:0,height:6,from:0,small:true};
+    const shot=frameQuestion(frame,s(true),free,l,[van])!;
+    expect(standsBetween(eye,lamp,[van])).toBe(true);
+    expect(standsBetween(shotEye(shot),lamp,[van])).toBe(false);expect(sees(shot,lamp,free,l)).not.toBeNull();
+    // (From its front: from beside it, only its back was in the picture. Uxbridge 2, the test centre.)
+    const beside={at:{x:-2.6,z:-5},up:[2.1,3.05] as const,also:[{x:-2.6,z:-5,y:2.6,told:true}]},e=shotEye(frameQuestion({yaw:75,pitch:52,shift:-6},beside,free,l)!);
+    expect(e.z+5).toBeGreaterThan(.3*Math.hypot(e.x+2.6,e.z+5)-1e-6);
+    // (And what can be left out of the picture is, before it.)
+    const post={...van,out:'lamp-1',thin:true,halfWidth:.2,halfDepth:.2,small:false};
+    expect(leaveOut({...frameQuestion(frame,s(false),free,l)!},s(true),free,l,[post]).has('lamp-1')).toBe(true);
+  });
+
   it('keeps a lamp post right at the camera out of the picture, though it covers nobody (Tilbury 1, the mini-roundabout: a bar from top to bottom)',()=>{
     const [,free,l]=SCREENS[1]!,at={x:6,z:-14},frame={yaw:0,pitch:26},bare=frameQuestion(frame,{at},free,l)!,eye=shotEye(bare);
     const post:Tall={x:eye.x-1.6,z:eye.z-3.5,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true};
@@ -166,5 +180,29 @@ describe('what can stand before a road user',()=>{
     expect(r).toMatchObject({x:6,z:4,halfWidth:6,halfDepth:4});expect(r!.from).toBeLessThan(6);
     // (From a camera above the eaves, over the roof, to the street beyond; and over the stacks.)
     expect(standsBetween({x:6,y:9,z:12},{x:6,y:1,z:-14},[r!])).toBe(true);expect(standsBetween({x:6,y:20,z:12},{x:6,y:14,z:-4},[r!])).toBe(false);
+  });
+  it('the learner\'s car is not lost in the picture: about a twelfth of a wide one, where the road turned into is far round from who is coming',()=>{
+    // (A roundabout's line: the next one from the right, the way out to the left. All three fit from 30 m back, the car a speck.)
+    const free:Free={left:2*381/844-1,right:1,bottom:-1,top:1-120/390},subject={at:{x:26,z:-5},meets:{x:0,z:-6},into:{x:-11,z:-19}},shot=frameQuestion({yaw:-30,pitch:23},subject,free,lens(844,390))!,eye=shotEye(shot);
+    const xs=[-.95,.95].flatMap(x=>[-2.25,2.25].flatMap(z=>[0,1.8].map(y=>onScreen(eye,shot.look,{x,y,z},lensOf(shot,lens(844,390)))!.x)));
+    expect((Math.max(...xs)-Math.min(...xs))/2).toBeGreaterThan(1/12*.75);
+  });
+  it('a post the near plane would cut is left out though it hides nothing',()=>{
+    const shot:Shot={yaw:0,pitch:20,back:8.15,look:{x:0,y:0,z:-7}},eye=shotEye(shot),free:Free={left:-1,right:1,bottom:-1,top:.8},post=(x:number):Tall=>({x,z:eye.z-.4,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true,out:'lamp-1'});
+    expect([...leaveOut(shot,{at:{x:0,z:-20}},free,lens(844,390),[post(eye.x-1.6)])]).toEqual(['lamp-1']);
+    expect([...leaveOut(shot,{at:{x:0,z:-20}},free,lens(844,390),[post(eye.x-12)])]).toEqual([]);
+  });
+  it('a traffic light with its back to the camera is left out near it; never one that shows its lamps, or the one asked about',()=>{
+    const shot:Shot={yaw:0,pitch:20,back:20,look:{x:0,y:0,z:-7}},free:Free={left:-1,right:1,bottom:-1,top:.8},away={x:0,z:-1},toward={x:0,z:1};
+    const left=(faces:Array<{x:number;z:number}>,at={x:0,z:-20},z=15)=>[...leaveOut(shot,{at,up:[2,3]},free,lens(844,390),lightsInTheWay([{id:'a',x:3,z,faces}]))];
+    expect(left([away])).toEqual(['light-a']);expect(left([toward])).toEqual([]);expect(left([away,toward])).toEqual([]);
+    // (Two back to back right under the camera: neither can be read from up there.)
+    expect([...leaveOut({...shot,pitch:26,back:13},{at:{x:0,z:-20},up:[2,3]},free,lens(844,390),lightsInTheWay([{id:'a',x:1.6,z:shotEye({...shot,pitch:26,back:13}).z-.8,faces:[away,toward]}]))]).toEqual(['light-a']);
+    expect(left([away],{x:3,z:15})).toEqual([]);expect(left([away],{x:0,z:-20},-12)).toEqual([]);
+  });
+  it('the sign the car waits at is seen past the back of another',()=>{
+    const free:Free={left:2*381/844-1,right:1,bottom:-1,top:1-120/390},sign:Tall={x:-2.6,z:-1,halfWidth:.4,halfDepth:.08,heading:0,height:2.6,from:1.8,small:true,says:{x:0,z:1}},back:Tall={x:-2.6,z:1.5,halfWidth:.4,halfDepth:.08,heading:0,height:3,from:2,small:true};
+    const subject={at:{x:20,z:-8},meets:{x:0,z:-6}},of=(t:Tall[])=>shotEye(frameQuestion({yaw:-15,pitch:22},subject,free,lens(844,390),t)!);
+    expect(standsBetween(of([sign,back]),{x:-2.6,y:2.2,z:-1},[back])).toBe(false);
   });
 });

@@ -1,9 +1,10 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {bayLines} from './carPark';
-import {junctionMouths,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,zigzagMarks,type JunctionMouth} from './junctionControls';
+import {junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
 import {dividerOf,lanesOn} from './roadLanes';
 import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts,splitterMarks,splitterOutline} from './roundaboutLayout';
+import {all,type Steps} from './steps';
 
 /**
  * All the paint on a place's roads, as data: buildWorld.ts draws it, tools/centres/paint.mjs counts where one marking lies on
@@ -79,22 +80,27 @@ function allOver(ground:readonly Vec2[]):Vec2[]{
   return out;
 }
 
-/** Bare road between two markings (metres). A zebra has two marks of its zigzags on a side at least: where a give way triangle
+/** Bare road between two markings (metres). A crossing has two marks of its zigzags on a side at least: where a give way triangle
  * leaves room for fewer, the triangle goes. */
 const GAP=.15,LEAST_ZIGZAGS=2;
 /** A line cut to less than this much of itself is left out. */
 const LEAST_LINE=.2;
 /** A school's stretch of kerb is painted where this much of it is clear (metres), and its words have a metre more than they are long. */
 const LEAST_SCHOOL=8;
+/** A school's stretch goes this far along from right outside it at most, and no nearer than this to the ends of its road (metres). */
+const SCHOOL_ASIDE=30,SCHOOL_END=12;
 
+/** Stretches of road (metres along each, by its id). */
+type Bare=Map<string,Array<[number,number]>>;
 /** A place's markings but the lines along its roads (`laneLines`), none on another. What everybody must stop or give way at is
- * painted first and whole, the rest round it: crossings, the lines at lights, islands, lines at junctions, a zebra's zigzags,
- * triangles and STOP, and outside schools. `zigzags`: how many marks each zebra has got on each side (`id|side`). */
-function standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,zigzags:Map<string,number>):Marking[]{
+ * painted first and whole, the rest round it: crossings, the lines at lights, islands, lines at junctions, a crossing's zigzags,
+ * triangles and STOP, and outside schools. `bare`: the roads under crossings and zigzags (metres along each), with no lane lines. */
+function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,bare:Bare):Steps<Marking[]>{
   const out:Marking[]=[],roads=new Map(location.roads.map(r=>[r.id,r]));
   const lay=(m:Marking)=>{if(m.strokes.length||m.words){out.push(m);laid.add(m)}};
   const lines:Marking[]=[];
   for(const c of location.crossings){
+    yield;
     const road=roads.get(c.roadId)!,half=roadHalfWidth(road),p=pointAtAlong(road,c.along),d=p.direction,y=road.surfaceHeight+.008,level=road.level;
     // (`lateral` to the right of the road's direction, `on` along it, straight on from the crossing's middle.)
     const at=(lateral:number,on:number):Vec2=>({x:p.x-d.z*lateral+d.x*on,z:p.z+d.x*lateral+d.z*on});
@@ -119,9 +125,12 @@ function standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,zi
     lines.push({id:`${g.id}-${i}`,kind:'lights',level:road.level,y:road.surfaceHeight+.018,strokes:[{a:{x:p.x+l.x*from,z:p.z+l.z*from},b:{x:p.x+l.x*half,z:p.z+l.z*half},width:.3}]});
   }
   // (Drawn with the lights, as they are: signalLights.ts.)
+  yield;
   lines.forEach(lay);
+  yield;
   // A painted island stops short of a crossing, a line or the next island.
   for(const s of layoutRoundabouts(location).splitters){
+    yield;
     const level=s.road.level,whole=splitterMarks(s),strokes=laid.clear(whole,level,GAP,.3);
     lay({id:s.id,kind:'splitter',level,y:s.y+.007,strokes,...(strokes.length===whole.length?{ground:splitterOutline(s)}:{})});
   }
@@ -144,6 +153,7 @@ function standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,zi
   };
   for(const m of [...mouths].sort((a,b)=>+b.signed-+a.signed||roadHalfWidth(b.road)-roadHalfWidth(a.road))){
     if(m.edge?.length===0)continue;
+    yield;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013,level=m.road.level;
     if(m.kind==='stop'){
       if(!line(m.id,level,y,mouthLine(m,.15,1,0).map(([a,b])=>({a,b,width:.3}))))continue;
@@ -156,33 +166,43 @@ function standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,zi
     if(!line(m.id,level,y,[.1,.55].flatMap(row=>mouthLine(m,row,.6,.3)).map(([a,b])=>({a,b,width:.2}))))continue;
     if(!m.short)mouthTriangles(location,m).forEach(([p,q,r],i)=>whole.push({id:`${m.id}-triangle-${i}`,kind:'triangle',level,y,strokes:([[p,q],[p,r],[q,r]] as const).map(([a,b])=>({a,b,width:.12})),ground:[p,q,r]}));
   }
+  yield;
   const blocked=whole.map(m=>({m,over:allOver(m.ground!)})).filter(({m,over})=>!over.some(p=>laid.under(p,m.level,GAP).size));
-  // A zebra's zigzags end before the next line, crossing or island on the way, and before a triangle.
+  // A crossing's zigzags end before the next line, crossing or island on the way, and before a triangle.
   const gone=new Set<Marking>();
-  for(const c of location.crossings)if(c.kind==='zebra')for(const side of [-1,1]){
-    const road=roads.get(c.roadId)!,level=road.level,marks=zigzagMarks(location,c,side,mouths),strokes=(k:number)=>marks.filter(m=>m.mark===k).map(({a,b})=>({a,b,width:.1}));
+  for(const c of location.crossings)if(zigzagsOf(location,c))for(const side of [-1,1] as const){
+    yield;
+    const road=roads.get(c.roadId)!,level=road.level,{marks,line,over:under}=zigzagsAt(location,c,side,mouths),strokes=(k:number)=>marks.filter(m=>m.mark===k).map(({a,b})=>({a,b,width:.1}));
     let n=1+Math.max(-1,...marks.map(m=>m.mark));
     const until=(hits:(s:Stroke)=>boolean)=>{for(let k=0;k<n;k++)if(strokes(k).some(hits))return k;return n};
     // (Its own line it starts beside, a little nearer it on a bend.)
-    n=until(s=>along(s.a,s.b).some(p=>[...laid.under(p,level,GAP)].some(m=>m.id!==c.id)));
+    n=until(s=>along(s.a,s.b).some(p=>[...laid.under(p,level,GAP)].some(m=>m.id!==c.id&&m.id!==line)));
     for(const {m} of blocked){
-      if(m.level!==level||gone.has(m)||Math.hypot(m.ground![0]!.x-pointAtAlong(road,c.along).x,m.ground![0]!.z-pointAtAlong(road,c.along).z)>c.zigzagMarks*2+20)continue;
+      if(m.level!==level||gone.has(m)||Math.hypot(m.ground![0]!.x-pointAtAlong(road,c.along).x,m.ground![0]!.z-pointAtAlong(road,c.along).z)>n*2+30)continue;
       const k=until(s=>along(s.a,s.b).some(p=>insidePolygon(p,m.ground!)||m.ground!.some((a,i)=>onStroke(p,{a,b:m.ground![(i+1)%m.ground!.length]!,width:0},GAP))));
       if(k===n)continue;
       if(k<LEAST_ZIGZAGS)gone.add(m);else n=k;
     }
-    zigzags.set(`${c.id}|${side}`,n);
+    for(const {road:id,from,to} of under(n))(bare.get(id)??bare.set(id,[]).get(id)!).push([from,to]);
     lay({id:`${c.id}-zigzag-${side}`,kind:'zigzag',level,y:road.surfaceHeight+.008,strokes:laid.clear(Array.from({length:n},(_,k)=>strokes(k)).flat(),level,.03,.5)});
   }
   for(const {m,over} of blocked)if(!gone.has(m)&&!over.some(p=>laid.under(p,m.level,GAP).size))lay(m);
+  yield;
   for(const f of schoolFrontages(location)){
+    yield;
     const road=f.road,y=road.surfaceHeight+.012,level=road.level,off=f.side*(roadHalfWidth(road)-.35);
     const at=(along:number,lat:number)=>{const p=pointAtAlong(road,along);return {x:p.x-p.direction.z*lat,z:p.z+p.direction.x*lat,dir:p.direction}};
-    // Zig-zags: 1 m legs, 0.4 m across, along the kerb: the longest stretch with no crossing, line or side road in it.
-    const from=f.along-f.length/2,legs=Array.from({length:Math.ceil(f.length)},(_,k):Stroke=>({a:at(from+k,off+(k%2?.2:-.2)*f.side),b:at(from+k+1,off+(k%2?-.2:.2)*f.side),width:.1}));
+    // Zig-zags: 1 m legs, 0.4 m across, along the kerb: the longest stretch with no crossing, line or side road in it, as near the
+    // school as there is room (a crossing's own zigzags are often right outside).
+    const whole=Math.ceil(f.length),aside=Math.floor(Math.max(0,Math.min(SCHOOL_ASIDE,f.along-f.length/2-SCHOOL_END))),beyond=Math.floor(Math.max(0,Math.min(SCHOOL_ASIDE,lengthOf(road)-SCHOOL_END-f.along-f.length/2)));
+    const from=f.along-f.length/2-aside,legs=Array.from({length:aside+whole+beyond},(_,k):Stroke=>({a:at(from+k,off+(k%2?.2:-.2)*f.side),b:at(from+k+1,off+(k%2?-.2:.2)*f.side),width:.1}));
     const free=legs.map(s=>!laid.touches(s,level,.4)&&!onOtherCarriageway(location,(s.a.x+s.b.x)/2,(s.a.z+s.b.z)/2,road.id,.3));
     let start=0,long=0;
-    for(let k=0,n=0;k<free.length;k++){n=free[k]?n+1:0;if(n>long){long=n;start=k-n+1}}
+    for(let k=0,n=0;k<free.length;k++){
+      n=free[k]?Math.min(whole,n+1):0;
+      const at=k-n+1,off=(from:number,of:number)=>Math.abs(from+of/2-aside-whole/2);
+      if(n>long||n===long&&n>0&&off(at,n)<off(start,long)){long=n;start=at}
+    }
     if(long<LEAST_SCHOOL)continue;
     lay({id:`${f.id}-zigzag`,kind:'school',level,y,strokes:legs.slice(start,start+long)});
     // The words beside them, in the middle or as near it as there is room for them.
@@ -201,20 +221,24 @@ function standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,zi
 export class RoadPaint{
   /** Everything but the lines along the roads. */
   readonly markings:readonly Marking[];
-  private readonly laid=new Laid();
-  private readonly zigzags=new Map<string,number>();
+  private readonly laid:Laid;
+  private readonly bare:Bare;
   private readonly known=new Map<Road,Marking>();
-  constructor(private readonly location:Location){
-    this.markings=standing(location,junctionMouths(location),this.laid,this.zigzags);
+  constructor(private readonly location:Location,made=all(RoadPaint.standing(location))){this.markings=made.markings;this.laid=made.laid;this.bare=made.bare}
+  private static *standing(location:Location):Steps<{markings:readonly Marking[];laid:Laid;bare:Bare}>{
+    const laid=new Laid(),bare:Bare=new Map();
+    return {laid,bare,markings:yield* standing(location,yield* mouthSteps(location),laid,bare)};
   }
+  /** The paint, made with places to pause. */
+  static *steps(location:Location):Steps<RoadPaint>{return new RoadPaint(location,yield* RoadPaint.standing(location))}
   /** The lines along a road: its middle or lane lines, and its edges'. Solid ones in metre pieces, to follow its bends. */
   laneLines(road:Road):Marking{
     const was=this.known.get(road);
     if(was)return was;
     const {location}=this,half=roadHalfWidth(road),total=lengthOf(road),strokes:Stroke[]=[];
     const inJunction=(p:Vec2)=>location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<=j.radius+.5);
-    // A zebra's zigzags take the lines' place there; none down the middle of a painted island.
-    const bare=location.crossings.filter(c=>c.roadId===road.id&&c.kind==='zebra').map(c=>{const reach=(side:number)=>{const n=this.zigzags.get(`${c.id}|${side}`)??0;return n?c.width/2+c.giveWayOffset+.3+n*2+.5:0};return [c.along-reach(-1),c.along+reach(1)] as const});
+    // A crossing's zigzags take the lines' place there; none down the middle of a painted island.
+    const bare=this.bare.get(road.id)??[];
     const islands=layoutRoundabouts(location).splitters.filter(p=>p.road===road).map(p=>[Math.min(p.noseAlong,p.tailAlong),Math.max(p.noseAlong,p.tailAlong)] as const);
     // Past a line across the road: as far as its end, where that is near, or over the crossing or the junction it is for.
     const across=[...location.signals.flatMap(g=>g.stops.filter(s=>s.roadId===road.id).map(s=>({at:s.along,way:s.dir,over:g.kind==='junction'?18:4}))),
@@ -246,6 +270,13 @@ export class RoadPaint{
   }
   /** Every marking there is. */
   all():Marking[]{return [...this.markings,...this.location.roads.map(r=>this.laneLines(r)).filter(m=>m.strokes.length)]}
+}
+const painted=new WeakMap<readonly Road[],RoadPaint>();
+/** A place's paint, worked out once for as long as its roads stay as they are. */
+export function* paintSteps(location:Location):Steps<RoadPaint>{
+  let paint=painted.get(location.roads);
+  if(!paint)painted.set(location.roads,paint=yield* RoadPaint.steps(location));
+  return paint;
 }
 
 /** Where one marking lies on another (`metres` of the later one's strokes). */

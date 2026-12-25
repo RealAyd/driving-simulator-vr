@@ -1,3 +1,4 @@
+import {packed} from './packed';
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {itemId,lampId,NONE,rewrite,type LeftOut} from './leaveOut';
 import type {Vec2} from '../contracts';
@@ -101,7 +102,7 @@ export class Geometry{
     const mesh=new Mesh(name,scene);
     const data=new VertexData();
     data.positions=this.positions;data.normals=this.normals;data.uvs=this.uvs;data.colors=this.colors;data.indices=this.indices;
-    data.applyToMesh(mesh,false);
+    packed(data).applyToMesh(mesh,false);
     mesh.material=material;
     mesh.parent=parent;
     mesh.isPickable=false;
@@ -958,6 +959,8 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   applyPhoto(materials[1]!,'roof',1/1.5,()=>roofTexture(scene),{anisotropy:4,ownsFallback:true});
   let out=NONE;const places=new Map<Mesh,Map<string,{at:number;place:Float32Array}>>();
   const hide=(mesh:Mesh,id:string,hidden:boolean)=>{const p=places.get(mesh)?.get(id);if(p)rewrite(mesh,'position',p.at,hidden?new Float32Array(p.place.length).fill(-50):p.place)};
+  // (Written here, outside a section's own building: in there it kept all of that section's lists alive as long as the mesh.)
+  const forget=(m:Mesh)=>{m.onDisposeObservable.add(()=>places.delete(m))};
   const cells=new CellStream(CHUNK,work.keys(),function*(key){
     parts.delete(key);
     // (A step for each house or item, and one for each of the section's three meshes.)
@@ -971,7 +974,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
       if(m){m.receiveShadows=true;meshes.push(m)}
       if(m&&kind==='detail'){
         places.set(m,new Map((parts.get(key)??[]).map(p=>[p.id,{at:p.from,place:new Float32Array(g.positions.slice(p.from,p.to))}])));
-        m.onDisposeObservable.add(()=>places.delete(m));
+        forget(m);
         for(const id of out)hide(m,id,true);
       }
       yield;

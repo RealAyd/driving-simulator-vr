@@ -143,7 +143,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-624.3,17.7),
       // (Set going as the car comes along Brunel Road, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'rabans-cyclist',at:p(-624.3,17.7),delay:0}],
+      starts:[{actor:'rabans-cyclist',at:p(-575.1,51.4),delay:0}],
       endAt:p(-677.9,-63.2),
       // The mini-roundabout, Rabans Lane north-east, where the cyclist comes from and the car goes, and Rabans Lane west,
       // where the cyclist goes.
@@ -343,7 +343,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the fourth exit, that\'s to the right.',
       instructAt:p(606.1,-112.6),
       // (Set going as the car comes along Bicester Road, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'haydon-car',at:p(606.1,-112.6),delay:0}],
+      starts:[{actor:'haydon-car',at:p(578.8,-121),delay:0}],
       endAt:p(655.2,-88.0),
       // The entry, the roundabout's south and west sides, where the green car comes round from Gatehouse Road,
       // Gatehouse Road's way in, and Haydon Road, where it goes.
