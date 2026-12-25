@@ -245,7 +245,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The pull-up, and East Mains Road behind it.
       quiet:[{x:-335.8,z:-89.1,radius:34},{x:-306.7,z:-157.9,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-328.0,-112.8)},frame:{yaw:-15,pitch:28},state:'On East Mains Road at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-328.0,-112.8)},frame:{yaw:-15,pitch:28},state:'On East Mains Road.'},
         stopped:{pause:{kind:'stop',at:p(-335.8,-89.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -486,7 +486,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // Old Coach Road up to Bosfield Place, its mouth, the footway across it, and Old Coach Road on past it.
       quiet:[{x:247.6,z:-119.2,radius:18},{x:278,z:-148,radius:14},{x:259.1,z:-167.8,radius:12},{x:265.5,z:-160.1,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(247.6,-119.2)},frame:{yaw:0,pitch:20},state:'On Old Coach Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(247.6,-119.2)},frame:{yaw:0,pitch:20},state:'On Old Coach Road.'},
         give:{pause:{kind:'stop',at:p(270.1,-142.0)},when:{actor:'walker',at:p(274.8,-152.7)},frame:{yaw:-30,pitch:32},state:'Turning left into Bosfield Place.'},
         clear:{pause:{kind:'stop',at:p(270.1,-142.0)},when:{actor:'walker',at:p(269.1,-147.1)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn left.'}
       },

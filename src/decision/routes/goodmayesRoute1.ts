@@ -314,7 +314,7 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Felbrigge Road behind it.
       quiet:[{x:-273,z:257,radius:34},{x:-320,z:264,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-277.6,258.5)},frame:{yaw:-15,pitch:28},state:'On Felbrigge Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-277.6,258.5)},frame:{yaw:-15,pitch:28},state:'On Felbrigge Road.'},
         stopped:{pause:{kind:'stop',at:p(-262.7,256.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -480,7 +480,7 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The way in, Kildowan Road to the east, where the black car comes from, and the lane beside the car, where it goes.
       quiet:[{x:430,z:135,radius:14},{x:455,z:130,radius:18},{x:398,z:139,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(383.8,137.5)},frame:{yaw:0,pitch:20},state:'On Kildowan Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(383.8,137.5)},frame:{yaw:0,pitch:20},state:'On Kildowan Road.'},
         centre:{pause:{kind:'stop',at:p(418.1,132.5)},when:{actor:'home-car',at:p(454.3,130.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(418.1,132.5)},when:{actor:'home-car',at:p(390,139.6)},frame:{yaw:40,pitch:32},

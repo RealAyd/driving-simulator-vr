@@ -537,7 +537,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // the way in.
       quiet:[{x:142,z:-55,radius:5},{x:163,z:-27,radius:14},{x:40,z:-168,radius:10},{x:20,z:-152,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Lorenzo Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Lorenzo Drive.'},
         line:{pause:{kind:'stop',at:p(146.5,-47.8)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(142.4,-55.7)},frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(146.5,-47.8)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(145.7,-58.5)},frame:{yaw:0,pitch:30},state:'Still at the lights.'}
       },

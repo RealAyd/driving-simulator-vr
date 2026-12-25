@@ -155,7 +155,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       // The junction, Wellington Road north, where the white car comes from, and Cove Road both ways.
       quiet:[{x:-322,z:-110,radius:20},{x:-305,z:-150,radius:26},{x:-290,z:-110,radius:18},{x:-350,z:-115,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-340.1,-55)},frame:{yaw:0,pitch:20},state:'On Wellington Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-340.1,-55)},frame:{yaw:0,pitch:20},state:'On Wellington Road.'},
         centre:{pause:{kind:'stop',at:p(-325.2,-102.4)},when:{actor:'oncoming-car',at:p(-309.9,-139.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Cove Road.'},
         clear:{pause:{kind:'stop',at:p(-325.2,-102.4)},when:{actor:'oncoming-car',at:p(-331.7,-71.4)},frame:{yaw:-40,pitch:32},
@@ -224,7 +224,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       // The pull-up, and the mouth of Blackhill Road behind.
       quiet:[{x:20,z:-80,radius:34},{x:-48,z:-86,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-25,-84.1)},frame:{yaw:-15,pitch:28},state:'On Cove Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-25,-84.1)},frame:{yaw:-15,pitch:28},state:'On Cove Road.'},
         stopped:{pause:{kind:'stop',at:p(19.5,-79.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -400,7 +400,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       // The junction, Cove Road to the west, where the orange car comes from, Charleston Drive, and Lochinch Road behind.
       quiet:[{x:190,z:-106,radius:20},{x:160,z:-92,radius:26},{x:180,z:-125,radius:18},{x:117,z:-128,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(229,-133)},frame:{yaw:0,pitch:20},state:'On Cove Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(229,-133)},frame:{yaw:0,pitch:20},state:'On Cove Road.'},
         centre:{pause:{kind:'stop',at:p(200.5,-109.6)},when:{actor:'cove-car',at:p(159.9,-92.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Charleston Drive.'},
         clear:{pause:{kind:'stop',at:p(200.5,-109.6)},when:{actor:'cove-car',at:p(213.4,-122.8)},frame:{yaw:-40,pitch:32},

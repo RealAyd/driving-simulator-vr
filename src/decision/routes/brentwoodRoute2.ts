@@ -78,7 +78,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(509.5,-260),
       quiet:[{x:526,z:-272,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(527.7,-216.5)},frame:{yaw:0,pitch:20},state:'On Warley Hill at 25 mph, Crescent Road ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(527.7,-216.5)},frame:{yaw:0,pitch:20},state:'On Warley Hill, Crescent Road ahead on the left.'},
         zebra:{pause:{kind:'stop',at:p(524.1,-272.7)},when:{actor:'zebra-pedestrian',at:p(517.8,-269.2)},frame:{yaw:0,pitch:30},
           state:'Turned into Crescent Road, stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(524.1,-272.7)},when:{actor:'zebra-pedestrian',at:p(521.4,-265.6)},frame:{yaw:0,pitch:30},
@@ -141,7 +141,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and London Road to the right, where the red car and the van come from.
       quiet:[{x:-360,z:-568,radius:26},{x:-290,z:-604,radius:45}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-337,-533.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kavanaghs Road at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(-337,-533.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kavanaghs Road.'},
         line:{pause:{kind:'stop',at:p(-357.6,-562.6)},when:{actor:'london-car',at:p(-330.1,-582.5)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-357.6,-562.6)},when:{actor:'london-car',at:p(-388.3,-552)},frame:{yaw:-65,pitch:26},state:'Still at the give way line.'}
       },
@@ -205,7 +205,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-719,z:-385,radius:26},{x:-790,z:-346,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-693,-395.6)},frame:{yaw:20,pitch:28},state:'On London Road at 25 mph, Westwood Avenue ahead on the left, a van behind.'},
+        approach:{pause:{kind:'moving',at:p(-693,-395.6)},frame:{yaw:20,pitch:28},state:'On London Road, Westwood Avenue ahead on the left, a van behind.'},
         stopped:{pause:{kind:'stop',at:p(-804.3,-338.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -317,7 +317,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-1066.5,-161.4),
       quiet:[{x:-1076,z:-188,radius:30},{x:-1062,z:-150,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1046.3,-207.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1046.3,-207.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(-1067.2,-195.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         green:{pause:{kind:'stop',at:p(-1067.2,-195.6)},lights:'red',frame:{yaw:60,pitch:30},state:'At the stop line. The lights have turned green.'},
         clear:{pause:{kind:'stop',at:p(-1067.2,-195.6)},when:{actor:'brook-car',at:p(-1049.7,-124.4)},frame:{yaw:55,pitch:30},state:'Still at the stop line, on green.'}
@@ -395,7 +395,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossroads, and Warley Road to the right, where the blue car comes from.
       quiet:[{x:80,z:1029,radius:30},{x:40,z:1110,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(25.7,1003.9)},frame:{yaw:0,pitch:22},state:'Approaching the crossroads at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(25.7,1003.9)},frame:{yaw:0,pitch:22},state:'Approaching the crossroads.'},
         line:{pause:{kind:'stop',at:p(72.1,1023.9)},when:{actor:'warley-car',at:p(61.3,1059.7)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(72.1,1023.9)},when:{actor:'warley-car',at:p(102.4,990.4)},frame:{yaw:-55,pitch:26},state:'Still at the give way line.'}
       },
@@ -458,7 +458,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:340,z:556,radius:28},{x:372,z:500,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(331.7,568.1)},when:{actor:'drive-car',at:p(348.9,541.3)},frame:{yaw:-5,pitch:24},
-          state:'Approaching the mini-roundabout at 15 mph.'}
+          state:'Approaching the mini-roundabout.'}
       },
       stages:[
         {
@@ -492,7 +492,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(495.5,15.1),
       quiet:[{x:516,z:20,radius:28}],
       place:{
-        approach:{pause:{kind:'moving',at:p(508.7,78.7)},frame:{yaw:0,pitch:22},state:'On Warley Hill at 25 mph, the test centre ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(508.7,78.7)},frame:{yaw:0,pitch:22},state:'On Warley Hill, the test centre ahead on the left.'},
         entrance:{pause:{kind:'stop',at:p(516.2,25.3)},when:{actor:'tc-pedestrian',at:p(514.6,16.5)},frame:{yaw:25,pitch:32},
           state:'Stopped at the way in.'},
         clear:{pause:{kind:'stop',at:p(516.2,25.3)},when:{actor:'tc-pedestrian',at:p(514.6,10)},frame:{yaw:25,pitch:32},

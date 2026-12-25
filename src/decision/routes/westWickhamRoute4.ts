@@ -277,7 +277,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The junction, and Beckenham Road past it.
       quiet:[{x:100,z:95,radius:26},{x:80,z:72,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(116.9,136.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the station lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(116.9,136.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the station lights.'},
         line:{pause:{kind:'stop',at:p(108.1,118.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(108.1,118.6)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -296,7 +296,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:-265,z:-311,radius:34},{x:-240,z:-282,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-238.4,-281.3)},frame:{yaw:-15,pitch:28},state:'On South Eden Park Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-238.4,-281.3)},frame:{yaw:-15,pitch:28},state:'On South Eden Park Road.'},
         stopped:{pause:{kind:'stop',at:p(-265.2,-311)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -405,7 +405,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The roundabout, South Eden Park Road north, where the black car comes from, Links Way and Monks Orchard Road.
       quiet:[{x:-550,z:-665,radius:34},{x:-533,z:-720,radius:26},{x:-590,z:-700,radius:20},{x:-590,z:-612,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-516.7,-595.7)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-516.7,-595.7)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout.'},
         line:{pause:{kind:'stop',at:p(-544.4,-641.9)},when:{actor:'ring-car',at:p(-541,-670)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-544.4,-641.9)},when:{actor:'ring-car',at:p(-573,-640.7)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
@@ -470,7 +470,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-364.3,381.3),
       quiet:[{x:-394,z:377,radius:26},{x:-420,z:370,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-423.1,369.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-423.1,369.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-401.4,373.5)},lights:'red',when:{actor:'high-pedestrian',at:p(-392.6,374.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-401.4,373.5)},when:{actor:'high-pedestrian',at:p(-394.5,382.5)},frame:{yaw:0,pitch:30},
@@ -536,7 +536,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The junction, and Glebe Way past it.
       quiet:[{x:95,z:540,radius:26},{x:120,z:542,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(57.9,530.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Glebe Way lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(57.9,530.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Glebe Way lights.'},
         line:{pause:{kind:'stop',at:p(80.3,534.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(80.3,534.6)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

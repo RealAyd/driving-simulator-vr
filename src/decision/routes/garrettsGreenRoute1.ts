@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'mackadown-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(118.2,-886.9)},when:{actor:'oncoming-car',at:p(158.3,-904.3)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Mackadown Lane. The lights are green.'}},
   'radleys-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(258.5,619.9)},lights:'red',when:{actor:'radleys-pedestrian',at:p(229.5,643.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On The Radleys at 30 mph. The crossing\'s lights are red.'}},
+    state:'On The Radleys. The crossing\'s lights are red.'}},
   // (At the line: the corner hides Admington Road until there.)
   'kenmure-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-28.5,489.5)},when:{actor:'admington-car',at:p(-9.9,507.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Kenmure Road.'}},
@@ -177,7 +177,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
         {x:316,z:-744,radius:40},{x:328,z:-677,radius:40},{x:351,z:-612,radius:40},{x:374,z:-547,radius:40},{x:398,z:-479,radius:40},
         {x:411,z:-411,radius:40},{x:432,z:-346,radius:40},{x:457,z:-278,radius:40},{x:484,z:-215,radius:40},{x:521,z:-157,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-404.9,-640.1)},frame:{yaw:0,pitch:22},state:'Approaching the Meadway roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-404.9,-640.1)},frame:{yaw:0,pitch:22},state:'Approaching the Meadway roundabout.'},
         line:{pause:{kind:'stop',at:p(-429,-662.4)},when:{actor:'ring-car',at:p(-431.9,-683.7)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-429,-662.4)},when:{actor:'ring-car',at:p(-468.1,-672.5)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
@@ -312,7 +312,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // The pull-up, and the low bridge and Tile Cross Road behind it.
       quiet:[{x:517,z:19,radius:34},{x:524,z:-80,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(516.4,-13.9)},frame:{yaw:-15,pitch:28},state:'On Mackadown Lane at 30 mph, past the low bridge.'},
+        approach:{pause:{kind:'moving',at:p(516.4,-13.9)},frame:{yaw:-15,pitch:28},state:'On Mackadown Lane, past the low bridge.'},
         stopped:{pause:{kind:'stop',at:p(517.1,19)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -425,7 +425,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:229,z:642,radius:24},{x:252,z:622,radius:14},{x:205,z:664,radius:16},
         {x:-200,z:625,radius:40},{x:-130,z:575,radius:45},{x:-70,z:535,radius:40},{x:-50,z:420,radius:40},{x:-90,z:330,radius:40},{x:-150,z:220,radius:40},{x:-230,z:170,radius:40},{x:-290,z:135,radius:25}],
       place:{
-        approach:{pause:{kind:'moving',at:p(258.5,619.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On The Radleys at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(258.5,619.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On The Radleys, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(236,637.7)},lights:'red',when:{actor:'radleys-pedestrian',at:p(229.5,643.7)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(236,637.7)},when:{actor:'radleys-pedestrian',at:p(226.6,640.1)},frame:{yaw:0,pitch:30},
@@ -493,7 +493,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // The junction, Admington Road to the right, where the red car comes from, and Admington Road ahead to the left.
       quiet:[{x:-22,z:486,radius:20},{x:-3,z:516,radius:24},{x:-36,z:452,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-61.8,509.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kenmure Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-61.8,509.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kenmure Road.'},
         line:{pause:{kind:'stop',at:p(-28.5,489.5)},when:{actor:'admington-car',at:p(-9.9,507.3)},frame:{yaw:-70,pitch:26},state:'At the end of Kenmure Road.'},
         clear:{pause:{kind:'stop',at:p(-28.5,489.5)},when:{actor:'admington-car',at:p(-30,464.3)},frame:{yaw:-30,pitch:26},state:'Still at the end of Kenmure Road.'}
       },
@@ -559,7 +559,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // on towards Meon Grove, where it goes.
       quiet:[{x:-334,z:94,radius:16},{x:-314,z:72,radius:20},{x:-360,z:110,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-301.6,129.2)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-301.6,129.2)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-328.1,104.9)},when:{actor:'ggl-car',at:p(-322.8,84.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-328.1,104.9)},when:{actor:'ggl-car',at:p(-353.8,106.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },

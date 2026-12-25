@@ -207,7 +207,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Pedders Lane to the north, where the grey car comes from, and Egerton Road.
       quiet:[{x:64,z:-36,radius:20},{x:62,z:-75,radius:26},{x:92,z:-39,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(67.8,12.3)},frame:{yaw:0,pitch:20},state:'On Pedders Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(67.8,12.3)},frame:{yaw:0,pitch:20},state:'On Pedders Lane.'},
         centre:{pause:{kind:'stop',at:p(63.9,-26.3)},when:{actor:'oncoming-car',at:p(64.3,-59.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Egerton Road.'},
         clear:{pause:{kind:'stop',at:p(63.9,-26.3)},when:{actor:'oncoming-car',at:p(70.6,8.7)},frame:{yaw:40,pitch:32},
@@ -275,7 +275,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Tulketh Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:727,z:-38,radius:20},{x:752,z:-29,radius:24},{x:692,z:-72,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(688.5,-22.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Egerton Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(688.5,-22.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Egerton Road.'},
         line:{pause:{kind:'stop',at:p(722.4,-34)},when:{actor:'emerge-car',at:p(748,-29.8)},frame:{yaw:-70,pitch:26},state:'At the end of Egerton Road.'},
         clear:{pause:{kind:'stop',at:p(722.4,-34)},when:{actor:'emerge-car',at:p(690.4,-73.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Egerton Road.'}
       },
@@ -340,7 +340,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Blackpool Road to the west, where the car goes.
       quiet:[{x:283,z:-494,radius:30},{x:252,z:-487,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(310.6,-462.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(310.6,-462.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(290.4,-484.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(290.4,-484.5)},lights:'red',frame:{yaw:-30,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -406,7 +406,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-300,z:-502,radius:22},{x:-272,z:-506,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-267.5,-506.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-267.5,-506.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-292.4,-502.2)},lights:'red',when:{actor:'blackpool-pedestrian',at:p(-300.25,-504)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-292.4,-502.2)},lights:'red',when:{actor:'blackpool-pedestrian',at:p(-300.1,-498.6)},frame:{yaw:0,pitch:30},
@@ -476,7 +476,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of Larches Lane ahead.
       quiet:[{x:-661,z:-65,radius:34},{x:-664,z:-30,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-658.0,-124.4)},frame:{yaw:-15,pitch:28},state:'On Larches Avenue at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-658.0,-124.4)},frame:{yaw:-15,pitch:28},state:'On Larches Avenue.'},
         stopped:{pause:{kind:'stop',at:p(-660.3,-64.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

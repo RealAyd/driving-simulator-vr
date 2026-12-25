@@ -265,7 +265,7 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Greengate ahead, where the silver car comes from, behind the car, where it goes, and Mainway East.
       quiet:[{x:-407,z:-796,radius:18},{x:-412,z:-760,radius:24},{x:-398,z:-830,radius:20},{x:-440,z:-787,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-393.5,-837.2)},frame:{yaw:0,pitch:20},state:'On Greengate at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-393.5,-837.2)},frame:{yaw:0,pitch:20},state:'On Greengate.'},
         centre:{pause:{kind:'stop',at:p(-403.4,-803.5)},when:{actor:'oncoming-car',at:p(-412.7,-766.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Mainway East.'},
         clear:{pause:{kind:'stop',at:p(-403.4,-803.5)},when:{actor:'oncoming-car',at:p(-399.6,-828.4)},frame:{yaw:-40,pitch:32},
@@ -466,7 +466,7 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the roundabout past it.
       quiet:[{x:-465,z:673,radius:16},{x:-464,z:640,radius:18},{x:-455,z:700,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-464,631.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-464,631.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights.'},
         line:{pause:{kind:'stop',at:p(-465,663.2)},lights:'red',when:{actor:'greengate-pedestrian',at:p(-465.6,673)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-465,663.2)},lights:'red',when:{actor:'greengate-pedestrian',at:p(-471.4,672.7)},frame:{yaw:0,pitch:30},
