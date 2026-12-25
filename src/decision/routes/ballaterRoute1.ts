@@ -414,7 +414,7 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-352.0,-429.3),
       quiet:[{x:-303,z:-482,radius:26},{x:-321,z:-462,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-266.4,-516.9)},when:{actor:'invercauld-pedestrian',at:p(-301.3,-481.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-267.9,-518.3)},when:{actor:'invercauld-pedestrian',at:p(-301.3,-481.4)},frame:{yaw:0,pitch:28},
           state:'On Invercauld Road.'},
         held:{pause:{kind:'stop',at:p(-291.3,-493.8)},when:{actor:'invercauld-pedestrian',at:p(-306.6,-486.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
