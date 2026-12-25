@@ -49,7 +49,7 @@ export const LLANELLI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Llanelli: Corporation Avenue and Pembrey Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:411,z:215,headingDeg:92},
   through:pts([[568,53],[682,-97],[645,-80],[646,-45],[730,-50],[780,-97],[832,-299],[810,-465],[744,-270],[562,63],[393,220],[197,320],[49,369],[-20,413],[-128,426],[-254,390],[-577,384],[-832,465],[-831,465],[-577,384],[-254,390],[-149,419],[-100,429],[-9,408],[42,330],[87,269],[157,293],[256,295],[399,218]]),
-  shifts:[{from:p(136.3,258.2),to:p(142.3,260.3),left:0.6},{from:p(855.7,-478.5),to:p(851.2,-480.9),left:-0.5},{from:p(170.0,322.8),to:p(174.4,327.6),left:-0.7},{from:p(729.8,-215.6),to:p(717.7,-193.8),left:0.5}],
+  shifts:[{from:p(855.7,-478.5),to:p(851.2,-480.9),left:-0.5},{from:p(170.0,322.8),to:p(174.4,327.6),left:-0.7},{from:p(729.8,-215.6),to:p(717.7,-193.8),left:0.5}],
   actors:[
     {id:'toft-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TOFT_EMERGE_CAR)},
     {id:'goffa-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GOFFA_MINI_CAR)},

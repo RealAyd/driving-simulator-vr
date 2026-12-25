@@ -284,7 +284,7 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Emerging, left turn',
       where:'The end of Box Road, left on to Broich Terrace',
-      instruction:'At the end of the road, turn left, please.',
+      instruction:'At the crossroads, turn left, please.',
       instructAt:p(375.2,24.5),
       starts:[{actor:'terrace-left-car',at:p(375.2,24.5),delay:0}],
       endAt:p(272.5,-73.6),
@@ -292,7 +292,7 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(332.1,-49.9)},frame:{yaw:0,pitch:22},state:'On Box Road, Broich Terrace ahead.'},
         line:{pause:{kind:'stop',at:p(324.9,-66.4)},when:{actor:'terrace-left-car',at:p(348.8,-77.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(324.9,-66.4)},when:{actor:'terrace-left-car',at:p(293.2,-71.8)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(324.9,-66.4)},when:{actor:'terrace-left-car',at:p(293.2,-71.8)},frame:{yaw:10,pitch:26},state:'Still at the end of Box Road.'}
       },
       stages:[
         {
@@ -348,7 +348,7 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Emerging, right turn',
       where:'The end of Commissioner Street, right on to King Street',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(-84.4,-228.9),
       starts:[{actor:'king-right-car',at:p(-84.4,-228.9),delay:0}],
       endAt:p(-123.9,-350.6),
@@ -356,7 +356,7 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-141.2,-292.4)},frame:{yaw:0,pitch:22},state:'On Commissioner Street, King Street ahead.'},
         line:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-135.4,-334.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-172.5,-294.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-172.5,-294.0)},frame:{yaw:-10,pitch:26},state:'Still at the end of Commissioner Street.'}
       },
       stages:[
         {

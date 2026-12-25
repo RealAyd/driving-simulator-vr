@@ -19,7 +19,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
   briefing:'Trowbridge, County Way, Union Street and Stallard Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:300.7,z:458.74,headingDeg:300},
   through:[p(81,397),p(45,335),p(63,215),p(-62,125),p(-22,94),p(350,-35),p(440,-270),p(260,-500),p(50,-525),p(-80,-475),p(-210,-347),p(-340,-280),p(-295,-102),p(-170,60)],
-  shifts:[{from:p(-206.8,-360.3),to:p(-229.9,-351.1),left:0.5}],
+  shifts:[{from:p(-182.4,-369.5),to:p(-205.7,-360.7),left:0.5}],
   actors:[
     {id:'orchard-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(ORCHARD_LEFT_CAR)},
     {id:'county-way-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(COUNTY_WAY_CROSSING_PEDESTRIAN)},
@@ -40,12 +40,12 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       quiet:[{x:76,z:349,radius:20},{x:102,z:335,radius:16}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(80.5,353.1)},
+          pause:{kind:'stop',at:p(80.4,354.1)},
           when:{actor:'orchard-left-car',at:p(101.9,335)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the end of Haden Road, at the edge of Orchard Road.'
         },
-        clear:{pause:{kind:'stop',at:p(80.5,353.1)},when:{actor:'orchard-left-car',at:p(44.8,343.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(80.4,354.1)},when:{actor:'orchard-left-car',at:p(44.8,343.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -191,9 +191,10 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
     },
     {
       id:'longfield-lights',
-      title:'Traffic lights, ahead',
-      where:'Longfield Road, the lights on the one-way system at Bythesea Road',
-      instruction:'Follow the road ahead, please.',
+      turn:'right',
+      title:'Traffic lights, right turn',
+      where:'Longfield Road, right at the lights at Bythesea Road, round the one-way system',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-31.1,169.3),
       starts:[],
       lights:p(-64.3,107.8),
@@ -207,54 +208,44 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       stages:[
         {
           id:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn','look-right','look-left','give-way','go'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','look-right','look-left','give-way','go'],
           go:'go',
           wait:'give-way',
           safe:'wait',
           rules:[
             {
               kind:'before',
-              id:'mirror-before-slowing',
-              action:'slow-down',
-              needs:['mirror-interior'],
+              id:'mirrors-before-signal',
+              action:'signal-right',
+              needs:['mirror-interior','mirror-right'],
               fault:{
                 level:'minor',
-                heading:'Use of mirrors - change speed',
-                title:'Slowed before the mirror',
-                message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'
+                heading:'Use of mirrors - signalling',
+                title:'Signalled before the mirrors',
+                message:'Mirrors first, then signal: you need to know who your signal is for.'
               }
             },
             {
               kind:'required',
-              id:'no-slowing',
-              anyOf:['slow-down','give-way'],
+              id:'no-signal',
+              anyOf:['signal-right'],
+              fault:{
+                level:'minor',
+                heading:'Signals - necessary',
+                title:'No signal for the right turn',
+                message:'Signal right in good time: you are turning right at the lights.'
+              },
+              scope:'challenge'
+            },
+            {
+              kind:'distractor',
+              id:'signal-left',
+              action:'signal-left',
               fault:{
                 level:'serious',
-                heading:'Response to signals - traffic lights',
-                title:'Did not slow for the red light',
-                message:'The lights were red. Slow down in good time to stop at the line.'
-              }
-            },
-            {
-              kind:'distractor',
-              id:'speed-up',
-              action:'speed-up',
-              fault:{
-                level:'dangerous',
-                heading:'Response to signals - traffic lights',
-                title:'Sped up at a red light',
-                message:'The lights were red. Slow down to stop at the line.'
-              }
-            },
-            {
-              kind:'distractor',
-              id:'horn',
-              action:'horn',
-              fault:{
-                level:'feedback',
-                heading:'Use of horn',
-                title:'Horn not needed',
-                message:'Use the horn only to warn others of your presence when they may not have seen you.'
+                heading:'Signals - correctly',
+                title:'Signal for the wrong way',
+                message:'You are turning right: a left signal tells everyone you are going the other way.'
               }
             },
             {
@@ -269,25 +260,22 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
               }
             }
           ],
-          neutral:['mirror-left','mirror-right','look-right','look-left','mirror-interior'],
+          neutral:['mirror-left','look-right','look-left'],
           accepted:[
-            ['mirror-interior','slow-down','give-way'],
-            ['mirror-interior','slow-down','look-right','give-way'],
-            ['mirror-interior','slow-down','look-left','give-way'],
-            ['mirror-interior','mirror-left','slow-down','give-way'],
-            ['mirror-interior','mirror-left','slow-down','look-right','give-way'],
-            ['mirror-interior','mirror-left','slow-down','look-left','give-way']
+            ['mirror-interior','mirror-right','signal-right','give-way'],
+            ['mirror-interior','mirror-right','signal-right','look-right','give-way'],
+            ['mirror-interior','mirror-right','signal-right','look-left','give-way']
           ],
           next:{wait:'clear',go:'clear'},
-          explain:'Interior mirror, then slow down: the lights were red. Wait at the line: the lights were red.'
+          explain:'Interior and right mirrors, then signal right. Wait at the line: the lights were red.'
         },
         {
           id:'clear',
           safe:'go',
           go:'go',
           wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-right','look-left','mirror-interior','mirror-left','mirror-right','signal-left','signal-right','give-way','go'],
+          neutral:['mirror-interior','signal-right','mirror-left','mirror-right'],
           rules:[
             {
               kind:'required',
@@ -310,6 +298,12 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
                 title:'Waited at a green light',
                 message:'The lights were green and the junction was clear: this was the time to go.'
               }
+            },
+            {
+              kind:'distractor',
+              id:'wrong-signal',
+              action:'signal-left',
+              fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',message:'You are going right: a left signal misleads everyone round you.'}
             }
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
@@ -470,12 +464,12 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       quiet:[{x:343,z:-434,radius:16},{x:363,z:-417,radius:14},{x:366,z:-442,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(349.2,-428.5)},
+          pause:{kind:'stop',at:p(351.8,-425.5)},
           when:{actor:'hilperton-roundabout-car',at:p(366,-442.2)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Hilperton Road Roundabout.'
         },
-        clear:{pause:{kind:'stop',at:p(349.2,-428.5)},when:{actor:'hilperton-roundabout-car',at:p(326,-449.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(351.8,-425.5)},when:{actor:'hilperton-roundabout-car',at:p(326,-449.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -603,13 +597,13 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
                 level:'minor',
                 heading:'Progress - undue hesitation',
                 title:'Missed a safe gap',
-                message:'The black car had gone off along Roundstone Street and nothing else was coming round: this was the time to go.'
+                message:'The black car had gone off along The Halve and nothing else was coming round: this was the time to go.'
               }
             }
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the black car had gone off along Roundstone Street.'
+          explain:'Look right again, then go: the black car had gone off along The Halve.'
         }
       ]
     },
@@ -742,14 +736,14 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       title:'Pulling up on the left',
       where:'Wicker Hill, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-154.7,-378.2),
-      starts:[{actor:'cyclist',at:p(-154.7,-378.2),delay:0}],
-      endAt:p(-229.9,-351.1),
+      instructAt:p(-129.6,-385),
+      starts:[{actor:'cyclist',at:p(-129.6,-385),delay:0}],
+      endAt:p(-205.7,-360.7),
       selfCancel:false,
-      quiet:[{x:-230,z:-351,radius:30}],
+      quiet:[{x:-206,z:-361,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-206.8,-360.3)},frame:{yaw:-15,pitch:28},state:'On Wicker Hill.'},
-        stopped:{pause:{kind:'stop',at:p(-229.9,-351.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-182.4,-369.5)},frame:{yaw:-15,pitch:28},state:'On Wicker Hill.'},
+        stopped:{pause:{kind:'stop',at:p(-205.7,-360.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -894,13 +888,13 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       title:'Moving off',
       where:'Wicker Hill, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-229.9,-351.1),
-      starts:[{actor:'cyclist',at:p(-154.7,-378.2),delay:0}],
-      endAt:p(-263.9,-343.8),
-      quiet:[{x:-230,z:-351,radius:34}],
+      instructAt:p(-205.7,-360.7),
+      starts:[{actor:'cyclist',at:p(-129.6,-385),delay:0}],
+      endAt:p(-238.2,-347.5),
+      quiet:[{x:-206,z:-361,radius:34}],
       place:{
-        check:{pause:{kind:'stop',at:p(-229.9,-351.1)},when:{actor:'cyclist',at:p(-210.6,-359.9)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-229.9,-351.1)},when:{actor:'cyclist',at:p(-266.8,-343.2)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(-205.7,-360.7)},when:{actor:'cyclist',at:p(-186.4,-369.3)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(-205.7,-360.7)},when:{actor:'cyclist',at:p(-241.1,-346.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {
@@ -1032,14 +1026,14 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       title:'Pedestrian crossing',
       where:'Bythesea Road, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-326.1,-153.4),
-      starts:[{actor:'bythesea-crossing-pedestrian',at:p(-326.1,-153.4),delay:0}],
+      instructAt:p(-331.4,-164.7),
+      starts:[{actor:'bythesea-crossing-pedestrian',at:p(-331.4,-164.7),delay:0}],
       lights:p(-293.9,-103.4),
       endAt:p(-278.1,-80.3),
       quiet:[{x:-292,z:-101,radius:18}],
       place:{
         approach:{
-          pause:{kind:'moving',at:p(-313.3,-133.3)},
+          pause:{kind:'moving',at:p(-319.5,-142.9)},
           lights:'red',
           when:{actor:'bythesea-crossing-pedestrian',at:p(-288.7,-103.3)},
           panel:'right',

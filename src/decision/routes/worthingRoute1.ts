@@ -29,11 +29,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'strand-parade-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-50.6,62.1)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'strand-parade-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-46.0,61.9)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'goring-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(27.3,753.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Shaftesbury Avenue. They are red.'}},
-  'george-v-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(368.2,765.9)},when:{actor:'george-v-car',at:p(387.5,777.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'george-v-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(366.9,764.4)},when:{actor:'george-v-car',at:p(387.5,777.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'shaftesbury-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-5.3,549.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-16.3,506.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Shaftesbury Avenue, the crossing just ahead.'}},
@@ -48,7 +48,7 @@ export const WORTHING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Worthing: Shaftesbury Avenue and Goring Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:40.35,z:38.52,headingDeg:262.79},
   through:pts([[-66.9,99.7],[-5.0,534.0],[29.0,790.0],[200.0,790.0],[388.0,700.0],[375.0,600.0],[150.0,610.0],[0.0,560.0],[-60.0,180.0],[-56.0,47.0],[70.0,31.3]]),
-  shifts:[{from:p(-48.6,61.4),to:p(-52.4,62.6),left:2.4},{from:p(359.4,767.0),to:p(368.4,765.9),left:0.8},{from:p(377.7,750.3),to:p(381.5,747.9),left:-1.8},{from:p(385.1,743.7),to:p(384.8,740.8),left:0.75},{from:p(384.6,731.8),to:p(384.7,726.8),left:-1.3},{from:p(-32.7,343.5),to:p(-29.2,366.3),left:.5}],
+  shifts:[{from:p(-48.6,61.4),to:p(-52.4,62.6),left:1.6},{from:p(359.4,767.0),to:p(368.4,765.9),left:0.8},{from:p(377.7,750.3),to:p(381.5,747.9),left:-0.75},{from:p(385.1,743.7),to:p(384.8,740.8),left:0.75},{from:p(384.6,731.8),to:p(384.7,726.8),left:-1.3},{from:p(-32.7,343.5),to:p(-29.2,366.3),left:.5}],
   actors:[
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -70,8 +70,8 @@ export const WORTHING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-73,z:55,radius:30},{x:-41,z:55,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-31.2,45.5)},frame:{yaw:0,pitch:22},state:'On Field Place, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-50.6,62.1)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-50.6,62.1)},when:{actor:'ring-car',at:p(-63.5,85.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-46.0,61.9)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-46.0,61.9)},when:{actor:'ring-car',at:p(-63.5,85.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -308,8 +308,8 @@ export const WORTHING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:387,z:762,radius:30},{x:356,z:767,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(343.4,769.0)},frame:{yaw:0,pitch:22},state:'On Goring Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(368.2,765.9)},when:{actor:'george-v-car',at:p(387.5,777.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(368.2,765.9)},when:{actor:'george-v-car',at:p(396.4,750.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(366.9,764.4)},when:{actor:'george-v-car',at:p(387.5,777.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(366.9,764.4)},when:{actor:'george-v-car',at:p(384.4,726.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

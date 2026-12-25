@@ -49,7 +49,7 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Kingswood: Station Road and Siston Hill: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:132,z:306,headingDeg:280},
   through:pts([[150,372],[290,418],[485,397],[485,420],[290,418],[150,372],[-20,142],[-374,-331],[-630,-480],[-283,127],[-20,142],[62,272],[125,308]]),
-  shifts:[{from:p(-378.2,-349.5),to:p(-385.0,-373.5),left:0.5}],
+  shifts:[{from:p(-271.0,-204.7),to:p(-291.4,-219.1),left:0.5}],
   actors:[
     {id:'station-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(STATION_LEFT_CAR)},
     {id:'station-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(STATION_ROUNDABOUT_CAR)},
@@ -127,7 +127,7 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       id:'siston-lights',
       turn:'right',
       title:'Traffic lights, right turn',
-      where:'Station Road Link, right at the lights on to Siston Hill Roundabout',
+      where:'Station Road Link, the lights at Siston Hill Roundabout, fourth exit',
       instruction:'At the roundabout, take the fourth exit, please.',
       instructAt:p(409.6,400.7),
       starts:[],
@@ -147,7 +147,7 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time: you are turning right at the lights.'}},
+              message:'Signal right on the approach: you are taking the fourth exit, round to the right.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
@@ -184,8 +184,9 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     },
     {
       id:'station-roundabout',
-      title:'Roundabout, ahead (second exit)',
-      where:'Station Road Link at the Station Road roundabout, ahead on to Station Road',
+      turn:'right',
+      title:'Roundabout, turn right (second exit)',
+      where:'Station Road Link at the Station Road roundabout, right on to Station Road',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(303.4,417.4),
       starts:[{actor:'station-roundabout-car',at:p(303.4,417.4),delay:0}],
@@ -199,20 +200,17 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are taking the second exit.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -316,14 +314,14 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pulling up on the left',
       where:'Station Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-371.0,-305.2),
-      starts:[{actor:'cyclist',at:p(-371.0,-305.2),delay:0}],
-      endAt:p(-385.0,-373.5),
+      instructAt:p(-249.2,-188.7),
+      starts:[{actor:'cyclist',at:p(-234.7,-178.0),delay:0}],
+      endAt:p(-291.4,-219.1),
       selfCancel:false,
-      quiet:[{x:-385,z:-373,radius:36},{x:-350,z:-265,radius:32}],
+      quiet:[{x:-291,z:-219,radius:36},{x:-350,z:-265,radius:32}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-378.2,-349.5)},frame:{yaw:-15,pitch:28},state:'On Station Road.'},
-        stopped:{pause:{kind:'stop',at:p(-385.0,-373.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-271.0,-204.7)},frame:{yaw:-15,pitch:28},state:'On Station Road.'},
+        stopped:{pause:{kind:'stop',at:p(-291.4,-219.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -372,15 +370,15 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Moving off',
       where:'Station Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-385.0,-373.5),
-      starts:[{actor:'cyclist',at:p(-371.0,-305.2),delay:0}],
-      endAt:p(-402.4,-403.2),
-      quietUntil:p(-433.3,-428.5),
-      quiet:[{x:-385,z:-373,radius:42}],
+      instructAt:p(-291.4,-219.1),
+      starts:[{actor:'cyclist',at:p(-234.7,-178.0),delay:0}],
+      endAt:p(-319.3,-240.2),
+      quietUntil:p(-349.4,-266.4),
+      quiet:[{x:-291,z:-219,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-385.0,-373.5)},when:{actor:'cyclist',at:p(-377.5,-353.9)},frame:{yaw:-155,pitch:28},
+        check:{pause:{kind:'stop',at:p(-291.4,-219.1)},when:{actor:'cyclist',at:p(-273.5,-208.1)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-385.0,-373.5)},when:{actor:'cyclist',at:p(-401.9,-402.8)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-291.4,-219.1)},when:{actor:'cyclist',at:p(-319.2,-240.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -424,7 +422,7 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Emerging, right turn',
       where:'The end of Chiphouse Road, right on to Station Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-147.4,124.9),
+      instructAt:p(-186.2,127.3),
       starts:[{actor:'chiphouse-right-car',at:p(-147.4,124.9),delay:0}],
       endAt:p(-7.2,158.7),
       quiet:[{x:-45,z:117,radius:18},{x:-21,z:144,radius:14}],
@@ -488,7 +486,7 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Left turn, someone crossing the side road',
       where:'Station Road, left into the test centre\'s road',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(66.7,275.3),
+      instructAt:p(45.8,242.4),
       starts:[{actor:'centre-left-pedestrian',at:p(66.7,275.3),delay:0}],
       endAt:p(113.0,304.0),
       quiet:[{x:102,z:305,radius:20},{x:93,z:311,radius:16}],

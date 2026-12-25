@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Northampton Road, the crossing just ahead.'}},
   'northampton-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1059.3,306.8)},when:{actor:'northampton-mini-car',at:p(1042.1,335.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'lea-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(872.8,538.4)},when:{actor:'lea-right-car',at:p(825.9,581.3)},frame:{yaw:-10,pitch:40,shift:-4},
+  'lea-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(858.0,554.6)},when:{actor:'lea-right-car',at:p(825.9,581.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Lea Way.'}},
   'queensway-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(245.3,88.1)},when:{actor:'queensway-left-car',at:p(243.5,59.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Brickhill Road, at the edge of Queensway.'}}
@@ -49,7 +49,7 @@ export const WELLINGBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   briefing:'Wellingborough: Northampton Road and Queensway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:15,z:90,headingDeg:181},
   through:pts([[16,123],[126,144],[248,291],[390,562],[472,699],[422,805],[355,913],[389,951],[482,887],[605,771],[752,663],[943,456],[1020,357],[1043,336],[1114,303],[1163,268],[1131,234],[1091,261],[1057,310],[1043,336],[1020,357],[943,456],[836,547],[689,453],[503,225],[353,85],[234,111],[126,144],[15,103]]),
-  shifts:[{from:p(455.0,717.8),to:p(454.9,722.1),left:-0.4},{from:p(283.7,402.9),to:p(295.2,425.1),left:.5}],
+  shifts:[{from:p(283.7,402.9),to:p(295.2,425.1),left:.5}],
   actors:[
     {id:'queensway-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(QUEENSWAY_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -129,7 +129,7 @@ export const WELLINGBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Pulling up on the left',
       where:'Queensway, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(276.7,383.2),
+      instructAt:p(266.9,350.6),
       starts:[{actor:'cyclist',at:p(276.7,383.2),delay:0}],
       endAt:p(295.2,425.1),
       selfCancel:false,
@@ -432,12 +432,12 @@ export const WELLINGBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       starts:[{actor:'lea-right-car',at:p(915.5,491.4),delay:0}],
       endAt:p(828.8,542.5),
       quietUntil:p(235.4,112.5),
-      quiet:[{x:873,z:538,radius:14},{x:826,z:581,radius:22},{x:915,z:491,radius:16},{x:500,z:225,radius:40},{x:467,z:80,radius:30},{x:239,z:88,radius:30}],
+      quiet:[{x:858,z:555,radius:14},{x:826,z:581,radius:22},{x:915,z:491,radius:16},{x:500,z:225,radius:40},{x:467,z:80,radius:30},{x:239,z:88,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(888.7,520.4)},frame:{yaw:0,pitch:20},state:'On Northampton Road.'},
-        centre:{pause:{kind:'stop',at:p(872.8,538.4)},when:{actor:'lea-right-car',at:p(825.9,581.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(858.0,554.6)},when:{actor:'lea-right-car',at:p(825.9,581.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Lea Way.'},
-        clear:{pause:{kind:'stop',at:p(872.8,538.4)},when:{actor:'lea-right-car',at:p(882.7,519.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(858.0,554.6)},when:{actor:'lea-right-car',at:p(882.7,519.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

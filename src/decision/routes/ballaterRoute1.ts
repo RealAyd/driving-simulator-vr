@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'victoria-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-21.5,-156.2)},when:{actor:'victoria-right-car',at:p(-60.0,-204.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'victoria-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-36.8,-173.4)},when:{actor:'victoria-right-car',at:p(-60.0,-204.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Victoria Road.'}},
   'craigview-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(504.0,-597.2)},when:{actor:'craigview-right-car',at:p(488.9,-566.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Craigview Road, at the edge of Tullich Road.'}},
   'bridge-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(222.5,-230.1)},when:{actor:'bridge-right-car',at:p(190.0,-241.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Bridge Square, at the edge of Bridge Street.'}},
-  'queens-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-55.0,-404.1)},when:{actor:'queens-right-car',at:p(-72.8,-379.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'queens-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-55.0,-404.1)},when:{actor:'queens-right-car',at:p(-26.0,-419.6)},frame:{yaw:35,pitch:40,shift:-4},
     state:'At the end of Queen\'s Road, at the edge of Viewfield Road.'}}
 };
 
@@ -45,7 +45,7 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Ballater: Hawthorn Place and Bridge Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:94.7,z:-24.7,headingDeg:317},
   through:pts([[-19.3,-155.7],[-0.5,-215.6],[60.4,-269.6],[196.8,-393.5],[330.5,-514.4],[349.8,-649.9],[339.5,-710.4],[459.9,-629.9],[405.4,-455.8],[270.4,-304.5],[197.1,-236.2],[110.1,-340],[49.4,-434.4],[-149.4,-526.6],[-302.5,-482.4],[-200,-413.8],[-109.7,-344.7],[-141.1,-274],[-19.3,-155.7],[59.8,-65.8]]),
-  shifts:[{from:p(281.0,-472.0),to:p(299.0,-489.2),left:0.5},{from:p(-350.4,-431.6),to:p(-350.7,-427.4),left:-0.7}],
+  shifts:[{from:p(281.0,-472.0),to:p(299.0,-489.2),left:0.5}],
   actors:[
     {id:'victoria-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(VICTORIA_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -66,12 +66,12 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'victoria-right-car',at:p(20.5,-108.6),delay:0}],
       endAt:p(-18.7,-198.7),
       quietUntil:p(106.4,-312.1),
-      quiet:[{x:-21,z:-156,radius:14},{x:-60,z:-204,radius:22},{x:21,z:-109,radius:16},{x:74,z:-282,radius:42}],
+      quiet:[{x:-37,z:-173,radius:14},{x:-60,z:-204,radius:22},{x:21,z:-109,radius:16},{x:74,z:-282,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-5.6,-138.2)},frame:{yaw:0,pitch:20},state:'On Braichlie Road.'},
-        centre:{pause:{kind:'stop',at:p(-21.5,-156.2)},when:{actor:'victoria-right-car',at:p(-60.0,-204.0)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-36.8,-173.4)},when:{actor:'victoria-right-car',at:p(-60.0,-204.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Victoria Road.'},
-        clear:{pause:{kind:'stop',at:p(-21.5,-156.2)},when:{actor:'victoria-right-car',at:p(-5.0,-142.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-36.8,-173.4)},when:{actor:'victoria-right-car',at:p(-20.4,-159.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -360,14 +360,14 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Bridge Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(89.2,-380.1),
-      starts:[{actor:'bridge-pedestrian',at:p(89.2,-380.1),delay:0}],
-      endAt:p(27.0,-456.8),
-      quiet:[{x:52,z:-429,radius:26}],
+      instructAt:p(82.1,-392.2),
+      starts:[{actor:'bridge-pedestrian',at:p(82.1,-392.2),delay:0}],
+      endAt:p(15.9,-465.1),
+      quiet:[{x:43,z:-440,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(83.3,-390.6)},when:{actor:'bridge-pedestrian',at:p(50.3,-428.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(74.9,-401.8)},when:{actor:'bridge-pedestrian',at:p(40.9,-438.4)},frame:{yaw:0,pitch:28},
           state:'On Bridge Street.'},
-        held:{pause:{kind:'stop',at:p(62.1,-417.2)},when:{actor:'bridge-pedestrian',at:p(55.6,-432.7)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(52.9,-427.7)},when:{actor:'bridge-pedestrian',at:p(46.1,-443.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -461,11 +461,11 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-158.4,-410.3),
       starts:[{actor:'queens-right-car',at:p(-158.4,-410.3),delay:0}],
       endAt:p(-84.2,-365.5),
-      quiet:[{x:-55,z:-404,radius:18},{x:-73,z:-380,radius:14}],
+      quiet:[{x:-55,z:-404,radius:18},{x:-26,z:-420,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-73.0,-404.0)},frame:{yaw:0,pitch:22},state:'On Queen\'s Road, Viewfield Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-55.0,-404.1)},when:{actor:'queens-right-car',at:p(-72.8,-379.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-55.0,-404.1)},when:{actor:'queens-right-car',at:p(-32.1,-416.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-55.0,-404.1)},when:{actor:'queens-right-car',at:p(-26.0,-419.6)},frame:{yaw:35,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-55.0,-404.1)},when:{actor:'queens-right-car',at:p(-71.1,-377.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -485,28 +485,27 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
           buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Viewfield Road from the right.'}},
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right','look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking both ways',
+              message:'Look both ways first: the near lane of Viewfield Road, which you cross, has traffic from the right, and the far lane, which you join, from the left.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Viewfield Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+              message:'The red car coming along Viewfield Road from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
+              message:'The view left was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Viewfield Road from the right was close.'
+          explain:'Look both ways, then give way: the red car coming along Viewfield Road from the left was close, in the lane you were joining.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right before you go: the near lane of Viewfield Road, which you cross, has traffic from the right.'}},
+            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look left',
+              message:'Your last look left was before the red car went by. Look left again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The red car had gone by and Viewfield Road was clear: this was the time to go.'}}
           ],

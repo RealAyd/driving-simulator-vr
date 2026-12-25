@@ -6,6 +6,8 @@ import {inTheWay,withGateways} from './routeWays';
 import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
 import {underDeck} from './roadBridges';
+import {distanceToOutline} from './polygons';
+import {planChurch,type ChurchPlan} from './churches';
 
 /**
  * Town-centre scenery from map data: building outlines become brick or
@@ -46,6 +48,9 @@ export interface TownBuilding{
   name?:string;
   /** A supermarket or retail shed, off the street behind its car park: one storey, no windows but its glazed way in. */
   store?:true;
+  /** A church's roofs, tower and door (churches.ts); a chimney, a tank, a castle's tower: drawn without house windows. */
+  church?:ChurchPlan;
+  structure?:NonNullable<Building['structure']>;
   roof:'flat'|'pitched';
   detail:'full'|'low';
   roofColour:'slate'|'clay';
@@ -80,29 +85,26 @@ export const HOME_GAP=26;
 /** The same for a works building, across its yard; one smaller than SMALL_SHED (square metres) is a garage or a store. */
 const SHED_GAP=45,SMALL_SHED=45;
 /** The same for a shop with nothing at the pavement: across a wider one, a forecourt or a few parking spaces; and for a store
- * (one covering STORE_AREA square metres or more), across its car park. STORE_HEIGHT: one with no height on the map. */
-const SHOP_GAP=30,STORE_GAP=100,STORE_AREA=450,STORE_HEIGHT=7.2;
+ * (one covering STORE_AREA square metres or more), across its car park. STORE_HEIGHT: one with no height on the map; STORE_TALLEST: one
+ * only measured (from the air, a tree or a mast over it counts). */
+const SHOP_GAP=30,STORE_GAP=100,STORE_AREA=450,STORE_HEIGHT=7.2,STORE_TALLEST=10;
 /** A high street's shop is a house over a shop, under a pitched roof, unless it covers more than this (square metres). Where the
  * map gives no height, some streets are two storeys and some three, with an odd one out here and there. */
 const SHOP_HOUSE=260;
+/** The shop at a petrol station: one with this much room round it, this near the pumps (metres), and how high it is. */
+const FORECOURT={room:1,near:25,height:4.2};
+/** A bell tower stands beside its church when it is this near (metres): the church has none of its own. */
+const BESIDE=14;
 /** A tree's trunk is at least this far from where a route's own people walk (metres). */
 const TRUNK_CLEAR=1.1;
 /** A tree's lowest branches, as a share of its height (trees.ts), and how high they are over a road (metres). */
 const LOWEST_BRANCH=.27,OVER_ROAD=4.6;
+/** A post, lamp or sign this near one of the places kept clear (`kerbClear`: src/decision/kerbClear.ts) is the one meant; a
+ * bus stop's pole there goes this far back (metres). */
+export const CLEARED=.5;
+const STOP_BACK=1.5;
 const DOOR_COLOURS=['#f2f1ec','#1d2024','#26412f','#1f2b47','#7d1d17','#5b6168','#3d5f6e'];
 const FASCIAS=['#1f2a37','#14261c','#3b1f24','#22252a','#2b3a55','#4a3b2a','#0f3d3e'];
-
-/** Distance from a point to a polygon's outline. */
-export function distanceToOutline(p:Vec2,ring:readonly Vec2[]):number{
-  let best=Infinity;
-  for(let i=0;i<ring.length;i++){
-    const a=ring[i]!,b=ring[(i+1)%ring.length]!;
-    const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1;
-    const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l2));
-    best=Math.min(best,Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t));
-  }
-  return best;
-}
 
 /**
  * Whether a point is inside one of these buildings or within `margin` of its outline: the same answer as trying every
@@ -132,7 +134,8 @@ const STORE_WALLS=['sheet-pale','buff-brick','sheet-grey','red-brick','sheet-pal
 function paletteFor(b:Building):TownBuilding['palette']{
   const pick=<T>(list:readonly T[])=>list[hash(b.id)%list.length]!;
   switch(b.use){
-    case 'church':return 'stone';
+    case 'church':return /salvation|kingdom hall|hall\b|gospel|evangelical|pentecostal|community|cent(re|er)|latter|masjid|mosque|islamic|gurdwara|mandir/i.test(b.name??'')?pick(['red-brick','buff-brick','brown-brick'] as const):'stone';
+    case 'structure':return 'stone';
     case 'parking':return 'concrete';
     case 'school':return 'red-brick';
     // (A garage or a store is brick.)
@@ -179,7 +182,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     for(let t=.5;t<L;t+=1)if(surfaceAt(location,a.x+(c.x-a.x)*t/L,a.z+(c.z-a.z)*t/L)?.kind==='carriageway')return true;
     return false;
   });
-  const fronts:HomeFront[]=[];
+  const fronts:HomeFront[]=[],forecourt=forecourtShops(location);
+  const besideTower=(ring:readonly Vec2[])=>location.buildings.some(o=>o.use==='structure'&&areaOf(o.footprint)<130&&Math.abs(o.footprint[0]!.x-ring[0]!.x)<120&&Math.abs(o.footprint[0]!.z-ring[0]!.z)<120&&o.footprint.some(p=>distanceToOutline(p,ring)<BESIDE));
   for(const b of location.buildings){
     if(acrossRoad(b.footprint)||intoRoad(b.footprint))continue;
     const ring=[...b.footprint];
@@ -226,11 +230,11 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       const k=walls.reduce((best,_,i)=>worth(i)>worth(best)?i:best,0);
       if(walls.length&&worth(k)>-Infinity){if(large)store=walls[k]!.front=true;else walls[k]!.shopfront=true}
     }
-    const pitched=b.use==='shop'&&!store&&ring.length===4&&(b.levels??3)<=3&&areaOf(b.footprint)<SHOP_HOUSE;
+    const kiosk=forecourt.has(b),pitched=b.use==='shop'&&!store&&!kiosk&&ring.length===4&&(b.levels??3)<=3&&areaOf(b.footprint)<SHOP_HOUSE;
     const street=`${Math.round(ring[0]!.x/70)},${Math.round(ring[0]!.z/70)}`,low=pitched&&b.heightSource==='estimated'&&b.levels===3&&(hash(street)%100<55)!==(hash(`${b.id}-height`)%6===0);
-    town.buildings.push({id:b.id,...(store?{store}:{}),doorColour:DOOR_COLOURS[hash(`${b.id}-door`)%DOOR_COLOURS.length]!,use:b.use,...(b.name?{name:b.name}:{}),ring,walls,height:store&&b.heightSource==='estimated'?Math.min(b.height,STORE_HEIGHT):low?6:pitched?b.height-.4:b.height,
-      levels:store?1:low?2:b.levels??Math.max(1,Math.round((b.height-.6)/STOREY)),
-      palette:store?STORE_WALLS[hash(b.id)%STORE_WALLS.length]!:paletteFor(b),fascia:FASCIAS[hash(b.id)%FASCIAS.length]!,roof:pitched?'pitched':b.roof,detail:b.detail,roofColour:hash(b.id)%3===0?'clay':'slate',y:-.02});
+    town.buildings.push({id:b.id,...(store?{store}:{}),doorColour:DOOR_COLOURS[hash(`${b.id}-door`)%DOOR_COLOURS.length]!,use:b.use,...(b.name?{name:b.name}:{}),ring,walls,height:kiosk?areaOf(b.footprint)>700?6:FORECOURT.height:store&&b.heightSource!=='map-levels'?Math.min(b.height,b.heightSource==='estimated'?STORE_HEIGHT:STORE_TALLEST):low?6:pitched?b.height-.4:b.height,
+      levels:store||kiosk?1:low?2:b.levels??Math.max(1,Math.round((b.height-.6)/STOREY)),
+      palette:store?STORE_WALLS[hash(b.id)%STORE_WALLS.length]!:paletteFor(b),fascia:FASCIAS[hash(b.id)%FASCIAS.length]!,roof:pitched?'pitched':kiosk?'flat':b.roof,...(b.use==='church'?{church:planChurch(b,ring,besideTower(ring))}:{}),...(b.structure?{structure:b.structure}:{}),detail:b.detail,roofColour:hash(b.id)%3===0?'clay':'slate',y:-.02});
     const k=walls.findIndex(w=>w.front);
     if(k>=0&&nearest[k])fronts.push({building:town.buildings.at(-1)!,wall:walls[k]!,road:nearest[k]});
   }
@@ -293,6 +297,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       const back=roadHalfWidth(road.r)+.45-Math.abs(road.s.lateral);
       at={x:at.x+outN.x*back,z:at.z+outN.z*back};on=surfaceAt(location,at.x,at.z);
     }
+    // (In someone's way: a step further back along the kerb.)
+    if(cleared(at,CLEARED))at={x:at.x-traffic.x*STOP_BACK,z:at.z-traffic.z*STOP_BACK};
     town.busStops.push({id:`bus-stop-${i}`,x:at.x,z:at.z,heading:f.facingDeg*Math.PI/180,y:on?on.height:0,
       traffic,out:outN,pavement:pavementWidthAt(road.r,road.s.along,side),...(f.name?{name:f.name}:{}),...(f.indicator?{indicator:f.indicator}:{}),shelter:f.shelter});
     out.colliders.push({id:`bus-stop-${i}`,kind:'wall',position:at,headingDeg:0,size:{width:.2,depth:.2,height:3.1},occludes:false,shape:'box'});
@@ -321,7 +327,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       // (Nor in any road's surface as the car meets it: a junction's mouth or a turning circle.)
       if(surfaceAt(location,p.x,p.z)?.kind==='carriageway')return null;
       if(crossingsOn(road.id).some(c=>Math.abs(c.along-along)<c.width/2+5))return null;
-      if(underDeck(location,p)||inBuilding(p,.8)||inWay(p,.5,1.3)||out.trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<1.5))return null;
+      if(underDeck(location,p)||inBuilding(p,.8)||inWay(p,.5,1.3)||cleared(p,CLEARED)||out.trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<1.5))return null;
       return p;
     };
     if(spacing>0)for(const side of [-1,1])for(let s=side<0?6:6+spacing/2;s<length-4;s+=spacing){
@@ -345,6 +351,23 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     const inWay=(p:Vec2)=>clear.some(c=>Math.hypot(c.x-p.x,c.z-p.z)<.5);
     out.cars=out.cars.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c)));
     out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
+  }
+  return out;
+}
+
+/** Each petrol station's own shop: the nearest to its pumps, standing by itself, unless the map says how many storeys it has. */
+function forecourtShops({furniture,buildings}:Location):Set<Building>{
+  const out=new Set<Building>();
+  for(const f of furniture){
+    if(f.kind!=='fuel-station')continue;
+    const reach=(b:Building)=>insidePolygon(f.position,b.footprint)?0:distanceToOutline(f.position,b.footprint);
+    const round=buildings.filter(b=>b.footprint.some(p=>Math.abs(p.x-f.position.x)<130&&Math.abs(p.z-f.position.z)<130));
+    let shop:Building|null=null,near:number=FORECOURT.near;
+    for(const b of round)if(b.use==='shop'){const d=reach(b);if(d<=near){near=d;shop=b}}
+    const s=shop;
+    if(!s||s.heightSource==='map-levels')continue;
+    if(round.some(b=>b!==s&&(b.footprint.some(p=>insidePolygon(p,s.footprint)||distanceToOutline(p,s.footprint)<FORECOURT.room)||s.footprint.some(p=>insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<FORECOURT.room))))continue;
+    out.add(s);
   }
   return out;
 }
