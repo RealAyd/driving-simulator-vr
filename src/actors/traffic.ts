@@ -43,6 +43,8 @@ export interface TrafficCar{id:string;kind:'car'|'bus'|'cycle'|'motorbike';pose:
 interface Leg{points:Vec2[];lengths:number[];road:Road|null;dir:1|-1;cruise:number;lane:number;
   /** The road after it, chosen before the car is on it (a short one: null, no way on). */
   then?:Leg|null;
+  /** The road it was come on to from. */
+  came?:Road;
   /** The node this leg ends at (a road end or a junction), or −1. */
   endNode:number;
   /** Where it turns off into a side road part-way along (the leg ends there). */
@@ -188,6 +190,8 @@ const STANDING_ROOM=12;
 const BACK_ROOM=2;
 /** The shortest road a car backs on to round a corner (metres). */
 const BACK_ROAD=4;
+/** Two going opposite ways have passed each other once their middles are this far by (of their two half lengths). */
+const PASSED=.6;
 /** One that could make only some room waits there this long for the other to come by (seconds). */
 const MADE_DO=10;
 /** As slow as this (m/s), a car in the way of a scenario's road user stays put rather than edge on. */
@@ -458,7 +462,7 @@ export class Traffic implements SimModule{
         for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
           if(dir<0&&other.oneway)continue;
           const at=sampleRoad(road,end.x,end.z);
-          if(at.distance<7&&at.along>8&&at.along<len-8&&!this.beyond(road,other,end)&&!this.goesBy(road,other,dir,end)){list.push({along:at.along,road:other,dir});this.joins.add(this.roadNodes.get(other)![dir>0?0:1])}
+          if(at.distance<7&&at.along>8&&at.along<len-8&&!this.beyond(road,other,end)&&!this.runsPast(road,other,end)&&!this.goesBy(road,other,dir,end)){list.push({along:at.along,road:other,dir});this.joins.add(this.roadNodes.get(other)![dir>0?0:1])}
         }
       }
       this.sideRoads.set(road,list);
@@ -716,7 +720,7 @@ export class Traffic implements SimModule{
       const on=pointAtAlong(road,e.along).direction,off=pointAtAlong(e.road,e.dir>0?0:roadLength(e.road)).direction;
       if((on.x*off.x+on.z*off.z)*dir*e.dir<=-UTURN_COS)continue;
       // (Nor into a dead end too short to stand in: parked there, its back was across the road it came off, for good.)
-      if(roadLength(e.road)<STANDING_ROOM&&!this.waysOn(this.probe(e.road,e.dir),kind).length)continue;
+      if(roadLength(e.road)<STANDING_ROOM&&!this.waysOn(this.probe(e.road,e.dir),kind).length||this.leadsBack(e.road,e.dir,road))continue;
       // (Nor into a cul-de-sac behind another: it would stand in the mouth of it, behind the one parked at its end.)
       if((this.rand()<.3||back)&&(this.keepsGoing(e.road,e.dir)||!this.drivers.some(o=>o.car.visible&&o.leg.road===e.road))){a1=e.along;exit={road:e.road,dir:e.dir};break}
     }
@@ -889,9 +893,25 @@ export class Traffic implements SimModule{
     return {points:pts,lengths,road:null,dir:1,cruise:n?.junction?4.5:this.runsOn(from,to)?Math.min(from.cruise,to.cruise,Traffic.bendSpeed(turnBetween(endDir(from),startDir(to)))):Math.min(6,to.cruise),lane:split?Math.max(from.lane,to.lane):Math.min(from.lane,to.lane),endNode:-1};
   }
 
-  /** The way on at the end of a leg: a side road it turns into, or another road at the node (not straight back). */
+  /** The way on at the end of a road (choice), which knows the road it is come on to from. */
   private choose(leg:Leg,kind:TrafficCar['kind'],learner:{pose:Pose},from?:Pose):Leg|null{
+    const to=this.choice(leg,kind,learner,from);
+    if(to&&leg.road)to.came=leg.road;
+    return to;
+  }
+  /** Whether a short piece of road leads nowhere but back on to the road it leaves. */
+  private leadsBack(road:Road,dir:1|-1,off:Road):boolean{
+    if(roadLength(road)>=STANDING_ROOM)return false;
+    const ways=this.waysOn(this.probe(road,dir),'car');
+    return !!ways.length&&ways.every(o=>o.road===off);
+  }
+  /** The way on at the end of a leg: a side road it turns into, or another road at the node (not straight back). */
+  private choice(leg:Leg,kind:TrafficCar['kind'],learner:{pose:Pose},from?:Pose):Leg|null{
     let options=this.waysOn(leg,kind);
+    // (Off a road by a short piece, such as one arm of a triangle at a junction: not back on to it by the other end; nor into
+    // a piece that leads only back.)
+    const back=options.filter(o=>leg.came===o.road&&leg.lengths.at(-1)!<SHORT||o.at===undefined&&this.leadsBack(o.road,o.dir,leg.road!));
+    if(back.length<options.length)options=options.filter(o=>!back.includes(o));
     // Not into a road that leads nowhere (it stops at the edge of the area, where the map data ends): a car there
     // would have to vanish in view. Only when there is nothing else. (A bus, kept to the through roads, takes a side
     // road rather than one of those.)
@@ -1025,6 +1045,12 @@ export class Traffic implements SimModule{
     return sampleRoad(road,other.x,other.z).distance<sampleRoad(road,end.x,end.z).distance-.5;
   }
 
+  /** Whether this end of a road is a few metres past where it meets the other, at that one's own end: the map draws it on over
+   * the junction. (Taken for a second junction beside the first, cars turned round through the two of them.) */
+  private runsPast(road:Road,other:Road,end:Vec2):boolean{
+    const d=sampleRoad(road,end.x,end.z).distance;
+    return [road.centreline[0]!,road.centreline.at(-1)!].some(e=>Math.hypot(e.x-end.x,e.z-end.z)<STANDING_ROOM&&sampleRoad(other,e.x,e.z).distance<d-1);
+  }
   /** Whether a road's end beside another road does not meet it: there is something else than road between the two (cars drove
    * over the pavement to it); or it is only where the map divides it, clear of that road's carriageway, and it carries
    * straight on from there as another piece. (The two sides of a dual carriageway: cars turned round over the grass between
@@ -1058,7 +1084,7 @@ export class Traffic implements SimModule{
       if(road===leg.road||(leg.road&&road.level!==leg.road.level)||!this.nearBox(road,end,7))continue;
       if(junction>=0&&this.roadNodes.get(road)?.includes(junction))continue;
       const at=sampleRoad(road,end.x,end.z);
-      if(at.distance>7||at.along<3||at.along>roadLength(road)-3||leg.road&&(this.beyond(road,leg.road,end)||this.goesBy(road,leg.road,leg.dir>0?-1:1,end)))continue;
+      if(at.distance>7||at.along<3||at.along>roadLength(road)-3||leg.road&&(this.beyond(road,leg.road,end)||this.runsPast(road,leg.road,end)||this.goesBy(road,leg.road,leg.dir>0?-1:1,end)))continue;
       options.push({road,dir:1,at:at.along,make:()=>this.legOf(road,1,at.along,kind)});
       if(!road.oneway)options.push({road,dir:-1,at:at.along,make:()=>this.legOf(road,-1,at.along,kind)});
     }
@@ -2300,6 +2326,9 @@ export class Traffic implements SimModule{
           const squeezes=d.through===o||!!d.waved&&o.car.speed<.3;
           if(d.slip&&o.car.speed<.3)continue;
           if(!squeezes&&Math.cos(o.car.pose.heading-car.pose.heading)<-.9)continue;
+          // (Nor one it has all but passed, coming the other way: their back corners side by side, each stood for the other,
+          // though on is away from it.)
+          if(Math.cos(o.car.pose.heading-car.pose.heading)<-.7&&(o.car.pose.position.x-pos.x)*fwd.x+(o.car.pose.position.z-pos.z)*fwd.z<-(car.halfLength+o.car.halfLength)*PASSED)continue;
           const ob=boxOf(o.car);
           // Never into one, whoever waved it on: held there, the other of two tangled drives out of it instead, and if
           // that one cannot either, it backs (or, out on the junction, slips by).
