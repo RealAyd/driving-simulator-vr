@@ -464,8 +464,8 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-523,z:323,radius:18},{x:-559,z:321,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-521.0,305.1)},frame:{yaw:0,pitch:22},state:'On Bishop Street, Castle Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-559.0,320.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-512.8,339.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-559.0,320.6)},frame:{yaw:-60,pitch:26},state:'At the end of the road.'},
+        clear:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-512.8,339.1)},frame:{yaw:-10,pitch:26},state:'Still at the end of the road.'}
       },
       stages:[
         {

@@ -6,6 +6,9 @@ import {kerbCorners} from '../../src/world/kerbCorners';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
 import {insidePolygon,onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
+import {layoutSignage} from '../../src/world/signage';
+import {layoutStreetscape} from '../../src/world/streetscape';
+import {layoutTownscape} from '../../src/world/townscape';
 import {prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -235,5 +238,15 @@ describe('markings at junctions',()=>{
     expect(triangles.length).toBeGreaterThan(mouths.length/2);
     const crossed=triangles.filter(({m,t:[p]})=>l.roads.some(r=>r!==m.road&&(s=>s.distance<roadHalfWidth(r)-.1&&Math.abs(s.direction.x*p.dir.x+s.direction.z*p.dir.z)<.8)(sampleRoad(r,p.x,p.z))));
     expect(crossed.map(c=>c.m.id)).toEqual([]);
+  });
+  it('no scrap of grass between a corner\'s pavement and the square behind it (Worthing, Goring Road)',async()=>{
+    const l=await place('worthing-route-1');
+    for(const p of [{x:367.2,z:761.3},{x:367.8,z:760.9}])expect(surfaceAt(l,p.x,p.z)?.kind,`${p.x}, ${p.z}`).toBe('pavement');
+  });
+  it('no sign stands at the very kerb, where a car close to it would touch it (Enniskillen, Coa Road)',async()=>{
+    const l=await place('enniskillen-route-1'),posts=layoutSignage(l,layoutStreetscape(l)??layoutTownscape(l)).colliders.filter(c=>/^(speed|mouth)-.*-post$/.test(c.id));
+    expect(posts.length).toBeGreaterThan(10);
+    const near=({x,z}:Vec2)=>Array.from({length:32},(_,k)=>k*Math.PI/16).some(a=>surfaceAt(l,x+Math.cos(a)*.3,z+Math.sin(a)*.3)?.kind==='carriageway');
+    expect(posts.filter(c=>near(c.position)).map(c=>c.id)).toEqual([]);
   });
 });

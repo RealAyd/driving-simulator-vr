@@ -414,11 +414,11 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the black car went by. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The black car had gone off on King\'s Road and nothing more was coming round: this was the time to go.'}}
+              message:'The black car had gone off and nothing more was coming round: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the black car had gone off on King\'s Road. Keep the right signal on until you pass Kings Road, the exit before yours, then signal left.'
+          explain:'Look right again, then go: the black car had gone off. Keep the right signal on until you pass Kings Road, the exit before yours, then signal left.'
         }
       ]
     },

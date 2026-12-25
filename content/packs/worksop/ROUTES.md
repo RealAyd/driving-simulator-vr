@@ -35,8 +35,10 @@ Shireoaks, Shireoaks Row and Shireoaks Common, right into Coach Road and left in
 | 4 | Move off | A cyclist coming along Claylands Avenue from behind, past the car | Mirror and blind spot, wait; again, go |
 | 5 | Gateford Road, the signal crossing at the Babbage Way lights | Red; a pedestrian crossing from the car's left | Interior mirror, slow down, wait; check both ways, go on green |
 | 6 | Gateford Road at the Sandy Lane mini-roundabout, right into Sandy Lane | A red car coming along Sandy Lane from the right, round on to Gateford Road south | Mirrors, signal right; look right, give way; look right again, go |
-| 7 | The end of the Sandy Lane arm, left on to Sandy Lane by Babbage Way | A blue car coming down Babbage Way from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 7 | The end of the Sandy Lane arm, left on to Sandy Lane by Babbage Way | A pedestrian crossing Sandy Lane where the car turns in | Mirrors, signal left; wait; look right and left, left mirror, go |
 | 8 | Shireoaks Common, right into Coach Road | A silver car coming along Shireoaks Common towards the car | Mirrors, signal right, position; wait; look into Coach Road, go |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning in, wait for the person crossing the road the car turns into (7).
 
 **The mix** (rule 4), all of it: a large roundabout (2), a mini-roundabout (6), emerging right (1) and left (7),
 traffic lights with a pedestrian crossing (5), a right turn across oncoming traffic (8) and the pull-up and move-off

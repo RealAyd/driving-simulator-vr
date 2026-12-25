@@ -21,14 +21,16 @@ Consort Way, down and along Jubilee Road, right on to Charles Avenue and left in
 |---|---|---|---|
 | 1 | Emerging right: Edward Way on to Charles Avenue | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 2 | Pedestrian stepping out: Charles Avenue | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 3 | Pull up on Jane Murray Way | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 5 | Pedestrian stepping out: Jane Murray Way, by the York Road roundabout | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 6 | Pedestrian stepping out: York Road, by Charles Avenue | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 7 | Pedestrian stepping out: Albert Drive | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 3 | Pedestrian stepping out: Jane Murray Way, by the York Road roundabout | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 4 | Pedestrian stepping out: York Road, by Charles Avenue | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 5 | Pedestrian stepping out: Albert Drive | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 6 | Pull up on Consort Way | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 8 | Emerging right: Jubilee Road on to Charles Avenue | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
-**The mix**: emerging right (1, 8), pedestrians stepping out (2, 5, 6, 7), the pull-up and move-off pair (3, 4). **Not
+**The pull-up** (6, 7). On Jane Murray Way a car at the kerb leaves others 1.5 m, too little to pass, so it is on Consort Way, 415 m from the challenge before it.
+
+**The mix**: emerging right (1, 8), pedestrians stepping out (2, 3, 4, 5), the pull-up and move-off pair (6, 7). **Not
 here: lights, a roundabout or mini-roundabout challenge, emerging left, a right turn across traffic and a pedestrian
 crossing**: the traced roads have no lights or crossings, and their junctions are the two Jane Murray Way roundabouts
 (driven, no challenge: a roundabout scenario is not yet in this batch's tools) and a bend (York Road into Charles Avenue).
@@ -37,7 +39,7 @@ A second route should carry those.
 ### Checker
 
 `node tools/centres/check_route.mjs burgess-hill-1`: 3.6 km; **58%** on likely roads (Charles Avenue 882 m, Jane
-Murray Way 860 m, York Road 348 m); 2 of 8 at known junctions (5 and 6, within 60 m of the York Road roundabout and the
+Murray Way 860 m, York Road 348 m); 2 of 8 at known junctions (3 and 4, within 60 m of the York Road roundabout and the
 York Road and Charles Avenue corner); spacing met. All rules met.
 
 ### Drive

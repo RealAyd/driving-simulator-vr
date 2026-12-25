@@ -100,6 +100,8 @@ export interface DecisionRunResult extends DecisionResult{
 
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
+/** The fastest it goes with the wheel right over (m/s). */
+const FULL_LOCK=3;
 /** A road user started nearer (startNearer): due at its point this long after the car's estimated arrival (pacing
  * holds it back if early), and never started nearer than START_LEAD_S of its travel, at most START_LEAD_M metres; the
  * car, more than START_FAR metres off, taken to come at about its cruising speed; no background traffic within
@@ -140,6 +142,8 @@ const SETTING_OFF=2.5;
 const GONE_NEAR=2.4,GONE_PAST=8;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
 const FOLLOW=7;
+/** The car stops at its line for someone crossing beyond it if its front is then at least this far (metres) from their middle. */
+const WALKER_CLEAR=1;
 /** The car's front is this far ahead of its middle (metres). */
 const HALF_LENGTH=2.15;
 /** Background traffic keeps out of a challenge's quiet circles from this far (path metres) before its direction is
@@ -155,8 +159,6 @@ const WAVE_AFTER=8;
 const ACTOR_KNOT=8;
 /** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
 const LEAD_CLEAR=60;
-/** One of the route's own road users this far beyond the car's front at its stopping place does not hold it back (metres). */
-const BEYOND_LINE=1;
 /** Held up too long (HELD_MOST), the traffic within this of the way ahead (metres; and that far along it) gives up its place. */
 const GIVE_WAY_BESIDE=3.2,GIVE_WAY_AHEAD=22;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
@@ -257,6 +259,8 @@ function boxGap(a:Box,b:Box):number{
 }
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
 const CLEARING=6;
+/** Slower than this (m/s), traffic in the junction is waiting, not crossing. */
+const CLEARING_SPEED=1;
 
 /** The left signal stays on this far past where the car leaves a roundabout (metres). */
 const LEAVE_OFF=8;
@@ -297,7 +301,7 @@ export class DecisionRunner{
   /** `rings`: the car's way round each roundabout on the path (path metres; plan.ts ringWays). */
   constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene,
     rings:ReadonlyArray<{on:number;off:number;left?:number}>=[]){
-    this.assist=new SteeringAssist(path,params);
+    this.assist=new SteeringAssist(path,params,BRAKING);
     for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
     this.leaves=rings.flatMap(r=>r.left===undefined?[]:[{from:r.left,to:r.off}]);
   }
@@ -432,6 +436,8 @@ export class DecisionRunner{
       const k=Math.abs(this.assist.turnBetween(s+d,s+d+6))/6;
       if(k>1e-3)v=lim(v,Math.sqrt(LATERAL/k+2*BRAKING*d),'bend');
     }
+    // (At full lock: no faster until it is round. Faster, the wheels turn it less and it runs wide.)
+    if(Math.abs(steer)>.95)v=lim(v,FULL_LOCK,'bend');
     const stop=this.stopAt();
     if(stop!==null)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,stop-s-.2)),'stop');
     // (Already stopped there, within the 1.2 m a stop counts from: it stays put for the moment. Held a little short by
@@ -447,11 +453,12 @@ export class DecisionRunner{
       const q=x.pose.position;
       if(!within(q.x,q.z,48))continue;
       for(let d=HALF_LENGTH;d<=45;d+=1.5){
-        // (Beyond where the car stops for the question: it draws up to its line. Someone held at the kerb until it was there kept
-        // it from getting there: Chelmsford 1, the lights at Cromar Way.)
-        if(stop!==null&&s+d>stop+HALF_LENGTH+BEYOND_LINE)break;
         const p=ahead(d);
-        if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){const was=v;v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');if(v<was)this.heldUser=a.id;break}
+        if(Math.hypot(p.x-q.x,p.z-q.z)>=2.2)continue;
+        // (Someone crossing beyond where the car is to stop: it goes up to there. Stood further back for them, the question never came,
+        // as they were held back until the car was at its line: Upton 2, Arrowe Park Road.)
+        const upTo=stop!==null&&a.kind==='pedestrian'&&s+d>stop+HALF_LENGTH+WALKER_CLEAR?Math.max(d-FOLLOW,stop-s):d-FOLLOW;
+        const was=v;v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,upTo)),'road user');if(v<was)this.heldUser=a.id;break;
       }
     }
     const cycleSpeeds=new Map<string,number>();
@@ -811,8 +818,11 @@ export class DecisionRunner{
       }
     }
     // Stopped at a line: background traffic ahead in the junction (a car the learner followed in, going on through)
-    // is let clear first, for a few seconds at most. (Not where the moment is set by a road user's position.)
-    if(pause.kind==='stop'&&!place.when&&this.clearing<CLEARING&&this.trafficAhead(c)){this.clearing+=1/60;return}
+    // is let clear first, for a few seconds at most. (Where the moment is set by a road user's position, only one on the move, and
+    // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
+    // more was coming", Bury St Edmunds 1.)
+    const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
+    if(pause.kind==='stop'&&(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when)){this.clearing+=1/60;return}
     this.clearing=0;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
@@ -825,11 +835,12 @@ export class DecisionRunner{
   /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it), that will clear: not
    * one waiting on one of the route's own road users (queued behind one standing where the moment shows it, it goes
    * nowhere until after the moment; waited for, the moment came late, that road user already set going: Brentwood 2,
-   * a car queued behind the brown car standing in Mascalls Lane as the Brook Street lights turn green). */
-  private trafficAhead(c:ChallengeDef):boolean{
+   * a car queued behind the brown car standing in Mascalls Lane as the Brook Street lights turn green). `moving`: only
+   * those on the move. */
+  private trafficAhead(c:ChallengeDef,moving=false):boolean{
     const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
     const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
-    return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
+    return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&q.speed<CLEARING_SPEED)&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private clearing=0;
   private endWait=0;
@@ -1064,7 +1075,7 @@ export class DecisionRunner{
     }
     const own=pastOwn&&this.greenAt?null:c;
     const at=own?.lights??(!c&&!this.ending&&this.phase!=='finished'?this.lightsNotAsked():null)??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
-    const red=!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&!this.trafficBefore(c.lights!);
+    const red=!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&(this.phase!=='drive'||!this.trafficBefore(c.lights!));
     const others=this.phase==='finished'?[]:this.lightsForOthers();
     const aspect=red?'red':own?.lightsAll?'all-green':'green',key=(at?`${at.x},${at.z},${aspect}`:'')+others.map(p=>`;${p.x},${p.z}`).join('');
     if(key===this.heldKey)return;
@@ -1147,7 +1158,8 @@ export class DecisionRunner{
   private atLine=0;
 
   /** Background traffic on the car's way between it and a stop line (queued there, it would keep the car from the
-   * line while the lights are held red): the lights let it through first. */
+   * line while the lights are held red): the lights let it through first. (Not
+   * while the question is asked: they show what it says, red, Barnet 1.) */
   private trafficBefore(line:Vec2):boolean{
     const s=this.carS(),end=this.s(line),traffic=this.scene.traffic?.()??[];
     for(let d=HALF_LENGTH+1;s+d<=end+2;d+=1.5){

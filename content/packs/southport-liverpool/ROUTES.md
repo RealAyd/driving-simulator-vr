@@ -20,7 +20,7 @@ Eastbank Street by the test centre.
 |---|---|---|---|
 | 1 | Pedestrian stepping out: Eastbank Street | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 2 | Pedestrian stepping out: Scarisbrick New Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 3 | Emerging right: Cemetery Road on to Portland Street | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 3 | Right turn across oncoming traffic: Cemetery Road into Portland Street (the map does not say who has priority at this crossroads: this is right whoever has) | A white car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 4 | Pull up on Portland Street | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 6 | Pedestrian stepping out: Portland Street, past Part Street | A pedestrian crossing | Interior mirror, slow and stop; go once across |
