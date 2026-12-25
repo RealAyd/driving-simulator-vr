@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'station-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(955.7,225.5)},when:{actor:'station-zebra-pedestrian',at:p(933.0,181.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Station Road, the crossing just ahead.'}},
-  'haugh-lane-industrial-estate-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(461.9,169.9)},when:{actor:'haugh-lane-industrial-estate-right-car',at:p(412.8,131.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'haugh-lane-industrial-estate-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(441.8,155.1)},when:{actor:'haugh-lane-industrial-estate-right-car',at:p(412.8,131.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Haugh Lane Industrial Estate.'}}
 };
 
@@ -129,7 +129,7 @@ export const HEXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Eilansgate, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-62.5,15.2),
+      instructAt:p(-38.2,-8.5),
       starts:[{actor:'cyclist',at:p(-62.5,15.2),delay:0}],
       endAt:p(-105.2,28.1),
       selfCancel:false,
@@ -361,7 +361,7 @@ export const HEXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, ahead',
       where:'Corbridge Road at the mini-roundabout, ahead on to Corbridge Road',
       instruction:'At the mini-roundabout, follow the road ahead, please.',
-      instructAt:p(748.1,477.0),
+      instructAt:p(805.8,468.0),
       starts:[{actor:'corbridge-mini-car',at:p(748.1,477.0),delay:0}],
       endAt:p(872.7,474.7),
       quietUntil:p(947.5,354.8),
@@ -425,8 +425,8 @@ export const HEXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'station-zebra',
       title:'Zebra crossing',
       where:'Station Road, the zebra crossing',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(958.4,251.5),
+      instruction:'At the mini-roundabout, follow the road ahead, please.',
+      instructAt:p(955.2,271.5),
       starts:[{actor:'station-zebra-pedestrian',at:p(958.4,251.5),delay:0}],
       endAt:p(917.1,163.3),
       quietUntil:p(452.6,130.0),
@@ -495,12 +495,12 @@ export const HEXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'haugh-lane-industrial-estate-right-car',at:p(519.1,197.2),delay:0}],
       endAt:p(454.7,127.9),
       quietUntil:p(459.9,90.0),
-      quiet:[{x:462,z:170,radius:14},{x:413,z:131,radius:22},{x:519,z:197,radius:16},{x:483,z:96,radius:30}],
+      quiet:[{x:442,z:155,radius:14},{x:413,z:131,radius:22},{x:519,z:197,radius:16},{x:483,z:96,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(482.7,181.7)},frame:{yaw:0,pitch:20},state:'On Haugh Lane.'},
-        centre:{pause:{kind:'stop',at:p(461.9,169.9)},when:{actor:'haugh-lane-industrial-estate-right-car',at:p(412.8,131.0)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(441.8,155.1)},when:{actor:'haugh-lane-industrial-estate-right-car',at:p(412.8,131.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Haugh Lane Industrial Estate.'},
-        clear:{pause:{kind:'stop',at:p(461.9,169.9)},when:{actor:'haugh-lane-industrial-estate-right-car',at:p(482.1,177.6)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(441.8,155.1)},when:{actor:'haugh-lane-industrial-estate-right-car',at:p(456.7,161.8)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

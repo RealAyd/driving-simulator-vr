@@ -166,7 +166,7 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Jubilee Road, left at the lights on to Comber Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-66.0,276.8),
+      instructAt:p(-107.0,285.5),
       starts:[],
       lights:p(-22.1,268.9),
       endAt:p(-0.1,246.3),
@@ -229,7 +229,7 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-180.6,47.8),
       quiet:[{x:-144,z:51,radius:26},{x:-36,z:57,radius:14},{x:-72,z:50,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-94.2,57.3)},when:{actor:'circular-pedestrian',at:p(-144.0,52.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-94.1,55.7)},when:{actor:'circular-pedestrian',at:p(-144.0,52.8)},frame:{yaw:0,pitch:28},
           state:'On Circular Road.'},
         held:{pause:{kind:'stop',at:p(-127.9,53.2)},when:{actor:'circular-pedestrian',at:p(-143.1,45.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -334,7 +334,7 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Nursery Road, left at the lights on to Circular Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-583.9,-512.7),
+      instructAt:p(-543.9,-527.6),
       starts:[],
       lights:p(-625.8,-500.0),
       endAt:p(-633.7,-472.1),
@@ -397,7 +397,7 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-441.7,-212.6),
       quiet:[{x:-462,z:-243,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-493.7,-282.2)},when:{actor:'circular-pedestrian-back',at:p(-460.7,-244.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-492.3,-283.3)},when:{actor:'circular-pedestrian-back',at:p(-460.7,-244.4)},frame:{yaw:0,pitch:28},
           state:'On Circular Road.'},
         held:{pause:{kind:'stop',at:p(-472.1,-256.0)},when:{actor:'circular-pedestrian-back',at:p(-466.6,-240.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -441,7 +441,7 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Circular Road, right at the lights on to Comber Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-74.2,56.0),
+      instructAt:p(-116.5,51.8),
       starts:[],
       lights:p(-30.5,60.9),
       endAt:p(-5.6,83.0),

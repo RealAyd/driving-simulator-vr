@@ -4,7 +4,7 @@ import {centralReservations} from '../../src/world/dualCarriageway';
 import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,triangleFinder,zigzagMarks} from '../../src/world/junctionControls';
 import {kerbCorners} from '../../src/world/kerbCorners';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
-import {insidePolygon,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {insidePolygon,onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
 import {prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
 
@@ -121,6 +121,13 @@ describe('a roundabout\'s island',()=>{
       expect(d,i.id).toBeGreaterThan(i.half-.25);
     }
   });
+  it('its keep-left bollards stand on the island, none on the road (Cardiff Llanishen 3, High Wycombe, Enfield 2)',async()=>{
+    for(const scene of ['cardiff-llanishen-route-3','high-wycombe-route-1','enfield-innova-route-2']){
+      const l=await place(scene),noses=layoutRoundabouts(l).bollards.filter(b=>b.id.startsWith('nose-'));
+      expect(noses.length,scene).toBeGreaterThan(0);
+      expect(noses.filter(b=>onOtherCarriageway(l,b.at.x,b.at.z,'',.3)).map(b=>b.id),scene).toEqual([]);
+    }
+  },30_000);
 });
 
 describe('small roundabouts, and roads through big ones',()=>{

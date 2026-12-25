@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,LAUNDRY_PEDESTRIAN,LAUNDRY_RIGHT_CAR,MAIN_RIGHT_CAR,MANSE_RIGHT_CAR,SAVAL_PEDESTRIAN,SAVEL_PEDESTRIAN} from './lairgRoute1Paths';
 
 /**
- * Lairg, Main Street and Saval Road: eight challenges on a loop from the test centre: pulling up and moving off, right into Manse Road across oncoming traffic, two pedestrians on Saval Road, right on to Laundry Road, a pedestrian on Laundry Road, and right on to Main Street. Chosen from the map and the published evidence (content/packs/lairg/ROUTES.md). Scene lairg-route-1
+ * Lairg, Main Street and Saval Road: eight challenges on a loop from the test centre: pulling up and moving off, right into Manse Road across oncoming traffic, two pedestrians on Saval Road, right into Laundry Road across oncoming traffic, a pedestrian on Laundry Road, and right on to Main Street. Chosen from the map and the published evidence (content/packs/lairg/ROUTES.md). Scene lairg-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -30,8 +30,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'manse-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-209.1,-36.9)},when:{actor:'manse-right-car',at:p(-240.6,-59.3)},frame:{yaw:-10,pitch:40,shift:-2},
     state:'Waiting to turn right into Manse Road.'}},
-  'laundry-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(508.6,-191.0)},when:{actor:'laundry-right-car',at:p(493.2,-145.2)},frame:{yaw:-50,pitch:40,shift:4},
-    state:'At the end of Culbuie Road, at the edge of Laundry Road.'}},
+  'laundry-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(508.6,-191.0)},when:{actor:'laundry-right-car',at:p(538.0,-185.4)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into Laundry Road.'}},
   'main-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(160.1,319.1)},when:{actor:'main-right-car',at:p(126.5,322.4)},frame:{yaw:-55,pitch:40,shift:2},
     state:'At the end of Laundry Road, at the edge of Main Street.'}}
 };
@@ -43,7 +43,7 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Lairg: Main Street and Saval Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:190,z:335,headingDeg:275},
   through:pts([[0,300],[-200,100],[-190,-150],[-80,-240],[100,-155],[380,-220],[450,0],[330,170],[165,300],[135,325]]),
-  shifts:[{from:p(-90.9,-241.8),to:p(-38.5,-231.3),left:0.4},{from:p(195.2,-289.6),to:p(201.9,-293.0),left:0.4},{from:p(509.9,-190.7),to:p(513.5,-184.9),left:0.4},{from:p(454.5,-37.4),to:p(452.2,-28.7),left:0.4},{from:p(325.6,164.1),to:p(305.9,177.1),left:0.4},{from:p(247.9,193.2),to:p(234.4,195.2),left:0.4},{from:p(76.0,320.7),to:p(51.1,319.0),left:0.9}],
+  shifts:[{from:p(-90.9,-241.8),to:p(-38.5,-231.3),left:0.4},{from:p(195.2,-289.6),to:p(201.9,-293.0),left:0.4},{from:p(509.9,-190.7),to:p(513.5,-184.9),left:0.4},{from:p(454.5,-37.4),to:p(452.2,-28.7),left:0.4},{from:p(325.6,164.1),to:p(305.9,177.1),left:0.4},{from:p(247.9,193.2),to:p(234.4,195.2),left:0.4},{from:p(76.0,320.7),to:p(51.1,319.0),left:0.9},{from:p(-201.4,-24.4),to:p(-207.1,-37.7),left:1.2}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'manse-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MANSE_RIGHT_CAR)},
@@ -280,7 +280,7 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(162.9,-186.7),
       starts:[{actor:'saval-pedestrian',at:p(162.9,-186.7),delay:0}],
-      endAt:p(194.9,-288.7),
+      endAt:p(191.0,-274.2),
       quietUntil:p(380.4,-220.3),
       quiet:[{x:186,z:-253,radius:26},{x:60,z:-180,radius:90},{x:195,z:-290,radius:60},{x:290,z:-255,radius:60},{x:384,z:-219,radius:60}],
       place:{
@@ -325,18 +325,20 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'laundry-right',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Culbuie Road, right on to Laundry Road',
-      instruction:'At the end of the road, turn right, please.',
+      title:'Right turn across oncoming traffic',
+      where:'Culbuie Road, right into Laundry Road',
+      instruction:'Take the next road on the right, please.',
       instructAt:p(424.0,-209.7),
       starts:[{actor:'laundry-right-car',at:p(424.0,-209.7),delay:0}],
       endAt:p(494.4,-147.7),
       quietUntil:p(410.6,38.3),
-      quiet:[{x:509,z:-191,radius:18},{x:493,z:-145,radius:14},{x:500,z:-150,radius:60},{x:455,z:-40,radius:70},{x:400,z:45,radius:60},{x:345,z:125,radius:60},{x:250,z:190,radius:55}],
+      quiet:[{x:509,z:-191,radius:14},{x:538,z:-185,radius:22},{x:424,z:-210,radius:16},{x:500,z:-150,radius:60},{x:455,z:-40,radius:70},{x:400,z:45,radius:60},{x:345,z:125,radius:60},{x:250,z:190,radius:55}],
       place:{
-        approach:{pause:{kind:'moving',at:p(491.1,-195.1)},frame:{yaw:0,pitch:22},state:'On Culbuie Road, Laundry Road ahead.'},
-        line:{pause:{kind:'stop',at:p(508.6,-191.0)},when:{actor:'laundry-right-car',at:p(493.2,-145.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(508.6,-191.0)},when:{actor:'laundry-right-car',at:p(514.2,-186.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(491.1,-195.1)},frame:{yaw:0,pitch:20},state:'On Culbuie Road.'},
+        centre:{pause:{kind:'stop',at:p(508.6,-191.0)},when:{actor:'laundry-right-car',at:p(538.0,-185.4)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into Laundry Road.'},
+        clear:{pause:{kind:'stop',at:p(508.6,-191.0)},when:{actor:'laundry-right-car',at:p(499.3,-155.4)},frame:{yaw:40,pitch:32},
+          state:'Still waiting to turn right.'}
       },
       stages:[
         {
@@ -346,44 +348,40 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Laundry Road know where you are going.'}},
+              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'centre'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Laundry Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along Laundry Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The grey car was coming along Culbuie Road towards you and turning into Laundry Road, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along Laundry Road from the right was close.'
+          explain:'Wait: the grey car coming along Culbuie Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Laundry Road',
+              message:'Look into Laundry Road before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and Laundry Road was clear: this was the time to go.'}}
+              message:'The grey car had turned in and nothing else was coming: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the grey car had gone by.'
+          explain:'Check Laundry Road is clear, then turn: the grey car had turned in.'
         }
       ]
     },
