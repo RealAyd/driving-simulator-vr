@@ -1,6 +1,6 @@
 /**
  * A file's address with its content fingerprint (sim/vite.config.ts), for files the app loads by a fixed name:
- * models and the built test centres. A host may let browsers keep such files for a long time; a changed file then
+ * models, the built test centres and the scenario sets. A host may let browsers keep such files for a long time; a changed file then
  * has a new address, so phones never keep an old one. Unknown files (and tests, with no build) are unchanged.
  */
 declare const __ASSET_VERSIONS__:Record<string,string>|undefined;
@@ -8,6 +8,9 @@ const versions:Record<string,string>=typeof __ASSET_VERSIONS__==='undefined'?{}:
 
 export function versioned(url:string):string{
   const key=url.replace(/^\.?\//,'');
-  const v=versions[key]??(key.startsWith('centres/')?versions['centres/']:undefined);
+  const v=versions[key]??versions[/^(?:centres|routes)\//.exec(key)?.[0]??''];
   return v?`${url}${url.includes('?')?'&':'?'}v=${v}`:url;
 }
+
+/** Whether the app was built with this file (no, where that is not known, as in tests). For files only some places have. */
+export function hasFile(url:string):boolean{return url in versions}

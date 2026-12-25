@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BRACKLINN_RIGHT_CAR,CYCLIST,GLEN_LEFT_CAR,MURDISTON_PEDESTRIAN,STIRLING_PEDESTRIAN} from './callanderRoute1Paths';
+import {BRACKLINN_RIGHT_CAR,CYCLIST,GLEN_PEDESTRIAN,MURDISTON_PEDESTRIAN,STIRLING_PEDESTRIAN} from './callanderRoute1Paths';
 
 /**
- * Callander, Main Street and Stirling Road: eight challenges on a loop from the test centre at the hostel on Bridge Street: right at the Bridge Street lights, pulling up and moving off on Main Street, a pedestrian stepping out on Stirling Road, left on to Livingstone Avenue, a pedestrian on Murdiston Avenue, right on to Main Street, and left at the lights into Bridge Street. Chosen from the map and the published evidence (content/packs/callander/ROUTES.md). Scene callander-route-1
+ * Callander, Main Street and Stirling Road: eight challenges on a loop from the test centre at the hostel on Bridge Street: right at the Bridge Street lights, pulling up and moving off on Main Street, a pedestrian stepping out on Stirling Road, left into Livingstone Avenue with someone crossing, a pedestrian on Murdiston Avenue, right on to Main Street, and left at the lights into Bridge Street. Chosen from the map and the published evidence (content/packs/callander/ROUTES.md). Scene callander-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -30,8 +30,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'bridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-475.4,-98.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Bridge Street. They are red.'}},
-  'glen-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(584.1,166.0)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Glen Gardens, at the edge of Livingstone Avenue.'}},
+  'glen-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(564.7,193.5)},when:{actor:'glen-pedestrian',at:p(564.8,182.5)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left into Livingstone Avenue.'}},
   'bracklinn-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(42.7,84.5)},when:{actor:'bracklinn-right-car',at:p(8.9,78.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Bracklinn Road, at the edge of Main Street.'}},
   'main-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-420.9,-111.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
@@ -49,7 +49,7 @@ export const CALLANDER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'stirling-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STIRLING_PEDESTRIAN)},
-    {id:'glen-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GLEN_LEFT_CAR)},
+    {id:'glen-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLEN_PEDESTRIAN)},
     {id:'murdiston-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MURDISTON_PEDESTRIAN)},
     {id:'bracklinn-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(BRACKLINN_RIGHT_CAR)}
   ],
@@ -272,17 +272,19 @@ export const CALLANDER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'glen-left',
       turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of Glen Gardens, left on to Livingstone Avenue',
-      instruction:'At the end of the road, turn left, please.',
-      instructAt:p(522.6,288.5),
-      starts:[{actor:'glen-left-car',at:p(522.6,288.5),delay:0}],
+      title:'Left turn, someone crossing the side road',
+      where:'Glen Gardens, left into Livingstone Avenue',
+      instruction:'Take the second road on the left, please.',
+      instructAt:p(522.6,288.6),
+      starts:[{actor:'glen-pedestrian',at:p(522.6,288.6),delay:0}],
       endAt:p(521.3,169.3),
-      quiet:[{x:565,z:193,radius:18},{x:584,z:166,radius:14},{x:514,z:312,radius:42}],
+      quiet:[{x:565,z:182,radius:20},{x:565,z:193,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(557.7,209.8)},frame:{yaw:0,pitch:22},state:'On Glen Gardens, Livingstone Avenue ahead.'},
-        line:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(584.1,166.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(539.2,175.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(555.9,213.6)},frame:{yaw:0,pitch:22},state:'On Glen Gardens, Livingstone Avenue ahead on the left.'},
+        mouth:{pause:{kind:'stop',at:p(564.7,193.5)},when:{actor:'glen-pedestrian',at:p(564.8,182.5)},frame:{yaw:10,pitch:30},
+          state:'Waiting to turn left into Livingstone Avenue.'},
+        clear:{pause:{kind:'stop',at:p(564.7,193.5)},when:{actor:'glen-pedestrian',at:p(562.0,187.1)},frame:{yaw:10,pitch:30},
+          state:'Still waiting to turn left.'}
       },
       stages:[
         {
@@ -292,44 +294,41 @@ export const CALLANDER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Livingstone Avenue know where you are going.'}},
+              message:'Signal left in good time for Livingstone Avenue.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Livingstone Avenue from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Livingstone Avenue from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing the end of Livingstone Avenue. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Livingstone Avenue from the right was close.'
+          explain:'Wait: the pedestrian was crossing the end of Livingstone Avenue, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior','look-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Livingstone Avenue was clear: this was the time to go.'}}
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Livingstone Avenue',
+              message:'Before you turn, look into Livingstone Avenue again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Livingstone Avenue was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-left','mirror-left','go'],['mirror-left','look-left','go'],['look-right','look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by.'
+          explain:'Look into Livingstone Avenue again and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },
@@ -387,8 +386,8 @@ export const CALLANDER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Bracklinn Road, right on to Main Street',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(115.9,43.9),
-      starts:[{actor:'bracklinn-right-car',at:p(115.9,43.9),delay:0}],
+      instructAt:p(65.2,47.8),
+      starts:[{actor:'bracklinn-right-car',at:p(65.2,47.8),delay:0}],
       endAt:p(-8.1,75.7),
       quiet:[{x:43,z:84,radius:18},{x:9,z:79,radius:14}],
       place:{
@@ -451,7 +450,7 @@ export const CALLANDER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Main Street, left at the lights on to Bridge Street',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-402.9,-102.4),
+      instructAt:p(-354.2,-79.1),
       starts:[],
       lights:p(-445.7,-123.0),
       endAt:p(-471.1,-98.0),

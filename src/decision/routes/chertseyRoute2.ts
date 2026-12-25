@@ -220,7 +220,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Chilsey Green Road, short of Frithwald Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-212.1,-81.4),
+      instructAt:p(-179.7,-20.5),
       starts:[{actor:'cyclist',at:p(-212.1,-81.4),delay:0}],
       endAt:p(-224.2,-102),
       selfCancel:false,

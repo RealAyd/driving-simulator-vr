@@ -193,7 +193,7 @@ export const LETCHWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Baldock Road, right at the lights on to Norton Way South',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(-516.4,702.7),
+      instructAt:p(-472.6,683.1),
       starts:[],
       lights:p(-580.34,728.27),lightsAll:true,
       endAt:p(-583.8,679.3),

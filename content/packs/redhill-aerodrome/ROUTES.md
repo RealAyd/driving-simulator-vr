@@ -15,7 +15,7 @@ South-west along Kings Mill Lane, right on to Mason's Bridge Road, left along Th
 | 1 | Emerging right: Kings Mill Lane on to Mason's Bridge Road | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 2 | Pull up on Mason's Bridge Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 4 | Roundabout, right: Three Arch Road at the hospital roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
+| 4 | Roundabout, all the way round: Three Arch Road at the hospital roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 5 | Right turn across oncoming traffic: Three Arch Road into Bushfield Drive | A blue car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 6 | Pedestrian stepping out: Bushfield Drive | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 7 | Emerging right: Spencer Way on to Mason's Bridge Road | A red car from the right | Mirrors, signal right; look right, give way; look right and left, go |

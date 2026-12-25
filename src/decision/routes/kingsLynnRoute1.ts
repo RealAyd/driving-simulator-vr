@@ -143,7 +143,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, left turn',
       where:'Greenyard Way at the Jubilee Roundabout, first exit, on to Queen Elizabeth Way north',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-66.4,606.8),
+      instructAt:p(-42.0,632.1),
       // (Set going as the car comes along Greenyard Way, so it comes round whatever held the car up.)
       starts:[{actor:'jubilee-car',at:p(-66.4,606.8),delay:0}],
       endAt:p(92.8,699.0),

@@ -52,7 +52,7 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the Whitley Wood Lane roundabout, Whitley Wood Lane north-west, and back along Imperial Way.
   through:pts([[-302.1,208.3],[-162.2,-29],[99.8,-297.9],[540,50],[150,510],[-60,290],[-300.5,211],[-440,300]]),
   // Pulled in to the kerb on Whitley Wood Lane (room for the cyclist to pass).
-  shifts:[{from:p(5.5,409.8),to:p(-10.1,384.1),left:.5},{from:p(251.8,583.5),to:p(246.4,606.1),left:.5}],
+  shifts:[{from:p(12.2,420.2),to:p(-3.9,394.7),left:.5},{from:p(251.8,583.5),to:p(246.4,606.1),left:.5}],
   actors:[
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:10,path:pts(ONCOMING_CAR)},
@@ -134,7 +134,7 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Basingstoke Road, right into Hartland Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-205,-227.2),
+      instructAt:p(-210.9,-189.7),
       // (Set going as the direction is given: paced to come along as the car waits to turn.)
       starts:[{actor:'oncoming-car',at:p(-205,-227.2),delay:0}],
       endAt:p(-163,-276.8),
@@ -457,15 +457,15 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Whitley Wood Lane, on the straight before Poldark Place',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(57.2,463.2),
-      starts:[{actor:'cyclist',at:p(57.2,463.2),delay:0}],
-      endAt:p(-10.1,384.1),
+      instructAt:p(67.5,470.0),
+      starts:[{actor:'cyclist',at:p(67.5,470.0),delay:0}],
+      endAt:p(-3.9,394.7),
       selfCancel:false,
       // The pull-up, and First Avenue behind it.
-      quiet:[{x:-10,z:384,radius:34},{x:30,z:440,radius:18}],
+      quiet:[{x:-4,z:395,radius:34},{x:39,z:449,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(5.5,409.8)},frame:{yaw:-15,pitch:28},state:'On Whitley Wood Lane at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(-10.1,384.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(12.2,420.2)},frame:{yaw:-15,pitch:28},state:'On Whitley Wood Lane at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(-3.9,394.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -514,15 +514,15 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Whitley Wood Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-10.1,384.1),
+      instructAt:p(-3.9,394.7),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(57.2,463.2),delay:0}],
-      endAt:p(-23.8,359.8),
-      quiet:[{x:-10,z:384,radius:40},{x:30,z:440,radius:18}],
+      starts:[{actor:'cyclist',at:p(67.5,470.0),delay:0}],
+      endAt:p(-17.9,370.6),
+      quiet:[{x:-4,z:395,radius:40},{x:39,z:449,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(-10.1,384.1)},when:{actor:'cyclist',at:p(2.9,405.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-3.9,394.7)},when:{actor:'cyclist',at:p(10.4,415.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-10.1,384.1)},when:{actor:'cyclist',at:p(-28.6,350.7)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-3.9,394.7)},when:{actor:'cyclist',at:p(-22.5,361.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

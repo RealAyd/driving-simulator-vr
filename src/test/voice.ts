@@ -1,4 +1,4 @@
-import {phraseFile,sentences} from '../audio/phrases';
+import {phraseFile,sentences} from '../audio/clips';
 
 /**
  * The examiner's and the instructor's voice: recorded clips in British neural voices (Azure's Ryan for the examiner,

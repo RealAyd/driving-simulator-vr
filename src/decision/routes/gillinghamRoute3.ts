@@ -463,7 +463,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn left',
       where:'Hempstead Road at the Hoath Way roundabout, left (first exit) on to Hoath Way',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-13.4,-139.9),
+      instructAt:p(13.5,-134.6),
       // (Set going as the direction is given, from Hoath Way south: paced to come round as the car stops at the line.)
       starts:[{actor:'ring-car-2',at:p(-13.4,-139.9),delay:0}],
       endAt:p(69.3,-153.1),
@@ -531,7 +531,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout at the traffic lights, pedestrian crossing',
       where:'Hoath Way at the Bowaters roundabout, right (fourth exit) on to Courteney Road',
       instruction:'At the roundabout, take the fourth exit, that\'s to the right.',
-      instructAt:p(108.2,-1011.8),
+      instructAt:p(105.3,-988.0),
       // (Set going as the car comes up to the lights, so they step out as it comes, whatever traffic held it up.)
       starts:[{actor:'crossing-pedestrian',at:p(113.6,-1061.4),delay:0}],
       // (The whole set held green once the pedestrian is across: the ring's own lights are on the car's way round.)

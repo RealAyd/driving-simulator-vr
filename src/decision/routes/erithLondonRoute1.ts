@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'bronze-age-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-315.0,715.3)},when:{actor:'bronze-age-roundabout-car',at:p(-335.3,704.2)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'norman-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-539.6,616.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'norman-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-539.8,620.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Picardy Manorway. They are red.'}},
   'picardy-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-623.0,623.7)},lights:'red',when:{actor:'picardy-crossing-pedestrian',at:p(-580.4,600.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Picardy Manorway, the crossing just ahead.'}}
@@ -45,7 +45,9 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Erith: Picardy Manorway and Crabtree Manorway North: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:45.8,z:178.4,headingDeg:191},
   through:pts([[0,400],[-85,745],[-200,720],[-600,630],[-200,720],[-48,592],[0,400],[39,205],[46,145]]),
-  shifts:[{from:p(-117.2,750.7),to:p(-105.8,754.6),left:0.8},{from:p(20.7,287.0),to:p(26.3,262.7),left:1.3}],
+  shifts:[{from:p(-117.2,750.7),to:p(-105.8,754.6),left:0.8},{from:p(20.7,287.0),to:p(26.3,262.7),left:1.3},
+    // (Going ahead at the Norman Road lights: the left lane.)
+    {from:p(-500.1,623.0),to:p(-584.2,619.4),left:3.5}],
   actors:[
     {id:'crabtree-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CRABTREE_PEDESTRIAN)},
     {id:'anderson-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ANDERSON_ROUNDABOUT_CAR)},
@@ -167,8 +169,9 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'bronze-age-roundabout',
-      title:'Roundabout, ahead (third exit)',
-      where:'Anderson Way at the Bronze Age Way roundabout, ahead on to Picardy Manorway',
+      turn:'right',
+      title:'Roundabout, turn right (third exit)',
+      where:'Anderson Way at the Bronze Age Way roundabout, right, the third exit, on to Picardy Manorway',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-277.3,697.7),
       starts:[{actor:'bronze-age-roundabout-car',at:p(-277.3,697.7),delay:0}],
@@ -182,20 +185,17 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are taking the third exit.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -240,9 +240,9 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-600.6,625.4),
       quiet:[{x:-579,z:603,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-539.6,616.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Picardy Manorway.'},
-        line:{pause:{kind:'stop',at:p(-560.6,615.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-560.6,615.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-539.8,620.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Picardy Manorway.'},
+        line:{pause:{kind:'stop',at:p(-560.5,619.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-560.5,619.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

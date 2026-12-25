@@ -29,7 +29,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
   'keighley-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-280.8,-956.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
-    state:'Approaching the lights on Carleton Road. They are red.'}},
+    state:'Approaching the lights on Skipton Old Road. They are red.'}},
   'rotary-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(195.3,1007.6)},when:{actor:'rotary-way-ring-car',at:p(173.7,999.6)},frame:{yaw:-55,pitch:16},
     state:'At the give way line of the roundabout.'}},
   'eller-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1005.5,-425.6)},when:{actor:'eller-lane-ring-car',at:p(-1003.3,-450.4)},frame:{yaw:-55,pitch:16},
@@ -59,15 +59,15 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'keighley-lights',
       turn:'right',
       title:'Traffic lights, right turn',
-      where:'Carleton Road, right at the lights on to Keighley Road',
+      where:'Skipton Old Road, right at the lights on to Keighley Road',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(-304.9,-951.0),
+      instructAt:p(-329.6,-953.7),
       starts:[],
       lights:p(-246.18,-967.3),lightsAll:true,
       endAt:p(-229.5,-914.6),
       quiet:[{x:-246,z:-967,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-280.8,-956.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Carleton Road.'},
+        approach:{pause:{kind:'moving',at:p(-280.8,-956.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Skipton Old Road.'},
         line:{pause:{kind:'stop',at:p(-257.0,-964.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-257.0,-964.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -226,12 +226,12 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Keighley Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(19.8,-150.0),
-      starts:[{actor:'keighley-pedestrian',at:p(19.8,-150.0),delay:0}],
+      instructAt:p(5.1,-171.3),
+      starts:[{actor:'keighley-pedestrian',at:p(5.1,-171.3),delay:0}],
       endAt:p(94.2,-49.9),
       quiet:[{x:70,z:-88,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(32.3,-134.3)},when:{actor:'keighley-pedestrian',at:p(75.2,-91.1)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(32.3,-134.3)},when:{actor:'keighley-pedestrian',at:p(71.6,-88.8)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Keighley Road.'},
         held:{pause:{kind:'stop',at:p(58.1,-103.8)},when:{actor:'keighley-pedestrian',at:p(65.1,-84.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -399,7 +399,7 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, left turn',
       where:'Eller Lane at the Carleton Road mini-roundabout, left',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(-715.9,-573.3),
+      instructAt:p(-725.8,-565.0),
       starts:[{actor:'mini-car',at:p(-715.9,-573.3),delay:0}],
       endAt:p(-616.7,-650.3),
       quiet:[{x:-645,z:-617,radius:16},{x:-672,z:-616,radius:14}],
@@ -460,12 +460,12 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Carleton Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-568.1,-810.0),
-      starts:[{actor:'carleton-pedestrian',at:p(-568.1,-810.0),delay:0}],
+      instructAt:p(-561.3,-784.9),
+      starts:[{actor:'carleton-pedestrian',at:p(-561.3,-784.9),delay:0}],
       endAt:p(-561.9,-931.9),
       quiet:[{x:-575,z:-889,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-572.8,-829.4)},when:{actor:'carleton-pedestrian',at:p(-581.4,-889.6)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-572.8,-829.4)},when:{actor:'carleton-pedestrian',at:p(-577.1,-889.2)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Carleton Road.'},
         held:{pause:{kind:'stop',at:p(-577.0,-869.1)},when:{actor:'carleton-pedestrian',at:p(-569.4,-888.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

@@ -1,0 +1,14 @@
+{
+ "tarmac in sun":[["shops",950,560],["homes",460,560],["coast",600,640]],
+ "tarmac in shade":[["shops",600,560],["homes",700,565],["coast",640,570]],
+ "pavement":[["homes",1010,560],["trees",380,480]],
+ "verge":[["homes",80,420],["roundabout",1150,600]],
+ "field":[["coast",1050,300],["coast",1000,330]],
+ "brick in sun":[["homes",1200,180]],
+ "wall in shade":[["homes",460,215]],
+ "white wall":[["shops",300,160]],
+ "sky above":[["homes",640,20],["dual",900,30]],
+ "sky at the horizon":[["homes",690,190]],
+ "dark clothes":[["homes",293,370],["homes",100,480]],
+ "learner's car":[["homes",590,440],["coast",590,440]]
+}

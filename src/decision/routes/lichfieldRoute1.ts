@@ -303,7 +303,7 @@ export const LICHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Birmingham Road, left at the lights on to St John Street',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(277.9,-328.6),
+      instructAt:p(241.1,-289.2),
       starts:[],
       lights:p(332.56,-375.67),lightsAll:true,
       endAt:p(319.6,-397.3),

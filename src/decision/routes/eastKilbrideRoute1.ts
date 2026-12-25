@@ -136,7 +136,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Roundabout, turn left (first exit)',
       where:'Old Coach Road at the Mavor Roundabout, the first exit, on to East Mains Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(310.4,-355.4),
+      instructAt:p(339.9,-329.8),
       starts:[],
       endAt:p(243.5,-415.2),
       // The entry, the roundabout, and East Mains Road, where the car goes.
@@ -347,7 +347,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Roundabout, turn left (first exit)',
       where:'East Mains Road at the West Mains Road roundabout, the first exit, on to West Mains Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-356.8,211.5),
+      instructAt:p(-357.0,172.5),
       // (Set going as the direction is given, so it comes round whatever traffic held the car up on the way.)
       starts:[{actor:'wmr-car',at:p(-356.8,211.5),delay:0}],
       endAt:p(-323.4,269.0),
@@ -414,7 +414,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Emerging left',
       where:'Kittoch Street, left on to Main Street',
       instruction:'Turn left into Kittoch Street, then at the end of the road, turn left, please.',
-      instructAt:p(-98.3,422.0),
+      instructAt:p(-60.8,466.4),
       starts:[{actor:'main-car',at:p(-98.3,422.0),delay:0}],
       endAt:p(87.4,363.2),
       // The corner into Kittoch Street, the junction, Main Street to the right (south), where the grey car comes from, and to the north, where it and the car go.

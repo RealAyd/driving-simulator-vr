@@ -138,7 +138,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Emerging, right turn',
       where:'The end of Jordanhill Drive, right on to Chamberlain Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(385.7,-60.2),
+      instructAt:p(344.3,-52.7),
       // (Set going as the car comes along Jordanhill Drive, so it comes up Chamberlain Road as the car reaches the end.)
       starts:[{actor:'chamberlain-car',at:p(385.7,-60.2),delay:1.5}],
       endAt:p(432.7,-46.6),
