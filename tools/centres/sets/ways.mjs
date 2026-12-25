@@ -24,8 +24,8 @@ export function measured(C,path){
   };
   // Where the app would ease the car over between two places (plan.ts shifted: each at the nearest point of the whole way):
   // on a road driven twice they can fall on two passes, and the car be moved over all the way between them.
-W.spans=(a,b,s)=>{
-    const here=p=>{let n=0,last=-99,at=0;for(let i=1;i<path.length;i++){const u=path[i-1],v=path[i],dx=v.x-u.x,dz=v.z-u.z,t=Math.max(0,Math.min(1,((p.x-u.x)*dx+(p.z-u.z)*dz)/(dx*dx+dz*dz||1e-9)));if(Math.hypot(u.x+dx*t-p.x,u.z+dz*t-p.z)<1.4){if(cum[i]-last>12){n++;at=cum[i]}last=cum[i]}}return n===1?at:null};
+W.spans=(a,b,s,off=1.4)=>{
+    const here=p=>{let n=0,last=-99,at=0;for(let i=1;i<path.length;i++){const u=path[i-1],v=path[i],dx=v.x-u.x,dz=v.z-u.z,t=Math.max(0,Math.min(1,((p.x-u.x)*dx+(p.z-u.z)*dz)/(dx*dx+dz*dz||1e-9)));if(Math.hypot(u.x+dx*t-p.x,u.z+dz*t-p.z)<off){if(cum[i]-last>12){n++;at=cum[i]}last=cum[i]}}return n===1?at:null};
     const p=here(a),q=here(b);return p!==null&&q!==null&&q>=p&&q-p<60&&Math.abs(p-s)<45;
   };
   // (Which 20 m squares it goes through: most of the map is nowhere near it.)
@@ -40,7 +40,7 @@ W.spans=(a,b,s)=>{
 }
 export const cornerOf=m=>`${m.from.road.id}|${m.from.dir}>${m.to.road.id}|${m.to.dir}`;
 /** Whether a way goes along a shift of another route: by where it starts, then by where it ends, once each. */
-export const alongShift=(W,h)=>{const a=W.near(h.from),b=W.near(h.to);return a.d<3&&b.d<3&&b.s>a.s&&b.s-a.s<60&&W.spans(h.from,h.to,b.s)};
+export const alongShift=(W,h)=>{const a=W.near(h.from),b=W.near(h.to);return a.d<3.5&&b.d<3.5&&b.s>a.s&&b.s-a.s<60&&W.spans(h.from,h.to,b.s,3.6)};
 /**
  * The way of a loop as the app plans it, and its junctions along it. Null when the planner cannot do it. C.lent: where the
  * car left the road at a corner and the centre's published route has a shift for it, that shift, on every way that goes there.

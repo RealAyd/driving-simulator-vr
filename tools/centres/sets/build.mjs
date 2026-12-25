@@ -96,7 +96,7 @@ for(const n of wanted){
     const spots=[],corners=new Set(),lend=new Set();
     for(const f of faults){
       if(!f.at||!['off the road','solid','car line'].includes(f.check)||/route-parked/.test(f.text))continue;
-      const has=C.sets.flatMap(r=>r.shifts??[]).filter(h=>!C.lent.includes(h)&&Math.min(dist(h.from,f.at),dist(h.to,f.at))<22&&alongShift(W,h));
+      const has=C.sets.flatMap(r=>r.shifts??[]).filter(h=>!C.lent.includes(h)&&Math.min(dist(h.from,f.at),dist(h.to,f.at))<45&&alongShift(W,h));
       if(has.length){has.forEach(h=>lend.add(h));continue}
       const m=W.moves.filter(m=>dist(m.at,f.at)<30).map(m=>({m,d:W.near(f.at,m.s-35,m.s+35).d})).sort((a,b)=>a.d-b.d)[0];
       if(m){corners.add(cornerOf(m.m));corners_.add(cornerOf(m.m))}else{const q=W.near(f.at);spots.push({...f.at,heading:W.head(q.s)})}
