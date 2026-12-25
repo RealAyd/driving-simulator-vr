@@ -36,6 +36,9 @@
   {"name":"pulling-up-on-the-left-meadway-barnet","like":"road","route":"barnet-london-1","challenge":"meadway-pull-up","from":0.7,"cuts":{"20":0,"10":10,"5":15},"acts":[{"at":14.5,"act":"indicator-left"}]},
   {"name":"meeting-traffic-king-edward-avenue-herne-bay","like":"road","route":"herne-bay-2","challenge":"kea-meeting","from":4,"cuts":{"20":0,"10":6,"5":8}},
   {"name":"traffic-lights-left-nursery-road-newtownards","like":"road","route":"newtownards-1","challenge":"nursery-lights","from":8.5,"cuts":{"20":0,"10":10,"5":12.5},"acts":[{"at":9,"act":"say-again"}]},
-  {"name":"dual-carriageway-york-road-leeds","like":"road","route":"leeds-old-fire-station-2","challenge":"gipton-turn","from":10.3,"cuts":{"20":0,"10":9.5,"5":14.5},"acts":[{"at":11,"act":"indicator-right"},{"at":10.8,"act":"say-again"}]}
+  {"name":"dual-carriageway-york-road-leeds","like":"road","route":"leeds-old-fire-station-2","challenge":"gipton-turn","from":10.3,"cuts":{"20":0,"10":9.5,"5":14.5},"acts":[{"at":11,"act":"indicator-right"},{"at":10.8,"act":"say-again"}]},
+  {"name":"side-road-left-nunsfield-derby","like":"road","route":"derby-alvaston-1","challenge":"nunsfield-emerge","from":14,"cuts":{"20":0,"10":12,"5":16},"acts":[{"at":14.5,"act":"say-again"},{"at":18,"act":"indicator-left"}]},
+  {"name":"traffic-lights-right-east-port-forfar","like":"road","route":"forfar-1","challenge":"east-port-lights","from":14,"cuts":{"20":0,"10":10,"5":13},"acts":[{"at":14.5,"act":"say-again"}]},
+  {"name":"shopping-street-at-dusk-london-road-st-albans","like":"road","route":"st-albans-1","challenge":"london-road-pedestrian","from":11.5,"cuts":{"20":0,"10":9,"5":12.5},"acts":[{"at":12,"act":"say-again"}],"conditions":"dusk"}
  ]
 }
