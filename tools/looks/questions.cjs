@@ -150,7 +150,7 @@ const WEIGH={'never-asked':9,'subject-missing':8,'subject-hidden':6,'subject-out
 /** What the numbers find doubtful in a question, in words. (What only the shape of the picture costs is left to the eye: the road turned into, the car a little small.) */
 const QUIET=/road turned into|under a tenth of the width|sky line|post over 4%|cut open|under 12 px/;
 const doubts=r=>[...r.marks.map(m=>m.text),...new Set([...(r.numbers?.faults??[]),...(r.up?.numbers?.faults??[]).filter(f=>!(r.numbers?.faults??[]).includes(f)).map(f=>`upright: ${f}`)].filter(f=>!QUIET.test(f)))];
-const doubt=r=>r.marks.reduce((n,m)=>n+(WEIGH[m.kind]??1)*(m.text.startsWith('upright')?.4:1)*(/passing a parked car/.test(m.text)?.3:1),0)+2*(r.numbers?.bad??0)+.6*(r.up?.numbers?.bad??0);
+const doubt=r=>r.marks.reduce((n,m)=>n+(m.kind==='crosses-anywhere'&&r.users?.some(u=>u.id===m.who&&u.about)?.5:WEIGH[m.kind]??1)*(m.text.startsWith('upright')?.4:1)*(/passing a parked car/.test(m.text)?.3:1),0)+2*(r.numbers?.bad??0)+.6*(r.up?.numbers?.bad??0);
 const taken=()=>readdirSync(out).filter(f=>f.endsWith('.jsonl')).sort().flatMap(f=>readFileSync(join(out,f),'utf8').trim().split('\n').filter(Boolean).map((l,i)=>({...JSON.parse(l),n:i+1})));
 /** The most doubtful questions of the folder: a table, and (`browser`) their pictures large, three to a sheet. */
 async function doubtful(browser){

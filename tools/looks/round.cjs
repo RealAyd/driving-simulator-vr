@@ -34,7 +34,8 @@ say(`${commit}: ${share.length} routes, ${share.length-left().length} already ta
   process.on('exit',stop);for(const s of ['SIGTERM','SIGINT'])process.on(s,()=>process.exit(1));
   const base=`http://localhost:${port}`;for(let i=0;i<60&&!await fetch(base).then(r=>r.ok,()=>false);i++)await new Promise(r=>setTimeout(r,500));
   const env={...process.env,NODE_PATH:process.env.NODE_PATH||execFileSync('npm',['root','-g'],{encoding:'utf8'}).trim(),...(process.env.PW_CHROMIUM||!existsSync('/opt/pw-browsers/chromium')?{}:{PW_CHROMIUM:'/opt/pw-browsers/chromium'})};
-  const take=(ids,side)=>new Promise(r=>spawn('node',['tools/looks/questions.cjs',ids.join(','),'--out',out,'--phone=both','--keep',`--side=${side}`,`--base=${base}`,...['conditions','seed','quality'].filter(k=>o[k]).map(k=>`--${k}=${o[k]}`)],{cwd:app,stdio:'inherit',env}).on('exit',r));
+  let taking=null;process.on('exit',()=>taking?.kill('SIGTERM'));
+  const take=(ids,side)=>new Promise(r=>{taking=spawn('node',['tools/looks/questions.cjs',ids.join(','),'--out',out,'--phone=both','--keep',`--side=${side}`,`--base=${base}`,...['conditions','seed','quality'].filter(k=>o[k]).map(k=>`--${k}=${o[k]}`)],{cwd:app,stdio:'inherit',env});taking.on('exit',c=>{taking=null;r(c)})});
   const t0=Date.now(),before=left().length;
   await take(share,+o.side||3);
   // (A page that ran out of memory, say: by itself.)
