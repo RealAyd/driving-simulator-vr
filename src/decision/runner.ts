@@ -123,6 +123,8 @@ const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=3
 const NEARER_CAR=40,DRIVING_ON=1;
 /** Everyday traffic this near the learner's way (metres) is on it. */
 const LEARNER_BESIDE=2.6;
+/** Someone on foot this little on their way (metres) has not set off. */
+const NOT_OFF=.5;
 /** One set going for the challenge after (a cyclist, as the car pulls up, for when it moves off again): due this much
  * later (seconds), for the direction to be heard and the mirrors looked in. */
 const NEXT_SLACK=2.5;
@@ -673,7 +675,13 @@ export class DecisionRunner{
     // the last of it in time, and the moment would come only once the car had reached the line.)
     // (Nor off the kerb with an everyday car still between the learner's and them: it stood for them, the learner's behind it, and they
     // for the learner's, for good. Chesterfield 1, Highfield Road; South Yardley 1, Pierce Avenue.)
-    if(def.kind==='pedestrian'&&!arrived&&x.travelled<KERB_WAIT&&this.oneBetween(s,this.s(place.when.at))){x.pace=0;return}
+    if(def.kind==='pedestrian'&&!arrived&&x.travelled<KERB_WAIT&&this.oneBetween(s,this.s(place.when.at))){
+      x.pace=0;
+      // (Hardly moved yet: only standing there again, not setting off. A car that had turned in after they did stood there for them. South
+      // Yardley 1, Pierce Avenue.)
+      if(x.travelled<NOT_OFF){x.setTiming(1e9);x.reset();for(const k of [...this.started])if(k.endsWith(`/${def.id}`))this.started.delete(k)}
+      return;
+    }
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.

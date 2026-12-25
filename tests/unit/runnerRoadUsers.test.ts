@@ -98,17 +98,18 @@ describe('road users a question is about',()=>{
     const walk=(x:number,z:number,until:number,moving=false,why='',started=true)=>{
       const c=route.challenges[0]!,asked:DecisionRoute=moving?{...route,challenges:[{...c,place:{[go.id]:{...c.place[go.id]!,pause:{kind:'moving',at:at(-80)}}}}]}:route;
       // (Reset as the drive begins too: setting off is with its delay given.)
-      let timed=NaN;
-      const walker={started,present:true,travelled:0,speed:0,pace:null as number|null,path,pose:{position:{x:6,y:0,z:-108},heading:-Math.PI/2},setTiming(delay:number){timed=delay},reset(){this.started=started||timed===0}};
+      let timed=NaN,run=false;
+      const walker={started,present:true,travelled:0,speed:0,pace:null as number|null,path,pose:{position:{x:6,y:0,z:-108},heading:-Math.PI/2},setTiming(delay:number){timed=delay},reset(){this.started=timed===0||started&&!run;run=true}};
       let was=0,early=0,off=false;
-      const run=drive(asked,line(at(0),at(-400),40),{walker},go.id,60,now=>{if(walker.started)walker.travelled+=(walker.pace??1.4)*(now-was);was=now;if(now<until){early=walker.travelled;off=walker.started}return now<until?[{id:'traffic-1',x,z,heading:0,speed:0,halfWidth:.9,halfLength:2.2,why}]:[]});
-      return {early,off,asked:run.asked};
+      const end=drive(asked,line(at(0),at(-400),40),{walker},go.id,60,now=>{if(walker.started)walker.travelled+=(walker.pace??1.4)*(now-was);was=now;if(now<until){early=walker.travelled;off=walker.started}return now<until?[{id:'traffic-1',x,z,heading:0,speed:0,halfWidth:.9,halfLength:2.2,why}]:[]});
+      return {early,off,asked:end.asked};
     };
     expect(walk(0,-101,30).early).toBeLessThan(1.5);
     expect(walk(0,-101,30).asked,'and once it is gone they come').toBe(true);
     expect(walk(0,-101,30,true).early,'asked about on the move').toBeLessThan(1.5);
     // (Not set off at all, if not yet: everyday traffic gives way to one at the kerb too. South Yardley 1, Pierce Avenue.)
     expect(walk(0,-85,30,false,'',false)).toMatchObject({off:false,asked:true});
+    expect(walk(0,-85,30),'one there after they had').toMatchObject({off:false,asked:true});
     expect(walk(0,-85,30,false,'lights',false).off,'one waiting at red lights').toBe(true);
     expect(walk(2,-101,30).early,'one 2 m to the side of the way, as on a slip road').toBeLessThan(1.5);
     expect(walk(4,-101,30).early,'one in the other lane').toBeGreaterThan(4);
