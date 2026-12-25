@@ -31,7 +31,7 @@ const DT=1/60;
  * route parks. */
 export function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true):ReturnType<typeof laidOut>{
   // (The last one kept: a route's checks each ask for the same scene, and a large one takes seconds to lay out.)
-  const key=JSON.stringify([route.scene,route.parked??[],clear]);
+  const key=JSON.stringify([route.scene,route.parked??[],clear&&kerbClear(route.scene)]);
   if(kept?.key!==key){const scene=laidOut(route,clear);kept={key,scene};scene.catch(()=>{kept=null})}
   return kept!.scene;
 }
