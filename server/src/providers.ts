@@ -4,10 +4,12 @@ import type {Config} from './config.js';
 import type {Identity,IdentityVerifier,Mailer,StripeApi,StripeEvent} from './service.js';
 import type {Pusher} from './support.js';
 
+/** An email service that has not answered for this long has refused the email. */
+export const EMAIL_MS=10_000;
 /** Email through Resend's API. */
 export function resendMailer(config:Config):Mailer{
   return {async send(m){
-    const res=await fetch('https://api.resend.com/emails',{method:'POST',
+    const res=await fetch('https://api.resend.com/emails',{method:'POST',signal:AbortSignal.timeout(EMAIL_MS),
       headers:{Authorization:`Bearer ${config.resendApiKey}`,'Content-Type':'application/json'},
       body:JSON.stringify({from:config.emailFrom,to:[m.to],reply_to:config.emailReplyTo,subject:m.subject,text:m.text,html:m.html})});
     // (The provider's message is kept for the log; the key never is.)

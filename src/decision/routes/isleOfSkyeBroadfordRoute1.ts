@@ -426,14 +426,14 @@ export const ISLE_OF_SKYE_BROADFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       title:'Pedestrian stepping out',
       where:'the A87, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(253.7,76.0),
-      starts:[{actor:'main-pedestrian',at:p(253.7,76.0),delay:0}],
-      endAt:p(354.7,110.7),
-      quiet:[{x:321,z:96,radius:26}],
+      instructAt:p(236.2,71.7),
+      starts:[{actor:'main-pedestrian',at:p(236.2,71.7),delay:0}],
+      endAt:p(338.2,103.4),
+      quiet:[{x:303.8,z:90.9,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(284.4,85.0)},when:{actor:'main-pedestrian',at:p(321.6,94.0)},frame:{yaw:0,pitch:28,shift:2},
+        approach:{pause:{kind:'moving',at:p(267.2,79.8)},when:{actor:'main-pedestrian',at:p(304.1,88.8)},frame:{yaw:0,pitch:28,shift:2},
           state:'On the A87.'},
-        held:{pause:{kind:'stop',at:p(305.6,91.0)},when:{actor:'main-pedestrian',at:p(318.9,100.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(288.3,86.1)},when:{actor:'main-pedestrian',at:p(302.3,95.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
