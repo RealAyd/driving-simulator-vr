@@ -47,7 +47,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Pine Grove.'}},
   'hoath-roundabout-back':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(40.2,-117.2)},when:{actor:'ring-car-2',at:p(46.6,-92.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'Past the first roundabout, at the give way line of the second.'}},
-  'bowaters-back':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(120,-1060.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(115,-1101.5)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
+  'bowaters-back':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(118.8,-1060.8)},lights:'red',when:{actor:'crossing-pedestrian',at:p(115,-1101.5)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Hoath Way, the Bowaters roundabout\'s lights ahead. They are red.'}}
 };
 
@@ -542,7 +542,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Hoath Way at the stop line, the crossing and the ring beyond it.
       quiet:[{x:118,z:-1096,radius:14},{x:118,z:-1110,radius:12},{x:105,z:-1140,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(120,-1060.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Hoath Way, the Bowaters roundabout\'s lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(118.8,-1060.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Hoath Way, the Bowaters roundabout\'s lights ahead.'},
         line:{pause:{kind:'stop',at:p(123.4,-1092.6)},lights:'red',when:{actor:'crossing-pedestrian',at:p(115,-1101.5)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(123.4,-1092.6)},when:{actor:'crossing-pedestrian',at:p(124.5,-1102.9)},frame:{yaw:0,pitch:30},
