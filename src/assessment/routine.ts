@@ -23,7 +23,7 @@ export const MIRRORS_BEFORE_SIGNAL=12;
 
 /** Less time than this between a junction becoming the next one and the turn (seconds): two turns so close together that
  * the mirrors and the signal cannot come any sooner, so the signal is not late. */
-export const NO_TIME=4;
+export const NO_TIME=5;
 
 export interface TurnJudgement{
   /** The interior mirror was checked before signalling (or before turning, with no signal). */

@@ -141,9 +141,9 @@ it('a parking target is a car at the left kerb ahead, with room behind it',()=>{
 describe('a manoeuvre is asked for only where there is room',()=>{
   const sp=goodmayes.spawn,here={x:sp.position.x,z:sp.position.z,heading:sp.headingDeg*Math.PI/180},k=kerbPosition(goodmayes,here.x,here.z,here.heading)!;
   it('pulling up on the right: not where cars stand all along that kerb, nor near a junction',()=>{
-    expect(Manoeuvre.roomFor('pull-up-right',goodmayes,[],here)).toBe(true);
+    expect(Manoeuvre.canAsk('pull-up-right',goodmayes,[],here)).toBe(true);
     const half=roadHalfWidth(k.road),row=Array.from({length:60},(_,i)=>{const p=pointAtAlong(k.road,i*5);return {x:p.x-p.direction.z*k.dir*(half-1),z:p.z+p.direction.x*k.dir*(half-1)}});
-    expect(Manoeuvre.roomFor('pull-up-right',goodmayes,row,here)).toBe(false);
+    expect(Manoeuvre.canAsk('pull-up-right',goodmayes,row,here)).toBe(false);
     const way=Manoeuvre.rightWay(goodmayes,[],k)!,end=way.at(-1)!;
     expect(junctionsOf(goodmayes).every(j=>Math.hypot(j.x-end.x,j.z-end.z)>=10)).toBe(true);
   });

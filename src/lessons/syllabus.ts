@@ -1,6 +1,8 @@
 import type {ManoeuvreKind} from '../test/manoeuvres';
 import type {Location,Road} from '../contracts';
-import type {JunctionChoice,RoadNetwork,RoadPos,Route} from '../test/route';
+import type {Behind,JunctionChoice,RoadNetwork,RoadPos,Route,RouteLeg} from '../test/route';
+import {canTurn} from '../test/canTurn';
+import {endsWithRoom} from '../test/examiner';
 
 /**
  * Driving lessons: one topic each, in the order a learner usually meets them, taught to the UK standard (The
@@ -195,6 +197,8 @@ export const LESSONS:readonly Lesson[]=[
     coaching:['routine','signals'],length:2400,score:()=>1,manoeuvres:['emergency-stop','pull-up-right','parallel-park']}
 ];
 
+/** A route with nowhere to pull up at its end counts this much less: as one of the lesson's junctions or so. */
+const NO_ROOM=5;
 /**
  * The route for a lesson: by the shortest way to a junction of the lesson's kind, then on to the next one (up to
  * six, each a different junction), then on as usual, favouring its topic. A lesson with no particular junction
@@ -203,25 +207,26 @@ export const LESSONS:readonly Lesson[]=[
 export function planLesson(net:RoadNetwork,lesson:Lesson,location:Location,start:RoadPos,target:number,seed:number):Route{
   const goal=lesson.goal??(lesson.score({kind:'side',turn:'left',crossroads:false,at:{x:0,z:0}})>=4||lesson.score({kind:'side',turn:'right',crossroads:false,at:{x:0,z:0}})>=4||lesson.score({kind:'end',turn:'left',crossroads:false,at:{x:0,z:0}})>=4
     ?(j:JunctionChoice)=>lesson.score(j)>=4:null);
+  const gets=(legs:readonly RouteLeg[])=>canTurn(net,legs);
   // The way to each junction of the lesson's kind, one after another.
   const ways:Array<Array<{road:Road;dir:1|-1}>>=[];
   if(goal){
     const visited:Array<{x:number;z:number}>=[];
-    let pos=start,faced:NonNullable<ReturnType<RoadNetwork['wayTo']>>['faced']=[];
+    let pos=start,behind:Behind={swing:0};
     for(let i=0;i<(lesson.goals??6);i++){
-      const next=net.wayTo(pos,j=>goal(j)&&!visited.some(v=>Math.hypot(v.x-j.at.x,v.z-j.at.z)<25),seed+i,900,faced);
+      const next=net.wayTo(pos,j=>goal(j)&&!visited.some(v=>Math.hypot(v.x-j.at.x,v.z-j.at.z)<25),seed+i,900,gets,behind);
       if(!next)break;
-      ways.push(next.way);visited.push(next.at);pos=next.end;faced=next.faced;
+      ways.push(next.way);visited.push(next.at);pos=next.end;behind=next.behind;
     }
   }
-  const score=(r:Route)=>r.steps.reduce((n,st)=>n+lesson.score(st),0)+(lesson.routeScore?.(r,location)??0);
+  const score=(r:Route)=>r.steps.reduce((n,st)=>n+lesson.score(st),0)+(lesson.routeScore?.(r,location)??0)-(endsWithRoom(net,r)?0:NO_ROOM);
   // All of them if the drive can go on from there; where it soon runs out of streets not just driven, fewer, and on from
   // there as usual: the lesson is its full length either way.
   let best:Route|null=null;
   for(let n=ways.length;n>=0;n--){
     const forced=ways.slice(0,n).flat();
     if(n===0&&best&&best.length>=target*.7)break;
-    const route=net.planFor(start,target,seed,score,forced.length?6:lesson.routeScore?80:20,{...(forced.length?{forced}:{}),prefer:lesson.score});
+    const route=net.planFor(start,target,seed,score,forced.length?6:lesson.routeScore?80:20,{...(forced.length?{forced}:{}),canTurn:gets,prefer:lesson.score});
     if(!best||route.length>=target*.7&&(best.length<target*.7||score(route)>score(best)))best=route;
     if(route.length>=target*.9&&n===ways.length)break;
   }

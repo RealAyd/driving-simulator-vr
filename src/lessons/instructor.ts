@@ -70,7 +70,7 @@ interface Watch{
   /** When the direction was given, the turn's signal first went on, and the car reached the junction (routine.ts). */
   directionAt:number;signalAt:number|null;turnAt:number|null;
   /** When this junction became the next one (judgeTurn). */
-  nextAt:number;
+  givenAt:number;
   /** Coming out over a give way or STOP line, or where nobody has one. */
   emerges:boolean;
   /** The signal was already on this way from the turn before. */
@@ -118,6 +118,9 @@ export const CORRECTIONS:Record<string,(severity:string,limit:number)=>{say:stri
   'junctions-give-way':()=>({say:'You came out in front of a vehicle on the main road. Wait for a gap so nobody has to slow down.',lesson:'wait at the line for a gap, so nobody on the main road has to slow down'}),
   'junctions-observation':()=>({say:'Give way to traffic from the right at the roundabout.',lesson:'give way to the right at roundabouts'})
 };
+
+/** Looks from this long before a direction still count for its junction (seconds). */
+const LOOKS_BEFORE=16;
 
 export class Instructor implements SimModule,ExaminerListener{
   readonly id='instructor';
@@ -213,7 +216,7 @@ export class Instructor implements SimModule,ExaminerListener{
     this.mistakes=[];
     const ring=step.kind==='roundabout'?drivingView(this.input.location).junctions.find(j=>j.id.startsWith('ring-')&&Math.hypot(j.position.x-step.at.x,j.position.z-step.at.z)<2):undefined;
     this.watch={step,mirror:this.lookedSince(now-4,LOOK_TARGETS[step.turn]),signal:'off',maxSpeed:0,position:[],offset:null,conflict:null,approachSignal:null,prompted:new Set(),edge:ring?.radius??0,leftToLeave:false,
-      directionAt:now,nextAt:this.input.now(),emerges:this.emerges(step),signalAt:null,turnAt:null,
+      directionAt:now,givenAt:this.input.now(),emerges:this.emerges(step),signalAt:null,turnAt:null,
       // Still signalling this way from the turn just before: fine kept on (judged only if it goes off and on again).
       carried:step.turn!=='ahead'&&this.input.learner().indicator===step.turn,
       leftover:this.input.learner().indicator!=='off'&&this.input.learner().indicator!==step.turn?this.input.learner().indicator:undefined};
@@ -242,7 +245,7 @@ export class Instructor implements SimModule,ExaminerListener{
     if(turning&&step.kind!=='roundabout'){
       // The routine in order: interior mirror, the mirror on the side of the turn, then the signal (routine.ts).
       const side=step.turn as 'left'|'right';
-      const j=judgeTurn(side,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now(),w.nextAt);
+      const j=judgeTurn(side,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now(),w.givenAt);
       if(j.interior&&j.side&&j.inOrder)ok.push(`mirrors in order (interior, then ${side})`);
       else if(j.mirrorsAfterSignal)bad.push('check your mirrors before you signal, not after');
       else if(!j.interior&&!j.side)bad.push(`check the interior mirror, then the ${side} mirror, before signalling`);
@@ -346,8 +349,9 @@ export class Instructor implements SimModule,ExaminerListener{
       }
     }
     if(evs.length)this.lastEvent=Math.max(this.lastEvent,Number(evs.at(-1)!.id.slice(3)));
-    // (Kept while a junction is still to come, however long the wait at its lights.)
-    this.looks=this.looks.filter(k=>now-k.time<30||!!this.watch&&k.time>=this.watch.directionAt-4);
+    // (And those since the junction coming up was asked for, however long the wait at its lights: as mockTest.ts.)
+    const since=Math.min(now-30,(this.watch?.directionAt??now)-LOOKS_BEFORE);
+    this.looks=this.looks.filter(k=>k.time>since);
     const fwd={x:Math.sin(l.heading),z:-Math.cos(l.heading)};
     if(l.speed<.3)this.stood=true;
     if(l.speed>.5&&!this.moved){this.moved=true;if(this.stood)this.judgeOff(-Infinity,'at the start')}
@@ -379,7 +383,7 @@ export class Instructor implements SimModule,ExaminerListener{
       const sideMirror=`${s.turn}-door`,looked=(t:string)=>this.lookedSince(w.directionAt-4,[t]),signalled=()=>w.signalAt!==null;
       const slow=(to:number)=>()=>this.input.learner().speed<=to;
       if(this.asked?.done())this.takeBack();
-      if(now-w.nextAt<1.5){/* a moment to do it */}
+      if(now-w.givenAt<1.5){/* a moment to do it */}
       else if(turning&&s.kind!=='roundabout'&&!signalled()&&d<55&&d>30&&!looked('interior'))
         this.prompt('mirrors',`Interior mirror first, then your ${s.turn} mirror.`,()=>signalled()||looked('interior')&&looked(sideMirror));
       else if(turning&&s.kind!=='roundabout'&&!signalled()&&d<50&&d>25&&!looked(sideMirror))
@@ -542,7 +546,7 @@ export class Instructor implements SimModule,ExaminerListener{
     const s=w.step,turn=s.turn,d=Math.max(0,Math.hypot(l.x-s.at.x,l.z-s.at.z)-w.edge);
     const slow=d<45&&l.speed<=(w.edge?RING_SPEED:TURN_SPEED)+.4;
     // (Not the signal still on from the turn just made: that is only a moment late going off. Nor one for pulling up.)
-    const on=l.indicator!=='off'&&(l.indicator!==w.leftover||now-w.nextAt>LEFT_LATE)&&!this.pullingUp(now);
+    const on=l.indicator!=='off'&&(l.indicator!==w.leftover||now-w.givenAt>LEFT_LATE)&&!this.pullingUp(now);
     if(s.kind==='roundabout'){
       add('Mirrors',w.mirror);
       if(turn==='ahead')add('No signal yet',l.indicator==='off',on&&w.turnAt===null);
@@ -553,7 +557,7 @@ export class Instructor implements SimModule,ExaminerListener{
       if(on)add('No signal',false,true);
     }else{
       // (As judged at the junction: mirrors looked at shortly before the signal, not long before or after it.)
-      const at=w.signalAt??now,from=Math.max(w.directionAt-4,at-MIRRORS_BEFORE_SIGNAL,w.directionAt<w.nextAt?-Infinity:this.turnedAt);
+      const at=w.signalAt??now,from=Math.max(w.directionAt-4,at-MIRRORS_BEFORE_SIGNAL,w.directionAt<w.givenAt?-Infinity:this.turnedAt);
       const looked=(target:string)=>this.looks.some(k=>k.target===target&&k.time>=from&&k.time<=at+.05);
       const late=w.signalAt!==null;
       add('Interior mirror',looked('interior'),late&&!looked('interior'));

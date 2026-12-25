@@ -207,7 +207,8 @@ describe('a manoeuvre on its own (Learn › Manoeuvres)',()=>{
     const leg=examiner.legs[0]!,n=Math.ceil(Math.abs(leg.to-leg.from));
     for(let k=0;k<=n&&examiner.index===0;k++){
       const p=pointAtAlong(leg.road,leg.from+(leg.to-leg.from)*k/n);
-      Object.assign(learner,{x:p.x,z:p.z,heading:Math.atan2(p.direction.x*leg.dir,-p.direction.z*leg.dir),speed:8});
+      // (In its lane, left of the middle.)
+      Object.assign(learner,{x:p.x+p.direction.z*leg.dir*1.5,z:p.z-p.direction.x*leg.dir*1.5,heading:Math.atan2(p.direction.x*leg.dir,-p.direction.z*leg.dir),speed:8});
       for(let f=0;f<8;f++){time+=1/60;examiner.fixedUpdate(1/60)}
     }
     return said;
