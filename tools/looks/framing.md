@@ -45,6 +45,10 @@ Better and worse are by one number for each picture (`badness` in `again.mjs`). 
 
 Every question worse by more than .15 (163 pictures), and 60 others at random, 12 of them at night; the ones at random on a phone on its side only. The worse ones were drawn just before the last small changes to the camera, or just after.
 
+## How Long It Takes
+
+Every tenth route, one at a time on the same machine (not a phone): half the questions take under 3 ms, as before, and the slowest of 658 takes 14 ms more than it did.
+
 ## Left
 
 - **The road turned into is out of the picture more often on a phone on its side** (273 to 425). The free part is half as wide as the screen, and it cannot hold both: where the next car would come from, hidden or out in 205 before and 5 now, was put first.
