@@ -64,11 +64,16 @@ describe('a way the car can drive',()=>{
 
   // (Put down on the middle of the road, it set off over the line and across to its lane: 72 of the 172 places on 411 routes where
   // the car as driven was over a line or a kerb.)
-  it.each(['belfast-1','slough-london-1','brecon-1','macclesfield-1'])('%s: starts on its way, along it',async id=>{
+  it.each(['belfast-1','slough-london-1','brecon-1','macclesfield-1','tolworth-london-3'])('%s: starts on its way, along it',async id=>{
     const r=ALL_ROUTES.find(r=>r.id===id)!,{place:p,keepClear}=await loadScene(r),way=decisionPath(p,r,keepClear)!,l=new Line(way);
     const at=new DecisionRunner(r,way,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,setSignal(){},say(){},freeze(){},paused(){},finished(){}}).startPose();
     let off=Infinity,f=l.dir(1);for(let s=0;s<20;s+=.1){const q=l.at(s),d=Math.hypot(q.x-at.x,q.z-at.z);if(d<off){off=d;f=l.dir(Math.max(1,s))}}
     expect(off).toBeLessThan(.15);
     expect(Math.sin(at.heading)*f.x-Math.cos(at.heading)*f.z).toBeGreaterThan(.95);
+  });
+  it('moving off from the kerb first, it starts at the kerb as written (Tilbury 1)',async()=>{
+    const r=ALL_ROUTES.find(r=>r.id==='tilbury-1')!,{place:p,keepClear}=await loadScene(r);
+    const at=new DecisionRunner(r,decisionPath(p,r,keepClear)!,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,setSignal(){},say(){},freeze(){},paused(){},finished(){}}).startPose();
+    expect({x:at.x,z:at.z}).toEqual({x:r.start.x,z:r.start.z});
   });
 });
