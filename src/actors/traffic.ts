@@ -292,6 +292,8 @@ const EDGE_CLEAR=.4;
 /** A turn at a plain junction is looked along from this far before it (metres), and this far on into the next road; and
  * another is by it with this much room beside (metres). */
 const TURN_SOON=5,TURN_ON=9,BY_IN_TURN=.25;
+/** The body of a long one, as a bus, sweeps this much wider round a turn for each metre it is longer than a car (each half). */
+const SWEEP=.25;
 /** Another vehicle further off than this, either way (metres), is nothing to one driving along. */
 const FAR=48;
 /** The learner's middle within this of the edge of the road (metres) is pulled up at the kerb. */
@@ -1424,7 +1426,7 @@ export class Traffic implements SimModule{
         // turn, at the cars waiting in the other lane of the road it turns into: it stopped for them, face to face as it
         // seemed, and backed away, and they waited for it: Durham 1.)
         else if(turnWay){
-          const k=this.alongTurn(turnWay,o.car,car.halfWidth);
+          const k=this.alongTurn(turnWay,o.car,car);
           // (Not begun: it waits for one coming out across it before it turns, not half way round, nose to nose with it.)
           const short=d.bend!.turn?-this.into(d,d.bend!.turn):-1;
           if(k<Infinity&&short>-.5){if(short+GAP<gap){gap=short+GAP;why=`crossing ${o.car.id}`;leadSpeed=0;following=false}}
@@ -2309,7 +2311,7 @@ export class Traffic implements SimModule{
       return behind(learner.pose.position,2.15)?0:this.drivers.some(y=>y!==x&&y.car.visible&&behind(y.car.pose.position,y.car.halfLength))?1:2;
     };
     const able=[d,o].filter(x=>(!!x.leg.road&&x.s>4||this.canBackOut(x))&&this.inWay(x,(x===d?o:d).car.pose.position,40));
-    const backer=able.sort((a,b)=>free(b)-free(a)||far(b)-far(a))[0];
+    const backer=able.sort((a,b)=>Number(a.car.kind==='bus')-Number(b.car.kind==='bus')||free(b)-free(a)||far(b)-far(a))[0];
     if(backer)backer.backing={for:(backer===d?o:d).car.id,moved:0,...(Math.cos(d.car.pose.heading-o.car.pose.heading)<-.7?{}:{tangle:true})};
   }
 
@@ -2377,8 +2379,8 @@ export class Traffic implements SimModule{
     return out;
   }
   /** How far along such a way it first meets another vehicle's body (metres; Infinity: never). */
-  private alongTurn(way:ReadonlyArray<Vec2&{d:number}>,o:TrafficCar,halfWidth:number):number{
-    const p=o.pose.position,fx=Math.sin(o.pose.heading),fz=-Math.cos(o.pose.heading),clear=halfWidth+BY_IN_TURN;
+  private alongTurn(way:ReadonlyArray<Vec2&{d:number}>,o:TrafficCar,car:TrafficCar):number{
+    const p=o.pose.position,fx=Math.sin(o.pose.heading),fz=-Math.cos(o.pose.heading),clear=car.halfWidth+BY_IN_TURN+Math.max(0,car.halfLength-HALF_LENGTH)*SWEEP;
     for(const q of way){
       const dx=q.x-p.x,dz=q.z-p.z,a=Math.max(0,Math.abs(dx*fx+dz*fz)-o.halfLength),c=Math.max(0,Math.abs(dx*fz-dz*fx)-o.halfWidth);
       if(a*a+c*c<clear*clear)return q.d;
