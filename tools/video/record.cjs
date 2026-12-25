@@ -6,7 +6,7 @@ const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync}=require('fs');con
 const [,,out,...rest]=process.argv,o=Object.fromEntries(rest.map(a=>{const [k,...v]=a.replace(/^--/,'').split('=');return [k,v.join('=')||true]}));
 if(!out){console.log('record.cjs <out folder> [--only=name] [--base=url] [--size=1920x1080] [--scan=6] [--look] [--keep] [--cut]');process.exit(2)}
 const all=JSON.parse(readFileSync(o.clips??join(__dirname,'clips.json'),'utf8'));
-const clips=all.clips.filter(c=>!o.only||String(o.only).split(',').includes(c.name)).map(c=>({...all.every,...c}));
+const clips=all.clips.filter(c=>!o.only||String(o.only).split(',').includes(c.name)).map(c=>({...all.every,...all.styles?.[c.like],...c}));
 // (A frame is a hair over 1/30 s, so the app's 1/60 s steps always come out as two of them, never one or three.)
 const FPS=30,FRAME=1000/FPS+.0005,sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const say=(c,...a)=>console.log(new Date().toISOString().slice(11,19),c.name,...a);

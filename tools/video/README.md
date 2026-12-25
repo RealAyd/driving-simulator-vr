@@ -60,4 +60,4 @@ Needs Playwright with its Chromium (or `PW_CHROMIUM=/path/to/chromium`) and `ffm
 
 A screen is a signed-out visit in a phone's upright layout. A phone in the hand asks to be turned sideways once a drive starts, and the driving controls are laid out for that; the menus, Scenarios' questions and the results are laid out for both.
 
-`every` holds the settings all clips share. The app's own credit line is long and mostly hidden with the rest of its screen, so a film carries "© OpenStreetMap contributors" in the corner; that line also names the terrain data and the makers of the car and bicycle models (CC BY), who should be credited wherever a film is shown.
+`every` holds the settings all clips share, and `styles` sets of them by name, for the clips that say `"like": "road"`. The app's own credit line is long and mostly hidden with the rest of its screen, so a film carries "© OpenStreetMap contributors" in the corner; that line also names the terrain data and the makers of the car and bicycle models (CC BY), who should be credited wherever a film is shown.
