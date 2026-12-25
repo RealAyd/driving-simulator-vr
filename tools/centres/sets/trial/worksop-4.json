@@ -13,7 +13,8 @@
     {"id":"clarendon-right-car","name":"blue car","colour":"#1e3a8a","speed":9,"path":[[960.6,-623.8],[960.8,-620.8],[961,-617.8],[961.2,-614.8],[961.4,-611.8],[961.6,-608.8],[961.8,-605.8],[962,-602.8],[962.2,-599.8],[962.4,-596.8],[962.6,-593.8],[962.8,-590.8],[963,-587.8],[963.2,-584.8],[963.4,-581.8],[963.6,-578.9],[963.8,-575.9],[963.9,-572.9],[964.1,-569.9],[964.3,-566.9],[964.5,-563.9],[964.7,-560.9],[965.1,-557.9],[965.5,-554.9],[965.9,-552],[966.2,-549],[966.6,-546],[967,-543],[967.4,-540.1],[967.8,-537.1],[968.2,-534.1],[968.5,-531.1],[968.9,-528.2],[969.4,-525.2],[970.1,-522.3],[970.7,-519.4],[971.4,-516.4],[972.1,-513.5],[972.7,-510.6],[973.5,-507.7],[974.3,-504.8],[975.1,-501.9],[975.9,-499],[976.6,-496.1],[977.4,-493.2],[978.2,-490.3],[979,-487.4],[979.8,-484.5],[980.6,-481.6],[981.4,-478.7],[982.2,-475.8],[982.9,-472.9],[983.7,-470],[984.5,-467.1],[985.3,-464.3],[986.1,-461.4],[986.9,-458.5],[987.9,-455.6],[988.8,-452.8],[989.7,-449.9],[990.6,-447],[991.5,-444.2],[992.4,-441.3],[993.3,-438.5],[994.2,-435.6],[995.1,-432.7],[996,-429.9],[996.9,-427],[997.8,-424.2],[998.7,-421.3],[999.5,-418.8]]},
     {"id":"prince-charles-right-car","name":"grey car","colour":"#9ca3af","speed":9,"path":[[1356.6,-308.2],[1355.4,-310.9],[1354.2,-313.7],[1352.9,-316.4],[1351.7,-319.2],[1350.4,-321.9],[1349.1,-324.5],[1347.7,-327.2],[1346.4,-329.9],[1345.1,-332.6],[1343.8,-335.3],[1342.4,-338],[1341.1,-340.7],[1339.8,-343.4],[1338.5,-346.1],[1337.2,-348.8],[1335.8,-351.5],[1334.5,-354.2],[1333.2,-356.9],[1331.9,-359.5],[1330.5,-362.2],[1329.2,-364.9],[1327.9,-367.6],[1326.6,-370.3],[1325.2,-373],[1323.9,-375.7],[1322.6,-378.4],[1321.3,-381.1],[1320,-383.8],[1318.6,-386.5],[1317.3,-389.2],[1316,-391.9],[1314.7,-394.5],[1313.3,-397.2],[1312,-399.9],[1310.7,-402.6],[1309.4,-405.3],[1308,-408],[1306.7,-410.7],[1305.5,-413.4],[1304.2,-416.2],[1303,-418.9],[1301.8,-421.6],[1300.5,-424.4],[1299.3,-427.1],[1298,-429.8],[1296.8,-432.6],[1295.6,-435.3],[1294.3,-438],[1293.1,-440.8],[1291.9,-443.5],[1290.6,-446.2],[1289.4,-449],[1288.2,-451.7],[1286.9,-454.4],[1285.7,-457.2],[1284.5,-459.9],[1283.2,-462.6],[1282,-465.4],[1280.8,-468.1],[1279.5,-470.8],[1278.3,-473.6],[1277.1,-476.3],[1276,-479.1],[1275.1,-482],[1274.3,-484.9],[1273.5,-487.8],[1272.7,-490.6],[1271.8,-493.5],[1271,-496.4],[1270.1,-499.5]]},
     {"id":"clarendon-left-walker-pedestrian","name":"pedestrian","colour":"#0e7490","speed":1.3,"kind":"pedestrian","path":[[1058.5,-524],[1058.2,-527],[1058.1,-528.5],[1057.9,-530],[1057.6,-532.9]]},
-    {"id":"shireoaks-common-pedestrian","name":"pedestrian","colour":"#7c3aed","speed":1.3,"kind":"pedestrian","path":[[-578.8,-761.8],[-576.6,-762.4],[-574.4,-763.1],[-572.1,-763.7],[-569.9,-764.3]]}
+    {"id":"shireoaks-common-pedestrian","name":"pedestrian","colour":"#7c3aed","speed":1.3,"kind":"pedestrian","path":[[-578.8,-761.8],[-576.6,-762.4],[-574.4,-763.1],[-572.1,-763.7],[-569.9,-764.3]]},
+    {"id":"raymoth-lights-pedestrian","name":"pedestrian","colour":"#0e7490","speed":1.3,"kind":"pedestrian","path":[[917.7,-820.2],[915.5,-819.2],[913.4,-818.1],[911.2,-817.1],[909.1,-816]]}
   ],
   "challenges": [
     {"id": "claylands-meeting",
@@ -93,12 +94,13 @@
       "where": "Gateford Road, the lights at Raymoth Lane",
       "instruction": "At the traffic lights, follow the road ahead, please.",
       "instructAt": [953.7,-672.4],
-      "starts": [],
+      "starts": [["raymoth-lights-pedestrian",917.5,-806.7,0]],
       "lights": [915.4,-814.1],
       "endAt": [891.5,-848.6],
       "quiet": [[916,-844,24]],
-      "place": {"approach":{"pause":["moving",926.9,-789.1],"lights":"red","frame":[0,44,-4],"state":"Approaching the lights on Gateford Road. They are red."},"clear":{"pause":["stop",916.9,-807.6],"lights":"red","frame":[10,30],"state":"At the stop line. The lights have turned green."}},
-      "like": "nottingham-chilwell-1/barton-lane-lights"},
+      "place": {"approach":{"pause":["moving",926.9,-789.2],"lights":"red","frame":[0,44,-4],"state":"Approaching the lights on Gateford Road. They are red."},"green":{"pause":["stop",917,-807.6],"lights":"red","when":["raymoth-lights-pedestrian",912.6,-817.8],"frame":[0,36,4],"state":"At the stop line. The lights have turned green."},"clear":{"pause":["stop",917,-807.6],"when":["raymoth-lights-pedestrian",909.4,-816.2],"frame":[0,36,4],"state":"Still at the stop line, on green."}},
+      "like": "morden-london-1/leave-test-centre",
+      "names": {"ahead into Sutton Common Road":"ahead","the crossing at the start of Sutton Common Road":"the crossing just past the stop line","Sutton Common Road":"Gateford Road","turning on to Epsom Road":"turning","turning on to Stonecot Hill":"turning","Epsom Road and Stonecot Hill":"Raymoth Lane","Epsom Road or Stonecot Hill":"Raymoth Lane"}},
     {"id": "shireoaks-common-pedestrian",
       "title": "Pedestrian stepping out",
       "where": "Shireoaks Common, someone stepping out",

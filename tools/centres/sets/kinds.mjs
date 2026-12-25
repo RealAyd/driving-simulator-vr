@@ -16,7 +16,7 @@ export const KINDS={
 const LIKE={
   'emerge-left':'islay-island-1/main-left','emerge-right':'brentwood-3/crescent-emerge','emerge-right-left':'hendon-london-1/church-end-emerge',
   right:'islay-island-1/hawthorn-right','right-cyclist':'bradford-thornbury-1/rushton-right','right-walker':'northampton-2/merthyr-turn','left-walker':'barnsley-1/intake-left',
-  'lights-left':'ashford-london-middlesex-1/stanwell-lights','lights-right':'pitlochry-1/moulin-lights','lights-ahead':'nottingham-chilwell-1/barton-lane-lights','lights-oncoming':'sidcup-london-1/foots-cray-lights',
+  'lights-left':'chelmsford-1/leave-test-centre','lights-right':'loughborough-1/station-lights','lights-ahead':'morden-london-1/leave-test-centre','lights-oncoming':'sidcup-london-1/foots-cray-lights',
   'mini-left':'ashford-london-middlesex-1/fordbridge-mini','mini-ahead':'pitlochry-1/st-colm-mini','mini-first':'kendal-oxenholme-road-1/whinlatter-mini','mini-right':'nelson-1/lomeshaye-mini',
   'ring-left':'ashford-london-middlesex-1/clockhouse-roundabout','ring-ahead':'nottingham-chilwell-1/ranson-roundabout','ring-first':'ballymena-1/ballykeel-roundabout','ring-right':'medway-ambley-road-1/sovereign-roundabout',
   zebra:'ashford-london-middlesex-1/fordbridge-zebra',crossing:'isle-of-skye-broadford-1/main-crossing',walker:'ballachulish-1/loanfern-pedestrian','walker-out':'york-1/jockey-pedestrian',meeting:'brentwood-1/queens-road-meeting',
@@ -32,6 +32,8 @@ export function borrowed(routes){
     const [r,c]=like.split('/'),from=routes.find(q=>q.id===r)?.challenges.find(q=>q.id===c);
     if(!from){out.push(`${k}: ${like} is no more`);continue}
     if(goes(k)!==null&&from.turn!==goes(k))out.push(`${k}: ${like} goes ${from.turn??'ahead'} now`);
+    // (Lights that have turned green with nobody there ask nothing: src/decision/plainGreen.ts.)
+    if(/^lights-(left|right|ahead)$/.test(k)&&!/still crossing/.test(from.stages[1]?.explain))out.push(`${k}: ${like} has nobody still crossing on green now`);
     // (A first way out has its own word on a left signal; and someone well out in the road is not stepping off the kerb.)
     if(/first$/.test(k)&&!from.stages.some(s=>s.rules.some(q=>q.id==='signal-left'&&q.fault.level==='feedback')))out.push(`${k}: ${like} is not gone over by the first way out now`);
     if(/^walker/.test(k)&&/stepping off the kerb/.test(from.stages[0].explain)!==(k==='walker'))out.push(`${k}: ${like} says "${from.stages[0].explain}" now`);
@@ -51,6 +53,9 @@ export function marking(kind,{who='',road='',to='',opposite='',ordinal='',toward
     'right-cyclist':{'Leeds Road':road,'Lower Rushton Road':to},
     'right-walker':{'Merthyr Road':to,'Dallington Road':road},
     'left-walker':{'Intake Lane':to},
+    'lights-right':{'Station Boulevard':road,'Nottingham Road':to},
+    // (Borrowed from lights whose crossing is over the road beyond them; here it is just past the stop line.)
+    'lights-ahead':{'ahead into Sutton Common Road':'ahead','the crossing at the start of Sutton Common Road':'the crossing just past the stop line','Sutton Common Road':road,'turning on to Epsom Road':'turning','turning on to Stonecot Hill':'turning','Epsom Road and Stonecot Hill':opposite,'Epsom Road or Stonecot Hill':opposite},
     'lights-oncoming':{'grey car':who,'down Sidcup Hill':`along ${opposite}`,'Rectory Lane':to},
     'mini-left':{'blue car':who},'mini-ahead':{'white car':who},'mini-first':{'white car':who},'mini-right':{'grey car':who},
     'ring-left':{'white car':who},'ring-ahead':{'white car':who},'ring-first':{'grey car':who},'ring-right':{'red car':who,...(ordinal==='third'?{}:{'the third exit':`the ${ordinal} exit`})},

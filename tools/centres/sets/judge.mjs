@@ -22,7 +22,7 @@ export async function judgeKit(E){
   const stale=borrowed((await E.L('/src/decision/routes/index.ts')).RULED_ROUTES);if(stale.length)throw new Error(`kinds.mjs borrows markings that have changed:\n${stale.join('\n')}`);
   const [D,passing,build,routes,assess,actors,obstacles]=await Promise.all(['/tests/unit/decisionDrive.ts','/src/decision/passing.ts','/src/decision/sets/build.ts','/src/decision/routes/index.ts','/src/decision/assess.ts','/src/actors/ownWays.ts','/src/world/obstacles.ts'].map(p=>E.L(p)));
   const ruled=new Map(routes.RULED_ROUTES.map(r=>[r.id,r]));
-  return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),sheetKit:await sheetKit(E),overKit:await overKit(E),...(await E.L('/src/decision/onFootAt.ts')),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
+  return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),sheetKit:await sheetKit(E),overKit:await overKit(E),...(await E.L('/src/decision/onFootAt.ts')),...(await E.L('/src/decision/plainGreen.ts')),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
 }
 const whose=(route,actor)=>route.challenges.find(c=>c.starts.some(s=>s.actor===actor))?.id??null;
 
@@ -33,6 +33,7 @@ export async function onTheMap(K,route){
   for(const f of wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,path)))out.push(fault(f.challenge,`words ${f.kind}`,f.text));
   for(const c of route.challenges){
     for(const p of pullUpProblems(place,c,path))out.push(fault(c.id,'pull-up',p));
+    for(const st of c.stages)if(K.plainGreen(c,st.id))out.push(fault(c.id,'plain green',`${st.id}: nothing is asked at lights that have turned green with nobody there`));
     const history=new Map();
     for(const st of c.stages){for(const seq of st.accepted){const bad=K.assessStage(c,st.id,seq,history).faults;if(bad.length)out.push(fault(c.id,'marking',`${st.id}: ${seq.join(' ')}: ${bad[0].title}`))}history.set(st.id,st.accepted[0])}
   }
@@ -66,7 +67,7 @@ export const lines=(K,route,{path,S})=>carLine(K.lineKit,route,S.place,S.keepCle
 
 /** A drive as tests/unit/decisionDrive.centre.test.ts judges it, each thing wrong on its own. */
 export function drivenWrong(K,r,route,path,{traffic=false,skip=false}={}){
-  const out=[],f=(c,check,text)=>out.push(fault(c,check,text)),keys=route.challenges.flatMap(c=>c.stages.map(s=>[c.id,s.id]));
+  const out=[],f=(c,check,text)=>out.push(fault(c,check,text)),keys=route.challenges.flatMap(c=>K.asked(c).map(s=>[c.id,s.id]));
   const got=r.pauses.map(p=>`${p.at.challenge.id}/${p.at.stage.id}`);
   if(!r.result){const i=keys.findIndex((k,n)=>got[n]!==k.join('/'));f(keys[Math.max(0,i)]?.[0]??null,'drive',`does not finish: ${r.pauses.length} of ${keys.length} questions, held by ${r.heldBy}`);return out}
   if(!r.result.passed||r.result.faults.length)f(r.result.faults[0]?.challenge??null,'drive',`right answers marked: ${r.result.faults.map(x=>x.title).join(', ')}`);
@@ -113,7 +114,7 @@ export async function driven(K,route,how){
     const out=[];
     for(let i=1;i<as.challenges.length;i++){
       const c=as.challenges[i],r=await D.drive({},i,0,undefined,as);
-      if(!r.result||r.pauses.length!==c.stages.length)out.push(fault(c.id,'alone',`${r.pauses.length} of ${c.stages.length} questions`));
+      if(!r.result||r.pauses.length!==K.asked(c).length)out.push(fault(c.id,'alone',`${r.pauses.length} of ${K.asked(c).length} questions`));
       for(const h of r.fixedHits)out.push(fault(c.id,'alone',`touches ${h}`));
       for(const p of r.pauses){const w=p.at.place.when&&!p.at.challenge.passed&&K.D.misplaced(p);if(w)out.push(fault(c.id,'alone',w))}
     }

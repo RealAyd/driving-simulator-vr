@@ -243,11 +243,23 @@ export function offers(E,C,W,X){
         continue;
       }
       const on=!m;if(on&&C.place.roads.every(r=>!r.name||r.name===A||!r.centreline.some(p=>dist(p,G)<26)))continue;
-      add({id,kind:`lights-${dir??'ahead'}`,key:`lights|${Math.round(G.x/12)},${Math.round(G.z/12)}|${Math.round(st.heading/30)}|${dir??'ahead'}`,said,stops:[ask,stop],end,goes:dir,actors:[],turnAt:m?.s,
+      // On green, for someone still on their way across in front of the car: over its own road, from the far side, so that they
+      // are off the road as the car goes. (Green with nobody there asks nothing: src/decision/plainGreen.ts.)
+      const own=W.road(s-3),cx=C.F.cross.flatMap(q=>passes(W,q,q.half+1)).filter(q=>q>s-2&&q<s+9)[0]??s+2,X0=W.at(cx),cl=own.centreline,q0=project(cl,cumOf(cl),X0),k=at(cl,cumOf(cl),q0.s),wide=half(own)+1.5;
+      const N=Math.abs(k.dx*X0.dx+k.dz*X0.dz)>.94?{x:-X0.dz,z:X0.dx}:null;if(!N||q0.d>half(own)){why(tag,'its own road does not go on to the crossing');continue}
+      const walk=[1,.5,0,-.5,-1].map(q=>({x:k.x+N.x*q*wide,z:k.z+N.z*q*wide})),wc=cumOf(walk),mine=project(walk,wc,X0).s;
+      if(mine<2.4||wc.at(-1)-mine<2.6||place.roads.some(r=>r!==own&&[walk[0],walk.at(-1)].some(p=>onRoad(r,p,.2)))){why(tag,'nowhere to cross');continue}
+      const spot=d=>{const q=at(walk,wc,d);return {x:q.x,z:q.z}},reach=Math.max(1.9,mine-.6),wait=reach/1.3,from=stop-1.1-Math.min(4,Math.max(0,wait-5))**2;
+      if(from<ask+1||wait>9.4){why(tag,'too wide a road to be crossed');continue}
+      const actor=`${id}-pedestrian`,where_=pt(W.at(stop)),kind=`lights-${dir??'ahead'}`;
+      add({id,kind,key:`lights|${Math.round(G.x/12)},${Math.round(G.z/12)}|${Math.round(st.heading/30)}|${dir??'ahead'}`,said,stops:[ask,stop],end,goes:dir,turnAt:m?.s,
         challenge:{id,...(dir?{turn:dir}:{}),title:`Traffic lights, ${dir?`${dir} turn`:'ahead'}`,where:dir?`${cap(the(A))}, ${dir} at the lights on to ${the(B)}`:`${cap(the(A))}, the lights at ${the(other)}`,
-          instruction:dir?`At the traffic lights, turn ${dir}, please.`:'At the traffic lights, follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[],lights:L,endAt:pt(W.at(end)),quiet,
-          place:{approach:{pause:['moving',...pt(W.at(ask))],lights:'red',frame:[0,44,dir==='right'?4:-4],state:`Approaching the lights on ${the(A)}. They are red.`},clear:{pause:['stop',...pt(W.at(stop))],lights:'red',frame:[10,30],state:'At the stop line. The lights have turned green.'}},
-          ...marking(`lights-${dir??'ahead'}`)}});
+          instruction:dir?`At the traffic lights, turn ${dir}, please.`:'At the traffic lights, follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[[actor,...pt(W.at(from)),0]],lights:L,endAt:pt(W.at(end)),quiet,
+          place:{approach:{pause:['moving',...pt(W.at(ask))],lights:'red',frame:[0,44,dir==='right'?4:-4],state:`Approaching the lights on ${the(A)}. They are red.`},
+            green:{pause:['stop',...where_],lights:'red',when:[actor,...pt(spot(reach))],...(dir==='left'?{panel:'right'}:{}),frame:dir==='left'?[0,30]:[0,36,4],state:'At the stop line. The lights have turned green.'},
+            clear:{pause:['stop',...where_],when:[actor,...pt(spot(wc.at(-1)-.4))],...(dir==='left'?{panel:'right'}:{}),frame:dir==='left'?[20,30]:[0,36,4],state:'Still at the stop line, on green.'}},
+          ...marking(kind,{road:the(A),to:B?the(B):'',opposite:the(other)})},
+        actors:[{id:actor,name:'pedestrian',colour:PEOPLE[Math.round(s)%4],speed:1.3,kind:'pedestrian',path:walk.map(pt)}]});
     }
   }
 
