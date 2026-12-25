@@ -14,7 +14,7 @@ export const KINDS={
 };
 
 const LIKE={
-  'emerge-left':'islay-island-1/main-left','emerge-right':'lairg-1/laundry-right','emerge-right-left':'hendon-london-1/church-end-emerge',
+  'emerge-left':'islay-island-1/main-left','emerge-right':'brentwood-3/crescent-emerge','emerge-right-left':'hendon-london-1/church-end-emerge',
   right:'islay-island-1/hawthorn-right','right-cyclist':'bradford-thornbury-1/rushton-right','right-walker':'northampton-2/merthyr-turn','left-walker':'barnsley-1/intake-left',
   'lights-left':'ashford-london-middlesex-1/stanwell-lights','lights-right':'pitlochry-1/moulin-lights','lights-ahead':'nottingham-chilwell-1/barton-lane-lights','lights-oncoming':'sidcup-london-1/foots-cray-lights',
   'mini-left':'ashford-london-middlesex-1/fordbridge-mini','mini-ahead':'pitlochry-1/st-colm-mini','mini-first':'cookstown-1/westland-mini','mini-right':'nelson-1/lomeshaye-mini',
@@ -27,9 +27,9 @@ export function marking(kind,{who='',road='',to='',opposite='',ordinal='',toward
   const them={'to see it coming':'to see them coming','until it has gone by':'until they have gone by'};
   const names={
     'emerge-left':{'white car':who,'Main Street':road,...(who==='cyclist'?{'to see it coming':them['to see it coming']}:{})},
-    'emerge-right':{'grey car':who,'Laundry Road':road,...(who==='cyclist'?{'to see it coming':them['to see it coming']}:{})},
+    'emerge-right':{'white car':who,'Crescent Road':road,...(who==='cyclist'?{'to see it coming':them['to see it coming']}:{})},
     'emerge-right-left':{'The Burroughs and Church Road were clear':`${road} was clear`,'The Burroughs and Church Road':road,'close, going on down The Burroughs in the lane':'close, in the lane','The Burroughs':road,'Church Road':road,'blue van':who,'for the van':`for the ${who}`},
-    right:{'blue car':who,'Shore Street':road,'Hawthorn Lane':to},
+    right:{'blue car':who,'Hawthorn Lane':to},
     'right-cyclist':{'Leeds Road':road,'Lower Rushton Road':to},
     'right-walker':{'Merthyr Road':to,'Dallington Road':road},
     'left-walker':{'Intake Lane':to},

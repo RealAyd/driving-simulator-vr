@@ -13,7 +13,7 @@ export async function setEngine(){
 }
 export async function ready(E,key,quick=false){
   const C=await loadCentre(E,key,quick),{ownWays}=await E.L('/src/actors/ownWays.ts'),{joinsJunction}=await E.L('/src/world/miniRoundabout.ts');
-  C.F=sceneFeatures(E,C.place);C.mouths=(await mouthsOf(E,C.place)).map(m=>m);C.own=list=>ownWays(C.place,list);C.joins=joinsJunction;C.G=graphOf(C);C.drives=new Map();C.corners=new Map();
+  C.F=sceneFeatures(E,C.place);C.mouths=(await mouthsOf(E,C.place)).map(m=>m);C.own=list=>ownWays(C.place,list);C.joins=joinsJunction;C.G=graphOf(C);C.drives=new Map();C.rough=[];C.lent=[];
   return C;
 }
 /** Room the car needs beside a parked car, as tests/unit/kerbClear.test.ts has it (metres, to the parked car's middle or its box). */
@@ -39,7 +39,7 @@ export async function clearWays(E,key,C,waysOf,say=()=>{}){
 }
 /** A way round with its scenarios. Null when the planner cannot do it. */
 export function survey(E,C,round,X={carFrom:0}){
-  const W=wayOf(E,C,round,round.shifts??[]);if(!W)return null;
+  const W=wayOf(E,C,round);if(!W)return null;
   W.sides=sidesOf(C,W);W.rings=E.ringWays(C.place,W.path);
   return {W,offers:offers(E,C,W,X)};
 }

@@ -3,6 +3,7 @@
 import {cumOf,at,dist,project} from '../draft/lib.mjs';
 import {wordChecks,mouthsOf,appOf} from '../word_checks.mjs';
 import {pullUpProblems} from '../pullUpPlace.mjs';
+import {carLine,lineKit,sayLine} from '../car_line.mjs';
 
 const fault=(challenge,check,text)=>({challenge,check,text});
 const segD=(a,b,p)=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));return Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)};
@@ -10,7 +11,7 @@ const segD=(a,b,p)=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,t=Math.max(0,M
 export async function judgeKit(E){
   const [D,passing,build,routes,assess,actors,obstacles]=await Promise.all(['/tests/unit/decisionDrive.ts','/src/decision/passing.ts','/src/decision/sets/build.ts','/src/decision/routes/index.ts','/src/decision/assess.ts','/src/actors/ownWays.ts','/src/world/obstacles.ts'].map(p=>E.L(p)));
   const ruled=new Map(routes.RULED_ROUTES.map(r=>[r.id,r]));
-  return {E,D,...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
+  return {E,D,lineKit:await lineKit(E),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
 }
 const whose=(route,actor)=>route.challenges.find(c=>c.starts.some(s=>s.actor===actor))?.id??null;
 
@@ -40,6 +41,9 @@ export async function onTheMap(K,route){
   return {faults:out,path,S};
 }
 const nearest=(route,p)=>{const q=route.challenges.map(c=>({id:c.id,d:Math.min(...Object.values(c.place).map(v=>dist(v.pause.at,p)),dist(c.instructAt,p),dist(c.endAt,p))})).sort((a,b)=>a.d-b.d)[0];return q.d<90?q.id:null};
+
+/** The car over a kerb, the middle line or hatching (car_line.mjs), on the way as onTheMap planned it. */
+export const lines=(K,route,{path,S})=>carLine(K.lineKit,route,S.place,S.keepClear,path).map(f=>({...fault(f.stage?f.challenge:null,'car line',sayLine(f)),...(f.stage?{}:{at:{x:f.x,z:f.z}})}));
 
 /** A drive as tests/unit/decisionDrive.centre.test.ts judges it, each thing wrong on its own. */
 export function drivenWrong(K,r,route,path,{traffic=false,skip=false}={}){

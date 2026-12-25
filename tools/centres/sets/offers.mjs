@@ -29,7 +29,6 @@ export function offers(E,C,W,X){
   };
   /** Side roads met on the way, by the side they are on. */
   const sides=(a,b)=>W.sides.filter(q=>q.s>a&&q.s<b);
-  let over=null;
   let car=0;const nextCar=()=>CARS[X.carFrom+car++>=0?(X.carFrom+car)%CARS.length:0];
   const known=pts=>C.known.map(k=>({k,d:Math.min(...pts.map(p=>dist(p,k)))})).sort((a,b)=>a.d-b.d)[0];
   /**
@@ -53,17 +52,11 @@ export function offers(E,C,W,X){
   };
   const stands=(s,name)=>{
     const l=W.left(s);
-    if(l!==null&&l<.9){
-      // (Too near the middle of its road: moved over, as far as the kerb allows.)
-      const more=Math.min(half(W.road(s))-1.3,1.5)-l;if(X.settled||l<-.8||l+more<.95)return why(name,`would wait ${l.toFixed(1)} m left of the middle`),false;
-      if(!W.spans(W.at(s-9),W.at(s),s))return why(name,'driven twice'),false;
-      over=[...pt(W.at(s-9)),...pt(W.at(s)),Math.round(more*100)/100];
-    }
+    if(l!==null&&l<.9)return why(name,`would wait ${l.toFixed(1)} m left of the middle`),false;
     if(C.F.cross.some(k=>{const o=W.near(k,Math.max(0,s-4),s+4);return o&&o.d<3.5&&Math.abs(o.s-s)<3.9}))return why(name,'would wait on a crossing'),false;
     return true;
   };
   const add=o=>{
-    if(over){o.over=over;over=null}
     // (Earlier on the same lane, on a road driven twice: the app would take the direction to be there.)
     const S0=W.at(o.said);o.twice=passes(W,S0,2.3).filter(s=>s<o.said-8);
     const pts=[W.at(o.said),W.at(o.end),...o.stops.map(W.at)],k=known(pts);
@@ -290,7 +283,7 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
           const wide=2.55-in_,smooth=t=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)},ride=[];
           for(let q=Math.max(1,I-78);q<=Math.min(W.length-2,s+120);q+=4){const v=W.at(q),o=wide*Math.min(smooth((q-(s-32))/16),smooth((s+34-q)/16));ride.push({x:v.x-v.dz*o,z:v.z+v.dx*o})}
           const rc=cumOf(ride),by=project(ride,rc,P,rc.at(-1)>200?s-I+20:0).s,spot=d=>{const q=at(ride,rc,by+d);return {x:q.x,z:q.z}},hit=W.kerb.some(k=>ride.some(q=>dist(q,k)<k.halfWidth+1.3));
-          if(!hit&&by>70&&W.spans(W.at(s-25),sh,s)&&!pullUpProblems(around(P),{id:'x',title:'Pulling up',instructAt:W.at(I),stages:[{id:'approach'},{id:'stopped'}],place:{approach:{pause:{at:W.at(s-25)}},stopped:{pause:{at:sh}}}},null).length)add({id:`${id}-pull-up`,kind:'pull',key:`pull|${cell}`,said:I,stops:[s-25,s],end,moveSaid:s,shifts:[[...pt(W.at(s-25)),...pt(sh),r1(in_*10)/10]],
+          if(!hit&&by>70&&W.spans(W.at(s-25),sh,s)&&!pullUpProblems(around(P),{id:'x',title:'Pulling up',instructAt:W.at(I),stages:[{id:'approach'},{id:'stopped'}],place:{approach:{pause:{at:W.at(s-25)}},stopped:{pause:{at:sh}}}},null).length)add({id:`${id}-pull-up`,kind:'pull',key:`pull|${cell}`,said:I,stops:[s-25,s],end,moveSaid:s,shifts:[[...pt(W.at(s-25)),...pt(sh),Math.round(in_*100)/100]],
             challenge:{id:`${id}-pull-up`,turn:'left',title:'Pulling up on the left',where:`${cap(the(A))}, on the straight`,instruction:'Pull up on the left at a convenient place, please.',instructAt:pt(W.at(I)),starts:[['cyclist',...pt(W.at(I)),0]],endAt:pt(sh),selfCancel:false,quiet:[[Math.round(sh.x),Math.round(sh.z),36]],
               place:{approach:{pause:['moving',...pt(W.at(s-25))],frame:[-15,28],state:`On ${the(A)}.`},stopped:{pause:['stop',...pt(sh)],frame:[20,30],state:'Stopped at the kerb.'}},...marking(passed?'pull-up-past':'pull-up')},
             also:{id:`${id}-move-off`,turn:'right',title:'Moving off',where:`${cap(the(A))}, from the kerb`,instruction:'Move off when you\'re ready, please.',instructAt:pt(sh),starts:[['cyclist',...pt(W.at(I)),0]],endAt:pt(W.at(end)),quietUntil:pt(W.at(Math.min(W.length-3,s+72))),quiet:[[Math.round(sh.x),Math.round(sh.z),42]],

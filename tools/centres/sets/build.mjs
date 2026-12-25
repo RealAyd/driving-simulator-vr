@@ -11,9 +11,9 @@ import {setEngine,ready,survey,clearWays} from './engine.mjs';
 import {loops} from './loops.mjs';
 import {choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
-import {judgeKit,onTheMap,driven} from './judge.mjs';
+import {judgeKit,onTheMap,lines,driven} from './judge.mjs';
 import {num} from './centre.mjs';
-import {cornerOf} from './ways.mjs';
+import {cornerOf,alongShift} from './ways.mjs';
 
 const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]};
 const TO=+opt('to',10),ONLY=opt('only',null)?.split(',').map(Number),WAYS=+opt('ways',90),SEED=+opt('seed',1),OUT=opt('out','content/sets'),BAN=opt('ban',null),key=args[0];
@@ -37,7 +37,7 @@ const batches=waysOf(C);
 function look(){
   const L=batches.shift()??[];let made=0;
   for(const round of L){
-    const v=survey(E,C,round,{carFrom:surveys.length});if(!v)continue;made++;if(v.W.moves.some(m=>corners_.has(cornerOf(m))))continue;
+    const v=survey(E,C,round,{carFrom:surveys.length});if(!v)continue;made++;if(v.W.moves.some(m=>corners_.has(cornerOf(m)))||C.rough.some(p=>{const n=v.W.near(p);return n.d<2.5&&Math.cos((v.W.head(n.s)-p.heading)*Math.PI/180)>.7}))continue;
     v.offers=v.offers.filter(o=>!isThere(v.W,o));v.round=round;v.no=surveys.length;surveys.push(v);for(const o of v.offers)every.set(o.key,o);
   }
   say(`${made} ways round looked at, ${surveys.length} in all; ${every.size} different scenarios, ${[...every.values()].filter(o=>o.known).length} at known junctions`);
@@ -77,39 +77,42 @@ for(const n of wanted){
     }
     if(!best||best.size<8&&sinceNew<2&&batches.length){if(!batches.length){tries.push({why:'nothing left that fits'});break}look();sinceNew++;continue}
     const {v}=best;
-    // (A corner on it has been eased since it was looked at: looked at again first.)
-    if(v.stale){v.stale=false;v.version=(v.version??0)+1;t--;const now=survey(E,C,v.round,{carFrom:v.no});if(now){v.W=now.W;v.offers=now.offers.filter(o=>!isThere(v.W,o))}else v.offers=[];continue}
     v.tried=(v.tried??0)+1;
-    // Set up again with the car moved over where it waits too near the middle of its road.
-    let W=v.W,chosen=best.b.l;const over=chosen.flatMap(o=>o.over?[{from:{x:o.over[0],z:o.over[1]},to:{x:o.over[2],z:o.over[3]},left:o.over[4]}]:[]),out=(keys,faults)=>{const set=apart.get(v.no)??new Set();keys.forEach(k=>{set.add(k);const c=(failed.get(k)??0)+1;failed.set(k,c);if(c>=2)banned.add(k)});apart.set(v.no,set);tries.push({way:v.no,size:best.size,faults})};
-    if(over.length){
-      const again=survey(E,C,{...v.round,shifts:over},{carFrom:v.no,settled:true});
-      const found=chosen.map(o=>again?.offers.filter(q=>q.key===o.key&&Math.abs(q.said-o.said)<40).sort((a,b)=>Math.abs(a.said-o.said)-Math.abs(b.said-o.said))[0]);
-      const lost=chosen.filter((_,i)=>!found[i]);if(lost.length){out(lost.map(o=>o.key),lost.map(o=>({check:'moved over',challenge:o.id,text:'does not stand once the car keeps to its side'})));continue}
-      W=again.W;chosen=found.map((o,i)=>({...o,over:chosen[i].over}));
-    }
+    const W=v.W,chosen=best.b.l,out=(keys,faults)=>{const set=apart.get(v.no)??new Set();keys.forEach(k=>{set.add(k);const c=(failed.get(k)??0)+1;failed.set(k,c);if(c>=2)banned.add(k)});apart.set(v.no,set);tries.push({way:v.no,size:best.size,faults})};
     const title=titleOf(C,W,taken),set=writeSet(C,W,chosen,{id,title}),named=chosen.flatMap(o=>o.also?[o,o]:[o]),keyOf=c=>{const i=set.challenges.findIndex(q=>q.id===c);return i<0?null:named[i].key};
     let faults=[];
     try{
       const route=K.route(set),m=await onTheMap(K,route);faults=m.faults;
+      if(!faults.length)faults=lines(K,route,m);
       if(!faults.length)faults=await driven(K,route,'plain');
       if(!faults.length)faults=await driven(K,route,'alone');
     }catch(e){faults=[{challenge:null,check:'made',text:String(e.message).slice(0,200)}]}
     if(!faults.length){good={set,chosen,W,v,size:best.size,title};break}
     fs.mkdirSync(`${OUT}/failed`,{recursive:true});fs.writeFileSync(`${OUT}/failed/${id}-try${t+1}.json`,pretty(set));
     say(`${id} try ${t+1} (way ${v.no}, ${Math.round(W.length)} m): ${faults.slice(0,4).map(f=>`${f.challenge??'-'} [${f.check}] ${f.text}`).join(' | ').slice(0,420)}`);
-    // (Off the road, or into something, at a corner between two streets: the car is moved over there from now on, on every
-    // way, away from the side it went off; and where that is not enough, that corner is not taken again.)
-    const corners=new Set();
+    // (Off the road, over a line or into something where the way itself goes: that corner, or that stretch the same way, is
+    // not driven again; every other way that has it goes too.)
+    // (First, though: the shift the centre's published route has at that place, where it has one.)
+    const spots=[],corners=new Set(),lend=new Set();
     for(const f of faults){
-      if(!f.at||!['off the road','solid'].includes(f.check)||/route-parked/.test(f.text))continue;
-      // (The pass it was on, where the way comes by twice: the one its place is nearest to.)
-      const m=W.moves.filter(m=>dist(m.at,f.at)<30).map(m=>({m,d:W.near(f.at,m.s-35,m.s+35).d})).sort((a,b)=>a.d-b.d)[0];if(!m)continue;
-      const c=cornerOf(m.m);if(corners.has(c))continue;corners.add(c);
-      const side=W.near(f.at,m.m.s-40,m.m.s+40).across,had=C.corners.get(c)??0,next=Math.round((had+(f.check==='solid'?-1:1)*(side<0?-.4:.4))*10)/10;
-      if(Math.abs(next)>.9||had&&Math.sign(next-had)!==Math.sign(had)){corners_.add(c);say(`  corner left out: ${c}`)}else{C.corners.set(c,next);say(`  corner eased ${next}: ${c}`)}
+      if(!f.at||!['off the road','solid','car line'].includes(f.check)||/route-parked/.test(f.text))continue;
+      const has=C.sets.flatMap(r=>r.shifts??[]).filter(h=>!C.lent.includes(h)&&Math.min(dist(h.from,f.at),dist(h.to,f.at))<22&&alongShift(W,h));
+      if(has.length){has.forEach(h=>lend.add(h));continue}
+      const m=W.moves.filter(m=>dist(m.at,f.at)<30).map(m=>({m,d:W.near(f.at,m.s-35,m.s+35).d})).sort((a,b)=>a.d-b.d)[0];
+      if(m){corners.add(cornerOf(m.m));corners_.add(cornerOf(m.m))}else{const q=W.near(f.at);spots.push({...f.at,heading:W.head(q.s)})}
     }
-    if(corners.size){for(const q of surveys)if(q.W.moves.some(m=>corners.has(cornerOf(m)))){if(q.W.moves.some(m=>corners_.has(cornerOf(m)))){q.offers=[];continue}q.stale=true}tries.push({way:v.no,size:best.size,faults});continue}
+    if(lend.size){
+      C.lent.push(...lend);let n=0;
+      for(const q of surveys){if(!q.offers.length||![...lend].some(h=>alongShift(q.W,h)))continue;const now=survey(E,C,q.round,{carFrom:q.no});n++;q.version=(q.version??0)+1;q.offers=now?now.offers.filter(o=>!isThere(now.W,o)):[];if(now)q.W=now.W;for(const o of q.offers)every.set(o.key,o)}
+      say(`  the published route's shift taken: ${[...lend].map(h=>`${h.left} m at (${Math.round(h.to.x)}, ${Math.round(h.to.z)})`).join(', ')}: ${n} ways set up again`);
+    }
+    if(lend.size&&!corners.size&&!spots.length){tries.push({way:v.no,size:best.size,faults});continue}
+    if(corners.size||spots.length){
+      const has=q=>q.W.moves.some(m=>corners.has(cornerOf(m)))||spots.some(p=>{const n=q.W.near(p);return n.d<2.5&&Math.cos((q.W.head(n.s)-p.heading)*Math.PI/180)>.7});
+      let gone=0;for(const q of surveys)if(q.offers.length&&has(q)){q.offers=[];gone++}
+      C.rough.push(...spots);say(`  not driven again: ${[...corners,...spots.map(p=>`(${Math.round(p.x)}, ${Math.round(p.z)})`)].join(', ')}: ${gone} ways out`);
+      tries.push({way:v.no,size:best.size,faults});continue;
+    }
     // (A parked van in someone's way, or the car out round it into another parked car: the van's doing.)
     const van=set.challenges.find(c=>/-meeting(-\d+)?$/.test(c.id))?.id,by=f=>van&&(/route-parked/.test(f.text)||f.check==='parked')?van:f.challenge;
     const keys=[...new Set(faults.map(f=>by(f)&&keyOf(by(f))).filter(Boolean))];
@@ -123,5 +126,5 @@ for(const n of wanted){
   say(`${id} MADE: ${title}, ${good.size} scenarios, ${(W.length/1000).toFixed(1)} km, ${Math.round(W.round.share*100)}% known, ${chosen.filter(o=>o.known).length} at known junctions; ${chosen.map(o=>o.kind).join(', ')}; ${tries.length} failed tries, ${secs} s`);
   log.sets.push({id,made:true,size:good.size,length:Math.round(W.length),share:+W.round.share.toFixed(2),kinds:chosen.map(o=>o.kind),tries,secs});
 }
-log.cleared=C.cleared;log.corners=[...C.corners];log.minutes=+mins();fs.writeFileSync(`${OUT}/${key}.log.json`,JSON.stringify(log,null,1));
+log.cleared=C.cleared;log.lent=C.lent;log.corners=[...corners_];log.minutes=+mins();fs.writeFileSync(`${OUT}/${key}.log.json`,JSON.stringify(log,null,1));
 say('done');process.exit(0);

@@ -39,17 +39,17 @@ W.spans=(a,b,s)=>{
   return W;
 }
 export const cornerOf=m=>`${m.from.road.id}|${m.from.dir}>${m.to.road.id}|${m.to.dir}`;
-/** A loop's way, with the car moved over at corners it was seen to cut (C.corners: metres to the left, by corner). */
-export function wayOf(E,C,round,shifts=[]){
-  const W=plain(E,C,round,shifts);if(!W||!C.corners?.size)return W;
-  const more=W.moves.flatMap(m=>{const left=C.corners.get(cornerOf(m));return left?[{from:W.at(m.s-6),to:W.at(m.s+2),left}]:[]});
-  if(!more.length)return W;
-  // (Driven twice, or its places taken for another pass: such a way is left alone.)
-  const eased=W.moves.filter(m=>C.corners.get(cornerOf(m)));if(more.some((h,i)=>!W.spans(h.from,h.to,eased[i].s)))return null;
-  const V=plain(E,C,round,[...shifts,...more]);if(V)V.eased=more.map(h=>[...pt(h.from),...pt(h.to),h.left]);return V;
+/** Whether a way goes along a shift of another route: by where it starts, then by where it ends, once each. */
+export const alongShift=(W,h)=>{const a=W.near(h.from),b=W.near(h.to);return a.d<3&&b.d<3&&b.s>a.s&&b.s-a.s<60&&W.spans(h.from,h.to,b.s)};
+/**
+ * The way of a loop as the app plans it, and its junctions along it. Null when the planner cannot do it. C.lent: where the
+ * car left the road at a corner and the centre's published route has a shift for it, that shift, on every way that goes there.
+ */
+export function wayOf(E,C,round){
+  const W=wayWith(E,C,round,[]),lent=W?C.lent.filter(h=>alongShift(W,h)):[];if(!lent.length)return W;
+  const V=wayWith(E,C,round,lent);if(V)V.lent=lent;return V;
 }
-/** The way of a loop as the app plans it, and its junctions along it. Null when the planner cannot do it. */
-function plain(E,C,round,shifts){
+function wayWith(E,C,round,shifts){
   const through=throughOf(C,round),route={id:'x',scene:C.scene,start:C.start,through,shifts,actors:[],challenges:[]};
   const path=E.decisionPath(C.place,route,C.keepClear);if(!path)return null;
   const W=Object.assign(measured(C,path),{round,through}),{cum}=W;void cum;

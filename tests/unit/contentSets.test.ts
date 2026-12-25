@@ -41,10 +41,19 @@ describe('the sets written as data',()=>{
       expect(new Set(r.challenges.map(kindOf)).size,r.id).toBeGreaterThanOrEqual(6);
     }
   });
-  it('no two sets of a centre have the same scenario',()=>{
+  // (A route's own scenario can be changed for another: whoever borrowed its marking would then be marked for that one.)
+  it('each marking borrowed from another scenario is still of the same kind of scenario',()=>{
+    const all=new Map(ALL_ROUTES.map(r=>[r.id,r]));
+    for(const id of ids)for(const c of (JSON.parse(readFileSync(`content/sets/${id}.json`,'utf8')) as {challenges:Array<{id:string;title:string;turn?:string;like?:string}>}).challenges){
+      if(!c.like)continue;
+      const [route,name]=c.like.split('/'),from=all.get(route!)?.challenges.find(x=>x.id===name);
+      expect(from&&`${kindOf(from)} ${from.turn??''}`,`${id} ${c.id}, like ${c.like}`).toBe(`${kindOf(c as ChallengeDef)} ${c.turn??''}`);
+    }
+  });
+  it('no scenario comes twice, in one set of a centre or in two',()=>{
     for(const key of new Set(ids.map(centre))){
       const all=ALL_ROUTES.filter(r=>centre(r.id)===key).flatMap(asked);
-      const same=all.flatMap((a,i)=>all.slice(i+1).filter(b=>b.route!==a.route&&b.what===a.what&&Math.hypot(a.x-b.x,a.z-b.z)<SAME).map(b=>`${a.route} ${a.id} and ${b.route} ${b.id}`));
+      const same=all.flatMap((a,i)=>all.slice(i+1).filter(b=>b.what===a.what&&Math.hypot(a.x-b.x,a.z-b.z)<SAME).map(b=>`${a.route} ${a.id} and ${b.route} ${b.id}`));
       expect(same,key).toEqual([]);
     }
   });

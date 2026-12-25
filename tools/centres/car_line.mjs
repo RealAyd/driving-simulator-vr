@@ -12,21 +12,23 @@
 // empty it after a change to what is parked or put up). --without: leaves out the routes' own `shifts` smaller than this (metres),
 // to see which are still needed.
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {engine,cumOf,at,dist,r1} from './draft/lib.mjs';
-const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1]},ALL=process.argv.includes('--all'),QUICK=process.argv.includes('--quick'),out=arg('--json'),kept=arg('--kept'),without=+arg('--without',0),[part,of]=arg('--part','1/1').split('/').map(Number);
-const skip=new Set([arg('--part'),out,kept,arg('--without')]),ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&!skip.has(a)).flatMap(a=>a.split(',')).filter(Boolean);
-if(!ids.length){console.log('node tools/centres/car_line.mjs <route ids|all> [--part 1/4] [--json file] [--all] [--quick] [--kept dir] [--without 2]');process.exit(1)}
 const HALF=.875,LONG=2.03,NEAR_BOLLARD=.3;
-const E=await engine();
-const AUTHORED_ROUTES=(await E.L('/src/decision/routes/index.ts')).asAuthored(),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
 const inside=(p,poly)=>{let h=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)h=!h}return h};
-const routes=AUTHORED_ROUTES.map(r=>without?{...r,shifts:r.shifts?.filter(h=>Math.abs(h.left)>=without)}:r).filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1),finds=[];
-for(const r of routes){
-  const file=kept&&`${kept}/${r.id}.json`,had=!!file&&fs.existsSync(file),app=QUICK||had?null:await E.loadScene(r),place=app?.place??E.loadRoads(r);
-  const clear=had?JSON.parse(fs.readFileSync(file,'utf8')):app?.keepClear??[],path=E.decisionPath(place,r,clear);
-  if(file&&app){fs.mkdirSync(kept,{recursive:true});fs.writeFileSync(file,JSON.stringify(clear.map(({x,z,heading,halfWidth,halfLength})=>({x,z,heading,halfWidth,halfLength}))))}
+const SAY={kerb:'over the kerb',middle:'over the middle line',hatching:'on the hatched island',bollard:'too near a bollard',marker:'the marker is off the way driven'};
+/** The app's own modules this needs. */
+export async function lineKit(E){
+  const {placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
+  return {placeRoutePoints,routeParking,layoutRoundabouts,splitterOutline,G};
+}
+/** A find in words. */
+export const sayLine=f=>f.text??`${SAY[f.kind]??SAY[f.kind.replace('stands: ','')]} by ${f.most} m${f.length?` for ${f.length} m`:''} at p(${f.x},${f.z})`;
+/** What the car runs over on a route's way (`path`, planned with `clear` kept out of the way): one find a stretch. */
+export function carLine({placeRoutePoints,routeParking,layoutRoundabouts,splitterOutline,G},r,place,clear,path,ALL=false){
+  const finds=[];
   const beside=[...clear,...routeParking(r)];
-  if(!path){finds.push({route:r.id,challenge:'',kind:'no way',text:'no way planned'});continue}
+  if(!path)return [{route:r.id,challenge:'',kind:'no way',text:'no way planned'}];
   const cum=cumOf(path),L=cum.at(-1),lay=layoutRoundabouts(place),islands=lay.splitters.map(s=>({o:splitterOutline(s),c:splitterOutline(s)[0]}));
   const roads=new Map(place.roads.map(q=>[q.id,q])),long=new Map();
   const lengthOf=q=>long.get(q)??long.set(q,cumOf(q.centreline).at(-1)).get(q);
@@ -74,9 +76,24 @@ for(const r of routes){
   for(const kind of Object.keys(open))close(kind,L);
   for(const t of stops){const g=look(Math.min(L-2,Math.max(2,t.s)));for(const kind of ['kerb','middle','hatching'])if((g[kind]??0)>=.1)finds.push({route:r.id,challenge:t.c,stage:t.st,kind:`stands: ${kind}`,most:+g[kind].toFixed(2),length:0,x:r1(at(path,cum,t.s).x),z:r1(at(path,cum,t.s).z),s:Math.round(t.s)})}
   for(const t of stops)if(t.off>1.2)finds.push({route:r.id,challenge:t.c,stage:t.st,kind:'marker',most:+t.off.toFixed(2),length:0,x:r1(at(path,cum,t.s).x),z:r1(at(path,cum,t.s).z),s:Math.round(t.s)});
+  return finds;
 }
-const SAY={kerb:'over the kerb',middle:'over the middle line',hatching:'on the hatched island',bollard:'too near a bollard',marker:'the marker is off the way driven'};
-for(const f of finds)console.log(`${f.route} ${f.challenge}${f.stage?`/${f.stage}`:''} [${f.kind}] ${SAY[f.kind]??SAY[f.kind.replace('stands: ','')]} by ${f.most} m${f.length?` for ${f.length} m`:''} at p(${f.x},${f.z})`);
+
+if(import.meta.url===pathToFileURL(process.argv[1]).href){
+const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1]},ALL=process.argv.includes('--all'),QUICK=process.argv.includes('--quick'),out=arg('--json'),kept=arg('--kept'),without=+arg('--without',0),[part,of]=arg('--part','1/1').split('/').map(Number);
+const skip=new Set([arg('--part'),out,kept,arg('--without')]),ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&!skip.has(a)).flatMap(a=>a.split(',')).filter(Boolean);
+if(!ids.length){console.log('node tools/centres/car_line.mjs <route ids|all> [--part 1/4] [--json file] [--all] [--quick] [--kept dir] [--without 2]');process.exit(1)}
+const E=await engine(),K=await lineKit(E);
+const AUTHORED_ROUTES=(await E.L('/src/decision/routes/index.ts')).asAuthored();
+const routes=AUTHORED_ROUTES.map(r=>without?{...r,shifts:r.shifts?.filter(h=>Math.abs(h.left)>=without)}:r).filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1),finds=[];
+for(const r of routes){
+  const file=kept&&`${kept}/${r.id}.json`,had=!!file&&fs.existsSync(file),app=QUICK||had?null:await E.loadScene(r),place=app?.place??E.loadRoads(r);
+  const clear=had?JSON.parse(fs.readFileSync(file,'utf8')):app?.keepClear??[],path=E.decisionPath(place,r,clear);
+  if(file&&app){fs.mkdirSync(kept,{recursive:true});fs.writeFileSync(file,JSON.stringify(clear.map(({x,z,heading,halfWidth,halfLength})=>({x,z,heading,halfWidth,halfLength}))))}
+  finds.push(...carLine(K,r,place,clear,path,ALL));
+}
+for(const f of finds)console.log(`${f.route} ${f.challenge}${f.stage?`/${f.stage}`:''} [${f.kind}] ${sayLine(f)}`);
 if(out)fs.writeFileSync(out,finds.map(f=>JSON.stringify(f)).join('\n')+'\n');
 console.log(`${routes.length} routes, ${new Set(finds.map(f=>f.route)).size} with something`);
 await E.vite.close();process.exit(0);
+}

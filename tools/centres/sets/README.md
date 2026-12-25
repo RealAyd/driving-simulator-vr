@@ -15,7 +15,7 @@ node tools/centres/sets/check.mjs worksop-3 worksop-4 [--part 1/3]             #
 2. `loops.mjs`: many ways round from where the first set starts to where it ends, 2.3 to 8.8 km, at least half on known roads.
 3. `offers.mjs`: every scenario each way has room for, set up in full: where it is said, where the car waits, who comes and when. The faults reviewers found in the drafted routes are each a test here.
 4. `choose.mjs`: the best eight (seven where eight do not fit): a varied mix, two at known junctions, nothing another set of the centre has, kinds the centre is short of first.
-5. `judge.mjs`: the set against the map, then driven, whole and each scenario alone. A scenario that fails is taken out and another put in; one that fails twice is not used again; a corner the car cuts is eased, then left out.
+5. `judge.mjs`: the set against the map, then driven, whole and each scenario alone. A scenario that fails is taken out and another put in; one that fails twice is not used again; a corner the car cuts, or a stretch where it runs over a line, is not driven again. No `shifts` but the one in to the kerb to pull up, and the published route's own at a corner the car leaves the road at without it: the planner keeps the car in its lane.
 6. `kinds.mjs`: the words. Every marking is one in the app already (`like`) with the names changed, and every direction one that is recorded.
 
 `<scratch>/<centre>.log.json` has every try and why it failed. A scenario's key (the junction, the way through it, the road user) is what "the same scenario" means.

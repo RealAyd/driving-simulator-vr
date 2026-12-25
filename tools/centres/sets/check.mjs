@@ -36,8 +36,7 @@ for(const id of ids){
   {const r=test('arrivals',{ARRIVALS:id,OUT:tmp('arrivals')}),p=run('python3',['-I','tools/centres/arrivals.py',tmp('arrivals'),'--all']),l=p.text.split('\n').filter(x=>/^ {2,}[\d.-]+ /.test(x)).map(x=>x.trim());note('arrivals',r.ok&&p.ok&&!l.length,l);
     // (Who each question is about is in the picture the app shows of it, clear of the panel, on a phone and a computer.)
     const seen=fs.existsSync(tmp('arrivals'))?fs.readFileSync(tmp('arrivals'),'utf8').trim().split('\n').map(x=>JSON.parse(x)):[],lost=seen.flatMap(q=>Object.entries(q.picture??{}).filter(([,v])=>!v.now).map(([screen])=>`${q.challenge}/${q.stage}: not in the picture on a ${screen}`));note('in_picture',seen.length>0&&!lost.length,lost)}
-  // (Kept with it, to look at: where the learner's car runs over a line. Not one of the checks.)
-  {const l=node('tools/centres/car_line.mjs',id).text.split('\n').filter(x=>x.startsWith(`${id} `)).map(x=>x.slice(id.length+1));if(l.length)out.car_line=l}
+  {const r=node('tools/centres/car_line.mjs',id),l=r.text.split('\n').filter(x=>x.startsWith(`${id} `)).map(x=>x.slice(id.length+1));note('car_line',r.ok&&!l.length&&/1 routes, 0 with something/.test(r.text),l)}
   // Driven.
   {const r=test('decisionDrive.alone',{ALONE:id});note('alone',r.ok,wrong(r.text))}
   {const r=test('decisionDrive.centre',{ROUTES:id});note('drives',r.ok&&/6 passed/.test(r.text),wrong(r.text));fs.writeFileSync(tmp('drives.txt'),r.text)}
