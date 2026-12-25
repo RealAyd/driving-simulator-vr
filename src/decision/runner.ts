@@ -1595,7 +1595,7 @@ export class DecisionRunner{
     this.letOut=this.heldBy.startsWith('narrow ')&&this.phase==='drive'?this.waitsFor()??this.letOut:null;
     const at=this.letOut??own?.lights??this.greenAt??(this.phase==='finished'?null:this.ending?this.stopAhead(RETURN_LIGHTS):c?null:this.lightsNotAsked());
     const red=!this.letOut&&!!own&&c===this.route.challenges[this.challenge]&&(this.released?this.goesOn?.red===true:this.redNow(c)&&(this.phase!=='drive'||!this.trafficBefore(c.lights!)));
-    const others=this.phase==='finished'?[]:this.lightsForOthers(),through=red&&this.phase==='drive'?this.stoodAtRed(c):null;
+    const others=this.phase==='finished'?[]:[...this.lightsForOthers(),...this.lightsBefore()],through=red&&this.phase==='drive'?this.stoodAtRed(c):null;
     if(through){
       const key=`through ${through.x},${through.z}`;
       if(key!==this.heldKey){this.heldKey=key;this.scene.holdLights?.(through,'green',others)}
@@ -1632,6 +1632,17 @@ export class DecisionRunner{
     if(!c||c.lights||!this.inHand().includes(c))return null;
     const at=this.stopAhead(LIGHTS_HOLD),last=Math.max(...Object.values(c.place).map(p=>this.s(p.pause.at)));
     return at&&along(this.path,at)<last+NOT_ASKED?at:null;
+  }
+
+  /**
+   * Lights the car comes to just before those that are to change to amber for a question: green for it. Stood at them, with nothing to
+   * decide, it came to the question from a stand (Cambridge 1, Milton Road: 37 s).
+   */
+  private lightsBefore():Vec2[]{
+    const c=this.inHand().find(c=>c.lights&&Object.values(c.place).some(p=>isAmber(p.lights)));
+    if(!c||this.released&&c===this.route.challenges[this.challenge])return [];
+    const at=this.stopAhead(RETURN_LIGHTS);
+    return at&&at.group!==this.ownLight(c)?.group&&Math.hypot(at.x-c.lights!.x,at.z-c.lights!.z)>ITS_LIGHTS&&along(this.path,at)<this.s(c.lights!)?[{x:at.x,z:at.z}]:[];
   }
 
   /**
