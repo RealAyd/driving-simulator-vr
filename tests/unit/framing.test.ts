@@ -1,5 +1,8 @@
+import type {Location} from '../../src/contracts';
+import type {StreetLayout} from '../../src/world/streetscape';
+import {kindOf} from '../../src/world/trees';
 import {describe,expect,it} from 'vitest';
-import {frameQuestion,inTheWay,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
+import {frameQuestion,inTheWay,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
 
 /** The screens the Simulator is used on: a phone on its side with the panel at the left, one held upright with the panel
  * underneath, and a computer. */
@@ -87,5 +90,14 @@ describe('the picture at a question',()=>{
       const into={x:16,z:-20},shot=frameQuestion({yaw:0,pitch:32},{at:{x:3,z:-34},into,gone},free,l)!;
       expect(sees(shot,{...into,y:.3},free,l)).not.toBeNull();
     }
+  });
+});
+
+describe('what can stand before a road user',()=>{
+  it('a conifer hides what is behind it almost from the ground up; under a broad-leaved crown there is a view',()=>{
+    const trees=Array.from({length:60},(_,i)=>({x:i*7,z:3,height:10,radius:2,y:0})),pine=trees.find(t=>kindOf(t)==='conifer')!,oak=trees.find(t=>kindOf(t)==='broad')!;
+    const [a,b]=[pine,oak].map(t=>tallThings({blocks:[]} as unknown as Location,{trees:[t]} as unknown as StreetLayout)[0]!);
+    expect(a!.from).toBeLessThan(1.3);expect(a!.halfWidth).toBeCloseTo(2,5);
+    expect(b!.from).toBeGreaterThan(3);
   });
 });

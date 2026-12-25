@@ -1,6 +1,7 @@
 import {degToRad,type Location,type Pose,type Vec2,type Vec3} from '../contracts';
 import type {SignPlan} from '../world/signage';
 import type {StreetLayout} from '../world/streetscape';
+import {kindOf} from '../world/trees';
 
 /**
  * The picture at a question, from outside the learner's car: the car, the road user the question is about and the
@@ -44,7 +45,8 @@ export interface Subject{
 export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<SignPlan,'panels'|'shelters'>|null):Tall[]{
   return [
     ...[...place.blocks,...(layout?.colliders??[])].filter(b=>b.kind==='building').map(b=>({x:b.position.x,z:b.position.z,halfWidth:b.size.width/2,halfDepth:b.size.depth/2,heading:degToRad(b.headingDeg),height:b.size.height,from:0})),
-    ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:t.radius*.8,halfDepth:t.radius*.8,heading:0,height:t.height,from:t.height*.35})),
+    // (A conifer is widest near the ground, its lowest branches a tenth of the way up.)
+    ...(layout?.trees??[]).map(t=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35)}}),
     ...(layout?.lamps??[]).map(l=>({x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true})),
     ...(signs?.panels??[]).filter(p=>p.posts.length).flatMap(p=>[
       {x:p.x,z:p.z,halfWidth:p.width/2,halfDepth:.08,heading:Math.atan2(p.normal.x,-p.normal.z),height:p.y+p.height/2,from:p.y-p.height/2,small:true},
