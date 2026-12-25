@@ -1,4 +1,5 @@
 import {forwardFromHeading,rightFromHeading,type Location,type Vec2} from '../contracts';
+import {dividerOf} from '../world/roadLanes';
 import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
@@ -19,7 +20,7 @@ export const SPAN=4,MOST=.95;
 const PINCH=.55;
 /** Half the car across and what is looked at of its length (metres); the room it keeps from a kerb, the first of these that fits;
  * from something parked, and from a post or bollard. */
-const HALF=.875,LONG=1.62,ROOM=[.32,.15,.02],PARKED=.45,POST=.32,BOLLARD=.17;
+const HALF=.875,LONG=1.62,ROOM=[.32,.15,.02],PARKED=.45,POST=.44,BOLLARD=.17;
 /** How far before the corner a curve leaves the way and how far after it is back on it (metres), and how full it is beside the arc
  * of a circle. */
 const REACH=[1.5,2.5,3.5,4.5,5.5,7,8.5,10],FULL=[1,.87,1.15];
@@ -72,16 +73,16 @@ export function drivable(place:Location,path:Vec2[],standing:Standing=[]):Vec2[]
   return way;
 }
 
-/** How far (metres) a car going along a road, its middle at `p` and heading along `f`, is over the road's middle line or the hatched
+/** How far (metres) a car going along a road, its middle at `p` and heading along `f`, is over the line between the two ways or the hatched
  * island there; nothing where it goes across, or where no line is. */
 function overMiddle(place:Location,p:Vec2,f:Vec2):number{
   let most=0;
   for(const road of roadsNear(place.roads,p.x,p.z)){
-    if(road.oneway||road.lanes.count%2)continue;
+    if(road.oneway||road.lanes.count<2)continue;
     const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z;
     if(s.distance>roadHalfWidth(road)||Math.abs(same)<ALONG)continue;
     const island=layoutRoundabouts(place).splitters.find(q=>q.road===road&&(s.along-q.noseAlong)*(s.along-q.tailAlong)<=0);
-    most=Math.max(most,Math.sign(same)*s.lateral+HALF+(island?island.width/2*(1-(s.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0));
+    most=Math.max(most,Math.sign(same)*(s.lateral+dividerOf(road))+HALF+(island?island.width/2*(1-(s.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0));
   }
   return most;
 }

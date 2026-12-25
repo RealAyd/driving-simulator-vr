@@ -348,7 +348,7 @@ export const GRIMSBY_COLDWATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       where:'Moody Lane at the Moody Lane roundabout, right on to Gilbey Road',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(556.0,-577.8),
-      starts:[{actor:'ring-car',at:p(556.0,-577.8),delay:0}],
+      starts:[{actor:'ring-car',at:p(510,-590.7),delay:0}],
       endAt:p(625.4,-506.9),
       quiet:[{x:651,z:-547,radius:8},{x:625,z:-559,radius:10}],
       place:{

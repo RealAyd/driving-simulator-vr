@@ -3,6 +3,7 @@ import {describe,expect,it,vi} from 'vitest';
 import {DirectionalLight,FreeCamera,HemisphericLight,Scene,Vector3} from '../../src/engine/babylon';
 import {QUALITY_PROFILES} from '../../src/engine/quality';
 import {SUN_DIRECTION} from '../../src/world/buildWorld';
+import {buildSky} from '../../src/world/surfaces';
 import {Weather,conditionsFromName} from '../../src/world/weather';
 
 // (Node has no canvas: the car's reflections are painted on this stand-in.)
@@ -32,4 +33,10 @@ describe('the light in each condition',()=>{
     set('rain');weather.update({x:0,y:1,z:0},1e6);expect(scene.getMeshByName('weather-rain')).not.toBeNull();
     set('day');expect(scene.getMeshByName('weather-rain')).toBeNull();
   });
+});
+
+it('the sky is behind the ground however far that is seen: nothing drawn later is hidden by it',()=>{
+  // (The ground gives way in depth to what lies on it; far off it came to lie behind the dome, and Gairloch's houses stood on a white strip.)
+  const scene=new Scene(new NullEngine()),sky=buildSky(scene);
+  expect(sky.material!.disableDepthWrite).toBe(true);
 });

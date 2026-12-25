@@ -1,6 +1,7 @@
 import {Color3,CreateBox,CreateCylinder,CreateDisc,Matrix,Mesh,StandardMaterial,TransformNode,type Scene} from '../engine/babylon';
 import {groundAt,rotationYFromHeading} from '../engine/babylonAdapter';
 import {roadHalfWidth} from './roadGeometry';
+import {dividerOf} from './roadLanes';
 import {LAMP_OUT,signalHoods} from './signalHood';
 import {lightId,NONE,rewrite,type LeftOut} from './leaveOut';
 import type {Aspect,LiveStop} from './trafficSignals';
@@ -15,7 +16,8 @@ export interface SignalPolePlan{
 
 /** Where a driver stopped at the line sits: behind it, and right of the lane's middle (metres); and how far to the side a light across
  * the junction may be to be in view of them (as a tangent: 40 degrees). */
-const SEAT={back:2.7,right:.35},IN_VIEW=.84;
+export const SEAT={back:2.7,right:.35};
+const IN_VIEW=.84;
 /**
  * Pole positions, never in a carriageway (`onRoad`). A primary that would be (a side road's mouth at the line) moves
  * back along its own kerb. The second light is across the junction, in view of a driver stopped at the line: on the
@@ -127,7 +129,7 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     primaries.set(stop,{x,z,node});
     if(stop.line){
       // Across the lane(s) this way, from the centreline to the kerb (the whole road if one-way).
-      const width=stop.road.oneway?2*half:half,mid=stop.road.oneway?0:half/2;
+      const from=stop.road.oneway?-half:dividerOf(stop.road)*stop.dir,width=half-from,mid=(half+from)/2;
       const line=CreateBox(`stop-line-${stop.id}`,{width,height:.01,depth:.3},scene);
       const cx=stop.x+lx*mid,cz=stop.z+lz*mid;
       line.position.set(cx,groundAt(cx,cz)+stop.road.surfaceHeight+.018,cz);

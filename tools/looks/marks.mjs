@@ -10,7 +10,7 @@ const CROSSING_NEAR=6,ROAD_NEAR=6;
 /** How far a wheel may be off the road, or a body over the middle line, before it is marked (metres). */
 const OFF=.25,OVER={learner:.15,other:.5,cycle:1};
 /** Stood at a painted line: its nose no further past it, or short of it, than this (metres). */
-const PAST=.3,SHORT=3;
+const PAST=.3,SHORT=1.5;
 const NEAR=40,RAD=Math.PI/180,r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100,far=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const inside=(p,poly)=>{let h=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)h=!h}return h};
 const axes=h=>({f:{x:Math.sin(h),z:-Math.cos(h)},r:{x:Math.cos(h),z:Math.sin(h)}});
@@ -31,7 +31,7 @@ export async function marker(){
   const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),G=await E.L('/src/world/roadGeometry.ts');
   const {layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),F=await E.L('/src/decision/framing.ts'),{tallThings}=F;
   const {planSignalPoles}=await E.L('/src/world/signalLights.ts');
-  const {junctionMouths,mouthLane,mouthLinePoint}=await E.L('/src/world/junctionControls.ts');
+  const {roadLines,behind}=await E.L('/src/decision/stopLines.ts');
   const {routeParking}=await E.L('/src/decision/plan.ts'),{TrafficSignals}=E;
   const route=id=>ALL_ROUTES.find(r=>r.id===id);
 
@@ -41,17 +41,14 @@ export async function marker(){
     const islands=lay.splitters.map(s=>splitterOutline(s)),tall=tallThings(P,S.layout),houses=tall.filter(t=>t.from===0&&!t.thin);
     const parked=[...S.kerb,...routeParking(def)].map((b,i)=>({id:b.id??`parked-${i}`,kind:'parked',x:b.x,z:b.z,heading:b.heading,halfWidth:b.halfWidth,halfLength:b.halfLength}));
     const crossings=P.crossings.flatMap(c=>{const r=roads.get(c.roadId);if(!r)return [];const q=G.pointAtAlong(r,c.along);return [{x:q.x,z:q.z,road:r,along:c.along,half:c.width/2,giveWayOffset:c.giveWayOffset,kind:c.kind}]});
-    /** The lines painted across a lane, as buildWorld.ts draws them: the middle of each, the way traffic goes over it, half its width. */
-    const lines=[
-      ...junctionMouths(P).map(m=>{const [a,b]=mouthLane(m),q=mouthLinePoint(m,0,(a+b)/2);return {x:q.x,z:q.z,f:q.dir,half:(b-a)/2,what:m.kind==='stop'?'STOP line':'give way line'}}),
-      ...P.junctions.flatMap(j=>G.waysIn(P,j).map(({road:r,x,z,direction:d})=>{const h=G.roadHalfWidth(r),v=r.oneway?0:-h/2;return {x:x-d.z*v,z:z+d.x*v,f:d,half:r.oneway?h:h/2,what:'give way line'}})),
-      ...crossings.flatMap(c=>[-1,1].map(side=>{const q=G.pointAtAlong(c.road,c.along+side*(c.half+c.giveWayOffset)),d={x:-side*q.direction.x,z:-side*q.direction.z},h=G.roadHalfWidth(c.road);return {x:q.x+d.z*h/2,z:q.z-d.x*h/2,f:d,half:h/2,what:c.kind==='zebra'?'zebra\'s line':'stop line'}})),
-      ...new TrafficSignals(P).stops.map(q=>({x:q.lane.x,z:q.lane.z,f:axes(q.heading).f,half:1.6,what:'stop line'}))
-    ];
+    /** The lines painted across a lane, as the car stops at them (stopLines.ts): a give way line follows the curve of its road's mouth. */
+    const lines=roadLines(P),NAMES={'give-way':'give way line',mini:'give way line',stop:'STOP line',zebra:'zebra\'s line'};
     /** The painted line the learner's car is at: how far its nose is short of it (metres; negative: past it). */
     const toLine=b=>lines.flatMap(l=>{
-      const {f}=axes(b.heading),nose=point(b,b.halfLength,0),dx=l.x-nose.x,dz=l.z-nose.z,to=dx*l.f.x+dz*l.f.z,aside=Math.abs(-dx*l.f.z+dz*l.f.x);
-      return f.x*l.f.x+f.z*l.f.z>.7&&aside<l.half+.5&&to>-6&&to<10?[{to:r2(to),what:l.what}]:[];
+      const {f}=axes(b.heading),nose=point(b,b.halfLength,0),aside=(nose.x-l.at.x)*l.dir.z-(nose.z-l.at.z)*l.dir.x;
+      if(f.x*l.dir.x+f.z*l.dir.z<.7||aside<l.from-.5||aside>l.to+.5||far(l.at,b)>25)return [];
+      const to=behind({front:()=>[-.875,0,.875].map(v=>point(b,2.05,v))},0,l);
+      return to>-6&&to<10?[{to:r2(to),what:NAMES[l.kind]??'stop line'}]:[];
     }).sort((a,b)=>Math.abs(a.to)-Math.abs(b.to))[0];
     /** Metres from the nearest crossing's striped ground (across the whole of its road). */
     const toCrossing=p=>Math.min(Infinity,...crossings.map(c=>{const s=G.sampleRoad(c.road,p.x,p.z);return Math.hypot(Math.max(0,Math.abs(s.along-c.along)-c.half),Math.max(0,s.distance-G.roadHalfWidth(c.road)-3))}));
@@ -131,7 +128,8 @@ export async function marker(){
 
       const line_=set?.pause.kind==='stop'?toLine(car):null;
       if(line_?.to<-PAST)mark('learner-past-line','learner',`the learner's car is ${-line_.to} m past the ${line_.what}`);
-      if(line_?.to>SHORT)mark('learner-short','learner',`the learner's car is ${line_.to} m short of the ${line_.what}`);
+      // (Not one that waits in the junction to turn, the line of the way out before it, nor one asked before a footway.)
+      if(line_?.to>SHORT&&!/footway|in the junction/.test(set.state)&&!(challenge.turn==='right'&&line_.what==='stop line'&&line_.to>5))mark('learner-short','learner',`the learner's car is ${line_.to} m short of the ${line_.what}`);
 
       const name=u=>u.name?`${u.name} (${u.id})`:u.id,rows=[];
       for(const u of users){

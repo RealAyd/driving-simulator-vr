@@ -283,8 +283,8 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       selfCancel:false,
       quiet:[{x:746,z:-313,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(739.6,-338.6)},frame:{yaw:15,pitch:28},state:'On Waterloo Road, a car behind.'},
-        stopped:{pause:{kind:'stop',at:p(748.1,-313.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(740.8,-339)},frame:{yaw:15,pitch:28},state:'On Waterloo Road, a car behind.'},
+        stopped:{pause:{kind:'stop',at:p(748.3,-313.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -340,9 +340,9 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(755,-279.6),
       quiet:[{x:746,z:-313,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(748.1,-313.7)},when:{actor:'pass-car',at:p(740,-325.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(748.3,-313.9)},when:{actor:'pass-car',at:p(740,-325.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(748.1,-313.7)},when:{actor:'pass-car',at:p(751.5,-289)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(748.3,-313.9)},when:{actor:'pass-car',at:p(751.5,-289)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -406,7 +406,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       where:'Meyrick Owen Way at the Admiralty Way mini-roundabout, right into Admiralty Way',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-724.75,346.97),
-      starts:[{actor:'admiralty-car',at:p(-724.75,346.97),delay:0}],
+      starts:[{actor:'admiralty-car',at:p(-667.5,364.2),delay:0}],
       endAt:p(-784.34,258.66),
       // The mini-roundabout, Admiralty Way to the right, where the blue car comes from, and Melville Terrace, where it goes.
       quiet:[{x:-800,z:326,radius:16},{x:-790,z:285,radius:28},{x:-808,z:360,radius:22},{x:-840,z:314,radius:24}],

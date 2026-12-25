@@ -31,6 +31,9 @@ function gradientNoise(seed:number):(x:number,y:number)=>number{
 
 /** The height of the cloud layer against how far it is seen (larger: the clouds crowd less towards the horizon). */
 const LAYER=.13;
+/** The clouds' rim, in thickness: how far out it begins to be seen, and how much it takes to be full cloud. (Over .26, all of it further in,
+ * they had the sharp edge of something cut out.) */
+const RIM={out:.1,wide:.52};
 /** Clouds to a unit of the layer. */
 const SIZE=1.25;
 
@@ -62,7 +65,7 @@ export function skyPixels(look:SkyLook,W:number,H:number):Uint8ClampedArray{
         // (Rounded heaps: the folds of the noise turned outwards.)
         const n2=Math.abs(noise(px*2.4,py*2.4))-.25,n3=fine>0?(Math.abs(noise(px*5.1+11,py*5.1))-.25)*fine:0,n4=finer>0?noise(px*11,py*11+5)*finer:0;
         const n=broad*.5+n1*.42+n2*.5+n3*.27+n4*.08;
-        const thick=n-from,c=(full?1:unit(thick/.26))*reach,soft=c*c*(3-2*c);
+        const thick=n-from,c=(full?1:unit((thick+RIM.out)/RIM.wide))*reach,soft=c*c*(3-2*c);
         // Thin and bright at the edges, thick and grey in the middle.
         const k=full?unit(.5+(broad*.5+n1*.35+n2*.2+n3*.1)*1.1):unit((thick-.12)*1.5);
         const lit=glow*.45;
