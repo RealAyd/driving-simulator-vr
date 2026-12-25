@@ -471,3 +471,64 @@ it('a bus stop mapped on the road where a side road joins stands at the kerb, no
   expect(surfaceAt(l,x,z)?.kind).not.toBe('carriageway');
   expect(Math.hypot(x,z)).toBeLessThan(12);
 });
+
+describe('things that stand on the road',()=>{
+  it('a wall or hedge the map runs across a road stops at each edge of it',()=>{
+    const l=place([{id:'far',footprint:box(-90,-80,-19,-11)}],{boundaries:[{kind:'wall',height:1.2,line:[{x:40,z:-20},{x:40,z:20}]},{kind:'hedge',height:1.4,line:[{x:60,z:-20},{x:60,z:-4}]},{kind:'wall',height:1,line:[{x:80,z:-2},{x:90,z:-2}]}]});
+    const out=layoutTownscape(l)!,strips=out.strips.map(s=>[s.a,s.b]),length=(x:number)=>strips.filter(([a])=>Math.abs(a!.x-x)<.1).reduce((n,[a,b])=>n+Math.hypot(a!.x-b!.x,a!.z-b!.z),0);
+    for(const [a,b] of strips)for(let k=0;k<=1;k+=.02)expect(surfaceAt(l,a!.x+(b!.x-a!.x)*k,a!.z+(b!.z-a!.z)*k)?.kind).not.toBe('carriageway');
+    // (Both its ends are left, the hedge that never touches the road is whole, and nothing of the wall along it.)
+    expect(length(40)).toBeGreaterThan(32);expect(length(60)).toBeCloseTo(16);expect(strips.filter(([a])=>a!.x>79)).toHaveLength(0);
+    for(const c of out.colliders.filter(c=>c.id.startsWith('boundary')))expect(surfaceAt(l,c.position.x,c.position.z)?.kind).not.toBe('carriageway');
+    expect(new Set(out.colliders.map(c=>c.id)).size).toBe(out.colliders.length);
+  });
+});
+
+describe('a bus stop mapped where two roads meet',()=>{
+  it('has its pole beside them, not on either',()=>{
+    for(const at of [{x:40,z:-1},{x:41,z:-6},{x:38,z:1}]){
+      const l=place([{id:'far',footprint:box(-90,-80,-19,-11)}],{furniture:[{kind:'bus-stop',position:at,facingDeg:0}],roads:[
+        {id:'street',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},{id:'other',centreline:[{x:20,z:-7},{x:60,z:-6}],lanes:{count:2,width:3.5},pavementWidth:0}]});
+      const stop=layoutTownscape(l)!.town!.busStops[0]!;
+      expect(surfaceAt(l,stop.x,stop.z)?.kind,`${at.x},${at.z}`).not.toBe('carriageway');
+      expect(Math.hypot(stop.x-at.x,stop.z-at.z)).toBeLessThan(14);
+    }
+  });
+});
+
+describe('petrol stations',()=>{
+  const station=(at:Vec2)=>({furniture:[{kind:'fuel-station',position:at,facingDeg:180,name:'Shell'}]});
+  const canopies=(buildings:Rough[],more:Record<string,unknown>)=>{const l=place(buildings,more);rightBuildings(l,null);return {l,s:layoutSignage(l,layoutTownscape(l)!)}};
+  it('stands where it is mapped when it fits, and beside the building its point is in when it does not',()=>{
+    expect(canopies([],station({x:0,z:-15})).s.canopies.map(c=>[c.x,c.z,c.length])).toEqual([[0,-15,14]]);
+    // (A shop 24 m wide and 20 deep round the point: none of the near places is free of it.)
+    const {l,s}=canopies([{id:'kiosk',use:'shop',name:'Shell Shop',footprint:box(-13,11,-33,-6)}],station({x:0,z:-15}));
+    expect(s.canopies).toHaveLength(1);
+    const c=s.canopies[0]!,under:Vec2[]=[-1,0,1].flatMap(a=>[-1,0,1].map(k=>({x:c.x+c.axis.x*a*c.length/2+c.away.x*k*c.width/2,z:c.z+c.axis.z*a*c.length/2+c.away.z*k*c.width/2})));
+    for(const p of under){
+      expect(l.buildings.some(b=>insidePolygon(p,b.footprint))).toBe(false);expect(surfaceAt(l,p.x,p.z)).toBeNull();
+      // And it is no lawn there.
+      expect(l.areas.some(a=>a.kind==='access'&&insidePolygon({x:p.x*.99+c.x*.01,z:p.z*.99+c.z*.01},a.polygon))).toBe(true);
+    }
+    expect(s.panels.some(p=>p.id.endsWith('totem'))).toBe(true);
+  });
+  it('keeps off a lawn where there is hard ground too',()=>{
+    const kiosk:Rough={id:'kiosk',use:'shop',footprint:box(-10,9,-40,-6)};
+    const {s}=canopies([kiosk],{...station({x:0,z:-15}),areas:[{kind:'paved',polygon:box(-40,-9,-34,-5)}]});
+    expect(canopies([kiosk],station({x:0,z:-15})).s.canopies[0]!.x).toBeGreaterThan(12);
+    expect(s.canopies[0]!.x).toBeLessThan(-13);
+  });
+  it('its shop is low though a small part of it is mapped by itself',()=>{
+    const l=place([{id:'shop',use:'shop',levels:2,height:6.6,footprint:box(10,24,-28,-16)},{id:'part',use:'shop',levels:2,height:6.6,footprint:box(24,29,-26,-18)}],station({x:0,z:-15}));
+    expect(drawn(l).map(t=>[t.levels,t.height])).toEqual([[1,4.2],[1,4.2]]);
+  });
+});
+
+describe('a school measured as tall as a tower',()=>{
+  const school=(more:Partial<Building>={})=>({id:'school',use:'school' as const,levels:11,height:33.6,heightSource:'reference-estimated' as const,footprint:box(0,34,-60,-35),...more});
+  it('has three storeys, unless the map says so or it stands among towers',()=>{
+    expect(righted([school()])[0]).toMatchObject({levels:3,height:9.6});
+    expect(righted([school({heightSource:'map-levels'})])[0]!.levels).toBe(11);
+    expect(righted([school(),{id:'tower',use:'office',levels:14,height:44,footprint:box(50,80,-60,-35)}])[0]!.levels).toBe(11);
+  });
+});

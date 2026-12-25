@@ -132,7 +132,7 @@ export const ROTHERHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-312.4,92.4),
       quiet:[{x:-316,z:48,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-320.5,-12.3)},when:{actor:'greasbrough-pedestrian',at:p(-309.9,47.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-319.2,5.7)},when:{actor:'greasbrough-pedestrian',at:p(-315.5,47.6)},frame:{yaw:0,pitch:28},
           state:'On Greasbrough Road.'},
         held:{pause:{kind:'stop',at:p(-317.5,27.6)},when:{actor:'greasbrough-pedestrian',at:p(-321.9,48.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

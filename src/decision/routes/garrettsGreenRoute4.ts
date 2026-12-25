@@ -66,7 +66,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
   // the car went on the pavement), and off the kerb coming out of it on to Garretts Green Lane on the way back. Pulled
   // in to the kerb on Billingsley Road (no cars parked along this stretch: room for the cyclist to pass). And kept off
   // the inside corner turning from Granby Avenue into the test centre (as routes 2 and 3).
-  shifts:[{from:p(-206.2,-335.4),to:p(-213.3,-341.6),left:-.4},{from:p(-166.5,-349),to:p(-158.2,-344),left:-.4},{from:p(-572.8,-293.1),to:p(-588.6,-312.5),left:.5},
+  shifts:[{from:p(-206.2,-335.4),to:p(-213.3,-341.6),left:-.4},{from:p(-166.5,-349),to:p(-158.2,-344),left:-.4},{from:p(-572.8,-293.1),to:p(-588.6,-312.5),left:1.5},
     {from:p(580.1,-587.6),to:p(586.4,-588),left:-.8},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
     {from:p(-205.4,-332.3),to:p(-205.8,-335.4),left:-1}],

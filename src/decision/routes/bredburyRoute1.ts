@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'lingard-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-151.7,-455.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Ashton Road lights. They are red.'}},
   // (At the line: the island hides the traffic coming round off the M60 link road until there.)
-  'interchange-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-158.5,-168.1)},when:{actor:'ring-car',at:p(-174.6,-164.9)},frame:{yaw:-50,pitch:40,shift:-4},
+  'interchange-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-161.2,-157.8)},when:{actor:'ring-car',at:p(-174.6,-164.9)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Bredbury Interchange\'s north roundabout.'}},
   'lower-bents-ahead':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(257.7,282.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Lower Bents Lane lights. They are red.'}},
@@ -214,8 +214,8 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-160,z:-165,radius:12},{x:-178,z:-166,radius:16},{x:-200,z:-150,radius:18},{x:-164,z:-110,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-149.9,-186.1)},frame:{yaw:0,pitch:22},state:'On Ashton Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-158.5,-168.1)},when:{actor:'ring-car',at:p(-174.6,-164.9)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-158.5,-168.1)},when:{actor:'ring-car',at:p(-164.4,-104.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-161.2,-157.8)},when:{actor:'ring-car',at:p(-174.6,-164.9)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-161.2,-157.8)},when:{actor:'ring-car',at:p(-164.4,-104.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -55,7 +55,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // does: the planner runs a route on 80 m past its last junction, and a turn into the car park would pass the start.)
   through:pts([[213.7,259.8],[-131,267.7],[-265,71],[-20,-530],[140,-610],[530.1,-175.6],[579.4,8.9]]),
   // Pulled in to the kerb on Howson Road, between the cars parked along it.
-  shifts:[{from:p(-115.3,-442.8),to:p(-108.2,-451.2),left:.5}],
+  shifts:[{from:p(-115.3,-442.8),to:p(-108.2,-451.2),left:1.5}],
   actors:[
     {id:'leave-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LEAVE_CAR)},
     {id:'school-emerge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SCHOOL_PEDESTRIAN)},

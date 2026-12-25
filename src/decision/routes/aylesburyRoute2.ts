@@ -63,7 +63,7 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // north-west, the arm into Smeaton Close, and the service way.
   through:pts([[-607.0,-748.6],[-618.8,-729.5],[-626.2,-670.7],[-468.7,-512.2],[-259.6,-419.8],[-144.7,-289.8],[-219.6,-19.8],[-119.7,570.2],[120.0,700.2],[185.8,659.6],[-119.7,570.2],[-219.6,-19.8],[-259.6,-419.8],[-468.7,-512.2],[-581.9,-643.9],[-618.8,-729.5],[-666.8,-774.2]]),
   // (Back into the test centre: wide of the kerb on the corner.)
-  shifts:[{from:p(-598.1,-765.7),to:p(-596.8,-769.5),left:-.6},{from:p(-634.4,-799.9),to:p(-641.5,-799.6),left:-.6}],
+  shifts:[{from:p(-238.9,16.7),to:p(-246.6,29.6),left:.35},{from:p(-598.1,-765.7),to:p(-596.8,-769.5),left:-.6},{from:p(-634.4,-799.9),to:p(-641.5,-799.6),left:-.6}],
   actors:[
     {id:'brunel-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BRUNEL_CAR)},
     // (Shown waiting at Coldharbour Way south's give way line, then pulling out round the roundabout.)
