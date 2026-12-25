@@ -15,9 +15,9 @@ function readSet(file=path.join(__dirname,'set.txt')){
       if(k==='route')s.route=v.trim();
       else if(k==='learner'||k==='car'){
         const n=k==='car'?w.shift():'learner',[x,z,heading]=w.splice(0,3).map(Number);
-        const c={id:n,x,z,heading,signal:w.find(q=>q==='left'||q==='right')??'off',reverse:w.includes('reverse')};
+        const c={id:n,x,z,heading,signal:w.find(q=>q==='left'||q==='right')??'off',reverse:w.includes('reverse'),opposite:w.includes('opposite')};
         if(k==='car')s.cars.push(c);else s.learner=c;
-      }else if(k==='person'){const [kind,x,z,heading,step]=w;s.people.push({kind,x:+x,z:+z,heading:+heading,step:+(step??.3)})}
+      }else if(k==='person'){const [kind,x,z,heading,step,...more]=w;s.people.push({kind,x:+x,z:+z,heading:+heading,step:+(step??.3),steppingOut:more.includes('out'),as:more.find(q=>q!=='out')})}
       else if(k==='light')s.lights.push({x:+w[0],z:+w[1],state:w[2]});
       else if(k==='eye'||k==='look')s[k]=w.map(Number);
       else if(k==='fov'||k==='seed')s[k]=+w[0];
@@ -46,8 +46,6 @@ async function open(browser,route,seed=1,shadows=1){
   await p.waitForFunction(()=>window.__drivingPractice.session()==='running',null,{timeout:120000});
   await p.evaluate(()=>{window.__drivingPractice.mirrorsEnabled(false);document.getElementById('hud-pause').click()});
   await p.waitForFunction(()=>window.__drivingPractice.session()==='paused');
-  // (Sun shadows: Babylon draws none with a shadow map whose own list is empty, as src/world/shadows.ts leaves it.)
-  if(shadows)await p.evaluate(()=>{const {scene}=window.__drivingPractice.stillScene(),map=scene.getLightByName('sun').getShadowGenerator()?.getShadowMap();if(map&&!map.renderList.length){map.renderList.push(scene.meshes.find(m=>m.name.startsWith('road-tarmac'))??scene.meshes[0]);for(const m of scene.materials)m.markAsDirty(63)}});
   return p;
 }
 
@@ -71,13 +69,16 @@ async function pose(p,s){
       if(!c)throw new Error('no such car: '+q.id);
       c.pose={position:{x:q.x,y:0,z:q.z},heading:rad(q.heading)};c.visible=true;c.indicating=q.signal;
     }
+    // (Who someone is drawn as: `person: walk x z heading step rb-man-5`.)
+    const modelOf=(id,child)=>people.animated?.urls[people.animated.modelFor(id,child)]?.replace(/^.*\/|\.glb$/g,'');
     let added=0;for(const id of people.ids())if(id.startsWith('still-'))people.remove(id);
     const free={adult:crowd.filter((q,i)=>!window.__crowd[i].child),child:crowd.filter((q,i)=>window.__crowd[i].child)};
     crowd.forEach((q,i)=>{const o=window.__crowd[i];for(const k of Object.keys(q))if(!(k in o))delete q[k];Object.assign(q,o);q.away=true});
     const PAVEMENT=window.__crowd.find(q=>q.kind==='walker')?.y??.12;
     for(const w of s.people){
       const child=w.kind.startsWith('child');
-      let q=free[child?'child':'adult'].shift();
+      const own=free[child?'child':'adult'],as=w.as?own.findIndex(o=>modelOf(o.id,child)===w.as):0;
+      let q=own.splice(Math.max(0,as),1)[0];
       const y=dp.surfaceAt(w.x,w.z)==='carriageway'?0:PAVEMENT,h=rad(w.heading),D=10+w.step,speed=1.3,dx=Math.sin(h),dz=-Math.cos(h);
       if(!q){
         // (A place with few people of its own, as the car park: someone added.)
@@ -117,14 +118,25 @@ async function shoot(p,out,scale=2){
   await p.screenshot({path:out,type:'jpeg',quality:92,timeout:120000});
 }
 
-module.exports={readSet,launch,open,pose,built,shoot};
+/** How many vehicles are whole in the picture, parked ones too, and those cut off at its edge near by. */
+async function vehicles(p,s){
+  return p.evaluate(s=>{
+    const rad=d=>d*Math.PI/180,L=s.learner,h=rad(L.heading),[ex,ey,ez]=s.eye,[lx,ly,lz]=s.look,v=[lx-ex,ly-ey,lz-ez],n=Math.hypot(...v),F=v.map(q=>q/n),m=Math.hypot(F[0],F[2]),R=[-F[2]/m,0,F[0]/m],U=[R[1]*F[2]-R[2]*F[1],R[2]*F[0]-R[0]*F[2],R[0]*F[1]-R[1]*F[0]],t=Math.tan(rad((s.fov??44)/2));
+    const inside=(x,z,y)=>{const dx=x-L.x,dz=z-L.z,q=[dx*Math.cos(h)+dz*Math.sin(h)-ex,y-ey,-(dx*Math.sin(h)-dz*Math.cos(h))-ez],d=F[0]*q[0]+F[1]*q[1]+F[2]*q[2];return d>.5&&d<90&&Math.abs(R[0]*q[0]+R[2]*q[2])<=d*t&&Math.abs(U[0]*q[0]+U[1]*q[1]+U[2]*q[2])<=d*t*16/9};
+    const all=[...s.cars.map(c=>({x:c.x,z:c.z,h:rad(c.heading),l:/-[01]$/.test(c.id)?5.5:/-[23]$/.test(c.id)?.9:2.15})),...window.__drivingPractice.stillScene().parked.map(c=>({x:c.x,z:c.z,h:c.heading??0,l:2.1}))];
+    let whole=0,cut=0;for(const c of all){const k=[-1,1].filter(a=>inside(c.x+Math.sin(c.h)*c.l*a,c.z-Math.cos(c.h)*c.l*a,.5)).length;if(k===2)whole++;else if(k===1&&Math.hypot(c.x-L.x,c.z-L.z)<30)cut++}
+    return {whole,cut};
+  },s);
+}
+
+module.exports={vehicles,readSet,launch,open,pose,built,shoot};
 if(require.main===module)(async()=>{
   const [,,dir,...names]=process.argv,b=await launch();
   fs.mkdirSync(dir,{recursive:true});
   for(const s of readSet().filter(s=>!names.length||names.some(n=>s.name.toLowerCase().includes(n.toLowerCase())))){
     const p=await open(b,s.route,s.seed);
     await pose(p,s);await built(p);await shoot(p,path.join(dir,`${s.name}.jpg`));
-    console.log(s.name);await p.close();
+    const n=await vehicles(p,s);console.log(`${s.name}: ${n.whole} vehicles whole in the picture${n.cut?`, ${n.cut} cut off at the edge`:''}`);await p.close();
   }
   await b.close();
 })().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit(1)});
