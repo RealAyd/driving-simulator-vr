@@ -53,4 +53,10 @@ describe('An everyday car meeting the learner\'s car',()=>{
     expect(r.gap).toBeGreaterThan(.3);
     expect(r.slowest).toBeGreaterThan(1);
   },120_000);
+  // Knaresborough 1, York Road: past the split it came back to the middle of its half at once, its nose swinging round at the learner's car.
+  it('stays out past a split until it is by',async()=>{
+    const r=await meet('knaresborough-1',{x:421,z:-516.8},0,'york-road-634101674',12,3);
+    expect(r.by).toBe(true);
+    expect(r.gap).toBeGreaterThan(.32);
+  },120_000);
 });
