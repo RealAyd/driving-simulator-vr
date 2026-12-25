@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'appin-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1162.2,220.5)},when:{actor:'appin-mini-car',at:p(-1147.6,200.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
-  'halbeath-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-577.0,-83.7)},lights:'red',panel:'right',when:{actor:'halbeath-crossing-pedestrian',at:p(-540.3,-104.7)},frame:{yaw:0,pitch:44,shift:4},
+  'halbeath-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-568.9,-87.8)},lights:'red',panel:'right',when:{actor:'halbeath-crossing-pedestrian',at:p(-539.6,-103.3)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Halbeath Road, the crossing just ahead.'}},
   'halbeath-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(185.1,-261.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Halbeath Road. They are red.'}},

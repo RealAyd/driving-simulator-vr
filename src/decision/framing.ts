@@ -85,6 +85,8 @@ const CLOSER=[1,.7,.5],CLOSER_COST=[0,.3,.6];
 const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3;
 /** The sky line this far down the free part of the picture at least (a share of its height), and what a picture without costs. */
 const SKY=.08,SKY_COST=7;
+/** The camera keeps this far from the sides and the roof of a vehicle (metres). */
+const AGAINST=.5;
 /** What stands this near the camera fills the picture (metres). */
 const NEAR_LENS=5.5;
 /** A post this near the camera (metres) is a bar across the picture; what it costs from half that near, and the heights it is looked for at. */
@@ -189,6 +191,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(extra.length)c+=extra.filter(p=>!inside(onScreen(e,look,p,lens),free)).length/extra.length*1.5;
     if(c>=most)return Infinity;
     if(solid.some(t=>{const u=Math.cos(t.heading),s=Math.sin(t.heading),dx=e.x-t.x,dz=e.z-t.z;return Math.abs(dx*u+dz*s)<t.halfWidth+.6&&Math.abs(-dx*s+dz*u)<t.halfDepth+.6&&e.y<t.height&&e.y>t.from-.5}))return Infinity;
+    // (Nor inside a bus standing behind, or up against it.)
+    if(small.some(t=>{const u=Math.cos(t.heading),s=Math.sin(t.heading),dx=e.x-t.x,dz=e.z-t.z;return Math.abs(dx*u+dz*s)<t.halfWidth+AGAINST&&Math.abs(-dx*s+dz*u)<t.halfDepth+AGAINST&&e.y<t.height+AGAINST&&e.y>t.from-AGAINST}))return Infinity;
     if(car.filter((p,i)=>i%2===0&&hidden(e,{...p,y:.5},solid)).length>1||hidden(e,{x:0,y:1.2,z:0},solid))return Infinity;
     // Behind the learner's own car, or behind a building: not seen.
     const mid=onScreen(e,look,middle,lens),low=onScreen(e,look,{x:at.x,y:foot,z:at.z},lens);

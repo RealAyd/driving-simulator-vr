@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'alverton-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(29.0,21.4)},when:{actor:'alverton-zebra-pedestrian',at:p(76.8,4.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'alverton-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(46.5,17.2)},when:{actor:'alverton-zebra-pedestrian',at:p(77.9,8.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Alverton Road, the crossing just ahead.'}},
   'alverton-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-284.7,139.7)},when:{actor:'alverton-mini-car',at:p(-317.3,147.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -163,13 +163,13 @@ export const PENZANCE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The white car from ahead was turning right, round the mini-roundabout and across in front of you. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
+          explain:'Give way: the white car from ahead was turning right, round in front of you.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

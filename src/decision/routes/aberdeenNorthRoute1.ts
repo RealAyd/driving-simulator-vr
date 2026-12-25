@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the units on the corner hide Broadfold Road to the right until there.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(75.5,14.2)},when:{actor:'broadfold-car',at:p(112.3,18.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Cloverhill Road, at the edge of Broadfold Road.'}},
-  'ellon-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(368.2,7.4)},lights:'red',when:{actor:'ellon-pedestrian',at:p(384,-40.8)},frame:{yaw:0,pitch:52,shift:-6},
+  'ellon-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(373.1,-9.7)},lights:'red',when:{actor:'ellon-pedestrian',at:p(384,-40.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Ellon Road. The lights are red.'}},
   // (At the line: the roundabout's north side, where the blue car comes round, is in view only close in.)
   'scotstown-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-522.8,-390.2)},when:{actor:'ring-car',at:p(-549.2,-402.4)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the crossing on Scotstown Road. The lights are red.'}},
   'ellon-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(233.1,386.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Ellon Road lights on North Donside Road. They are red.'}},
-  'cloverhill-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(104,14.9)},when:{actor:'mouth-pedestrian',at:p(80.9,9.4)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+  'cloverhill-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(94.6,12.1)},when:{actor:'mouth-pedestrian',at:p(80.9,9.4)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Cloverhill Road.'}}
 };
 
@@ -527,9 +527,9 @@ export const ABERDEEN_NORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:82,z:9,radius:16},{x:104,z:15,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(117.7,20.8)},frame:{yaw:0,pitch:22},state:'On Broadfold Road at 30 mph, Cloverhill Road ahead on the left.'},
-        mouth:{pause:{kind:'stop',at:p(104,14.9)},when:{actor:'mouth-pedestrian',at:p(80.9,9.4)},frame:{yaw:10,pitch:30},
+        mouth:{pause:{kind:'stop',at:p(94.6,12.1)},when:{actor:'mouth-pedestrian',at:p(80.9,9.4)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Cloverhill Road.'},
-        clear:{pause:{kind:'stop',at:p(104,14.9)},when:{actor:'mouth-pedestrian',at:p(72.6,5.8)},frame:{yaw:10,pitch:30},
+        clear:{pause:{kind:'stop',at:p(94.6,12.1)},when:{actor:'mouth-pedestrian',at:p(72.6,5.8)},frame:{yaw:10,pitch:30},
           state:'Still waiting to turn left.'}
       },
       stages:[
