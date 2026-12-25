@@ -1,3 +1,4 @@
+import {packed} from './packed';
 import {GROUND_BEHIND} from './groundAreas';
 import {
   Color3,CreateBox,CreateCylinder,CreateDisc,CreateGround,CreateRibbon,CreateSphere,DynamicTexture,Mesh,DirectionalLight,HemisphericLight,StandardMaterial,TransformNode,Vector3,
@@ -6,18 +7,18 @@ import {
 import {degToRad,type Location,type Road,type Vec2} from '../contracts';
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {QualityProfile} from '../engine/quality';
-import {ISLAND_KERB,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
+import {ISLAND_KERB,pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {PAINT,roadMarks} from './mouthMarks';
-import {junctionMouths,mouthLane,mouthLineBack,mouthPoint,schoolFrontages,triangleFinder} from './junctionControls';
-import {layoutRoundabouts,splitterMarks,standingBollards} from './roundaboutLayout';
+import {paintSteps,type Marking} from './roadPaint';
+import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
 import {buildSea,seaGround,type Sea} from './sea';
 import type {Terrain} from './terrain';
 import {CellStream,type StreamRange} from './cellStream';
 import {carParkMarkings} from './carParkMesh';
 import {roadWords} from './roadWords';
+import {all,type Steps} from './steps';
 
 export interface BuiltWorld{
   root:TransformNode;
@@ -34,7 +35,7 @@ export interface BuiltWorld{
 const GROUND_MARGIN=900;
 
 /** Cell size for a large area's roads (metres). */
-const ROAD_CELL=200;
+const ROAD_CELL=300;
 
 /** The longest piece of road laid on real ground (metres). */
 const ON_TERRAIN=2;
@@ -50,24 +51,6 @@ function material(scene:Scene,name:string,color:Color3,specular=.05):StandardMat
   m.diffuseColor=color;
   m.specularColor=new Color3(specular,specular,specular);
   return m;
-}
-
-/** Dashed or solid line markings laid along a centreline offset (not yet parented). */
-function markings(scene:Scene,road:Road,offset:number,dash:number,gap:number,width:number,y:number):Mesh[]{
-  const out:Mesh[]=[];
-  const end=road.centreline.at(-1)!;
-  const total=sampleRoad(road,end.x,end.z).along;
-  // Solid lines are laid in short pieces so they follow curves.
-  const piece=gap>0?dash:1,step=gap>0?dash+gap:1;
-  for(let s=offset===0?road.markings.centreFrom:0;s<total;s+=step){
-    const l=Math.min(piece,total-s);
-    const p=pointAtAlong(road,s+l/2);
-    const line=CreateGround(`marking-${road.id}-${offset}-${s.toFixed(1)}`,{width,height:l+(gap>0?0:.05)},scene);
-    line.position.set(p.x+(-p.direction.z)*offset,y,p.z+p.direction.x*offset);
-    line.rotation.y=rotationYFromHeading(Math.atan2(p.direction.x,-p.direction.z));
-    out.push(line);
-  }
-  return out;
 }
 
 /**
@@ -105,14 +88,38 @@ class GroundMeshes{
       const mesh=new Mesh(`${name}-${part}`,scene),data=new VertexData();
       // (Texture places are given with the others' (mapWorldUVs): meshes merged must all have them.)
       data.positions=d.positions;data.normals=d.normals;data.indices=d.indices;data.uvs=new Array(d.positions.length/3*2).fill(0);
-      data.applyToMesh(mesh);mesh.parent=parent;
+      packed(data).applyToMesh(mesh);mesh.parent=parent;
       return [part,mesh];
     });
   }
 }
 
+/** Strokes of paint gathered per material, a flat rectangle each, as one mesh. (A mesh for each stroke, merged afterwards, was most
+ * of the time a town's roads took: it has thousands.) */
+export class Strokes{
+  private readonly of=new Map<StandardMaterial,{name:string;positions:number[];normals:number[];indices:number[];uvs:number[]}>();
+  constructor(private readonly scene:Scene,private readonly parent:TransformNode){}
+  add(name:string,{a,b,width}:Marking['strokes'][number],y:number,mat:StandardMaterial):void{
+    let m=this.of.get(mat);
+    if(!m)this.of.set(mat,m={name,positions:[],normals:[],indices:[],uvs:[]});
+    const n=m.positions.length/3,l=Math.hypot(b.x-a.x,b.z-a.z),x=(b.z-a.z)/l*width/2,z=-(b.x-a.x)/l*width/2;
+    for(const [p,k,v] of [[a,1,1],[b,1,0]] as const)for(const side of [1,-1]){m.positions.push(p.x+x*side*k,y,p.z+z*side*k);m.normals.push(0,1,0);m.uvs.push((side+1)/2,v)}
+    m.indices.push(n+3,n+1,n,n+2,n+3,n);
+  }
+  /** What there is so far, as meshes for `add`. */
+  into(add:(mat:StandardMaterial,...meshes:Mesh[])=>void):void{
+    for(const [mat,d] of this.of){
+      const mesh=new Mesh(d.name,this.scene),data=new VertexData();
+      data.positions=d.positions;data.normals=d.normals;data.indices=d.indices;data.uvs=d.uvs;
+      data.applyToMesh(mesh);mesh.parent=this.parent;add(mat,mesh);
+    }
+    this.of.clear();
+  }
+}
+
 /** With `stream` (a large area), the roads are built only near the car, in cells (BuiltWorld.roads). */
-export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,terrain:Terrain|null=null,stream:StreamRange|null=null,sea:Sea|null=null):BuiltWorld{
+export const buildWorld=(...of:Parameters<typeof worldSteps>):BuiltWorld=>all(worldSteps(...of));
+export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile,terrain:Terrain|null=null,stream:StreamRange|null=null,sea:Sea|null=null):Steps<BuiltWorld>{
   scene.clearColor.set(SKY.r,SKY.g,SKY.b,1);
   // Light haze: distant houses fade into the sky rather than ending against it (mirrors included).
   scene.fogMode=Scene.FOGMODE_LINEAR;
@@ -193,49 +200,25 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     for(const m of meshes)m.material=mat;
     byMaterial.set(mat,[...(byMaterial.get(mat)??[]),...meshes]);
   };
-  const inJunction=(x:number,z:number,extra=0)=>location.junctions.some(j=>Math.hypot(x-j.position.x,z-j.position.z)<=j.radius+extra);
-
-  const mouths=junctionMouths(location);
-  const throughTriangle=triangleFinder(location,mouths);
+  // All the paint on the roads (roadPaint.ts), a flat piece for each stroke.
+  const roadPaint=yield* paintSteps(location);
+  yield;
+  const strokes=(m:Marking,mat:StandardMaterial,paint:Strokes,inCell:((x:number,z:number)=>boolean)|null=null)=>m.strokes.forEach((s,i)=>{
+    if(Math.hypot(s.b.x-s.a.x,s.b.z-s.a.z)<.05||inCell&&!inCell((s.a.x+s.b.x)/2,(s.a.z+s.b.z)/2))return;
+    paint.add(`${m.id}-${i}`,s,m.y,mat);
+  });
   // Each road's carriageway, pavements, kerbs and lines (into `add`); in a large area, only what is in one cell.
   // (On real ground, in pieces short enough to follow it.)
   const roadGround=new RoadGround(location),materialOf:Record<GroundPart,StandardMaterial>={tarmac,pavement,kerb,grass},longest=terrain?ON_TERRAIN:undefined;
-  const drawRoad=(road:Road,ground:GroundMeshes,add:(mat:StandardMaterial,...meshes:Mesh[])=>void,inCell:((x:number,z:number)=>boolean)|null=null)=>{
-    const half=roadHalfWidth(road);
-    const y=road.surfaceHeight;
+  const drawRoad=(road:Road,ground:GroundMeshes,paint:Strokes,inCell:((x:number,z:number)=>boolean)|null=null)=>{
     ground.add(roadGround.of(road,inCell,longest));
-    const lineY=y+.006;
-    // The centre zig-zags of a zebra crossing replace the centre line there.
-    const zigzagged=(x:number,z:number)=>location.crossings.some(c=>{
-      if(c.roadId!==road.id||c.zigzagMarks===0)return false;
-      return Math.abs(sampleRoad(road,x,z).along-c.along)<c.width/2+c.giveWayOffset+.3+c.zigzagMarks*2+.5;
-    });
-    // (Nor through a give way triangle, nor down the middle of a painted island.)
-    const islands=layoutRoundabouts(location).splitters.filter(p=>p.road===road).map(p=>[Math.min(p.noseAlong,p.tailAlong),Math.max(p.noseAlong,p.tailAlong)] as const);
-    const painted=(line:Mesh,offset:number,long:number)=>{
-      const {x,z}=line.position;
-      if(offset===0&&islands.length){const s=sampleRoad(road,x,z).along;if(islands.some(([a,b])=>s+long/2>a&&s-long/2<b))return true}
-      const r=line.rotation.y,ux=Math.sin(r)*long/2,uz=Math.cos(r)*long/2;
-      return throughTriangle({x:x-ux,z:z-uz},{x:x+ux,z:z+uz});
-    };
-    const lines=(offset:number,dash:number,gap:number,width:number)=>{
-      for(const line of markings(scene,road,offset,dash,gap,width,lineY))
-        if(inJunction(line.position.x,line.position.z,.5)||onOtherCarriageway(location,line.position.x,line.position.z,road.id)
-          ||(offset===0&&zigzagged(line.position.x,line.position.z))||painted(line,offset,gap>0?dash:1)||(inCell&&!inCell(line.position.x,line.position.z)))line.dispose();
-        else{line.parent=root;add(white,line)}
-    };
-    // A one-way road of two lanes or more (a roundabout's ring, a slip road): lane lines between its lanes (diagram
-    // 1005: short dashes, long gaps); no centre line.
-    if(road.oneway&&road.lanes.count>=2)for(let k=1;k<road.lanes.count;k++)lines(-half+k*road.lanes.width,2,4,.1);
-    else if(road.markings.centre==='dashed')lines(0,3,6,.1);   // UK centre/lane line: short dash, long gap
-    else if(road.markings.centre==='hazard')lines(0,6,3,.15);  // hazard warning line
-    else if(road.markings.centre==='solid')lines(0,0,0,.1);
-    if(road.markings.edges)for(const side of [-1,1])lines(side*(half-.2),0,0,.1);
+    strokes(roadPaint.laneLines(road),white,paint,inCell);
   };
   let roads:CellStream|null=null;
   if(!stream){
-    const laid=new GroundMeshes();
-    for(const road of location.roads)drawRoad(road,laid,add);
+    const laid=new GroundMeshes(),paint=new Strokes(scene,root);
+    for(const road of location.roads){drawRoad(road,laid,paint);yield}
+    paint.into(add);
     for(const [part,mesh] of laid.meshes(scene,'roads',root))add(materialOf[part],mesh);
   }
   else{
@@ -251,9 +234,10 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
       // (A step for each road in the cell, and one for each material's merged mesh.)
       const [i,j]=key.split(',').map(Number) as [number,number];
       const inCell=(x:number,z:number)=>Math.floor(x/ROAD_CELL)===i&&Math.floor(z/ROAD_CELL)===j;
-      const cell=new Map<StandardMaterial,Mesh[]>(),laid=new GroundMeshes();
+      const cell=new Map<StandardMaterial,Mesh[]>(),laid=new GroundMeshes(),paint=new Strokes(scene,root);
       const into=(mat:StandardMaterial,...meshes:Mesh[])=>{for(const m of meshes)m.material=mat;cell.set(mat,[...(cell.get(mat)??[]),...meshes])};
-      for(const b of boxes)if(i>=b.i0&&i<=b.i1&&j>=b.j0&&j<=b.j1){drawRoad(b.road,laid,into,inCell);yield}
+      for(const b of boxes)if(i>=b.i0&&i<=b.i1&&j>=b.j0&&j<=b.j1){drawRoad(b.road,laid,paint,inCell);yield}
+      paint.into(into);
       for(const [part,mesh] of laid.meshes(scene,`roads-${key}`,root))into(materialOf[part],mesh);
       const out:Mesh[]=[];
       for(const [mat,meshes] of cell){
@@ -273,7 +257,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // A car park's bay lines (with the road paint) and the signs painted in blue badge bays.
   {const cp=carParkMarkings(scene,location);for(const m of [...cp.lines,...cp.signs])m.parent=root;add(white,...cp.lines)}
 
-  // Mini-roundabouts: junction surface and the pavement round it, painted disc, give-way lines on each entry.
+  // Mini-roundabouts: junction surface and the pavement round it, painted disc.
   const laidOnce=new GroundMeshes();
   for(const j of location.junctions){
     laidOnce.add(roadGround.round(j));
@@ -287,40 +271,13 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     disc.position.set(j.position.x,.012,j.position.z);
     disc.parent=root;
     add(white,disc);
-    for(const stop of waysIn(location,j)){
-      const {road}=stop,half=roadHalfWidth(road);
-      const heading=Math.atan2(stop.direction.x,-stop.direction.z);
-      const rx=-stop.direction.z,rz=stop.direction.x;
-      // Two-way roads: only the half carrying traffic into the junction (left of travel).
-      const to=road.oneway?half:0;
-      for(const row of [-.15,-.55])for(let lateral=-half+.1;lateral<to-.3;lateral+=.9){
-        const dash=CreateGround(`${j.id}-${road.id}-giveway-${row}-${lateral.toFixed(1)}`,{width:.6,height:.2},scene);
-        dash.position.set(stop.x+rx*(lateral+.3)+stop.direction.x*row,.012,stop.z+rz*(lateral+.3)+stop.direction.z*row);
-        dash.rotation.y=rotationYFromHeading(heading);
-        dash.parent=root;
-        add(white,dash);
-      }
-    }
   }
 
   // Roundabouts bigger than a mini (roundaboutLayout.ts): the central island, a kerb round grass raised a kerb's height
-  // above the road; splitters painted between the way in and the way out (white edges, diagonal hatching), with a
-  // white bollard at the nose of each splitter island (its keep-left sign is in the sign plan).
+  // above the road, and a white bollard at the nose of each splitter island (its keep-left sign is in the sign plan).
   const roundabouts=layoutRoundabouts(location);
   for(const i of roundabouts.islands)laidOnce.add(roadGround.island(i,ISLAND_KERB));
   for(const [part,mesh] of laidOnce.meshes(scene,'roundabouts',root))add(materialOf[part],mesh);
-  const paintLine=(name:string,a:{x:number;z:number},b:{x:number;z:number},width:number,y:number)=>{
-    const l=Math.hypot(b.x-a.x,b.z-a.z);
-    if(l<.05)return;
-    const line=CreateGround(name,{width,height:l},scene);
-    line.position.set((a.x+b.x)/2,y,(a.z+b.z)/2);
-    line.rotation.y=rotationYFromHeading(Math.atan2(b.x-a.x,-(b.z-a.z)));
-    line.parent=root;
-    add(white,line);
-  };
-  for(const sp of roundabouts.splitters){
-    splitterMarks(sp).forEach(({a,b,width},k)=>paintLine(`${sp.id}-${k}`,a,b,width,sp.y+.007));
-  }
   for(const b of standingBollards(location,roundabouts)){
     const bollard=CreateCylinder(b.id,{diameter:.4,height:.75,tessellation:12},scene);
     bollard.position.set(b.at.x,b.y+.375,b.at.z);
@@ -328,60 +285,23 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     add(white,bollard);
   }
 
-  // Zebra crossings: stripes parallel to traffic, broken give-way lines on
-  // both approaches and Belisha beacons on each pavement.
+  // Zebra crossings: Belisha beacons on each pavement.
   const black=material(scene,'beacon-black',new Color3(.05,.05,.05));
   const amber=material(scene,'beacon-amber',new Color3(1,.6,.1));
   amber.emissiveColor=new Color3(.9,.5,.05);
-  const marks=roadMarks(location,mouths);
   for(const crossing of location.crossings){
+    if(crossing.kind!=='zebra')continue;
     const road=location.roads.find(r=>r.id===crossing.roadId)!;
     const half=roadHalfWidth(road);
     const at=pointAtAlong(road,crossing.along);
     const heading=Math.atan2(at.direction.x,-at.direction.z);
     const rx=-at.direction.z,rz=at.direction.x; // right of travel
-    const y=road.surfaceHeight+.008;
     const place=(mesh:Mesh,lateral:number,alongOffset:number,h:number)=>{
       mesh.position.set(at.x+rx*lateral+at.direction.x*alongOffset,h,at.z+rz*lateral+at.direction.z*alongOffset);
       mesh.rotation.y=rotationYFromHeading(heading);
       mesh.parent=root;
     };
-    if(crossing.kind==='signal'){
-      // Studs along both edges and a stop line on each approach; the lights are not simulated yet.
-      for(const edge of [-1,1])for(let lateral=-half+.3;lateral<half;lateral+=.8){
-        const stud=CreateGround(`${crossing.id}-stud-${edge}-${lateral.toFixed(1)}`,{width:.12,height:.12},scene);
-        place(stud,lateral,edge*crossing.width/2,y);
-        add(kerb,stud);
-      }
-      for(const side of crossing.line===false?[]:[-1,1]){
-        // Traffic towards the crossing from this side drives on its left: side −1 (behind) uses the left half.
-        const from=side<0?-half:0,to=side<0?0:half;
-        const line=CreateGround(`${crossing.id}-stop-${side}`,{width:to-from-.2,height:.3},scene);
-        place(line,(from+to)/2,side*(crossing.width/2+crossing.giveWayOffset),y);
-        add(white,line);
-      }
-      continue;
-    }
-    for(let lateral=-half+.3;lateral<half;lateral+=1.2){
-      const stripe=CreateGround(`${crossing.id}-stripe-${lateral.toFixed(1)}`,{width:.6,height:crossing.width},scene);
-      stripe.material=white;
-      place(stripe,lateral+.3,0,y);
-    }
     for(const side of [-1,1]){
-      const offset=side*(crossing.width/2+crossing.giveWayOffset);
-      for(let lateral=-half+.25;lateral<half-.2;lateral+=.9){
-        const dash=CreateGround(`${crossing.id}-giveway-${side}-${lateral.toFixed(1)}`,{width:.6,height:.2},scene);
-        dash.material=white;
-        place(dash,lateral+.3,offset,y);
-      }
-      // Zig-zags: from just beyond the give-way line, along both kerbs and the centre line.
-      for(const {a:p,b:q,name} of marks.zigzags.get(`${crossing.id}|${side}`)??[]){
-        const mark=CreateGround(`${crossing.id}-zigzag-${side}-${name}`,{width:.1,height:Math.hypot(q.x-p.x,q.z-p.z)},scene);
-        mark.position.set((p.x+q.x)/2,y,(p.z+q.z)/2);
-        mark.rotation.y=rotationYFromHeading(Math.atan2(q.x-p.x,-(q.z-p.z)));
-        mark.parent=root;
-        add(white,mark);
-      }
       const poleLateral=side*(half+.5);
       const pole=CreateCylinder(`${crossing.id}-beacon-pole-${side}`,{height:2.6,diameter:.1},scene);
       pole.material=black;
@@ -392,14 +312,9 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     }
   }
 
-  // ---- Junction mouths: give way lines (and the triangle before them), or a STOP line and STOP on the road;
-  // outside schools, yellow zig-zags and SCHOOL KEEP CLEAR (junctionControls.ts) ----
+  // ---- The paint but the lines along the roads: crossings, junctions, roundabouts, outside schools (yellow) ----
   const yellow=material(scene,'road-yellow',new Color3(.95,.78,.12));
   paintOnRoad(yellow);
-  const paint=(name:string,w:number,h:number,p:{x:number;z:number},heading:number,y:number,mat:StandardMaterial)=>{
-    const g=CreateGround(name,{width:w,height:h},scene);
-    g.position.set(p.x,y,p.z);g.rotation.y=rotationYFromHeading(heading);g.parent=root;add(mat,g);
-  };
   const legends=new Map<string,StandardMaterial>();
   /** Words painted on the road (STOP, SCHOOL KEEP CLEAR), tall and narrow as UK road legends are, read on approach. */
   const legend=(text:string,colour:string,p:{x:number;z:number},heading:number,y:number,w:number,h:number)=>{
@@ -423,38 +338,17 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     const g=roadWords(`legend-${text}-${p.x.toFixed(1)}`,{width:w,height:h},p,heading,y,scene);
     g.parent=root;g.material=mat;
   };
-  for(const m of mouths){
-    const own=marks.mouths.get(m);
-    if(!own)continue;
-    const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013;
-    const c0=mouthPoint(m,0,0),heading=Math.atan2(c0.dir.x,-c0.dir.z);
-    /** A painted line from `a` to `b`. */
-    const stroke=(name:string,a:Vec2,b:Vec2,width:number)=>paint(name,width,Math.hypot(b.x-a.x,b.z-a.z),{x:(a.x+b.x)/2,z:(a.z+b.z)/2},Math.atan2(b.x-a.x,-(b.z-a.z)),y,white);
-    if(m.kind==='stop'){
-      own.lines.forEach(([a,b],i)=>stroke(`${m.id}-stop-line-${i}`,a,b,PAINT.stop));
-      const middle=(from+to)/2;
-      legend('STOP','#f4f4f0',mouthPoint(m,4.5+mouthLineBack(m,middle),middle),heading,y+.001,Math.min(2.2,to-from-.4),2.8);
-      continue;
-    }
-    // Two rows of broken lines across the lane, along the edge of the road it gives way to, then in each lane the
-    // triangle a few metres back, its point towards the driver approaching (diagrams 1003 and 1023).
-    own.lines.forEach(([a,b],i)=>stroke(`${m.id}-gw-${i}`,a,b,PAINT.giveWay));
-    for(const [apex,left,right] of own.triangles){
-      ([[apex,left],[apex,right],[left,right]] as const).forEach(([a,b],i)=>stroke(`${m.id}-tri-${apex.x.toFixed(1)}-${i}`,a,b,PAINT.triangle));
-    }
+  const paint=new Strokes(scene,root);
+  yield;
+  for(const m of roadPaint.markings){
+    // (The lines at lights are drawn with the lights, but for a crossing's own; the bays' with the car park.)
+    if(m.kind==='bay'||m.kind==='lights'&&!m.id.endsWith('-lines'))continue;
+    strokes(m,m.kind==='school'?yellow:m.kind==='crossing'?kerb:white,paint);
+    if(m.words)legend(m.words.text,m.words.text==='STOP'?'#f4f4f0':'#f2c21e',m.words.at,m.words.heading,m.y,m.words.width,m.words.height);
   }
-  for(const f of schoolFrontages(location)){
-    if(f.bare)continue;
-    const half=roadHalfWidth(f.road),y=f.road.surfaceHeight+.012,off=f.side*(half-.35);
-    const at=(along:number,lat:number)=>{const p=pointAtAlong(f.road,along);return {x:p.x-p.direction.z*lat,z:p.z+p.direction.x*lat,h:Math.atan2(p.direction.x,-p.direction.z)}};
-    // Zig-zags: 1 m legs, 0.4 m across, along the kerb.
-    for(let s=f.along-f.length/2,k=0;s<f.along+f.length/2;s+=1,k++){
-      const a=at(s,off+(k%2?.2:-.2)*f.side),b=at(s+1,off+(k%2?-.2:.2)*f.side);
-      paint(`${f.id}-zz-${k}`,.1,Math.hypot(b.x-a.x,b.z-a.z),{x:(a.x+b.x)/2,z:(a.z+b.z)/2},Math.atan2(b.x-a.x,-(b.z-a.z)),y,yellow);
-    }
-    const mid=at(f.along,off-f.side*1.1);
-    legend('SCHOOL KEEP CLEAR','#f2c21e',mid,mid.h+(f.side>0?Math.PI:0),y+.001,1.6,6);
-  }
+
+  paint.into(add);
+  yield;
 
   // Bridges over the road.
   const bridges=bridgeMeshes(scene,location);
@@ -495,6 +389,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
 
   // One draw call per material for everything static.
   for(const [mat,meshes] of byMaterial){
+    yield;
     const kind=surfaceOf.get(mat);
     if(meshes.length<2){if(kind)for(const m of meshes)mapWorldUVs(m,kind);continue}
     const merged=Mesh.MergeMeshes(meshes,true,true);

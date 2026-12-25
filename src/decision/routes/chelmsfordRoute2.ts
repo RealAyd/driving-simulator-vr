@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts); Primrose Hill keeps a third:
  * someone crossing the end of it, then a car coming along Rainsford Road, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-90.6,981.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-91.2,982.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights at the end of Cromar Way. They are red.'}},
   'primrose-emerge':{first:'approach',second:'pedestrian',place:{pause:{kind:'moving',at:p(191.7,-26.8)},when:{actor:'primrose-pedestrian',at:p(174,-33.3)},panel:'right',frame:{yaw:0,pitch:30},
     state:'Approaching the end of Primrose Hill. Someone is crossing it.'}},
@@ -57,7 +57,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Cromar Way.
   through:pts([[23,721],[-86,-115],[-802,-555],[-539,-1066],[128,-985],[156,-577],[3,755],[148,1151]]),
   // Pulled in to the kerb on Melbourne Avenue, past Pines Road.
-  shifts:[{from:p(-756.3,-1024.2),to:p(-741.3,-1025.4),left:1.05}],
+  shifts:[{from:p(-756.3,-1024.2),to:p(-745.3,-1025.4),left:1.3}],
   actors:[
     // Crossing the end of Primrose Hill, left to right, as the car comes to turn out of it.
     {id:'primrose-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[171.8,-29.2],[177.4,-39.6]])},
@@ -83,7 +83,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-112.5,916.5),
       quiet:[{x:-125,z:950,radius:32}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-90.6,981.9)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the lights at the end of Cromar Way.'},
+        approach:{pause:{kind:'moving',at:p(-91.2,982.7)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the lights at the end of Cromar Way.'},
         line:{pause:{kind:'stop',at:p(-107.1,967.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-107.1,967.5)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -135,7 +135,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'primrose-emerge',
       turn:'left',
-      title:'Emerging, left turn, pedestrian crossing',
+      title:'Emerging, left turn, someone crossing',
       where:'Primrose Hill, left on to Rainsford Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(276.5,25.9),
@@ -286,12 +286,12 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-870,-1007.9),
       starts:[{actor:'melbourne-car',at:p(-920.6,-995.9),delay:0}],
-      endAt:p(-741.3,-1025.4),
+      endAt:p(-745.3,-1025.4),
       selfCancel:false,
       quiet:[{x:-754,z:-1025,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-840.7,-1014.1)},frame:{yaw:15,pitch:28},state:'On Melbourne Avenue, Pines Road ahead on the left, a car behind.'},
-        stopped:{pause:{kind:'stop',at:p(-741.3,-1025.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-840.7,-1014.1)},frame:{yaw:15,pitch:28},state:'On Melbourne Avenue, Pines Road ahead on the right, a car behind.'},
+        stopped:{pause:{kind:'stop',at:p(-745.3,-1025.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -309,7 +309,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are turning right: to pull in on the left, signal left.'}},
             {kind:'before',id:'signal-junction',action:'signal-left',needs:['stop-past-junction','stop-at-junction'],any:true,fault:{level:'minor',heading:'Signals - timed',title:'Signal could be misread',
-              message:'With Pines Road just ahead on the left, a left signal given now looks like a turn into it. Choose your place first, then signal once past the junction.'}}
+              message:'A signal given before Pines Road tells the grey car you are stopping sooner than you are. Choose your place first, then signal once past the junction.'}}
           ],
           accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
           next:{then:'stopped'},
@@ -343,15 +343,15 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Melbourne Avenue, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-741.3,-1025.4),
+      instructAt:p(-745.3,-1025.4),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'melbourne-car',at:p(-920.6,-995.9),delay:0}],
       endAt:p(-672.4,-1035.4),
       quiet:[{x:-741,z:-1025,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(-741.3,-1025.4)},when:{actor:'melbourne-car',at:p(-768.8,-1022.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-745.3,-1025.4)},when:{actor:'melbourne-car',at:p(-768.8,-1022.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-741.3,-1025.4)},when:{actor:'melbourne-car',at:p(-698.6,-1030.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-745.3,-1025.4)},when:{actor:'melbourne-car',at:p(-698.6,-1030.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

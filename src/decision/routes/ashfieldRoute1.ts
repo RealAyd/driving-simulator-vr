@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'hamilton-mini-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(345.0,583.2)},when:{actor:'hamilton-mini-left-car',at:p(361.8,608.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'sherwood-way-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(760.9,257.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'sherwood-way-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(763.2,259.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Hamilton Road. They are red.'}},
   'hamilton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(957.9,72.0)},when:{actor:'hamilton-roundabout-car',at:p(980.5,77.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -176,9 +176,9 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(802.9,210.8),
       quiet:[{x:777,z:218,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(760.9,257.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hamilton Road.'},
-        line:{pause:{kind:'stop',at:p(774.1,240.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(774.1,240.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(763.2,259.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hamilton Road.'},
+        line:{pause:{kind:'stop',at:p(776.6,242.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(776.6,242.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -463,14 +463,14 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Coxmoor Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(178.0,436.3),
-      starts:[{actor:'coxmoor-pedestrian',at:p(178.0,436.3),delay:0}],
-      endAt:p(90.6,390.0),
-      quiet:[{x:123,z:408,radius:26}],
+      instructAt:p(135.2,414.5),
+      starts:[{actor:'coxmoor-pedestrian',at:p(135.2,414.5),delay:0}],
+      endAt:p(48.9,366.3),
+      quiet:[{x:81.1,z:384.6,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(167.3,430.9)},when:{actor:'coxmoor-pedestrian',at:p(122.2,409.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(124.7,408.9)},when:{actor:'coxmoor-pedestrian',at:p(80.3,386)},frame:{yaw:0,pitch:28},
           state:'On Coxmoor Road.'},
-        held:{pause:{kind:'stop',at:p(137.1,415.4)},when:{actor:'coxmoor-pedestrian',at:p(125.3,403.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(95,392.4)},when:{actor:'coxmoor-pedestrian',at:p(83.5,379.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

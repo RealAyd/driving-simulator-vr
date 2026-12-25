@@ -35,7 +35,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   'sandon-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1762.6,-420.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'On Harrowby Road, the Sandon Road lights ahead. They are red.'}},
+    state:'Approaching the lights on Sandon Road. They are red.'}},
   // (At the line: the houses on the corners hide Harrowby Lane to the right until there.)
   'signal-road-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1426.6,-1331.4)},when:{actor:'signal-car',at:p(-1399.7,-1323.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Signal Road.'}},
@@ -532,7 +532,7 @@ export const GRANTHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Turning right at a roundabout, signal right on the approach, so the traffic round it knows you are not leaving on Grantham Road, High Dike or the relief road.'}},
+              message:'Turning right at a roundabout, signal right on the approach, so the traffic round it knows you are going on past the first three exits.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}

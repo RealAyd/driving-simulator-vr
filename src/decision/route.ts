@@ -20,9 +20,9 @@ export interface DecisionRoute{
   /** Vehicles parked for the route (a van on the car's side of the road, to be passed): drawn, solid, and passed by
    * the car and by traffic, as the cars parked at the kerb are. */
   parked?:readonly {x:number;z:number;headingDeg:number;kind:'van'|'car';colour?:string}[];
-  /** The car's way moved this far to the left of its lane (metres) from one point to the other, easing in and out:
-   * pulled in to the kerb to stop. */
-  shifts?:readonly {from:Vec2;to:Vec2;left:number}[];
+  /** The car's way moved this far to the left of its lane (metres) from one point to the other, easing in and out
+   * (over `ease` metres at each end; 14 without it): pulled in to the kerb to stop. */
+  shifts?:readonly {from:Vec2;to:Vec2;left:number;ease?:number}[];
 }
 
 export interface RouteActor{
@@ -54,12 +54,14 @@ export interface ChallengeDef extends ChallengeLogic{
   instruction:string;instructAt:Vec2;
   /** What is left of it by the first question, where some is done by then (doneWords.ts): shown and said again there instead. */
   still?:string;
+  /** Said this much sooner than instructAt (metres), so that it is heard out in good time (sayEarlier.ts). */
+  sayEarlier?:number;
   /** Road users set going when the car passes a point (after `delay` seconds). */
   starts:readonly {actor:string;at:Vec2;delay:number}[];
   /** How each stage is set up in the scene. */
   place:Record<string,StagePlace>;
-  /** The challenge is over once the car passes here: the signal cancels itself, as after a turn (not after pulling up:
-   * `selfCancel` false, where cancelling it is the learner's to do). */
+  /** The challenge is over once the car passes here. (The signal goes off by itself before, once the turn is done: signalOff.ts;
+   * not after pulling up, `selfCancel` false, where cancelling it is the learner's to do.) */
   endAt:Vec2;
   /** Background traffic kept out of `quiet` until the car passes here (by default, endAt): a narrow street just past
    * the challenge, with no room to meet traffic. */

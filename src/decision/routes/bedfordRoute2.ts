@@ -465,9 +465,9 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:100,z:88,radius:16},{x:80,z:108,radius:18},{x:118,z:74,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(73.8,114.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(90.4,95)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(91.6,96.1)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(90.4,95)},lights:'red',when:{actor:'manton-pedestrian',at:p(103.2,92.1)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(91.6,96.1)},lights:'red',when:{actor:'manton-pedestrian',at:p(103.2,92.1)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

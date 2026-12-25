@@ -4,7 +4,7 @@
 /** The least room between the car's front or back and the mouth of a junction, on either side of the road (metres). */
 export const JUNCTION_CLEAR=10;
 /** The most room between the car's near side and the kerb (metres). */
-export const KERB_MOST=.6;
+export const KERB_MOST=.35;
 /** The least room between the car's front or back and a bus stop on its own side (metres). */
 export const BUS_STOP_CLEAR=10;
 /** Nobody is asked to pull up on a road this fast or faster (mph). */
@@ -40,7 +40,7 @@ function onWay(path,stop,from){
 
 /**
  * The place a pull-up stops at: null when the challenge is not one. `path`: the car's planned way (decisionPath).
- * @returns {{kerb:number,mph:number|null,room:number,road:string,junctions:{road:string,side:string,gap:number}[],busStops:{gap:number}[]}|null}
+ * @returns {{kerb:number,mph:number|null,room:number,road:string,beside:string|null,junctions:{road:string,side:string,gap:number}[],busStops:{gap:number}[]}|null}
  *   kerb: the car's near side to the kerb; gap: from the car's nearer end to the mouth (0: alongside it);
  *   mph: the road's limit, null where the map has none; room: from the car's far side to the other kerb.
  */
@@ -75,11 +75,16 @@ export function pullUpPlace(place,c,path){
       }
     });
   }
+  // Another road going the same way beside the car, on its left: a slip road leaving or joining, and no kerb to stop at.
+  const beside=place.roads.filter(r=>r!==host&&(r.level??0)===(host.level??0)).map(r=>({r,n:nearest(r,stop)})).find(({r,n})=>{
+    const q=place2(n.at);
+    return Math.abs(q.along)<1&&Math.abs(n.dir.x*f.x+n.dir.z*f.z)>.8&&q.left-halfWidth(r)<CAR.halfWidth+1&&q.left+halfWidth(r)>CAR.halfWidth+1&&q.left+halfWidth(r)>place2(near.n.at).left+halfWidth(host)+.5;
+  });
   const best=new Map();
   for(const j of junctions.sort((a,b)=>a.gap-b.gap)){const k=`${j.road}|${j.side}`;if(!best.has(k))best.set(k,j)}
   const busStops=place.furniture.filter(x=>x.kind==='bus-stop').map(x=>place2(x.position))
     .filter(q=>q.left>0&&q.left<halfWidth(host)*2+4).map(q=>({gap:Math.max(0,Math.abs(q.along)-CAR.halfLength)})).filter(b=>b.gap<30).sort((a,b)=>a.gap-b.gap);
-  return {kerb,mph:host.speedLimitMph??null,room:halfWidth(host)*2-kerb-CAR.halfWidth*2,road:host.name??host.id,junctions:[...best.values()],busStops};
+  return {kerb,mph:host.speedLimitMph??null,room:halfWidth(host)*2-kerb-CAR.halfWidth*2,road:host.name??host.id,beside:beside?beside.r.name??beside.r.id:null,junctions:[...best.values()],busStops};
 }
 
 /** What is wrong with where a pull-up stops, in words (none: it is a good place). */
@@ -89,6 +94,7 @@ export function pullUpProblems(place,c,path){
   for(const j of at.junctions)if(j.gap<JUNCTION_CLEAR)out.push(j.gap===0?`${c.id}: stops across the mouth of ${j.road} (on the ${j.side})`
     :`${c.id}: stops ${j.gap.toFixed(1)} m from the mouth of ${j.road} on the ${j.side} (at least ${JUNCTION_CLEAR} m)`);
   if(at.busStops[0]&&at.busStops[0].gap<BUS_STOP_CLEAR)out.push(`${c.id}: stops ${at.busStops[0].gap.toFixed(1)} m from a bus stop (at least ${BUS_STOP_CLEAR} m)`);
+  if(at.beside)out.push(`${c.id}: stops where another road runs beside it on the left, ${at.beside}: no kerb there`);
   if(at.kerb>KERB_MOST)out.push(`${c.id}: stops ${at.kerb.toFixed(2)} m from the kerb (at most ${KERB_MOST} m)`);
   if(at.mph>=TOO_FAST)out.push(`${c.id}: stops on a ${at.mph} mph road, ${at.road} (under ${TOO_FAST} mph)`);
   if(at.room<ROOM_LEFT)out.push(`${c.id}: leaves others ${at.room.toFixed(1)} m to pass on ${at.road} (at least ${ROOM_LEFT} m)`);

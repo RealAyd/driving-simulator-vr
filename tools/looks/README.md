@@ -1,3 +1,36 @@
+# A Round: Every Question of Every Route, Shared Out
+
+```sh
+npm ci
+node tools/looks/round.cjs --part 3/8 --out <folder> > <folder>.log 2>&1 &
+```
+
+One command for a helper's share (part 3 of 8 of all the routes, the held ones too). It copies the last commit into `<folder>/app`, builds it there once, takes every question on the phone on its side and upright, three routes side by side, and writes the sheets. Stopped, or a route failed: the same command again carries on; what is taken stays. It keeps to that first commit, whatever is merged here meanwhile. Measured on 12 routes, 4 processors and 15 GB: 47 to 50 seconds a route with three side by side, so 41 to 45 minutes for a share of 52, and about 160 sheets to look at; the first are there after two or three minutes. `--routes id,id` instead of `--part` for some routes, `--side=2` on a smaller machine (about 3 GB of memory each), `--conditions=night`, `--seed=2` for other traffic. Done with: `git worktree remove --force <folder>/app`.
+
+| In the folder | |
+| --- | --- |
+| `doubtful.md` | Every question the numbers doubt, worst first, and why. Written again after each route |
+| `doubtful-sheet-1.jpg` ... | The first 60 of them, large, three a sheet. Written at the end |
+| `<route>-sheet-1.jpg` ... | Every question in order, six a sheet: on its side (dark: under the question's panel) and upright, what is asked, where the car is, the right answer (green), what the numbers doubt (red). The one asked about is ringed |
+| `<route>/<route>-04.jpg`, `-04-up.jpg` | The whole pictures of question 4 |
+| `<route>.jsonl`, `marks.txt` | As below |
+
+A phone held upright only asks to be turned: learners on a phone see the picture on its side. The upright one is a tall window without touch. A fault in the first matters more.
+
+Look at the doubtful sheets first, then at **every** sheet of every route: most faults have no red line, and a red line is often as it should be. Open the whole picture before writing a fault down.
+
+## Check in Each Picture
+
+1. **The one asked about** is there and plain to see: not behind anything, not a speck, not one of several alike.
+2. **The words and the answer** fit what is seen: the colour, the kind, which side it comes from, what it is doing; "clear" and nobody comes.
+3. **The learner's car** is on the road and in its lane, up to its line and not over it, and signals when it should (the signal is written over the picture; at an `approach` it is off until the answer gives it).
+4. **Nobody and nothing** stands where nobody would: in the road, facing a wall, in a hedge, two in one another, a car across a mouth.
+5. **Lines, signs and lights** are those of a British road: a give way line has its triangle, signs face those they are for, arrows and hatching make sense, nothing is painted over anything else.
+6. **The street looks lived in**: some cars, some people, no row of the same.
+7. **Nothing is torn, floating, cut open, doubled or blank**: holes in the ground, a wall without windows, half a post at the edge.
+
+Write down the route, the question's number, scenario/stage, the number above that fails and what is wrong, by cause; for a cause that is there again, only the list of places.
+
 # Looking at Every Question
 
 A picture of every question of a Scenarios route at the moment it is asked, on sheets, with what the app knew at that moment. To be looked at, by someone who has never seen the app and knows what a British street looks like, and as an examiner.
@@ -17,7 +50,7 @@ Run it in the background: it says a line for each route as it is done. About 2 m
 | `<route>.jsonl` | A line a question: the car (place, heading, metres over the middle line, kerb and hatching, `toLine`: metres its nose is short of the painted line), every road user within 40 m, the marks |
 | `marks.txt` | Every mark of every route in the folder |
 
-Other settings: `--phone=side` (the phone on its side; the panel's part is darkened), `--only=scenario,scenario` (some scenarios of a route), `--seed=2` (other traffic), `--passed=1` (the traffic waited for has always gone by), `--quality=phone` (drawn as a phone does: less far, and coarser).
+Other settings: `--conditions=night` (or `dusk`, `rain`), `--phone=side` (the phone on its side; the panel's part is darkened), `--only=scenario,scenario` (some scenarios of a route), `--seed=2` (other traffic), `--passed=1` (the traffic waited for has always gone by), `--quality=phone` (drawn as a phone does: less far, and coarser).
 
 ## How it works
 
@@ -81,9 +114,24 @@ The wide lens leans people and houses outwards at the edges, and makes a car's n
 node tools/looks/frames.mjs all --part 1/3 --json <file>   # and 2/3, 3/3: about 10 minutes side by side, 2 GB each
 node tools/looks/frames.mjs morden-london-1 --screen side  # one route, the phone on its side only
 node tools/centres/on_foot.mjs --check                     # the words of an answer still agree with where the person is
+node tools/centres/ground_look.mjs [scene ids]            # parked cars in one another, fields the colour of brick
+CLEAR=<route ids> OUT=clear.jsonl npx vitest run tests/unit/decisionClear.test.ts   # who is still coming at a "go", and (TRAFFIC=30) everyday cars of the colour asked about
 ```
 
-`frames.mjs` works out the camera as the app does for a phone upright and on its side, and names what is hidden and by what (a building, a sign, a person, a vehicle), what is small, out of the picture, or before the car. `--later` finds the first point further on where a hidden road user is seen. `on_foot.mjs` (without `--check`) writes `src/decision/onFoot.ts`: run it after moving a pedestrian, a stop or a road.
+`frames.mjs` works out the camera as the app does for a phone upright and on its side, and names what is hidden and by what (a building, a sign, a person, a vehicle), what is small, out of the picture, or before the car. `--later` finds the first point further on where a hidden road user is seen. What came of the last change to it: `framing.md`. `picture.mjs` measures each picture: how much of the car and of the one asked about something stands before (`car`, `user`; `carBy`, `userBy` for signs, posts, people and vehicles alone), what of the free part is a wall, roof or fence within 15 m (`built`) or a house within 25 m (`house`), bare grass, a vehicle or sign (`thing`), a post, a tree or road.
+
+**The camera on the move**: `chase.mjs` goes along every route's way a metre at a time and counts where the camera behind the car is inside something or has it before the car (`--turned 90`: the view dragged to the side); `chase.cjs` drives the app for two minutes at each of ten places and counts the seconds.
+
+**Changing the camera** (`src/decision/framing.ts`): keep every question's scene once (15 minutes), then work all the cameras out again in under a minute, as often as wanted:
+
+```sh
+for k in 1 2 3; do node tools/looks/frames.mjs all --part $k/3 --keep <kept> > <log>$k & done; wait
+node tools/looks/again.mjs <kept> --json before.jsonl       # --framing <file.ts>: with another framing.ts
+node tools/looks/again.mjs <kept> --json after.jsonl        # after the change
+node tools/looks/again.mjs --table before.jsonl after.jsonl --worse worse.txt   # what came of it, and every question it made worse
+```
+
+Draw those in `worse.txt` with `questions.cjs` before keeping a change. Keep the scenes again after a change to what stands in the street (`src/world`) or to `runner.ts` `subject`. `on_foot.mjs` (without `--check`) writes `src/decision/onFoot.ts`: run it after moving a pedestrian, a stop or a road.
 
 # Pictures to judge the light and weather by
 

@@ -47,7 +47,7 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
   briefing:'Leicester (Cannock Street): Barkbythorpe Road and Thurmaston Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-48.3,z:-35.3,headingDeg:307},
   through:pts([[-130.0,-97.0],[-367.0,-131.0],[-532.0,15.0],[-402.0,180.0],[-87.0,471.0],[97.0,365.0],[142.0,157.0],[53.0,157.0],[-4.0,197.0],[-129.0,284.0],[-128.0,160.0],[-119.0,7.0],[-60.0,-47.0]]),
-  shifts:[{from:p(141.0,195.0),to:p(120.0,157.5),left:-0.8},{from:p(-519.1,110.7),to:p(-497.0,122.3),left:.5}],
+  shifts:[{from:p(141.0,195.0),to:p(120.0,157.5),left:-0.8},{from:p(-522.7,108.9),to:p(-497.8,121.8),left:0.65}],
   actors:[
     {id:'barkbythorpe-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BARKBYTHORPE_CAR)},
     {id:'humberstone-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HUMBERSTONE_CAR)},
@@ -191,14 +191,14 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       title:'Pulling up on the left',
       where:'Thurmaston Lane, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-537.4,100.3),
-      starts:[{actor:'cyclist',at:p(-537.4,100.3),delay:0}],
-      endAt:p(-497.0,122.3),
+      instructAt:p(-540.8,98.2),
+      starts:[{actor:'cyclist',at:p(-540.8,98.2),delay:0}],
+      endAt:p(-500.5,120.3),
       selfCancel:false,
-      quiet:[{x:-497,z:122,radius:36}],
+      quiet:[{x:-500,z:120,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-519.1,110.7)},frame:{yaw:-15,pitch:28},state:'On Thurmaston Lane.'},
-        stopped:{pause:{kind:'stop',at:p(-497.0,122.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-522.7,108.9)},frame:{yaw:-15,pitch:28},state:'On Thurmaston Lane.'},
+        stopped:{pause:{kind:'stop',at:p(-500.5,120.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -247,15 +247,15 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       title:'Moving off',
       where:'Thurmaston Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-497.0,122.3),
+      instructAt:p(-500.5,120.3),
       starts:[{actor:'cyclist',at:p(-537.4,100.3),delay:0}],
-      endAt:p(-466.6,139.5),
-      quietUntil:p(-433.0,161.2),
-      quiet:[{x:-497,z:122,radius:42}],
+      endAt:p(-470,137.3),
+      quietUntil:p(-436.4,159.1),
+      quiet:[{x:-500,z:120,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-497.0,122.3)},when:{actor:'cyclist',at:p(-516.2,113.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-500.5,120.3)},when:{actor:'cyclist',at:p(-519.4,111.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-497.0,122.3)},when:{actor:'cyclist',at:p(-466.6,139.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-500.5,120.3)},when:{actor:'cyclist',at:p(-470,137.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -357,16 +357,16 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       title:'Pedestrian stepping out',
       where:'Waterside Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(107.8,335.5),
-      starts:[{actor:'waterside-pedestrian',at:p(107.8,335.5),delay:0}],
-      endAt:p(134.6,244.6),
+      instructAt:p(125.6,281.3),
+      starts:[{actor:'waterside-pedestrian',at:p(125.6,281.3),delay:0}],
+      endAt:p(142.5,188.1),
       // (And the two tight bends further on, where there is no room to meet a car.)
       quietUntil:p(-1.5,167),
-      quiet:[{x:128,z:274,radius:26},{x:141,z:160,radius:18},{x:2,z:157,radius:18}],
+      quiet:[{x:140.9,z:218.2,radius:26},{x:141,z:160,radius:18},{x:2,z:157,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(111.3,326.1)},when:{actor:'waterside-pedestrian',at:p(126.5,273.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(128.5,271.7)},when:{actor:'waterside-pedestrian',at:p(139.3,217.7)},frame:{yaw:0,pitch:28},
           state:'On Waterside Road.'},
-        held:{pause:{kind:'stop',at:p(122.5,288.8)},when:{actor:'waterside-pedestrian',at:p(133.1,275.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(137,233.6)},when:{actor:'waterside-pedestrian',at:p(146.2,219.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

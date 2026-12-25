@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line at the end of Smeaton Close, Brunel Road ahead.'}},
   // (At the line: the planting on the island hides the traffic coming round from Coldharbour Way south until there.)
   'griffin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-170.4,-396.7)},when:{actor:'griffin-car',at:p(-160.9,-377.2)},frame:{yaw:-50,pitch:40,shift:-4},
-    state:'At the give way line of the Griffin Lane roundabout, in the right-hand lane.'}},
+    state:'At the give way line of the Griffin Lane roundabout.'}},
   // (At the line: the planting on the island hides the traffic coming round from Ellen Road until there.)
   'thame-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(178.4,662.5)},when:{actor:'thame-car',at:p(199.4,676)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Thame Road South roundabout, in the right-hand lane.'}},
@@ -401,9 +401,9 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, right turn (second exit)',
       where:'Oxford Road at the Coldharbour Way roundabout, second exit, Coldharbour Way',
       instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(72.8,737.8),
+      instructAt:p(73.7,740.9),
       // (Set going as the car comes down Oxford Road, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'oxford-car',at:p(72.8,737.8),delay:0}],
+      starts:[{actor:'oxford-car',at:p(73.7,740.9),delay:0}],
       endAt:p(-12.5,783.1),
       // The entry, the roundabout's north and east sides, where the black car comes round from Coldharbour Way, that way
       // in, and Oxford Road south-west, where it goes.

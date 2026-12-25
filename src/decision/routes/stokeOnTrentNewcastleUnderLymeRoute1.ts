@@ -319,13 +319,13 @@ export const STOKE_ON_TRENT_NEWCASTLE_UNDER_LYME_ROUTE_1:DecisionRoute=withTurnB
       instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(-389.4,460.0),
       starts:[],
-      lights:p(-352.4,538.7),lightsAll:true,
+      lights:p(-359.5,524.0),lightsAll:true,
       endAt:p(-328.0,588.0),
       quiet:[{x:-350,z:548,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-370.1,500.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Clayton Road.'},
-        line:{pause:{kind:'stop',at:p(-354.1,535.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-354.1,535.3)},lights:'red',frame:{yaw:0,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-360.7,521.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-360.7,521.4)},lights:'red',frame:{yaw:0,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

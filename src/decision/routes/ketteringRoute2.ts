@@ -35,9 +35,9 @@ const BEFORE:Record<string,BeforeMerge>={
   'pytchley-lane-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-49.9,635.5)},when:{actor:'lane-car',at:p(-46.2,645.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Pytchley Lane.'}},
   // (At the line: the houses on the corner hide Barton Road until there.)
-  'barton-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(253.9,-351)},when:{actor:'mini-car',at:p(271,-360.7)},frame:{yaw:-45,pitch:40,shift:-4},
+  'barton-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(255.6,-351.1)},when:{actor:'mini-car',at:p(271,-360.7)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Barton Road mini-roundabout.'}},
-  'windmill-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(519.7,-305)},lights:'red',frame:{yaw:0,pitch:40,shift:-3},
+  'windmill-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(520.2,-306.7)},lights:'red',frame:{yaw:0,pitch:40,shift:-3},
     state:'Approaching the Windmill Avenue lights on red.'}},
   'london-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-34.4,-698.5)},lights:'red',when:{actor:'london-pedestrian',at:p(-9.8,-673.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on London Road. The lights are red.'}},
@@ -59,7 +59,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-121,-767],[-24,-686],[179,-453],[234,2],[-8,433],[-45,780],[-297,702]]),
   // Pulled in to the kerb on Windmill Avenue (no cars parked along it: room for the cyclist to pass). And wide round
   // the sharp left where the line turned before the tip of the pavement between the two roads.
-  shifts:[{from:p(498.7,-710.6),to:p(482.8,-747.3),left:.35},{from:p(-167.86,-821.86),to:p(-163.75,-813.7),left:-2.2}],
+  shifts:[{from:p(498.7,-710.6),to:p(482.8,-747.3),left:0.58},{from:p(-167.86,-821.86),to:p(-163.75,-813.7),left:-2.2}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEAVE_CAR)},
     {id:'lane-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LANE_CAR)},
@@ -206,8 +206,8 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:257,z:-361,radius:16},{x:288,z:-356,radius:20},{x:226,z:-393,radius:20},{x:262,z:-326,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(264.9,-318)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
-        line:{pause:{kind:'stop',at:p(253.9,-351)},when:{actor:'mini-car',at:p(271,-360.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(253.9,-351)},when:{actor:'mini-car',at:p(244.2,-373.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(255.6,-351.1)},when:{actor:'mini-car',at:p(271,-360.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(255.6,-351.1)},when:{actor:'mini-car',at:p(244.2,-373.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -271,9 +271,9 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Windmill Avenue, and Barton Road beyond.
       quiet:[{x:560,z:-300,radius:28},{x:574,z:-340,radius:20},{x:590,z:-290,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(519.7,-305)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Windmill Avenue lights on red.'},
-        line:{pause:{kind:'stop',at:p(545.4,-296.7)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(545.4,-296.7)},lights:'red',frame:{yaw:20,pitch:28},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(520.2,-306.7)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Windmill Avenue lights on red.'},
+        line:{pause:{kind:'stop',at:p(546,-298.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(546,-298.3)},lights:'red',frame:{yaw:20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

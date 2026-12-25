@@ -3,11 +3,10 @@ import {useVehicleSet} from '../../src/assets/carSpecs';
 import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
-import {gatherRound,waysOf} from '../../src/decision/gather';
+import {finishPlace} from '../../src/decision/finishPlace';
 import {metresToMeet,samples} from '../../src/decision/gap';
-import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
+import {drivingView} from '../../src/world/roundabouts';
 import {ownWays} from '../../src/actors/ownWays';
-import {centralReservations} from '../../src/world/dualCarriageway';
 import {kerbClear} from '../../src/decision/kerbClear';
 import {settleSpawn} from '../../src/world/settleSpawn';
 import {surfaceAt} from '../../src/world/roadGeometry';
@@ -16,15 +15,15 @@ import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
 import {ALL_ROUTES} from '../../src/decision/routes';
-import {oneStopLine} from '../../src/world/signalLines';
 import {withStops} from '../../src/decision/stopLines';
 import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
 import {Traffic} from '../../src/actors/traffic';
-import {closeRoadEnds,openRoadsOut} from '../../src/world/roadEnds';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
+import {giveLanes} from '../../src/world/roadLanes';
+import roadLanes from '../../content/roadLanes.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {layoutStreetscape} from '../../src/world/streetscape';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
@@ -46,13 +45,9 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   useVehicleSet('traffic');
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
-  rightBuildings(place,landmarks as unknown as Landmarks);
+  rightBuildings(place,landmarks as unknown as Landmarks);giveLanes(place,roadLanes);
   place.blocks.push(...routeBlocks(route));
-  prepareRoundabouts(place);centralReservations(place);oneStopLine(place);
-  if(clear)place.kerbClear=kerbClear(route.scene);
-  // (Where the route's people walk is kept clear, and people gather round its scenarios: as the app does.)
-  const round=gatherRound(ALL_ROUTES.filter(r=>r.scene===route.scene));if(round)place.gather=round;
-  closeRoadEnds(place,waysOf(ALL_ROUTES.filter(r=>r.scene===route.scene)));openRoadsOut(place);
+  finishPlace(place,{scene:route.scene,routes:ALL_ROUTES.filter(r=>r.scene===route.scene),clear});
   // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)
   settleSpawn(place);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
@@ -62,12 +57,12 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   return {place,layout,signs,kerb:kerbFootprints(layout),furniture,keepClear:[...kerbFootprints(layout),...furniture],obstacles:new StaticObstacles(colliders)};
 }
 type Box={x:number;z:number;heading:number;halfWidth:number;halfLength:number};
-/** Gap between two cars' boxes (metres; about, from their corners and middles), 0 when they touch. */
-function gapBetween(a:Box,b:Box):number{
+/** The shortest distance between two cars' boxes (metres), corner to corner too; 0 when they touch. */
+export function gapBetween(a:Box,b:Box):number{
   const pts=(c:Box)=>{const fx=Math.sin(c.heading),fz=-Math.cos(c.heading),rx=-fz,rz=fx;
     return [-1,0,1].flatMap(i=>[-1,1].map(j=>({x:c.x+fx*i*c.halfLength+rx*j*c.halfWidth,z:c.z+fz*i*c.halfLength+rz*j*c.halfWidth})))};
   const inside=(p:{x:number;z:number},c:Box)=>{const dx=p.x-c.x,dz=p.z-c.z,fx=Math.sin(c.heading),fz=-Math.cos(c.heading);
-    return Math.max(0,Math.abs(dx*fx+dz*fz)-c.halfLength,Math.abs(dx*fz-dz*fx)-c.halfWidth)};
+    return Math.hypot(Math.max(0,Math.abs(dx*fx+dz*fz)-c.halfLength),Math.max(0,Math.abs(dx*fz-dz*fx)-c.halfWidth))};
   return Math.min(...pts(a).map(p=>inside(p,b)),...pts(b).map(p=>inside(p,a)));
 }
 
@@ -90,7 +85,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   let runner!:DecisionRunner;
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
   const background=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
-    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],learnerWay:()=>runner?.way()??null,oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),
+    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),
     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>a.def.body==='pedestrian'||!a.started?[]:a.pathAhead(Math.max(10,a.speed*5))}))}):null;
@@ -101,7 +96,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     a.traffic=()=>others().map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed}));
   }
   let frozen=false,result:DecisionRunResult|null=null;
-  type Seen={x:number;z:number;started:boolean};
+  type Seen={x:number;z:number;started:boolean;present:boolean;heading:number;speed:number};
   /** The road user a pause waits for: metres from its point (for one whose own way stops short of it, at a shop's wall, from
    * the end of that), how far it has still to go to get there, and until its way is the car's own next 20 m (null: it never
    * is, or no longer). */
@@ -112,7 +107,12 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     const at=samples(x.path,0,Infinity).reduce((best,q,i)=>{const d=far(q);return d<best.d?{d,i}:best},{d:Infinity,i:0}).i;
     return {off:Math.min(far(x.pose.position),Math.abs(at-x.travelled)),left:at-x.travelled,meets:metresToMeet(samples(path,s,s+20),x.path,x.travelled),speed:x.def.speed};
   };
-  const pauses:Array<{user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;quiet:string[]}>=[];
+  const pauses:Array<{user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
+    /** Everyone on the move or about then: the route's own that have set off, and the traffic within 130 m. */
+    own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number}>}>=[];
+  let driven=0;
+  /** What is said, when (seconds driven) and where the car is. */
+  const saidAt:Array<{text:string;t:number;x:number;z:number;speed:number}>=[];
   const said:string[]=[],signals:string[]=[];
   let pending:PausedAt|null=null;
   runner=new DecisionRunner(route,path,LEARNER_CAR,{
@@ -121,12 +121,13 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     traffic:()=>{const why=new Map((background?.reasons()??[]).map(r=>[r.id,r.why])),by=background?.goingBy();return others().map(c=>({id:c.id,goingBy:!!by?.has(c.id),x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,why:why.get(c.id)??''}))},
     junctions:()=>junctions,
     narrowStop:()=>background?.learnerStop()??null,
+    trafficWay:id=>background?.way(id)??[],
     waveOn:id=>background?.waveOn(id),
-    retire:id=>{background?.retire(id);retired.push(id)},
+    retire:(id,inView)=>{background?.retire(id,inView);retired.push(id)},
     signals:()=>lights.stops,
     canStand:at=>!obstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
     holdLights:(at,aspect,others)=>lights.hold(at,aspect,others),
-    setSignal:s=>signals.push(s),say:t=>said.push(t),freeze:on=>{frozen=on},
+    setSignal:s=>signals.push(s),say:t=>{said.push(t);saidAt.push({text:t,t:driven,x:car.position.x,z:car.position.z,speed:car.speed})},freeze:on=>{frozen=on},
     paused:p=>{
       if(!p)return;
       pending=p;
@@ -138,12 +139,17 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       const by=background?.goingBy();
       const inQuiet=others().filter(c=>{
         if(by?.has(c.id))return false;
+        // (Nor one standing at its own red light or line, off everyone's way, where nothing says that nobody is there: runner.ts, atOwnLine.)
+        if(runner.atOwnLine(c.id))return false;
         const dx=c.pose.position.x-car.position.x,dz=c.pose.position.z-car.position.z;
         const towards=-(Math.sin(c.pose.heading)*dx-Math.cos(c.pose.heading)*dz)>0;
         // (Within 45 m: what is in the picture; one far up the road is not.)
         return dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&p.challenge.quiet.some(q=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius);
       });
-      pauses.push({user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started}])),
+      pauses.push({own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
+        traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
+        user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
+        lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
         quiet:inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`)});
     },
     finished:r=>{result=r}
@@ -155,7 +161,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   background?.reset();
   let closest=Infinity,offRoad=0,closestWho='',redRun=0,stood=0,longestStand=0,met=0,standAt='',nearSum=0,nearSteps=0,aheadSum=0;
   let closestTraffic=Infinity,closestTrafficWho='';const fixedHits:string[]=[];const offAt:string[]=[];const retired:string[]=[];const redAt:string[]=[];const metWho:string[]=[];
-  let skips=0,driven=0;
+  let skips=0;const heldFor=new Map<string,number>();
   // Steering corrections: the wheel turned back the other way by more than a tenth of a full turn (a weave).
   let reversals=0,lastSteer=0,steerDir=0;
   // (The front wheels' angle turning back the other way by at least a degree, moving: a correction the driver sees.)
@@ -214,7 +220,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     // Touching anything fixed (a lamp column, a bollard, a parked car, a wall), as the app stops the car for.
     {const hit=obstacles.firstCollision({position:car.position,heading:car.heading},.9,2.15);if(hit&&!hit.startsWith('edge-barrier')&&fixedHits.length<5&&!fixedHits.some(h=>h.startsWith(hit+' ')))fixedHits.push(`${hit} at ${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)})`)}
     // (Standing while driving on: waiting for traffic, not for a decision.)
-    stood=car.speed<.1&&runner.state==='drive'?stood+DT:0;if(stood>longestStand){longestStand=stood;standAt=`${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) held by ${runner.heldBy}${(()=>{const w=runner.heldBy.match(/(traffic-\d+)/)?.[1];const c=w&&others().find(x=>x.id===w);return c?`: ${c.kind} at (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) heading ${Math.round(c.pose.heading*180/Math.PI)}, ${background!.reasons().find(x=>x.id===w)?.why}`:''})()}`}
+    // (What held it longest of what has held it since it stopped: on the last step, as it is let go, only the next bend does.)
+    stood=car.speed<.1&&runner.state==='drive'?stood+DT:0;if(!stood)heldFor.clear();else heldFor.set(runner.heldBy,(heldFor.get(runner.heldBy)??0)+DT);
+    if(stood>longestStand){longestStand=stood;const held=[...heldFor].reduce((a,b)=>b[1]>a[1]?b:a)[0],at=(runner as unknown as {route:DecisionRoute;challenge:number;stage:string}),for_=held==='stop'?at.route.challenges[at.challenge]?.place[at.stage]?.when?.actor:undefined;standAt=`${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) held by ${held}${for_?` (waiting for ${for_})`:''}${(()=>{const w=held.match(/(traffic-\d+)/)?.[1];const c=w&&others().find(x=>x.id===w);return c?`: ${c.kind} at (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) heading ${Math.round(c.pose.heading*180/Math.PI)}, ${background!.reasons().find(x=>x.id===w)?.why}`:''})()}`}
     // (A step-by-step trace for diagnosis: set globalThis.__driveTrace to a function.)
     (globalThis as {__driveTrace?:(x:object)=>void}).__driveTrace?.({t,car,heldBy:runner.heldBy,state:runner.state,everywhere:others,
       traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,why:background!.reasons().find(x=>x.id===c.id)?.why})),
@@ -224,7 +232,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
   const near=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60).map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)}) ${c.speed.toFixed(1)} ${background!.reasons().find(x=>x.id===c.id)?.why}`);
-  return {wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
+  return {wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,saidAt,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
 }
 
 /**

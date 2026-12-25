@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Southampton Road. They are red.'}},
   'southampton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(208.8,-600.4)},lights:'red',when:{actor:'southampton-crossing-pedestrian',at:p(249.2,-599.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Southampton Road, the crossing just ahead.'}},
-  'northern-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(732.3,311.4)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(720.9,352.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'northern-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(734.2,311.8)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(720.9,352.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Northern Road, the crossing just ahead.'}},
   'western-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-482.6,-341.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Western Road. They are red.'}}
@@ -47,7 +47,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Portsmouth: Southampton Road, Northern Road and Western Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-599.66,z:-423.08,headingDeg:312.21},
   through:pts([[-801.0,-510.0],[-629.0,-540.0],[-351.0,-467.0],[-126.0,-557.0],[165.0,-596.0],[818.0,-309.0],[797.0,-88.0],[772.0,48.0],[731.0,311.0],[711.0,371.0],[433.0,366.0],[195.0,56.0],[-374.0,-258.0],[-453.0,-329.0],[-669.0,-467.0]]),
-  shifts:[{from:p(784.6,-18.3),to:p(780.7,6.4),left:2.2},{from:p(869.8,-444.1),to:p(862.3,-434.3),left:-1.4}],
+  shifts:[{from:p(784.6,-18.3),to:p(780.2,9.4),left:.64},{from:p(869.8,-444.1),to:p(862.3,-434.3),left:-1.4}],
   actors:[
     {id:'compass-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COMPASS_PEDESTRIAN)},
     {id:'southampton-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(SOUTHAMPTON_CROSSING_PEDESTRIAN)},
@@ -300,7 +300,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:781,z:6,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(786.7,-18.2)},frame:{yaw:-15,pitch:28},state:'On Northern Road.'},
+        approach:{pause:{kind:'moving',at:p(786.8,-18)},frame:{yaw:-15,pitch:28},state:'On Northern Road.'},
         stopped:{pause:{kind:'stop',at:p(782.8,6.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -356,7 +356,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(769.1,80.4),
       quiet:[{x:781,z:6,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(782.8,6.9)},when:{actor:'cyclist',at:p(783.6,-15.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(782.8,6.9)},when:{actor:'cyclist',at:p(781.6,-9.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(782.8,6.9)},when:{actor:'cyclist',at:p(775.3,40.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -407,10 +407,10 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(710.7,380.6),
       quiet:[{x:718,z:352,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(732.3,311.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Northern Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(723.0,343.6)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(717.8,351.4)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(734.2,311.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Northern Road, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(725.2,344.4)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(717.8,351.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(723.0,343.6)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(711.4,348.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(725.2,344.4)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(711.4,348.4)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

@@ -40,7 +40,8 @@ function readSessionInfo(secret:string,value:string|undefined,now=Date.now()):{a
     return typeof a==='string'&&typeof e==='number'&&e>now?{accountId:a,signedInAt:e-COOKIE_DAYS*86400_000}:null;
   }catch{return null}
 }
-const cookies=(req:IncomingMessage)=>Object.fromEntries((req.headers.cookie??'').split(';').map(c=>c.trim().split('=')).filter(p=>p.length===2).map(([k,v])=>[k!,decodeURIComponent(v!)]));
+/** (As they are: ours need no decoding, and one badly written by anything else on the domain made every request fail.) */
+const cookies=(req:IncomingMessage)=>Object.fromEntries((req.headers.cookie??'').split(';').map(c=>c.trim().split('=')).filter(p=>p.length===2).map(([k,v])=>[k!,v!]));
 
 class HttpError extends Error{constructor(readonly status:number,readonly code:string){super(code)}}
 
@@ -56,6 +57,12 @@ async function json(req:IncomingMessage):Promise<Record<string,unknown>>{
 const str=(v:unknown,max=500)=>typeof v==='string'&&v.length<=max?v:null;
 
 /** The request handler: everything under /api, plus /healthz. */
+/** The page an emailed sign-in link opens (`token` is letters, digits, - and _ only). */
+const signInPage=(token:string)=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Driving Practice</title>
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-content:center;gap:24px;text-align:center;background:#070b16;color:#f1f5f9;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
+h1{margin:0;font-size:26px}button{width:100%;min-width:240px;padding:15px 24px;border:0;border-radius:12px;background:#2dd4bf;color:#04201d;font-family:inherit;font-size:18px;font-weight:600;cursor:pointer}</style>
+<h1>Driving Practice</h1><form method="post" action="/api/auth/email/verify" onsubmit="this.querySelector('button').disabled=true"><input type="hidden" name="token" value="${token}"><button>Sign in</button></form></html>`;
+
 export function handler(service:Service,outbox:OutboxMailer|null){
   let recentCache:{at:number;items:Awaited<ReturnType<Service['recent']>>}|null=null;
   const {config}=service;
@@ -155,8 +162,16 @@ export function handler(service:Service,outbox:OutboxMailer|null){
         setSession(res,a.id);
         return send(res,200,{ok:true});
       }
+      // The emailed link: a page with one button, and only its press signs in (a mail scanner opens links, and used them up).
       if(method==='GET'&&path==='/api/auth/email/verify'){
-        const a=await service.verifyEmailToken(url.searchParams.get('token')??'');
+        const token=url.searchParams.get('token')??'';
+        if(!/^[\w-]{20,100}$/.test(token)||!await service.emailTokenWaits(token))return redirect(res,`${config.appBaseUrl}/?signin=expired`);
+        res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','X-Robots-Tag':'noindex'});
+        return res.end(signInPage(token));
+      }
+      if(method==='POST'&&path==='/api/auth/email/verify'){
+        const form=new URLSearchParams((await body(req,16_384)).toString('utf8'));
+        const a=await service.verifyEmailToken(form.get('token')??'');
         if(!a)return redirect(res,`${config.appBaseUrl}/?signin=expired`);
         setSession(res,a.id);
         return redirect(res,`${config.appBaseUrl}/?signin=done`);

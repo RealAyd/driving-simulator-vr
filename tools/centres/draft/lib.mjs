@@ -10,11 +10,16 @@ export async function engine(){
   const {roundaboutRings,drivingView}=await L('/src/world/roundabouts.ts');
   const {TrafficSignals}=await L('/src/world/trafficSignals.ts');
   const {parseLocation}=await L('/src/contracts/index.ts'),{routeBlocks}=await L('/src/decision/plan.ts');
-  const {prepareRoundabouts}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts'),{oneStopLine}=await L('/src/world/signalLines.ts'),{settleSpawn}=await L('/src/world/settleSpawn.ts');
-  /** A route's roads, crossings and lights only (no buildings or parked cars): ten times quicker than loadScene. */
-  const loadRoads=route=>{
-    const place=parseLocation(JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
-    place.blocks.push(...routeBlocks(route));prepareRoundabouts(place);centralReservations(place);oneStopLine(place);settleSpawn(place);
+  const {finishPlace}=await L('/src/decision/finishPlace.ts'),{rightBuildings}=await L('/src/world/rightBuildings.ts'),{settleSpawn}=await L('/src/world/settleSpawn.ts'),{Sea}=await L('/src/world/sea.ts'),{ALL_ROUTES}=await L('/src/decision/routes/index.ts');
+  const read=f=>JSON.parse(gunzipSync(fs.readFileSync(f)).toString()),landmarks=JSON.parse(fs.readFileSync('content/landmarks.json','utf8'));
+  const {giveLanes}=await L('/src/world/roadLanes.ts'),roadLanes=JSON.parse(fs.readFileSync('content/roadLanes.json','utf8'));
+  /** A route's place as the app has it before its streets are laid out (finishPlace): roads, crossings, lights, no parked cars; ten times quicker than loadScene. `asMapped`: without the give way lines its scenarios settle. `after(step,place)`: told as each step of finishPlace is done. */
+  const loadRoads=(route,asMapped=false,after)=>{
+    const place=parseLocation(read(`public/scenes/${route.scene}.json.gz`).location),sea=`public/sea/${route.scene}.json.gz`;
+    rightBuildings(place,landmarks);giveLanes(place,roadLanes);
+    place.blocks.push(...routeBlocks(route));
+    finishPlace(place,{scene:route.scene,routes:asMapped?[]:ALL_ROUTES.filter(r=>r.scene===route.scene),sea:fs.existsSync(sea)?new Sea(read(sea)):null,after:s=>after?.(s,place)});
+    settleSpawn(place);
     return place;
   };
   return {vite,L,loadScene,loadRoads,decisionPath,roundaboutRings,drivingView,TrafficSignals};

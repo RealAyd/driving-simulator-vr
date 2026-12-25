@@ -33,14 +33,14 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Clough Road to the right until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(589.7,-293.4)},when:{actor:'clough-car',at:p(559.6,-286.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(590.9,-293.3)},when:{actor:'clough-car',at:p(559.6,-286.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Reservoir Road, at the edge of Clough Road.'}},
   // (At the line: the houses on the corner hide Air Street to the right until there.)
   'air-street-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(435.1,438.2)},when:{actor:'mini-car',at:p(419.7,449.8)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'sculcoates-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-446,337.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Beverley Road lights. They are red.'}},
-  'beverley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-607.5,24)},lights:'red',when:{actor:'beverley-pedestrian',at:p(-621.6,-8.1)},frame:{yaw:0,pitch:52,shift:-6},
+  'beverley-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-607.5,24)},lights:'red',when:{actor:'beverley-pedestrian',at:p(-620.5,-5.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Beverley Road. The lights are red.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
   'clough-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-723.1,-399.2)},when:{actor:'oncoming-car',at:p(-718.5,-431.9)},frame:{yaw:0,pitch:32,shift:-4},
@@ -72,7 +72,7 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the signal crossing on Beverley Road, from the pavement on the car's left across to the far one.
     {id:'beverley-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,
-      path:pts([[-625.3,-6.7],[-623.4,-7.4],[-621.6,-8.1],[-619.7,-8.8],[-617.8,-9.5],[-616,-10.2],[-614.1,-10.9]])},
+      path:pts([[-624.2,-3.7],[-622.3,-4.4],[-620.5,-5.1],[-618.6,-5.8],[-616.7,-6.5],[-614.9,-7.2],[-613,-7.9]])},
     {id:'oncoming-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(ONCOMING_CAR)},
     // Along the pavement of Clough Road, across the end of Reservoir Road.
     {id:'mouth-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',
@@ -95,8 +95,8 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:590,z:-286,radius:14},{x:560,z:-287,radius:24},{x:622,z:-283,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(590.5,-305.4)},frame:{yaw:0,pitch:22},state:'On Reservoir Road, Clough Road ahead.'},
-        line:{pause:{kind:'stop',at:p(589.7,-293.4)},when:{actor:'clough-car',at:p(559.6,-286.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(589.7,-293.4)},when:{actor:'clough-car',at:p(619.3,-282.5)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(590.9,-293.3)},when:{actor:'clough-car',at:p(559.6,-286.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(590.9,-293.3)},when:{actor:'clough-car',at:p(619.3,-282.5)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -400,9 +400,9 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-619,z:-8,radius:18},{x:-608,z:22,radius:18},{x:-630,z:-38,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-607.5,24)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(-616.9,-1.3)},lights:'red',when:{actor:'beverley-pedestrian',at:p(-619.7,-8.8)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-616.9,-1.3)},lights:'red',when:{actor:'beverley-pedestrian',at:p(-618.6,-5.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-616.9,-1.3)},lights:'red',when:{actor:'beverley-pedestrian',at:p(-614.1,-10.9)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-616.9,-1.3)},lights:'red',when:{actor:'beverley-pedestrian',at:p(-613,-7.9)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

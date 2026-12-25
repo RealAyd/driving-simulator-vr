@@ -1,3 +1,4 @@
+import {fetchArriving} from './arriving';
 import {versioned} from './versioned';
 
 /**
@@ -28,7 +29,7 @@ export function unseal(pack:Uint8Array):SealedFile[]|null{
 /** A pack's files as in-memory addresses by name, and `close` to free them once loaded; null if it cannot be had. */
 export async function openSealedPack(url:string):Promise<{url(name:string):string|null;close():void}|null>{
   try{
-    const res=await fetch(versioned(url));
+    const res=await fetchArriving(versioned(url));
     if(!res.ok)return null;
     const files=unseal(new Uint8Array(await res.arrayBuffer()));
     if(!files)return null;

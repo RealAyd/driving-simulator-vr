@@ -423,15 +423,15 @@ export const EDINBURGH_MUSSELBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       title:'Pedestrian stepping out',
       where:'Newhailes Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-273.5,156.5),
-      starts:[{actor:'newhailes-pedestrian',at:p(-273.5,156.5),delay:0}],
-      endAt:p(-179.5,95.8),
+      instructAt:p(-248.3,140.3),
+      starts:[{actor:'newhailes-pedestrian',at:p(-248.3,140.3),delay:0}],
+      endAt:p(-153.7,80.5),
       quietUntil:p(344.5,-150.2),
-      quiet:[{x:-24,z:25,radius:20},{x:335,z:-144,radius:24},{x:-213,z:117,radius:26}],
+      quiet:[{x:-96.7,z:68.6,radius:20},{x:335,z:-144,radius:24},{x:-213,z:117,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-259.1,147.6)},when:{actor:'newhailes-pedestrian',at:p(-214.1,115.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-234.1,131)},when:{actor:'newhailes-pedestrian',at:p(-188.8,99.6)},frame:{yaw:0,pitch:28},
           state:'On Newhailes Road.'},
-        held:{pause:{kind:'stop',at:p(-227.4,126.5)},when:{actor:'newhailes-pedestrian',at:p(-211.8,119.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-202.4,109.9)},when:{actor:'newhailes-pedestrian',at:p(-186.7,103.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

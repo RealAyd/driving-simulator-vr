@@ -159,7 +159,7 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of Talmead Road behind it.
       quiet:[{x:-30,z:298,radius:34},{x:15,z:316,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(24,319)},frame:{yaw:-15,pitch:28},state:'On Margate Road, Talmead Road just ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(24,319)},frame:{yaw:-15,pitch:28},state:'On Margate Road, Talmead Road just ahead on the left.'},
         stopped:{pause:{kind:'stop',at:p(-33.3,296.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -514,7 +514,7 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(18.2,314.2),
       // (Set going as the car comes along Margate Road, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(62,326.4),delay:0}],
+      starts:[{actor:'ring-car',at:p(12.2,312.1),delay:0}],
       endAt:p(126.6,304.8),
       // The entry, the roundabout's south side and the A299 slip road, where the black car comes from, and the link,
       // where it goes.

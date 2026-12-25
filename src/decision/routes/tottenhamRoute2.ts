@@ -155,9 +155,9 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-366,z:-270,radius:24},{x:-369,z:-258,radius:14},{x:-376,z:-232,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-314.7,-252.2)},frame:{yaw:0,pitch:20},state:'Approaching the A10 lights on green.'},
-        turn:{pause:{kind:'stop',at:p(-364.5,-270.2)},when:{actor:'a10-pedestrian',at:p(-366.8,-259.7)},frame:{yaw:25,pitch:32},
+        turn:{pause:{kind:'stop',at:p(-363,-268.8)},when:{actor:'a10-pedestrian',at:p(-366.8,-259.7)},frame:{yaw:25,pitch:32},
           state:'Turning left on to the A10. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(-364.5,-270.2)},when:{actor:'a10-pedestrian',at:p(-363,-258.1)},frame:{yaw:25,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-363,-268.8)},when:{actor:'a10-pedestrian',at:p(-363,-258.1)},frame:{yaw:25,pitch:32},
           state:'Waiting short of the crossing on the A10.'}
       },
       stages:[
@@ -514,11 +514,11 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
               message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
-              message:'The pedestrian was across your half and on to the far side: this was the time to go.'}}
+              message:'The pedestrian was across: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look both ways along the crossing, then go: the pedestrian was past your half.'
+          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
         }
       ]
     },

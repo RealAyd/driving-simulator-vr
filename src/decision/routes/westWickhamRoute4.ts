@@ -121,7 +121,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Pulled in to the kerb on South Eden Park Road (no cars parked along it in the scene: room for the cyclist to pass).
   // And kept left of the splitter island's bollard leaving the Wickham Road roundabout on to High Street (the line
   // passed 1.6 m from it, and the car touched it).
-  shifts:[{from:p(-238.4,-281.3),to:p(-265.2,-311),left:.35},{from:p(-550.9,339.3),to:p(-545.9,344.8),left:.6}],
+  shifts:[{from:p(-238.4,-281.3),to:p(-267.2,-313.2),left:0.6},{from:p(-550.9,339.3),to:p(-545.9,344.8),left:.6}],
   actors:[
     {id:'leave-test-centre-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLEBE_PEDESTRIAN)},
     {id:'high-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_CAR)},
@@ -266,11 +266,10 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'station-lights',
-      turn:'left',
-      title:'Traffic lights, left turn',
-      where:'Station Road at the West Wickham station lights, left into Beckenham Road',
-      instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(128.1,164),
+      title:'Traffic lights, straight ahead',
+      where:'Station Road at the West Wickham station lights, straight on to Beckenham Road',
+      instruction:'At the traffic lights, go straight ahead, please.',
+      instructAt:p(134,208.4),
       starts:[],
       lights:p(105.6,113.3),lightsAll:true,
       endAt:p(82.6,75.4),
@@ -278,10 +277,10 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:100,z:95,radius:26},{x:80,z:72,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(116.9,136.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the station lights.'},
-        line:{pause:{kind:'stop',at:p(108.1,118.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(108.1,118.6)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
-      stages:redLights({turn:'left',road:'Station Road',into:'Beckenham Road',danger:'Red Lodge Road and Beckenham Road'})
+      stages:redLights({road:'Station Road',into:'Beckenham Road',danger:'Red Lodge Road and Ravenswood Crescent'})
     },
     {
       id:'eden-pull-up',
@@ -529,7 +528,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Traffic lights, straight ahead',
       where:'High Street at the Glebe Way, Station Road and Wickham Court Road lights, straight on to Glebe Way',
       instruction:'At the traffic lights, go straight ahead, please.',
-      instructAt:p(28.4,524.5),
+      instructAt:p(-12.7,515.9),
       starts:[],
       lights:p(85.7,535.6),lightsAll:true,
       endAt:p(116.9,541.1),

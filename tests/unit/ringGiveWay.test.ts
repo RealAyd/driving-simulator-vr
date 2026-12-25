@@ -66,6 +66,43 @@ describe('the answer to go, at a roundabout',()=>{
   });
 });
 
+describe('the answer to go, with something long',()=>{
+  it('is not asked while the tail of a bus is still across the way, its middle gone by (Grantham 4: "the way was clear")',async()=>{
+    const {route}=await routeOf('brentwood-1'),path=[{x:0,z:0},{x:0,z:-200}],still=()=>{};
+    const across=(past:number,halfLength:number)=>{
+      const bus={id:'other',x:past,z:-10,heading:Math.PI/2,speed:5,halfLength};
+      const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,traffic:()=>[bus],setSignal:still,say:still,freeze:still,paused:still,finished:still,holdLights:still} as unknown as RunnerScene;
+      return (new DecisionRunner(route,path,LEARNER_CAR,scene) as unknown as {comesAcross():boolean}).comesAcross();
+    };
+    expect(across(-15,2.2)).toBe(true);
+    expect(across(4,2.2)).toBe(false);
+    expect(across(4,5.8)).toBe(true);
+    expect(across(9,5.8)).toBe(false);
+  });
+});
+
+describe('the answer to go, at a side road',()=>{
+  it("is not asked with someone turning across the car's nose, and is with one turning away (Enfield Innova 2, Queen's Drive: it had stood waiting to turn)",async()=>{
+    const {route}=await routeOf('brentwood-1'),path=Array.from({length:81},(_,i)=>({x:0,z:-5*i})),still=()=>{};
+    const across=(other:{x:number;z:number;heading:number;speed:number;halfLength?:number},way:{x:number;z:number}[])=>{
+      const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,traffic:()=>[{id:'other',...other}],trafficWay:()=>way,junctions:()=>[],setSignal:still,say:still,freeze:still,paused:still,finished:still,holdLights:still} as unknown as RunnerScene;
+      const runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
+      runner.begin(0);(runner as unknown as {assist:{placedAt(s:number):void}}).assist.placedAt(0);
+      return (runner as unknown as {comesAcross():boolean}).comesAcross();
+    };
+    // (Facing the car, over to its right; turning to its own right it comes across, 6 m ahead.)
+    const facing={x:4,z:-13,heading:Math.PI,speed:2.7},right=[{x:4,z:-13},{x:4,z:-11},{x:3.4,z:-9},{x:2,z:-7.6},{x:0,z:-7},{x:-3,z:-7}];
+    expect(across(facing,right)).toBe(true);
+    expect(across(facing,[{x:4,z:-13},{x:4,z:-9},{x:4,z:-1}]),'going straight on').toBe(false);
+    expect(across(facing,[{x:4,z:-13},{x:4.6,z:-11},{x:7,z:-9.5},{x:12,z:-9}]),'turning away').toBe(false);
+    // (Pointing at the car's way, but turning off before it.)
+    const at={x:9,z:-8,heading:-Math.PI/2,speed:4};
+    expect(across(at,[])).toBe(true);
+    expect(across(at,[{x:9,z:-8},{x:7,z:-8.6},{x:6,z:-11},{x:6,z:-16}]),'turning off short of it').toBe(false);
+    expect(across({x:-4,z:-8,heading:-Math.PI/2,speed:4,halfLength:6},[{x:-4,z:-8},{x:-10,z:-8}]),'its tail still across').toBe(true);
+  });
+});
+
 describe('the start of a test',()=>{
   it("is the start of the car's way, though a later part of it comes by the same place (Carmarthen 1 asked every question there)",async()=>{
     const {route}=await routeOf('brentwood-1'),{x,z}=route.start;

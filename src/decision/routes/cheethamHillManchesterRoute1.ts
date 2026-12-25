@@ -45,7 +45,7 @@ export const CHEETHAM_HILL_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(with
   briefing:'Cheetham Hill (Manchester): Elizabeth Street and Cheetham Hill Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-252.1,z:-95.6,headingDeg:129},
   through:pts([[-97.0,23.7],[15.1,67.4],[99.4,45.0],[249.0,-59.0],[271.4,-253.2],[206.8,-613.9],[-266.5,-395.5],[-289.0,-125.3]]),
-  shifts:[{from:p(216.1,-603.8),to:p(198.1,-621.1),left:.5}],
+  shifts:[{from:p(216.1,-603.8),to:p(195.9,-623.2),left:0.65}],
   actors:[
     {id:'elizabeth-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ELIZABETH_ZEBRA_PEDESTRIAN)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#be123c',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},

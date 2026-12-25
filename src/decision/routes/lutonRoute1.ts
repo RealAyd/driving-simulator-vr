@@ -51,7 +51,7 @@ export const LUTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Luton, Castle Street and Dallow Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:32,z:-75,headingDeg:217.6},
   through:pts([[25,26],[93,126],[168,235],[88,363],[93,463],[150,486],[203,420],[213,398],[285,256],[333,173],[246,30],[196,-7],[98,-108],[-3,-197],[-59,-248],[-113,-314],[-176,-400],[-213,-460],[-264,-446],[-336,-421],[-444,-314],[-458,-241],[-364,-177],[-280,-154],[-180,-202],[-120,-141],[-64,-88],[-13,-57],[28,-70]]),
-  shifts:[{from:p(354.3,121),to:p(358.8,103.4),left:1.3},{from:p(-460.9,-221.4),to:p(-459,-209.7),left:-0.6},{from:p(5.4,-50.2),to:p(14,-53.9),left:-0.6},{from:p(-454.7,-253.6),to:p(-455.2,-249.6),left:1.1}],
+  shifts:[{from:p(354.3,121),to:p(358.8,103.4),left:1.3},{from:p(-460.9,-221.4),to:p(-459,-209.7),left:-0.6},{from:p(5.4,-50.2),to:p(14,-53.9),left:-0.6},{from:p(-455,-251.6),to:p(-455.6,-247.6),left:1.1}],
   actors:[
     {id:'adelaide-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ADELAIDE_CAR)},
     {id:'chapel-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(CHAPEL_CAR)},
@@ -385,14 +385,14 @@ export const LUTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Brantwood Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-447,-296.9),
-      starts:[{actor:'cyclist',at:p(-447,-296.9),delay:0}],
-      endAt:p(-454.9,-249.5),
+      instructAt:p(-447.3,-294.9),
+      starts:[{actor:'cyclist',at:p(-447.3,-294.9),delay:0}],
+      endAt:p(-455.3,-247.5),
       selfCancel:false,
-      quiet:[{x:-455,z:-250,radius:40},{x:-443,z:-324,radius:40}],
+      quiet:[{x:-455,z:-248,radius:40},{x:-443,z:-322,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-450.7,-271.1)},frame:{yaw:-15,pitch:28},state:'On Brantwood Road.'},
-        stopped:{pause:{kind:'stop',at:p(-454.9,-249.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-451.1,-269.1)},frame:{yaw:-15,pitch:28},state:'On Brantwood Road.'},
+        stopped:{pause:{kind:'stop',at:p(-455.3,-247.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -441,14 +441,14 @@ export const LUTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Brantwood Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-454.9,-249.5),
+      instructAt:p(-455.3,-247.5),
       starts:[{actor:'cyclist',at:p(-447,-296.9),delay:0}],
-      endAt:p(-460.2,-226.2),
-      quiet:[{x:-455,z:-250,radius:46}],
+      endAt:p(-460.8,-224.3),
+      quiet:[{x:-455,z:-248,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(-454.9,-249.5)},when:{actor:'cyclist',at:p(-455.7,-264.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-455.3,-247.5)},when:{actor:'cyclist',at:p(-456.1,-262.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-454.9,-249.5)},when:{actor:'cyclist',at:p(-461.2,-220.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-455.3,-247.5)},when:{actor:'cyclist',at:p(-461.6,-218.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

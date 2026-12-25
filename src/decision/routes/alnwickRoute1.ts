@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'bondgate-without-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(175.7,-36.9)},lights:'red',when:{actor:'bondgate-without-crossing-pedestrian',at:p(136.6,-60.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Bondgate Without, the crossing just ahead.'}},
   'clayport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-146.8,-119.5)},lights:'red',when:{actor:'clayport-crossing-pedestrian',at:p(-185.5,-95.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Clayport Street, the crossing just ahead.'}}
+    state:'On Market Street, the crossing just ahead.'}}
 };
 
 export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -501,7 +501,7 @@ export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(15.3,-14.3),
       quiet:[{x:-188,z:-101,radius:18},{x:-284,z:-41,radius:30},{x:-259,z:19,radius:30},{x:43,z:9,radius:30},{x:-260,z:19,radius:30},{x:-286,z:-40,radius:30},{x:-130,z:-127,radius:30},{x:-92,z:18,radius:30},{x:19,z:10,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-146.8,-119.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Clayport Street, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-146.8,-119.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Market Street, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-179.1,-103.6)},lights:'red',when:{actor:'clayport-crossing-pedestrian',at:p(-187.6,-99.9)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-179.1,-103.6)},lights:'red',when:{actor:'clayport-crossing-pedestrian',at:p(-190.9,-106.6)},frame:{yaw:0,pitch:30},

@@ -32,11 +32,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Campus Way, at the edge of Bailey Drive.'}},
   'grosvenor-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-184.9,-234.2)},when:{actor:'grosvenor-roundabout-car',at:p(-163.3,-245.5)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'will-adams-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-428.8,-333.7)},when:{actor:'will-adams-roundabout-car',at:p(-443.9,-357.7)},frame:{yaw:-60,pitch:40,shift:4},
+  'will-adams-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-428.7,-333.6)},when:{actor:'will-adams-roundabout-car',at:p(-443.9,-357.7)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
   'sovereign-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-414.4,-662.9)},when:{actor:'sovereign-roundabout-car',at:p(-392.8,-670.9)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'sovereign-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-180.3,-627.5)},lights:'red',when:{actor:'sovereign-crossing-pedestrian',at:p(-133.7,-622.3)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
+  'sovereign-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-179.3,-630.9)},lights:'red',when:{actor:'sovereign-crossing-pedestrian',at:p(-133.7,-622.3)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
     state:'On Sovereign Boulevard, the crossing just ahead.'}},
   'campus-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(7.2,135.3)},when:{actor:'campus-left-pedestrian',at:p(-5.1,147.1)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Campus Way.'}}
@@ -199,8 +199,8 @@ export const MEDWAY_AMBLEY_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-449,z:-336,radius:19},{x:-411,z:-332,radius:14},{x:-447,z:-378,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(-401.3,-330.0)},frame:{yaw:0,pitch:22},state:'On Grosvenor Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-428.8,-333.7)},when:{actor:'will-adams-roundabout-car',at:p(-443.9,-357.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-428.8,-333.7)},when:{actor:'will-adams-roundabout-car',at:p(-444.9,-320.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-428.7,-333.6)},when:{actor:'will-adams-roundabout-car',at:p(-443.9,-357.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-428.7,-333.6)},when:{actor:'will-adams-roundabout-car',at:p(-444.9,-320.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -322,10 +322,10 @@ export const MEDWAY_AMBLEY_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       endAt:p(-111.8,-607.9),
       quiet:[{x:-135,z:-617,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-180.3,-627.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Sovereign Boulevard, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-145.6,-617.7)},lights:'red',when:{actor:'sovereign-crossing-pedestrian',at:p(-135.0,-617.6)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-179.3,-630.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Sovereign Boulevard, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(-144.7,-621)},lights:'red',when:{actor:'sovereign-crossing-pedestrian',at:p(-135.0,-617.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-145.6,-617.7)},lights:'red',when:{actor:'sovereign-crossing-pedestrian',at:p(-137.1,-610.3)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-144.7,-621)},lights:'red',when:{actor:'sovereign-crossing-pedestrian',at:p(-137.1,-610.3)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

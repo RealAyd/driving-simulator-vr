@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-166.4,-335.4)},when:{actor:'leave-car',at:p(-146.6,-367.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting at the crossroads to turn right on to Glebe Way.'}},
   // (At the line: the island and the trees on the roundabout's west side hide the car coming round until there.)
-  'glebe-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(449.2,77.8)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:40,shift:4},
+  'glebe-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(449.1,78.4)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:40,shift:4},
     state:'At the give way line of the Glebe Way roundabout.'}},
   'addington-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(227.9,340.6)},lights:'red',when:{actor:'addington-pedestrian',at:p(200.5,369.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Addington Road. The crossing\'s lights are red.'}},
@@ -158,7 +158,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and Glebe Way behind it, with the mouth of Silver Lane.
       quiet:[{x:133,z:-142,radius:34},{x:100,z:-164,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(103.9,-161.5)},frame:{yaw:-15,pitch:28},state:'On Glebe Way, past Silver Lane.'},
+        approach:{pause:{kind:'moving',at:p(103.9,-161.5)},frame:{yaw:-15,pitch:28},state:'On Glebe Way.'},
         stopped:{pause:{kind:'stop',at:p(133.1,-142.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -262,7 +262,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the roundabout, turn right, the third exit, please.',
       instructAt:p(397.9,37.2),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(423.3,61),delay:0}],
+      starts:[{actor:'ring-car',at:p(402,41.5),delay:0}],
       endAt:p(445.5,120),
       // (And the Addington Road crossing, the short road on its far side and Addington Road on to the Corkscrew Hill
       // roundabout, kept quiet from here until the car is at the crossing: in traffic, cars stopped there for the red, and
@@ -274,8 +274,8 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
         {x:198,z:367,radius:22},{x:182,z:360,radius:14},{x:178,z:390,radius:18},{x:162,z:404,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(423.3,61)},frame:{yaw:0,pitch:22},state:'Approaching the Glebe Way roundabout.'},
-        line:{pause:{kind:'stop',at:p(449.2,77.8)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(449.2,77.8)},when:{actor:'ring-car',at:p(477.4,76.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(449.1,78.4)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(449.1,78.4)},when:{actor:'ring-car',at:p(477.4,76.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -473,7 +473,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-344.7,-28.9),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'emerge-car',at:p(-326.7,-45.5),delay:0}],
+      starts:[{actor:'emerge-car',at:p(-347.6,-23),delay:0}],
       endAt:p(-310.3,-78.7),
       // (And the Wickham Crescent junction on Wickham Court Road, kept quiet from here until the car is at the Glebe Way
       // lights: in traffic, cars queued out of Wickham Crescent and one turning into it knotted there, the car held
@@ -543,7 +543,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-439.8,-360.3),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'lights-car',at:p(-452.2,-387.7),delay:0}],
+      starts:[{actor:'lights-car',at:p(-428.2,-334.8),delay:0}],
       lights:p(-456.1,-410.6),lightsAll:true,
       endAt:p(-424.4,-416.8),
       // The junction, Station Road ahead, where the oncoming red car comes from, and Glebe Way to the right.

@@ -1,8 +1,11 @@
+import {packed} from './packed';
 import '@babylonjs/core/Materials/materialPluginManager';
 import {MaterialPluginBase} from '@babylonjs/core/Materials/materialPluginBase';
 import {Color3,Mesh,StandardMaterial,Texture,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {versioned} from '../assets/versioned';
+import {NONE,rewrite,treeId,type LeftOut} from './leaveOut';
 import {CellStream,type StreamRange} from './cellStream';
+import {insidePolygon} from './roadGeometry';
 import type {Location} from '../contracts';
 import type {Tree} from './streetscape';
 
@@ -77,16 +80,17 @@ export function nearShape(kind:TreeKind):TreeShape{
   const card=boughs(s,LEAVES[kind],MODEL[kind],rand);
   if(kind==='conifer'){
     stem(s,[0,0,0],[0,H*.8,0],.16,.05,5);
+    // (No bough smaller than `least`: the thin ones near the top left the stem bare between them.)
     const tiers=8;
     for(let i=0;i<tiers;i++){
-      const y=base+(H-base)*(i+.3)/(tiers+.7),r=R*(1-i/(tiers+1)),n=i<4?5:3;
-      card([0,y,0],[rand()*.2-.1,1,rand()*.2-.1],r*2.1,.75);
+      const y=base+(H-base)*(i+.3)/(tiers+.7),r=R*(1-i/(tiers+1))**.85,n=i<4?5:3,least=1.85-i*.09;
+      card([0,y,0],[rand()*.2-.1,1,rand()*.2-.1],Math.max(r*2.1,least*1.25),.75);
       for(let k=0;k<n;k++){
         const a=(k+rand()*.5)/n*Math.PI*2+i;
-        card([Math.cos(a)*r*.5,y+r*.12,Math.sin(a)*r*.5],[Math.cos(a)*.75,.65,Math.sin(a)*.75],r*1.25,.85+rand()*.2);
+        card([Math.cos(a)*r*.5,y+r*.12,Math.sin(a)*r*.5],[Math.cos(a)*.75,.65,Math.sin(a)*.75],Math.max(r*1.25,least),.85+rand()*.2);
       }
     }
-    for(const [y,size] of [[H-1.35,1.7],[H-.6,1.2]] as const){card([0,y,0],[1,.1,0],size,1);card([0,y,0],[0,.1,1],size,1)}
+    for(const [y,size] of [[H-1.15,.8],[H-.45,.8]] as const){card([0,y,0],[1,.1,0],size,1);card([0,y,0],[0,.1,1],size,1)}
     return s;
   }
   stem(s,[0,0,0],[0,base+half*.9,0],.19,.08,5);
@@ -105,30 +109,32 @@ export function nearShape(kind:TreeKind):TreeShape{
 }
 
 /** The same further off: a leafy crown with no gaps, about 85 triangles; or a clump of trees in a wood (`clump`), leaves
- * down to the ground, about 120. */
+ * on undergrowth between a few stems, about 120. */
 export function farShape(kind:TreeKind|'clump'):TreeShape{
   const clump=kind==='clump',{height:H,radius:R,base}=clump?CLUMP:MODEL[kind],s=empty(),rand=dice(kind.length*131+7),half=(H-base)/2,midY=base+half,cone=kind==='conifer';
   if(!clump)stem(s,[0,0,0],[0,base+.6,0],.17,.12,3);
-  const rings=5,seg=clump?9:7,lump=Array.from({length:(rings+1)*seg},()=>.88+rand()*.2);
+  const rings=5,seg=clump?8:7,lump=Array.from({length:(rings+1)*seg},()=>.88+rand()*.2);
   const point=(i:number,j:number):V3=>{
     const a=(j+i*.5)/seg*Math.PI*2,w=lump[i*seg+j%seg]!;
     if(cone){const k=i/rings,r=R*.92*(1-k)*w*(i===0?.8:1);return [Math.cos(a)*r,base+(H-base)*k,Math.sin(a)*r]}
     // (A clump: straight sides, and tops of several heights.)
-    if(clump){const k=[1,1,.98,.8,.45,0][i]!;return [Math.cos(a)*R*k*w,H*[0,.3,.62,.85,.97,1][i]!*(i>1?.84+w*.16:1),Math.sin(a)*R*k*w]}
+    // (Low growth at its foot, a dark gap over that where its stems show, the crowns leaning out above.)
+    if(clump){const k=[.86,.84,.6,1,.8,0][i]!,up=lump[(j*3+5)%lump.length]!;return [Math.cos(a)*R*k*w,H*[0,.09,.21,.36,.77,1][i]!*(i>2?.5+up*.5:up),Math.sin(a)*R*k*w]}
     const th=i/rings*Math.PI,r=R*.98*Math.sin(th)*w;
     return [Math.cos(a)*r,midY-Math.cos(th)*half*(.94+.06*w),Math.sin(a)*r];
   };
   for(let i=0;i<rings;i++)for(let j=0;j<seg;j++){
     const p=[point(i,j),point(i,j+1),point(i+1,j+1),point(i+1,j)],u=rand()*.4,v=rand()*.65,w=DENSE.u1-DENSE.u0,h=DENSE.v1-DENSE.v0;
     quad(s,p,p.map((q):V3=>[q[0]/R,(q[1]-midY)/half*(cone?.5:1)+.25,q[2]/R]),{u0:DENSE.u0+w*u,u1:DENSE.u0+w*(u+.6),v0:DENSE.v0+h*v,v1:DENSE.v0+h*(v+.35)},
-      p.map(q=>1.15*(.62+.38*Math.min(1,Math.max(0,(q[1]-base)/(H-base))))));
+      p.map(q=>1.15*(.62+.38*Math.min(1,Math.max(0,(q[1]-base)/(H-base))))*(clump&&q[1]>H*.12&&q[1]<H*.22?.35:1)));
   }
+  if(clump)for(const [a,r] of [[.5,.93],[2.7,.9],[4.6,.95]] as const)stem(s,[Math.cos(a)*R*r,0,Math.sin(a)*R*r],[Math.cos(a+.1)*R*r*.86,H*.4,Math.sin(a+.1)*R*r*.86],.3,.2,3);
   // (Boughs that stand out all round: a leafy edge against the sky.)
   if(!cone){
-    const n=clump?16:6,card=boughs(s,LEAVES.broad,clump?CLUMP:MODEL[kind],rand);
+    const n=clump?14:6,card=boughs(s,LEAVES.broad,clump?CLUMP:MODEL[kind],rand);
     for(let k=0;k<n;k++){
       const a=k*2.39996,y=clump?[.5,.74,.9,1][k%4]!:.45+.5*k/n,out=clump?[.97,.9,.62,.25][k%4]!:.8*Math.sqrt(1-(2*y-1)**2);
-      card([Math.cos(a)*R*out,base+(H-base)*y*.96,Math.sin(a)*R*out],[Math.cos(a)*.5-Math.sin(a),.25,Math.sin(a)*.5+Math.cos(a)],R*(clump?.75:.95)*(.85+rand()*.3),1);
+      card([Math.cos(a)*R*out,base+(H-base)*y*(clump?.92:.96),Math.sin(a)*R*out],[Math.cos(a)*.5-Math.sin(a),.25,Math.sin(a)*.5+Math.cos(a)],R*(clump?.75:.95)*(.85+rand()*.3),1);
     }
   }
   return s;
@@ -144,6 +150,53 @@ function greenOf(t:Tree,alone:boolean):V3{
   const light=.84+hash(t.x,t.z,3)*.32,warm=hash(t.x,t.z,4);
   return [light*(.9+warm*.24),light,light*(1.02-warm*.18)];
 }
+
+/** A wood's clumps: no two beside one another as tall or as wide. At its edge (fewer others than EDGE.others within EDGE.reach
+ * metres) one in four is left out and one in three is only thicket, so that daylight and stems show and it is no wall. */
+const EDGE={reach:15,others:5};
+type Clump={x:number;z:number};
+/** The others within reach of each clump. */
+function neighbours(woods:readonly Clump[]):(w:Clump)=>Clump[]{
+  const cells=new Map<string,Clump[]>(),cell=(v:number)=>Math.floor(v/EDGE.reach);
+  for(const w of woods){const k=`${cell(w.x)},${cell(w.z)}`;(cells.get(k)??cells.set(k,[]).get(k)!).push(w)}
+  return w=>{const out:Clump[]=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of cells.get(`${cell(w.x)+i},${cell(w.z)+j}`)??[])if(o!==w&&Math.hypot(o.x-w.x,o.z-w.z)<EDGE.reach)out.push(o);return out};
+}
+export function woodOf(woods:Location['woods']):Tree[]{
+  const near=neighbours(woods);
+  return woods.flatMap((w):Tree[]=>{
+    const roll=hash(w.x,w.z,8),edge=near(w).length<EDGE.others,low=edge&&roll>.67;
+    if(roll<(edge?.25:.05))return [];
+    return [{x:w.x,z:w.z,height:low?2.2+hash(w.x,w.z,6)*2.4:w.h*(.74+hash(w.x,w.z,6)*.5),radius:w.r*(low?.62:.8+hash(w.x,w.z,7)*.26),y:-.1}];
+  });
+}
+/** A wood of one or two clumps is no wood: three to six trees by themselves stand there, not one giant bush. The woods without
+ * those, and the trees. */
+export function loneTrees(woods:Location['woods']):{woods:Location['woods'];trees:Tree[]}{
+  const near=neighbours(woods),trees:Tree[]=[];
+  const rest=woods.filter(w=>{
+    const by=near(w);
+    if(by.length>1||by.length===1&&near(by[0]!).length>1)return true;
+    const n=(by.length?2:3)+Math.floor(hash(w.x,w.z,9)*(by.length?2:4));
+    for(let k=0;k<n;k++){
+      const a=(k+hash(w.x,w.z,10+k)*.5)/n*Math.PI*2,d=w.r*(.35+hash(w.x,w.z,20+k)*.4),height=w.h*(.62+hash(w.x,w.z,30+k)*.4);
+      trees.push({x:w.x+Math.cos(a)*d,z:w.z+Math.sin(a)*d,height,radius:Math.min(3.4,1+height*.17)*(.85+hash(w.x,w.z,40+k)*.3),y:-.02});
+    }
+    return false;
+  });
+  return {woods:rest,trees};
+}
+/** The places mapped as a wood where none is drawn (`woods`: the clumps there are): a lawn with a few trees, not the brown floor of a wood
+ * lying bare on the green (Luton 1, Stuart Place). */
+export function woodFloors(areas:Location['areas'],woods:Location['woods']):Location['areas']{
+  return areas.map(a=>{
+    if(a.kind!=='wood')return a;
+    const xs=a.polygon.map(p=>p.x),zs=a.polygon.map(p=>p.z),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
+    return woods.some(w=>w.x>x0&&w.x<x1&&w.z>z0&&w.z<z1&&insidePolygon(w,a.polygon))?a:{...a,kind:'green'};
+  });
+}
+/** The greens of a wood: beech and oak, ash, holly and ivy. */
+const WOOD:readonly V3[]=[[1.02,1,.82],[.86,1.02,.86],[.74,.86,.76],[1.12,1.08,.78]];
+const woodGreen=(t:Tree):V3=>{const c=WOOD[Math.floor(hash(t.x,t.z,9)*WOOD.length)]!,light=.8+hash(t.x,t.z,3)*.3;return [c[0]*light,c[1]*light,c[2]*light]};
 
 /** Leaves this near the camera (metres) are not drawn: a crown it passes through would fill the picture. */
 const CAMERA_CLEAR=2.6;
@@ -179,22 +232,33 @@ const bySquare=(trees:readonly Tree[])=>{
   return out;
 };
 
+/** A copy with no size, under the ground. */
+const NOWHERE=new Float32Array([0,0,0,0, 0,0,0,0, 0,0,0,0, 0,-50,0,1]);
 export interface Woodland{
   update(x:number,z:number,until?:number):number;
   readonly timing:{cells:number;ms:number;slowestStep:number};
+  /** Not drawn until told otherwise: those trees (`treeId`). */
+  leaveOut(out:LeftOut):void;
   /** Diagnostics: the trees, and the squares drawn in full and plainly now. */
   readonly stats:{trees:number;near:number;far:number};
 }
 
+/** A shape's lists as the graphics card takes them. */
+const packedShape=(s:TreeShape)=>{const d=new VertexData();d.positions=s.positions;d.normals=s.normals;d.uvs=s.uvs;d.colors=s.colors;d.indices=s.indices;return packed(d)};
 /** Draws `trees` under `parent` and, further off, the `woods` (clumps); `ground` lifts each to the height of the ground
  * there; `range`: only those near the car. */
 export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woods'],parent:TransformNode,ground:((x:number,z:number)=>number)|null,range:StreamRange|null):Woodland{
-  const squares=bySquare(trees),clumps=bySquare(woods.map((w):Tree=>({x:w.x,z:w.z,height:w.h,radius:w.r,y:-.1})));
-  const material=treeMaterial(scene),shapes=new Map<string,TreeShape>();
+  const squares=bySquare(trees),clumps=bySquare(woodOf(woods));
+  // (Where each tree's copies stand: the mesh, the copy, and its place.)
+  const number=new Map(trees.map((t,i)=>[t,treeId(i)])),copies=new Map<Mesh,Map<string,{at:number;place:Float32Array}>>();
+  let out=NONE;
+  const hide=(mesh:Mesh,id:string,hidden:boolean)=>{const c=copies.get(mesh)?.get(id);if(c)rewrite(mesh,'world0',c.at,hidden?NOWHERE:c.place)};
+  const material=treeMaterial(scene),shapes=new Map<string,VertexData>();
   const drawn=new Map<string,{near:Mesh[];far:Mesh[];full:boolean;x:number;z:number}>();
   /** One mesh with a copy for each tree of `list`. */
   const stand=(key:string,size:'near'|'far',kind:TreeKind|'clump',list:readonly Tree[]):Mesh=>{
-    const name=`trees-${size}-${kind}`,shape=shapes.get(name)??shapes.set(name,size==='near'?nearShape(kind as TreeKind):farShape(kind)).get(name)!,data=new VertexData();
+    const name=`trees-${size}-${kind}`,shape=shapes.get(name)??shapes.set(name,packedShape(size==='near'?nearShape(kind as TreeKind):farShape(kind))).get(name)!,data=new VertexData();
+    // (One copy of the shape for all the meshes that have it.)
     data.positions=shape.positions;data.normals=shape.normals;data.uvs=shape.uvs;data.colors=shape.colors;data.indices=shape.indices;
     // (Its own geometry: Babylon keeps where the copies stand with the geometry, not the mesh.)
     const mesh=new Mesh(`${name}-${key}`,scene);
@@ -203,13 +267,18 @@ export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woo
     list.forEach((t,i)=>{
       const turn=hash(t.x,t.z,2)*Math.PI*2,r=t.radius/model.radius,c=Math.cos(turn)*r,s=Math.sin(turn)*r;
       at.set([c,0,-s,0, 0,t.height/model.height,0,0, s,0,c,0, t.x,t.y+(ground?.(t.x,t.z)??0),t.z,1],i*16);
-      colour.set([...greenOf(t,kind==='broad'),1],i*4);
+      colour.set([...(kind==='clump'?woodGreen(t):greenOf(t,kind==='broad')),1],i*4);
     });
     mesh.thinInstanceSetBuffer('matrix',at,16,true);
     mesh.thinInstanceSetBuffer('color',colour,4,true);
     mesh.thinInstanceRefreshBoundingInfo(true);
     mesh.parent=parent;mesh.material=material;mesh.isPickable=false;mesh.receiveShadows=size==='far';
     mesh.setEnabled(size==='far');mesh.freezeWorldMatrix();
+    if(kind!=='clump'){
+      copies.set(mesh,new Map(list.map((t,i)=>[number.get(t)!,{at:i*16,place:at.slice(i*16,i*16+16)}])));
+      mesh.onDisposeObservable.add(()=>copies.delete(mesh));
+      for(const id of out)hide(mesh,id,true);
+    }
     return mesh;
   };
   const cells=new CellStream(CELL,new Set([...squares.keys(),...clumps.keys()]),function*(key){
@@ -240,6 +309,10 @@ export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woo
         for(const m of c.far)m.setEnabled(!full);
       }
       return left;
+    },
+    leaveOut(now){
+      for(const mesh of copies.keys()){for(const id of out)if(!now.has(id))hide(mesh,id,false);for(const id of now)if(!out.has(id))hide(mesh,id,true)}
+      out=now;
     },
     timing:cells.timing,
     get stats(){const all=[...drawn.values()];return {trees:trees.length,near:all.filter(c=>c.full).length,far:all.filter(c=>!c.full).length}}

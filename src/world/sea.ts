@@ -1,9 +1,10 @@
+import {packed} from './packed';
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
-import {insidePolygon} from './roadGeometry';
-import {GROUND_BEHIND,clipToSquare} from './groundAreas';
+import {insidePolygon,roadsChanged} from './roadGeometry';
+import {GROUND_BEHIND} from './groundAreas';
 import type {StreetLayout} from './streetscape';
-import {triangulate} from './polygons';
+import {clipToSquare,triangulate} from './polygons';
 import {macroTexture,mapWorldUVs,texture} from './surfaces';
 import {waterMaterial} from './water';
 
@@ -116,6 +117,7 @@ export function clearOfSea(location:Location,sea:Sea):void{
     end();
     return out;
   });
+  roadsChanged(location);
 }
 
 /** The same for what the streets' layout adds: parked cars, garden trees, walls and paths, containers. */
@@ -172,7 +174,7 @@ class Faces{
   mesh(name:string,scene:Scene,parent:TransformNode,material:StandardMaterial):Mesh{
     const data=new VertexData(),mesh=new Mesh(name,scene);
     data.positions=this.positions;data.normals=this.normals;data.colors=this.colors;data.uvs=this.uvs;data.indices=this.indices;
-    data.applyToMesh(mesh);
+    packed(data).applyToMesh(mesh);
     mesh.material=material;mesh.parent=parent;mesh.isPickable=false;mesh.receiveShadows=true;mesh.freezeWorldMatrix();
     return mesh;
   }

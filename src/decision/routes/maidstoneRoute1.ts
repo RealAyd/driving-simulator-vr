@@ -45,7 +45,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Maidstone: Loose Road and Armstrong Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:39.7,z:455,headingDeg:2},
   through:pts([[200,292],[270,120],[210,-45],[40,-70],[-78,-150],[30,-230],[160,-150],[270,120],[200,292],[42,425]]),
-  shifts:[{from:p(300.5,251.2),to:p(198.5,-60.7),left:3.6},{from:p(231.4,34.9),to:p(224.7,10.9),left:.5}],
+  shifts:[{from:p(231.4,34.9),to:p(224.7,10.9),left:.5}],
   actors:[
     {id:'armstrong-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ARMSTRONG_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -295,9 +295,9 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-81.0,-168.7),
       quiet:[{x:-81,z:-147,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-69.0,-111.5)},when:{actor:'sheals-pedestrian',at:p(-82.8,-146.7)},frame:{yaw:0,pitch:28},
-          state:'On Postley Road.'},
-        held:{pause:{kind:'stop',at:p(-79.2,-130.9)},when:{actor:'sheals-pedestrian',at:p(-75.8,-146.8)},frame:{yaw:0,pitch:26},
+        approach:{pause:{kind:'moving',at:p(-71.4,-109.6)},when:{actor:'sheals-pedestrian',at:p(-82.8,-146.7)},frame:{yaw:0,pitch:28},
+          state:'On Sheals Crescent.'},
+        held:{pause:{kind:'stop',at:p(-81.9,-130.3)},when:{actor:'sheals-pedestrian',at:p(-75.8,-146.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

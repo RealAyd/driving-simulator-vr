@@ -30,8 +30,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'renfrew-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-406.0,-454.0)},when:{actor:'renfrew-car',at:p(-394.6,-480.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Bogmoor Road, at the edge of Renfrew Road.'}},
-  'langlands-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(372.7,-494.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
-    state:'Approaching the lights on Renfrew Road. They are red.'}},
+  'langlands-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(373.4,-496)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+    state:'Approaching the Langlands Drive lights. They are red.'}},
   'langlands-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(155.2,39.6)},when:{actor:'langlands-zebra-pedestrian',at:p(113.4,24)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Langlands Drive, the crossing just ahead.'}},
   'shieldhall-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-222.0,98.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
@@ -241,9 +241,9 @@ export const GLASGOW_SHIELDHALL_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       endAt:p(383.5,-429.4),
       quiet:[{x:406,z:-474,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(372.7,-494.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Renfrew Road.'},
-        line:{pause:{kind:'stop',at:p(395.3,-483.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(395.3,-483.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(373.4,-496)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Renfrew Road.'},
+        line:{pause:{kind:'stop',at:p(396,-485.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(396,-485.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

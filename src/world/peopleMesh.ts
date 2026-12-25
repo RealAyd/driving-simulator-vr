@@ -4,7 +4,7 @@ import {Geometry,type RGB,type V3} from './streetscapeMesh';
 import type {Appearance,FigurePose} from './crowd';
 import type {AnimatedPeople} from './animatedPeople';
 
-/** People within this distance of the car are drawn as animated models when there is a free copy. */
+/** People within this distance of the car or the camera are drawn as animated models when there is a free copy. */
 const ANIMATED_RANGE=70;
 
 /**
@@ -14,6 +14,17 @@ const ANIMATED_RANGE=70;
  * own colour and transform; walking swings the legs and arms from the hips
  * and shoulders, driven by distance walked (simulated time), not frame rate.
  */
+
+/** Where the picture is taken from, and which way it looks (a unit vector on the ground). */
+export interface Eye{x:number;z:number;fx:number;fz:number}
+/** How soon a person needs a full figure: how far they are from the camera, and those behind it (seen in a mirror at most)
+ * as if so many times as far. By the car's distance alone, people behind the camera had the full figures and a walker close in front of it a
+ * plain one (Bromley 1). */
+const BEHIND=2.5;
+export const needOf=(p:{x:number;z:number},eye:Eye)=>{
+  const dx=p.x-eye.x,dz=p.z-eye.z,d=Math.hypot(dx,dz);
+  return dx*eye.fx+dz*eye.fz<d*.3-1.5?d*BEHIND:d;
+};
 
 export interface Figure{id:string;look:Appearance;pose:(t:number)=>FigurePose;visible?:()=>boolean;child?:boolean}
 
@@ -108,8 +119,8 @@ export class PeopleRenderer{
   /** Ids drawn by the animated models in the last update. */
   animatedIds=new Set<string>();
 
-  /** Places every figure for simulated time t; people further than `range` from `near` are not drawn. */
-  update(t:number,near?:{x:number;z:number},range=140):void{
+  /** Places every figure for simulated time t; people further than `range` from `near` (the car) are not drawn. `eye`: the camera. */
+  update(t:number,near?:{x:number;z:number},range=140,eye?:Eye|null):void{
     let list:Array<{f:Figure;pose:FigurePose}>=[];
     for(const f of this.figures.values()){
       if(!(f.visible?.()??true))continue;
@@ -118,9 +129,9 @@ export class PeopleRenderer{
       list.push({f,pose});
     }
     if(this.animated&&near){
-      // Exercise figures always, then the nearest people within ANIMATED_RANGE.
-      const d=(p:FigurePose)=>Math.hypot(p.x-near.x,p.z-near.z);
-      const wanted=list.filter(({f,pose})=>f.id.startsWith('actor-')||d(pose)<ANIMATED_RANGE)
+      // Exercise figures always, then those nearest the camera, of the people within ANIMATED_RANGE.
+      const far=(p:FigurePose)=>Math.hypot(p.x-near.x,p.z-near.z),d=(p:FigurePose)=>eye?needOf(p,eye):far(p);
+      const wanted=list.filter(({f,pose})=>f.id.startsWith('actor-')||Math.min(d(pose),far(pose))<ANIMATED_RANGE)
         .sort((a,b)=>Number(b.f.id.startsWith('actor-'))-Number(a.f.id.startsWith('actor-'))||d(a.pose)-d(b.pose))
         .map(({f,pose})=>({id:f.id,height:f.look.height,pose,priority:f.id.startsWith('actor-'),child:!!f.child}));
       this.animatedIds=this.animated.update(wanted,t);

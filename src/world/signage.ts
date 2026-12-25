@@ -3,10 +3,13 @@ import {takenAway} from './routeWays';
 import type {StreetLayout} from './streetscape';
 import {nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
-import {clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {Spots} from './spots';
+import {all,type Steps} from './steps';
+import {nearRoad,roadsNear,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
-import {layoutRoundabouts} from './roundaboutLayout';
+import {hides,lightViews,type LightView} from './lightView';
+import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
 import {toLine} from './roadParts';
 import {meetsRing,roundaboutRings} from './roundabouts';
 
@@ -94,6 +97,11 @@ const PLATE_HEIGHT=.36;
 // Raised on posts (lower edge 1.8 m: above a car's roof line and a child's head), so a plate never hides traffic or
 // people at a junction, yet low enough to be in a driver's view.
 const PLATE_BOTTOM=1.8;
+/** How far from the corner a plate stands (metres), the first with room for it: past a car waiting at the line, which it stood right
+ * beside, across every picture of it from that side; then nearer the corner; then further on. */
+const PLATE_BACK=[4.5,5.5,6.5,3.5,2.5,1.5,.5,0,7.5,8.5];
+/** Where across the pavement: at its back (metres in from there), else at the kerb (metres from it); not in people's way. */
+const PLATE_OFF=[-.3,.45];
 /** Mini-roundabout sign (diagram 611.1): 600 mm disc, lower edge 2.1 m above the footway. */
 const DISC=.6,DISC_BOTTOM=2.1;
 /** STOP (750 mm octagon), GIVE WAY and warning triangles (about 750 mm a side): their circle, and lower edge. */
@@ -104,6 +112,8 @@ const KEEP_LEFT=.45,KEEP_LEFT_BOTTOM=.75,BOLLARD=.2;
 const CHEVRON_HEIGHT=.6,CHEVRON_BOTTOM=.5;
 /** Its posts stand this far in from the island's kerb (metres): a car round the edge has its corners over it. */
 const CHEVRON_ROOM=.65;
+/** A sign is this much wider for the drivers who are to read the lights beyond it (metres each side). */
+const BESIDE_LIGHT=.15;
 /** Petrol station canopy: the depth of its edge fascia, and where the pump islands stand (share of its length out
  * from the middle; metres either side of the centre line). */
 export const CANOPY_FASCIA=.9,PUMP_ALONG=.32,PUMP_APART=1;
@@ -129,7 +139,7 @@ export function limitChangeInto(location:Location,road:Location['roads'][number]
   if(!mph)return null;
   const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
   const into=leaving(road,atEnd);
-  const others=location.roads.flatMap(o=>o===road?[]:[false,true].flatMap(e=>{
+  const others=roadsNear(location.roads,end.x,end.z).flatMap(o=>o===road?[]:[false,true].flatMap(e=>{
     const p=e?o.centreline.at(-1)!:o.centreline[0]!;
     return Math.hypot(p.x-end.x,p.z-end.z)<3?[{road:o,out:leaving(o,e)}]:[];
   }));
@@ -144,17 +154,23 @@ export function limitChangeInto(location:Location,road:Location['roads'][number]
   return higher?higher.road:null;
 }
 
-export function layoutSignage(location:Location,layout:StreetLayout|null):SignPlan{
+export const layoutSignage=(location:Location,layout:StreetLayout|null):SignPlan=>all(signageSteps(location,layout));
+export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<SignPlan>{
   const plan:SignPlan={panels:[],shelters:[],canopies:[],colliders:[]};
   const lamps=layout?.lamps??[],trees=layout?.trees??[],stops=layout?.town?.busStops??[];
   const buildings=location.buildings;
+  // (`margin`: 1.2 m at most.)
+  const lit=new Spots(4,lamps),trunks=new Spots(4,trees);
   const clearOfFurniture=(p:Vec2,margin:number)=>
-    !lamps.some(l=>Math.hypot(l.x-p.x,l.z-p.z)<margin)&&!trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<margin+.3)&&
+    !lit.near(p,margin)&&!trunks.near(p,margin+.3)&&
     !stops.some(s=>Math.hypot(s.x-p.x,s.z-p.z)<margin+.5)&&
     !plan.panels.some(s=>s.posts.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<margin+.3));
   const onPavement=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='pavement';
   /** No road within `room` of it on any side: at a bend or a corner the kerb is nearer than the road's width says. */
   const offRoad=(p:Vec2,room:number)=>[0,1,2,3,4,5,6,7].every(k=>surfaceAt(location,p.x+Math.cos(k*Math.PI/4)*room,p.z+Math.sin(k*Math.PI/4)*room)?.kind!=='carriageway');
+  // Not between the drivers coming to lights and the near one, nor right beside it as they see it (lightView.ts).
+  const views:LightView[]=location.signals.length?lightViews(location):[];
+  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number)=>views.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>0);
   const nearBuilding=nearBuildings(buildings),clearOfBuildings=(p:Vec2,margin:number)=>!nearBuilding(p,margin);
   const height=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.height??0;
   const post=(p:Vec2,h:number,radius:number):Post=>({x:p.x,z:p.z,y:height(p),height:h,radius});
@@ -175,26 +191,29 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const junction=location.junctions.find(j=>Math.hypot(j.position.x-end.x,j.position.z-end.z)<=j.radius+2);
       if(junction){ends.push({road,at:junction.position,into,key:`${junction.id}:${road.name}`,clearFrom:junction.radius+2.5});continue}
       // A side road's mouth on another, differently named road.
-      const main=location.roads.find(r=>r.id!==road.id&&r.name!==road.name&&sampleRoad(r,end.x,end.z).distance<=roadHalfWidth(r)+.5);
+      const main=roadsNear(location.roads,end.x,end.z).find(r=>r.id!==road.id&&r.name!==road.name&&nearRoad(r,end.x,end.z,roadHalfWidth(r)+.5)&&sampleRoad(r,end.x,end.z).distance<=roadHalfWidth(r)+.5);
       if(main)ends.push({road,at:end,into,key:`${main.id}:${road.name}`,clearFrom:roadHalfWidth(main)+pavementWidthAt(main,sampleRoad(main,end.x,end.z).along,1)+.8});
     }
   }
   const placed=new Set<string>();
   for(const e of ends){
+    yield;
     if(placed.has(e.key))continue;
     const text=e.road.name!;
     const width=Math.min(2.6,Math.max(1.3,text.length*.13+.4));
     const half=roadHalfWidth(e.road);
-    search:for(let d=e.clearFrom+width/2;d<=e.clearFrom+width/2+9;d+=1)for(const side of [-1,1]){
+    // (Clear of what stands behind the pavement first, a shop's or a house's door may be there; then wherever there is room.)
+    search:for(const room of [1.5,.5])for(const back of PLATE_BACK)for(const side of [-1,1])for(const off of PLATE_OFF){
+      const d=e.clearFrom+width/2+back;
       const s=sampleRoad(e.road,e.at.x+e.into.x*d,e.at.z+e.into.z*d);
       const pw=pavementWidthAt(e.road,s.along,side);
       if(pw<1.2)continue;
-      const lateral=half+Math.min(Math.max(.9,pw*.55),pw-.35);
+      const lateral=half+(off>0?off:pw+off);
       // Right of the road's direction is (-dz, dx).
       const p=pointAtAlong(e.road,s.along);
       const c={x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral};
       const ends2=[-1,1].map(k=>({x:c.x+e.into.x*k*(width/2-.08),z:c.z+e.into.z*k*(width/2-.08)}));
-      if(![c,...ends2].every(p=>onPavement(p)&&clearOfBuildings(p,.5)&&clearOfFurniture(p,1)))continue;
+      if(![c,...ends2].every(p=>onPavement(p)&&offRoad(p,.4)&&clearOfBuildings(p,room)&&clearOfFurniture(p,1))||hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT))continue;
       const y=height(c);
       plan.panels.push({id:`street-name-${plan.panels.length}`,face:{kind:'street-name',text},x:c.x,y:y+PLATE_BOTTOM+PLATE_HEIGHT/2,z:c.z,
         normal:left(e.into),width,height:PLATE_HEIGHT,twoSided:true,round:false,
@@ -221,7 +240,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
         const l=left(travel);
         const off=half+.55;
         const c={x:p.x+l.x*off,z:p.z+l.z*off};
-        if(!onPavement(c)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1.2))continue;
+        if(!onPavement(c)||!offRoad(c,.4)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1.2)||hidesLight(c,travel,DISC,DISC_BOTTOM,DISC_BOTTOM+DISC))continue;
         const y=height(c);
         plan.panels.push({id:`mini-roundabout-${j.id}-${road.id}`,face:{kind:'mini-roundabout'},x:c.x,y:y+DISC_BOTTOM+DISC/2,z:c.z,
           normal:{x:-travel.x,z:-travel.z},width:DISC,height:DISC,twoSided:false,round:true,
@@ -240,9 +259,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const p=at(back),l0=left(p.dir),l={x:l0.x*side,z:l0.z*side};
       for(const off of [half+.55,half+.9]){
         const c={x:p.x+l.x*off,z:p.z+l.z*off};
-        if(!onPavement(c)||!offRoad(c,.4)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1))continue;
+        if(!onPavement(c)||!offRoad(c,.4)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1)||hidesLight(c,p.dir,size,SIGN_BOTTOM,SIGN_BOTTOM+size))continue;
         // Not on a corner: well back from every other road's kerb, where a turning car could clip the post.
-        if(location.roads.some(o=>o!==road&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+2.5))continue;
+        if(location.roads.some(o=>o!==road&&nearRoad(o,c.x,c.z,roadHalfWidth(o)+2.5)&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+2.5))continue;
         const y=height(c);
         plan.panels.push({id,face,x:c.x,y:y+SIGN_BOTTOM+size/2,z:c.z,normal:{x:-p.dir.x,z:-p.dir.z},width:size,height:size,
           twoSided:false,round:shape==='round',...(shape==='round'?{}:{shape}),
@@ -254,14 +273,19 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     return false;
   };
   // STOP and GIVE WAY signs, beside the line, where the map has one (unsigned give way lines have none).
+  yield;
   for(const m of junctionMouths(location)){
+    yield;
     if(!m.signed)continue;
-    standing(`${m.id}-sign`,{kind:m.kind},m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8],m.kind==='stop'?OCTAGON:TRIANGLE,
-      m.kind==='stop'?'octagon':'triangle-down',`${m.kind==='stop'?'STOP':'GIVE WAY'} at the ${m.road.name??m.road.id} mouth`);
+    // (On its left; where the corner, a building or a lamp leaves no room there, on its right.)
+    for(const side of [1,-1] as const)if(standing(`${m.id}-sign`,{kind:m.kind},m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8,10,12],m.kind==='stop'?OCTAGON:TRIANGLE,
+      m.kind==='stop'?'octagon':'triangle-down',`${m.kind==='stop'?'STOP':'GIVE WAY'} at the ${m.road.name??m.road.id} mouth`,side))break;
   }
+  const SPEED_BACK=[4,6,8,10,12,15,18,22];
   // Speed limit signs where one road runs on into another with a different mapped limit, facing traffic entering it
   // (both sides of the road on a two-way road, as terminal signs are).
   for(const road of location.roads){
+    yield;
     const mph=road.speedLimitMph;
     if(!mph)continue;
     const length=roadLength(road);
@@ -275,8 +299,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const enter=(back:number)=>{const p=pointAtAlong(road,atEnd?length-back:back);return {x:p.x,z:p.z,dir:atEnd?{x:-p.direction.x,z:-p.direction.z}:p.direction}};
       const face:SignFace={kind:'speed-limit',mph};
       const why=`${mph} mph from ${before.speedLimitMph} mph on ${road.name??road.id}`;
-      standing(`speed-${road.id}-${atEnd?'end':'start'}-l`,face,road,enter,[4,6,8,10,12],DISC,'round',why);
-      if(!road.oneway)standing(`speed-${road.id}-${atEnd?'end':'start'}-r`,face,road,enter,[4,6,8,10,12],DISC,'round',why,-1);
+      standing(`speed-${road.id}-${atEnd?'end':'start'}-l`,face,road,enter,SPEED_BACK,DISC,'round',why);
+      if(!road.oneway)standing(`speed-${road.id}-${atEnd?'end':'start'}-r`,face,road,enter,SPEED_BACK,DISC,'round',why,-1);
     }
   }
   // School warning signs (children going to or from school) on each approach to a school's frontage.
@@ -293,8 +317,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
 
   // ---- Roundabouts bigger than a mini (roundaboutLayout.ts): a keep-left sign on each splitter's nose, chevrons on
   // the island facing each way in, and the warning sign on the approach. ----
-  const {islands,bollards}=layoutRoundabouts(location);
-  for(const b of bollards){
+  const rounds=layoutRoundabouts(location),{islands}=rounds;
+  for(const b of standingBollards(location,rounds)){
     plan.panels.push({id:`${b.id}-keep-left`,face:{kind:'keep-left'},x:b.at.x,y:b.y+KEEP_LEFT_BOTTOM+KEEP_LEFT/2,z:b.at.z,
       normal:{x:-b.travel.x,z:-b.travel.z},width:KEEP_LEFT,height:KEEP_LEFT,twoSided:false,round:true,
       posts:[{x:b.at.x,z:b.at.z,y:b.y,height:KEEP_LEFT_BOTTOM,radius:BOLLARD}],
@@ -352,7 +376,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // on the road side of a store set back behind its car park (and of a named church or school), a chemist's green
   // cross and a pub's hanging sign. ----
   const byId=new Map(location.buildings.map(b=>[b.id,b]));
-  for(const t of layout?.town?.buildings??[]){
+  for(const [i,t] of (layout?.town?.buildings??[]).entries()){
+    if(i%50===0)yield;
     const b=byId.get(t.id);
     const name=b?.name;
     if(!b||!name)continue;
@@ -437,10 +462,11 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   }
   // (None in the way of a route's own people and cars.)
   // (Nor where it would stand in the way of the learner's or a road user's line: kerbClear.)
-  const taken=takenAway(location),gone=plan.panels.filter(p=>p.posts.some(taken)).flatMap(p=>p.posts);
+  const taken=takenAway(location),off=plan.panels.filter(p=>p.posts.some(taken)||p.id.endsWith('-totem')&&taken(p)),gone=off.flatMap(p=>p.posts),ids=new Set(off.map(p=>p.id));
   if(gone.length){
     plan.panels=plan.panels.filter(p=>!p.posts.some(q=>gone.includes(q)));
-    plan.colliders=plan.colliders.filter(c=>!gone.some(q=>q.x===c.position.x&&q.z===c.position.z));
+    // (What is solid of one is each of its posts, or the whole of it, a price board's.)
+    plan.colliders=plan.colliders.filter(c=>!ids.has(c.id)&&!gone.some(q=>q.x===c.position.x&&q.z===c.position.z));
   }
   return plan;
 }

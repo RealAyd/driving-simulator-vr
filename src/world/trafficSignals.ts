@@ -1,5 +1,6 @@
 import type {Location,Road,Seconds,SignalGroup,SimModule} from '../contracts';
-import {pointAtAlong} from './roadGeometry';
+import {pointAtAlong,roadHalfWidth} from './roadGeometry';
+import {dividerOf} from './roadLanes';
 
 /**
  * Traffic lights that run: each set (a junction, or a crossing) cycles through its stages in the UK sequence,
@@ -22,16 +23,26 @@ export interface LiveStop{
   line:boolean;
   /** On the centreline at the stop line, and the heading of the traffic it stops. */
   x:number;z:number;heading:number;
-  /** Middle of the lane at the line (where traffic stops). */
-  lane:{x:number;z:number};
+  /** Middle of the lane at the line (where traffic stops), or of all the lanes that way; and how far to a side of it a way
+   * that comes to the line may be (metres). */
+  lane:{x:number;z:number};reach:number;
   state:Aspect;
 }
 
+/** The least a way may be from the middle of a stop line and still come to it (metres). */
+const AT_LINE=2.5;
 const GREEN={junction:14,crossing:22},AMBER=3,ALL_RED=2,RED_AMBER=2,PEOPLE={junction:7,crossing:9};
 /** A junction with more than two stages shares out the time of a two-stage one (with people crossing: 49 s), each
  * green no shorter than MIN_GREEN: a red there lasts no longer than at any other lights, not a minute and more. */
 const CYCLE_MOST=2*(RED_AMBER+GREEN.junction+AMBER+ALL_RED)+PEOPLE.junction,MIN_GREEN=5;
 
+/** A slip road parts from its road by less than this (radians); more, and the two cross. */
+const PARTING=.6;
+/** Whether `b` stands just to the left of `a`, going the same way but bearing off further left: a slip road beside its road. */
+const parting=(a:LiveStop,b:LiveStop):boolean=>{
+  const x=b.lane.x-a.lane.x,z=b.lane.z-a.lane.z,fx=Math.sin(a.heading),fz=-Math.cos(a.heading),left=x*fz-z*fx,off=Math.atan2(Math.sin(b.heading-a.heading),Math.cos(b.heading-a.heading));
+  return left>1.5&&left<12&&Math.abs(x*fx+z*fz)<8&&off<0&&off>-PARTING;
+};
 /** A held set's every stop green. */
 const ALL_GREEN=-2;
 /** Two ways into a set face each other when their headings are more than this far apart (cosine: 120°). */
@@ -52,10 +63,10 @@ export class TrafficSignals implements SimModule{
         const road=location.roads.find(r=>r.id===s.roadId);
         if(!road)return;
         const p=pointAtAlong(road,s.along),hx=p.direction.x*s.dir,hz=p.direction.z*s.dir;
-        // The left lane's middle: left of travel is (hz, −hx); one-way roads use their middle.
-        const off=road.oneway?0:road.lanes.width/2;
+        // The middle of the lanes this way: left of travel is (hz, −hx).
+        const half=roadHalfWidth(road),from=road.oneway?-half:dividerOf(road)*s.dir,off=(half+from)/2;
         live.push({id:`${group.id}-${i}`,group:group.id,road,along:s.along,dir:s.dir,line:s.line,x:p.x,z:p.z,heading:Math.atan2(hx,-hz),
-          lane:{x:p.x+hz*off,z:p.z-hx*off},state:'red'});
+          lane:{x:p.x+hz*off,z:p.z-hx*off},reach:Math.max(AT_LINE,(half-from)/2+.3),state:'red'});
       });
       // Stages: approaches along one line together (headings within about 30° of every other in the stage, either
       // way along the line).
@@ -64,7 +75,7 @@ export class TrafficSignals implements SimModule{
       // (A crossing on one road stops both ways along it at once, though the road bends there.)
       const street=(r:Road)=>r.name??r.id.replace(/-\d+$/,'');
       const together=group.kind==='crossing'&&live.every(s=>street(s.road)===street(live[0]!.road));
-      const stages=live.map(s=>{
+      const split=live.map(s=>{
         if(together){axes[0]??=[];return 0}
         const a=((s.heading%Math.PI)+Math.PI)%Math.PI;
         let k=axes.findIndex(members=>members.every(b=>apart(a,b)<.5));
@@ -72,6 +83,15 @@ export class TrafficSignals implements SimModule{
         axes[k]!.push(a);
         return k;
       });
+      // (A slip road and the road it leaves, side by side and going apart: the one light for both. Red beside the car's own green, it
+      // was the light the learner saw.)
+      for(const [j,b] of live.entries()){
+        const i=live.findIndex((a,i)=>split[i]!==split[j]&&parting(a,b)&&live.every((o,k)=>split[k]!==split[i]||apart(o.heading,b.heading)<PARTING));
+        if(i<0)continue;
+        const left=split[j]!;split[j]=split[i]!;
+        if(!split.includes(left)){axes.splice(left,1);split.forEach((k,n)=>{if(k>left)split[n]=k-1})}
+      }
+      const stages=split;
       const segments:Segment[]=[];
       let t=0;
       const push=(dur:number,stage:number,aspect:Aspect)=>{t+=dur;segments.push({until:t,stage,aspect})};

@@ -190,7 +190,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       place:{
         approach:{pause:{kind:'moving',at:p(-382.9,194.6)},when:{actor:'toller-lane-pedestrian',at:p(-330.8,216.8)},frame:{yaw:0,pitch:28},
           state:'On Toller Lane.'},
-        held:{pause:{kind:'stop',at:p(-346.6,213.2)},when:{actor:'toller-lane-pedestrian',at:p(-333.4,223.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-346.2,211.9)},when:{actor:'toller-lane-pedestrian',at:p(-333.4,223.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -435,14 +435,14 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Pedestrian stepping out',
       where:'Scotchman Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(159.2,-235.1),
-      starts:[{actor:'scotchman-pedestrian',at:p(159.2,-235.1),delay:0}],
-      endAt:p(67.7,-174.1),
-      quiet:[{x:101,z:-198,radius:26}],
+      instructAt:p(116.6,-207),
+      starts:[{actor:'scotchman-pedestrian',at:p(116.6,-207),delay:0}],
+      endAt:p(22.4,-151.2),
+      quiet:[{x:58.8,z:-169.4,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(149.3,-228.5)},when:{actor:'scotchman-pedestrian',at:p(102,-196.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(106.7,-200.5)},when:{actor:'scotchman-pedestrian',at:p(59.8,-168)},frame:{yaw:0,pitch:28},
           state:'On Scotchman Road.'},
-        held:{pause:{kind:'stop',at:p(115.0,-205.9)},when:{actor:'scotchman-pedestrian',at:p(99.1,-200.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(72.7,-177.4)},when:{actor:'scotchman-pedestrian',at:p(56.9,-172.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -1,48 +1,142 @@
 import type {Block,Location,Vec2} from '../contracts';
 import {RoadNetwork} from '../test/route';
-import {routeLanePath} from '../test/routePath';
-import {surfaceAt} from '../world/roadGeometry';
+import {planLanes,routeLanePath,type Told} from '../test/routePath';
+import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {junctionMouths} from '../world/junctionControls';
+import type {LinesOf,Move} from '../world/roadLanes';
+import {drivable} from '../test/drivable';
 import {drivingView} from '../world/roundabouts';
-import {leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
+import {joinsJunction} from '../world/miniRoundabout';
+import {ahead as round,leaveSignal,onRing,pointAt,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
+import {commitFor} from './commit';
 import {inLane,VEHICLE} from './inLane';
+import {squareTurns} from './squareTurn';
+import {shifted,toKerb} from './shifts';
 import type {DecisionRoute} from './route';
+
+/** The roads a route drives, in order: planned through its points, as a mock test route is. */
+function routeLegs(place:Location,route:DecisionRoute){
+  const net=new RoadNetwork(place),start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
+  // (Searched as far as a long route needs: a test route runs to several kilometres.)
+  return start&&net.planThrough(start,route.through,20,PLAN_REACH);
+}
+
+/** Every line and turn on a route: where, which way the car goes on from it, and the lane it should be in (tools/centres/lanes.mjs). */
+export function laneGates(place:Location,route:DecisionRoute){
+  const legs=routeLegs(place,route)?.legs??[];
+  return planLanes(legs,drivingView(place).junctions,linesOf(place),toldAt(route)).gates.map(g=>{
+    const leg=legs[g.leg]!,start=legs.slice(0,g.leg).reduce((n,l)=>n+Math.abs(l.to-l.from),0),p=pointAtAlong(leg.road,leg.from+(g.s-start)*leg.dir);
+    return {...g,road:leg.road,dir:leg.dir,x:p.x,z:p.z};
+  });
+}
+
+const gated=new WeakMap<DecisionRoute,ReturnType<typeof laneGates>>();
+/** The lane the car takes at the line a scenario is about: the outside one on either side, or one between; null where the road
+ * has one lane, or no line is near. */
+export function laneTaken(place:Location,route:DecisionRoute,c:DecisionRoute['challenges'][number]):'left'|'right'|'middle'|null{
+  const gates=gated.get(route)??gated.set(route,laneGates(place,route)).get(route)!,at=c.place[c.stages.at(-1)!.id]!.pause.at;
+  const far=(a:Vec2,b:Vec2)=>Math.hypot(a.x-b.x,a.z-b.z);
+  const g=gates.filter(q=>q.line&&far(q,at)<TOLD_AT_LINE&&far(q,c.endAt)<far(at,c.endAt)).sort((a,b)=>far(a,at)-far(b,at))[0];
+  return !g||g.lanes<2?null:g.lane===1?'left':g.lane===g.lanes?'right':'middle';
+}
 
 /** The lane the car drives on a decision route: planned through the route's points on the place's roads (its
  * roundabouts prepared), as a mock test route is. Null when the points cannot be reached in that order. */
 export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Vec2[]|null{
-  const net=new RoadNetwork(place);
-  const start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
-  // (Searched as far as a long route needs: a test route runs to several kilometres.)
-  const planned=start&&net.planThrough(start,route.through,20,PLAN_REACH);
+  const planned=routeLegs(place,route);
   if(!planned)return null;
   // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)
   const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
-  const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
-  return inLane(place,shifted(lane,route.shifts??[]),[...parked,...routeParking(route)]);
+  const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),toldAt(route));
+  const all=[...parked,...routeParking(route)];
+  return drivable(place,squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,all)),all),route,all),all);
 }
 
-/** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it crosses on to the
- * ring's carriageway; `left`, from where it signals left to leave (just past the exit before its own; absent leaving
- * by the first exit, signalled on the approach); `off`, where it is off the ring. */
-export function ringWays(place:Location,path:readonly Vec2[]):Array<{on:number;off:number;left?:number}>{
-  const rings=drivingView(place).junctions.map(j=>ringLanes(j)).filter(r=>!!r),out:Array<{on:number;off:number;left?:number}>=[];
-  if(!rings.length)return out;
+/** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */
+function toldAt(route:DecisionRoute):Told{
+  const said=route.challenges.flatMap(c=>{const m=commitFor(c.title,c.turn,2);return m?c.stages.map(st=>({at:c.place[st.id]!.pause.at,past:c.endAt,way:m.direction,ring:m.kind==='roundabout'})):[]});
+  const far=(a:Vec2,b:Vec2)=>Math.hypot(a.x-b.x,a.z-b.z);
+  // (Asked on the way in, and over on the way out: not the same junction from another road.)
+  return (at,out)=>{let near=out?TOLD_NEAR:TOLD_AT_LINE,way:Move|undefined;for(const q of said){const d=far(q.at,at);if(d<near&&(out?q.ring&&d<far(q.at,out)&&far(q.past,out)<far(q.past,at):far(q.past,at)<far(q.past,q.at))){near=d;way=q.way}}return way};
+}
+/** A scenario's question is asked this near the roundabout it is about, and this near its line (metres). */
+const TOLD_NEAR=110,TOLD_AT_LINE=45;
+
+const lined=new WeakMap<Location['roads'],LinesOf>();
+/** Where the place's roads have a line across them, by the way driven: lights, crossings, give way and stop lines. */
+export function linesOf(place:Location):LinesOf{
+  const had=lined.get(place.roads);
+  if(had)return had;
+  const at=new Map<string,number[]>(),put=(id:string,dir:number,along:number)=>{const k=`${id}|${dir}`;(at.get(k)??at.set(k,[]).get(k)!).push(along)};
+  for(const g of place.signals)for(const s of g.stops)put(s.roadId,s.dir,s.along);
+  for(const c of place.crossings)if(c.line!==false)for(const dir of [1,-1])put(c.roadId,dir,c.along-dir*(c.width/2+c.giveWayOffset));
+  for(const m of junctionMouths(place))if(!m.edge||m.edge.length)put(m.road.id,m.dir,m.lineAlong);
+  const none:number[]=[],of:LinesOf=(road,dir)=>at.get(`${road.id}|${dir}`)??none;
+  lined.set(place.roads,of);
+  return of;
+}
+
+/** The car's way round a roundabout bigger than a mini on its path (path metres). */
+export interface RingWay{
+  /** Where it crosses on to the ring's carriageway, and where it is off the ring. */
+  on:number;off:number;
+  /** From where it signals left to leave: just past the exit before its own, or once it is on the ring where none is before
+   * it. Absent where it has signalled left on the way in. */
+  left?:number;
+  /** Its exit (1: the first), and the signal on the way in: right for an exit past twelve o'clock, left for a first exit to
+   * the left, none going ahead (Highway Code 186). */
+  exit:number;approach:'left'|'right'|null;
+  /** From where that signal is given. */
+  signal:number;
+  /** The place on the ring where whoever comes round from the right would be, a little before the car's way in. */
+  from:Vec2;
+}
+/** The signal on the way in is given this far before the roundabout (metres), or after the last turn before it (radians). */
+const RING_SIGNAL=45,LAST_TURN=.7;
+/** An exit this far past straight ahead, both by where it is on the ring and by the way it leads, is past twelve o'clock; one
+ * this far short of it, by the way it leads, is to the left (radians). */
+const PAST_TWELVE=.6,TO_THE_LEFT=.6;
+/** An exit nearer round the ring than this is the way in's own other side, not one it passes (metres). */
+const BESIDE_IN=3;
+/** How far back round the ring `from` is (metres, and no more than this share of it). */
+const ROUND_BACK=18,ROUND_SHARE=.3;
+export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
+  const view=drivingView(place),junctions=view.junctions.flatMap(j=>{const ring=ringLanes(j);return ring?[{ring,at:j.position,junction:j}]:[]}),out:RingWay[]=[];
+  if(!junctions.length)return out;
   const s=[0];
   for(let i=1;i<path.length;i++)s.push(s[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
+  const wrap=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a)),way=(a:Vec2,b:Vec2)=>Math.atan2(b.x-a.x,-(b.z-a.z));
+  /** The way it is going at `d` metres along, over a car's length. */
+  const point=(d:number)=>{const k=Math.max(1,Math.min(path.length-1,s.findIndex(v=>v>=Math.min(d,s.at(-1)!)))),t=Math.max(0,Math.min(1,(d-s[k-1]!)/(s[k]!-s[k-1]!||1))),a=path[k-1]!,b=path[k]!;return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}};
+  const heading=(d:number)=>way(point(Math.max(0,d-4)),point(d+4));
   for(let i=0;i<path.length;i++){
-    const r=rings.find(x=>onRing(x,path[i]!,.5));
+    const found=junctions.find(x=>onRing(x.ring,path[i]!,.5)),r=found?.ring;
     if(!r)continue;
     let k=i;while(k+1<path.length&&onRing(r,path[k+1]!,.5))k++;
     if(k-i>2){
-      const leave=leaveSignal(r,path,i,k);
       // (Where the path crosses the carriageway's outer edge, between the last point outside it and the first on it.)
       const outside=(p:Vec2)=>{const q=project(r,p),w=stretchAt(r,q.along);return q.left-w.count*w.width/2};
       let j=i;while(j>0&&s[i]!-s[j]!<8&&outside(path[j]!)<0)j--;
       const a=outside(path[j]!),b=j<path.length-1?outside(path[j+1]!):a;
-      const edge=a>0&&b<a?s[j]!+(s[j+1]!-s[j]!)*Math.min(1,a/(a-b)):s[i]!;
-      out.push({on:edge,off:s[k]!,...leave?{left:s[leave.from]!}:{}});
+      const on=a>0&&b<a?s[j]!+(s[j+1]!-s[j]!)*Math.min(1,a/(a-b)):s[i]!,off=s[k]!;
+      const first=project(r,path[i]!).along,span=round(r,first,project(r,path[k]!).along);
+      // Its own exit: the road out it is on past the ring (the next way out, or the last, can be a few metres from it).
+      const past10=point(off+10),outs=view.roads.flatMap(o=>[...joinsJunction(found!.junction,o.centreline[0]!)?[{o,p:o.centreline[0]!}]:[],...!o.oneway&&joinsJunction(found!.junction,o.centreline.at(-1)!)?[{o,p:o.centreline.at(-1)!}]:[]])
+        .map(({o,p})=>({d:round(r,first,project(r,p).along),far:sampleRoad(o,past10.x,past10.z).distance}));
+      const mine=outs.reduce<{d:number;far:number}|null>((b,o)=>!b||o.far<b.far?o:b,null),own=mine&&mine.far<4&&Math.min(Math.abs(mine.d-span),r.length-Math.abs(mine.d-span))<20?(mine.d<4&&span>r.length/2?r.length:mine.d):span;
+      const before=r.exits.map(e=>round(r,first,e)).filter(d=>d>BESIDE_IN&&d<own-1).sort((x,y)=>x-y),exit=before.length+1;
+      const leave=before.length?leaveSignal(r,path,i,k,before.at(-1)!):null;
+      // How far past straight ahead: where it leaves the ring, seen from the middle (0: straight across from the way in), and the
+      // way the road out goes against the way in.
+      const comes=point(on-7),goes=point(off+7),c=found!.at,turned=((way(c,goes)-way(c,comes))%(2*Math.PI)+2*Math.PI)%(2*Math.PI),past=turned<.35?Math.PI:turned-Math.PI;
+      const leads=wrap(heading(off+18)-heading(on-18)),back=Math.abs(leads)>2.6;
+      const approach=past>PAST_TWELVE&&(leads>PAST_TWELVE||back)?'right':exit===1&&leads<-TO_THE_LEFT?'left':null;
+      let start=on;
+      while(start>1&&on-start<RING_SIGNAL&&Math.abs(wrap(heading(start-1)-heading(on-10)))<LAST_TURN)start--;
+      const last=out.at(-1),{x,z}=pointAt(r,first-Math.min(ROUND_BACK,r.length*ROUND_SHARE),0);
+      out.push({on,off,...leave?{left:Math.min(s[leave.from]!,off-1)}:exit===1&&!approach?{left:Math.min(on+3,off)}:{},exit,approach,signal:Math.min(on,Math.max(start,last?last.off:0)),from:{x,z}});
     }
     i=k;
   }
@@ -81,38 +175,6 @@ export function routeBlocks(route:DecisionRoute):Block[]{
 /** A route's parked vehicles as kerb footprints: the car's way, and traffic, pass them as they do cars at the kerb. */
 export function routeParking(route:DecisionRoute):KerbFootprint[]{
   return routeBlocks(route).map(b=>({x:b.position.x,z:b.position.z,heading:b.headingDeg*Math.PI/180,halfWidth:b.size.width/2,halfLength:b.size.depth/2}));
-}
-
-/** Eased in over this far (metres) at each end of a shift. */
-const SHIFT_EASE=14;
-/** A shift whose points are further than this from the way (metres) is left from another way, and not used. */
-const SHIFT_OFF=8;
-
-/** The way moved to the left by each shift between its points (pulled in to the kerb), easing in before and out
- * after (a smooth step over SHIFT_EASE metres). */
-export function shifted(path:Vec2[],shifts:DecisionRoute['shifts']&{}):Vec2[]{
-  if(!shifts.length)return path;
-  const cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
-  // (Where a road is driven more than once: the pass that goes from the one point to the other. The nearest of all took the two
-  // ends from different passes, and one shift moved the car over for 4.7 km: Cardiff Llanishen 2.)
-  const passes=(p:Vec2)=>{
-    const d=path.map(q=>Math.hypot(q.x-p.x,q.z-p.z)),near=Math.min(...d)+2;
-    return near>SHIFT_OFF+2?[]:d.flatMap((x,i)=>x<=near&&x<=(d[i-1]??Infinity)&&x<=(d[i+1]??Infinity)?[{s:cum[i]!,off:x}]:[]);
-  };
-  const spans=shifts.flatMap(h=>{
-    const far=Math.hypot(h.to.x-h.from.x,h.to.z-h.from.z);let best:{a:number;b:number;off:number}|null=null;
-    for(const a of passes(h.from))for(const b of passes(h.to)){const off=a.off+b.off+Math.abs(b.s-a.s-far);if(!best||off<best.off-1e-6)best={a:a.s,b:b.s,off}}
-    return best?[{a:Math.min(best.a,best.b),b:Math.max(best.a,best.b),left:h.left}]:[];
-  });
-  const smooth=(t:number)=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
-  return path.map((p,i)=>{
-    const s=cum[i]!;let left=0;
-    for(const sp of spans)left+=sp.left*Math.min(smooth((s-sp.a+SHIFT_EASE)/SHIFT_EASE),smooth((sp.b+SHIFT_EASE-s)/SHIFT_EASE));
-    if(!left)return p;
-    const q=path[Math.min(path.length-1,i+1)]!,o=path[Math.max(0,i-1)]!,dx=q.x-o.x,dz=q.z-o.z,l=Math.hypot(dx,dz)||1;
-    // (Left of the direction of travel: x east, z south.)
-    return {x:p.x+dz/l*left,z:p.z-dx/l*left};
-  });
 }
 
 /** How far the way is searched for (metres driven). */

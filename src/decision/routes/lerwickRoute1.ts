@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,HARALD_INTO_CAR,HARALD_RIGHT_CAR,LOCHSIDE_CROSSING_PEDESTRIAN,NORTH_ROUNDABOUT_CAR,SOUTH_CROSSING_PEDESTRIAN,SOUTH_ROUNDABOUT_CAR} from './lerwickRoute1Paths';
 
 /**
- * Lerwick, South Road and Clickimin Loch: eight challenges on a loop from the test centre on King Harald Street: right on to Scalloway Road, a signal crossing on South Road, the third exit at the South Road roundabout, pulling up and moving off on South Lochside, a signal crossing on North Lochside, the second exit at the North Loch Drive roundabout, and right from North Road into King Harald Street across oncoming traffic. Chosen from the map and the published evidence (content/packs/lerwick/ROUTES.md). Scene lerwick-route-1
+ * Lerwick, South Road and Clickimin Loch: eight challenges on a loop from the test centre on King Harald Street: right on to Scalloway Road, a signal crossing on South Road, the third exit at the South Road roundabout, pulling up and moving off on South Lochside, a signal crossing on North Lochside, the third exit at the North Loch Drive roundabout, and right from North Road into King Harald Street across oncoming traffic. Chosen from the map and the published evidence (content/packs/lerwick/ROUTES.md). Scene lerwick-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'south-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-703.5,244.8)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'lochside-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-730.4,-210.7)},lights:'red',when:{actor:'lochside-crossing-pedestrian',at:p(-728.4,-256.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On North Lochside, the crossing just ahead.'}},
+    state:'On South Lochside, the crossing just ahead.'}},
   'north-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-668.2,-576.6)},when:{actor:'north-roundabout-car',at:p(-654.4,-596.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'harald-into':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-213.1,-657.5)},when:{actor:'harald-into-car',at:p(-171.1,-663.5)},frame:{yaw:-10,pitch:40,shift:-4},
@@ -369,7 +369,7 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-718.4,-279.8),
       quiet:[{x:-722,z:-255,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-730.4,-210.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On North Lochside, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-730.4,-210.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On South Lochside, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-726.0,-246.4)},lights:'red',when:{actor:'lochside-crossing-pedestrian',at:p(-723.6,-255.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-726.0,-246.4)},lights:'red',when:{actor:'lochside-crossing-pedestrian',at:p(-716.2,-253.9)},frame:{yaw:0,pitch:30},
@@ -424,9 +424,9 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'north-roundabout',
-      title:'Roundabout, ahead (second exit)',
+      title:'Roundabout, ahead (third exit)',
       where:'North Lochside at the North Loch Drive roundabout, ahead on to North Lochside',
-      instruction:'At the roundabout, take the second exit, please.',
+      instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-672.2,-484.4),
       starts:[{actor:'north-roundabout-car',at:p(-672.2,-484.4),delay:0}],
       endAt:p(-637.4,-623.1),

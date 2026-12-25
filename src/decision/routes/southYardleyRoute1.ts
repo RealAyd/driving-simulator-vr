@@ -194,7 +194,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           neutral:['look-right'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before turning',
-              message:'Green means go only if the way is clear. Look left along the crossing and into Coventry Road before you turn: someone may be late across.'}},
+              message:'Green means go only if the way is clear. Look left and into Coventry Road before you turn: someone may be late across.'}},
             {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror',
               message:'Check the left mirror before you turn left: a cyclist can come up on your left while you wait at the lights.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
@@ -202,7 +202,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           ],
           accepted:[['mirror-left','look-left','go'],['look-left','mirror-left','go'],['look-right','mirror-left','look-left','go']],
           next:{go:'done'},
-          explain:'Left mirror and a look left along the crossing, then go: the lights were green and the pedestrian was across your side.'
+          explain:'Left mirror and a look left, then go: the lights were green and the pedestrian was across your side.'
         }
       ]
     },
@@ -219,7 +219,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The pull-up, and Clay Lane behind it.
       quiet:[{x:-297,z:-559,radius:34},{x:-292,z:-640,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-295,-594.6)},frame:{yaw:-15,pitch:28},state:'On Clay Lane, Coventry Road behind you.'},
+        approach:{pause:{kind:'moving',at:p(-295,-594.6)},frame:{yaw:-15,pitch:28},state:'On Clay Lane.'},
         stopped:{pause:{kind:'stop',at:p(-296.6,-558.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -324,7 +324,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // (Given past Wentworth Road, the road on the right before Richmond Road.)
       instructAt:p(309.5,497.4),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'barn-car',at:p(389.7,499),delay:0}],
+      starts:[{actor:'barn-car',at:p(329.9,501.1),delay:0}],
       endAt:p(428.3,540),
       // The junction, Barn Lane ahead, where the oncoming car comes from, and the mouth of Richmond Road.
       quiet:[{x:417,z:498,radius:20},{x:465,z:497,radius:30},{x:427,z:528,radius:16}],

@@ -1,10 +1,12 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,schoolFrontages,triangleFinder,zigzagMarks} from '../../src/world/junctionControls';
+import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,schoolFrontages,zigzagMarks} from '../../src/world/junctionControls';
+import {RoadPaint,overlaps} from '../../src/world/roadPaint';
 import {kerbCorners} from '../../src/world/kerbCorners';
+import {kerbPoints} from '../../src/world/kerbPoints';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
-import {insidePolygon,onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
 import {layoutSignage} from '../../src/world/signage';
 import {layoutStreetscape} from '../../src/world/streetscape';
@@ -89,7 +91,9 @@ describe('the ground where roads meet',()=>{
         const r=c.radius+d,x=c.centre.x+(p.x-c.centre.x)*r/c.radius,z=c.centre.z+(p.z-c.centre.z)*r/c.radius;
         if(r<=0)continue;
         points++;
-        if((is('tarmac',x,z)?'carriageway':is('pavement',x,z)?'pavement':undefined)!==surfaceAt(l,x,z)?.kind)apart++;
+        // (Grass is known where it is a traffic island's; not down the middle of a road in two halves.)
+        const known=surfaceAt(l,x,z)?.kind;
+        if((is('tarmac',x,z)?'carriageway':is('pavement',x,z)?'pavement':is('grass',x,z)&&known==='island'?'island':undefined)!==known)apart++;
       }
     });
     expect(points).toBeGreaterThan(1000);
@@ -101,7 +105,7 @@ describe('the ground where roads meet',()=>{
     expect(sizes[sizes.length>>1]).toBeCloseTo(4.5,1);
     for(const c of kerbCorners(l)){
       const p=c.arc[c.arc.length>>1]!,k=Math.min(.9,.9/c.radius);
-      expect(surfaceAt(l,p.x+(c.centre.x-p.x)*k,p.z+(c.centre.z-p.z)*k)?.kind).toBe('pavement');
+      expect(surfaceAt(l,p.x+(c.centre.x-p.x)*k,p.z+(c.centre.z-p.z)*k)?.kind,`${c.at.x}, ${c.at.z}`).toMatch(/^(pavement|island)$/);
     }
   });
 
@@ -195,6 +199,17 @@ describe('small roundabouts, and roads through big ones',()=>{
       expect(on,i.id).toEqual([]);
     }
   });
+  it('a narrow strip between two carriageways is level with the road where people cross (Newton Abbot, the station)',async()=>{
+    const l=await place('newton-abbot-route-1'),ground=new RoadGround(l);let strips=0;
+    for(const c of l.crossings.filter(c=>c.id==='zebra-9237618353'||c.id==='zebra-148518050')){
+      const road=l.roads.find(r=>r.id===c.roadId)!,p=pointAtAlong(road,c.along),off=roadHalfWidth(road)+.08,at=(on:number)=>({x:p.x-p.direction.z*off+p.direction.x*on,z:p.z+p.direction.x*off+p.direction.z*on});
+      const over=(q:Vec2)=>ground.of(road).patches.filter(s=>insidePolygon(q,s.ring)).map(s=>s.part);
+      for(const on of [-1.5,0,1.5])expect([...new Set(over(at(on)))],c.id).toEqual(['tarmac']);
+      // (Raised there: kerbstone, or the top of the island it is part of, which any road round it lays.)
+      strips+=[-7,7].filter(on=>l.roads.some(r=>sampleRoad(r,p.x,p.z).distance<60&&ground.of(r).patches.some(s=>s.part!=='tarmac'&&insidePolygon(at(on),s.ring)))).length;
+    }
+    expect(strips).toBeGreaterThan(0);
+  });
   it('a mini-roundabout has its pavement and kerb all round, open where its roads come in (Basildon)',async()=>{
     const l=await place('basildon-route-1'),ground=new RoadGround(l);
     expect(l.junctions.length).toBeGreaterThan(2);
@@ -236,7 +251,7 @@ describe('markings at junctions',()=>{
   it('a zebra\'s zigzags end before the line where its road gives way (Rhydypenau)',async()=>{
     const l=await place('cardiff-llanishen-route-2'),mouths=junctionMouths(l),zebra=l.crossings.find(c=>c.id==='zebra-8810214244')!;
     const mouth=mouths.find(m=>m.road.id===zebra.roadId&&!m.atEnd)!;
-    const marks=[-1,1].flatMap(side=>zigzagMarks(l,zebra,side,mouths));
+    const marks=([-1,1] as const).flatMap(side=>zigzagMarks(l,zebra,side,mouths));
     expect(marks.length).toBeGreaterThan(9);
     for(const p of marks.flatMap(m=>[m.a,m.b]))expect((mouth.lineAlong-sampleRoad(mouth.road,p.x,p.z).along)*mouth.dir).toBeGreaterThan(.9);
   });
@@ -261,16 +276,18 @@ describe('markings at junctions',()=>{
     expect(met.length/mouths.length).toBeGreaterThan(.9);
   });
   it('a middle line is kept out of the triangles (Swindon, Sparcells)',async()=>{
-    const l=await place('swindon-route-2'),mouths=junctionMouths(l),through=triangleFinder(l,mouths);
-    const [apex,a,b]=mouths.flatMap(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0?mouthTriangles(l,m):[])[0]!,base={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
-    expect(through(apex,base)).toBe(true);
-    expect(through({x:apex.x+(apex.x-base.x),z:apex.z+(apex.z-base.z)},{x:apex.x+2*(apex.x-base.x),z:apex.z+2*(apex.z-base.z)})).toBe(false);
+    const l=await place('swindon-route-2'),paint=new RoadPaint(l),triangles=paint.markings.filter(m=>m.kind==='triangle'),lines=l.roads.map(r=>paint.laneLines(r));
+    expect(triangles.length).toBeGreaterThan(20);
+    expect(overlaps([...triangles,...lines])).toEqual([]);
   });
   it('a school\'s yellow zig-zags are not painted over a zebra\'s white ones (Aberdeen South 2, Charleston Road)',async()=>{
     const l=await place('aberdeen-south-cove-route-2'),fronts=schoolFrontages(l),over=fronts.filter(f=>l.crossings.some(c=>c.roadId===f.road.id&&Math.abs(c.along-f.along)<f.length/2));
     expect(over.length).toBeGreaterThan(0);
-    for(const f of over)expect(f.bare,f.id).toBe(true);
-    expect(schoolFrontages({...l,crossings:[]}).some(f=>f.bare)).toBe(false);
+    const paint=new RoadPaint(l).markings,yellow=(id:string)=>paint.filter(m=>m.id===`${id}-zigzag`||m.id===`${id}-words`);
+    expect(overlaps(paint).filter(o=>[o.over,o.under].some(m=>m.kind==='school'||m.words?.text==='SCHOOL KEEP CLEAR')).map(o=>o.over.id)).toEqual([]);
+    // (Left where there is room for them.)
+    const clear=new RoadPaint({...l,crossings:[]}).markings;
+    for(const f of over)expect(yellow(f.id).flatMap(m=>m.strokes).length,f.id).toBeLessThan(clear.find(m=>m.id===`${f.id}-zigzag`)!.strokes.length);
   });
   it('a give way triangle is not painted over a zebra just before the line (Hendon 2, the Grahame Park Way roundabout)',async()=>{
     const l=await place('hendon-london-route-2'),mouths=junctionMouths(l).filter(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0);let near=0;
@@ -296,6 +313,15 @@ describe('markings at junctions',()=>{
     const near=({x,z}:Vec2)=>Array.from({length:32},(_,k)=>k*Math.PI/16).some(a=>surfaceAt(l,x+Math.cos(a)*.3,z+Math.sin(a)*.3)?.kind==='carriageway');
     expect(posts.filter(c=>near(c.position)).map(c=>c.id)).toEqual([]);
   },60_000);
+  it('the middle of a crossroads of two dual carriageways is road all over (Loughborough, Meadow Lane); the island of a road in halves stays (Ipswich, Ashfield)',async()=>{
+    const l=await place('loughborough-route-2'),ground=new RoadGround(l),patches=l.roads.filter(r=>/^(meadow-lane|station-boulevard)/.test(r.id)).flatMap(r=>ground.of(r).patches);
+    for(const p of [{x:1036.4,z:-113.1},{x:1038.8,z:-111.6}]){
+      expect(surfaceAt(l,p.x,p.z)?.kind).toBe('carriageway');
+      expect(patches.filter(t=>insidePolygon(p,t.ring)).map(t=>t.part).filter(t=>t!=='tarmac')).toEqual([]);
+    }
+    expect(surfaceAt(await place('ipswich-route-1'),-977.4,79.1)?.kind).not.toBe('carriageway');
+    expect(surfaceAt(await place('ashfield-route-1'),811.2,217.3)?.kind).not.toBe('carriageway');
+  });
   it('a scrap of ground between three roads is road, driven and drawn (Morden, Epsom Road); an island between the halves of a road stays (Ballymena, Granville Drive)',async()=>{
     const morden=await place('morden-route-1'),ground=new RoadGround(morden),tarmac=morden.roads.flatMap(r=>ground.of(r).patches);
     for(const p of [{x:-719.3,z:147},{x:-719.1,z:147.5}]){
@@ -305,4 +331,21 @@ describe('markings at junctions',()=>{
     }
     expect(surfaceAt(await place('ballymena-route-1'),-202.3,-1040.1)?.kind).not.toBe('carriageway');
   });
+  it('a scrap cut off a pavement with road all round it is road, and no kerb stands there (Greenford, Whitton Avenue West; Enfield, Great Cambridge Road)',async()=>{
+    for(const [scene,x,z] of [['greenford-horsenden-lane-route-1',-333.5,-248.3],['enfield-innova-route-4',-1460.5,1429.7]] as const){
+      const l=await place(scene),ground=new RoadGround(l),laid=l.roads.map(r=>ground.of(r)),near=(p:Vec2)=>Math.hypot(p.x-x,p.z-z)<2;
+      expect(laid.flatMap(g=>g.patches).filter(p=>p.part!=='tarmac'&&p.ring.every(near)).length,scene).toBe(0);
+      expect(laid.flatMap(g=>g.kerbs).filter(k=>near(k.a)&&near(k.b)).length,scene).toBe(0);
+    }
+  },60_000);
+  it('no kerb comes to a point where two roads meet at two places on the map, or in halves (Tolworth, Knaresborough, Fort William, Cardiff, Enfield)',async()=>{
+    for(const [scene,x,z] of [['tolworth-route-1',-447.2,77.6],['knaresborough-route-1',-758.3,-305.3],['carmarthen-route-1',-604.3,618.4],['scunthorpe-route-1',85.9,-276.3],['fort-william-route-1',-169.2,10.8],['cardiff-llanishen-route-1',-260,852],['enfield-innova-route-1',583,-271.5]] as const){
+      const l=await place(scene),near=kerbPoints(l).filter(p=>p.between<1.3&&Math.hypot(p.at.x-x,p.at.z-z)<3);
+      const sharp=near.filter(({at,a,b})=>{
+        const way=(w:typeof a)=>{const p=w.road.centreline[w.piece-1]!,q=w.road.centreline[w.piece]!,k=Math.hypot(q.x-p.x,q.z-p.z);return {x:(q.x-p.x)/k*w.dir,z:(q.z-p.z)/k*w.dir}},u=way(a),v=way(b),k=Math.hypot(u.x+v.x,u.z+v.z);
+        return surfaceAt(l,at.x+(u.x+v.x)/k*.6,at.z+(u.z+v.z)/k*.6)?.kind!=='carriageway';
+      });
+      expect(sharp.map(p=>p.at),scene).toEqual([]);
+    }
+  },60_000);
 });

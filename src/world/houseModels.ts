@@ -1,5 +1,6 @@
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {Texture} from '@babylonjs/core/Materials/Textures/texture';
+import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import {openSealedPack} from '../assets/sealedPack';
 import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
 import type {Vec2} from '../contracts';
@@ -210,14 +211,14 @@ function outline(points:readonly Point3[],n:Point3):Point3[]{
 interface Shape{positions:Float32Array|number[];normals:Float32Array|number[];uvs:Float32Array|number[];indices:ArrayLike<number>}
 
 export class HouseModels{
-  private constructor(private readonly scene:Scene,private readonly models:Array<{spec:HouseModelSpec;picture:Texture;shape:Shape;mirrored:Shape}>){}
+  private constructor(private readonly scene:Scene,private readonly models:ReadonlyArray<HouseModel>,private readonly sheet:Texture|null){}
 
   /** Loads the models (`lite`: a phone's fewer, smaller copies); any that fail are left out. */
   static async load(scene:Scene,lite:boolean):Promise<HouseModels>{
     const specs=lite?HOUSE_MODELS.slice(0,HOUSE_MODELS_ON_A_PHONE):HOUSE_MODELS;
     const containers=new Map<string,ReturnType<typeof loadModel>>();
     const pack=await openSealedPack(housePackUrl(lite));
-    if(!pack)return new HouseModels(scene,[]);
+    if(!pack)return new HouseModels(scene,[],null);
     const loaded=await Promise.all(specs.map(async spec=>{
       const url=pack.url(houseShapeFile(spec.id)),pictureUrl=pack.url(housePictureFile(spec.id,lite));
       if(!url||!pictureUrl)return null;
@@ -230,36 +231,35 @@ export class HouseModels{
       };
       const a=shape('house'),b=shape('house-m');
       if(!a||!b)return null;
-      // The picture as plain colours, top row first (as the model's texture coordinates count). Loaded here and not
+      // The picture as plain colours. Loaded here and not
       // from inside the model: a model's own picture is decoded for a different kind of material and drew too dark.
-      const picture=await new Promise<Texture|null>(done=>{
-        const t:Texture=new Texture(pictureUrl,scene,false,false,Texture.TRILINEAR_SAMPLINGMODE,()=>done(t),()=>done(null));
-        t.anisotropicFilteringLevel=4;
-      });
+      const picture=await new Promise<HTMLImageElement|null>(done=>{const i=new Image();i.onload=()=>done(i);i.onerror=()=>done(null);i.src=pictureUrl});
       if(!picture)return null;
       return {spec,picture,shape:a,mirrored:b};
     }));
     // (All or none: the plan picks a model by number, so a gap would shift every house's look between loads.)
-    return new HouseModels(scene,loaded.every(m=>m!==null)?loaded as NonNullable<typeof loaded[number]>[]:[]);
+    const models=loaded.every(m=>m!==null)?loaded as Array<HouseModel&{picture:HTMLImageElement}>:[],sheet=models.length?sheetOf(scene,models.map(m=>m.picture)):null;
+    return new HouseModels(scene,sheet?models.map(({spec,shape,mirrored})=>({spec,shape,mirrored})):[],sheet);
   }
 
   get count():number{return this.models.length}
 
   /**
-   * A material per model, for one place's houses: its own copy of each picture (the same picture in memory), because
-   * a place's world is thrown away with its materials and their pictures when another place is opened.
+   * The one material of a place's houses: its own hold on the sheet of pictures (the same in memory), because a place's world
+   * is thrown away with its materials and their pictures when another place is opened.
    */
   materials():StandardMaterial[]{
-    return this.models.map(model=>{
-      const material=new StandardMaterial(`house-${model.spec.id}`,this.scene);
-      // The picture is the house's own colours, so no tint; a wall is drawn from outside only.
-      material.diffuseTexture=model.picture.clone();
-      // (The pictures are photographs taken in dull light: lifted to sit with the scene's drawn brick in sunshine.)
-      material.diffuseColor=new Color3(HOUSE_LIFT,HOUSE_LIFT,HOUSE_LIFT);
-      material.specularColor=new Color3(.04,.04,.04);
-      material.backFaceCulling=true;
-      return material;
-    });
+    if(!this.sheet)return [];
+    const material=new StandardMaterial('house-terraces',this.scene),own=new Texture(null,this.scene),held=this.sheet.getInternalTexture()!;
+    held.incrementReferences();
+    own._texture=held;own.name='house-pictures';own.anisotropicFilteringLevel=4;own.wrapU=own.wrapV=Texture.CLAMP_ADDRESSMODE;
+    // The pictures are the houses' own colours, so no tint; a wall is drawn from outside only.
+    material.diffuseTexture=own;
+    // (The pictures are photographs taken in dull light: lifted to sit with the scene's drawn brick in sunshine.)
+    material.diffuseColor=new Color3(HOUSE_LIFT,HOUSE_LIFT,HOUSE_LIFT);
+    material.specularColor=new Color3(.04,.04,.04);
+    material.backFaceCulling=true;
+    return [material];
   }
 
   private readonly panes=new Map<string,ReturnType<typeof windowPanes>[]>();
@@ -283,47 +283,68 @@ export class HouseModels{
     }
   }
 
-  /** One mesh per model for these houses (a section of the street), under `parent`, drawn with `materials()`. */
+  /** These houses (a section of the street) as one mesh, whatever their models, under `parent`, drawn with `materials()`. */
   build(name:string,placements:readonly HousePlacement[],parent:TransformNode,materials:readonly StandardMaterial[]):Mesh[]{
-    const meshes:Mesh[]=[];
-    this.models.forEach((model,index)=>{
-      const mine=placements.filter(p=>p.model===index);
-      if(mine.length===0)return;
-      // (Sized once and filled: a section can hold hundreds of houses, and growing lists that long stalls a phone.)
-      let points=0,corners=0;
-      for(const p of mine){const s=p.mirrored?model.mirrored:model.shape;points+=s.positions.length/3;corners+=s.indices.length}
-      const positions=new Float32Array(points*3),normals=new Float32Array(points*3),uvs=new Float32Array(points*2),indices=new Uint32Array(corners);
-      let base=0,at=0;
-      for(const p of mine){
-        const s=p.mirrored?model.mirrored:model.shape;
-        // The model's +Z along `out`, its +X to the left of that (a turn about the vertical; right-handed).
-        const c=p.out.z,sn=p.out.x,front=model.spec.front;
-        for(let i=0;i<s.positions.length;i+=3){
-          const x=s.positions[i]!*p.sx,y=s.positions[i+1]!*p.sy,z=(s.positions[i+2]!-front)*p.sz,o=base*3+i;
-          positions[o]=p.x+x*c+z*sn;positions[o+1]=p.y+y;positions[o+2]=p.z-x*sn+z*c;
-          // (Normals of a stretched shape: scaled by the inverse, then to unit length.)
-          let nx=s.normals[i]!/p.sx,ny=s.normals[i+1]!/p.sy,nz=s.normals[i+2]!/p.sz;
-          const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
-          normals[o]=nx*c+nz*sn;normals[o+1]=ny;normals[o+2]=-nx*sn+nz*c;
-        }
-        uvs.set(s.uvs,base*2);
-        // (Each triangle's corners in the opposite order: the scene's own meshes face the other way round from a
-        // loaded model's.)
-        for(let i=0;i<s.indices.length;i+=3){indices[at++]=base+s.indices[i]!;indices[at++]=base+s.indices[i+2]!;indices[at++]=base+s.indices[i+1]!}
-        base+=s.positions.length/3;
+    const mine=placements.filter(p=>this.models[p.model]);
+    if(mine.length===0||!materials[0])return [];
+    const shapeOf=(p:HousePlacement)=>{const m=this.models[p.model]!;return p.mirrored?m.mirrored:m.shape},{across,down}=sheetSize(this.models.length);
+    // (Sized once and filled: a section can hold hundreds of houses, and growing lists that long stalls a phone.)
+    let points=0,corners=0;
+    for(const p of mine){const s=shapeOf(p);points+=s.positions.length/3;corners+=s.indices.length}
+    const positions=new Float32Array(points*3),normals=new Float32Array(points*3),uvs=new Float32Array(points*2),indices=new Uint32Array(corners);
+    let base=0,at=0;
+    for(const p of mine){
+      const s=shapeOf(p);
+      // The model's +Z along `out`, its +X to the left of that (a turn about the vertical; right-handed).
+      const c=p.out.z,sn=p.out.x,front=this.models[p.model]!.spec.front;
+      for(let i=0;i<s.positions.length;i+=3){
+        const x=s.positions[i]!*p.sx,y=s.positions[i+1]!*p.sy,z=(s.positions[i+2]!-front)*p.sz,o=base*3+i;
+        positions[o]=p.x+x*c+z*sn;positions[o+1]=p.y+y;positions[o+2]=p.z-x*sn+z*c;
+        // (Normals of a stretched shape: scaled by the inverse, then to unit length.)
+        let nx=s.normals[i]!/p.sx,ny=s.normals[i+1]!/p.sy,nz=s.normals[i+2]!/p.sz;
+        const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+        normals[o]=nx*c+nz*sn;normals[o+1]=ny;normals[o+2]=-nx*sn+nz*c;
       }
-      const mesh=new Mesh(`${name}-${model.spec.id}`,this.scene);
-      const data=new VertexData();
-      data.positions=positions;data.normals=normals;data.uvs=uvs;data.indices=indices;
-      data.applyToMesh(mesh,false);
-      mesh.material=materials[index]!;
-      mesh.parent=parent;
-      mesh.isPickable=false;
-      mesh.receiveShadows=true;
-      mesh.freezeWorldMatrix();
-      mesh.doNotSyncBoundingInfo=true;
-      meshes.push(mesh);
-    });
-    return meshes;
+      // (Its picture's place on the sheet.)
+      const col=p.model%across,row=Math.floor(p.model/across);
+      for(let i=0;i<s.uvs.length;i+=2){uvs[base*2+i]=(col+on(s.uvs[i]!))/across;uvs[base*2+i+1]=(row+on(s.uvs[i+1]!))/down}
+      // (Each triangle's corners in the opposite order: the scene's own meshes face the other way round from a
+      // loaded model's.)
+      for(let i=0;i<s.indices.length;i+=3){indices[at++]=base+s.indices[i]!;indices[at++]=base+s.indices[i+2]!;indices[at++]=base+s.indices[i+1]!}
+      base+=s.positions.length/3;
+    }
+    const mesh=new Mesh(name,this.scene),data=new VertexData();
+    data.positions=positions;data.normals=normals;data.uvs=uvs;data.indices=indices;
+    data.applyToMesh(mesh,false);
+    mesh.material=materials[0];
+    mesh.parent=parent;
+    mesh.isPickable=false;
+    mesh.receiveShadows=true;
+    mesh.freezeWorldMatrix();
+    mesh.doNotSyncBoundingInfo=true;
+    return [mesh];
   }
+}
+interface HouseModel{spec:HouseModelSpec;shape:Shape;mirrored:Shape}
+/** How the models' pictures lie on their one sheet, so that a section's houses are drawn in one go: this many across and down. */
+export const sheetSize=(n:number)=>{const across=Math.max(1,Math.ceil(Math.sqrt(n)));return {across,down:Math.max(1,Math.ceil(n/across))}};
+/** A place on a picture, kept off its very edge: the next picture begins there. */
+const on=(v:number)=>Math.min(.9985,Math.max(.0015,v));
+/** The pictures (all of one size) side by side, top row first, as the models' texture coordinates count. */
+function sheetOf(scene:Scene,pictures:readonly HTMLImageElement[]):Texture|null{
+  const {across,down}=sheetSize(pictures.length),{naturalWidth:w,naturalHeight:h}=pictures[0]!;
+  const sheet=new DynamicTexture('house-pictures',{width:w*across,height:h*down},scene,true,Texture.TRILINEAR_SAMPLINGMODE),pen=sheet.getContext() as CanvasRenderingContext2D|null;
+  if(!pen){sheet.dispose();return null}
+  const paint=()=>{
+    pen.canvas.width=w*across;pen.canvas.height=h*down;
+    pictures.forEach((p,i)=>pen.drawImage(p,(i%across)*w,Math.floor(i/across)*h,w,h));
+    sheet.update(false);
+    // (The graphics card has it now: the canvas it was put together on is let go.)
+    pen.canvas.width=pen.canvas.height=1;
+  };
+  paint();
+  // (A phone may take the graphics card's memory back: painted again when the app has it again.)
+  const engine=scene.getEngine(),again=engine.onContextRestoredObservable.add(paint);
+  sheet.onDisposeObservable.addOnce(()=>engine.onContextRestoredObservable.remove(again));
+  return sheet;
 }

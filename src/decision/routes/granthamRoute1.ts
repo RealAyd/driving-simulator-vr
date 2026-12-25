@@ -64,7 +64,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-841,-1125],[-800,-1185],[-620,-1125],[-400,-1087],[-420,-1223],[-600,-1307],[-800,-1185],[-1020,-838],[-1090,-550],[-1250,-490],[-1380,-400],
     [-1300,-50],[-1250,120],[-1235,300],[-1190,387],[-813.5,637.3],[-400,835],[850,1190],[59,1000],[55,880]]),
   // Pulled in to the kerb on Somerby Hill, past Somerby Grove (no cars parked along it: room for the cyclist to pass).
-  shifts:[{from:p(-805.4,642.5),to:p(-828.3,632.3),left:.35}],
+  shifts:[{from:p(-805.4,642.5),to:p(-831.0,631.1),left:0.64}],
   actors:[
     {id:'gate-car',name:'red car',colour:'#b91c1c',speed:14,path:pts(GATE_CAR)},
     // Behind the car down Somerby Hill, past it at the kerb, and left into Bridge End Grove.
@@ -258,7 +258,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-1384.8,-324.8),
       // (Set going once the car is in the junction, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'sandon-car',at:p(-1363.5,-475.1),delay:0}],
+      starts:[{actor:'sandon-car',at:p(-1383.4,-406.4),delay:0}],
       lights:p(-1363.6,-473.7),lightsAll:true,
       endAt:p(-1307.7,-488.9),
       // The junction, and Sandon Road ahead, where the oncoming brown car comes from.
@@ -540,7 +540,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the fifth exit, back along Somerby Hill, please.',
       instructAt:p(1213,1265.2),
       // (Set going once the car is at the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(1321.3,1291.8),delay:0}],
+      starts:[{actor:'ring-car',at:p(1205.5,1263.7),delay:0}],
       endAt:p(1308.8,1304.3),
       // The roundabout, the Grantham Southern Relief Road, where the blue car comes from, and High Dike north, where it
       // goes (both carriageways: traffic queuing in to the roundabout there would meet it).

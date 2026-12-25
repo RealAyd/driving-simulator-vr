@@ -407,7 +407,7 @@ export const CAMBORNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
           next:{then:'stopped'},
-          explain:'Choose a place on the straight, clear of the roundabout and the bend; mirrors, then signal left.'
+          explain:'Choose a place on the straight, clear of the bend; mirrors, then signal left.'
         },
         {
           id:'stopped',safe:'approach',

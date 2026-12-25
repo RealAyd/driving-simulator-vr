@@ -1,9 +1,12 @@
 import {parseLocation,parseScenario,type Block,type Location,type Scenario} from '../contracts';
 import {buildCentre,centreBbox} from './buildCentre.js';
+import {fetchArriving,fetchPatiently} from '../assets/arriving';
 import {fetchPacked} from '../assets/packed';
 import {hasFile} from '../assets/versioned';
-import {loadLandmarks,rightBuildings} from '../world/rightBuildings';
+import {loadLandmarks,rightSteps} from '../world/rightBuildings';
+import {giveLanes,loadRoadLanes} from '../world/roadLanes';
 import {Sea,type SeaPack} from '../world/sea';
+import {breath,inStretches} from '../world/steps';
 
 /**
  * Areas built on the phone: the OpenStreetMap data round a point (a test centre from the list, a postcode, a
@@ -81,7 +84,7 @@ async function loadSea(file:string,fetcher:typeof fetch):Promise<Sea|null>{
 }
 
 /** Downloads the map data (smaller squares where the map is too dense for one call). */
-export async function downloadArea(lat:number,lon:number,fetcher:typeof fetch=fetch.bind(globalThis),progress:(step:string,percent:number)=>void=()=>{}):Promise<{xml:string;half:number}>{
+export async function downloadArea(lat:number,lon:number,fetcher:typeof fetch=fetchPatiently,progress:(step:string,percent:number)=>void=()=>{}):Promise<{xml:string;half:number}>{
   // Map data already downloaded on this device is reused (Cache Storage): a second drive there starts at once.
   const cache=await (globalThis as {caches?:CacheStorage}).caches?.open('driving-practice-osm').catch(()=>null)??null;
   for(const size of [350,250,180]){
@@ -108,19 +111,19 @@ export function locationFromMap(request:AreaRequest,xml:string,half:number,start
 
 /** Builds the area: a test centre's pack where there is one, otherwise from the OSM API on the phone. */
 /** `progress` gets each step with the percent done (0–100). */
-export async function buildArea(asked:AreaRequest,progress:(step:string,percent:number)=>void=()=>{},fetcher:typeof fetch=fetch.bind(globalThis)):Promise<BuiltArea>{
+export async function buildArea(asked:AreaRequest,progress:(step:string,percent:number)=>void=()=>{},fetcher:typeof fetch=fetchArriving):Promise<BuiltArea>{
   progress('Getting the streets…',5);
   const file=asked.scene?`${asked.scene}.json.gz`:asked.centre?centreFile(asked.centre):null;
   // (At the same time: the sea is a few kB beside the place's own file.)
-  const [pack,stage,water,landmarks]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${file}`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage,
-    file?loadSea(file,fetcher):null,file?loadLandmarks():null]);
+  const [pack,stage,water,landmarks,lanes]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${file}`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage,
+    file?loadSea(file,fetcher):null,file?loadLandmarks():null,file?loadRoadLanes():null]);
   if(asked.scene&&!pack)throw new Error(`Scene ${asked.scene} not found`);
   const request=asked.scene&&!asked.label?{...asked,label:pack!.centre}:asked;
   const id=`area-${slug(request.label)}`;
   let raw:unknown,summary:string,half:number,built:string;
   if(pack){({location:raw,summary,half}=pack);built=`Built from OpenStreetMap data (${pack.date})`}
   else{
-    const map=await downloadArea(request.lat,request.lon,fetcher,progress);
+    const map=await downloadArea(request.lat,request.lon,fetcher===fetchArriving?fetchPatiently:fetcher,progress);
     half=map.half;
     progress('Building the streets…',55);
     // Let the message show before the (synchronous) generator runs.
@@ -129,7 +132,9 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
     built='Built just now from OpenStreetMap data';
   }
   const location=parseLocation(raw);
-  rightBuildings(location,landmarks);
+  await breath();
+  await inStretches(rightSteps(location,landmarks));
+  giveLanes(location,lanes);
   if(stage&&!stage.lived)location.streetParking=0;
   if(stage?.blocks)location.blocks.push(...stage.blocks);
   const scenario=parseScenario({

@@ -29,7 +29,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'strand-parade-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-46.6,61)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'strand-parade-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-46.6,60.9)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'goring-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(27.3,753.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Shaftesbury Avenue. They are red.'}},
@@ -70,8 +70,8 @@ export const WORTHING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-73,z:55,radius:30},{x:-41,z:55,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-31.2,45.5)},frame:{yaw:0,pitch:22},state:'On Field Place, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-46.6,61)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-46.6,61)},when:{actor:'ring-car',at:p(-63.5,85.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-46.6,60.9)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-46.6,60.9)},when:{actor:'ring-car',at:p(-63.5,85.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

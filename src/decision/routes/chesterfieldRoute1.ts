@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Lockoford Lane until there.)
-  'sheffield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(333.6,-203.8)},when:{actor:'ring-car',at:p(351.1,-216.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sheffield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(331.9,-203.3)},when:{actor:'ring-car',at:p(351.1,-216.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Sheffield Road roundabout.'}},
   'highfield-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-220.3,-339.4)},lights:'red',when:{actor:'highfield-pedestrian',at:p(-259.86,-328.19)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Highfield Lane. The lights are red.'}},
@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Tapton View Road.'}},
   // (In the road: the queue on Sheffield Road, not the map, sets when the car gets there.)
   'approach-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(501.1,453.9)},when:{actor:'oncoming-car',at:p(486.5,492.9)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting in the road to turn right into Approach Road.'}}
+    state:'Waiting in the road to turn right into the test centre\'s road.'}}
 };
 
 export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -73,7 +73,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       id:'leave-test-centre',
       turn:'left',
       title:'Leaving the test centre',
-      where:'Approach Road, left on to Sheffield Road',
+      where:'The test centre\'s road, left on to Sheffield Road',
       instruction:'When you\'re ready, drive out of the test centre and turn left, please.',
       instructAt:p(405,456.4),
       // (Set going as the car comes to the line, so it is there as the car stops.)
@@ -83,7 +83,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:495,z:461,radius:22},{x:480,z:510,radius:30},{x:505,z:425,radius:22}],
       place:{
         line:{pause:{kind:'stop',at:p(490.9,459.2)},when:{actor:'leave-car',at:p(488.3,487.3)},frame:{yaw:-70,pitch:32},
-          state:'At the end of Approach Road, at the edge of Sheffield Road.'},
+          state:'At the end of the test centre\'s road, at the edge of Sheffield Road.'},
         clear:{pause:{kind:'stop',at:p(490.9,459.2)},when:{actor:'leave-car',at:p(504,429.9)},frame:{yaw:-20,pitch:32},
           state:'Still at the edge of Sheffield Road.'}
       },
@@ -139,8 +139,8 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:348,z:-226,radius:16},{x:378,z:-235,radius:22},{x:340,z:-262,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(343,-177.8)},frame:{yaw:0,pitch:22},state:'Approaching the Sheffield Road roundabout.'},
-        line:{pause:{kind:'stop',at:p(333.6,-203.8)},when:{actor:'ring-car',at:p(351.1,-216.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(333.6,-203.8)},when:{actor:'ring-car',at:p(333.4,-242)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(331.9,-203.3)},when:{actor:'ring-car',at:p(351.1,-216.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(331.9,-203.3)},when:{actor:'ring-car',at:p(333.4,-242)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -508,7 +508,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       id:'approach-turn',
       turn:'right',
       title:'Right turn into the test centre',
-      where:'Sheffield Road, right into Approach Road',
+      where:'Sheffield Road, right into the test centre\'s road',
       instruction:'Turn right into the test centre, please.',
       instructAt:p(522.7,353.2),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
@@ -518,7 +518,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // opposite.
       quiet:[{x:497,z:458,radius:22},{x:478,z:520,radius:34},{x:505,z:431,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(511.1,412.1)},frame:{yaw:0,pitch:20},state:'On Sheffield Road, nearing Approach Road.'},
+        approach:{pause:{kind:'moving',at:p(511.1,412.1)},frame:{yaw:0,pitch:20},state:'On Sheffield Road, nearing the test centre\'s road.'},
         centre:{pause:{kind:'stop',at:p(501.1,453.9)},when:{actor:'oncoming-car',at:p(486.5,492.9)},frame:{yaw:0,pitch:32},
           state:'Waiting in the road to turn right.'},
         clear:{pause:{kind:'stop',at:p(501.1,453.9)},when:{actor:'oncoming-car',at:p(502.7,435.7)},frame:{yaw:30,pitch:32},
@@ -562,14 +562,14 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           buttons:['look-left','look-right','mirror-right','give-way','go'],
           neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Approach Road',
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into the test centre\'s road',
               message:'Before you turn, look into the road you are turning into (on your right): someone may be walking across it.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'Nothing more was coming the other way: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Approach Road is clear to turn into, then go: nothing more was coming the other way.'
+          explain:'Check the test centre\'s road is clear to turn into, then go: nothing more was coming the other way.'
         }
       ]
     }

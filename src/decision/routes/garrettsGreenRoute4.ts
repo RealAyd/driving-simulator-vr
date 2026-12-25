@@ -75,7 +75,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'granby-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GRANBY_CAR)},
     // From 90 m up Garretts Green Lane from the Sheldon Heath Road roundabout: set going any nearer, it passed traffic
     // queued at the roundabout's entry (Skip ahead).
-    {id:'mini-s-car',name:'green car',colour:'#15803d',speed:8,path:pts(MINI_S_CAR.slice(30))},
+    {id:'mini-s-car',name:'green car',colour:'#15803d',speed:8,path:pts(MINI_S_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // Behind the car along Billingsley Road, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -223,7 +223,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       where:'Garretts Green Lane at the Sheldon Heath Road roundabout, right (fourth exit) into Hengham Road',
       instruction:'At the roundabout, take the fourth exit, that\'s to the right.',
       instructAt:p(-94.7,-353.1),
-      starts:[{actor:'ring-car',at:p(-123.6,-345.1),delay:0}],
+      starts:[{actor:'ring-car',at:p(-82.7,-354.9),delay:0}],
       endAt:p(-275.7,-356.5),
       // The entry, the roundabout to the right, where the black car comes round from Sheldon Heath Road, and the way out.
       quiet:[{x:-158,z:-340,radius:12},{x:-175,z:-352,radius:12},{x:-205,z:-372,radius:22},{x:-215,z:-342,radius:12}],
@@ -430,7 +430,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
           buttons:['look-right','look-left','creep','give-way','go'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic in the near lane of Hengham Road comes from the right, from the Sheldon Heath Road roundabout.'}},
+              message:'Look right first: the traffic in the near lane of Hengham Road comes from the right, from Sheldon Heath Road.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
               message:'The blue car coming along Hengham Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
@@ -463,7 +463,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       where:'Hengham Road at the Sheldon Heath Road roundabout, ahead (third exit) on to Garretts Green Lane',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-280.9,-358.8),
-      starts:[{actor:'ring-car-2',at:p(-217.4,-345.8),delay:0}],
+      starts:[{actor:'ring-car-2',at:p(-309.5,-368.9),delay:0}],
       endAt:p(-150,-344.2),
       // The entry, the roundabout to the right, where the red car comes round from Garretts Green Lane, and the way out;
       // and Garretts Green Lane south-west, the way the red car comes.
