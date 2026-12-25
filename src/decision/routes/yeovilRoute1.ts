@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'larkhill-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(100.7,-862.8)},when:{actor:'mini-car',at:p(124.0,-848.9)},frame:{yaw:-65,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
-  'larkhill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(393.2,-335.6)},lights:'red',when:{actor:'larkhill-crossing-pedestrian',at:p(419.7,-301.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'larkhill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(399.4,-325.3)},lights:'red',when:{actor:'larkhill-crossing-pedestrian',at:p(415.7,-299.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Larkhill Road, the crossing just ahead.'}},
   'preston-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(584.4,365.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Larkhill Road. They are red.'}},

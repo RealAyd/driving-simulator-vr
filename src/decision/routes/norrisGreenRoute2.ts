@@ -46,7 +46,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Utting Avenue at the mouth of Broad Lane, someone crossing it.'}},
   'lorenzo-loop':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(357.4,249.3)},when:{actor:'loop-car',at:p(373.8,262.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Lorenzo Drive loop.'}},
-  'lorenzo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(139.2,-52.8)},frame:{yaw:0,pitch:52,shift:-6},
+  'lorenzo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(140.7,-54.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Lorenzo Drive, the Utting Avenue East lights ahead. They are red.'}}
 };
 
