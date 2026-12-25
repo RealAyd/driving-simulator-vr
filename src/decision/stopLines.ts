@@ -2,6 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,mouthLane,mouthLine,mouthPoint} from '../world/junctionControls';
 import {dividerOf} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
+import {withStepsOff} from './onFootAt';
 import {ringWays} from './plan';
 import {placeRoutePoints} from './routePoints';
 import type {ChallengeDef,DecisionRoute,RouteActor} from './route';
@@ -302,8 +303,12 @@ function roomToPass(way:Way,from:number,to:number,users:readonly RouteActor[]):n
   return s;
 }
 
-/** The route with the car standing where it should at each stop. Everything told by the car's place there follows from it. */
-export function withStops(place:Location,route:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
+/** The car counts as stopped up to 1.2 m short of its place (runner.ts): what it sets going is set going before that (metres). */
+const START_SHORT=1.5;
+
+/** The route with the car standing where it should at each stop, and people stepping off the kerb as it is asked about them. Everything told by the car's place there follows from it. */
+export function withStops(place:Location,written:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
+  const route=withStepsOff(place,written);
   if(!path||path.length<2)return route;
   const way=new Way(path),lines=linesOn(place,way),points=placeRoutePoints(route,path);
   return {...route,challenges:route.challenges.map((c):ChallengeDef=>{
@@ -315,8 +320,16 @@ export function withStops(place:Location,route:DecisionRoute,path:readonly Vec2[
       const later=stops.slice(i+1).some((y,k)=>y.s>x.s+1&&at[i+1+k]!.line&&at[i+1+k]!.line===at[i]!.line);
       return later||Math.abs(at[i]!.s-x.s)<.05?[]:[[x.id,way.at(at[i]!.s)] as const];
     });
-    if(!moved.length)return c;
     const to=new Map(moved);
-    return {...c,place:Object.fromEntries(Object.entries(c.place).map(([id,p])=>[id,to.has(id)?{...p,pause:{kind:'stop' as const,at:to.get(id)!}}:p]))};
+    // (Written at the old stop, a road user's start may now lie past where the car stands: it would never set off, and the car
+    // would wait for it for good. Gillingham 1, the Will Adams Roundabout.)
+    const starts=c.starts.map(st=>{
+      const first=c.stages.find(x=>c.place[x.id]?.when?.actor===st.actor),i=stops.findIndex(x=>x.id===first?.id);
+      if(i<0)return st;
+      const last=(to.has(stops[i]!.id)?at[i]!.s:stops[i]!.s)-START_SHORT;
+      return points.get(st.at)!>last?{...st,at:way.at(Math.max(0,last))}:st;
+    });
+    if(!moved.length&&starts.every((st,i)=>st===c.starts[i]))return c;
+    return {...c,starts,place:Object.fromEntries(Object.entries(c.place).map(([id,p])=>[id,to.has(id)?{...p,pause:{kind:'stop' as const,at:to.get(id)!}}:p]))};
   })};
 }

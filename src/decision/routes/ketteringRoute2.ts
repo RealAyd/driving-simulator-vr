@@ -139,7 +139,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Pytchley Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:-40,z:622,radius:20},{x:-47,z:662,radius:24},{x:-34,z:585,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-57.6,645.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pytchley Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-57.6,645.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pytchley Lane.'},
         line:{pause:{kind:'stop',at:p(-49.9,635.5)},when:{actor:'lane-car',at:p(-46.2,645.4)},frame:{yaw:-60,pitch:26},state:'At the end of Pytchley Lane.'},
         clear:{pause:{kind:'stop',at:p(-49.9,635.5)},when:{actor:'lane-car',at:p(-37.1,597.9)},frame:{yaw:-20,pitch:26},state:'Still at the end of Pytchley Lane.'}
       },
@@ -205,7 +205,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // car's own approach.
       quiet:[{x:257,z:-361,radius:16},{x:288,z:-356,radius:20},{x:226,z:-393,radius:20},{x:262,z:-326,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(264.9,-318)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(264.9,-318)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(253.9,-351)},when:{actor:'mini-car',at:p(271,-360.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(253.9,-351)},when:{actor:'mini-car',at:p(244.2,-373.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -333,7 +333,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:483,z:-747,radius:34},{x:494,z:-720,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(498.7,-710.6)},frame:{yaw:-15,pitch:28},state:'On Windmill Avenue at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(498.7,-710.6)},frame:{yaw:-15,pitch:28},state:'On Windmill Avenue.'},
         stopped:{pause:{kind:'stop',at:p(482.8,-747.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -445,7 +445,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and London Road past it.
       quiet:[{x:-11,z:-672,radius:22},{x:-40,z:-702,radius:18},{x:12,z:-648,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-34.4,-698.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-34.4,-698.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-14.6,-678.6)},lights:'red',when:{actor:'london-pedestrian',at:p(-9.8,-673.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-14.6,-678.6)},lights:'red',when:{actor:'london-pedestrian',at:p(-14.8,-668.7)},frame:{yaw:0,pitch:30},
@@ -513,7 +513,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The entry, the roundabout, Orion Way, where the black car comes from, and Holdenby, where it goes.
       quiet:[{x:-38,z:902,radius:34},{x:-80,z:878,radius:18},{x:15,z:878,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-43.3,837.3)},frame:{yaw:0,pitch:22},state:'Approaching the Pytchley Road roundabout at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-43.3,837.3)},frame:{yaw:0,pitch:22},state:'Approaching the Pytchley Road roundabout.'},
         line:{pause:{kind:'stop',at:p(-33.9,870.4)},when:{actor:'ring-car',at:p(-48,877.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-33.9,870.4)},when:{actor:'ring-car',at:p(-3.9,882.5)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },

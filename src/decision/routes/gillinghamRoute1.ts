@@ -39,8 +39,8 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the ring's island and the crossing's railings hide the traffic coming round until there.)
   'will-adams-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-380.5,186.4)},when:{actor:'ito-car',at:p(-386.6,178)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the give way line of the Will Adams Roundabout.'}},
-  'featherby-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(71.8,-840.2)},when:{actor:'beechings-car',at:p(134.1,-803.6)},frame:{yaw:0,pitch:44,shift:-4},
-    state:'On Beechings Way, the gap into Featherby Road just ahead on the right.'}},
+  'featherby-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(100.1,-826.4)},when:{actor:'beechings-car',at:p(134.1,-803.6)},frame:{yaw:0,pitch:44,shift:-4},
+    state:'Waiting in the gap to turn right into Featherby Road.'}},
   // (At the line: the bushes on the corner hide Sovereign Boulevard to the right until there.)
   'featherby-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-119.5,242.8)},when:{actor:'sovereign-car',at:p(-137.9,244.3)},frame:{yaw:-65,pitch:40,shift:-4},
     state:'At the end of Featherby Road.'}}
@@ -281,7 +281,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, turn right, the third exit, please.',
       instructAt:p(-324.1,204.5),
       // (Set going once the car is at the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ito-car',at:p(-377.5,186.1),delay:0}],
+      starts:[{actor:'ito-car',at:p(-371.5,185.9),delay:0}],
       endAt:p(-409,144),
       // The entry, the circulating carriageway to the right, where the black car comes round, and Ito Way's way on.
       quiet:[{x:-383,z:187,radius:16},{x:-387,z:170,radius:16},{x:-393,z:140,radius:22}],

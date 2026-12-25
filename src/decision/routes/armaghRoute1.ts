@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'barrack-hill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-505.2,31.4)},lights:'red',when:{actor:'barrack-hill-crossing-pedestrian',at:p(-552.6,22.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'barrack-hill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-505.2,31.4)},lights:'red',when:{actor:'barrack-hill-crossing-pedestrian',at:p(-552.1,19.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Hamiltonsbawn Road, the crossing just ahead.'}},
   'georges-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1090.5,93.8)},when:{actor:'georges-right-car',at:p(-1061.2,79.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Georges Street, at the edge of Barrack Hill.'}}

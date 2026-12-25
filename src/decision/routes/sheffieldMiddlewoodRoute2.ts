@@ -66,7 +66,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
   // Pulled in to the kerb on Wordsworth Avenue (no cars parked, and no side roads, along this stretch).
   // (And a little wide of the corners turning right into Southey Green Road, on to Middlewood Road at Hillsborough and
   // back into the car park, as drivers do, not over their footways.)
-  shifts:[{from:p(789.9,-604.9),to:p(787.6,-590.1),left:.35},{from:p(392,-1000),to:p(428,-991),left:.9},{from:p(-76,993),to:p(-108,993),left:1.2},
+  shifts:[{from:p(789.9,-604.9),to:p(787.6,-590.1),left:.35},{from:p(414,-1005),to:p(428,-991),left:.9},{from:p(-76,993),to:p(-108,993),left:1.2},
     {from:p(-838,-738),to:p(-832,-751),left:-.7}],
   actors:[
     {id:'mwr-car',name:'brown car',colour:'#6b4226',speed:11,path:pts(MWR_CAR)},

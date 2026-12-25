@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-481.1,-100.7)},when:{actor:'hedges-car',at:p(-451.4,-84.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Kirkwood Road, at the edge of Kings Hedges Road.'}},
-  'hedges-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-275.8,102.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-243.0,127.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'hedges-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-275.8,102.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-246.3,130.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Kings Hedges Road, the crossing just ahead.'}},
   'science-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(423.3,172.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Milton Road. They are red.'}},
@@ -361,7 +361,7 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       endAt:p(138.5,101.8),
       quiet:[{x:180,z:124,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(230.4,139.4)},when:{actor:'park-pedestrian',at:p(171.2,126.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(212.5,137.1)},when:{actor:'park-pedestrian',at:p(172.3,123.8)},frame:{yaw:0,pitch:28},
           state:'On the Science Park road.'},
         held:{pause:{kind:'stop',at:p(192.1,128.3)},when:{actor:'park-pedestrian',at:p(175.6,115.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

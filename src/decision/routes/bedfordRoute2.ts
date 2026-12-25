@@ -527,7 +527,7 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(309.3,-100.6),
       starts:[],
       lights:p(368.7,-158.2),lightsAll:true,
-      endAt:p(370.1,-178.9),
+      endAt:p(366.5,-180.7),
       // The junction, Brickhill Drive, and Manton Lane north of it, where the car goes.
       quiet:[{x:373,z:-164,radius:16},{x:392,z:-178,radius:18},{x:369,z:-182,radius:14}],
       place:{

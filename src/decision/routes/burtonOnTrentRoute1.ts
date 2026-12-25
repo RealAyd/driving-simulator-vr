@@ -69,8 +69,9 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {from:p(-170.9,-178.9),to:p(-178,-169),left:.8},
     {from:p(-507.4,216.7),to:p(-518.1,228.5),left:.8},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-168,-178.4),to:p(-172.1,-178.4),left:-.6}],
-  // (No pull-in to the kerb for the stop on Parkway: the car stops in its lane, and the cyclist goes out round it.)
+    {from:p(-59,616.4),to:p(-55.8,616.6),left:-.6},
+    // In to the kerb for the stop on Parkway: room for the cyclist to go by.
+    {from:p(152.6,-625.7),to:p(146.9,-625.3),left:.3}],
   actors:[
     {id:'park-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(PARK_CAR)},
     // On the signal crossing over Wellington Park at the lights, from the pavement on the car's left across to the far one.

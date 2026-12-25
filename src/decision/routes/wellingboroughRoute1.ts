@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Burns Road, at the edge of Queensway.'}},
   'queensway-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(555.1,819.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Northampton Road. They are red.'}},
-  'northampton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(885.2,519.0)},lights:'red',when:{actor:'northampton-crossing-pedestrian',at:p(913.3,482.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'northampton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(885.2,519.0)},lights:'red',when:{actor:'northampton-crossing-pedestrian',at:p(915.5,484.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Northampton Road, the crossing just ahead.'}},
   'northampton-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1059.3,306.8)},when:{actor:'northampton-mini-car',at:p(1042.1,335.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},

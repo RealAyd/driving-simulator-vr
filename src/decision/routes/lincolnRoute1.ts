@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Sadler Road, at the edge of Doddington Road.'}},
   'whisby-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(781.9,5.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Doddington Road. They are red.'}},
-  'whisby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(482.3,199.5)},lights:'red',when:{actor:'whisby-crossing-pedestrian',at:p(437.6,207.7)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
+  'whisby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(482.3,199.5)},lights:'red',when:{actor:'whisby-crossing-pedestrian',at:p(437.3,204.4)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
     state:'On Whisby Road, the crossing just ahead.'}},
   'kingsley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-452.4,290.9)},when:{actor:'kingsley-roundabout-car',at:p(-467.5,272.2)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}}

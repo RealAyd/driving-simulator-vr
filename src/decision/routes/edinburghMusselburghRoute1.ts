@@ -429,7 +429,7 @@ export const EDINBURGH_MUSSELBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       quietUntil:p(344.5,-150.2),
       quiet:[{x:-24,z:25,radius:20},{x:335,z:-144,radius:24},{x:-213,z:117,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-259.1,147.6)},when:{actor:'newhailes-pedestrian',at:p(-214.8,114.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-259.1,147.6)},when:{actor:'newhailes-pedestrian',at:p(-214.1,115.9)},frame:{yaw:0,pitch:28},
           state:'On Newhailes Road.'},
         held:{pause:{kind:'stop',at:p(-227.4,126.5)},when:{actor:'newhailes-pedestrian',at:p(-211.8,119.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
