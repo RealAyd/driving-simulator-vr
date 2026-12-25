@@ -13,6 +13,7 @@ import type {KerbFootprint} from '../world/townscape';
 import {commitFor} from './commit';
 import {inLane,VEHICLE} from './inLane';
 import {squareTurns} from './squareTurn';
+import {smoothed} from './smoothWay';
 import {shifted,toKerb} from './shifts';
 import type {DecisionRoute} from './route';
 
@@ -51,7 +52,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
   const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),toldAt(route));
   const all=[...parked,...routeParking(route)];
-  return drivable(place,squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,all)),all),route,all),all);
+  return smoothed(place,drivable(place,squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,all)),all),route,all),all),route,all);
 }
 
 /** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */
