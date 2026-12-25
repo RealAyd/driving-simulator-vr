@@ -450,6 +450,8 @@ export interface TrafficOptions{
   /** Coming out of a side road, slowing in good time for the give way or STOP line and waiting with the nose short of
    * the main road's edge (a decision test, where every junction is looked at closely). */
   careful?:boolean;
+  /** How fast everyday traffic drives now, as a share of a dry day's speed (fog, snow). */
+  pace?:()=>number;
   /** The colours a decision names a car by now ("the red car"): everyday cars take others, so that there is one such car. */
   named?:()=>readonly ColourName[];
   /** Roads kept to the learner (ids): a decision test's start road, the test centre's own. */
@@ -892,7 +894,7 @@ export class Traffic implements SimModule{
       rightTurn=!road.oneway&&o.x*way.z-o.z*way.x<-.3;
     }
     // (A motorbike rides nearer the limit than a car.)
-    const cruise=cycle?mph(11+this.rand()*4):Math.min(limit,mph(30))*(kind==='motorbike'?.93+this.rand()*.07:.85+this.rand()*.12);
+    const cruise=cycle?mph(11+this.rand()*4):Math.min(limit,mph(30))*(kind==='motorbike'?.93+this.rand()*.07:.85+this.rand()*.12)*(this.options.pace?.()??1);
     return {points,lengths,road,dir,cruise,lane,endNode:exit?-1:dir>0?nb:na,exit,endAlong:a1,rightTurn,
       ...(splitStart?{splitStart:laneOf(splitStart),easeStart:easeFrom(dir>0?na:nb,true)}:{}),...(splitEnd?{splitEnd:laneOf(splitEnd),easeEnd:easeFrom(dir>0?nb:na,false)}:{})};
   }

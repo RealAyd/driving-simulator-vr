@@ -36,6 +36,11 @@ import {AnimatedPeople} from '../world/animatedPeople';
 import {BusStopBoarding} from '../world/boarding';
 import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions} from '../world/weather';
 import {installNightLight} from '../world/nightLight';
+import {conditionsForDrive,falls,roadLampsOn,startsWith,trafficPace} from '../world/weatherChoice';
+import {installWetAndWhite} from '../world/wetAndWhite';
+import {ExtraWeather} from '../world/extraWeather';
+import {sunAhead} from '../world/lowSun';
+import type {OnRoad} from '../world/falling';
 import type {Lamp} from '../world/streetscape';
 import {junctionMouths,mouthPoint} from '../world/junctionControls';
 import {signageSteps,type SignPlan} from '../world/signage';
@@ -425,7 +430,7 @@ export async function boot():Promise<void>{
     setSharpness(sharpness.level);
   };
 
-  installNightLight();
+  installNightLight();installWetAndWhite();
   const scene=new Scene(engine);
   configureScene(scene);
   // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's own choice, else by day
@@ -444,8 +449,12 @@ export async function boot():Promise<void>{
   let weatherAt=LONDON;
   let liveWeather=false;
   /** The Settings choice: Live while the weather is followed. */
-  const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(conditions))};
-  let conditions:Conditions=askedConditions??(followsWeather()?{time:'day',rain:false}:conditionsFromName(savedConditions()));
+  const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(chosenConditions))};
+  /** What the driver chose (or the weather outside), and what this drive is driven in (weatherChoice.ts `conditionsForDrive`). */
+  let chosenConditions:Conditions=askedConditions??(followsWeather()?{time:'day',rain:false}:conditionsFromName(savedConditions()));
+  let conditions=chosenConditions,driveKindNow:{mock:boolean;asks:boolean;seed:number}|null=null;
+  const settleConditions=()=>{conditions=driveKindNow?conditionsForDrive(chosenConditions,{...driveKindNow,follows:followsWeather(),exact:!!askedConditions}):chosenConditions;applyConditions()};
+  session.onChange(state=>{if(state==='ready'&&driveKindNow){driveKindNow=null;settleConditions();showCredit()}});
   let streetLamps:readonly Lamp[]=[];
   /** What can stand between the camera and a road user (decision/framing.ts). */
   let tall:readonly Tall[]=[];
@@ -459,12 +468,15 @@ export async function boot():Promise<void>{
   let lightPoles:readonly LightPole[]=[];
   let lights:ReturnType<typeof buildSignalLights>|null=null;
   let conditionsCar:TransformNode|null=null;
+  let extraWeather:ExtraWeather|null=null;
   const applyConditions=()=>{
     // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
     if(!conditionsCar)return;
-    weather.apply(conditions,streetLamps);still.ask();
-    // (Changed to dark part-way through a drive: the headlights come on, as they are at the start of one.)
-    if(conditions.time!=='day'&&runtime)carControls.switchOn('dipped');
+    // (A low sun is ahead of the car as the drive starts, and stays there.)
+    if(conditions.air==='low-sun')weather.lowSun=sunAhead(vehicle.state.heading);
+    weather.apply(conditions,streetLamps);extraWeather?.apply(conditions,place,vehicle.state.position,weather.lowSun);still.ask();
+    // (Changed part-way through a drive: the headlights and wipers come on, as they are at the start of one.)
+    if(runtime){carControls.switchOn('wipers',falls(conditions));for(const c of startsWith(conditions))carControls.switchOn(c)}
   };
   /** By day; rain from the forecast for this hour there (dry when it cannot be had). */
   const followWeather=async(at:{lat:number;lon:number})=>{
@@ -474,11 +486,11 @@ export async function boot():Promise<void>{
       .then(r=>r.ok?r.json() as Promise<{rain?:boolean}>:null).then(r=>r?{rain:!!r.rain}:null).catch(()=>null);
     if(!followsWeather()||weatherAt!==at)return;
     liveWeather=!!rain;
-    conditions={time:'day',rain:!!rain?.rain};
-    applyConditions();showConditions();showCredit();
+    chosenConditions={time:'day',rain:!!rain?.rain};
+    settleConditions();showConditions();showCredit();
   };
-  /** Other road users drive with their lights on after dark and in rain. */
-  const roadLightsOn=()=>conditions.time!=='day'||conditions.rain;
+  /** Other road users drive with their lights on after dark and in rain, fog and snow. */
+  const roadLightsOn=()=>roadLampsOn(conditions);
   /** The places there are so far: the small streets, and each map once it is fetched (ownPlaces.ts) or built (openArea). */
   const locations=new Map([locationJson,movingOffLocationJson].map(raw=>{const l=ownPlace(raw);return [l.id,l] as const}));
   /** Real ground heights where a place has them (content/terrain); the world is laid on them once dressed. */
@@ -678,7 +690,7 @@ export async function boot():Promise<void>{
     const osm=place.sources.some(source=>source.licence.includes('ODbL'));
     // The test car set's models are CC BY 4.0: their authors are credited while they are on screen.
     const cars=vehicleCredit();
-    const met=liveWeather&&followsWeather()?'weather: MET Norway (CC BY 4.0)':'';
+    const met=liveWeather&&followsWeather()&&conditions===chosenConditions?'weather: MET Norway (CC BY 4.0)':'';
     byId('hud-credit').hidden=!osm&&!terrain&&!cars&&!met&&!cyclistModels;
     // Terrain data (AWS Terrain Tiles: SRTM, EU-DEM/Copernicus and others) asks for attribution too.
     byId('hud-credit').textContent=[osm?'Map data © OpenStreetMap contributors (ODbL) · area-inspired, not an official test route':'',terrain?'terrain: AWS Terrain Tiles (Mapzen; SRTM, Copernicus)':'',cars,cyclistModels?CYCLIST_CREDIT:'',met].filter(Boolean).join(' · ');
@@ -887,7 +899,6 @@ export async function boot():Promise<void>{
     if(id==='horn')sound.horn();
   };
   const controlsPanel=new CarControlsPanel(carControls,pressControl);
-  let wiperPhase=0;
   // Safari starts audio only from a completed tap (touchend, pointerup, click) or a key, not from pointerdown.
   for(const type of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(type,()=>{void sound.unlock().then(()=>music.set({tapped:true}));examinerVoice.unlock()},{capture:true});
   let soundActive=false;
@@ -901,7 +912,6 @@ export async function boot():Promise<void>{
 
   // ---- Cockpit, mirrors, camera ----
   const vehicleNode=new TransformNode('learner-car',scene);
-  conditionsCar=vehicleNode;applyConditions();
   const head=new DriverHead();
   const cockpit=buildCockpit(scene,vehicleNode,head.seat);
   shadows?.castOnlyUnder(cockpit.root);
@@ -924,6 +934,21 @@ export async function boot():Promise<void>{
   seatNode.parent=vehicleNode;
   seatNode.position.set(head.seat.eye.x,head.seat.eye.y,head.seat.eye.z);
   const mirrors=ALL_MIRRORS.map(spec=>new Mirror(scene,vehicleNode,cockpit.root,spec,quality,head.seat.eye));
+  extraWeather=new ExtraWeather(scene,quality,cockpit.root,mirrors.filter(m=>m.spec.id!=='interior').map(m=>({glass:m.glass,width:m.spec.width,height:m.spec.height})));
+  /** The vehicles about, for their spray and their lamps in fog. */
+  const onTheRoad=():OnRoad[]=>{
+    const lamps=roadLightsOn(),r=runtime,on=(p:Pose,speed:number,halfLength:number,halfWidth:number,tall:number,own=false):OnRoad=>
+      ({x:p.position.x,y:groundAt(p.position.x,p.position.z),z:p.position.z,heading:p.heading,speed,halfLength,halfWidth,tall,lamps,own});
+    return [on(vehicle.pose,vehicle.state.speed,vehicle.halfLength,vehicle.halfWidth,1.5,true),
+      ...(r?.traffic?.cars??[]).filter(c=>c.visible&&c.kind!=='cycle').map(c=>on(c.pose,c.speed,c.halfLength,c.halfWidth,c.kind==='bus'?3:1.5)),
+      ...(r?.follower?[on(r.follower.pose,r.follower.speed,FOLLOWER_HALF_LENGTH,.9,1.5)]:[]),
+      ...(r?.passers??[]).filter(p=>p.present&&p.def.body!=='pedestrian'&&p.def.body!=='cyclist').map(p=>on(p.pose,p.started?p.speed:0,p.size.halfLength,p.size.halfWidth,p.size.halfLength>4?3:1.5)),
+      ...(r?.buses??[]).filter(b=>b.visible).map(b=>on(b.pose,b.speed,BUS_SIZE.halfLength,BUS_SIZE.halfWidth,3))];
+  };
+  /** The other lamps lit about: the traffic lights', and the street's after dark. */
+  const lampsAbout=()=>[...(lights?.lit(camera.position.x,camera.position.z,250)??[]).map(l=>({x:l.x,y:l.y,z:l.z,r:l.colour[0]!,g:l.colour[1]!,b:l.colour[2]!,strength:.6,size:.55})),
+    ...(conditions.time==='day'?[]:streetLamps).filter(l=>Math.hypot(l.x-camera.position.x,l.z-camera.position.z)<200).map(l=>({x:l.x+Math.sin(l.heading)*.8,y:groundAt(l.x,l.z)+l.y+5.7,z:l.z-Math.cos(l.heading)*.8,r:1,g:.86,b:.64,strength:.6,size:2.4}))];
+  conditionsCar=vehicleNode;applyConditions();
   // The learner's own car as seen from behind (hidden from the driver's seat), made once its model has loaded.
   let learnerBody:TransformNode|null=null;
   // L plates, front and back: this is the learner's car.
@@ -1118,7 +1143,7 @@ export async function boot():Promise<void>{
     const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:DECISION_TRAFFIC}:DIFFICULTIES[difficulty];
     const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
     const traffic=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
-      parked:kerbCars,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
+      parked:kerbCars,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],pace:()=>trafficPace(conditions),
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
       ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
@@ -1412,8 +1437,8 @@ export async function boot():Promise<void>{
     carParked=true;
     setGear(false);
     for(const m of runtime?.modules??[])m.reset();
-    // After dark the drive starts with dipped headlights on (switched off and on with Controls).
-    if(conditions.time!=='day')carControls.switchOn('dipped');
+    // After dark and in fog the drive starts with dipped headlights on, in rain with the wipers (switched off and on with Controls).
+    for(const c of startsWith(conditions))carControls.switchOn(c);
     head.recentre();
     heldBy=null;
     heldView=null;
@@ -2285,9 +2310,9 @@ export async function boot():Promise<void>{
       try{localStorage.removeItem(CONDITIONS_KEY)}catch{/* nothing kept */}
       void followWeather(weatherAt);return;
     }
-    conditions=conditionsFromName(r.value);
+    chosenConditions=conditionsFromName(r.value);
     try{localStorage.setItem(CONDITIONS_KEY,r.value)}catch{/* this visit only */}
-    applyConditions();showCredit();
+    settleConditions();showCredit();
   });
   showConditions();
   // Choosing tilt only shows the panel; access is asked by the Enable tilt button.
@@ -3097,6 +3122,8 @@ export async function boot():Promise<void>{
     if(!session.to('running'))return;
     visits.drive('start',scenarioId,{kind:visitDrive});
     resetAttempt();
+    driveKindNow={mock:scenario.rubricId==='mock-test',asks:!!decision,seed:routeSeed??Math.floor(Math.random()*1e9)};
+    settleConditions();showCredit();
     byId('paused-title').textContent=scenario.title;
     clock.resume();
     events.emit('session.started',{locationId:place.id,scenarioId,quality:quality.id,conditions:conditionsName(conditions),variant:runtime.variant?.id??null,guidance:!!scenario.guide&&showGuide,
@@ -4059,8 +4086,8 @@ export async function boot():Promise<void>{
     // (The menus are dark glass over the street, still behind them; rain is only drawn falling where the street itself is looked at.)
     const covered=!busyBox.hidden,open=!covered&&(startScreen.hidden||startScreen.classList.contains('sheet'));
     // (Held still for a question, a drive is a still picture too, but for the lamps that flash.)
-    const held=session.state==='running'&&!!decision?.frozen&&!conditions.rain;
-    const moving=session.state==='running'&&!held||viewer.active||xr.active||!!frameCost||!!showcase||conditions.rain&&open;
+    const held=session.state==='running'&&!!decision?.frozen&&!falls(conditions);
+    const moving=session.state==='running'&&!held||viewer.active||xr.active||!!frameCost||!!showcase||falls(conditions)&&open;
     const seenFrom=moving?'':viewKey(),draw=moving||still.due(performance.now(),seenFrom,covered,held);
     if(draw)frameNo++;
     rearCamera.update(pose,frameNo);
@@ -4088,9 +4115,9 @@ export async function boot():Promise<void>{
     cockpit.setWheel(drawnWheel.turn);
     if(driverBody&&!behind)driverBody.update(cockpit.grips());
     cockpit.setInstruments(Math.round(Math.abs(vehicle.state.speed)*2.237),vehicle.indicators.state,signalLit());
-    // Wipers: a sweep up and back every 1.2 s while wiping, finishing the sweep to park.
-    if(carControls.wiping.front||wiperPhase>0){wiperPhase+=dt/1.2;if(!carControls.wiping.front&&wiperPhase%1<dt/1.2)wiperPhase=0}
-    cockpit.setWipers(1.75*(.5-.5*Math.cos(2*Math.PI*wiperPhase)));
+    // The wipers, and what the weather brings besides the light (extraWeather.ts).
+    cockpit.setWipers(extraWeather!.update({dt,time:performance.now()/1000,camera:camera.position,eye:head.eyeWorld(flat),car:{...vehicle.state.position,speed:vehicle.state.speed},
+      wipers:{on:carControls.isOn('wipers'),washing:carControls.isOn('front-wash')},vehicles:onTheRoad,lamps:lampsAbout,tall}));
     controlsPanel.update();
     if(session.state==='ready'){
       if(wheelPreview.style.transform!==wheelTurn)wheelPreview.style.transform=wheelTurn;
@@ -4422,7 +4449,9 @@ export async function boot():Promise<void>{
     fps:()=>fps(),
     /** Day or night, dry or rain: what is shown, and a change (day, night, rain, night-rain, dusk). */
     conditions:()=>conditionsName(weather.current),
-    setConditions:(name:string)=>{conditions=conditionsFromName(name);showConditions();applyConditions();return conditionsName(conditions)},
+    setConditions:(name:string)=>{chosenConditions=conditions=conditionsFromName(name);showConditions();applyConditions();return conditionsName(conditions)},
+    /** Diagnostics: what the weather has besides the light, and the wipers (sweeps so far, and their angle). */
+    extraWeather:()=>({parts:extraWeather!.parts,sweeps:extraWeather!.wipers.count,angle:extraWeather!.wipers.angle,on:carControls.onNow}),
     /** Diagnostics: the assisted steering's path near the car, and the collider boxes near it. */
     assistNear:(r=30)=>{const v=vehicle.state.position;return {path:runtime?.assist?.near(v.x,v.z,r)??[],colliders:staticObstacles.near(v.x,v.z,r).map(b=>({id:b.id,x:+b.cx.toFixed(2),z:+b.cz.toFixed(2)})),surfaces:(runtime?.assist?.near(v.x,v.z,r)??[]).map(p=>surfaceAt(place,p.x,p.z)?.kind??'none')}},
     /** Diagnostics: the light and haze now. */
