@@ -43,6 +43,8 @@ const SECOND=.4,MORE=-.5,PIECE=10;
 /** After the last direction the road carries on at least this far with no turn (metres): room to be asked to pull up, and to do it.
  * Without it a route counts this much less; so far on the way is planned. */
 const PULL_UP_ROOM=175,NO_ROOM=400,ONWARD=320;
+/** The last direction has at least this much road after it (metres). */
+const ROAD_AFTER=20;
 
 /**
  * A mock test's way: the longest of several with the least driven again, ending where there is road enough to pull up. Preview and
@@ -74,12 +76,15 @@ function ended(net:RoadNetwork,route:Route):{route:Route;score:number}{
   route.steps.forEach((s,i)=>{
     const leg=ends.findIndex(e=>Math.abs(e-s.distance)<.5),next=route.legs[leg+1];
     if(leg<0||!next)return;
-    const legs=onward(net,{road:next.road,dir:next.dir,along:next.from}),score=worth[leg]!-(roomToPullUp(legs)?0:NO_ROOM);
+    const legs=onward(net,{road:next.road,dir:next.dir,along:next.from});
+    // (Not with a turn into a road of a few metres: with no way beyond it the car drove past, to the end of the close, and stood there.)
+    if(lengthOf(legs)<ROAD_AFTER)return;
+    const score=worth[leg]!-(roomToPullUp(legs)?0:NO_ROOM);
     if(score>best.score)best={route:{steps:route.steps.slice(0,i+1),legs:[...route.legs.slice(0,leg+1),...legs],length:s.distance},score};
   });
   return best;
 }
-const roomToPullUp=(legs:readonly RouteLeg[])=>legs.reduce((n,l)=>n+Math.abs(l.to-l.from),0)>=PULL_UP_ROOM;
+const lengthOf=(legs:readonly RouteLeg[])=>legs.reduce((n,l)=>n+Math.abs(l.to-l.from),0),roomToPullUp=(legs:readonly RouteLeg[])=>lengthOf(legs)>=PULL_UP_ROOM;
 /** Whether a route ends where there is road enough to be asked to pull up, and to do it. */
 export const endsWithRoom=(net:RoadNetwork,route:Route):boolean=>{const l=route.legs.at(-1);return !!l&&roomToPullUp(onward(net,{road:l.road,dir:l.dir,along:l.from}))};
 /** On along the road, short of its end where it leads nowhere (the barrier at the edge of the area, a hedge), and short of where it
