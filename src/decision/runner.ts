@@ -449,10 +449,14 @@ export class DecisionRunner{
     for(let d=1;d<=30&&s-d>=0;d++)if(this.scene.canStand(this.poseAt(s-d)))return s-d;
     return s;
   }
-  /** Path metres where practising challenge `only` starts. */
   /** Where the examiner gives a challenge's direction (path metres). */
   private sayS(c:ChallengeDef):number{return this.s(c.instructAt)-(c.sayEarlier??0)}
-  private startS(only:number):number{return this.standAtS(Math.max(0,this.s(this.route.challenges[only]!.instructAt)-30))}
+  /** Path metres where practising challenge `only` starts. */
+  private startS(only:number):number{
+    // (Moving off starts from the kerb: 30 m before, the car would first pull in there, with no signal.)
+    const c=this.route.challenges[only]!;
+    return this.standAtS(Math.max(0,this.s(c.instructAt)-(/^moving off/i.test(c.title)?0:30)));
+  }
 
   /** From the start (the whole test), or practising one challenge, or (staging, for the admins) the whole test from
    * challenge `from` on. The car must already be at `startPose`. */
@@ -928,6 +932,8 @@ export class DecisionRunner{
       }
     }
     if(this.released){
+      // (Pulled up, practised by itself: it ends at the kerb. The car drove on 30 m, moving off without a look.)
+      if(this.only!==null&&c.selfCancel===false){this.finish();return}
       // Past the challenge: the next one (or the end of the route) is in hand.
       if(s>=this.s(c.endAt)){
         if(this.only!==null||this.challenge+1>=this.route.challenges.length){
