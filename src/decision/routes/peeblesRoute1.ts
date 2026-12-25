@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of March Street, at the edge of Edinburgh Road.'}},
   'innerleithen-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(598.6,631.8)},when:{actor:'innerleithen-roundabout-car',at:p(580.5,649.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(355.4,605.9)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(313.5,621.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(355.4,605.9)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(312.4,619)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Eastgate, the High Street crossing just ahead.'}},
   'young-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-73.2,598.9)},when:{actor:'young-right-car',at:p(-112.0,598.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Young Street.'}}

@@ -33,7 +33,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
-  'gilbertstone-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(274.3,-597.5)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(296.8,-625.1)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
+  'gilbertstone-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(273.1,-598.6)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(296.8,-625.1)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Gilbertstone Avenue at 30 mph. The Coventry Road lights are red.'}},
   // (In the junction: traffic queuing on Barn Lane, not the map, sets when the car gets there.)
   'richmond-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(412.2,497.4)},when:{actor:'barn-car',at:p(441.6,499.2)},frame:{yaw:0,pitch:40,shift:-4},
@@ -149,9 +149,9 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:296,z:-622,radius:16},{x:304,z:-632,radius:14},{x:282,z:-648,radius:16},{x:278,z:-600,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(267.8,-591.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Gilbertstone Avenue at 30 mph, the Coventry Road lights ahead.'},
-        line:{pause:{kind:'stop',at:p(290.1,-615.5)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(295.6,-626.2)},panel:'right',frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(288.8,-616.6)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(295.6,-626.2)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(290.1,-615.5)},when:{actor:'gilbertstone-pedestrian',at:p(299.7,-622.5)},frame:{yaw:-10,pitch:30},
+        clear:{pause:{kind:'stop',at:p(288.8,-616.6)},when:{actor:'gilbertstone-pedestrian',at:p(299.7,-622.5)},frame:{yaw:-10,pitch:30},
           state:'Still at the lights. They have turned green.'}
       },
       stages:[

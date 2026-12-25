@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'horsforth-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(367.5,138.5)},when:{actor:'ring-car',at:p(352.2,159.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'horsforth-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(366.4,137.4)},when:{actor:'ring-car',at:p(352.2,159.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'alexandra-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-295.1,245.0)},when:{actor:'broadway-car',at:p(-335.6,247.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Broadway to turn right into Alexandra Road.'}},
@@ -110,15 +110,15 @@ export const HORSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (third exit)',
       where:'Low Lane at the Horsforth roundabout, right on to Broadway',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(334.6,53.5),
+      instructAt:p(334.1,50.7),
       starts:[{actor:'ring-car',at:p(334.6,53.5),delay:0}],
       endAt:p(321.7,165.2),
       quietUntil:p(281.7,164.5),
       quiet:[{x:375,z:170,radius:32},{x:350,z:100,radius:16},{x:335,z:164,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(346.0,91.8)},frame:{yaw:0,pitch:22},state:'On Low Lane, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(367.5,138.5)},when:{actor:'ring-car',at:p(352.2,159.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(367.5,138.5)},when:{actor:'ring-car',at:p(407.1,156.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(366.4,137.4)},when:{actor:'ring-car',at:p(352.2,159.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(366.4,137.4)},when:{actor:'ring-car',at:p(407.1,156.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

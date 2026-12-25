@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'brookside-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-141.2,-350.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Brookside. They are red.'}},
-  'rugby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-292.9,-479.6)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-247.4,-474.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'rugby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-292.9,-479.6)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-248.9,-469.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Rugby Road, the crossing just ahead.'}},
   'sketchley-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(133.3,398.4)},when:{actor:'sketchley-mini-car',at:p(120.0,416.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},

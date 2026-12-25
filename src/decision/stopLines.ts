@@ -319,13 +319,16 @@ export function withStops(place:Location,written:DecisionRoute,path:readonly Vec
       const later=stops.slice(i+1).some((y,k)=>y.s>x.s+1&&at[i+1+k]!.line&&at[i+1+k]!.line===at[i]!.line);
       return later||Math.abs(at[i]!.s-x.s)<.05?[]:[[x.id,way.at(at[i]!.s)] as const];
     });
-    if(!moved.length)return c;
     const to=new Map(moved);
-    // (Someone set going by the car as it came to where it stood before is set going as it comes to where it stands now.)
-    const starts=c.starts.map(q=>{
-      const i=stops.findIndex(x=>to.has(x.id)&&c.place[x.id]!.when?.actor===q.actor),s=points.get(q.at);
-      return i<0||s===undefined||s>stops[i]!.s+1||s<=at[i]!.s-START_SHORT?q:{...q,at:way.at(at[i]!.s-START_SHORT)};
+    // (Written at the old stop, a road user's start may now lie past where the car stands: it would never set off, and the car
+    // would wait for it for good. Gillingham 1, the Will Adams Roundabout.)
+    const starts=c.starts.map(st=>{
+      const first=c.stages.find(x=>c.place[x.id]?.when?.actor===st.actor),i=stops.findIndex(x=>x.id===first?.id);
+      if(i<0)return st;
+      const last=(to.has(stops[i]!.id)?at[i]!.s:stops[i]!.s)-START_SHORT;
+      return points.get(st.at)!>last?{...st,at:way.at(Math.max(0,last))}:st;
     });
+    if(!moved.length&&starts.every((st,i)=>st===c.starts[i]))return c;
     return {...c,starts,place:Object.fromEntries(Object.entries(c.place).map(([id,p])=>[id,to.has(id)?{...p,pause:{kind:'stop' as const,at:to.get(id)!}}:p]))};
   })};
 }

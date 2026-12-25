@@ -141,7 +141,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The entry, the ring to the right, where the black car comes round from the A167 south, and the A167 north.
       quiet:[{x:866,z:1770,radius:14},{x:878,z:1800,radius:16},{x:880,z:1830,radius:16},{x:880,z:1740,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(732,1818.4)},frame:{yaw:0,pitch:22},state:'On Browney Lane at 60 mph, the A167 roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(732,1818.4)},frame:{yaw:0,pitch:22},state:'On Browney Lane, the A167 roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(854.2,1769.2)},when:{actor:'browney-car',at:p(863,1786)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(854.2,1769.2)},when:{actor:'browney-car',at:p(882.7,1732.7)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -274,7 +274,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, the crossing in Lowes Barn Bank, and Lowes Barn Bank just past it.
       quiet:[{x:610,z:-1678,radius:14},{x:596,z:-1681,radius:8},{x:578,z:-1676,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(609.2,-1576.3)},frame:{yaw:0,pitch:22},state:'On the A167 at 40 mph, the Lowes Barn Bank lights ahead on green.'},
+        approach:{pause:{kind:'moving',at:p(609.2,-1576.3)},frame:{yaw:0,pitch:22},state:'On the A167, the Lowes Barn Bank lights ahead on green.'},
         line:{pause:{kind:'stop',at:p(603,-1679.1)},when:{actor:'lowes-pedestrian',at:p(596.6,-1677.5)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Turning into Lowes Barn Bank, the crossing just ahead.'},
         clear:{pause:{kind:'stop',at:p(603,-1679.1)},when:{actor:'lowes-pedestrian',at:p(596.6,-1682.5)},frame:{yaw:0,pitch:30},
@@ -340,7 +340,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // A690 and Neville's Cross Bank junction just before it.
       quiet:[{x:106,z:-1706,radius:14},{x:85,z:-1722,radius:16},{x:100,z:-1680,radius:14},{x:150,z:-1748,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(191.1,-1732.4)},frame:{yaw:0,pitch:22},state:'On Lowes Barn Bank at 30 mph, the Stone Bridge roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(191.1,-1732.4)},frame:{yaw:0,pitch:22},state:'On Lowes Barn Bank, the Stone Bridge roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101.3,-1713.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101,-1686.4)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -406,7 +406,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the A690 behind it.
       quiet:[{x:-108,z:-1455,radius:34},{x:-80,z:-1476,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-86.9,-1470.5)},frame:{yaw:-15,pitch:28},state:'On the A690 at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-86.9,-1470.5)},frame:{yaw:-15,pitch:28},state:'On the A690.'},
         stopped:{pause:{kind:'stop',at:p(-107.8,-1455)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

@@ -131,6 +131,12 @@ describe('what stays as it is written',()=>{
     const s=stood(place,route({line:{at:{x:-LANE,z:14}}},{actors:[walker]}),OUT)['line']!;
     expect(new Way(OUT).at(s+2.05).z).toBeGreaterThanOrEqual(8.7);
   });
+  it('one waited for sets off before the car is at its line, though it was written to set off past there',()=>{
+    const car={id:'a',name:'',colour:'',speed:9,path:[{x:60,z:LANE},{x:-60,z:LANE}]} as RouteActor,r=route({line:{at:{x:-LANE,z:5},when:{actor:'a',at:{x:10,z:LANE}}}},{actors:[car]});
+    r.challenges[0]!.starts=[{actor:'a',at:{x:-LANE,z:6},delay:0}];
+    const app=withStops(place,r,OUT),at=placeRoutePoints(app,OUT),c=app.challenges[0]!;
+    expect(at.get(c.starts[0]!.at)!).toBeLessThan(at.get(c.place['line']!.pause.at)!-.5);
+  });
   it('and put there once, it is put there again',()=>{
     for(const [r,path] of [[route({line:{at:{x:-LANE,z:14}}}),OUT],[route({approach:{at:{x:-20,z:-LANE}}},{turn:'right'},IN),IN]] as const){
       const once=withStops(place,r,path);expect(stood(place,once,path)).toEqual(stood(place,r,path));

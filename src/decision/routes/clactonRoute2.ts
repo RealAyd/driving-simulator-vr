@@ -440,7 +440,7 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-79.3,158.4),
       quiet:[{x:-96,z:156,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-111.1,137.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Rosemary Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-111.1,137.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Rosemary Road lights.'},
         line:{pause:{kind:'stop',at:p(-99.6,153.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-99.6,153.1)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
