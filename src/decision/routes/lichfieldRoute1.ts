@@ -525,7 +525,7 @@ export const LICHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Walsall Road',
               message:'Look into Walsall Road before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and nothing else was coming: this was the time to turn.'}}
+              message:'The white car had gone by and nothing else was coming towards you: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},

@@ -94,6 +94,11 @@ const PLATE_HEIGHT=.36;
 // Raised on posts (lower edge 1.8 m: above a car's roof line and a child's head), so a plate never hides traffic or
 // people at a junction, yet low enough to be in a driver's view.
 const PLATE_BOTTOM=1.8;
+/** How far from the corner a plate stands (metres), the first with room for it: past a car waiting at the line, which it stood right
+ * beside, across every picture of it from that side; then nearer the corner; then further on. */
+const PLATE_BACK=[4.5,5.5,6.5,3.5,2.5,1.5,.5,0,7.5,8.5];
+/** Where across the pavement: at its back (metres in from there), else at the kerb (metres from it); not in people's way. */
+const PLATE_OFF=[-.3,.45];
 /** Mini-roundabout sign (diagram 611.1): 600 mm disc, lower edge 2.1 m above the footway. */
 const DISC=.6,DISC_BOTTOM=2.1;
 /** STOP (750 mm octagon), GIVE WAY and warning triangles (about 750 mm a side): their circle, and lower edge. */
@@ -185,16 +190,18 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     const text=e.road.name!;
     const width=Math.min(2.6,Math.max(1.3,text.length*.13+.4));
     const half=roadHalfWidth(e.road);
-    search:for(let d=e.clearFrom+width/2;d<=e.clearFrom+width/2+9;d+=1)for(const side of [-1,1]){
+    // (Clear of what stands behind the pavement first, a shop's or a house's door may be there; then wherever there is room.)
+    search:for(const room of [1.5,.5])for(const back of PLATE_BACK)for(const side of [-1,1])for(const off of PLATE_OFF){
+      const d=e.clearFrom+width/2+back;
       const s=sampleRoad(e.road,e.at.x+e.into.x*d,e.at.z+e.into.z*d);
       const pw=pavementWidthAt(e.road,s.along,side);
       if(pw<1.2)continue;
-      const lateral=half+Math.min(Math.max(.9,pw*.55),pw-.35);
+      const lateral=half+(off>0?off:pw+off);
       // Right of the road's direction is (-dz, dx).
       const p=pointAtAlong(e.road,s.along);
       const c={x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral};
       const ends2=[-1,1].map(k=>({x:c.x+e.into.x*k*(width/2-.08),z:c.z+e.into.z*k*(width/2-.08)}));
-      if(![c,...ends2].every(p=>onPavement(p)&&clearOfBuildings(p,.5)&&clearOfFurniture(p,1)))continue;
+      if(![c,...ends2].every(p=>onPavement(p)&&offRoad(p,.4)&&clearOfBuildings(p,room)&&clearOfFurniture(p,1)))continue;
       const y=height(c);
       plan.panels.push({id:`street-name-${plan.panels.length}`,face:{kind:'street-name',text},x:c.x,y:y+PLATE_BOTTOM+PLATE_HEIGHT/2,z:c.z,
         normal:left(e.into),width,height:PLATE_HEIGHT,twoSided:true,round:false,
