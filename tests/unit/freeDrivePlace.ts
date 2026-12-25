@@ -29,10 +29,9 @@ export async function freeDriveCentres():Promise<string[]>{
 export async function openFreeDrive(centre:string){
   await filesKnown();
   const {readFileSync,existsSync}=await node('node:fs'),base=`${await root()}/public/`;
-  const [{buildArea},{choosePassing},{prepareRoundabouts},{giveWayWhereWaited},{centralReservations},{oneStopLine},{closeRoadEnds},{clearOfSea,layoutClearOfSea,seaColliders},{clearStart},
+  const [{buildArea},{finishPlace},{layoutClearOfSea,seaColliders},{clearStart},
     {layoutStreetscape},{layoutTownscape,kerbFootprints},{layoutSignage},{StaticObstacles},{streetFurniture},{TrafficSignals},{planSignalPoles},{surfaceAt},{RoadNetwork},{useVehicleSet}]=await Promise.all([
-    import('../../src/generator/area'),import('../../src/world/roadBridges'),import('../../src/world/roundabouts'),import('../../src/decision/giveWay'),import('../../src/world/dualCarriageway'),
-    import('../../src/world/signalLines'),import('../../src/world/roadEnds'),import('../../src/world/sea'),import('../../src/world/settleSpawn'),import('../../src/world/streetscape'),
+    import('../../src/generator/area'),import('../../src/decision/finishPlace'),import('../../src/world/sea'),import('../../src/world/settleSpawn'),import('../../src/world/streetscape'),
     import('../../src/world/townscape'),import('../../src/world/signage'),import('../../src/world/obstacles'),import('../../src/decision/plan'),import('../../src/world/trafficSignals'),
     import('../../src/world/signalLights'),import('../../src/world/roadGeometry'),import('../../src/test/route'),import('../../src/assets/carSpecs')]);
   useVehicleSet('traffic');
@@ -41,10 +40,7 @@ export async function openFreeDrive(centre:string){
     return existsSync(file)?new Response(new Uint8Array(readFileSync(file))):new Response(null,{status:404});
   }) as unknown as typeof fetch;
   const {location:place,sea}=await buildArea({label:centre,lat:0,lon:0,testCentre:true,centre},()=>{},fetcher);
-  choosePassing(place);
-  prepareRoundabouts(place);giveWayWhereWaited(place,[]);centralReservations(place);oneStopLine(place);
-  closeRoadEnds(place,[],sea?.land);
-  if(sea)clearOfSea(place,sea);
+  finishPlace(place,{sea});
   const mapped={...place.spawn,position:{...place.spawn.position}};
   clearStart(place);
   const layout=layoutStreetscape(place)??layoutTownscape(place);

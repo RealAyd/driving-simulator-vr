@@ -155,7 +155,7 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(132.97,-548.57),
       // (Set going as the car comes up to the line: it joins the roundabout from Raynesway, just past its stop line.)
-      starts:[{actor:'ring-car',at:p(149.92,-545.98),delay:0}],
+      starts:[{actor:'ring-car',at:p(82.4,-582.7),delay:0}],
       endAt:p(237.55,-538),
       // The entry, the roundabout's west and south sides, where the black car comes round from Raynesway, and
       // Raynesway to the north, where it goes.

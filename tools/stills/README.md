@@ -17,6 +17,10 @@ them. Its header says how to run it (the app built and served; every picture, or
 - The learner's car has clear road to be seen between it and any middle line, hatching or bollard: 0.3 m at least.
 - In a manoeuvre (pulling up, parking, moving off) nothing comes at it nearer than 80 m. What keeps the street busy goes the
   same way, or is parked.
+- No two cars alike in a picture, the parked ones counted, and from picture to picture as many models and colours as there are, all
+  of them colours the streets have; the one the picture is about in a colour that stands out, and not blue. The same for people:
+  everybody the app has, nobody near the car in two pictures running, the yellow jacket in three at most. `check.mjs` ends with
+  how varied they are.
 - At least six vehicles and eight people whole in the picture, none cut off at its edge.
 - A busy street: other traffic, people on the pavements, parked cars, shops or houses; nothing in front of what the
   picture is about.
@@ -31,8 +35,9 @@ degrees, clockwise from north.
 - `route`: the Scenarios route whose streets it is on (`brentwood-1`), or a practice (`practice/reverse-bay`: the car park).
 - `seed`: who is about (the people look different with another number).
 - `learner`: x z heading, then `left` or `right` if signalling, and `reverse` if in reverse.
-- `car`: which one, x z heading, then `left` or `right` if signalling. `traffic-0` and `traffic-1` are buses, `traffic-2` and
-  `traffic-3` cyclists, `traffic-4` to `traffic-29` cars. Traffic not named is not in the picture.
+- `car`: its model and colour, x z heading, then `left` or `right` if signalling: `tc-hatchback #8e1f1f 12.4 -30 90`. The models are the
+  app's own (src/assets/carSpecs.ts), `bus-single`, `bus-double`, `cyclist` and `motorbike`. The drive's own traffic is not in
+  the picture.
 - `person`: `walk`, `stand`, `childwalk` or `childstand`, x z heading, and how far into their stride. About eleven adults and
   two children are drawn in full; more than that are simple figures.
 - `light`: x z of a stop line, and `red`, `red-amber`, `amber` or `green`. With any given, every other light is red.

@@ -1,3 +1,4 @@
+import {packed} from './packed';
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
 import {insidePolygon,roadsChanged} from './roadGeometry';
@@ -173,7 +174,7 @@ class Faces{
   mesh(name:string,scene:Scene,parent:TransformNode,material:StandardMaterial):Mesh{
     const data=new VertexData(),mesh=new Mesh(name,scene);
     data.positions=this.positions;data.normals=this.normals;data.colors=this.colors;data.uvs=this.uvs;data.indices=this.indices;
-    data.applyToMesh(mesh);
+    packed(data).applyToMesh(mesh);
     mesh.material=material;mesh.parent=parent;mesh.isPickable=false;mesh.receiveShadows=true;mesh.freezeWorldMatrix();
     return mesh;
   }
