@@ -58,9 +58,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [388.3,253.1],[1086.8,568.3],[1082.8,448.3]]),
   // Kept left on the narrow one-way link from Wharf Road into Station Road (3 m wide, a crossing on it): stopped there
   // on the bend in traffic, the car stood with its middle over the kerb on the right.
-  shifts:[{from:p(-1174,-605.2),to:p(-1183,-593.6),left:.6}],
-  // (No shift to the kerb for the pull-up: Somerby Hill is driven both ways, and a stop point moved off the way back
-  // lies nearer the way out, where the runner would look for it.)
+  shifts:[{from:p(-1174,-605.2),to:p(-1183,-593.6),left:.6},{from:p(149,172.2),to:p(155,175.5),left:.45}],
   actors:[
     {id:'gate-car',name:'white car',colour:'#e5e7eb',speed:14,path:pts(GATE_CAR)},
     {id:'springfield-car',name:'green car',colour:'#15803d',speed:9,path:pts(SPRINGFIELD_CAR)},
@@ -464,13 +462,13 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(82.4,134.3),
       starts:[{actor:'hill-car',at:p(82.4,134.3),delay:0}],
-      endAt:p(151.9,173.8),
+      endAt:p(153.2,174.5),
       selfCancel:false,
       // The pull-up, and Hillside Drive on the way to it.
       quiet:[{x:151,z:176,radius:34},{x:120,z:156,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(116.9,154.6)},frame:{yaw:-15,pitch:28},state:'Going up Somerby Hill at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(151.9,173.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(153.2,174.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -519,15 +517,15 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Somerby Hill, from the kerb (a hill start)',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(151.9,173.8),
+      instructAt:p(153.2,174.5),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'hill-car',at:p(82.4,134.3),delay:0}],
       endAt:p(214.5,204.7),
       quiet:[{x:151,z:176,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(151.9,173.8)},when:{actor:'hill-car',at:p(144,175.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(153.2,174.5)},when:{actor:'hill-car',at:p(144,175.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(151.9,173.8)},when:{actor:'hill-car',at:p(183.4,190.7)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(153.2,174.5)},when:{actor:'hill-car',at:p(183.4,190.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
