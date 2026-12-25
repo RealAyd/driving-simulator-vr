@@ -1,4 +1,5 @@
 import {describe,expect,it} from 'vitest';
+import {ALL_ROUTES} from '../../src/decision/routes';
 
 /** What the words of a scenario name, against what is there (tools/centres/word_things.mjs; every route: `node tools/centres/word_things.mjs all`). */
 const {notThere,textsOf}=await import(/* @vite-ignore */ '../../tools/centres/word_things.mjs' as string) as {
@@ -37,5 +38,17 @@ describe('words that name what is not there',()=>{
   it('reads what is heard, asked, answered and said of each wrong answer',()=>{
     const c={title:'T',where:'W',instruction:'I',place:{a:{state:'S'}},stages:[{id:'a',explain:'E',labels:{go:'Continue'},rules:[{fault:{title:'F',message:'M'}}]}]};
     expect(textsOf(c).map(t=>t.text)).toEqual(['T','W','I','S','E','Continue','F','M']);
+  });
+});
+
+describe('one name for the road the learner is on',()=>{
+  // (A street often has another name beyond the junction: the car coming the other way is not said to be on a road the question never names.)
+  const COMING=/\bcoming (?:along|up|down|on) (?:the )?((?:[A-Z][\w'’.]*(?: (?:of|the|y|nan) (?=[A-Z])| (?=[A-Z]))?)+) towards you|\bcoming towards you from ((?:[A-Z][\w'’]*(?: (?=[A-Z]))?)+)/g;
+  it('traffic coming towards the learner is on a road the question names',()=>{
+    const wrong=ALL_ROUTES.flatMap(r=>r.challenges.flatMap(c=>{
+      const texts=textsOf(c),asked=texts.filter(t=>['title','where','heard','still','state'].includes(t.what)).map(t=>t.text).join(' ');
+      return texts.flatMap(t=>[...t.text.matchAll(COMING)].map(m=>m[1]??m[2]!).filter(name=>!asked.includes(name)).map(name=>`${r.id}/${c.id}: ${name}`));
+    }));
+    expect(wrong).toEqual([]);
   });
 });
