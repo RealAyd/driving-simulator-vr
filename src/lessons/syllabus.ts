@@ -212,5 +212,5 @@ export function planLesson(net:RoadNetwork,lesson:Lesson,location:Location,start
     }
   }
   const score=(r:Route)=>r.steps.reduce((n,st)=>n+lesson.score(st),0)+(lesson.routeScore?.(r,location)??0);
-  return net.planFor(start,target,seed,score,forced.length?6:20,{...(forced.length?{forced}:{}),prefer:lesson.score});
+  return net.planFor(start,target,seed,score,forced.length?6:20,{...(forced.length?{forced}:{noHairpins:true}),prefer:lesson.score});
 }

@@ -15,6 +15,7 @@ import {SteeringAssist} from '../../src/vehicle/steeringAssist';
 import {boxesOverlap,type Box} from '../../src/world/obstacles';
 import {pointToBox} from '../../src/world/collisions';
 import {roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {forAnotherRoad} from '../../src/world/trafficSignals';
 import {drivingView} from '../../src/world/roundabouts';
 import type {FreeDrivePlace} from '../unit/freeDrivePlace';
 
@@ -43,7 +44,7 @@ export interface MockDrive{
   end:string;notes:string[];
 }
 
-export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number;watch?:(s:{t:number;car:VehicleState;indicator:string;why:string;phase:string;traffic:TrafficCar[]})=>void}={}):MockDrive{
+export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number;watch?:(s:{t:number;car:VehicleState;indicator:string;why:string;phase:string;traffic:TrafficCar[];reasons:Map<string,string>})=>void}={}):MockDrive{
   const {place,net,kerb,obstacles}=fd,level=DIFFICULTIES.standard,limitS=options.seconds??1500;
   let time=0,finished=false;
   const events=new EventLog(()=>time);
@@ -69,11 +70,11 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
     return {x,z,heading:car.heading,speed:Math.abs(car.speed),blocked,atLights:atRedLight(signals?.stops??[],x,z,car.heading)};
   },{target:level.mockMetres,seed,events,onComplete:()=>{finished=true},listener:marks,tellMe,showMe,askTellMe:q=>examiner.answerTellMe(q.short),
     say:text=>{const s=examiner.steps[examiner.index];out.directions.push({t:+time.toFixed(1),text,ahead:s?+Math.hypot(car.position.x-s.at.x,car.position.z-s.at.z).toFixed(0):null,turn:s?`${s.kind} ${s.turn}${s.exit?` exit ${s.exit}/${s.exits}`:''}`:''})},
-    onPlan:()=>{const path=routeOf();if(path.length>1)assist?.setPath(path);assist?.setReversePath(null)},manoeuvres:kinds,
+    onPlan:()=>{const path=routeOf();if(path.length>1)assist?.setPath(path,car as Pose);assist?.setReversePath(null)},manoeuvres:kinds,
     manoeuvreInput:{location:place,parked:kerb,now:()=>time,learner:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,indicator}),
       looks:()=>events.events.filter(e=>e.type==='observation.dwell').slice(-40).map(e=>({time:e.time,target:String(e.payload['target'])})),traffic:()=>seen,
       setPath:(forward,back,tight)=>{
-        if(forward)assist?.setPath(forward);else if(!back){const path=routeOf();if(path.length>1)assist?.setPath(path)}
+        if(forward)assist?.setPath(forward);else if(!back){const path=routeOf();if(path.length>1)assist?.setPath(path,car as Pose)}
         assist?.setReversePath(back,tight?1.6:undefined);
       }}});
   examiner.reset();
@@ -139,7 +140,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       if(key!==step){step=key;stepSignalled=false;indicator='off';nextSignal=null}
       if(s&&told&&!stepSignalled&&s.turn!=='ahead'&&toEdge<62){stepSignalled=true;look(['interior',`${s.turn}-door`]);nextSignal={at:time+1,side:s.turn}}
       // Off a roundabout: the left mirror and signal once the exit is the next thing.
-      if(s&&ring&&s.turn!=='left'&&toStep<ring.radius+1&&indicator!=='left'){const d=leaves(ring.position,ring.radius,a,along);if(d!==null&&d<20&&!nextSignal){look(['interior','left-door'],0,.2);nextSignal={at:time+.5,side:'left'}}}
+      if(s&&ring&&s.turn!=='left'&&toStep<ring.radius-.3&&indicator!=='left'){const d=leaves(ring.position,ring.radius,a,along);if(d!==null&&d<20&&!nextSignal){look(['interior','left-door'],0,.2);nextSignal={at:time+.5,side:'left'}}}
     }
     // (The mirrors now and then; round a roundabout, the ones either side for moving across.)
     if(time-lastMirror>(ring&&toEdge<12?2.5:7)&&v>2&&!looks.length)look(ring&&toEdge<12?['interior','left-door','right-door']:['interior'],0,.25);
@@ -165,6 +166,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
         if(at+d>from.length+6)break;
         if(pointToBox(p.x,p.z,c.pose as Pose,c.halfWidth,c.halfLength)<HALF_W+(d<FRONT?.1:.3)){
           const q=from.pointAt(at+d+1),h=Math.atan2(q.x-p.x,-(q.z-p.z)),lead=Math.max(0,c.speed*Math.cos(c.pose.heading-h)),gap=d-FRONT-1.2;
+          const faster=v-lead,left=Math.max(.1,gap-.6);if(faster>0&&left<faster*faster/3)need=Math.max(need,faster*faster/(2*left));
           cap(gap<2.2?Math.max(0,lead-1):lead+(gap-2.2-lead*1.8)/2,`${c.id} ahead`);break;
         }
       }
@@ -173,6 +175,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
     for(const st of signals?.stops??[]){
       const hf=fwd(st.heading),dx=front.x-st.x,dz=front.z-st.z,past=dx*hf.x+dz*hf.z,left=dx*hf.z-dz*hf.x,half=roadHalfWidth(st.road);
       if(Math.cos(st.heading-car.heading)<.75||past>.1||past<-70||left>half+1||left<(st.road.oneway?-half-1:-1))continue;
+      if(forAnotherRoad(st,signals?.stops??[],road.r,road.q.direction.x*f.x+road.q.direction.z*f.z>=0?1:-1))continue;
       if(st.state==='green'||st.state==='amber'&&-past<v*.7+v*v/7)continue;
       stopIn(-past-.8,`lights ${st.id}`);
     }
@@ -216,7 +219,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       }else if(m.phase==='reverse'){
         const back=(assist as unknown as {reversePath:SteeringAssist|null}).reversePath,to=back?back.length-back.progress(x,z):0;
         want=0;reverse=true;why='reversing';steer=assist.steerReverse(car,v);
-        if(time>holdUntil&&to>1.2&&!seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return on<0&&on>-9&&Math.abs(dx*f.z-dz*f.x)<2.2}))want=-1;
+        if(time>holdUntil&&to>1.2&&!seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return on<0&&on>-7.5&&Math.abs(dx*f.z-dz*f.x)<2.2}))want=-1;
         if(!looks.length&&Math.floor(time/3)!==Math.floor((time-DT)/3))look(['left-shoulder','interior','right-shoulder'],0,.2);
       }else if(m.phase==='stopping'&&time-phaseFrom>.5){want=0;brakeNow=1;why='emergency stop'}
       else if(m.phase==='arm')cap(9,'emergency stop to come');
@@ -225,7 +228,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       if(own){steer=own.steer(car,v);stopIn(Math.max(0,own.length-own.progress(x,z)-3),'pulling up')}else cap(7,'looking for a place to pull up');
     }else if(examiner.phase==='stopping'){want=0;why='the end'}
     if(!m&&(examiner.phase==='driving'||examiner.phase==='pull-up')){
-      const behindFree=(d:number)=>!seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return on<0&&on>-d-5&&Math.abs(dx*f.z-dz*f.x)<2.4})&&[2,4,6].every(b=>onRoad(x-f.x*(b+HALF_L),z-f.z*(b+HALF_L)));
+      const behindFree=(d:number)=>!seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return on<0&&on>-d-5&&Math.abs(dx*f.z-dz*f.x)<2.4})&&[2,4].every(b=>onRoad(x-f.x*(b+HALF_L),z-f.z*(b+HALF_L)));
       const facing=seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return on>0&&on<14&&Math.abs(dx*f.z-dz*f.x)<3.2&&Math.cos(o.heading-car.heading)<-.4&&o.speed<.5});
       if(!backing&&facing&&/ahead$/.test(why)&&stoppedAt!==null&&time-stoppedAt>12&&time-backed>25&&behindFree(3)){backing={from:out.metres};look(ALL,0,.2)}
       if(backing){
@@ -254,7 +257,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
     signals?.fixedUpdate(DT);traffic?.fixedUpdate(DT);
     seen=vehicles().map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed}));
     examiner.fixedUpdate(DT);marks.fixedUpdate(DT);
-    options.watch?.({t:time,car,indicator,why,phase,traffic:vehicles()});
+    options.watch?.({t:time,car,indicator,why,phase,traffic:vehicles(),reasons:new Map((traffic?.reasons()??[]).map(r=>[r.id,r.why]))});
     // ---- What went wrong ----
     if(Math.abs(car.speed)>.3){stoodSince=time;stoodSaid=false}
     else if(time-stoodSince>60&&!stoodSaid){stoodSaid=true;const id=/^(\S+) ahead$/.exec(why)?.[1],o=vehicles().find(c=>c.id===id),g=traffic?.reasons().find(r=>r.id===id);

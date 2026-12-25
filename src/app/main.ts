@@ -1160,7 +1160,7 @@ export async function boot():Promise<void>{
         askTellMe(q,testSeed,answer);
       },
       say:text=>{examinerVoice.say(text);hud.setTask(text)},onComplete:()=>finishTest(),
-      onPlan:()=>{const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);if(path.length>1)routeAssist?.setPath(path);routeAssist?.setReversePath(null)},
+      onPlan:()=>{const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);if(path.length>1)routeAssist?.setPath(path,vehicle.pose);routeAssist?.setReversePath(null)},
       // The manoeuvres (DVSA: one of them on every test, the emergency stop on about one in three); a lesson's own.
       manoeuvres:onlyManoeuvre?[onlyManoeuvre]:lesson?lesson.manoeuvres??[]:[...(testSeed%3===0?['emergency-stop' as const]:[]),testSeed%2===0?'parallel-park' as const:'pull-up-right' as const],
       ...(onlyManoeuvre?{manoeuvresOnly:true}:{}),
@@ -1178,7 +1178,7 @@ export async function boot():Promise<void>{
         },
         setPath:(forward,reverse,tight)=>{
           if(forward)routeAssist?.setPath(forward);
-          else if(!reverse){const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);if(path.length>1)routeAssist?.setPath(path)}
+          else if(!reverse){const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);if(path.length>1)routeAssist?.setPath(path,vehicle.pose)}
           routeAssist?.setReversePath(reverse,tight?BAY_REVERSE_LOOKAHEAD:undefined);
         }}}):null;
     if(examiner){

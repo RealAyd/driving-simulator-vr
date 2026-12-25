@@ -1,7 +1,8 @@
 import type {EventSink,Seconds,SimModule} from '../contracts';
 import {RoadNetwork,type RoadPos,type Route,type RouteLeg,type RouteStep} from './route';
 import {stopPlace} from './pullUp';
-import {pointAtAlong} from '../world/roadGeometry';
+import {pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
+import {standsAtLine} from '../assessment/giveWayLines';
 import {isTellMeAnswer,type ShowMeQuestion,type TellMeQuestion} from './vehicleChecks';
 import {Manoeuvre,isBayPark,type ManoeuvreFault,type ManoeuvreInput,type ManoeuvreKind} from './manoeuvres';
 
@@ -49,7 +50,7 @@ export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number):
   let best:Route|null=null,most=-Infinity;
   for(let k=0;k<TRIES;k++){
     // (The usual mix first, no street again: in most towns that is a whole test.)
-    const {route,score}=ended(net,net.plan(pos,length+NO_ROOM,seed+k*7919,k<4?{}:{again:true}));
+    const {route,score}=ended(net,net.plan(pos,length+NO_ROOM,seed+k*7919,{noHairpins:true,...(k<4?{}:{again:true})}));
     if(score>most){best=route;most=score}
     if(most>=length*GOOD)break;
   }
@@ -97,8 +98,12 @@ const ANNOUNCE=70;
 const QUIET=90;
 /** The manoeuvre asked for instead of one the streets have no place for. */
 const OTHER:Partial<Record<ManoeuvreKind,ManoeuvreKind>>={'parallel-park':'pull-up-right','pull-up-right':'parallel-park'};
+/** A link after a junction: the road that begins within this far of it is still where that turn leads (metres). */
+const LINK=45;
 /** Standing this long at the kerb behind stopped traffic is having pulled up there, not queueing (s). */
 const QUEUE=30;
+/** And this long at a give way line, waiting for whoever is coming. */
+const AT_LINE=15;
 /** A junction this close after the one just announced (metres along the route) is announced with it. */
 const CLOSE_AFTER=90;
 /** A junction this close after another: the learner is through the first one sooner (and may be into this one). */
@@ -130,6 +135,8 @@ export class Examiner implements SimModule{
   private lastRedirect=-Infinity;
   private stoppedFor=0;
   private sincePullUp=0;
+  /** The metres of the test done before the way now followed was planned. */
+  private planFrom=0;
   private routeDone=0;
   private pullUpAsked=false;
   private tellMeAsked=false;
@@ -169,14 +176,15 @@ export class Examiner implements SimModule{
     const pos=this.net.locate(l.x,l.z,l.heading);
     if(!pos)return false;
     const route=this.options.planner?this.options.planner(pos,length,seed):planMock(this.net,pos,length,seed);
-    this.steps=route.steps;this.legs=route.legs;
+    // (Nowhere to be sent from here: on along the road, for as far as it goes.)
+    this.steps=route.steps;this.legs=route.legs.length?route.legs:this.net.wayAhead(pos,null,ONWARD).legs;this.planFrom=this.routeDone;
     this.index=0;this.toldAhead=-1;this.spoken=false;this.near=false;this.offRoute=0;this.closest=Infinity;
     this.options.onPlan?.();
     return true;
   }
 
   reset():void{
-    this.time=0;this.phase=this.options.tellMe?'tell-me':'briefing';this.stoppedFor=0;this.sincePullUp=0;this.routeDone=0;this.lastSaid='';this.pullUpAsked=false;
+    this.time=0;this.planFrom=0;this.phase=this.options.tellMe?'tell-me':'briefing';this.stoppedFor=0;this.sincePullUp=0;this.routeDone=0;this.lastSaid='';this.pullUpAsked=false;
     this.tellMeAsked=false;this.showMeAsked=false;this.sinceDirection=0;this.lastRedirect=-Infinity;this.manoeuvre=null;this.manoeuvresDone=0;this.placeTried=0;
     this.plan(this.options.target,this.options.seed);
   }
@@ -187,6 +195,19 @@ export class Examiner implements SimModule{
     if(this.phase!=='tell-me'||!q)return;
     this.options.listener?.tellMe?.(q,isTellMeAnswer(q,answer),answer);
     this.phase='briefing';this.time=0;
+  }
+
+  /** Standing at the line at the end of a road: giving way, not pulling up there. */
+  private atLine(l:ExaminerLearner):boolean{return this.stoppedFor<=AT_LINE&&standsAtLine(this.net.location,l)}
+
+  /** Whether a road is one the way goes on to just after a junction (into a short link first, the road beyond it is where the car soon is). */
+  private goesOnto(step:RouteStep,pos:RoadPos):boolean{
+    let so=0;
+    for(const l of this.legs){
+      if(so>step.distance-.5&&so<step.distance+LINK&&l.road===pos.road&&l.dir===pos.dir)return true;
+      so+=Math.abs(l.to-l.from);
+    }
+    return false;
   }
 
   /** Say the current direction (or the last thing said) again. */
@@ -285,13 +306,15 @@ export class Examiner implements SimModule{
         // On the road asked for, and along it (not crossing near it, or off the end of the map beside it); or
         // already into the next one close after it.
         const along=(pos.fit?.alignment??1)>.7&&(pos.fit?.distance??0)<8;
-        const followed=along&&(this.key(pos.road)===this.key(step.to.road)||quick&&this.key(pos.road)===this.key(after!.to.road));
+        const followed=along&&(this.key(pos.road)===this.key(step.to.road)||this.goesOnto(step,pos)||quick&&this.key(pos.road)===this.key(after!.to.road));
         // Still crossing (the far carriageway of a dual carriageway, turning right) or on a short link in the
         // junction (a slip or a stub between carriageways, often unnamed): not decided until it is along a road
         // proper, or well past.
-        if(!followed&&(!along||!pos.road.name||this.net.length(pos.road)<40)&&d<this.closest+60)return;
+        // (Nor where the road asked for has not yet parted from the one the car seems to be on: a fork, "bear right".)
+        const together=sampleRoad(step.to.road,l.x,l.z).distance<roadHalfWidth(step.to.road)+1;
+        if(!followed&&(!along||!pos.road.name||this.net.length(pos.road)<40||together)&&d<this.closest+60)return;
         this.options.listener?.done?.(step,followed);
-        this.routeDone=Math.max(this.routeDone,step.distance);
+        this.routeDone=this.planFrom+step.distance;
         if(followed){
           this.index++;this.spoken=false;this.near=false;this.offRoute=0;this.closest=Infinity;
           // Already told (with the last one): it counts as given now, without saying it again.
@@ -345,7 +368,7 @@ export class Examiner implements SimModule{
         // place, but it is where the learner chose). Waiting in a queue is not pulling up.
         const place=stopPlace(this.net.location,l.x,l.z,l.heading);
         const atSide=!!place&&!place.rightSide&&place.kerbGap<1.6;
-        if(this.stoppedFor>(atSide?l.blocked?QUEUE:2:6)&&(atSide||!l.blocked)){
+        if(this.stoppedFor>(atSide?l.blocked?QUEUE:this.atLine(l)?AT_LINE:2:6)&&(atSide||!l.blocked)){
           this.phase='stopping';this.time=0;
           this.options.listener?.pulledUp?.();
           this.say(this.endWords);
@@ -372,7 +395,7 @@ export class Examiner implements SimModule{
 
   private redirect(step:RouteStep){
     this.options.events.emit('examiner.redirected',{expected:step.to.road.name??step.to.road.id});
-    const remaining=Math.max(700,this.options.target-this.routeDone);
+    const remaining=Math.max(300,this.options.target-this.routeDone);
     // "That's fine…" once in a while; new directions soon after the last just give the next direction.
     const reassure=this.time-this.lastRedirect>60;
     this.lastRedirect=this.time;

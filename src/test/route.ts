@@ -15,7 +15,7 @@ import {ahead as roundFrom,project,ringLanes} from '../world/roundaboutLanes';
 export type Turn='left'|'right'|'ahead';
 /** Ways on and off a roundabout this near each other round it are one place (metres); and this much of the way round, or more, is
  * to the right, whichever way the road out points. */
-const RING_NEAR=4,MOST_ROUND=.62;
+const RING_NEAR=4,BESIDE_IN=8,MOST_ROUND=.62;
 /** Driving along a road one way, from a point on it (metres along the road's own direction). */
 export interface RoadPos{road:Road;dir:1|-1;along:number;
   /** How well the car fits it (from `locate`): metres from the centreline, and the cosine of the angle to the road. */
@@ -51,6 +51,8 @@ export interface PlanOptions{
   prefer?:(j:JunctionChoice)=>number;
   /** Into a street again rather than end the route short (a mock test in a small area). */
   again?:boolean;
+  /** Not round a hairpin made of turnings one straight after another (a route worked out afresh; the scenario sets' own ways are given). */
+  noHairpins?:boolean;
 }
 export interface Route{steps:RouteStep[];legs:RouteLeg[];length:number}
 
@@ -70,6 +72,9 @@ const LEADS_ON=800;
 const MIN_ONWARD=200;
 /** A street turned into is not turned into again until this many others have been (no circling one block). */
 const RECENT=3;
+/** A junction this near the last one is one with it to the car (metres); and the two together may turn it no more than this
+ * (radians, 150 degrees). */
+const ONE_AFTER=25,HAIRPIN=2.6;
 /** Driving a start leaves before the first junction (metres). */
 const START_ROOM=60;
 /** The line of a junction's lights is this far before it at most (metres). */
@@ -206,8 +211,17 @@ export class RoadNetwork{
       const lately=(r:Road)=>entered.slice(-RECENT).includes(key(r))||uses(r)>=most;
       const forced=[...(options.forced??[])];
       const want=(d:Decision,o:Option)=>options.prefer?.(this.choice(d,o))??0;
+      /** How far the way has turned over the last junctions, each straight after the one before (radians). */
+      let swing=0;
       while(distance<target&&steps.length<80){
-        const ds=this.decisions(pos);
+        // (Not round two or three turnings one after another that bring it back the way it came: each is one a car can make, but
+        // together they are a hairpin, round the island of a split mouth. Bletchley, Rickley Lane.)
+        const from=pos,swung=(d:Decision,o:Option)=>(Math.abs(d.along-from.along)<ONE_AFTER?swing:0)+o.angle;
+        const ds=this.decisions(pos).map(d=>{
+          if(!options.noHairpins||d.roundabout||d.options.every(o=>Math.abs(swung(d,o))<=HAIRPIN))return d;
+          const left=d.options.filter(o=>Math.abs(swung(d,o))<=HAIRPIN);
+          return {...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null};
+        }).filter(d=>d.kind==='end'||d.options.length>0);
         // A road that ends in a dead end (the edge of the area): the last side road off it is the way on.
         const end=ds.at(-1),deadEnd=!!end&&end.kind==='end'&&!end.options.some(o=>this.leadsOn(o));
         // (Where nothing leads on far, as on a few streets with no loops: the side road that goes furthest, if it
@@ -280,6 +294,7 @@ export class RoadNetwork{
         if(!ok||!taken||stuck)break;
         const {d,o}=taken;
         distance+=Math.abs(d.along-pos.along);
+        swing=d.roundabout?0:swung(d,o);
         let turn:Turn=Math.abs(o.angle)<.6?'ahead':o.angle>0?'right':'left';
         let say:string;
         let exit:number|undefined,exits:number|undefined;
@@ -386,8 +401,9 @@ export class RoadNetwork{
     if(!r)return null;
     const on=pos.dir>0?pos.road.centreline.at(-1)!:pos.road.centreline[0]!,off=o.dir>0?o.road.centreline[0]!:o.road.centreline.at(-1)!,from=project(r,on).along;
     let own=roundFrom(r,from,project(r,off).along);
-    // (Out beside the way in, on its right: all the way round.)
-    if(own<RING_NEAR+2)own+=r.length;
+    // (Out beside the way in: on its left, the first exit; on its right, all the way round.)
+    const way=dirAt(pos.road,pos.dir>0?len(pos.road):0,pos.dir);
+    if(own<BESIDE_IN&&(off.x-on.x)*way.z-(off.z-on.z)*way.x<=0)own+=r.length;
     const outs=r.exits.map(e=>roundFrom(r,from,e)).filter(d=>d>RING_NEAR&&d<r.length-RING_NEAR),exit=outs.filter(d=>d<own-RING_NEAR).length+1,share=own/r.length;
     const turn:Turn=share>=MOST_ROUND?'right':Math.abs(o.angle)<.6?'ahead':share<=1-MOST_ROUND||o.angle<0?'left':'right';
     return {exit,exits:Math.max(exit,outs.length+(own>r.length-RING_NEAR?1:0)),turn};
