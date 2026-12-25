@@ -198,6 +198,8 @@ const RUNS_ON=6;
 export interface Opening{
   /** Level with the middle of the side road, on the road the car is on; and that road's direction. */
   at:Vec2;dir:Vec2;
+  /** The car's own side of the road ends this far to the right of there: at its middle, or a one-way road's far kerb (metres). */
+  side:number;
   /** The side road, and the middle of the turn (path metres). */
   road:Road;s:number;
 }
@@ -230,7 +232,8 @@ export function openingAfter(place:Location,way:Way,s:number):Opening|null{
   // (The car's own road ends there: it is coming out of a side road, not turning into one.)
   const past=roadHalfWidth(side.road)+RUNS_ON;
   if(![0,-2,2].some(v=>surfaceAt(place,at.x+dir.x*past+right.x*(v-1),at.z+dir.z*past+right.z*(v-1))?.kind==='carriageway'))return null;
-  return {at,dir,road:side.road,s:mid};
+  const across=main?main.s.lateral*(main.s.direction.x*dir.x+main.s.direction.z*dir.z>0?1:-1):0;
+  return {at,dir,side:main?.road.oneway?roadHalfWidth(main.road)-across:0,road:side.road,s:mid};
 }
 /** How far short of level with an opening the front of the car is, standing at `s` (metres; negative: past it). */
 export const shortOf=(way:Way,s:number,o:Opening):number=>Math.min(...way.front(s).map(p=>(o.at.x-p.x)*o.dir.x+(o.at.z-p.z)*o.dir.z));
@@ -241,7 +244,7 @@ export function waitAt(way:Way,lines:readonly LineOnWay[],o:Opening):number|null
   let first:number|null=null;
   for(let s=o.s+2;s>o.s-ROUND-6;s-=.1){
     if(shortOf(way,s,o)<0||Math.abs(angle(o.dir,way.dir(s)))>STRAIGHT)continue;
-    if(way.front(s).some(p=>(p.x-o.at.x)*-o.dir.z+(p.z-o.at.z)*o.dir.x>0)||onWalk(way,lines,s,false))continue;
+    if(way.front(s).some(p=>(p.x-o.at.x)*-o.dir.z+(p.z-o.at.z)*o.dir.x>o.side)||onWalk(way,lines,s,false))continue;
     first??=s;
     if(!onWalk(way,lines,s,true))return s;
   }

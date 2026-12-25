@@ -102,6 +102,11 @@ describe('a right turn is waited for level with the side road',()=>{
     expect(shortOf(way,s,opening)).toBeLessThan(3);
     for(const p of way.front(s))expect(p.z).toBeLessThanOrEqual(0);
   });
+  it('on one side of a dual carriageway, in its right-hand lane',()=>{
+    const place=streets(false,false,(_,main)=>{main.oneway=true}),lane=IN.map(p=>p.z<0?{...p,z:p.z+LANE*2}:p.z<4?{x:p.x+2,z:p.z+4}:p),way=new Way(lane);
+    const s=stood(place,route({approach:{at:{x:-20,z:LANE},state:'Waiting to turn right.'}},{turn:'right'},lane),lane)['approach']!;
+    expect(shortOf(way,s,openingAfter(place,way,s)!)).toBeLessThan(3);
+  });
   it('not at the end of a road, nor where the car only stops for lights, nor moving off from the kerb',()=>{
     const place=streets(false,false),way=new Way(IN),at={x:-20,z:-LANE},written=20;
     const on=(r:DecisionRoute)=>standFor(place,way,[],r.challenges[0]!,'line',70).s-70+written;
