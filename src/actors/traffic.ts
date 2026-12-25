@@ -2353,9 +2353,10 @@ export class Traffic implements SimModule{
       // this is the last word where those cases meet.) Edging by the learner standing in its way, it may come nearer
       // than that, as drivers squeeze by, but never into touch.
       // (Standing too, on a question's streets: in a road user's way, it eases back.)
-      // (By the learner and going away from it: on round the bend as one edging by, though its back swings a hand nearer first. Held
-      // off all the way, it stood there for good.)
-      const off=!this.options.careful&&d.waited>2&&(learner.pose.position.x-pos.x)*fwd.x+(learner.pose.position.z-pos.z)*fwd.z<-car.halfLength;
+      // (Held off it a while with the learner standing too: by it at a crawl, as one edging past does, a hand nearer but never touching.
+      // Held at arm's length both stood there for good: beside it, or its back swinging out round a bend.)
+      const off=!this.options.careful&&d.waited>3&&this.learnerIdle>3;
+      if(off&&Math.hypot(learner.pose.position.x-pos.x,learner.pose.position.z-pos.z)<car.halfLength+4)car.speed=Math.min(car.speed,1);
       if((car.speed>0||d.lat!==lat0||this.options.careful&&this.others.some(o=>o.speed>2))&&this.keepOff(d,lat0,learner,dt,why.includes('creeping past')||off))why=`kept off${why?` (${why})`:''}`;
       // (Waiting at a red light is not being stuck.)
       d.waited=car.speed<.2&&d.dwell<=0&&why!=='lights'&&why!=='zebra'?d.waited+dt:0;
