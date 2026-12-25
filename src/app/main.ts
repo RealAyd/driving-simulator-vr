@@ -161,6 +161,7 @@ import {Access,type DriveSummary,type PaidDrive} from '../access/access';
 import {setUpTheme} from '../ui/theme';
 import {reloadWhenStale} from './staleBuild';
 import {AdaptiveScale,settleLevel} from '../engine/renderScale';
+import {StillPicture} from '../engine/stillPicture';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {findSet,listedSets,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
@@ -203,6 +204,8 @@ const FRAME_CAP=30;
 const SETTLE_BUDGET_MS=22,SETTLE_LATE_MS=2500;
 /** Milliseconds a frame spent building a large area's scenery as the car moves. */
 const STREAM_MS=4;
+/** The same in a frame that is not drawn: behind a menu, and behind the loading card (a press there waits for nothing). */
+const STREAM_STILL_MS=8,STREAM_COVERED_MS=24;
 /** Whether a place is large enough to build its scenery near the car only (and has no terrain to drape it on). */
 const largeArea=(l:{roads:ReadonlyArray<{centreline:ReadonlyArray<{x:number;z:number}>}>},terrain:unknown)=>
   !terrain&&l.roads.some(r=>r.centreline.some(p=>Math.max(Math.abs(p.x),Math.abs(p.z))>LARGE_AREA));
@@ -282,6 +285,8 @@ export async function boot():Promise<void>{
     return 'home';
   });
   const driveKind=(id:string)=>id.endsWith('-mock-test')?'mock test':id.endsWith('-lesson')?'lesson':id.endsWith('-free-drive')?'free drive':'drill';
+  /** Draws the street only when it has changed, while no drive is running. */
+  const still=new StillPicture();
   // ---- Loading: building a place or starting a drive blocks the page for a few seconds; say so first ----
   const busyBox=byId('busy'),busyText=byId('busy-text'),busyStep=byId('busy-step'),busyPct=byId('busy-pct'),busyBar=byId('busy-bar');
   /** Lets the browser draw (two frames; a moment at most, should frames not come, as in a hidden tab). */
@@ -297,7 +302,7 @@ export async function boot():Promise<void>{
   const withLoading=async<T,>(text:string,work:(report:Report)=>T|Promise<T>):Promise<T>=>{
     busyText.textContent=text;busyStep.textContent='';busyBox.hidden=false;
     await report(1);
-    try{const result=await work(report);await report(100);return result}finally{busyBox.hidden=true}
+    try{const result=await work(report);still.ask();await report(100);return result}finally{busyBox.hidden=true}
   };
   /** Builds a place with the loading screen's percent going from `from` to `to`. */
   const loadLocation=async(id:string,rep:Report,from=0,to=100)=>{for(const [p,step] of locationStages(id))await rep(from+(to-from)*p/100,step)};
@@ -412,7 +417,7 @@ export async function boot():Promise<void>{
   const applyConditions=()=>{
     // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
     if(!conditionsCar)return;
-    weather.apply(conditions,streetLamps);
+    weather.apply(conditions,streetLamps);still.ask();
     // (Changed to dark part-way through a drive: the headlights come on, as they are at the start of one.)
     if(conditions.time!=='day'&&runtime)carControls.switchOn('dipped');
   };
@@ -3761,6 +3766,14 @@ export async function boot():Promise<void>{
   /** Milliseconds since the last frame drawn, and the frames drawn a second (smoothed). */
   let frameMs=16.7,drawnFps=60,lastDrawn=0;
   const fps=()=>frameCap&&!viewer.active?drawnFps:engine.getFps();
+  /** The graphics chip's word that a still picture is finished: it draws after `render` has returned. */
+  const picture=engine._gl as WebGL2RenderingContext;
+  let fence:WebGLSync|null=null;
+  /** Where the picture is seen from, and its size. */
+  const viewKey=()=>{
+    const p=camera.position,r=camera.rotation,q=camera.rotationQuaternion,v=camera.viewport;
+    return [p.x,p.y,p.z,r.x,r.y,r.z,q?.x??0,q?.y??0,q?.z??0,q?.w??0,camera.fov].map(n=>n.toFixed(4)).join()+`,${v.x},${v.y},${v.width},${v.height},${engine.getRenderWidth()},${engine.getRenderHeight()}`;
+  };
   engine.runRenderLoop(()=>{
     const now=performance.now();
     // (A few milliseconds' grace: the display's own ticks are not exact.)
@@ -3871,7 +3884,14 @@ export async function boot():Promise<void>{
     // Reversing in or out of a bay: the reversing camera (on the screen only, not in a headset).
     const bayM=session.state==='running'&&bayDrill()?runtime?.examiner?.manoeuvre:null;
     rearCamera.show(!!bayM&&input.reverse&&(bayM.phase==='reverse'||bayM.phase==='out')&&!viewer.active&&!xr.active&&!overhead);
-    frameNo++;
+    // No drive running, nothing moving in the picture: drawn only now and then, or as the view of it changes (stillPicture.ts). All
+    // else in this loop goes on. (The frames DRAWN are counted: by them the mirrors and the shadows take turns.)
+    if(fence&&picture.getSyncParameter(fence,picture.SYNC_STATUS)===picture.SIGNALED){picture.deleteSync(fence);fence=null;still.done(performance.now())}
+    // (The menus are dark glass over the street, still behind them; rain is only drawn falling where the street itself is looked at.)
+    const covered=!busyBox.hidden,open=!covered&&(startScreen.hidden||startScreen.classList.contains('sheet'));
+    const moving=session.state==='running'||viewer.active||xr.active||!!frameCost||!!showcase||conditions.rain&&open;
+    const seenFrom=moving?'':viewKey(),draw=moving||still.due(performance.now(),seenFrom,covered);
+    if(draw)frameNo++;
     rearCamera.update(pose,frameNo);
     mirrors.forEach((mirror,slot)=>{
       mirror.update(pose);
@@ -3958,7 +3978,7 @@ export async function boot():Promise<void>{
       // (Building keeps a share of each frame's time: at a low frame rate a fixed few milliseconds a frame builds too
       // little a second, and the car outruns its road and houses.)
       const begun=session.state==='running'||session.state==='paused';
-      const at=begun?vehicle.state.position:placedAt??spawnOf(place).position,until=performance.now()+Math.min(60,Math.max(STREAM_MS,frameMs*.3));
+      const at=begun?vehicle.state.position:placedAt??spawnOf(place).position,until=performance.now()+Math.min(60,Math.max(draw?STREAM_MS:busyBox.hidden?STREAM_STILL_MS:STREAM_COVERED_MS,frameMs*.3));
       for(const s of scenery)s.update(at.x,at.z,until);
       showBuildingSigns();
     }
@@ -3978,7 +3998,13 @@ export async function boot():Promise<void>{
         }
       }
     }
+    if(!draw){perfOverlay?.end();return}
+    if(!moving)still.drew(performance.now(),seenFrom);
     scene.render();
+    if(!moving&&!fence){
+      if(engine.webGLVersion>1){fence=picture.fenceSync(picture.SYNC_GPU_COMMANDS_COMPLETE,0);picture.flush()}
+      if(!fence)still.done(performance.now());
+    }
     // (Reading a pixel back waits for the graphics chip to finish.)
     if(frameCost){void engine.readPixels(0,0,1,1);frameCost(performance.now()-now)}
     perfOverlay?.end();
