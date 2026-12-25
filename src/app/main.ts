@@ -550,7 +550,7 @@ export async function boot():Promise<void>{
     placeModels();
     yield* dressStages(40,97);
     vehicle.setSpawn(spawnOf(place));
-    hud.setStatus(`${place.name} · ${place.fidelity} layout · ${quality.id} quality`);
+    hud.setStatus('');
     showCredit();
     builtFor=wanted;builds++;
     yield [100,'Ready'];
@@ -3347,8 +3347,6 @@ export async function boot():Promise<void>{
   xr.onExit=()=>{if(session.state==='running'){pause();backToHeadset=false}};
   // (Held, not paused: the Pause menu cannot be seen in a headset. The drive goes on when the learner is back.)
   xr.onAway=away=>{clock.hold('away',away);if(away)sound.hush()};
-
-  hud.setStatus(`${place.name} · ${place.fidelity} layout · ${quality.id} quality`);
 
   // ---- About this build ----
   const openAbout=()=>{
