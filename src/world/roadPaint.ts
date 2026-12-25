@@ -85,7 +85,7 @@ const GAP=.15,LEAST_ZIGZAGS=2;
 /** A line cut to less than this much of itself is left out. */
 const LEAST_LINE=.2;
 /** A school's stretch of kerb is painted where this much of it is clear (metres), and its words have a metre more than they are long. */
-const LEAST_SCHOOL=8;
+const LEAST_SCHOOL=8,SCHOOL_ON=8;
 
 /** A place's markings but the lines along its roads (`laneLines`), none on another. What everybody must stop or give way at is
  * painted first and whole, the rest round it: crossings, the lines at lights, islands, lines at junctions, a zebra's zigzags,
@@ -182,22 +182,32 @@ function standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,zi
     lay({id:`${c.id}-zigzag-${side}`,kind:'zigzag',level,y:road.surfaceHeight+.008,strokes:laid.clear(Array.from({length:n},(_,k)=>strokes(k)).flat(),level,.03,.5)});
   }
   // At lights in mid-road, on the way to each line, as far as there is room.
+  const schools=schoolFrontages(location);
   for(const z of lightZigzags(location)){
     const strokes=(k:number)=>z.marks.filter(m=>m.mark===k).map(({a,b})=>({a,b,width:.1})),road=roads.get(z.stop.roadId)!;
     let n=0;while(strokes(n).length&&!strokes(n).some(s=>along(s.a,s.b).some(p=>[...laid.under(p,z.level,GAP)].some(m=>m.id!==z.id))))n++;
+    // (The fewest outside a school, whose own yellow ones need the kerb.)
+    if(z.marks.some(m=>schools.some(f=>f.road.id===m.roadId&&Math.abs(m.along-f.along)<f.length/2)))n=Math.min(n,LEAST_ZIGZAGS);
     if(n<LEAST_ZIGZAGS)continue;
     lay({id:`${z.id}-zigzag`,kind:'zigzag',level:z.level,y:road.surfaceHeight+.008,strokes:laid.clear(Array.from({length:n},(_,k)=>strokes(k)).flat(),z.level,.03,.5)});
     for(const m of z.marks)if(m.mark<n)bare.set(m.roadId,[...bare.get(m.roadId)??[],[m.along-1.3,m.along+1.3]]);
   }
   for(const {m,over} of blocked)if(!gone.has(m)&&!over.some(p=>laid.under(p,m.level,GAP).size))lay(m);
-  for(const f of schoolFrontages(location)){
+  for(const f of schools){
     const road=f.road,y=road.surfaceHeight+.012,level=road.level,off=f.side*(roadHalfWidth(road)-.35);
     const at=(along:number,lat:number)=>{const p=pointAtAlong(road,along);return {x:p.x-p.direction.z*lat,z:p.z+p.direction.x*lat,dir:p.direction}};
     // Zig-zags: 1 m legs, 0.4 m across, along the kerb: the longest stretch with no crossing, line or side road in it.
-    const from=f.along-f.length/2,legs=Array.from({length:Math.ceil(f.length)},(_,k):Stroke=>({a:at(from+k,off+(k%2?.2:-.2)*f.side),b:at(from+k+1,off+(k%2?-.2:.2)*f.side),width:.1}));
-    const free=legs.map(s=>!laid.touches(s,level,.4)&&!onOtherCarriageway(location,(s.a.x+s.b.x)/2,(s.a.z+s.b.z)/2,road.id,.3));
-    let start=0,long=0;
-    for(let k=0,n=0;k<free.length;k++){n=free[k]?n+1:0;if(n>long){long=n;start=k-n+1}}
+    // (A little further along where a crossing in front of it leaves too little.)
+    let from=0,start=0,long=0,legs:Stroke[]=[];
+    for(const more of [0,SCHOOL_ON]){
+      const lo=Math.max(4,f.along-f.length/2-more),hi=Math.min(lengthOf(road)-4,f.along+f.length/2+more);
+      from=more?lo:f.along-f.length/2;
+      legs=Array.from({length:Math.ceil(more?hi-lo:f.length)},(_,k):Stroke=>({a:at(from+k,off+(k%2?.2:-.2)*f.side),b:at(from+k+1,off+(k%2?-.2:.2)*f.side),width:.1}));
+      const free=legs.map(s=>!laid.touches(s,level,.4)&&!onOtherCarriageway(location,(s.a.x+s.b.x)/2,(s.a.z+s.b.z)/2,road.id,.3));
+      start=long=0;
+      for(let k=0,n=0;k<free.length;k++){n=free[k]?n+1:0;if(n>long){long=n;start=k-n+1}}
+      if(long>=LEAST_SCHOOL)break;
+    }
     if(long<LEAST_SCHOOL)continue;
     lay({id:`${f.id}-zigzag`,kind:'school',level,y,strokes:legs.slice(start,start+long)});
     // The words beside them, in the middle or as near it as there is room for them.
