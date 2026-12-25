@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the corner hides White Hart Lane to the west until there.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(151.8,-259)},when:{actor:'whl-car',at:p(127.4,-240.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Creighton Road mini-roundabout.'}},
-  'a10-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-342.3,-263.5)},when:{actor:'a10-pedestrian',at:p(-366.8,-259.7)},frame:{yaw:25,pitch:44,shift:4},
+  'a10-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-342.3,-263.5)},when:{actor:'a10-pedestrian',at:p(-372.9,-259.6)},frame:{yaw:25,pitch:44,shift:4},
     state:'Approaching the A10 lights on green.'}},
   'roundway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(63.6,347.5)},lights:'red',when:{actor:'roundway-pedestrian',at:p(93.4,358.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing at 20 mph. The lights are red.'}},
@@ -147,8 +147,9 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'White Hart Lane at the A10 lights, left over the crossing on to the A10',
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-250.2,-227.7),
-      // (Set going as the car comes up to the lights, so they are on the crossing as it turns in, whatever held it up.)
-      starts:[{actor:'a10-pedestrian',at:p(-328,-257.4),delay:0}],
+      // (Set going as the car comes up to the lights, so they step on to the crossing as it is asked on the move, and are in the middle of
+      // it as the car turns in, whatever held it up.)
+      starts:[{actor:'a10-pedestrian',at:p(-314.7,-252.2),delay:0}],
       lights:p(-353.3,-270),lightsAll:true,
       endAt:p(-376.9,-228.5),
       // The junction, the crossing over the A10's southbound side, and the A10 just along it.
