@@ -39,6 +39,8 @@ export interface TownWall{
   front:boolean;
   /** Offices, a school, a hall, a barn: the wall its way in is on, in the middle. */
   wayIn?:true;
+  /** A home's wall away from the road, with open ground before it: seen across a field, so not left without windows. */
+  seen?:true;
 }
 /** The colours of profiled steel a works building is clad in. */
 export type Sheeting='sheet-grey'|'sheet-pale'|'sheet-blue'|'sheet-green'|'sheet-dark';
@@ -234,7 +236,9 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     // A home's front door is on the wall nearest its street (a corner house has one front, not two).
     if(b.use==='residential'){
       const k=gaps.reduce((best,g,i)=>g<gaps[best]!?i:best,0);
-      if(gaps[k]!<Infinity&&wallLength(walls[k]!)>=2.5)walls[k]!.front=true;
+      if(gaps[k]!<Infinity){if(wallLength(walls[k]!)>=2.5)walls[k]!.front=true}
+      // (Far from any road: on its widest wall.)
+      else if(walls.length)walls.reduce((a,w)=>wallLength(w)>wallLength(a)?w:a).front=true;
     }
     // A shop with no wall at the pavement: its front is the wall nearest its road; a store's, the widest one near it.
     let store=false,entrance=false;
@@ -248,6 +252,11 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       const worth=(i:number)=>wallLength(walls[i]!)*(gaps[i]===Infinity?.3:1/(1+gaps[i]!/20)),k=walls.reduce((best,_,i)=>worth(i)>worth(best)?i:best,0);
       if(wallLength(walls[k]!)>=WAY_IN.wall)walls[k]!.wayIn=true;
     }
+    // A garage or a shed that has only its side to the road: its door is in an end.
+    else if(b.use==='utility'&&!b.structure&&!paletteFor(b).startsWith('sheet')){
+      const end=(w:TownWall)=>wallLength(w)>=2.3&&wallLength(w)<=6.2,ends=walls.filter(end);
+      if(ends.length&&!ends.some(w=>w.facesRoad))ends.reduce((a,w)=>wallLength(w)<wallLength(a)?w:a).wayIn=true;
+    }
     const kiosk=forecourt.has(b),pitched=b.use==='shop'&&!store&&!entrance&&!kiosk&&ring.length===4&&(b.levels??3)<=3&&areaOf(b.footprint)<SHOP_HOUSE;
     const street=`${Math.round(ring[0]!.x/70)},${Math.round(ring[0]!.z/70)}`,low=pitched&&b.heightSource==='estimated'&&b.levels===3&&(hash(street)%100<55)!==(hash(`${b.id}-height`)%6===0);
     town.buildings.push({id:b.id,...(store?{store}:{}),...(entrance?{entrance}:{}),doorColour:DOOR_COLOURS[hash(`${b.id}-door`)%DOOR_COLOURS.length]!,use:b.use,...(b.name?{name:b.name}:{}),ring,walls,height:kiosk?areaOf(b.footprint)>700?6:FORECOURT.height:store&&b.heightSource!=='map-levels'?Math.min(b.height,b.heightSource==='estimated'?STORE_HEIGHT:STORE_TALLEST):low?6:pitched?b.height-.4:b.height,
@@ -258,6 +267,11 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   }
   dressWindows(town.buildings,new Map(location.buildings.map(b=>[b.id,b])));
   const inBuilding=nearBuildings(location.buildings),inWay=inTheWay(location),middle=inTheMiddle(location);
+  for(const t of town.buildings)if(t.use==='residential'&&t.detail==='low')for(const w of t.walls){
+    if(w.facesRoad||w.front||wallLength(w)<4)continue;
+    const m={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2};
+    if(OPEN.every(d=>!inBuilding({x:m.x+w.out.x*d,z:m.z+w.out.z*d},0)))w.seen=true;
+  }
   frontGardens(location,fronts,out,inBuilding,inWay,middle);
 
   // Trees, with a trunk collider: none on a carriageway, nor in the way of a route's people and cars. As tall as measured, the
@@ -506,6 +520,8 @@ function offRoad(location:Location,a:Vec2,b:Vec2,half:number):Array<[Vec2,Vec2]>
 /** Whether a large building with a shop in it is a block of storeys and no shed: the map says it has them, or it is far
  * taller than a store and named as what it is. (A supermarket's upper floor is its own offices and stock.) */
 const CHAIN_STORE=/tesco|\basda\b|sainsbury|morrisons|\baldi\b|\blidl\b|b&q|b&m|waitrose|matalan|dunelm|homebase|wickes/i,NAMED_BLOCK=/hotel|\binn\b|travelodge|\bmills?\b|maltings|offices?\b|house\b|court\b|college|hospital|apartments/i;
+/** Ground is open before a wall where none of these many metres from it is in a building. */
+const OPEN=[4,9,15,22,30,40];
 const WAY_IN={wall:4,area:60};
 const hasWayIn=(b:Building)=>(b.use==='office'||b.use==='civic'||b.use==='school'||b.use==='other'||b.use==='utility'&&!paletteFor(b).startsWith('sheet'))&&!b.structure&&b.detail==='full'&&areaOf(b.footprint)>=WAY_IN.area;
 const isBlock=(b:Building)=>{

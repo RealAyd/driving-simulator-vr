@@ -420,7 +420,7 @@ function townBuilding(b:Builders,t:TownBuilding):void{
     if(t.store||len<1.6)continue;
     // Far from the centre ('low'), only walls that face a road are detailed: the fronts a driver sees from it.
     // (Not a tall block: it stands clear above what is in front of it.)
-    if(t.detail==='low'&&!w.facesRoad&&!w.front&&!w.shopfront&&(t.levels<TALL||isThin(t))){if(len>=FAR_LONG&&t.use!=='residential'&&t.use!=='parking')farWindows(b,t,q,len,H,o);continue}
+    if(t.detail==='low'&&!w.facesRoad&&!w.front&&!w.shopfront&&(t.levels<TALL||isThin(t))){if(w.seen||len>=FAR_LONG&&t.use!=='residential'&&t.use!=='parking')farWindows(b,t,q,len,H,o);continue}
     const f=.02;
     if(t.use==='parking'){
       // Open decks: a dark opening along each level, with the deck edge between.
@@ -617,11 +617,11 @@ function storeWall(b:Builders,t:TownBuilding,q:(s0:number,s1:number,h0:number,h1
 }
 /** The windows of a long wall away from the roads: fewer and wider than close by, for what can be made out from there. */
 function farWindows(b:Builders,t:TownBuilding,q:(s0:number,s1:number,h0:number,h1:number,off:number)=>[V3,V3,V3,V3],len:number,H:number,o:V3):void{
-  const bays=Math.round(len/5);
+  const bays=Math.max(1,Math.round(len/5)),half=t.use==='residential'?.65:1.2;
   for(let level=0;level<t.levels;level++){
     const sill=t.y+level*STOREY+.95;
     if(sill+1.6>H-.2)break;
-    for(let i=0;i<bays;i++){const s=(i+.5)*len/bays;b.detail.regionQuad(q(s-1.2,s+1.2,sill,sill+1.45,.02),REGIONS.window,[1,1,1],o)}
+    for(let i=0;i<bays;i++){const s=(i+.5)*len/bays;b.detail.regionQuad(q(s-half,s+half,sill,sill+1.45,.02),REGIONS.window,[1,1,1],o)}
   }
 }
 

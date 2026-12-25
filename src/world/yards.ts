@@ -17,6 +17,10 @@ const APRON={depths:[10,7,5],joint:4.5,back:14},SPACE={wide:2.7,deep:4.8};
 /** Patches: one in so many metres of road, no further back than `reach`. */
 const PATCH={every:13,reach:26};
 
+/** Containers in the middle of a wide yard: groups side by side, one to a square of `every` metres or so, at most `most` in a yard;
+ * `back` metres from the middle of any road and `clear` of every building. */
+const STACK={yard:5000,every:30,most:6,back:30,clear:5,long:6.06,wide:2.44,gap:.35};
+
 const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0};
 interface Shape{ring:readonly Vec2[];x0:number;x1:number;z0:number;z1:number}
 const shaped=(ring:readonly Vec2[]):Shape=>({ring,x0:Math.min(...ring.map(p=>p.x)),x1:Math.max(...ring.map(p=>p.x)),z0:Math.min(...ring.map(p=>p.z)),z1:Math.max(...ring.map(p=>p.z))});
@@ -119,5 +123,27 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
         pad('line',[on(s-.05,.7),on(s+.05,.7),on(s+.05,.7+SPACE.deep),on(s-.05,.7+SPACE.deep)],.012);
     }
   }
-  return onGrass;
+  const stacks=new Map<string,Vec2[]>();
+  for(const y of yards){
+    if(areaOf(y.ring)<STACK.yard)continue;
+    let l=0,u:Vec2={x:1,z:0},put=0;
+    y.ring.forEach((a,i)=>{const b=y.ring[(i+1)%y.ring.length]!,d=Math.hypot(b.x-a.x,b.z-a.z);if(d>l){l=d;u={x:(b.x-a.x)/d,z:(b.z-a.z)/d}}});
+    const v={x:-u.z,z:u.x},heading=headingFromDirection(v),cars=out.cars,by=roads.filter(r=>meets(r.box,y,STACK.back)).map(r=>r.road);
+    for(let x=y.x0+STACK.every/2;x<y.x1&&put<STACK.most;x+=STACK.every)for(let z=y.z0+STACK.every/2;z<y.z1&&put<STACK.most;z+=STACK.every){
+      const h=hash(`${x.toFixed(0)},${z.toFixed(0)}-stack`);
+      if(h%5>1)continue;
+      const n=2+(h>>>4)%3,step=STACK.wide+STACK.gap,half=n*step/2,m={x:x+(h>>>8)%9-4,z:z+(h>>>12)%9-4},at=(i:number,j:number):Vec2=>({x:m.x+u.x*i+v.x*j,z:m.z+u.z*i+v.z*j});
+      const corners=[at(0,0),at(-half,-STACK.long/2),at(half,-STACK.long/2),at(half,STACK.long/2),at(-half,STACK.long/2)];
+      if(!corners.every(p=>bare(p)&&!inBuilding(p,STACK.clear)&&!inWay(p,3,4))||by.some(r=>corners.some(p=>sampleRoad(r,p.x,p.z).distance<STACK.back)))continue;
+      if([...out.trees,...cars,...location.items].some(t=>Math.hypot(t.x-m.x,t.z-m.z)<half+6))continue;
+      put++;
+      for(let i=0;i<n;i++){
+        const p=at((i+.5)*step-half,((h>>>(16+i))%3-1)*.25);
+        for(const k of new Set([-6,6].flatMap(i=>[-6,6].map(j=>`${square(p.x+i)},${square(p.z+j)}`))))(stacks.get(k)??stacks.set(k,[]).get(k)!).push(p);
+        out.items.push({kind:'container',x:p.x,z:p.z,y:-.02,heading});
+        out.colliders.push({id:`yard-container-${out.items.length}`,kind:'building',position:p,headingDeg:heading*180/Math.PI,size:{width:STACK.wide,depth:STACK.long,height:2.6},occludes:true,shape:'box'});
+      }
+    }
+  }
+  return p=>onGrass(p)||!!stacks.get(`${square(p.x)},${square(p.z)}`)?.some(c=>Math.hypot(c.x-p.x,c.z-p.z)<6);
 }
