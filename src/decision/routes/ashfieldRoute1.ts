@@ -463,14 +463,14 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Coxmoor Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(178.0,436.3),
-      starts:[{actor:'coxmoor-pedestrian',at:p(178.0,436.3),delay:0}],
-      endAt:p(90.6,390.0),
-      quiet:[{x:123,z:408,radius:26}],
+      instructAt:p(135.2,414.5),
+      starts:[{actor:'coxmoor-pedestrian',at:p(135.2,414.5),delay:0}],
+      endAt:p(48.9,366.3),
+      quiet:[{x:81.1,z:384.6,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(167.3,430.9)},when:{actor:'coxmoor-pedestrian',at:p(122.2,409.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(124.7,408.9)},when:{actor:'coxmoor-pedestrian',at:p(80.3,386)},frame:{yaw:0,pitch:28},
           state:'On Coxmoor Road.'},
-        held:{pause:{kind:'stop',at:p(137.1,415.4)},when:{actor:'coxmoor-pedestrian',at:p(125.3,403.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(95,392.4)},when:{actor:'coxmoor-pedestrian',at:p(83.5,379.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
