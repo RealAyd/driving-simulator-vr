@@ -125,7 +125,8 @@ function shown(location:Location,w:Wait):boolean{
  * A main road the map splits at a crossroads, on a smaller road it draws as going straight over it: the lines were painted across
  * the main road, and there were none on the smaller. The two halves have one name, run straight on into each other and are wider
  * than the road between them: that one is cut there, and each side of it gives way like any side road. (West Wickham, Rose Walk
- * over Glebe Way.) Not at lights or a roundabout.
+ * over Glebe Way.) Not at lights or a roundabout, nor half of a
+ * dual carriageway, one way and narrower than the road across it.
  */
 export function cutAtMain(location:Location):NonNullable<Location['giveWay']>{
   const ends=new Map<string,Array<{road:Road;n:Vec2;out:Vec2}>>(),cut:NonNullable<Location['giveWay']>=[];
@@ -136,10 +137,10 @@ export function cutAtMain(location:Location):NonNullable<Location['giveWay']>{
   for(const [a,b,...more] of ends.values()){
     if(!a||!b||more.length||a.road===b.road||a.out.x*b.out.x+a.out.z*b.out.z>ACROSS)continue;
     const n=a.n,wide=Math.min(roadHalfWidth(a.road),roadHalfWidth(b.road));
-    const past=location.roads.filter(r=>r!==a.road&&r!==b.road&&r.level===a.road.level&&r.name!==a.road.name&&roadHalfWidth(r)<wide-.05&&far(r.centreline[0]!,n)>ENDS&&far(r.centreline.at(-1)!,n)>ENDS&&nearRoad(r,n.x,n.z,OVER)&&sampleRoad(r,n.x,n.z).distance<OVER);
+    const past=location.roads.filter(r=>r!==a.road&&r!==b.road&&r.level===a.road.level&&!r.oneway&&r.name!==a.road.name&&(r.markings.centre==='none'||a.road.markings.centre!=='none')&&roadHalfWidth(r)<wide-.05&&far(r.centreline[0]!,n)>ENDS&&far(r.centreline.at(-1)!,n)>ENDS&&nearRoad(r,n.x,n.z,OVER)&&sampleRoad(r,n.x,n.z).distance<OVER);
     if(past.length!==1||location.junctions.some(j=>far(j.position,n)<=j.radius+4)||location.signals.some(g=>g.kind==='junction'&&far(g.position,n)<25))continue;
     const [before,after]=cutAt(location,past[0]!,n),to=[a.road.id,b.road.id];
-    cut.push({road:before.id,atEnd:true,to},...past[0]!.oneway?[]:[{road:after.id,atEnd:false,to}]);
+    cut.push({road:before.id,atEnd:true,to},{road:after.id,atEnd:false,to});
   }
   return cut;
 }
