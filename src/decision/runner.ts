@@ -266,6 +266,8 @@ const CLEARING_SPEED=1;
 /** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
  * long as it drives now (seconds), its middle this near the way (metres), at more than this angle to it (radians). */
 const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=Math.PI/5;
+/** Longest wait at a line for those about to come across the car's way (seconds). */
+const ACROSS_WAIT=25;
 /** At a roundabout's line the car's middle is no further than this from the edge of the ring (metres). */
 const AT_RING=12;
 
@@ -810,7 +812,9 @@ export class DecisionRunner{
     // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
-    if(pause.kind==='stop'&&(!place.when||go)&&this.clearing<CLEARING&&(this.trafficAhead(c,!!place.when)||go&&this.comesAcross())){this.clearing+=1/60;return}
+    // (One about to come across the car's way is waited for longer: held back until now, they come one behind another, and after
+    // CLEARING the next was at the car's nose.)
+    if(pause.kind==='stop'&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when))){this.clearing+=1/60;return}
     this.clearing=0;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
