@@ -13,7 +13,7 @@ import {underDeck} from './roadBridges';
 import {yardSteps} from './yards';
 import {linesAlong} from './junctionControls';
 import {distanceToOutline} from './polygons';
-import {offTheRoad} from './offTheRoad';
+import {cornerOff,offTheRoad} from './offTheRoad';
 import {paintSteps} from './roadPaint';
 import {Boxes,Spots} from './spots';
 import {all,type Steps} from './steps';
@@ -94,6 +94,8 @@ export interface Obelisk{id:string;x:number;z:number;width:number;height:number;
 export interface TownLayout{buildings:TownBuilding[];areas:TownArea[];busStops:BusStop[];obelisks:Obelisk[]}
 
 const STOREY=3.2;
+/** A building the map has over the kerb is shown (offTheRoad) where it is this far from the line to what a question is about (metres). */
+const ASIDE=2;
 const roadLength=(road:Location['roads'][number])=>road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
 const WALL=.3;
 const wallLength=(w:TownWall)=>Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z);
@@ -208,16 +210,32 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     const p=r.centreline[i]!,m=roadHalfWidth(r)+CORNER;
     return {x0:Math.min(p.x,q.x)-m,x1:Math.max(p.x,q.x)+m,z0:Math.min(p.z,q.z)-m,z1:Math.max(p.z,q.z)+m};
   })),...location.junctions.map(({position:p,radius:r})=>({x0:p.x-r,x1:p.x+r,z0:p.z-r,z1:p.z+r}))],25);
+  const seen=new Boxes((location.gather?.seen??[]).map(([a,b])=>({a,b,x0:Math.min(a.x,b.x)-ASIDE,x1:Math.max(a.x,b.x)+ASIDE,z0:Math.min(a.z,b.z)-ASIDE,z1:Math.max(a.z,b.z)+ASIDE})));
+  const hides=(ring:readonly Vec2[])=>seen.over(boxAround(ring)).some(({a,b})=>{
+    const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)));
+    for(let k=0;k<=n;k++){const p={x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n};if(insidePolygon(p,ring)||distanceToOutline(p,ring)<ASIDE)return true}
+    return false;
+  });
+  const inWay=inTheWay(location),blocks=(ring:readonly Vec2[])=>ring.some((a,i)=>{
+    const c=ring[(i+1)%ring.length]!,n=Math.max(1,Math.ceil(Math.hypot(c.x-a.x,c.z-a.z)/.5));
+    for(let k=0;k<n;k++)if(inWay({x:a.x+(c.x-a.x)*k/n,z:a.z+(c.z-a.z)*k/n},.8,1.5))return true;
+    return false;
+  });
   const fronts:HomeFront[]=[],forecourt=forecourtShops(location),byPumps=shopsByPumps(location),walled=byPumps.size?nearBuildings(location.buildings):null;
   const besideTower=(ring:readonly Vec2[])=>location.buildings.some(o=>o.use==='structure'&&areaOf(o.footprint)<130&&Math.abs(o.footprint[0]!.x-ring[0]!.x)<120&&Math.abs(o.footprint[0]!.z-ring[0]!.z)<120&&o.footprint.some(p=>distanceToOutline(p,ring)<BESIDE));
   for(const b of location.buildings){
     yield;
     const beside=pieces.any(boxAround(b.footprint));
-    if(beside&&(acrossRoad(b.footprint)||intoRoad(b.footprint)))continue;
+    if(beside&&acrossRoad(b.footprint))continue;
     let ring=[...b.footprint];
     const first=ring[0]!,last=ring.at(-1)!;
     if(first.x===last.x&&first.z===last.z)ring.pop();
-    if(beside)ring=[...offTheRoad(location,ring)];
+    if(beside){
+      const over=intoRoad(b.footprint),clear=over?offTheRoad(location,ring):cornerOff(location,ring);
+      // (One the map has well over the kerb is no surer than that: it does not hide what a question is about, nor stand in anyone's way.)
+      if(!clear||over&&(hides(clear)||blocks(clear)))continue;
+      ring=[...clear];
+    }
     const large=b.use==='shop'&&areaOf(b.footprint)>=STORE_AREA;
     const walls:TownWall[]=[],gaps:number[]=[],nearest:Array<Location['roads'][number]|undefined>=[],furthest=b.use==='residential'?HOME_GAP:hasWayIn(b)||large?STORE_GAP:b.use==='utility'?SHED_GAP:b.use==='shop'?SHOP_GAP:FACING_GAP,beyond=Math.max(0,furthest-HOME_GAP);
     const own=boxAround(ring),near=roadsBy.over({x0:own.x0-beyond,x1:own.x1+beyond,z0:own.z0-beyond,z1:own.z1+beyond});
@@ -293,7 +311,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   }
   yield;
   dressWindows(town.buildings,new Map(location.buildings.map(b=>[b.id,b])));
-  const inBuilding=nearBuildings(location.buildings),inWay=inTheWay(location),middle=inTheMiddle(location);
+  const inBuilding=nearBuildings(location.buildings),middle=inTheMiddle(location);
   for(const [i,t] of town.buildings.entries())if(t.use==='residential'&&t.detail==='low')for(const w of t.walls){
     if(i%50===0)yield;
     if(w.facesRoad||w.front||wallLength(w)<4)continue;

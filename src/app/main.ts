@@ -39,7 +39,7 @@ import type {Lamp} from '../world/streetscape';
 import {junctionMouths,mouthPoint} from '../world/junctionControls';
 import {signageSteps,type SignPlan} from '../world/signage';
 import {placeLabel,type PlaceLabel} from '../world/placeLabel';
-import {buildSignage,type BuiltSignage} from '../world/signageMesh';
+import {signageMeshSteps,type BuiltSignage} from '../world/signageMesh';
 import {FOLLOWER_HALF_LENGTH,FOLLOWER_HALF_WIDTH,FollowingVehicle} from '../actors/followingVehicle';
 import {PassingVehicle} from '../actors/passingVehicle';
 import {PEDESTRIAN_RADIUS,Pedestrian,onwardFrom,onwardPath} from '../actors/pedestrian';
@@ -87,6 +87,7 @@ import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
 import {lookDone,sweepFor,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
+import {warmUp} from '../engine/warm';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
 import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
 import {BodyMotion} from '../cockpit/bodyMotion';
@@ -305,9 +306,15 @@ export async function boot():Promise<void>{
   };
   /** Builds a place with the loading screen's percent going from `from` to `to`. */
   let streetKitLoading:Promise<void>|null=null;
+  let warmed:unknown=null;
   const loadLocation=async(id:string,rep:Report,from=0,to=100)=>{
     await streetKitLoading;
     await paced(locationStages(id),(p,step)=>rep(from+(to-from)*p/100,step));
+    // (The place's own only, and once: the car models' templates are never drawn as they stand.)
+    if(warmed===world)return;
+    laying++;
+    try{await warmUp(world.root.getChildMeshes())}finally{laying--}
+    warmed=world;
   };
   // ---- Tutorial: the home and driving tours, first time by themselves, and from the Tutorial buttons ----
   const tutorial=new Tutorial();
@@ -627,7 +634,7 @@ export async function boot():Promise<void>{
     // Signs on a building are drawn with its section of the street (only while that is built: large areas).
     const sectionOfBuilding=new Map((layout?.town?.buildings??[]).map(t=>[t.id,sectionKey(t.ring[0]!.x,t.ring[0]!.z)]));
     yield;
-    signage=buildSignage(scene,modelShelters?{...signPlan,shelters:[]}:signPlan,world.root,
+    signage=yield* signageMeshSteps(scene,modelShelters?{...signPlan,shelters:[]}:signPlan,world.root,
       p=>near?sectionOfBuilding.get(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??'')??null:null);
     yield;
     tall=tallThings(place,layout,signPlan);roomBehind=new RoomBehind(tall);
