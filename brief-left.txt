@@ -1,0 +1,81 @@
+WHAT THE LOOKERS LEFT, BY CAUSE (25 December 2026, 05:15Z)
+
+Eight helpers looked at a picture of every question on every route. Most of what they left has a cause in the code. Each cause is
+now one job, for one helper. My message to you names yours. The places are in tools/looks/looked-1.md to looked-8.md on
+claude/realism, in the part "left, by cause": read that part of all eight for your cause, not of your own list alone.
+
+FOR EVERY JOB
+- Merge the newest claude/realism first, and again before your last push. Keep to your own branch.
+- Look at the places as they are now before you change anything (tools/looks/questions.cjs, one route at a time): some are already right.
+- Mend the cause, not the place. A place is mended by hand only where the route itself is wrong.
+- Count over all 411 routes before and after, with a small tool or test that stays (tools/centres), and give me both numbers.
+- One unit test per cause, on a real place from the list, that fails without your change.
+- Already in claude/realism, so do not do these again: people "stepping off the kerb" start at the kerb and are 1.2 m out as the
+  question comes (onFootAt.ts withStepsOff); a road user whose start lay past where the car now stands sets off (stopLines.ts
+  START_SHORT); one stop line at each set of lights (signalLines.ts); steel guard rails beside roads; STOP and SCHOOL KEEP CLEAR the
+  right way round; windows whole far from the middle of a place.
+- If people, a road or a stop moved: node tools/centres/on_foot.mjs (4 minutes), then npm run sets, and commit both.
+- npx tsc --noEmit -p . and the unit tests that cover the change; the whole unit suite once at the end (npx vitest run --maxWorkers=3
+  --exclude '**/decisionDrive*'). trafficFaceOff (Folkestone) fails on claude/realism too: leave it. Never skip, weaken or delete a test.
+- The learner's car stays as it is. Parked cars stay without white, silver, pale grey and near black. No change to public/scenes or
+  public/centres. This repository is public: no secrets, names or e-mail addresses, no film files, no route maps.
+- At the end send me: the two counts, what is left and why, the commits to take. Then your work is finished.
+
+JOB 1. BUSES. A bus is planned as if it were a car: it runs 1.3 m over the kerb at the way in to a roundabout (Grangemouth 1 question
+3, Chorley 1 questions 3 and 4) and 1.5 to 1.8 m into parked cars (Ipswich 1 question 15, Lincoln 1 questions 1 and 2). A bus is 11 m
+long and 2.55 m wide, and its back wheels cut the corner. It should take a way it can drive (wider into a turn, on its own side past
+parked cars, or not that road at all), and be off the junction before the answer is "go" (Hornchurch 1 question 6). src/actors/traffic.ts,
+src/actors/bus.ts, runner.ts CLEARING. The knots helper (claude/realism-knots) is changing traffic.ts for narrow streets: keep your
+change small and in places of its own. Count: how long buses are over a kerb or in something solid in 10 minutes at 54 places.
+
+JOB 2. WHERE THE CAR WAITS, AND THE LIGHTS. About 30 right turns are waited for 4 to 10 m short of the opening because the oncoming car
+would pass too close (roomToPass in stopLines.ts): Hull 1 reservoir-right 10.1 m, Lerwick 1 harald-into 9.1, Chertsey 2
+guildford-street-right 7.7, Bala 1 ffordd-y-gerddi-right 6.7, Belfast balmoral-turn 6.1, Sevenoaks the-drive-turn 5.2. Move the car
+nearer its own side, or the oncoming car on its own, before keeping the learner back. Lights: no light faces the car though the words
+say it was red (Chelmsford 4 questions 10 and 11, the worst); a slip road's red beside the car's green (Kettering 2 questions 7 and 8);
+a signal post with its back to the car before the car's own (Wolverhampton 1 questions 7, 8, 15, 16; Wolverhampton 2 question 3); no
+lights in the picture (Isleworth 2 questions 15 and 16); no stop line (Derby Alvaston 2 question 4); 3.6 m short (Isleworth 1 question
+7); the 16 ways in that still have two lines; the zebra or crossing the car stands on at Hendon 2 gpw-roundabout and Huddersfield 1
+fartown-lights; Upton 1 pattern 4 at greasby-roundabout.
+
+JOB 3. "CLEAR" MEANS CLEAR, AND COLOURS. a) The answer says the right was clear while a car is still coming, as Isleworth 1 had
+(startNearer): the same shape stands in Morden 2, Loughborough 1, Gillingham 1, Hendon 2, Birmingham Garretts Green 1 and Wood Green 1;
+Atherton 2 had it too. Work it out for every "go" question: who is coming, how far off, and do the words and the answer hold. b) A
+"clear" question that comes earlier than the words tell ("had gone off along ..."). c) Another car of the colour asked about close by
+(Basingstoke 1 question 8): the everyday cars near a question take other colours than the one named. d) "Silver" that looks white
+(South Yardley 2 question 11, Derby 3 question 9, Tilbury 2 question 3). e) Two parked cars in one another (Northallerton 1 question 12):
+count over all scenes. f) Ploughed fields as orange as brick (Chester 1, Tilbury 2, Lee-on-the-Solent 1).
+
+JOB 4. WORDS. Over all routes: the words name a roundabout already passed (Canterbury 1 questions 3 and 4 and five more); "at 30 mph"
+and the like where the car is going slower as the question comes; "the lights were red" where the limit sign comes first; a direction
+said less than 1.5 s before its question (Sale 1 question 13); the end of the road named where no line is painted; "position" for a turn
+in an answer. Every spoken line that changes needs its recording: say which lines in your report, do not record them yourself.
+
+JOB 5. PAINT OVER PAINT. Zebra zig-zags through a give way triangle (Cardiff 2 and 4, Slough 1), yellow school zig-zags over a
+crossing's white ones (Hastings 1, Rhyl 1 question 12, Lee-on-the-Solent 1), zig-zags over the zebra itself (Wood Green 2 question 16),
+a give way line across the way out of a roundabout (Banff 1 questions 9 and 10), a give way line or triangle across a lane that has the
+lights or goes ahead (Preston 2 question 8, Ballymena 1 question 7). zigzagMarks and junctionMouths in src/world/junctionControls.ts.
+Missing give way lines belong to another helper (claude/live-words-h-z): do not touch splitMain. Count: metres of paint lying on
+other paint, over all scenes.
+
+JOB 6. OVER THE MIDDLE BEFORE A LINE. Out past a parked car, the car's way comes back to its side at 1 in 16 at most (PASS_EASE in
+src/decision/inLane.ts), and the line comes first, so it waits 0.2 to 0.9 m over the middle or astride a lane line: Bedford 1 questions
+9 and 10, Bury 1 questions 15 and 16 (0.9 m, turning left), Lairg 1 questions 15 and 16, Preston 2 question 6 (0.8 m), Hinckley 1
+questions 7 and 8, Bristol Avonmouth 1 questions 15 and 16, Hawick 1 questions 15 and 16. Take the parked car away where it stands within
+15 m of a line (it should not be parked there at all), or let the car come back sooner. Which lane it takes belongs to the lanes helper
+(claude/realism-lanes): leave laneFor alone.
+
+JOB 7. TORN GROUND. Traffic islands with grass, slabs and kerb in one another (Lichfield 1, Campbeltown 1, Dudley 1, Folkestone 1,
+Lee-on-the-Solent 1, Rhyl 1 question 4, Slough 1); a step or notch in the kerb where a piece of road meets a wider one (Elgin 1 question
+3, the worst; High Wycombe 1, Loughborough 1 and 2, Wolverhampton 2, St Helens 1); torn grass and pavement edges (Stoke Newcastle 1
+questions 5 and 6).
+
+JOB 8. ODD THINGS STANDING ABOUT. A pale slab in the sky (Boston 1 questions 3 and 4); water up to a house wall (Llanelli 1); fences
+standing alone on paving or on a central reservation, if any are still boards (Airdrie 1, Northwich 1, Preston 1); the corner of a canopy
+before the road (Isle of Skye Broadford 1 question 2); a building corner in the road (Cardigan p(-43,17), Peterborough p(669,-3));
+Campbeltown's slabs; Rothesay Castle, Kisimul Castle's outer wall and Alnwick's three castle buildings.
+
+JOB 9. HELD ROUTES ARE DRIVEN TOO. tests/unit/decisionDrive.centre.test.ts says OK for a held set without driving it ("no tests").
+Make ROUTES=<id> drive held sets as well, drive all 21 (to a pass, and every scenario alone), and mend what fails. Then the
+car's middle off the road at Warwick 1 p(-290.5,97.1), and the 11 question markers more than 1 m off the way driven (Aylesbury 2
+thame-roundabout and oxford-roundabout, Burton 2 eighth-mini, and any other car_line names).
