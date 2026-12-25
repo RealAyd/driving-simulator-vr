@@ -5,11 +5,12 @@ import {pointAtAlong,surfaceAt} from '../world/roadGeometry';
 import {junctionMouths} from '../world/junctionControls';
 import type {LinesOf,Move} from '../world/roadLanes';
 import {drivingView} from '../world/roundabouts';
-import {leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
+import {leaveSignal,onRing,pointAt,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
 import {commitFor} from './commit';
 import {inLane,VEHICLE} from './inLane';
+import {squareTurns} from './squareTurn';
 import type {DecisionRoute} from './route';
 
 /** The roads a route drives, in order: planned through its points, as a mock test route is. */
@@ -46,7 +47,8 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)
   const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
   const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),toldAt(route));
-  return inLane(place,shifted(lane,route.shifts??[]),[...parked,...routeParking(route)]);
+  const all=[...parked,...routeParking(route)];
+  return squareTurns(place,inLane(place,shifted(lane,route.shifts??[]),all),route,all);
 }
 
 /** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */
@@ -75,9 +77,13 @@ function linesOf(place:Location):LinesOf{
 
 /** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it crosses on to the
  * ring's carriageway; `left`, from where it signals left to leave (just past the exit before its own; absent leaving
- * by the first exit, signalled on the approach); `off`, where it is off the ring. */
-export function ringWays(place:Location,path:readonly Vec2[]):Array<{on:number;off:number;left?:number}>{
-  const rings=drivingView(place).junctions.map(j=>ringLanes(j)).filter(r=>!!r),out:Array<{on:number;off:number;left?:number}>=[];
+ * by the first exit, signalled on the approach); `off`, where it is off the ring; `from`, the place on the ring where whoever
+ * comes round from the right would be, a little before the car's way in. */
+export interface RingWay{on:number;off:number;left?:number;from?:Vec2}
+/** How far back round the ring `from` is (metres, and no more than this share of it). */
+const ROUND_BACK=18,ROUND_SHARE=.3;
+export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
+  const rings=drivingView(place).junctions.map(j=>ringLanes(j)).filter(r=>!!r),out:RingWay[]=[];
   if(!rings.length)return out;
   const s=[0];
   for(let i=1;i<path.length;i++)s.push(s[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
@@ -92,7 +98,8 @@ export function ringWays(place:Location,path:readonly Vec2[]):Array<{on:number;o
       let j=i;while(j>0&&s[i]!-s[j]!<8&&outside(path[j]!)<0)j--;
       const a=outside(path[j]!),b=j<path.length-1?outside(path[j+1]!):a;
       const edge=a>0&&b<a?s[j]!+(s[j+1]!-s[j]!)*Math.min(1,a/(a-b)):s[i]!;
-      out.push({on:edge,off:s[k]!,...leave?{left:s[leave.from]!}:{}});
+      const {x,z}=pointAt(r,project(r,path[i]!).along-Math.min(ROUND_BACK,r.length*ROUND_SHARE),0);
+      out.push({on:edge,off:s[k]!,from:{x,z},...leave?{left:s[leave.from]!}:{}});
     }
     i=k;
   }

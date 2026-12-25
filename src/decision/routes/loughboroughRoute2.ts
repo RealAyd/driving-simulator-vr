@@ -501,11 +501,11 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
               message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
-              message:'The pedestrian was across your half and on to the far side: this was the time to go.'}}
+              message:'The pedestrian was across: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look both ways along the crossing, then go: the pedestrian was past your half.'
+          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
         }
       ]
     },

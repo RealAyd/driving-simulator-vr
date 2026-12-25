@@ -38,3 +38,13 @@ describe('the reference point marks',()=>{
     expect(drawn(scene).cores).toEqual([]);
   });
 });
+
+it('the bead on the door mirror is small to an eye beside it (the driver\'s seat), full size from the raised view',()=>{
+  const scene=new Scene(new NullEngine()),marks=new BayReferenceMarks(scene,new TransformNode('car',scene));
+  marks.show({...ref('stop-line',0),carPoint:'right-mirror'},0);
+  const bead=scene.getMeshByName('bay-ref-bead')!,at=bead.getAbsolutePosition();
+  marks.update(1,{x:at.x-.9,y:at.y+.2,z:at.z});
+  expect(bead.scaling.x).toBeLessThan(.3);
+  marks.update(1,{x:at.x,y:at.y+6,z:at.z+10});
+  expect(bead.scaling.x).toBe(1);
+});

@@ -5,6 +5,7 @@ import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,parkedSize} from '../assets
 import type {BoundaryKind,StreetLayout} from './streetscape';
 import type {TownBuilding,TownWall} from './townscape';
 import {withGateways,type InTheWay} from './routeWays';
+import {boxesMeet,standsOn} from './parkedCars';
 
 /**
  * What stands between a mapped home and the pavement: a path to each front door, a drive where there is room (most
@@ -17,7 +18,7 @@ export const THICKNESS={wall:.22,hedge:.6,fence:.06} as const;
 const SHALLOW=1.1,DEEP=16;
 const DRIVE_WIDTH=2.7,DRIVE_DEPTH=4.9,PATH=.5;
 /** From here on a drive is looked at for what is built on it: nearer, there is the house's own wall (metres). */
-const AT_WALL=.3;
+const AT_WALL=.3,AT_PAVEMENT=.7;
 /** Drives with a car on them (of 100), and the room left behind it, short of the pavement (metres). */
 const CARS=62,CAR_ROOM=.3;
 
@@ -39,6 +40,9 @@ function parkOn(id:string,s:number,deep:number,at:(s:number,off:number)=>Vec2,ou
   const model=models[roll('model')%models.length]!,size=parkedSize(CAR_MODELS[model]),spare=deep-CAR_ROOM*2-size.length;
   const c=at(s,CAR_ROOM+size.length/2+Math.min(spare,3)*(roll('where')%100)/100),heading=headingFromDirection(roll('way')%5?{x:-out.x,z:-out.z}:out);
   if([-.5,0,.5].some(k=>inWay({x:c.x+out.x*k*size.length,z:c.z+out.z*k*size.length},1.3,1.9)))return;
+  // (Nor on the car of the drive next to it, where two homes stand at an angle. Wallasey 1.)
+  const box=standsOn({model,x:c.x,z:c.z,heading});
+  if(layout.cars.some(o=>Math.hypot(o.x-c.x,o.z-c.z)<7&&boxesMeet(standsOn(o),box)))return;
   layout.cars.push({id:`drive-car-${id}`,model,colour:PARKED_CAR_COLOURS[roll('colour')%PARKED_CAR_COLOURS.length]!,x:c.x,z:c.z,heading,y});
   layout.colliders.push({id:`drive-car-${id}`,kind:'parked-vehicle',position:c,headingDeg:heading*180/Math.PI,size:{width:size.width,depth:size.length,height:size.height},occludes:true,shape:'box'});
 }
@@ -73,7 +77,7 @@ function onHardGround(areas:Location['areas']):(p:Vec2)=>boolean{
   return p=>!!cells.get(`${Math.floor(p.x/CELL)},${Math.floor(p.z/CELL)}`)?.some(b=>p.x>=b.x0&&p.x<=b.x1&&p.z>=b.z0&&p.z<=b.z1&&insidePolygon(p,b.polygon));
 }
 
-export function frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay):void{
+export function frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,between:(p:Vec2)=>boolean=()=>false):void{
   const mapped=nearBoundary(location.boundaries),hard=location.ground==='paved'?()=>true:onHardGround(location.areas);
   for(const {building:t,wall:w,road} of fronts){
     const len=Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z),u={x:(w.b.x-w.a.x)/len,z:(w.b.z-w.a.z)/len},n=w.out;
@@ -90,7 +94,8 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       return d;
     };
     const left=reach(0),right=reach(len),middle=reach(len/2);
-    if(!(Math.min(left,right,middle)>=SHALLOW)||middle>DEEP||Math.abs(left-right)>Math.max(4,len*.5))continue;
+    // (No pavement found from either end: both are endless, and their difference is no number.)
+    if(!(Math.min(left,right,middle)>=SHALLOW)||middle>DEEP||!(Math.abs(left-right)<=Math.max(4,len*.5)))continue;
     // The pavement's back edge along this front, as a line from its left to its right end.
     const edge=(s:number)=>left+(right-left)*s/len;
     // (Half way out, and across: a home beside a yard, over a shop or on a square opens straight onto it.)
@@ -102,10 +107,11 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       for(let d=AT_WALL;d<end;d++)if(inBuilding(at(s,d),0))return true;
       return false;
     });
-    // (A home on a corner, looking across the side road at the road it fronts: no path or drive of its is laid over the side road.)
+    // (A home on a corner, looking across the side road at the road it fronts: no path or drive of its is laid over the side road, nor
+    // over its pavement, a square or a yard: a slab of another colour there.)
     const overRoad=(s0:number,s1:number)=>[s0,s1].some(s=>{
       const end=edge(s);
-      for(let d=AT_WALL;d<end;d+=.5){const p=at(s,d);if(surfaceAt(location,p.x,p.z)?.kind==='carriageway')return true}
+      for(let d=AT_WALL;d<end;d+=.5){const p=at(s,d),on=surfaceAt(location,p.x,p.z)?.kind;if(on==='carriageway'||d<end-AT_PAVEMENT&&(on||hard(p)))return true}
       return false;
     });
     const y=t.y+.008,style=styleOf(road,t),units=homeUnits(t,len),gaps:Array<[number,number]>=[];
@@ -133,7 +139,7 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
     const piece=(s0:number,s1:number)=>{
       if(s1-s0<.5)return;
       const start=at(s0,edge(s0)-inset),end=at(s1,edge(s1)-inset),mid={x:(start.x+end.x)/2,z:(start.z+end.z)/2};
-      if(![start,mid,end].every(free)||[start,mid,end].some(mapped))return;
+      if(![start,mid,end].every(free)||[start,mid,end].some(p=>mapped(p)||between(p)))return;
       for(const [a,b] of withGateways(start,end,inWay)){
         out.strips.push({kind:style,a,b,height:HEIGHT[style],thickness:THICKNESS[style],y:t.y});
         out.colliders.push({id:`${t.id}-front-${out.strips.length}`,kind:'hedge',position:{x:(a.x+b.x)/2,z:(a.z+b.z)/2},headingDeg:headingFromDirection({x:b.x-a.x,z:b.z-a.z})*180/Math.PI,

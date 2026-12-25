@@ -25,7 +25,12 @@ ADD = {'ov-b405d37f283245': ['masonry'], 'osm-129705807': ['masonry'], 'osm-3346
        # The Saltoun Mausoleum; Rothesay Castle's gatehouse; and Kisimul Castle, out in its bay.
        'osm-1489254088': ['masonry', 11], 'osm-606822665': ['masonry', 11],
        'osm-888484354': ['masonry', 8], 'osm-888484355': ['masonry', 7], 'osm-888484356': ['masonry', 9], 'osm-888484357': ['masonry', 10],
-       'osm-888484358': ['masonry', 7], 'osm-888484359': ['masonry', 17], 'osm-888484360': ['masonry', 7], 'osm-888484361': ['masonry', 8]}
+       'osm-888484358': ['masonry', 7], 'osm-888484359': ['masonry', 17], 'osm-888484360': ['masonry', 7], 'osm-888484361': ['masonry', 8],
+       # Alnwick Castle: its keep, its ranges, and the towers and walls round it (the Barbican and Abbott's Tower are above).
+       'ov-5ebf4e90186b4f': ['masonry', 18], 'osm-129877522': ['masonry', 9], 'ov-754af1f75ded45': ['masonry', 7],
+       'osm-129705784': ['masonry', 14], 'osm-129705793': ['masonry', 12], 'osm-129705798': ['masonry', 12], 'osm-129705810': ['masonry', 12],
+       **{k: ['masonry', 8] for k in ('ov-30e4633b3fac4b', 'ov-6e2d77dc51e04a', 'ov-64b4d82f40904c', 'ov-ca3ccc1ead494a', 'ov-9d1347f006384d', 'ov-3c6528a3e54349',
+          'ov-b4d6b8e1454a40', 'ov-0c51890a871748', 'ov-1860d0fe444c46', 'ov-74d820178e3749', 'osm-129877532', 'osm-129877535', 'osm-129877539', 'osm-195972661')}}
 # Churches the map has only as a building with that name.
 WORSHIP_TOO = ['osm-146225005', 'ov-f6b4077e4e164c', 'osm-449885436', 'osm-789763912', 'osm-333894629']
 LEAVE_OUT = {'osm-42003475', 'osm-774711944', 'osm-201387233'}
@@ -90,6 +95,8 @@ if __name__ == '__main__':
     # (An id of the map is written as its number alone; the others, from Overture, whole.)
     churches = [c[4:] if c.startswith('osm-') else c for c in sorted(churches, key=lambda c: (not c.startswith('osm-'), len(c), c))]
     rows = ',\n'.join('  ' + json.dumps(' '.join(churches[n:n + 10])) for n in range(0, len(churches), 10))
+    # (What castles.py wrote stays.)
+    old = open(ROOT + '/content/landmarks.json').read(); added = old[old.index(',\n "added"'):] if ',\n "added"' in old else '\n}\n'
     with open(ROOT + '/content/landmarks.json', 'w') as f:
-        f.write('{\n "source": "OpenStreetMap contributors, ODbL 1.0 (tools/centres/real/landmarks.py)",\n "churches": [\n' + rows + '\n ],\n "structures": {\n' + lines(structures) + '\n },\n "towers": {\n' + lines(TOWERS) + '\n }\n}\n')
+        f.write('{\n "source": "OpenStreetMap contributors, ODbL 1.0 (tools/centres/real/landmarks.py)",\n "churches": [\n' + rows + '\n ],\n "structures": {\n' + lines(structures) + '\n },\n "towers": {\n' + lines(TOWERS) + '\n }' + added)
     print(len(churches), 'churches,', len(structures), 'structures', collections.Counter(v[0] for v in structures.values()))
