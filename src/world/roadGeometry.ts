@@ -98,6 +98,19 @@ export function pointAtAlong(road:Road,along:number):{x:number;z:number;directio
   throw new Error(`Road ${road.id} has no segments`);
 }
 
+/** The parts of a line where `ok` holds, looked at every half metre; none shorter than that. */
+export function partsOf(a:Vec2,b:Vec2,ok:(p:Vec2)=>boolean):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(1,Math.ceil(l/.5)),at=(k:number):Vec2=>({x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n}),clear=Array.from({length:n+1},(_,k)=>ok(at(k)));
+  if(clear.every(Boolean))return [[a,b]];
+  const out:Array<[Vec2,Vec2]>=[];
+  let from=-1;
+  for(let k=0;k<=n+1;k++){
+    if(clear[k]){if(from<0)from=k;continue}
+    if(from>=0&&(k-1-from)*l/n>=.5)out.push([at(from),at(k-1)]);
+    from=-1;
+  }
+  return out;
+}
 /** ('island': the raised island in the middle of a roundabout.) */
 export type SurfaceKind='carriageway'|'pavement'|'island';
 

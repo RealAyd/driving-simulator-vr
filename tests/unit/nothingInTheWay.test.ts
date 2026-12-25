@@ -1,12 +1,37 @@
-import {expect,it} from 'vitest';
-import {parseLocation,type Location} from '../../src/contracts';
-import {pointAtAlong,sampleRoad} from '../../src/world/roadGeometry';
+import {describe,expect,it} from 'vitest';
+import {parseLocation,type Location,type Vec2} from '../../src/contracts';
+import {useVehicleSet} from '../../src/assets/carSpecs';
+import {centralReservations} from '../../src/world/dualCarriageway';
+import {closeRoadEnds} from '../../src/world/roadEnds';
+import {choosePassing} from '../../src/world/roadBridges';
+import {pointAtAlong,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {prepareRoundabouts} from '../../src/world/roundabouts';
+import {settleSpawn} from '../../src/world/settleSpawn';
+import {oneStopLine} from '../../src/world/signalLines';
+import {layoutTownscape} from '../../src/world/townscape';
 
+/** Free-drive centres where something solid stood in the road or across a pavement. tools/centres/lay_out.mjs --solid looks at all of them. */
 const node=(m:string)=>import(/* @vite-ignore */ m);
 async function centre(name:string):Promise<Location>{
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   return parseLocation(JSON.parse(gunzipSync(readFileSync(`public/centres/${name}.json.gz`)).toString()).location);
 }
+async function laidOut(name:string){
+  useVehicleSet('traffic');
+  const l=await centre(name);
+  choosePassing(l);prepareRoundabouts(l);centralReservations(l);oneStopLine(l);closeRoadEnds(l);settleSpawn(l);
+  return {l,layout:layoutTownscape(l)!};
+}
+/** Places along a wall, its ends too. */
+const along=(a:Vec2,b:Vec2):Vec2[]=>{const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.5));return Array.from({length:n+1},(_,k)=>({x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n}))};
+
+describe('nothing solid stands in the road or across a pavement',()=>{
+  it('no front garden wall runs across a side road (Melton Mowbray, Jarvis Drive)',async()=>{
+    const {l,layout}=await laidOut('melton-mowbray'),near=layout.strips.filter(s=>Math.hypot((s.a.x+s.b.x)/2+292,(s.a.z+s.b.z)/2+284)<25);
+    expect(near.length).toBeGreaterThan(0);
+    expect(near.flatMap(s=>along(s.a,s.b)).filter(p=>surfaceAt(l,p.x,p.z)?.kind==='carriageway')).toEqual([]);
+  },60_000);
+});
 
 it('a road whose last point the map has twice still has a way on past its end (Hereford, Grandstand Road)',async()=>{
   const road=(await centre('hereford')).roads.find(r=>r.id==='grandstand-road-219831549-0')!,[a,b]=[road.centreline.at(-2)!,road.centreline.at(-1)!];
