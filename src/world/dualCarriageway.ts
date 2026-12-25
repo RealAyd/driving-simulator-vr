@@ -1,5 +1,6 @@
 import type {Location} from '../contracts';
 import {pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import {roundaboutRings} from './roundabouts';
 
 /** How far apart (centreline to centreline, metres) the two halves of a dual carriageway can be. */
 const MEDIAN_REACH=25;
@@ -11,10 +12,13 @@ const STEP=6;
  * sky blue cast dividing the route"). A real one has a central reservation there (grass, a kerbed island), not a
  * footway: where a one-way road has the other half (one-way the other way) close on its right, it has no pavement on
  * that side, and the profile says how far it is to the middle of the gap (buildWorld draws it raised, with a kerb).
+ * Not a roundabout's ring, one-way all round: its two sides run opposite ways too, and got raised strips across the
+ * island, their grass and kerbs fighting with the island's own (dark jagged patches: Oban, Argyll Square).
  * Call once per location, before it is built.
  */
 export function centralReservations(location:Location):void{
-  const oneway=location.roads.filter(r=>r.oneway&&r.centreline.length>=2);
+  const ring=new Set(roundaboutRings(location).flatMap(g=>[...g.roads]));
+  const oneway=location.roads.filter(r=>r.oneway&&!ring.has(r)&&r.centreline.length>=2);
   const length=(r:typeof oneway[number])=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
   for(const road of oneway){
     if(road.pavementWidth<=0)continue;

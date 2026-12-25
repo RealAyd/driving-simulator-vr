@@ -41,10 +41,7 @@ export class Soundscape{
   /** Starts audio (call from a tap). Safe to call again. */
   async unlock():Promise<void>{
     try{
-      // iPhone: play as media, so the ring/silent switch does not mute the car (Safari 16.4+). Asked for before the
-      // sound starts: Safari takes the kind of sound a page plays when it first plays one.
-      const session=(navigator as unknown as {audioSession?:{type:string}}).audioSession;
-      if(session&&session.type!=='playback')session.type='playback';
+      this.claim();
       if(!this.ctx){
         const Context=(globalThis as unknown as {AudioContext?:typeof AudioContext;webkitAudioContext?:typeof AudioContext}).AudioContext
           ??(globalThis as unknown as {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
@@ -56,7 +53,7 @@ export class Soundscape{
         let was=this.ctx.state as string;
         this.ctx.addEventListener('statechange',()=>{
           const now=this.ctx!.state as string;
-          if(was==='running'&&(now==='interrupted'||now==='suspended')&&!this.reviving)this.onInterrupted();
+          if(was==='running'&&(now==='interrupted'||now==='suspended')&&!this.ours)this.onInterrupted();
           was=now;
         });
       }
@@ -75,6 +72,22 @@ export class Soundscape{
   private primed=false;
   /** Called when the phone interrupts the sound while it is playing (the drive pauses). */
   onInterrupted:()=>void=()=>{};
+  /** Stops and changes of its own under way: not the phone interrupting. */
+  private ours=0;
+
+  private kind:'ambient'|'playback'='ambient';
+  /**
+   * What an iPhone takes this sound for (Safari 16.4+). A drive is 'playback', as media is: the ring/silent switch does
+   * not mute the car. The menus' music is 'ambient': the learner's own music goes on, and the switch is obeyed.
+   * Safari applies a change at once, sound playing or not (WebKit, AudioSession::setCategoryOverride).
+   */
+  playAs(kind:'ambient'|'playback'):void{this.kind=kind;this.claim()}
+  private claim():void{
+    const session=(navigator as unknown as {audioSession?:{type:string}}).audioSession;
+    if(!session||session.type===this.kind)return;
+    this.ours++;setTimeout(()=>{this.ours--},500);
+    session.type=this.kind;
+  }
 
   private build(ctx:AudioContext):void{
     this.master=ctx.createGain();
@@ -130,26 +143,24 @@ export class Soundscape{
    * directions taking the audio session), it is resumed without waiting for the next tap. Called each second while
    * driving, when the page comes back into view, and after each spoken direction.
    */
-  keepAlive():void{
+  async keepAlive():Promise<void>{
     const ctx=this.ctx;
     if(!ctx||ctx.state==='running'||ctx.state==='closed'||document.hidden)return;
-    const session=(navigator as unknown as {audioSession?:{type:string}}).audioSession;
-    if(session&&session.type!=='playback')session.type='playback';
-    void ctx.resume().catch(()=>{});
+    this.claim();
+    await ctx.resume().catch(()=>{});
   }
 
   /**
    * After a spoken direction on iPhone: the speech can take the audio session and leave this sound silent while it
    * still reports 'running' (heard again only after a pause and resume). Suspended and resumed, it plays again.
    */
-  revive():void{
+  async revive():Promise<void>{
     const ctx=this.ctx;
-    if(!ctx||ctx.state!=='running'||document.hidden){this.keepAlive();return}
-    // (Its own suspend: not the phone interrupting, so the drive goes on.)
-    this.reviving=true;
-    void ctx.suspend().then(()=>ctx.resume()).catch(()=>{}).finally(()=>setTimeout(()=>{this.reviving=false},500));
+    if(!ctx||ctx.state!=='running'||document.hidden)return this.keepAlive();
+    this.ours++;
+    await ctx.suspend().then(()=>ctx.resume()).catch(()=>{});
+    setTimeout(()=>{this.ours--},500);
   }
-  private reviving=false;
 
   setMuted(muted:boolean):void{
     this.muted=muted;

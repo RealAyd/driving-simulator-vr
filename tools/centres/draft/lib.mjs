@@ -1,14 +1,23 @@
 // Shared helpers: load engine modules through vite from the repo (cwd must be the repo).
 import fs from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {createServer} from 'vite';
 export async function engine(){
-  const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
+  const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',logLevel:'error'});
   const L=m=>vite.ssrLoadModule(m);
   const {loadScene}=await L('/tests/unit/decisionDrive.ts');
   const {decisionPath}=await L('/src/decision/plan.ts');
   const {roundaboutRings,drivingView}=await L('/src/world/roundabouts.ts');
   const {TrafficSignals}=await L('/src/world/trafficSignals.ts');
-  return {vite,L,loadScene,decisionPath,roundaboutRings,drivingView,TrafficSignals};
+  const {parseLocation}=await L('/src/contracts/index.ts'),{routeBlocks}=await L('/src/decision/plan.ts');
+  const {prepareRoundabouts}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts'),{settleSpawn}=await L('/src/world/settleSpawn.ts');
+  /** A route's roads, crossings and lights only (no buildings or parked cars): ten times quicker than loadScene. */
+  const loadRoads=route=>{
+    const place=parseLocation(JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
+    place.blocks.push(...routeBlocks(route));prepareRoundabouts(place);centralReservations(place);settleSpawn(place);
+    return place;
+  };
+  return {vite,L,loadScene,loadRoads,decisionPath,roundaboutRings,drivingView,TrafficSignals};
 }
 export const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export function cumOf(path){const c=[0];for(let i=1;i<path.length;i++)c.push(c[i-1]+dist(path[i-1],path[i]));return c}

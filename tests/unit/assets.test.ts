@@ -1,12 +1,16 @@
 import {describe,expect,it} from 'vitest';
 import register from '../../content/assets/register.json';
 import gitignore from '../../.gitignore?raw';
+import credits from '../../public/legal/credits.html?raw';
 import {PROP_ASSETS} from '../../src/assets/models';
+import {MENU_MUSIC} from '../../src/audio/menuMusic';
 
 // Every shipped model file, as data URLs (so sizes can be checked without Node APIs).
 const shipped=import.meta.glob('/public/assets/models/**/*',{query:'?inline',import:'default',eager:true}) as Record<string,string>;
 const files=Object.keys(shipped).map(path=>path.slice(1));
 const bytes=(dataUrl:string)=>Math.floor(dataUrl.slice(dataUrl.indexOf(',')+1).length*3/4);
+
+const music=import.meta.glob('/public/assets/music/**/*',{query:'?inline',import:'default',eager:true}) as Record<string,string>;
 
 describe('asset register',()=>{
   it('lists every shipped model, each from a pack whose licence allows public redistribution',()=>{
@@ -42,5 +46,17 @@ describe('asset register',()=>{
       }
     }
     expect(gitignore).toMatch(/^public\/assets\/licensed\/$/m);
+  });
+
+  it('lists the music shipped, from a source whose licence allows it, credited, and small enough to fetch from the menus',()=>{
+    expect(Object.keys(music)).toContain(`/public/${MENU_MUSIC.url}`);
+    for(const [path,data] of Object.entries(music)){
+      const entry=register.music.find(m=>`/${m.file}`===path);
+      expect(entry,`${path} is not in content/assets/register.json`).toBeTruthy();
+      const pack=register.packs.find(p=>p.id===entry!.pack)!;
+      expect(pack.redistributionAllowed,`${path}: its licence must allow redistribution`).toBe(true);
+      expect(credits,`${path} is not on the credits page`).toContain(pack.author);
+      expect(bytes(data),path).toBeLessThanOrEqual(1_000_000);
+    }
   });
 });

@@ -17,8 +17,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    The scene records the point it is built round, for step 4.
 
 3. **Routes.** `src/decision/routes/<camel>RouteN.ts` and `…Paths.ts`, as `chelmsfordRoute1.ts`; listed in
-   `src/decision/routes/index.ts`, with a button in `sim/index.html` and the directions recorded
-   (`node tools/voice/make_voice.mjs`).
+   `src/decision/routes/index.ts`, its centre in `content/sets/list.json` (its button), then `npm run sets`, and the directions recorded
+   (`node tools/voice/make_voice.mjs`). Or a set written as data: `tools/routes/README.md`.
 
 4. **Rules.** `node tools/centres/check_route.mjs <slug>-1`: length, the share on confirmed and likely roads,
    each challenge's kind and the known junction it is at, spacing, and the mix, against
@@ -29,10 +29,16 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    route driven with the right answers, with traffic (patterns 4 and 14) and with Skip ahead. A route's own moments
    (the cyclist close behind as the car moves off) can be checked in a test file of the centre's own.
 
-6. **Review.** `node tools/centres/review_sheet.mjs <ids> --out <dir>`: a page a route with what is said, what is right
-   and what is marked, next to what the map shows there; lines starting `??` are where they do not agree. Each different
-   marking is written once, in `sets.md`. Someone other than the builder reads them.
+6. **Ways.** Each prints what is wrong; `PART=1/4` splits it, `OUT=<file>` writes it down, `all` takes every route:
+   `WAYS=<ids> npx vitest run tests/unit/vehicleWays.test.ts` (no wheel off the road), `KERB=<ids> … kerbClear.test.ts`
+   (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),
+   `BRIDGES=<ids> … roadBridges.test.ts`, and `ARRIVALS=<ids> OUT=<file> … arrivals.test.ts` with
+   `python3 -I tools/centres/arrivals.py <file>` (road users come on time, and are in the picture).
 
-7. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the
+7. **Review.** `node tools/centres/review_sheet.mjs <ids> --out <dir>`: a page a route with what is said, what is right
+   and what is marked, next to what the map shows there; lines starting `??` are where they do not agree. Each different
+   marking is written once, in `sets.md`. Someone other than the builder reads them. `node tools/centres/word_checks.mjs
+   <ids|all>` looks for what reviewers kept finding by hand (its header lists the kinds): settle every line, or say why it is right.
+8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the
    repository (evidence files, ROUTES.md): nothing public names them (`public/legal/credits.html` has map and DVSA
    credits only).

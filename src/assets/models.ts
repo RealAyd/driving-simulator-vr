@@ -193,6 +193,7 @@ export class CarModel{
         }
     }
     if(lens)this.lenses.set(holder,lens);
+    this.paints.set(holder,paint);
     if(this.spec.glassShell)this.addGlassShell(holder);
     return holder;
   }
@@ -200,6 +201,18 @@ export class CarModel{
   /** A copy's own tail lamp lens material, if the model has tail lamp lenses. */
   lens(copy:TransformNode):StandardMaterial|null{return this.lenses.get(copy)??null}
   private readonly lenses=new WeakMap<TransformNode,StandardMaterial>();
+  private readonly paints=new WeakMap<TransformNode,StandardMaterial>();
+
+  /**
+   * Takes a copy away, with what was made for it alone: its paint, its tail lamp lens, its wheels' turning. All else it
+   * is drawn with, and every picture, is the model's, and goes on being every other copy's: thrown away with one copy
+   * (`dispose(false,true)`), every later one was drawn without (from a visit's second drive on: cars with no body,
+   * white windows and wheels).
+   */
+  release(copy:TransformNode):void{
+    this.paints.get(copy)?.dispose();this.lenses.get(copy)?.dispose();this.wheels.get(copy)?.group.dispose();
+    copy.dispose(false,false);
+  }
 
   /** The body paint (and the roof, where a model has one of its own). */
   private painted(material:string|undefined):boolean{return material===this.spec.paintMaterial||(!!material&&material===this.spec.roofMaterial)}

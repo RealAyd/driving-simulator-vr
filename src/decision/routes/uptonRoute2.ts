@@ -264,7 +264,7 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Ford Road, between Church Road and Hannay Close',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-15.7,-255.3),
+      instructAt:p(-75.1,-276.1),
       starts:[{actor:'cyclist',at:p(-15.7,-255.3),delay:0}],
       endAt:p(43.9,-250.7),
       selfCancel:false,

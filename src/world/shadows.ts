@@ -1,4 +1,4 @@
-import {Frustum,Matrix,type AbstractMesh,type DirectionalLight,type Scene,type TransformNode} from '../engine/babylon';
+import {Frustum,Matrix,Mesh,type AbstractMesh,type DirectionalLight,type Scene,type TransformNode} from '../engine/babylon';
 import {ShadowGenerator} from '@babylonjs/core/Lights/Shadows/shadowGenerator';
 import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent';
 import type {QualityProfile} from '../engine/quality';
@@ -38,6 +38,7 @@ function casts(mesh:AbstractMesh):boolean{
 
 export class SunShadows{
   private readonly generator:ShadowGenerator;
+  private readonly listed:Mesh;
   private sweep=0;
   private readonly texel:number;
   /** Parts that cast but never receive (the cockpit would otherwise sit in its own roof's shadow). */
@@ -64,8 +65,11 @@ export class SunShadows{
     map.refreshRate=0;
     // Only the casters inside the sun's box round the car (its view of the map): given every caster in the place, the
     // map drew the whole town (every house, tree and parked car near or far) each time it was redrawn.
-    // (The map's own list stays empty but present: Babylon sizes the sun's box only when the map has a list.)
-    map.renderList=[];
+    // (The map's own list is never drawn from, but holds one hidden mesh: Babylon takes a map whose list is empty for one
+    // with nothing in it, and shades nothing by it. It was empty, and no shadow of the sun was seen for three weeks.)
+    this.listed=new Mesh('shadow-map-list',scene);
+    this.listed.isVisible=false;
+    map.renderList=[this.listed];
     const planes=Frustum.GetPlanes(Matrix.Identity()),list:AbstractMesh[]=[];
     map.getCustomRenderList=()=>{
       Frustum.GetPlanesToRef(this.generator.getTransformMatrix(),planes);
@@ -112,7 +116,7 @@ export class SunShadows{
     return {mapSize:m?.getSize().width??0,casters:(m?.getCustomRenderList?.(0,[],0)??[]).length,everyFrames:EVERY};
   }
 
-  dispose():void{this.generator.dispose()}
+  dispose():void{this.generator.dispose();this.listed.dispose()}
 }
 
 /**

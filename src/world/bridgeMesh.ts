@@ -11,11 +11,12 @@ const PARAPET={thick:.3,edge:1} as const,RAIL={at:[.35,.7,1.05],high:.09,post:2.
 /** The bridges over the roads here (roadBridges.ts): the decks with their edges and parapets, the ramps and their banks. */
 export function bridgeMeshes(scene:Scene,location:Location):Array<{part:BridgePart;mesh:Mesh}>{
   const faces:Record<BridgePart,V3[][]>={road:[],grass:[],concrete:[],rail:[]};
-  /** A four-sided face, seen from the side `towards` points to. */
+  /** A four-sided face, seen from the side `towards` points to (the engine shows a face from the side its corners go
+   * clockwise round, right-handed: the side (b-a)x(d-a) points away from). */
   const face=(part:BridgePart,p:[V3,V3,V3,V3],towards:V3)=>{
     const [a,b,,d]=p,u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[d[0]-a[0],d[1]-a[1],d[2]-a[2]];
     const n=[u[1]!*v[2]!-u[2]!*v[1]!,u[2]!*v[0]!-u[0]!*v[2]!,u[0]!*v[1]!-u[1]!*v[0]!];
-    faces[part].push(n[0]!*towards[0]+n[1]!*towards[1]+n[2]!*towards[2]>0?p:[p[3],p[2],p[1],p[0]]);
+    faces[part].push(n[0]!*towards[0]+n[1]!*towards[1]+n[2]!*towards[2]<0?p:[p[3],p[2],p[1],p[0]]);
   };
   const at=(p:Vec2,y:number):V3=>[p.x,y,p.z];
   /** Along one edge from `a` to `b` (heights `ya`, `yb`), `out` pointing away from the road on top: the parapet. */

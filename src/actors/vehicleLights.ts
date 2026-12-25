@@ -282,6 +282,8 @@ export class VehicleLights{
       this.lens.emissiveColor.copyFrom(lens==='brake'?LENS.brake:lens==='tail'?LENS.tail:LENS.off);
     }
   }
+  /** Takes the lamps away, not the materials they are drawn with: those are every vehicle's (lampMaterials). */
+  dispose():void{for(const m of this.built.values())m?.dispose(false,false);this.built.clear()}
 }
 /** A model's own tail lamp lens: unlit (a little of its red in shadow), lit as a tail lamp, lit as a brake lamp. */
 const LENS={off:new Color3(.1,0,0),tail:new Color3(.6,.04,.02),brake:new Color3(1,.16,.1)};

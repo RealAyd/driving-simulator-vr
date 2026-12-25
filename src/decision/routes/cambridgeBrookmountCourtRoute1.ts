@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'science-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(423.3,172.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Milton Road. They are red.'}},
   'park-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-229.5,-180.6)},when:{actor:'mouth-pedestrian',at:p(-241,-188)},panel:'right',frame:{yaw:15,pitch:40,shift:-2},
-    state:'Waiting to turn left into the road to the west.'}},
+    state:'Waiting to turn left into the side road.'}},
   'hedges-drive-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-550.8,-234.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Kings Hedges Drive. They are red.'}}
 };
@@ -403,16 +403,16 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       id:'park-left',
       turn:'left',
       title:'Left turn, someone crossing the side road',
-      where:'Cambridge Science Park, left into the road to the west',
+      where:'Cambridge Science Park, left into the side road',
       instruction:'Take the next road on the left, please.',
       instructAt:p(-212.2,-123.6),
       starts:[{actor:'mouth-pedestrian',at:p(-212.2,-123.6),delay:0}],
       endAt:p(-273.3,-194.3),
       quiet:[{x:-236,z:-188,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-223.7,-151.2)},frame:{yaw:0,pitch:22},state:'On the Science Park road, the road to the west ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(-223.7,-151.2)},frame:{yaw:0,pitch:22},state:'On the Science Park road, the side road ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(-229.5,-180.6)},when:{actor:'mouth-pedestrian',at:p(-241,-188)},frame:{yaw:15,pitch:30},
-          state:'Waiting to turn left into the road to the west.'},
+          state:'Waiting to turn left into the side road.'},
         clear:{pause:{kind:'stop',at:p(-229.5,-180.6)},when:{actor:'mouth-pedestrian',at:p(-241,-195)},frame:{yaw:15,pitch:30},
           state:'Still waiting to turn left.'}
       },
@@ -424,7 +424,7 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left in good time for the road to the west.'}},
+              message:'Signal left in good time for the side road.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -437,28 +437,28 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
           neutral:['look-right','look-left'],
           rules:[
             {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
-              message:'The pedestrian was crossing the end of the road to the west. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+              message:'The pedestrian was crossing the end of the side road. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the pedestrian was crossing the end of the road to the west, and they have priority.'
+          explain:'Wait: the pedestrian was crossing the end of the side road, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior','look-right'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into the road to the west',
-              message:'Before you turn, look into the road to the west again: someone else may be about to cross, or a car coming out.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into the side road',
+              message:'Before you turn, look into the side road again: someone else may be about to cross, or a car coming out.'}},
             {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
               message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
-              message:'The pedestrian was across and the road to the west was clear: this was the time to turn.'}}
+              message:'The pedestrian was across and the side road was clear: this was the time to turn.'}}
           ],
           accepted:[['look-left','mirror-left','go'],['mirror-left','look-left','go'],['look-right','look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Look into the road to the west again and check the left mirror, then go: the pedestrian was across.'
+          explain:'Look into the side road again and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """wire.py <slug> <Name> <CONST> <camel> <colour> <listed:0|1> <out.json> [label]
-Adds the route to index.ts (import and list), the ahead-going keys to decision.test.ts, and, when listed, the button and the centre name."""
+Adds the route to index.ts (import and list), the ahead-going keys to decision.test.ts, and, when listed, its centre in content/sets/list.json and routeCentres.ts. Then: npm run sets."""
 import sys,json,re
 slug,name,const,camel,colour,listed,outf=sys.argv[1:8];label=sys.argv[8] if len(sys.argv)>8 else re.sub(r' \(.*\)','',name)
 rid=f'{slug}-1'
@@ -22,10 +22,8 @@ if listed=='1':
     key=slug if re.fullmatch(r'[a-z]+',slug) else f"'{slug}'"
     if f"{key}:'" not in s:
         s=re.sub(r"'\n\};",lambda m:f"',{key}:'{name}'\n}};",s,1);open(p,'w').write(s)
-    p='sim/index.html';s=open(p).read()
-    if f'data-decision-route="{rid}"' not in s:
-        m=re.search(r'\n( *<button class="choice" type="button" data-decision-route="swindon-1"[^\n]*)\n',s)
-        b=re.sub(r'--c:#[0-9a-f]+',f'--c:{colour}',m.group(1).replace('swindon-1',rid)).replace('Swindon',label)
-        m=list(re.finditer(r'\n *<button class="choice" type="button" data-decision-route=[^\n]*\n',s))[-1]
-        s=s[:m.end()]+b+'\n'+s[m.end():];open(p,'w').write(s)
+    p='content/sets/list.json';l=json.load(open(p))
+    if not any(c['centre']==slug for c in l):
+        l.append({'centre':slug,**({'name':label} if label!=name else {}),'colours':[colour]})
+        open(p,'w').write('[\n'+',\n'.join('  '+json.dumps(c,ensure_ascii=False) for c in l)+'\n]\n')
 print('wired',rid,'listed' if listed=='1' else 'unlisted','ahead',keys)

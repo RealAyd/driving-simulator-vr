@@ -513,6 +513,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
       const a=mouthLinePoint(m,row,l),b=mouthLinePoint(m,row,l+.6);
       paint(`${m.id}-gw-${row}-${l.toFixed(1)}`,.2,Math.hypot(b.x-a.x,b.z-a.z),{x:(a.x+b.x)/2,z:(a.z+b.z)/2},Math.atan2(b.x-a.x,-(b.z-a.z)),y,white);
     }
+    if(m.short)continue;
     const centre=(from+to)/2,apex=mouthLinePoint(m,9.75,centre),baseL=mouthPoint(m,6+m.skew*centre,centre-.7),baseR=mouthPoint(m,6+m.skew*centre,centre+.7);
     for(const [a,b] of [[apex,baseL],[apex,baseR],[baseL,baseR]] as const){
       const len=Math.hypot(b.x-a.x,b.z-a.z);

@@ -18,6 +18,8 @@ export interface Commit{
   direction:Direction;
   /** Lanes on the approach, in the car's direction. */
   lanes:number;
+  /** Straight over a roundabout by its first way out (firstExits.ts): a left signal misleads nobody, so it is right too. */
+  first?:boolean;
 }
 
 export interface CommitAnswer{lane:CommitLane|null;signal:CommitSignal}
@@ -32,7 +34,7 @@ export interface CommitVerdict{
 /** The kind of place a challenge is, and the way it goes, from its title ("Roundabout, right turn"); null where
  * there is no lane or signal to plan (a crossing, moving off, pulling up). The title's own words win; the challenge's
  * turn fills in where the title has none ("Leaving the test centre, mini-roundabout"). */
-export function commitFor(title:string,turn:'left'|'right'|undefined,lanes:number):Commit|null{
+export function commitFor(title:string,turn:'left'|'right'|undefined,lanes:number,first=false):Commit|null{
   const t=title.toLowerCase();
   const kind=/roundabout/.test(t)?'roundabout':/emerging|traffic lights|turn|crossroads/.test(t)?'junction':null;
   if(!kind||/pedestrian crossing at a roundabout|^pulling up|^moving off/.test(t))return null;
@@ -40,7 +42,7 @@ export function commitFor(title:string,turn:'left'|'right'|undefined,lanes:numbe
     :/\bleft\b|first exit/.test(t)?'left'
     :/\bright\b|(third|fourth|fifth|sixth) exit|all the way round/.test(t)?'right'
     :turn??null;
-  return direction?{kind,direction,lanes:Math.max(1,Math.round(lanes))}:null;
+  return direction?{kind,direction,lanes:Math.max(1,Math.round(lanes)),...(first&&kind==='roundabout'&&direction==='ahead'?{first}:{})}:null;
 }
 
 /** The lane and signal the Highway Code expects (lane null: one lane, not asked). */
@@ -62,6 +64,7 @@ export function commitReason(c:Commit):string{
   const lane=a.lane?`${SIDE[a.lane]} lane, `:'';
   if(c.kind==='roundabout'){
     if(c.direction==='left')return `${lane}signal left on the way in: you are taking the first exit.`;
+    if(c.first)return `${lane}no signal needed on the way in: there is no exit on the left before yours.`;
     if(c.direction==='ahead')return `${lane}no signal on the way in: signal left once you pass the exit before yours.`;
     return `${lane}signal right on the way in: your exit is past 12 o'clock. Signal left once you pass the exit before yours.`;
   }
@@ -76,7 +79,7 @@ const LANE_FAULT=(c:Commit):Fault=>({level:'minor',heading:'Positioning - lane d
 export function judgeCommit(c:Commit,answer:CommitAnswer):CommitVerdict{
   const right=rightAnswer(c);
   const lane=right.lane===null||answer.lane===right.lane;
-  const signal=answer.signal===right.signal;
+  const signal=answer.signal===right.signal||!!c.first&&answer.signal==='left';
   const faults:Fault[]=[];
   if(!lane)faults.push(LANE_FAULT(c));
   if(!signal){
