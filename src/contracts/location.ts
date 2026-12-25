@@ -96,7 +96,9 @@ export const CrossingSchema=z.object({
    * Zebra zig-zag markings: marks (about 2 m each) on each approach along both kerbs and the centre line,
    * interrupted at side-road mouths. 0 draws none. Their real length is rarely mapped: record its source.
    */
-  zigzagMarks:z.number().int().min(0).max(18).default(0)
+  zigzagMarks:z.number().int().min(0).max(18).default(0),
+  /** false: no stop lines of its own; the lights it belongs to have theirs (world/signalLines.ts). */
+  line:z.boolean().optional()
 }).strict();
 
 /**
@@ -125,7 +127,10 @@ export const SignalStopSchema=z.object({
   roadId:z.string(),
   along:z.number(),
   dir:z.union([z.literal(1),z.literal(-1)]),
-  line:z.boolean().default(true)
+  line:z.boolean().default(true),
+  /** Where the map has it, and others on the same way in, when they were made one (world/signalLines.ts);
+   * empty: the map has none. */
+  mapped:z.array(z.object({roadId:z.string(),along:z.number()}).strict()).optional()
 }).strict();
 export const SignalGroupSchema=z.object({
   id:z.string().regex(/^[a-z0-9-]+$/),

@@ -240,7 +240,7 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
     {
       id:'rookery-lights',
       turn:'left',
-      title:'Pedestrian crossing at the lights, left turn',
+      title:'Traffic lights, left turn, someone crossing',
       where:'Manor Road at the Birmingham New Road lights, left on to Birmingham New Road',
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-281.5,826.9),
@@ -252,8 +252,8 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-246,z:1018,radius:16},{x:-265,z:968,radius:18},{x:-226,z:1035,radius:18},{x:-262,z:1009,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-264.7,967.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Birmingham New Road lights on Manor Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-237.6,1024.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-240.3,1028.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-237.6,1024.7)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-240.3,1028.3)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },
       stages:[
         {
@@ -272,7 +272,7 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights at Birmingham New Road were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red with someone stepping on to the crossing. Speeding up to get through would put them at risk.'}},
+              message:'The lights were red with someone crossing Birmingham New Road. Speeding up to get through would put them at risk.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
@@ -285,12 +285,12 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           neutral:['look-right','look-left','mirror-interior'],
           rules:[
             {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red and the pedestrian was crossing in front of you. The examiner had to stop the car.'}},
+              message:'The lights were red and the pedestrian was crossing Birmingham New Road, where you were turning. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
+          explain:'Wait at the line: the lights were red and the pedestrian was crossing Birmingham New Road.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -298,13 +298,13 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           neutral:['mirror-interior','mirror-left'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
+              message:'Green means go only if the way is clear. Check both ways for anyone still crossing Birmingham New Road before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+              message:'The lights were green and Birmingham New Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across.'
+          explain:'Look right and left, then go: the lights were green and the pedestrian was across.'
         }
       ]
     },
@@ -505,7 +505,7 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
     {
       id:'manor-road-lights',
       turn:'left',
-      title:'Pedestrian crossing at the lights, left turn',
+      title:'Traffic lights, left turn, someone crossing',
       where:'Millfields Road at the Manor Road lights, left into Manor Road',
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-106.8,-199.6),
@@ -517,8 +517,8 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-301,z:-220,radius:16},{x:-242,z:-242,radius:18},{x:-304,z:-194,radius:18},{x:-300,z:-250,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-242.1,-242.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Manor Road lights on Millfields Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-269.2,-249.6)},lights:'red',when:{actor:'manor-pedestrian',at:p(-302.1,-219.9)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-269.2,-249.6)},lights:'red',when:{actor:'manor-pedestrian',at:p(-306.1,-220.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-269.2,-249.6)},lights:'red',when:{actor:'manor-pedestrian',at:p(-302.1,-219.9)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-269.2,-249.6)},lights:'red',when:{actor:'manor-pedestrian',at:p(-306.1,-220.3)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },
       stages:[
         {
@@ -537,7 +537,7 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights at Manor Road were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red with someone stepping on to the crossing. Speeding up to get through would put them at risk.'}},
+              message:'The lights were red with someone crossing Manor Road. Speeding up to get through would put them at risk.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
@@ -550,12 +550,12 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           neutral:['look-right','look-left','mirror-interior'],
           rules:[
             {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red and the pedestrian was crossing in front of you. The examiner had to stop the car.'}},
+              message:'The lights were red and the pedestrian was crossing Manor Road, where you were turning. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
+          explain:'Wait at the line: the lights were red and the pedestrian was crossing Manor Road.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -563,13 +563,13 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           neutral:['mirror-interior','mirror-left'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
+              message:'Green means go only if the way is clear. Check both ways for anyone still crossing Manor Road before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+              message:'The lights were green and Manor Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across.'
+          explain:'Look right and left, then go: the lights were green and the pedestrian was across.'
         }
       ]
     }

@@ -3,7 +3,7 @@ import {parseLocation,type Building,type Vec2} from '../../src/contracts';
 import {layoutTownscape,type TownBuilding} from '../../src/world/townscape';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import {planChurch} from '../../src/world/churches';
-import {buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../src/world/streetscapeMesh';
+import {boundaryGeometry,buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../src/world/streetscapeMesh';
 import {CAR_MODELS,fewerParked,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
 import {shopfrontVariant} from '../../src/assets/ukShopfronts';
 import {REGIONS,type RegionName} from '../../src/world/sceneryTextures';
@@ -275,12 +275,13 @@ describe('shop windows along a street',()=>{
   it('no two neighbours are alike, and nobody knows their trade: they show different things',()=>{
     const shops=row(()=>({}));
     shops.forEach((t,i)=>{const n=shops[i+1];if(n)expect(t.windows!.some(a=>n.windows!.some(b=>a.display===b.display)),t.id).toBe(false)});
-    expect(new Set(shops.flatMap(t=>t.windows!.map(w=>w.display))).size).toBeGreaterThan(5);
+    // (And none claims a trade: blinds, posters, a plain window.)
+    expect([...new Set(shops.flatMap(t=>t.windows!.map(w=>w.display)))].sort()).toEqual(['blinds','plain','posters']);
     const same=row(()=>({name:'Lush Hair Studio'}));
     same.forEach((t,i)=>{const n=same[i+1];if(n)expect(look(t.windows![0]!)).not.toBe(look(n.windows![0]!))});
   });
   it('show what the business sells',()=>{
-    for(const [name,business,kind] of [['Lush Hair Studio',undefined,'salon'],['Bella',"hairdresser",'salon'],['mydentist',undefined,'office'],['Boots',undefined,'shelves'],['The Flower Shop',undefined,'produce'],['Vodafone',undefined,'screens']] as const)
+    for(const [name,business,kind] of [['Lush Hair Studio',undefined,'salon'],['Bella',"hairdresser",'salon'],['mydentist',undefined,'office'],['Boots',undefined,'shelves'],['The Flower Shop',undefined,'produce'],['Vodafone',undefined,'screens'],['The Old Bank','pub','pub'],['The Garage','cafe','cafe'],['Smith & Sons','bank','bank'],[undefined,'post-office','bank']] as const)
       expect(row(()=>({name,...(business?{business}:{})}))[3]!.windows![0]!.display,name).toBe(kind);
   });
 });
@@ -530,5 +531,27 @@ describe('a school measured as tall as a tower',()=>{
     expect(righted([school()])[0]).toMatchObject({levels:3,height:9.6});
     expect(righted([school({heightSource:'map-levels'})])[0]!.levels).toBe(11);
     expect(righted([school(),{id:'tower',use:'office',levels:14,height:44,footprint:box(50,80,-60,-35)}])[0]!.levels).toBe(11);
+  });
+});
+
+it('a bank has one cash machine, whichever way round its window is',()=>{
+  const r=REGIONS.bank,machine=r.u0+(r.u1-r.u0)*.9;
+  for(let i=0;i<8;i++){
+    const g=buildingGeometry(drawn(place([{id:`bank-${i}`,use:'shop',business:'bank',footprint:box(0,16.5,-15,-5)}]))[0]!).detail,panes=new Set<number>();
+    for(let k=0;k<g.uvs.length;k+=8){const u=[0,2,4,6].map(n=>g.uvs[k+n]!),v=[1,3,5,7].map(n=>g.uvs[k+n]!);if(Math.min(...v)>=r.v0-1e-6&&Math.max(...v)<=r.v1+1e-6&&Math.max(...u)<=r.u1+1e-6&&Math.max(...u)>machine)panes.add(k)}
+    expect(panes.size).toBe(1);
+  }
+});
+
+describe('a fence the map has beside a road',()=>{
+  // (An island between two halves of a road, and gardens beyond the pavement.)
+  const l=place([{id:'far',footprint:box(-90,-80,-59,-51)}],{roads:[{id:'street',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},{id:'other',centreline:[{x:-200,z:12},{x:200,z:12}],lanes:{count:2,width:3},pavementWidth:0}],
+    boundaries:[{kind:'fence',height:1.4,line:[{x:0,z:6},{x:4,z:6.2}]},{kind:'fence',height:1.4,line:[{x:40,z:-4.4},{x:48,z:-4.4}]},{kind:'fence',height:1.4,line:[{x:60,z:-14},{x:68,z:-14}]},{kind:'wall',height:1,line:[{x:80,z:6},{x:84,z:6}]}]});
+  it('is a steel guard rail on an island or at the kerb, and a wooden one by a garden',()=>{
+    const strips=layoutTownscape(l)!.strips,at=(x:number)=>strips.find(s=>Math.abs(s.a.x-x)<1)!;
+    expect([0,40,60,80].map(x=>!!at(x).rail)).toEqual([true,true,false,false]);
+    const rail=boundaryGeometry(at(0)).detail,wood=boundaryGeometry(at(60)).detail;
+    expect(facesOf(rail,'boards')).toHaveLength(0);expect(facesOf(wood,'boards').length).toBeGreaterThan(0);
+    expect(Math.max(...heights(rail))).toBeLessThan(1.1);expect(rail.indices.length/3).toBeLessThan(200);
   });
 });
