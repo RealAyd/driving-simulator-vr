@@ -28,6 +28,16 @@ export function laneGates(place:Location,route:DecisionRoute){
   });
 }
 
+const gated=new WeakMap<DecisionRoute,ReturnType<typeof laneGates>>();
+/** The lane the car takes at the line a scenario is about: the outside one on either side, or one between; null where the road
+ * has one lane, or no line is near. */
+export function laneTaken(place:Location,route:DecisionRoute,c:DecisionRoute['challenges'][number]):'left'|'right'|'middle'|null{
+  const gates=gated.get(route)??gated.set(route,laneGates(place,route)).get(route)!,at=c.place[c.stages.at(-1)!.id]!.pause.at;
+  const far=(a:Vec2,b:Vec2)=>Math.hypot(a.x-b.x,a.z-b.z);
+  const g=gates.filter(q=>q.line&&far(q,at)<TOLD_AT_LINE&&far(q,c.endAt)<far(at,c.endAt)).sort((a,b)=>far(a,at)-far(b,at))[0];
+  return !g||g.lanes<2?null:g.lane===1?'left':g.lane===g.lanes?'right':'middle';
+}
+
 /** The lane the car drives on a decision route: planned through the route's points on the place's roads (its
  * roundabouts prepared), as a mock test route is. Null when the points cannot be reached in that order. */
 export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Vec2[]|null{

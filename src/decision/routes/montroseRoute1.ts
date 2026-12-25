@@ -47,7 +47,7 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Montrose: Basin View and Wharf Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-33.5,z:-25.7,headingDeg:63},
   through:pts([[-10,-16],[-61,23],[-121,4],[-202,-22],[-315,3],[-395,-20],[-452,-87],[-644,-88],[-795,-123],[-778,-209],[-708,-444],[-583,-659],[-576,-713],[-588,-802],[-630,-897],[-661,-1058],[-638,-1201],[-631,-1197],[-661,-1058],[-630,-897],[-588,-802],[-566,-712],[-540,-616],[-487,-584],[-439,-533],[-448,-445],[-369,-338],[-311,-184],[-290,-73],[-202,-22],[-50,-65],[41,-50],[21,16],[-21,-32]]),
-  shifts:[{from:p(-617.3,-1217.6),to:p(-619.6,-1211.1),left:-0.9},{from:p(-450.2,-415.3),to:p(-448.2,-413.3),left:-0.35},{from:p(-128.5,-21.5),to:p(-125.6,-21.4),left:-0.35},{from:p(-571.4,-79.3),to:p(-596.3,-81.0),left:0.5}],
+  shifts:[{from:p(-450.2,-415.3),to:p(-448.2,-413.3),left:-0.35},{from:p(-128.5,-21.5),to:p(-125.6,-21.4),left:-0.35},{from:p(-571.4,-79.3),to:p(-596.3,-81.0),left:0.5}],
   actors:[
     {id:'ferry-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(FERRY_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

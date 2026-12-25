@@ -317,18 +317,25 @@ export function mouthLane(m:Pick<JunctionMouth,'road'|'dir'>):[number,number]{
   return m.road.oneway?[-half,half]:[dividerOf(m.road)*m.dir,half];
 }
 
+/** A triangle comes this much nearer its line at most, where there is no room for it further back (metres). */
+const TRIANGLE_NEARER=4;
 /** The triangles before the line, one in each lane (its point, then its base), where the road has room for them: not out
  * on a road it crosses or starts from. */
 export function mouthTriangles(location:Location,m:JunctionMouth):Array<[Vec2&{dir:Vec2},Vec2,Vec2]>{
   const end=m.road.centreline.at(-1)!,long=sampleRoad(m.road,end.x,end.z).along;
   return mouthLanes(m).flatMap(lane=>{
-    const back=mouthLineBack(m,lane),tip=m.lineAlong-m.dir*(9.75+back),apex=mouthPoint(m,9.75+back,lane);
-    if(tip<-2||tip>long+2||location.roads.some(o=>{
-      if(o===m.road||!nearRoad(o,apex.x,apex.z,roadHalfWidth(o)))return false;
-      const s=sampleRoad(o,apex.x,apex.z);
-      return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*apex.dir.x+s.direction.z*apex.dir.z)<ALONGSIDE;
-    }))return [];
-    return [[apex,mouthPoint(m,6+back,lane-.7),mouthPoint(m,6+back,lane+.7)] as [Vec2&{dir:Vec2},Vec2,Vec2]];
+    const back=mouthLineBack(m,lane);
+    // (Nearer the line where its usual place is out on another road, as the way out beside a short way in: each lane has its own.)
+    for(let nearer=0;nearer<=TRIANGLE_NEARER;nearer+=.5){
+      const from=9.75+back-nearer,tip=m.lineAlong-m.dir*from,apex=mouthPoint(m,from,lane);
+      if(tip<-2||tip>long+2||location.roads.some(o=>{
+        if(o===m.road||!nearRoad(o,apex.x,apex.z,roadHalfWidth(o)))return false;
+        const s=sampleRoad(o,apex.x,apex.z);
+        return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*apex.dir.x+s.direction.z*apex.dir.z)<ALONGSIDE;
+      }))continue;
+      return [[apex,mouthPoint(m,from-3.75,lane-.7),mouthPoint(m,from-3.75,lane+.7)] as [Vec2&{dir:Vec2},Vec2,Vec2]];
+    }
+    return [];
   });
 }
 

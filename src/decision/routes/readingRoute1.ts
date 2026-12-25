@@ -52,7 +52,7 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the Whitley Wood Lane roundabout, Whitley Wood Lane north-west, and back along Imperial Way.
   through:pts([[-302.1,208.3],[-162.2,-29],[99.8,-297.9],[540,50],[150,510],[-60,290],[-300.5,211],[-440,300]]),
   // Pulled in to the kerb on Whitley Wood Lane (room for the cyclist to pass).
-  shifts:[{from:p(53.6,460.8),to:p(30.9,441.1),left:0.5},{from:p(251.8,583.5),to:p(246.4,606.1),left:.5}],
+  shifts:[{from:p(53.6,460.8),to:p(30.9,441.1),left:0.5}],
   actors:[
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:10,path:pts(ONCOMING_CAR)},

@@ -164,7 +164,7 @@ import type {DecisionRoute} from '../decision/route';
 import {findSet,listedSets,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
 import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
-import {approachLanes,decisionPath,junctionDiscs,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
+import {approachLanes,decisionPath,junctionDiscs,laneTaken,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
 import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
@@ -3409,7 +3409,10 @@ export async function boot():Promise<void>{
     commitFor:at=>{
       if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
       const first=at.challenge.place[at.challenge.stages[0]!.id]!.pause.at;
-      return commitFor(at.challenge.title,at.challenge.turn,at.challenge.lanes??approachLanes(place,decision.runner.path,first),FIRST_EXITS.has(`${decision.route.id}/${at.challenge.id}`));
+      const taken=laneTaken(place,decision.route,at.challenge),lanes=at.challenge.lanes??approachLanes(place,decision.runner.path,first);
+      // (In a lane between two, by the map's arrows: neither the left nor the right is the answer, so it is not asked.)
+      const commit=commitFor(at.challenge.title,at.challenge.turn,taken==='middle'?1:lanes,FIRST_EXITS.has(`${decision.route.id}/${at.challenge.id}`));
+      return commit&&(taken==='left'||taken==='right')?{...commit,lane:taken}:commit;
     },
     commit:(c,answer)=>{
       // (The plan only: the signal goes on when it is chosen among the stage's actions, after the mirrors.)

@@ -59,15 +59,10 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   // Wellington Road east to the test centre crossroads, Wellington Park, the roundabout, and the way back in.
   through:pts([[-31.1,580.0],[-129.9,576.9],[-206.4,483.4],[-184.6,464.7],[336.9,-202.1],[527.7,-462.2],[580.4,-526.2],[529.5,-588.7],[418.9,-594.9],[219.9,-629.5],[-78.7,-424.8],[-93.8,-375.7],[-130.6,-300.3],[-327.6,38.5],[-589.5,340.3],[-583.0,478.2],[-409.6,508.5],[-206.4,483.4],[-129.9,576.9],[-0.5,539.7],[24.2,507.2]]),
   shifts:[
-    // Round the small Wellington Park roundabout to the third exit: kept in from the kerb on the way off (the car ran
-    // wide on to the pavement there).
-    {from:p(-66.1,634.8),to:p(-73.4,626.3),left:-1.4},
     {from:p(-76.1,613),to:p(-82.4,608),left:.6},
     // Back in to the roundabout from Wellington Park: out from the bollard on its splitter (with traffic, waiting at
     // the line, the car touched it).
     {from:p(-79.3,607.4),to:p(-73.9,611.8),left:.35},
-    // Right into Wellington Park at the lights: round the corner of the middle island, not across it.
-    {from:p(-218.8,487.6),to:p(-209.6,485.3),left:1.1},
     // Parkway's splitter islands at the Fourth Avenue roundabout (in and out) and the Third Avenue roundabout (in): out
     // from the bollards on their noses.
     {from:p(-162.9,-225.3),to:p(-163.9,-210.6),left:.8},

@@ -18,6 +18,8 @@ export interface Commit{
   direction:Direction;
   /** Lanes on the approach, in the car's direction. */
   lanes:number;
+  /** The lane the car takes there, where the map's arrows are why it is not the usual one (roadLanes.ts). */
+  lane?:CommitLane;
   /** Straight over a roundabout by its first way out (firstExits.ts): a left signal misleads nobody, so it is right too. */
   first?:boolean;
 }
@@ -47,7 +49,7 @@ export function commitFor(title:string,turn:'left'|'right'|undefined,lanes:numbe
 
 /** The lane and signal the Highway Code expects (lane null: one lane, not asked). */
 export function rightAnswer(c:Commit):CommitAnswer{
-  return {lane:c.lanes<2?null:c.direction==='right'?'right':'left',signal:c.direction==='ahead'?'none':c.direction};
+  return {lane:c.lanes<2?null:c.lane??(c.direction==='right'?'right':'left'),signal:c.direction==='ahead'?'none':c.direction};
 }
 
 /** The question, after the examiner's direction. */

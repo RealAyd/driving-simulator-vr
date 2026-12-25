@@ -57,7 +57,7 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
   // Lambourne Crescent to the finish.
   through:pts([[-59,200],[-150,-87],[-330,-140],[-200,-247],[200,-360],[360,-345],[480,-230],[400,-143],[0,-89],[-59,150],[-110,348],[-90,414]]),
   // 1 m left into the Heol Hir roundabout (the line touched the keep-left bollard at the island's nose); 1.2 m left through the Station Road / Fidlas Road junction (as planned, the line ran over the pavement at the island, and by the street name's post); and pulled in to the kerb on Fidlas Road (room for the cyclist to pass).
-  shifts:[{from:p(71.6,-344.3),to:p(79.7,-350),left:1},{from:p(302,-415),to:p(316,-413),left:1.2},{from:p(365.9,-342.4),to:p(373.8,-328.5),left:0.5}],
+  shifts:[{from:p(302,-415),to:p(316,-413),left:1.2},{from:p(365.9,-342.4),to:p(373.8,-328.5),left:0.5}],
   actors:[
     {id:'parc-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PARC_CAR)},
     {id:'avenue-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(AVENUE_CAR)},

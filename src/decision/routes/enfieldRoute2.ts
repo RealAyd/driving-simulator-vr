@@ -53,11 +53,8 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Road south, Mollison Avenue east, the Mollison Avenue roundabout, and Solar Way into the test centre's way in.
   through:pts([[377,531],[-100,459],[-540,300],[-513,135],[-300,-25],[-215,-150],[-100,-245],[150,-237],[300,-77],[430,11],[533,-10],[524,-134],[400,-255],[148,-230],[-150,-237],[-420,-1],[-513,135],[-526,240],[-300,454],[200,454],[377,531],[445.1,618]]),
   shifts:[
-    // Through the Bullsmoor Lane lights on to Hertford Road north, kept off the kerb on the right where the two halves join.
-    {from:p(-553.4,370.5),to:p(-548.9,354.7),left:1},
     // Through the Britannia Road lights, kept off the corner of the island on the right past the second stop line.
-    // (Past it the eastbound carriageway is one lane, its middle 2 m north of the planned line: kept to that lane.)
-    {from:p(151.2,-236.9),to:p(166,-237.5),left:1.2},{from:p(178,-239),to:p(190,-238),left:2.8},
+    {from:p(151.2,-236.9),to:p(166,-237.5),left:1.2},
     // Pulled in to the kerb on Longcroft Drive (its cars are parked on the other side: room for the cyclist to pass).
     {from:p(337.9,10.8),to:p(367.7,11.8),left:.4},
     // Wide of the corner coming back off Solar Way into the test centre's way in (a sharp left turn; as route 1).

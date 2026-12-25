@@ -45,7 +45,7 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Sunderland: Castletown Way and Wessington Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:189.7,z:-141.4,headingDeg:85},
   through:pts([[-100,205],[200,100],[366,20],[388,-240],[174,-235],[115,-190]]),
-  shifts:[{from:p(-18.8,48.1),to:p(-43.4,52.4),left:.5},{from:p(326.3,76.0),to:p(336.3,75.6),left:1.8}],
+  shifts:[{from:p(-18.8,48.1),to:p(-43.4,52.4),left:.5}],
   actors:[
     {id:'riverbank-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RIVERBANK_RIGHT_CAR)},
     {id:'castletown-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CASTLETOWN_PEDESTRIAN)},

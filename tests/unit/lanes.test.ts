@@ -1,0 +1,116 @@
+import {describe,expect,it} from 'vitest';
+import {parseLocation,type Location,type Vec2} from '../../src/contracts';
+import {decisionPath,laneGates,routeBlocks} from '../../src/decision/plan';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import {linesOn,Way} from '../../src/decision/stopLines';
+import {junctionMouths,mouthTriangles} from '../../src/world/junctionControls';
+import {pointAtAlong,roadHalfWidth,sampleRoad} from '../../src/world/roadGeometry';
+import {dividerOf,giveLanes,laneMiddle,lanesEach,lanesFor,lanesOn} from '../../src/world/roadLanes';
+import {Traffic} from '../../src/actors/traffic';
+import {TrafficSignals} from '../../src/world/trafficSignals';
+import {centralReservations} from '../../src/world/dualCarriageway';
+import {prepareRoundabouts} from '../../src/world/roundabouts';
+import {settleSpawn} from '../../src/world/settleSpawn';
+import roadLanes from '../../content/roadLanes.json';
+
+const node=(m:string)=>import(/* @vite-ignore */ m);
+const places=new Map<string,Promise<{place:Location;path:Vec2[]}>>(),route=(id:string)=>ALL_ROUTES.find(r=>r.id===id)!;
+/** A route's roads and lines (no houses or parked cars: the lanes do not turn on them), and its car's way. */
+const roadsOf=(id:string)=>places.get(id)??places.set(id,(async()=>{
+  const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs'),r=route(id);
+  const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${r.scene}.json.gz`)).toString()).location);
+  giveLanes(place,roadLanes);place.blocks.push(...routeBlocks(r));prepareRoundabouts(place);centralReservations(place);settleSpawn(place);
+  return {place,path:decisionPath(place,r)!};
+})()).get(id)!;
+/** The lane the car is in 6 m before the line nearest a point, of how many; and how far it is from the middle of it (metres). */
+async function laneBefore(id:string,x:number,z:number){
+  const {place,path}=await roadsOf(id),way=new Way(path),line=linesOn(place,way).map(l=>({l,d:Math.hypot(way.at(l.s).x-x,way.at(l.s).z-z)})).sort((a,b)=>a.d-b.d)[0]!.l;
+  const p=way.at(line.s-6),f=way.dir(line.s-6);
+  const on=place.roads.map(road=>({road,k:sampleRoad(road,p.x,p.z)})).filter(({road,k})=>k.distance<roadHalfWidth(road)&&Math.abs(k.direction.x*f.x+k.direction.z*f.z)>.9).sort((a,b)=>a.k.distance-b.k.distance)[0]!;
+  const dir=on.k.direction.x*f.x+on.k.direction.z*f.z>0?1:-1,left=-on.k.lateral*dir,lanes=lanesOn(on.road,dir);
+  const off=Array.from({length:lanes},(_,i)=>Math.abs(left-laneMiddle(on.road,dir,i+1))),lane=off.indexOf(Math.min(...off))+1;
+  return {lane,lanes,off:Math.min(...off)};
+}
+
+describe('the lane the learner\'s car is in at a line',()=>{
+  // (Up to .6 m from the middle of a lane 3.3 m wide or more: the whole car between its lines.)
+  it.each([
+    ['the left-hand one straight on at a roundabout','brentwood-3',12.7,6.1,1,2],
+    ['the left-hand one of three for the first exit','chesterfield-1',333.2,-210.1,1,3],
+    ['the left-hand one of three, as its words say','swindon-1',-80.6,882.9,1,3],
+    ['the right-hand one for a right turn at lights','ashford-kent-1',420.2,539,2,2],
+    ['the one the map\'s arrow gives','kendal-oxenholme-road-1',-255,-141,1,2]
+  ] as const)('%s: %s',async(_,id,x,z,lane,lanes)=>{
+    const at=await laneBefore(id,x,z);
+    expect({lane:at.lane,lanes:at.lanes}).toEqual({lane,lanes});
+    expect(at.off).toBeLessThan(.6);
+  },60000);
+
+  it('goes by what the scenario\'s title says at its roundabout, which is what is marked',async()=>{
+    const {place}=await roadsOf('darlington-1'),gate=laneGates(place,route('darlington-1')).filter(g=>Math.hypot(g.x+191,g.z+333)<12)[0]!;
+    expect(gate.points).toBe('ahead');
+    expect(gate.lane).toBe(1);
+  },60000);
+
+  it('is across before the queue at the line, gently, where the road is long enough',async()=>{
+    // (Bury St Edmunds, Parkway South: 100 m of two lanes to a roundabout, third exit.)
+    const {place,path}=await roadsOf('bury-st-edmunds-1'),way=new Way(path),gate=laneGates(place,route('bury-st-edmunds-1')).find(g=>g.line&&g.lane===2&&g.lanes===2&&/^parkway-south/.test(g.road.id)&&g.s-g.from<26)!;
+    expect(gate).toBeTruthy();
+    const line=linesOn(place,way).find(l=>Math.hypot(way.at(l.s).x-gate.x,way.at(l.s).z-gate.z)<6)!;
+    const across=(s:number)=>{const p=way.at(s),k=sampleRoad(gate.road,p.x,p.z);return k.lateral*gate.dir};
+    expect(Math.abs(across(line.s-20)-across(line.s-6))).toBeLessThan(.3);
+    for(let s=line.s-80;s<line.s-10;s+=4)expect(Math.abs(across(s+4)-across(s))/4).toBeLessThan(1/13);
+  },60000);
+});
+
+describe('the lanes each way',()=>{
+  it('are the map\'s: on a road of three the line between the two ways is not in the middle',async()=>{
+    const {place}=await roadsOf('kings-lynn-2'),road=place.roads.find(r=>r.id==='hansa-road-533908686')!;
+    expect(lanesEach(road)).toMatchObject({ahead:1,back:2});
+    // (One lane to the left of it, two to the right.)
+    expect(dividerOf(road)).toBeCloseTo(road.lanes.width/2);
+    expect(lanesFor(road,-1,'left')).toEqual([1]);
+    expect(lanesFor(road,-1,'ahead')).toEqual([2]);
+  },60000);
+
+  it('each have a give way triangle, and a stop line across all of them',async()=>{
+    const {place}=await roadsOf('bishopbriggs-1'),mouth=junctionMouths(place).find(m=>m.road.id==='crosshill-road-1221577804')!;
+    const tips=mouthTriangles(place,mouth).map(([tip])=>{const k=sampleRoad(mouth.road,tip.x,tip.z);return -k.lateral*mouth.dir});
+    const middles=[2,1].map(n=>laneMiddle(mouth.road,mouth.dir,n));
+    expect(tips).toHaveLength(2);
+    tips.sort((a,b)=>a-b).forEach((t,i)=>expect(t).toBeCloseTo(middles[i]!,0));
+    const lit=(await roadsOf('kings-lynn-2')).place,stops=new TrafficSignals(lit).stops.filter(s=>!s.road.oneway&&lanesOn(s.road,s.dir)>1);
+    expect(stops.length).toBeGreaterThan(0);
+    for(const s of stops)for(let n=1;n<=lanesOn(s.road,s.dir);n++){
+      // (Every lane's middle is near enough the stop to be held by its lights.)
+      const p=pointAtAlong(s.road,s.along),d={x:p.direction.x*s.dir,z:p.direction.z*s.dir},left=laneMiddle(s.road,s.dir,n);
+      expect(Math.hypot(p.x+d.z*left-s.lane.x,p.z-d.x*left-s.lane.z)).toBeLessThan(s.reach);
+    }
+  },60000);
+});
+
+describe('the other cars',()=>{
+  it('stand and drive in the lane for where they go next',async()=>{
+    // (Swindon: roundabouts with two and three lanes in. The learner stands at Tewkesbury Cross's line.)
+    const {place}=await roadsOf('swindon-1'),lights=new TrafficSignals(place);
+    const at={x:-82.8,y:0,z:881.1},traffic=new Traffic(place,{count:24,buses:0,cycles:0,parked:[],learner:()=>({pose:{position:at,heading:128*Math.PI/180},speed:0}),signals:()=>lights.stops,range:180,seed:3} as ConstructorParameters<typeof Traffic>[1]);
+    traffic.reset();
+    type Driven={car:{visible:boolean;pose:{position:{x:number;z:number}}};s:number;lat:number;leg:{road:Location['roads'][number]|null;dir:1|-1;lengths:number[];lane:number;laneFor?:unknown};upcoming?:unknown};
+    const drivers=()=>(traffic as unknown as {drivers:Driven[]}).drivers,seen={middle:0,between:0},lanes=new Set<number>();
+    for(let t=0;t<120;t+=1/30){
+      lights.fixedUpdate(1/30);traffic.fixedUpdate(1/30);
+      if(Math.round(t*30)%15)continue;
+      for(const d of drivers()){
+        const {road,dir}=d.leg,left=d.leg.lengths.at(-1)!-d.s;
+        // (Not one going round the learner, which stands there the whole time.)
+        if(!d.car.visible||!road||lanesOn(road,dir)<2||left>9||left<2||Math.hypot(d.car.pose.position.x-at.x,d.car.pose.position.z-at.z)<15)continue;
+        const off=Array.from({length:lanesOn(road,dir)},(_,i)=>Math.abs(d.lat-laneMiddle(road,dir,i+1))),near=Math.min(...off);
+        if(near<.6)seen.middle++;else seen.between++;
+        lanes.add(off.indexOf(near)+1);
+      }
+    }
+    expect(seen.middle).toBeGreaterThan(20);
+    expect(seen.between/(seen.middle+seen.between)).toBeLessThan(.1);
+    expect(lanes.size).toBeGreaterThan(1);
+  },120000);
+});

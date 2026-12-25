@@ -49,7 +49,7 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'High Wycombe, John Hall Way, Cressex Road and Marlow Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:51.7,z:-30,headingDeg:325},
   through:pts([[44.8,-39.8],[10,-71.6],[-20.1,-84.6],[-52.7,-88.9],[-92.8,-81.4],[-121.2,-70.1],[-156.6,-54.1],[-219.7,-30],[-325.1,-9.1],[-447.6,-15.2],[-531.3,-32.4],[-549.9,-144.2],[-534.8,-273.4],[-459.7,-335.5],[-320.3,-331.6],[-181.9,-316],[-44.8,-290],[92.2,-264],[170.2,-262.9],[195.5,-316.7],[258.3,-410.4],[324.3,-479.9],[383.2,-540.8],[485.4,-558.7],[573.5,-555.4],[611.8,-577.1],[649.2,-590.9],[644,-548.3],[583.1,-425.3],[520.6,-298.7],[486.8,-246],[403.2,-158.6],[315.5,-102.8],[290.7,-89.7],[217.6,-51.6]]),
-  shifts:[{from:p(224.4,-373.2),to:p(239.8,-392.8),left:2}],
+  shifts:[{from:p(224.4,-373.2),to:p(239.8,-392.8),left:.5}],
   actors:[
     {id:'holmers-farm-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(HOLMERS_FARM_ROUNDABOUT_CAR)},
     {id:'cressex-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CRESSEX_ZEBRA_PEDESTRIAN)},

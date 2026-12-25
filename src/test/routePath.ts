@@ -153,12 +153,14 @@ export function planLanes(legs:readonly RouteLeg[],minis:readonly MiniRoundabout
   for(const l of long)start.push(start.at(-1)!+l);
   const dirAt=(l:RouteLeg,along:number)=>{const d=pointAtAlong(l.road,along).direction;return {x:d.x*l.dir,z:d.z*l.dir}};
   const turnTo=(i:number)=>{const l=legs[i],n=legs[i+1];if(!l||!n)return null;const a=dirAt(l,l.to),b=dirAt(n,n.from);return Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z)};
+  const ringed=legs.map(()=>false);
   const joins=legs.map((leg,i):{move:Move;points:Move}|null=>{
     const next=legs[i+1];
     if(!next)return null;
     const end=pointAtAlong(leg.road,leg.to),begin=pointAtAlong(next.road,next.from),a=dirAt(leg,leg.to),b=dirAt(next,next.from);
     const m=miniBetween(minis,end,begin),ring=m&&ringLanes(m);
     if(ring){
+      ringed[i]=true;
       const round=ringAhead(ring,project(ring,end).along,project(ring,begin).along);
       // (The way out beside the way in, on its left: the first exit, not all the way round. A small roundabout's first
       // exit leaves within a few metres of the way on.)
@@ -192,7 +194,7 @@ export function planLanes(legs:readonly RouteLeg[],minis:readonly MiniRoundabout
     if(join&&!(here.length&&end-at.at(-1)!<LINE_OF))here.push({leg:i,s:start[i]!+end,...join,line:false});
     return here;
   }).map(g=>{
-    const l=legs[g.leg]!,by=g.line&&g.move==='ahead'?told?.(pointAtAlong(l.road,l.from+(g.s-start[g.leg]!)*l.dir)):undefined;
+    const l=legs[g.leg]!,by=g.line&&!ringed[g.leg]?told?.(pointAtAlong(l.road,l.from+(g.s-start[g.leg]!)*l.dir)):undefined;
     return by?{...g,move:by,points:by}:g;
   }).map(g=>({...g,right:false,from:0,lane:1,lanes:Math.max(1,lanesOn(legs[g.leg]!.road,legs[g.leg]!.dir))}));
   for(let k=gates.length-1;k>=0;k--){

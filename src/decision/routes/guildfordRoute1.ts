@@ -55,7 +55,7 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Woking Road's splitter on the way in. The first exit, a tight corner off the ring: kept 0.6 m right on the way off (the car's
   // body crossed the pavement's edge on the inside of the exit; more, and it touches the bollard on Woodlands Road's
   // splitter; begun sooner, the bollard on Woking Road's).
-  shifts:[{from:p(-279.2,-280.2),to:p(-280.3,-274.3),left:.5},{from:p(-268.2,-258.5),to:p(-263.2,-255.9),left:-.6},
+  shifts:[{from:p(-268.2,-258.5),to:p(-263.2,-255.9),left:-.6},
     // Pulled in to the kerb on Old Farm Road (no cars parked on that side there: room for the cyclist to pass).
     {from:p(-23.6,62.5),to:p(-46,73.5),left:.5},
     // Waiting to turn right into the test centre: kept 0.5 m left (Moorfield Road is 6 m wide; the black car coming the

@@ -45,7 +45,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Maidstone: Loose Road and Armstrong Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:39.7,z:455,headingDeg:2},
   through:pts([[200,292],[270,120],[210,-45],[40,-70],[-78,-150],[30,-230],[160,-150],[270,120],[200,292],[42,425]]),
-  shifts:[{from:p(300.5,251.2),to:p(198.5,-60.7),left:3.6},{from:p(231.4,34.9),to:p(224.7,10.9),left:.5}],
+  shifts:[{from:p(231.4,34.9),to:p(224.7,10.9),left:.5}],
   actors:[
     {id:'armstrong-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ARMSTRONG_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
