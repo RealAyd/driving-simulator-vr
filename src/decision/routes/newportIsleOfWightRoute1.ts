@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'dodnor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-48.4,-401.3)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Monks Brook, at the edge of Dodnor Lane.'}},
-  'medina-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-213.5,11)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'medina-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-214.1,8.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Parkhurst Road. They are red.'}},
   'daish-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-153.7,-146.5)},when:{actor:'daish-mini-car',at:p(-154.9,-168.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -46,7 +46,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
   start:{x:10,z:-521,headingDeg:75},
   through:pts([[60,-495],[30,-430],[0,-405],[-120,-250],[-190,-60],[-224,36],[-150,213],[40,460],[186,553],[170,514],[158,440],[142,330],[200,130],[250,-60],[150,-110],[-60,-145],[-110,-260],[-50,-395],[0,-407],[60,-497],[20,-519]]),
   // (Along Parkhurst Road to the lights, in the left-hand of its three lanes for the left turn.)
-  shifts:[{from:p(-206,7.2),to:p(-223.7,12.3),left:2.6},{from:p(-195.7,-61.3),to:p(-201.2,-40.0),left:0.3},{from:p(-200.4,-26.2),to:p(-198.6,-22.7),left:0.75},{from:p(216.8,62.1),to:p(220.4,53.9),left:0.47},{from:p(228.9,15.0),to:p(228.9,15.0),left:-1.1},{from:p(236.3,11.1),to:p(238.4,5.5),left:0.9},{from:p(62.2,-485.7),to:p(62.3,-493.7),left:-0.5},{from:p(139.3,274.3),to:p(142.1,249.4),left:0.5}],
+  shifts:[{from:p(-195.7,-61.3),to:p(-201.2,-40.0),left:0.3},{from:p(-200.4,-26.2),to:p(-198.6,-22.7),left:0.75},{from:p(216.8,62.1),to:p(220.4,53.9),left:0.47},{from:p(228.9,15.0),to:p(228.9,15.0),left:-1.1},{from:p(236.3,11.1),to:p(238.4,5.5),left:0.9},{from:p(62.2,-485.7),to:p(62.3,-493.7),left:-0.5},{from:p(139.3,274.3),to:p(142.1,249.4),left:0.5}],
   actors:[
     {id:'dodnor-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DODNOR_LEFT_CAR)},
     {id:'river-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(RIVER_PEDESTRIAN)},
@@ -132,7 +132,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       endAt:p(-241.1,56.0),
       quiet:[{x:-279,z:27,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-213.5,11)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Parkhurst Road.'},
+        approach:{pause:{kind:'moving',at:p(-214.1,8.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Parkhurst Road.'},
         line:{pause:{kind:'stop',at:p(-238.4,30.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-238.4,30.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

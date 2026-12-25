@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Wellington Road roundabout.'}},
   'a956-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-185,-15.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Coming up to the A956 lights on Wellington Road. They are red.'}},
-  'charleston-north-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(250.7,-877.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'charleston-north-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(247.7,-879.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Charleston Road North lights on the A956. They are red.'}},
   'charleston-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(363.3,45.4)},when:{actor:'zebra-pedestrian',at:p(378.1,70.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Charleston Road, the zebra crossing just ahead.'}},
@@ -154,8 +154,8 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:-218,z:-60,radius:24},{x:-250,z:-40,radius:22},{x:-190,z:-90,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-185,-15.2)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the A956 lights on Wellington Road. They are red.'},
-        line:{pause:{kind:'stop',at:p(-208.7,-44.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-208.7,-44.9)},lights:'red',frame:{yaw:20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-207.4,-45.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-207.4,-45.9)},lights:'red',frame:{yaw:20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -215,7 +215,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       // The crossroads, the A956 coming the other way, and Charleston Road North, where the car goes.
       quiet:[{x:288,z:-941,radius:26},{x:310,z:-975,radius:22},{x:320,z:-920,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(250.7,-877.6)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Charleston Road North lights on the A956. They are red.'},
+        approach:{pause:{kind:'moving',at:p(247.7,-879.9)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Charleston Road North lights on the A956. They are red.'},
         line:{pause:{kind:'stop',at:p(279.7,-928)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(279.7,-928)},lights:'red',frame:{yaw:20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

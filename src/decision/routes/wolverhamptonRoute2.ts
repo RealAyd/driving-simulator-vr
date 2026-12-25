@@ -34,9 +34,9 @@ void PED_HORN;void HORN;void WRONG_LEFT;void WRONG_RIGHT;void SPEED_UP;void MIRR
 const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-295.5,58.0)},when:{actor:'spring-car',at:p(-291.4,86.1)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the estate road, at the edge of Spring Road.'}},
-  'parkfield-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-304.5,-221.5)},lights:'red',when:{actor:'parkfield-pedestrian',at:p(-309.8,-258.4)},frame:{yaw:0,pitch:52,shift:-6},
+  'parkfield-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-306.2,-221.6)},lights:'red',when:{actor:'parkfield-pedestrian',at:p(-309.8,-258.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Manor Road, the Parkfield Road lights just ahead, at red.'}},
-  'birmingham-new-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1230.9,-311.2)},lights:'red',when:{actor:'bnr-pedestrian',at:p(-1267.7,-290.3)},frame:{yaw:0,pitch:52,shift:-6},
+  'birmingham-new-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1231,-309.4)},lights:'red',when:{actor:'bnr-pedestrian',at:p(-1267.7,-290.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Parkfield Road, the Birmingham New Road lights just ahead, at red.'}},
   'walton-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1096.3,168.8)},lights:'red',when:{actor:'walton-pedestrian',at:p(-1083.4,188.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Birmingham New Road, the Walton Road lights just ahead, at red.'}},
@@ -143,8 +143,8 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-310,z:-257,radius:16},{x:-306,z:-210,radius:18},{x:-338,z:-261,radius:18},{x:-305,z:-250,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-305.6,-209.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Parkfield Road lights on Manor Road.'},
-        line:{pause:{kind:'stop',at:p(-302.9,-237.4)},lights:'red',when:{actor:'parkfield-pedestrian',at:p(-309.8,-258.4)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-302.9,-237.4)},lights:'red',when:{actor:'parkfield-pedestrian',at:p(-309.3,-262.3)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
+        line:{pause:{kind:'stop',at:p(-304.7,-237.6)},lights:'red',when:{actor:'parkfield-pedestrian',at:p(-309.8,-258.4)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-304.7,-237.6)},lights:'red',when:{actor:'parkfield-pedestrian',at:p(-309.3,-262.3)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },
       stages:[
         {
@@ -324,8 +324,8 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       quietUntil:p(-1264.5,-168),
       place:{
         approach:{pause:{kind:'moving',at:p(-1218.9,-310.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Birmingham New Road lights on Parkfield Road.'},
-        line:{pause:{kind:'stop',at:p(-1246.9,-311.7)},lights:'red',when:{actor:'bnr-pedestrian',at:p(-1267.7,-290.3)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-1246.9,-311.7)},lights:'red',when:{actor:'bnr-pedestrian',at:p(-1271.3,-290.4)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
+        line:{pause:{kind:'stop',at:p(-1247,-309.9)},lights:'red',when:{actor:'bnr-pedestrian',at:p(-1267.7,-290.3)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-1247,-309.9)},lights:'red',when:{actor:'bnr-pedestrian',at:p(-1271.3,-290.4)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },
       stages:[
         {

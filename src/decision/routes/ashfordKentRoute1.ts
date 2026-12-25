@@ -71,8 +71,8 @@ export const ASHFORD_KENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:397,z:508,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(446.7,542.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Station Approach.'},
-        line:{pause:{kind:'stop',at:p(426.3,540.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(426.3,540.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(427.1,538)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(427.1,538)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

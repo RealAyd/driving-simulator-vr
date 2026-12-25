@@ -347,6 +347,15 @@ function flatArea(g:Geometry,ring:readonly Vec2[],y:number,colour:RGB):void{
 /** The bank's picture without the cash machine at one side of it (sceneryTextures.ts). */
 const plainPart=(r:Region):Region=>r.u0<r.u1?{...r,u1:r.u0+(r.u1-r.u0)*.64}:{...r,u0:r.u1+(r.u0-r.u1)*.64};
 
+/** The picture as one pane of a front shows it: all of it, the other way round, or without one side of it, so that no two panes next to
+ * each other are the same (a shop of four bays had the same three stools in every one). */
+const paneView=(picture:Region,i:number):Region=>{
+  // (From one way round, whichever way this unit has it.)
+  const r=picture.u0<picture.u1?picture:{...picture,u0:picture.u1,u1:picture.u0};
+  const w=r.u1-r.u0,back={...r,u0:r.u1,u1:r.u0};
+  return [r,back,{...r,u1:r.u0+w*.76},{...back,u1:r.u0+w*.24}][i%4]!;
+};
+
 /** The picture in a shop unit's window (the other way round for some), and the light in it. */
 function windowOf(t:TownBuilding,k:number):[Region,RGB,ShopWindow['display']]{
   const all=t.windows??shopWindows({id:t.id,name:t.name,units:k+1},[]),{display,flip,light}:ShopWindow=all[k%all.length]!,r=REGIONS[display];
@@ -478,7 +487,7 @@ function townBuilding(b:Builders,t:TownBuilding):void{
     if(w.shopfront){
       // Shop units about 5.5 m wide: stall riser, glazing with mullions, a door, a fascia and cornice.
       const units=doors.length,uw=len/units;
-      const fascia=hex(t.fascia);
+      const fascia=hex(t.fascia);let paneNo=hashOf(t.id);
       b.detail.flat(q(.1,len-.1,y0+2.85,y0+3.5,.06),fascia,o);
       b.detail.flat(q(.05,len-.05,y0+3.5,y0+3.62,.1),COLOURS.stone,o);
       for(const [k,{variant,from:d0,to:d1}] of doors.entries()){
@@ -502,7 +511,7 @@ function townBuilding(b:Builders,t:TownBuilding):void{
         const open=lit(`${t.id},${k}`,.8),whole=display;
         for(let m=0;m<panes;m++){
           // (One cash machine to a bank: its other panes are the plain part of the picture.)
-          const display=known==='bank'&&(k||m)?plainPart(whole):whole;
+          const display=known==='bank'?k||m?plainPart(whole):whole:paneView(whole,paneNo++);
           const pane=(off:number)=>q(g0+(g1-g0)*m/panes,g0+(g1-g0)*(m+1)/panes,y0+variant.stallHeight,y0+2.7,off);
           b.detail.regionQuad(pane(f),display,light,o);
           // (Lit from inside after dark: what is shown is bright, not a blank sheet of light.)
@@ -557,9 +566,9 @@ function storeFront(b:Builders,t:TownBuilding,P:(s:number,h:number,off?:number)=
     const a=s0+i*pane+.05,c=a+pane-.1;
     // (The doors: clear dark glass, down to the ground, a rail across each.)
     if(i===door||i===door+1){b.detail.flat(q(a,c,y0+.03,y0+2.35,.07),DOOR_GLASS,o);b.detail.flat(q(a,c,y0+1,y0+1.07,.08),COLOURS.stone,o);b.detail.regionQuad(q(a,c,y0+2.45,top,.07),shows,light,o)}
-    else b.detail.regionQuad(q(a,c,y0+.3,top,.07),shows,light,o);
+    else b.detail.regionQuad(q(a,c,y0+.3,top,.07),paneView(shows,i),light,o);
   }
-  for(let i=0;i<panes;i++)if(i!==door&&i!==door+1)b.lights.regionQuad(q(s0+i*pane+.05,s0+(i+1)*pane-.05,y0+.3,top,.076),shows,SHOP_LIT,o);
+  for(let i=0;i<panes;i++)if(i!==door&&i!==door+1)b.lights.regionQuad(q(s0+i*pane+.05,s0+(i+1)*pane-.05,y0+.3,top,.076),paneView(shows,i),SHOP_LIT,o);
   const c0=s0-.5,c1=s1+.5,low=top+.25,high=low+.28,out=1.8,trim=hex(t.fascia);
   b.detail.flat(q(c0,c1,low,high,out),trim,o);
   b.detail.flat([P(c0,high,.05),P(c1,high,.05),P(c1,high,out),P(c0,high,out)],COLOURS.felt,[0,1,0]);
