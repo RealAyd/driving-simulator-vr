@@ -281,6 +281,8 @@ export function nearer(a:Box,b:Box,than:number):boolean{
 const CLEARING=6;
 /** Slower than this (m/s), traffic in the junction is waiting, not crossing. */
 const CLEARING_SPEED=1;
+/** Stopped this near its line (metres) the car is there; or this near, having stood this long (seconds) for a road user. */
+const AT_LINE=1.2,SHORT_FOR=8,SHORT_STAND=3;
 /** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
  * long as it drives now (seconds), its middle this near the way (metres; of one longer than a car, the length of it), at more than this angle
  * to it (radians). */
@@ -593,6 +595,12 @@ export class DecisionRunner{
    * the way, by traffic ahead, the car would otherwise find it already gone by): eased down to as little as PACE_LEAST
    * of its speed, never stopped. Free again once the moment has come.
    */
+  /** The moment the car is there for though it stands a little short of its line (SHORT_FOR): as near as the one it is about leaves
+   * room for, they held at their point until it has come. (Each stood waiting for the other for good: Chichester 2, the Oving Road
+   * lights.) */
+  private shortAt:StagePlace|null=null;
+  /** Seconds the car has stood so, a moment. */
+  private readonly shortStand=new Map<StagePlace,number>();
   private paceFor(c:ChallengeDef,stage:string,s:number,speed:number):void{
     if(c.passed)return;
     // (A stage with no road user to wait for, as an approach: the next stage's, already on its way.)
@@ -607,14 +615,17 @@ export class DecisionRunner{
     // slower towards its point and never reach it; held, it would stand for good.)
     // (As the pause has it (`there`): stopped within 1.2 m of the line. Stopped a little further back, in a queue, it
     // creeps up the last of it first.)
-    const arrived=place.pause.kind==='stop'&&d<=1.2&&speed<.05;
+    const hold=def.kind!=='pedestrian'?HOLD_SHORT:place.pause.kind==='stop'?HOLD_ON_FOOT:0;
+    const short=place.pause.kind==='stop'&&speed<.05&&d<=SHORT_FOR&&left<hold&&this.heldBy==='road user'?(this.shortStand.get(place)??0)+1/60:0;
+    this.shortStand.set(place,short);
+    if(short>SHORT_STAND)this.shortAt=place;
+    const arrived=place.pause.kind==='stop'&&speed<.05&&(d<=AT_LINE||this.shortAt===place);
     // (A car nearly at its point with the learner's not yet there, held up behind traffic: it stands and waits, rather than passing
     // the moment depicted before the car arrives. At a line, until the car has stopped there: braking its last metres to
     // the line, it is not yet there, and a road user let on would be past its point by the time it is.)
     // (Someone on foot stops in a step: held at the point itself, and only for a car stopping at a line. For one on
     // the move they are paced, not held: let go a moment before the car is there, from standing they would not cover
     // the last of it in time, and the moment would come only once the car had reached the line.)
-    const hold=def.kind!=='pedestrian'?HOLD_SHORT:place.pause.kind==='stop'?HOLD_ON_FOOT:0;
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
@@ -819,7 +830,7 @@ export class DecisionRunner{
       return;
     }
     const place=c.place[this.stage]!,pause=place.pause;
-    const there=pause.kind==='moving'?s>=this.s(pause.at):car.speed<.05&&s>=this.s(pause.at)-1.2;
+    const there=pause.kind==='moving'?s>=this.s(pause.at):car.speed<.05&&(s>=this.s(pause.at)-AT_LINE||this.shortAt===place);
     this.atLine=there&&pause.kind==='stop'?this.atLine+1/60:0;
     // Coming to a moment on the move: a background car going the car's way, standing just ahead in the challenge's
     // junction (waiting there, as often for the route's own road user the moment is about, which is timed to meet the

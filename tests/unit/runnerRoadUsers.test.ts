@@ -55,6 +55,18 @@ describe('road users a question is about',()=>{
     });
   });
 
+  it('someone held at their point, and the car stopped a little short of its line for them: neither waits for the other for good (Chichester 2, the Oving Road lights)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='chichester-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='oving-lights')!,at=(z:number)=>({x:0,z});
+    const clear=first.stages.at(-1)!,{lights:__,...place}=first.place[clear.id]!,def=from.actors.find(a=>a.id==='oving-pedestrian')!;
+    const path=[{x:4,z:-101},{x:-4,z:-101}],walker={started:true,present:true,travelled:3.6,pace:null as number|null,path,pose:{position:{x:.4,y:0,z:-101},heading:0},setTiming:still,reset:still};
+    const route:DecisionRoute={...from,actors:[{...def,path}],start:{x:0,z:0,headingDeg:0},shifts:[],challenges:[{...first,stages:[clear],place:{[clear.id]:{...place,when:{actor:def.id,at:{x:-.3,z:-101}},pause:{kind:'stop',at:at(-100)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[]}]};
+    let was=0;
+    const walks=(now:number)=>{walker.travelled=Math.min(8,walker.travelled+def.speed*(walker.pace===null?1:walker.pace/def.speed)*(now-was));walker.pose.position.x=4-walker.travelled;was=now;return []};
+    const run=drive(route,line(at(0),at(-400),40),{[def.id]:walker},clear.id,60,walks);
+    expect(run.z).toBeGreaterThan(-98);
+    expect(run.asked).toBe(true);
+  });
+
   it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='isleworth-fleming-way-1')!,c=from.challenges[0]!,due:Record<string,number>={};
     const user=(id:string,mark:P)=>{
