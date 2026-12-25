@@ -1383,11 +1383,12 @@ export class Traffic implements SimModule{
       // by. Then only those standing.)
       const standing=here.filter(d=>d.car.speed<=.3);
       if(standing.length<here.length&&(standing.length<2||Math.max(...standing.map(d=>d.waited))<KNOT_WAIT))continue;
-      let pick:Driver|undefined=[...standing].sort((a,b)=>Number(!!b.leg.road===false)-Number(!!a.leg.road===false)||b.waited-a.waited)[0]!;
+      const onIt=(d:Driver)=>!d.leg.road&&d.waited>=6;
+      let pick:Driver|undefined=[...standing].sort((a,b)=>Number(onIt(b))-Number(onIt(a))||b.waited-a.waited)[0]!;
       // And the one it is held up by (and so on): that one may be able to drive away from it.
       for(let k=0;k<4&&pick&&!pick.waved;k++){
         pick.waved=6;
-        const by:string|undefined=/(?:blocked by|crossing|waiting for|behind) (\S+)/.exec(pick.why??'')?.[1];
+        const by:string|undefined=/(?:blocked by|crossing|waiting for|behind|letting|facing) (\S+)/.exec(pick.why??'')?.[1];
         pick=by?this.drivers.find(x=>x.car.id===by):undefined;
       }
     }
