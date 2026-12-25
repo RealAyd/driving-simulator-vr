@@ -38,6 +38,8 @@ const PAVE_MOST=3;
 const ON=.6;
 /** The nose of an island between two one-way roads that part at less than PART (radians; nobody turns round it): its radius. */
 const PART=.8,NOSE=1;
+/** Two roads' kerbs that meet less than this inside a mini-roundabout's edge leave only a point there (metres). */
+const RIM=1.5;
 /** The most of an island's tip a curve takes (metres). */
 const TIP=2.5;
 /** How far an island goes on past the middle of the curve at its tip (metres). */
@@ -238,6 +240,8 @@ function* corners(location:Location):Steps<KerbCorner[]>{
           const b=sorted[(i+right+sorted.length)%sorted.length]!,round=((right*(b.angle-a.angle))%(2*Math.PI)+2*Math.PI)%(2*Math.PI)||2*Math.PI;
           const s=follow(a,right),flat={...s,line:s.line.map(p=>right>0?p:{x:p.x,z:-p.z})},mid={x:mini.position.x,z:mini.position.z*right};
           if(!(s.pave>0)||s.most<mini.radius+.5)continue;
+          // (Its kerb meets the next road's about where it comes to the roundabout: a point between two roads, below.)
+          if(round<ACUTE&&Math.min(roadHalfWidth(a.road),roadHalfWidth(b.road))/Math.sin(round/2)>mini.radius-RIM)continue;
           const free=round/2;
           for(let r=largest(2,s.pave,[a.road]);r>=RADIUS.least;r*=.88){
             const f=touching(flat,p=>gap(p,mid)-mini.radius,r);
@@ -285,7 +289,7 @@ function* corners(location:Location):Steps<KerbCorner[]>{
   };
   for(const {at,a,b,between} of kerbPoints(location)){
     yield;
-    if(location.junctions.some(j=>gap(j.position,at)<j.radius)||roadsNear(location.roads,at.x,at.z).some(r=>r!==a.road&&r!==b.road&&sampleRoad(r,at.x,at.z).distance<roadHalfWidth(r)-.05))continue;
+    if(location.junctions.some(j=>gap(j.position,at)<j.radius-(between<ACUTE?RIM:0))||roadsNear(location.roads,at.x,at.z).some(r=>r!==a.road&&r!==b.road&&sampleRoad(r,at.x,at.z).distance<roadHalfWidth(r)-.05))continue;
     if((laid.get(Math.floor(at.x/CELL)*65537+Math.floor(at.z/CELL))??[]).some(o=>insidePolygon(at,[o.centre,...o.middle])))continue;
     const sa=from(a,1),sb=from(b,-1),own=new Set([a.road,b.road]),island=onIsland(at,sa,sb),least=Math.min(sa.pave,sb.pave),pave=island?0:Math.max(least,RADIUS.behind);
     if(!(least>0)&&!island||rings.some(g=>insidePolygon(at,g.line)))continue;
