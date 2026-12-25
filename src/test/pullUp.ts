@@ -1,4 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {junctionMouths,zigzagsAt,zigzagsOf} from '../world/junctionControls';
 import {roadHalfWidth,sampleRoad} from '../world/roadGeometry';
 import {lightZigzags} from '../world/signalLines';
 
@@ -51,12 +52,12 @@ export function junctionPoints(location:Location):Vec2[]{
 
 /** Whether stopping there would be allowed and safe, as judged below: clear of junctions, zig-zags and bus stops. */
 export const safeToStop=(location:Location,x:number,z:number,heading:number):boolean=>
-  !judgePullUp(location,junctionsOf(location),[],x,z,heading).some(f=>f.key==='junction'||f.key==='zig-zags'||f.key==='bus-stop');
+  !judgePullUp(location,junctionsOf(location),[],x,z,heading).some(f=>f.key==='junction'||f.key==='zig-zags'||f.key==='crossing'||f.key==='bus-stop');
 
 /** This near the middle of a zig-zag mark the car is on it or beside it (metres). */
 const ON_ZIGZAG=2.6;
 const zigzagKnown=new WeakMap<Location['signals'],Vec2[]>();
-const zigzagsOf=(location:Location):Vec2[]=>{let z=zigzagKnown.get(location.signals);if(!z)zigzagKnown.set(location.signals,z=lightZigzags(location).flatMap(w=>w.marks.map(({a,b})=>({x:(a.x+b.x)/2,z:(a.z+b.z)/2}))));return z};
+const lightMarks=(location:Location):Vec2[]=>{let z=zigzagKnown.get(location.signals);if(!z)zigzagKnown.set(location.signals,z=lightZigzags(location).flatMap(w=>w.marks.map(({a,b})=>({x:(a.x+b.x)/2,z:(a.z+b.z)/2}))));return z};
 
 export interface PullUpFault{key:string;severity:'minor'|'serious';text:string}
 
@@ -70,19 +71,18 @@ export function judgePullUp(location:Location,junctions:Vec2[],parked:Vec2[],x:n
   else if(place.kerbGap>1)out.push({key:'kerb',severity:'minor',text:`Normal stops: stopped ${place.kerbGap.toFixed(1)} m from the kerb (draft: within 1 m, parallel to it, so others can pass).`});
   const near=junctions.reduce((d,p)=>Math.min(d,Math.hypot(p.x-x,p.z-z)),Infinity);
   if(near<10)out.push({key:'junction',severity:'minor',text:`Normal stops: stopped ${near.toFixed(0)} m from a junction (Highway Code rule 243: not within 10 m of a junction).`});
+  // (Its zig-zags as they are painted, over the map's pieces of the road; where it has none, at a junction's lights, the crossing alone.)
+  const mouths=junctionMouths(location);
   for(const c of location.crossings){
-    const road=location.roads.find(r=>r.id===c.roadId);
-    if(!road)continue;
-    const s=sampleRoad(road,x,z);
-    if(s.distance>roadHalfWidth(road)+1)continue;
-    // The zig-zag area: the marks either side (2 m each).
-    if(c.kind==='zebra'&&Math.abs(s.along-c.along)<c.width/2+(c.zigzagMarks>0?c.zigzagMarks*2:15)){
-      out.push({key:'zig-zags',severity:'serious',text:`Normal stops: stopped on the zig-zag lines of the zebra crossing on ${name} (an offence; it hides people crossing).`});
-      break;
-    }
+    const marks=zigzagsOf(location,c),ground=marks?([-1,1] as const).flatMap(side=>zigzagsAt(location,c,side,mouths).over(marks)):[{road:c.roadId,from:c.along-c.width/2-1,to:c.along+c.width/2+1}];
+    const on=ground.some(g=>{const road=location.roads.find(r=>r.id===g.road);if(!road)return false;const s=sampleRoad(road,x,z);return s.distance<=roadHalfWidth(road)+1&&s.along>g.from&&s.along<g.to});
+    if(!on)continue;
+    out.push(marks?{key:'zig-zags',severity:'serious',text:`Normal stops: stopped on the zig-zag lines of the ${c.kind==='zebra'?'zebra':'signal'} crossing on ${name} (an offence; it hides people crossing).`}
+      :{key:'crossing',severity:'serious',text:`Normal stops: stopped on the crossing on ${name}, where people have to cross.`});
+    break;
   }
-  // At lights in mid-road, where they are painted (none at a junction's: too near it to stop is said above).
-  if(zigzagsOf(location).some(m=>Math.hypot(m.x-x,m.z-z)<ON_ZIGZAG))
+  // At lights in mid-road where the map has no crossing: as painted.
+  if(!out.some(f=>f.key==='zig-zags')&&lightMarks(location).some(m=>Math.hypot(m.x-x,m.z-z)<ON_ZIGZAG))
     out.push({key:'zig-zags',severity:'serious',text:`Normal stops: stopped on the zig-zag lines of the signal crossing on ${name} (an offence; it hides people crossing).`});
   const fwd={x:Math.sin(heading),z:-Math.cos(heading)};
   for(const f of location.furniture){

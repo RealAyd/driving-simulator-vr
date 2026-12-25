@@ -14,6 +14,7 @@ import {Examiner,heldAtLights} from '../../src/test/examiner';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {MANOEUVRE_NAMES,MOVE_OFF_WORDS,Manoeuvre,isBayPark,kerbPosition,type ManoeuvreFault,type ManoeuvreKind} from '../../src/test/manoeuvres';
 import {RoadNetwork,type RouteStep} from '../../src/test/route';
+import {ownWay} from '../../src/test/ownWay';
 import {routeLanePath} from '../../src/test/routePath';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {SteeringAssist} from '../../src/vehicle/steeringAssist';
@@ -73,7 +74,7 @@ async function clipSeconds():Promise<(s:string)=>number>{
   return s=>durations!.get(phraseFile(s))??.4+s.length*.062;
 }
 
-export interface Place{location:Location;parked:ReturnType<typeof kerbFootprints>;obstacles:StaticObstacles}
+export interface Place{location:Location;parked:ReturnType<typeof kerbFootprints>;obstacles:StaticObstacles;furniture:ReturnType<typeof streetFurniture>}
 /** A place as the app has it ('goodmayes', 'car-park', a built scene's name, or 'centre:<file>' of public/centres). */
 export async function lessonPlace(name:string):Promise<Place>{
   useVehicleSet('traffic');
@@ -89,13 +90,13 @@ export async function lessonPlace(name:string):Promise<Place>{
     settleSpawn(location);
   }else if(name==='goodmayes')settleSpawn(location);
   const layout=layoutStreetscape(location)??layoutTownscape(location),signs=layoutSignage(location,layout),solid=[...location.blocks,...(layout?.colliders??[]),...signs.colliders];
-  streetFurniture(location,solid);
+  const furniture=streetFurniture(location,solid);
   const parked=[...kerbFootprints(layout),...location.blocks.filter(b=>b.id.startsWith('bay-car-')).map(b=>({x:b.position.x,z:b.position.z,heading:b.headingDeg*Math.PI/180,halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
-  return {location,parked,obstacles:new StaticObstacles(solid)};
+  return {location,parked,obstacles:new StaticObstacles(solid),furniture};
 }
 
 export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes?:Mistakes;only?:ManoeuvreKind;traffic?:number;limit?:number;watch?:(s:{t:number;car:VehicleState;phase:string;why:string;v:number;others:readonly TrafficCar[];assist:SteeringAssist;s:number;length:number;own:boolean})=>void;reminders?:boolean}={}):Promise<LessonRun>{
-  const {location,parked,obstacles}=place,seed=o.seed??1,wrong=o.mistakes??{},lesson=LESSONS.find(l=>l.id===id)!,seconds=await clipSeconds();
+  const {location,parked,obstacles,furniture}=place,seed=o.seed??1,wrong=o.mistakes??{},lesson=LESSONS.find(l=>l.id===id)!,seconds=await clipSeconds();
   let time=0;const events=new EventLog(()=>time);
   const sp=location.spawn;
   let car:VehicleState={position:{x:sp.position.x,y:0,z:sp.position.z},heading:sp.headingDeg*Math.PI/180,speed:0,steerAngle:0};
@@ -137,7 +138,7 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
   let path:Vec2[]=[],way=new Way([{x:0,z:0},{x:1,z:0}]),lines:LineOnWay[]=[],assist=new SteeringAssist([{x:0,z:0},{x:1,z:0}],LEARNER_CAR),reverse:Vec2[]|null=null,own=false;
   const follow=(p:Vec2[],route:boolean)=>{if(p.length<2)return;path=p;if(onAfter)assist=new SteeringAssist(p,LEARNER_CAR);else assist.setPath(p);const e=p.at(-1)!,b=p.at(-2)!,l=Math.hypot(e.x-b.x,e.z-b.z)||1;way=new Way([...p,{x:e.x+(e.x-b.x)/l*60,z:e.z+(e.z-b.z)/l*60}]);lines=route?linesOn(location,way):[];own=!route;onAfter=false};
   const after=new FreeDriveAssist(net,parked,LEARNER_CAR);let onAfter=false;
-  const routePath=()=>follow(routeLanePath(examiner.legs,parked,minis,onRoad),true);
+  const routePath=()=>follow(ownWay(location,routeLanePath(examiner.legs,[...parked,...furniture],minis,onRoad),[...parked,...furniture]),true);
   let over=false,routeS:number|null=null;
   const looks=()=>events.events.filter(e=>e.type==='observation.dwell').slice(-40).reverse().map(e=>({time:e.time,target:String(e.payload['target'])}));
   const only=o.only;

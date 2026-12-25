@@ -1,8 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
 import {lightsAtEnd,oneStopLine} from '../../src/world/signalLines';
-import {pointAtAlong} from '../../src/world/roadGeometry';
-import {RoadPaint} from '../../src/world/roadPaint';
+import {pointAtAlong,roadHalfWidth} from '../../src/world/roadGeometry';
+import {RoadPaint,overlaps} from '../../src/world/roadPaint';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 
@@ -102,5 +102,32 @@ describe('in the scenes',()=>{
     });
     expect(wrong).toEqual([]);
     for(const c of l.crossings)if(l.signals.some(g=>g.crossings.includes(c.id)))expect(c.line).toBe(false);
+  });
+});
+
+describe('zigzags at a crossing with lights',()=>{
+  /** Where the zigzags are along the street, west and east of the crossing: from and to (metres), and how many strokes. */
+  const zigzags=(l:Location)=>{
+    oneStopLine(l);const paint=new RoadPaint(l),all=paint.all();
+    expect(overlaps(all).filter(o=>o.metres>=.1).map(o=>`${o.over.id} on ${o.under.id}`)).toEqual([]);
+    const strokes=all.filter(m=>m.kind==='zigzag').flatMap(m=>m.strokes),half=roadHalfWidth(l.roads[0]!);
+    // Along both kerbs and the middle, on the road.
+    for(const {a,b} of strokes)for(const p of [a,b])expect(Math.min(...[-half+.35,0,half-.35].map(z=>Math.abs(p.z-z)))).toBeLessThan(.26);
+    // No line down the middle between them.
+    const xs=strokes.flatMap(({a,b})=>[a.x,b.x]),lane=all.filter(m=>m.kind==='lane').flatMap(m=>m.strokes).map(({a,b})=>(a.x+b.x)/2);
+    expect(lane.filter(x=>xs.length>0&&x>Math.min(...xs)&&x<Math.max(...xs))).toEqual([]);
+    return [xs.filter(x=>x<80),xs.filter(x=>x>80)].map(side=>side.length?[Math.round(Math.min(...side)*10)/10,Math.round(Math.max(...side)*10)/10,side.length/2]:[]);
+  };
+  it.each([{turned:false},{turned:true}])('of its own: eight marks on each side, from its lines on, three abreast (road drawn back: $turned)',opts=>{
+    // (Its lines are at 76.5 and 83.5.)
+    expect(zigzags(street([[77,1],[83,-1]],80,'crossing',opts))).toEqual([[60.2,76.2,24],[83.8,99.8,24]]);
+  });
+  it.each([{turned:false},{turned:true}])('on over the place where the map cuts the street (drawn back: $turned)',opts=>{
+    const l=street([[53,1],[59,-1]],56,'crossing',{...opts,cut:true});oneStopLine(l);
+    const xs=new RoadPaint(l).all().filter(m=>m.kind==='zigzag').flatMap(m=>m.strokes).flatMap(({a,b})=>[a.x,b.x]);
+    expect(xs.length/2).toBe(48);expect(Math.min(...xs)).toBeCloseTo(36.2,1);expect(Math.max(...xs)).toBeCloseTo(75.8,1);
+  });
+  it('none at the lights of a junction',()=>{
+    expect(zigzags(street([[96,1]],80,'junction'))).toEqual([[],[]]);
   });
 });

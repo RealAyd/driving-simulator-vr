@@ -45,7 +45,7 @@ export const MILL_HILL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
   briefing:'Mill Hill (London), The Broadway and Bunn\'s Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-16.83,z:16.62,headingDeg:315.37},
   through:pts([[-60,-30],[-150,-160],[-226,-341],[-195,-380],[-100,-436],[95,-551],[146,-643],[338,-546],[392,-116],[421,93],[540,79],[541,175],[632,212],[721,212],[722,301],[630,316],[431,260],[204,107],[30,47],[-5,18]]),
-  shifts:[{from:p(-133.2,-114.6),to:p(-143.0,-137.5),left:.62},{from:p(545.6,165.9),to:p(544.3,181.8),left:-.6}],
+  shifts:[{from:p(-132.1,-112.9),to:p(-142.2,-135.7),left:.62},{from:p(545.6,165.9),to:p(544.3,181.8),left:-.6}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'broadway-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BROADWAY_CROSSING_PEDESTRIAN)},
@@ -62,14 +62,14 @@ export const MILL_HILL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Pulling up on the left',
       where:'Bunn\'s Lane, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-88.5,-58.7),
-      starts:[{actor:'cyclist',at:p(-88.5,-58.7),delay:3}],
-      endAt:p(-143.0,-137.5),
+      instructAt:p(-87.2,-57.2),
+      starts:[{actor:'cyclist',at:p(-87.2,-57.2),delay:3}],
+      endAt:p(-142.2,-135.7),
       selfCancel:false,
-      quiet:[{x:-132,z:-114,radius:46}],
+      quiet:[{x:-131,z:-112,radius:46}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-133.2,-114.6)},frame:{yaw:-15,pitch:28},state:'On Bunn\'s Lane.'},
-        stopped:{pause:{kind:'stop',at:p(-144.1,-137)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-132.1,-112.9)},frame:{yaw:-15,pitch:28},state:'On Bunn\'s Lane.'},
+        stopped:{pause:{kind:'stop',at:p(-143.3,-135.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -118,14 +118,14 @@ export const MILL_HILL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Moving off',
       where:'Bunn\'s Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-143.0,-137.5),
+      instructAt:p(-142.2,-135.7),
       starts:[{actor:'cyclist',at:p(-88.5,-58.7),delay:3}],
-      endAt:p(-156.8,-169.7),
-      quiet:[{x:-136,z:-121,radius:50}],
+      endAt:p(-156,-167.8),
+      quiet:[{x:-135,z:-119,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(-144.1,-137)},when:{actor:'cyclist',at:p(-134.3,-122.0)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-143.3,-135.2)},when:{actor:'cyclist',at:p(-133.3,-120.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-144.1,-137)},when:{actor:'cyclist',at:p(-154.1,-167.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-143.3,-135.2)},when:{actor:'cyclist',at:p(-153.3,-165.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

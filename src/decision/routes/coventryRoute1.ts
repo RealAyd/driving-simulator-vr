@@ -60,14 +60,14 @@ export const COVENTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Bayton Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-57.5,-10.0),
-      starts:[{actor:'bayton-pedestrian',at:p(-57.5,-10.0),delay:0}],
-      endAt:p(-179.3,14.9),
-      quiet:[{x:-135,z:10,radius:26}],
+      instructAt:p(-31.4,-16.9),
+      starts:[{actor:'bayton-pedestrian',at:p(-31.4,-16.9),delay:0}],
+      endAt:p(-152.3,13.8),
+      quiet:[{x:-109.3,z:1.9,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-94.5,0.4)},when:{actor:'bayton-pedestrian',at:p(-134.2,13.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-68.4,-6.5)},when:{actor:'bayton-pedestrian',at:p(-108.4,5.3)},frame:{yaw:0,pitch:28},
           state:'On Bayton Road.'},
-        held:{pause:{kind:'stop',at:p(-115.4,5.6)},when:{actor:'bayton-pedestrian',at:p(-135.5,7.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-89.4,-1.6)},when:{actor:'bayton-pedestrian',at:p(-109.5,-0.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -193,6 +193,53 @@ function roadsAt(roads:readonly Road[],x:number,z:number):readonly Road[]{
   }).get(cellOf(Math.floor(x/GRID),Math.floor(z/GRID)))??NONE;
 }
 
+/** A road that may be in reach of a square, and the pieces of it any point there can be nearest to (which, and how far along each starts). */
+interface Close{road:Road;pieces:number[];starts:number[]}
+/** The same by small squares, worked out for a square when it is first asked about: behind the houses there is mostly none. */
+interface Square{roads:readonly Close[];/** The mini-roundabouts it is on or by. */junctions:Location['junctions']}
+const squares=new WeakMap<readonly Road[],{count:number;junctions:Location['junctions'];cells:Map<number,Square>}>();
+const FINE=6.25,BESIDE_MINI=3,EMPTY:Square={roads:[],junctions:[]};
+function closeTo({roads,junctions}:Location,x:number,z:number):Square{
+  let g=squares.get(roads);
+  if(!g||g.count!==roads.length||g.junctions!==junctions)squares.set(roads,g={count:roads.length,junctions,cells:new Map()});
+  const i=Math.floor(x/FINE),j=Math.floor(z/FINE),k=cellOf(i,j);
+  let square=g.cells.get(k);
+  if(!square){
+    // (Half the square's diagonal, and a hair for rounding.)
+    const cx=(i+.5)*FINE,cz=(j+.5)*FINE,corner=FINE*Math.SQRT1_2+1e-6,found:Close[]=[];
+    for(const road of roadsAt(roads,cx,cz)){
+      const c=road.centreline,away:number[]=[],at:number[]=[];
+      let nearest=Infinity,along=0;
+      for(let n=0;n<c.length-1;n++){
+        const a=c[n]!,b=c[n+1]!,dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz);
+        at.push(along);
+        if(length===0){away.push(Infinity);continue}
+        const t=Math.max(0,Math.min(1,((cx-a.x)*dx+(cz-a.z)*dz)/(length*length))),d=Math.hypot(cx-a.x-dx*t,cz-a.z-dz*t);
+        away.push(d);if(d<nearest)nearest=d;
+        along+=length;
+      }
+      if(nearest>boundsOf(road).reach+2+corner)continue;
+      const pieces=away.flatMap((d,n)=>d<=nearest+corner*2?[n]:[]);
+      found.push({road,pieces,starts:pieces.map(n=>at[n]!)});
+    }
+    const minis=junctions.filter(({position:p,radius})=>Math.hypot(cx-p.x,cz-p.z)<=radius+BESIDE_MINI+corner);
+    g.cells.set(k,square=found.length||minis.length?{roads:found,junctions:minis}:EMPTY);
+  }
+  return square;
+}
+/** `sampleRoad` for a point of the square: how far it is, how far along, and on which side (one answer, written over by the next). */
+const met={distance:0,along:0,lateral:0};
+function sampleClose({road,pieces,starts}:Close,x:number,z:number):typeof met{
+  const line=road.centreline;
+  met.distance=Infinity;
+  for(let n=0;n<pieces.length;n++){
+    const a=line[pieces[n]!]!,b=line[pieces[n]!+1]!,dx=b.x-a.x,dz=b.z-a.z,length=Math.hypot(dx,dz),ux=dx/length,uz=dz/length;
+    const t=Math.max(0,Math.min(length,(x-a.x)*ux+(z-a.z)*uz)),px=a.x+ux*t,pz=a.z+uz*t,distance=Math.hypot(x-px,z-pz);
+    if(distance<met.distance){met.distance=distance;met.along=starts[n]!+t;met.lateral=(x-px)*(-uz)+(z-pz)*ux}
+  }
+  return met;
+}
+
 const minis=new WeakMap<object,{width:number;height:number}|null>();
 /** The pavement round a mini-roundabout: as wide as the narrowest of its roads' (null where one has none), and its height. */
 export function roundMini(location:Location,junction:Location['junctions'][number]):{width:number;height:number}|null{
@@ -207,14 +254,21 @@ export function roundMini(location:Location,junction:Location['junctions'][numbe
   return known;
 }
 
+/** Whether a point is within `margin` of a mini-roundabout's edge (most are far off: a square first). */
+const within=({position:p,radius}:Location['junctions'][number],x:number,z:number,margin:number)=>{
+  const r=radius+margin,dx=x-p.x,dz=z-p.z;
+  return dx<=r&&dx>=-r&&dz<=r&&dz>=-r&&Math.hypot(dx,dz)<=r;
+};
+
 /**
  * Surface height comes only from authored road data, never from scene
  * meshes, so the vehicle cannot snap onto roofs or decorative objects.
  */
 export function surfaceAt(location:Location,x:number,z:number):{height:number;kind:SurfaceKind;roadId:string}|null{
   let result:{height:number;kind:SurfaceKind;roadId:string}|null=null;
-  for(const junction of location.junctions)
-    if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius)
+  const by=closeTo(location,x,z);
+  for(const junction of by.junctions)
+    if(within(junction,x,z,0))
       return {height:0,kind:'carriageway',roadId:junction.id};
   // (A road that only comes to the roundabout stops at the island's kerb, however wide its square end; one through its
   // middle is road there.)
@@ -223,14 +277,13 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
     const over=[...island.through].find(r=>nearRoad(r,x,z,roadHalfWidth(r))&&sampleRoad(r,x,z).distance<=roadHalfWidth(r)),road=over??[...island.ring.roads][0]!;
     return {height:road.surfaceHeight+(over?0:ISLAND_KERB),kind:over?'carriageway':'island',roadId:road.id};
   }
-  for(const road of roadsAt(location.roads,x,z)){
-    if(!nearRoad(road,x,z,boundsOf(road).reach))continue;
-    const s=sampleRoad(road,x,z),offset=s.distance;
-    const half=roadHalfWidth(road);
+  for(const near of by.roads){
+    const {road}=near,{distance:offset,along,lateral}=sampleClose(near,x,z),half=roadHalfWidth(road);
     if(offset<=half)return {height:road.surfaceHeight,kind:'carriageway',roadId:road.id};
+    if(result||offset>boundsOf(road).reach)continue;
     // A widened pavement stops short of other carriageways (as drawn in buildWorld).
-    const width=pavementWidthAt(road,s.along,Math.sign(s.lateral)||1);
-    if(offset<=half+width&&!result&&(offset<=half+road.pavementWidth||!onOtherCarriageway(location,x,z,road.id,.4)))
+    const width=pavementWidthAt(road,along,Math.sign(lateral)||1);
+    if(offset<=half+width&&(offset<=half+road.pavementWidth||!onOtherCarriageway(location,x,z,road.id,.4)))
       result={height:road.surfaceHeight+road.kerbHeight,kind:'pavement',roadId:road.id};
   }
   // Beside the roads: round a corner's curve.
@@ -241,8 +294,8 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
   if(between)return {height:between.road.surfaceHeight+between.road.kerbHeight,kind:between.part==='grass'?'island':'pavement',roadId:result?.roadId??between.road.id};
   if(corner&&!result)return {height:corner.road.surfaceHeight+corner.road.kerbHeight,kind:'pavement',roadId:corner.road.id};
   // The pavement round a mini-roundabout, from one road's to the next.
-  if(!result)for(const junction of location.junctions)
-    if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+3){
+  if(!result)for(const junction of by.junctions)
+    if(within(junction,x,z,BESIDE_MINI)){
       const round=roundMini(location,junction);
       if(round&&Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+round.width)return {height:round.height,kind:'pavement',roadId:junction.id};
     }
@@ -253,11 +306,15 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
 export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'
   &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>surfaceAt(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room)?.kind!=='carriageway');
 
-/** True when (x, z) is on any carriageway or junction other than `exceptRoadId`. */
-export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoadId:string,margin=0):boolean{
-  for(const junction of location.junctions)
-    if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+margin)return true;
-  return (margin<=2?roadsAt(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
+/** True when (x, z) is on any junction, or the carriageway of any road but `except` (its id, or several). */
+export function onOtherCarriageway(location:Location,x:number,z:number,except:string|readonly string[],margin=0):boolean{
+  const by=margin<=2?closeTo(location,x,z):null,other=typeof except==='string'?(r:Road)=>r.id!==except:(r:Road)=>!except.includes(r.id);
+  for(const junction of by?.junctions??location.junctions)
+    if(within(junction,x,z,margin))return true;
+  if(by)return by.roads.some(near=>other(near.road)&&sampleClose(near,x,z).distance<=roadHalfWidth(near.road)+margin);
+  // (Further than the squares look: the roads whose box is that near, by the larger squares the margin comes into.)
+  const over=(road:Road)=>other(road)&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin;
+  return margin<=GRID?[[-1,-1],[-1,1],[1,-1],[1,1]].some(([a,b])=>roadsNear(location.roads,x+a!*margin,z+b!*margin).some(over)):location.roads.some(over);
 }
 
 /**

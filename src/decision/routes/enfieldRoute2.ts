@@ -86,7 +86,7 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(474.8,622),
       // (Set going as the car comes along the way out, so it comes up Solar Way as the car reaches the line.)
-      starts:[{actor:'solar-car',at:p(425.1,616.4),delay:0}],
+      starts:[{actor:'solar-car',at:p(474.8,622),delay:0}],
       endAt:p(368.9,585.1),
       // The way out, Solar Way to the left (south), where the green car comes from, and to the right, where it goes.
       quiet:[{x:368,z:620,radius:18},{x:362,z:650,radius:26},{x:368,z:588,radius:22}],

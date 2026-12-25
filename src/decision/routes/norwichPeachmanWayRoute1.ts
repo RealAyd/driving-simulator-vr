@@ -402,14 +402,14 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       title:'Pedestrian stepping out',
       where:'Peachman Way, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-378.0,289.5),
-      starts:[{actor:'peachman-north-pedestrian',at:p(-378.0,289.5),delay:0}],
-      endAt:p(-356.0,181.9),
-      quiet:[{x:-366,z:221,radius:26}],
+      instructAt:p(-371.6,251),
+      starts:[{actor:'peachman-north-pedestrian',at:p(-371.6,251),delay:0}],
+      endAt:p(-359.1,144.8),
+      quiet:[{x:-356.5,z:183.2,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-372.9,257.9)},when:{actor:'peachman-north-pedestrian',at:p(-367.7,220.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-366.3,219.5)},when:{actor:'peachman-north-pedestrian',at:p(-358.2,182.5)},frame:{yaw:0,pitch:28},
           state:'On Peachman Way.'},
-        held:{pause:{kind:'stop',at:p(-369.3,236.2)},when:{actor:'peachman-north-pedestrian',at:p(-360.8,221.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-360.5,198.3)},when:{actor:'peachman-north-pedestrian',at:p(-351.3,183.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
