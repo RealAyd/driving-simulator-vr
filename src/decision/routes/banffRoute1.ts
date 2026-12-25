@@ -29,7 +29,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
   'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-17.1,60.9)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(-8.1,105.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On High Street, the crossing just ahead.'}},
+    state:'On Castle Street, the crossing just ahead.'}},
   'bellevue-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-115.0,528.2)},when:{actor:'bellevue-mini-car',at:p(-142.7,526.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'whinhill-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-689.2,310.9)},when:{actor:'whinhill-right-car',at:p(-668.9,285.2)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -69,7 +69,7 @@ export const BANFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-10.3,130.9),
       quiet:[{x:-14,z:106,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-17.1,60.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On High Street, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-17.1,60.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Castle Street, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-13.8,96.7)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(-13.0,106.0)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-13.8,96.7)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(-20.4,107.1)},frame:{yaw:0,pitch:30},

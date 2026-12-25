@@ -1796,8 +1796,8 @@ export const BASILDON_ROUTE_1:DecisionRoute={
    "where": "Cranes Farm Road, right at the lights on to Gardiners Lane South",
    "instruction": "At the lights, turn right, please.",
    "instructAt": {
-    "x": -131.8,
-    "z": 435.2
+    "x": -105.1,
+    "z": 432.7
    },
    "starts": [],
    "lights": {

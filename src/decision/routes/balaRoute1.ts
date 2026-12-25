@@ -32,13 +32,13 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Heol Aran, at the edge of Y Stryd Fawr.'}},
   'y-stryd-fawr-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(262.6,-315.1)},lights:'red',when:{actor:'y-stryd-fawr-crossing-pedestrian',at:p(292.3,-347.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Y Stryd Fawr, the crossing just ahead.'}},
-  'ffordd-y-gerddi-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(445.5,-173.6)},when:{actor:'ffordd-y-gerddi-right-car',at:p(458.5,-113.1)},frame:{yaw:-10,pitch:40,shift:-4},
+  'ffordd-y-gerddi-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(449.9,-151.0)},when:{actor:'ffordd-y-gerddi-right-car',at:p(458.5,-113.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Ffordd y Gerddi.'}},
   'y-stryd-fawr-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(113.6,-162.7)},when:{actor:'y-stryd-fawr-left-car',at:p(128.4,-187.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Heol Tegid, at the edge of Y Stryd Fawr.'}},
   'stryd-y-fron-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-403.7,-106.6)},when:{actor:'stryd-y-fron-right-car',at:p(-378.4,-62.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Cae Croes, at the edge of Stryd y Fron.'}},
-  'heol-tegid-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(85.2,-149.5)},when:{actor:'heol-tegid-right-car',at:p(132.1,-190.6)},frame:{yaw:-10,pitch:40,shift:-4},
+  'heol-tegid-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(102.3,-166.4)},when:{actor:'heol-tegid-right-car',at:p(132.1,-190.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Heol Tegid.'}}
 };
 
@@ -65,7 +65,7 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Emerging, right turn',
       where:'The end of Heol Aran, right on to Y Stryd Fawr',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(18.7,10.6),
       starts:[{actor:'y-stryd-fawr-right-car',at:p(18.7,10.6),delay:0}],
       endAt:p(10.6,-76.4),
@@ -199,12 +199,12 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'ffordd-y-gerddi-right-car',at:p(431.2,-231.4),delay:0}],
       endAt:p(430.7,-123.5),
       quietUntil:p(89.7,-149.1),
-      quiet:[{x:446,z:-174,radius:14},{x:459,z:-113,radius:22},{x:431,z:-231,radius:16},{x:297,z:33,radius:30},{x:108,z:-166,radius:30}],
+      quiet:[{x:450,z:-151,radius:14},{x:459,z:-113,radius:22},{x:431,z:-231,radius:16},{x:297,z:33,radius:30},{x:108,z:-166,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(439.7,-196.9)},frame:{yaw:0,pitch:20},state:'On B4391.'},
-        centre:{pause:{kind:'stop',at:p(445.5,-173.6)},when:{actor:'ffordd-y-gerddi-right-car',at:p(458.5,-113.1)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(449.9,-151.0)},when:{actor:'ffordd-y-gerddi-right-car',at:p(458.5,-113.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Ffordd y Gerddi.'},
-        clear:{pause:{kind:'stop',at:p(445.5,-173.6)},when:{actor:'ffordd-y-gerddi-right-car',at:p(437.2,-193.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(449.9,-151.0)},when:{actor:'ffordd-y-gerddi-right-car',at:p(442.9,-170.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -429,7 +429,7 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Emerging, right turn',
       where:'The end of Cae Croes, right on to Stryd y Fron',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(-404.6,-29.8),
       starts:[{actor:'stryd-y-fron-right-car',at:p(-404.6,-29.8),delay:0}],
       endAt:p(-377.7,-63.9),
@@ -438,7 +438,7 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-414.0,-92.4)},frame:{yaw:0,pitch:22},state:'On Cae Croes, Stryd y Fron ahead.'},
         line:{pause:{kind:'stop',at:p(-403.7,-106.6)},when:{actor:'stryd-y-fron-right-car',at:p(-378.4,-62.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-403.7,-106.6)},when:{actor:'stryd-y-fron-right-car',at:p(-399.2,-112.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-403.7,-106.6)},when:{actor:'stryd-y-fron-right-car',at:p(-406.9,-131.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -499,12 +499,12 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'heol-tegid-right-car',at:p(39.8,-105.1),delay:0}],
       endAt:p(130.2,-151.6),
       quietUntil:p(137.8,-104.2),
-      quiet:[{x:85,z:-149,radius:14},{x:132,z:-191,radius:22},{x:40,z:-105,radius:16},{x:154,z:-123,radius:30}],
+      quiet:[{x:102,z:-166,radius:14},{x:132,z:-191,radius:22},{x:40,z:-105,radius:16},{x:154,z:-123,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(68.0,-132.8)},frame:{yaw:0,pitch:20},state:'On Y Stryd Fawr.'},
-        centre:{pause:{kind:'stop',at:p(85.2,-149.5)},when:{actor:'heol-tegid-right-car',at:p(132.1,-190.6)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(102.3,-166.4)},when:{actor:'heol-tegid-right-car',at:p(132.1,-190.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Heol Tegid.'},
-        clear:{pause:{kind:'stop',at:p(85.2,-149.5)},when:{actor:'heol-tegid-right-car',at:p(72.6,-132.3)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(102.3,-166.4)},when:{actor:'heol-tegid-right-car',at:p(89.8,-149.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

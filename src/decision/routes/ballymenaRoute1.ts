@@ -35,10 +35,10 @@ const BEFORE:Record<string,BeforeMerge>={
   'link-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-9.5,-302.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Larne Road Link. They are red.'}},
   'bridge-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-598.0,-655.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'Approaching the lights on Bridge Street. They are red.'}},
+    state:'Approaching the lights on Larne Road Link. They are red.'}},
   'larne-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-415.8,-219.1)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-379.5,-191.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Larne Road, the crossing just ahead.'}},
-  'pennybridge-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(394.1,304.3)},when:{actor:'pennybridge-turn-car',at:p(447.3,331.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'pennybridge-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(413.4,312.6)},when:{actor:'pennybridge-turn-car',at:p(447.3,331.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Pennybridge Industrial Estate.'}}
 };
 
@@ -122,8 +122,9 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'ballykeel-roundabout',
-      title:'Roundabout, ahead (first exit)',
-      where:'Larne Road Link at the Ballykeel Roundabout, ahead on to Larne Road Link',
+      turn:'left',
+      title:'Roundabout, turn left (first exit)',
+      where:'Larne Road Link at the Ballykeel Roundabout, the first exit, on to Larne Road Link',
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(277.7,94.8),
       starts:[{actor:'ballykeel-roundabout-car',at:p(277.7,94.8),delay:0}],
@@ -137,20 +138,17 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left on the approach: you are taking the first exit.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -247,36 +245,34 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'bridge-street-lights',
-      title:'Traffic lights, ahead',
-      where:'Bridge Street, the lights at North Road',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(-583.9,-649.7),
+      turn:'left',
+      title:'Traffic lights, left turn',
+      where:'Larne Road Link, left at the lights on to Bridge Street',
+      instruction:'At the traffic lights, turn left, please.',
+      instructAt:p(-526.6,-633.5),
       starts:[],
       lights:p(-625.6,-656.1),
       endAt:p(-656.7,-639.7),
       quiet:[{x:-624,z:-664,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-598.0,-655.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Bridge Street.'},
+        approach:{pause:{kind:'moving',at:p(-598.0,-655.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Larne Road Link.'},
         line:{pause:{kind:'stop',at:p(-618.9,-655.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-618.9,-655.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red. Slow down to stop at the line.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left in good time: you are turning left at the lights.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the lights were red.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -318,9 +314,9 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-384,z:-187,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-415.8,-219.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On Larne Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-389.5,-194.5)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-382.8,-187.7)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-387.1,-192.3)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-382.8,-187.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-389.5,-194.5)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-387.8,-182.2)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-387.1,-192.3)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-387.8,-182.2)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -487,12 +483,12 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(359.8,289.3),
       starts:[{actor:'pennybridge-turn-car',at:p(359.8,289.3),delay:0}],
       endAt:p(411.4,345.2),
-      quiet:[{x:394,z:304,radius:14},{x:447,z:331,radius:22},{x:360,z:289,radius:16}],
+      quiet:[{x:413,z:313,radius:14},{x:447,z:331,radius:22},{x:360,z:289,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(372.1,294.8)},frame:{yaw:0,pitch:20},state:'On Larne Road.'},
-        centre:{pause:{kind:'stop',at:p(394.1,304.3)},when:{actor:'pennybridge-turn-car',at:p(447.3,331.0)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(413.4,312.6)},when:{actor:'pennybridge-turn-car',at:p(447.3,331.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Pennybridge Industrial Estate.'},
-        clear:{pause:{kind:'stop',at:p(394.1,304.3)},when:{actor:'pennybridge-turn-car',at:p(373.5,299.0)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(413.4,312.6)},when:{actor:'pennybridge-turn-car',at:p(393.1,307.6)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

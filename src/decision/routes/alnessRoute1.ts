@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On High Street, the crossing just ahead.'}},
   'high-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(803.4,-589.3)},when:{actor:'high-right-car',at:p(769.5,-588.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Bank Lane, at the edge of High Street.'}},
-  'fyrish-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-7.0,-51.5)},when:{actor:'fyrish-right-car',at:p(27.2,1.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'fyrish-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(8.5,-33.2)},when:{actor:'fyrish-right-car',at:p(27.2,1.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Fyrish Way.'}}
 };
 
@@ -478,12 +478,12 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-49.0,-99.2),
       starts:[{actor:'fyrish-right-car',at:p(-49.0,-99.2),delay:0}],
       endAt:p(-8.8,-7.1),
-      quiet:[{x:-7,z:-51,radius:14},{x:27,z:1,radius:22},{x:-49,z:-99,radius:16}],
+      quiet:[{x:8,z:-33,radius:14},{x:27,z:1,radius:22},{x:-49,z:-99,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-22.6,-69.8)},frame:{yaw:0,pitch:20},state:'On Teaninich Avenue.'},
-        centre:{pause:{kind:'stop',at:p(-7.0,-51.5)},when:{actor:'fyrish-right-car',at:p(27.2,1.0)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(8.5,-33.2)},when:{actor:'fyrish-right-car',at:p(27.2,1.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Fyrish Way.'},
-        clear:{pause:{kind:'stop',at:p(-7.0,-51.5)},when:{actor:'fyrish-right-car',at:p(-23.3,-65.3)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(8.5,-33.2)},when:{actor:'fyrish-right-car',at:p(-7.7,-47.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

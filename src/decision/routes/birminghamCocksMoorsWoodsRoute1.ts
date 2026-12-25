@@ -63,7 +63,7 @@ export const BIRMINGHAM_COCKS_MOORS_WOODS_ROUTE_1:DecisionRoute=withTurnButtons(
       turn:'left',
       title:'Emerging, left turn',
       where:'Leaving the test centre: the end of the test centre\'s road, left on to Alcester Road South',
-      instruction:'At the end of the road, turn left, please.',
+      instruction:'When you\'re ready, drive out of the test centre and turn left, please.',
       instructAt:p(-506.6,-650.4),
       starts:[{actor:'alcester-left-car',at:p(-506.6,-650.4),delay:0}],
       endAt:p(-465.0,-540.8),
