@@ -939,8 +939,6 @@ export class Traffic implements SimModule{
     const {leg,car}=d,to=d.upcoming,road=leg.road;
     if(!road||!to||car.kind==='cycle'||lanesOn(road,leg.dir)<2)return;
     const turn=this.bendOf(d),into=turn?this.into(d,turn):-Infinity,reach=car.kind==='bus'?wheelsOf('bus')[0]+1:0;
-    // (Come to its turn still between two lanes: round from where it is, as the curve is drawn from its lane.)
-    if(into<-reach&&into>-reach-2&&Math.abs(d.lat-leg.lane)>.5){leg.lane=d.lat;leg.laneFor=to;d.via=undefined;d.bend=undefined;return}
     if(leg.laneFor===to)return;
     // (Not in a turn, into this road or out of it: the curve it is on goes from lane to lane. Nor a bus with one axle in it.)
     if(into>=-reach||car.kind==='bus'&&d.s<reach+1+(d.outOf?.to===leg?d.outOf.turn?.after??0:0))return;
