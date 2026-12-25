@@ -33,4 +33,19 @@ describe('the camera behind the car as it drives (decision/roomBehind.ts)',()=>{
     const {back,pitch}=room.update(DT,car(),0,Math.PI/2,PITCH,BACK);
     expect(back*Math.cos(pitch)).toBeLessThan(5);
   });
+  it('on the way to a question\'s picture stays this side of a house between, and arrives where the picture is taken from',()=>{
+    const between=house(12,6),room=new RoomBehind([between]);let blocked=0;
+    // (Round from behind to the right, past the house's corner, and on to straight ahead of the car, 25 m off.)
+    for(let i=0;i<=30;i++){
+      const k=i/30,yaw=k*Math.PI,back=BACK+(25-BACK)*k,b=room.way(DT,car(),yaw,PITCH,back,k),flat=b*Math.cos(PITCH);
+      if(k<.9&&hidden({x:0,y:1.2,z:0},{x:flat*Math.sin(yaw),y:b*Math.sin(PITCH),z:flat*Math.cos(yaw)},[boxOf(between)]))blocked++;
+      if(i===30)expect(b).toBeCloseTo(25,5);
+    }
+    expect(blocked).toBeLessThanOrEqual(1);
+  });
+  it('a raised camera is brought nearer along its own line only where a wall is between',()=>{
+    const at={x:0,y:1.2,z:0},eye={x:0,y:9,z:12},high={x:0,y:20,z:10},room=new RoomBehind([house(0,12)]),e=room.clear(at,{...eye,y:5});
+    expect(room.clear(at,high)).toEqual(high);
+    expect(e.z).toBeLessThan(8);expect(e.x).toBe(0);expect((e.y-1.2)/e.z).toBeCloseTo((5-1.2)/12,5);
+  });
 });

@@ -14,7 +14,11 @@ const {layoutRoundabouts,splitterMarks,standingBollards}=await E.L('/src/world/r
 // anything coming at it must be while it does a manoeuvre.
 const CLEAR=.3,COMING=80,MANOEUVRE=/^(pulling up|parallel parking|moving off|forward bay|reverse bay)/i;
 const rad=d=>d*Math.PI/180,turn=(a,b)=>Math.abs(((a-b)%360+540)%360-180),STEPS=7.5;
-const half=id=>/-[01]$/.test(id)?[5.5,1.25]:/-[23]$/.test(id)?[.85,.25]:[2.15,.88];
+const {CAR_MODELS,PARKED_CAR_COLOURS,parkedSize}=await E.L('/src/assets/carSpecs.ts');
+const half=c=>/^bus/.test(c.kind)?[5.5,1.25]:/^(cyclist|motorbike)$/.test(c.kind)?[.85,.25]:[c.kind in CAR_MODELS?parkedSize(CAR_MODELS[c.kind]).length/2:2.15,.88];
+// The colours traffic has (src/actors/traffic.ts) and the streets' parked cars; none white, silver or pale grey.
+const PAINT=new Set([...PARKED_CAR_COLOURS,'#1f2a44','#7a1e1e','#2e3a2f','#cc5a14']);
+const pairs=new Map(),folk=new Map();
 const corners=(c,l,w)=>[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>({x:c.x+Math.sin(rad(c.heading))*l*a+Math.cos(rad(c.heading))*w*b,z:c.z-Math.cos(rad(c.heading))*l*a+Math.sin(rad(c.heading))*w*b}));
 const meet=(P,Q)=>[P,Q].every(S=>S.every((a,i)=>{const b=S[(i+1)%4],nx=b.z-a.z,nz=a.x-b.x,d=q=>q.x*nx+q.z*nz,p=P.map(d),q=Q.map(d);return Math.max(...p)>Math.min(...q)&&Math.max(...q)>Math.min(...p)}));
 let bad=0;
@@ -26,13 +30,13 @@ for(const s of readSet()){
   const seen=(p,y)=>{const dx=p.x-s.learner.x,dz=p.z-s.learner.z,q=[dx*Math.cos(h)+dz*Math.sin(h)-ex,y-ey,-(dx*Math.sin(h)-dz*Math.cos(h))-ez],d=F[0]*q[0]+F[1]*q[1]+F[2]*q[2];return d<.5?null:{x:.5+(R[0]*q[0]+R[2]*q[2])/d/t/2,y:.5-(U[0]*q[0]+U[1]*q[1]+U[2]*q[2])/d/t/2*9/16}};
   const inView=(pts)=>{const q=pts.map(([p,y])=>seen(p,y)),k=q.filter(a=>a&&a.x>=0&&a.x<=1&&a.y>=0&&a.y<=1).length;return k===q.length?'whole':k?'cut':'out'};
   let vehicles=0,people=0;
-  const all=[{...s.learner,id:'learner'},...s.cars],boxes=all.map(c=>corners(c,...half(c.id)));
+  const all=[{...s.learner,id:'learner'},...s.cars],boxes=all.map(c=>corners(c,...half(c)));
   all.forEach((c,i)=>{
-    const where=i?inView(boxes[i].flatMap(p=>[[p,.2],[p,/-[01]$/.test(c.id)?2.9:1.4]])):'whole';
+    const where=i?inView(boxes[i].flatMap(p=>[[p,.2],[p,/^bus/.test(c.kind)?2.9:1.4]])):'whole';
     if(where==='whole')vehicles++;else if(where==='cut')say.push(`${c.id} is cut off at the edge`);
     for(let k=0;k<i;k++)if(meet(boxes[i],boxes[k]))say.push(`${c.id} is in ${all[k].id}`);
     if(!place)return;
-    const off=corners(c,half(c.id)[0]*.9,half(c.id)[1]).filter(p=>surfaceAt(place,p.x,p.z)?.kind==='pavement').length;
+    const off=corners(c,half(c)[0]*.9,half(c)[1]).filter(p=>surfaceAt(place,p.x,p.z)?.kind==='pavement').length;
     if(off)say.push(`${c.id} is over the kerb`);
     const on=surfaceAt(place,c.x,c.z),road=place.roads.find(r=>r.id===on?.roadId),turning=place.junctions.some(j=>dist(j.position,c)<j.radius+6);
     if(!road&&turning)return;
@@ -41,8 +45,18 @@ for(const s of readSet()){
     const q=sampleRoad(road,c.x,c.z),d=pointAtAlong(road,q.along).direction,same=d.x*Math.sin(rad(c.heading))-d.z*Math.cos(rad(c.heading));
     if(turning||Math.abs(same)<.9)return;
     if(road.oneway){if(same<0)say.push(`${c.id} faces the wrong way on a one-way road`)}
-    else if(road.lanes.count===2&&(same>0?1:-1)*q.lateral+half(c.id)[1]>.1)say.push(`${c.id} is over the middle line`);
+    else if(road.lanes.count===2&&(same>0?1:-1)*q.lateral+half(c)[1]>.1)say.push(`${c.id} is over the middle line`);
   });
+  // No two alike in a picture, the streets' own parked cars counted; every colour one that is about.
+  const parked=(scene?.layout?.cars??[]).filter(c=>dist(c,s.learner)<60&&seen(c,.7)&&inView([[c,.7]])==='whole').map(c=>({id:`a parked ${c.model}`,kind:c.model,colour:c.colour}));
+  s.cars.forEach((c,i)=>{
+    if(/^bus/.test(c.kind))return;
+    if(c.kind in CAR_MODELS&&!PAINT.has(c.colour))say.push(`${c.id} is a colour of nobody's`);
+    if([...s.cars.slice(0,i),...parked].some(o=>o.kind===c.kind&&o.colour===c.colour))say.push(`${c.id} is there twice`);
+  });
+  for(const c of [...s.cars,...parked])pairs.set(`${c.kind} ${c.colour}`,new Set([...(pairs.get(`${c.kind} ${c.colour}`)??[]),s.name]));
+  s.people.forEach((p,i)=>{if(p.as&&s.people.slice(0,i).some(q=>q.as===p.as))say.push(`${p.as} is there twice`)});
+  for(const p of s.people)folk.set(p.as??'whoever comes',new Set([...(folk.get(p.as??'whoever comes')??[]),s.name]));
   const sameLane=(c,L)=>{const r=place.roads.find(q=>q.id===surfaceAt(place,L.x,L.z)?.roadId);return !!r&&sampleRoad(r,L.x,L.z).lateral*sampleRoad(r,c.x,c.z).lateral>0};
   // The learner's car where the app drives it (a manoeuvre stands off that way on purpose: `opposite`).
   if(route&&!s.learner.opposite){
@@ -52,7 +66,7 @@ for(const s of readSet()){
   }
   if(place){
     // (From the car's sides and ends to a place: 0 inside it.)
-    const L=s.learner,[hl,hw]=half('learner'),a=rad(L.heading),off=p=>{const dx=p.x-L.x,dz=p.z-L.z;return Math.hypot(Math.max(0,Math.abs(dx*Math.sin(a)-dz*Math.cos(a))-hl),Math.max(0,Math.abs(dx*Math.cos(a)+dz*Math.sin(a))-hw))};
+    const L=s.learner,[hl,hw]=half(L),a=rad(L.heading),off=p=>{const dx=p.x-L.x,dz=p.z-L.z;return Math.hypot(Math.max(0,Math.abs(dx*Math.sin(a)-dz*Math.cos(a))-hl),Math.max(0,Math.abs(dx*Math.cos(a)+dz*Math.sin(a))-hw))};
     const along=(p,q)=>{const n=Math.max(1,Math.ceil(dist(p,q)/.1));return Math.min(...Array.from({length:n+1},(_,k)=>off({x:p.x+(q.x-p.x)*k/n,z:p.z+(q.z-p.z)*k/n})))};
     const rounds=layoutRoundabouts(place),near=[],inJunction=(x,z,extra)=>place.junctions.some(j=>Math.hypot(x-j.position.x,z-j.position.z)<=j.radius+extra);
     for(const m of rounds.splitters.flatMap(splitterMarks))near.push(['the hatching',along(m.a,m.b)-m.width/2]);
@@ -105,4 +119,7 @@ for(const s of readSet()){
   if(people<8)say.push(`${people} people whole in view, not eight`);
   bad+=say.length;console.log(`${say.length?'✗':'✓'} ${s.name} (${vehicles} vehicles, ${people} people)${say.map(q=>'\n    '+q).join('')}`);
 }
+// How varied they are together: each model and colour, and each person, and the one in most pictures.
+const most=m=>[...m].reduce((a,b)=>b[1].size>a[1].size?b:a,['',new Set()]);
+if(pairs.size)console.log(`${pairs.size} different vehicles (most often ${most(pairs)[0]}: ${most(pairs)[1].size} pictures), ${folk.size} different people (most often ${most(folk)[0]}: ${most(folk)[1].size})`);
 await E.vite.close();process.exit(bad?1:0);
