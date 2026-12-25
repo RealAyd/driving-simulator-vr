@@ -15,7 +15,8 @@ export interface SignalPolePlan{
 
 /** Where a driver stopped at the line sits: behind it, and right of the lane's middle (metres); and how far to the side a light across
  * the junction may be to be in view of them (as a tangent: 40 degrees). */
-const SEAT={back:2.7,right:.35},IN_VIEW=.84;
+export const SEAT={back:2.7,right:.35};
+const IN_VIEW=.84;
 /**
  * Pole positions, never in a carriageway (`onRoad`). A primary that would be (a side road's mouth at the line) moves
  * back along its own kerb. The second light is across the junction, in view of a driver stopped at the line: on the
