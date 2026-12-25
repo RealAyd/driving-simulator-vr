@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,mouthLane,mouthLine,mouthPoint} from '../world/junctionControls';
 import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
+import {withStepsOff} from './onFootAt';
 import {ringWays} from './plan';
 import {placeRoutePoints} from './routePoints';
 import type {ChallengeDef,DecisionRoute,RouteActor} from './route';
@@ -301,10 +302,12 @@ function roomToPass(way:Way,from:number,to:number,users:readonly RouteActor[]):n
   return s;
 }
 
-/** A road user set going as the car comes to a stop where it is waited for sets off by this far before the stop (metres). */
-const SETS_OFF=.6;
-/** The route with the car standing where it should at each stop. Everything told by the car's place there follows from it. */
-export function withStops(place:Location,route:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
+/** The car counts as stopped up to 1.2 m short of its place (runner.ts): what it sets going is set going before that (metres). */
+const START_SHORT=1.5;
+
+/** The route with the car standing where it should at each stop, and people stepping off the kerb as it is asked about them. Everything told by the car's place there follows from it. */
+export function withStops(place:Location,written:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
+  const route=withStepsOff(place,written);
   if(!path||path.length<2)return route;
   const way=new Way(path),lines=linesOn(place,way),points=placeRoutePoints(route,path);
   return {...route,challenges:route.challenges.map((c):ChallengeDef=>{
@@ -322,7 +325,7 @@ export function withStops(place:Location,route:DecisionRoute,path:readonly Vec2[
     const starts=c.starts.map(st=>{
       const first=c.stages.find(x=>c.place[x.id]?.when?.actor===st.actor),i=stops.findIndex(x=>x.id===first?.id);
       if(i<0)return st;
-      const last=(to.has(stops[i]!.id)?at[i]!.s:stops[i]!.s)-SETS_OFF;
+      const last=(to.has(stops[i]!.id)?at[i]!.s:stops[i]!.s)-START_SHORT;
       return points.get(st.at)!>last?{...st,at:way.at(Math.max(0,last))}:st;
     });
     if(!moved.length&&starts.every((st,i)=>st===c.starts[i]))return c;

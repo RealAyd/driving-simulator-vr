@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'lostwithiel-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(601.8,408.6)},when:{actor:'lost-car',at:p(587.8,393.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Normandy Way.'}},
   // (Slowed for the turn: the pedestrian, not the map, sets the moment.)
-  'fore-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(197.3,-509.1)},when:{actor:'fore-pedestrian',at:p(199.5,-522.2)},frame:{yaw:-20,pitch:40,shift:-4},
+  'fore-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(197.3,-509.1)},when:{actor:'fore-pedestrian',at:p(198.5,-521.2)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'Slowed to turn left into Fore Street.'}},
   'westheath-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-976.2,-394.4)},lights:'red',when:{actor:'westheath-pedestrian',at:p(-1005.8,-373.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Westheath Avenue. The lights are red.'}},
@@ -66,7 +66,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'lost-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(LOST_CAR)},
     // Across the mouth of Fore Street, from the far side towards the car.
-    {id:'fore-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[201.5,-524.5],[197.5,-520],[193.5,-515.5]])},
+    {id:'fore-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[199.3,-522.1],[197.5,-520],[193.5,-515.5]])},
     // Behind the car along Higher Bore Street, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // Across Westheath Avenue on the crossing, from the far kerb into the car's lane.

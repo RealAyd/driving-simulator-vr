@@ -168,6 +168,8 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
   // mini-roundabout and back up Admiralty Way past the start.
   through:pts([[-637,415.4],[-150.6,243.3],[213.2,-32.6],[434.3,-369.1],[765.7,-103.8],[348.7,185.6],[-150.6,243.3],[-637,415.4],[-760,230]]),
   shifts:[
+    // Pulled in to the kerb on Waterloo Road.
+    {from:p(744,-321),to:p(746,-313.4),left:1.75},
     // Market Place, left into Commercial Row: kept wide of the kerb's corner (the line cut over it).
     {from:p(-529.99,460.51),to:p(-504.74,454),left:-1},
     // Into and out of the Pier Road roundabout from Western Way, and out of the Pembroke Ferry roundabout on to Waterloo

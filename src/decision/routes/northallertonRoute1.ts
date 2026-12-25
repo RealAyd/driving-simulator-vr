@@ -797,9 +797,9 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
       quiet:[{x:13,z:141,radius:18}],
       place:{
         approach:{
-          pause:{kind:'moving',at:p(-4.4,93.6)},
+          pause:{kind:'moving',at:p(-2.3,98.4)},
           lights:'red',
-          when:{actor:'high-street-crossing-pedestrian',at:p(17,139.2)},
+          when:{actor:'high-street-crossing-pedestrian',at:p(12.8,140.6)},
           panel:'right',
           frame:{yaw:0,pitch:28,shift:4},
           state:'On High Street, the crossing just ahead.'
@@ -1098,7 +1098,7 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
       endAt:p(218.6,365.9),
       quiet:[{x:217,z:361,radius:24},{x:223,z:383,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(216.5,427.3)},lights:'red',when:{actor:'link-pedestrian',at:p(217.3,383.4)},panel:'right',frame:{yaw:0,pitch:28,shift:4},state:'On East Road, the crossing just ahead.'},
+        approach:{pause:{kind:'moving',at:p(219.8,415.6)},lights:'red',when:{actor:'link-pedestrian',at:p(221.7,383)},panel:'right',frame:{yaw:0,pitch:28,shift:4},state:'On East Road, the crossing just ahead.'},
         clear:{pause:{kind:'stop',at:p(221.6,391.6)},lights:'red',when:{actor:'link-pedestrian',at:p(229.8,382.1)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[

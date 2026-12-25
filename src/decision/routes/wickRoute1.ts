@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'north-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-371.5,-605.9)},when:{actor:'north-left-car',at:p(-395.0,-622.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'north-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-371.5,-605.9)},when:{actor:'north-left-car',at:p(-395,-622.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the airport estate road, at the edge of North Road.'}},
   'bridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-153.9,120.1)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on the A99. They are red.'}},
@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Cliff Road. They are red.'}},
   'station-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-271.3,299.8)},when:{actor:'station-mini-car',at:p(-265.4,327.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'church-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-290.1,-5.0)},when:{actor:'church-right-car',at:p(-315.4,-32.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'church-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-290.1,-5)},when:{actor:'church-right-car',at:p(-315.4,-32)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Church Street.'}}
 };
 
@@ -63,12 +63,12 @@ export const WICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Leaving the test centre: the end of the airport estate road, left on to North Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-304.0,-665.1),
-      starts:[{actor:'north-left-car',at:p(-304.0,-665.1),delay:0}],
+      starts:[{actor:'north-left-car',at:p(-304,-665.1),delay:0}],
       endAt:p(-344.6,-563.0),
       quiet:[{x:-372,z:-606,radius:18},{x:-395,z:-623,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-358.5,-618.2)},frame:{yaw:0,pitch:22},state:'On the airport estate road, North Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-371.5,-605.9)},when:{actor:'north-left-car',at:p(-395.0,-622.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-371.5,-605.9)},when:{actor:'north-left-car',at:p(-395,-622.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-371.5,-605.9)},when:{actor:'north-left-car',at:p(-358.1,-579.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
@@ -133,7 +133,7 @@ export const WICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-311,z:-361,radius:36},{x:-296,z:-418,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-305.1,-385.1)},frame:{yaw:-15,pitch:28},state:'On George Street.'},
-        stopped:{pause:{kind:'stop',at:p(-311.5,-361.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(-311.5,-361)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -188,9 +188,9 @@ export const WICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-332.6,-289.0),
       quiet:[{x:-311,z:-361,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-311.5,-361.0)},when:{actor:'cyclist',at:p(-307.4,-381.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-311.5,-361)},when:{actor:'cyclist',at:p(-307.4,-381.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-311.5,-361.0)},when:{actor:'cyclist',at:p(-321.5,-327.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-311.5,-361)},when:{actor:'cyclist',at:p(-321.5,-327.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -357,7 +357,7 @@ export const WICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-239.1,274.2),
       quiet:[{x:-262,z:307,radius:16},{x:-287,z:291,radius:14},{x:-385,z:275,radius:46}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-295.0,285.0)},frame:{yaw:0,pitch:22},state:'On Station Road, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(-295,285)},frame:{yaw:0,pitch:22},state:'On Station Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-271.3,299.8)},when:{actor:'station-mini-car',at:p(-265.4,327.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-271.3,299.8)},when:{actor:'station-mini-car',at:p(-252.6,289.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -419,10 +419,10 @@ export const WICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-271.3,-29.1),
       quiet:[{x:-290,z:-5,radius:14},{x:-315,z:-32,radius:22},{x:-214,z:69,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-275.0,13.7)},frame:{yaw:0,pitch:20},state:'On the A99.'},
-        centre:{pause:{kind:'stop',at:p(-290.1,-5.0)},when:{actor:'church-right-car',at:p(-315.4,-32.0)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-275,13.7)},frame:{yaw:0,pitch:20},state:'On the A99.'},
+        centre:{pause:{kind:'stop',at:p(-290.1,-5)},when:{actor:'church-right-car',at:p(-315.4,-32)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Church Street.'},
-        clear:{pause:{kind:'stop',at:p(-290.1,-5.0)},when:{actor:'church-right-car',at:p(-274.2,9.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-290.1,-5)},when:{actor:'church-right-car',at:p(-274.2,9.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -476,13 +476,13 @@ export const WICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Coach Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
       instructAt:p(-77.3,-126.0),
-      starts:[{actor:'coach-pedestrian',at:p(-77.3,-126.0),delay:0}],
+      starts:[{actor:'coach-pedestrian',at:p(-77.3,-126),delay:0}],
       endAt:p(-56.8,-192.8),
       quiet:[{x:-61,z:-186,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-74.0,-137.5)},when:{actor:'coach-pedestrian',at:p(-61.8,-186.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-74,-137.5)},when:{actor:'coach-pedestrian',at:p(-61,-185.8)},frame:{yaw:0,pitch:28},
           state:'On Coach Road.'},
-        held:{pause:{kind:'stop',at:p(-64.4,-170.1)},when:{actor:'coach-pedestrian',at:p(-55.0,-184.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-64.4,-170.1)},when:{actor:'coach-pedestrian',at:p(-55,-184.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

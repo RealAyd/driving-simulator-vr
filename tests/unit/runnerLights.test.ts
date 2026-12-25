@@ -85,13 +85,13 @@ describe('what the question says is what is there',()=>{
     expect(seen).toHaveLength(1);
     expect(seen[0]!.other.x).toBeLessThan(0);
   });
-  it('comes, with someone crossing close beyond the line, who is held until the car is there (Upton 2, Arrowe Park Road)',()=>{
+  it.each([[-203,'Upton 2, Arrowe Park Road'],[-201.1,'nearer still: Tottenham 2, the A10 crossing']] as const)('comes, with someone crossing close beyond the line, at %s, who is held until the car is there (%s)',(z,_where)=>{
     const upton=ALL_ROUTES.find(r=>r.id==='upton-2')!,c=upton.challenges.find(x=>x.id==='arrowe-crossing')!,line=c.stages.find(x=>x.id==='line')??c.stages.at(-1)!;
-    const who={...upton.actors.find(a=>a.id==='crossing-pedestrian')!,path:[{x:6,z:-203},{x:-6,z:-203}]};
-    const route:DecisionRoute={...upton,start:{x:0,z:0,headingDeg:0},actors:[who],shifts:[],challenges:[{...c,lights:at(-200),stages:[line],place:{[line.id]:{...c.place[line.id]!,lights:undefined,pause:{kind:'stop',at:at(-197)},when:{actor:who.id,at:at(-203)}}},instructAt:at(-90),endAt:at(-260),quiet:[],starts:[{actor:who.id,at:at(-90),delay:0}]}]} as unknown as DecisionRoute;
+    const who={...upton.actors.find(a=>a.id==='crossing-pedestrian')!,path:[{x:6,z},{x:-6,z}]};
+    const route:DecisionRoute={...upton,start:{x:0,z:0,headingDeg:0},actors:[who],shifts:[],challenges:[{...c,lights:at(-200),stages:[line],place:{[line.id]:{...c.place[line.id]!,lights:undefined,pause:{kind:'stop',at:at(-197)},when:{actor:who.id,at:at(z)}}},instructAt:at(-90),endAt:at(-260),quiet:[],starts:[{actor:who.id,at:at(-90),delay:0}]}]} as unknown as DecisionRoute;
     // (In the car's way from the start, and on across once let go.)
     let gone=5.5,last=0;
-    const walker={started:true,present:true,pace:null as number|null,path:who.path,setTiming:()=>{},reset:()=>{},get travelled(){return gone},pose:{position:{x:.5,z:-203}}};
+    const walker={started:true,present:true,pace:null as number|null,path:who.path,setTiming:()=>{},reset:()=>{},get travelled(){return gone},pose:{position:{x:.5,z}}};
     const seen=asked(route,()=>({x:400,z:400,heading:0,speed:0}),t=>{gone+=(t-last)*(walker.pace??1.3);last=t;return walker});
     expect(seen.map(x=>x.stage)).toEqual([line.id]);
   });

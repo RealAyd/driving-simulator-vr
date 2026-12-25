@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the corner houses hide Moulsham Street until there.)
   'hamlet-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(298.3,85.2)},when:{actor:'hamlet-car',at:p(300.9,68.9)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the end of Hamlet Road. Moulsham Street is one-way, from the right.'}},
-  'moulsham-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(215.4,159.4)},when:{actor:'zebra-pedestrian',at:p(204.2,177.7)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
+  'moulsham-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(215.4,159.4)},when:{actor:'zebra-pedestrian',at:p(201.8,175.5)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On Moulsham Street, the zebra crossing just ahead.'}}
 };
 
@@ -70,7 +70,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'hamlet-car',name:'grey car',colour:'#555b63',speed:10,path:pts(HAMLET_CAR)},
     // Waiting at the Moulsham Street zebra on the left, then across in front of the car.
-    {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[205.3,178.8],[197.3,171.2]])}
+    {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[203,176.6],[197.3,171.2]])}
   ],
   challenges:[
     {
@@ -163,7 +163,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-933,318.8),
       quiet:[{x:-915,z:270,radius:32}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-902.1,229)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 25 mph.'},
+        approach:{pause:{kind:'moving',at:p(-902.1,229)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(-912.2,256.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-912.2,256.6)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -227,7 +227,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The entry, and the circulating carriageway to the right, where the orange car comes round.
       quiet:[{x:-897,z:903,radius:32},{x:-913,z:940,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-942.4,881.7)},frame:{yaw:0,pitch:22},state:'Approaching the Britvic Roundabout at 25 mph.'},
+        approach:{pause:{kind:'moving',at:p(-942.4,881.7)},frame:{yaw:0,pitch:22},state:'Approaching the Britvic Roundabout.'},
         line:{pause:{kind:'stop',at:p(-901.8,899.9)},when:{actor:'britvic-car',at:p(-912.8,936.3)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-901.8,899.9)},when:{actor:'britvic-car',at:p(-858.2,889.2)},frame:{yaw:-50,pitch:28},state:'Still at the give way line.'}
       },
@@ -293,7 +293,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Road.
       quiet:[{x:190,z:185,radius:28},{x:240,z:130,radius:40},{x:245,z:225,radius:45},{x:310,z:285,radius:45}],
       place:{
-        approach:{pause:{kind:'moving',at:p(163.3,213.4)},frame:{yaw:0,pitch:20},state:'On Moulsham Street at 25 mph, the crossroads ahead.'},
+        approach:{pause:{kind:'moving',at:p(163.3,213.4)},frame:{yaw:0,pitch:20},state:'On Moulsham Street, the crossroads ahead.'},
         centre:{pause:{kind:'stop',at:p(184.1,189.1)},when:{actor:'moulsham-car',at:p(215.3,159.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into St John\'s Road.'},
         clear:{pause:{kind:'stop',at:p(184.1,189.1)},when:{actor:'moulsham-car',at:p(160.2,222)},frame:{yaw:20,pitch:32},
@@ -360,7 +360,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:435,z:200,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(469.6,231.4)},frame:{yaw:-15,pitch:28},state:'Turned into Hamlet Road at 20 mph, Lady Lane just behind.'},
+        approach:{pause:{kind:'moving',at:p(469.6,231.4)},frame:{yaw:-15,pitch:28},state:'Turned into Hamlet Road, Lady Lane just behind.'},
         stopped:{pause:{kind:'stop',at:p(428.5,195.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -468,7 +468,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Moulsham Street to the right, where the grey car comes from, and Anchor Street, where it turns off.
       quiet:[{x:292,z:84,radius:26},{x:335,z:35,radius:40},{x:228,z:115,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(326.3,107.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hamlet Road at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(326.3,107.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hamlet Road.'},
         line:{pause:{kind:'stop',at:p(298.3,85.2)},when:{actor:'hamlet-car',at:p(319.3,50.6)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(298.3,85.2)},when:{actor:'hamlet-car',at:p(256.2,114.6)},frame:{yaw:-60,pitch:26},state:'Still at the give way line.'}
       },
@@ -530,7 +530,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(185.3,192.6),
       quiet:[{x:201,z:175,radius:26},{x:228,z:115,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(225.4,148.2)},frame:{yaw:0,pitch:22},state:'On Moulsham Street at 20 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(225.4,148.2)},frame:{yaw:0,pitch:22},state:'On Moulsham Street, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(206.7,169)},when:{actor:'zebra-pedestrian',at:p(202.3,174.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(206.7,169)},when:{actor:'zebra-pedestrian',at:p(197.6,171.5)},frame:{yaw:0,pitch:30},

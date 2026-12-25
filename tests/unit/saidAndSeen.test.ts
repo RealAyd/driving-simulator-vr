@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {onOwnSide} from '../../src/actors/ownWays';
 import {parseLocation} from '../../src/contracts';
 import {actorDefs} from '../../src/decision/actors';
-import {onFoot} from '../../src/decision/onFootAt';
+import {onFoot,withStepsOff} from '../../src/decision/onFootAt';
 import {NOT_YET_IN_ROAD,OUT_IN_ROAD,STILL_IN_ROAD} from '../../src/decision/onFoot';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
@@ -28,7 +28,7 @@ describe('the words and the picture',()=>{
     for(const id of ['belfast-1','goodmayes-london-1','guildford-1','lanark-1','brentwood-3']){
       const r=ALL_ROUTES.find(x=>x.id===id)!,place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${r.scene}.json.gz`)).toString()).location);
       prepareRoundabouts(place);
-      const found=onFoot(place,r),of=(set:ReadonlySet<string>)=>[...set].filter(x=>x.startsWith(`${id}/`)).sort();
+      const found=onFoot(place,withStepsOff(place,r)),of=(set:ReadonlySet<string>)=>[...set].filter(x=>x.startsWith(`${id}/`)).sort();
       expect(found.filter(f=>f.is==='still').map(f=>f.id).sort(),id).toEqual(of(STILL_IN_ROAD));
       expect(found.filter(f=>f.is==='out').map(f=>f.id).sort(),id).toEqual(of(OUT_IN_ROAD));
       expect(found.filter(f=>f.is==='yet').map(f=>f.id).sort(),id).toEqual(of(NOT_YET_IN_ROAD));

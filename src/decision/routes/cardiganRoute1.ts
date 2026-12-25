@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {ABERYSTWYTH_RIGHT_CAR,CYCLIST,GER_Y_MEINI_PEDESTRIAN,NORTH_CROSSING_2_PEDESTRIAN,NORTH_CROSSING_PEDESTRIAN,PONT_Y_CLEIFION_ROUNDABOUT_CAR} from './cardiganRoute1Paths';
 
 /**
- * Cardigan: Aberystwyth Road and North Road: eight challenges on a loop from the test centre: turning right on to Aberystwyth Road, the lights on Aberystwyth Road, a roundabout on A487, pulling up and moving off on Pont-y-Cleifion, a signal crossing on North Road, left into Ger-y-Meini with someone crossing and a signal crossing on North Road. Chosen from the map and the published evidence (content/packs/cardigan/ROUTES.md). Scene cardigan-route-1
+ * Cardigan: Aberystwyth Road and North Road: eight challenges on a loop from the test centre: turning right on to Aberystwyth Road, the lights on Aberystwyth Road, a roundabout on the A487, pulling up and moving off on Pont-y-Cleifion, a signal crossing on North Road, left into Ger-y-Meini with someone crossing and a signal crossing on North Road. Chosen from the map and the published evidence (content/packs/cardigan/ROUTES.md). Scene cardigan-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -127,7 +127,7 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'a487-lights',
       turn:'right',
       title:'Traffic lights, right turn',
-      where:'Aberystwyth Road, right at the lights on to A487',
+      where:'Aberystwyth Road, right at the lights on to the A487',
       instruction:'At the lights, turn right, please.',
       instructAt:p(817.7,-485.4),
       starts:[],
@@ -193,7 +193,7 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(282.1,257.7),
       quiet:[{x:324,z:262,radius:20},{x:342,z:227,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(348.6,219.4)},frame:{yaw:0,pitch:22},state:'On A487, the roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(348.6,219.4)},frame:{yaw:0,pitch:22},state:'On the A487, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(336.3,243.9)},when:{actor:'pont-y-cleifion-roundabout-car',at:p(311.5,252.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(336.3,243.9)},when:{actor:'pont-y-cleifion-roundabout-car',at:p(344.2,264.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },

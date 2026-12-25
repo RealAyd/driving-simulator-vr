@@ -63,7 +63,7 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     [-800,330],[-4,628],[249,655],[835,548],[960,545],[930,460],[789,78],[615,105],[557,115],[553,84],[607,74]]),
   // (No pull-in to the kerb for the stop on Little Glen Road: the route drives it both ways, and a stop shifted towards the
   // kerb could be placed on the other pass, the known engine limit. The car stops in its lane.)
-  shifts:[{from:p(-907.2,606.6),to:p(-911.4,630.2),left:-3.4}],
+  shifts:[{from:p(483.2,518.2),to:p(468.4,525.1),left:.4},{from:p(-907.2,606.6),to:p(-911.4,630.2),left:-3.4}],
   actors:[
     {id:'tigers-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TIGERS_CAR)},
     // On the signal crossing over St Thomas Road, from the pavement on the car's left across to the far one.

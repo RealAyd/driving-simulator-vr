@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Larne Road Link. They are red.'}},
   'bridge-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-598.0,-655.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Larne Road Link. They are red.'}},
-  'larne-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-415.8,-219.1)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-379.5,-191.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'larne-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-415.8,-219.1)},lights:'red',when:{actor:'larne-road-crossing-pedestrian',at:p(-381.7,-188.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Larne Road, the crossing just ahead.'}},
   'pennybridge-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(413.4,312.6)},when:{actor:'pennybridge-turn-car',at:p(447.3,331.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Pennybridge Industrial Estate.'}}

@@ -299,7 +299,7 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(815.1,485.2),
       quiet:[{x:800,z:519,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(779.4,564.5)},when:{actor:'coalpots-pedestrian',at:p(798.1,518.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(783.3,555.4)},when:{actor:'coalpots-pedestrian',at:p(798.7,518.4)},frame:{yaw:0,pitch:28},
           state:'On Coalpots Road.'},
         held:{pause:{kind:'stop',at:p(793.0,533.4)},when:{actor:'coalpots-pedestrian',at:p(804.5,521.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -348,7 +348,7 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(333.9,-287.6),
       quiet:[{x:906,z:152,radius:26},{x:324,z:-238,radius:42},{x:573,z:-66,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(947.7,179.1)},when:{actor:'avenue-pedestrian',at:p(904.9,153.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(939.3,173.8)},when:{actor:'avenue-pedestrian',at:p(905.3,152.7)},frame:{yaw:0,pitch:28},
           state:'On The Avenue.'},
         held:{pause:{kind:'stop',at:p(919.2,160.7)},when:{actor:'avenue-pedestrian',at:p(909.0,147.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

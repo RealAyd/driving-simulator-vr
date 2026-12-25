@@ -5,6 +5,7 @@ import {placeRoutePoints} from '../../src/decision/routePoints';
 import {AUTHORED_ROUTES} from '../../src/decision/routes';
 import type {DecisionRoute,RouteActor,StagePlace} from '../../src/decision/route';
 import {STOP_BEHIND,behind,linesOn,openingAfter,shortOf,standFor,Way,withStops} from '../../src/decision/stopLines';
+import {roadHalfWidth} from '../../src/world/roadGeometry';
 import {junctionMouths} from '../../src/world/junctionControls';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
@@ -140,6 +141,36 @@ describe('what stays as it is written',()=>{
     for(const [r,path] of [[route({line:{at:{x:-LANE,z:14}}}),OUT],[route({approach:{at:{x:-20,z:-LANE}}},{turn:'right'},IN),IN]] as const){
       const once=withStops(place,r,path);expect(stood(place,once,path)).toEqual(stood(place,r,path));
     }
+  });
+});
+
+describe('who the car sets going as it comes to its line',()=>{
+  const place=streets(false,false),car={id:'c1',name:'',colour:'',speed:9,path:[{x:60,z:-LANE},{x:-60,z:-LANE}]} as RouteActor;
+  const app=(at:Vec2)=>{const r=route({line:{at:{x:-LANE,z:5},when:{actor:'c1',at:{x:20,z:-LANE}}}},{actors:[car]});return withStops(place,{...r,challenges:[{...r.challenges[0]!,starts:[{actor:'c1',at,delay:0}]}]},OUT)};
+  it('is set going though the car now stands short of the point written (Sheffield 1, out of the test centre)',()=>{
+    const {starts,place:p}=app({x:-LANE,z:5}).challenges[0]!;
+    expect(p['line']!.pause.at.z).toBeGreaterThan(5.4);
+    expect(starts[0]!.at.z).toBeGreaterThan(p['line']!.pause.at.z+1.2);
+  });
+  it('and where it was written well before the line, as it is',()=>{expect(app({x:-LANE,z:40}).challenges[0]!.starts[0]!.at.z).toBe(40)});
+});
+
+describe('someone stepping off the kerb is at it as the question comes',()=>{
+  const place=streets(false,false),half=roadHalfWidth(place.roads[0]!),walker=(from:number):RouteActor=>({id:'p',name:'',colour:'',speed:1.3,kind:'pedestrian',path:[{x:30,z:-half-from},{x:30,z:-half},{x:30,z:half+3}]});
+  const asked=(from:number,at:number,safe:'wait'|'go'='wait')=>{
+    const r=route({approach:{at:{x:-20,z:-LANE},when:{actor:'p',at:{x:30,z:-half+at}}}},{actors:[walker(from)]},AHEAD);
+    r.challenges[0]!.place['approach']!.pause.kind='moving';(r.challenges[0]!.stages as unknown as Array<{safe:string}>)[0]!.safe=safe;
+    const app=withStops(place,r,AHEAD);
+    return {out:app.challenges[0]!.place['approach']!.when!.at.z+half,from:-half-app.actors[0]!.path[0]!.z,app};
+  };
+  it('written further back, in a garden: brought to the kerb, and sets off from there',()=>{
+    const {out,from,app}=asked(5,-4);
+    expect(out).toBeGreaterThan(1.1);expect(out).toBeLessThan(1.5);expect(from).toBeGreaterThan(.3);expect(from).toBeLessThan(.8);
+    expect(withStops(place,app,AHEAD)).toEqual(app);
+  });
+  it('already out in the road, or gone across: as it is written',()=>{
+    expect(asked(5,2).out).toBeCloseTo(2,5);expect(asked(5,2).from).toBeCloseTo(5,5);
+    expect(asked(5,-4,'go').out).toBeCloseTo(-4,5);
   });
 });
 

@@ -5,12 +5,12 @@
 //   node tools/centres/on_foot.mjs [--check]
 import fs from 'node:fs';
 import {engine} from './draft/lib.mjs';
-const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{onFoot}=await E.L('/src/decision/onFootAt.ts');
+const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{onFoot,withStepsOff}=await E.L('/src/decision/onFootAt.ts');
 const still=[],out=[],yet=[];
 for(const r of ALL_ROUTES){
   if(!r.actors.some(a=>a.kind==='pedestrian'))continue;
   const place=E.loadRoads(r);
-  for(const f of onFoot(place,r))({still,out,yet})[f.is].push(f.id);
+  for(const f of onFoot(place,withStepsOff(place,r)))({still,out,yet})[f.is].push(f.id);
 }
 const list=a=>a.sort().map(x=>`  '${x}'`).join(',\n');
 const text=`/** Where someone on foot is when a question about them comes (route/challenge/stage). Written by tools/centres/on_foot.mjs. */

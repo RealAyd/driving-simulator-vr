@@ -182,7 +182,8 @@ export function mapWorldUVs(mesh:Mesh,kind:SurfaceKind):void{
     const x=lx*world[0]!+ly*world[4]!+lz*world[8]!+world[12]!;
     const y=lx*world[1]!+ly*world[5]!+lz*world[9]!+world[13]!;
     const z=lx*world[2]!+ly*world[6]!+lz*world[10]!+world[14]!;
-    const steep=n?Math.abs(n[i+1]!)<.5:false;
+    // (As it lies in the world: a disc laid flat by turning it is no wall.)
+    const steep=n?Math.abs(n[i]!*world[1]!+n[i+1]!*world[5]!+n[i+2]!*world[9]!)<.5:false;
     uv[k]=(steep?x+z:x)/repeat;
     uv[k+1]=(steep?y*3:z)/repeat;
   }
