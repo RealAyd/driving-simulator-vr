@@ -271,6 +271,19 @@ describe('shop windows along a street',()=>{
   });
 });
 
+it('a chain\'s window is its trade\'s, whatever its building is called; lit after dark, it shows what is in it',()=>{
+  const t=drawn(place([{id:'s',use:'shop',name:'Market House',brand:'Starbucks',footprint:box(0,11,-15,-5)}]))[0]!;
+  expect(t.windows![0]!.display).toBe('cafe');
+  let lit=0;
+  for(let i=0;i<8;i++)lit+=facesOf(buildingGeometry({...t,id:`s${i}`}).lights,'cafe').length;
+  expect(lit).toBeGreaterThan(8);
+});
+
+it('a drawn home under a pitched roof has a chimney',()=>{
+  const t=drawn(place([{id:'home',roof:'pitched',footprint:box(0,9,-20,-10)}]))[0]!,g=buildingGeometry(t);
+  expect(Math.max(...heights(g.brick))).toBeGreaterThan(Math.max(...heights(g.roof))+.8);
+});
+
 it('a bus stop mapped out in the pavement stands behind the kerb',()=>{
   const l=place([],{furniture:[{kind:'bus-stop',position:{x:0,z:-4.4},facingDeg:180,shelter:false}]});
   expect(Math.abs(layoutTownscape(l)!.town!.busStops[0]!.z)).toBeCloseTo(3.45,2);

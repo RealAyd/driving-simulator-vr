@@ -7,7 +7,7 @@ import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roa
 import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
 import {underDeck} from './roadBridges';
 import {distanceToOutline} from './polygons';
-import {shopWindows,type ShopWindow} from '../assets/ukShopfronts';
+import {knownDisplay,shopWindows,type ShopWindow} from '../assets/ukShopfronts';
 import {planChurch,type ChurchPlan} from './churches';
 
 /**
@@ -245,7 +245,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     const k=walls.findIndex(w=>w.front);
     if(k>=0&&nearest[k])fronts.push({building:town.buildings.at(-1)!,wall:walls[k]!,road:nearest[k]});
   }
-  dressWindows(town.buildings,new Map(location.buildings.map(b=>[b.id,b.business])));
+  dressWindows(town.buildings,new Map(location.buildings.map(b=>[b.id,b])));
   const inBuilding=nearBuildings(location.buildings),inWay=inTheWay(location);
   frontGardens(location,fronts,out,inBuilding,inWay);
 
@@ -378,7 +378,7 @@ const isBlock=(b:Building)=>{
 
 /** What the shops' windows show: each unlike those beside it. */
 const NEXT_DOOR=5;
-function dressWindows(buildings:readonly TownBuilding[],trades:ReadonlyMap<string,string|undefined>):void{
+function dressWindows(buildings:readonly TownBuilding[],mapped:ReadonlyMap<string,Building>):void{
   const CELL=25,done=new Map<number,Array<{at:Vec2;reach:number;windows:ShopWindow[]}>>(),cell=(x:number,z:number)=>Math.floor(x/CELL)*65537+Math.floor(z/CELL);
   for(const t of buildings){
     const fronts=t.walls.filter(w=>w.shopfront||(t.store||t.entrance)&&w.front);
@@ -386,8 +386,9 @@ function dressWindows(buildings:readonly TownBuilding[],trades:ReadonlyMap<strin
     const w=fronts.reduce((a,b)=>wallLength(b)>wallLength(a)?b:a),at={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2},reach=wallLength(w)/2,beside:ShopWindow[]=[];
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of done.get(cell(at.x+i*CELL,at.z+j*CELL))??[])
       if(Math.hypot(o.at.x-at.x,o.at.z-at.z)<reach+o.reach+NEXT_DOOR)beside.push(...o.windows);
-    const business=trades.get(t.id);
-    t.windows=shopWindows({id:t.id,name:t.name,business,units:Math.max(1,Math.round(reach*2/5.5))},beside);
+    // (Its chain says best what it is: a building can have another name.)
+    const {brand,business}=mapped.get(t.id)??{},name=brand&&knownDisplay(brand)?brand:t.name;
+    t.windows=shopWindows({id:t.id,name,business,units:Math.max(1,Math.round(reach*2/5.5))},beside);
     const k=cell(at.x,at.z),list=done.get(k),entry={at,reach,windows:t.windows};
     if(list)list.push(entry);else done.set(k,[entry]);
   }

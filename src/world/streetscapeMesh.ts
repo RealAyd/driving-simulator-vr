@@ -130,7 +130,7 @@ export interface Builders{brick:Geometry;roof:Geometry;detail:Geometry;
   /** Windows with a light on, drawn after dark only: light added to the window under it. */
   lights:Geometry}
 /** The colours of light in a window: table lamps, a bright kitchen, a television. */
-const LIT:readonly RGB[]=[[.72,.5,.27],[.8,.61,.37],[.64,.42,.21],[.8,.71,.54],[.72,.5,.27],[.3,.38,.52]],SHOP_LIT:RGB=[.5,.46,.38];
+const LIT:readonly RGB[]=[[.72,.5,.27],[.8,.61,.37],[.64,.42,.21],[.8,.71,.54],[.72,.5,.27],[.3,.38,.52]],SHOP_LIT:RGB=[.86,.8,.68];
 /** The light in a window after dark, or none: about `share` of them, the same ones every time. */
 function lit(window:string,share:number):RGB|null{
   const h=hashOf(`${window}-light`);
@@ -441,8 +441,13 @@ function townBuilding(b:Builders,t:TownBuilding):void{
         // Glazing: each pane shows the business's window display (townscape.ts: from its name or trade, unlike the shop's next door).
         const panes=Math.max(1,Math.round((g1-g0)/variant.mullionSpacing));
         const [display,light]=windowOf(t,k);
-        if(lit(`${t.id},${k}`,.8))b.lights.flat(q(g0,g1,y0+variant.stallHeight,y0+2.7,f+.012),SHOP_LIT,o);
-        for(let m=0;m<panes;m++)b.detail.regionQuad(q(g0+(g1-g0)*m/panes,g0+(g1-g0)*(m+1)/panes,y0+variant.stallHeight,y0+2.7,f),display,light,o);
+        const open=lit(`${t.id},${k}`,.8);
+        for(let m=0;m<panes;m++){
+          const pane=(off:number)=>q(g0+(g1-g0)*m/panes,g0+(g1-g0)*(m+1)/panes,y0+variant.stallHeight,y0+2.7,off);
+          b.detail.regionQuad(pane(f),display,light,o);
+          // (Lit from inside after dark: what is shown is bright, not a blank sheet of light.)
+          if(open)b.lights.regionQuad(pane(f+.006),display,SHOP_LIT,o);
+        }
         for(let m=1;m<panes;m++){
           const s=g0+(g1-g0)*m/panes;
           b.detail.flat(q(s-.04,s+.04,y0+variant.stallHeight,y0+2.7,f+.01),fascia,o);
@@ -487,7 +492,7 @@ function storeFront(b:Builders,t:TownBuilding,P:(s:number,h:number,off?:number)=
     if(i===door||i===door+1){b.detail.flat(q(a,c,y0+.03,y0+2.35,.07),DOOR_GLASS,o);b.detail.flat(q(a,c,y0+1,y0+1.07,.08),COLOURS.stone,o);b.detail.regionQuad(q(a,c,y0+2.45,top,.07),shows,light,o)}
     else b.detail.regionQuad(q(a,c,y0+.3,top,.07),shows,light,o);
   }
-  b.lights.flat(q(s0,s1,y0+.1,top,.085),SHOP_LIT,o);
+  for(let i=0;i<panes;i++)if(i!==door&&i!==door+1)b.lights.regionQuad(q(s0+i*pane+.05,s0+(i+1)*pane-.05,y0+.3,top,.076),shows,SHOP_LIT,o);
   const c0=s0-.5,c1=s1+.5,low=top+.25,high=low+.28,out=1.8,trim=hex(t.fascia);
   b.detail.flat(q(c0,c1,low,high,out),trim,o);
   b.detail.flat([P(c0,high,.05),P(c1,high,.05),P(c1,high,out),P(c0,high,out)],COLOURS.felt,[0,1,0]);
@@ -563,6 +568,16 @@ function pitchedRoof(b:Builders,t:TownBuilding,colour:RGB,brick:boolean,sheet=fa
   }else{
     plane([V(a,H),V(bq,H),V(m1,H+rise),V(m3,H+rise)],[n0x,1,n0z]);
     plane([V(c,H),V(d,H),V(m3,H+rise),V(m1,H+rise)],[n2x,1,n2z]);
+  }
+  // Chimneys on the ridge, as the houses beside it have: a stack at one end, or at both of a long roof.
+  if(!sheet&&t.use!=='utility'&&t.detail==='full'&&t.levels<=3){
+    const l=Math.hypot(m3.x-m1.x,m3.z-m1.z),along={x:(m3.x-m1.x)/(l||1),z:(m3.z-m1.z)/(l||1)},first=hashOf(`${t.id}-stack`)%2;
+    if(l>4)for(const end of l>13?[0,1]:[first]){
+      const p=end?{x:m3.x-along.x*.7,z:m3.z-along.z*.7}:{x:m1.x+along.x*.7,z:m1.z+along.z*.7};
+      box(b.brick,p,H+rise-.7,along,.95,.6,1.75,brickFace(brick?colour:COLOURS['red-brick']),false);
+      box(b.detail,p,H+rise+1.05,along,1.05,.7,.1,flatFace(COLOURS.stone));
+      for(const k of [-.25,.25])prism(b.detail,p.x-along.z*k,p.z+along.x*k,H+rise+1.15,.32,.11,.09,[.55,.3,.2],5);
+    }
   }
   for(const [p,q,m] of [[bq,c,m1],[d,a,m3]] as const){
     const [nx,nz]=outOf(p,q);
@@ -754,7 +769,10 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   const windowLights=new StandardMaterial('window-lights',scene);
   windowLights.disableLighting=true;windowLights.diffuseColor=Color3.Black();windowLights.specularColor=Color3.Black();windowLights.emissiveColor=Color3.White();
   windowLights.alphaMode=1;windowLights.transparencyMode=2;windowLights.alpha=.999;windowLights.disableDepthWrite=true;windowLights.zOffset=-2;
-  const materials=[material('scenery-brick',null),material('scenery-roof',null),material('scenery-detail',detailTexture(scene))];
+  const detail=detailTexture(scene);
+  // (Shop windows are lit with their own picture; the plain ones use its white corner.)
+  windowLights.diffuseTexture=detail;
+  const materials=[material('scenery-brick',null),material('scenery-roof',null),material('scenery-detail',detail)];
   // Brick and roof slates: CC0 photos in light grey (photoTextures.ts), the drawn textures until they load. The brick
   // photo has 6 bricks by 20 courses, the drawn brick's 0.9 m repeat 4 by 12; the slates' photo covers 1.5 m, the drawn
   // roof's repeat 1 m.
