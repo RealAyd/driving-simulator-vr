@@ -1,5 +1,6 @@
 import {headingFromDirection,type EventSink,type PassingVehicleActorDef,type Pose,type Seconds,type SimModule,type Vec2} from '../contracts';
 import {pointToBox} from '../world/collisions';
+import type {StepOut} from './stepOut';
 
 export const BODY_SIZE={car:{halfWidth:.9,halfLength:2.15},cyclist:{halfWidth:.3,halfLength:.9},pedestrian:{halfWidth:.3,halfLength:.3}} as const;
 
@@ -24,6 +25,11 @@ const WEAVE_GAP=6;
 const MAX_DECEL={car:7.5,cyclist:4.5,pedestrian:3};
 /** Braking for red lights (m/s²): steady, as a driver does. */
 const LIGHTS_DECEL=2.5;
+
+/** Someone on foot waits this far short of the kerb (metres), and stops for it from this near (a step or two). */
+const AT_KERB=.3,TO_KERB=.7;
+/** Turning to face the road (radians a second). */
+const TURNS=3;
 
 /**
  * Drives a fixed lane path (an overtaking car, a cyclist). If it yields to the
@@ -162,6 +168,24 @@ export class PassingVehicle implements SimModule{
 
   /** On foot, the way on along the pavement from its path's end (`onwardFrom`): walked in sight, gone for everyone else. Set by the app. */
   onward:readonly Vec2[]=[];
+  /** On foot, where they step out into the road on their way, and whether they may now (stepOut.ts): they look first, and wait at the
+   * kerb until it is safe. Set by the app. */
+  stepsOut:readonly StepOut[]=[];
+  looks:((step:StepOut)=>boolean)|null=null;
+  /** On foot, kept at the kerb: the learner's car is not near enough yet for the moment asked about. Set by the runner. */
+  waitAtKerb=false;
+  /** The next place they step out, while they are still on the pavement before it. */
+  private get step():StepOut|undefined{return this.stepsOut.find(q=>q.at>this.s)}
+  /** How far along their way that is (metres), or null once they have; undefined where they step into no road. */
+  get kerb():number|null|undefined{return this.stepsOut.length?this.step?.at??null:undefined}
+  /** Whether they are to step out at lights. */
+  get crossesAtLights():boolean{return !!this.step?.lights}
+  /** Standing at the kerb: facing the road, looking both ways. */
+  get atKerb():boolean{return this.started&&this.speed<.05&&!!this.step&&this.step.at-this.s<TO_KERB}
+  /** Seconds at the kerb, wanting to cross. */
+  wanting=0;
+  /** Where they are about to cross: at the kerb, looking for a way over (traffic lets them). */
+  get wants():StepOut|null{const q=this.wanting>0?this.step:undefined;return q??null}
   /** Metres walked along it. */
   private on=0;
   get walkingOn():boolean{return this.started&&this.s>=this.length&&this.on<this.onward.length-1}
@@ -305,11 +329,24 @@ export class PassingVehicle implements SimModule{
         }
       }
     }
+    // On foot: up to the kerb, and out into the road only once nothing is coming that could not stop for them.
+    const step=this.def.body==='pedestrian'?this.step:undefined,room=step?step.at-AT_KERB-this.s:Infinity;
+    if(step&&room<TO_KERB){
+      const free=!this.waitAtKerb&&(this.looks?.(step)??true);
+      this.wanting=this.waitAtKerb?0:this.wanting+dt;
+      if(!free){target=Math.min(target,Math.sqrt(2*MAX_DECEL.pedestrian*Math.max(0,room)));this.speed=Math.min(this.speed,target);if(room<.02)target=this.speed=0}
+    }else this.wanting=0;
     if(target>0&&this.speed<target)this.speed=Math.min(target,this.speed+ACCELERATION[this.def.body]*dt);
     this.s+=this.speed*dt;
     // (At the end of its path it stands there: stopped, not still at speed to those following it.)
     if(this.s>this.length){this.s=this.def.repeat?0:this.length;if(!this.def.repeat)this.speed=0}
+    const was=this.pose.heading;
     this.pose=this.sample(this.s);
+    // (Turning to face the road there, where they came along the pavement to it.)
+    if(this.atKerb){
+      const [a,b]=[step!.line[0]!,step!.line.at(-1)!],turn=headingFromDirection({x:b.x-a.x,z:b.z-a.z})-was,by=Math.atan2(Math.sin(turn),Math.cos(turn));
+      this.pose.heading=was+Math.sign(by)*Math.min(Math.abs(by),TURNS*dt);
+    }
   }
 
   /** Put it this far along its path (metres), standing: a decision test's last resort for one held up for good. */
@@ -326,6 +363,8 @@ export class PassingVehicle implements SimModule{
   reset():void{
     this.s=0;
     this.on=0;
+    this.waitAtKerb=false;
+    this.wanting=0;
     this.pace=null;
     this.waited=0;
     this.speed=this.cruise;

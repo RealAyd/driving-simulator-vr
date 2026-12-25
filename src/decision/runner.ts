@@ -43,6 +43,11 @@ export interface RunnerActor{
   startFrom?(travelled:number):void;
   /** Its speed held to at most this now (m/s), or null: paced to meet the car at the moment depicted. */
   pace?:number|null;
+  /** On foot: how far along their way they next step out into the road (null: they have), and kept at the kerb there. */
+  readonly kerb?:number|null|undefined;
+  waitAtKerb?:boolean;
+  /** At lights, there: they step out only while the traffic has red. */
+  readonly crossesAtLights?:boolean;
   /** Seen waiting at the start of its path before it moves (set while its challenge is in hand). */
   shownWaiting?:boolean;
   /** On foot, standing where they set off from (set while their challenge is in hand). */
@@ -302,6 +307,14 @@ const MARK_NEAR=1;
 const PACE_HOLDABLE=Math.sqrt(2*1.5*(HOLD_SHORT-.5));
 /** A pedestrian may be paced down further: people dawdle (a share of their speed). */
 const PACE_LEAST_ON_FOOT=.15;
+/** Out in the road, no less than this share. */
+const PACE_LEAST_IN_ROAD=.6;
+/** From standing at the kerb to walking (seconds). */
+const STEPPING_OUT=.8;
+/** Out in the road at their point, they stand only for a car further off than this (seconds). */
+const SOON=1;
+/** Standing this near the lights a question is about, along its way, the car is at them (metres). */
+const OWN_LIGHTS=15;
 /** Within this far of the start of their path (metres) someone on foot may stand and wait. */
 const KERB_WAIT=1.5;
 /** The car's half-width (metres). */
@@ -742,16 +755,21 @@ export class DecisionRunner{
     // (Someone on foot stops in a step: held at the point itself, and only for a car stopping at a line. For one on
     // the move they are paced, not held: let go a moment before the car is there, from standing they would not cover
     // the last of it in time, and the moment would come only once the car had reached the line.)
+    // (Someone on foot who has yet to step out goes up to the kerb as they walk, and waits there for the car to be near enough: out
+    // in the road they walk on. Slowed instead, they dawdled across it, or stood in the middle.)
+    const kerb=def.kind==='pedestrian'?x.kerb??null:null,onPavement=def.kind==='pedestrian'&&(kerb!==null||x.kerb===undefined&&x.travelled<KERB_WAIT);
     // (Nor off the kerb with an everyday car still between the learner's and them: it stood for them, the learner's behind it, and they
     // for the learner's, for good. Chesterfield 1, Highfield Road; South Yardley 1, Pierce Avenue.)
-    if(def.kind==='pedestrian'&&!arrived&&x.travelled<KERB_WAIT&&this.oneBetween(s,this.s(place.when.at))){
-      x.pace=0;
+    if(onPavement&&!arrived&&this.oneBetween(s,this.s(place.when.at))){
+      if(kerb!==null)x.waitAtKerb=true;else x.pace=0;
       // (Hardly moved yet: only standing there again, not setting off. A car that had turned in after they did stood there for them. South
       // Yardley 1, Pierce Avenue.)
       if(x.travelled<NOT_OFF){x.setTiming(1e9);x.reset();for(const k of [...this.started])if(k.endsWith(`/${def.id}`))this.started.delete(k)}
       return;
     }
-    if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
+    // (Nor someone on foot out in the road whom the car has waited for: on over to the pavement, not stood short of it.)
+    const over=def.kind==='pedestrian'&&x.kerb===null&&c.stages.find(q=>c.place[q.id]===place)?.safe==='go';
+    if(left<hold&&!over&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
     const v=Math.max(speed,2),brake=v*v/(2*BRAKING);
@@ -759,17 +777,23 @@ export class DecisionRunner{
     // (Someone on foot not yet off the kerb waits there while the car is held up well short of the junction: its
     // time to get there is unknown.)
     // (So does a car shown waiting at a junction, edging out.)
-    if((def.kind==='pedestrian'?x.travelled<KERB_WAIT:!!def.waits)&&speed<.5&&d>15){x.pace=0;return}
+    if(kerb!==null&&kerb<this.mark(place)){
+      // (The car standing at lights held red until they are out: they go. Each waited for the other for good: Durham 2, Lowes Barn Bank.)
+      const forThem=speed<.5&&this.heldBy==='lights'&&place.lights!=='red'&&!!x.crossesAtLights&&!!c.lights&&Math.abs(this.s(c.lights)-s)<OWN_LIGHTS;
+      x.waitAtKerb=!forThem&&(speed<.5&&d>15||eta+(place.pause.kind==='moving'?0:PACE_MARGIN)>(this.mark(place)-kerb)/def.speed+STEPPING_OUT);
+      x.pace=null;return;
+    }
+    if((def.kind==='pedestrian'?x.travelled<KERB_WAIT&&x.kerb!==null:!!def.waits)&&speed<.5&&d>15){x.pace=0;return}
     // (Someone on foot not yet stepped off the kerb waits there, as people do, rather than crossing early.)
     // (A car shown waiting at a junction edges out as slowly as it needs to, as drivers do, rather than early.)
-    const least=def.kind==='pedestrian'?(x.travelled<KERB_WAIT?0:PACE_LEAST_ON_FOOT):def.waits?0:PACE_LEAST;
+    const least=def.kind==='pedestrian'?(x.kerb===null?PACE_LEAST_IN_ROAD:onPavement?0:PACE_LEAST_ON_FOOT):def.waits?0:PACE_LEAST;
     // (There well before the car, however slowly they go, someone on foot stands at their point until it comes: eased on past it, they
     // were across and gone with the car still held up behind a queue. Gillingham 2, the Twydall zebra.)
     // (With everyday traffic ahead of the car they let it go by first, from the kerb, while there is time: in the road it stopped for
     // them, the car behind it, and they stood there for the car.)
-    if(def.kind==='pedestrian'&&place.pause.kind==='moving'&&(left<STAND_AT_POINT||x.travelled<KERB_WAIT)){
+    if(def.kind==='pedestrian'&&place.pause.kind==='moving'&&(left<STAND_AT_POINT||onPavement)){
       const between=this.trafficBetween(s,place.when.at);
-      if(between?x.travelled<KERB_WAIT&&eta>left/def.speed+STEP_OFF:left<STAND_AT_POINT&&left<def.speed*least*eta){x.pace=0;return}
+      if(between?onPavement&&eta>left/def.speed+STEP_OFF:left<STAND_AT_POINT&&left<def.speed*least*(eta-(x.kerb===null?SOON:0))){x.pace=0;return}
     }
     // (No faster than it can stop from within HOLD_SHORT, should it be held there: a fast road user eased to its
     // least would slide past its point, and the moment would be lost.)
@@ -1052,7 +1076,7 @@ export class DecisionRunner{
     const car=this.scene.car(),s=this.carS();
     // Paced: the road user the stage in hand waits for, and that of the next challenge's first stage (already on its
     // way while this one finishes).
-    for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x&&'pace' in x)x.pace=null}
+    for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x&&'pace' in x)x.pace=null;if(x&&'waitAtKerb' in x)x.waitAtKerb=false}
     if(!this.ending){
       const c=this.route.challenges[this.challenge];
       if(c&&!this.released)this.paceFor(c,this.stage,s,car.speed);
@@ -1714,6 +1738,8 @@ export class DecisionRunner{
    */
   private redNow(c:ChallengeDef):boolean{
     const place=c.place[this.stage];
+    // (Someone "still on the crossing" as the car's lights are green stepped out while they were red: red until they have.)
+    if(place?.when&&place.lights!=='red'&&this.phase==='drive'&&this.scene.actor(place.when.actor)?.crossesAtLights)return true;
     if(place?.lights!=='red')return false;
     if(place.pause.kind==='moving')return true;
     if(place.when){const x=this.scene.actor(place.when.actor);return !(x?.started&&x.travelled>=this.mark(place))}
