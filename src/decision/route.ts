@@ -52,6 +52,8 @@ export interface ChallengeDef extends ChallengeLogic{
   where:string;
   /** What the examiner says, and where (the car passing this point). */
   instruction:string;instructAt:Vec2;
+  /** What is left of it by the first question, where some is done by then (doneWords.ts): shown and said again there instead. */
+  still?:string;
   /** Road users set going when the car passes a point (after `delay` seconds). */
   starts:readonly {actor:string;at:Vec2;delay:number}[];
   /** How each stage is set up in the scene. */
