@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'ayre-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-174.6,-175.7)},when:{actor:'ayre-roundabout-car',at:p(-201.1,-176.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ayre-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-174.3,-174.4)},when:{actor:'ayre-roundabout-car',at:p(-201.1,-176.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'burgh-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(201.1,-2.0)},when:{actor:'burgh-mini-car',at:p(212.8,21.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'pickaquoy-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-124.8,296.5)},when:{actor:'pickaquoy-zebra-pedestrian',at:p(-153.8,254.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Pickaquoy Road, the crossing just ahead.'}},
-  'grainshore-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-203.2,-154.6)},when:{actor:'grainshore-roundabout-car',at:p(-177.3,-150.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'grainshore-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-204.6,-155.8)},when:{actor:'grainshore-roundabout-car',at:p(-177.3,-150.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -178,8 +178,8 @@ export const ORKNEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-191,z:-168,radius:16},{x:-157,z:-180,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-147.7,-183.5)},frame:{yaw:0,pitch:22},state:'On Grainshore Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-174.6,-175.7)},when:{actor:'ayre-roundabout-car',at:p(-201.1,-176.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-174.6,-175.7)},when:{actor:'ayre-roundabout-car',at:p(-176.9,-152.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-174.3,-174.4)},when:{actor:'ayre-roundabout-car',at:p(-201.1,-176.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-174.3,-174.4)},when:{actor:'ayre-roundabout-car',at:p(-176.9,-152.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -428,8 +428,8 @@ export const ORKNEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-191,z:-168,radius:16},{x:-213,z:-140,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-215.8,-129.9)},frame:{yaw:0,pitch:22},state:'On Pickaquoy Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-203.2,-154.6)},when:{actor:'grainshore-roundabout-car',at:p(-177.3,-150.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-203.2,-154.6)},when:{actor:'grainshore-roundabout-car',at:p(-207.8,-176.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-204.6,-155.8)},when:{actor:'grainshore-roundabout-car',at:p(-177.3,-150.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-204.6,-155.8)},when:{actor:'grainshore-roundabout-car',at:p(-207.8,-176.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

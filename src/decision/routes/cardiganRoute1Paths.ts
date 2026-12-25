@@ -12,4 +12,4 @@ export const NORTH_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[136.3,-1
 /** Across the end of Ger-y-Meini. */
 export const GER_Y_MEINI_PEDESTRIAN:readonly (readonly number[])[]=[[699,-429.6],[696.3,-428.2],[693.5,-426.8],[690.7,-425.4],[688,-424]];
 /** Across North Road on the signal crossing. */
-export const NORTH_CROSSING_2_PEDESTRIAN:readonly (readonly number[])[]=[[141.8,-102.1],[140.5,-105.3],[139.1,-108.5],[137.7,-111.7],[136.3,-114.9]];
+export const NORTH_CROSSING_2_PEDESTRIAN:readonly (readonly number[])[]=[[141.8,-102.1],[140.5,-105.3],[139.1,-108.5],[137.7,-111.7],[136.3,-114.9],[135.9,-115.9]];

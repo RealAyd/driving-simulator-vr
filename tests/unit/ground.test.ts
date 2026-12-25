@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {baysOf,bayLines} from '../../src/world/carParks';
-import {clipToSquare,groundPieces} from '../../src/world/groundAreas';
+import {groundPieces} from '../../src/world/groundAreas';
+import {clipToSquare} from '../../src/world/polygons';
 import {insidePolygon} from '../../src/world/roadGeometry';
 import type {Location,Vec2} from '../../src/contracts';
 

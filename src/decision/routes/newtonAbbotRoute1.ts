@@ -67,8 +67,8 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-18,z:352,radius:30},{x:6,z:308,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(10.1,300.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Brunel Road.'},
-        line:{pause:{kind:'stop',at:p(-6.1,334.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-6.1,334.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-5.1,335.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-5.1,335.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

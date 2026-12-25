@@ -60,7 +60,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-740,-536],[-721,-500],[-620,-440],[-531,-473]]),
   // Pulled in to the kerb on The Burroughs, past Egerton Gardens (no cars parked along it: room for the cyclist to pass).
   // And kept a little left coming down Heritage Avenue to its roundabout, clear of the bollard on the splitter island.
-  shifts:[{from:p(211.9,467.1),to:p(194.2,491.4),left:.35},{from:p(-718.6,-474.3),to:p(-720,-462.9),left:.4}],
+  shifts:[{from:p(211.9,467.1),to:p(192.4,493.8),left:0.6},{from:p(-718.6,-474.3),to:p(-720,-462.9),left:.4}],
   actors:[
     {id:'aero-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AERO_CAR)},
     {id:'burroughs-van',name:'blue van',colour:'#1e4a7a',speed:10,path:pts(BURROUGHS_VAN)},
@@ -279,7 +279,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of Egerton Gardens, which the cyclist passes coming up behind.
       quiet:[{x:194,z:491,radius:34},{x:233,z:436,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(223.7,451)},frame:{yaw:-15,pitch:28},state:'On The Burroughs, Egerton Gardens just on the left.'},
+        approach:{pause:{kind:'moving',at:p(223.7,451)},frame:{yaw:-15,pitch:28},state:'On The Burroughs, just past Egerton Gardens.'},
         stopped:{pause:{kind:'stop',at:p(194.2,491.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -392,7 +392,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-163.7,-35.3)},frame:{yaw:0,pitch:22},state:'On Watford Way, the Aerodrome Road lights ahead on green.'},
         centre:{pause:{kind:'moving',at:p(-153.7,-74)},when:{actor:'aerodrome-pedestrian',at:p(-158.1,-120.4)},frame:{yaw:10,pitch:30},
           state:'Approaching the lights on green, in the left lane.'},
-        clear:{pause:{kind:'stop',at:p(-150.5,-115.1)},when:{actor:'aerodrome-pedestrian',at:p(-160.3,-114.3)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-151.1,-113.9)},when:{actor:'aerodrome-pedestrian',at:p(-160.3,-114.3)},frame:{yaw:0,pitch:30},
           state:'Waiting in the mouth of Aerodrome Road.'}
       },
       stages:[

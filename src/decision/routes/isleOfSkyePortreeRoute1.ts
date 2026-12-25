@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'liseagaraidh-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-490.1,-325.3)},when:{actor:'liseagaraidh-left-car',at:p(-505.1,-350.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Ionad na Liseagaraidh, at the edge of the A87.'}},
-  'woodpark-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-77.3,-297.7)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'woodpark-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-78.9,-298.4)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'bridge-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(470.2,406.8)},when:{actor:'bridge-right-car',at:p(434.9,405.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Somerled Square, at the edge of Bridge Road.'}},
@@ -45,7 +45,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
   briefing:'Portree: Woodpark Road and Home Farm Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-384,z:-398.9,headingDeg:230},
   through:pts([[-440.2,-332.6],[-481.3,-273.9],[-440.5,-159.8],[-253.3,-113.6],[-95.6,-242],[17.1,-181.8],[175.1,-153.4],[387,174.7],[490.1,329.8],[477,391.5],[269.5,352.2],[-154.2,227.8],[-341.7,33.9],[-440.5,-159.8]]),
-  shifts:[{from:p(46.8,-250.3),to:p(36.2,-236.5),left:-0.4},{from:p(-312.1,73.4),to:p(-328.8,54.8),left:0.5},{from:p(-82.4,-284.0),to:p(-77.2,-297.9),left:1.0}],
+  shifts:[{from:p(46.8,-250.3),to:p(36.2,-236.5),left:-0.4},{from:p(-312.1,73.4),to:p(-330.8,52.6),left:0.64},{from:p(-82.4,-284.0),to:p(-77.2,-297.9),left:1.0}],
   actors:[
     {id:'liseagaraidh-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LISEAGARAIDH_LEFT_CAR)},
     {id:'woodpark-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WOODPARK_PEDESTRIAN)},
@@ -179,8 +179,8 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       quiet:[{x:-70,z:-313,radius:15},{x:-84,z:-281,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-87.1,-271.5)},frame:{yaw:0,pitch:22},state:'On Woodpark Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-77.3,-297.7)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-77.3,-297.7)},when:{actor:'woodpark-roundabout-car',at:p(-74.4,-322.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-78.9,-298.4)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-78.9,-298.4)},when:{actor:'woodpark-roundabout-car',at:p(-74.4,-322.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -239,9 +239,9 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(297.3,33.5),
       quiet:[{x:281,z:0,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(265.8,-36.6)},when:{actor:'home-farm-pedestrian',at:p(282.8,-0.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(264.5,-36.2)},when:{actor:'home-farm-pedestrian',at:p(282.8,-0.6)},frame:{yaw:0,pitch:28},
           state:'On Home Farm Road.'},
-        held:{pause:{kind:'stop',at:p(273.9,-13.9)},when:{actor:'home-farm-pedestrian',at:p(276.7,2.7)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(275.3,-14.6)},when:{actor:'home-farm-pedestrian',at:p(276.7,2.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

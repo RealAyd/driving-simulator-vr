@@ -64,7 +64,7 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'a641-car',name:'grey car',colour:'#555b63',speed:11,path:pts(A641_CAR)},
     // On the crossing at the Fartown Green Road lights, from the left kerb across the car's lane, on the red.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,
-      path:pts([[-485.6,559.4],[-489.6,559.1],[-494.6,558.7],[-498.6,558.4],[-499.6,556.9]])},
+      path:pts([[-485.6,559.4],[-489.6,559.1],[-494.6,558.7],[-498.6,558.4],[-499.6,556.9],[-505.5,548.1]])},
     {id:'alder-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ALDER_CAR)},
     {id:'home-car',name:'black car',colour:'#1f2328',speed:9,path:pts(HOME_CAR)}
   ],

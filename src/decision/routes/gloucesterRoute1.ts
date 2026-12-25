@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'merlin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(103.2,-575.3)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:40,shift:4},
+  'merlin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(101.9,-575.9)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
   'bristol-lights-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(194.6,-554.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Merlin Drive. They are red.'}},
@@ -69,8 +69,8 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:111,z:-591,radius:16},{x:95,z:-559,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(90.0,-550.6)},frame:{yaw:0,pitch:22},state:'On Falcon Close, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(103.2,-575.3)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(103.2,-575.3)},when:{actor:'merlin-roundabout-car',at:p(90.4,-594.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(101.9,-575.9)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(101.9,-575.9)},when:{actor:'merlin-roundabout-car',at:p(90.4,-594.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

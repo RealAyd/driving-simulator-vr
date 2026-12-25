@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'black-a-tree-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-269.7,51.5)},when:{actor:'mini-car',at:p(-291.4,42.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'black-a-tree-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-268.8,52.6)},when:{actor:'mini-car',at:p(-291.4,42.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'tomkinson-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-606.4,285.8)},when:{actor:'tomkinson-car',at:p(-633.6,294.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Vernons Lane, at the edge of Tomkinson Road.'}},
@@ -69,8 +69,8 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-279,z:59,radius:11},{x:-258,z:41,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-253.0,37.1)},frame:{yaw:0,pitch:22},state:'On Vernons Lane, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-269.7,51.5)},when:{actor:'mini-car',at:p(-291.4,42.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-269.7,51.5)},when:{actor:'mini-car',at:p(-269.0,82.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-268.8,52.6)},when:{actor:'mini-car',at:p(-291.4,42.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-268.8,52.6)},when:{actor:'mini-car',at:p(-269.0,82.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
