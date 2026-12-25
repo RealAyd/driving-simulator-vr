@@ -30,11 +30,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'harwell-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(250.3,111.1)},when:{actor:'harwell-right-car',at:p(260.1,78.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Harwell Road, at the edge of Nuffield Road.'}},
-  'waterloo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-251.0,-276.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'waterloo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-248.1,-275.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Hatchpond Road. They are red.'}},
   'fleetsbridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-423.1,132.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Waterloo Road. They are red.'}},
-  'harwell-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(224.3,131.9)},when:{actor:'harwell-turn-car',at:p(260.0,79.6)},frame:{yaw:-10,pitch:40,shift:-4},
+  'harwell-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(237.2,112.8)},when:{actor:'harwell-turn-car',at:p(260.0,79.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Harwell Road.'}}
 };
 
@@ -44,7 +44,7 @@ export const POOLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'poole-route-1',
   briefing:'Poole: Hatch Pond Road and Nuffield Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:380,z:161,headingDeg:290},
-  through:pts([[270,120],[300,-20],[64,-207],[-290,-284],[-357,-83],[-378,260],[100,220],[200,162],[270,120]]),
+  through:pts([[270,120],[300,-20],[64,-207],[-281,-265],[-357,-83],[-378,260],[100,220],[200,162],[270,120]]),
   shifts:[{from:p(-125.1,245.2),to:p(-100.1,245.7),left:.5}],
   actors:[
     {id:'harwell-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HARWELL_RIGHT_CAR)},
@@ -171,15 +171,15 @@ export const POOLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Hatchpond Road, left at the lights on to Waterloo Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-221.6,-279.5),
+      instructAt:p(-197.4,-279.9),
       starts:[],
-      lights:p(-278.4,-274.8),
-      endAt:p(-285.1,-272.5),
+      lights:p(-275.3,-268.2),
+      endAt:p(-290.5,-257.0),
       quiet:[{x:-300,z:-277,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-251.0,-276.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hatchpond Road.'},
-        line:{pause:{kind:'stop',at:p(-271.8,-273.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-271.8,-273.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-248.1,-275.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Hatchpond Road.'},
+        line:{pause:{kind:'stop',at:p(-268.6,-270.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-268.6,-270.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -227,7 +227,7 @@ export const POOLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'fleetsbridge-lights',
       title:'Traffic lights, ahead',
-      where:'Waterloo Road, the lights at the crossing before Fleetsbridge',
+      where:'Waterloo Road, the lights before Fleetsbridge',
       instruction:'Follow the road ahead, please.',
       instructAt:p(-416.8,108.2),
       starts:[],
@@ -399,15 +399,15 @@ export const POOLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Nuffield Road, right into Harwell Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(193.4,170.5),
+      instructAt:p(208.4,153.1),
       starts:[{actor:'harwell-turn-car',at:p(193.4,170.5),delay:0}],
-      endAt:p(268.9,116.6),
-      quiet:[{x:224,z:132,radius:14},{x:260,z:80,radius:22},{x:193,z:171,radius:16}],
+      endAt:p(289.4,127.1),
+      quiet:[{x:237,z:113,radius:14},{x:260,z:80,radius:22},{x:193,z:171,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(209.9,151.1)},frame:{yaw:0,pitch:20},state:'On Nuffield Road.'},
-        centre:{pause:{kind:'stop',at:p(224.3,131.9)},when:{actor:'harwell-turn-car',at:p(260.0,79.6)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(237.2,112.8)},when:{actor:'harwell-turn-car',at:p(260.0,79.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Harwell Road.'},
-        clear:{pause:{kind:'stop',at:p(224.3,131.9)},when:{actor:'harwell-turn-car',at:p(214.4,150.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(237.2,112.8)},when:{actor:'harwell-turn-car',at:p(214.4,150.7)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

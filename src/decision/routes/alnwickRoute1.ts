@@ -96,15 +96,15 @@ export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Hotspur Street from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Green Batt from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Hotspur Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The white car coming along Green Batt from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Hotspur Street from the right was close.'
+          explain:'Give way: the white car coming along Green Batt from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -128,7 +128,7 @@ export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'bondgate-without-zebra',
       title:'Zebra crossing',
       where:'Bondgate Without, the zebra crossing',
-      instruction:'Follow the road ahead, please.',
+      instruction:'At the roundabout, follow the road ahead, please.',
       instructAt:p(636.0,299.0),
       starts:[{actor:'bondgate-without-zebra-pedestrian',at:p(636.0,299.0),delay:0}],
       endAt:p(720.3,350.3),
@@ -193,7 +193,7 @@ export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Emerging, right turn',
       where:'The end of Ravensmede, right on to West Acres',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'Take the next road on the right, then at the end of the road, turn right, please.',
       instructAt:p(967.5,337.4),
       starts:[{actor:'west-acres-right-car',at:p(967.5,337.4),delay:0}],
       endAt:p(1007.9,333.6),

@@ -164,6 +164,30 @@ export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoa
   return (margin<=2?roadsNear(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
 }
 
+/**
+ * Where traffic comes in at a mini-roundabout: the point of each road leading to it that is on its edge, and the direction driven
+ * there. A road may be drawn towards the roundabout or away from it, and one that leaves and comes back has two ways in. None for
+ * a road too short to reach the edge (between two roundabouts a few metres apart).
+ */
+export function waysIn(location:Location,junction:Location['junctions'][number]):Array<{road:Road;x:number;z:number;direction:Vec2}>{
+  const c=junction.position,out=(p:Vec2)=>Math.hypot(p.x-c.x,p.z-c.z);
+  return junction.entries.flatMap(id=>{
+    const road=location.roads.find(r=>r.id===id);
+    if(!road)return [];
+    const length=road.centreline.reduce((s,p,i,l)=>i?s+Math.hypot(p.x-l[i-1]!.x,p.z-l[i-1]!.z):0,0);
+    const from=(end:Vec2,back:(d:number)=>number,way:1|-1)=>{
+      if(out(end)>junction.radius+2)return [];
+      for(let d=0;d<=length;d+=.1){
+        const p=pointAtAlong(road,back(d)),direction={x:p.direction.x*way,z:p.direction.z*way};
+        // (Not the far end of a road a few metres long, driven away from the roundabout.)
+        if(out(p)>=junction.radius-.01)return (c.x-p.x)*direction.x+(c.z-p.z)*direction.z>0?[{road,x:p.x,z:p.z,direction}]:[];
+      }
+      return [];
+    };
+    return [...from(road.centreline.at(-1)!,d=>length-d,1),...(road.oneway?[]:from(road.centreline[0]!,d=>d,-1))];
+  });
+}
+
 /** The area of a polygon (square metres). */
 export const areaOf=(ring:readonly Vec2[])=>Math.abs(ring.reduce((s,a,i)=>{const b=ring[(i+1)%ring.length]!;return s+a.x*b.z-b.x*a.z},0))/2;
 

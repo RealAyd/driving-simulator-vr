@@ -74,3 +74,31 @@ The wide lens leans people and houses outwards at the edges, and makes a car's n
 | `on-road`, `crosses-anywhere` | On foot on a road over 6 m from a crossing: in the crowd (always wrong), or the route's own (a pedestrian question, or someone crossing a side road's end, may mean it) |
 | `vehicle-middle`, `vehicle-kerb`, `vehicle-off-road`, `overlap`, `in-building` | Traffic passing parked cars is over the middle as it should be |
 | `stood-still`, `never-asked` | The car never got to the question: what held it is said |
+
+## Every question without a picture
+
+```sh
+node tools/looks/frames.mjs all --part 1/3 --json <file>   # and 2/3, 3/3: about 10 minutes side by side, 2 GB each
+node tools/looks/frames.mjs morden-london-1 --screen side  # one route, the phone on its side only
+node tools/centres/on_foot.mjs --check                     # the words of an answer still agree with where the person is
+```
+
+`frames.mjs` works out the camera as the app does for a phone upright and on its side, and names what is hidden and by what (a building, a sign, a person, a vehicle), what is small, out of the picture, or before the car. `--later` finds the first point further on where a hidden road user is seen. `on_foot.mjs` (without `--check`) writes `src/decision/onFoot.ts`: run it after moving a pedestrian, a stop or a road.
+
+# Pictures to judge the light and weather by
+
+The same eight places (`places.json`) in the five conditions, from behind the car and from the driver's seat, with the same traffic each time: pictures taken before a change and after it can be laid side by side.
+
+```sh
+npm run build && npx vite preview --config sim/vite.config.ts --port 4173 --strictPort   # in another terminal
+export NODE_PATH=$(npm root -g)
+node tools/looks/take.cjs <folder>                                # all of them: about 4 minutes in three processes (--only)
+node tools/looks/take.cjs <folder> --only=shops --conditions=rain # some of them
+node tools/looks/take.cjs <folder> --quality=phone                # as a phone draws them
+node tools/looks/take.cjs <folder> --scan=bala-1                  # small pictures along a route, to choose a place from
+python3 tools/looks/measure.py <before> <after>                   # the colours of known surfaces (points.json), in numbers
+```
+
+The learner's car: `--only=industrial --conditions=day --views=behind --yaw=-80` shows its sunlit side, which must stay the owner's blue (about `#388bcc` at the door in these pictures).
+
+Shadows are on (`?shadows=1`): they are off by themselves without a graphics card. Needs Playwright with its Chromium, or `PW_CHROMIUM=/path/to/chromium`.

@@ -160,7 +160,7 @@ function noPositioning(c:ChallengeDef):ChallengeDef{
     if(!st.accepted.some(q=>q.includes('position-right')))return st;
     const unique=(seqs:readonly (readonly string[])[])=>[...new Map(seqs.map(q=>[q.join(),q])).values()];
     return {...st,
-      rules:st.rules.filter(r=>!(r.kind==='required'&&r.anyOf.includes('position-right'))),
+      rules:st.rules.filter(r=>!(r.kind==='required'&&r.anyOf.includes('position-right'))&&!(r.kind==='before'&&r.action==='position-right')),
       neutral:[...new Set([...st.neutral??[],'position-right'])],
       accepted:unique(st.accepted.map(q=>q.filter(a=>a!=='position-right')))};
   })};

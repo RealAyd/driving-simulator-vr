@@ -19,12 +19,12 @@ Up Ladysmith Street, right along Riverside Terrace, left at the mini-roundabout 
 | 2 | Emerging right: Old Moss Road on to North Road | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 3 | Pull up on North Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 5 | Emerging right: Mill Street on to Shore Street | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 5 | Right turn across oncoming traffic: Mill Street into Shore Street | A blue car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 6 | Right turn across oncoming traffic: Shore Street into Quay Street | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 7 | Pedestrian stepping out: West Terrace | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 8 | Emerging right: Castle Terrace on to Quay Street | A black car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
-**The mix**: a mini-roundabout (1), emerging right (2, 5, 8), the pull-up and move-off pair (3, 4), a right turn across oncoming traffic (6) and a pedestrian stepping out (7). **Not here:** traffic lights and a large roundabout (the town has neither), the zebra crossing on Mill Street as a challenge (driven over, 230 m before the turn on to Shore Street) and emerging left.
+**The mix**: a mini-roundabout (1), emerging right (2, 8), the pull-up and move-off pair (3, 4), right turns across oncoming traffic (5, 6) and a pedestrian stepping out (7). **Not here:** traffic lights and a large roundabout (the town has neither), the zebra crossing on Mill Street as a challenge (driven over, 230 m before the turn on to Shore Street) and emerging left.
 
 **Known junctions** (5 of 8): Moss Road mini-roundabout (1); Old Moss Road at North Road (2); Mill Street at Shore Street (5); Shore Street at Quay Street (6); Castle Terrace at Quay Street (8) (*our reading*: the sources list roads, not junctions).
 

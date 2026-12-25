@@ -27,7 +27,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'kings-cross-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(525.1,-304.3)},when:{actor:'kings-cross-car',at:p(530.1,-271.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Dunsinane Avenue, at the edge of King\'s Cross Road.'}},
-  'harefield-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(518.5,254.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'harefield-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(518.8,248.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on King\'s Cross Road. They are red.'}},
   'harefield-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(194.3,283)},lights:'red',when:{actor:'crossing-pedestrian',at:p(164.6,280.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Harefield Road. Its lights are red.'}},
@@ -185,16 +185,16 @@ export const DUNDEE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'King\'s Cross Road at the Harefield Road lights, right on to Harefield Road',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(520.8,214.4),
+      instructAt:p(522.9,175.5),
       starts:[],
       // (The whole set held: the crossing on the way out of the junction is mapped with these lights.)
       lights:p(515,287.1),lightsAll:true,
       endAt:p(490.7,298.4),
       quiet:[{x:512,z:295,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(518.5,254.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on King\'s Cross Road.'},
-        line:{pause:{kind:'stop',at:p(516.4,281.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(516.4,281.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(518.8,248.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on King\'s Cross Road.'},
+        line:{pause:{kind:'stop',at:p(516.8,277.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(516.8,277.1)},lights:'red',frame:{yaw:10,pitch:30},state:'Waiting at the lights, before the crossing. The lights have turned green.'}
       },
       stages:[
         {
