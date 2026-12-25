@@ -123,14 +123,14 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pedestrian stepping out',
       where:'London Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(136.1,-312.2),
-      starts:[{actor:'london-road-pedestrian',at:p(136.1,-312.2),delay:0}],
-      endAt:p(148.9,-431.9),
-      quiet:[{x:158.6,z:-387.8,radius:26}],
+      instructAt:p(148.6,-345.9),
+      starts:[{actor:'london-road-pedestrian',at:p(148.6,-345.9),delay:0}],
+      endAt:p(136.3,-465.6),
+      quiet:[{x:152,z:-423,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(142.8,-331.1)},when:{actor:'london-road-pedestrian',at:p(156.8,-388.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(156.0,-364.5)},when:{actor:'london-road-pedestrian',at:p(150.2,-422.8)},frame:{yaw:0,pitch:28},
           state:'On London Road.'},
-        held:{pause:{kind:'stop',at:p(157.2,-370.2)},when:{actor:'london-road-pedestrian',at:p(166.3,-387.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(157.0,-406.1)},when:{actor:'london-road-pedestrian',at:p(159.2,-425.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -404,15 +404,15 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pedestrian stepping out',
       where:'London Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(161.6,-390.1),
-      starts:[{actor:'london-road-south-pedestrian',at:p(161.6,-390.1),delay:0}],
-      endAt:p(127,-270.8),
-      quietUntil:p(97.2,-216.9),
-      quiet:[{x:140.1,z:-313.9,radius:26},{x:100.8,z:-215.7,radius:22}],
+      instructAt:p(151.3,-343.8),
+      starts:[{actor:'london-road-south-pedestrian',at:p(151.3,-343.8),delay:0}],
+      endAt:p(111.7,-225.3),
+      quietUntil:p(53.0,-94.5),
+      quiet:[{x:126,z:-268,radius:26},{x:62,z:-108,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(160.4,-370.2)},when:{actor:'london-road-south-pedestrian',at:p(141.4,-313.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(144.1,-325.2)},when:{actor:'london-road-south-pedestrian',at:p(127.3,-267.6)},frame:{yaw:0,pitch:28},
           state:'On London Road.'},
-        held:{pause:{kind:'stop',at:p(146.2,-330.8)},when:{actor:'london-road-south-pedestrian',at:p(132.6,-316.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(131.5,-285.1)},when:{actor:'london-road-south-pedestrian',at:p(118.5,-270.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -6,7 +6,7 @@
 //   node tools/centres/foot_spots.mjs <route ids|all> --mend     slides those said to be on a crossing along the road on to the one
 //                                                                within SLIDE of them, their way and their points in the questions
 //   node tools/centres/foot_spots.mjs <route ids|all> --move     slides a scenario with somebody at an odd spot along its road, the car's
-//                                                                places with it, to the nearest within MOVE of it with nothing against
+//                                                                places with it, to the nearest within MOVE of it (or --within 300) with nothing against
 //   node tools/centres/foot_spots.mjs <route ids|all> --osm      asks OpenStreetMap for the crossings near those said to be on one
 //                                                                the scene does not have (network; one small request each)
 //
@@ -104,14 +104,16 @@ export function against(s){
 export const reasons=s=>Object.entries(NEAR).filter(([k,d])=>s.by[k]<=d).map(([k])=>`${k} ${s.by[k]}`);
 
 /** Slides a scenario along the car's way to where somebody would cross. */
-function move(place,G,rings,r,c,who,way,parked){
+function move(place,G,rings,r,c,who,way,parked,within=MOVE){
   const cum=cumOf(way),actor=r.actors.find(a=>a.id===who),W=inOrder(way,cum,r),i=r.challenges.indexOf(c),here=W[i],from=here.said,to=here.end,mid=project(way,cum,actor.path.reduce((a,p)=>({x:a.x+p.x/actor.path.length,z:a.z+p.z/actor.path.length}),{x:0,z:0}),from,to+30).s;
-  const by=(p,d)=>{const s=project(way,cum,p,from-60,to+60),q=at(way,cum,s.s+d);return {x:r1(q.x-q.dz*s.across),z:r1(q.z+q.dx*s.across)}};
+  const by=(p,d)=>{const s=project(way,cum,p,from-30,to+30),q=at(way,cum,s.s+d);return {x:r1(q.x-q.dz*s.across),z:r1(q.z+q.dx*s.across)}};
   const crossedAt=k=>{const w=W[k],q=r.challenges[k];return w&&q?w[q.stages.at(-1).id]:null},before=crossedAt(i-1),after=crossedAt(i+1),stop=here[c.stages.at(-1).id];
   const straight=(a,b)=>{const p=at(way,cum,a),q=at(way,cum,b);return p.dx*q.dx+p.dz*q.dz>.94},named=s=>{const p=at(way,cum,s);return place.roads.map(o=>({o,d:project(o.centreline,cumOf(o.centreline),p)?.d??99})).sort((x,y)=>x.d-y.d)[0]?.o.name};
-  const road=named(mid),ask=here[c.stages[0].id];
-  for(let k=1;k<=MOVE/3;k++)for(const d of [3*k,-3*k]){
+  const road=named(mid),ask=here[c.stages[0].id],lit=place.signals.map(g=>project(way,cum,g.position,from-within-60,to+within+60)).filter(q=>q&&q.d<20).map(q=>q.s);
+  for(let k=1;k<=within/3;k++)for(const d of [3*k,-3*k]){
     if(from+d<(W[i-1]?.end??0)+5||W[i+1]&&to+d>W[i+1].said-5||named(mid+d)!==road||!straight(ask+d-5,mid+d+5))continue;
+    // (Nobody steps out by lights they could cross at, and no lights come between the question and them.)
+    if(lit.some(s=>s>ask+d-15&&s<mid+d+35))continue;
     // (No nearer the scenarios either side than they may be; or than they were.)
     if(before!==null&&d<0&&stop+d-before<APART||after!==null&&d>0&&after-stop-d<APART)continue;
     const s=spot(place,G,rings,actor.path.map(p=>by(p,d)),parked);
@@ -154,7 +156,7 @@ function slide(route,who,by){
 }
 
 async function main(){
-  const args=process.argv.slice(2),opt=k=>{const i=args.indexOf(k);return i<0?undefined:args[i+1]},[part,of]=(opt('--part')??'1/1').split('/').map(Number),ids=args.filter((a,i)=>!a.startsWith('--')&&!['--part','--json'].includes(args[i-1]));
+  const args=process.argv.slice(2),opt=k=>{const i=args.indexOf(k);return i<0?undefined:args[i+1]},[part,of]=(opt('--part')??'1/1').split('/').map(Number),ids=args.filter((a,i)=>!a.startsWith('--')&&!['--part','--json','--within'].includes(args[i-1]));
   if(!ids.length){console.log('node tools/centres/foot_spots.mjs <route ids|all> [--part 1/3] [--json file] [--odd] [--osm]');process.exit(1)}
   const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),G=await E.L('/src/world/roadGeometry.ts'),{withStepsOff}=await E.L('/src/decision/onFootAt.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),rows=[];
   for(const w of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1)){
@@ -167,7 +169,7 @@ async function main(){
       s.lights=!!c.lights;s.turn=c.turn??null;
       const on=s.crossing&&s.crossing.off<=ON_IT,said=SAID.test(`${c.title} ${c.stages.map(q=>`${c.place[q.id]?.state} ${q.explain}`).join(' ')}`);
       rows.push({id:`${r.id}/${c.id}`,scene:r.scene,who:who.id,on,said,odd:on?[]:against(s),why:reasons(s),title:c.title,...s});
-      if(way&&!on&&rows.at(-1).odd.length&&!c.turn)console.log(`${r.id}/${c.id}\t${move(place,G,rings,w,w.challenges.find(q=>q.id===c.id),who.id,way,routeParking(r))}`);
+      if(way&&!on&&rows.at(-1).odd.length&&!c.turn)console.log(`${r.id}/${c.id}\t${move(place,G,rings,w,w.challenges.find(q=>q.id===c.id),who.id,way,routeParking(r),+(opt('--within')??MOVE))}`);
     }
   }
   for(const s of rows){
