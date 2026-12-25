@@ -2659,7 +2659,7 @@ export class Traffic implements SimModule{
         const noseToNose=Math.cos(learner.pose.heading-car.pose.heading)<-.5&&along>0&&along<25&&side<car.halfWidth+1.3&&
           (d.leg.road!==null||this.alongWay(d,learner.pose.position,25,car.halfWidth+.9+.5)<Infinity);
         // (Kept off it a step from touching: both stood there for good, the learner with traffic behind it.)
-        const heldUp=/^(learner|kept off)/.test(d.why??'')&&Math.hypot(lx,lz)<car.halfLength+2.15+2;
+        const heldUp=(this.options.careful?/^learner/:/^(learner|kept off)/).test(d.why??'')&&Math.hypot(lx,lz)<car.halfLength+2.15+2;
         // (The learner edging to and fro, getting nowhere, counts as standing.)
         const learnerStands=Math.abs(learner.speed)<.5||this.learnerIdle>3;
         d.faceOff=planned&&this.narrow.learnerStop()?0:(noseToNose||heldUp)&&car.speed<1&&learnerStands?(d.faceOff??0)+dt:noseToNose||heldUp?d.faceOff??0:0;
