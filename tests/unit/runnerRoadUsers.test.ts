@@ -197,6 +197,25 @@ describe('road users a question is about',()=>{
       expect(r.front+5.5).toBeLessThan(-142);
       expect(r.z,'asked where it is written').toBeGreaterThan(-104);
     });
+    it('one that stops for the car the question is about goes first: that one stands for it (Brentwood 1, the Crown Street mini-roundabout: each stood for the other, and the learner behind)',()=>{
+      const own={...from.actors[0]!,id:'own-car',kind:'car' as const,speed:9,path:[{x:120,z:-150},{x:-60,z:-150}]},first=route.challenges[0]!;
+      const about:DecisionRoute={...route,actors:[own],challenges:[{...first,place:{...first.place,[near]:{...first.place[near]!,when:{actor:'own-car',at:{x:12,z:-150}}}},starts:[{actor:'own-car',at:at(-20),delay:0}]}]};
+      const def=actorDefs(about).find(d=>d.id==='own-car') as PassingVehicleActorDef,car=new PassingVehicle({...def,delaySeconds:1e9});
+      // (The everyday one stops at z = -130 for as long as the other is on the move, and near.)
+      let z=-60,was=0,stood=0,passed=NaN;
+      const ahead=(t:number)=>{
+        const dt=t-was;was=t;car.fixedUpdate(dt);
+        const stops=z<-128&&z>-135&&car.started&&car.speed>.3&&car.pose.position.x<70;
+        if(stops)stood+=dt;else z-=8*dt;
+        if(z<-160&&Number.isNaN(passed))passed=car.pose.position.x;
+        return [{id:'traffic-1',x:0,z,heading:0,speed:stops?0:8,halfWidth:.9,halfLength:2.2,why:stops?'crossing own-car':''}];
+      };
+      const r=drive(about,line(at(0),at(-600),60),{'own-car':car},near,60,ahead,undefined,undefined,c.stages.at(-1)!.accepted[0] as string[]);
+      expect(r.asked).toBe(true);
+      expect(passed,'through before the other came').toBeGreaterThan(12);
+      expect(Math.abs(car.pose.position.x-12),'and that one at its place as the question comes').toBeLessThan(2);
+      expect(stood).toBeLessThan(8);
+    });
     it('no matter where the car is asked to pull up',()=>{
       const pullUp:DecisionRoute={...route,challenges:[{...route.challenges[0]!,stages:[{...stages[0]!,safe:'approach'},stages[1]!]}]};
       expect(ask(bus,0,pullUp).t).toBeLessThan(ask(bus).t-5);
