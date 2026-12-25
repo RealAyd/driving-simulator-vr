@@ -182,8 +182,9 @@ const DECISION_ICON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
 const DECISION_TRAFFIC={cars:26,buses:2,cycles:2};
 /** And kept within this far of the car (metres): a car further off comes back nearer, out of sight. */
 const DECISION_RANGE=180;
-/** For a film (tools/video): ?traffic=60,130 puts 60 cars within 130 m instead. */
-const filmTraffic=()=>{const m=/^(\d{1,3}),(\d{2,3})$/.exec(new URLSearchParams(location.search).get('traffic')??'');return m?{cars:Number(m[1]),range:Math.max(100,Number(m[2]))}:null};
+/** For a film (tools/video): ?traffic=60,130,0.5 puts 60 cars within 130 m instead, and lets them half as near again to
+ * the junction in hand (its quiet circles that much smaller: they wait at its other give way lines). */
+const FILM_TRAFFIC=(()=>{const m=/^(\d{1,3}),(\d{3})(?:,(0?\.\d|1))?$/.exec(new URLSearchParams(location.search).get('traffic')??'');return m?{cars:Number(m[1]),range:Number(m[2]),quiet:Number(m[3]??1)}:null})();
 /** A place with roads further than this from its middle (metres; over 2 km across) builds its scenery near the car only. */
 const LARGE_AREA=1000;
 /** How far round the car a large area's houses and street (fog closes in by 650 m), and parked cars (drawn to 160 m), are kept built. */
@@ -971,15 +972,15 @@ export async function boot():Promise<void>{
     // Background traffic on generated areas' roads: solid, never assessed.
     // (A decision test's streets are busier: the car drives itself, and the traffic is what is to be read.)
     const decisionStreets=!!decisionAsked&&scenario.locationId===decisionLocation;
-    const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:{...DECISION_TRAFFIC,cars:filmTraffic()?.cars??DECISION_TRAFFIC.cars}}:DIFFICULTIES[difficulty];
+    const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:{...DECISION_TRAFFIC,cars:FILM_TRAFFIC?.cars??DECISION_TRAFFIC.cars}}:DIFFICULTIES[difficulty];
     const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
     const traffic=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
       parked:kerbCars,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
-      keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
+      keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear().map(c=>FILM_TRAFFIC?{...c,radius:c.radius*FILM_TRAFFIC.quiet}:c):[],
       ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[]}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
-      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:filmTraffic()?.range??DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
+      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:FILM_TRAFFIC?.range??DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))}):null;
