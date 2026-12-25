@@ -32,11 +32,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Maesbury Road, at the edge of Shrewsbury Road.'}},
   'shrewsbury-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(141.9,-136.1)},lights:'red',when:{actor:'shrewsbury-crossing-pedestrian',at:p(96.7,-156.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Shrewsbury Road, the crossing just ahead.'}},
-  'roft-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-453.7,-669.6)},when:{actor:'roft-emerge-car',at:p(-478.7,-692.5)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Roft Street, at the edge of Smithfield Road.'}},
+  'roft-emerge':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-453.7,-669.6)},when:{actor:'roft-emerge-car',at:p(-487.2,-649.3)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into Smithfield Road.'}},
   'leg-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-401.1,-880.1)},when:{actor:'leg-mini-car',at:p(-382.3,-868.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'maesbury-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(39.5,-212.5)},when:{actor:'maesbury-right-car',at:p(74.4,-176.7)},frame:{yaw:-10,pitch:40,shift:-4},
+  'maesbury-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(46.6,-205.5)},when:{actor:'maesbury-right-car',at:p(74.4,-176.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Maesbury Road.'}}
 };
 
@@ -297,17 +297,17 @@ export const OSWESTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'roft-emerge',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Roft Street, right on to Smithfield Road',
-      instruction:'At the end of the road, turn right, please.',
+      title:'Right turn across oncoming traffic',
+      where:'Roft Street, right into Smithfield Road',
+      instruction:'Take the next road on the right, please.',
       instructAt:p(-382.3,-672.6),
       starts:[{actor:'roft-emerge-car',at:p(-382.3,-672.6),delay:0}],
       endAt:p(-496.6,-705.2),
-      quiet:[{x:-454,z:-670,radius:18},{x:-479,z:-693,radius:14}],
+      quiet:[{x:-454,z:-670,radius:18},{x:-487,z:-649,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-436.7,-665.8)},frame:{yaw:0,pitch:22},state:'On Roft Street, Smithfield Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-453.7,-669.6)},when:{actor:'roft-emerge-car',at:p(-478.7,-692.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-453.7,-669.6)},when:{actor:'roft-emerge-car',at:p(-450.6,-646.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-436.7,-665.8)},frame:{yaw:0,pitch:22},state:'On Roft Street.'},
+        centre:{pause:{kind:'stop',at:p(-453.7,-669.6)},when:{actor:'roft-emerge-car',at:p(-487.2,-649.3)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Smithfield Road.'},
+        clear:{pause:{kind:'stop',at:p(-453.7,-669.6)},when:{actor:'roft-emerge-car',at:p(-434.0,-667.8)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {
@@ -317,44 +317,40 @@ export const OSWESTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Smithfield Road know where you are going.'}},
+              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'centre'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Smithfield Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along Smithfield Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The grey car was coming along Roft Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along Smithfield Road from the right was close.'
+          explain:'Wait: the grey car coming along Roft Street towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Smithfield Road',
+              message:'Look into Smithfield Road before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and Smithfield Road was clear: this was the time to go.'}}
+              message:'The grey car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the grey car had gone by.'
+          explain:'Check Smithfield Road is clear, then turn: the grey car had gone by.'
         }
       ]
     },
@@ -362,7 +358,7 @@ export const OSWESTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'leg-mini',
       turn:'right',
       title:'Mini-roundabout, turn right',
-      where:'English Walls at the Leg Street mini-roundabout, right on to Leg Street',
+      where:'English Walls at the Leg Street mini-roundabout, right on to Salop Road',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-446.0,-835.3),
       starts:[{actor:'leg-mini-car',at:p(-446.0,-835.3),delay:0}],
@@ -477,12 +473,12 @@ export const OSWESTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-10.4,-266.6),
       starts:[{actor:'maesbury-right-car',at:p(-10.4,-266.6),delay:0}],
       endAt:p(46.7,-172.2),
-      quiet:[{x:39,z:-212,radius:14},{x:74,z:-177,radius:22},{x:-10,z:-267,radius:16}],
+      quiet:[{x:47,z:-206,radius:14},{x:74,z:-177,radius:22},{x:-10,z:-267,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(23.5,-230.4)},frame:{yaw:0,pitch:20},state:'On Shrewsbury Road.'},
-        centre:{pause:{kind:'stop',at:p(39.5,-212.5)},when:{actor:'maesbury-right-car',at:p(74.4,-176.7)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(46.6,-205.5)},when:{actor:'maesbury-right-car',at:p(74.4,-176.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Maesbury Road.'},
-        clear:{pause:{kind:'stop',at:p(39.5,-212.5)},when:{actor:'maesbury-right-car',at:p(23.1,-225.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(46.6,-205.5)},when:{actor:'maesbury-right-car',at:p(23.1,-225.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

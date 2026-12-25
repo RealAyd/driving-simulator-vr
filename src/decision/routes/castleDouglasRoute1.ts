@@ -29,8 +29,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
   'b736-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-139.1,214.6)},when:{actor:'b736-right-car',at:p(-107.6,204.6)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of C3s, at the edge of B736.'}},
-  'st-andrew-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(244.5,-832.6)},when:{actor:'st-andrew-right-car',at:p(277.2,-869.5)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'At the end of the road, at the edge of the B736.'}},
+  'st-andrew-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(249.5,-838.9)},when:{actor:'st-andrew-right-car',at:p(277.2,-869.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into St Andrew Street.'}},
   'king-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(181.1,-557.8)},when:{actor:'king-right-car',at:p(168.9,-585.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Queen Street, at the edge of King Street.'}},
@@ -170,7 +170,7 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       id:'b736-right',
       turn:'right',
       title:'Emerging, right turn',
-      where:'The end of C3s, right on to B736',
+      where:'The end of the road, right on to the B736',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(-175.0,283.2),
       starts:[{actor:'b736-right-car',at:p(-175.0,283.2),delay:0}],
@@ -244,9 +244,9 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:244,z:-833,radius:14},{x:277,z:-870,radius:22},{x:198,z:-771,radius:16},{x:340,z:-773,radius:30},{x:174,z:-554,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(229.4,-813.9)},frame:{yaw:0,pitch:20},state:'On King Street.'},
-        centre:{pause:{kind:'stop',at:p(244.5,-832.6)},when:{actor:'st-andrew-right-car',at:p(277.2,-869.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(249.5,-838.9)},when:{actor:'st-andrew-right-car',at:p(277.2,-869.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into St Andrew Street.'},
-        clear:{pause:{kind:'stop',at:p(244.5,-832.6)},when:{actor:'st-andrew-right-car',at:p(233.8,-814.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(249.5,-838.9)},when:{actor:'st-andrew-right-car',at:p(233.8,-814.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -302,7 +302,7 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(230.2,-621.6),
       starts:[{actor:'king-right-car',at:p(230.2,-621.6),delay:0}],
-      endAt:p(147.2,-586.0),
+      endAt:p(168.7,-568.6),
       quietUntil:p(270.8,-866.7),
       quiet:[{x:181,z:-558,radius:18},{x:169,z:-585,radius:14},{x:90,z:-604,radius:30},{x:123,z:-709,radius:30},{x:151,z:-694,radius:30},{x:176,z:-557,radius:30},{x:340,z:-774,radius:30},{x:257,z:-846,radius:30}],
       place:{

@@ -1,9 +1,13 @@
 import {Mesh,Color3,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import type {Location,Vec2} from '../contracts';
+import {areaOf} from './roadGeometry';
 import {bayLines,baysOf} from './carParks';
 import {CellStream,type StreamRange} from './cellStream';
+import type {Sea} from './sea';
 import {mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {triangulate,type RGB} from './streetscapeMesh';
+import {triangulate} from './polygons';
+import type {RGB} from './streetscapeMesh';
+import {waterMaterial} from './water';
 
 /**
  * What lies on the ground between the roads and the buildings (location.areas): car parks with their spaces marked out,
@@ -11,30 +15,30 @@ import {triangulate,type RGB} from './streetscapeMesh';
  * roads use, coloured for each. Drawn in sections near the car, each surface of a section one draw call.
  */
 type Kind=Location['areas'][number]['kind'];
-type Surface='grass'|'tarmac'|'paving'|'plain';
+type Surface='grass'|'tarmac'|'paving'|'plain'|'water';
 /** What each kind is made of and its colour there (times the photo's; for 'plain', the colour itself): one of `tints`, by
  * where it is. In the order they lie, the lowest first. */
 const LOOK:Record<Kind,{on:Surface;tints:readonly RGB[]}>={
   field:{on:'grass',tints:[[1.95,1.62,1.2],[1.5,1.05,.92],[1.08,1.08,.88],[1.65,1.48,1.05]]},
   meadow:{on:'grass',tints:[[1.16,1.14,.88],[1.05,1.1,.86],[1.22,1.15,.9]]},
   wood:{on:'grass',tints:[[.84,.8,.66]]},
-  green:{on:'grass',tints:[[.98,1.14,.9]]},
+  green:{on:'grass',tints:[[1,1.07,.9]]},
   grass:{on:'grass',tints:[[1,1.1,.92]]},
   garden:{on:'grass',tints:[[1.02,1.18,.9],[.95,1.08,.88],[1.12,1.18,.95]]},
-  pitch:{on:'grass',tints:[[1.02,1.3,.9]]},
+  pitch:{on:'grass',tints:[[1.02,1.14,.9]]},
   yard:{on:'tarmac',tints:[[1.22,1.2,1.15],[1.08,1.07,1.05],[1.35,1.31,1.22]]},
   parking:{on:'tarmac',tints:[[1,1,1.01],[1.12,1.1,1.07]]},
   access:{on:'tarmac',tints:[[1.15,1.13,1.1]]},
   street:{on:'tarmac',tints:[[1,1,1]]},
   paved:{on:'paving',tints:[[1,1,1],[1.05,1,.94],[.94,.93,.92]]},
   sand:{on:'plain',tints:[[.78,.69,.5]]},
-  water:{on:'plain',tints:[[.27,.35,.37]]}
+  water:{on:'water',tints:[[1,1,1]]}
 };
 const ORDER=Object.keys(LOOK) as Kind[];
-const PHOTO:Record<Exclude<Surface,'plain'>,SurfaceKind>={grass:'grass',tarmac:'asphalt',paving:'paving'};
+const PHOTO:Record<Exclude<Surface,'plain'|'water'>,SurfaceKind>={grass:'grass',tarmac:'asphalt',paving:'paving'};
 /** How far each surface is pushed back in depth, so that far off, where a centimetre of height no longer tells, the ones
  * above still show over it and the roads over them all. The open ground: buildWorld.ts. */
-const BEHIND:Record<Surface,number>={grass:3,tarmac:2,paving:1,plain:1};
+const BEHIND:Record<Surface,number>={grass:3,tarmac:2,paving:1,plain:1,water:1};
 export const GROUND_BEHIND=4;
 
 const SECTION=200;
@@ -60,14 +64,16 @@ export function clipToSquare(ring:readonly Vec2[],x0:number,z0:number,size:numbe
   return p;
 }
 
+const sum=(rings:readonly Vec2[][])=>rings.reduce((s,r)=>s+areaOf(r),0);
+
 /** A piece of ground: a polygon with no inside corners, its height and colour. */
 interface Piece{ring:readonly Vec2[];y:number;colour:RGB}
 
 /**
  * The areas cut into pieces by section and surface. `base`: the open ground's height; `above`: how much higher each kind
- * lies than the one before it.
+ * lies than the one before it. Where the sea is, there is none of them (`sea`: sea.ts).
  */
-export function groundPieces(areas:Location['areas'],base:number,above:number,cut=SECTION):Map<string,Map<Surface,Piece[]>>{
+export function groundPieces(areas:Location['areas'],base:number,above:number,cut=SECTION,sea:Sea|null=null):Map<string,Map<Surface,Piece[]>>{
   const sections=new Map<string,Map<Surface,Piece[]>>();
   const add=(on:Surface,ring:readonly Vec2[],y:number,colour:RGB)=>{
     const xs=ring.map(p=>p.x),zs=ring.map(p=>p.z);
@@ -80,7 +86,14 @@ export function groundPieces(areas:Location['areas'],base:number,above:number,cu
   };
   for(const a of areas){
     const look=LOOK[a.kind],y=base+above*(1+ORDER.indexOf(a.kind)),o=a.polygon[0]!,tint=look.tints[Math.abs(Math.round(o.x*7.3+o.z*3.1))%look.tints.length]!,tris=triangulate(a.polygon);
-    for(let i=0;i<tris.length;i+=3)add(look.on,[a.polygon[tris[i]!]!,a.polygon[tris[i+1]!]!,a.polygon[tris[i+2]!]!],y,tint);
+    const faces=tris.flatMap((_,i)=>i%3?[]:[[a.polygon[tris[i]!]!,a.polygon[tris[i+1]!]!,a.polygon[tris[i+2]!]!]]);
+    if(!sea)for(const t of faces)add(look.on,t,y,tint);
+    else{
+      const parts=faces.flatMap(t=>sea.dry(t));
+      // (A river that runs into the sea, or a beach by it, is the sea's own: not a strip of it left along the bank.)
+      if((a.kind==='water'||a.kind==='sand')&&sum(parts)<.6*sum(faces))continue;
+      for(const p of parts)add(look.on,p,y,tint);
+    }
     if(a.kind==='parking')for(const line of bayLines(baysOf(a.polygon)))add('plain',line,y+above*4,LINES);
   }
   return sections;
@@ -88,17 +101,17 @@ export function groundPieces(areas:Location['areas'],base:number,above:number,cu
 
 const NAME=(on:Surface)=>`ground-${on}`;
 function materialFor(scene:Scene,on:Surface):StandardMaterial{
-  const m=new StandardMaterial(NAME(on),scene),shine=on==='plain'?.12:.05;
-  m.specularColor=new Color3(shine,shine,shine);
-  if(on!=='plain')texture(m,PHOTO[on]);
+  const m=on==='water'?waterMaterial(scene,NAME(on)):new StandardMaterial(NAME(on),scene),shine=on==='plain'?.12:.05;
+  if(on!=='water')m.specularColor=new Color3(shine,shine,shine);
+  if(on!=='plain'&&on!=='water')texture(m,PHOTO[on]);
   m.zOffset=BEHIND[on];m.zOffsetUnits=BEHIND[on]*2;
   return m;
 }
 
 /** Lays a place's areas under `parent`. `paved`: its open ground is paving, a little lower; `hills`: it is draped over
  * real ground heights; `range`: only the sections near the car. */
-export function layAreas(scene:Scene,areas:Location['areas'],parent:TransformNode,{paved,hills}:{paved:boolean;hills:boolean},range:StreamRange|null):CellStream{
-  const sections=groundPieces(areas,paved?-.06:-.02,paved?.0035:.001,hills?ON_HILLS:SECTION),materials=new Map<Surface,StandardMaterial>();
+export function layAreas(scene:Scene,areas:Location['areas'],parent:TransformNode,{paved,hills,sea=null}:{paved:boolean;hills:boolean;sea?:Sea|null},range:StreamRange|null):CellStream{
+  const sections=groundPieces(areas,paved?-.06:-.02,paved?.0035:.001,hills?ON_HILLS:SECTION,sea),materials=new Map<Surface,StandardMaterial>();
   // (All at once, not with the first section to need one: the rain and the night darken what is there when they come.)
   for(const here of sections.values())for(const on of here.keys())if(!materials.has(on))materials.set(on,materialFor(scene,on));
   parent.onDisposeObservable.addOnce(()=>{for(const m of materials.values())m.dispose()});
@@ -120,7 +133,7 @@ export function layAreas(scene:Scene,areas:Location['areas'],parent:TransformNod
       data.positions=positions;data.normals=normals;data.colors=colors;data.uvs=uvs;data.indices=indices;
       data.applyToMesh(mesh,true);
       if(on==='grass'||on==='paving')mapWorldUVs(mesh,PHOTO[on]);
-      mesh.material=materials.get(on)!;mesh.parent=parent;mesh.receiveShadows=true;mesh.isPickable=false;
+      mesh.material=materials.get(on)!;mesh.parent=parent;mesh.receiveShadows=on!=='water';mesh.isPickable=false;
       meshes.push(mesh);
       yield;
     }

@@ -62,8 +62,8 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       id:'northumberland-crossing',
       title:'Pedestrian crossing',
       where:'Northumberland Road, the signal crossing',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(47.6,-76.9),
+      instruction:'At the roundabout, follow the road ahead, please.',
+      instructAt:p(54.1,-47.7),
       starts:[{actor:'northumberland-crossing-pedestrian',at:p(47.6,-76.9),delay:0}],
       lights:p(40.37,-142.36),
       endAt:p(36.9,-167.3),
@@ -163,13 +163,13 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The white car coming towards you was turning right, across your way, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
+          explain:'Give way: the white car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

@@ -23,12 +23,12 @@ Right at the New Road lights on to St. James Road, on along Dundee Road, right i
 | 4 | Pull up on Craig O'Loch Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 6 | Mini-roundabout, right: Queenswell Road at Castle Street | A blue car from the right | Mirrors, signal right; look right, give way; look right, go |
-| 7 | Pedestrian crossing (lights): East High Street | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
+| 7 | Pedestrian stepping out: East High Street | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 8 | Traffic lights, right: East High Street on to South Street | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
 
-**The mix**: traffic lights, turning right (1, 8), a right turn across oncoming traffic (2), emerging right (3), the pull-up and move-off pair (4, 5), a mini-roundabout (6) and a signal crossing (7). **Not here:** a large roundabout (Forfar has none in the town; the one on Lowson Avenue is met without a challenge) and emerging left.
+**The mix**: traffic lights, turning right (1, 8), a right turn across oncoming traffic (2), emerging right (3), the pull-up and move-off pair (4, 5), a mini-roundabout (6) and a pedestrian stepping out (7). **Not here:** a large roundabout (Forfar has none in the town; the one on Lowson Avenue is met without a challenge) and emerging left.
 
-**Known junctions** (5 of 8): New Road lights (1); Lowson Avenue at Glamis Road (3); Castle Street mini-roundabout (6); East High Street crossing (7); East Port lights (8) (*our reading*: the sources list roads, not junctions).
+**Known junctions** (4 of 8): New Road lights (1); Lowson Avenue at Glamis Road (3); Castle Street mini-roundabout (6); East Port lights (8) (*our reading*: the sources list roads, not junctions).
 
 **Challenge positions** (lat, lon): 1 56.64171, -2.88828; 2 56.63752, -2.89429; 3 56.64061, -2.89859; 4 56.64561, -2.89561; 5 56.64564, -2.89561; 6 56.64748, -2.88908; 7 56.64434, -2.88796; 8 56.64578, -2.88117.
 

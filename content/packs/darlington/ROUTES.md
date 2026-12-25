@@ -10,15 +10,15 @@ the eight roads used most, with the number of traces on each: Yarm Road 16, St C
 Only Yarm Road is in the scene (1.2 km each way round the centre): the other seven are in and round the town centre, 2 to 4 km west, and were not placed. The route's share is Yarm Road alone, 1,891 m of 3.1 km. fskdriving.co.uk has no page for this centre; YouTube route videos were not read (titles
 only would add no roads).
 
-**Start and finish.** gov.uk's pin (54.51879, -1.51245) is in the business park's car park, south of Yarm Road; an unnamed service road joins it to Yarm Road (named "Driving Test Centre" in our copy, `osm-patches.json`). The drive starts on that road (54.51868, -1.51228), turns right on to Yarm Road (54.51962, -1.51157) and comes back in by the same road. Not checked on imagery from this machine.
+**Start and finish.** gov.uk's pin (54.51879, -1.51245) is in the business park's car park, south of Yarm Road; an unnamed service road joins it to Yarm Road (named "Driving Test Centre" in our copy, `osm-patches.json`). The drive starts on that road (54.51868, -1.51228), turns left on to Yarm Road (54.51962, -1.51157) and comes back in by the same road. Not checked on imagery from this machine.
 
 ## Yarm Road and Geneva Road (scene `darlington-route-1`, 3.1 km)
 
-Out of the test centre's road and right on to Yarm Road, west over the McMullen Road roundabout, past the signal crossing to the Geneva Road lights, left down Geneva Road, left at the mini-roundabout along Harris Street, left up Estoril Road, right on to Yarm Road, east over the roundabout (second exit) and left into the test centre's road.
+Out of the test centre's road and left on to Yarm Road, west over the McMullen Road roundabout, past the signal crossing to the Geneva Road lights, left down Geneva Road, left at the mini-roundabout along Harris Street, left up Estoril Road, right on to Yarm Road, east over the roundabout (second exit) and left into the test centre's road.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Emerging right: Leaving the test centre: right on to Yarm Road | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 1 | Emerging left: Leaving the test centre: left on to Yarm Road | A white car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Pull up on Yarm Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 4 | Pedestrian crossing (signals): Yarm Road | A pedestrian crossing, the lights at red | Interior mirror, slow down; wait; look both ways along the crossing, go |
@@ -27,7 +27,7 @@ Out of the test centre's road and right on to Yarm Road, west over the McMullen 
 | 7 | Pedestrian stepping out: Harris Street | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 8 | Roundabout, ahead: Yarm Road at the McMullen Road roundabout (not counted by number: Yarm Road Retail Park's entrance, which the scene leaves out, comes before the car's exit) | A grey car coming round from the right | Interior mirror, no signal; look right, give way; look right again, go |
 
-**The mix**: emerging right (1), the pull-up and move-off pair (2, 3), a signal pedestrian crossing (4), traffic lights with a left turn (5), a mini-roundabout (6), a pedestrian stepping out (7), a roundabout (8). **Not here: emerging left and a right turn across oncoming traffic**: the loop's turns off Yarm Road are at lights and a mini-roundabout, and its turns on to Yarm Road are both right. A second route should carry them.
+**The mix**: emerging left (1), the pull-up and move-off pair (2, 3), a signal pedestrian crossing (4), traffic lights with a left turn (5), a mini-roundabout (6), a pedestrian stepping out (7), a roundabout (8). **Not here: emerging right and a right turn across oncoming traffic**: the loop's turns off Yarm Road are at lights and a mini-roundabout, and the turn right on to Yarm Road on the way back is not asked. A second route should carry them.
 
 ### Checker
 

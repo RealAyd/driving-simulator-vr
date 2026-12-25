@@ -24,7 +24,7 @@ Along Braichlie Road, right into Victoria Road, on along Hawthorn Place, right t
 | 5 | Emerging right: Bridge Square on to Bridge Street | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 6 | Pedestrian stepping out: Bridge Street | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 7 | Pedestrian stepping out: Invercauld Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 8 | Emerging right: Queen's Road on to Viewfield Road | A red car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 8 | Emerging right: Queen's Road on to Viewfield Road | A red car from the left | Mirrors, signal right; look right, give way; look right and left, go |
 
 **The mix**: a right turn across oncoming traffic (1), the pull-up and move-off pair (2, 3), emerging right (4, 5, 8) and pedestrians stepping out (6, 7). **Not here:** traffic lights, a pedestrian crossing, a mini-roundabout and a roundabout (the village has none on the map) and emerging left.
 
