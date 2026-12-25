@@ -25,10 +25,12 @@ West along Poplar Grove, left on to Hope Road, left at the lights along Marsland
 
 **The mix:** emerging left (1), left turns at lights (2, 7), a zebra crossing (3), a pedestrian stepping out (4), the pull-up and move-off pair (5, 6) and a right turn across traffic (8). Not here: a roundabout and a mini-roundabout (none on the loop) and emerging right.
 
+**Closer than 300 m**: "turn left" for the lights at Wardle Road is said 226 m after moving off on Derbyshire Road, so that it is heard 85 m before the question.
+
 ### Checker
 
 `node tools/centres/check_route.mjs sale-1`: 2.8 km; **60%** on likely roads (Marsland Road 962 m, Wardle Road 548 m, Derbyshire Road 529 m, Hope Road 283 m, Poplar Grove 261 m, Northenden Road 203 m, West Grove 7 m, Matlock Close 6 m); 2 of 8 at known junctions
-(Poplar Grove at Hope Road; Hope Road at Marsland Road). All rules met.
+(Poplar Grove at Hope Road; Hope Road at Marsland Road). All rules met but that spacing.
 
 ### Drives
 
