@@ -64,10 +64,10 @@ interface Piece{ring:readonly Vec2[];y:number;colour:RGB;
 
 /** The open ground's own green (the photo as it is), and how wide the change to it is along the edge of an area (metres): as wide
  * as `wide` at most, uneven, a new width every `step`; an outline of more corners than `most` is left as it is. */
-const OPEN_GROUND:RGB=[1,1,1],EDGE:Partial<Record<Kind,number>>={field:1.4,meadow:3.4,wood:3.4,green:3},STEP=20,MOST=200;
+const OPEN_GROUND:RGB=[1,1,1],EDGE:Partial<Record<Kind,number>>={field:1.4,meadow:3.4,wood:3.4,green:3},STEP=20,MOST=200,FAR=12;
 const mixed=(a:RGB,b:RGB,t:number):RGB=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
 /** The outline drawn in from its edge, and the strip between the two, four corners to a piece; null where it is too thin for one. */
-export function softEdge(outline:readonly Vec2[],wide:number):{inner:Vec2[];strip:Array<readonly [Vec2,Vec2,Vec2,Vec2]>}|null{
+export function softEdge(outline:readonly Vec2[],wide:number):{inside:Vec2[][];strip:Array<readonly [Vec2,Vec2,Vec2,Vec2]>}|null{
   const tidy=plainer(outline,.35);
   if(tidy.length<3||tidy.length>MOST)return null;
   const turn=signedArea(tidy)<0?-1:1,outer=tidy.flatMap((a,i)=>{
@@ -77,13 +77,17 @@ export function softEdge(outline:readonly Vec2[],wide:number):{inner:Vec2[];stri
   // (Narrower where the far side is near.)
   const room=outer.map((p,i)=>{
     let d=Infinity;
-    outer.forEach((a,k)=>{
-      const n=outer.length;if(k===i||(k+1)%n===i)return;
-      const b=outer[(k+1)%n]!,dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));
+    const n=outer.length;
+    for(let k=0;k<n;k++){
+      if(k===i||(k+1)%n===i)continue;
+      const a=outer[k]!,b=outer[(k+1)%n]!;
+      // (Too far off to matter.)
+      if(a.x>p.x+FAR&&b.x>p.x+FAR||a.x<p.x-FAR&&b.x<p.x-FAR||a.z>p.z+FAR&&b.z>p.z+FAR||a.z<p.z-FAR&&b.z<p.z-FAR)continue;
+      const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));
       // (An edge that goes on from this one, round a corner, is no far side.)
       const next=k===(i+1)%n||(k+2)%n===i,e=Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t);
       d=Math.min(d,next?e*1.6:e);
-    });
+    }
     return d*.34;
   });
   for(const share of [1,.5,.2]){
@@ -96,7 +100,9 @@ export function softEdge(outline:readonly Vec2[],wide:number):{inner:Vec2[];stri
     const strip=outer.map((a,i)=>{const j=(i+1)%outer.length;return [a,outer[j]!,inner[j]!,inner[i]!] as const});
     // (Whole only where the strip nowhere folds over itself: what it and the inside cover is what the outline does.)
     const all=Math.abs(signedArea(tidy)),in_=signedArea(inner)*turn;
-    if(in_>0&&strip.every(q=>convex(q,turn))&&inner.every(p=>insidePolygon(p,tidy))&&Math.abs(sum(triangles(inner))+strip.reduce((n,q)=>n+areaOf(q),0)-all)<all*.002+.05)return {inner,strip};
+    if(!(in_>0&&strip.every(q=>convex(q,turn))&&inner.every(p=>insidePolygon(p,tidy))))continue;
+    const inside=triangles(inner);
+    if(Math.abs(sum(inside)+strip.reduce((n,q)=>n+areaOf(q),0)-all)<all*.002+.05)return {inside,strip};
   }
   return null;
 }
@@ -124,7 +130,7 @@ export function groundPieces(areas:Location['areas'],base:number,above:number,cu
     }
   };
   for(const a of areas){
-    const look=LOOK[a.kind],y=base+above*(1+ORDER.indexOf(a.kind)),tint=tintOf(a),wide=EDGE[a.kind],soft=wide?softEdge(a.polygon,wide):null,faces=triangles(soft?.inner??a.polygon);
+    const look=LOOK[a.kind],y=base+above*(1+ORDER.indexOf(a.kind)),tint=tintOf(a),wide=EDGE[a.kind],soft=wide?softEdge(a.polygon,wide):null,faces=soft?.inside??triangles(a.polygon);
     for(const q of soft?.strip??[])for(const ring of sea?[q.slice(0,3),[q[0],q[2],q[3]]].flatMap(t=>sea.dry(t)):[q])add(look.on,ring,y,tint,across(q,tint));
     if(!sea)for(const t of faces)add(look.on,t,y,tint);
     else{
