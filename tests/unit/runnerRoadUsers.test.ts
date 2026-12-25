@@ -110,7 +110,8 @@ describe('road users a question is about',()=>{
     // (Not set off at all, if not yet: everyday traffic gives way to one at the kerb too. South Yardley 1, Pierce Avenue.)
     expect(walk(0,-85,30,false,'',false)).toMatchObject({off:false,asked:true});
     expect(walk(0,-85,30,false,'lights',false).off,'one waiting at red lights').toBe(true);
-    expect(walk(4,-101,30).early,'one beside the way').toBeGreaterThan(4);
+    expect(walk(2,-101,30).early,'one 2 m to the side of the way, as on a slip road').toBeLessThan(1.5);
+    expect(walk(4,-101,30).early,'one in the other lane').toBeGreaterThan(4);
   });
 
   it('one stood behind a queue has the head of it make way, though it creeps up on them (Guildford 1, Old Farm Road: both there for 375 s)',()=>{

@@ -122,7 +122,7 @@ const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=3
  * on top of the car (Llantrisant 1, Ashford Middlesex 1). */
 const NEARER_CAR=40,DRIVING_ON=1;
 /** Everyday traffic this near the learner's way (metres) is on it. */
-const LEARNER_BESIDE=1.5;
+const LEARNER_BESIDE=2.6;
 /** One set going for the challenge after (a cyclist, as the car pulls up, for when it moves off again): due this much
  * later (seconds), for the direction to be heard and the mirrors looked in. */
 const NEXT_SLACK=2.5;
