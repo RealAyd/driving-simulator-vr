@@ -14,16 +14,18 @@ const MOST=4,SCRAP=1.5,STEP=.25,ROUND=70,PIECES=24;
 
 const gap=(a:Vec2,b:Vec2)=>Math.hypot(a.x-b.x,a.z-b.z);
 const key=(p:Vec2)=>`${Math.round(p.x*50)}|${Math.round(p.z*50)}`;
-interface Way{road:Road;from:Vec2;to:Vec2;start:string;end:string;angle:number;length:number;forward:boolean;seen:boolean}
+/** A piece of road driven one way or the other. */
+export interface Way{road:Road;from:Vec2;to:Vec2;start:string;end:string;angle:number;length:number;forward:boolean;/** Which of the road's pieces (the first is 0). */index:number;seen:boolean}
 
-/** Every sliver between `roads`; `onRoad`: whether a place is on a carriageway as drawn without them. */
-export function slivers(roads:readonly Road[],onRoad:(x:number,z:number)=>boolean):Sliver[]{
-  const out:Sliver[]=[],nodes=new Map<string,Way[]>(),ways:Way[]=[];
+/** Every piece of ground with roads all round it, no longer round than `most` metres in no more than `pieces` pieces: the way
+ * round it, along the roads' middles. `ring`: driven one way round. */
+export function rounds(roads:readonly Road[],most:number,pieces:number):Array<{line:Vec2[];ways:Way[];length:number;ring:boolean}>{
+  const out:Array<{line:Vec2[];ways:Way[];length:number;ring:boolean}>=[],nodes=new Map<string,Way[]>(),ways:Way[]=[];
   for(const road of roads)for(let i=1;i<road.centreline.length;i++){
     const a=road.centreline[i-1]!,b=road.centreline[i]!,length=gap(a,b);
     if(length<.02)continue;
     for(const [from,to,forward] of [[a,b,true],[b,a,false]] as const){
-      const w:Way={road,from,to,start:key(from),end:key(to),angle:Math.atan2(to.z-from.z,to.x-from.x),length,forward,seen:false},list=nodes.get(w.start);
+      const w:Way={road,from,to,start:key(from),end:key(to),angle:Math.atan2(to.z-from.z,to.x-from.x),length,forward,index:i-1,seen:false},list=nodes.get(w.start);
       ways.push(w);if(list)list.push(w);else nodes.set(w.start,[w]);
     }
   }
@@ -32,7 +34,9 @@ export function slivers(roads:readonly Road[],onRoad:(x:number,z:number)=>boolea
     let best:Way|null=null,least=Infinity;
     const back=w.angle+Math.PI;
     for(const o of nodes.get(w.end)!){
-      const turn=((o.angle-back)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)||2*Math.PI;
+      let turn=((o.angle-back)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+      // (The way back itself comes last, whichever side of nothing the sum lands.)
+      if(turn<1e-6)turn=2*Math.PI;
       if(turn<least){least=turn;best=o}
     }
     return best;
@@ -41,13 +45,24 @@ export function slivers(roads:readonly Road[],onRoad:(x:number,z:number)=>boolea
     // (From a junction only: a loop of roads has one.)
     if(first.seen||nodes.get(first.start)!.length<3)continue;
     const loop=[first];let total=first.length,w:Way|null=first;
-    while((w=next(w))&&w!==first&&total<=ROUND&&loop.length<=PIECES){loop.push(w);total+=w.length}
+    while((w=next(w))&&w!==first&&total<=most&&loop.length<=pieces){loop.push(w);total+=w.length}
     for(const l of loop)if(w===first)l.seen=true;
     first.seen=true;
-    if(w!==first||total>ROUND||loop.length<3)continue;
+    if(w!==first||total>most||loop.length<3)continue;
     const line=loop.map(l=>l.from),twice=line.reduce((n,p,i)=>{const q=line[(i+1)%line.length]!;return n+p.x*q.z-q.x*p.z},0);
-    // (The outside of a loop runs the other way round. A ring driven one way round has an island in it.)
-    if(twice>=-1||loop.every(l=>l.road.oneway&&l.forward===loop[0]!.forward))continue;
+    // (The outside of a loop runs the other way round.)
+    if(twice>=-1)continue;
+    out.push({line,ways:loop,length:total,ring:loop.every(l=>l.road.oneway&&l.forward===loop[0]!.forward)});
+  }
+  return out;
+}
+
+/** Every sliver between `roads`; `onRoad`: whether a place is on a carriageway as drawn without them. */
+export function slivers(roads:readonly Road[],onRoad:(x:number,z:number)=>boolean):Sliver[]{
+  const out:Sliver[]=[];
+  for(const {line,ways:loop,ring:around} of rounds(roads,ROUND,PIECES)){
+    // (A ring driven one way round has an island in it.)
+    if(around)continue;
     const most=loop.every(l=>l.road.oneway)?SCRAP:MOST;
     for(const cells of scraps(line,onRoad)){
       if(cells.length*STEP*STEP>=most)continue;

@@ -49,7 +49,7 @@ export const NORTHWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Northwich, Moss Road and Winnington Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-16,z:-6,headingDeg:200},
   through:pts([[-62,250],[39,401],[300,265],[545,10],[440,-310],[-68,-386],[-220,-239],[-60,24],[-20,-2]]),
-  shifts:[{from:p(211.3,-305.9),to:p(186.8,-310.6),left:0.5},{from:p(-41.7,26.6),to:p(-30.0,22.3),left:-0.5}],
+  shifts:[{from:p(211.3,-305.9),to:p(186.8,-310.6),left:0.71},{from:p(-41.7,26.6),to:p(-30.0,22.3),left:-0.5}],
   actors:[
     {id:'moss-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MOSS_CAR)},
     {id:'castle-street-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(CASTLE_STREET_CROSSING_PEDESTRIAN)},

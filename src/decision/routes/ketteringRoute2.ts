@@ -59,7 +59,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-121,-767],[-24,-686],[179,-453],[234,2],[-8,433],[-45,780],[-297,702]]),
   // Pulled in to the kerb on Windmill Avenue (no cars parked along it: room for the cyclist to pass). And wide round
   // the sharp left where the line turned before the tip of the pavement between the two roads.
-  shifts:[{from:p(498.7,-710.6),to:p(482.8,-747.3),left:.35},{from:p(-167.86,-821.86),to:p(-163.75,-813.7),left:-2.2}],
+  shifts:[{from:p(498.7,-710.6),to:p(482.8,-747.3),left:0.58},{from:p(-167.86,-821.86),to:p(-163.75,-813.7),left:-2.2}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEAVE_CAR)},
     {id:'lane-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LANE_CAR)},
