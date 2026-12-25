@@ -42,6 +42,11 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `node tools/centres/standing.mjs <scenes|all> --list`: odd things standing about (garden fence on paving, water up to a
    pavement or a wall, paths over paving, thin towers of flats).
 
+   `node tools/centres/lay_out.mjs <names|centres|scenes|all> [--part 1/4] [--again] [--solid] [--out <file>]`: every place the app
+   can open (the free-drive centres too), laid out as the app does: an error, a number that is none, a place that comes out
+   differently a second time, anything solid on a road. All of them, in four parts at once: about 15 minutes. `<files> --table 10`:
+   the slowest, and their slowest step.
+
 7. **Review.** `node tools/centres/review_sheet.mjs <ids> --out <dir>`: a page a route with what is said, what is right
    and what is marked, next to what the map shows there; lines starting `??` are where they do not agree. Each different
    marking is written once, in `sets.md`. Someone other than the builder reads them. `node tools/centres/word_checks.mjs
