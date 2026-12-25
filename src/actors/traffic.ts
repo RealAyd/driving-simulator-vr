@@ -1,3 +1,4 @@
+import {lightsAtEnd} from '../world/signalLines';
 import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import type {LiveStop} from '../world/trafficSignals';
 import type {KerbFootprint} from '../world/townscape';
@@ -722,8 +723,7 @@ export class Traffic implements SimModule{
   }
   /** Whether lights say when traffic comes out of a road at its end. */
   private lit(road:Road,dir:1|-1):boolean{
-    const len=roadLength(road);
-    return this.location.signals.some(g=>g.stops.some(s=>s.roadId===road.id&&s.dir===dir&&(dir>0?len-s.along:s.along)<25));
+    return lightsAtEnd(this.location,road,dir>0,dir);
   }
   /** The most a car may go as it comes on to its next road, to be slow enough at the end of that one: a short one's own
    * way on is chosen now too. */

@@ -2,6 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {clearOfRoad,insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {layIslands,offRing,ringIslands} from './roundaboutIslands';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
+import {takenAway} from './routeWays';
 
 /**
  * How a roundabout bigger than a mini is built (pure data; buildWorld.ts and signage.ts draw it): a raised central
@@ -146,4 +147,10 @@ export function splitterMarks(s:Splitter):Array<{a:Vec2;b:Vec2;width:number}>{
     out.push({a:at(d,-w),b:at(d+w+w2,w2),width:STRIPE});
   }
   return out;
+}
+
+/** The bollards that stand: none where its keep-left sign is left out (`takenAway`), so neither is there without the other. */
+export function standingBollards(location:Location,layout=layoutRoundabouts(location)):Bollard[]{
+  const taken=takenAway(location);
+  return layout.bollards.filter(b=>!taken(b.at));
 }

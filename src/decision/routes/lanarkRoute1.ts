@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'acorn-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1174.9,672.2)},when:{actor:'acorn-roundabout-car',at:p(1196.7,661.9)},frame:{yaw:-60,pitch:40,shift:2},
+  'acorn-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1173.7,672)},when:{actor:'acorn-roundabout-car',at:p(1196.7,661.9)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'ladyacre-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-596.0,-224.3)},when:{actor:'ladyacre-roundabout-car',at:p(-602.0,-248.6)},frame:{yaw:-60,pitch:40,shift:2},
+  'ladyacre-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-597.1,-222.9)},when:{actor:'ladyacre-roundabout-car',at:p(-602.0,-248.6)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
   'high-street-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1129.4,-523.1)},lights:'red',when:{actor:'high-street-crossing-pedestrian',at:p(-1084.5,-529.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On High Street, the crossing just ahead.'}},
@@ -72,8 +72,8 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:1177,z:656,radius:14},{x:1171,z:690,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(1165.6,698.1)},frame:{yaw:0,pitch:22},state:'On Acorn Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(1174.9,672.2)},when:{actor:'acorn-roundabout-car',at:p(1196.7,661.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(1174.9,672.2)},when:{actor:'acorn-roundabout-car',at:p(1161.8,651.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(1173.7,672)},when:{actor:'acorn-roundabout-car',at:p(1196.7,661.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(1173.7,672)},when:{actor:'acorn-roundabout-car',at:p(1161.8,651.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -242,8 +242,8 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-609,z:-239,radius:10},{x:-580,z:-215,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-571.0,-212.2)},frame:{yaw:0,pitch:22},state:'On Hyndford Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-596.0,-224.3)},when:{actor:'ladyacre-roundabout-car',at:p(-602.0,-248.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-596.0,-224.3)},when:{actor:'ladyacre-roundabout-car',at:p(-620.3,-228.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-597.1,-222.9)},when:{actor:'ladyacre-roundabout-car',at:p(-602.0,-248.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-597.1,-222.9)},when:{actor:'ladyacre-roundabout-car',at:p(-620.3,-228.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

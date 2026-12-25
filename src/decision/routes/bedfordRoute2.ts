@@ -399,8 +399,8 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-45,z:418,radius:10},{x:-55,z:375,radius:24},{x:-85,z:428,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-23,413.9)},frame:{yaw:0,pitch:22},state:'On Warwick Avenue, Shakespeare Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-38.4,418)},when:{actor:'shakespeare-car',at:p(-52.6,378.2)},frame:{yaw:-70,pitch:26},state:'At the give way line, Shakespeare Road ahead.'},
-        clear:{pause:{kind:'stop',at:p(-38.4,418)},when:{actor:'shakespeare-car',at:p(-89.9,430.6)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-38.4,418)},when:{actor:'shakespeare-car',at:p(-52.6,378.2)},frame:{yaw:-70,pitch:26},state:'At the end of Warwick Avenue, Shakespeare Road ahead.'},
+        clear:{pause:{kind:'stop',at:p(-38.4,418)},when:{actor:'shakespeare-car',at:p(-89.9,430.6)},frame:{yaw:-20,pitch:26},state:'Still at the end of Warwick Avenue.'}
       },
       stages:[
         {

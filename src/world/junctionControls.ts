@@ -196,7 +196,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
       const road=whole?.road??piece,len=whole?own+whole.rest:own;
       const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
       if(location.junctions.some(j=>Math.hypot(j.position.x-end.x,j.position.z-end.z)<=j.radius+4))continue;
-      if(location.signals.some(g=>g.stops.some(s=>s.roadId===piece.id&&Math.abs(s.along-(atEnd?own:0))<25||whole&&s.roadId===whole.on.id&&own+Math.abs(s.along-(whole.onEnd?whole.rest:0))<25)))continue;
+      if(location.signals.some(g=>g.stops.some(s=>(s.mapped??[s]).some(p=>p.roadId===piece.id&&Math.abs(p.along-(atEnd?own:0))<25||whole&&p.roadId===whole.on.id&&own+Math.abs(p.along-(whole.onEnd?whole.rest:0))<25))))continue;
       // The road it meets, at its side (not its end: that is the same street carrying on, or a bend).
       let main:Road|null=null,mainHalf=0;
       for(const o of location.roads){

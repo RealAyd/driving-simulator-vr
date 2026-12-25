@@ -2,7 +2,7 @@ import {headingFromDirection,type Block,type Building,type Location,type Vec2} f
 import type {Palette,StreetLayout,Tree} from './streetscape';
 import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
-import {inTheWay,withGateways} from './routeWays';
+import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
@@ -107,9 +107,6 @@ const BESIDE=14;
 const TRUNK_CLEAR=1.1;
 /** A tree's lowest branches, as a share of its height (trees.ts), and how high they are over a road (metres). */
 const LOWEST_BRANCH=.27,OVER_ROAD=4.6;
-/** A post, lamp or sign this near one of the places kept clear (`kerbClear`: src/decision/kerbClear.ts) is the one meant; a
- * bus stop's pole there goes this far back (metres). */
-export const CLEARED=.5;
 const STOP_BACK=1.5;
 const DOOR_COLOURS=['#f2f1ec','#1d2024','#26412f','#1f2b47','#7d1d17','#5b6168','#3d5f6e'];
 const FASCIAS=['#1f2a37','#14261c','#3b1f24','#22252a','#2b3a55','#4a3b2a','#0f3d3e'];
@@ -267,16 +264,16 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     out.colliders.push({id:`tree-${i}`,kind:'wall',position:{x:t.x,z:t.z},headingDeg:0,size:{width:.45,depth:.45,height:4},occludes:true,shape:'box'});
   });
   // Hedges, garden walls and fences.
-  location.boundaries.forEach((b,i)=>b.line.slice(1).forEach((end,k)=>{
+  location.boundaries.forEach((b,i)=>{const rail=b.kind==='fence'&&isGuardRail(location,roadBoxes,b.line),height=rail?GUARD_RAIL.height:b.height;b.line.slice(1).forEach((end,k)=>{
     const start=b.line[k]!,thickness=THICKNESS[b.kind];
     if(Math.hypot(end.x-start.x,end.z-start.z)<.3)return;
     // (Cut where a road goes through it, as the road is drawn: a garden wall mapped to the middle of a street's corner.)
     offRoad(location,start,end,thickness/2).flatMap(([p,q])=>withGateways(p,q,inWay)).forEach(([p,q],n)=>{
-      out.strips.push({kind:b.kind,a:p,b:q,height:b.height,thickness,y:-.02});
+      out.strips.push({kind:b.kind,a:p,b:q,height,thickness,y:-.02,...(rail?{rail}:{})});
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
-        size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height:b.height},occludes:false,shape:'box'});
+        size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height},occludes:false,shape:'box'});
     });
-  }));
+  })});
 
   // Post boxes, benches, bins, bollards, cycle stands and poles: not in a route's ways, nor at a crossing.
   const crossings=location.crossings.flatMap(x=>{const road=location.roads.find(r=>r.id===x.roadId);return road?[pointAtAlong(road,x.along)]:[]});
@@ -388,6 +385,24 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
   }
   return out;
+}
+
+/** The map has a road's guard rails as fences too: one no longer than this, as near a kerb as `kerb` or with a carriageway round it
+ * in this many of twelve directions, as far as `round` (metres). */
+const GUARD_RAIL={longest:60,kerb:1.9,round:16,sides:10,height:1.05};
+function isGuardRail(location:Location,roads:ReadonlyArray<{road:Location['roads'][number];x0:number;x1:number;z0:number;z1:number}>,line:readonly Vec2[]):boolean{
+  if(line.slice(1).reduce((s,q,k)=>s+Math.hypot(q.x-line[k]!.x,q.z-line[k]!.z),0)>GUARD_RAIL.longest)return false;
+  const n=Math.floor(line.length/2),p=line[n]!,q=line[Math.max(0,n-1)]!,m={x:(p.x+q.x)/2,z:(p.z+q.z)/2};
+  let kerb=Infinity;
+  for(const {road,x0,x1,z0,z1} of roads)if(m.x>x0&&m.x<x1&&m.z>z0&&m.z<z1)kerb=Math.min(kerb,sampleRoad(road,m.x,m.z).distance-roadHalfWidth(road));
+  if(kerb<GUARD_RAIL.kerb)return true;
+  if(kerb>GUARD_RAIL.round)return false;
+  for(let k=0,open=0;k<12;k++){
+    const t=k*Math.PI/6;let met=false;
+    for(let d=1;d<=GUARD_RAIL.round&&!met;d++)met=surfaceAt(location,m.x+Math.cos(t)*d,m.z+Math.sin(t)*d)?.kind==='carriageway';
+    if(!met&&++open>12-GUARD_RAIL.sides)return false;
+  }
+  return true;
 }
 
 /** The parts of a wall that stand clear of the carriageways, `half` its thickness: each half metre of it tested. */
