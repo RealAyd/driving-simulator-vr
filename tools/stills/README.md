@@ -5,7 +5,7 @@ them. Its header says how to run it (the app built and served; every picture, or
 
 - The learner's car is blue, in the pictures as in the Simulator. The other cars are other colours.
 - Name each picture after the challenge and the place: "Roundabout first exit at Goring Road".
-- Street names stay in the picture.
+- Street names stay in the picture. No real shop names: `still.cjs` calls each shop by what it sells ("Bakery").
 - Any car that signals has its indicator lit, the learner's and everyone else's.
 - A road user just ahead sits close in front of the learner (a cyclist: about 2 m), whole and in view.
 - The learner's car stands where the app drives it: on the way of `decisionPath` (src/decision/plan.ts), never at the
