@@ -66,12 +66,22 @@ export function carParkMarkings(scene:Scene,location:Location):{lines:Mesh[];sig
  * The bay to park in, in practice: a green fill inside its lines and a green pin over where to stop (reversing in)
  * or where to turn (driving in). Shown while the drill asks for it.
  */
+/** How far the pin is raised (metres) with the car this far from it (middle to pin): on the ground from afar, over the roof before
+ * the car's front is under it, so it never stands in the car. */
+const PIN_LIFT=1.7,PIN_LOW_FROM=7,PIN_HIGH_AT=2.7;
+export function pinLift(away:number):number{const k=Math.max(0,Math.min(1,(PIN_LOW_FROM-away)/(PIN_LOW_FROM-PIN_HIGH_AT)));return PIN_LIFT*k*k*(3-2*k)}
+/** The bay park phases with the pin still to be driven to; after them it is out of the way. */
+const PIN_PHASES:ReadonlySet<string>=new Set(['start','approach','in']);
+/** Gone past the pin: this near it once, and now this much further off (metres). */
+const PIN_REACHED=2,PIN_LEFT=1.2;
+
 export class BayHighlight{
   private readonly root:TransformNode;
   private readonly fill:Mesh;
   private readonly pin:TransformNode;
   private readonly fillMat:StandardMaterial;
   private shownAt=0;
+  private nearest=Infinity;
   constructor(scene:Scene){
     this.root=new TransformNode('bay-highlight',scene);
     this.fillMat=new StandardMaterial('bay-highlight-fill',scene);
@@ -101,15 +111,21 @@ export class BayHighlight{
     this.fill.rotation.y=bay.headingDeg*Math.PI/180;
     this.pin.setEnabled(!!pinAt);
     if(pinAt)this.pin.position.set(pinAt.x,0,pinAt.z);
+    this.nearest=Infinity;
     this.shownAt=performance.now();
   }
-  /** The pin bobs gently; the green breathes a little. */
-  update():void{
+  /** The pin bobs gently, rises over the car as it comes, and goes once the car has been there; the green breathes a little. */
+  update(car:Vec2,phase:string):void{
     if(!this.root.isEnabled())return;
+    const at=this.pin.position,away=Math.hypot(car.x-at.x,car.z-at.z);
+    this.nearest=Math.min(this.nearest,away);
+    if(this.pin.isEnabled()&&(!PIN_PHASES.has(phase)||this.nearest<PIN_REACHED&&away>this.nearest+PIN_LEFT))this.pin.setEnabled(false);
     const t=(performance.now()-this.shownAt)/1000;
-    this.pin.position.y=.5+.15*Math.sin(t*2.4);
+    this.pin.position.y=.5+pinLift(away)+.15*Math.sin(t*2.4);
     this.fillMat.alpha=.5+.08*Math.sin(t*2.4);
   }
   dispose():void{this.root.dispose(false,true)}
   get enabled():boolean{return this.root.isEnabled()}
+  /** The pin's place and height, while it is shown. */
+  get pinPlace():{x:number;y:number;z:number}|null{const p=this.pin.position;return this.pin.isEnabled()?{x:p.x,y:p.y,z:p.z}:null}
 }

@@ -48,7 +48,7 @@ import {placeLabel,type PlaceLabel} from '../world/placeLabel';
 import {buildSignage,type BuiltSignage} from '../world/signageMesh';
 import {FOLLOWER_HALF_LENGTH,FOLLOWER_HALF_WIDTH,FollowingVehicle} from '../actors/followingVehicle';
 import {PassingVehicle} from '../actors/passingVehicle';
-import {PEDESTRIAN_RADIUS,Pedestrian,onwardPath} from '../actors/pedestrian';
+import {PEDESTRIAN_RADIUS,Pedestrian,onwardFrom,onwardPath} from '../actors/pedestrian';
 import {Soundscape,type RoadUserSound} from '../audio/soundscape';
 import {MenuMusic} from '../audio/menuMusic';
 import {Traffic} from '../actors/traffic';
@@ -160,7 +160,7 @@ import {Session} from './session';
 import {Access,type DriveSummary,type PaidDrive} from '../access/access';
 import {setUpTheme} from '../ui/theme';
 import {reloadWhenStale} from './staleBuild';
-import {AdaptiveScale} from '../engine/renderScale';
+import {AdaptiveScale,settleLevel} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {findSet,listedSets,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
@@ -201,6 +201,9 @@ const PHONE_STREET_RANGE:StreamRange={near:200,far:290},PHONE_PARKED_RANGE:Strea
 const TREE_RANGE:StreamRange={near:360,far:440},PHONE_TREE_RANGE:StreamRange={near:220,far:290};
 /** The most frames a second a phone draws. */
 const FRAME_CAP=30;
+/** Settling the picture's sharpness while loading: a frame may take this long (ms), two thirds of one at FRAME_CAP (a drive is dearer
+ * than its first moments), and no level is waited for longer than this. */
+const SETTLE_BUDGET_MS=22,SETTLE_LATE_MS=2500;
 /** Milliseconds a frame spent building a large area's scenery as the car moves. */
 const STREAM_MS=4;
 /** Whether a place is large enough to build its scenery near the car only (and has no terrain to drape it on). */
@@ -364,6 +367,23 @@ export async function boot():Promise<void>{
   // (Sharper while the phone keeps up. Struggling at the start's level, one step coarser rather than half the frame
   // rate; never as coarse as one device pixel in three, which was too blurry.)
   const sharpness=quality.id==='phone'?new AdaptiveScale(quality.hardwareScaling,2.5,{cap:new URLSearchParams(location.search).get('fps')!=='60'?FRAME_CAP:0}):null;
+
+  /** While set, each frame is drawn at once (no cap) and to its end, and its cost (ms) goes here: settleSharpness. */
+  let frameCost:((ms:number)=>void)|null=null;
+  /** What a frame costs at a level: the dearest of three (the mirrors take turns, one a frame), after three to warm up. */
+  const costAt=(level:number)=>new Promise<number>(done=>{
+    setSharpness(level);
+    const costs:number[]=[],end=()=>{clearTimeout(late);frameCost=null;done(Math.max(...costs.slice(-3)))},late=setTimeout(()=>{costs.push(Infinity);end()},SETTLE_LATE_MS);
+    frameCost=ms=>{costs.push(ms);if(costs.length===6)end()};
+  });
+  /** Behind the loading screen: the picture as sharp as this phone can draw it, from the drive's first frame. */
+  const settleSharpness=async():Promise<void>=>{
+    if(!sharpness)return;
+    // (Its shaders and textures first: they are not the cost of a frame.)
+    await Promise.race([scene.whenReadyAsync(),new Promise(r=>setTimeout(r,SETTLE_LATE_MS))]);
+    sharpness.settle(await settleLevel(quality.hardwareScaling,costAt,SETTLE_BUDGET_MS));
+    setSharpness(sharpness.level);
+  };
 
   installNightLight();
   const scene=new Scene(engine);
@@ -1012,7 +1032,7 @@ export async function boot():Promise<void>{
       parked:kerbCars,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear().map(c=>FILM_TRAFFIC?{...c,radius:c.radius*FILM_TRAFFIC.quiet}:c):[],
-      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
+      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       film:!!FILM_TRAFFIC,oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:FILM_TRAFFIC?.range??DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
@@ -1038,7 +1058,7 @@ export async function boot():Promise<void>{
         ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible&&drawn(c.pose)},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
         :c.kind==='cycle'?cyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),()=>cyclistModels,()=>Math.random()<.25?deliveryCyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.deliveryCyclist):vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible&&drawn(c.pose)))
         :c.kind==='motorbike'?motorbikeVisual(scene,c.id,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.motorbike)
-        :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
+        :vehicleVisual(scene,c.id,()=>c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
       ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),routeCarModel(p.def.name,i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
@@ -2821,8 +2841,8 @@ export async function boot():Promise<void>{
     }
   }
   // ---- Upright phone during a drive: ask for landscape, and hold the drive still until then ----
-  let heldForRotate=false;
-  const checkRotate=()=>{
+  let heldForRotate=false,heldUpright=()=>{};
+  const checkRotate=heldUpright=()=>{
     const ask=portraitTouch()&&!viewer.active&&(session.state==='running'||session.state==='paused');
     byId('rotate-hint').hidden=!ask;
     if(ask&&session.state==='running'&&!heldForRotate&&!clock.isPaused){heldForRotate=true;clock.pause()}
@@ -2951,6 +2971,7 @@ export async function boot():Promise<void>{
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
     if(decision)for(const p of runtime.passers){
       p.followsLearner=p.def.yieldsToLearner;p.goneAtEnd=!decision.route.actors.find(a=>a.id===p.id)?.parks;
+      if(p.def.body==='pedestrian'&&p.goneAtEnd)p.onward=onwardFrom(place,p.path,q=>!staticObstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:0},PEDESTRIAN_RADIUS,PEDESTRIAN_RADIUS));
       const traffic=runtime.traffic;
       p.traffic=traffic&&(()=>traffic.cars.filter(c=>c.visible).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed})));
     }
@@ -2970,6 +2991,13 @@ export async function boot():Promise<void>{
   };
   // Real streets (traffic, people, lights to set up) take a moment: the loading screen first. The small practice
   // streets start at once.
+  // (Its clock held until the picture has settled; a phone still upright then holds it on.)
+  const startSettled=async(id:string)=>{
+    start(id);
+    if(!sharpness||session.state!=='running')return;
+    clock.pause();
+    try{await settleSharpness()}finally{if(session.state==='running')clock.resume();heldUpright()}
+  };
   const startShowing=async(id:string):Promise<void>=>{
     // (The moving cars, buses and the learner's car: usually loaded long before, while the home screen was up.)
     if(!drivingModelsReady)await withLoading('Starting…',async()=>{await drivingModels});
@@ -2978,8 +3006,9 @@ export async function boot():Promise<void>{
     if(sc&&(locations.get(sc.locationId)?.streetParking??0)>0)await withLoading('Starting…',async rep=>{
       await loadLocation(sc.locationId,rep,0,40);
       await rep(45,'Traffic, people, lights and your route');
-      start(id);
+      await startSettled(id);
     });
+    else if(sharpness)await withLoading('Starting…',()=>startSettled(id));
     else start(id);
   };
   /** A drive that uses a session: started only once the session is taken; given back if it fails to load. */
@@ -3263,8 +3292,9 @@ export async function boot():Promise<void>{
   // The live reading while parking in a bay: the gaps to its side lines and the angle, green within tolerance.
   const bayChip=byId('hud-bay');
   const showBayReading=()=>{
-    bayHighlight.update();
-    const m=session.state==='running'?runtime?.examiner?.manoeuvre:null,fit=m?.bay&&bayHighlight.enabled?m.fit():null;
+    const m=session.state==='running'?runtime?.examiner?.manoeuvre:null;
+    bayHighlight.update(vehicle.state.position,m?.phase??'');
+    const fit=m?.bay&&bayHighlight.enabled?m.fit():null;
     // (Once the car's end is near the bay's open end: further off, the gaps say nothing yet.)
     const on=!!fit&&fit.inside>-3;
     if(bayChip.hidden===on)bayChip.hidden=!on;
@@ -3740,7 +3770,7 @@ export async function boot():Promise<void>{
   engine.runRenderLoop(()=>{
     const now=performance.now();
     // (A few milliseconds' grace: the display's own ticks are not exact.)
-    if(frameCap&&!viewer.active&&now-lastDrawn<1000/frameCap-4)return;
+    if(frameCap&&!frameCost&&!viewer.active&&now-lastDrawn<1000/frameCap-4)return;
     frameMs=lastDrawn?Math.min(1000,now-lastDrawn):engine.getDeltaTime();lastDrawn=now;
     drawnFps+=(1000/Math.max(1,frameMs)-drawnFps)*Math.min(1,frameMs/500);
     perfOverlay?.begin();
@@ -3961,6 +3991,8 @@ export async function boot():Promise<void>{
       }
     }
     scene.render();
+    // (Reading a pixel back waits for the graphics chip to finish.)
+    if(frameCost){void engine.readPixels(0,0,1,1);frameCost(performance.now()-now)}
     perfOverlay?.end();
   });
   window.addEventListener('resize',()=>{engine.resize();viewer.layout();if(decision?.frozen&&behind&&decisionFrame&&!decisionPanel.asked)showFrame(decisionFrame)});
@@ -4045,6 +4077,8 @@ export async function boot():Promise<void>{
     voice:()=>({...examinerVoice.stats,voice:examinerVoice.voiceName,muted:examinerVoice.muted,audio:sound.context?.state??null}),
     head:()=>({yaw:head.yaw,pitch:head.pitch}),
     look:(yaw:number,pitch:number)=>{head.recentre();head.look(yaw,pitch)},
+    /** The bay park's pin (null while it is not shown). */
+    bayPin:()=>bayHighlight.pinPlace,
     holdView:(view:ViewTarget|null)=>holdView(view,'touch'),
     /** Diagnostics: stop simulation time while views can still be turned, to compare views at one instant. */
     freezeTime:(frozen:boolean)=>{if(session.state==='running')frozen?clock.pause():clock.resume()},
