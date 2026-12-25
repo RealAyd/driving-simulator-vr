@@ -17,9 +17,9 @@ const LIKE={
   'emerge-left':'islay-island-1/main-left','emerge-right':'brentwood-3/crescent-emerge','emerge-right-left':'hendon-london-1/church-end-emerge',
   right:'islay-island-1/hawthorn-right','right-cyclist':'bradford-thornbury-1/rushton-right','right-walker':'northampton-2/merthyr-turn','left-walker':'barnsley-1/intake-left',
   'lights-left':'ashford-london-middlesex-1/stanwell-lights','lights-right':'pitlochry-1/moulin-lights','lights-ahead':'nottingham-chilwell-1/barton-lane-lights','lights-oncoming':'sidcup-london-1/foots-cray-lights',
-  'mini-left':'ashford-london-middlesex-1/fordbridge-mini','mini-ahead':'pitlochry-1/st-colm-mini','mini-first':'cookstown-1/westland-mini','mini-right':'nelson-1/lomeshaye-mini',
+  'mini-left':'ashford-london-middlesex-1/fordbridge-mini','mini-ahead':'pitlochry-1/st-colm-mini','mini-first':'kendal-oxenholme-road-1/whinlatter-mini','mini-right':'nelson-1/lomeshaye-mini',
   'ring-left':'ashford-london-middlesex-1/clockhouse-roundabout','ring-ahead':'nottingham-chilwell-1/ranson-roundabout','ring-first':'ballymena-1/ballykeel-roundabout','ring-right':'medway-ambley-road-1/sovereign-roundabout',
-  zebra:'ashford-london-middlesex-1/fordbridge-zebra',crossing:'isle-of-skye-broadford-1/main-crossing',walker:'ballachulish-1/loanfern-pedestrian',meeting:'brentwood-1/queens-road-meeting',
+  zebra:'ashford-london-middlesex-1/fordbridge-zebra',crossing:'isle-of-skye-broadford-1/main-crossing',walker:'ballachulish-1/loanfern-pedestrian','walker-out':'york-1/jockey-pedestrian',meeting:'brentwood-1/queens-road-meeting',
   'pull-up':'isleworth-fleming-way-1/whitton-pull-up','pull-up-past':'ballachulish-1/laroch-pull-up','move-off':'enfield-innova-1/totteridge-move-off',
 };
 /**
@@ -32,6 +32,9 @@ export function borrowed(routes){
     const [r,c]=like.split('/'),from=routes.find(q=>q.id===r)?.challenges.find(q=>q.id===c);
     if(!from){out.push(`${k}: ${like} is no more`);continue}
     if(goes(k)!==null&&from.turn!==goes(k))out.push(`${k}: ${like} goes ${from.turn??'ahead'} now`);
+    // (A first way out has its own word on a left signal; and someone well out in the road is not stepping off the kerb.)
+    if(/first$/.test(k)&&!from.stages.some(s=>s.rules.some(q=>q.id==='signal-left'&&q.fault.level==='feedback')))out.push(`${k}: ${like} is not gone over by the first way out now`);
+    if(/^walker/.test(k)&&/stepping off the kerb/.test(from.stages[0].explain)!==(k==='walker'))out.push(`${k}: ${like} says "${from.stages[0].explain}" now`);
     const text=JSON.stringify(from.stages),names=marking(k,{who:'x',road:'x',to:'x',opposite:'x',ordinal:'fourth'}).names??{};
     for(const n of Object.keys(names))if(!text.includes(n))out.push(`${k}: ${like} does not say "${n}" now`);
   }

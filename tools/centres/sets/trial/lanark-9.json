@@ -61,7 +61,7 @@
       "endAt": [-659.5,-235.7],
       "quiet": [[-691,-247,26]],
       "place": {"approach":{"pause":["moving",-738.2,-265.2],"when":["hyndford-pedestrian",-692.6,-244.3],"frame":[0,28,2],"state":"On Hyndford Road."},"held":{"pause":["stop",-706.4,-253.1],"when":["hyndford-pedestrian",-690.4,-250],"frame":[0,26],"state":"Stopped short of where the pedestrian crossed."}},
-      "like": "ballachulish-1/loanfern-pedestrian"},
+      "like": "york-1/jockey-pedestrian"},
     {"id": "hope-right-walker",
       "turn": "right",
       "title": "Right turn into a side road",

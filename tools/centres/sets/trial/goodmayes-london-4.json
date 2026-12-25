@@ -96,7 +96,7 @@
       "endAt": [375.4,-125.1],
       "quiet": [[343,-114,26]],
       "place": {"approach":{"pause":["moving",295.7,-98.7],"when":["high-pedestrian",344.2,-111.3],"frame":[0,28,2],"state":"On High Road."},"held":{"pause":["stop",327.9,-109.4],"when":["high-pedestrian",342.3,-117.1],"frame":[0,26],"state":"Stopped short of where the pedestrian crossed."}},
-      "like": "ballachulish-1/loanfern-pedestrian"},
+      "like": "york-1/jockey-pedestrian"},
     {"id": "goodmayes-meeting",
       "turn": "right",
       "title": "Meeting traffic",

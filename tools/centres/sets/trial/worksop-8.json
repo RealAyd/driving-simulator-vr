@@ -108,6 +108,6 @@
       "endAt": [964,-862.4],
       "quiet": [[998,-863,26]],
       "place": {"approach":{"pause":["moving",1048,-861.6],"when":["raymoth-pedestrian",998.1,-866],"frame":[0,28,2],"state":"On Raymoth Lane."},"held":{"pause":["stop",1014,-862.3],"when":["raymoth-pedestrian",998,-859.9],"frame":[0,26],"state":"Stopped short of where the pedestrian crossed."}},
-      "like": "ballachulish-1/loanfern-pedestrian"}
+      "like": "york-1/jockey-pedestrian"}
   ]
 }

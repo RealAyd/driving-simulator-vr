@@ -16,6 +16,9 @@ const EARLY=9,HEARD=5;
 const SHORT=6.5;
 /** How long before it comes a road user is when the question is asked (seconds): well under the time the turn takes. */
 const AWAY={left:2.9,right:3.3,across:3.1,ring:2.8};
+/** Someone stepping out sets off this far back from the road, and this far out in it is crossing, no longer stepping off the kerb
+ * (onFootAt.ts; metres). */
+const OFF_ROAD=1.4,STEPPED_OFF=1.5;
 const slug=n=>String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g,'').replace(/^the /,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').replace(/-(road|street|lane|avenue|drive|way|close|gardens|crescent)$/,'');
 const the=n=>/^[AB]\d/.test(n)?`the ${n}`:n;
 
@@ -299,13 +302,13 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
     }
     // Someone stepping out, from either side: not at a side road's end, nor from between parked cars.
     if(!feature(16)&&!mouth(-14,14)&&clear(-26,9,11,true)&&s%18<9){
-      const near=Math.round(s/18)%2===0,w=half(road)+1.4,c=project(road.centreline,cumOf(road.centreline),P),M=at(road.centreline,cumOf(road.centreline),c.s),l={x:P.dz,z:-P.dx},walk=[1,.5,0,-.5,-1].map(k=>({x:M.x+l.x*k*w*(near?1:-1),z:M.z+l.z*k*w*(near?1:-1)}));
+      const near=Math.round(s/18)%2===0,w=half(road)+OFF_ROAD,c=project(road.centreline,cumOf(road.centreline),P),M=at(road.centreline,cumOf(road.centreline),c.s),l={x:P.dz,z:-P.dx},walk=[1,.5,0,-.5,-1].map(k=>({x:M.x+l.x*k*w*(near?1:-1),z:M.z+l.z*k*w*(near?1:-1)}));
       const wc=cumOf(walk),spot=d=>{const q=at(walk,wc,d);return {x:q.x,z:q.z}},mine=project(walk,wc,P).s,ask=s-50,stop=s-16,end=s+34,off=Math.max(4,ask-20),said=follow(ask,off),id=`${slug(A)}-pedestrian`,gone=Math.min(wc.at(-1)-.4,mine+3);
       // (From the far side they have the whole of the other lane to cross: asked when they are in it.)
       const step=near?1.9:Math.max(1.9,mine-3.4);
       if(straightOn(off-8,end+2)&&!mouth(-20,-12)&&gone-mine>2&&!turns.some(m=>m.s>off-24&&m.s<off)&&mine-step>-.2)add({id,kind:'walker',key:`walker|${cell}`,said,stops:[ask,stop],end,
         challenge:{id,title:'Pedestrian stepping out',where:`${cap(the(A))}, someone stepping out`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[[id,...pt(W.at(off)),0]],endAt:pt(W.at(end)),quiet:[[Math.round(P.x),Math.round(P.z),26]],
-          place:{approach:{pause:['moving',...pt(W.at(ask))],when:[id,...pt(spot(step))],frame:[0,28,2],state:`On ${the(A)}.`},held:{pause:['stop',...pt(W.at(stop))],when:[id,...pt(spot(gone))],frame:[0,26],state:'Stopped short of where the pedestrian crossed.'}},...marking('walker')},
+          place:{approach:{pause:['moving',...pt(W.at(ask))],when:[id,...pt(spot(step))],frame:[0,28,2],state:`On ${the(A)}.`},held:{pause:['stop',...pt(W.at(stop))],when:[id,...pt(spot(gone))],frame:[0,26],state:'Stopped short of where the pedestrian crossed.'}},...marking(step-OFF_ROAD>=STEPPED_OFF?'walker-out':'walker')},
         actors:[{id,name:'pedestrian',colour:PEOPLE[Math.round(s)%4],speed:1.3,kind:'pedestrian',path:walk.map(pt)}]});
     }
     // A van parked on the car's side, and a car coming: it has priority, there is no room for both.

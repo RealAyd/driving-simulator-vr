@@ -17,7 +17,7 @@ export async function judgeKit(E){
   const stale=borrowed((await E.L('/src/decision/routes/index.ts')).RULED_ROUTES);if(stale.length)throw new Error(`kinds.mjs borrows markings that have changed:\n${stale.join('\n')}`);
   const [D,passing,build,routes,assess,actors,obstacles]=await Promise.all(['/tests/unit/decisionDrive.ts','/src/decision/passing.ts','/src/decision/sets/build.ts','/src/decision/routes/index.ts','/src/decision/assess.ts','/src/actors/ownWays.ts','/src/world/obstacles.ts'].map(p=>E.L(p)));
   const ruled=new Map(routes.RULED_ROUTES.map(r=>[r.id,r]));
-  return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),sheetKit:await sheetKit(E),overKit:await overKit(E),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
+  return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),sheetKit:await sheetKit(E),overKit:await overKit(E),...(await E.L('/src/decision/onFootAt.ts')),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
 }
 const whose=(route,actor)=>route.challenges.find(c=>c.starts.some(s=>s.actor===actor))?.id??null;
 
@@ -33,6 +33,11 @@ export async function onTheMap(K,route){
   }
   for(const f of (await sheet(K.sheetKit,route,{path,scene:S})).found)if(!GEAR.test(f.text))out.push(fault(f.challenge,'review sheet',f.text));
   for(const o of overAtLine(K.overKit,route,S,path))out.push(fault(o.challenge,'over the middle',`${o.stage}: ${sayOver(o)}`));
+  for(const f of K.onFoot(place,K.withStepsOff(place,route))){
+    const [,c,s]=f.id.split('/'),said=route.challenges.find(q=>q.id===c).stages.find(q=>q.id===s).explain;
+    if(f.is==='still')out.push(fault(c,'on foot',`${s}: still in the road as the answer is to go`));
+    else if(/stepping/.test(said))out.push(fault(c,'on foot',`${s}: "${said}": ${f.is==='out'?'well out in the road':'not yet at it'}`));
+  }
   const line=(p,k)=>p.some((q,i)=>i&&segD(p[i-1],q,k)<k.halfWidth+1.2),cum=cumOf(path);
   for(const k of kerb)if(line(path,k)){const s=project(path,cum,k).s;out.push(fault(nearest(route,at(path,cum,s)),'parked',`a car parked in the way, ${Math.round(s)} m on`))}
   const road=p=>E.surfaceAt(place,p.x,p.z)?.kind==='carriageway',ways=K.ownWays(place,route.actors.map(a=>({id:a.id,body:a.kind??'car',path:a.path.map(p=>({x:p.x,z:p.z}))})));

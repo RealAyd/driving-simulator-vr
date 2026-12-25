@@ -110,6 +110,6 @@
       "endAt": [494,-182.7],
       "quiet": [[502,-216,26]],
       "place": {"approach":{"pause":["moving",512.3,-264.7],"when":["barley-pedestrian",498.2,-216.5],"frame":[0,28,2],"state":"On Barley Lane."},"held":{"pause":["stop",505,-231.4],"when":["barley-pedestrian",504.2,-215.3],"frame":[0,26],"state":"Stopped short of where the pedestrian crossed."}},
-      "like": "ballachulish-1/loanfern-pedestrian"}
+      "like": "york-1/jockey-pedestrian"}
   ]
 }

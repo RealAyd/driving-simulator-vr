@@ -61,7 +61,7 @@
       "endAt": [412.9,540.3],
       "quiet": [[412,508,19],[416,479,14]],
       "place": {"approach":{"pause":["stop",415.2,497.2],"when":["goodmayes-mini-car",392.4,509.9],"frame":[-60,40,2],"state":"At the give way line of the mini-roundabout."},"clear":{"pause":["stop",415.2,497.2],"when":["goodmayes-mini-car",414.8,522.5],"frame":[-10,28],"state":"Still at the give way line."}},
-      "like": "cookstown-1/westland-mini",
+      "like": "kendal-oxenholme-road-1/whinlatter-mini",
       "names": {"white car":"black car"}},
     {"id": "holly-left-walker",
       "turn": "left",

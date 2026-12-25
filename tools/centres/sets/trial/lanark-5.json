@@ -111,6 +111,6 @@
       "endAt": [274.2,166.5],
       "quiet": [[244,150,26]],
       "place": {"approach":{"pause":["moving",200.7,125.8],"when":["hyndford-pedestrian",242.8,153],"frame":[0,28,2],"state":"On Hyndford Road."},"held":{"pause":["stop",230.5,142.3],"when":["hyndford-pedestrian",245.8,147.7],"frame":[0,26],"state":"Stopped short of where the pedestrian crossed."}},
-      "like": "ballachulish-1/loanfern-pedestrian"}
+      "like": "york-1/jockey-pedestrian"}
   ]
 }

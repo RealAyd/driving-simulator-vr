@@ -25,7 +25,7 @@
       "endAt": [471.9,-9.9],
       "quiet": [[470,24,26]],
       "place": {"approach":{"pause":["moving",466.8,73.9],"when":["goodmayes-pedestrian",473.1,24.2],"frame":[0,28,2],"state":"On Goodmayes Road."},"held":{"pause":["stop",469,40],"when":["goodmayes-pedestrian",467,23.9],"frame":[0,26],"state":"Stopped short of where the pedestrian crossed."}},
-      "like": "ballachulish-1/loanfern-pedestrian"},
+      "like": "york-1/jockey-pedestrian"},
     {"id": "high-pull-up",
       "turn": "left",
       "title": "Pulling up on the left",
