@@ -432,13 +432,18 @@ export class Traffic implements SimModule{
    * it, it makes way instead: backs, facing the car, or goes on, as one waved on; and turns off once out of sight. Only
    * asked again and still there does it go in view. */
   // (`inView` false: asked for no more than room, it is never gone from where the learner sees it, however often.)
-  retire(id:string,inView=true):void{
+  // (`by`: the scenario's own road user it holds up: face to face with that, it backs for it, and is not gone while it does. Guildford
+  // 1, Moorfield Road: each stood for the other.)
+  retire(id:string,inView=true,by?:string):void{
     const d=this.drivers.find(x=>x.car.id===id);
     if(!d)return;
     const car=d.car,l=this.options.learner();
-    if(!car.visible||!this.seen(car.pose.position,l)||inView&&d.asked!==undefined&&this.time-d.asked<ASKED_AGAIN){car.visible=false;car.speed=0;return}
+    if(!car.visible||!this.seen(car.pose.position,l)||inView&&!(by&&(d.backing??d.yieldTo)?.for===by)&&d.asked!==undefined&&this.time-d.asked<ASKED_AGAIN){car.visible=false;car.speed=0;return}
     d.asked=this.time;d.leaving=true;
-    if(this.inWay(d,l.pose.position,20)&&Math.cos(l.pose.heading-car.pose.heading)<-.3){d.yieldTo=undefined;d.backing={for:'learner',moved:0,extra:MAKE_WAY}}
+    const them=by?this.others.find(o=>o.id===by):undefined;
+    if((d.backing??d.yieldTo)?.for===by&&by)return;
+    if(them&&this.inWay(d,them.pose.position,20)&&Math.cos(them.pose.heading-car.pose.heading)<-.3){d.yieldTo=undefined;d.backing={for:them.id,moved:0,extra:MAKE_WAY}}
+    else if(this.inWay(d,l.pose.position,20)&&Math.cos(l.pose.heading-car.pose.heading)<-.3){d.yieldTo=undefined;d.backing={for:'learner',moved:0,extra:MAKE_WAY}}
     else{d.yieldTo=undefined;d.backing=undefined;d.waved=d.letOut=LET_OUT;d.wavedByLearner=WAVED_SECONDS}
   }
   /** Diagnostics: why each car is slowing or waiting, and for how long it has stood. */
@@ -2860,11 +2865,12 @@ export class Traffic implements SimModule{
     return along>-c.halfLength&&along<reach&&Math.abs(dx*fz-dz*fx)<c.halfWidth+margin;
   }
 
-  /** Where the learner or a car (by id) is now, while it is about: its pose, speed and half length. */
+  /** Where the learner, a car or a scenario's own road user (by id) is now, while it is about: its pose, speed and half length. */
   private other(id:string,learner:{pose:Pose;speed:number}):{pose:Pose;speed:number;halfLength:number}|null{
     if(id==='learner')return {pose:learner.pose,speed:learner.speed,halfLength:2.15};
     const o=this.drivers.find(x=>x.car.id===id);
-    return o&&o.car.visible?{pose:o.car.pose,speed:o.car.speed,halfLength:o.car.halfLength}:null;
+    if(!o)return this.others.find(x=>x.id===id)??null;
+    return o.car.visible?{pose:o.car.pose,speed:o.car.speed,halfLength:o.car.halfLength}:null;
   }
 
   /**

@@ -77,7 +77,7 @@ export interface RunnerScene{
   waveOn?(id:string):void;
   /** Takes a background road user off the road (it comes back elsewhere): the last resort when it and the car are
    * stuck face to face with no way past. */
-  retire?(id:string,inView?:boolean):void;
+  retire?(id:string,inView?:boolean,by?:string):void;
   /** The junctions on the place's roads (mini-roundabouts and roundabouts, as discs; a roundabout with its lanes). */
   junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
   /** Traffic lights (each stop line's lane, the heading it stops and its aspect): the car stops at red, and at amber
@@ -940,7 +940,7 @@ export class DecisionRunner{
     // comes.
     for(const q of this.scene.traffic?.()??[]){
       const m=q.why?.match(/^(?:blocked by|facing|crossing) (\S+)/);
-      if(m&&this.route.actors.some(a=>a.id===m[1])&&(this.standing.get(q.id)??0)>ACTOR_KNOT){this.scene.retire?.(q.id);this.standing.set(q.id,0)}
+      if(m&&this.route.actors.some(a=>a.id===m[1])&&(this.standing.get(q.id)??0)>ACTOR_KNOT){this.scene.retire?.(q.id,true,m[1]);this.standing.set(q.id,0)}
     }
     // And the other way about: one of the route's own stood a while behind a background road user standing just ahead
     // on its way (that one waiting for the car, the car for it): the background one turns off, so the moment comes
@@ -959,7 +959,7 @@ export class DecisionRunner{
       const ahead=(this.scene.traffic?.()??[]).filter(q=>q.speed<.5&&Math.hypot(q.x-p.x,q.z-p.z)<12&&(q.x-p.x)*dx+(q.z-p.z)*dz+Math.abs(Math.sin(q.heading)*dx-Math.cos(q.heading)*dz)*(q.halfLength??0)>0);
       // (The one at the head of the queue, which holds the others; at red lights, the one just ahead.)
       const all=this.scene.traffic?.()??[],heads=ahead.map(q=>{const head=this.queueOf(q.id).at(-1)!;return all.find(o=>o.id===head)?.why==='lights'?q.id:head});
-      for(const id of new Set(heads))this.scene.retire?.(id);
+      for(const id of new Set(heads))this.scene.retire?.(id,true,a.id);
       if(ahead.length)this.actorStand.set(a.id,0);
     }
     const car=this.scene.car(),s=this.carS();

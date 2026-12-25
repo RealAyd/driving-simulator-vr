@@ -92,3 +92,22 @@ it('one only asked for room is never gone from where the learner sees it, howeve
   traffic.retire(car.id,false);
   expect(car.visible,'out of sight').toBe(false);
 },60_000);
+
+it("face to face with a scenario's own car it holds up, one backs for it, in sight as it is (Guildford 1, Moorfield Road: each stood for the other)",async()=>{
+  type P={x:number;z:number};type Leg={points:P[];lengths:number[];lane:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='guildford-1')!),learner={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0};
+  const own={id:'white-car',pose:{position:{x:0,y:0,z:0},heading:0},speed:0,halfLength:2.15,halfWidth:.9,ahead:()=>[]};
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,careful:true,oncoming:true,range:20_000,others:()=>[own]}) as unknown as
+    {location:{roads:unknown[]};drivers:Array<Record<string,unknown>&{s:number;car:{id:string;visible:boolean;speed:number;pose:{position:P;heading:number}}}>;probe(r:unknown,dir:1|-1):Leg;place(d:unknown):void;fixedUpdate(dt:number):void;retire(id:string,inView?:boolean,by?:string):void};
+  const d=traffic.drivers[0]!,leg=traffic.location.roads.map(r=>traffic.probe(r,1)).find(l=>l.lengths.at(-1)!>90)!;
+  Object.assign(d,{leg,s:45,lat:leg.lane,next:null,upcoming:undefined,via:undefined,bend:undefined,waited:0,goes:undefined});d.car.speed=0;d.car.visible=true;traffic.place(d);
+  const {position:p,heading:h}=d.car.pose;
+  own.pose={position:{x:p.x+Math.sin(h)*7,y:0,z:p.z-Math.cos(h)*7},heading:h+Math.PI};
+  learner.pose={position:{x:p.x+Math.sin(h)*14,y:0,z:p.z-Math.cos(h)*14},heading:h+Math.PI};
+  traffic.retire(d.car.id,true,'white-car');
+  for(let i=0;i<180;i++)traffic.fixedUpdate(1/60);
+  // (Asked again while it does, it is not gone.)
+  traffic.retire(d.car.id,true,'white-car');
+  expect(d.car.visible).toBe(true);
+  expect(d.s).toBeLessThan(42);
+},60_000);
