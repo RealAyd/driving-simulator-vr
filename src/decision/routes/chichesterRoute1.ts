@@ -55,7 +55,7 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:1613.06,z:-724.15,headingDeg:352.38},
   // Out of the car park on to City Fields Way, Meadow Way north, the A27 west from the Meadow Way roundabout to the Portfield Roundabout, north to the Resort Hotel roundabout, Westhampnett Road south, Portfield Way, the A27 south, Western Road, Longacres Way, Shopwhyke Road, Tangmere Road back through Tangmere, Meadow Way, City Fields Way, the way in and the aisle behind York House.
   through:pts([[1611,-759],[1515,-854],[1157,-943],[358,-746],[217,-660],[-1289,410],[-1540,240],[-1644,90],[-1714,226],[-1682,415],[-1480,600],[-1490,691],[-1339,735],[-1137,789],[-942,887],[533,360],[1162,-210],[1382,-481],[1492,-730],[1563,-735],[1520,-704]]),
-  shifts:[{from:p(1611.2,-742.1),to:p(1594.3,-756.2),left:-1.2},{from:p(-1679.0,144.2),to:p(-1685.0,149.4),left:-0.8},{from:p(-830.4,857.3),to:p(-811.3,851.6),left:0.5}],
+  shifts:[{from:p(1611.2,-742.1),to:p(1594.3,-756.2),left:-1.2},{from:p(-830.4,857.3),to:p(-811.3,851.6),left:0.5}],
   actors:[
     {id:'meadow-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEADOW_CAR)},
     {id:'portfield-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(PORTFIELD_CAR)},

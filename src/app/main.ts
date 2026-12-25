@@ -48,7 +48,7 @@ import {placeLabel,type PlaceLabel} from '../world/placeLabel';
 import {buildSignage,type BuiltSignage} from '../world/signageMesh';
 import {FOLLOWER_HALF_LENGTH,FOLLOWER_HALF_WIDTH,FollowingVehicle} from '../actors/followingVehicle';
 import {PassingVehicle} from '../actors/passingVehicle';
-import {PEDESTRIAN_RADIUS,Pedestrian,onwardPath} from '../actors/pedestrian';
+import {PEDESTRIAN_RADIUS,Pedestrian,onwardFrom,onwardPath} from '../actors/pedestrian';
 import {Soundscape,type RoadUserSound} from '../audio/soundscape';
 import {MenuMusic} from '../audio/menuMusic';
 import {Traffic} from '../actors/traffic';
@@ -377,7 +377,8 @@ export async function boot():Promise<void>{
   /** The drive follows the weather now unless the address or the driver chose conditions. */
   const followsWeather=()=>!askedConditions&&savedConditions()===null&&(!navigator.webdriver||new URLSearchParams(location.search).get('weather')==='live');
   /** Where the weather is followed: the drive's test centre, else the driver's centre, else London. */
-  let weatherAt={lat:51.5074,lon:-0.1278};
+  const LONDON={lat:51.5074,lon:-0.1278};
+  let weatherAt=LONDON;
   let liveWeather=false;
   /** The Settings choice: Live while the weather is followed. */
   const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(conditions))};
@@ -1008,7 +1009,7 @@ export async function boot():Promise<void>{
       parked:kerbCars,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
-      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
+      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
@@ -1034,7 +1035,7 @@ export async function boot():Promise<void>{
         ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible&&drawn(c.pose)},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
         :c.kind==='cycle'?cyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),()=>cyclistModels,()=>Math.random()<.25?deliveryCyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.deliveryCyclist):vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible&&drawn(c.pose)))
         :c.kind==='motorbike'?motorbikeVisual(scene,c.id,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.motorbike)
-        :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
+        :vehicleVisual(scene,c.id,()=>c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
       ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),routeCarModel(p.def.name,i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
@@ -2467,6 +2468,11 @@ export async function boot():Promise<void>{
     illustrations.reset();mockPreview=null;stagedPath=null;
     shownKey=key;
     const entry=key?EXERCISES[key]!:null;
+    // (The weather there, not where the last drive was: a place of its own on the Earth, else the driver's centre, else London.)
+    if(key){
+      const c=savedCentre(),at=placeGeo.get(key)??(c?{lat:c.lat,lon:c.lon}:LONDON);
+      if(Math.abs(at.lat-weatherAt.lat)+Math.abs(at.lon-weatherAt.lon)>.1)void followWeather({lat:at.lat,lon:at.lon});
+    }
     chosen=entry&&driveMode==='test'&&entry.test?{scenario:entry.test}:entry&&driveMode==='lesson'&&entry.lesson?{scenario:entry.lesson}:entry;
     byId('exercise-list').hidden=!!chosen;
     byId('exercise-detail').hidden=!chosen;
@@ -2942,6 +2948,7 @@ export async function boot():Promise<void>{
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
     if(decision)for(const p of runtime.passers){
       p.followsLearner=p.def.yieldsToLearner;p.goneAtEnd=!decision.route.actors.find(a=>a.id===p.id)?.parks;
+      if(p.def.body==='pedestrian'&&p.goneAtEnd)p.onward=onwardFrom(place,p.path);
       const traffic=runtime.traffic;
       p.traffic=traffic&&(()=>traffic.cars.filter(c=>c.visible).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed})));
     }

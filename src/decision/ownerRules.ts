@@ -1,7 +1,8 @@
 import {assessStage,type Stage,type StageRule} from './assess';
 import type {ChallengeDef,DecisionRoute} from './route';
+import {WORDS_LEFT} from './doneWords';
 import {FIRST_EXITS} from './firstExits';
-import {NOT_YET_IN_ROAD,OUT_IN_ROAD,STILL_IN_ROAD} from './onFoot';
+import {NOT_YET_IN_ROAD,OUT_IN_ROAD} from './onFoot';
 import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
 
 /**
@@ -23,19 +24,17 @@ import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
  *   to the stop (the owner, 18 December 2026: Bredbury 1, Stockport Road East, has none).
  * - The answer says where someone on foot is (onFoot.ts, from the map): "was across" only once they are off the road, "had passed
  *   your side" while they are still in it; "stepping off the kerb" only at the kerb, "about to cross" while they walk up to it.
+ * - The answer is to go once the one waited for is past the car's way (runner.mark), not once it is out of sight: it "had gone
+ *   by" (goneBy), wherever it is off to.
+ * - The direction at a question is what is still to do of it (wordsLeft).
  * - Straight over a roundabout by its first way out: a left signal on the approach is not needed, and no fault
  *   (firstExitAhead). What is said at lights is true at every light (lightsFaults).
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(whereOnFoot(route.id,c)))))))))))};
+  return {...route,challenges:route.challenges.map(c=>wordsLeft(route.id,noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(goneBy(whereOnFoot(route.id,c)))))))))))))};
 }
 
-/** What is said of someone on foot who is still in the road when the answer is to go, and of one well out in it when it is to
- * wait, in every text of the stage. */
-export const PASSED_YOUR_SIDE=(t:string):string=>t
-  .replace(/([Pp])edestrian was across(?= [A-Z])/g,'$1edestrian had passed your side of')
-  .replace(/([Pp])edestrian was across(?=[:.;]| and )/g,'$1edestrian had passed your side')
-  .replace(/and the crossing was clear/g,'and your side of the crossing was clear');
+/** What is said of someone on foot who is well out in the road when the answer is to wait, in every text of the stage. */
 export const OUT_ALREADY=(t:string):string=>t
   .replace(/stepping off the kerb/g,'crossing')
   .replace(/stepping on to (the (?:zebra crossing|crossing|zebra))/g,'on $1')
@@ -55,7 +54,7 @@ export const ABOUT_TO_CROSS=(t:string):string=>t
   .replace(/stepping (?:out to cross|out|into the road)/g,'about to cross')
   .replace(/about to cross across/g,'about to cross');
 function whereOnFoot(routeId:string,c:ChallengeDef):ChallengeDef{
-  const say=(id:string)=>STILL_IN_ROAD.has(id)?PASSED_YOUR_SIDE:OUT_IN_ROAD.has(id)?OUT_ALREADY:NOT_YET_IN_ROAD.has(id)?ABOUT_TO_CROSS:null;
+  const say=(id:string)=>OUT_IN_ROAD.has(id)?OUT_ALREADY:NOT_YET_IN_ROAD.has(id)?ABOUT_TO_CROSS:null;
   if(!c.stages.some(st=>say(`${routeId}/${c.id}/${st.id}`)))return c;
   const place={...c.place};
   const stages=c.stages.map(st=>{
@@ -65,6 +64,26 @@ function whereOnFoot(routeId:string,c:ChallengeDef):ChallengeDef{
     return {...st,explain:to(st.explain),rules:st.rules.map(r=>({...r,fault:{...r.fault,title:to(r.fault.title),message:to(r.fault.message)}}))};
   });
   return {...c,place,stages};
+}
+
+/** What is said of a road user just waited for, as the answer turns to go: "had gone off along Wigan Road" was said with it still
+ * on the roundabout in front, up to 57 m short of Wigan Road. (One turned into the car's own road, "ahead of you", is there to be seen.) */
+export const HAD_GONE_BY=(t:string):string=>{
+  // (The way the car is going itself: on ahead of it, on the roundabout still or off it.)
+  const on=/\bhad gone (?! by| across)(?:(?! and )[^.,;:])*?(?:,? ahead of you(?:, (?:off )?(?:up|down|along|into) [^.;:]*?)?|, the way you are going)(?=[.,;:]| and )/.exec(t);
+  if(on)return `${t.slice(0,on.index)}had gone ${/ahead of you, off /.test(on[0])?'by':'on ahead of you'}${t.slice(on.index+on[0].length)}`;
+  const m=/\bhad (?:crossed and )?(?:gone(?! by| across| ahead)|turned(?! in(?:to)?\b))((?: [^ .,;:]+)*?)(?=[.,;:]| and (?:nothing|no one|[A-Z][^.]* was clear)|$)/.exec(t);
+  if(!m)return t;
+  // ("Signal left once you pass it": the road named, as nothing before it is now.)
+  const road=/ (?:along|down|up|into|on to|on) ((?:the )?[A-Z].*)$/.exec(m[1]!)?.[1],after=t.slice(m.index+m[0].length);
+  return `${t.slice(0,m.index)}had gone by${road?after.replace(/\byou pass it\b/,`you pass ${road}`):after}`;
+};
+function goneBy(c:ChallengeDef):ChallengeDef{
+  return {...c,stages:c.stages.map((st,i)=>{
+    const p=c.place[st.id],who=p?.when?.actor;
+    if(st.safe!=='go'||p?.pause.kind!=='stop'||!who||!c.stages.slice(0,i).some(q=>q.safe==='wait'&&c.place[q.id]?.when?.actor===who))return st;
+    return {...st,explain:HAD_GONE_BY(st.explain),rules:st.rules.map(r=>({...r,fault:{...r.fault,message:HAD_GONE_BY(r.fault.message)}}))};
+  })};
 }
 
 /** A left signal on the approach, marked down (going straight on). */
@@ -94,6 +113,12 @@ function lightsFaults(c:ChallengeDef):ChallengeDef{
       'Green means go only if the way is clear: turning right, give way to anyone coming towards you. Check the junction before you move off.'):red;
   };
   return {...c,stages:c.stages.map(st=>({...st,rules:st.rules.map(r=>({...r,fault:{...r.fault,message:say(r.fault.message)}}))}))};
+}
+
+/** By the question, the direction shown is only what is still to do: past the roundabout it named, the road ahead. */
+function wordsLeft(routeId:string,c:ChallengeDef):ChallengeDef{
+  const still=WORDS_LEFT.get(`${routeId}/${c.id}`);
+  return still?{...c,still}:c;
 }
 
 /** A pull-up with no side road on the left on the way to the stop: no choice of stopping past or at "the junction". */

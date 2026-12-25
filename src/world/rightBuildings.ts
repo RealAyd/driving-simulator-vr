@@ -15,6 +15,8 @@ export interface Landmarks{
   structures:Readonly<Record<string,readonly unknown[]>>;
   /** Building id: how tall its tower or spire is (metres). */
   towers:Readonly<Record<string,number>>;
+  /** Castle walls the map has only as lines: `outline` in metres (x, z, x, z ...) from the first corner of the building `by`. */
+  added?:Readonly<Record<string,{by:string;name:string;height:number;outline:readonly number[]}>>;
 }
 /** The list, fetched only when a real place opens; without it, the rules below still hold. */
 export const loadLandmarks=():Promise<Landmarks|null>=>import('../../content/landmarks.json').then(m=>m.default as Landmarks,()=>null);
@@ -25,10 +27,12 @@ const baseId=(id:string)=>id.split('-',2).join('-');
 export function rightBuildings(location:Location,landmarks:Landmarks|null):void{
   layForecourts(location);
   if(!location.buildings.length)return;
+  if(landmarks)addCastles(location.buildings,landmarks);
   if(landmarks)nameLandmarks(location.buildings,landmarks);
   lowerHouses(location.buildings);
   lowerSheds(location.buildings);
   lowerSchools(location.buildings);
+  thinTowers(location.buildings);
   location.buildings=partOverlaps(location.buildings);
   layMovedForecourts(location);
 }
@@ -83,6 +87,14 @@ function layMovedForecourts(location:Location):void{
     while(edge<FORECOURT.reach&&!surfaceAt(early,at(0,edge).x,at(0,edge).z))edge+=.5;
     if(edge>=FORECOURT.reach)edge=c.width/2+2;
     location.areas.push({kind:'access',polygon:[at(-w,edge+.5),at(w,edge+.5),at(w,-c.width/2-3),at(-w,-c.width/2-3)]});
+  }
+}
+
+function addCastles(buildings:Building[],{added={}}:Landmarks):void{
+  for(const [id,{by,name,height,outline}] of Object.entries(added)){
+    const o=buildings.find(b=>b.id===by)?.footprint[0];
+    if(!o||buildings.some(b=>b.id===id))continue;
+    buildings.push({id,name,footprint:Array.from({length:outline.length/2},(_,i)=>({x:o.x+outline[i*2]!,z:o.z+outline[i*2+1]!})),height,levels:1,heightSource:'estimated',use:'structure',structure:'masonry',source:'map',roof:'flat',detail:'full'});
   }
 }
 
@@ -167,6 +179,20 @@ function lowerSchools(buildings:Building[]):void{
   const tall=buildings.filter(b=>b.use==='school'&&b.heightSource!=='map-levels'&&(b.levels??2)>SCHOOL.storeys);
   const alone=tall.filter(b=>!buildings.some(o=>o!==b&&!tall.includes(o)&&(o.levels??2)>SCHOOL.storeys&&o.footprint.some(p=>distanceToOutline(p,b.footprint)<SCHOOL.near)));
   for(const b of alone){b.levels=SCHOOL.most;b.height=SCHOOL.most*3+.6;b.heightSource='estimated'}
+}
+
+/** Something the map has no word for, covering less than this (square metres) and as tall as `tall` metres and `slender` times its
+ * width: a silo or a hopper where it stands within `near` metres of a works or of another such; else a tree over a shed. */
+const THIN={area:60,tall:12,slender:2.2,near:60,works:300};
+function thinTowers(buildings:Building[]):void{
+  const thin=buildings.filter(b=>(b.use==='other'||b.use==='shop')&&!b.name&&b.heightSource==='reference-estimated'&&b.height>=THIN.tall&&areaOf(b.footprint)<THIN.area&&b.height>THIN.slender*Math.sqrt(areaOf(b.footprint)));
+  const from=(a:Building,b:Building)=>Math.hypot(a.footprint[0]!.x-b.footprint[0]!.x,a.footprint[0]!.z-b.footprint[0]!.z);
+  const works=thin.length?buildings.filter(b=>b.use==='utility'&&areaOf(b.footprint)>=THIN.works):[];
+  for(const b of thin){
+    if(b.use==='shop'){b.levels=2;b.height=6.6;continue}
+    if(works.some(o=>o.footprint.some(p=>distanceToOutline(p,b.footprint)<THIN.near))||thin.some(o=>o!==b&&from(o,b)<THIN.near)){b.use='structure';b.structure='silo';b.detail='full'}
+    else{b.use='utility';b.levels=1;b.height=SHED.height}
+  }
 }
 
 /** Two buildings much the same height (metres apart at most) that share this much ground (square metres, and of the

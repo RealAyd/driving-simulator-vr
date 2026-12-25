@@ -59,7 +59,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Featherby Road, past Chilham Road (short of the bus stop before Elmfield).
   shifts:[{from:p(-87.2,-302.9),to:p(-88.8,-289),left:0.35},
     // (Right from Beechings Way into the link to Featherby Road, both one lane: off the inside corner, which the line cut.)
-    {from:p(94.9,-828.9),to:p(98.6,-813.2),left:1.4}],
+    {from:p(94.9,-828.9),to:p(98.6,-813.2),left:.7}],
   actors:[
     {id:'courteney-van',name:'blue van',colour:'#1e4a7a',speed:9,path:pts(COURTENEY_VAN)},
     {id:'courteney-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(COURTENEY_CAR)},

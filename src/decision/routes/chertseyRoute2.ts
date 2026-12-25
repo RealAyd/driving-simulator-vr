@@ -63,7 +63,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // off its kerb.
   shifts:[{from:p(-18.7,419.95),to:p(-28,423.5),left:.8},{from:p(-18,176.6),to:p(-18.5,156.8),left:4.9},{from:p(-213.7,-84),to:p(-224.2,-102),left:.5},
     // (Round the Staines Road roundabout into St Ann's Road: in from the edge of the road.)
-    {from:p(-124.4,-691),to:p(-109,-688.2),left:1.4},{from:p(328,-496.3),to:p(338.3,-480),left:1.1}],
+    {from:p(-124.4,-691),to:p(-109,-688.2),left:1.4},{from:p(328,-496.3),to:p(338.3,-480),left:.5}],
   actors:[
     // Across Bell Bridge Road at its crossing lights, from the car's left, on the red.
     {id:'bell-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-44.3,402.9],[-34.7,408.4],[-28.4,412]])},
