@@ -298,6 +298,9 @@ const BRAKING_LATE=.5;
 const RED_BEHIND=.6;
 /** Stopped at red lights with no one crossing, they are green after this long (seconds): red and amber for the last of it. */
 const RED_AT_LINE=2.5;
+/** Driving on at more than this (m/s), an everyday car this near the line goes on at amber: nearer than its speed squared over AMBER_STOP
+ * (twice how hard it brakes for one, as traffic.ts has it). */
+const GOES_ON=3,AMBER_STOP=8;
 /** Lights a question says are red are red by then: they turn to amber so much sooner, coming to it (metres). And the longest that question
  * waits for them (seconds), a car it let through having kept them green. */
 const RED_BY=AMBER*CRUISE,RED_WITHIN=AMBER+1;
@@ -1897,9 +1900,12 @@ export class DecisionRunner{
    * line while the lights are held red): the lights let it through first. (Not
    * while the question is asked: they show what it says, red, Barnet 1.) */
   private trafficBefore(line:Vec2):string|null{
-    const s=this.carS(),end=this.s(line),traffic=this.scene.traffic?.()??[];
+    const s=this.carS(),end=this.s(line),traffic=this.scene.traffic?.()??[],own=this.route.challenges[this.challenge],shown=own&&this.shows(own);
+    // (One too near the line to stop for an amber goes on through it: they change behind it as lights do. Changed only once it was over
+    // the line, they were red later than the question was to come. Chertsey 2, Abbots Way.)
+    const goes=(q:{speed:number;halfLength?:number},d:number)=>(shown==='green'||shown==='amber')&&q.speed>GOES_ON&&end-s-d-(q.halfLength??CAR_HALF)<q.speed*q.speed/AMBER_STOP;
     for(let d=HALF_LENGTH+1;s+d<=end+2;d+=1.5){
-      const p=this.assist.pointAt(s+d),q=traffic.find(o=>Math.hypot(p.x-o.x,p.z-o.z)<2.5);
+      const p=this.assist.pointAt(s+d),q=traffic.find(o=>Math.hypot(p.x-o.x,p.z-o.z)<2.5&&!goes(o,d));
       if(q)return q.id;
     }
     return null;

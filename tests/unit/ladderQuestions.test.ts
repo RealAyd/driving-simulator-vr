@@ -203,3 +203,16 @@ describe('the trial is one set',()=>{
     }
   });
 });
+
+describe('lights about to change for a question, with an everyday car ahead',()=>{
+  it('wait for one that can stop, not for one too near the line to: it goes on through the amber (Chertsey 2)',async()=>{
+    const {DecisionRunner}=await import('../../src/decision/runner');
+    const before=(x:number,speed:number,shown='green')=>(DecisionRunner.prototype as unknown as {trafficBefore(this:object,line:object):string|null}).trafficBefore.call({
+      carS:()=>0,s:()=>40,route:{challenges:[{}]},challenge:0,shows:()=>shown,assist:{pointAt:(d:number)=>({x:d,z:0})},
+      scene:{traffic:()=>[{id:'ahead',x,z:0,heading:Math.PI/2,speed,halfLength:2.1}]}},{x:40,z:0});
+    expect(before(15,8.5)).toBe('ahead');
+    expect(before(33,8.5)).toBeNull();
+    // (Hardly moving, it stops; and at a light red already it waits to be let through.)
+    expect(before(33,1)).toBe('ahead');expect(before(33,8.5,'red')).toBe('ahead');
+  });
+});
