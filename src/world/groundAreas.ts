@@ -1,7 +1,7 @@
 import {Mesh,Color3,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import type {Location,Vec2} from '../contracts';
 import {areaOf} from './roadGeometry';
-import {bayLines,baysOf} from './carParks';
+import {bayArrows,bayLines,baysOf} from './carParks';
 import {CellStream,type StreamRange} from './cellStream';
 import type {Sea} from './sea';
 import {mapWorldUVs,texture,type SurfaceKind} from './surfaces';
@@ -15,7 +15,7 @@ import {waterMaterial} from './water';
  * roads use, coloured for each. Drawn in sections near the car, each surface of a section one draw call.
  */
 type Kind=Location['areas'][number]['kind'];
-type Surface='grass'|'tarmac'|'paving'|'plain'|'water';
+type Surface='grass'|'tarmac'|'paving'|'plain'|'water'|'verge';
 /** What each kind is made of and its colour there (times the photo's; for 'plain', the colour itself): one of `tints`, by
  * where it is. In the order they lie, the lowest first. (A ploughed field is a dull brown, stubble a pale straw: with less
  * blue in them they came out as orange as brick, Chester 1.) */
@@ -33,7 +33,8 @@ const LOOK:Record<Kind,{on:Surface;tints:readonly RGB[]}>={
   street:{on:'tarmac',tints:[[1,1,1]]},
   paved:{on:'paving',tints:[[1,1,1],[1.05,1,.94],[.94,.93,.92]]},
   sand:{on:'plain',tints:[[.78,.69,.5]]},
-  water:{on:'water',tints:[[1,1,1]]}
+  water:{on:'water',tints:[[1,1,1]]},
+  verge:{on:'verge',tints:[[1,1.07,.9],[1.06,1.1,.9],[.96,1.03,.86]]}
 };
 const ORDER=Object.keys(LOOK) as Kind[];
 /** Which of its kind's colours an area has. */
@@ -41,10 +42,10 @@ const tintOf=(a:Location['areas'][number]):RGB=>{const {tints}=LOOK[a.kind],o=a.
 /** The middle colour of the grass photo (0 to 1), and what a field comes out as: the photo times its colour. */
 const GRASS_PHOTO:RGB=[.42,.46,.29];
 export const fieldPaint=(a:Location['areas'][number]):RGB=>tintOf(a).map((v,i)=>v*GRASS_PHOTO[i]!) as [number,number,number];
-const PHOTO:Record<Exclude<Surface,'plain'|'water'>,SurfaceKind>={grass:'grass',tarmac:'asphalt',paving:'paving'};
+const PHOTO:Record<Exclude<Surface,'plain'|'water'>,SurfaceKind>={grass:'grass',verge:'grass',tarmac:'asphalt',paving:'paving'};
 /** How far each surface is pushed back in depth, so that far off, where a centimetre of height no longer tells, the ones
  * above still show over it and the roads over them all. The open ground: buildWorld.ts. */
-const BEHIND:Record<Surface,number>={grass:3,tarmac:2,paving:1,plain:1,water:1};
+const BEHIND:Record<Surface,number>={grass:3,tarmac:2,paving:1,plain:1,water:1,verge:1};
 export const GROUND_BEHIND=4;
 
 const SECTION=200;
@@ -100,7 +101,7 @@ export function groundPieces(areas:Location['areas'],base:number,above:number,cu
       if((a.kind==='water'||a.kind==='sand')&&sum(parts)<.6*sum(faces))continue;
       for(const p of parts)add(look.on,p,y,tint);
     }
-    if(a.kind==='parking')for(const line of bayLines(baysOf(a.polygon)))add('plain',line,y+above*4,LINES);
+    if(a.kind==='parking'){const bays=baysOf(a.polygon);for(const line of [...bayLines(bays),...bayArrows(a.polygon,bays)])add('plain',line,y+above*4,LINES)}
   }
   return sections;
 }
@@ -138,7 +139,7 @@ export function layAreas(scene:Scene,areas:Location['areas'],parent:TransformNod
       const data=new VertexData(),mesh=new Mesh(`${NAME(on)}-${key}`,scene);
       data.positions=positions;data.normals=normals;data.colors=colors;data.uvs=uvs;data.indices=indices;
       data.applyToMesh(mesh,true);
-      if(on==='grass'||on==='paving')mapWorldUVs(mesh,PHOTO[on]);
+      if(on==='grass'||on==='paving'||on==='verge')mapWorldUVs(mesh,PHOTO[on]);
       mesh.material=materials.get(on)!;mesh.parent=parent;mesh.receiveShadows=on!=='water';mesh.isPickable=false;
       meshes.push(mesh);
       yield;
