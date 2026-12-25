@@ -128,10 +128,10 @@ export const HINCKLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-228.2,-454.8),
       quiet:[{x:-249,z:-468,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-292.9,-479.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On the roundabout, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-258.1,-471.1)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-248.9,-469.4)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-292.7,-481.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On the roundabout, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(-257.5,-472.8)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-248.9,-469.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-258.1,-471.1)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-251.1,-462.3)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-257.5,-472.8)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-251.1,-462.3)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
