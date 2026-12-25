@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,mouthLane,mouthLine,mouthPoint} from '../world/junctionControls';
 import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
+import {atKerb} from './atKerb';
 import {ringWays} from './plan';
 import {placeRoutePoints} from './routePoints';
 import type {ChallengeDef,DecisionRoute,RouteActor} from './route';
@@ -301,11 +302,12 @@ function roomToPass(way:Way,from:number,to:number,users:readonly RouteActor[]):n
   return s;
 }
 
-/** The route with the car standing where it should at each stop. Everything told by the car's place there follows from it. */
+/** The route with the car standing where it should at each stop, and anyone about to cross at the kerb. Everything told by the car's
+ * place there follows from it. */
 export function withStops(place:Location,route:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
   if(!path||path.length<2)return route;
   const way=new Way(path),lines=linesOn(place,way),points=placeRoutePoints(route,path);
-  return {...route,challenges:route.challenges.map((c):ChallengeDef=>{
+  return {...route,challenges:route.challenges.map(q=>atKerb(place,route,q)).map((c):ChallengeDef=>{
     const stops=c.stages.filter(st=>c.place[st.id]?.pause.kind==='stop').map(st=>({id:st.id,s:points.get(c.place[st.id]!.pause.at)!}));
     const users=route.actors.filter(a=>!a.yields&&c.starts.some(q=>q.actor===a.id));
     const at=stops.map(x=>{const to=standFor(place,way,lines,c,x.id,x.s);return {...to,s:roomToPass(way,x.s,to.s,users)}});
