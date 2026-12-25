@@ -22,7 +22,7 @@ if(has('--table')){
 
 const {engine}=await import('./draft/lib.mjs'),{vite,L}=await engine(),W=f=>L(`/src/world/${f}.ts`);
 const {parseLocation}=await L('/src/contracts/index.ts'),{useVehicleSet}=await L('/src/assets/carSpecs.ts'),{ALL_ROUTES}=await L('/src/decision/routes/index.ts');
-const {gatherRound,waysOf}=await L('/src/decision/gather.ts'),{kerbClear}=await L('/src/decision/kerbClear.ts');
+const {gatherRound,waysOf}=await L('/src/decision/gather.ts'),{kerbClear}=await L('/src/decision/kerbClear.ts'),{giveWayWhereWaited}=await L('/src/decision/giveWay.ts');
 const [G,Rounds,Dual,Lines,Ends,Right,Bridges,Settle,Street,Town,Signs,Crowd,Mouths,Ground,Paint,Layout,Kerbs,SeaOf,Areas]=await Promise.all(['roadGeometry','roundabouts','dualCarriageway','signalLines','roadEnds','rightBuildings','roadBridges','settleSpawn',
   'streetscape','townscape','signage','crowd','junctionControls','roadGround','roadPaint','roundaboutLayout','kerbCorners','sea','groundAreas'].map(W));
 useVehicleSet('traffic');
@@ -36,9 +36,10 @@ function layOut(place){
   step('buildings put right',()=>Right.rightBuildings(l,landmarks));
   if(!scene)step('bridges chosen',()=>Bridges.choosePassing(l));
   step('roundabouts',()=>Rounds.prepareRoundabouts(l));
+  const routes=scene?ALL_ROUTES.filter(r=>r.scene===name):[];
+  step('give way lines',()=>giveWayWhereWaited(l,routes));
   step('dual carriageways',()=>Dual.centralReservations(l));
   step('stop lines',()=>Lines.oneStopLine(l));
-  const routes=scene?ALL_ROUTES.filter(r=>r.scene===name):[];
   if(scene){l.kerbClear=kerbClear(name);const g=gatherRound(routes);if(g)l.gather=g}
   const sea=existsSync(`public/sea/${place}.json.gz`)?new SeaOf.Sea(read(`public/sea/${place}.json.gz`)):null;
   step('road ends',()=>Ends.closeRoadEnds(l,waysOf(routes),sea?.land));
