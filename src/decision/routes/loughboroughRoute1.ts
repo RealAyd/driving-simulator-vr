@@ -308,7 +308,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       selfCancel:false,
       quiet:[{x:109,z:883,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(106.1,848.5)},frame:{yaw:15,pitch:28},state:'On Park Road at 30 mph, Charnwood Road just behind on the right.'},
+        approach:{pause:{kind:'moving',at:p(106.1,848.5)},frame:{yaw:15,pitch:28},state:'On Park Road, Charnwood Road just behind on the right.'},
         stopped:{pause:{kind:'stop',at:p(108.9,883.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -417,7 +417,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The entry, and the circulating carriageway to the right, where the brown car comes round from Epinal Way.
       quiet:[{x:78,z:1198,radius:22},{x:52,z:1190,radius:26},{x:62,z:1211,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(94.5,1166.2)},frame:{yaw:0,pitch:22},state:'Approaching the Park Road roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(94.5,1166.2)},frame:{yaw:0,pitch:22},state:'Approaching the Park Road roundabout.'},
         line:{pause:{kind:'stop',at:p(83,1194.4)},when:{actor:'park-rbt-car',at:p(69.7,1192.2)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(83,1194.4)},when:{actor:'park-rbt-car',at:p(94,1218.8)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -482,7 +482,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The entry, and the north and east sides, where the cyclist comes round from Beacon Road.
       quiet:[{x:-282,z:942,radius:22},{x:-282,z:912,radius:26},{x:-296,z:925,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-239.1,969.3)},frame:{yaw:0,pitch:22},state:'Approaching the Beacon Road roundabout at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-239.1,969.3)},frame:{yaw:0,pitch:22},state:'Approaching the Beacon Road roundabout.'},
         line:{pause:{kind:'stop',at:p(-279.3,945.1)},when:{actor:'beacon-cyclist',at:p(-280.8,927.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-279.3,945.1)},when:{actor:'beacon-cyclist',at:p(-303.4,946.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -552,7 +552,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The entry, and the circulating carriageway to the right, where the black car comes round from Forest Road.
       quiet:[{x:-704,z:656,radius:22},{x:-700,z:640,radius:24},{x:-675,z:628,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-655.7,685.7)},frame:{yaw:0,pitch:22},state:'Approaching the Forest Road roundabout at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-655.7,685.7)},frame:{yaw:0,pitch:22},state:'Approaching the Forest Road roundabout.'},
         line:{pause:{kind:'stop',at:p(-704.9,659.3)},when:{actor:'forest-car',at:p(-703.2,645.2)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-704.9,659.3)},when:{actor:'forest-car',at:p(-739.2,652.9)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },

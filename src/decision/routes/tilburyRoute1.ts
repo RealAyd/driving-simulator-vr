@@ -130,7 +130,7 @@ export const TILBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-47.7,1043.5),
       quiet:[{x:-77,z:1043,radius:16},{x:-67,z:1058,radius:18},{x:-48,z:1044,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-109.7,1029.3)},frame:{yaw:0,pitch:22},state:'Approaching the Calcutta Road mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-109.7,1029.3)},frame:{yaw:0,pitch:22},state:'Approaching the Calcutta Road mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-85.3,1038.1)},when:{actor:'calcutta-car',at:p(-81.3,1041.6)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-85.3,1038.1)},when:{actor:'calcutta-car',at:p(-60.6,1040.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -199,7 +199,7 @@ export const TILBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(459.3,1060.6),
       quiet:[{x:458,z:1087,radius:16},{x:411,z:1092,radius:18},{x:459,z:1061,radius:18},{x:452,z:1093,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(411.2,1092.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the St Chad\'s Road lights on Calcutta Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(411.2,1092.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the St Chad\'s Road lights on Calcutta Road.'},
         line:{pause:{kind:'stop',at:p(439.1,1093.7)},lights:'red',when:{actor:'st-chads-pedestrian',at:p(459.1,1087.3)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(439.1,1093.7)},lights:'red',when:{actor:'st-chads-pedestrian',at:p(463.5,1087.6)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -267,7 +267,7 @@ export const TILBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(453.5,728.5),
       quiet:[{x:461,z:755,radius:16},{x:489,z:755,radius:18},{x:453,z:728,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(467.7,790.3)},frame:{yaw:0,pitch:22},state:'Approaching the South View Avenue mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(467.7,790.3)},frame:{yaw:0,pitch:22},state:'Approaching the South View Avenue mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(461.7,764.9)},when:{actor:'stephenson-car',at:p(466.3,756.3)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(461.7,764.9)},when:{actor:'stephenson-car',at:p(445.1,756.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -528,7 +528,7 @@ export const TILBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-399.9,809.0),
       quiet:[{x:-409,z:800,radius:16},{x:-394,z:819,radius:18},{x:-400,z:809,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-437.1,778.4)},frame:{yaw:0,pitch:22},state:'Approaching the Russell Road mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-437.1,778.4)},frame:{yaw:0,pitch:22},state:'Approaching the Russell Road mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-416.8,794.5)},when:{actor:'russell-car',at:p(-411.9,803.3)},frame:{yaw:-20,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-416.8,794.5)},when:{actor:'russell-car',at:p(-402.0,790.6)},frame:{yaw:0,pitch:28},state:'Still at the give way line.'}
       },

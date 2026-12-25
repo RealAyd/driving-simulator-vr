@@ -9,7 +9,7 @@ import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
 import {CAR_MODELS,PART_LOOK,parkedModelIds,parkedSize,partMaterialName,vehiclePart,type CarModelId,type CarModelSpec,type VehiclePart} from './carSpecs';
 import {versioned} from './versioned';
 import {ClothPlugin} from './cloth';
-import {applyFinish,applyParkedFinish,reflectivity,type FinishKind} from './vehicleFinish';
+import {applyFinish,applyParkedFinish,reflectivity,type FinishKind,cloneSharing} from './vehicleFinish';
 // The meshopt decoder for compressed models (EXT_meshopt_compression), shipped with the app: no outside fetch.
 import meshoptDecoderUrl from 'meshoptimizer/meshopt_decoder.js?url';
 export {CAR_MODEL,CAR_MODELS,type CarModelSpec} from './carSpecs';
@@ -192,7 +192,7 @@ export class CarModel{
           mesh.material=paint;
         }else if(mesh.material?.name===partMaterialName('taillamp')&&!('sourceMesh' in mesh)){
           // Its own tail lamp lenses (they light up as this car brakes: see VehicleLights).
-          lens??=(mesh.material as StandardMaterial).clone(`${id}-taillamp`);
+          lens??=cloneSharing(mesh.material as StandardMaterial,`${id}-taillamp`);
           mesh.material=lens;
         }
     }

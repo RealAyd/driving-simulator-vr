@@ -145,7 +145,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // it goes.
       quiet:[{x:251,z:-931,radius:18},{x:236,z:-975,radius:28},{x:222,z:-1020,radius:30},{x:256,z:-895,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(289.13,-938.35)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(289.13,-938.35)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(263.24,-931.49)},when:{actor:'heath-car',at:p(244.5,-950)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(263.24,-931.49)},when:{actor:'heath-car',at:p(253.1,-904.6)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -210,7 +210,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:718,z:236,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(662.67,225.69)},frame:{yaw:15,pitch:28},state:'On Fingringhoe Road at 40 mph, the bend behind you, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(662.67,225.69)},frame:{yaw:15,pitch:28},state:'On Fingringhoe Road, the bend behind you, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(718.56,236.47)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -320,7 +320,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Fingringhoe Road ahead, where the red car comes from, and the mouth of Weir Lane.
       quiet:[{x:842,z:1003,radius:20},{x:845,z:1050,radius:32},{x:822,z:1028,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(858.03,970.08)},frame:{yaw:0,pitch:20},state:'On Fingringhoe Road at 40 mph, Weir Lane ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(858.03,970.08)},frame:{yaw:0,pitch:20},state:'On Fingringhoe Road, Weir Lane ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(845.52,996.99)},when:{actor:'weir-car',at:p(841.7,1037.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Weir Lane.'},
         clear:{pause:{kind:'stop',at:p(845.52,996.99)},when:{actor:'weir-car',at:p(852.7,974.4)},frame:{yaw:30,pitch:32},
@@ -451,7 +451,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, and the Stansted Road mini-roundabout beyond it, with Mersea Road and Stansted Road coming to it.
       quiet:[{x:-872,z:158,radius:26},{x:-860,z:125,radius:22},{x:-848,z:85,radius:26},{x:-893,z:120,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-879.41,184.61)},frame:{yaw:0,pitch:22},state:'On Mersea Road at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-879.41,184.61)},frame:{yaw:0,pitch:22},state:'On Mersea Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-875.24,164.1)},when:{actor:'zebra-pedestrian',at:p(-873.2,158.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-875.24,164.1)},when:{actor:'zebra-pedestrian',at:p(-867.4,159.8)},frame:{yaw:0,pitch:30},
@@ -519,7 +519,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // goes.
       quiet:[{x:-786,z:-780,radius:18},{x:-760,z:-790,radius:26},{x:-718,z:-809,radius:28},{x:-806,z:-815,radius:24},{x:-825,z:-858,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-778.91,-741.49)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-778.91,-741.49)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-786.1,-767.56)},when:{actor:'abbot-car',at:p(-766.3,-786.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-786.1,-767.56)},when:{actor:'abbot-car',at:p(-806,-815.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },

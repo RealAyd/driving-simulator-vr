@@ -154,7 +154,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, King Charles' Road to the right, where the red car comes from, and to the left, where it goes.
       quiet:[{x:134,z:-318,radius:20},{x:145,z:-290,radius:22},{x:125,z:-350,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(99.1,-312.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hollyfield Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(99.1,-312.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hollyfield Road.'},
         line:{pause:{kind:'stop',at:p(127.3,-323.6)},when:{actor:'kc-car',at:p(137.5,-303.1)},frame:{yaw:-70,pitch:26},state:'At the end of Hollyfield Road.'},
         clear:{pause:{kind:'stop',at:p(127.3,-323.6)},when:{actor:'kc-car',at:p(123,-354.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Hollyfield Road.'}
       },
@@ -219,7 +219,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:19,z:-668,radius:34},{x:34,z:-622,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(34.1,-622.1)},frame:{yaw:-15,pitch:28},state:'On King Charles\' Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(34.1,-622.1)},frame:{yaw:-15,pitch:28},state:'On King Charles\' Road.'},
         stopped:{pause:{kind:'stop',at:p(19.1,-667.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -328,7 +328,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Ewell Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:-365,z:-1017,radius:20},{x:-367,z:-1045,radius:22},{x:-362,z:-990,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-327.9,-1020)},frame:{yaw:0,pitch:22},state:'Approaching the end of Berrylands Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-327.9,-1020)},frame:{yaw:0,pitch:22},state:'Approaching the end of Berrylands Road.'},
         line:{pause:{kind:'stop',at:p(-358,-1019.3)},when:{actor:'berry-car',at:p(-365.4,-1032.4)},frame:{yaw:-70,pitch:26},state:'At the end of Berrylands Road.'},
         clear:{pause:{kind:'stop',at:p(-358,-1019.3)},when:{actor:'berry-car',at:p(-362.2,-990.8)},frame:{yaw:-30,pitch:26},state:'Still at the end of Berrylands Road.'}
       },
@@ -393,7 +393,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, and the approach to it.
       quiet:[{x:-319,z:-671,radius:20},{x:-323,z:-705,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-323.5,-712)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-323.5,-712)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-319.4,-682.7)},lights:'red',when:{actor:'ewell-pedestrian',at:p(-321,-670.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-319.4,-682.7)},lights:'red',when:{actor:'ewell-pedestrian',at:p(-314.8,-671.1)},frame:{yaw:0,pitch:30},
@@ -459,7 +459,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Ewell Road east of it.
       quiet:[{x:-134,z:-128,radius:26},{x:-110,z:-117,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-194.7,-225.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Ditton Road lights at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-194.7,-225.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Ditton Road lights.'},
         line:{pause:{kind:'stop',at:p(-153.8,-162)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-153.8,-162)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -524,7 +524,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Ewell Road to the east, where the white car comes from, and Douglas Road.
       quiet:[{x:52,z:-37,radius:20},{x:80,z:-22,radius:24},{x:45,z:-10,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(25.1,-52.4)},frame:{yaw:0,pitch:20},state:'On Ewell Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(25.1,-52.4)},frame:{yaw:0,pitch:20},state:'On Ewell Road.'},
         centre:{pause:{kind:'stop',at:p(43.7,-43.4)},when:{actor:'doug-car',at:p(74.9,-24.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Douglas Road.'},
         clear:{pause:{kind:'stop',at:p(43.7,-43.4)},when:{actor:'doug-car',at:p(10.3,-55.6)},frame:{yaw:40,pitch:32},

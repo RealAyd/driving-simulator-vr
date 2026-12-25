@@ -133,7 +133,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(158.57,305.65),
       quiet:[{x:190,z:316,radius:18},{x:160,z:304,radius:30},{x:198,z:345,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(209.62,292.96)},frame:{yaw:0,pitch:22},state:'Approaching the end of School Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(209.62,292.96)},frame:{yaw:0,pitch:22},state:'Approaching the end of School Road.'},
         mouth:{pause:{kind:'stop',at:p(197.9,313.4)},when:{actor:'school-emerge-pedestrian',at:p(180.2,311.3)},frame:{yaw:-20,pitch:30},state:'Waiting to turn right on to Long Lane.'},
         clear:{pause:{kind:'stop',at:p(197.9,313.4)},when:{actor:'school-emerge-pedestrian',at:p(185.0,304.2)},frame:{yaw:-20,pitch:30},state:'Still waiting to turn right on to Long Lane.'}
       },
@@ -198,7 +198,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Long Lane ahead, where the white van comes from, and the mouth of Fisher Avenue.
       quiet:[{x:-282,z:250,radius:18},{x:-320,z:242,radius:32},{x:-284,z:230,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-225.13,257.77)},frame:{yaw:0,pitch:20},state:'On Long Lane at 30 mph, Fisher Avenue ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-225.13,257.77)},frame:{yaw:0,pitch:20},state:'On Long Lane, Fisher Avenue ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-275.71,251.55)},when:{actor:'fisher-car',at:p(-310.8,243)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Fisher Avenue.'},
         clear:{pause:{kind:'stop',at:p(-275.71,251.55)},when:{actor:'fisher-car',at:p(-240.1,252.4)},frame:{yaw:30,pitch:32},
@@ -268,7 +268,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // the car leaves.
       quiet:[{x:-240,z:-282,radius:12},{x:-261,z:-299,radius:28},{x:-225,z:-335,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-227.12,-271.82)},frame:{yaw:0,pitch:22},state:'Approaching the Northway roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-227.12,-271.82)},frame:{yaw:0,pitch:22},state:'Approaching the Northway roundabout.'},
         line:{pause:{kind:'stop',at:p(-238.23,-280.14)},when:{actor:'ring-car',at:p(-241,-310.9)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-238.23,-280.14)},when:{actor:'ring-car',at:p(-262.3,-263.1)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
@@ -333,7 +333,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-108,z:-451,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-116.6,-441.3)},frame:{yaw:15,pitch:28},state:'On Howson Road at 20 mph, cars parked along the kerb, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(-116.6,-441.3)},frame:{yaw:15,pitch:28},state:'On Howson Road, cars parked along the kerb, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(-108.2,-451.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -443,7 +443,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(215.27,-539.44),
       quiet:[{x:193,z:-561,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(178.22,-578.82)},frame:{yaw:0,pitch:22},state:'On Poplars Avenue at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(178.22,-578.82)},frame:{yaw:0,pitch:22},state:'On Poplars Avenue, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(190.7,-565.81)},when:{actor:'zebra-pedestrian',at:p(193.5,-560.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(190.7,-565.81)},when:{actor:'zebra-pedestrian',at:p(189.2,-556.5)},frame:{yaw:0,pitch:30},
@@ -507,7 +507,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(632.53,-49.98),
       quiet:[{x:612,z:-71,radius:26},{x:595,z:-96,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(595.79,-96.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(595.79,-96.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(607.97,-79.39)},lights:'red',when:{actor:'crossing-pedestrian',at:p(612.1,-70.9)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(607.97,-79.39)},when:{actor:'crossing-pedestrian',at:p(607,-67.8)},frame:{yaw:0,pitch:30},
