@@ -67,7 +67,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'gayton-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(GAYTON_CAR)},
     {id:'elvington-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(ELVINGTON_CAR)},
     {id:'gayton-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-366.2,-1017.9],[-366,-1019.1],[-365.6,-1022],[-365.1,-1025.7],[-364.9,-1027.5]])},
-    {id:'tennyson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1029.2,-990.6],[-1030,-990.7],[-1033,-991],[-1034.7,-991.1],[-1036.5,-991.3]])},
+    {id:'tennyson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1029.2,-990.6],[-1030,-990.7],[-1033,-991],[-1034.7,-991.1],[-1036.5,-991.3],[-1037.4,-991.4]])},
     {id:'vancouver-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(VANCOUVER_CAR)},
     {id:'south-gates-car',name:'green car',colour:'#16a34a',speed:8,path:pts(SOUTH_GATES_CAR)}
   ],

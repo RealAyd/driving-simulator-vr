@@ -32,7 +32,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'thornhill-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-129,623.4)},when:{actor:'thorn-car',at:p(-148.1,624.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'thornhill-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-128,623.6)},when:{actor:'thorn-car',at:p(-148.1,624.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Douglas Road.'}},
   'red-lion-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-31.3,761.7)},when:{actor:'red-car',at:p(-42.6,777.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Fullers Avenue.'}},
@@ -135,8 +135,8 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-130,z:630,radius:20},{x:-150,z:625,radius:22},{x:-110,z:633,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-122.7,592)},frame:{yaw:0,pitch:22},state:'Approaching the end of Douglas Road.'},
-        line:{pause:{kind:'stop',at:p(-129,623.4)},when:{actor:'thorn-car',at:p(-148.1,624.7)},frame:{yaw:-70,pitch:26},state:'At the end of Douglas Road.'},
-        clear:{pause:{kind:'stop',at:p(-129,623.4)},when:{actor:'thorn-car',at:p(-111.7,632.5)},frame:{yaw:-20,pitch:26},state:'Still at the end of Douglas Road.'}
+        line:{pause:{kind:'stop',at:p(-128,623.6)},when:{actor:'thorn-car',at:p(-148.1,624.7)},frame:{yaw:-70,pitch:26},state:'At the end of Douglas Road.'},
+        clear:{pause:{kind:'stop',at:p(-128,623.6)},when:{actor:'thorn-car',at:p(-111.7,632.5)},frame:{yaw:-20,pitch:26},state:'Still at the end of Douglas Road.'}
       },
       stages:[
         {
@@ -264,7 +264,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:275,z:925,radius:34},{x:245,z:900,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(244.9,900)},frame:{yaw:-15,pitch:28},state:'On Ravenswood Avenue.'},
+        approach:{pause:{kind:'moving',at:p(245.8,899.1)},frame:{yaw:-15,pitch:28},state:'On Ravenswood Avenue.'},
         stopped:{pause:{kind:'stop',at:p(274.7,925.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

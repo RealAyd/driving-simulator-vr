@@ -204,7 +204,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-99.0,268.9),
       quiet:[{x:-5,z:186,radius:26},{x:-28,z:258,radius:24},{x:-72,z:265,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-11.2,149.8)},when:{actor:'mulgrave-pedestrian',at:p(-3.2,186.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-9.9,149.6)},when:{actor:'mulgrave-pedestrian',at:p(-3.2,186.2)},frame:{yaw:0,pitch:28},
           state:'On Mulgrave Street South.'},
         held:{pause:{kind:'stop',at:p(-7.1,169.5)},when:{actor:'mulgrave-pedestrian',at:p(-10.2,186.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

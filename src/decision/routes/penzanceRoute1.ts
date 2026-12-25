@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Alverton Road, the crossing just ahead.'}},
   'alverton-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-284.7,139.7)},when:{actor:'alverton-mini-car',at:p(-317.3,147.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'new-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-350.9,959.2)},when:{actor:'new-right-car',at:p(-366.0,989.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'new-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-349.7,957.8)},when:{actor:'new-right-car',at:p(-366.0,989.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lidden Road, at the edge of New Road.'}},
   'new-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-520.4,1134.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Carne Road. They are red.'}},
@@ -71,9 +71,9 @@ export const PENZANCE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:78,z:10,radius:18},{x:89,z:9,radius:30},{x:187,z:16,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(29.0,21.4)},frame:{yaw:0,pitch:24},state:'On Alverton Road, the crossing ahead.'},
-        zebra:{pause:{kind:'stop',at:p(70.1,12.6)},when:{actor:'alverton-zebra-pedestrian',at:p(78.1,9.4)},frame:{yaw:0,pitch:30},
+        zebra:{pause:{kind:'stop',at:p(69.7,11.2)},when:{actor:'alverton-zebra-pedestrian',at:p(78.1,9.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(70.1,12.6)},when:{actor:'alverton-zebra-pedestrian',at:p(80.1,16.6)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(69.7,11.2)},when:{actor:'alverton-zebra-pedestrian',at:p(80.1,16.6)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -308,8 +308,8 @@ export const PENZANCE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-351,z:959,radius:18},{x:-366,z:990,radius:14},{x:-550,z:1180,radius:30},{x:-611,z:1130,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-364.9,947.9)},frame:{yaw:0,pitch:22},state:'On Lidden Road, New Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-350.9,959.2)},when:{actor:'new-right-car',at:p(-366.0,989.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-350.9,959.2)},when:{actor:'new-right-car',at:p(-332.7,946.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-349.7,957.8)},when:{actor:'new-right-car',at:p(-366.0,989.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-349.7,957.8)},when:{actor:'new-right-car',at:p(-332.7,946.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -373,8 +373,8 @@ export const PENZANCE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-492,z:1153,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-520.4,1134.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Carne Road.'},
-        line:{pause:{kind:'stop',at:p(-502.2,1144.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-502.2,1144.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-501.6,1143.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-501.6,1143.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

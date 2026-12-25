@@ -26,7 +26,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'albert-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-362.6,-310.9)},when:{actor:'albert-car',at:p(-380.0,-272.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'albert-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-361.7,-312.2)},when:{actor:'albert-car',at:p(-380.0,-272.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of The Wilfred, at the edge of Albert Drive.'}},
   'wilfred-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-349.1,-308.3)},when:{actor:'wilfred-car',at:p(-377.4,-276.8)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Albert Drive to turn right into The Wilfred.'}}
@@ -62,8 +62,8 @@ export const WAKEFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-363,z:-311,radius:18},{x:-365,z:-294,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-376.3,-320.9)},frame:{yaw:0,pitch:22},state:'On The Wilfred, Albert Drive ahead.'},
-        line:{pause:{kind:'stop',at:p(-362.6,-310.9)},when:{actor:'albert-car',at:p(-380.0,-272.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-362.6,-310.9)},when:{actor:'albert-car',at:p(-351.2,-310.7)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-361.7,-312.2)},when:{actor:'albert-car',at:p(-380.0,-272.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-361.7,-312.2)},when:{actor:'albert-car',at:p(-351.2,-310.7)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
