@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import {nearRoad,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {roundaboutRings} from './roundabouts';
 
 /**
@@ -93,7 +93,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
       // The road it meets, at its side (not its end: that is the same street carrying on, or a bend).
       let main:Road|null=null,mainHalf=0;
       for(const o of location.roads){
-        if(o===road||o.level!==road.level)continue;
+        if(o===road||o.level!==road.level||!nearRoad(o,end.x,end.z,roadHalfWidth(o)+1.5))continue;
         const s=sampleRoad(o,end.x,end.z),half=roadHalfWidth(o);
         if(s.distance>half+1.5||s.along<3||s.along>roadLength(o)-3)continue;
         if(!main||s.distance<sampleRoad(main,end.x,end.z).distance){main=o;mainHalf=half}

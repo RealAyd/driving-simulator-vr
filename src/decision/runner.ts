@@ -185,6 +185,10 @@ const START_JOIN=22,START_RADIUS=24,START_CLEAR=45;
 /** Said between challenges more than ANNOUNCE_AFTER metres apart, and on the way back at the end. */
 export const TO_NEXT='Driving to the next scenario.',BACK_TO_CENTRE='Driving back to the test centre.';
 const ANNOUNCE_AFTER=150;
+/** A line this much nearer a junction than where the car would be held for traffic on it (metres) is still short of it. */
+const LINE_NEARER=3;
+/** At red lights the car stops this far behind the middle of the line (metres): with the paint, as at any line (stopLines.ts). */
+const RED_BEHIND=.6;
 /** Stopped at red lights with no one crossing, they change after this long (seconds). */
 const RED_AT_LINE=2.5;
 /** Practising one challenge, the car pulls up this far past it (metres). */
@@ -235,9 +239,6 @@ function boxGap(a:Box,b:Box):number{
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
 const CLEARING=6;
 
-/** A stop at a roundabout's give way line is this far short of where the path comes on to the ring (metres: the car's
- * front half and half a metre), and one placed up to LINE_REACH past there is taken as at the line. */
-const LINE_BACK=2.65,LINE_REACH=4;
 /** The left signal stays on this far past where the car leaves a roundabout (metres). */
 const LEAVE_OFF=8;
 
@@ -280,13 +281,6 @@ export class DecisionRunner{
     this.assist=new SteeringAssist(path,params);
     for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
     this.leaves=rings.flatMap(r=>r.left===undefined?[]:[{from:r.left,to:r.off}]);
-    // A stop at a roundabout's give way line: with the car's nose short of the ring's carriageway in whichever lane
-    // it comes in by (the line curves: the right-hand lane meets the ring sooner than the left).
-    for(const c of route.challenges)for(const place of Object.values(c.place)){
-      if(place.pause.kind!=='stop')continue;
-      const v=this.s(place.pause.at),ring=rings.find(r=>v>r.on-LINE_BACK&&v<r.on+LINE_REACH);
-      if(ring)this.at.set(place.pause.at,ring.on-LINE_BACK);
-    }
   }
 
   /** Path metres of a route point: placed in route order (placeRoutePoints), any other point by its nearest. */
@@ -470,13 +464,15 @@ export class DecisionRunner{
       }
     }
     this.cycleSpeeds=cycleSpeeds;
+    // (Held for a junction, the car comes up to its line all the same, where that is a little nearer: it is asked there.)
+    const atLine=(room:number)=>Math.max(0,room,stop!==null&&stop-s-room<LINE_NEARER?stop-s-.2:0);
     // A mini-roundabout or roundabout on the way (one the car is not already on): given way to traffic on it, or coming
     // on to it, before going on. (One standing on it a while is waiting for the car, so is not waited for.)
     for(const j of this.scene.junctions?.()??[]){
       if(!within(j.x,j.z,42+j.radius))continue;
       if(j.ring){
         const held=ringGiveWay(j.ring,ahead,{x:car.x,z:car.z,halfLength:HALF_LENGTH},this.scene.traffic?.()??[],id=>(this.standing.get(id)??0)>=STANDING_WAITS);
-        if(held)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,held.at-HALF_LENGTH-1)),`junction busy (${held.by})`);
+        if(held)v=lim(v,Math.sqrt(2*BRAKING*atLine(held.at-HALF_LENGTH-1)),`junction busy (${held.by})`);
         continue;
       }
       if(Math.hypot(car.x-j.x,car.z-j.z)<j.radius+2)continue;
@@ -489,7 +485,7 @@ export class DecisionRunner{
         if(d<j.radius+1.5)return (this.standing.get(q.id)??0)<STANDING_WAITS;
         return d<j.radius+12&&q.speed>.5&&(Math.sin(q.heading)*(j.x-q.x)-Math.cos(q.heading)*(j.z-q.z))/d>.5;
       });
-      if(busy)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,at-HALF_LENGTH-1)),`junction busy (${busy.id})`);
+      if(busy)v=lim(v,Math.sqrt(2*BRAKING*atLine(at-HALF_LENGTH-1)),`junction busy (${busy.id})`);
     }
     // Traffic lights on the way: stopped for at red (and red and amber), and at amber unless too close to stop.
     // (The way's direction at the line, not the car's now: coming out of a turn, a line just beyond it is stopped for.)
@@ -501,7 +497,10 @@ export class DecisionRunner{
         if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)>2.5)continue;
         const q=ahead(d+1);
         if(Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))<.8)continue;
-        const room=d-HALF_LENGTH-1;
+        // (The line itself, not the first point near it: the car stood up to 2.5 m further back than it needed to, and short of
+        // where a question at the line is asked.)
+        let line=d;while(line<d+3.5&&Math.hypot(ahead(line+.1).x-st.lane.x,ahead(line+.1).z-st.lane.z)<Math.hypot(ahead(line).x-st.lane.x,ahead(line).z-st.lane.z))line+=.1;
+        const room=line-HALF_LENGTH-RED_BEHIND;
         // (At amber, decided once as it changes: on through if too close to stop then, otherwise stopped for, braking
         // gently; not stopping for it first, then too close to stop later, on into the red.)
         if(st.state==='amber'&&!this.amberGo.has(st.id))this.amberGo.set(st.id,room<car.speed*car.speed/6+1);
