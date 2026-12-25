@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,nearRoad,roadsNear,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
-import {dividerOf} from './roadLanes';
+import {dividerOf,lanesOn} from './roadLanes';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 import {all,type Steps} from './steps';
 
@@ -489,6 +489,8 @@ const ZIGZAG_CLEAR=1;
 /** On each side of a crossing: eight marks, each this long (metres), as on a real one (Traffic Signs Manual, chapter 6). They start this
  * far beyond the middle of its line, which is at most so far from the crossing's. */
 const ZIGZAGS=8,ZIGZAG=2,PAST_LINE=.3,LINE_AT=12;
+/** A side road opens at a kerb where there is still road this far beyond the line along it (metres). */
+const BY_KERB=1.2;
 type Crossing=Location['crossings'][number];
 /** How many zigzags a crossing has on each side, where nothing comes first: a zebra (the number it is mapped with is only what its own piece
  * of road had room for), and one with lights of its own, always have them. None where a junction's lights stop the traffic. */
@@ -532,7 +534,10 @@ export function zigzagsAt(location:Location,crossing:Crossing,side:1|-1,mouths:r
   // (None in the middle where a roundabout's splitter island is painted.)
   const splitters=layoutRoundabouts(location).splitters;
   const split=({road,along}:{road:Road;along:number})=>splitters.some(p=>p.road===road&&along>Math.min(p.noseAlong,p.tailAlong)-1&&along<Math.max(p.noseAlong,p.tailAlong)+1);
-  const rows=(road:Road)=>{const half=roadHalfWidth(road);return [-half+.35,...road.oneway?Array.from({length:road.lanes.count-1},(_,k)=>-half+(k+1)*road.lanes.width):[-dividerOf(road)],half-.35]};
+  // (On a road with two lanes or more one way, between those too, as the lane line there is bare: where every piece has the same lanes.)
+  const between=(road:Road)=>([1,-1] as const).flatMap(d=>Array.from({length:Math.max(0,lanesOn(road,d)-1)},(_,k)=>-d*(roadHalfWidth(road)-(k+1)*road.lanes.width)));
+  const laned=way.every(w=>between(w.road).length===between(way[0]!.road).length);
+  const rows=(road:Road)=>{const half=roadHalfWidth(road),inner=road.oneway?Array.from({length:road.lanes.count-1},(_,k)=>-half+(k+1)*road.lanes.width):[-dividerOf(road),...laned?between(road):[]];return [-half+.35,...inner.sort((a,b)=>a-b),half-.35]};
   const last=rows(way[0]!.road).length-1;
   // (Left to right going on along the crossing's own road: a piece the map has the other way round is taken from its other side.)
   const point=({road,along,way:w}:ReturnType<typeof at>,row:number,off:number):Vec2=>{
@@ -543,12 +548,14 @@ export function zigzagsAt(location:Location,crossing:Crossing,side:1|-1,mouths:r
     const d=from+m*ZIGZAG,ends=[at(d),at(d+ZIGZAG)] as const,middle=at(d+ZIGZAG/2);
     // (Ended before the line where this road gives way, and where it ends.)
     if(d+ZIGZAG>way.at(-1)!.to||ends.some(e=>mouths.some(o=>o.road===e.road&&e.along*o.dir>o.lineAlong*o.dir-Math.max(0,...o.edge??[])-ZIGZAG_CLEAR)))break;
+    // Interrupted at a kerb where a side road opens there, and in the middle only where one does on both sides (a side road's own end lies
+    // over the whole of this road: all the lines stopped for it. Tottenham, White Hart Lane).
+    const open=[[0,-BY_KERB],[last,BY_KERB]].map(([row,out])=>{const p=point(middle,row!,out!);return onOtherCarriageway(location,p.x,p.z,ids,.3)});
     for(let row=0;row<=last;row++){
       const inside=row>0&&row<last,w=inside?.15:.25;
       if(inside&&split(middle))continue;
       const a=point(ends[0],row,m%2?w:-w),b=point(ends[1],row,m%2?-w:w);
-      // Interrupted where a side road meets the kerb.
-      if(!onOtherCarriageway(location,(a.x+b.x)/2,(a.z+b.z)/2,ids,.3))marks.push({mark:m,a,b});
+      if(!(row===0?open[0]:row===last?open[1]:open[0]&&open[1]))marks.push({mark:m,a,b});
     }
   }
   const over=(n:number)=>n?way.filter(w=>w.from<from+n*ZIGZAG).map(w=>{const e=w.start+w.way*(Math.min(w.to,from+n*ZIGZAG+.5)-w.from);return {road:w.road.id,from:Math.min(w.start,e),to:Math.max(w.start,e)}}):[];

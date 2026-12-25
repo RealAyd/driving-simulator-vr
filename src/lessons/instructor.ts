@@ -4,7 +4,8 @@ import {IMPROVE,INFO,type Location,type Seconds,type SimEvent,type SimModule,typ
 import type {EventLog} from '../app/eventLog';
 import type {ExaminerListener} from '../test/examiner';
 import type {RouteStep} from '../test/route';
-import {judgePullUp,junctionPoints,stopPlace} from '../test/pullUp';
+import {judgePullUp,junctionsOf,stopPlace} from '../test/pullUp';
+import {giveWayLines,type GiveWayLine} from '../assessment/giveWayLines';
 import {sampleRoad} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {laneAt,lanesFor,onRing,ringLanes,type RingLanes} from '../world/roundaboutLanes';
@@ -24,6 +25,18 @@ const mph=(v:number)=>v*2.237;
 const TURN_SPEED=6.7;
 /** On to a roundabout bigger than a mini, going any way (20 mph: the mock test's draft limit there). */
 const RING_SPEED=8.9;
+/** The same warning about another set of lights is not said again within this long (seconds). */
+const LIGHTS_AGAIN=8;
+/** A signal left on from the turn before counts for the next junction this near it (metres), and as wrong after this long
+ * (seconds). */
+const LEFT_ON=40,LEFT_LATE=3;
+/** A signal this soon after moving off from the kerb is for that (seconds). */
+const SIGNAL_OUT=8;
+/** Pulling up is asked for with the next junction at least this far on (metres: its direction does not cut in), and this far
+ * driven since the last time. */
+const STOP_ROOM=170,STOP_EVERY=220;
+/** A line this near a junction is its own (metres). */
+const LINE_NEAR=16;
 const LOOK_TARGETS={left:['interior','left-door','left-shoulder'],right:['interior','right-door','right-shoulder'],ahead:['interior','left-door','right-door']};
 
 export interface InstructorInput{
@@ -45,6 +58,10 @@ export interface InstructorInput{
   reminders?:boolean;
   /** Told when the learner has pulled up on the left as asked (the next move off is from parked). */
   pulledUp?:()=>void;
+  /** Where the next junction on the way is, whether told yet or not (null: none to come). */
+  next?:()=>Vec2|null;
+  /** Assisted steering is on: where the car is across the road is not the learner's doing, so it is not coached. */
+  assisted?:()=>boolean;
 }
 
 interface Watch{
@@ -52,6 +69,10 @@ interface Watch{
   mirror:boolean;signal:'off'|'right'|'wrong';maxSpeed:number;
   /** When the direction was given, the turn's signal first went on, and the car reached the junction (routine.ts). */
   directionAt:number;signalAt:number|null;turnAt:number|null;
+  /** When this junction became the next one (judgeTurn). */
+  givenAt:number;
+  /** Coming out over a give way or STOP line, or where nobody has one. */
+  emerges:boolean;
   /** The signal was already on this way from the turn before. */
   carried:boolean;
   /** The other way's signal still on from the turn just made. */
@@ -60,7 +81,7 @@ interface Watch{
   position:number[];
   /** Metres left of the centreline now, coming up to a right turn (null: not measured yet). */
   offset:number|null;
-  /** Another vehicle had to be given way to and was not (oncoming when turning right, main road when emerging). */
+  /** An oncoming vehicle was turned across. */
   conflict:string|null;
   /** Roundabouts: the signal on the approach (the last 30 m before the give way). */
   approachSignal:'off'|'left'|'right'|null;
@@ -94,6 +115,7 @@ export const CORRECTIONS:Record<string,(severity:string,limit:number)=>{say:stri
   'positioning-normal':()=>({say:'Keep to the left.',lesson:'keep to the left'}),
   'positioning-lane-discipline':()=>({say:'Keep to your lane. If you are in the wrong one, go round again.',lesson:'the right lane for your exit at roundabouts'}),
   'following-distance':()=>({say:'Leave more room to the car in front: at least two seconds.',lesson:'keep a two-second gap'}),
+  'junctions-give-way':()=>({say:'You came out in front of a vehicle on the main road. Wait for a gap so nobody has to slow down.',lesson:'wait at the line for a gap, so nobody on the main road has to slow down'}),
   'junctions-observation':()=>({say:'Give way to traffic from the right at the roundabout.',lesson:'give way to the right at roundabouts'})
 };
 
@@ -107,9 +129,12 @@ export class Instructor implements SimModule,ExaminerListener{
   private lastEvent=0;
   private lastPrompt=-99;
   private good:string[]=[];
+  /** Said in the report, neither good nor bad (a manoeuvre not done). */
+  private apart:string[]=[];
   /** What to work on: each piece of advice once, with where it was needed; safety first in the report. */
   private improve=new Map<string,{places:string[];count:number;safety:boolean}>();
   private moved=false;
+  private stood=false;
   /** The last direction: where it was on the route, and from when its mirror checks count. */
   private lastTurn:{distance:number;at:number}|null=null;
   /** Each correction: when last said. */
@@ -117,7 +142,9 @@ export class Instructor implements SimModule,ExaminerListener{
   private manoeuvres=0;
   private crossingsWarned=new Set<string>();
   /** Traffic lights warned about, by signal: the aspect then and what was said (taken back once they change). */
-  private lightsWarned=new Map<string,{state:string;say:string}>();
+  private lightsWarned=new Map<string,{state:string;say:string;at:number}>();
+  /** When a warning that still holds was last said (0: none does). */
+  private warnedOf(say:string){return Math.max(0,...[...this.lightsWarned.values()].filter(w=>w.say===say).map(w=>w.at))}
   /** Safety mistakes (from the marking) since the last direction: none, or no praise for that junction. */
   private mistakes:string[]=[];
   /** Moving off and stopping: driving since the last stop, the pull-up being asked for, moving off again. */
@@ -127,26 +154,39 @@ export class Instructor implements SimModule,ExaminerListener{
   private stoppedFor=0;
   private stoppedAt=0;
   private readonly junctions:Vec2[];
+  private readonly lines:GiveWayLine[];
 
-  constructor(private readonly input:InstructorInput){this.junctions=junctionPoints(input.location);this.reset()}
+  constructor(private readonly input:InstructorInput){this.junctions=junctionsOf(input.location);this.lines=giveWayLines(input.location);this.reset()}
+
+  /** Pulling up, stopped, or only just off again: the signals are for that, not for the next junction. */
+  private pullingUp(now:number){return this.stopPhase!=='driving'||now-this.offAgain<SIGNAL_OUT}
+  private offAgain=-Infinity;
+  /** When the last junction was reached: the looks before it were for it. */
+  private turnedAt=-Infinity;
 
   private has(c:Coaching){return this.input.lesson.coaching.includes(c)}
 
   reset():void{
-    this.watch=null;this.looks=[];this.lastPrompt=-99;this.good=[];this.improve.clear();this.moved=false;this.corrections.clear();this.lastTurn=null;this.manoeuvres=0;
+    this.watch=null;this.looks=[];this.lastPrompt=-99;this.good=[];this.apart=[];this.improve.clear();this.moved=this.stood=false;this.asked=null;this.corrections.clear();this.lastTurn=null;this.manoeuvres=0;
     this.crossingsWarned.clear();this.lightsWarned.clear();this.mistakes=[];
-    this.sinceStop=0;this.stops=0;this.manoeuvring=null;this.stopPhase='driving';this.stoppedFor=0;this.stoppedAt=0;
+    this.sinceStop=0;this.stops=0;this.manoeuvring=null;this.stopPhase='driving';this.stoppedFor=0;this.stoppedAt=0;this.offAgain=-Infinity;this.turnedAt=-Infinity;
     const last=this.input.events.events.at(-1);
     this.lastEvent=last?Number(last.id.slice(3)):0;
   }
 
-  /** A reminder, at most one every 3 s (and each kind once per junction). */
-  private prompt(key:string,text:string){
+  /** The last reminder, and whether what it asks is done: then it is taken back, said late or left on the screen it
+   * would ask for what the learner has just done. */
+  private asked:{text:string;done:()=>boolean}|null=null;
+  private takeBack(){if(this.asked)this.input.unsay?.(this.asked.text);this.asked=null}
+
+  /** A reminder, at most one every 3 s (and each kind once per junction); `done`: whether what it asks is done. */
+  private prompt(key:string,text:string,done:()=>boolean=()=>false){
     if(this.input.reminders===false)return;
     const w=this.watch,now=this.input.now();
     if(w?.prompted.has(key)||now-this.lastPrompt<3)return;
     w?.prompted.add(key);
     this.lastPrompt=now;
+    this.asked={text,done};
     this.input.say(text);
   }
 
@@ -158,6 +198,16 @@ export class Instructor implements SimModule,ExaminerListener{
 
   private lookedSince(time:number,targets:string[]){return this.looks.some(l=>l.time>=time&&targets.includes(l.target))}
 
+  /** Whether the learner gives way at this junction: a give way or STOP line across its lane; or, at a road's end or a
+   * crossroads, none there for anybody (where the others have one, the learner is on the main road). */
+  private emerges(step:RouteStep):boolean{
+    if(step.kind==='roundabout'||step.kind==='lights')return false;
+    const near=this.lines.filter(l=>Math.hypot(l.at.x-step.at.x,l.at.z-step.at.z)<LINE_NEAR),road=step.from.road,line=road.centreline;
+    const a=line[step.from.dir>0?line.length-2:1]!,b=line[step.from.dir>0?line.length-1:0]!,len=Math.hypot(b.x-a.x,b.z-a.z)||1;
+    const own=near.some(l=>(l.road===road||!!road.name&&l.road.name===road.name)&&(l.dir.x*(b.x-a.x)+l.dir.z*(b.z-a.z))/len>.5);
+    return own||step.kind==='end'&&near.length===0;
+  }
+
   // ---- Directions (from the examiner) ----
   direction(step:RouteStep):void{
     // A turn a few metres after the last (one junction, split in two on the map): its mirror checks count here too.
@@ -166,7 +216,7 @@ export class Instructor implements SimModule,ExaminerListener{
     this.mistakes=[];
     const ring=step.kind==='roundabout'?drivingView(this.input.location).junctions.find(j=>j.id.startsWith('ring-')&&Math.hypot(j.position.x-step.at.x,j.position.z-step.at.z)<2):undefined;
     this.watch={step,mirror:this.lookedSince(now-4,LOOK_TARGETS[step.turn]),signal:'off',maxSpeed:0,position:[],offset:null,conflict:null,approachSignal:null,prompted:new Set(),edge:ring?.radius??0,leftToLeave:false,
-      directionAt:now,signalAt:null,turnAt:null,
+      directionAt:now,givenAt:this.input.now(),emerges:this.emerges(step),signalAt:null,turnAt:null,
       // Still signalling this way from the turn just before: fine kept on (judged only if it goes off and on again).
       carried:step.turn!=='ahead'&&this.input.learner().indicator===step.turn,
       leftover:this.input.learner().indicator!=='off'&&this.input.learner().indicator!==step.turn?this.input.learner().indicator:undefined};
@@ -184,7 +234,8 @@ export class Instructor implements SimModule,ExaminerListener{
 
   done(step:RouteStep,followed:boolean):void{
     const w=this.watch;
-    this.watch=null;
+    this.watch=null;this.takeBack();
+    if(w?.turnAt!=null)this.turnedAt=w.turnAt;
     if(!w||w.step!==step||!followed)return;
     this.manoeuvres++;
     const road=step.to.road.name??'the new road',what=step.kind==='roundabout'?`the ${w.edge?'':'mini-'}roundabout (${step.turn==='ahead'?'ahead':step.turn})`
@@ -194,7 +245,7 @@ export class Instructor implements SimModule,ExaminerListener{
     if(turning&&step.kind!=='roundabout'){
       // The routine in order: interior mirror, the mirror on the side of the turn, then the signal (routine.ts).
       const side=step.turn as 'left'|'right';
-      const j=judgeTurn(side,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now());
+      const j=judgeTurn(side,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now(),w.givenAt);
       if(j.interior&&j.side&&j.inOrder)ok.push(`mirrors in order (interior, then ${side})`);
       else if(j.mirrorsAfterSignal)bad.push('check your mirrors before you signal, not after');
       else if(!j.interior&&!j.side)bad.push(`check the interior mirror, then the ${side} mirror, before signalling`);
@@ -239,22 +290,26 @@ export class Instructor implements SimModule,ExaminerListener{
       if(!hadMistake)this.input.say(this.manoeuvres%3===1?'Well done, that was good.':'Good.');
     }else{
       for(const b of bad)this.workOn(b,what);
-      this.input.say(`Next time, ${bad[0]}.`);
+      // (What happened, or what to do next time.)
+      this.input.say(/^you /.test(bad[0]!)?`${capital(bad[0]!)}.`:`Next time, ${bad[0]}.`);
     }
   }
 
   // ---- Manoeuvres (manoeuvres.ts judges them): what went well or what to do next time, said and noted ----
   private manoeuvring:ManoeuvreKind|null=null;
   manoeuvreStart(kind:ManoeuvreKind):void{this.manoeuvring=kind;this.watch=null}
-  manoeuvreDone(kind:ManoeuvreKind,faults:readonly ManoeuvreFault[],notes:readonly string[]):void{
+  manoeuvreDone(kind:ManoeuvreKind,faults:readonly ManoeuvreFault[],notes:readonly string[],skipped=false):void{
     this.manoeuvring=null;
+    // (Not done: nothing to praise.)
+    if(skipped){for(const n of notes)if(!this.apart.includes(`${INFO}${n}`))this.apart.push(`${INFO}${n}`);return}
     const name=MANOEUVRE_NAMES[kind];
     if(faults.length===0){
       this.good.push(`${name}: done well.${notes.length?` ${notes.join(' ')}`:''}`);
       this.input.say('Well done, that was good.');
     }else{
       for(const f of faults)this.workOn(f.coach,name);
-      for(const n of notes)this.workOn(n,name);
+      // (What was measured is a fact, not something to work on.)
+      for(const n of notes)this.apart.push(`${INFO}${name}: ${n[0]!.toLowerCase()}${n.slice(1)}`);
       // (Said when there is a clip of it; a bay park's own coaching is shown: the phone's voice can stall on iPhone.)
       const spoken=faults.find(f=>MANOEUVRE_COACHING.includes(f.coach));
       if(spoken)this.input.say(`Next time, ${spoken.coach}.`);
@@ -298,13 +353,15 @@ export class Instructor implements SimModule,ExaminerListener{
     const since=Math.min(now-30,(this.watch?.directionAt??now)-LOOKS_BEFORE);
     this.looks=this.looks.filter(k=>k.time>since);
     const fwd={x:Math.sin(l.heading),z:-Math.cos(l.heading)};
-    if(l.speed>.5)this.moved=true;
+    if(l.speed<.3)this.stood=true;
+    if(l.speed>.5&&!this.moved){this.moved=true;if(this.stood)this.judgeOff(-Infinity,'at the start')}
 
     const w=this.watch;
     if(w){
       const s=w.step,out=Math.hypot(l.x-s.at.x,l.z-s.at.z),d=Math.max(0,out-w.edge),turning=s.turn!=='ahead';
       // (The approach to a big roundabout ends at its edge: the way off it, as far out again, is not the approach.)
-      const approach=!w.edge||w.turnAt===null;
+      // (Nor is the way off a mini, where the signal is left whichever way it was on the approach.)
+      const approach=w.turnAt===null;
       if(d<10)w.turnAt??=now;
       if(l.indicator==='off'){w.carried=false;w.leftover=undefined}
       if(l.indicator!=='off'&&d<60){
@@ -317,24 +374,28 @@ export class Instructor implements SimModule,ExaminerListener{
           }
           w.signal='right';
         }
-        else if(l.indicator!==w.leftover)w.signal='wrong';
+        else if(l.indicator!==w.leftover&&!this.pullingUp(now))w.signal='wrong';
       }else if(s.kind==='roundabout'&&d>8&&d<35&&approach&&w.approachSignal===null)w.approachSignal='off';
       // (On to a big roundabout, not round it: going round is faster than a turn.)
       if(d<12&&(!w.edge||out>w.edge))w.maxSpeed=Math.max(w.maxSpeed,l.speed);
-      // Reminders, only when something is not yet done.
-      const sideMirror=`${s.turn}-door`;
-      if(turning&&s.kind!=='roundabout'&&w.signalAt===null&&d<55&&d>30&&!this.lookedSince(w.directionAt-4,['interior']))
-        this.prompt('mirrors',`Interior mirror first, then your ${s.turn} mirror.`);
-      else if(turning&&s.kind!=='roundabout'&&w.signalAt===null&&d<50&&d>25&&!this.lookedSince(w.directionAt-4,[sideMirror]))
-        this.prompt('side-mirror',`Now your ${s.turn} mirror, then signal.`);
-      else if((!turning||s.kind==='roundabout')&&d<55&&d>30&&approach&&!w.mirror)this.prompt('mirrors','Check your mirrors.');
-      else if(turning&&s.kind!=='roundabout'&&d<42&&d>18&&w.signal==='off'&&w.mirror)this.prompt('signal',`Signal ${s.turn} now.`);
-      else if(!turning&&s.kind!=='roundabout'&&w.signal!=='off'&&d<40)this.prompt('no-signal','No need to signal: we are going straight ahead.');
-      else if(w.edge&&d<30&&d>10&&l.speed>RING_SPEED+1.5)this.prompt('speed','Slow down for the roundabout.');
-      else if(turning&&!w.edge&&d<30&&d>10&&l.speed>TURN_SPEED+1.5)this.prompt('speed','Slow down for the turn.');
+      // Reminders, only when something is not yet done (and there has been a moment to do it: the turn before may be
+      // only just made).
+      const sideMirror=`${s.turn}-door`,looked=(t:string)=>this.lookedSince(w.directionAt-4,[t]),signalled=()=>w.signalAt!==null;
+      const slow=(to:number)=>()=>this.input.learner().speed<=to;
+      if(this.asked?.done())this.takeBack();
+      if(now-w.givenAt<1.5){/* a moment to do it */}
+      else if(turning&&s.kind!=='roundabout'&&!signalled()&&d<55&&d>30&&!looked('interior'))
+        this.prompt('mirrors',`Interior mirror first, then your ${s.turn} mirror.`,()=>signalled()||looked('interior')&&looked(sideMirror));
+      else if(turning&&s.kind!=='roundabout'&&!signalled()&&d<50&&d>25&&!looked(sideMirror))
+        this.prompt('side-mirror',`Now your ${s.turn} mirror, then signal.`,()=>signalled()||w.carried&&looked(sideMirror));
+      else if((!turning||s.kind==='roundabout')&&d<55&&d>30&&approach&&!w.mirror)this.prompt('mirrors','Check your mirrors.',()=>w.mirror);
+      else if(turning&&s.kind!=='roundabout'&&d<42&&d>18&&w.signal==='off'&&w.mirror)this.prompt('signal',`Signal ${s.turn} now.`,()=>w.signal!=='off');
+      else if(!turning&&s.kind!=='roundabout'&&w.signal!=='off'&&d<40)this.prompt('no-signal','No need to signal: we are going straight ahead.',()=>this.input.learner().indicator==='off');
+      else if(w.edge&&d<30&&d>10&&l.speed>RING_SPEED+1.5)this.prompt('speed','Slow down for the roundabout.',slow(RING_SPEED));
+      else if(turning&&!w.edge&&d<30&&d>10&&l.speed>TURN_SPEED+1.5)this.prompt('speed','Slow down for the turn.',slow(TURN_SPEED));
       // Turning right into a side road: position, and oncoming traffic.
       if(s.turn==='right'&&s.kind==='side'){
-        if(d<25&&d>8){
+        if(d<25&&d>8&&!this.input.assisted?.()){
           const near=sampleRoad(s.from.road,l.x,l.z);
           const dir=near.direction.x*fwd.x+near.direction.z*fwd.z>=0?1:-1;
           const left=-near.lateral*dir;
@@ -345,15 +406,9 @@ export class Instructor implements SimModule,ExaminerListener{
         if(oncoming&&d<22&&this.has('right-turn'))this.prompt('oncoming','Give way to the oncoming car: it has priority when you are turning right.');
         if(oncoming&&d<6&&l.speed>1&&Math.hypot(oncoming.x-l.x,oncoming.z-l.z)<25)w.conflict??='you turned across an oncoming vehicle: wait for it to pass when turning right';
       }
-      // Emerging: look right, left, right; anyone on the main road close by when the car comes out.
-      if(s.kind==='end'){
-        if(this.has('emerge')&&d<18&&d>6)this.prompt('emerge','Look right, left, and right again before you go.');
-        if(d<4&&l.speed>1){
-          const close=this.input.traffic().find(t=>{const dx=l.x-t.x,dz=l.z-t.z,tf={x:Math.sin(t.heading),z:-Math.cos(t.heading)},a=dx*tf.x+dz*tf.z;
-            return Math.cos(t.heading-l.heading)<.7&&t.speed>2&&a>0&&a<25&&Math.abs(dx*tf.z-dz*tf.x)<4});
-          if(close)w.conflict??='you came out in front of a vehicle on the main road: wait for a gap so nobody has to slow down';
-        }
-      }
+      // Emerging, where the learner is the one to give way: look right, left, right. (Coming out in front of someone is the
+      // marking's to see, at the line painted there: CORRECTIONS.)
+      if(this.has('emerge')&&w.emerges&&d<18&&d>6)this.prompt('emerge','Look right, left, and right again before you go.');
       if(s.kind==='roundabout'&&this.has('roundabout')&&d<15&&d>6)this.prompt('give-way-right','Give way to traffic from the right.');
       // On to a roundabout of two lanes or more: in the lane for the exit (judged once, on the ring); in the wrong one, keep
       // to it and go round again rather than cut across.
@@ -379,16 +434,19 @@ export class Instructor implements SimModule,ExaminerListener{
     if(this.has('lights')&&this.input.reminders!==false)for(const st of this.input.signals()){
       const warned=this.lightsWarned.get(st.id);
       if(st.state==='green'||st.state==='red-amber'){
-        if(warned){this.input.unsay?.(warned.say);this.lightsWarned.delete(st.id)}
+        if(warned){this.lightsWarned.delete(st.id);if(!this.warnedOf(warned.say))this.input.unsay?.(warned.say)}
         continue;
       }
       if(warned?.state===st.state||Math.cos(st.heading-l.heading)<.8)continue;
       const dx=st.lane.x-l.x,dz=st.lane.z-l.z,a=dx*fwd.x+dz*fwd.z;
       if(a>8&&a<45&&Math.abs(dx*fwd.z-dz*fwd.x)<4&&l.speed>2){
         const say=st.state==='amber'?'Amber: stop at the line if you safely can.':'The lights are red: stop at the line.';
-        if(warned)this.input.unsay?.(warned.say);
-        this.lightsWarned.set(st.id,{state:st.state,say});
-        this.input.say(say);
+        this.lightsWarned.delete(st.id);
+        if(warned&&!this.warnedOf(warned.say))this.input.unsay?.(warned.say);
+        // (Two sets close together, both red: said once.)
+        const last=this.warnedOf(say),again=last>0&&last>now-LIGHTS_AGAIN;
+        this.lightsWarned.set(st.id,{state:st.state,say,at:again?last:now});
+        if(!again)this.input.say(say);
       }
     }
     // Pedestrian crossings ahead.
@@ -409,12 +467,13 @@ export class Instructor implements SimModule,ExaminerListener{
       }
     }
 
-    // Moving off and stopping: a pull-up on the left every 300 m or so (away from junctions), and moving off again.
-    if(this.has('stops')&&this.stops<3&&!this.manoeuvring){
+    // Moving off and stopping: a pull-up on the left every STOP_EVERY metres or so (away from junctions), and moving off again.
+    if(this.has('stops')&&(this.stops<3||this.stopPhase!=='driving')&&!this.manoeuvring){
       if(this.stopPhase==='driving'){
         this.sinceStop+=l.speed*dt;
-        const next=this.watch?.step;
-        if(this.sinceStop>300&&(!next||Math.hypot(l.x-next.at.x,l.z-next.at.z)>120)){
+        // (None to come: the lesson's own last pull-up is next.)
+        const next=this.watch?.step.at??this.input.next?.();
+        if(this.sinceStop>STOP_EVERY&&(next===undefined||next!==null&&Math.hypot(l.x-next.x,l.z-next.z)>STOP_ROOM)){
           this.stopPhase='asked';this.stoppedFor=0;
           this.input.say('Pull up on the left at the next safe place, please: mirrors, signal if it helps, and stop close to the kerb.');
         }
@@ -431,14 +490,18 @@ export class Instructor implements SimModule,ExaminerListener{
           }
         }
       }else if(this.stopPhase==='stopped'&&l.speed>.5){
-        this.stopPhase='driving';this.sinceStop=0;
-        // A look all round, and a current one to the right just before going (routine.ts).
-        const m=judgeMoveOff(this.looks,now,this.stoppedAt);
-        if(m.allRound&&m.fresh)this.good.push(`Moving off after pull-up ${this.stops}.`);
-        else if(m.allRound){this.workOn('look right again just before you move off',`moving off after pull-up ${this.stops}`);this.input.say('Look right again just before you move off: things change while you wait.')}
-        else{this.workOn(`before moving off, check ${m.missing.join(', ')}`,`moving off after pull-up ${this.stops}`);this.input.say('Next time, look all round, both blind spots too, before you move off.')}
+        this.stopPhase='driving';this.sinceStop=0;this.offAgain=now;
+        this.judgeOff(this.stoppedAt,`after pull-up ${this.stops}`);
       }
     }
+  }
+
+  /** Moving off: a look all round, and a current one to the right just before going (routine.ts). */
+  private judgeOff(since:number,when:string):void{
+    const m=judgeMoveOff(this.looks,this.input.now(),since);
+    if(m.allRound&&m.fresh)this.good.push(`Moving off ${when}.`);
+    else if(m.allRound){this.workOn('look right again just before you move off',`moving off ${when}`);this.input.say('Look right again just before you move off: things change while you wait.')}
+    else{this.workOn(`before moving off, check ${m.missing.join(', ')}`,`moving off ${when}`);this.input.say('Next time, look all round, both blind spots too, before you move off.')}
   }
 
   /** The speed limit where the car is (30 where none is mapped: the usual limit in towns). */
@@ -453,7 +516,7 @@ export class Instructor implements SimModule,ExaminerListener{
     // (Safety first, then what was needed most often.)
     const work=[...this.improve].sort(([,a],[,b])=>Number(b.safety)-Number(a.safety)||b.count-a.count)
       .map(([line,w])=>`${IMPROVE}${line}${w.count>1?` (${w.count} times)`:w.places.length?` (${w.places[0]})`:''}.`);
-    const out=[...work,...this.good];
+    const out=[...work,...this.good,...this.apart];
     if(this.manoeuvres===0&&this.stops===0&&out.length===0)out.push(`${INFO}The lesson ended before any junctions were reached.`);
     return out;
   }
@@ -482,23 +545,25 @@ export class Instructor implements SimModule,ExaminerListener{
     if(!w)return null;
     const s=w.step,turn=s.turn,d=Math.max(0,Math.hypot(l.x-s.at.x,l.z-s.at.z)-w.edge);
     const slow=d<45&&l.speed<=(w.edge?RING_SPEED:TURN_SPEED)+.4;
+    // (Not the signal still on from the turn just made: that is only a moment late going off. Nor one for pulling up.)
+    const on=l.indicator!=='off'&&(l.indicator!==w.leftover||now-w.givenAt>LEFT_LATE)&&!this.pullingUp(now);
     if(s.kind==='roundabout'){
       add('Mirrors',w.mirror);
-      if(turn==='ahead')add('No signal yet',l.indicator==='off',l.indicator!=='off'&&w.turnAt===null);
-      else add(`Signal ${turn}`,l.indicator===turn||w.approachSignal===turn,l.indicator!=='off'&&l.indicator!==turn&&w.turnAt===null);
+      if(turn==='ahead')add('No signal yet',l.indicator==='off',on&&w.turnAt===null);
+      else add(`Signal ${turn}`,l.indicator===turn||w.approachSignal===turn,on&&l.indicator!==turn&&w.turnAt===null);
       add('Slow down',slow);
     }else if(turn==='ahead'){
       add('Mirrors',w.mirror);
-      if(l.indicator!=='off')add('No signal',false,true);
+      if(on)add('No signal',false,true);
     }else{
       // (As judged at the junction: mirrors looked at shortly before the signal, not long before or after it.)
-      const at=w.signalAt??now,from=Math.max(w.directionAt-4,at-MIRRORS_BEFORE_SIGNAL);
+      const at=w.signalAt??now,from=Math.max(w.directionAt-4,at-MIRRORS_BEFORE_SIGNAL,w.directionAt<w.givenAt?-Infinity:this.turnedAt);
       const looked=(target:string)=>this.looks.some(k=>k.target===target&&k.time>=from&&k.time<=at+.05);
       const late=w.signalAt!==null;
       add('Interior mirror',looked('interior'),late&&!looked('interior'));
       add(`${capital(turn)} mirror`,looked(`${turn}-door`),late&&!looked(`${turn}-door`));
-      add(`Signal ${turn}`,w.signalAt!==null||w.carried,l.indicator!=='off'&&l.indicator!==turn);
-      if(turn==='right'&&s.kind==='side')add('Left of the middle',w.offset!==null&&w.offset<1.3);
+      add(`Signal ${turn}`,w.signalAt!==null||w.carried&&d<LEFT_ON,on&&l.indicator!==turn);
+      if(turn==='right'&&s.kind==='side'&&!this.input.assisted?.())add('Left of the middle',w.offset!==null&&w.offset<1.3);
       add('Slow down',slow);
     }
     const next=steps.find(k=>k.state==='todo');

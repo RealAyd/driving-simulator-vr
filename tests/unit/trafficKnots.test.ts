@@ -164,20 +164,24 @@ describe('a junction beside the edge of the area',()=>{
   });
 });
 
-// Macclesfield 1: both about to turn right across the other, each put back at every step for touching it, for good.
+// Macclesfield 1: neither had found a way on until it was at the junction, there set across on to the curve of its turn, and each put
+// back at every step for touching the other, for good.
 it('two turning right across each other from opposite roads both get away',async()=>{
   type P={x:number;z:number};type Leg={points:P[];lengths:number[];lane:number};
   const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='macclesfield-1')!),learner={pose:{position:{x:16,y:0,z:-25},heading:0},speed:0};
   const traffic=new Traffic(place,{count:2,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,careful:true,oncoming:true,range:20_000}) as unknown as
-    {location:{roads:Array<{oneway?:boolean}>};drivers:Array<Record<string,unknown>&{leg:Leg;s:number;car:{speed:number;visible:boolean;pose:{position:P;heading:number}}}>;legOf(r:unknown,dir:1|-1):Leg;waysOn(l:Leg,kind:string):Array<{make():Leg}>;place(d:unknown):void;fixedUpdate(dt:number):void};
+    {location:{roads:Array<{oneway?:boolean}>};drivers:Array<Record<string,unknown>&{leg:Leg;s:number;car:{speed:number;visible:boolean;pose:{position:P;heading:number}}}>;legOf(r:unknown,dir:1|-1):Leg;waysOn(l:Leg,kind:string):Array<{make():Leg}>;choose(l:Leg,...a:unknown[]):unknown;place(d:unknown):void;fixedUpdate(dt:number):void};
   const dir=(a:P,b:P)=>Math.atan2(b.x-a.x,a.z-b.z),end=(l:Leg)=>l.points.at(-1)!,out=(l:Leg)=>dir(l.points.at(-2)!,end(l)),turn=(a:number,b:number)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
   const legs=traffic.location.roads.flatMap(r=>(r.oneway?[1] as const:[1,-1] as const).map(k=>traffic.legOf(r,k))).filter(l=>Math.hypot(end(l).x-16.5,end(l).z+54.5)<6);
   const two=[296,116].map(h=>legs.find(l=>Math.abs(turn(out(l),h*Math.PI/180))<.35)!);
+  // (The way on each finds, when it looks again.)
+  const turns=new Map<Leg,Leg>(),choose=traffic.choose.bind(traffic);traffic.choose=(leg,...a)=>turns.get(leg)??choose(leg,...a);
   two.forEach((leg,i)=>{
     const upcoming=traffic.waysOn(leg,'car').map(o=>o.make()).find(n=>turn(out(leg),dir(n.points[0]!,n.points[1]!))>.8)!;
     expect(upcoming,'a right turn').toBeTruthy();
     const d=traffic.drivers[i]!;
-    Object.assign(d,{leg,s:leg.lengths.at(-1)!-.3,lat:leg.lane,next:null,upcoming,via:undefined,bend:undefined,waited:0});d.car.speed=0;d.car.visible=true;traffic.place(d);
+    Object.assign(d,{leg,s:leg.lengths.at(-1)!-18,lat:leg.lane,next:null,upcoming:null,via:undefined,bend:undefined,waited:0});d.car.speed=4;d.car.visible=true;traffic.place(d);
+    turns.set(leg,upcoming);
   });
   const from=traffic.drivers.map(d=>({...d.car.pose.position})),gone=[false,false];
   for(let t=0;t<40&&gone.includes(false);t+=1/60){traffic.fixedUpdate(1/60);traffic.drivers.forEach((d,i)=>{const p=d.car.pose.position;gone[i]||=d.leg!==two[i]&&Math.hypot(p.x-from[i]!.x,p.z-from[i]!.z)>9})}

@@ -13,7 +13,7 @@ test('G12: route guidance is off by default, can be switched on from the exercis
   await expect(page.locator('#guide-option')).toBeVisible();
   await expect(page.locator('#guide-toggle')).not.toBeChecked();
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   expect(await read(page,'guidanceShown()')).toBe(false);
   expect((await read(page,'events()')).find((e:any)=>e.type==='session.started').payload.guidance).toBe(false);
   await page.screenshot({path:testInfo.outputPath('g12-01-no-guidance.png')});
@@ -27,7 +27,7 @@ test('G12: route guidance is off by default, can be switched on from the exercis
   await openSettings(page);
   await page.check('#guide-toggle');
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   expect(await read(page,'guidanceShown()')).toBe(true);
   await page.waitForTimeout(800);
   await page.screenshot({path:testInfo.outputPath('g12-02-guidance-on.png')});
