@@ -1,0 +1,62 @@
+import {describe,expect,it} from 'vitest';
+import {parseLocation,type Vec2} from '../../src/contracts';
+import {decisionPath,junctionDiscs,ringWays} from '../../src/decision/plan';
+import {ringGiveWay} from '../../src/decision/ringGiveWay';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
+import {onRing,pointAt,project} from '../../src/world/roundaboutLanes';
+import {prepareRoundabouts} from '../../src/world/roundabouts';
+import {LEARNER_CAR} from '../../src/vehicle/kinematics';
+
+const node=(m:string)=>import(/* @vite-ignore */ m);
+/** A route's scene as the app has it, and its way (without the parked cars). */
+async function routeOf(id:string){
+  const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+  const route=ALL_ROUTES.find(r=>r.id===id)!;
+  const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
+  prepareRoundabouts(place);
+  return {route,place,path:decisionPath(place,route,[])!};
+}
+/** The point `s` metres along a path. */
+function along(path:readonly Vec2[],s:number):Vec2{
+  for(let i=1;i<path.length;i++){
+    const a=path[i-1]!,b=path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
+    if(s<=l||i===path.length-1)return {x:a.x+(b.x-a.x)*s/(l||1),z:a.z+(b.z-a.z)*s/(l||1)};
+    s-=l;
+  }
+  return path[0]!;
+}
+
+describe("giving way at a roundabout bigger than a mini",()=>{
+  // Oban's Argyll Square, Salisbury and Morden: rings that are not round, where the car at its line was inside the circle
+  // round the ring, taken to be on it already, and pulled out on whoever came round.
+  it.each(['oban-1','salisbury-2','morden-london-2'])('%s: at the line it waits for who would reach its way in, and for nobody else',async id=>{
+    const {place,path}=await routeOf(id),rings=junctionDiscs(place).flatMap(j=>j.ring?[j.ring]:[]),ways=ringWays(place,path);
+    expect(ways.length).toBeGreaterThan(1);
+    for(const w of ways){
+      const ring=rings.find(r=>onRing(r,along(path,w.on+1.5),.5))!,enter=project(ring,along(path,w.on)).along,where=`${id} at ${Math.round(w.on)} m`;
+      const other=(back:number,speed:number,more={})=>{const p=pointAt(ring,enter-back,0);return {id:'other',x:p.x,z:p.z,heading:Math.atan2(p.dir.x,-p.dir.z),speed,...more}};
+      const asks=(nose:number,q:ReturnType<typeof other>|null,waits=false)=>{const s=w.on-nose-2.15,p=along(path,s);return ringGiveWay(ring,d=>along(path,s+d),{...p,halfLength:2.15},q?[q]:[],()=>waits)};
+      expect(asks(1.5,null),where).toBeNull();
+      expect(asks(1.5,other(12,6))?.by,`${where}: one coming round, 12 m from its way in`).toBe('other');
+      expect(asks(12,other(12,6))?.by,`${where}: seen on the way to the line`).toBe('other');
+      expect(asks(1.5,other(-9,6)),`${where}: one that has gone by`).toBeNull();
+      if(ring.length>70)expect(asks(1.5,other(ring.length*.55,6)),`${where}: one on the far side`).toBeNull();
+      expect(asks(1.5,other(12,6,{goingBy:true})),`${where}: one whose way never comes there`).toBeNull();
+      expect(asks(1.5,other(4,0),true),`${where}: one standing, waiting for the car`).toBeNull();
+      expect(asks(-1.2,other(12,6)),`${where}: with its nose on the roundabout, on it goes`).toBeNull();
+    }
+  });
+});
+
+describe('the start of a test',()=>{
+  it("is the start of the car's way, though a later part of it comes by the same place (Carmarthen 1 asked every question there)",async()=>{
+    const {route}=await routeOf('brentwood-1'),{x,z}=route.start;
+    // (Out, round and back: the last piece, run on, passes nearer the start than the start of the way itself.)
+    const path=[{x,z:z+1.8},{x:x+300,z:z+1.8},{x:x+300,z:z+200},{x:x+150,z:z+200},{x:x+75,z:z+100}],still=()=>{};
+    const scene={car:()=>({x,z,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,setSignal:still,say:still,freeze:still,paused:still,finished:still,holdLights:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
+    runner.begin(null);
+    expect((runner as unknown as {carS():number}).carS()).toBeLessThan(5);
+  });
+});

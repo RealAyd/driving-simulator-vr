@@ -14,13 +14,15 @@ Exception, the owner's decision: the home screen keeps its line ("Learn Faster /
 - `sim/index.html`: every screen and the HUD. `src/app/main.ts` wires them.
 - `src/`: the simulator (Babylon.js 9, TypeScript). `src/access/` is sign-in, sessions and the free try.
 - `server/`: the accounts, payments and support service (Node 22). See `server/README.md`.
+- `content/sets/`, `tools/routes/`: the scenario sets as data, and the tool that writes `public/routes/` (`tools/routes/README.md`).
 - `public/`: static pages (`admin.html`, `support.html`, `legal/`) and assets.
 - `tests/unit/` (vitest), `tests/browser/` (Playwright), `server/test/`.
 
 ## Commands
 
 ```sh
-npm run build          # typecheck + build to dist-sim
+npm run build          # typecheck, check public/routes is up to date, build to dist-sim
+npm run sets           # write public/routes after changing a route or a set
 npx vitest run         # unit and server tests
 npm run build:server   # server typecheck + build
 PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test --workers=1   # browser tests (serve dist-sim: build first)

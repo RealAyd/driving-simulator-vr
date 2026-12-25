@@ -467,7 +467,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Larches Avenue, north of Larches Lane',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-651.9,-188.4),
+      instructAt:p(-644.4,-251.0),
       // (The cyclist is set going by the move-off, once the car is stopped: set going here, it would catch the car up
       // and pass it before it stopped, whenever traffic held the car up on Larches Avenue.)
       starts:[],

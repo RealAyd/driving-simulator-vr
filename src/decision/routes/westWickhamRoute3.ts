@@ -531,7 +531,7 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Traffic lights, left turn',
       where:'Glebe Way at the Glebe Way, High Street and Station Road lights, left into Wickham Court Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-823.5,-242.8),
+      instructAt:p(-846.4,-256.1),
       starts:[],
       lights:p(-945.3,-278),lightsAll:true,
       endAt:p(-941,-232.3),

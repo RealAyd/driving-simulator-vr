@@ -329,7 +329,7 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Leads Road at the Sutton Road lights, left on to Sutton Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(508,-302.5),
+      instructAt:p(467.3,-267.0),
       starts:[],
       lights:p(565.5,-354.8),lightsAll:true,
       endAt:p(544.2,-369),

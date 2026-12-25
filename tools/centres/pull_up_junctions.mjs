@@ -8,7 +8,7 @@ import {gunzipSync} from 'node:zlib';
 import {createServer} from 'vite';
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
-const {AUTHORED_ROUTES:DECISION_ROUTES}=await vite.ssrLoadModule('/src/decision/routes/index.ts');
+const DECISION_ROUTES=(await vite.ssrLoadModule('/src/decision/routes/index.ts')).asAuthored();
 const {parseLocation}=await vite.ssrLoadModule('/src/contracts/index.ts');
 const {PLACE_ACTIONS}=await vite.ssrLoadModule('/src/decision/pullUpJunctions.ts');
 const segD=(p,a,b)=>{const ex=b.x-a.x,ez=b.z-a.z,l=ex*ex+ez*ez||1e-9,t=Math.max(0,Math.min(1,((p.x-a.x)*ex+(p.z-a.z)*ez)/l));return Math.hypot(a.x+ex*t-p.x,a.z+ez*t-p.z)};

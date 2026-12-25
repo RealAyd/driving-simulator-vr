@@ -126,7 +126,7 @@ export const CHINGFORD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Traffic lights, left turn',
       where:'Station Road, left at the lights on to King\'s Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-495.5,-24.1),
+      instructAt:p(-449.8,-52.7),
       starts:[],
       lights:p(-534.6,8.4),lightsAll:true,
       endAt:p(-524.5,70.2),

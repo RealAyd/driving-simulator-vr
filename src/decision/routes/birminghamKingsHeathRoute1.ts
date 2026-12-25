@@ -421,7 +421,7 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       title:'Roundabout, turn left (first exit)',
       where:'Alcester Road South at The Maypole, the first exit on to Maypole Lane',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(83.1,223.1),
+      instructAt:p(59.4,171.4),
       starts:[{actor:'ring-car',at:p(83.1,223.1),delay:0}],
       endAt:p(120.1,252.4),
       quiet:[{x:92,z:246,radius:16},{x:66,z:254,radius:18},{x:110,z:262,radius:14}],
