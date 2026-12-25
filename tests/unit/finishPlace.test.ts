@@ -55,7 +55,8 @@ describe('a place is finished in one order, and nothing worked out before then i
   // closed ends) or looks at the lists it was made from; anything new is kept by `location.roads`.
   it('nothing else is kept by the place',async()=>{
     const {readdirSync,readFileSync}=await node('node:fs') as {readdirSync(d:string):string[];readFileSync(f:string,e:string):string};
-    const by=['src/world','src/actors','src/decision'].flatMap(d=>readdirSync(d).filter(f=>f.endsWith('.ts')).flatMap(f=>[...readFileSync(`${d}/${f}`,'utf8').matchAll(/(\w+)=new WeakMap<Location,/g)].map(m=>`${f} ${m[1]}`)));
-    expect(by.sort()).toEqual(['junctionControls.ts known','passingRoads.ts closed','roadBridges.ts built','roadEnds.ts closed','roundaboutIslands.ts laid','roundabouts.ts found','trafficIslands.ts laid','trafficIslands.ts strips']);
+    const by=['src/world','src/actors','src/decision'].flatMap(d=>readdirSync(d).filter(f=>f.endsWith('.ts')).flatMap(f=>[...readFileSync(`${d}/${f}`,'utf8').matchAll(/(\w+)=new WeakMap<Location(?:,|\['(?!roads'))/g)].map(m=>`${f} ${m[1]}`)));
+    // (ground.ts goes by nothing but the areas.)
+    expect(by.sort()).toEqual(['ground.ts boxes','junctionControls.ts known','passingRoads.ts closed','roadBridges.ts built','roadEnds.ts closed','roundaboutIslands.ts laid','roundabouts.ts found','trafficIslands.ts laid','trafficIslands.ts strips']);
   });
 });
