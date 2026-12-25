@@ -11,7 +11,7 @@ import {auditDrive,auditStart} from '../stress/freeDriveAudit';
 const faults=async(centre:string,seconds=90)=>{const fd=await openFreeDrive(centre);return {start:auditStart(fd),drive:auditDrive(fd,1,seconds)}};
 
 describe('a free drive begins where a car could stand',()=>{
-  for(const [centre,was] of [['Salisbury','in a side road\'s mouth'],['Fort William','on a roundabout'],['Cardigan','half on the pavement'],['Northallerton','on a crossing']] as const)
+  for(const [centre,was] of [['Salisbury','in a side road\'s mouth'],['Fort William','on a roundabout'],['Cardigan','half on the pavement'],['Northallerton','on a crossing'],['Crawley','in the middle lane of three'],['Herne Bay','on the line between two lanes']] as const)
     it(`${centre} (it began ${was})`,async()=>{expect(auditStart(await openFreeDrive(centre))).toEqual([])},60_000);
   it('Goodmayes stays where it was: it was clear',async()=>{
     const {start}=await openFreeDrive('Goodmayes (London)');
@@ -43,6 +43,12 @@ describe('and drives on for its 90 seconds',()=>{
     },120_000);
   for(const centre of ['Plymouth','Isle of Skye (Portree)'])
     it(`${centre}: past the bollard of a traffic island`,async()=>{expect((await faults(centre)).drive.faults.filter(f=>f.what==='hits something fixed')).toEqual([])},120_000);
+  // (A car parked just past a bend was taken to stand on the other side of the road, and the way went over to it.)
+  for(const centre of ['Ballachulish','Gillingham'])
+    it(`${centre}: round a car parked at a bend`,async()=>{expect((await faults(centre)).drive.faults.filter(f=>f.what==='hits something fixed')).toEqual([])},120_000);
+  // (A way running short was worked out again halfway round a turn, and the car ran wide out of it.)
+  for(const centre of ['Speke (Liverpool)','Leeds (Colton Mill)'])
+    it(`${centre}: a turn is finished before the way on is worked out again`,async()=>{expect((await faults(centre)).drive.faults.filter(f=>f.what==='a wheel over the kerb')).toEqual([])},120_000);
   for(const centre of ['Llantrisant','Greenford (Horsenden Lane)'])
     it(`${centre}: round a sharp turn on the road`,async()=>{expect((await faults(centre)).drive.faults.filter(f=>f.what==='a wheel over the kerb')).toEqual([])},120_000);
 });

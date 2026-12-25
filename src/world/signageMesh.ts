@@ -1,3 +1,4 @@
+import {NONE,rewrite,signId,type LeftOut} from './leaveOut';
 import {Color3,DynamicTexture,StandardMaterial,Texture,type Mesh,type Scene,type TransformNode} from '../engine/babylon';
 import {box,flatFace,Geometry,prism,type RGB,type V3} from './streetscapeMesh';
 import type {Region} from './sceneryTextures';
@@ -424,6 +425,8 @@ function drawCanopy(g:Geometry,c:Canopy):void{
 export interface BuiltSignage{mesh:Mesh|null;faces:number;sheet:{width:number;height:number;scale?:number};
   /** Signs on buildings, one mesh per scenery section (keyed as `section` gave): shown only while the section's buildings are. */
   sections:Map<string,Mesh>;
+  /** Signs on posts not drawn for a while, by `signId`, each with its posts. */
+  leaveOut(out:LeftOut):void;
   dispose():void}
 
 /**
@@ -432,7 +435,7 @@ export interface BuiltSignage{mesh:Mesh|null;faces:number;sheet:{width:number;he
  * name never hangs in the air where its building is not built.
  */
 export function* signageMeshSteps(scene:Scene,plan:SignPlan,parent:TransformNode,section:(panel:SignPanel)=>string|null=()=>null):Steps<BuiltSignage>{
-  if(plan.panels.length===0&&plan.shelters.length===0&&plan.canopies.length===0)return {mesh:null,faces:0,sheet:{width:0,height:0},sections:new Map(),dispose(){}};
+  if(plan.panels.length===0&&plan.shelters.length===0&&plan.canopies.length===0)return {mesh:null,faces:0,sheet:{width:0,height:0},sections:new Map(),leaveOut(){},dispose(){}};
   const sheet=new FaceSheet();
   // Fascias are as wide as their lettering (within the shopfront).
   for(const p of plan.panels){
@@ -451,12 +454,13 @@ export function* signageMeshSteps(scene:Scene,plan:SignPlan,parent:TransformNode
   yield;
   const white=sheet.region('white');
   const whiteUV:[number,number]=[(white.u0+white.u1)/2,(white.v0+white.v1)/2];
-  const main=new Geometry(whiteUV),bySection=new Map<string,Geometry>();
+  const main=new Geometry(whiteUV),bySection=new Map<string,Geometry>(),standing=new Map<string,{at:number;count:number}>();
   plan.panels.forEach((p,i)=>{
-    const key=section(p),g=key===null?main:bySection.get(key)??bySection.set(key,new Geometry(whiteUV)).get(key)!;
+    const key=section(p),g=key===null?main:bySection.get(key)??bySection.set(key,new Geometry(whiteUV)).get(key)!,at=g.positions.length;
     drawPanel(g,p,sheet.region(keys[i]!));
     for(const q of p.posts)prism(g,q.x,q.z,q.y,q.height,q.radius,q.radius,POST,6);
     if(p.bracket)drawBracket(g,p);
+    if(g===main&&p.posts.length)standing.set(signId(p.id),{at,count:g.positions.length-at});
   });
   const g=main;
   yield;
@@ -474,7 +478,11 @@ export function* signageMeshSteps(scene:Scene,plan:SignPlan,parent:TransformNode
   const mesh=g.mesh('signage',scene,material,parent);
   const sections=new Map<string,Mesh>();
   for(const [key,sg] of bySection){const m=sg.mesh(`signage-${key}`,scene,material,parent);if(m)sections.set(key,m)}
+  let away:LeftOut=NONE;
+  // (Its place is read from the mesh as it lies now: laid on the hills after it was made.)
+  const show=(id:string,on:boolean)=>{const p=standing.get(id),all=p&&mesh?.getVerticesData('position');if(p&&all&&mesh)rewrite(mesh,'position',p.at,on?Float32Array.from(all.slice(p.at,p.at+p.count)):new Float32Array(p.count).fill(-50))};
   return {mesh,faces:plan.panels.length,sheet:{width:sheet.width,height:sheet.height,scale:sheet.scale},sections,
+    leaveOut(out){for(const id of away)if(!out.has(id))show(id,true);for(const id of out)if(!away.has(id))show(id,false);away=out},
     dispose(){mesh?.dispose();for(const m of sections.values())m.dispose();material.diffuseTexture?.dispose();material.dispose()}};
 }
 

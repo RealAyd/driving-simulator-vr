@@ -460,7 +460,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(70.4,-89.8),
       // (Set going as the car comes up Essex Road, so it is there whatever traffic held the car up on the way; late enough
       // that a car leading the car up Essex Road is round the mini-roundabout first, not caught on it.)
-      starts:[{actor:'lingard-west-car',at:p(84.6,-121.8),delay:8}],
+      starts:[{actor:'lingard-west-car',at:p(95.1,-153.8),delay:0}],
       endAt:p(110.5,-216.8),
       // The mini-roundabout, Lingard Lane to the right, where the white car comes from, Lingard Lane to the left, where it
       // goes, and Essex Road up to it (narrow, with cars parked along it: in traffic, a car coming down met the car face

@@ -512,7 +512,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'Turn right into the test centre, please.',
       instructAt:p(522.7,353.2),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(506.9,431.6),delay:0}],
+      starts:[{actor:'oncoming-car',at:p(518.7,374.3),delay:0}],
       endAt:p(483.7,460.3),
       // The mouth of Approach Road, Sheffield Road to the south, where the grey car comes from, and Old Sycamore Place
       // opposite.

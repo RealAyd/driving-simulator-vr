@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,GREASBROUGH_PEDESTRIAN,HOPE_CAR,MANGHAM_WAY_CAR,RING_CAR,RING_CAR_BACK,TENTER_CAR} from './rotherhamRoute1Paths';
+import {CYCLIST,HOPE_CAR,MANGHAM_WAY_CAR,RING_CAR,RING_CAR_BACK,TENTER_CAR} from './rotherhamRoute1Paths';
 
 /**
  * Rotherham, Mangham Road and Greasbrough Street: eight challenges on a loop from the test centre on Mangham Way: left at the Car Hill roundabout on to Greasbrough Road, someone stepping out on Greasbrough Road, right into Hope Street across oncoming traffic, left out of Hope Street on to Tenter Street, pulling up and moving off on Greasbrough Street, right at the Car Hill roundabout on to Mangham Road, and right into Mangham Way across oncoming traffic. Chosen from the map and the published evidence (content/packs/rotherham/ROUTES.md). Scene rotherham-route-1
@@ -50,7 +50,6 @@ export const ROTHERHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-355.4,-251.3),to:p(-351.6,-248.9),left:-1.2},{from:p(-148.4,-344.3),to:p(-149.9,-349.9),left:-.6},{from:p(-147.1,-343.7),to:p(-157.2,-350.9),left:0.3},{from:p(-375.0,443.3),to:p(-361.7,422.1),left:.5}],
   actors:[
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
-    {id:'greasbrough-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GREASBROUGH_PEDESTRIAN)},
     {id:'hope-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(HOPE_CAR)},
     {id:'tenter-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(TENTER_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -119,54 +118,6 @@ export const ROTHERHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           accepted:[['look-right','go'],['look-left','look-right','go'],['look-right','mirror-left','go']],
           next:{go:'done'},
           explain:'Look right again, then go: the white car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'greasbrough-pedestrian',
-      title:'Pedestrian stepping out',
-      where:'Greasbrough Road, someone stepping out',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(-314.9,60.5),
-      starts:[{actor:'greasbrough-pedestrian',at:p(-314.9,60.5),delay:0}],
-      endAt:p(-297.4,184.2),
-      quiet:[{x:-305.2,z:140.3,radius:26}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-311.5,98.4)},when:{actor:'greasbrough-pedestrian',at:p(-304.7,139.9)},frame:{yaw:0,pitch:28},
-          state:'On Greasbrough Road.'},
-        held:{pause:{kind:'stop',at:p(-308.2,120.1)},when:{actor:'greasbrough-pedestrian',at:p(-311.1,140.8)},frame:{yaw:0,pitch:26},
-          state:'Stopped short of where the pedestrian crossed.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'wait',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
-              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
-              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
-          ],
-          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
-          next:{wait:'held',go:'held'},
-          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
-        },
-        {
-          id:'held',safe:'go',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
-          neutral:['mirror-interior','mirror-left'],
-          rules:[
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
-              message:'The pedestrian was across: this was the time to go on.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
-          ],
-          accepted:[['go'],['mirror-interior','go']],
-          next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
         }
       ]
     },
