@@ -278,8 +278,6 @@ export function nearer(a:Box,b:Box,than:number):boolean{
 }
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
 const CLEARING=6;
-/** And while some are coming right across in front of the car, the answer being to go (Aylesbury 2, the Thame Road roundabout: 9 s). */
-const CLEARING_ACROSS=12;
 /** Slower than this (m/s), traffic in the junction is waiting, not crossing. */
 const CLEARING_SPEED=1;
 /** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
@@ -846,7 +844,7 @@ export class DecisionRunner{
     // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
-    if(pause.kind==='stop'&&(!place.when||go)&&(this.clearing<CLEARING&&this.trafficAhead(c,!!place.when)||go&&this.clearing<CLEARING_ACROSS&&this.comesAcross())){this.clearing+=1/60;return}
+    if(pause.kind==='stop'&&(!place.when||go)&&this.clearing<CLEARING&&(this.trafficAhead(c,!!place.when)||go&&this.comesAcross())){this.clearing+=1/60;return}
     this.clearing=0;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
