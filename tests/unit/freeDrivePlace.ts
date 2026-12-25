@@ -30,10 +30,10 @@ export async function openFreeDrive(centre:string){
   await filesKnown();
   const {readFileSync,existsSync}=await node('node:fs'),base=`${await root()}/public/`;
   const [{buildArea},{finishPlace},{layoutClearOfSea,seaColliders},{clearStart},
-    {layoutStreetscape},{layoutTownscape,kerbFootprints},{layoutSignage},{StaticObstacles},{streetFurniture},{TrafficSignals},{planSignalPoles},{surfaceAt},{RoadNetwork},{useVehicleSet}]=await Promise.all([
+    {layoutStreetscape},{layoutTownscape,kerbFootprints},{layoutSignage},{StaticObstacles},{streetFurniture},{TrafficSignals},{planSignalPoles},{onCrossing},{surfaceAt},{RoadNetwork},{useVehicleSet}]=await Promise.all([
     import('../../src/generator/area'),import('../../src/decision/finishPlace'),import('../../src/world/sea'),import('../../src/world/settleSpawn'),import('../../src/world/streetscape'),
     import('../../src/world/townscape'),import('../../src/world/signage'),import('../../src/world/obstacles'),import('../../src/decision/plan'),import('../../src/world/trafficSignals'),
-    import('../../src/world/signalLights'),import('../../src/world/roadGeometry'),import('../../src/test/route'),import('../../src/assets/carSpecs')]);
+    import('../../src/world/signalLights'),import('../../src/world/zebraBeacons'),import('../../src/world/roadGeometry'),import('../../src/test/route'),import('../../src/assets/carSpecs')]);
   useVehicleSet('traffic');
   const fetcher=(async(url:string)=>{
     const file=base+String(url).split('?')[0]!;
@@ -47,7 +47,7 @@ export async function openFreeDrive(centre:string){
   if(layout&&sea)layoutClearOfSea(layout,sea);
   const signs=layoutSignage(place,layout),colliders=[...place.blocks,...(layout?.colliders??[]),...signs.colliders,...(sea?seaColliders(sea):[])];
   const signals=()=>place.signals.length?new TrafficSignals(place):null,lights=signals();
-  const poles=lights?planSignalPoles(lights.stops,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway'):null;
+  const poles=lights?planSignalPoles(lights.stops,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',onCrossing(place)):null;
   const start:Pose={position:{x:place.spawn.position.x,y:0,z:place.spawn.position.z},heading:degToRad(place.spawn.headingDeg)};
   return {centre,place,sea,mapped,start,layout,signs,colliders,obstacles:new StaticObstacles(colliders),kerb:kerbFootprints(layout),furniture:streetFurniture(place,colliders),
     net:new RoadNetwork(place),signals,poles:[...(poles?.primaries.filter(p=>p.pole)??[]),...(poles?.secondaries.filter(p=>!p.on)??[])].map(({x,z})=>({x,z})),
