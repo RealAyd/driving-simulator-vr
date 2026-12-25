@@ -79,14 +79,17 @@ export function sampleRoad(road:Road,x:number,z:number):RoadSample{
   return {roadId:road.id,along:bestAlong,lateral:bestLateral,direction:{x:bestUx,z:bestUz},distance:bestDistance};
 }
 
-/** Point and travel direction at a distance along a road centreline. */
+/** Point and travel direction at a distance along a road centreline (before its start or past its end: straight on from there). */
 export function pointAtAlong(road:Road,along:number):{x:number;z:number;direction:Vec2}{
   let remaining=along;
-  for(let i=0;i<road.centreline.length-1;i++){
-    const a=road.centreline[i]!,b=road.centreline[i+1]!;
+  const line=road.centreline;
+  // (The last piece with a length: the map has a few points twice, and a piece between them points nowhere.)
+  let last=line.length-2;
+  while(last>0&&line[last]!.x===line[last+1]!.x&&line[last]!.z===line[last+1]!.z)last--;
+  for(let i=0;i<=last;i++){
+    const a=line[i]!,b=line[i+1]!;
     const length=Math.hypot(b.x-a.x,b.z-a.z);
-    const last=i===road.centreline.length-2;
-    if(remaining<=length||last){
+    if(length>0&&remaining<=length||i===last){
       const ux=(b.x-a.x)/length,uz=(b.z-a.z)/length;
       return {x:a.x+ux*remaining,z:a.z+uz*remaining,direction:{x:ux,z:uz}};
     }
