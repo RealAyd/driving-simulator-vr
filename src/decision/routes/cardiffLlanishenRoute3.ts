@@ -36,9 +36,9 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the units on the corner hide Tŷ Glas Avenue to the right until there.)
   'avenue-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-60.6,-77.9)},when:{actor:'avenue-car',at:p(-32.8,-87.5)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line at the end of Parc Tŷ Glas.'}},
-  'heol-hir-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(72.8,-345.8)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'heol-hir-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(74.5,-341.4)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Heol Hir roundabout.'}},
-  'avenue-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(452.3,-148.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(423.6,-143.4)},frame:{yaw:0,pitch:52,shift:-6},
+  'avenue-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(452.3,-148.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(423.5,-144.7)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Tŷ Glas Avenue, the crossing just ahead, at red.'}},
   'parc-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-54.1,-86.1)},when:{actor:'parc-pedestrian',at:p(-58.8,-78)},panel:'right',frame:{yaw:-20,pitch:40,shift:-3},
     state:'Slowed to turn into Parc Tŷ Glas.'}},
@@ -57,7 +57,7 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
   // Lambourne Crescent to the finish.
   through:pts([[-59,200],[-150,-87],[-330,-140],[-200,-247],[200,-360],[360,-345],[480,-230],[400,-143],[0,-89],[-59,150],[-110,348],[-90,414]]),
   // 1 m left into the Heol Hir roundabout (the line touched the keep-left bollard at the island's nose); 1.2 m left through the Station Road / Fidlas Road junction (as planned, the line ran over the pavement at the island, and by the street name's post); and pulled in to the kerb on Fidlas Road (room for the cyclist to pass).
-  shifts:[{from:p(71.6,-344.3),to:p(79.7,-350),left:1},{from:p(302,-415),to:p(316,-413),left:1.2},{from:p(326.2,-392),to:p(346,-372.4),left:.5}],
+  shifts:[{from:p(71.6,-344.3),to:p(79.7,-350),left:1},{from:p(302,-415),to:p(316,-413),left:1.2},{from:p(365.9,-342.4),to:p(373.8,-328.5),left:0.5}],
   actors:[
     {id:'parc-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PARC_CAR)},
     {id:'avenue-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(AVENUE_CAR)},
@@ -216,8 +216,8 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:88,z:-343,radius:16},{x:125,z:-332,radius:20},{x:96,z:-385,radius:18},{x:60,z:-330,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(57.9,-330)},frame:{yaw:0,pitch:22},state:'On Tŷ Glas Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(72.8,-345.8)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(72.8,-345.8)},when:{actor:'ring-car',at:p(98.4,-392.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(74.5,-341.4)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(74.5,-341.4)},when:{actor:'ring-car',at:p(98.4,-392.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -276,16 +276,16 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pulling up on the left',
       where:'Fidlas Road, south of Station Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(317.1,-406.4),
+      instructAt:p(339.4,-379.8),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(346,-372.4),
+      endAt:p(374.2,-328.7),
       selfCancel:false,
       // The pull-up, and the stretch of Fidlas Road behind it.
-      quiet:[{x:346,z:-372.4,radius:34},{x:319.4,z:-401.9,radius:30}],
+      quiet:[{x:374.2,z:-328.7,radius:34},{x:352.1,z:-364.4,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(328.9,-389.1)},frame:{yaw:-15,pitch:28},state:'On Fidlas Road.'},
-        stopped:{pause:{kind:'stop',at:p(346,-372.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(362,-349.4)},frame:{yaw:-15,pitch:28},state:'On Fidlas Road.'},
+        stopped:{pause:{kind:'stop',at:p(374.2,-328.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -334,16 +334,16 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       title:'Moving off',
       where:'Fidlas Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(346,-372.4),
+      instructAt:p(374.2,-328.7),
       // (Set going as the car stops at the kerb, 70 m behind it.)
-      starts:[{actor:'cyclist',at:p(346,-372.4),delay:0}],
-      endAt:p(359.9,-352.8),
+      starts:[{actor:'cyclist',at:p(374.2,-328.7),delay:0}],
+      endAt:p(385.7,-307.6),
       // (Kept to until the car is through the Fidlas Road mini-roundabout: with traffic (pattern 4) a car crept past it 0.25 m off as it waited there)
       quietUntil:p(533.4,-161.8),
-      quiet:[{x:346,z:-372.4,radius:40},{x:319.4,z:-401.9,radius:30},{x:553,z:-184,radius:20},{x:532,z:-205,radius:14}],
+      quiet:[{x:374.2,z:-328.7,radius:40},{x:352.1,z:-364.4,radius:30},{x:553,z:-184,radius:20},{x:532,z:-205,radius:14}],
       place:{
-        check:{pause:{kind:'stop',at:p(346,-372.4)},when:{actor:'cyclist',at:p(333.6,-382.4)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(346,-372.4)},when:{actor:'cyclist',at:p(354.9,-357.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(374.2,-328.7)},when:{actor:'cyclist',at:p(363.8,-342.9)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(374.2,-328.7)},when:{actor:'cyclist',at:p(382.3,-312.5)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {

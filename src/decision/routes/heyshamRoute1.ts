@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,MIDDLETON_CROSSING_PEDESTRIAN,PENROD_LEFT_CAR,ROTHESAY_PEDESTRIAN,SMITHY_TURN_CAR,TRUMACAR_ROUNDABOUT_CAR} from './heyshamRoute1Paths';
+import {CYCLIST,MIDDLETON_CROSSING_PEDESTRIAN,PENROD_LEFT_CAR,ROTHESAY_PEDESTRIAN,SMITHY_TURN_CAR,MIDDLETON_PEDESTRIAN} from './heyshamRoute1Paths';
 
 /**
- * Heysham route 1 ("Rothesay Road and Middleton Way"): along Penrod Way and Port Way, left at the lights along Rothesay Road and Trumacar Lane, left at the roundabout up Middleton Road and Middleton Way, back down Middleton Road, and by Smithy Lane to Penrod Way. Chosen from the map and the published evidence (content/packs/heysham/ROUTES.md). Scene heysham-route-1
+ * Heysham route 1 ("Rothesay Road and Middleton Way"): along Penrod Way and Port Way, left at the lights along Rothesay Road and Trumacar Lane, someone stepping out on Middleton Road, up Middleton Way, back down Middleton Road, and by Smithy Lane to Penrod Way. Chosen from the map and the published evidence (content/packs/heysham/ROUTES.md). Scene heysham-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -30,8 +30,6 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'rothesay-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-391.1,519.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Port Way. They are red.'}},
-  'trumacar-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(219.6,536.1)},when:{actor:'trumacar-roundabout-car',at:p(224.3,560.0)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the roundabout.'}},
   'middleton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(281.1,113.1)},lights:'red',when:{actor:'middleton-crossing-pedestrian',at:p(282.4,67.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Middleton Way, the crossing just ahead.'}},
   'smithy-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(193.2,-79.8)},when:{actor:'smithy-turn-car',at:p(193.4,-41.8)},frame:{yaw:-10,pitch:40,shift:-4},
@@ -47,10 +45,10 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Heysham route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-175,z:367,headingDeg:288},
   through:pts([[-300,330],[-352,317],[-395,350],[-398,405],[-420,455],[-380,533],[-294,520],[-57,514],[60,521],[202,535],[255,499],[279,350],[292,37],[320,-205],[300,-280],[213,-168],[190,-73],[72,-53],[-116,-34],[-189,-61],[-274,-24],[-370,40],[-374,95],[-366,178],[-312,266],[-315,298],[-260,338]]),
-  shifts:[{from:p(327.6,-280.7),to:p(322.5,-285.8),left:-0.5},{from:p(-207.9,-48.9),to:p(-229.6,-36.5),left:0.5}],
+  shifts:[{from:p(327.6,-280.7),to:p(322.5,-285.8),left:-0.5},{from:p(-207.9,-48.9),to:p(-229.6,-36.5),left:0.5},{from:p(-390.5,520.3),to:p(-379.9,537.2),left:1.3}],
   actors:[
     {id:'rothesay-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROTHESAY_PEDESTRIAN)},
-    {id:'trumacar-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(TRUMACAR_ROUNDABOUT_CAR)},
+    {id:'middleton-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MIDDLETON_PEDESTRIAN)},
     {id:'middleton-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MIDDLETON_CROSSING_PEDESTRIAN)},
     {id:'smithy-turn-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(SMITHY_TURN_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -63,15 +61,15 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Port Way, left at the lights on to Rothesay Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-410.3,499.3),
+      instructAt:p(-413.2,496.5),
       starts:[],
       lights:p(-374.9,541.7),lightsAll:true,
       endAt:p(-345.4,542.5),
       quiet:[{x:-368,z:559,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-391.1,519.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Port Way.'},
-        line:{pause:{kind:'stop',at:p(-379.9,537.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-379.9,537.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-378.8,536.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-378.8,536.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -166,63 +164,49 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'trumacar-roundabout',
-      turn:'left',
-      title:'Roundabout, turn left (first exit)',
-      where:'Trumacar Lane at the Trumacar Lane roundabout, left on to Middleton Road',
-      instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(149.4,520.6),
-      starts:[{actor:'trumacar-roundabout-car',at:p(149.4,520.6),delay:0}],
-      endAt:p(249.7,507.6),
-      quiet:[{x:241,z:551,radius:24},{x:202,z:535,radius:14}],
+      title:'Pedestrian stepping out',
+      where:'Middleton Road, someone stepping out',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(272.2,434.3),
+      starts:[{actor:'middleton-pedestrian',at:p(272.2,434.3),delay:0}],
+      endAt:p(278.9,334.9),
+      quiet:[{x:282,z:373,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(192.1,532.3)},frame:{yaw:0,pitch:22},state:'On Trumacar Lane, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(219.6,536.1)},when:{actor:'trumacar-roundabout-car',at:p(224.3,560.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(219.6,536.1)},when:{actor:'trumacar-roundabout-car',at:p(238.8,525.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(274.6,422.5)},when:{actor:'middleton-pedestrian',at:p(280.3,372.9)},frame:{yaw:0,pitch:28},
+          state:'On Middleton Road.'},
+        held:{pause:{kind:'stop',at:p(279.1,389.9)},when:{actor:'middleton-pedestrian',at:p(285.9,373.1)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
         {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach: you are taking the first exit.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and nothing else was coming round: this was the time to go.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the white car had gone by.'
+          explain:'Go on: the pedestrian was across.'
         }
       ]
     },

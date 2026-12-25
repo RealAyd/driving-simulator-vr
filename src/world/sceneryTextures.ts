@@ -1,4 +1,5 @@
 import {DynamicTexture,Texture,type Scene} from '../engine/babylon';
+import {SHOP_DISPLAYS} from '../assets/ukShopfronts';
 
 /**
  * Project-owned textures drawn at load time (no image files): brick and roof
@@ -29,7 +30,12 @@ const AREAS={
   rail:[100,260,88,120],
   cafe:[196,260,88,120],
   pub:[292,260,88,120],
-  office:[388,260,88,120]
+  office:[388,260,88,120],
+  salon:[4,388,88,120],
+  produce:[100,388,88,120],
+  gifts:[196,388,88,120],
+  screens:[292,388,88,120],
+  furniture:[388,388,88,120]
 } as const;
 export type RegionName=keyof typeof AREAS;
 
@@ -208,8 +214,58 @@ export function detailTexture(scene:Scene):DynamicTexture{
         for(const dx of [x+16,x+52]){ctx.fillStyle='#2c3238';ctx.fillRect(dx,y+58,16,12);ctx.fillStyle='#8fb3cc';ctx.fillRect(dx+2,y+60,12,8)}
         ctx.fillStyle='#5b636a';ctx.fillRect(x+10,y+80,3,26);ctx.fillRect(x+w-13,y+80,3,26);
       }
+      {
+        // Two mirrors with a chair before each, and bottles on a shelf.
+        const [x,y,w,h]=AREAS.salon;
+        interior(x,y,w,h,'#d9d6d2','#8b8683');
+        for(const mx of [x+8,x+50]){
+          ctx.fillStyle='#4a4744';ctx.fillRect(mx,y+16,30,46);ctx.fillStyle='#b9c9d2';ctx.fillRect(mx+2,y+18,26,42);ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(mx+5,y+20,5,38);
+          ctx.fillStyle='#26262a';ctx.fillRect(mx+6,y+72,18,12);ctx.fillRect(mx+4,y+84,22,8);ctx.fillRect(mx+13,y+92,4,16);ctx.fillRect(mx+6,y+108,18,3);
+        }
+        ctx.fillStyle='#f1eee9';ctx.fillRect(x+4,y+64,w-8,3);
+        for(let i=x+6;i<x+w-8;i+=6){ctx.fillStyle=pick();ctx.fillRect(i,y+56,3,8)}
+      }
+      {
+        // Crates of fruit and flowers, one row above another.
+        const [x,y,w,h]=AREAS.produce,colours=['#c8402f','#e39a2d','#7fae3e','#e6d04a','#b04a7c','#f0ece2','#5c8f3a','#d86a8f'];
+        interior(x,y,w,h,'#7f8a72','#454c3f');
+        for(let k=0;k<4;k++)for(let c=0;c<3;c++){
+          const cx=x+3+c*28,cy=y+22+k*24,colour=colours[Math.floor(rand()*colours.length)]!;
+          for(let i=0;i<22;i++){ctx.fillStyle=i%5===4?'#4d7a35':colour;ctx.beginPath();ctx.arc(cx+3+rand()*21,cy+rand()*10,2.6,0,Math.PI*2);ctx.fill()}
+          ctx.fillStyle='#a9834f';ctx.fillRect(cx,cy+10,27,8);ctx.fillStyle='#86653a';ctx.fillRect(cx,cy+13,27,1);
+        }
+      }
+      {
+        // Small things on plinths, a few to each, before a plain back wall.
+        const [x,y,w,h]=AREAS.gifts;
+        interior(x,y,w,h,'#5b5468','#37333f');
+        for(const [px,py,pw] of [[6,72,22],[32,54,24],[60,78,22]]){
+          ctx.fillStyle='#ece7dd';ctx.fillRect(x+px!,y+py!,pw!,h-py!);
+          for(let i=0;i<3;i++){const bh=8+rand()*14;ctx.fillStyle=pick();ctx.fillRect(x+px!+2+i*7,y+py!-bh,5,bh)}
+        }
+        for(let i=0;i<4;i++){ctx.fillStyle=pick();ctx.fillRect(x+6+i*20,y+16,14,18);ctx.fillStyle='#f4f1ea';ctx.fillRect(x+9+i*20,y+19,8,12)}
+      }
+      {
+        // Lit screens on the wall, small ones on a counter.
+        const [x,y,w,h]=AREAS.screens;
+        interior(x,y,w,h,'#dfe4e8','#aab2b8');
+        for(let k=0;k<2;k++)for(let i=0;i<2;i++){ctx.fillStyle='#17191c';ctx.fillRect(x+6+i*40,y+14+k*28,36,23);ctx.fillStyle=pick();ctx.fillRect(x+8+i*40,y+16+k*28,32,19);ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x+10+i*40,y+18+k*28,12,5)}
+        ctx.fillStyle='#f6f7f8';ctx.fillRect(x+4,y+86,w-8,h-86);
+        for(let i=x+9;i<x+w-10;i+=11){ctx.fillStyle='#1d2024';ctx.fillRect(i,y+76,6,10);ctx.fillStyle='#8fc0dc';ctx.fillRect(i+1,y+77,4,7)}
+      }
+      {
+        // A sofa and a lamp before a papered wall with pictures.
+        const [x,y,w,h]=AREAS.furniture;
+        interior(x,y,w,h,'#c9bda6','#8f8068');
+        ctx.fillStyle='rgba(255,255,255,.12)';for(let i=x;i<x+w;i+=10)ctx.fillRect(i,y,4,82);
+        for(const [px,pw] of [[10,20],[38,26]]){ctx.fillStyle='#4a3a2a';ctx.fillRect(x+px!,y+18,pw!,22);ctx.fillStyle=pick();ctx.fillRect(x+px!+2,y+20,pw!-4,18)}
+        ctx.fillStyle='#6b5846';ctx.fillRect(x,y+100,w,h-100);
+        ctx.fillStyle='#3f6472';ctx.fillRect(x+8,y+64,52,22);ctx.fillRect(x+4,y+74,8,26);ctx.fillRect(x+56,y+74,8,26);ctx.fillStyle='#4d7787';ctx.fillRect(x+12,y+84,44,13);
+        ctx.fillStyle='#e0b44c';ctx.fillRect(x+16,y+72,12,11);
+        ctx.fillStyle='#2d2a27';ctx.fillRect(x+76,y+56,2,46);ctx.fillStyle='#ffe9b0';ctx.beginPath();ctx.moveTo(x+70,y+58);ctx.lineTo(x+84,y+58);ctx.lineTo(x+81,y+44);ctx.lineTo(x+73,y+44);ctx.closePath();ctx.fill();
+      }
       // Glass: a sky reflection at the top and two diagonal highlights on every display.
-      for(const key of ['shelves','rail','cafe','pub','office'] as const){
+      for(const key of SHOP_DISPLAYS){
         const [x,y,w,h]=AREAS[key];
         const sky=ctx.createLinearGradient(0,y,0,y+h*.45);sky.addColorStop(0,'rgba(190,210,225,.45)');sky.addColorStop(1,'rgba(190,210,225,0)');
         ctx.fillStyle=sky;ctx.fillRect(x,y,w,h);

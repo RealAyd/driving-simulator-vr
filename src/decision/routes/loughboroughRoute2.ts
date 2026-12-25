@@ -198,7 +198,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['look-left','look-right','go'],['look-right','go']],
           next:{go:'done'},
-          explain:'Look into Belton Road again, then go: the lights were green and the pedestrian was across.'
+          explain:'Look into Belton Road again, then go, giving way to anyone coming towards you: the lights were green and the pedestrian was across.'
         }
       ]
     },
@@ -346,7 +346,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -546,7 +546,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

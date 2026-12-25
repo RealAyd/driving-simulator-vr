@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Corporation Street to the right until there.)
   'hall-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-134.7,-65.4)},when:{actor:'corporation-car',at:p(-148.4,-58.6)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Hall Street, at the edge of Corporation Street.'}},
-  'peasley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(127,91)},when:{actor:'ring-car',at:p(121.2,102.7)},frame:{yaw:-50,pitch:40,shift:-4},
+  'peasley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(127,91)},when:{actor:'ring-car',at:p(114.0,108.1)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of Peasley Cross roundabout.'}},
   'higher-parr-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(472.5,-64.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(511.8,-87.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Higher Parr Street, the signal crossing ahead. Its lights are red.'}},
@@ -153,8 +153,8 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Mini-roundabout, right turn',
       where:'College Street at its mini-roundabout, coming back from The Landings, second exit, on to Corporation Street',
-      instruction:'At the mini-roundabout, take the second exit, please.',
-      instructAt:p(-632.4,-284),
+      instruction:'At the roundabout, take the fifth exit, that\'s to the right. At the mini-roundabout, take the second exit, please.',
+      instructAt:p(-592,-261),
       // (Set going as the car comes off The Landings, so it comes round as the car reaches the line.)
       starts:[{actor:'mini-car',at:p(-623.6,-280.4),delay:0}],
       endAt:p(-568.2,-260.8),
@@ -332,7 +332,7 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Hall Street, left on to Corporation Street',
       instruction:'At the end of the road, turn right, then at the end of the road, turn left, please.',
-      instructAt:p(-114.7,-90.6),
+      instructAt:p(-158.1,-110.8),
       // (Set going as the car turns into Hall Street, so it comes along Corporation Street as the car reaches the end.)
       starts:[{actor:'corporation-car',at:p(-114,-92.9),delay:0}],
       endAt:p(-123.7,-57.9),
@@ -407,8 +407,8 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:126,z:96,radius:14},{x:106,z:118,radius:18},{x:150,z:90,radius:16},{x:133,z:128,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(130.7,57.9)},frame:{yaw:0,pitch:22},state:'On Phoenix Brow, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(127,91)},when:{actor:'ring-car',at:p(121.2,102.7)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(127,91)},when:{actor:'ring-car',at:p(146.1,98.7)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(127,91)},when:{actor:'ring-car',at:p(114.0,108.1)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(127,91)},when:{actor:'ring-car',at:p(147.6,97.5)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -124,7 +124,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'pellon-new-pedestrian',
       title:'Pedestrian stepping out',
       where:'Pellon New Road, someone stepping out',
-      instruction:'Follow the road ahead, please.',
+      instruction:'Take the next road on the left, please.',
       instructAt:p(230.9,52.8),
       starts:[{actor:'pellon-new-pedestrian',at:p(230.9,52.8),delay:0}],
       endAt:p(328.7,29.1),
@@ -164,7 +164,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
+          explain:'Go on: the pedestrian was across. Then left into Mount Pellon.'
         }
       ]
     },
@@ -467,7 +467,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'stretchgate-pedestrian',
       title:'Pedestrian stepping out',
       where:'Stretchgate Lane, someone stepping out',
-      instruction:'Follow the road ahead, please.',
+      instruction:'Take the second road on the left, please.',
       instructAt:p(-63.9,88.2),
       starts:[{actor:'stretchgate-pedestrian',at:p(-63.9,88.2),delay:0}],
       endAt:p(29.7,41.8),
@@ -507,7 +507,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
+          explain:'Go on: the pedestrian was across. Then left into Cross Street West.'
         }
       ]
     }

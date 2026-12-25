@@ -171,15 +171,15 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       turn:'right',
       title:'Emerging, right turn',
       where:'The end of Manse Brae, right on to Lochnell Street',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(314.2,368.4),
       starts:[{actor:'manse-right-car',at:p(314.2,368.4),delay:0}],
       endAt:p(208.5,420.7),
       quiet:[{x:253,z:445,radius:18},{x:224,z:429,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(264.3,430.6)},frame:{yaw:0,pitch:22},state:'On Manse Brae, Lochnell Street ahead.'},
-        line:{pause:{kind:'stop',at:p(253.2,444.8)},when:{actor:'manse-right-car',at:p(223.8,428.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(253.2,444.8)},when:{actor:'manse-right-car',at:p(266.1,463.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(253.2,444.8)},when:{actor:'manse-right-car',at:p(223.8,428.8)},frame:{yaw:-60,pitch:26},state:'At the end of Manse Brae, at the edge of Lochnell Street.'},
+        clear:{pause:{kind:'stop',at:p(253.2,444.8)},when:{actor:'manse-right-car',at:p(266.1,463.2)},frame:{yaw:-10,pitch:26},state:'Still at the end of Manse Brae.'}
       },
       stages:[
         {
@@ -210,7 +210,7 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Lochnell Street from the right was close.'
+          explain:'Wait: the white car coming along Lochnell Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -307,7 +307,7 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       place:{
         approach:{pause:{kind:'moving',at:p(-439.4,196.2)},frame:{yaw:0,pitch:22},state:'On the A83, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-467.3,194.4)},when:{actor:'a816-mini-car',at:p(-482.8,158.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-467.3,194.4)},when:{actor:'a816-mini-car',at:p(-481.6,196.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-467.3,194.4)},when:{actor:'a816-mini-car',at:p(-487.7,204.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -478,7 +478,7 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       place:{
         approach:{pause:{kind:'moving',at:p(39.9,-4.7)},frame:{yaw:0,pitch:22},state:'On Oban Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(66.6,3.2)},when:{actor:'oban-mini-car',at:p(71.6,31.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(66.6,3.2)},when:{actor:'oban-mini-car',at:p(52.6,1.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(66.6,3.2)},when:{actor:'oban-mini-car',at:p(92.9,2.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -3,7 +3,7 @@ import {useVehicleSet} from '../../src/assets/carSpecs';
 import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
-import {gatherRound} from '../../src/decision/gather';
+import {gatherRound,waysOf} from '../../src/decision/gather';
 import {metresToMeet,samples} from '../../src/decision/gap';
 import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
 import {ownWays} from '../../src/actors/ownWays';
@@ -16,10 +16,12 @@ import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
 import {ALL_ROUTES} from '../../src/decision/routes';
+import {withStops} from '../../src/decision/stopLines';
 import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
 import {Traffic} from '../../src/actors/traffic';
+import {closeRoadEnds} from '../../src/world/roadEnds';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
@@ -42,6 +44,7 @@ export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true
   if(clear)place.kerbClear=kerbClear(route.scene);
   // (Where the route's people walk is kept clear, and people gather round its scenarios: as the app does.)
   const round=gatherRound(ALL_ROUTES.filter(r=>r.scene===route.scene));if(round)place.gather=round;
+  closeRoadEnds(place,waysOf(ALL_ROUTES.filter(r=>r.scene===route.scene)));
   // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)
   settleSpawn(place);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
@@ -66,9 +69,11 @@ function gapBetween(a:Box,b:Box):number{
  * of them buses and two cyclists, as the app has, kept off the junctions in hand).
  */
 /** `skip`: Skip ahead pressed whenever it is offered (as the app does it: the car put there at a standstill, traffic brought in again). */
-export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,route:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
-  const {place,kerb,keepClear,obstacles}=await loadScene(route);
-  const path=decisionPath(place,route,keepClear)!;
+export async function drive(answers:Record<string,string[]>,only:number|null=null,traffic=0,seed?:number,written:DecisionRoute=BRENTWOOD_ROUTE_1,skip=false){
+  const {place,kerb,keepClear,obstacles}=await loadScene(written);
+  const path=decisionPath(place,written,keepClear)!;
+  // (Standing at its lines, as the app has it: nothing more to do where the caller has done it.)
+  const route=withStops(place,written,path);
   const junctions=junctionDiscs(place);
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0};
   const learner=()=>({pose:{position:car.position,heading:car.heading},halfWidth:.9,halfLength:2.15,speed:car.speed});
@@ -168,7 +173,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     }
     {const d=ctl.steer-lastSteer;if(Math.abs(d)>.1){const dir=Math.sign(d);if(steerDir&&dir!==steerDir&&car.speed>2)reversals++;steerDir=dir;lastSteer=ctl.steer}}
     lights.fixedUpdate(DT);
-    for(const a of actors.values()){a.fixedUpdate(DT);const d=Math.hypot(a.pose.position.x-car.position.x,a.pose.position.z-car.position.z);if(a.started&&a.present&&d<closest){closest=d;closestWho=`${a.id} at ${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)})`}}
+    for(const a of actors.values()){a.fixedUpdate(DT);const d=Math.hypot(a.pose.position.x-car.position.x,a.pose.position.z-car.position.z);if(a.started&&a.present&&d<closest){closest=d;closestWho=`${a.id} (${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) at ${t.toFixed(1)} s, the car (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)})`}}
     background?.fixedUpdate(DT);
     // Background traffic: how close it comes to the learner's car and to the route's own road users (boxes).
     const me={x:car.position.x,z:car.position.z,heading:car.heading,halfWidth:.9,halfLength:2.15};

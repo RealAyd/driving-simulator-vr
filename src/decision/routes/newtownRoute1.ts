@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Canal Road, the crossing just ahead.'}},
   'cambrian-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(72.6,222.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Cambrian Way. They are red.'}},
-  'butterfly-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-201.3,321.3)},when:{actor:'butterfly-right-car',at:p(-250.4,362.5)},frame:{yaw:-10,pitch:40,shift:-4},
+  'butterfly-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-220.7,339.3)},when:{actor:'butterfly-right-car',at:p(-250.4,362.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Butterfly Lane.'}}
 };
 
@@ -68,8 +68,8 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-370,z:283,radius:18},{x:-343,z:300,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-380.9,297.5)},frame:{yaw:0,pitch:22},state:'On Park Street, New Church Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-369.7,283.5)},when:{actor:'park-emerge-car',at:p(-342.8,300.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-369.7,283.5)},when:{actor:'park-emerge-car',at:p(-382.5,262.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-369.7,283.5)},when:{actor:'park-emerge-car',at:p(-342.8,300.4)},frame:{yaw:-60,pitch:26},state:'At the end of Park Street, at the edge of New Church Street.'},
+        clear:{pause:{kind:'stop',at:p(-369.7,283.5)},when:{actor:'park-emerge-car',at:p(-382.5,262.9)},frame:{yaw:-10,pitch:26},state:'Still at the end of Park Street.'}
       },
       stages:[
         {
@@ -100,7 +100,7 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along New Church Street from the right was close.'
+          explain:'Wait: the white car coming along New Church Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -471,12 +471,12 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'butterfly-right-car',at:p(-157.9,303.6),delay:0}],
       endAt:p(-244.4,322.5),
       quietUntil:p(-317.7,324.9),
-      quiet:[{x:-201,z:321,radius:14},{x:-250,z:363,radius:22},{x:-158,z:304,radius:16},{x:-280,z:299,radius:36}],
+      quiet:[{x:-221,z:339,radius:14},{x:-250,z:363,radius:22},{x:-158,z:304,radius:16},{x:-280,z:299,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(-180.6,309.7)},frame:{yaw:0,pitch:20},state:'On New Road.'},
-        centre:{pause:{kind:'stop',at:p(-201.3,321.3)},when:{actor:'butterfly-right-car',at:p(-250.4,362.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-220.7,339.3)},when:{actor:'butterfly-right-car',at:p(-250.4,362.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Butterfly Lane.'},
-        clear:{pause:{kind:'stop',at:p(-201.3,321.3)},when:{actor:'butterfly-right-car',at:p(-191.1,301.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-220.7,339.3)},when:{actor:'butterfly-right-car',at:p(-211.7,325.7)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

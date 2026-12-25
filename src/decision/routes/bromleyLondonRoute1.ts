@@ -39,7 +39,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   briefing:'Bromley (London): Burnt Ash Lane and Plaistow Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:60.8,z:-624.9,headingDeg:238},
   through:pts([[-202.4,-305.8],[-23.2,62.6],[224.6,124.5],[395.8,25.0],[562.8,-170.0],[331.2,-105.0],[10.8,86.6],[-197.6,-351.3],[-28.8,-573.4]]),
-  shifts:[{from:p(-134.7,-506.2),to:p(-153.4,-489.6),left:.5},{from:p(-159.8,-43.4),to:p(-156.1,-31.3),left:.5}],
+  shifts:[{from:p(587.6,-199.8),to:p(589.4,-203.2),left:-.6},{from:p(-134.7,-506.2),to:p(-153.4,-489.6),left:.5},{from:p(-159.8,-43.4),to:p(-156.1,-31.3),left:.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'burnt-ash-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BURNT_ASH_PEDESTRIAN)},
@@ -168,7 +168,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(-169.8,-76.0),
       quiet:[{x:-182,z:-114,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-193.7,-170.8)},when:{actor:'burnt-ash-pedestrian',at:p(-180.3,-114.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-191.9,-157.8)},when:{actor:'burnt-ash-pedestrian',at:p(-181.8,-114.2)},frame:{yaw:0,pitch:28},
           state:'On Burnt Ash Lane.'},
         held:{pause:{kind:'stop',at:p(-185.9,-129.6)},when:{actor:'burnt-ash-pedestrian',at:p(-187.0,-112.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -216,7 +216,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(117.9,96.6),
       quiet:[{x:78,z:91,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(20.6,85.3)},when:{actor:'plaistow-pedestrian',at:p(78.5,89.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(33.8,86.7)},when:{actor:'plaistow-pedestrian',at:p(78.3,91.3)},frame:{yaw:0,pitch:28},
           state:'On Plaistow Lane.'},
         held:{pause:{kind:'stop',at:p(62.4,89.3)},when:{actor:'plaistow-pedestrian',at:p(77.6,96.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -264,7 +264,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(457.6,-43.6),
       quiet:[{x:431,z:-14,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(392.4,29.5)},when:{actor:'edward-pedestrian',at:p(429.8,-14.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(401.1,19.5)},when:{actor:'edward-pedestrian',at:p(431.2,-13.6)},frame:{yaw:0,pitch:28},
           state:'On Edward Road.'},
         held:{pause:{kind:'stop',at:p(420.4,-1.8)},when:{actor:'edward-pedestrian',at:p(435.2,-10.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -376,7 +376,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(-179.6,-95.1),
       quiet:[{x:-166,z:-57,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-172.9,-2.8)},when:{actor:'burnt-ash-north-pedestrian',at:p(-167.7,-56.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-168.6,-14)},when:{actor:'burnt-ash-north-pedestrian',at:p(-166.3,-57.4)},frame:{yaw:0,pitch:28},
           state:'On Burnt Ash Lane.'},
         held:{pause:{kind:'stop',at:p(-161.1,-42.4)},when:{actor:'burnt-ash-north-pedestrian',at:p(-161.3,-59.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -424,7 +424,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(-179.7,-438.4),
       quiet:[{x:-191,z:-400,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-199.4,-342.7)},when:{actor:'burnt-ash-hill-pedestrian',at:p(-192.6,-400.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-197.3,-355.8)},when:{actor:'burnt-ash-hill-pedestrian',at:p(-191,-400.1)},frame:{yaw:0,pitch:28},
           state:'On Burnt Ash Lane.'},
         held:{pause:{kind:'stop',at:p(-193.4,-384.3)},when:{actor:'burnt-ash-hill-pedestrian',at:p(-185.7,-399.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

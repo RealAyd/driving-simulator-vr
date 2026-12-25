@@ -29,6 +29,10 @@ import {pathToFileURL} from 'node:url';
 import {engine,cumOf,at,project,dist,roadAt,hdg,sceneFeatures} from './draft/lib.mjs';
 
 const r0=Math.round,wrap=d=>((d+540)%360)-180,one=d=>((d%360)+360)%360;
+/** "St Isan Road" on the sign is "Saint Isan Road" on the map. */
+const saint=t=>t.replace(/\bSaint\b/g,'St');
+/** How many junctions a direction covers before the one asked about ("… turn right, then at the traffic lights …"). */
+const stepsBefore=t=>(t.match(/,? then |[.?!] +(?=[A-Z])/g)??[]).length;
 const short=t=>(t??'').replace(/\s+/g,' ').trim();
 const ROAD=/((?:(?:the )?[A-Z][\w'’.-]*\s+)+(?:Road|Street|Lane|Avenue|Way|Drive|Close|Crescent|Terrace|Place|Hill|Grove|Gardens|Parade|Walk|Bank|Brae|Row|Square|Bypass|Broadway|Boulevard|Embankment|Causeway|Park|View|Court|Rise|Mews|Green|Gate|Side|Loan|Wynd)|(?:the )?[AB]\d{1,4})\b/g;
 /** Said at least this long before the question (seconds at the road's limit); an earlier place is looked for this far back (metres). */
@@ -103,18 +107,22 @@ export function wordChecks(E,route,place,path,mouths,app){
     const asks=c.stages[0].accepted[0]??[],signal=asks.includes('signal-right')?'right':asks.includes('signal-left')?'left':null;
     const round=/roundabout/i.test(`${said} ${c.title}`),lights=F.stops.some(q=>{const o=project(path,cum,q,Math.max(0,line-8),line+30);return o&&o.d<9&&Math.abs(wrap(q.heading-head(o.s)))<50});
     // The turn: where the way bends most, just past where the car waits.
-    let turnAt=line,turn=0;for(let s=Math.max(0,line-4);s<Math.min(end,Math.max(line+32,(w.end??0)));s+=1.5){const t=turned(s);if(Math.abs(t)>Math.abs(turn)){turn=t;turnAt=s}}
-    const goes=wrap(head(Math.min(end,turnAt+16))-head(Math.max(0,line-8)));
+    // (The first one: the car may turn again just after.)
+    let turnAt=line,turn=0;for(let s=Math.max(0,line-4);s<Math.min(end,Math.max(line+32,(w.end??0)));s+=1.5){const t=turned(s);if(Math.abs(turn)>40&&s-turnAt>12)break;if(Math.abs(t)>Math.abs(turn)){turn=t;turnAt=s}}
+    const goes=wrap(head(Math.min(end,turnAt+16))-head(Math.abs(wrap(head(line)-head(Math.max(0,line-8))))>40?line:Math.max(0,line-8)));
 
     // The signal, against the way the car goes.
-    if(round&&!pull&&!moving){
+    if(round&&!pull&&!moving&&!walk){
       const r=through(line-6,Math.max(line+45,(w.end??line)+5))[0];
       if(r){
         const a=at(path,cum,r.from-7),b=at(path,cum,r.to+7),exit=one(hdg(b.x-r.g.x,b.z-r.g.z)-hdg(a.x-r.g.x,a.z-r.g.z)),off=exit<20?exit+180:exit-180;
-        if(signal===null&&off>PAST)flag('signal',`marked as going ahead, but the exit is ${r0(off)}° past straight ahead: signal right`);
-        if(signal===null&&off<-BEFORE)flag('signal',`no signal asked, but the exit is to the left (${r0(-off)}° short of straight ahead)`);
-        if(signal==='right'&&off<15)flag('signal',`right signal asked, but the exit is ${off<0?`${r0(-off)}° short of`:`only ${r0(off)}° past`} straight ahead`);
-        if(signal==='left'&&off>0)flag('signal',`left signal asked, but the exit is ${r0(off)}° past straight ahead`);
+        // (And the way the road out goes, against the road in: an exit that sits near the top of the ring can lead off to the
+        // side, and one off the top can carry straight on. Only where both say so is the signal wrong.)
+        const out=wrap(head(Math.min(end,r.to+18))-head(Math.max(0,r.from-18)));
+        if(signal===null&&off>PAST&&out>PAST)flag('signal',`marked as going ahead, but the exit is ${r0(off)}° past straight ahead: signal right`);
+        if(signal===null&&off<-BEFORE&&out<-BEFORE)flag('signal',`no signal asked, but the exit is to the left (${r0(-off)}° short of straight ahead)`);
+        if(signal==='right'&&off<15&&out<25)flag('signal',`right signal asked, but the exit is ${off<0?`${r0(-off)}° short of`:`only ${r0(off)}° past`} straight ahead`);
+        if(signal==='left'&&off>0&&out>0)flag('signal',`left signal asked, but the exit is ${r0(off)}° past straight ahead`);
       }
     }else if(!pull&&!moving&&!walk&&stops.length){
       if(signal==='right'&&goes<15)flag('signal',`right signal asked, but the car goes ${goes<-20?`left (${r0(-goes)}°)`:'ahead'}`);
@@ -125,9 +133,11 @@ export function wordChecks(E,route,place,path,mouths,app){
     // The direction: in good time, and not before a junction it could be taken for.
     if(n>0&&said&&!moving){
       const last=where[n-1].end??0,gap=first-w.said;
-      const between=[...through(w.said+3,first-3).filter(r=>r.to<line-3).map(r=>({s:r.to,what:r.g.mini?'a mini-roundabout':'a roundabout'}))];
-      for(let s=w.said+8;s<Math.min(first,line-14);s+=3){const t=turned(s);if(Math.abs(t)>50&&!between.some(b=>Math.abs(b.s-s)<30)&&mouths.some(m=>dist(m.at,at(path,cum,s))<14))between.push({s:s+9,what:`a ${r0(Math.abs(t))}° turn ${t>0?'right':'left'}`})}
-      for(const b of between)flag('before',`"${said}" is said ${r0(b.s-w.said)} m before ${b.what} that is not the one meant`,b.s+6<first-20?spot(b.s+4):undefined);
+      const rings=through(w.said+3,first-3).filter(r=>r.to<line-3),between=[...rings.map(r=>({s:r.to,what:r.g.mini?'a mini-roundabout':'a roundabout'}))];
+      for(let s=w.said+8;s<Math.min(first,line-14);s+=3){const t=turned(s);if(Math.abs(t)>50&&!between.some(b=>Math.abs(b.s-s)<30)&&!rings.some(r=>s>r.from-12&&s<r.to+18)&&mouths.some(m=>dist(m.at,at(path,cum,s))<14))between.push({s:s+9,what:`a ${r0(Math.abs(t))}° turn ${t>0?'right':'left'}`})}
+      // (A direction in two parts is meant for the first of them; and someone stepping out past a junction is met after the turn
+      // the direction was for.)
+      for(const b of between.sort((a,b)=>a.s-b.s).slice(stepsBefore(said)+(walk&&/exit|turn|next road/i.test(said)?1:0)))flag('before',`"${said}" is said ${r0(b.s-w.said)} m before ${b.what} that is not the one meant`,b.s+6<first-20?spot(b.s+4):undefined);
       if(gap<(pull||/follow the road ahead/i.test(said)?PLAIN:HEARD*limit)&&!walk&&!between.length){
         const early=Math.max(last+2,first-EARLIER);let to=null;
         // (No earlier than the last junction on the way there.)
@@ -137,11 +147,11 @@ export function wordChecks(E,route,place,path,mouths,app){
     }
 
     // Where it waits.
-    if(/emerg|leaving/i.test(c.title)&&!round&&!lights&&stops.length&&!/moving|crossing/i.test(c.title)){
-      const q=at(path,cum,line),mine=mouths.some(m=>dist(m.at,q)<11&&Math.abs(wrap(m.heading-head(line)))<55);
+    if(/emerg|leaving/i.test(c.title)&&!round&&!lights&&stops.length&&!/moving|crossing/i.test(c.title)&&!c.stages.some(s=>s.rules.some(r=>r.id==='turned-across'))){
+      const q=at(path,cum,line),mine=mouths.some(m=>{const o=project(path,cum,m.at,Math.max(0,line-3),line+30);return dist(m.at,q)<11&&Math.abs(wrap(m.heading-head(line)))<55||!!o&&o.d<4.5&&Math.abs(wrap(m.heading-head(o.s-3)))<55});
       if(!mine){const theirs=mouths.filter(m=>dist(m.at,q)<30).map(m=>named(m.road)).filter(Boolean);flag('line',`waits at a give way line, but its road has none there${theirs.length?` (${[...new Set(theirs)].join(', ')} has)`:''}`)}
     }
-    if(signal==='right'&&!round&&stops.length&&goes>30&&!/emerg|leaving|lights/i.test(c.title)){
+    if(signal==='right'&&!round&&!moving&&stops.length&&goes>30&&!/emerg|leaving|lights/i.test(c.title)){
       let s=line;while(s<line+45&&Math.abs(wrap(head(s,2)-head(line,2)))<12)s+=1;
       if(s-line>TURN_SHORT)flag('short',`waits to turn right ${r0(s-line)} m short of where it turns`,spot(s-7));
     }
@@ -153,11 +163,11 @@ export function wordChecks(E,route,place,path,mouths,app){
     // Who a wait is about: coming, and near enough to wait for; and out of the way when the answer is to go.
     for(const st of c.stages){
       const pl=c.place[st.id],who=pl.when&&route.actors.find(a=>a.id===pl.when.actor);if(!who||pl.pause.kind!=='stop')continue;
-      const s=w[st.id],way=app.samples(path,s,s+45),wc=cumOf(who.path),is=project(who.path,wc,pl.when.at)?.s??0,foot=who.kind==='pedestrian';
+      const s=w[st.id],Q0=at(path,cum,s),way=app.samples(path,s,s+45),wc=cumOf(who.path),is=project(who.path,wc,pl.when.at)?.s??0,foot=who.kind==='pedestrian';
       if(st.safe==='wait'&&!foot){
         const m=app.metresToMeet(way,who.path,is);
-        if(m===null)flag('never',`${st.id}: the car waits for the ${who.name}, which never comes near its way${app.metresToMeet(way,who.path,0)===null?'':', or is past it by then'}`);
-        else if(!lights&&!round&&!moving&&!pull&&!walk){
+        if(m===null&&!(moving&&project(who.path,wc,Q0,is)?.d<4))flag('never',`${st.id}: the car waits for the ${who.name}, which never comes near its way${app.metresToMeet(way,who.path,0)===null?'':', or is past it by then'}`);
+        else if(m!==null&&!lights&&!round&&!moving&&!pull&&!walk){
           const t=NEARER*m/who.speed,kind=/emerg|leaving/i.test(c.title)?(signal??'right'):signal==='right'?'across':null;
           if(kind&&t>TIME[kind])flag('time',`${st.id}: the car waits for the ${who.name}, ${(m/who.speed).toFixed(1)} s away (${t.toFixed(1)} s once brought nearer): time to go`);
         }
@@ -175,7 +185,9 @@ export function wordChecks(E,route,place,path,mouths,app){
       for(let s=1;s<wc.at(-1)-1&&run<10;s+=2){
         const q=at(a.path,wc,s),r=roadOn(q);
         const o=r?.oneway?project(r.centreline,cumOf(r.centreline),q):null,k=o?at(r.centreline,cumOf(r.centreline),o.s):null;
-        if(k&&o.d<half(r)-.4&&Math.abs(wrap(hdg(k.dx,k.dz)-hdg(q.dx,q.dz)))>130){run+=2;on=r}else run=0;
+        // (Not where the two halves of a road come together, and it is on its own.)
+        const own=k&&place.roads.some(x=>{if(x===r||!x.oneway)return false;const c=cumOf(x.centreline),u=project(x.centreline,c,q);if(!u||u.d>half(x))return false;const v=at(x.centreline,c,u.s);return Math.abs(wrap(hdg(v.dx,v.dz)-hdg(q.dx,q.dz)))<40});
+        if(k&&!own&&o.d<half(r)-.4&&Math.abs(wrap(hdg(k.dx,k.dz)-hdg(q.dx,q.dz)))>130){run+=2;on=r}else run=0;
       }
       if(run>=10)flag('one-way',`the ${a.name} drives against ${named(on)??'a one-way road'}`);
     }
@@ -197,10 +209,11 @@ export function wordChecks(E,route,place,path,mouths,app){
     // The words about who is there.
     for(const st of c.stages){
       const pl=c.place[st.id],who=pl.when&&route.actors.find(a=>a.id===pl.when.actor);if(!who||who.kind==='pedestrian')continue;
-      const words=short(`${pl.state} ${st.explain} ${st.rules.map(r=>r.fault?.message??'').join(' ')}`),wc=cumOf(who.path),is=project(who.path,wc,pl.when.at).s;
-      const roads=new Set();for(let s=Math.max(0,is-45);s<=Math.min(wc.at(-1),is+12);s+=6){const r=named(roadOn(at(who.path,wc,s)));if(r)roads.add(r)}
+      // (What is said of them by name: not where to look, nor that nothing more was coming.)
+      const words=[pl.state,st.explain,...st.rules.map(r=>r.fault?.message??'')].flatMap(t=>short(t).split(/(?<=[.:;]) /)).filter(t=>t.includes(who.name.split(' ').at(-1))).map(t=>t.replace(/(?:nothing|no one|nobody).*$/i,'')).join(' '),wc=cumOf(who.path),is=project(who.path,wc,pl.when.at).s;
+      const roads=new Set();for(let s=Math.max(0,is-75);s<=Math.min(wc.at(-1),is+12);s+=6){const o=roadOn(at(who.path,wc,s)),r=named(o),ref=/^([ab]\d{1,4})-/.exec(o?.id??'')?.[1];if(r)roads.add(saint(r));if(ref)roads.add(ref.toUpperCase())}
       for(const m of words.matchAll(new RegExp(`(?:coming|came|come) (?:along|down|up) (?:the )?${ROAD.source}`,'g'))){
-        const said=m[1].replace(/^the /,'');if(roads.has(said)||!roads.size||[...roads].some(r=>r.includes(said)||said.includes(r)))continue;
+        const said=saint(m[1].replace(/^the /,''));if(roads.has(said)||!roads.size||[...roads].some(r=>r.includes(said)||said.includes(r)))continue;
         flag('road',`${st.id}: the words have the ${who.name} on ${said}; it is on ${[...roads].join(', ')}`);break;
       }
       if(st.safe==='wait'&&c.place[st.id].pause.kind==='stop'){

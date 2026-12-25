@@ -396,7 +396,7 @@
         "terraced1, 2, 3, 5, 6, 8 (shapes) with finishes 1a 1b 1c 2b 2c 3b 3c 5a 5b 5c 6a 8b"
       ],
       "storage": "private",
-      "notes": "Houses drawn in place of the app's own wherever a home's plot is a plain rectangle (src/world/houseModels.ts). Not used: terraced4 and 7, the two corner houses, the normal maps. A phone loads six finishes with 512 px pictures. Shipped only inside sealed packs (terraces.pack, terraces-lite.pack): see docs/assets/LICENSED-PACKS.md."
+      "notes": "Houses drawn in place of the app's own wherever a home's plot is a plain rectangle (src/world/houseModels.ts). Not used: terraced4 and 7, the two corner houses, the normal maps. A phone loads six finishes with 512 px pictures. The white house's (terrace-6a) green window surrounds are repainted as pale stone (build-terraces.mjs, stoneTrim). Shipped only inside sealed packs (terraces.pack, terraces-lite.pack): see docs/assets/LICENSED-PACKS.md."
     },
     {
       "id": "sketchfab-patrakeevasveta-old-red-bicycle",

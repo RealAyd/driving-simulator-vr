@@ -256,7 +256,7 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Mini-roundabout, right turn',
       where:'Duke Street at the Victoria Road mini-roundabout, right on to Victoria Road',
-      instruction:'At the mini-roundabout, turn right, please.',
+      instruction:'At the first mini-roundabout, turn left. At the second, turn right, please.',
       instructAt:p(125.9,-312.7),
       // (Set going as the car comes up Victoria Road South, so it is there whatever held the car up at the crossing on the way.)
       starts:[{actor:'mini-car',at:p(125.9,-312.7),delay:0}],

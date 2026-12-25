@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Prince\'s Street, at the edge of High Street.'}},
   'millknowe-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-425.5,-618.7)},when:{actor:'millknowe-left-car',at:p(-436.6,-647.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Dalaruan Street, at the edge of Millknowe Road.'}},
-  'quay-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(86.0,100.4)},when:{actor:'quay-roundabout-car',at:p(64.5,109.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'quay-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(85.8,99.4)},when:{actor:'quay-roundabout-car',at:p(64.5,109.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -300,7 +300,7 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-145.2,-493.8),
       quiet:[{x:-112,z:-478,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-66.7,-456.2)},when:{actor:'dalaruan-pedestrian',at:p(-112.3,-476.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-71.3,-458.4)},when:{actor:'dalaruan-pedestrian',at:p(-111.5,-478.4)},frame:{yaw:0,pitch:28},
           state:'On Dalaruan Street.'},
         held:{pause:{kind:'stop',at:p(-97.2,-471.2)},when:{actor:'dalaruan-pedestrian',at:p(-109.4,-483.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -412,7 +412,7 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-302.7,-216.7),
       quiet:[{x:-323,z:-248,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-349.7,-290.0)},when:{actor:'millknowe-pedestrian',at:p(-321.2,-248.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-346.8,-285.5)},when:{actor:'millknowe-pedestrian',at:p(-322.7,-247.8)},frame:{yaw:0,pitch:28},
           state:'On Millknowe Road.'},
         held:{pause:{kind:'stop',at:p(-331.3,-261.3)},when:{actor:'millknowe-pedestrian',at:p(-327.1,-245.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -462,8 +462,8 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:68,z:124,radius:29},{x:75,z:86,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(66.9,80.4)},frame:{yaw:0,pitch:22},state:'On Kinloch Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(86.0,100.4)},when:{actor:'quay-roundabout-car',at:p(64.5,109.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(86.0,100.4)},when:{actor:'quay-roundabout-car',at:p(89.4,122.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(85.8,99.4)},when:{actor:'quay-roundabout-car',at:p(64.5,109.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(85.8,99.4)},when:{actor:'quay-roundabout-car',at:p(89.4,122.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

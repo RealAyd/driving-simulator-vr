@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'mobbs-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.0,-10.0)},when:{actor:'mobbs-right-car',at:p(40.5,-26.9)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of the way out of the test centre, at the edge of Mobbs Way.'}},
-  'gorleston-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(213.9,-263.7)},lights:'red',when:{actor:'gorleston-crossing-pedestrian',at:p(206.0,-309.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'gorleston-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(213.9,-263.7)},lights:'red',when:{actor:'gorleston-crossing-pedestrian',at:p(209.5,-309)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Gorleston Road, the crossing just ahead.'}},
   'hall-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(286.3,-616.8)},when:{actor:'hall-lane-roundabout-car',at:p(311.1,-625.4)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
@@ -49,7 +49,7 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   briefing:'Lowestoft: Gorleston Road and Millennium Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:25.5,z:55.2,headingDeg:346},
   through:pts([[100,-45],[215,-200],[290,-590],[574,-680],[850,-400],[790,-389],[726,-426],[594,-299],[300,-272],[214,-200],[100,-45],[15,7],[25,45]]),
-  shifts:[{from:p(217.6,-256.4),to:p(218.0,-249.4),left:0.35},{from:p(771.7,-265.4),to:p(772.9,-290.3),left:.5}],
+  shifts:[{from:p(15.6,-18.5),to:p(12.1,-16.6),left:-.6},{from:p(217.6,-256.4),to:p(218.0,-249.4),left:0.35},{from:p(771.7,-265.4),to:p(772.9,-290.3),left:.5}],
   actors:[
     {id:'mobbs-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MOBBS_RIGHT_CAR)},
     {id:'gorleston-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GORLESTON_CROSSING_PEDESTRIAN)},

@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'padgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(792.3,251.6)},when:{actor:'mini-car',at:p(778.8,270.2)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'orford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(9.8,854)},when:{actor:'oncoming-car',at:p(-9.7,871.1)},frame:{yaw:0,pitch:32,shift:-4},
+  'orford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(7.3,856.3)},when:{actor:'oncoming-car',at:p(-9.7,871.1)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction to turn right on to Orford Road. The lights are green.'}},
   // (At the line: the roundabout's island hides the traffic coming round until there.)
   'hilden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-253.5,292.8)},when:{actor:'ring-car',at:p(-242.1,294.9)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -64,7 +64,9 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Wide of the kerb on the corner out of the test centre's way out; pulled in to the kerb on Capesthorne Road, past Barrow Avenue (no cars parked along this stretch: room for the
   // cyclist to pass); and waiting to turn right at the Orford Road lights a little left of the middle of the road, clear
   // of the grey car going straight over.
-  shifts:[{from:p(-527.8,-234.7),to:p(-524.1,-235.5),left:-.8},{from:p(-128.2,-484.5),to:p(-112.5,-496.8),left:.35},{from:p(13.4,849.1),to:p(9.4,853.6),left:.6}],
+  shifts:[{from:p(-527.8,-234.7),to:p(-524.1,-235.5),left:-.8},{from:p(-128.2,-484.5),to:p(-112.5,-496.8),left:.35},{from:p(13.4,849.1),to:p(9.4,853.6),left:.6},
+    // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
+    {from:p(-584.5,-84.7),to:p(-586.5,-86.7),left:-.6}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},
     // Along Capesthorne Road from behind the car at the kerb, past it, and on towards Avery Close.
@@ -403,9 +405,9 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:5,z:858,radius:20},{x:-25,z:880,radius:28},{x:-30,z:836,radius:22},{x:24,z:874,radius:16},{x:30,z:815,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(28,822.9)},frame:{yaw:0,pitch:20},state:'Approaching the Orford Road lights on green.'},
-        centre:{pause:{kind:'stop',at:p(9.8,854)},when:{actor:'oncoming-car',at:p(-9.7,871.1)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(7.3,856.3)},when:{actor:'oncoming-car',at:p(-9.7,871.1)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right.'},
-        clear:{pause:{kind:'stop',at:p(9.8,854)},when:{actor:'oncoming-car',at:p(21.9,827)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(7.3,856.3)},when:{actor:'oncoming-car',at:p(21.9,827)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction. The lights are green.'}
       },
       stages:[
@@ -425,7 +427,7 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

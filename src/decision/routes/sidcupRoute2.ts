@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'ruxley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(570.8,-218.8)},when:{actor:'ruxley-car',at:p(588.8,-198.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Ruxley Corner roundabout.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
-  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(297,-437.3)},when:{actor:'oncoming-car',at:p(250.2,-469.3)},frame:{yaw:0,pitch:40,shift:-4},
+  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(289.6,-444.2)},when:{actor:'oncoming-car',at:p(250.2,-469.3)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Maidstone Road to turn right into the test centre.'}}
 };
 
@@ -545,9 +545,9 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:292,z:-445,radius:20},{x:258,z:-465,radius:26},{x:222,z:-483,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(314.6,-419.6)},frame:{yaw:0,pitch:20},state:'On Maidstone Road at 30 mph, the test centre\'s way in ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(297,-437.3)},when:{actor:'oncoming-car',at:p(250.2,-469.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(289.6,-444.2)},when:{actor:'oncoming-car',at:p(250.2,-469.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
-        clear:{pause:{kind:'stop',at:p(297,-437.3)},when:{actor:'oncoming-car',at:p(317.1,-422.1)},frame:{yaw:-30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(289.6,-444.2)},when:{actor:'oncoming-car',at:p(317.1,-422.1)},frame:{yaw:-30,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

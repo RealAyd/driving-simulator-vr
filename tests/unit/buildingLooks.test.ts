@@ -4,11 +4,12 @@ import {layoutTownscape,type TownBuilding} from '../../src/world/townscape';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import {planChurch} from '../../src/world/churches';
 import {buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../src/world/streetscapeMesh';
-import {CAR_MODELS,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
+import {CAR_MODELS,fewerParked,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
 import {shopfrontVariant} from '../../src/assets/ukShopfronts';
 import {REGIONS,type RegionName} from '../../src/world/sceneryTextures';
 import {areaOf,insidePolygon} from '../../src/world/roadGeometry';
 import {convexPieces,sharedArea} from '../../src/world/polygons';
+import {layoutSignage} from '../../src/world/signage';
 import {locationFromMap} from '../../src/generator/area';
 import landmarks from '../../content/landmarks.json';
 
@@ -222,5 +223,245 @@ describe('the area builder (buildCentre.js)',()=>{
     expect(use({building:'yes',man_made:'chimney',height:'60'})).toMatchObject({use:'structure',structure:'chimney',height:60});
     expect(use({building:'yes',historic:'castle'})).toMatchObject({use:'structure',structure:'masonry'});
     expect(use({building:'yes',historic:'memorial',name:'Memorial Hall'}).use).toBe('other');
+  });
+
+  it('keeps a crossing near the end of a road that only carries on there, and drops one in a junction',()=>{
+    const at=(x:number,z:number)=>`lat="${51.5-z/111320}" lon="${x/(111320*Math.cos(51.5*Math.PI/180))}"`;
+    const crossings=(where:number,side:boolean)=>{
+      const nodes=[[-100,0],[0,0],[100,0],[0,80]].map(([x,z],i)=>`<node id="${i+1}" ${at(x!,z!)}/>`).join('');
+      const way=(id:number,refs:number[],name:string)=>`<way id="${id}">${refs.map(n=>`<nd ref="${n}"/>`).join('')}<tag k="highway" v="tertiary"/><tag k="name" v="${name}"/></way>`;
+      const xml=`<osm>${nodes}<node id="9" ${at(where,0)}><tag k="highway" v="crossing"/><tag k="crossing" v="traffic_signals"/></node>
+        ${way(1,[1,2],'Mill Lane')}${way(2,[2,9,3],'Mill Lane')}${side?way(3,[2,4],'Hill Road'):''}</osm>`;
+      return (locationFromMap({label:'Test',lat:51.5,lon:0},xml,180).location as {crossings:{id:string;roadId:string;along:number}[]}).crossings;
+    };
+    expect(crossings(1,false)).toMatchObject([{id:'signal-9',roadId:'mill-lane-2',along:1}]);
+    expect(crossings(1,true)).toEqual([]);
+    expect(crossings(40,true)).toHaveLength(1);
+  });
+});
+
+const windowsOn=(t:TownBuilding,i:number)=>{
+  const w=t.walls[i]!,g=buildingGeometry(t).detail;
+  return facesOf(g,'window').filter(q=>q.every(p=>Math.abs((p[0]!-w.a.x)*w.out.x+(p[2]!-w.a.z)*w.out.z)<.1)).map(q=>Math.min(...q.map(p=>p[1]!)));
+};
+describe('windows',()=>{
+  it('a wall of two metres or more has one on every floor',()=>{
+    for(const wide of [2,2.6,3.5]){
+      const t=drawn(place([{id:'narrow',use:'other',levels:3,height:9.6,footprint:box(0,wide,-14,-5)}]))[0]!;
+      for(const i of [0,2]){const sills=windowsOn(t,i);expect(new Set(sills.map(y=>y.toFixed(1))).size,`${wide} m`).toBe(3)}
+    }
+  });
+  it('a block of three storeys has them on every side, however far off; a low one and a thin tower do not',()=>{
+    const far=(over:Partial<Building>)=>drawn(place([{id:'far',use:'civic',detail:'low',footprint:box(0,40,-120,-90),...over}]))[0]!;
+    const seen=(t:TownBuilding)=>t.walls.filter((_,i)=>windowsOn(t,i).length>0).length;
+    expect(seen(far({levels:4,height:12.6}))).toBe(4);
+    expect(seen(far({levels:2,height:6.6}))).toBe(0);
+    expect(seen(far({levels:9,height:28,footprint:box(0,6,-96,-90)}))).toBe(0);
+  });
+  it('a hotel or an old mill with a restaurant in it is no shed: storeys of windows over its way in, and its name',()=>{
+    const l=place([{id:'mill',use:'shop',name:'The Village Hotel',levels:5,height:15.6,heightSource:'map-levels',footprint:box(0,40,-60,-30)}]),t=drawn(l)[0]!;
+    expect(t.store).toBeUndefined();expect(t.entrance).toBe(true);expect(t.palette.startsWith('sheet')).toBe(false);
+    const front=t.walls.findIndex(w=>w.front);
+    expect(new Set(windowsOn(t,front).map(y=>y.toFixed(1))).size).toBe(5);
+    expect(layoutSignage(l,layoutTownscape(l)).panels.some(p=>p.id==='board-mill')).toBe(true);
+    // (Nor behind the way in and the name over it.)
+    expect(facesOf(buildingGeometry(t).detail,'window').some(q=>q.every(p=>Math.abs(p[0]!-20)<3&&p[1]!<5.5&&p[2]!>-31))).toBe(false);
+  });
+});
+
+describe('shop windows along a street',()=>{
+  const row=(over:(i:number)=>Partial<Building>)=>drawn(place(Array.from({length:20},(_,i)=>({id:`shop-${i}`,use:'shop' as const,footprint:box(i*6,i*6+6,-15,-5),...over(i)}))));
+  const look=(w:{display:string;flip:boolean;light:number})=>`${w.display} ${w.flip} ${w.light}`;
+  it('no two neighbours are alike, and nobody knows their trade: they show different things',()=>{
+    const shops=row(()=>({}));
+    shops.forEach((t,i)=>{const n=shops[i+1];if(n)expect(t.windows!.some(a=>n.windows!.some(b=>a.display===b.display)),t.id).toBe(false)});
+    expect(new Set(shops.flatMap(t=>t.windows!.map(w=>w.display))).size).toBeGreaterThan(5);
+    const same=row(()=>({name:'Lush Hair Studio'}));
+    same.forEach((t,i)=>{const n=same[i+1];if(n)expect(look(t.windows![0]!)).not.toBe(look(n.windows![0]!))});
+  });
+  it('show what the business sells',()=>{
+    for(const [name,business,kind] of [['Lush Hair Studio',undefined,'salon'],['Bella',"hairdresser",'salon'],['mydentist',undefined,'office'],['Boots',undefined,'shelves'],['The Flower Shop',undefined,'produce'],['Vodafone',undefined,'screens']] as const)
+      expect(row(()=>({name,...(business?{business}:{})}))[3]!.windows![0]!.display,name).toBe(kind);
+  });
+});
+
+it('a chain\'s window is its trade\'s, whatever its building is called; lit after dark, it shows what is in it',()=>{
+  const t=drawn(place([{id:'s',use:'shop',name:'Market House',brand:'Starbucks',footprint:box(0,11,-15,-5)}]))[0]!;
+  expect(t.windows![0]!.display).toBe('cafe');
+  let lit=0;
+  for(let i=0;i<8;i++)lit+=facesOf(buildingGeometry({...t,id:`s${i}`}).lights,'cafe').length;
+  expect(lit).toBeGreaterThan(8);
+});
+
+it('a drawn home under a pitched roof has a chimney',()=>{
+  const t=drawn(place([{id:'home',roof:'pitched',footprint:box(0,9,-20,-10)}]))[0]!,g=buildingGeometry(t);
+  expect(Math.max(...heights(g.brick))).toBeGreaterThan(Math.max(...heights(g.roof))+.8);
+});
+
+it('a bus stop mapped out in the pavement stands behind the kerb',()=>{
+  const l=place([],{furniture:[{kind:'bus-stop',position:{x:0,z:-4.4},facingDeg:180,shelter:false}]});
+  expect(Math.abs(layoutTownscape(l)!.town!.busStops[0]!.z)).toBeCloseTo(3.45,2);
+});
+
+it('a small shed among homes is brick, not steel',()=>{
+  expect(drawn(place([{id:'osm-955371558',use:'utility',levels:1,height:3.6,footprint:box(0,12,-15,-10)}]))[0]!.palette).toMatch(/brick/);
+});
+
+describe('parked cars and what is built on a drive',()=>{
+  const corners=(c:{model:CarModelId;x:number;z:number;heading:number})=>{
+    const s=parkedSize(CAR_MODELS[c.model]),f={x:Math.sin(c.heading),z:-Math.cos(c.heading)};
+    return [-.5,0,.5].flatMap(i=>[-.45,0,.45].map(j=>({x:c.x+f.x*i*s.length-f.z*j*s.width,z:c.z+f.z*i*s.length+f.x*j*s.width})));
+  };
+  it('a drive runs up to the house with nothing of it, nor of next door, in the way',()=>{
+    // Pairs of homes, each with a wing mapped by itself in front of one end or the other, or a shed of next door's.
+    const homes=Array.from({length:14},(_,i)=>({id:`home-${i}`,footprint:box(-170+i*24,-154+i*24,-26,-15)}));
+    const wings=homes.flatMap((_,i)=>i%3===2?[]:[{id:`home-${i}-b`,use:'utility' as const,levels:1,height:2.6,footprint:i%3?box(-170+i*24,-167.6+i*24,-15,-12.2):box(-156.6+i*24,-151+i*24,-13,-10)}]);
+    const l=place([...homes,...wings]);
+    const out=layoutTownscape(l)!,cars=out.cars.filter(c=>c.id.startsWith('drive-car'));
+    expect(cars.length).toBeGreaterThan(2);
+    for(const c of cars)for(const p of corners(c))expect(l.buildings.find(b=>insidePolygon(p,b.footprint))?.id,`${c.id} at ${p.x.toFixed(1)},${p.z.toFixed(1)}`).toBeUndefined();
+    for(const d of out.pads.filter(p=>p.kind==='drive')){
+      const [a,b,,w]=d.corners as [Vec2,Vec2,Vec2,Vec2];
+      for(let k=.1;k<.95;k+=.1)for(const m of [.05,.5,.95]){const p={x:a.x+(w.x-a.x)*k+(b.x-a.x)*m,z:a.z+(w.z-a.z)*k+(b.z-a.z)*m};expect(l.buildings.some(b=>insidePolygon(p,b.footprint)),`drive at ${p.x.toFixed(1)},${p.z.toFixed(1)}`).toBe(false)}
+    }
+  });
+});
+
+describe('a garden wall',()=>{
+  it('never runs across the front of a shop or a wing that stands before the house',()=>{
+    const homes=Array.from({length:14},(_,i)=>({id:`behind-${i}`,footprint:box(-170+i*24,-154+i*24,-26,-17)}));
+    const shops=homes.map((_,i)=>({id:`before-${i}`,use:'shop' as const,footprint:box(-166+i*24,-158+i*24,-14,-9)}));
+    const strips=(b:Rough[])=>layoutTownscape(place(b))!.strips,crosses=(s:{a:Vec2;b:Vec2})=>homes.some((_,i)=>Math.min(s.a.x,s.b.x)<-159.5+i*24&&Math.max(s.a.x,s.b.x)>-164.5+i*24);
+    expect(strips(homes).some(crosses)).toBe(true);
+    const left=strips([...homes,...shops]);
+    expect(left.length).toBeGreaterThan(0);expect(left.filter(crosses)).toEqual([]);
+  });
+});
+
+describe('garden sheds and garages',()=>{
+  it('are no taller than one, whatever was measured over them',()=>{
+    const shed=(id:string,side:number,more:Partial<Building>={})=>({id,use:'utility' as const,levels:1,height:10.9,heightSource:'reference-estimated' as const,footprint:box(0,side,-30-side,-30),...more});
+    const tall=(b:Rough)=>righted([b])[0]!.height;
+    expect(tall(shed('garden',4.4))).toBe(3.2);
+    expect(tall(shed('workshop',11))).toBe(6);
+    expect(tall(shed('low',4.4,{height:2.6}))).toBe(2.6);
+    // What the map says itself, what has a name, and what is large enough to be that tall.
+    expect(tall(shed('said',4.4,{heightSource:'map-levels'}))).toBe(10.9);
+    expect(tall(shed('named',4.4,{name:'Practice tower'}))).toBe(10.9);
+    expect(tall(shed('works',30))).toBe(10.9);
+  });
+});
+
+/** The triangles of some faces that lie flat and face up, as outlines on the ground, with their height. */
+const flatFaces=(g:Geometry)=>{
+  const out:Array<{y:number;ring:Vec2[]}>=[];
+  for(let i=0;i<g.indices.length;i+=3){
+    const v=[0,1,2].map(k=>g.indices[i+k]!);
+    if(v.every(k=>g.normals[k*3+1]!>.99))out.push({y:g.positions[v[0]!*3+1]!,ring:v.map(k=>({x:g.positions[k*3]!,z:g.positions[k*3+2]!}))});
+  }
+  return out;
+};
+describe('the foot of a shop door',()=>{
+  it('is a step over the ground and the pavement, not the grass outside',()=>{
+    const width=16.5,t=drawn(place([{id:'step',use:'shop',footprint:box(0,width,-15,-5)}]))[0]!,w=t.walls.find(w=>w.shopfront)!,low=flatFaces(buildingGeometry(t).detail).filter(f=>f.y<.5);
+    for(let k=0;k<3;k++){
+      const v=shopfrontVariant(t.id,k,width/3),s=v.doorSide==='left'?k*width/3+.85:(k+1)*width/3-.85,p={x:w.a.x+Math.sign(w.b.x-w.a.x)*s+.01,z:-5-v.recess/3};
+      const floor=low.filter(f=>insidePolygon(p,f.ring));
+      expect(floor,`door ${k}`).toHaveLength(1);
+      expect(floor[0]!.y).toBeGreaterThan(.12);expect(floor[0]!.y).toBeLessThan(.2);
+    }
+  });
+});
+
+describe('a row of homes that is no plain rectangle',()=>{
+  const l=[{x:0,z:-40},{x:36,z:-40},{x:36,z:-11},{x:27,z:-11},{x:27,z:-31},{x:0,z:-31}];
+  it('has a slate or tiled roof, sloping up from every wall, with chimneys',()=>{
+    const t=drawn(place([{id:'row',footprint:l}]))[0]!,g=buildingGeometry(t),eaves=t.y+t.height;
+    expect(g.roof.indices.length).toBeGreaterThan(0);
+    const ys=heights(g.roof);
+    expect(Math.min(...ys)).toBeCloseTo(eaves);expect(Math.max(...ys)).toBeGreaterThan(eaves+1.5);
+    // Its slopes and its top cover all of it, once.
+    const cover=[...Array(g.roof.indices.length/3).keys()].map(i=>[0,1,2].map(k=>{const v=g.roof.indices[i*3+k]!;return {x:g.roof.positions[v*3]!,z:g.roof.positions[v*3+2]!}}));
+    const top=flatFaces(g.detail).filter(f=>Math.abs(f.y-Math.max(...ys))<.01).map(f=>f.ring);
+    expect([...cover,...top].reduce((s,r)=>s+areaOf(r),0)).toBeCloseTo(areaOf(l),0);
+    expect(Math.max(...heights(g.brick))).toBeGreaterThan(Math.max(...ys)+.8);
+  });
+  it('has one past the small steps and rounded corners of its walls, with nothing open under it',()=>{
+    const steps=[{x:0,z:-40},{x:0,z:-40},{x:36,z:-40},{x:36,z:-12},{x:35.8,z:-11.5},{x:35.5,z:-11.2},{x:35,z:-11},{x:27,z:-11},{x:27,z:-31},{x:13,z:-31},{x:13,z:-30.6},{x:0,z:-30.6}];
+    const t=drawn(place([{id:'steps',footprint:steps}]))[0]!,g=buildingGeometry(t);
+    expect(Math.max(...heights(g.roof))).toBeGreaterThan(t.y+t.height+1.5);
+    const lid=flatFaces(g.detail).filter(f=>f.y>t.y+t.height-.1&&f.y<t.y+t.height);
+    expect(lid.reduce((s,f)=>s+areaOf(f.ring),0)).toBeCloseTo(areaOf(steps),0);
+  });
+  it('keeps a flat one where it is a block of flats, or too thin for a slope',()=>{
+    const roofs=(b:Rough)=>buildingGeometry(drawn(place([b]))[0]!).roof.indices.length;
+    expect(roofs({id:'flats',levels:6,height:19.4,footprint:l})).toBe(0);
+    expect(roofs({id:'thin',footprint:[{x:0,z:-13},{x:20,z:-13},{x:20,z:-11.4},{x:10,z:-11.2},{x:0,z:-11.4}]})).toBe(0);
+  });
+});
+
+describe('the long walls of a store',()=>{
+  const store=(id:string)=>drawn(place([{id,use:'shop',levels:1,height:8,footprint:box(-50,50,-70,-20)}]))[0]!;
+  it('are broken up all along, whichever way they face',()=>{
+    for(const id of ['a','b','c','d','e','f']){
+      const t=store(id),d=buildingGeometry(t).detail;
+      expect(t.store,id).toBe(true);
+      // Each wall in stretches of eight metres: something stands on it in every one, below the band at the top.
+      for(const w of t.walls){
+        const len=Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z),u={x:(w.b.x-w.a.x)/len,z:(w.b.z-w.a.z)/len},on:number[]=[];
+        for(let i=0;i<d.positions.length;i+=3){
+          const p={x:d.positions[i]!-w.a.x,z:d.positions[i+2]!-w.a.z},off=p.x*w.out.x+p.z*w.out.z;
+          if(off>.02&&off<.2&&d.positions[i+1]!<1)on.push(p.x*u.x+p.z*u.z);
+        }
+        for(let s=0;s+8<=len;s+=4)expect(on.some(x=>x>=s-.2&&x<=s+8.2),`${id}: ${s} m along a wall of ${len}`).toBe(true);
+      }
+    }
+  });
+  it('and those of an office far from the roads have windows',()=>{
+    const t=drawn(place([{id:'office',use:'office',levels:2,height:6.6,detail:'low',footprint:box(-50,50,-170,-120)}]))[0]!,seen=facesOf(buildingGeometry(t).detail,'window');
+    for(const z of [-170,-120])expect(seen.filter(f=>f.every(p=>Math.abs(p[2]!-z)<.1)).length).toBeGreaterThanOrEqual(40);
+  });
+});
+
+describe('landmarks the map names only as a building',()=>{
+  const said=(id:string,use:Building['use'],name:string)=>righted([{id,use,name,levels:4,height:13.4,footprint:box(0,16,-40,-14)}],landmarks as unknown as Landmarks)[0]!;
+  it('the churches are churches and the castles are stone',()=>{
+    for(const id of ['osm-146225005','ov-f6b4077e4e164c','osm-449885436','osm-789763912','osm-333894629'])expect(said(id,'shop','A church').use,id).toBe('church');
+    for(const id of ['osm-1489254088','osm-606822665','osm-888484359'])expect(said(id,'residential','A castle').structure,id).toBe('masonry');
+  });
+});
+
+describe('the long wall of a row of homes',()=>{
+  it('has front doors along each street it stands on',()=>{
+    const l=place([{id:'corner',footprint:[{x:0,z:-7},{x:22,z:-7},{x:22,z:-50},{x:14,z:-50},{x:14,z:-15},{x:0,z:-15}]}],{roads:[
+      {id:'street',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},{id:'side',centreline:[{x:29,z:-4},{x:29,z:-90}],lanes:{count:2,width:3},pavementWidth:2}]});
+    const doors=facesOf(buildingGeometry(drawn(l)[0]!).detail,'door');
+    expect(doors.some(f=>f.every(p=>Math.abs(p[2]!+7)<.1))).toBe(true);expect(doors.some(f=>f.every(p=>Math.abs(p[0]!-22)<.1))).toBe(true);
+  });
+  it('has a gutter, pipes down it and a course between its floors, none across a window',()=>{
+    const t=drawn(place([{id:'long',levels:3,height:10.4,footprint:[{x:0,z:-19},{x:41,z:-19},{x:41,z:-10},{x:20,z:-9.6},{x:0,z:-10}]}]))[0]!;
+    for(const [i,w] of t.walls.entries()){
+      const len=Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z);
+      if(len<14)continue;
+      const d=buildingGeometry(t).detail,u={x:(w.b.x-w.a.x)/len,z:(w.b.z-w.a.z)/len},boxes=[] as Array<{s0:number;s1:number;y0:number;y1:number}>;
+      for(let k=0;k<d.positions.length;k+=12){
+        const c=[0,3,6,9].map(n=>({s:(d.positions[k+n]!-w.a.x)*u.x+(d.positions[k+n+2]!-w.a.z)*u.z,y:d.positions[k+n+1]!,off:(d.positions[k+n]!-w.a.x)*w.out.x+(d.positions[k+n+2]!-w.a.z)*w.out.z}));
+        if(c.every(p=>Math.abs(p.off-.1)<.005))boxes.push({s0:Math.min(...c.map(p=>p.s)),s1:Math.max(...c.map(p=>p.s)),y0:Math.min(...c.map(p=>p.y)),y1:Math.max(...c.map(p=>p.y))});
+      }
+      expect(boxes.length,`wall ${i}`).toBeGreaterThan(0);
+      const panes=facesOf(d,'window').filter(f=>f.every(p=>Math.abs((p[0]!-w.a.x)*w.out.x+(p[2]!-w.a.z)*w.out.z)<.05)).map(f=>f.map(p=>(p[0]!-w.a.x)*u.x+(p[2]!-w.a.z)*u.z));
+      for(const b of boxes)expect(panes.some(p=>Math.min(...p)<b.s1&&Math.max(...p)>b.s0),`pipe at ${b.s0.toFixed(1)} on wall ${i}`).toBe(false);
+    }
+  });
+});
+
+describe('the parked cars a phone draws',()=>{
+  const cars=Array.from({length:400},(_,i)=>({id:i%5?`park-car-${i}`:`drive-car-${i}`,model:['van','small','saloon'][i%7%3]!,x:(i*37)%300,z:(i*53)%200}));
+  it('are half of each square of a car park, and the same ones when a car elsewhere goes',()=>{
+    const drawn=fewerParked(cars),square=(c:{x:number;z:number})=>`${Math.floor(c.x/100)},${Math.floor(c.z/100)}`;
+    expect(drawn.filter(c=>c.id.startsWith('drive'))).toHaveLength(80);
+    for(const k of new Set(cars.map(square)))expect(drawn.filter(c=>c.id.startsWith('park')&&square(c)===k).length).toBe(Math.floor(cars.filter(c=>c.id.startsWith('park')&&square(c)===k).length/2));
+    for(const k of new Set(cars.map(square)))for(const m of ['van','small','saloon']){const of=(l:typeof cars)=>l.filter(c=>c.id.startsWith('park')&&square(c)===k&&c.model===m).length;expect(Math.abs(of(drawn)-of(cars)/2)).toBeLessThanOrEqual(.5)}
+    expect(fewerParked(cars.slice(1)).map(c=>c.id)).toEqual(drawn.map(c=>c.id).filter(id=>id!=='drive-car-0'));
   });
 });

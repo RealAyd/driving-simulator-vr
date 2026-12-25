@@ -2648,11 +2648,10 @@
  },
  "newport-isle-of-wight-1": {
   "share": 0.78,
-  "known": 5,
+  "known": 4,
   "challenges": [
    "dodnor-left",
    "medina-lights",
-   "river-mini",
    "daish-mini",
    "monks-turn"
   ]
@@ -2677,10 +2676,9 @@
  },
  "heysham-1": {
   "share": 0.84,
-  "known": 4,
+  "known": 3,
   "challenges": [
    "rothesay-lights",
-   "trumacar-roundabout",
    "smithy-turn",
    "penrod-left"
   ]
@@ -3142,12 +3140,11 @@
  },
  "monmouth-1": {
   "share": 0.54,
-  "known": 5,
+  "known": 4,
   "challenges": [
    "dixton-right",
    "dixton-move-off",
    "dixton-roundabout",
-   "dixton-mini",
    "monnow-crossing"
   ]
  },

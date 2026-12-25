@@ -9,7 +9,7 @@ import {CYCLIST,FAIRMEAD_CAR,PARTHENON_CAR,SLIP_PEDESTRIAN,TOWNSEND_CAR,UTTING_P
  * Norris Green (Liverpool), East Lancashire Road and Parthenon Drive: eight challenges from the test centre off Falklands
  * Approach: left out of Falklands Approach on to Parthenon Drive, left at the Townsend Avenue lights on to East Lancashire
  * Road, left at the Walton Hall Avenue lights on to Parthenon Drive, someone on the slip road's crossing, pulling up and
- * moving off on Parthenon Drive, straight across Townsend Avenue's dual carriageway, left at the Utting Avenue East lights,
+ * moving off on Parthenon Drive, right on to Townsend Avenue's dual carriageway, left at the Utting Avenue East lights,
  * and right out of Fairmead Road on to Parthenon Drive on the way back. Townsend Avenue, East Lancashire Road, Utting
  * Avenue East, Sedgemoor Road and Abbotsford Road are driven between them. Chosen from the map and the published evidence
  * (content/packs/norris-green-liverpool/ROUTES.md). Scene norris-green-liverpool-route-1 (OpenStreetMap). A practice
@@ -393,13 +393,17 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'townsend-crossroads',
-      title:'Crossroads, straight across a dual carriageway',
-      where:'Parthenon Drive, straight across Townsend Avenue\'s two carriageways',
-      instruction:'Follow the road ahead, please.',
+      turn:'right',
+      title:'Dual carriageway, right turn',
+      // (Parthenon Drive's two ends are 33 m apart along Townsend Avenue: across the near carriageway, right on to the far
+      // one, then left.)
+      where:'Parthenon Drive, across Townsend Avenue\'s near carriageway and right on to the far one',
+      instruction:'At the end of the road, turn right, please. Then take the second road on the left.',
       instructAt:p(-23,146.1),
       // (Set going as the car comes along Parthenon Drive, so it comes up Townsend Avenue as the car reaches the line.)
       starts:[{actor:'townsend-car',at:p(-23,146.1),delay:0}],
-      endAt:p(47,232.3),
+      endAt:p(32.3,202.2),
+      quietUntil:p(47,232.3),
       // The gap in the central reserve, the north-going carriageway to the right, where the red car comes from, and to the
       // left, where it goes, and the south-going carriageway the car crosses into.
       quiet:[{x:18,z:186,radius:10},{x:34,z:190,radius:10},{x:30,z:205,radius:12},{x:9,z:215,radius:14},{x:22,z:158,radius:12}],
@@ -411,21 +415,19 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the crossroads: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going straight across: a left signal says you are turning on to Townsend Avenue, and its drivers would act on it.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going straight across: a right signal says you are turning on to Townsend Avenue, and its drivers would act on it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the crossroads',
-              message:'Slow down for the crossroads: Townsend Avenue is a dual carriageway, and you give way to both its carriageways.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right as you come to the end, so the drivers on Townsend Avenue know where you are going.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the junction',
+              message:'Slow down for the junction: Townsend Avenue is a dual carriageway, and you give way to both its carriageways.'}}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal: you were going straight across.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -451,7 +453,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the red car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: the south-going carriageway\'s traffic, which you cross next, comes from the left.'}},
+              message:'Look left too: the south-going carriageway\'s traffic, which you join next, comes from the left.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The red car had gone by and both carriageways were clear: this was the time to go.'}}
           ],

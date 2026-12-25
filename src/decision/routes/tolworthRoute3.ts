@@ -151,7 +151,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes along Hollyfield Road, so it comes up King Charles' Road as the car gets to the line.)
       starts:[{actor:'kc-car',at:p(71.2,-302.1),delay:0}],
       endAt:p(120.9,-360.8),
-      // The junction, King Charles' Road to the right, where the blue car comes from, and to the left, where it goes.
+      // The junction, King Charles' Road to the right, where the red car comes from, and to the left, where it goes.
       quiet:[{x:134,z:-318,radius:20},{x:145,z:-290,radius:22},{x:125,z:-350,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(99.1,-312.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hollyfield Road at 20 mph.'},
@@ -180,29 +180,29 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: the traffic in the lane you join comes from the right, up King Charles\' Road.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming up King Charles\' Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the blue car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
+              message:'The red car coming up King Charles\' Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the red car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming up King Charles\' Road from the right was close.'
+          explain:'Give way: the red car coming up King Charles\' Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: something may be overtaking towards you down King Charles\' Road.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and King Charles\' Road was clear: this was the time to go.'}}
+              message:'The red car had gone by and King Charles\' Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by and King Charles\' Road was clear.'
+          explain:'Look right and left again, then go: the red car had gone by and King Charles\' Road was clear.'
         }
       ]
     },
@@ -454,7 +454,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(-212.6,-262.7),
       starts:[],
-      lights:p(-134.2,-128.1),lightsAll:true,
+      lights:p(-151.5,-156.9),lightsAll:true,
       endAt:p(-110.5,-117.4),
       // The junction, and Ewell Road east of it.
       quiet:[{x:-134,z:-128,radius:26},{x:-110,z:-117,radius:20}],
@@ -547,7 +547,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

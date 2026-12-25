@@ -21,7 +21,7 @@ West along Main Street, right on to the A836, right by Manse Road and Saval Road
 | 3 | Right turn across oncoming traffic: the A836 into Manse Road | A white car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 4 | Pedestrian stepping out: Saval Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 5 | Pedestrian stepping out: Saval Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 6 | Emerging right: Culbuie Road on to Laundry Road | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 6 | Right turn across oncoming traffic: Culbuie Road into Laundry Road | A grey car coming towards, turning in | Mirrors, signal right; wait; check the side road, turn |
 | 7 | Pedestrian stepping out: Laundry Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 8 | Emerging right: Laundry Road on to Main Street | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
@@ -35,3 +35,7 @@ West along Main Street, right on to the A836, right by Manse Road and Saval Road
 ### Drives
 
 `ROUTES=lairg-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` and `ALONE=lairg-1 npx vitest run tests/unit/decisionDrive.alone.test.ts`: all four drives (the right answers, traffic patterns 4 and 14, Skip ahead) and the drive alone pass, run after the last change (23 December 2026).
+
+### After the review, 25 December 2026
+
+Laundry Road is the road that gives way at Culbuie Road (the give way sign is on the map), so challenge 6 is a right turn across a car coming towards.

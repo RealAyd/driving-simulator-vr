@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {ARM_CAR_1,ARM_CAR_2,CYCLIST,EMERGE_CAR,RBT_CAR,RING_CAR} from './staffordRoute2Paths';
+import {ARM_CAR_1,ARM_PEDESTRIAN,CYCLIST,EMERGE_CAR,RBT_CAR,RING_CAR} from './staffordRoute2Paths';
 
 /**
  * Stafford, Chell Road and Doxey Road: eight challenges from the test centre at Greyfriars Business Park, Frank Foley
@@ -45,9 +45,8 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island hides the traffic coming round from Doxey Road until there.)
   'doxey-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-18.8,195.2)},when:{actor:'rbt-car',at:p(-8.4,217.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line of the Doxey roundabout.'}},
-  // (At the line: the buildings on the corner hide the arm of Greyfriars Place to the right until there.)
-  'greyfriars-way-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(94.2,-466.7)},when:{actor:'arm-car-2',at:p(122.5,-481)},frame:{yaw:-70,pitch:40,shift:-4},
-    state:'At the end of Greyfriars Place.'}}
+  'greyfriars-way-emerge':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(94.2,-466.7)},when:{actor:'greyfriars-way-emerge-pedestrian',at:p(80.3,-470.0)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left into Greyfriars Way.'}}
 };
 
 export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -66,7 +65,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the bend, where the cyclist is back in).
   // And 0.8 m right through the left turns from Pans Road into Greyfriars Place and from Greyfriars Way into the way in
   // (as planned, the car's corner crossed the inside kerb at both).
-  shifts:[{from:p(-301.3,102.5),to:p(-311.2,103.3),left:.5},{from:p(178,-146.3),to:p(180,-155.7),left:-.8},
+  shifts:[{from:p(-284.4,98.2),to:p(-301.7,102.6),left:0.5},{from:p(178,-146.3),to:p(180,-155.7),left:-.8},
     {from:p(-19.6,-330.1),to:p(-9.7,-322.2),left:-.8},
     // And 2.5 m left where Foregate Street runs on into Snow Hill: the scene puts a roundabout's chevron board at the end
     // of Foregate Street, on the car's line (the car touched it).
@@ -80,7 +79,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
     {id:'rbt-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(RBT_CAR)},
-    {id:'arm-car-2',name:'yellow car',colour:'#eab308',speed:8,path:pts(ARM_CAR_2)}
+    {id:'greyfriars-way-emerge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ARM_PEDESTRIAN)}
   ],
   challenges:[
     {
@@ -121,7 +120,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -302,21 +301,21 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Mahogany Drive, past Spruce Way',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-265.6,93.1),
+      instructAt:p(-256.4,90.6),
       // (The cyclist is set going by the move-off, once the car is stopped: set going here, it would catch the car up
       // and pass it before it stopped.)
       starts:[],
-      endAt:p(-311.2,103.3),
+      endAt:p(-301.6,103.0),
       // (And the rest of the estate, Timberfields Road and Mahogany Drive, narrow with cars parked along them: kept clear
       // until the car is coming back down Timberfields Road. With traffic, a car met it face to face there.)
       quietUntil:p(-284.6,-8.9),
       selfCancel:false,
       // The pull-up, the stretch of Mahogany Drive behind it, and the estate's roads.
-      quiet:[{x:-311,z:103,radius:34},{x:-285,z:98,radius:30},{x:-215,z:130,radius:30},{x:-250,z:80,radius:30},{x:-345,z:105,radius:30},
+      quiet:[{x:-301,z:102,radius:34},{x:-285,z:98,radius:30},{x:-215,z:130,radius:30},{x:-250,z:80,radius:30},{x:-345,z:105,radius:30},
         {x:-400,z:60,radius:30},{x:-360,z:5,radius:30},{x:-300,z:-20,radius:30},{x:-270,z:20,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-289.6,100)},frame:{yaw:-15,pitch:28},state:'On Mahogany Drive, past the Spruce Way turning.'},
-        stopped:{pause:{kind:'stop',at:p(-311.2,103.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-284.2,98.7)},frame:{yaw:-15,pitch:28},state:'On Mahogany Drive, past the Spruce Way turning.'},
+        stopped:{pause:{kind:'stop',at:p(-301.6,103.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -365,15 +364,15 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Mahogany Drive, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-311.2,103.3),
+      instructAt:p(-301.6,103.0),
       // (Set going as the car stops at the kerb, 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(-311.2,103.3),delay:0}],
-      endAt:p(-328.4,107.9),
-      quiet:[{x:-311,z:103,radius:40},{x:-285,z:98,radius:30}],
+      starts:[{actor:'cyclist',at:p(-301.6,103.0),delay:0}],
+      endAt:p(-319.3,105.1),
+      quiet:[{x:-301,z:102,radius:40},{x:-285,z:98,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-311.2,103.3)},when:{actor:'cyclist',at:p(-293.4,101.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-301.6,103.0)},when:{actor:'cyclist',at:p(-284.3,98.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-311.2,103.3)},when:{actor:'cyclist',at:p(-329,107.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-301.6,103.0)},when:{actor:'cyclist',at:p(-319.7,104.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -552,20 +551,17 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'greyfriars-way-emerge',
       turn:'left',
-      title:'Emerging, left turn',
+      title:'Left turn, someone crossing the road',
       where:'The end of Greyfriars Place, left into Greyfriars Way',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(113.2,-389),
-      // (Set going as the car comes up Greyfriars Place, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'arm-car-2',at:p(113.2,-389),delay:0}],
+      starts:[{actor:'greyfriars-way-emerge-pedestrian',at:p(113.2,-389),delay:0}],
       endAt:p(52.5,-456.6),
-      // The junction, the arm of Greyfriars Place to the right, where the yellow car comes from, and Greyfriars Way, where
-      // it goes.
       quiet:[{x:94,z:-474,radius:14},{x:120,z:-482,radius:20},{x:136,z:-500,radius:16},{x:70,z:-466,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(98.3,-447.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Greyfriars Place.'},
-        line:{pause:{kind:'stop',at:p(94.2,-466.7)},when:{actor:'arm-car-2',at:p(122.5,-481)},frame:{yaw:-75,pitch:28},state:'At the end of Greyfriars Place.'},
-        clear:{pause:{kind:'stop',at:p(94.2,-466.7)},when:{actor:'arm-car-2',at:p(51.3,-455.8)},frame:{yaw:30,pitch:28},state:'Still at the end of Greyfriars Place.'}
+        mouth:{pause:{kind:'stop',at:p(94.2,-466.7)},when:{actor:'greyfriars-way-emerge-pedestrian',at:p(80.3,-470.0)},frame:{yaw:10,pitch:30},state:'Waiting to turn left into Greyfriars Way.'},
+        clear:{pause:{kind:'stop',at:p(94.2,-466.7)},when:{actor:'greyfriars-way-emerge-pedestrian',at:p(77.1,-476.8)},frame:{yaw:10,pitch:30},state:'Still waiting to turn left into Greyfriars Way.'}
       },
       stages:[
         {
@@ -575,43 +571,43 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers coming along from Greyfriars know where you are going.'}},
+              message:'Signal left in good time: you are turning left, into Greyfriars Way.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the near lane, and its traffic comes along from Greyfriars on the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the yellow car',
-              message:'The yellow car coming along from Greyfriars, on the right, was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the yellow car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the yellow car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing Greyfriars Way. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the yellow car coming along from Greyfriars, on the right, was close, in the lane you join.'
+          explain:'Wait: the pedestrian was crossing Greyfriars Way, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the yellow car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: the yellow car is just ahead in Greyfriars Way, and someone may be crossing its mouth.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The yellow car had gone on down Greyfriars Way and nothing more was coming: this was the time to go.'}}
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right too before you go: someone may be coming along from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Before you turn, look into Greyfriars Way again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Greyfriars Way was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','look-left','mirror-left','go'],['look-left','look-right','mirror-left','go'],['mirror-left','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the yellow car had gone on down Greyfriars Way.'
+          explain:'Look right and left and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     }

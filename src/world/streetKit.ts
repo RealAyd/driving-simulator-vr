@@ -200,7 +200,8 @@ export class StreetKit{
       m.diffuseColor=tile?new Color3(1,1,1):new Color3(1.3,1.3,1.3);
       if(tile)m.diffuseTexture=this.tiles.get(tile)!.clone();
       m.specularColor=new Color3(.04,.04,.04);
-      m.backFaceCulling=true;
+      // (Seen from both sides: a restaurant's awning is one sheet, and a driver looks down on it.)
+      m.backFaceCulling=false;m.twoSidedLighting=true;
       return m;
     };
     return new Map(['',...this.tiles.keys()].map(tile=>[tile,make(tile)]));

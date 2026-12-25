@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,EMERGE_CAR,LEAVE_CAR,MINI_CAR,ONCOMING_CAR,RING_CAR} from './worksopRoute1Paths';
+import {CYCLIST,EMERGE_PEDESTRIAN,LEAVE_CAR,MINI_CAR,ONCOMING_CAR,RING_CAR} from './worksopRoute1Paths';
 
 /**
  * Worksop, Claylands Avenue and Sandy Lane: eight challenges from the test centre at The Point, Coach Road, Shireoaks:
@@ -42,9 +42,8 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the corner hides Sandy Lane to the right until there.)
   'gateford-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1530.1,868.4)},when:{actor:'mini-car',at:p(1513.9,881.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  // (At the line: the houses on the corner hide Babbage Way to the right until there.)
-  'sandy-lane-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1140.9,735)},when:{actor:'emerge-car',at:p(1170.6,711.2)},frame:{yaw:-75,pitch:40,shift:-4},
-    state:'At the end of the Sandy Lane arm.'}},
+  'sandy-lane-emerge':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(1140.9,735.0)},when:{actor:'sandy-lane-emerge-pedestrian',at:p(1125.9,735.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left on to Sandy Lane.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
   'coach-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-633,-881.5)},when:{actor:'oncoming-car',at:p(-611.9,-853.7)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Shireoaks Common to turn right into Coach Road.'}}
@@ -76,7 +75,7 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the crossing at the Babbage Way lights, from the pavement on the car's left across to the far one.
     {id:'babbage-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[1334.5,555],[1330.8,557.5],[1324.9,561.4]])},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(MINI_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
+    {id:'sandy-lane-emerge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(EMERGE_PEDESTRIAN)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(ONCOMING_CAR)}
   ],
   challenges:[
@@ -467,19 +466,17 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'sandy-lane-emerge',
       turn:'left',
-      title:'Emerging, left turn',
+      title:'Left turn, someone crossing the road',
       where:'The end of the Sandy Lane arm, left on to Sandy Lane by Babbage Way',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(1192.5,775.2),
-      // (Set going as the car comes along Sandy Lane, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'emerge-car',at:p(1192.5,775.2),delay:0}],
+      starts:[{actor:'sandy-lane-emerge-pedestrian',at:p(1192.5,775.2),delay:0}],
       endAt:p(1095.6,740.5),
-      // The junction, Babbage Way to the right, where the blue car comes from, and Sandy Lane to the left, where it goes.
       quiet:[{x:1140,z:730,radius:16},{x:1172,z:708,radius:22},{x:1100,z:740,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(1152.2,758.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of the Sandy Lane arm.'},
-        line:{pause:{kind:'stop',at:p(1140.9,735)},when:{actor:'emerge-car',at:p(1170.6,711.2)},frame:{yaw:-75,pitch:28},state:'At the end of the Sandy Lane arm.'},
-        clear:{pause:{kind:'stop',at:p(1140.9,735)},when:{actor:'emerge-car',at:p(1097.3,739.4)},frame:{yaw:-30,pitch:28},state:'Still at the end of the Sandy Lane arm.'}
+        mouth:{pause:{kind:'stop',at:p(1140.9,735.0)},when:{actor:'sandy-lane-emerge-pedestrian',at:p(1125.9,735.6)},frame:{yaw:10,pitch:30},state:'Waiting to turn left on to Sandy Lane.'},
+        clear:{pause:{kind:'stop',at:p(1140.9,735.0)},when:{actor:'sandy-lane-emerge-pedestrian',at:p(1123.7,727.3)},frame:{yaw:10,pitch:30},state:'Still waiting to turn left on to Sandy Lane.'}
       },
       stages:[
         {
@@ -489,43 +486,43 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Sandy Lane and Babbage Way know where you are going.'}},
+              message:'Signal left in good time: you are turning left, into Sandy Lane.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the near lane, and its traffic comes down Babbage Way from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming down Babbage Way from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the blue car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing Sandy Lane. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming down Babbage Way from the right was close, in the lane you join.'
+          explain:'Wait: the pedestrian was crossing Sandy Lane, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: someone may be crossing the end of the road, or overtaking towards you on Sandy Lane.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and Babbage Way was clear: this was the time to go.'}}
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right too before you go: someone may be coming along from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Before you turn, look into Sandy Lane again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Sandy Lane was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','look-left','mirror-left','go'],['look-left','look-right','mirror-left','go'],['mirror-left','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by and Babbage Way was clear.'
+          explain:'Look right and left and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },
@@ -566,7 +563,7 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

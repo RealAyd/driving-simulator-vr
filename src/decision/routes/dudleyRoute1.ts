@@ -204,7 +204,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'First Avenue, on the straight past Dandy Bank Road',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(213.7,154.4),
-      starts:[{actor:'cyclist',at:p(213.7,154.4),delay:0}],
+      starts:[{actor:'cyclist',at:p(213.3,130),delay:0}],
       endAt:p(212.2,14.5),
       selfCancel:false,
       // The pull-up, and First Avenue behind it.
@@ -262,7 +262,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(212.2,14.5),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(213.7,154.4),delay:0}],
+      starts:[{actor:'cyclist',at:p(213.3,130),delay:0}],
       endAt:p(211.9,-13.5),
       quiet:[{x:212,z:15,radius:40},{x:213,z:90,radius:18}],
       place:{
@@ -451,7 +451,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-118.8,-41.9),
       quiet:[{x:-118,z:-85,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-116.9,-101.8)},when:{actor:'step-pedestrian',at:p(-122.2,-80)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-116.9,-101.8)},when:{actor:'step-pedestrian',at:p(-120.3,-80)},frame:{yaw:0,pitch:28},
           state:'On Second Avenue at 20 mph.'},
         held:{pause:{kind:'stop',at:p(-117.3,-91.9)},when:{actor:'step-pedestrian',at:p(-112.2,-80)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

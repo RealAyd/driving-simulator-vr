@@ -37,11 +37,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Carnarvon Road roundabout.'}},
   'coppins-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-196.3,-601.9)},when:{actor:'mini-car',at:p(-204.3,-598.4)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Coppins Road mini-roundabout.'}},
-  'old-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-285.5,-339.7)},when:{actor:'zebra-pedestrian',at:p(-289.3,-306.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'old-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-285.5,-339.7)},when:{actor:'zebra-pedestrian',at:p(-290.5,-306.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Old Road, the zebra crossing ahead.'}},
   'alton-park-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-462.5,-175.9)},when:{actor:'alton-car',at:p(-482.4,-184.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Alton Park Road mini-roundabout.'}},
-  'rosemary-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-117.2,131.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'rosemary-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-111.1,137.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Rosemary Road lights. They are red.'}},
   'hayes-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(51.3,-235.9)},when:{actor:'carnarvon-car',at:p(65.6,-222.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Hayes Road, at the edge of Carnarvon Road.'}}
@@ -208,7 +208,7 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-292,z:-307,radius:14},{x:-288,z:-306,radius:18},{x:-297,z:-308,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-285.5,-339.7)},frame:{yaw:0,pitch:22},state:'On Old Road, the zebra crossing ahead.'},
-        zebra:{pause:{kind:'stop',at:p(-290.7,-312.1)},when:{actor:'zebra-pedestrian',at:p(-289.3,-306.7)},frame:{yaw:0,pitch:30},
+        zebra:{pause:{kind:'stop',at:p(-290.7,-312.1)},when:{actor:'zebra-pedestrian',at:p(-290.5,-306.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-290.7,-312.1)},when:{actor:'zebra-pedestrian',at:p(-297,-308.1)},frame:{yaw:0,pitch:30},
           state:'Still at the zebra crossing.'}
@@ -440,7 +440,7 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-79.3,158.4),
       quiet:[{x:-96,z:156,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-117.2,131.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Rosemary Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-111.1,137.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Rosemary Road lights at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-99.6,153.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-99.6,153.1)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

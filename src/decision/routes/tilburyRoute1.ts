@@ -63,7 +63,7 @@ export const TILBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'calcutta-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(CALCUTTA_CAR)},
     {id:'st-chads-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[452.5,1087.0],[454.7,1087.1],[456.9,1087.2],[459.1,1087.3],[461.3,1087.5],[463.5,1087.6]])},
     {id:'stephenson-car',name:'blue car',colour:'#1e3a8a',speed:7,path:pts(STEPHENSON_CAR)},
-    {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[519.9,371.5],[517.9,371.3],[515.9,371.0],[513.9,370.8],[511.9,370.6],[510.0,370.3]])},
+    {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[520.9,371.6],[519.9,371.5],[517.9,371.3],[515.9,371.0],[513.9,370.8],[511.9,370.6],[510.0,370.3]])},
     {id:'chadwell-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(CHADWELL_CAR)},
     {id:'tpw-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TPW_CAR)},
     {id:'russell-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(RUSSELL_CAR)}

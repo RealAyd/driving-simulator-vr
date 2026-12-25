@@ -33,7 +33,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
-  'gilbertstone-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(274.3,-597.5)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(295.6,-626.2)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
+  'gilbertstone-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(274.3,-597.5)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(296.8,-625.1)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Gilbertstone Avenue at 30 mph. The Coventry Road lights are red.'}},
   // (In the junction: traffic queuing on Barn Lane, not the map, sets when the car gets there.)
   'richmond-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(412.2,497.4)},when:{actor:'barn-car',at:p(441.6,499.2)},frame:{yaw:0,pitch:40,shift:-4},
@@ -61,7 +61,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   // Clay Lane, so the plan takes the way in.)
   through:pts([[-175,-238],[285,-608],[200,-721],[-5,-865],[-297,-660],[-335,-80],[-245,220],[95,404],[381,720],[45,849],[-169,570],[-315,380],[-375,165],[-354,-208]]),
   // Pulled in to the kerb on Clay Lane, south of Coventry Road (no cars parked along it, and no side roads).
-  shifts:[{from:p(-295.4,-588.6),to:p(-297.1,-558.8),left:.5},
+  shifts:[{from:p(-319.8,-259.4),to:p(-321.8,-254.4),left:-.6},{from:p(-295.4,-588.6),to:p(-297.1,-558.8),left:.5},
     // Coming back up Woodcock Lane North, ahead over the Clay Lane mini-roundabout: kept in towards the middle on the way
     // out on to Clay Lane, clear of the 20 mph sign's post at the kerb (the line swung out to it).
     {from:p(-341.61,-16.29),to:p(-338.06,-24.77),left:-1},
@@ -352,7 +352,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -420,7 +420,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

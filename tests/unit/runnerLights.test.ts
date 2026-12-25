@@ -1,0 +1,89 @@
+import {describe,expect,it} from 'vitest';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import type {DecisionRoute} from '../../src/decision/route';
+import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
+import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
+
+/** Drives a straight road north with its one scenario 600 m on, past red lights that no scenario is about. */
+function past(lines:{z:number;group:string}[]){
+  const from=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,{lights:_,...first}=from.challenges[0]!,far={x:0,z:-600};
+  const place=Object.fromEntries(Object.entries(first.place).map(([k,v])=>[k,{...v,pause:{...v.pause,at:far}}]));
+  const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...first,place,instructAt:far,endAt:{x:0,z:-650},quiet:[],starts:[]}]};
+  const stops=lines.map((l,i)=>({id:`${l.group}-${i}`,group:l.group,lane:{x:0,z:l.z},heading:0,state:'red'}));
+  let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0};
+  const still=()=>{},red:number[]=[];
+  const scene={car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:()=>undefined,setSignal:still,say:still,freeze:still,paused:still,finished:still,signals:()=>stops,
+    // (As the app's lights: the whole set of the line held, the others as they were.)
+    holdLights:(at:{x:number;z:number}|null)=>{const g=stops.find(s=>at&&s.lane.z===at.z)?.group;for(const s of stops)s.state=s.group===g?'green':'red'}} as unknown as RunnerScene;
+  const runner=new DecisionRunner(route,Array.from({length:71},(_,i)=>({x:0,z:-i*10})),LEARNER_CAR,scene);
+  runner.begin(null);
+  for(let t=0;t<90&&car.position.z>-300;t+=1/60){
+    const nose=car.position.z-2.15;
+    car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);
+    for(const s of stops)if(s.state==='red'&&nose>s.lane.z&&car.position.z-2.15<=s.lane.z)red.push(s.lane.z);
+    runner.update();
+  }
+  return {red,z:car.position.z};
+}
+
+describe('red lights the car has stood at a while, that change for it',()=>{
+  it('stay green past a second line of the same set just beyond the first (Loughborough 1, King Street: it turned red in front of the car)',()=>{
+    const r=past([{z:-100,group:'a'},{z:-105,group:'a'}]);
+    expect(r.red).toEqual([]);
+    expect(r.z).toBeLessThan(-250);
+  });
+  it('are let go once past: another set further on is stopped for',()=>{
+    const r=past([{z:-100,group:'a'},{z:-160,group:'b'}]);
+    expect(r.red).toEqual([]);
+    expect(r.z).toBeLessThan(-250);
+  });
+});
+
+/** Drives up to a scenario on a straight road north, 200 m on, with one other vehicle there; answers its first question. What the
+ * lights and that vehicle were as each question came. */
+function asked(route:DecisionRoute,other:(car:VehicleState,t:number)=>{x:number;z:number;heading:number;speed:number},actor?:(t:number)=>unknown){
+  const stop={id:'a-0',group:'a',lane:{x:0,z:-200},heading:0,state:'red'},still=()=>{};
+  let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},t=0,frozen=false;
+  const seen:{stage:string;lights:string;other:{x:number;z:number}}[]=[];
+  const scene={car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:()=>actor?.(t),setSignal:still,say:still,freeze:(f:boolean)=>{frozen=f},finished:still,
+    signals:()=>[stop],traffic:()=>[{id:'traffic-1',...other(car,t)}],
+    paused:(p:{stage:{id:string}}|null)=>{if(p)seen.push({stage:p.stage.id,lights:stop.state,other:other(car,t)})},
+    holdLights:(at:unknown,aspect:string)=>{if(at)stop.state=aspect}} as unknown as RunnerScene;
+  const runner=new DecisionRunner(route,Array.from({length:71},(_,i)=>({x:0,z:-i*10})),LEARNER_CAR,scene);
+  runner.begin(null);
+  for(let i=0;i<90*60&&!seen.length;i++){
+    if(!frozen){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);t+=1/60}
+    runner.update();
+  }
+  return seen;
+}
+
+describe('what the question says is what is there',()=>{
+  const from=ALL_ROUTES.find(r=>r.id==='barnet-london-1')!,at=(z:number)=>({x:0,z});
+  it('the lights are red when it says so, though something ahead of the car is still short of them (Barnet 1, Station Road: a bus)',()=>{
+    const c=from.challenges.find(x=>x.id==='station-road-lights')!,place=Object.fromEntries(Object.entries(c.place).map(([k,v])=>[k,{...v,pause:{...v.pause,at:at(v.pause.kind==='moving'?-165:-197)}}]));
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],shifts:[],challenges:[{...c,lights:at(-200),place,instructAt:at(-90),endAt:at(-260),quiet:[],starts:[]}]};
+    const seen=asked(route,car=>({x:0,z:Math.min(-60,car.position.z-20),heading:0,speed:8}));
+    expect(seen.map(s=>[s.stage,s.lights])).toEqual([['approach','red']]);
+  });
+  it('nothing is still crossing in front of the car when it says that all has gone by (Bury St Edmunds 1, Tayfen roundabout: a cyclist)',()=>{
+    const c=from.challenges.find(x=>x.id==='potters-lane-right')!,last=c.stages.find(x=>x.id==='clear')!,far={x:-100,z:-205};
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],shifts:[],challenges:[{...c,stages:[last],place:{clear:{...c.place['clear']!,pause:{kind:'stop',at:at(-197)},when:{actor:'potters-car',at:far}}},instructAt:at(-90),endAt:at(-260),quiet:[{x:0,z:-205,radius:20}],starts:[]}]};
+    const gone={x:-120,z:-205,heading:-Math.PI/2,speed:9,started:true,travelled:220,present:true,path:[{x:100,z:-205},{x:-200,z:-205}]};
+    // (Comes across as the car stops at its line, and has gone 3 s later.)
+    let since=0;
+    const seen=asked(route,(car,t)=>{since||=car.position.z<-195&&car.speed<.1?t:0;return {x:since?10-(t-since)*8:10,z:-205,heading:-Math.PI/2,speed:4}},()=>gone);
+    expect(seen).toHaveLength(1);
+    expect(seen[0]!.other.x).toBeLessThan(-10);
+  });
+  it('comes, with someone crossing close beyond the line, who is held until the car is there (Upton 2, Arrowe Park Road)',()=>{
+    const upton=ALL_ROUTES.find(r=>r.id==='upton-2')!,c=upton.challenges.find(x=>x.id==='arrowe-crossing')!,line=c.stages.find(x=>x.id==='line')??c.stages.at(-1)!;
+    const who={...upton.actors.find(a=>a.id==='crossing-pedestrian')!,path:[{x:6,z:-203},{x:-6,z:-203}]};
+    const route:DecisionRoute={...upton,start:{x:0,z:0,headingDeg:0},actors:[who],shifts:[],challenges:[{...c,lights:at(-200),stages:[line],place:{[line.id]:{...c.place[line.id]!,lights:undefined,pause:{kind:'stop',at:at(-197)},when:{actor:who.id,at:at(-203)}}},instructAt:at(-90),endAt:at(-260),quiet:[],starts:[{actor:who.id,at:at(-90),delay:0}]}]} as unknown as DecisionRoute;
+    // (In the car's way from the start, and on across once let go.)
+    let gone=5.5,last=0;
+    const walker={started:true,present:true,pace:null as number|null,path:who.path,setTiming:()=>{},reset:()=>{},get travelled(){return gone},pose:{position:{x:.5,z:-203}}};
+    const seen=asked(route,()=>({x:400,z:400,heading:0,speed:0}),t=>{gone+=(t-last)*(walker.pace??1.3);last=t;return walker});
+    expect(seen.map(x=>x.stage)).toEqual([line.id]);
+  });
+});

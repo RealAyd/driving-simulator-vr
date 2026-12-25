@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'nottingham-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(532.5,212.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'nottingham-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(530.7,212.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Eldon Road. They are red.'}},
-  'barton-lane-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(183.8,316.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'barton-lane-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(221.4,296.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Nottingham Road. They are red.'}},
   'high-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-343.7,427.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Nottingham Road. They are red.'}},
   'swiney-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-858.4,-123.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Stapleford Lane. They are red.'}},
-  'swiney-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-164.9,23.3)},lights:'red',when:{actor:'swiney-crossing-pedestrian',at:p(-145.2,62.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'swiney-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-164.9,23.3)},lights:'red',when:{actor:'swiney-crossing-pedestrian',at:p(-148.7,63.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Swiney Way, the crossing just ahead.'}},
   'ranson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(96.7,211.3)},when:{actor:'ranson-roundabout-car',at:p(118.5,225.3)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}}
@@ -49,7 +49,7 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   briefing:'Chilwell: Nottingham Road and High Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:541.4,z:254,headingDeg:344},
   through:pts([[361,211.4],[-80,352.4],[-466.5,218],[-491.5,134],[207,173.5],[507,126.5],[541.3,238.6]]),
-  shifts:[{from:p(94.6,212.5),to:p(98.8,209.9),left:0.7},{from:p(502.9,101.7),to:p(502.9,112.7),left:0.75},{from:p(-311.7,-296.0),to:p(-301.1,-273.4),left:0.5}],
+  shifts:[{from:p(94.6,212.5),to:p(98.8,209.9),left:0.7},{from:p(502.9,101.7),to:p(502.9,112.7),left:0.75},{from:p(-287.7,-230.4),to:p(-280.3,-206.6),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'swiney-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SWINEY_CROSSING_PEDESTRIAN)},
@@ -68,7 +68,7 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       endAt:p(467.9,192.0),
       quiet:[{x:523,z:166,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(532.5,212.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Eldon Road.'},
+        approach:{pause:{kind:'moving',at:p(530.7,212.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Eldon Road.'},
         line:{pause:{kind:'stop',at:p(526.1,192.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(526.1,192.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -122,13 +122,13 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       instruction:'Follow the road ahead, please.',
       instructAt:p(248.0,277.9),
       starts:[],
-      lights:p(157.4,324.1),lightsAll:true,
+      lights:p(195.6,306.5),lightsAll:true,
       endAt:p(107.0,337.6),
       quiet:[{x:165,z:310,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(183.8,316.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Nottingham Road.'},
-        line:{pause:{kind:'stop',at:p(164.2,323.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(164.2,323.7)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(221.4,296.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Nottingham Road.'},
+        line:{pause:{kind:'stop',at:p(203.0,306.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(203.0,306.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -248,8 +248,8 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:-877,z:-155,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-858.4,-123.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stapleford Lane.'},
-        line:{pause:{kind:'stop',at:p(-869.9,-140.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-869.9,-140.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-867.3,-136.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-867.3,-136.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -300,14 +300,14 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Pulling up on the left',
       where:'Swiney Way, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-343.9,-326.8),
-      starts:[{actor:'cyclist',at:p(-343.9,-326.8),delay:0}],
-      endAt:p(-301.1,-273.4),
+      instructAt:p(-304.1,-282.9),
+      starts:[{actor:'cyclist',at:p(-304.1,-282.9),delay:0}],
+      endAt:p(-280.3,-206.6),
       selfCancel:false,
-      quiet:[{x:-301,z:-273,radius:36}],
+      quiet:[{x:-280,z:-207,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-311.7,-296.0)},frame:{yaw:-15,pitch:28},state:'On Swiney Way.'},
-        stopped:{pause:{kind:'stop',at:p(-301.1,-273.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-287.7,-230.4)},frame:{yaw:-15,pitch:28},state:'On Swiney Way.'},
+        stopped:{pause:{kind:'stop',at:p(-280.3,-206.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -356,15 +356,15 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Moving off',
       where:'Swiney Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-301.1,-273.4),
-      starts:[{actor:'cyclist',at:p(-343.9,-326.8),delay:0}],
-      endAt:p(-290.9,-239.9),
-      quietUntil:p(-278.7,-201.9),
-      quiet:[{x:-301,z:-273,radius:42}],
+      instructAt:p(-280.3,-206.6),
+      starts:[{actor:'cyclist',at:p(-304.1,-282.9),delay:0}],
+      endAt:p(-269.3,-173.7),
+      quietUntil:p(-265.8,-165.1),
+      quiet:[{x:-280,z:-207,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-301.1,-273.4)},when:{actor:'cyclist',at:p(-310.7,-292.4)},frame:{yaw:-155,pitch:28},
+        check:{pause:{kind:'stop',at:p(-280.3,-206.6)},when:{actor:'cyclist',at:p(-287.6,-226.2)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-301.1,-273.4)},when:{actor:'cyclist',at:p(-291.0,-240.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-280.3,-206.6)},when:{actor:'cyclist',at:p(-269.3,-173.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

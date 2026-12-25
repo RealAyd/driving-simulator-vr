@@ -91,7 +91,7 @@
    "dir": "right",
    "at": 216,
    "I": 110,
-   "from": "Divinity Drive",
+   "from": "Diviny Drive",
    "to": "Carn Road"
   },
   {
@@ -154,7 +154,7 @@
    "at": 2710,
    "I": 2640,
    "road": "Carn Road",
-   "to": "Divinity Drive"
+   "to": "Diviny Drive"
   }
  ]
 }

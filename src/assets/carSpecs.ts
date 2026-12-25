@@ -244,3 +244,15 @@ export const VAN_PAINT='#1e4a7a';
  * no free model with a clear licence was found. Its body fills exactly its collision box.
  */
 export const PANEL_VAN={id:'project-panel-van',length:5.3,width:2.0,height:2.3} as const;
+
+/** The parked cars a phone draws: every second one of those in car parks, taken square by square and model by model, so that each
+ * place keeps its half (and half of what it costs to draw) whatever is parked elsewhere. */
+export function fewerParked<T extends {id:string;model:string;x:number;z:number}>(cars:readonly T[]):T[]{
+  const squares=new Map<string,T[]>(),out=new Set<T>();
+  for(const c of cars)if(c.id.startsWith('park-car')){
+    const k=`${Math.floor(c.x/100)},${Math.floor(c.z/100)}`;
+    (squares.get(k)??squares.set(k,[]).get(k)!).push(c);
+  }
+  for(const list of squares.values())list.sort((a,b)=>a.model<b.model?-1:a.model>b.model?1:0).forEach((c,i)=>{if(i%2===0)out.add(c)});
+  return cars.filter(c=>!c.id.startsWith('park-car')||!out.has(c));
+}

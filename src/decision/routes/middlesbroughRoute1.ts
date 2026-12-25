@@ -41,7 +41,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   briefing:'Middlesbrough, South Bank Road and Sotherby Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-17.61,z:-49.28,headingDeg:312.5},
   through:pts([[-90,-105],[-150,-80],[-176,-170],[-200,-310],[-400,-255],[-700,-232],[-845,-245],[-823,-141],[-700,110],[-640,186],[-467,82],[-305,3],[-90,-105],[-50,-85]]),
-  shifts:[{from:p(-775.7,-15.5),to:p(-763.1,6.1),left:.7},{from:p(-139.3,-81.0),to:p(-151.4,-83.4),left:.45}],
+  shifts:[{from:p(-211.3,-310),to:p(-212.2,-312.7),left:-.5},{from:p(-775.7,-15.5),to:p(-763.1,6.1),left:.7},{from:p(-139.3,-81.0),to:p(-151.4,-83.4),left:.45}],
   actors:[
     {id:'sotherby-car',name:'black car',colour:'#1f2328',speed:9,path:pts(SOTHERBY_CAR)},
     {id:'telford-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(TELFORD_PEDESTRIAN)},
@@ -119,13 +119,13 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       id:'telford-pedestrian',
       title:'Pedestrian stepping out',
       where:'Telford Road, someone stepping out',
-      instruction:'Follow the road ahead, please.',
+      instruction:'At the end of the road, turn left, please.',
       instructAt:p(-174.8,-201.8),
       starts:[{actor:'telford-pedestrian',at:p(-174.8,-201.8),delay:0}],
       endAt:p(-218.8,-312.6),
       quiet:[{x:-198,z:-278,radius:26},{x:-209,z:-318,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-177.5,-221.3)},when:{actor:'telford-pedestrian',at:p(-200.9,-276.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-183.1,-235.3)},when:{actor:'telford-pedestrian',at:p(-199.4,-277.1)},frame:{yaw:0,pitch:28},
           state:'On Telford Road.'},
         held:{pause:{kind:'stop',at:p(-191.4,-258.7)},when:{actor:'telford-pedestrian',at:p(-195.7,-278.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -159,7 +159,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           ],
           accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
+          explain:'Go on: the pedestrian was across. Then left at the end of the road into South Bank Road.'
         }
       ]
     },
@@ -173,7 +173,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-512.7,-237.3),
       quiet:[{x:-469,z:-248,radius:26},{x:-424,z:-258,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-410.6,-261.5)},when:{actor:'south-bank-pedestrian',at:p(-468.4,-245.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-425.2,-257.8)},when:{actor:'south-bank-pedestrian',at:p(-468.7,-246.9)},frame:{yaw:0,pitch:28},
           state:'On South Bank Road.'},
         held:{pause:{kind:'stop',at:p(-449.7,-253.1)},when:{actor:'south-bank-pedestrian',at:p(-469.8,-250.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -390,7 +390,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-368.6,32.4),
       quiet:[{x:-408,z:54,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-463.0,78.6)},when:{actor:'sotherby-pedestrian',at:p(-409.6,51.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-449.4,71.9)},when:{actor:'sotherby-pedestrian',at:p(-409,52.4)},frame:{yaw:0,pitch:28},
           state:'On Sotherby Road.'},
         held:{pause:{kind:'stop',at:p(-427.0,61.0)},when:{actor:'sotherby-pedestrian',at:p(-407.2,56.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -438,7 +438,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-96.3,-102.6),
       quiet:[{x:-136,z:-81,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-190.2,-55.7)},when:{actor:'sotherby-east-pedestrian',at:p(-137.2,-83.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-176.5,-62.6)},when:{actor:'sotherby-east-pedestrian',at:p(-136.5,-82.3)},frame:{yaw:0,pitch:28},
           state:'On Sotherby Road.'},
         held:{pause:{kind:'stop',at:p(-154.5,-73.7)},when:{actor:'sotherby-east-pedestrian',at:p(-134.7,-78.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'cairncastle-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(120.7,-465.3)},when:{actor:'cairncastle-left-car',at:p(139.6,-485.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lower Cairncastle Road, at the edge of The Roddens.'}},
-  'donaghys-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-440.9,333.7)},when:{actor:'donaghys-turn-car',at:p(-487.7,356.6)},frame:{yaw:-10,pitch:40,shift:-4},
+  'donaghys-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-452.8,344.4)},when:{actor:'donaghys-turn-car',at:p(-487.7,356.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Donaghy\'s Lane.'}}
 };
 
@@ -43,7 +43,7 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Larne: Antiville Road and Pound Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:-638,z:20.2,headingDeg:139},
   through:pts([[-625,40],[-510,134],[-491,253],[-499,288],[-485,359],[-396,362],[-133,208],[88,132],[239,88],[428,76],[430,22],[332,-56],[291,-105],[222,-178],[124,-390],[27,-387],[-81,-254],[-169,9],[-340,221],[-413,309],[-499,288],[-491,253],[-510,134],[-625,40]]),
-  shifts:[{from:p(261.9,-136.0),to:p(244.1,-153.5),left:.5}],
+  shifts:[{from:p(261.9,-136.0),to:p(244.1,-153.5),left:.5},{from:p(495.3,67.0),to:p(498.8,60.3),left:-.5}],
   actors:[
     {id:'ballyboley-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BALLYBOLEY_PEDESTRIAN)},
     {id:'antiville-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ANTIVILLE_ROUNDABOUT_CAR)},
@@ -59,7 +59,7 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Ballyboley Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-500.3,140.3),
+      instructAt:p(-519.4,125.1),
       starts:[{actor:'ballyboley-pedestrian',at:p(-500.3,140.3),delay:0}],
       endAt:p(-455.6,222.5),
       quiet:[{x:-459,z:187,radius:26}],
@@ -108,7 +108,7 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn left (first exit)',
       where:'Antiville Road at the Antiville roundabout, left on to Ballymena Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-486.9,359.3),
+      instructAt:p(-467.1,349.8),
       starts:[{actor:'antiville-roundabout-car',at:p(-486.9,359.3),delay:0}],
       endAt:p(-478.9,402.3),
       quiet:[{x:-520,z:429,radius:28},{x:-517,z:383,radius:14}],
@@ -169,14 +169,14 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Pound Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(368.2,75.6),
-      starts:[{actor:'pound-street-pedestrian',at:p(368.2,75.6),delay:0}],
-      endAt:p(465.8,84.8),
-      quiet:[{x:430,z:77,radius:26}],
+      instructAt:p(412.1,74.2),
+      starts:[{actor:'pound-street-pedestrian',at:p(412.1,74.2),delay:0}],
+      endAt:p(489.5,73.3),
+      quiet:[{x:473,z:84,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(380.2,74.6)},when:{actor:'pound-street-pedestrian',at:p(430.3,75.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(424.0,75.3)},when:{actor:'pound-street-pedestrian',at:p(472.7,84.0)},frame:{yaw:0,pitch:28},
           state:'On Pound Street.'},
-        held:{pause:{kind:'stop',at:p(414.1,74.4)},when:{actor:'pound-street-pedestrian',at:p(428.5,81.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(457.0,83.6)},when:{actor:'pound-street-pedestrian',at:p(474.2,88.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -438,15 +438,15 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Antiville Road, right into Donaghy\'s Lane',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-404.3,298.4),
+      instructAt:p(-388.2,279.2),
       starts:[{actor:'donaghys-turn-car',at:p(-404.3,298.4),delay:0}],
       endAt:p(-476.7,321.8),
-      quiet:[{x:-441,z:334,radius:14},{x:-488,z:357,radius:22},{x:-404,z:298,radius:16}],
+      quiet:[{x:-453,z:344,radius:14},{x:-488,z:357,radius:22},{x:-404,z:298,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-422.9,317.8)},frame:{yaw:0,pitch:20},state:'On Antiville Road.'},
-        centre:{pause:{kind:'stop',at:p(-440.9,333.7)},when:{actor:'donaghys-turn-car',at:p(-487.7,356.6)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-452.8,344.4)},when:{actor:'donaghys-turn-car',at:p(-487.7,356.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Donaghy\'s Lane.'},
-        clear:{pause:{kind:'stop',at:p(-440.9,333.7)},when:{actor:'donaghys-turn-car',at:p(-426.3,318.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-452.8,344.4)},when:{actor:'donaghys-turn-car',at:p(-441.4,332.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

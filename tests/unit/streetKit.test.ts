@@ -1,5 +1,7 @@
 import {describe,expect,it} from 'vitest';
-import {KIT,kitTileUrl,kitUrl,planStreetKit,type KitId} from '../../src/world/streetKit';
+import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
+import {Scene} from '@babylonjs/core/scene';
+import {KIT,StreetKit,kitTileUrl,kitUrl,planStreetKit,type KitId} from '../../src/world/streetKit';
 import {hashOf} from '../../src/world/houseModels';
 import type {StreetLayout} from '../../src/world/streetscape';
 import type {TownBuilding,TownWall} from '../../src/world/townscape';
@@ -81,4 +83,9 @@ describe('the street kit: pub, restaurant, Victorian row and pavement furniture'
     // (And the tiling pictures the full copies use.)
     for(const tile of ['surface-london-stock','surface-slate','trim-stone'])expect(files.has(kitTileUrl(tile).split('/').pop()!),tile).toBe(true);
   });
+});
+
+it('the kit is seen from both sides: a restaurant\'s awning is one sheet, and a driver looks at its top',()=>{
+  const kit=Object.assign(Object.create(StreetKit.prototype) as object,{scene:new Scene(new NullEngine()),tiles:new Map()}) as unknown as StreetKit;
+  for(const m of kit.materials().values())expect(m.backFaceCulling).toBe(false);
 });

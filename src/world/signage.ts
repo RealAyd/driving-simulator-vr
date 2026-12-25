@@ -149,6 +149,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     !stops.some(s=>Math.hypot(s.x-p.x,s.z-p.z)<margin+.5)&&
     !plan.panels.some(s=>s.posts.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<margin+.3));
   const onPavement=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='pavement';
+  /** No road within `room` of it on any side: at a bend or a corner the kerb is nearer than the road's width says. */
+  const offRoad=(p:Vec2,room:number)=>[0,1,2,3,4,5,6,7].every(k=>surfaceAt(location,p.x+Math.cos(k*Math.PI/4)*room,p.z+Math.sin(k*Math.PI/4)*room)?.kind!=='carriageway');
   const nearBuilding=nearBuildings(buildings),clearOfBuildings=(p:Vec2,margin:number)=>!nearBuilding(p,margin);
   const height=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.height??0;
   const post=(p:Vec2,h:number,radius:number):Post=>({x:p.x,z:p.z,y:height(p),height:h,radius});
@@ -233,7 +235,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const p=at(back),l0=left(p.dir),l={x:l0.x*side,z:l0.z*side};
       for(const off of [half+.55,half+.9]){
         const c={x:p.x+l.x*off,z:p.z+l.z*off};
-        if(!onPavement(c)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1))continue;
+        if(!onPavement(c)||!offRoad(c,.4)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1))continue;
         // Not on a corner: well back from every other road's kerb, where a turning car could clip the post.
         if(location.roads.some(o=>o!==road&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+2.5))continue;
         const y=height(c);
@@ -419,8 +421,10 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
           twoSided:false,round:false,posts:[],placement:'petrol station canopy fascia'});
       }
       // The price board by the road, end on to the traffic.
-      const totem={x:c.x+toRoad.x*(W/2+2)+axis.x*(L/2),z:c.z+toRoad.z*(W/2+2)+axis.z*(L/2)};
-      if(surfaceAt(location,totem.x,totem.z)?.kind!=='carriageway'){
+      // (All of it off the road, with half a metre to spare: nearer the canopy where the road is close.)
+      const totem=[2,1.5,1,.5].map(out=>({x:c.x+toRoad.x*(W/2+out)+axis.x*(L/2),z:c.z+toRoad.z*(W/2+out)+axis.z*(L/2)}))
+        .find(p=>[-1.2,0,1.2].every(u=>[-1,0,1].every(v=>surfaceAt(location,p.x+toRoad.x*u+axis.x*v,p.z+toRoad.z*u+axis.z*v)?.kind!=='carriageway')));
+      if(totem){
         plan.panels.push({id:`fuel-${i}-totem`,face:{kind:'name-board',text:style.text,background:style.background,colour:style.colour,weight:style.weight},
           x:totem.x,y:height(totem)+3.2,z:totem.z,normal:axis,width:1.4,height:1.2,twoSided:true,round:false,
           posts:[post({x:totem.x-toRoad.x*.4,z:totem.z-toRoad.z*.4},2.6,.07),post({x:totem.x+toRoad.x*.4,z:totem.z+toRoad.z*.4},2.6,.07)],

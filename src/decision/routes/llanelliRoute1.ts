@@ -32,13 +32,13 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Toft Place, at the edge of Corporation Avenue.'}},
   'goffa-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(793.7,-72.8)},when:{actor:'goffa-mini-car',at:p(813.1,-66.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'toft-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(479.4,201.1)},when:{actor:'toft-right-car',at:p(447.4,254.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'toft-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(468.3,221.7)},when:{actor:'toft-right-car',at:p(447.4,254.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Toft Place.'}},
   'hall-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-40.7,424.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Gelli Onn. They are red.'}},
-  'pembrey-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-439.5,373.4)},lights:'red',when:{actor:'pembrey-crossing-pedestrian',at:p(-484.2,381.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'pembrey-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-439.5,373.4)},lights:'red',when:{actor:'pembrey-crossing-pedestrian',at:p(-484.6,378.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Pembrey Road, the crossing just ahead.'}},
-  'thomas-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-0.4,401.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'thomas-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1.7,398.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Gelli Onn. They are red.'}}
 };
 
@@ -49,7 +49,7 @@ export const LLANELLI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Llanelli: Corporation Avenue and Pembrey Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:411,z:215,headingDeg:92},
   through:pts([[568,53],[682,-97],[645,-80],[646,-45],[730,-50],[780,-97],[832,-299],[810,-465],[744,-270],[562,63],[393,220],[197,320],[49,369],[-20,413],[-128,426],[-254,390],[-577,384],[-832,465],[-831,465],[-577,384],[-254,390],[-149,419],[-100,429],[-9,408],[42,330],[87,269],[157,293],[256,295],[399,218]]),
-  shifts:[{from:p(855.7,-478.5),to:p(851.2,-480.9),left:-0.5},{from:p(170.0,322.8),to:p(174.4,327.6),left:-0.7},{from:p(729.8,-215.6),to:p(717.7,-193.8),left:0.5}],
+  shifts:[{from:p(855.7,-478.5),to:p(851.2,-480.9),left:-0.5},{from:p(170.0,322.8),to:p(174.4,327.6),left:-0.7},{from:p(729.8,-215.6),to:p(717.7,-193.8),left:0.5},{from:p(-35.8,418.3),to:p(9.6,397.2),left:3.2}],
   actors:[
     {id:'toft-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TOFT_EMERGE_CAR)},
     {id:'goffa-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GOFFA_MINI_CAR)},
@@ -302,12 +302,12 @@ export const LLANELLI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(515.2,142.6),
       starts:[{actor:'toft-right-car',at:p(515.2,142.6),delay:0}],
       endAt:p(435.1,220.5),
-      quiet:[{x:479,z:201,radius:14},{x:447,z:254,radius:22},{x:515,z:143,radius:16}],
+      quiet:[{x:468,z:222,radius:14},{x:447,z:254,radius:22},{x:515,z:143,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(490.9,180.1)},frame:{yaw:0,pitch:20},state:'On Corporation Avenue.'},
-        centre:{pause:{kind:'stop',at:p(479.4,201.1)},when:{actor:'toft-right-car',at:p(447.4,254.0)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(468.3,221.7)},when:{actor:'toft-right-car',at:p(447.4,254.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Toft Place.'},
-        clear:{pause:{kind:'stop',at:p(479.4,201.1)},when:{actor:'toft-right-car',at:p(488.2,181.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(468.3,221.7)},when:{actor:'toft-right-car',at:p(473.6,206.3)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -490,7 +490,7 @@ export const LLANELLI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(45.8,363.0),
       quiet:[{x:42,z:387,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-0.4,401.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Gelli Onn.'},
+        approach:{pause:{kind:'moving',at:p(-1.7,398.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Gelli Onn.'},
         line:{pause:{kind:'stop',at:p(18.6,392.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(18.6,392.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

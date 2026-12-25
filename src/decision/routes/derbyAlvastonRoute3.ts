@@ -35,7 +35,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 const BEFORE:Record<string,BeforeMerge>={
   'raynesway-island':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-778.2,-477.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching Raynesway Island in the left-hand lane. The lights are red.'}},
-  'shardlow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-580.7,15.1)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-546.4,60.5)},frame:{yaw:0,pitch:52,shift:-6},
+  'shardlow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-573.9,25)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-548.6,62)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Shardlow Road, the signal crossing just ahead, at red.'}},
   // (At the line: the island's planting hides the traffic coming round from Snelsmoor Lane until there.)
   'snelsmoor-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(609.3,876.2)},when:{actor:'ring-car',at:p(602.8,899)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island's planting hides the traffic coming round from the B5010 until there.)
   'thulston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(789.5,972)},when:{actor:'thulston-car',at:p(802.5,997.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of Thulston Island.'}},
-  'raynesway-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-618.7,-772.4)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-643.3,-746.2)},frame:{yaw:0,pitch:52,shift:-6},
+  'raynesway-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-618.7,-772.4)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-644.7,-747.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On the Alvaston Bypass, the lights and crossing at the Raynesway Park roundabout just ahead, at red.'}}
 };
 
@@ -60,7 +60,9 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
   through:pts([[-808.5,-879.9],[-718.5,-728.8],[-658.6,-683.8],[-770.6,-493.8],[-745,-262],[-600,-10],[-300,291],[300,693],
     [730,933],[809,905],[651,474],[219,-265],[-272,-724.6],[-527.3,-790.7],[-811.6,-859.8],[-828.5,-959.9]]),
   // Pulled in to the kerb on Shardlow Road, past Petersham Drive (no side roads within 40 m, no cars parked along it).
-  shifts:[{from:p(-300.7,294.2),to:p(-274.1,318.3),left:.6}],
+  shifts:[{from:p(-300.7,294.2),to:p(-274.1,318.3),left:.6},
+    // (Clear of the car parked on the left.)
+    {from:p(-819.5,-805),to:p(-819.5,-798),left:-.3}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6,kind:'cyclist',path:pts(CYCLIST)},
     // Behind the car along Shardlow Road, past it at the kerb, and on.
