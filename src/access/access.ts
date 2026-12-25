@@ -103,6 +103,7 @@ const PAID_HOSTS=new Set(['vr.drivingpractice.live','staging.drivingpractice.liv
 
 import {lessonsDone,mergeLessonsDone} from '../lessons/progress';
 import {inApp} from '../app/inApp';
+import {DriveReports} from './driveReports';
 import {renderProfile,type Profile} from './profileView';
 import {renderBoard,ordinal,type Board} from './boardView';
 
@@ -145,6 +146,8 @@ export class Access{
     byId('account-board').hidden=!this.boardOn;
     await this.refresh();
     byId('account-chip').hidden=false;
+    void this.tellAgain();
+    addEventListener('online',()=>void this.tellAgain());
     if(signin==='expired'||signin==='failed')this.open(signin==='expired'?'That sign-in link has expired or was used already: ask for a new code.':'Sign-in did not finish. Please try again.');
     else if(signin==='done')this.open();
     if(checkout)void this.awaitPayment();
@@ -414,9 +417,13 @@ export class Access{
    */
   report(drive:PaidDrive|null,status:'loaded'|'failed'|'completed'|'ended',outcome?:string,result?:DriveSummary):void{
     if(!drive)return;
+    if(status==='loaded'){void api(`drives/${drive.id}/loaded`,{});return}
     // (A completed drive has just used its session: the balance is shown again.)
-    void api(`drives/${drive.id}/${status}`,{...(outcome?{outcome}:{}),...(result?{result}:{})}).then(()=>{if(status==='completed'||status==='failed')void this.refresh()});
+    void this.reports.tell({id:drive.id,status,...(outcome?{outcome}:{}),...(result?{result}:{})}).then(told=>{if(told&&status!=='ended')void this.refresh()});
   }
+  private readonly reports=new DriveReports(async r=>(await api(`drives/${r.id}/${r.status}`,{...(r.outcome?{outcome:r.outcome}:{}),...(r.result?{result:r.result}:{})})).status);
+  /** Drives that ended without a connection, told now. */
+  private async tellAgain():Promise<void>{if(await this.reports.flush())await this.refresh()}
 
   // ---- The account screen ----
 

@@ -120,15 +120,18 @@ describe('road users a question is about',()=>{
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:70,z:-100},{x:-20,z:-100}];
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
       challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-90)},when:{actor:'cyclist',at:{x:0,z:-100}}}},instructAt:at(-20),endAt:at(-150),quiet:[{x:0,z:-100,radius:20}],starts:[{actor:'cyclist',at:at(0),delay:0}]}]};
-    const asked=(why:string,creep:number)=>{
+    const asked=(why:string,creep:number,others?:object[])=>{
       const ids:string[]=[],cyclist={started:true,present:true,travelled:30,speed:0,path,pose:{position:{x:40,y:0,z:-100},heading:-Math.PI/2},setTiming:still,reset:still};
       const one=(id:string,x:number,because:string)=>({id,x,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why:because});
-      drive(route,line(at(0),at(-400),40),{cyclist},go.id,12,()=>[one('next',33,'behind head'),one('head',26,why)],()=>{cyclist.speed=creep*10%1<.5?creep:0;cyclist.travelled+=creep/60},id=>ids.push(id));
+      drive(route,line(at(0),at(-400),40),{cyclist},go.id,12,()=>others??[one('next',33,'behind head'),one('head',26,why)],()=>{cyclist.speed=creep*10%1<.5?creep:0;cyclist.travelled+=creep/60},id=>ids.push(id));
       return ids;
     };
     expect(asked('junction kept clear',.02)).toEqual(['head']);
     expect(asked('lights',.02),'at red lights').toEqual(['next']);
     expect(asked('junction kept clear',2),'on the move').toEqual([]);
+    // (Larne 1, Antiville Road: a bus stood 17 minutes with its tail across the way, its middle already past; the learner's car behind.)
+    const bus={id:'bus',x:41,z:-96,heading:2.11,speed:0,halfWidth:1.28,halfLength:5.75,why:'kept off'},follower={id:'follower',x:46,z:-100,heading:-Math.PI/2,speed:0,halfWidth:.9,halfLength:2.2,why:''};
+    expect(asked('',0,[bus,follower]),'a bus with its tail across the way').toEqual(['bus']);
   });
 
   it("everyday traffic is told of the car's way through every circle in hand, however far on (East Kilbride 1, Markethill: one was let in 75 m ahead of the car, and met it there)",()=>{
