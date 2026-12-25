@@ -1670,8 +1670,8 @@ export class Traffic implements SimModule{
       }
       // (And the learner about to turn into its road, or across its mouth: short of the way it takes round the corner. Up at the
       // line of a lane it met at a sharp angle, one was clipped by the learner coming in: Larne 1, Donaghy's Lane.)
-      if(turningIn&&d.leg.road){
-        const at=Math.max(0,this.meetsWay(d,turningIn)-1.5);
+      if(turningIn&&d.leg.road&&this.intoItsRoad(d,turningIn)){
+        const at=Math.max(0,this.meetsWay(d,turningIn,true)-1.5);
         if(at+GAP<gap){gap=at+GAP;why='learner';leadSpeed=0;following=false}
       }
       // Careful: never closing in on the learner at an angle (merging alongside it at a junction): stopped short where
@@ -2461,7 +2461,7 @@ export class Traffic implements SimModule{
       const q=this.wayAt(d,s);
       return {id:car.id,cx:q.x+q.dir.z*lat,cz:q.z-q.dir.x*lat,heading:headingFromDirection(q.dir),halfW:car.halfWidth+pad,halfD:car.halfLength+pad};
     };
-    const turn=d.leg.road?this.turningIn:null;
+    const turn=d.leg.road&&this.turningIn&&this.intoItsRoad(d,this.turningIn)?this.turningIn:null;
     // (And the way round the corner the learner is turning, for one on its road there.)
     const near=[...this.bodiesNear(car,learner,edging,car.speed*dt),...(turn?.ahead?.()??[]).filter(q=>Math.cos(q.heading-car.pose.heading)<.7&&Math.hypot(q.position.x-car.pose.position.x,q.position.z-car.pose.position.z)<car.halfLength+5)
       .map(q=>({id:'learner turning',pose:q,halfWidth:1,halfLength:2.15,pads:KEEP_OFF.way as readonly number[],way:true,v:turn!.speed}))],box=(o:typeof near[number])=>({id:o.id,cx:o.pose.position.x,cz:o.pose.position.z,heading:o.pose.heading,halfW:o.halfWidth,halfD:o.halfLength});
@@ -2494,23 +2494,32 @@ export class Traffic implements SimModule{
   private turningIn:ReturnType<Traffic['learnerTurn']>=null;
   /** Seconds the learner has stood still. */
   private learnerStill=0;
+  /** Whether the learner is turning into the road this car is coming up the end of: out of its turn, it faces it. */
+  private intoItsRoad(d:Driver,turn:NonNullable<ReturnType<Traffic['learnerTurn']>>):boolean{
+    return d.leg.lengths.at(-1)!-d.s<20&&Math.cos(turn.out-d.car.pose.heading)<-.7;
+  }
   private wayLengths:{path:readonly Vec2[];at:number[]}|null=null;
   /** The learner's way round the turn it is coming up to, as a road user's way (every metre of the next 16, from where it turns):
    * null going straight on, or standing. A little wide: it does not keep to it to the centimetre. */
-  private learnerTurn(way:{path:readonly Vec2[];s:number},learner:{pose:Pose;speed:number}):Parameters<Traffic['meetsWay']>[1]|null{
+  private learnerTurn(way:{path:readonly Vec2[];s:number},learner:{pose:Pose;speed:number}):Parameters<Traffic['meetsWay']>[1]&{out:number}|null{
     // (Its own clock: `learnerIdle` starts again wherever it is held up as it should be. It stands for them, then, as often as not.)
     if(this.learnerStill>1.5)return null;
     const {path,s}=way;
     if(this.wayLengths?.path!==path){const at=[0];for(let i=1;i<path.length;i++)at.push(at[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));this.wayLengths={path,at}}
     const at=this.wayLengths!.at,poses:Pose[]=[];
-    let i=1,turns=false;
-    for(let k=0;k<=16&&s+k<at.at(-1)!;k++){
+    // (`out`: which way it is going once round, a little further on.)
+    let i=1,turns=false,out=learner.pose.heading;
+    for(let k=0;k<=26&&s+k<at.at(-1)!;k++){
       while(i<at.length-1&&at[i]!<s+k)i++;
       const a=path[i-1]!,b=path[i]!,f=(s+k-at[i-1]!)/((at[i]!-at[i-1]!)||1),heading=headingFromDirection({x:b.x-a.x,z:b.z-a.z});
+      out=heading;if(k>16)continue;
       turns||=Math.cos(heading-learner.pose.heading)<.8;
       poses.push({position:{x:a.x+(b.x-a.x)*f,y:0,z:a.z+(b.z-a.z)*f},heading});
     }
-    return turns?{pose:learner.pose,speed:Math.max(3,Math.abs(learner.speed)),halfLength:2.15,halfWidth:1.3,ahead:()=>poses}:null;
+    // (Round a sharp corner its nose swings wide: it points for a while still the way it came. As it would stand by its line, and
+    // turned as it was 3 m before.)
+    const swung=poses.flatMap((p,k)=>{const h=(poses[k-3]?.heading)??learner.pose.heading;return Math.cos(h-p.heading)<.97?[p,{...p,heading:h}]:[p,p]});
+    return turns?{pose:learner.pose,speed:Math.max(3,Math.abs(learner.speed)),halfLength:2.15,halfWidth:1.5,ahead:()=>swung,out}:null;
   }
 
   /** Whether nothing stands close behind it, to ease back a little. */
@@ -2527,7 +2536,7 @@ export class Traffic implements SimModule{
    * How far along its way (metres, to its middle) this car would first be in the way of a scenario's road user on the move,
    * by the ways they both go: Infinity where they do not meet, or one of them is well through before the other comes.
    */
-  private meetsWay(d:Driver,o:{pose:Pose;speed:number;halfLength:number;halfWidth?:number;ahead?:()=>ReadonlyArray<Pose>}):number{
+  private meetsWay(d:Driver,o:{pose:Pose;speed:number;halfLength:number;halfWidth?:number;ahead?:()=>ReadonlyArray<Pose>},stops=false):number{
     const car=d.car,pos=car.pose.position,REACH=50,STEP=2,end=d.leg.lengths.at(-1)!;
     if(o.speed<1||Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)>REACH+o.speed*5)return Infinity;
     const way=o.ahead?.()??[];
@@ -2545,8 +2554,9 @@ export class Traffic implements SimModule{
       }
     }
     if(from===Infinity)return Infinity;
-    const v=Math.max(car.speed,3),step=way.length>1?Math.hypot(way[1]!.position.x-way[0]!.position.x,way[1]!.position.z-way[0]!.position.z):1.5;
-    if(to/v+1.5<first*step/o.speed||(last+1)*step/o.speed+.5<from/v)return Infinity;
+    const v=Math.max(car.speed,3),step=way.length>1?Math.hypot(way.at(-1)!.position.x-way[0]!.position.x,way.at(-1)!.position.z-way[0]!.position.z)/(way.length-1):1.5;
+    // (`stops`: it comes to stand there, not through.)
+    if(!stops&&to/v+1.5<first*step/o.speed||(last+1)*step/o.speed+.5<from/v)return Infinity;
     return from;
   }
 
