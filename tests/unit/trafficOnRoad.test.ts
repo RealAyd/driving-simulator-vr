@@ -67,4 +67,55 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     expect(jumps/turns,`${jumps} jumps in ${turns} turns`).toBeLessThan(.05);
     expect(signalled/turns,`${signalled} of ${turns} signalled`).toBeGreaterThan(.9);
   },120_000);
+
+  // Before: the map draws this road in pieces, the first 3 m long, and a car turned the whole corner inside that: round on
+  // the spot (65 degrees at once).
+  it('a corner into a short piece of road is driven on past it, not on the spot (Yeovil, Copse Road)',async()=>{
+    const scene='yeovil-route-1',from='copse-road-4287634',piece='western-avenue-218966325';
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location);
+    prepareRoundabouts(loc);
+    type Leg={road:{id:string};dir:1|-1;exit?:unknown;endNode:number;lengths:number[]};type Way={road:{id:string};make():Leg};
+    const traffic=new Traffic(loc,{count:1,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {
+      drivers:Array<{car:object}>;legOf(road:object,dir:1|-1):Leg;waysOn(leg:Leg,kind:string):Way[];bendOf(d:object):{headings:number[];before:number;after:number}|null};
+    const road=loc.roads.find(r=>r.id===from)!,car={...traffic.drivers[0]!.car,kind:'car'};
+    let turns=0;
+    for(const dir of [1,-1] as const){
+      let leg=traffic.legOf(road,dir);for(let i=0;leg.exit&&i<20;i++)leg=traffic.legOf(road,dir);
+      for(const way of traffic.waysOn(leg,'car').filter(w=>w.road.id===piece)){
+        const d={leg,upcoming:way.make(),car,s:0,lat:0},bend=traffic.bendOf(d)!;turns++;
+        const most=Math.max(...bend.headings.slice(1).map((h,i)=>Math.abs(Math.atan2(Math.sin(h-bend.headings[i]!),Math.cos(h-bend.headings[i]!)))));
+        expect(most,'the most it turns in a twentieth of the corner (radians)').toBeLessThan(.3);
+      }
+    }
+    expect(turns).toBeGreaterThan(0);
+  },60_000);
+
+  // Before: on a road under 20 m long (Oasthouse Close) one was put down half-way round the corner, and jumped 1.8 m to it.
+  it('a car comes in at least 10 m from either end of its road (Swindon)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/swindon-route-1.json.gz')).toString()).location);
+    prepareRoundabouts(loc);
+    const learner={pose:{position:{x:-560,y:0,z:-440},heading:0},speed:0};
+    const traffic=new Traffic(loc,{count:0,parked:[],learner:()=>learner,seed:1}) as unknown as {anyPlace(d:null,kind:string,learner:object):{leg:{lengths:number[]};s:number}|null};
+    let placed=0;
+    for(let i=0;i<1500;i++){
+      const at=traffic.anyPlace(null,'car',learner);
+      if(!at)continue;
+      placed++;
+      expect(Math.min(at.s,at.leg.lengths.at(-1)!-at.s)).toBeGreaterThanOrEqual(10);
+    }
+    expect(placed).toBeGreaterThan(500);
+  },60_000);
+
+  // Before: a car turned off into the 4 m of Ingles Mews on the map and parked there, its back across Christchurch Road, with
+  // the learner behind it for the rest of the drive.
+  it('no car turns off into a dead end too short to stand in (Folkestone, Ingles Mews)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/centres/folkestone.json.gz')).toString()).location);
+    const traffic=new Traffic(loc,{count:0,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {legOf(road:object,dir:1|-1):{exit?:{road:{id:string}}}};
+    const road=loc.roads.find(r=>r.id==='christchurch-road-42867609')!,into=new Set<string>();
+    for(const dir of [1,-1] as const)for(let i=0;i<200;i++){const exit=traffic.legOf(road,dir).exit;if(exit)into.add(exit.road.id)}
+    expect([...into]).not.toContain('ingles-mews-763447279');
+  },60_000);
 });
