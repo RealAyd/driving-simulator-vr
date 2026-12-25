@@ -126,6 +126,9 @@ const NEARER_CAR=40,DRIVING_ON=1;
 /** One coming up behind is set down once the car is this near its stop (metres): set down that far back sooner, a cyclist was left behind
  * by the car, which then stood 8 to 13 s at the kerb for it (85 move-offs). */
 const BEHIND_FROM=20,BEHIND_BESIDE=6;
+/** With everyday traffic where it would be set down, one held back so waits for that to go by, up to HELD_S seconds, rather
+ * than start over HELD_BACK seconds of its travel further off (Hendon 1: 24 s at the kerb for a cyclist from 180 m back). */
+const HELD_S=6,HELD_BACK=2;
 /** Everyday traffic this near the learner's way (metres) is on it. */
 const LEARNER_BESIDE=2.6;
 /** One of the route's own, its moments over, looks this far ahead of its nose for traffic (metres), stops this far short of it, braking so
@@ -423,6 +426,7 @@ export class DecisionRunner{
   private readonly startBlocked=new Map<string,number>();
   /** Those coming up behind that are not set down yet, the car still well short of its stop. */
   private readonly setBack=new Set<string>();
+  private readonly held=new Map<string,number>();
   private last:StageRecord|null=null;
   private only:number|null=null;
   private ending=false;
@@ -538,7 +542,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.setBack.clear();this.held.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -1318,9 +1322,12 @@ export class DecisionRunner{
         if(Math.hypot(a.x-p.x,a.z-p.z)<BEHIND_BESIDE&&(q.x-p.x)*(b.x-a.x)+(q.z-p.z)*(b.z-a.z)>6&&(to.x-f.x)*(f.x-e.x)+(to.z-f.z)*(f.z-e.z)<0){this.setBack.add(id);return null}
       }
     }
-    for(let at=mark-lead;at>1;at-=2){
-      const q=pointAt(x.path,at);
-      if(Math.hypot(car.x-q.x,car.z-q.z)>NEARER_CAR&&traffic.every(o=>Math.hypot(o.x-q.x,o.z-q.z)>NEARER_CLEAR))return at;
+    const key=`${c.id}/${id}`,held=this.held.get(key)??0;
+    for(let at=mark-lead,inWay=false;at>1;at-=2){
+      if(inWay&&this.setBack.has(id)&&held<HELD_S&&mark-lead-at>def.speed*HELD_BACK){this.held.set(key,held+1/60);return null}
+      const q=pointAt(x.path,at),clear=traffic.every(o=>Math.hypot(o.x-q.x,o.z-q.z)>NEARER_CLEAR);
+      if(clear&&Math.hypot(car.x-q.x,car.z-q.z)>NEARER_CAR)return at;
+      inWay||=!clear;
     }
     return def.kind!=='pedestrian'&&car.speed>DRIVING_ON&&Math.hypot(car.x-from.x,car.z-from.z)<NEARER_CAR?null:0;
   }
