@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'drive-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(249.4,-439.1)},when:{actor:'oncoming-car',at:p(285.7,-423.5)},frame:{yaw:0,pitch:40,shift:-3},
     state:'Waiting on The Avenue to turn right into The Drive.'}},
   // (At the line: the hedges on the corner hide Red Lodge Road to the right until there.)
-  'pickhurst-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-121.1,-345.9)},when:{actor:'lodge-car',at:p(-119.2,-365.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'pickhurst-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-121.3,-344.7)},when:{actor:'lodge-car',at:p(-119.2,-365.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Pickhurst Rise.'}}
 };
 
@@ -55,7 +55,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   // the mini-roundabout, The Avenue, The Drive, Pickhurst Rise, Red Lodge Road, Hawes Lane, Rose Walk, and across Glebe
   // Way back into Rose Walk by the test centre.
   through:pts([[-121,505],[-180,380],[-226,120],[-200,-240],[-50,-412],[220,-457],[100,-342],[-60,-325],[-150,-290],[0,-130],[150,140],[90,250],[36,362]]),
-  // Pulled in to the kerb on Hawes Lane, past The Mead (cars are parked only on the far side here, and none opposite:
+  // Pulled in to the kerb on Hawes Lane, before The Mead (cars are parked only on the far side here, and none opposite:
   // room for the cyclist to pass).
   shifts:[{from:p(98,-34.5),to:p(111,-23.4),left:.6}],
   actors:[
@@ -140,7 +140,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The crossing and Station Road just before it.
       quiet:[{x:-226,z:132,radius:8},{x:-231,z:152,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-236.4,193.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Station Road at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-236.4,193.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Station Road, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-228.9,137.4)},lights:'red',when:{actor:'station-pedestrian',at:p(-229.1,131.2)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-228.9,137.4)},when:{actor:'station-pedestrian',at:p(-223.9,132.4)},frame:{yaw:0,pitch:30},
@@ -210,7 +210,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // goes; and the ends of Pickhurst Rise and Rays Road just before it.
       quiet:[{x:-121,z:-370,radius:14},{x:-98,z:-392,radius:22},{x:-124,z:-398,radius:18},{x:-131,z:-343,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-139.8,-319)},frame:{yaw:0,pitch:22},state:'On Red Lodge Road at 30 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(-139.8,-319)},frame:{yaw:0,pitch:22},state:'On Red Lodge Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-125.3,-359.4)},when:{actor:'avenue-car',at:p(-110.3,-378.6)},frame:{yaw:-50,pitch:30},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-125.3,-359.4)},when:{actor:'avenue-car',at:p(-126.3,-392.8)},frame:{yaw:-10,pitch:30},state:'Still at the give way line.'}
       },
@@ -274,7 +274,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The junction, The Avenue ahead, where the oncoming blue car comes from, and the mouth of The Drive.
       quiet:[{x:258,z:-432,radius:16},{x:295,z:-450,radius:28},{x:252,z:-415,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(216.9,-458.7)},frame:{yaw:0,pitch:20},state:'On The Avenue at 30 mph, The Drive ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(216.9,-458.7)},frame:{yaw:0,pitch:20},state:'On The Avenue, The Drive ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(249.4,-439.1)},when:{actor:'oncoming-car',at:p(285.7,-423.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into The Drive.'},
         clear:{pause:{kind:'stop',at:p(249.4,-439.1)},when:{actor:'oncoming-car',at:p(237.2,-443.4)},frame:{yaw:-30,pitch:32},
@@ -343,9 +343,9 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // left; and the end of Rays Road across it.
       quiet:[{x:-127,z:-346,radius:14},{x:-121,z:-372,radius:18},{x:-138,z:-318,radius:16},{x:-133,z:-336,radius:8}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-73.3,-335.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pickhurst Rise at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-121.1,-345.9)},when:{actor:'lodge-car',at:p(-119.2,-365.8)},frame:{yaw:-60,pitch:28},state:'At the end of Pickhurst Rise.'},
-        clear:{pause:{kind:'stop',at:p(-121.1,-345.9)},when:{actor:'lodge-car',at:p(-131.4,-331.4)},frame:{yaw:20,pitch:28},state:'Still at the end of Pickhurst Rise.'}
+        approach:{pause:{kind:'moving',at:p(-73.3,-335.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pickhurst Rise.'},
+        line:{pause:{kind:'stop',at:p(-121.3,-344.7)},when:{actor:'lodge-car',at:p(-119.2,-365.8)},frame:{yaw:-60,pitch:28},state:'At the end of Pickhurst Rise.'},
+        clear:{pause:{kind:'stop',at:p(-121.3,-344.7)},when:{actor:'lodge-car',at:p(-131.4,-331.4)},frame:{yaw:20,pitch:28},state:'Still at the end of Pickhurst Rise.'}
       },
       stages:[
         {
@@ -399,7 +399,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       id:'hawes-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Hawes Lane, past The Mead',
+      where:'Hawes Lane, before The Mead',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(33.9,-90.2),
       // (Set going as the car comes to its stop, from 50 m behind: started sooner, it would be past before the car stopped
@@ -410,7 +410,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and Hawes Lane behind it.
       quiet:[{x:111,z:-23,radius:34},{x:85,z:-46,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(98,-34.5)},frame:{yaw:-15,pitch:28},state:'On Hawes Lane at 30 mph, past The Mead.'},
+        approach:{pause:{kind:'moving',at:p(98,-34.5)},frame:{yaw:-15,pitch:28},state:'On Hawes Lane.'},
         stopped:{pause:{kind:'stop',at:p(111,-23.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -422,7 +422,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: on the straight past The Mead, clear of the junction and with no cars parked opposite.'}},
+              message:'Choose where to stop before you pull in: on the straight before The Mead, clear of the junction and with no cars parked opposite.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
               message:'Never stop opposite or within 10 metres of a junction: drivers turning in and out of The Mead could not see past you.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',

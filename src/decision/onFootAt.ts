@@ -40,29 +40,69 @@ function toRoad(path:readonly Vec2[],at:Vec2,inRoad:(p:Vec2)=>boolean):number{
 
 /** Seen on the move, someone on foot to be waited for sets off this far back from the road, and is this far out in it when the
  * question comes (metres; less than STEPPED_OFF, and the question may come MARK_NEAR (runner.ts) before that). */
-const AT_KERB=.6,STEPPING_OFF=1.4;
+const AT_KERB=.6,STEPPING_OFF=1.2;
+/** Waited for, and the answer is to go: they are across, this far on to the pavement (metres). */
+const ACROSS=.3;
+/** Everyone's way ends this far on to the pavement (metres); one that stopped in the road, at the nearest place off it within REST_OF_ROAD. */
+const ONTO=.8,REST_OF_ROAD=6;
 const STEP=.1;
 
 /**
  * The route with whoever the learner sees stepping off the kerb, or on a crossing, doing it: many were written to be a pace or
  * more back, on the pavement or in a garden, as the question came. They set off from the kerb, so that they are there in time.
+ * And with whoever the learner waited for across the road, not still in it, when the answer is to go.
  */
 export function withStepsOff(place:Location,route:DecisionRoute):DecisionRoute{
+  const inRoad=(p:Vec2)=>surfaceAt(place,p.x,p.z)?.kind==='carriageway';
   const paths=new Map<string,Vec2[]>();
+  for(const a of route.actors)if(a.kind==='pedestrian'){const way=toPavement(place,a.path);if(way)paths.set(a.id,way)}
   const challenges=route.challenges.map(c=>{
     const to=new Map<string,Vec2>();
     for(const st of c.stages){
       const q=c.place[st.id],who=q?.when&&route.actors.find(a=>a.id===q.when!.actor);
-      if(st.safe!=='wait'||q?.pause.kind!=='moving'||!q.when||who?.kind!=='pedestrian')continue;
-      const way=steps(who.path),kerb=way.findIndex(p=>surfaceAt(place,p.x,p.z)?.kind==='carriageway'),out=way[kerb+Math.round(STEPPING_OFF/STEP)];
+      if(!q?.when||who?.kind!=='pedestrian')continue;
+      const path=paths.get(who.id)??who.path,way=steps(path);
+      if(st.safe==='go'&&inRoad(q.when.at)){
+        let i=nearest(way,q.when.at);while(i<way.length-1&&inRoad(way[i]!))i++;
+        to.set(st.id,way[Math.min(way.length-1,i+Math.round(ACROSS/STEP))]!);
+      }
+      if(st.safe!=='wait'||q.pause.kind!=='moving')continue;
+      const kerb=way.findIndex(inRoad),out=way[kerb+Math.round(STEPPING_OFF/STEP)];
       if(kerb<1||!out||nearest(way,q.when.at)>=kerb+Math.round(STEPPING_OFF/STEP)-1)continue;
       to.set(st.id,out);
       const from=kerb-Math.round(AT_KERB/STEP);
-      if(from>1){paths.set(who.id,[way[from]!,...who.path.filter((_,i)=>along(who.path,i)>from*STEP+.05)])}
+      if(from>1){paths.set(who.id,[way[from]!,...path.filter((_,i)=>along(path,i)>from*STEP+.05)])}
     }
     return to.size?{...c,place:Object.fromEntries(Object.entries(c.place).map(([id,q])=>[id,to.has(id)?{...q,when:{...q.when!,at:to.get(id)!}}:q]))}:c;
   });
-  return challenges.some((c,i)=>c!==route.challenges[i])?{...route,challenges,actors:route.actors.map(a=>paths.has(a.id)?{...a,path:paths.get(a.id)!}:a)}:route;
+  return paths.size||challenges.some((c,i)=>c!==route.challenges[i])?{...route,challenges,actors:route.actors.map(a=>paths.has(a.id)?{...a,path:paths.get(a.id)!}:a)}:route;
+}
+/**
+ * Someone's way ending a step on to the pavement (or the refuge) they cross to, if it does not: many went on into a garden, and a few
+ * stopped in the road, at its far edge or a pace out in the next carriageway. Null where it is right, or crosses no road.
+ */
+function toPavement(place:Location,path:readonly Vec2[]):Vec2[]|null{
+  const kind=(p:Vec2)=>surfaceAt(place,p.x,p.z)?.kind,way=steps(path),onto=Math.round(ONTO/STEP);
+  let last=way.length-1;while(last>=0&&kind(way[last]!)!=='carriageway')last--;
+  if(last<0)return null;
+  const cut=(i:number)=>[...path.filter((_,k)=>along(path,k)<i*STEP-.05),way[i]!];
+  if(last<way.length-1){
+    if(way.slice(last+1).every(p=>kind(p)==='pavement'))return null;
+    // (As far as the pavement goes, where there is one.)
+    let to=Math.min(way.length-1,last+onto);while(to>last+1&&kind(way[to]!)!=='pavement'&&kind(way[last+1]!)==='pavement')to--;
+    return to<way.length-1?cut(to):null;
+  }
+  const end=way[last]!,before=way[last-1]!,l=Math.hypot(end.x-before.x,end.z-before.z)||1,ahead={x:(end.x-before.x)/l,z:(end.z-before.z)/l};
+  for(let d=STEP;d<=REST_OF_ROAD;d+=STEP)for(let k=0;k<16;k++){
+    // (Straight on first, then to either side, and back last.)
+    const t=(k%2?-1:1)*Math.ceil(k/2)*Math.PI/8,u={x:ahead.x*Math.cos(t)-ahead.z*Math.sin(t),z:ahead.x*Math.sin(t)+ahead.z*Math.cos(t)},p={x:end.x+u.x*d,z:end.z+u.z*d};
+    if(kind(p)==='carriageway')continue;
+    // (Behind them: the refuge they had come over.)
+    if(Math.abs(t)>Math.PI/2){let i=last;while(i>0&&kind(way[i]!)==='carriageway')i--;if(i>0)return cut(i)}
+    const on={x:end.x+u.x*(d+ONTO),z:end.z+u.z*(d+ONTO)};
+    return [...path,kind(on)==='carriageway'?p:on];
+  }
+  return null;
 }
 /** How far along a path its point `i` is (metres). */
 const along=(path:readonly Vec2[],i:number)=>path.slice(1,i+1).reduce((s,q,k)=>s+Math.hypot(q.x-path[k]!.x,q.z-path[k]!.z),0);

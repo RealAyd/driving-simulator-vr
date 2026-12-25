@@ -35,7 +35,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses and parked cars on the corner hide Parthenon Drive to the right until there.)
-  'parthenon-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(136.5,355.3)},when:{actor:'parthenon-car',at:p(155.8,368.3)},frame:{yaw:-70,pitch:40,shift:-4},
+  'parthenon-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(135.6,354.3)},when:{actor:'parthenon-car',at:p(155.8,368.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Falklands Approach, at the edge of Parthenon Drive.'}},
   'east-lancs-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(135.9,-467.3)},lights:'red',when:{actor:'slip-pedestrian',at:p(127.8,-508.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Townsend Avenue, the East Lancashire Road lights ahead. They are red.'}},
@@ -44,10 +44,10 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the central reserve's railings hide the north-going carriageway to the right until there.)
   'townsend-crossroads':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(6.2,181.6)},when:{actor:'townsend-car',at:p(12.5,204.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the edge of Townsend Avenue\'s north-going carriageway.'}},
-  'utting-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(203.3,416.7)},lights:'red',when:{actor:'utting-pedestrian',at:p(240.2,440.4)},frame:{yaw:0,pitch:52,shift:-6},
+  'utting-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(201.9,417.9)},lights:'red',when:{actor:'utting-pedestrian',at:p(240.2,440.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Parthenon Drive, the Utting Avenue East lights ahead. They are red.'}},
   // (At the line: the houses on the corner hide Parthenon Drive to the right until there.)
-  'fairmead-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(186.1,379.2)},when:{actor:'fairmead-car',at:p(165.4,372)},frame:{yaw:-70,pitch:40,shift:-4},
+  'fairmead-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(187.2,380.5)},when:{actor:'fairmead-car',at:p(165.4,372)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Fairmead Road, at the edge of Parthenon Drive.'}}
 };
 
@@ -92,8 +92,8 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:142,z:350,radius:12},{x:160,z:372,radius:20},{x:124,z:330,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(125,365.6)},frame:{yaw:0,pitch:22},state:'On Falklands Approach, Parthenon Drive ahead.'},
-        line:{pause:{kind:'stop',at:p(136.5,355.3)},when:{actor:'parthenon-car',at:p(155.8,368.3)},frame:{yaw:-70,pitch:26},state:'At the edge of Parthenon Drive.'},
-        clear:{pause:{kind:'stop',at:p(136.5,355.3)},when:{actor:'parthenon-car',at:p(127.6,333.4)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Parthenon Drive.'}
+        line:{pause:{kind:'stop',at:p(135.6,354.3)},when:{actor:'parthenon-car',at:p(155.8,368.3)},frame:{yaw:-70,pitch:26},state:'At the edge of Parthenon Drive.'},
+        clear:{pause:{kind:'stop',at:p(135.6,354.3)},when:{actor:'parthenon-car',at:p(127.6,333.4)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Parthenon Drive.'}
       },
       stages:[
         {
@@ -158,7 +158,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // Where the pedestrian crosses the slip road, and the slip road behind the car.
       quiet:[{x:128,z:-509,radius:6},{x:136,z:-478,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(133.1,-455.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the East Lancashire Road lights on the slip road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(133.1,-455.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the East Lancashire Road lights on the slip road.'},
         line:{pause:{kind:'stop',at:p(133.6,-501.3)},lights:'red',when:{actor:'slip-pedestrian',at:p(128.2,-509.2)},frame:{yaw:-20,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(133.6,-501.3)},lights:'red',when:{actor:'slip-pedestrian',at:p(131,-512.1)},frame:{yaw:-20,pitch:30},state:'Still at the lights.'}
       },
@@ -227,7 +227,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The slip road's crossing, and the slip road behind the car.
       quiet:[{x:-280,z:-300,radius:6},{x:-264,z:-321,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-242.2,-331.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the slip road\'s crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-242.2,-331.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the slip road\'s crossing.'},
         line:{pause:{kind:'stop',at:p(-277,-307.8)},lights:'red',when:{actor:'walton-pedestrian',at:p(-279.7,-300.5)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-277,-307.8)},lights:'red',when:{actor:'walton-pedestrian',at:p(-283.9,-302.1)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -479,7 +479,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // Kept clear along the narrow streets linking Sedgemoor and Abbotsford Roads: no room to meet traffic there.
       quietUntil:p(300,266),
       place:{
-        approach:{pause:{kind:'moving',at:p(182.3,392.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Parthenon Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(182.3,392.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Parthenon Drive.'},
         line:{pause:{kind:'stop',at:p(216.6,434.2)},lights:'red',when:{actor:'utting-pedestrian',at:p(240.5,441)},frame:{yaw:-30,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(216.6,434.2)},lights:'red',when:{actor:'utting-pedestrian',at:p(242.4,444.5)},frame:{yaw:-30,pitch:30},state:'Still at the lights.'}
       },
@@ -550,8 +550,8 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:232,z:326,radius:12},{x:177,z:385,radius:12},{x:160,z:368,radius:16},{x:195,z:405,radius:16},{x:142,z:350,radius:10},{x:120,z:368,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(213.8,357.8)},frame:{yaw:0,pitch:22},state:'On Fairmead Road, Parthenon Drive ahead.'},
-        line:{pause:{kind:'stop',at:p(186.1,379.2)},when:{actor:'fairmead-car',at:p(165.4,372)},frame:{yaw:-70,pitch:26},state:'At the edge of Parthenon Drive.'},
-        clear:{pause:{kind:'stop',at:p(186.1,379.2)},when:{actor:'fairmead-car',at:p(189.5,402.6)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Parthenon Drive.'}
+        line:{pause:{kind:'stop',at:p(187.2,380.5)},when:{actor:'fairmead-car',at:p(165.4,372)},frame:{yaw:-70,pitch:26},state:'At the edge of Parthenon Drive.'},
+        clear:{pause:{kind:'stop',at:p(187.2,380.5)},when:{actor:'fairmead-car',at:p(189.5,402.6)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Parthenon Drive.'}
       },
       stages:[
         {

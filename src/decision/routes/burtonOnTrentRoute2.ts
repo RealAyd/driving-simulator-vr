@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Wellington Park roundabout.'}},
   // (At the line: the cyclist is on the roundabout, in the way the car is going, far enough on that the car can
   // draw up to the line behind it.)
-  'eighth-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-132.4,-321.3)},frame:{yaw:-10,pitch:36,shift:-3},
+  'eighth-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-140.4,-330.4)},when:{actor:'mini-cyclist',at:p(-132.4,-321.3)},frame:{yaw:-10,pitch:36,shift:-3},
     state:'At the give way line of the roundabout, a cyclist on it ahead.'}},
   // (At the line: the houses on the corner hide Main Street to the left until there.)
   'main-street-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-220.8,426.5)},when:{actor:'main-car',at:p(-200.9,431.7)},frame:{yaw:30,pitch:40,shift:4},
@@ -201,8 +201,8 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
       quiet:[{x:-146,z:-313,radius:22},{x:-120,z:-320,radius:18},{x:-145,z:-355,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-146.2,-353.6)},frame:{yaw:0,pitch:24},state:'Coming down to the roundabout, a cyclist ahead.'},
-        line:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-132.4,-321.3)},frame:{yaw:-10,pitch:30},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-98.2,-322.6)},frame:{yaw:20,pitch:30},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-140.4,-330.4)},when:{actor:'mini-cyclist',at:p(-132.4,-321.3)},frame:{yaw:-10,pitch:30},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-140.4,-330.4)},when:{actor:'mini-cyclist',at:p(-98.2,-322.6)},frame:{yaw:20,pitch:30},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -266,7 +266,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(-21.9,91.3),
       quiet:[{x:-22,z:91,radius:40},{x:5,z:57,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(2.6,57.0)},frame:{yaw:-15,pitch:28},state:'On Clays Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(2.6,57.0)},frame:{yaw:-15,pitch:28},state:'On Clays Lane.'},
         stopped:{pause:{kind:'stop',at:p(-21.9,91.3)},frame:{yaw:20,pitch:30},state:'Stopped at the side of the road.'}
       },
       stages:[
@@ -512,7 +512,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(277.6,-377.8),
       quiet:[{x:250,z:-404,radius:24},{x:288,z:-430,radius:28},{x:218,z:-386,radius:24},{x:267,z:-390,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(176.7,-375.7)},frame:{yaw:0,pitch:20},state:'On Wellington Road at 40 mph, the lights ahead on green.'},
+        approach:{pause:{kind:'moving',at:p(176.7,-375.7)},frame:{yaw:0,pitch:20},state:'On Wellington Road, the lights ahead on green.'},
         centre:{pause:{kind:'stop',at:p(258.6,-402.7)},when:{actor:'park-pedestrian',at:p(267.4,-394.5)},frame:{yaw:10,pitch:32},
           state:'Turning right into Wellington Park on green. Someone is on the crossing.'},
         clear:{pause:{kind:'stop',at:p(258.6,-402.7)},when:{actor:'park-pedestrian',at:p(274.9,-399.9)},frame:{yaw:20,pitch:32},

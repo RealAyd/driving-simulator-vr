@@ -61,9 +61,13 @@ Also mended, words only: the line under the examiner's words gave a speed ("On C
 
 ## Mended in the code, each in a commit by itself with a test that fails without it
 
-- **A question that never comes at a crossing.** `src/decision/runner.ts` `controls()` kept the car 7 m (`FOLLOW`) behind any road user of the route ahead on its way, someone walking over the crossing beyond its line too; since the car stands at the paint (`stopLines.ts`) it never got near enough to its stop. Chelmsford 1 `leave-test-centre` (2 of 3 questions, twice), Kettering 1 `pytchley-crossing`. Someone on foot beyond the stop no longer holds it. Test: `crossingAtLine.test.ts`.
-- **STOP and SCHOOL KEEP CLEAR were mirror images** on every road that has them. Now `src/world/roadLegend.ts`. Test: `roadLegend.test.ts`. Seen at Canterbury 1, Pwllheli 1, Chelmsford 4.
+- **A question that never comes at a crossing.** `src/decision/runner.ts` `controls()` kept the car 7 m (`FOLLOW`) behind any road user of the route ahead on its way, someone walking over the crossing beyond its line too; since the car stands at the paint (`stopLines.ts`) it never got near enough to its stop. Chelmsford 1 `leave-test-centre` (2 of 3 questions, twice), Kettering 1 `pytchley-crossing`. Someone on foot beyond the stop no longer holds it; `claude/realism` has another branch's mend of the same, and this test. Test: `crossingAtLine.test.ts`.
+- **STOP and SCHOOL KEEP CLEAR were mirror images** on every road that has them. Another branch mended the same thing, and `claude/realism` has that one (`buildWorld.ts`). Seen at Canterbury 1, Pwllheli 1, Chelmsford 4.
 - **Street name plates for roads that only have a number** ("C13" at Islay): 82 roads in 47 scenes. `src/world/signage.ts`. Test: `streetNamePlates.test.ts`.
+
+## Checks
+
+Every route was driven to a pass, and each scenario on its own (`decisionDrive.centre`, `decisionDrive.alone`), before `claude/realism` was merged. Three fail, the same on `da2b7a8`: the car's middle leaves the road at Nottingham Chilwell 1 p(130.5,199.3) and p(505.7,99.9), Worthing 1 p(382.8,745.7) (both known) and **Warwick 1 p(-290.5,97.1), not on the known list**. `car_line.mjs` also has kerbs cut at Wood Green 1 `awlfield-mini` p(757.8,-84.6), 0.3 m, and Worthing 1 `strand-parade-roundabout` p(-49.1,62.5), 0.4 m. Pictures: `examples-5.jpg`.
 
 ## In the routes, and likely on others too
 

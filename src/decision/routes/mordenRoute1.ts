@@ -60,7 +60,9 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-491,350],[-44,347],[138,403],[315,699],[150,830],[-150,650],[-450,400],[-599,151],[-531,-13],[-640,50],[-750,150]]),
   // Pulled in to the kerb on Forest Road, past Romany Gardens (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(-66,362.8),to:p(-45.2,345.6),left:.35},
-    // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
+    // (Clear of the island's tip, through the gap off Epsom Road: from past where the car waits to turn.)
+    {from:p(-719.5,149.7),to:p(-721.8,147.8),left:-1.2,ease:3},
+    // (Then out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
     {from:p(-729,145.7),to:p(-733.3,147.2),left:-.5}],
   actors:[
     // Crossing Sutton Common Road, right to left, on the far side of the junction, still crossing as the lights turn green.
@@ -170,7 +172,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, and Ridge Road to the right, where the orange car comes from.
       quiet:[{x:-242,z:517,radius:26},{x:-285,z:550,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-268.1,494.7)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 25 mph.'},
+        approach:{pause:{kind:'moving',at:p(-268.1,494.7)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-251.6,506.1)},when:{actor:'ridge-car',at:p(-253.3,525.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-251.6,506.1)},when:{actor:'ridge-car',at:p(-207.2,457.8)},frame:{yaw:15,pitch:28},state:'Still at the give way line.'}
       },
@@ -233,7 +235,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-45,z:346,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-69.8,366)},frame:{yaw:-15,pitch:28},state:'On Forest Road at 20 mph, Romany Gardens just on the left.'},
+        approach:{pause:{kind:'moving',at:p(-69.8,366)},frame:{yaw:-15,pitch:28},state:'On Forest Road, Romany Gardens just on the left.'},
         stopped:{pause:{kind:'stop',at:p(-45.2,345.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -341,7 +343,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Reigate Avenue to the right (south-west), where the blue car comes from, and to the north-east, where it goes.
       quiet:[{x:314,z:700,radius:28},{x:262,z:745,radius:45},{x:360,z:657,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(298.7,677.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Glastonbury Road at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(298.7,677.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Glastonbury Road.'},
         line:{pause:{kind:'stop',at:p(311.4,692.6)},when:{actor:'reigate-car',at:p(292.9,714.6)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(311.4,692.6)},when:{actor:'reigate-car',at:p(344.2,671.6)},frame:{yaw:-40,pitch:26},state:'Still at the give way line.'}
       },
@@ -402,7 +404,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-117.2,757.9),
       quiet:[{x:-105,z:778,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-93.4,807.5)},frame:{yaw:0,pitch:22},state:'On Sutton Common Road at 25 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-93.4,807.5)},frame:{yaw:0,pitch:22},state:'On Sutton Common Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-102.9,787.6)},when:{actor:'zebra-pedestrian',at:p(-106.9,779.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-102.9,787.6)},when:{actor:'zebra-pedestrian',at:p(-101.7,776.4)},frame:{yaw:0,pitch:30},
@@ -467,7 +469,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossroads, Epsom Road to the right (north-east), where the black car comes from, and Lower Morden Lane, where it turns.
       quiet:[{x:-571,z:-40,radius:26},{x:-540,z:-80,radius:36},{x:-600,z:-62,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-545.5,-26.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Elm Road West at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(-545.5,-26.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Elm Road West.'},
         line:{pause:{kind:'stop',at:p(-564.8,-36.6)},when:{actor:'epsom-car',at:p(-549.1,-62.9)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-564.8,-36.6)},when:{actor:'epsom-car',at:p(-605.9,-61.3)},frame:{yaw:-30,pitch:26},state:'Still at the give way line.'}
       },
@@ -533,7 +535,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The way in, Epsom Road ahead, where the oncoming brown car comes from, and the junction.
       quiet:[{x:-714,z:146,radius:20},{x:-735,z:165,radius:24},{x:-750,z:185,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-685.7,109.9)},frame:{yaw:0,pitch:20},state:'On Epsom Road at 30 mph, the test centre\'s way in ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-685.7,109.9)},frame:{yaw:0,pitch:20},state:'On Epsom Road, the test centre\'s way in ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-713.2,143.7)},when:{actor:'stonecot-car',at:p(-736.2,162.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(-713.2,143.7)},when:{actor:'stonecot-car',at:p(-693.5,114.1)},frame:{yaw:-30,pitch:32},

@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the mini-roundabout.'}},
   'high-street-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(466.7,-954.7)},when:{actor:'weald-car',at:p(447,-1006.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights on green.'}},
-  'wilsons-corner':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(986.1,-1191.8)},when:{actor:'ingrave-car',at:p(1002,-1181.1)},frame:{yaw:-45,pitch:50,shift:-5},
+  'wilsons-corner':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(985.8,-1193.1)},when:{actor:'ingrave-car',at:p(1002,-1181.1)},frame:{yaw:-45,pitch:50,shift:-5},
     state:'Approaching Wilson\'s Corner.'}},
   'ingrave-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1105.2,-1016.4)},when:{actor:'queens-mini-car',at:p(1098.8,-992)},frame:{yaw:-40,pitch:50,shift:-5},
     state:'Approaching the mini-roundabout.'}},
@@ -166,7 +166,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(578.9,-536.2),
       quiet:[{x:578,z:-520,radius:30},{x:572,z:-470,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(570.7,-482.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 25 mph.'},
+        approach:{pause:{kind:'moving',at:p(570.7,-482.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(575.5,-513.5)},lights:'red',when:{actor:'station-pedestrian',at:p(578.2,-520.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(575.5,-513.5)},lights:'red',when:{actor:'station-pedestrian',at:p(570.6,-524)},frame:{yaw:0,pitch:30},
@@ -237,7 +237,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The roundabout, and Queen's Road, where the white car comes from.
       quiet:[{x:596,z:-605,radius:22},{x:622,z:-640,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(584.4,-569.1)},frame:{yaw:0,pitch:20},state:'Approaching the roundabout at 20 mph, in the left lane.'},
+        approach:{pause:{kind:'moving',at:p(584.4,-569.1)},frame:{yaw:0,pitch:20},state:'Approaching the roundabout, in the left lane.'},
         line:{pause:{kind:'stop',at:p(587.6,-593.4)},when:{actor:'ring-car',at:p(603.1,-604.4)},frame:{yaw:-30,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(587.6,-593.4)},when:{actor:'ring-car',at:p(584.6,-629.5)},frame:{yaw:-15,pitch:36},
@@ -303,7 +303,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, and Chatham Way, where the yellow car comes from.
       quiet:[{x:488,z:-909,radius:16},{x:520,z:-921,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(494.9,-873.7)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(494.9,-873.7)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(487.6,-899.7)},when:{actor:'chatham-car',at:p(499.4,-911.9)},frame:{yaw:-40,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(487.6,-899.7)},when:{actor:'chatham-car',at:p(470.7,-904.3)},frame:{yaw:-10,pitch:36},
@@ -444,7 +444,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Both mini-roundabouts and Ingrave Road, where the red car comes from.
       quiet:[{x:1004,z:-1204,radius:26},{x:1030,z:-1135,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(955.2,-1180.3)},frame:{yaw:0,pitch:20},state:'Approaching Wilson\'s Corner at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(955.2,-1180.3)},frame:{yaw:0,pitch:20},state:'Approaching Wilson\'s Corner.'},
         line:{pause:{kind:'stop',at:p(991,-1194.3)},when:{actor:'ingrave-car',at:p(1002,-1181.1)},frame:{yaw:-30,pitch:34},
           state:'At the give way line of the first mini-roundabout.'},
         clear:{pause:{kind:'stop',at:p(991,-1194.3)},when:{actor:'ingrave-car',at:p(1011.2,-1216.8)},frame:{yaw:-10,pitch:36},
@@ -514,7 +514,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, and Queen's Road, where the silver car comes from.
       quiet:[{x:1111,z:-999,radius:16},{x:1085,z:-978,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1095.7,-1031.4)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(1095.7,-1031.4)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(1109.4,-1008.3)},when:{actor:'queens-mini-car',at:p(1098.8,-992)},frame:{yaw:-40,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(1109.4,-1008.3)},when:{actor:'queens-mini-car',at:p(1124.2,-987.1)},frame:{yaw:-10,pitch:36},
@@ -579,7 +579,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:862,z:-850,radius:40},{x:800,z:-814,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(906.2,-877.8)},when:{actor:'queens-car',at:p(845.3,-843.2)},frame:{yaw:0,pitch:30},
-          state:'Approaching the parked van at 25 mph.'},
+          state:'Approaching the parked van.'},
         held:{pause:{kind:'stop',at:p(885.6,-863.5)},when:{actor:'queens-car',at:p(891.3,-871)},frame:{yaw:0,pitch:26},
           state:'Stopped behind the parked van.'}
       },
@@ -630,7 +630,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, and Crown Street, where the green car comes from.
       quiet:[{x:754,z:-788,radius:16},{x:736,z:-817,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(786.5,-803.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(786.5,-803.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(763,-790.3)},when:{actor:'crown-car',at:p(748.4,-801.7)},frame:{yaw:-50,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(763,-790.3)},when:{actor:'crown-car',at:p(742,-771.4)},frame:{yaw:-10,pitch:36},
@@ -695,7 +695,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:770,z:-650,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(757,-693.8)},frame:{yaw:20,pitch:28},state:'On Rose Valley, The Close just ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(756,-693.6)},frame:{yaw:20,pitch:28},state:'On Rose Valley, The Close just ahead on the left.'},
         stopped:{pause:{kind:'stop',at:p(777.9,-616.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -806,7 +806,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(568.3,-444.6),
       quiet:[{x:572,z:-462,radius:24},{x:578,z:-505,radius:26},{x:564,z:-428,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(596,-459.2)},frame:{yaw:0,pitch:22},state:'Approaching the end of King Edward Road at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(596,-459.2)},frame:{yaw:0,pitch:22},state:'Approaching the end of King Edward Road.'},
         line:{pause:{kind:'stop',at:p(575.1,-460.5)},when:{actor:'kings-car',at:p(573.4,-478.4)},frame:{yaw:-75,pitch:34},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(575.1,-460.5)},when:{actor:'kings-car',at:p(567.8,-440.7)},frame:{yaw:-60,pitch:34},state:'Still at the give way line.'}
       },

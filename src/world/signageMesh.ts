@@ -222,10 +222,11 @@ function drawSchool(ctx:CanvasRenderingContext2D,w:number,h:number){
 }
 
 /** Roundabout ahead (diagram 510): three black arrows circulating clockwise, in a red-bordered warning triangle. */
-function drawRoundaboutAhead(ctx:CanvasRenderingContext2D,w:number,h:number){
+export function drawRoundaboutAhead(ctx:CanvasRenderingContext2D,w:number,h:number){
   ctx.fillStyle='#c8102e';shapePath(ctx,w,h,'triangle-up',1);ctx.fill();
   ctx.fillStyle='#fff';shapePath(ctx,w,h,'triangle-up',.72);ctx.fill();
-  circulatingArrows(ctx,w/2,h*.6,w*.13,w*.045,'#111');
+  // (The triangle's own middle is the circle's: lower, or larger, the bottom arrow lies on the red.)
+  circulatingArrows(ctx,w/2,h*.5,w*.1,w*.038,'#111');
 }
 /** Keep left (diagram 610): a white arrow pointing down to the left on a blue disc. */
 function drawKeepLeft(ctx:CanvasRenderingContext2D,w:number,h:number){

@@ -145,7 +145,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of First Avenue, and Dudley Road up to it.
       quiet:[{x:220,z:394,radius:16},{x:218,z:408,radius:14},{x:217,z:372,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(199.6,419.8)},frame:{yaw:0,pitch:22},state:'On Dudley Road at 30 mph, First Avenue ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(199.6,419.8)},frame:{yaw:0,pitch:22},state:'On Dudley Road, First Avenue ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(218.6,408.6)},when:{actor:'first-pedestrian',at:p(221.5,391.4)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into First Avenue.'},
         clear:{pause:{kind:'stop',at:p(218.6,408.6)},when:{actor:'first-pedestrian',at:p(211,392.8)},frame:{yaw:10,pitch:30},
@@ -452,7 +452,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-118,z:-85,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-116.9,-101.8)},when:{actor:'step-pedestrian',at:p(-120.3,-80)},frame:{yaw:0,pitch:28},
-          state:'On Second Avenue at 20 mph.'},
+          state:'On Second Avenue.'},
         held:{pause:{kind:'stop',at:p(-117.3,-91.9)},when:{actor:'step-pedestrian',at:p(-112.2,-80)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
@@ -503,7 +503,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Avenue south of the staggered junction, narrow with cars parked along it, where traffic met the car head on.
       quiet:[{x:-133,z:380,radius:14},{x:-138,z:420,radius:20},{x:-160,z:381,radius:14},{x:-131,z:345,radius:16},{x:-128,z:200,radius:45},{x:-131,z:275,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-133,347.5)},frame:{yaw:0,pitch:20},state:'On Second Avenue at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-133,347.5)},frame:{yaw:0,pitch:20},state:'On Second Avenue.'},
         centre:{pause:{kind:'stop',at:p(-131.7,369.4)},when:{actor:'oncoming-car',at:p(-138.3,405)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the arm to the test centre.'},
         clear:{pause:{kind:'stop',at:p(-131.7,369.4)},when:{actor:'oncoming-car',at:p(-134.6,345)},frame:{yaw:40,pitch:32},

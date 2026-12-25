@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'sandy-lane-emerge':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(1140.9,735.0)},when:{actor:'sandy-lane-emerge-pedestrian',at:p(1125.9,735.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left on to Sandy Lane.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
-  'coach-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-633,-881.5)},when:{actor:'oncoming-car',at:p(-611.9,-853.7)},frame:{yaw:0,pitch:32,shift:-4},
+  'coach-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-632.2,-882.3)},when:{actor:'oncoming-car',at:p(-611.9,-853.7)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Shireoaks Common to turn right into Coach Road.'}}
 };
 
@@ -341,7 +341,7 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the mouth of Babbage Way past it.
       quiet:[{x:1330,z:557,radius:22},{x:1315,z:530,radius:18},{x:1345,z:575,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1311.2,523.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1311.2,523.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(1325.3,547.7)},lights:'red',when:{actor:'babbage-pedestrian',at:p(1330.8,557.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(1325.3,547.7)},lights:'red',when:{actor:'babbage-pedestrian',at:p(1324.9,561.4)},frame:{yaw:0,pitch:30},
@@ -410,7 +410,7 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // goes.
       quiet:[{x:1532,z:880,radius:16},{x:1505,z:876,radius:22},{x:1552,z:915,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1525.4,858.5)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(1525.4,858.5)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(1530.1,868.4)},when:{actor:'mini-car',at:p(1513.9,881.8)},frame:{yaw:-70,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(1530.1,868.4)},when:{actor:'mini-car',at:p(1552.1,910.6)},frame:{yaw:-20,pitch:36},
@@ -540,10 +540,10 @@ export const WORKSOP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Road.
       quiet:[{x:-628,z:-872,radius:20},{x:-600,z:-835,radius:26},{x:-660,z:-905,radius:22},{x:-650,z:-850,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-665.5,-915.7)},frame:{yaw:0,pitch:20},state:'On Shireoaks Common at 30 mph.'},
-        centre:{pause:{kind:'stop',at:p(-633,-881.5)},when:{actor:'oncoming-car',at:p(-611.9,-853.7)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-665.5,-915.7)},frame:{yaw:0,pitch:20},state:'On Shireoaks Common.'},
+        centre:{pause:{kind:'stop',at:p(-632.2,-882.3)},when:{actor:'oncoming-car',at:p(-611.9,-853.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Coach Road.'},
-        clear:{pause:{kind:'stop',at:p(-633,-881.5)},when:{actor:'oncoming-car',at:p(-666.3,-912.3)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-632.2,-882.3)},when:{actor:'oncoming-car',at:p(-666.3,-912.3)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

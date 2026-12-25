@@ -10,4 +10,4 @@ export const CYCLIST:readonly (readonly number[])[]=[[147.6,-730.7],[151.5,-733.
 /** Across Abbey Road on the signal crossing. */
 export const ABBEY_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[557,50.2],[554.4,47.9],[551.8,45.6],[549.1,43.3],[546.5,40.9]];
 /** Across Abbey Road on the zebra crossing. */
-export const RAMSDEN_ZEBRA_PEDESTRIAN:readonly (readonly number[])[]=[[33.6,548.3],[30.4,546.9],[27.3,545.4],[24.1,544],[20.9,542.5]];
+export const RAMSDEN_ZEBRA_PEDESTRIAN:readonly (readonly number[])[]=[[33.6,548.3],[30.4,546.9],[27.3,545.4],[24.1,544],[20.9,542.5],[16.3,540.3]];

@@ -30,7 +30,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'holywell-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(467.4,379.2)},frame:{yaw:-30,pitch:44,shift:-4},
+  'holywell-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(467.4,379.2)},frame:{yaw:-30,pitch:44,shift:-4},
     state:'At the give way line of the Holywell Cross mini-roundabout.'}},
   'saltergate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,567.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Saltergate. The lights are red.'}},
@@ -142,9 +142,9 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // (And Holywell Street, whose traffic comes up into it across the blue car's way.)
       quiet:[{x:481,z:385,radius:28},{x:455,z:370,radius:26},{x:498,z:408,radius:20},{x:515,z:428,radius:18},{x:530,z:455,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(484.5,346.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(473.48,381.11)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(494.9,401.4)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(484.5,346.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
+        line:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(473.48,381.11)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(494.9,401.4)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -209,7 +209,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The crossing, and the approach to it.
       quiet:[{x:435,z:568,radius:22},{x:460,z:569,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Saltergate at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Saltergate.'},
         line:{pause:{kind:'stop',at:p(442.4,569.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,566.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(442.4,569.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,571.6)},frame:{yaw:0,pitch:30},
@@ -280,7 +280,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quietUntil:p(113.7,209.4),
       quiet:[{x:-45,z:486,radius:22},{x:-80,z:476,radius:28},{x:-46,z:470,radius:14},{x:-30,z:420,radius:40},{x:0,z:350,radius:40},{x:40,z:300,radius:30},{x:75,z:295,radius:25},{x:95,z:250,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-9.3,500.7)},frame:{yaw:0,pitch:20},state:'On Saltergate at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-9.3,500.7)},frame:{yaw:0,pitch:20},state:'On Saltergate.'},
         centre:{pause:{kind:'stop',at:p(-38.7,490.7)},when:{actor:'saltergate-car',at:p(-74.5,477.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into St Margaret\'s Drive.'},
         clear:{pause:{kind:'stop',at:p(-38.7,490.7)},when:{actor:'saltergate-car',at:p(-2.52,499.5)},frame:{yaw:40,pitch:32},
@@ -402,7 +402,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and Sheffield Road ahead.
       quiet:[{x:467,z:225,radius:34},{x:468,z:190,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(469.7,255)},frame:{yaw:-15,pitch:28},state:'On Sheffield Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(469.7,255)},frame:{yaw:-15,pitch:28},state:'On Sheffield Road.'},
         stopped:{pause:{kind:'stop',at:p(467,225.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -510,7 +510,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The mouth of Approach Road, and Sheffield Road at it.
       quiet:[{x:543,z:-218,radius:18},{x:550,z:-240,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(531.4,-175.6)},frame:{yaw:0,pitch:22},state:'On Sheffield Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(531.4,-175.6)},frame:{yaw:0,pitch:22},state:'On Sheffield Road.'},
         line:{pause:{kind:'stop',at:p(542,-207.9)},when:{actor:'approach-pedestrian',at:p(540.8,-219.6)},panel:'right',frame:{yaw:-20,pitch:34,shift:-3},
           state:'Slowed to turn into Approach Road.'},
         clear:{pause:{kind:'stop',at:p(542,-207.9)},when:{actor:'approach-pedestrian',at:p(541.7,-224.5)},panel:'right',frame:{yaw:-30,pitch:34,shift:-3},

@@ -30,17 +30,17 @@ describe('standing in a queue',()=>{
     gone=true;stand(14);
     expect(green).toMatchObject(own.lane);
   });
-  // (Each waiting for the next, the last of them for the car: only the nearest was taken off, and the next came up.)
-  it('stood long behind a queue that does not move, takes it off the road up to the one at its head',()=>{
+  // (Each waiting for the next: only the nearest was taken off, and the next came up, as stuck as it was.)
+  it('stood long behind a queue that does not move, takes it off the road from the one at its head, until the car is free',()=>{
     const real=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,first=real.challenges[0]!,on=(z:number)=>({x:0,z});
     const far={...first,instructAt:on(-300),endAt:on(-380),quietUntil:undefined,lights:undefined,starts:[],place:Object.fromEntries(first.stages.map(q=>[q.id,{...first.place[q.id]!,when:undefined,pause:{kind:'stop' as const,at:on(-350)}}]))};
     const route={...real,start:{x:0,z:0,headingDeg:0},challenges:[far],actors:[]} as unknown as typeof real,off:string[]=[],still=()=>{};
     const one=(id:string,z:number,why:string)=>({id,x:0,z,heading:0,speed:0,halfWidth:.9,halfLength:2.15,why});
-    const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,signals:()=>[],traffic:()=>[one('near',-6.5,'behind next'),one('next',-13,'behind head'),one('head',-20,'held back')],
+    const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,signals:()=>[],traffic:()=>[one('near',-6.5,'behind next'),one('next',-13,'behind head'),one('head',-20,'held back')].filter(q=>!off.includes(q.id)),
       retire:(id:string)=>{off.push(id)},holdLights:still,setSignal:still,say:still,freeze:still,paused:still,finished:still} as unknown as RunnerScene;
     const runner=new DecisionRunner(route,[{x:0,z:1},{x:0,z:-400}],LEARNER_CAR,scene);
     runner.begin(null);
     for(let i=0;i<46*60;i++){runner.controls();runner.update()}
-    expect(off.sort()).toEqual(['head','near','next']);
+    expect(off).toEqual(['head','next','near']);
   });
 });

@@ -233,7 +233,7 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(415.0,-594.6),
       quiet:[{x:448,z:-609,radius:26},{x:432,z:-640,radius:24},{x:438,z:-578,radius:20},{x:412,z:-597,radius:16},{x:480,z:-601,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(493.5,-600.2)},frame:{yaw:0,pitch:22},state:'On Shobnall Road at 30 mph, the Parkway roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(493.5,-600.2)},frame:{yaw:0,pitch:22},state:'On Shobnall Road, the Parkway roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(467.8,-600.5)},when:{actor:'shobnall-car',at:p(460.7,-617)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(467.8,-600.5)},when:{actor:'shobnall-car',at:p(441.3,-578.6)},frame:{yaw:-15,pitch:28},state:'Still at the give way line.'}
       },
@@ -300,7 +300,7 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(148.8,-625.4),
       quiet:[{x:149,z:-625,radius:40},{x:190,z:-628,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(198.7,-628.0)},frame:{yaw:-15,pitch:28},state:'On Parkway at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(198.7,-628.0)},frame:{yaw:-15,pitch:28},state:'On Parkway.'},
         stopped:{pause:{kind:'stop',at:p(148.8,-625.4)},frame:{yaw:20,pitch:30},state:'Stopped at the side of the road.'}
       },
       stages:[
@@ -405,7 +405,7 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(-185.7,-154.9),
       quiet:[{x:-168,z:-195,radius:26},{x:-202,z:-207,radius:24},{x:-138,z:-178,radius:22},{x:-182,z:-162,radius:18},{x:-160,z:-232,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-157.6,-240.3)},frame:{yaw:0,pitch:22},state:'On Parkway at 30 mph, the Fourth Avenue roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(-157.6,-240.3)},frame:{yaw:0,pitch:22},state:'On Parkway, the Fourth Avenue roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-163.8,-216.5)},when:{actor:'fourth-car',at:p(-174.5,-206.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-163.8,-216.5)},when:{actor:'fourth-car',at:p(-144.5,-184.7)},frame:{yaw:-15,pitch:28},state:'Still at the give way line.'}
       },
@@ -537,7 +537,7 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       endAt:p(-182.4,512.2),
       quiet:[{x:-210,z:486,radius:24},{x:-172,z:460,radius:28},{x:-242,z:504,radius:24},{x:-193,z:500,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-283.3,514.3)},frame:{yaw:0,pitch:20},state:'On Wellington Road at 40 mph, the lights ahead on green.'},
+        approach:{pause:{kind:'moving',at:p(-283.3,514.3)},frame:{yaw:0,pitch:20},state:'On Wellington Road, the lights ahead on green.'},
         centre:{pause:{kind:'stop',at:p(-216.7,485.1)},when:{actor:'oncoming-car',at:p(-181.2,469.9)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right. The lights are green.'},
         clear:{pause:{kind:'stop',at:p(-216.7,485.1)},when:{actor:'oncoming-car',at:p(-236.9,503)},frame:{yaw:-40,pitch:32},

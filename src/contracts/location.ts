@@ -96,7 +96,9 @@ export const CrossingSchema=z.object({
    * Zebra zig-zag markings: marks (about 2 m each) on each approach along both kerbs and the centre line,
    * interrupted at side-road mouths. 0 draws none. Their real length is rarely mapped: record its source.
    */
-  zigzagMarks:z.number().int().min(0).max(18).default(0)
+  zigzagMarks:z.number().int().min(0).max(18).default(0),
+  /** false: no stop lines of its own; the lights it belongs to have theirs (world/signalLines.ts). */
+  line:z.boolean().optional()
 }).strict();
 
 /**
@@ -125,7 +127,10 @@ export const SignalStopSchema=z.object({
   roadId:z.string(),
   along:z.number(),
   dir:z.union([z.literal(1),z.literal(-1)]),
-  line:z.boolean().default(true)
+  line:z.boolean().default(true),
+  /** Where the map has it, and others on the same way in, when they were made one (world/signalLines.ts);
+   * empty: the map has none. */
+  mapped:z.array(z.object({roadId:z.string(),along:z.number()}).strict()).optional()
 }).strict();
 export const SignalGroupSchema=z.object({
   id:z.string().regex(/^[a-z0-9-]+$/),
@@ -190,10 +195,10 @@ export const BuildingSchema=z.object({
  * a playing field, farmland, a wood, water (map data; the rest is grass); a garden
  * around houses and an access route (footway, service road) are drawn from
  * map data and our estimate (see the location's description). A street is
- * the carriageway of a mapped road not driven in the exercise (surface only).
+ * the carriageway of a mapped road not driven in the exercise (surface only). 'verge': grass laid over a yard along its road (yards.ts).
  */
 export const AreaSchema=z.object({
-  kind:z.enum(['grass','parking','garden','green','access','street','paved','yard','pitch','field','meadow','wood','sand','water']),
+  kind:z.enum(['grass','parking','garden','green','access','street','paved','yard','pitch','field','meadow','wood','sand','water','verge']),
   polygon:z.array(point).min(3)
 }).strict();
 
@@ -328,6 +333,9 @@ export const LocationSchema=z.object({
   /** Where a route's scenarios are (`at`): people gather round them, clear of the ways its own people walk (crowd.ts);
    * and nothing solid stands on those, nor where its cars go (`driven`: routeWays.ts). */
   gather:z.object({at:z.array(point),clear:z.array(z.array(point)),driven:z.array(z.array(point))}).optional(),
+  /** Road ends whose give way line a route's scenarios settle where the map does not (decision/giveWay.ts): the roads it gives
+   * way to (`to`; none: it is the main road, and has no line). */
+  giveWay:z.array(z.object({road:z.string(),atEnd:z.boolean(),to:z.array(z.string())})).optional(),
   models:z.array(PlacedModelSchema).default([]),
   bays:z.array(BaySchema).default([]),
   streetscape:StreetscapeSchema.optional(),

@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Barkbythorpe Road, at the edge of Humberstone Lane.'}},
   'victoria-road-east-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-19.9,538.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Thurmaston Lane. They are red.'}},
-  'wenlock-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-178.1,227.4)},when:{actor:'wenlock-car',at:p(-164.6,200.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'wenlock-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-180.2,229.3)},when:{actor:'wenlock-car',at:p(-164.6,200.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Cannock Street, at the edge of Wenlock Way.'}},
   'cannock-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-85.1,-51.6)},when:{actor:'cannock-car',at:p(-56.3,-41.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Wenlock Way, at the edge of Cannock Street.'}}
@@ -47,7 +47,7 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
   briefing:'Leicester (Cannock Street): Barkbythorpe Road and Thurmaston Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-48.3,z:-35.3,headingDeg:307},
   through:pts([[-130.0,-97.0],[-367.0,-131.0],[-532.0,15.0],[-402.0,180.0],[-87.0,471.0],[97.0,365.0],[142.0,157.0],[53.0,157.0],[-4.0,197.0],[-129.0,284.0],[-128.0,160.0],[-119.0,7.0],[-60.0,-47.0]]),
-  shifts:[{from:p(141.0,195.0),to:p(120.0,157.5),left:-0.8},{from:p(-519.1,110.7),to:p(-497.0,122.3),left:.5}],
+  shifts:[{from:p(141.0,195.0),to:p(120.0,157.5),left:-0.8},{from:p(-519.1,110.7),to:p(-494.3,123.7),left:0.65}],
   actors:[
     {id:'barkbythorpe-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BARKBYTHORPE_CAR)},
     {id:'humberstone-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HUMBERSTONE_CAR)},
@@ -414,8 +414,8 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       quiet:[{x:-178,z:227,radius:18},{x:-165,z:200,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-167.0,241.5)},frame:{yaw:0,pitch:22},state:'On Cannock Street, Wenlock Way ahead.'},
-        line:{pause:{kind:'stop',at:p(-178.1,227.4)},when:{actor:'wenlock-car',at:p(-164.6,200.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-178.1,227.4)},when:{actor:'wenlock-car',at:p(-206.6,240.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-180.2,229.3)},when:{actor:'wenlock-car',at:p(-164.6,200.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-180.2,229.3)},when:{actor:'wenlock-car',at:p(-206.6,240.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

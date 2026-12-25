@@ -133,7 +133,7 @@ export const ISLEWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, Bridge Road, where the blue car comes from, and Worton Road to the south-west, where it goes.
       quiet:[{x:-362,z:432,radius:20},{x:-395,z:405,radius:30},{x:-395,z:458,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-321.1,447.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-321.1,447.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-350,436.2)},when:{actor:'bridge-car',at:p(-368.3,424.2)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-350,436.2)},when:{actor:'bridge-car',at:p(-392.9,458.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -201,7 +201,7 @@ export const ISLEWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and London Road both ways from it.
       quiet:[{x:-745,z:-80,radius:24},{x:-715,z:-102,radius:22},{x:-775,z:-70,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-710.3,-21.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the London Road lights at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-710.3,-21.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the London Road lights.'},
         line:{pause:{kind:'stop',at:p(-737.8,-62.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-737.8,-62.4)},lights:'red',frame:{yaw:20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -264,7 +264,7 @@ export const ISLEWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-385,-328.1),
       quiet:[{x:-403,z:-306,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-420.1,-292.5)},frame:{yaw:0,pitch:22},state:'On London Road at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-420.1,-292.5)},frame:{yaw:0,pitch:22},state:'On London Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-411.3,-300.7)},when:{actor:'zebra-pedestrian',at:p(-404.4,-308)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-411.3,-300.7)},when:{actor:'zebra-pedestrian',at:p(-400.3,-303.9)},frame:{yaw:0,pitch:30},
@@ -330,7 +330,7 @@ export const ISLEWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and St. John's Court on the way to it.
       quiet:[{x:188,z:-169,radius:34},{x:160,z:-193,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(160.5,-193.7)},frame:{yaw:-15,pitch:28},state:'On St. John\'s Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(160.5,-193.7)},frame:{yaw:-15,pitch:28},state:'On St. John\'s Road.'},
         stopped:{pause:{kind:'stop',at:p(187.7,-168.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -439,7 +439,7 @@ export const ISLEWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Twickenham Road to the right (south), where the black car comes from, and to the north, where it goes.
       quiet:[{x:750,z:-98,radius:22},{x:745,z:-50,radius:34},{x:757,z:-135,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(707.4,-108.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Linkfield Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(707.4,-108.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Linkfield Road.'},
         line:{pause:{kind:'stop',at:p(741.4,-100.3)},when:{actor:'twick-car',at:p(747,-77.6)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(741.4,-100.3)},when:{actor:'twick-car',at:p(757,-129)},frame:{yaw:-40,pitch:26},state:'Still at the give way line.'}
       },

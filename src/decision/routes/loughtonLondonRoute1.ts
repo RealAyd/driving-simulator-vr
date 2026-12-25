@@ -25,7 +25,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'rectory-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-123.0,-485.5)},when:{actor:'mini-car',at:p(-98.0,-488.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'chigwell-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(830.2,480.6)},when:{actor:'oncoming-car',at:p(843.1,507.1)},frame:{yaw:0,pitch:36,shift:-4},
+  'chigwell-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(831.1,480.1)},when:{actor:'oncoming-car',at:p(843.1,507.1)},frame:{yaw:0,pitch:36,shift:-4},
     state:'Waiting at the Chigwell Lane lights to turn right into Border\'s Lane. The lights are green.'}},
   'borders-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(234.1,362.4)},lights:'red',when:{actor:'borders-pedestrian',at:p(197.2,353.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Border\'s Lane, the signal crossing just ahead, at red.'}},
@@ -296,9 +296,9 @@ export const LOUGHTON_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       quiet:[{x:826,z:486,radius:12},{x:848,z:512,radius:20},{x:870,z:555,radius:18},{x:812,z:497,radius:16},{x:812,z:457,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(812.3,443.3)},frame:{yaw:0,pitch:20},state:'Approaching the Chigwell Lane lights on green.'},
-        centre:{pause:{kind:'stop',at:p(830.2,480.6)},when:{actor:'oncoming-car',at:p(843.1,507.1)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(831.1,480.1)},when:{actor:'oncoming-car',at:p(843.1,507.1)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right.'},
-        clear:{pause:{kind:'stop',at:p(830.2,480.6)},when:{actor:'oncoming-car',at:p(813.1,454.1)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(831.1,480.1)},when:{actor:'oncoming-car',at:p(813.1,454.1)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction. The lights are green.'}
       },
       stages:[
@@ -366,7 +366,7 @@ export const LOUGHTON_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       // car there with no room to pass, and both stood for 35 seconds.
       quiet:[{x:197,z:352,radius:22},{x:222,z:360,radius:16},{x:372,z:385,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(234.1,362.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(234.1,362.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(206.8,356.1)},lights:'red',when:{actor:'borders-pedestrian',at:p(197.2,353.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(206.8,356.1)},lights:'red',when:{actor:'borders-pedestrian',at:p(198.6,347.5)},frame:{yaw:0,pitch:30},

@@ -66,7 +66,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   // Moved 1.2 m out (left) through the right turn out of Merebank Road's arm on to Kings Weston Lane: the planned line
   // cut the corner over the island's kerb. Moved 1 m right where Avonmouth Road narrows to one lane east of Cook Street
   // (the line kept to the left kerb).
-  shifts:[{from:p(-601.1,-160.2),to:p(-607.4,-130.8),left:.5},{from:p(232,-681.3),to:p(224.3,-678.4),left:1.2},{from:p(-324,1090.5),to:p(-317,1090),left:-1}],
+  shifts:[{from:p(-601.1,-160.2),to:p(-608.0,-127.9),left:0.64},{from:p(232,-681.3),to:p(224.3,-678.4),left:1.2},{from:p(-324,1090.5),to:p(-317,1090),left:-1}],
   actors:[
     {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
     {id:'ring-car',name:'green car',colour:'#16a34a',speed:8,path:pts(RING_CAR)},
@@ -294,7 +294,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // The pull-up, and the stretch of Saint Andrews Road behind it.
       quiet:[{x:-607,z:-131,radius:34},{x:-598,z:-175,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-601.1,-160.2)},frame:{yaw:-15,pitch:28},state:'On Saint Andrews Road, south of the Kings Weston Lane lights.'},
+        approach:{pause:{kind:'moving',at:p(-601.1,-160.2)},frame:{yaw:-15,pitch:28},state:'On Saint Andrews Road.'},
         stopped:{pause:{kind:'stop',at:p(-607.4,-130.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -473,7 +473,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // The crossing, the approach to it, and the roundabout past it.
       quiet:[{x:-675,z:516,radius:16},{x:-640,z:524,radius:18},{x:-740,z:510,radius:24},{x:-770,z:480,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-623.5,527.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-623.5,527.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-668.5,517.7)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-677.1,519.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-668.5,517.7)},lights:'red',when:{actor:'crowley-pedestrian',at:p(-675.9,513.4)},frame:{yaw:0,pitch:30},

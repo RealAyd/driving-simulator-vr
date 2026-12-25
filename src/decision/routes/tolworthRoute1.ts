@@ -7,7 +7,7 @@ import {CYCLIST,EWELL_CAR,LEAVE_CAR,MINI_CAR,ONCOMING_CAR} from './tolworthRoute
 
 /**
  * Tolworth, Raeburn Avenue and Alexandra Drive: eight challenges from the test centre at Douglas House, Douglas Road,
- * Tolworth: right out of Douglas Road on to Ewell Road, the signal crossing by Red Lion Road, the mini-roundabout at
+ * Tolworth: right out of Douglas Road on to Ewell Road, the signal crossing by Red Lion Road, the roundabout at
  * the end of Ewell Road (left into Raeburn Avenue), pulling up and moving off on Raeburn Avenue, left into Alexandra
  * Drive with someone crossing its end, Hollyfield Road out on to Ewell Road, and right into the test centre from
  * Douglas Road. Chosen from the map and the published evidence (content/packs/tolworth-london/ROUTES.md). Scene
@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the crossing on Ewell Road. The lights are red.'}},
   // (At the line: the fences on the corner hide Ewell Road coming up from the Tolworth Junction until there.)
   'raeburn-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(505,447)},when:{actor:'mini-car',at:p(517.3,462.6)},frame:{yaw:-45,pitch:40,shift:-4},
-    state:'At the give way line of the mini-roundabout.'}},
+    state:'At the give way line of the roundabout.'}},
   'alexandra-turn':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(511.1,-407.6)},when:{actor:'mouth-pedestrian',at:p(504.6,-420.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Alexandra Drive.'}},
   // (At the line: the houses on the corner hide Ewell Road to the right until there.)
@@ -55,10 +55,10 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Tolworth, Raeburn Avenue and Alexandra Drive: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-279.48,z:244.25,headingDeg:114.79},
   // Sage Yard and Douglas Road, Ewell Road past Red Lion Road and the Elgar Avenue lights, Tolworth Broadway, Ewell
-  // Road to the mini-roundabout, Raeburn Avenue, Alexandra Drive, Hollyfield Road, Ewell Road through the Ditton Road
+  // Road to the roundabout, Raeburn Avenue, Alexandra Drive, Hollyfield Road, Ewell Road through the Ditton Road
   // lights, Douglas Road and Sage Yard.
   through:pts([[-242,230],[-100,275],[385,455],[560.8,229.6],[564.8,-193.4],[478.5,-435],[223.1,-208.8],[-313,-16.4],[-320,175],[-243,235],[-275,247]]),
-  // Kept wide of the kerb turning left at the mini-roundabout into Raeburn Avenue (the lane path cut the corner over the
+  // Kept wide of the kerb turning left at the roundabout into Raeburn Avenue (the lane path cut the corner over the
   // pavement); pulled in to the kerb on Raeburn Avenue, short of the Elgar Avenue crossroads (room for the cyclist to pass).
   shifts:[{from:p(487,450.8),to:p(506.3,446.2),left:.4},{from:p(511.2,433.2),to:p(512.4,423.8),left:-.6},{from:p(581.1,177.2),to:p(587.1,136.2),left:.5}],
   actors:[
@@ -154,7 +154,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the ends of King Charles' Road and Red Lion Road either side.
       quiet:[{x:-3,z:316,radius:20},{x:-22,z:305,radius:16},{x:-44,z:328,radius:12},{x:26,z:334,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-17.8,307.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-17.8,307.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-10.4,310.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-2.6,316.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-10.4,310.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-4.9,321.6)},frame:{yaw:0,pitch:30},
@@ -212,18 +212,18 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'raeburn-mini',
       turn:'left',
-      title:'Mini-roundabout, left turn',
-      where:'Ewell Road at the mini-roundabout by Warren Drive North, left into Raeburn Avenue',
-      instruction:'At the mini-roundabout, turn left, please.',
+      title:'Roundabout, turn left (first exit)',
+      where:'Ewell Road at the roundabout by Warren Drive North, left into Raeburn Avenue',
+      instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(454.9,450.4),
-      // (Set going as the car comes along Ewell Road, so it comes up to the mini-roundabout as the car does.)
+      // (Set going as the car comes along Ewell Road, so it comes up to the roundabout as the car does.)
       starts:[{actor:'mini-car',at:p(425.7,451.7),delay:0}],
       endAt:p(513.9,408.8),
-      // The mini-roundabout, Ewell Road up from the Tolworth Junction, where the black car comes from, Raeburn Avenue,
+      // The roundabout, Ewell Road up from the Tolworth Junction, where the black car comes from, Raeburn Avenue,
       // where it goes, and Warren Drive North.
       quiet:[{x:515,z:445,radius:14},{x:530,z:490,radius:24},{x:514,z:418,radius:14},{x:540,z:440,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(475.4,451.2)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout on Ewell Road.'},
+        approach:{pause:{kind:'moving',at:p(475.4,451.2)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout on Ewell Road.'},
         line:{pause:{kind:'stop',at:p(505,447)},when:{actor:'mini-car',at:p(517.3,462.6)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(505,447)},when:{actor:'mini-car',at:p(514.4,404.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -235,10 +235,10 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach, so everyone at the mini-roundabout knows you are turning into Raeburn Avenue.'}},
+              message:'Signal left on the approach, so everyone at the roundabout knows you are turning into Raeburn Avenue.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
-              message:'Slow down for a mini-roundabout: the black car was coming up Ewell Road from the Tolworth Junction, on your right.'}}
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the roundabout',
+              message:'Slow down for a roundabout: the black car was coming up Ewell Road from the Tolworth Junction, on your right.'}}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
@@ -250,9 +250,9 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: at a mini-roundabout you give way to traffic coming from the right.'}},
+              message:'Look right first: at a roundabout you give way to traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
-              message:'The black car coming up Ewell Road, on your right, was at the mini-roundabout, going ahead across your way into Raeburn Avenue. The examiner had to stop the car.'}},
+              message:'The black car coming up Ewell Road, on your right, was at the roundabout, going ahead across your way into Raeburn Avenue. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
               message:'The view right was already clear: creeping forward only puts the front of the car into the black car\'s way.'}}
           ],
@@ -400,7 +400,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of Alexandra Drive, and Raeburn Avenue past it.
       quiet:[{x:505,z:-418,radius:20},{x:515,z:-430,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(516.5,-387.4)},frame:{yaw:0,pitch:22},state:'On Raeburn Avenue at 20 mph, Alexandra Drive ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(516.5,-387.4)},frame:{yaw:0,pitch:22},state:'On Raeburn Avenue, Alexandra Drive ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(511.1,-407.6)},when:{actor:'mouth-pedestrian',at:p(504.6,-420.6)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Alexandra Drive.'},
         clear:{pause:{kind:'stop',at:p(511.1,-407.6)},when:{actor:'mouth-pedestrian',at:p(502.8,-406.5)},frame:{yaw:10,pitch:30},
@@ -537,7 +537,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Sage Yard, Douglas Road ahead, where the oncoming grey car comes from, and the end of Douglas Road.
       quiet:[{x:-252,z:257,radius:14},{x:-258,z:290,radius:26},{x:-270,z:330,radius:26},{x:-238,z:222,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-242.5,231.8)},frame:{yaw:0,pitch:20},state:'On Douglas Road at 20 mph, the test centre ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-242.5,231.8)},frame:{yaw:0,pitch:20},state:'On Douglas Road, the test centre ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-246.4,251.5)},when:{actor:'oncoming-car',at:p(-257.7,280)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(-246.4,251.5)},when:{actor:'oncoming-car',at:p(-240.9,222.4)},frame:{yaw:-30,pitch:32},

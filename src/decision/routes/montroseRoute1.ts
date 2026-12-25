@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'ferry-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-110.2,27.7)},when:{actor:'ferry-right-car',at:p(-120.6,-5.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ferry-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-110.1,29)},when:{actor:'ferry-right-car',at:p(-120.6,-5.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Garrison Road, at the edge of Ferry Road.'}},
   'basin-view-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-583.5,-665.4)},when:{actor:'basin-view-roundabout-car',at:p(-558.6,-663.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'hume-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-536.1,-600.1)},when:{actor:'hume-mini-car',at:p(-538.8,-570.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'driving-test-centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1.8,18.8)},when:{actor:'driving-test-centre-right-car',at:p(-36.1,18.7)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting to turn right into Driving Test Centre.'}}
+    state:'Waiting to turn right into the driving test centre.'}}
 };
 
 export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -71,8 +71,8 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-110,z:28,radius:18},{x:-121,z:-5,radius:14},{x:-129,z:-17,radius:30},{x:-349,z:21,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-92.4,25.2)},frame:{yaw:0,pitch:22},state:'On Garrison Road, Ferry Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-110.2,27.7)},when:{actor:'ferry-right-car',at:p(-120.6,-5.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-110.2,27.7)},when:{actor:'ferry-right-car',at:p(-114.7,49.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-110.1,29)},when:{actor:'ferry-right-car',at:p(-120.6,-5.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-110.1,29)},when:{actor:'ferry-right-car',at:p(-114.7,49.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -473,7 +473,7 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'driving-test-centre-right',
       turn:'right',
       title:'Right turn across oncoming traffic',
-      where:'Garrison Road, right into Driving Test Centre',
+      where:'Garrison Road, right into the driving test centre',
       instruction:'Take the next road on the right, please.',
       instructAt:p(37.0,15.9),
       starts:[{actor:'driving-test-centre-right-car',at:p(37.0,15.9),delay:0}],
@@ -482,7 +482,7 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(25.8,16.8)},frame:{yaw:0,pitch:20},state:'On Garrison Road.'},
         centre:{pause:{kind:'stop',at:p(1.8,18.8)},when:{actor:'driving-test-centre-right-car',at:p(-36.1,18.7)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Driving Test Centre.'},
+          state:'Waiting to turn right into the driving test centre.'},
         clear:{pause:{kind:'stop',at:p(1.8,18.8)},when:{actor:'driving-test-centre-right-car',at:p(22.5,13.6)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
@@ -520,14 +520,14 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-left','look-right','mirror-right','give-way','go'],
           neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Driving Test Centre',
-              message:'Look into Driving Test Centre before you turn: someone may be walking across its mouth.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into the driving test centre',
+              message:'Look into the driving test centre before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The black car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Driving Test Centre is clear, then turn: the black car had gone by.'
+          explain:'Check the driving test centre\'s entrance is clear, then turn: the black car had gone by.'
         }
       ]
     }

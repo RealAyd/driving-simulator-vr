@@ -23,7 +23,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'torquay-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(8.9,300.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'torquay-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(10.1,300.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Brunel Road. They are red.'}},
   'station-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-174.5,-37.4)},when:{actor:'zebra-pedestrian',at:p(-177.7,-69.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Station Road, the crossing just ahead.'}},
@@ -66,9 +66,9 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-52.4,350.5),
       quiet:[{x:-18,z:352,radius:30},{x:6,z:308,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(8.9,300.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Brunel Road.'},
-        line:{pause:{kind:'stop',at:p(-6.1,334.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-6.1,334.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(10.1,300.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Brunel Road.'},
+        line:{pause:{kind:'stop',at:p(-5.1,335.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-5.1,335.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -259,7 +259,7 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-30.6,-336.6),
       quiet:[{x:-164,z:-214,radius:16},{x:-20,z:-307,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-11.3,-263.2)},when:{actor:'quay-pedestrian',at:p(-23.7,-305.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-9.7,-262.9)},when:{actor:'quay-pedestrian',at:p(-23.7,-305.8)},frame:{yaw:0,pitch:28},
           state:'On Quay Road.'},
         held:{pause:{kind:'stop',at:p(-15.4,-286.9)},when:{actor:'quay-pedestrian',at:p(-15.7,-308.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

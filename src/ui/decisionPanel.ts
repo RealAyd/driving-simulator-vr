@@ -45,6 +45,8 @@ export class DecisionPanel{
   private pending:Commit|null=null;
   /** The stage's signal, where the lane and signal question has answered it (not asked again as a step). */
   private skip:string[]=[];
+  /** How many choices stood once that question was answered: with fewer (Undo), the signal is a step to be asked again. */
+  private answeredAt=0;
   private lane:CommitLane|null=null;
   private signal:CommitSignal|null=null;
 
@@ -52,7 +54,7 @@ export class DecisionPanel{
     byId('decision-undo').addEventListener('click',()=>{if(this.flash||this.asking)return;this.undo();this.render()});
     byId('decision-continue').addEventListener('click',()=>{this.hide();this.hooks.continue()});
     // Hidden to see the whole road while paused; the tab on the left brings it back.
-    byId('decision-replay').addEventListener('click',()=>{if(this.at)this.hooks.replay(this.at.challenge.instruction)});
+    byId('decision-replay').addEventListener('click',()=>{if(this.at)this.hooks.replay(this.at.challenge.still??this.at.challenge.instruction)});
     byId('decision-minimise').addEventListener('click',()=>this.minimise(true));
     byId('decision-expand').addEventListener('click',()=>this.minimise(false));
     for(const b of byId('decision-commit').querySelectorAll<HTMLButtonElement>('button[data-lane],button[data-signal]'))
@@ -78,7 +80,7 @@ export class DecisionPanel{
   show(at:PausedAt,practice:boolean):void{
     this.at=at;this.practice=practice;this.sequence=[];this.counts=[];
     byId('decision-step').textContent=practice?'Practice':`Scenario ${at.index+1} of ${at.of}`;
-    byId('decision-instruction').textContent=`“${at.challenge.instruction}”`;
+    byId('decision-instruction').textContent=`“${at.challenge.still??at.challenge.instruction}”`;
     byId('decision-state').textContent=at.place.state;
     byId('decision-after').hidden=true;byId('decision-choose').hidden=false;
     // At a junction's first decision: the lane and the signal, asked once the mirrors are chosen.
@@ -126,6 +128,7 @@ export class DecisionPanel{
       const id=`signal-${answer.signal}`;
       if(answer.signal!=='none'&&!this.sequence.includes(id)){this.sequence.push(id);this.counts.push(1);this.hooks.look(id)}
     }
+    this.answeredAt=this.counts.length;
     this.committed=this.at.challenge.id;this.asking=null;
     if(verdict&&this.practice){
       // Practice teaches on the spot; a mock test keeps it for the results.
@@ -162,6 +165,7 @@ export class DecisionPanel{
   private undo():void{
     const n=this.counts.pop()??1;
     this.sequence.splice(this.sequence.length-n,n);
+    if(this.counts.length<this.answeredAt)this.skip=[];
   }
 
   private press(id:string):void{

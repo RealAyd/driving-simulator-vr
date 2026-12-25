@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island's planting hides the traffic coming round from Neville's Cross Bank until there.)
-  'stone-bridge-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-434.3,-1276)},when:{actor:'ring-car',at:p(-415.5,-1304.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'stone-bridge-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-436,-1276.5)},when:{actor:'ring-car',at:p(-415.5,-1304.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stone Bridge roundabout.'}},
   'nevilles-cross-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-79.1,-1827.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Neville\'s Cross Bank, the crossing at the lights just ahead, at red.'}},
@@ -142,8 +142,8 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-428.4,z:-1293.5,radius:16},{x:-436,z:-1272,radius:10},{x:-405,z:-1318,radius:16},{x:-455,z:-1310,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-447.3,-1246.9)},frame:{yaw:0,pitch:22},state:'Approaching the Stone Bridge roundabout.'},
-        line:{pause:{kind:'stop',at:p(-434.3,-1276)},when:{actor:'ring-car',at:p(-415.5,-1304.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-434.3,-1276)},when:{actor:'ring-car',at:p(-448.4,-1305.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-436,-1276.5)},when:{actor:'ring-car',at:p(-415.5,-1304.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-436,-1276.5)},when:{actor:'ring-car',at:p(-448.4,-1305.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -210,7 +210,7 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the way on through the junction into Crossgate Peth.
       quiet:[{x:-79,z:-1826,radius:14},{x:-100,z:-1805,radius:14},{x:-30,z:-1856,radius:16},{x:-62,z:-1836,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Neville\'s Cross lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Neville\'s Cross lights.'},
         line:{pause:{kind:'stop',at:p(-85,-1820.3)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-77.3,-1826)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-85,-1820.3)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-73.8,-1822.5)},frame:{yaw:0,pitch:30},

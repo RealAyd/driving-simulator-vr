@@ -33,7 +33,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   // (Where the car waits to turn: the person walking, not the map, sets when it gets there.)
   'patrick-street-left':{first:'approach',second:'give',place:{pause:{kind:'stop',at:p(-118.2,-43.5)},when:{actor:'patrick-walker',at:p(-108.0,-39.5)},frame:{yaw:-20,pitch:40,shift:-4},
-    state:'On Union Street, turning left into Patrick Street.'}},
+    state:'On Ardgowan Square, turning left into Patrick Street.'}},
   'brougham-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(9.9,-158.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Brougham Street lights on Patrick Street. They are red.'}},
   // (At the line: the tenements on the corner hide Union Street to the right until there.)
@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'jamaica-street-left':{first:'approach',second:'give',place:{pause:{kind:'stop',at:p(-7.2,74.3)},when:{actor:'jamaica-walker',at:p(3.0,76.6)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'On Union Street, turning left into Jamaica Street.'}},
   // (At the line: the buildings on the corner hide Dalrymple Street to the right until there.)
-  'dalrymple-street-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(137.6,-93.1)},when:{actor:'dalrymple-car',at:p(165.2,-87.2)},frame:{yaw:-70,pitch:36,shift:-4},
+  'dalrymple-street-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(136.6,-93.1)},when:{actor:'dalrymple-car',at:p(165.2,-87.2)},frame:{yaw:-70,pitch:36,shift:-4},
     state:'At the end of West Blackhall Street.'}},
   // (At the line: the tenements on the corner hide Union Street to the right until there.)
   'union-street-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-195.4,-128.7)},when:{actor:'union-car-2',at:p(-219.8,-147.9)},frame:{yaw:-70,pitch:36,shift:-4},
@@ -89,7 +89,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Union Street up to Patrick Street, its mouth, the footway across it, and Union Street on past it.
       quiet:[{x:-135.4,z:-58.6,radius:16},{x:-113,z:-36,radius:14},{x:-98.2,z:-52.4,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-135.4,-58.6)},frame:{yaw:0,pitch:20},state:'On Union Street at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-135.4,-58.6)},frame:{yaw:0,pitch:20},state:'On Union Street.'},
         give:{pause:{kind:'stop',at:p(-118.2,-43.5)},when:{actor:'patrick-walker',at:p(-108.0,-39.5)},frame:{yaw:-30,pitch:32},state:'Turning left into Patrick Street.'},
         clear:{pause:{kind:'stop',at:p(-118.2,-43.5)},when:{actor:'patrick-walker',at:p(-113.6,-45.2)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn left.'}
       },
@@ -276,7 +276,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Union Street up to Jamaica Street, its mouth, the footway across it, and Union Street on past it.
       quiet:[{x:-23.5,z:58.1,radius:16},{x:-2,z:80,radius:14},{x:16.5,z:71.1,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-23.5,58.1)},frame:{yaw:0,pitch:20},state:'On Union Street at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-23.5,58.1)},frame:{yaw:0,pitch:20},state:'On Union Street.'},
         give:{pause:{kind:'stop',at:p(-7.2,74.3)},when:{actor:'jamaica-walker',at:p(3.0,76.6)},frame:{yaw:-30,pitch:32},state:'Turning left into Jamaica Street.'},
         clear:{pause:{kind:'stop',at:p(-7.2,74.3)},when:{actor:'jamaica-walker',at:p(-2.5,70.8)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn left.'}
       },
@@ -337,8 +337,8 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:138,z:-99,radius:14},{x:165.2,z:-87.2,radius:18},{x:165.4,z:-90.3,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(143.3,-75.7)},frame:{yaw:0,pitch:22},state:'On West Blackhall Street, the end of the road ahead.'},
-        line:{pause:{kind:'stop',at:p(137.6,-93.1)},when:{actor:'dalrymple-car',at:p(165.2,-87.2)},frame:{yaw:-70,pitch:30},state:'At the end of West Blackhall Street.'},
-        clear:{pause:{kind:'stop',at:p(137.6,-93.1)},when:{actor:'dalrymple-car',at:p(108.2,-117.3)},frame:{yaw:-10,pitch:30},state:'Still at the end of West Blackhall Street.'}
+        line:{pause:{kind:'stop',at:p(136.6,-93.1)},when:{actor:'dalrymple-car',at:p(165.2,-87.2)},frame:{yaw:-70,pitch:30},state:'At the end of West Blackhall Street.'},
+        clear:{pause:{kind:'stop',at:p(136.6,-93.1)},when:{actor:'dalrymple-car',at:p(108.2,-117.3)},frame:{yaw:-10,pitch:30},state:'Still at the end of West Blackhall Street.'}
       },
       stages:[
         {
@@ -401,7 +401,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Houston Street behind it.
       quiet:[{x:10,z:-112,radius:34},{x:41,z:-86,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(29.1,-95.5)},frame:{yaw:-15,pitch:28},state:'On Houston Street at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(29.1,-95.5)},frame:{yaw:-15,pitch:28},state:'On Houston Street.'},
         stopped:{pause:{kind:'stop',at:p(10.3,-111.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

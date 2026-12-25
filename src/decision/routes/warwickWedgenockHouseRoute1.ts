@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'wedgnock-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-140.5,-495.1)},when:{actor:'wedgnock-car',at:p(-152.6,-521.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'wedgnock-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-140.2,-493.3)},when:{actor:'wedgnock-car',at:p(-152.6,-521.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Rothwell Road, at the edge of Wedgnock Lane.'}},
   'saltisford-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(298.3,434.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Saltisford. They are red.'}},
@@ -45,7 +45,7 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
   briefing:'Warwick (Wedgenock House): Wedgnock Lane and Cape Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-15,z:-514.4,headingDeg:260},
   through:pts([[-128.4,-400.3],[31.9,-219.3],[368.0,50.7],[512.5,399.3],[289.1,428.3],[132.0,310.2],[15.0,206.3],[-136.7,126.5],[-250.0,103.5],[-289.0,70.0],[-251.3,-76.9],[-122.6,-351.7],[-83.0,-505.6],[-50.0,-511.5]]),
-  shifts:[{from:p(438.6,174),to:p(445.7,198),left:.5}],
+  shifts:[{from:p(-286.7,98.6),to:p(-291.3,97.6),left:.6},{from:p(438.6,174),to:p(445.7,198),left:.5}],
   actors:[
     {id:'wedgnock-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WEDGNOCK_CAR)},
     {id:'cape-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CAPE_PEDESTRIAN)},
@@ -66,8 +66,8 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quiet:[{x:-140,z:-495,radius:18},{x:-153,z:-521,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-122.6,-497.3)},frame:{yaw:0,pitch:22},state:'On Rothwell Road, Wedgnock Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(-140.5,-495.1)},when:{actor:'wedgnock-car',at:p(-152.6,-521.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-140.5,-495.1)},when:{actor:'wedgnock-car',at:p(-141.5,-464.4)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-140.2,-493.3)},when:{actor:'wedgnock-car',at:p(-152.6,-521.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-140.2,-493.3)},when:{actor:'wedgnock-car',at:p(-141.5,-464.4)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -179,7 +179,7 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quiet:[{x:446,z:198,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(438.6,174)},frame:{yaw:-15,pitch:28},state:'On Cape Road.'},
-        stopped:{pause:{kind:'stop',at:p(445.7,198)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(446.7,197.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -234,9 +234,9 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quietUntil:p(523.0,585.0),
       quiet:[{x:446,z:198,radius:42},{x:618,z:592,radius:20},{x:570,z:600,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(445.7,198)},when:{actor:'cyclist',at:p(437.4,177.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(446.7,197.7)},when:{actor:'cyclist',at:p(437.4,177.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(445.7,198)},when:{actor:'cyclist',at:p(455.9,231.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(446.7,197.7)},when:{actor:'cyclist',at:p(455.9,231.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

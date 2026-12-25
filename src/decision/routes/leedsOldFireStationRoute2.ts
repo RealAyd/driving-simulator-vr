@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the corner hides Wykebeck Valley Road to the south until there.)
-  'valley-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-120.4,74.6)},when:{actor:'valley-car',at:p(-103.6,117.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'valley-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-121.8,73.4)},when:{actor:'valley-car',at:p(-103.6,117.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Gipton Approach.'}},
   // (At the line: the bend hides York Road to the west until there.)
   'york-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-8.3,391.4)},when:{actor:'york-car',at:p(-29.4,410.7)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -39,9 +39,9 @@ const BEFORE:Record<string,BeforeMerge>={
   'killingbeck-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(509.3,153.7)},lights:'red',when:{actor:'killingbeck-pedestrian',at:p(483.4,167.3)},frame:{yaw:0,pitch:52,shift:6},
     state:'Approaching the Killingbeck lights. They are red.'}},
   'highways-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(231.7,293.8)},lights:'red',when:{actor:'highways-pedestrian',at:p(193.9,315)},frame:{yaw:0,pitch:52,shift:6},
-    state:'Approaching the crossing at 40 mph. The lights are red.'}},
+    state:'Approaching the crossing. The lights are red.'}},
   // (Where the car waits to turn: the oncoming car, not the map, sets when it gets there.)
-  'gipton-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-528.3,492)},when:{actor:'oncoming-car',at:p(-563.5,474.9)},frame:{yaw:0,pitch:40,shift:-3},
+  'gipton-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-528.2,490.5)},when:{actor:'oncoming-car',at:p(-563.5,474.9)},frame:{yaw:0,pitch:40,shift:-3},
     state:'Waiting at the Gipton Approach lights to turn right.'}},
   'selby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(13.1,412.6)},lights:'red',when:{actor:'selby-pedestrian',at:p(-24.4,434.2)},frame:{yaw:0,pitch:52,shift:6},
     state:'Approaching the Selby Road lights. They are red.'}}
@@ -86,8 +86,8 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       quiet:[{x:-114,z:72,radius:20},{x:-100,z:125,radius:30},{x:-122,z:30,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-126,80)},frame:{yaw:0,pitch:22},state:'Approaching the end of Gipton Approach.'},
-        line:{pause:{kind:'stop',at:p(-120.4,74.6)},when:{actor:'valley-car',at:p(-103.6,117.3)},frame:{yaw:-60,pitch:28},state:'At the end of Gipton Approach.'},
-        clear:{pause:{kind:'stop',at:p(-120.4,74.6)},when:{actor:'valley-car',at:p(-120.1,36.8)},frame:{yaw:-20,pitch:28},state:'Still at the end of Gipton Approach.'}
+        line:{pause:{kind:'stop',at:p(-121.8,73.4)},when:{actor:'valley-car',at:p(-103.6,117.3)},frame:{yaw:-60,pitch:28},state:'At the end of Gipton Approach.'},
+        clear:{pause:{kind:'stop',at:p(-121.8,73.4)},when:{actor:'valley-car',at:p(-120.1,36.8)},frame:{yaw:-20,pitch:28},state:'Still at the end of Gipton Approach.'}
       },
       stages:[
         {
@@ -323,7 +323,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       // The lights, the approach to them, and York Road just past them.
       quiet:[{x:483,z:166,radius:22},{x:510,z:153,radius:16},{x:462,z:177,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(509.3,153.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Killingbeck lights at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(509.3,153.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Killingbeck lights.'},
         line:{pause:{kind:'stop',at:p(490.3,163.9)},lights:'red',when:{actor:'killingbeck-pedestrian',at:p(483.4,167.3)},frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(490.3,163.9)},lights:'red',when:{actor:'killingbeck-pedestrian',at:p(481,162.5)},frame:{yaw:0,pitch:30},state:'Still at the lights.'}
       },
@@ -391,7 +391,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       // until the car comes to them.
       quiet:[{x:193,z:313,radius:22},{x:230,z:294,radius:16},{x:169,z:328,radius:16},{x:-5,z:425,radius:14},{x:-20,z:431,radius:12},{x:-30,z:438,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(231.7,293.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(231.7,293.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(199,312.3)},lights:'red',when:{actor:'highways-pedestrian',at:p(193.9,315)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(199,312.3)},lights:'red',when:{actor:'highways-pedestrian',at:p(191.5,310.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -457,7 +457,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       // The lights, the approach to them, and York Road through the junction (one set of lights).
       quiet:[{x:-25,z:432,radius:22},{x:10,z:413,radius:16},{x:-70,z:460,radius:22},{x:-110,z:478,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(13.1,412.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Selby Road lights at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(13.1,412.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Selby Road lights.'},
         line:{pause:{kind:'stop',at:p(-18.6,430.2)},lights:'red',when:{actor:'selby-pedestrian',at:p(-24.4,434.2)},frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-18.6,430.2)},lights:'red',when:{actor:'selby-pedestrian',at:p(-27.4,428.9)},frame:{yaw:0,pitch:30},state:'Still at the lights.'}
       },
@@ -525,8 +525,8 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       quiet:[{x:-528,z:490,radius:20},{x:-570,z:476,radius:30},{x:-550,z:470,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-498,494.4)},frame:{yaw:0,pitch:20},state:'At the Gipton Approach lights on green, turning right.'},
-        centre:{pause:{kind:'stop',at:p(-528.3,492)},when:{actor:'oncoming-car',at:p(-563.5,474.9)},frame:{yaw:0,pitch:32},state:'Waiting in the junction to turn right into Gipton Approach.'},
-        clear:{pause:{kind:'stop',at:p(-528.3,492)},when:{actor:'oncoming-car',at:p(-494.8,476.1)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
+        centre:{pause:{kind:'stop',at:p(-528.2,490.5)},when:{actor:'oncoming-car',at:p(-563.5,474.9)},frame:{yaw:0,pitch:32},state:'Waiting in the junction to turn right into Gipton Approach.'},
+        clear:{pause:{kind:'stop',at:p(-528.2,490.5)},when:{actor:'oncoming-car',at:p(-494.8,476.1)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {

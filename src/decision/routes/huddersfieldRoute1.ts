@@ -64,7 +64,7 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'a641-car',name:'grey car',colour:'#555b63',speed:11,path:pts(A641_CAR)},
     // On the crossing at the Fartown Green Road lights, from the left kerb across the car's lane, on the red.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,
-      path:pts([[-485.6,559.4],[-489.6,559.1],[-494.6,558.7],[-498.6,558.4],[-499.6,556.9]])},
+      path:pts([[-485.6,559.4],[-489.6,559.1],[-494.6,558.7],[-498.6,558.4],[-499.6,556.9],[-505.5,548.1]])},
     {id:'alder-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ALDER_CAR)},
     {id:'home-car',name:'black car',colour:'#1f2328',speed:9,path:pts(HOME_CAR)}
   ],
@@ -137,7 +137,7 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and Bradley Boulevard behind it.
       quiet:[{x:88,z:-280,radius:34},{x:125,z:-305,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(105.5,-291.3)},frame:{yaw:-15,pitch:28},state:'On Bradley Boulevard at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(105.5,-291.3)},frame:{yaw:-15,pitch:28},state:'On Bradley Boulevard.'},
         stopped:{pause:{kind:'stop',at:p(88,-279.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -195,7 +195,7 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quietUntil:p(33.6,-244.2),
       quiet:[{x:88,z:-280,radius:40},{x:125,z:-305,radius:18},{x:50,z:-255,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(88,-279.6)},when:{actor:'cyclist',at:p(102,-291.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(88,-279.6)},when:{actor:'cyclist',at:p(97.9,-287.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(88,-279.6)},when:{actor:'cyclist',at:p(60,-262.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -483,7 +483,7 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // beside the car, where the black car goes.
       quiet:[{x:265,z:-121,radius:16},{x:295,z:-160,radius:26},{x:285,z:-116,radius:14},{x:240,z:-92,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(237.1,-89.9)},frame:{yaw:0,pitch:20},state:'On Sheepridge Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(237.1,-89.9)},frame:{yaw:0,pitch:20},state:'On Sheepridge Road.'},
         centre:{pause:{kind:'stop',at:p(257.4,-114.6)},when:{actor:'home-car',at:p(288.5,-151.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Chestnut Street.'},
         clear:{pause:{kind:'stop',at:p(257.4,-114.6)},when:{actor:'home-car',at:p(242.7,-91.9)},frame:{yaw:40,pitch:32},

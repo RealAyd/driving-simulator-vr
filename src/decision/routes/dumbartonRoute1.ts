@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Main Street, at the edge of the A813.'}},
   'stirling-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(137.3,-248.2)},lights:'red',when:{actor:'stirling-crossing-pedestrian',at:p(139.7,-202.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Stirling Road, the crossing just ahead.'}},
-  'stirling-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(212.8,297.7)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'stirling-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(213.9,297.6)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -52,7 +52,7 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'main-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MAIN_PEDESTRIAN)},
     {id:'croft-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CROFT_RIGHT_CAR)},
-    {id:'campbell-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CAMPBELL_EMERGE_CAR)},
+    {id:'campbell-emerge-car',name:'orange car',colour:'#ea580c',speed:9,path:pts(CAMPBELL_EMERGE_CAR)},
     {id:'main-emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MAIN_EMERGE_CAR)},
     {id:'stirling-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(STIRLING_CROSSING_PEDESTRIAN)},
     {id:'stirling-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(STIRLING_ROUNDABOUT_CAR)}
@@ -314,14 +314,14 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: turning left, you join the lane of the traffic coming along Main Street from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along Main Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along Main Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along Main Street from the right was close.'
+          explain:'Give way: the orange car coming along Main Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -329,15 +329,15 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and Main Street was clear: this was the time to go.'}}
+              message:'The orange car had gone by and Main Street was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the grey car had gone by.'
+          explain:'Look right and left again, then go: the orange car had gone by.'
         }
       ]
     },
@@ -481,8 +481,8 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:216,z:316,radius:17},{x:211,z:280,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(210.0,269.9)},frame:{yaw:0,pitch:22},state:'On Stirling Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(212.8,297.7)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(212.8,297.7)},when:{actor:'stirling-roundabout-car',at:p(234.3,312.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(213.9,297.6)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(213.9,297.6)},when:{actor:'stirling-roundabout-car',at:p(234.3,312.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

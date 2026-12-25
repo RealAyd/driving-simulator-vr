@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island's planting hides the traffic coming round from the B5010 until there.)
   'thulston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(789.5,972)},when:{actor:'thulston-car',at:p(802.5,997.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of Thulston Island.'}},
-  'raynesway-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-618.7,-772.4)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-644.7,-747.5)},frame:{yaw:0,pitch:52,shift:-6},
+  'raynesway-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-617.1,-769.4)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-644.7,-747.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On the Alvaston Bypass, the lights and crossing at the Raynesway Park roundabout just ahead, at red.'}}
 };
 
@@ -69,7 +69,7 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'move-off-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(MOVE_OFF_CAR)},
     // On the signal crossing on Shardlow Road, from the left kerb across the car's lane.
     {id:'shardlow-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,
-      path:pts([[-544.9,59.5],[-546.4,60.5],[-548.6,62],[-550.8,63.5],[-552.1,64.4]])},
+      path:pts([[-544.9,59.5],[-546.4,60.5],[-548.6,62],[-550.8,63.5],[-552.1,64.4],[-553.3,65.2]])},
     {id:'thulston-car',name:'green car',colour:'#166534',speed:9,path:pts(THULSTON_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing at the bypass's entry to the Raynesway Park roundabout, from the left kerb across the car's lane.
@@ -145,7 +145,7 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The roundabout, its entry from Raynesway and the way out on to Shardlow Road.
       quiet:[{x:-813,z:-406,radius:24},{x:-795,z:-447,radius:16},{x:-797,z:-385,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-778.2,-477.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching Raynesway Island at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-778.2,-477.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching Raynesway Island.'},
         line:{pause:{kind:'stop',at:p(-792,-451.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-792,-451.1)},lights:'red',frame:{yaw:-30,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -212,7 +212,7 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing, the approach to it, and the way on past it.
       quiet:[{x:-550,z:62,radius:14},{x:-570,z:32,radius:16},{x:-535,z:84,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-580.7,15.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-580.7,15.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-557.8,48.5)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-546.4,60.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-557.8,48.5)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(-552.1,64.4)},frame:{yaw:0,pitch:30},
@@ -524,10 +524,10 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing, the approach to it, and the roundabout past it.
       quiet:[{x:-646,z:-749,radius:14},{x:-630,z:-767,radius:16},{x:-675,z:-728,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-618.7,-772.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-641,-757.5)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-646,-748.7)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-617.1,-769.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights.'},
+        line:{pause:{kind:'stop',at:p(-638.8,-755.1)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-646,-748.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-641,-757.5)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-650,-752.5)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-638.8,-755.1)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-650,-752.5)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

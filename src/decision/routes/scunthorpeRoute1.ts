@@ -204,7 +204,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-99.0,268.9),
       quiet:[{x:-5,z:186,radius:26},{x:-28,z:258,radius:24},{x:-72,z:265,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-11.2,149.8)},when:{actor:'mulgrave-pedestrian',at:p(-3.2,186.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-9.9,149.6)},when:{actor:'mulgrave-pedestrian',at:p(-3.2,186.2)},frame:{yaw:0,pitch:28},
           state:'On Mulgrave Street South.'},
         held:{pause:{kind:'stop',at:p(-7.1,169.5)},when:{actor:'mulgrave-pedestrian',at:p(-10.2,186.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -425,7 +425,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-243.7,-215.1),
       quiet:[{x:-238,z:-191,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-231.1,-142.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Frodingham Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-231.1,-142.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Frodingham Road.'},
         line:{pause:{kind:'stop',at:p(-238.0,-183.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-238.9,-191.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-238.0,-183.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-232.8,-192.7)},frame:{yaw:0,pitch:30},
@@ -493,7 +493,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // left, where it goes.
       quiet:[{x:80,z:-280,radius:16},{x:92,z:-256,radius:14},{x:65,z:-291,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(32.8,-266.7)},frame:{yaw:0,pitch:22},state:'On Old Crosby at 30 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(32.8,-266.7)},frame:{yaw:0,pitch:22},state:'On Old Crosby, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(60.7,-276.6)},when:{actor:'mini-car',at:p(85.8,-269.4)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(60.7,-276.6)},when:{actor:'mini-car',at:p(64.7,-290.6)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
       },

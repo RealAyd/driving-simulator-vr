@@ -13,7 +13,7 @@ chosen and built: `HOW_WE_BUILT_IT.md`.
 
 ## South Road and Clickimin Loch (scene `lerwick-route-1`, 2.9 km)
 
-South on King Harald Street, right on to Scalloway Road and on along South Road, the third exit at the Sea Road roundabout on to South Lochside, on along North Lochside, the second exit at the North Loch Drive roundabout, right at the next roundabout on to North Road, and right into King Harald Street, back to the test centre.
+South on King Harald Street, right on to Scalloway Road and on along South Road, the third exit at the Sea Road roundabout on to South Lochside, on along North Lochside, the third exit at the North Loch Drive roundabout, right at the next roundabout on to North Road, and right into King Harald Street, back to the test centre.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
@@ -23,7 +23,7 @@ South on King Harald Street, right on to Scalloway Road and on along South Road,
 | 4 | Pull up on South Lochside | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 6 | Pedestrian crossing (lights): North Lochside | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 7 | Roundabout, ahead: North Lochside at the North Loch Drive roundabout | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 7 | Roundabout, ahead (third exit): North Lochside at the North Loch Drive roundabout | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
 | 8 | Right turn across oncoming traffic: North Road into King Harald Street | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
 **The mix**: emerging right (1), two signal crossings (2, 6), two roundabouts (3, 7), the pull-up and move-off pair (4, 5) and a right turn across oncoming traffic (8). **Not here:** traffic lights at a junction (Lerwick has none), a mini-roundabout (the ones at the Market Cross and Church Road are in the one-way streets by the harbour, off this loop) and emerging left.

@@ -41,6 +41,18 @@ fetch('/api/visits',{method:'POST',credentials:'same-origin',keepalive:true,head
 <meta name="apple-mobile-web-app-title" content="Driving Practice">
 <title>Driving Practice Simulator (preview)</title>
 <link rel="canonical" href="https://vr.drivingpractice.live/">
+<script>
+/* The app's own code did not arrive (a connection lost, or a page from before an update): said, not left at Loading. */
+addEventListener('error',function(e){
+  if(!e.target||e.target.tagName!=='SCRIPT'||e.target.type!=='module'||window.__drivingPractice)return;
+  function say(){
+    document.getElementById('screen-loading').hidden=true;document.getElementById('screen-error').hidden=false;
+    document.getElementById('error-message').textContent='Reload to try again.';
+    document.getElementById('error-reload').onclick=function(){location.reload()};
+  }
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',say);else say();
+},true);
+</script>
 <style>
 :root{color-scheme:dark;
   --ink:#f1f5f9;--soft:#94a3b8;--faint:#64748b;
@@ -153,6 +165,8 @@ body.phone .keys-box{display:none}
 .centre-group[open]{grid-column:1/-1}
 .centre-list{max-height:260px;margin:0 8px 8px}
 #area-status{font-size:13px;color:#99f6e4}
+#open-status{position:sticky;top:0;z-index:3;margin:0;padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--accent);color:var(--ink);font-size:14px}
+#open-status:empty{display:none}
 
 
 /* ---- Full screen ---- */
@@ -669,8 +683,14 @@ body.behind #hud-bay{top:calc(var(--st) + 98px)}
   padding:6px 14px;border-radius:999px;background:rgba(245,178,18,.95);color:#1f1500;border:1px solid rgba(255,255,255,.35)}
 #hud-bay[hidden]+#hud-ref{top:calc(var(--st) + 52px)}
 body.behind #hud-ref{top:calc(var(--st) + 140px)}body.behind #hud-bay[hidden]+#hud-ref{top:calc(var(--st) + 98px)}
+/* From the driver's seat too, the bay reading and the reference point go under the task, not over it. */
+body:not(.behind) #hud-task:not([hidden])~#hud-bay{top:calc(var(--st) + 94px)}
+body:not(.behind) #hud-task:not([hidden])~#hud-ref{top:calc(var(--st) + 136px)}body:not(.behind) #hud-task:not([hidden])~#hud-bay[hidden]+#hud-ref{top:calc(var(--st) + 94px)}
+#hud-task:not([hidden])~#hud-ref:not([hidden])~#hud-tip{top:calc(var(--st) + 180px)}
+/* A long task (a free drive's) ends where the tip begins; the rest of it scrolls. */
+#hud-task:has(~#hud-tip:not([hidden])){max-height:76px;box-sizing:border-box;overflow:auto;pointer-events:auto}
 /* Watch: the sim drives; the driving controls are not used meanwhile. */
-body.watching #touch-controls,body.watching #steer-buttons,body.watching #view-buttons,body.watching #signal-buttons{display:none!important}
+body.watching #touch-controls,body.watching #steer-buttons,body.watching #view-buttons,body.watching #signal-buttons,body.watching #hud-centre{display:none!important}
 #hud-turn{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);padding:14px 30px;border-radius:999px;background:rgba(22,150,80,.94);color:#fff;
   font:800 26px/1.1 system-ui,sans-serif;pointer-events:none;z-index:5}
 #hud-flash{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:150px;height:150px;display:grid;place-items:center;
@@ -679,6 +699,40 @@ body.watching #touch-controls,body.watching #steer-buttons,body.watching #view-b
 #hud-flash.flash-on{animation:flash-pop .25s ease-out}
 @keyframes flash-pop{from{transform:translate(-50%,-50%) scale(.6)}to{transform:translate(-50%,-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){#hud-flash.flash-on{animation:none}}
+/* ---- Upright (a phone or a tablet held so, a tall window): every part of the HUD has a place of its own in a grid, so none lies over another ---- */
+@media (orientation:portrait) and (max-width:840px){
+#hud:not([hidden]){display:grid;box-sizing:border-box;padding:max(2px,env(safe-area-inset-top)) var(--sr) var(--sb) var(--sl);column-gap:6px;grid-template-columns:46px minmax(0,1fr) auto;
+  grid-template-rows:auto auto auto auto auto auto auto auto minmax(0,1fr) auto auto auto auto;
+  grid-template-areas:"credit credit credit" "top top top" "controls controls controls" "camera progress progress" "camera task task" "camera bay bay" "camera ref ref" "camera tip tip" "camera . ." "photo photo photo" "routine routine routine" "centre centre centre" "left left touch"}
+#hud>:is(#hud-top,#hud-controls,#hud-behind,#hud-photo,#hud-progress,#hud-task,#hud-bay,#hud-ref,#hud-tip,#hud-routine,#street-photo,#hud-centre,#hud-left,#touch-controls):not([hidden]){position:relative;inset:auto!important;transform:none;box-sizing:border-box;margin:0 0 6px;max-width:100%;justify-self:center}
+#hud>:is(#hud-left,#touch-controls):not([hidden]){margin:0;align-self:end}
+#hud-credit{grid-area:credit;position:static;transform:none;white-space:normal;text-align:center;font-size:8px;line-height:1.15;margin-bottom:2px}
+#hud-status,#hud-view-label,#hud-fps{display:none}
+#hud button{min-height:44px}
+#hud #hud-top{grid-area:top;flex-wrap:wrap;justify-content:center}
+#hud-top button{min-width:44px;padding:0 7px}#hud-top button.icon{width:44px}
+#hud #hud-controls:not([hidden]){grid-area:controls;width:100%;max-height:40vh;overflow:auto}
+#hud #hud-behind,#hud #hud-photo:not([hidden]){grid-area:camera;align-self:start;top:auto}#hud #hud-photo:not([hidden]){margin-top:52px}
+#hud-progress{grid-area:progress}#hud-task{grid-area:task;max-height:32vh;overflow:auto;pointer-events:auto}#hud-bay{grid-area:bay}#hud-ref{grid-area:ref;white-space:normal;text-align:center}
+#hud-tip{grid-area:tip}#hud-ref:not([hidden])~#hud-tip{display:none}#hud-tip button{min-width:44px}
+#hud-routine{grid-area:routine}#hud #street-photo:not([hidden]){grid-area:photo;width:min(64vw,280px)}#hud #street-photo-close{width:44px;height:44px}
+#hud #hud-centre{grid-area:centre;width:min(100%,440px)}
+#view-buttons button,#view-buttons button[data-view="forward"]{flex:1 1 0;width:auto;min-width:0;padding:0;font-size:10.5px}
+#signal-buttons .signal,#hud #look-around{min-height:44px}
+#hud>#hud-left:not([hidden]){grid-area:left;justify-self:start}#hud-place,#hud-telltales{max-width:112px}
+#hud #watch-bar:not([hidden]){grid-area:centre;position:static;transform:none;justify-self:center;margin-bottom:6px}
+#hud #touch-controls{grid-area:touch}#touch-controls button.gear{width:44px}
+#hud .dp-replay,#hud #decision-undo,#hud .dp-choice button,#hud .dp-row button,#hud .dp-buttons button{min-height:44px}#hud #decision-panel .dp-minimise{width:44px;height:44px}.dp-head{padding-right:44px}
+}
+/* Sideways and narrow (a small phone): the view and signal buttons between the speed and the pedals, not under them. */
+@media (orientation:landscape) and (max-width:833px){
+#hud-view-label{display:none}
+#hud-centre{left:calc(var(--sl) + 131px);right:calc(var(--sr) + 204px);transform:none}#hud-place,#hud-telltales{max-width:112px}
+#view-buttons button,#view-buttons button[data-view="forward"]{flex:1 1 0;width:auto;min-width:0;padding:0;font-size:10.5px}
+#signal-buttons .signal{padding:0 2px;font-size:11px}#hud #look-around{padding:2px 6px}
+}
+/* The top bar's buttons sideways: a finger's height and width to press, drawn as they were. */
+@media (orientation:landscape) and (pointer:coarse){#hud-top button{position:relative}#hud-top button::after{content:"";position:absolute;inset:-5px -3px}}
 /* First-time path, plain English, text size. */
 /* ---- Home: the picture, the line, the free try, and three cards (one per way to drive) ---- */
 .home-head{position:relative;flex-wrap:nowrap}
@@ -949,6 +1003,7 @@ start();
         <div class="head-actions"><button id="account-chip" type="button" class="account-chip" hidden>Sign in</button></div>
         
       </div>
+      <p id="open-status" role="status"></p>
       <div id="home-main" class="home-main">
         <div class="dashboard-hero">
         <div class="cockpit-frame"><img class="home-shot" src="assets/home/roundabout-view.webp" width="1536" height="710" alt="Driver’s view approaching a roundabout in the simulator" fetchpriority="high"></div>

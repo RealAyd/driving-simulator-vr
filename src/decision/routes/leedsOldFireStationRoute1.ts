@@ -294,7 +294,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       // The crossing, the approach to it, and the mouths of North Farm Road either side.
       quiet:[{x:-205,z:-467,radius:16},{x:-190,z:-480,radius:14},{x:-237,z:-468,radius:12},{x:-222,z:-450,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-180.2,-487.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-180.2,-487.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-198.6,-471.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-204.5,-466.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-198.6,-471.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-206.5,-468.6)},frame:{yaw:0,pitch:30},
@@ -544,7 +544,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       // turn).
       quiet:[{x:438,z:334,radius:14},{x:444,z:362,radius:16},{x:452,z:392,radius:18},{x:434,z:318,radius:12},{x:424,z:352,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(433.7,287.2)},frame:{yaw:0,pitch:20},state:'On Wykebeck Valley Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(433.7,287.2)},frame:{yaw:0,pitch:20},state:'On Wykebeck Valley Road.'},
         centre:{pause:{kind:'stop',at:p(438.5,328.9)},when:{actor:'oncoming-car',at:p(442.5,356)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Gipton Approach.'},
         clear:{pause:{kind:'stop',at:p(438.5,328.9)},when:{actor:'oncoming-car',at:p(433.2,312.2)},frame:{yaw:20,pitch:32},

@@ -67,7 +67,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'gayton-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(GAYTON_CAR)},
     {id:'elvington-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(ELVINGTON_CAR)},
     {id:'gayton-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-366.2,-1017.9],[-366,-1019.1],[-365.6,-1022],[-365.1,-1025.7],[-364.9,-1027.5]])},
-    {id:'tennyson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1029.2,-990.6],[-1030,-990.7],[-1033,-991],[-1034.7,-991.1],[-1036.5,-991.3]])},
+    {id:'tennyson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1029.2,-990.6],[-1030,-990.7],[-1033,-991],[-1034.7,-991.1],[-1036.5,-991.3],[-1037.4,-991.4]])},
     {id:'vancouver-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(VANCOUVER_CAR)},
     {id:'south-gates-car',name:'green car',colour:'#16a34a',speed:8,path:pts(SOUTH_GATES_CAR)}
   ],
@@ -277,7 +277,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(945.6,-815.3),
       quiet:[{x:972,z:-814,radius:16},{x:985,z:-860,radius:20},{x:1010,z:-805,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1006.8,-803.3)},frame:{yaw:0,pitch:22},state:'Approaching the Elvington mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1006.8,-803.3)},frame:{yaw:0,pitch:22},state:'Approaching the Elvington mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(977.4,-832.9)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(957.8,-813.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -343,7 +343,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-389.8,-1008.6),
       quiet:[{x:-366,z:-1021,radius:16},{x:-329,z:-1020,radius:18},{x:-402,z:-1002,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-328.6,-1020.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Queen Mary Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-328.6,-1020.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Queen Mary Road lights.'},
         line:{pause:{kind:'stop',at:p(-357.8,-1020.1)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-366.0,-1019.1)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-357.8,-1020.1)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-364.9,-1027.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -409,7 +409,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-1033.6,-968.9),
       quiet:[{x:-1031,z:-991,radius:16},{x:-989,z:-1013,radius:18},{x:-1030,z:-1012,radius:18},{x:-923,z:-1036,radius:22},{x:-956,z:-1024,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-985.0,-1013.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Tennyson Avenue lights on Gaywood Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-985.0,-1013.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Tennyson Avenue lights on Gaywood Road.'},
         line:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.0,-990.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1036.5,-991.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -433,7 +433,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, signal left, then slow down: the lights were red, with someone crossing.'
+          explain:'Interior and left mirrors, signal left, then slow down: the lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -441,12 +441,12 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-interior'],
           rules:[
             {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red and the pedestrian was crossing in front of you. The examiner had to stop the car.'}},
+              message:'The lights were red. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
+          explain:'Wait at the line: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -478,7 +478,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-1640,z:365,radius:20}],
       quietUntil:p(-1503.4,246.1),
       place:{
-        approach:{pause:{kind:'moving',at:p(-1202.0,89.4)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1202.0,89.4)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1235.1,112.9)},frame:{yaw:-55,pitch:34},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1252.4,144.5)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
       },

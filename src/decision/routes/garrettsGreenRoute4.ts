@@ -75,7 +75,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'granby-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GRANBY_CAR)},
     // From 90 m up Garretts Green Lane from the Sheldon Heath Road roundabout: set going any nearer, it passed traffic
     // queued at the roundabout's entry (Skip ahead).
-    {id:'mini-s-car',name:'green car',colour:'#15803d',speed:8,path:pts(MINI_S_CAR.slice(30))},
+    {id:'mini-s-car',name:'green car',colour:'#15803d',speed:8,path:pts(MINI_S_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // Behind the car along Billingsley Road, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -99,7 +99,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       // The junction, Garretts Green Lane to the right (north), where the orange car comes from, and the way south.
       quiet:[{x:47,z:-966,radius:18},{x:44,z:-1005,radius:26},{x:48,z:-925,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(91.3,-960.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Granby Avenue at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(91.3,-960.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Granby Avenue.'},
         line:{pause:{kind:'stop',at:p(52.9,-966.1)},when:{actor:'granby-car',at:p(45,-995.1)},frame:{yaw:-80,pitch:26},state:'At the end of Granby Avenue.'},
         clear:{pause:{kind:'stop',at:p(52.9,-966.1)},when:{actor:'granby-car',at:p(47.7,-938.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Granby Avenue.'}
       },
@@ -161,7 +161,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(24.6,-470.1),
       quiet:[{x:42,z:-481,radius:16},{x:20,z:-462,radius:22},{x:75,z:-460,radius:20},{x:-10,z:-440,radius:14},{x:-40,z:-400,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(65.7,-508.8)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(65.7,-508.8)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(50.9,-488.8)},when:{actor:'mini-s-car',at:p(27.1,-474.4)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(50.9,-488.8)},when:{actor:'mini-s-car',at:p(51.8,-468.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -228,7 +228,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       // The entry, the roundabout to the right, where the black car comes round from Sheldon Heath Road, and the way out.
       quiet:[{x:-158,z:-340,radius:12},{x:-175,z:-352,radius:12},{x:-205,z:-372,radius:22},{x:-215,z:-342,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-138,-343)},frame:{yaw:0,pitch:22},state:'Approaching the Sheldon Heath Road roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-138,-343)},frame:{yaw:0,pitch:22},state:'Approaching the Sheldon Heath Road roundabout.'},
         line:{pause:{kind:'stop',at:p(-156.2,-340.6)},when:{actor:'ring-car',at:p(-181.4,-354)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-156.2,-340.6)},when:{actor:'ring-car',at:p(-164.5,-322.2)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
@@ -294,7 +294,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       // The pull-up, and Billingsley Road behind it.
       quiet:[{x:-589,z:-312,radius:34},{x:-555,z:-265,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-572.8,-293.1)},frame:{yaw:-15,pitch:28},state:'On Billingsley Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-572.8,-293.1)},frame:{yaw:-15,pitch:28},state:'On Billingsley Road.'},
         stopped:{pause:{kind:'stop',at:p(-588.6,-312.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -406,7 +406,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       quietUntil:p(-346,-399),
       quiet:[{x:-652,z:-662,radius:18},{x:-625,z:-640,radius:26},{x:-685,z:-685,radius:22},{x:-589,z:-611,radius:20},{x:-561,z:-589,radius:20},{x:-533,z:-567,radius:20},{x:-505,z:-544,radius:20},{x:-477,z:-521,radius:20},{x:-449,z:-499,radius:20},{x:-420,z:-477,radius:20},{x:-393,z:-453,radius:20},{x:-369,z:-427,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-674.9,-639.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Averill Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-674.9,-639.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Averill Road.'},
         line:{pause:{kind:'stop',at:p(-661.4,-658.5)},when:{actor:'hengham-car',at:p(-634.2,-646.5)},frame:{yaw:-80,pitch:26},state:'At the end of Averill Road.'},
         clear:{pause:{kind:'stop',at:p(-661.4,-658.5)},when:{actor:'hengham-car',at:p(-674.1,-678.2)},frame:{yaw:-40,pitch:26},state:'Still at the end of Averill Road.'}
       },
@@ -472,7 +472,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
         // Hengham Road on the way up, so nothing slower holds the car back while the red car is paced to it (pattern 14).
         {x:-325,z:-370,radius:12},{x:-290,z:-360,radius:12},{x:-255,z:-351,radius:12},{x:-232,z:-347,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-232.3,-347.6)},frame:{yaw:0,pitch:22},state:'Approaching the Sheldon Heath Road roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-232.3,-347.6)},frame:{yaw:0,pitch:22},state:'Approaching the Sheldon Heath Road roundabout.'},
         line:{pause:{kind:'stop',at:p(-207.5,-344.4)},when:{actor:'ring-car-2',at:p(-204.4,-332)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-207.5,-344.4)},when:{actor:'ring-car-2',at:p(-190.7,-353.1)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
@@ -539,7 +539,7 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(54.9,-497.9),
       quiet:[{x:42,z:-481,radius:16},{x:75,z:-460,radius:22},{x:58,z:-505,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(5.9,-459.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(5.9,-459.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(30.4,-476.4)},when:{actor:'mini-n-car',at:p(52.1,-463.4)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(30.4,-476.4)},when:{actor:'mini-n-car',at:p(48.3,-490.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },

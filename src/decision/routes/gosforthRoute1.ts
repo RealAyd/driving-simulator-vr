@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Sandy Lane. They are red.'}},
   'havannah-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-831.6,-352.4)},when:{actor:'havannah-right-car',at:p(-841.2,-402.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Havannah Drive.'}},
-  'havannah-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-822.9,-360.1)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-45,pitch:36},
+  'havannah-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-822.7,-358.8)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-45,pitch:36},
     state:'At the end of Havannah Drive, at the edge of Great North Road.'}},
   'sandy-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-828.9,170.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Great North Road. They are red.'}}
@@ -49,7 +49,7 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Gosforth: Sandy Lane and Great North Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:16,z:76,headingDeg:231},
   through:pts([[-548,4],[-794,-100],[-748,-372],[-790,-460],[-728,-445],[-800,-150],[-300,-12],[-120,76]]),
-  shifts:[{from:p(-800.4,216.6),to:p(-813.3,219.1),left:0.8},{from:p(-416.6,-26.1),to:p(-391.6,-28.4),left:2.25}],
+  shifts:[{from:p(-800.4,216.6),to:p(-813.3,219.1),left:0.8},{from:p(-416.6,-26.1),to:p(-388.6,-28.7),left:2.53}],
   actors:[
     {id:'sandy-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SANDY_RIGHT_CAR)},
     {id:'sandy-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SANDY_CROSSING_PEDESTRIAN)},
@@ -319,8 +319,8 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-823,z:-360,radius:18},{x:-840,z:-396,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-805.3,-363.7)},frame:{yaw:0,pitch:22},state:'On Havannah Drive, Great North Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-822.9,-360.1)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-822.9,-360.1)},when:{actor:'havannah-left-car',at:p(-823.3,-329.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-822.7,-358.8)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-822.7,-358.8)},when:{actor:'havannah-left-car',at:p(-823.3,-329.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -442,7 +442,7 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-392,z:-28,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-416.6,-26.1)},frame:{yaw:-15,pitch:28},state:'On Sandy Lane.'},
+        approach:{pause:{kind:'moving',at:p(-416.6,-28.3)},frame:{yaw:-15,pitch:28},state:'On Sandy Lane.'},
         stopped:{pause:{kind:'stop',at:p(-391.6,-28.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

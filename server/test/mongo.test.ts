@@ -1,15 +1,17 @@
-import {MongoMemoryServer} from 'mongodb-memory-server-core';
+import type {MongoMemoryServer} from 'mongodb-memory-server-core';
 import {afterAll,beforeAll,describe,expect,it} from 'vitest';
 import {loadConfig} from '../src/config.js';
 import {MongoStore} from '../src/mongoStore.js';
 import {OutboxMailer,fakeIdentities,fakeStripe} from '../src/providers.js';
 import {Service,type StripeEvent} from '../src/service.js';
+import {TRIAL_EACH} from '../src/store.js';
+import {mongoServer} from './mongoServer.js';
 
 // The hosted store against a real MongoDB (downloaded once, about 80 MB): run with MONGO_TESTS=1.
 // The unique indexes and atomic updates here are what stop double credits and double spending when hosted.
 describe.skipIf(process.env['MONGO_TESTS']!=='1')('MongoDB store: concurrency and idempotency',()=>{
   let mongo:MongoMemoryServer,n=0;
-  beforeAll(async()=>{mongo=await MongoMemoryServer.create({binary:{version:'7.0.14'}})},120_000);
+  beforeAll(async()=>{mongo=await mongoServer()},120_000);
   afterAll(async()=>{await mongo?.stop()});
   async function setup(){
     const config=loadConfig({DP_DEV_FAKES:'1',APP_BASE_URL:'https://staging.example'});
@@ -31,28 +33,30 @@ describe.skipIf(process.env['MONGO_TESTS']!=='1')('MongoDB store: concurrency an
     expect((await store.ledger({accountId:a.id})).filter(e=>e.type==='purchase')).toHaveLength(1);
   });
 
-  it('many drives started at once with three sessions: exactly three start and the balance never goes below zero',async()=>{
+  it('three sessions, five drives completed at the same moment, each told twice: each uses one session, once; those past the last are flagged',async()=>{
     const {store,service,checkout,account}=await setup();
-    const a=await account('race@example.com');
-    await service.handleStripeEvent(checkout(a.id,'vr-5',999));
-    for(let i=0;i<2;i++)await service.startDrive(a.id,'free','goodmayes-free-drive');
-    const r=await Promise.all(Array.from({length:12},()=>service.startDrive(a.id,'free','goodmayes-free-drive')));
-    expect(r.filter(x=>x.ok)).toHaveLength(3);
-    expect((await store.findAccount({id:a.id}))!.balance).toBe(0);
+    // (Twenty learners, one after another: what goes wrong only when two of the calls cross seldom shows with one.)
+    for(let k=0;k<20;k++){
+      const a=await account(`race-${k}@example.com`);
+      await service.handleStripeEvent(checkout(a.id,'starter',299));
+      const drive=()=>service.startDrive(a.id,'free','goodmayes-free-drive'),balance=async()=>(await store.findAccount({id:a.id}))!.balance;
+      const ids=(await Promise.all(Array.from({length:5},drive))).map(d=>{if(!d.ok)throw new Error(d.reason);return d.drive.id});
+      expect(await balance()).toBe(3);
+      await Promise.all([...ids,...ids].map(id=>service.driveStatus(a.id,id,'completed')));
+      expect(await balance()).toBe(-2);
+      expect((await store.ledger({accountId:a.id})).filter(e=>e.type==='consumed')).toHaveLength(5);
+      expect((await store.flags()).filter(f=>f.kind==='completed-without-session'&&f.data['account']===a.id)).toHaveLength(2);
+      expect((await drive()).ok).toBe(false);
+    }
   });
 
-  it('Starter: separate pots; two Starter payments at the same moment grant once; replays grant nothing more',async()=>{
+  it('two Starter payments at the same moment grant once; replays grant nothing more',async()=>{
     const {store,service,checkout,account}=await setup();
     const a=await account('starter@example.com');
     const one=checkout(a.id,'starter',299),two=checkout(a.id,'starter',299);
     await Promise.all([one,two,one,two,one].map(e=>service.handleStripeEvent(e)));
-    const acc=(await store.findAccount({id:a.id}))!;
-    expect(acc.allowances).toEqual({lesson:1,test:1,free:1});
+    expect(await store.findAccount({id:a.id})).toMatchObject({balance:3,starterBought:true});
     expect((await store.ledger({accountId:a.id})).filter(e=>e.type==='starter_duplicate')).toHaveLength(1);
-    expect((await service.startDrive(a.id,'x','goodmayes-lesson')).ok).toBe(true);
-    expect((await service.startDrive(a.id,'x','goodmayes-lesson')).ok).toBe(false);
-    expect((await service.startDrive(a.id,'x','goodmayes-mock-test')).ok).toBe(true);
-    expect((await store.findAccount({id:a.id}))!.allowances).toEqual({lesson:0,test:0,free:1});
   });
 
   it('an account and its email are unique; the same email signing up twice at once gives one account',async()=>{
@@ -67,8 +71,11 @@ describe.skipIf(process.env['MONGO_TESTS']!=='1')('MongoDB store: concurrency an
     const friend=await service.signIn('email',{sub:'f',email:'mongo.friend@example.com',emailVerified:true},inviter.referralCode);
     await service.handleStripeEvent(checkout(friend.id,'vr-5',999));
     await service.handleStripeEvent(checkout(inviter.id,'starter',299));
-    await service.startDrive(friend.id,'free','goodmayes-free-drive');
-    await service.startDrive(inviter.id,'lesson','goodmayes-lesson');
+    for(const [id,kind,scenario] of [[friend.id,'free','goodmayes-free-drive'],[inviter.id,'lesson','goodmayes-lesson']] as const){
+      const d=await service.startDrive(id,kind,scenario);
+      if(!d.ok)throw new Error(d.reason);
+      await service.driveStatus(id,d.drive.id,'completed');
+    }
     expect((await store.listAccounts({search:'friend',limit:10})).map(a=>a.email)).toEqual(['mongo.friend@example.com']);
     expect(await store.listAccounts({search:'.*',limit:10})).toEqual([]);
     expect((await store.listAccounts({search:inviter.referralCode.toLowerCase(),limit:10}))[0]!.id).toBe(inviter.id);
@@ -76,9 +83,9 @@ describe.skipIf(process.env['MONGO_TESTS']!=='1')('MongoDB store: concurrency an
     expect(await store.countAccounts({})).toBe(2);
     expect(await store.countAccounts({paid:true})).toBe(2);
     expect(await store.countAccounts({referred:true})).toBe(1);
-    // friend: 1 free drive + 5 - 1 used; inviter: 1 referral session; Starter: 3 - 1 lesson used.
-    expect(await store.heldTotals()).toEqual({sessions:6,allowances:2});
-    expect(await store.driveCounts(new Date(Date.now()-60_000))).toEqual({lesson:1,test:0,free:1,failed:0,total:2});
+    // Friend: 2 for joining + 5 - 1 used; inviter: Starter's 3 + 2 for the friend's completed drive - 1 used.
+    expect(await store.heldTotals()).toEqual({sessions:10,allowances:0});
+    expect(await store.driveCounts(new Date(Date.now()-60_000))).toEqual({lesson:1,test:0,free:1,failed:0,total:2,completed:{lesson:1,test:0,free:1},ended:{}});
     expect((await store.listDrives({accountId:friend.id,limit:5}))).toHaveLength(1);
     expect(await store.referrers()).toEqual([{referrerId:inviter.id,joined:1,paid:1}]);
     expect((await store.findAccounts([inviter.id,friend.id,'nobody'])).map(a=>a.id).sort()).toEqual([inviter.id,friend.id].sort());
@@ -122,8 +129,8 @@ describe.skipIf(process.env['MONGO_TESTS']!=='1')('MongoDB store: concurrency an
     const {store}=await setup();
     const t=await store.createTrial();
     const r=await Promise.all(Array.from({length:6},()=>store.moveTrial(t.id,'test',-1)));
-    expect(r.filter(Boolean)).toHaveLength(3);
-    expect((await store.getTrial(t.id))!.remaining).toEqual({lesson:3,test:0,free:3});
+    expect(r.filter(Boolean)).toHaveLength(TRIAL_EACH);
+    expect((await store.getTrial(t.id))!.remaining).toEqual({lesson:TRIAL_EACH,test:0,free:TRIAL_EACH});
     expect(await store.moveTrial(t.id,'test',1)).toBe(true);
     expect((await store.getTrial(t.id))!.remaining.test).toBe(1);
   });

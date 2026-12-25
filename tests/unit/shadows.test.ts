@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
+import {ShadowGenerator} from '@babylonjs/core/Lights/Shadows/shadowGenerator';
 import {CreateGround} from '@babylonjs/core/Meshes/Builders/groundBuilder';
 import {CreateBox} from '@babylonjs/core/Meshes/Builders/boxBuilder';
 import {DirectionalLight,FreeCamera,Scene,StandardMaterial,Vector3} from '../../src/engine/babylon';
@@ -58,5 +59,21 @@ describe('the sun casts shadows',()=>{
     material.isReadyForSubMesh(ground,ground.subMeshes[0]!);
     expect((ground.subMeshes[0]!.materialDefines as unknown as Record<string,unknown>)['SHADOW0']).toBe(true);
     shadows.dispose();engine.dispose();
+  });
+});
+
+// (Whole map pixels weighed at the edge of a shade drew a long edge near the car as a staircase: Warley Hill, Brentwood.)
+describe('the edge of a shadow',()=>{
+  it('is blended between the map\'s pixels by the graphics processor, with as many reads as before (four)',()=>{
+    const engine=new NullEngine(),scene=new Scene(engine);
+    engine._features.supportShadowSamplers=true;
+    const light=new DirectionalLight('sun',new Vector3(-.4,-1,-.35),scene);
+    for(const quality of Object.values(QUALITY_PROFILES)){
+      const shadows=new SunShadows(scene,light,quality),generator=light.getShadowGenerator() as ShadowGenerator;
+      expect(generator.filter).toBe(ShadowGenerator.FILTER_PCF);
+      expect(generator.filteringQuality).toBe(ShadowGenerator.QUALITY_MEDIUM);
+      shadows.dispose();
+    }
+    engine.dispose();
   });
 });

@@ -143,7 +143,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:452,z:-4,radius:24},{x:467,z:-46,radius:16},{x:420,z:-12,radius:16},
         {x:-152,z:-157,radius:9},{x:-162,z:-125,radius:16},{x:-178,z:-88,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(486.6,-84.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching Raynesway Island at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(486.6,-84.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching Raynesway Island.'},
         line:{pause:{kind:'stop',at:p(466.1,-51)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(466.1,-51)},lights:'red',frame:{yaw:-30,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -212,7 +212,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The pull-up, and Kiwi Drive just ahead of it.
       quiet:[{x:-224,z:17,radius:34},{x:-243,z:52,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-209.6,-15.2)},frame:{yaw:-15,pitch:28},state:'On Radford Street at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-209.6,-15.2)},frame:{yaw:-15,pitch:28},state:'On Radford Street.'},
         stopped:{pause:{kind:'stop',at:p(-224.3,16.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -320,7 +320,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The mini-roundabout, Benson Street to the right, where the blue car comes from, and Booth Street, where it goes.
       quiet:[{x:-354,z:366,radius:20},{x:-400,z:340,radius:30},{x:-320,z:356,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-339.8,337)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-339.8,337)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-347.3,353.2)},when:{actor:'mini-car',at:p(-369.4,359.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-347.3,353.2)},when:{actor:'mini-car',at:p(-315.5,353.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -386,7 +386,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The junction, and Harvey Road both ways from it.
       quiet:[{x:-592,z:545,radius:22},{x:-560,z:537,radius:22},{x:-625,z:550,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-596,501)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Harvey Road lights at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-596,501)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Harvey Road lights.'},
         line:{pause:{kind:'stop',at:p(-594.2,527)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-594.2,527)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -451,7 +451,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing and the approach to it, and Siddons Street and Wyndham Street just past it.
       quiet:[{x:33,z:362,radius:22},{x:10,z:370,radius:18},{x:51,z:356,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(3.5,371)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(3.5,371)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(26.3,363.5)},lights:'red',when:{actor:'harvey-pedestrian',at:p(33.2,360.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(26.3,363.5)},lights:'red',when:{actor:'harvey-pedestrian',at:p(35.3,367.4)},frame:{yaw:0,pitch:30},
@@ -497,11 +497,11 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
               message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the pedestrian was past your side of the road: this was the time to go.'}}
+              message:'The lights were green and the pedestrian was across: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was past your side of the road.'
+          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across.'
         }
       ]
     },
@@ -518,7 +518,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing and the approach to it (not the roundabout: traffic goes on round it).
       quiet:[{x:462,z:170,radius:20},{x:440,z:180,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(437.5,179.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(437.5,179.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(454.3,170.4)},lights:'red',when:{actor:'island-pedestrian',at:p(461.4,168.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(454.3,170.4)},lights:'red',when:{actor:'island-pedestrian',at:p(459.8,164.8)},frame:{yaw:0,pitch:30},

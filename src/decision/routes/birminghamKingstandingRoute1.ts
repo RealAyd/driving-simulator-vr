@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'plumstead-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(434.8,100.7)},when:{actor:'oncoming-car',at:p(455.7,100.3)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Dulwich Road to turn right into Plumstead Road.'}},
   // (At the line: the island and the houses on the corner hide the traffic coming round from Birdbrook Road until there.)
-  'birdbrook-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-476.4,-229.4)},when:{actor:'ring-car',at:p(-490.8,-246.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'birdbrook-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-477.1,-228)},when:{actor:'ring-car',at:p(-490.8,-246.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Dyas Road roundabout.'}}
 };
 
@@ -145,7 +145,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       // Warren Farm Road.
       quiet:[{x:-135,z:-25,radius:22},{x:-162,z:-31,radius:16},{x:-100,z:-4,radius:18},{x:-62,z:9,radius:18},{x:-40,z:-14,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-161.6,-31.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-161.6,-31.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(-140.5,-25.9)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-135.2,-27)},frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-140.5,-25.9)},lights:'red',when:{actor:'dyas-pedestrian',at:p(-134.6,-21.2)},frame:{yaw:0,pitch:30},
@@ -214,7 +214,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       // Road, the way off.
       quiet:[{x:117,z:-64,radius:16},{x:113,z:-85,radius:14},{x:140,z:-70,radius:14},{x:128,z:-40,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(93.3,-57.8)},frame:{yaw:-10,pitch:30,shift:-2},
+        approach:{pause:{kind:'moving',at:p(93.3,-57.6)},frame:{yaw:-10,pitch:30,shift:-2},
           state:'On Warren Farm Road at the mini-roundabout. Nothing is coming from the right; a car waits at Cranbourne Road, ahead on your left.'}
       },
       stages:[
@@ -257,7 +257,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quiet:[{x:454,z:100,radius:20},{x:530,z:76,radius:30},{x:470,z:130,radius:16},{x:440,z:75,radius:14},{x:410,z:104,radius:16},
         {x:483,z:180,radius:25},{x:505,z:215,radius:22},{x:488,z:248,radius:22},{x:470,z:275,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(403.3,103)},frame:{yaw:0,pitch:20},state:'On Dulwich Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(403.3,103)},frame:{yaw:0,pitch:20},state:'On Dulwich Road.'},
         centre:{pause:{kind:'stop',at:p(434.8,100.7)},when:{actor:'oncoming-car',at:p(455.7,100.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Plumstead Road.'},
         clear:{pause:{kind:'stop',at:p(434.8,100.7)},when:{actor:'oncoming-car',at:p(418.5,104.9)},frame:{yaw:40,pitch:32},
@@ -325,7 +325,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       // The pull-up, and Chingford Road behind it.
       quiet:[{x:275,z:244,radius:34},{x:315,z:282,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(286.9,255.2)},frame:{yaw:-15,pitch:28},state:'On Chingford Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(286.9,255.2)},frame:{yaw:-15,pitch:28},state:'On Chingford Road.'},
         stopped:{pause:{kind:'stop',at:p(274.6,243.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -478,9 +478,9 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       // where it goes, and Dyas Road west.
       quiet:[{x:-488,z:-237,radius:20},{x:-481,z:-285,radius:20},{x:-503,z:-205,radius:14},{x:-510,z:-245,radius:12},{x:-468,z:-225,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-442.8,-212.1)},frame:{yaw:0,pitch:22},state:'Approaching the Dyas Road roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-476.4,-229.4)},when:{actor:'ring-car',at:p(-490.8,-246.1)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-476.4,-229.4)},when:{actor:'ring-car',at:p(-491,-223.8)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-442.8,-212.1)},frame:{yaw:0,pitch:22},state:'Approaching the Dyas Road roundabout.'},
+        line:{pause:{kind:'stop',at:p(-477.1,-228)},when:{actor:'ring-car',at:p(-490.8,-246.1)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-477.1,-228)},when:{actor:'ring-car',at:p(-491,-223.8)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

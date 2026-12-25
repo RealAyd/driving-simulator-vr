@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'brookside-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-141.2,-350.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'brookside-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-140.7,-348.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Brookside. They are red.'}},
-  'rugby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-292.9,-479.6)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-248.9,-469.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'rugby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-292.7,-481.5)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-248.9,-469.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Rugby Road, the crossing just ahead.'}},
   'sketchley-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(133.3,398.4)},when:{actor:'sketchley-mini-car',at:p(120.0,416.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -70,7 +70,7 @@ export const HINCKLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-186.9,-369.2),
       quiet:[{x:-177,z:-339,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-141.2,-350.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Brookside.'},
+        approach:{pause:{kind:'moving',at:p(-140.7,-348.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Brookside.'},
         line:{pause:{kind:'stop',at:p(-160.5,-342.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-160.5,-342.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -119,19 +119,19 @@ export const HINCKLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'rugby-crossing',
-      title:'Pedestrian crossing',
-      where:'Rugby Road, the signal crossing',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(-317.8,-482.3),
+      title:'Pedestrian crossing at a roundabout',
+      where:'The Rugby Road roundabout, the signal crossing before the first exit',
+      instruction:'At the roundabout, take the first exit, please.',
+      instructAt:p(-359.3,-528.1),
       starts:[{actor:'rugby-crossing-pedestrian',at:p(-317.8,-482.3),delay:0}],
       lights:p(-249.23,-468.37),
       endAt:p(-228.2,-454.8),
       quiet:[{x:-249,z:-468,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-292.9,-479.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Rugby Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-258.1,-471.1)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-248.9,-469.4)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-292.7,-481.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On the roundabout, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(-257.5,-472.8)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-248.9,-469.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-258.1,-471.1)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-251.1,-462.3)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-257.5,-472.8)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-251.1,-462.3)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

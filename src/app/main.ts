@@ -1,6 +1,7 @@
 import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
 import {withPassedTraffic} from '../decision/passing';
+import {oneStopLine} from '../world/signalLines';
 import {withStops} from '../decision/stopLines';
 import {withStepsOff} from '../decision/onFootAt';
 import {Viewport} from '@babylonjs/core/Maths/math.viewport';
@@ -26,14 +27,14 @@ import {CyclistModels,CYCLIST_CREDIT} from '../actors/cyclistModel';
 import {busVisual,cyclistVisual,deliveryCyclistVisual,motorbikeVisual,pedestrianFigure,vehicleVisual,walkerFigure} from '../actors/actorVisuals';
 import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
 import {preloadPhotos} from '../world/photoTextures';
-import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
+import {VehicleLights,findLamps,type LampLayout,stillLamps} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE,BUS_TALL} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
 import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
-import {closeRoadEnds,edgeStrips,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
+import {closeRoadEnds,edgeStrips,openRoadsOut,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
@@ -47,7 +48,7 @@ import {placeLabel,type PlaceLabel} from '../world/placeLabel';
 import {buildSignage,type BuiltSignage} from '../world/signageMesh';
 import {FOLLOWER_HALF_LENGTH,FOLLOWER_HALF_WIDTH,FollowingVehicle} from '../actors/followingVehicle';
 import {PassingVehicle} from '../actors/passingVehicle';
-import {PEDESTRIAN_RADIUS,Pedestrian,onwardPath} from '../actors/pedestrian';
+import {PEDESTRIAN_RADIUS,Pedestrian,onwardFrom,onwardPath} from '../actors/pedestrian';
 import {Soundscape,type RoadUserSound} from '../audio/soundscape';
 import {MenuMusic} from '../audio/menuMusic';
 import {Traffic} from '../actors/traffic';
@@ -128,6 +129,7 @@ import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
 import {kerbClear} from '../decision/kerbClear';
 import {gatherRound,waysOf} from '../decision/gather';
+import {giveWayWhereWaited} from '../decision/giveWay';
 import {settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
@@ -159,7 +161,7 @@ import {Session} from './session';
 import {Access,type DriveSummary,type PaidDrive} from '../access/access';
 import {setUpTheme} from '../ui/theme';
 import {reloadWhenStale} from './staleBuild';
-import {AdaptiveScale} from '../engine/renderScale';
+import {AdaptiveScale,settleLevel} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {findSet,listedSets,setCentre,SETS,SET_IDS,type SetEntry} from '../decision/sets';
@@ -172,7 +174,7 @@ import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
-import {frameQuestion,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
+import {bareRound,frameQuestion,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
 
@@ -197,6 +199,9 @@ const PHONE_STREET_RANGE:StreamRange={near:200,far:290},PHONE_PARKED_RANGE:Strea
 const TREE_RANGE:StreamRange={near:360,far:440},PHONE_TREE_RANGE:StreamRange={near:220,far:290};
 /** The most frames a second a phone draws. */
 const FRAME_CAP=30;
+/** Settling the picture's sharpness while loading: a frame may take this long (ms), two thirds of one at FRAME_CAP (a drive is dearer
+ * than its first moments), and no level is waited for longer than this. */
+const SETTLE_BUDGET_MS=22,SETTLE_LATE_MS=2500;
 /** Milliseconds a frame spent building a large area's scenery as the car moves. */
 const STREAM_MS=4;
 /** Whether a place is large enough to build its scenery near the car only (and has no terrain to drape it on). */
@@ -301,9 +306,13 @@ export async function boot():Promise<void>{
   const tutorial=new Tutorial();
   /** The driving tour with the drive held still (the clock stops until it is finished). */
   const driveTour=(once:boolean)=>{
-    if(session.state!=='running'||tutorial.active)return;
-    const resume=()=>{if(session.state==='running')clock.resume()};
-    if(once?tutorial.startOnce('drive',DRIVE_TOUR,resume):(tutorial.start(DRIVE_TOUR,resume),true))clock.pause();
+    // (Not in a headset: the tour is on the page, which cannot be seen there.)
+    if(session.state!=='running'||tutorial.active||viewer.active||xr.wanted)return;
+    // (Behind the loading screen, nothing it points at can be seen yet.)
+    if(once&&!busyBox.hidden){setTimeout(()=>driveTour(true),200);return}
+    clock.hold('tour');
+    const done=()=>clock.hold('tour',false);
+    if(!once)tutorial.start(DRIVE_TOUR,done);else if(!tutorial.startOnce('drive',DRIVE_TOUR,done))done();
   };
   session.onChange(state=>{
     if(state==='ready')setTimeout(()=>{if(session.state==='ready'&&!byId('home-main').hidden&&!byId('exercise-list').hidden)tutorial.startOnce('home',HOME_TOUR)},400);
@@ -326,8 +335,17 @@ export async function boot():Promise<void>{
     byId('error-message').dataset['detail']=detail;
     session.fail('Reload to try again.');
   };
-  window.addEventListener('error',event=>unexpected(event.message||'Unexpected error'));
-  window.addEventListener('unhandledrejection',event=>unexpected(String((event.reason as Error)?.message??event.reason)));
+  const failed=(e:unknown)=>unexpected(String((e as Error)?.message??e));
+  // (With no error of its own it is not this app's: another site's script, sign-in say, or a browser's notice.)
+  window.addEventListener('error',event=>{if(event.error)unexpected(event.message||'Unexpected error');else console.warn('[Driving Practice] not the app\'s:',event.message)});
+  // Something fetched or made ready in the background: a drive goes on without it, and so does a menu when it did not
+  // arrive. (What the learner asked for says itself that it failed: `failed`.)
+  const NOT_ARRIVED=/failed to fetch|load failed|networkerror|network connection|module script failed|dynamically imported module|unable to (?:pre)?load/i;
+  window.addEventListener('unhandledrejection',event=>{
+    const what=String((event.reason as Error)?.message??event.reason);
+    if(session.state==='running'||session.state==='paused'||busyBox.hidden&&NOT_ARRIVED.test(what))console.warn('[Driving Practice] went on without:',what);
+    else unexpected(what);
+  });
   byId('error-reload').addEventListener('click',()=>location.reload());
 
   const canvas=byId<HTMLCanvasElement>('sim-canvas');
@@ -361,6 +379,23 @@ export async function boot():Promise<void>{
   // rate; never as coarse as one device pixel in three, which was too blurry.)
   const sharpness=quality.id==='phone'?new AdaptiveScale(quality.hardwareScaling,2.5,{cap:new URLSearchParams(location.search).get('fps')!=='60'?FRAME_CAP:0}):null;
 
+  /** While set, each frame is drawn at once (no cap) and to its end, and its cost (ms) goes here: settleSharpness. */
+  let frameCost:((ms:number)=>void)|null=null;
+  /** What a frame costs at a level: the dearest of three (the mirrors take turns, one a frame), after three to warm up. */
+  const costAt=(level:number)=>new Promise<number>(done=>{
+    setSharpness(level);
+    const costs:number[]=[],end=()=>{clearTimeout(late);frameCost=null;done(Math.max(...costs.slice(-3)))},late=setTimeout(()=>{costs.push(Infinity);end()},SETTLE_LATE_MS);
+    frameCost=ms=>{costs.push(ms);if(costs.length===6)end()};
+  });
+  /** Behind the loading screen: the picture as sharp as this phone can draw it, from the drive's first frame. */
+  const settleSharpness=async():Promise<void>=>{
+    if(!sharpness)return;
+    // (Its shaders and textures first: they are not the cost of a frame.)
+    await Promise.race([scene.whenReadyAsync(),new Promise(r=>setTimeout(r,SETTLE_LATE_MS))]);
+    sharpness.settle(await settleLevel(quality.hardwareScaling,costAt,SETTLE_BUDGET_MS));
+    setSharpness(sharpness.level);
+  };
+
   installNightLight();
   const scene=new Scene(engine);
   configureScene(scene);
@@ -376,7 +411,8 @@ export async function boot():Promise<void>{
   /** The drive follows the weather now unless the address or the driver chose conditions. */
   const followsWeather=()=>!askedConditions&&savedConditions()===null&&(!navigator.webdriver||new URLSearchParams(location.search).get('weather')==='live');
   /** Where the weather is followed: the drive's test centre, else the driver's centre, else London. */
-  let weatherAt={lat:51.5074,lon:-0.1278};
+  const LONDON={lat:51.5074,lon:-0.1278};
+  let weatherAt=LONDON;
   let liveWeather=false;
   /** The Settings choice: Live while the weather is followed. */
   const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(conditions))};
@@ -407,7 +443,7 @@ export async function boot():Promise<void>{
   };
   /** Other road users drive with their lights on after dark and in rain. */
   const roadLightsOn=()=>conditions.time!=='day'||conditions.rain;
-  const locations=new Map([locationJson,brentwoodJson,kingsRoadJson,goodmayesJson,movingOffLocationJson,carParkJson].map(raw=>{const l=parseLocation(raw);prepareRoundabouts(l);centralReservations(l);return [l.id,l] as const}));
+  const locations=new Map([locationJson,brentwoodJson,kingsRoadJson,goodmayesJson,movingOffLocationJson,carParkJson].map(raw=>{const l=parseLocation(raw);prepareRoundabouts(l);centralReservations(l);oneStopLine(l);return [l.id,l] as const}));
   const scenarios=new Map([crossingJson,movingOffJson,movingOffIntroJson,brentwoodGuidedJson,kingsRoadZebraJson,goodmayesFreeDriveJson,goodmayesMockTestJson,goodmayesLessonJson,carParkLessonJson].map(raw=>{
     const s=parseScenario(raw);
     if(!locations.has(s.locationId))throw new Error(`Scenario ${s.id} is for unknown location ${s.locationId}`);
@@ -450,7 +486,8 @@ export async function boot():Promise<void>{
     if(place.id===id&&builtFor===wanted){locations.set(id,place);return}
     builtFor='';
     yield [3,'Clearing away the last place'];
-    scenery=[];streets=null;placedAt=null;
+    // (The houses' and shops' own materials go with them: those on no mesh now, their section freed, too.)
+    streets?.dispose();scenery=[];streets=null;placedAt=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
     shadows?.dispose();shadows=null;
     backdrop?.dispose();backdrop=null;
@@ -544,7 +581,7 @@ export async function boot():Promise<void>{
     const edges=edgeStrips(place);
     streets=layout||vans.length>0||edges.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{edges,houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
-    if(place.areas.length)scenery.push(layAreas(scene,place.areas,world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
+    if(place.areas.length)scenery.push(layAreas(scene,[...place.areas,...(layout?.ground??[])],world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
     const woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
     if(woods)scenery.push(woods);
     yield [at(.55),'Parking cars'];
@@ -644,8 +681,10 @@ export async function boot():Promise<void>{
   // ---- Learner car (single movement owner) with optional steering assistance ----
   let runtime:ExerciseRuntime|null=null;
   // ---- Decision mock test: the car drives itself and the learner decides at each challenge (src/decision) ----
-  /** The route chosen (its scene being built or built), and the place that scene became. */
-  let decisionAsked:DecisionRoute|null=null,decisionLocation:string|null=null;
+  /** The decision route opened last, and the place it was opened on: the place itself, not its id (every set of a test
+   * centre, and a lesson on one of their scenes, has the same id). */
+  let decisionAsked:DecisionRoute|null=null,decisionPlace:typeof place|null=null;
+  const onDecisionPlace=(sc:{locationId:string})=>!!decisionAsked&&!!decisionPlace&&locations.get(sc.locationId)===decisionPlace;
   let reviewHref='',reviewIsReview=false;
   const reviewMemory={get:(k:string)=>{try{return localStorage.getItem(k)}catch{return null}},set:(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{/* this visit only */}}};
   /** The decision test being driven: its runner, a challenge being practised (null: the whole test), whether the
@@ -782,7 +821,8 @@ export async function boot():Promise<void>{
   vehicle=new VehicleController(spawn,controls,{
     surfaceHeightAt:(x,z)=>surfaceAt(place,x,z)?.height??null,
     groundHeight:0,
-    surfaceKindAt:(x,z)=>surfaceAt(place,x,z)?.kind??'none'
+    // (Up on a roundabout's island is off the road.)
+    surfaceKindAt:(x,z)=>{const kind=surfaceAt(place,x,z)?.kind;return kind&&kind!=='island'?kind:'none'}
   },new CompositeCollisions({firstCollision:(pose,w,l)=>staticObstacles.firstCollision(pose,w,l)},dynamicFootprints),events);
 
   // ---- Cockpit, mirrors, camera ----
@@ -797,7 +837,12 @@ export async function boot():Promise<void>{
   const sets=new SetLoader();
   const illustrations=setupIllustrations(byId('drive-map'));
   let mockPreview:{scenario:Scenario;seed:number}|null=null;
-  let stagedPath:{route:DecisionRoute;location:typeof place;path:NonNullable<ReturnType<typeof decisionPath>>}|null=null;
+  let planned:{route:DecisionRoute;location:typeof place;cars:typeof kerbCars;path:ReturnType<typeof decisionPath>}|null=null;
+  /** The way a set is driven on the place as it stands, worked out once: its pictures, its start and every "Try again" ask for it. */
+  const wayOf=(route:DecisionRoute)=>{
+    if(planned?.route!==route||planned.location!==place||planned.cars!==kerbCars)planned={route,location:place,cars:kerbCars,path:decisionPath(place,route,[...kerbCars,...furniture])};
+    return planned.path;
+  };
   const routeSeed=Number(new URLSearchParams(location.search).get('routeSeed'))||null;
   if(new URLSearchParams(location.search).get('driver')==='1')
     void DriverBody.load(scene,cockpit.root,head.seat.eye,...(new URLSearchParams(location.search).get('driverModel')?[`assets/models/people/${new URLSearchParams(location.search).get('driverModel')}.glb`]:[])).then(d=>{driverBody=d;if(d)cockpit.hideSimpleArms()});
@@ -995,14 +1040,14 @@ export async function boot():Promise<void>{
     for(const pole of lightPoles)dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     // Background traffic on generated areas' roads: solid, never assessed.
     // (A decision test's streets are busier: the car drives itself, and the traffic is what is to be read.)
-    const decisionStreets=!!decisionAsked&&scenario.locationId===decisionLocation;
+    const decisionStreets=onDecisionPlace(scenario);
     const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:DECISION_TRAFFIC}:DIFFICULTIES[difficulty];
     const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
     const traffic=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
       parked:kerbCars,learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed}),signals:()=>trafficSignals?.stops??[],
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
-      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[]}:{}),
+      ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
       oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
@@ -1028,7 +1073,7 @@ export async function boot():Promise<void>{
         ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible&&drawn(c.pose)},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
         :c.kind==='cycle'?cyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),()=>cyclistModels,()=>Math.random()<.25?deliveryCyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.deliveryCyclist):vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible&&drawn(c.pose)))
         :c.kind==='motorbike'?motorbikeVisual(scene,c.id,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.motorbike)
-        :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
+        :vehicleVisual(scene,c.id,()=>c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
       ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),routeCarModel(p.def.name,i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
@@ -1049,7 +1094,7 @@ export async function boot():Promise<void>{
     const mock=(scenario.rubricId==='mock-test'||!!lesson)&&!familiarisation;
     // The examiner speaks on a mock test, the instructor in a lesson.
     // (And on a decision test: it is a mock test, the examiner's directions.)
-    const decisionDrive=!!decisionAsked&&scenario.locationId===decisionLocation;
+    const decisionDrive=onDecisionPlace(scenario);
     examinerVoice.use(mock&&!lesson||decisionDrive?EXAMINER_CLIPS:INSTRUCTOR_CLIPS);
     const mockAssessor=mock?new MockTestAssessor({location:place,events,now:()=>clock.time,
       learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed,indicator:vehicle.indicators.state,surface:vehicle.surfaceKind}),
@@ -1299,7 +1344,7 @@ export async function boot():Promise<void>{
     heldView=null;
     showView('forward');
     camera.fov=HORIZONTAL_FOV;
-    clock.reset();
+    clock.reset();clock.hold('question',false);
     events.clear();
     driveTrack.length=0;
     stoppedEarlyFor=0;
@@ -1327,7 +1372,7 @@ export async function boot():Promise<void>{
     return {route:{metres,seconds:result.durationSeconds,kinds},map:{roads:place.roads.map(r=>r.centreline),track:[...driveTrack]}};
   };
   const attachRunner=()=>{
-    runtime!.runner.onEnded=async outcome=>{
+    const ended=async(outcome:Outcome)=>{
       input.clear();
       clearHeldButtons();
       head.hold(null);
@@ -1415,6 +1460,7 @@ export async function boot():Promise<void>{
       if(ask)byId('vr-prompt').hidden=true;
       showNextUp();
     };
+    runtime!.runner.onEnded=outcome=>void ended(outcome).catch(failed);
   };
 
   // Swipe/mouse look: drag to move the head relative to the seat. A swipe
@@ -1540,7 +1586,7 @@ export async function boot():Promise<void>{
   let wakeLock:{release():Promise<void>}|null=null;
   /** Time to put the phone in the headset before Start can be chosen, seconds. */
   const VIEWER_SETTLE=3;
-  /** Head-tracking readings older than this pause the exercise (stale or stopped sensor), milliseconds. */
+  /** No head-tracking readings for this long pauses the exercise (the sensor has stopped), milliseconds. */
   const TRACKING_STALE_MS=500;
   let viewers=loadViewers(localStore);
   let viewerSettings=activeSettings(viewers);
@@ -1597,8 +1643,11 @@ export async function boot():Promise<void>{
     const checked=!!checkedDevice&&(checkedDevice==='keyboard'||!!controllerState?.connected&&controllerState.device===checkedDevice);
     // Lessons: the lesson is chosen first (as for Start lesson).
     const lessonChosen=byId('lesson-list').hidden;
-    const ready=checked&&lessonChosen;
-    const text=checked&&!lessonChosen?'Choose a lesson first, then drive it with the controller.'
+    // (A set's questions are on the page, which cannot be seen in the holder: the drive would stand at the first for ever.)
+    const onSet=!!chosen&&onDecisionPlace(scenarios.get(chosen.scenario)!);
+    const ready=checked&&lessonChosen&&!onSet;
+    byId<HTMLButtonElement>('viewer-familiarise').disabled=onSet;
+    const text=onSet?'Scenarios are answered on the screen, not in the headset.':checked&&!lessonChosen?'Choose a lesson first, then drive it with the controller.'
       :ready?`Controller checked: ${checkedDevice} (saved on this phone).`
       :checkedDevice?`Checked before: ${checkedDevice}. Connect it (or press one of its controls) to drive, or check another.`
       :'Not available yet: run the controller check first.';
@@ -1634,7 +1683,7 @@ export async function boot():Promise<void>{
     viewerHud.showTargets(false);
     document.body.classList.remove('viewer');
     viewerMode=null;
-    viewerStarting=false;
+    viewerStarting=false;clock.hold('headset',false);
     void wakeLock?.release().catch(()=>{});
     wakeLock=null;
     head.recentre();
@@ -1665,7 +1714,7 @@ export async function boot():Promise<void>{
   const viewerResume=()=>{
     if(session.state!=='paused')return;
     if(viewerMode==='driving'&&!(controllerState?.connected&&controllerState.device===checkedDevice))return;
-    if(headTracker.readingAge>TRACKING_STALE_MS)return;
+    if(headTracker.silence>TRACKING_STALE_MS)return;
     viewerPauseReason='';
     resume();
   };
@@ -1842,7 +1891,7 @@ export async function boot():Promise<void>{
         if(session.state!=='running'){viewerMode=null;return}
         // Nothing moves until the driver has the headset on, looks straight ahead and starts.
         viewerStarting=true;
-        clock.pause();
+        clock.hold('headset');
       }
       viewerEnteredAt=performance.now();
       accelArmed=false;
@@ -1857,7 +1906,7 @@ export async function boot():Promise<void>{
       viewerHud.setVisible(true);
       viewerHud.showTargets(mode==='calibration');
       calibrationCentred=false;
-    })();
+    })().catch(failed);
   };
   byId('viewer-familiarise').addEventListener('click',()=>enterViewer('familiarisation'));
   driveButton.addEventListener('click',()=>enterViewer('driving'));
@@ -1911,7 +1960,7 @@ export async function boot():Promise<void>{
     if(id.startsWith('control-')){pressControl(id.slice(8) as CarControlId);viewerShowMe=null;return}
     if(id==='start'){
       if(performance.now()-viewerEnteredAt<VIEWER_SETTLE*1000)return;
-      viewerStarting=false;headTracker.recentre();clock.resume();return;
+      viewerStarting=false;headTracker.recentre();clock.hold('headset',false);return;
     }
     if(id==='menu'){viewerPause('Menu');return}
     if(id==='resume'){viewerResume();return}
@@ -1977,13 +2026,13 @@ export async function boot():Promise<void>{
       if(ready&&pressed.has('signal-left'))stepViewerSteering(-1);
       if(ready&&pressed.has('signal-right'))stepViewerSteering(1);
       if(ready&&c.pressed.some(a=>a!=='signal-left'&&a!=='signal-right')){
-        viewerStarting=false;headTracker.recentre();clock.resume();
+        viewerStarting=false;headTracker.recentre();clock.hold('headset',false);
       }
       return;
     }
     // Safety: a lost controller or lost head tracking stops the exercise; nothing resumes by itself.
     if(viewerMode==='driving'&&!(c.connected&&c.device===checkedDevice)){viewerPause('Controller disconnected');return}
-    if(headTracker.readingAge>TRACKING_STALE_MS){viewerPause('Head tracking stopped');return}
+    if(headTracker.silence>TRACKING_STALE_MS){viewerPause('Head tracking stopped');return}
     if(!ours)return;
     if(pressed.has('pause')){viewerPause('Paused');return}
     // Change view: the driver's seat or behind the car (practice only: no mirrors or shoulder checks from there).
@@ -2066,7 +2115,7 @@ export async function boot():Promise<void>{
           ok?`Resume: press Pause (${describeBinding(controller.bindings.pause)})`:'Reconnect the checked controller to resume',
           `Recentre: press Recentre (${describeBinding(controller.bindings.recentre)})`,`Exit: hold Brake (${describeBinding(controller.bindings.brake)}) for 2 seconds`,
           `Steering: ${VIEWER_STEERING_LABEL[viewerSteering]} (Signal left/right to change)`,
-          headTracker.readingAge>TRACKING_STALE_MS?'Head tracking has stopped: it must return before resuming':'',
+          headTracker.silence>TRACKING_STALE_MS?'Head tracking has stopped: it must return before resuming':'',
           'Traffic and timing are frozen while paused.'].filter(Boolean);
       }else{
         menu=['Paused (parked, not scored)','Look at a button below for a moment, or tap the screen to leave.'];
@@ -2248,7 +2297,6 @@ export async function boot():Promise<void>{
   // to drive it (any test centre or postcode), with the level.
   let driveMode:'test'|'free'|'lesson'='free';
   const PLACE_TITLE={free:'Free Drive',lesson:'Guided Practice',test:'Mock Tests'} as const;
-  /** `scenarios`: the Scenarios card's own screen (the decision routes, driven as a mock test is paid for). */
   /** Scenarios' buttons, made the first time it is shown (there are thousands of sets). */
   const listDecisions=()=>{
     const list=byId('decision-list');
@@ -2261,7 +2309,11 @@ export async function boot():Promise<void>{
     }));
     illustrations.watch();
   };
+  /** Why a place did not open, on whichever screen it was opened from (#area-status, by the search box, where that shows). */
+  const openStatus=byId('open-status');
+  /** `scenarios`: the Scenarios card's own screen (the decision routes, driven as a mock test is paid for). */
   const showHome=(mode:typeof driveMode|null,scenarios=false)=>{
+    openStatus.textContent='';
     if(mode)driveMode=mode;
     if(scenarios)listDecisions();
     byId('home-main').hidden=mode!==null;byId('place-list').hidden=mode===null;
@@ -2381,7 +2433,6 @@ export async function boot():Promise<void>{
     // (More: only where there is more than the first paragraph, or it is longer than the three lines shown.)
     if(target.id==='exercise-briefing'){target.classList.remove('open');byId('briefing-more').hidden=target.children.length<=2&&(target.children[1]?.textContent?.length??0)<=130}
   };
-  /** Shows the scene of an exercise behind its settings, with the car at its start. */
   /** Whether to paint the exercise's route guidance on the road (exercise screen option; off by default). */
   let showGuide=false;
   const guideToggle=byId<HTMLInputElement>('guide-toggle');
@@ -2400,6 +2451,7 @@ export async function boot():Promise<void>{
       return {path:plan?routeLanePath(plan.legs,kerbCars,drivingView(place).junctions,onCarriageway):null,roads:place.roads};
     });
   };
+  /** Shows the scene of an exercise behind its settings, with the car at its start. */
   const preview=async(scenario:Scenario)=>{
     // A different place: its streets, buildings and traffic are built now (a few seconds).
     // Real streets take seconds: built in stages behind the loading screen. Small practice streets: at once.
@@ -2458,9 +2510,15 @@ export async function boot():Promise<void>{
   /** Each built place's origin on the Earth: scene metres are measured from it. */
   const placeOrigin=new Map<string,Geo>();
   const showExercise=(key:string|null)=>{
-    illustrations.reset();mockPreview=null;stagedPath=null;
+    illustrations.reset();mockPreview=null;
     shownKey=key;
+    openStatus.textContent='';
     const entry=key?EXERCISES[key]!:null;
+    // (The weather there, not where the last drive was: a place of its own on the Earth, else the driver's centre, else London.)
+    if(key){
+      const c=savedCentre(),at=placeGeo.get(key)??(c?{lat:c.lat,lon:c.lon}:LONDON);
+      if(Math.abs(at.lat-weatherAt.lat)+Math.abs(at.lon-weatherAt.lon)>.1)void followWeather({lat:at.lat,lon:at.lon});
+    }
     chosen=entry&&driveMode==='test'&&entry.test?{scenario:entry.test}:entry&&driveMode==='lesson'&&entry.lesson?{scenario:entry.lesson}:entry;
     byId('exercise-list').hidden=!!chosen;
     byId('exercise-detail').hidden=!chosen;
@@ -2517,7 +2575,7 @@ export async function boot():Promise<void>{
         const k=sceneScale(origin.lat),centre={x:(at.lon-origin.lon)*111320*Math.cos(origin.lat*Math.PI/180),z:(origin.lat-at.lat)*111320};
         const rel=(p:{x:number;z:number})=>({x:(p.x-centre.x)/k.x,z:(p.z-centre.z)/k.z});
         const begin=sc.start?.position??spawnOf(place).position;
-        const route=decisionAsked&&sc.locationId===decisionLocation?decisionPath(place,decisionAsked,[...kerbCars,...furniture]):null;
+        const route=decisionAsked&&onDecisionPlace(sc)?wayOf(decisionAsked):null;
         marks={start:rel(begin),...(route?{path:route.map(rel)}:{})};
       }
       placeView.show(at,marks);
@@ -2538,7 +2596,7 @@ export async function boot():Promise<void>{
   });
   // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
   const CENTRE_KEY='dp-centre';
-  const savedCentre=():import('../generator/area').AreaRequest|null=>{try{const v=JSON.parse(localStorage.getItem(CENTRE_KEY)??'null');return v&&typeof v.lat==='number'&&typeof v.lon==='number'?v:null}catch{return null}};
+  const savedCentre=():import('../generator/area').AreaRequest|null=>{try{const v=JSON.parse(localStorage.getItem(CENTRE_KEY)??'null');return v&&typeof v.lat==='number'&&typeof v.lon==='number'&&typeof v.label==='string'?v:null}catch{return null}};
   const centreName=(r:import('../generator/area').AreaRequest)=>r.centre??r.label.replace(/ test centre$/,'');
   {const c=savedCentre();void followWeather(c?{lat:c.lat,lon:c.lon}:weatherAt)}
   const driveTile=(colour:string,svg:string)=>{const t=document.createElement('span');t.className='tile icon';t.style.setProperty('--c',colour);t.innerHTML=svg;return t};
@@ -2625,7 +2683,7 @@ export async function boot():Promise<void>{
     return {title:LESSONS.find(x=>x.id===i.id)!.title,sub:''};
   };
   /** The built scene each lesson with one was opened on (the exercise it became). */
-  const lessonScenes=new Map<string,string>();
+  const lessonScenes=new Map<string,typeof place>();
   /** Opens a lesson (its own streets, or Goodmayes) or a drill, ready to start; Back returns to where it was opened. */
   const openItem=async(i:ChapterItem,from:string,on='goodmayes')=>{
     driveMode='lesson';
@@ -2643,12 +2701,14 @@ export async function boot():Promise<void>{
       byId('start-watch').hidden=!isBayPark(i.manoeuvre);
     }else{
       const l=LESSONS.find(x=>x.id===i.id)!;
-      let at=l.scene?lessonScenes.get(l.scene):'goodmayes';
+      // (Built again if something else with its id has been opened since.)
+      const built=l.scene?lessonScenes.get(l.scene):null;
+      let at=l.scene?(built&&locations.get(built.id)===built?built.id:undefined):'goodmayes';
       if(at)showExercise(at);
       else{
         // (Streets with plenty of what the lesson is about. Not reached, offline say: Goodmayes.)
         at=await openArea({label:'',lat:0,lon:0,scene:l.scene!,testCentre:true});
-        if(at)lessonScenes.set(l.scene!,at);else showExercise('goodmayes');
+        if(at)lessonScenes.set(l.scene!,locations.get(at)!);else showExercise('goodmayes');
       }
       showLesson(l);
       // (One lesson, opened from Learn: no list of the others.)
@@ -2804,12 +2864,10 @@ export async function boot():Promise<void>{
     }
   }
   // ---- Upright phone during a drive: ask for landscape, and hold the drive still until then ----
-  let heldForRotate=false;
   const checkRotate=()=>{
     const ask=portraitTouch()&&!viewer.active&&(session.state==='running'||session.state==='paused');
     byId('rotate-hint').hidden=!ask;
-    if(ask&&session.state==='running'&&!heldForRotate&&!clock.isPaused){heldForRotate=true;clock.pause()}
-    else if(!ask&&heldForRotate){heldForRotate=false;if(session.state==='running')clock.resume()}
+    clock.hold('upright',ask);
   };
   matchMedia('(orientation: portrait)').addEventListener('change',checkRotate);
   addEventListener('resize',checkRotate);
@@ -2837,11 +2895,13 @@ export async function boot():Promise<void>{
   const showTextSize=()=>{applyTextSize(textSize);byId('text-size').setAttribute('aria-label',`Text size: ${textSize}. Tap to change`)};
   byId('text-size').addEventListener('click',()=>{textSize=textSize==='normal'?'large':textSize==='large'?'larger':'normal';showTextSize()});
   showTextSize();
-  byId('exercise-back').addEventListener('click',()=>{
+  /** The start sheet put away: back to the screen it was opened from. */
+  const leaveSheet=()=>{
     showExercise(null);
     // (Opened from Home's Next up: back to Home.)
     if(['home-main','place-list','learn-pane','chapter-pane','drive-pane','me-pane'].every(id=>byId(id).hidden))showTab('home');
-  });
+  };
+  byId('exercise-back').addEventListener('click',leaveSheet);
 
   // ---- Full screen (or, on iPhone, how to add the app to the Home Screen) ----
   let pausedForHowTo=false;
@@ -2868,11 +2928,13 @@ export async function boot():Promise<void>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         if(!request.scene)choosePassing(l);
-        prepareRoundabouts(l);centralReservations(l);
-        // A road that just ends is closed off, but where a route of the scene goes on.
         const routes=onScene?await onScene:[];
+        prepareRoundabouts(l);giveWayWhereWaited(l,routes);centralReservations(l);oneStopLine(l);
+        // (A road that just ends is closed off, but where a route of the scene goes on.)
         if(request.scene){l.kerbClear=kerbClear(request.scene);const g=gatherRound(routes);if(g)l.gather=g}
         closeRoadEnds(l,waysOf(routes),b.sea?.land);
+        // (Where a route is driven, the roads off the map stand open.)
+        if(request.scene)openRoadsOut(l);
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
@@ -2898,6 +2960,9 @@ export async function boot():Promise<void>{
       return l.id;
     }catch(error){
       areaStatus.textContent=error instanceof Error&&/OpenStreetMap|dense|road/.test(error.message)?error.message:'Could not build this area (no connection, or no roads there). Try again or pick another place.';
+      // (The sheet of the place before, as after a drive's results: put away, or its Start would drive that place instead.)
+      if(!byId('exercise-detail').hidden)leaveSheet();
+      if(!areaStatus.offsetParent)openStatus.textContent=areaStatus.textContent;
       console.warn('[Driving Practice] area not built',error);
     }finally{building=false}
   };
@@ -2916,9 +2981,8 @@ export async function boot():Promise<void>{
     useLocation(scenario.locationId);
     // A decision test on this place: the way it drives is planned first (the steering assistance and the off-route
     // check follow it).
-    const written=decisionAsked&&scenario.locationId===decisionLocation?decisionAsked:null,asked=written&&withStepsOff(place,written);
-    const path=written?(stagedPath?.route===written&&stagedPath.location===place?stagedPath.path:decisionPath(place,written,[...kerbCars,...furniture])):null;
-    stagedPath=null;
+    const written=decisionAsked&&onDecisionPlace(scenario)?decisionAsked:null,asked=written&&withStepsOff(place,written);
+    const path=written?wayOf(written):null;
     if(asked)decisionJunctions=junctionDiscs(place);
     // (People who step off the kerb set off from it: their ways are the asked route's, not the scene's.)
     const ways=new Map(asked?.actors.map(a=>[a.id,a.path]));
@@ -2932,6 +2996,8 @@ export async function boot():Promise<void>{
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
     if(decision)for(const p of runtime.passers){
       p.followsLearner=p.def.yieldsToLearner;p.goneAtEnd=!decision.route.actors.find(a=>a.id===p.id)?.parks;
+      p.offRoad=!onCarriageway(p.path[0]!.x,p.path[0]!.z);
+      if(p.def.body==='pedestrian'&&p.goneAtEnd)p.onward=onwardFrom(place,p.path,q=>!staticObstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:0},PEDESTRIAN_RADIUS,PEDESTRIAN_RADIUS));
       const traffic=runtime.traffic;
       p.traffic=traffic&&(()=>traffic.cars.filter(c=>c.visible).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed})));
     }
@@ -2951,6 +3017,13 @@ export async function boot():Promise<void>{
   };
   // Real streets (traffic, people, lights to set up) take a moment: the loading screen first. The small practice
   // streets start at once.
+  // (Its clock held until the picture has settled.)
+  const startSettled=async(id:string)=>{
+    start(id);
+    if(!sharpness||session.state!=='running')return;
+    clock.hold('settling');
+    try{await settleSharpness()}finally{clock.hold('settling',false)}
+  };
   const startShowing=async(id:string):Promise<void>=>{
     // (The moving cars, buses and the learner's car: usually loaded long before, while the home screen was up.)
     if(!drivingModelsReady)await withLoading('Starting…',async()=>{await drivingModels});
@@ -2959,8 +3032,9 @@ export async function boot():Promise<void>{
     if(sc&&(locations.get(sc.locationId)?.streetParking??0)>0)await withLoading('Starting…',async rep=>{
       await loadLocation(sc.locationId,rep,0,40);
       await rep(45,'Traffic, people, lights and your route');
-      start(id);
+      await startSettled(id);
     });
+    else if(sharpness)await withLoading('Starting…',()=>startSettled(id));
     else start(id);
   };
   /** A drive that uses a session: started only once the session is taken; given back if it fails to load. */
@@ -2979,9 +3053,9 @@ export async function boot():Promise<void>{
     startingPaid=true;
     // (Answered at once: the session is taken on the server before anything else shows.)
     startButton.classList.add('working');startButton.setAttribute('aria-busy','true');
-    void startPaid(chosen.scenario).finally(()=>{startingPaid=false;startButton.classList.remove('working');startButton.removeAttribute('aria-busy')});
+    void startPaid(chosen.scenario).catch(failed).finally(()=>{startingPaid=false;startButton.classList.remove('working');startButton.removeAttribute('aria-busy')});
   });
-  byId('start-intro').addEventListener('click',()=>{if(chosen?.intro)void startShowing(chosen.intro)});
+  byId('start-intro').addEventListener('click',()=>{if(chosen?.intro)void startShowing(chosen.intro).catch(failed)});
   // Watch (a bay park's briefing): the drill starts as usual, the sim parking first, then the learner.
   let viaWatch=false;
   byId('start-practice').addEventListener('click',()=>{if(!viaWatch)watchNext=false},true);
@@ -3026,8 +3100,8 @@ export async function boot():Promise<void>{
     if(!session.to('running'))return;
     input.clear();
     clock.resume();
-    // (Paused for a decision: still until it is made.)
-    if(decision?.frozen)clock.pause();
+    // (Paused during a look at a question: back to the question's picture.)
+    if(decision?.frozen&&decisionFrame){clearTimeout(lookTimer);showFrame(decisionPanel.asked?COMMIT_FRAME:decisionFrame)}
     events.emit('session.resumed');
     canvas.focus();
   };
@@ -3047,7 +3121,7 @@ export async function boot():Promise<void>{
         events.emit('session.reset',{variant:runtime?.variant?.id??null});
         session.to('running');clock.resume();canvas.focus();
         paidAccess.report(drive,'loaded');
-      });
+      }).catch(failed);
       return;
     }
     resetAttempt();
@@ -3162,6 +3236,8 @@ export async function boot():Promise<void>{
     catch(error){hud.setStatus(`VR could not start: ${(error as Error).message}`)}
   });
   xr.onExit=()=>{if(session.state==='running')pause()};
+  // (Held, not paused: the Pause menu cannot be seen in a headset. The drive goes on when the learner is back.)
+  xr.onAway=away=>{clock.hold('away',away);if(away)sound.hush()};
 
   hud.setStatus(`${place.name} · ${place.fidelity} layout · ${quality.id} quality`);
 
@@ -3203,6 +3279,7 @@ export async function boot():Promise<void>{
   const tiltM=new Matrix(),tiltQ=new Quaternion();
   // Behind-the-car view: a camera following the car, for getting a feel for its position on the road. Not a driver's
   // view: the head (and so observations) stays in the driver's seat, and the results say how long it was used.
+  let stillView:{eye:{x:number;y:number;z:number};look:{x:number;y:number;z:number};fov:number}|null=null;
   let behind=false,behindSeconds=0;
   /** Where the behind-the-car camera is on its circle round the car (radians: 0 straight behind; height angle). */
   const orbit={yaw:0,pitch:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)};
@@ -3240,8 +3317,9 @@ export async function boot():Promise<void>{
   // The live reading while parking in a bay: the gaps to its side lines and the angle, green within tolerance.
   const bayChip=byId('hud-bay');
   const showBayReading=()=>{
-    bayHighlight.update();
-    const m=session.state==='running'?runtime?.examiner?.manoeuvre:null,fit=m?.bay&&bayHighlight.enabled?m.fit():null;
+    const m=session.state==='running'?runtime?.examiner?.manoeuvre:null;
+    bayHighlight.update(vehicle.state.position,m?.phase??'');
+    const fit=m?.bay&&bayHighlight.enabled?m.fit():null;
     // (Once the car's end is near the bay's open end: further off, the gaps say nothing yet.)
     const on=!!fit&&fit.inside>-3;
     if(bayChip.hidden===on)bayChip.hidden=!on;
@@ -3334,19 +3412,19 @@ export async function boot():Promise<void>{
       ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL})),
       ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:1.65}))];
     const seen=fromCar(vehicle.state,s,[...tall,...lightsInTheWay(lightPoles),...inTheWay(standing)]);
-    return frameQuestion(frame,seen.subject,free,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},seen.tall);
+    return frameQuestion(frame,seen.subject,free,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},seen.tall,bareRound(place,vehicle.state));
   };
   /** The framing of a decision: from behind the car, turned and raised. */
   const showFrame=(frame:Frame)=>{
     forwardView();
     if(!behind)setBehind(true);
-    const at=frame===decisionFrame?questionShot(frame):null;
+    const at=frame===decisionFrame||frame===COMMIT_FRAME?questionShot(frame):null;
     aimCamera(at?.yaw??frame.yaw,at?.pitch??frame.pitch,frame.shift,at);
   };
   /** The view while the mock test drives on: the driver's seat, or behind the car if chosen. */
   const driveView=()=>{forwardView();setBehind(decisionBehind);if(decisionBehind)aimCamera(0,null)};
   /** The picture while the lane and signal are chosen: from above and behind, the approach's lanes in view. */
-  const COMMIT_FRAME={yaw:0,pitch:58};
+  const COMMIT_FRAME:Frame={yaw:0,pitch:58,high:35};
   let lookTimer=0;
   /** The decision panel put away, with its picture and the look it was holding. */
   const clearDecisionPanel=()=>{clearTimeout(lookTimer);decisionFrame=null;decisionPanel.hide()};
@@ -3441,6 +3519,8 @@ export async function boot():Promise<void>{
       return t.cars.filter(c=>c.visible).map(c=>({id:c.id,goingBy:by.has(c.id),x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,why:why.get(c.id)??''}));
     },
     junctions:()=>decisionJunctions,
+    narrowStop:()=>runtime?.traffic?.learnerStop()??null,
+    trafficWay:id=>runtime?.traffic?.way(id)??[],
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:id=>runtime?.traffic?.retire(id),
     signals:()=>runtime?.trafficSignals?.stops??[],
@@ -3460,7 +3540,7 @@ export async function boot():Promise<void>{
     freeze:on=>{
       if(!decision)return;
       decision.frozen=on;document.body.classList.toggle('deciding',on);
-      if(on)clock.pause();else if(session.state==='running')clock.resume();
+      clock.hold('question',on);
     },
     paused:at=>{
       clearTimeout(lookTimer);
@@ -3547,17 +3627,17 @@ export async function boot():Promise<void>{
     resetAttempt();
     session.to('running');clock.resume();canvas.focus();
   };
-  /** A decision route chosen: its scene is built and shown, ready to start. */
   // Scenarios: the real place beyond the built strip, from Google's 3D tiles (src/experiments/). Off with ?tiles=0,
   // and where the service gives no Maps key or the place's position on the Earth is not known.
   const startBackdrop=async(route:DecisionRoute)=>{
     backdrop?.dispose();backdrop=null;
     hideTilesCredit();
     const key=paidAccess.mapsKey,at=placeOrigin.get(place.id);
-    const path=decisionPath(place,route,[...kerbCars,...furniture]);
     // (Once a slow phone has given the 3D map up, it stays off for the visit: loading it again on the next route ran
     // the phone out of memory, and the page reloaded to the home screen.)
-    if(!key||!at||!path||tilesDropped)return;
+    if(!key||!at||tilesDropped)return;
+    const path=wayOf(route);
+    if(!path)return;
     slowSeconds=0;driveSeconds=0;shed=0;
     let credit=document.getElementById('tiles-backdrop-credit');
     if(!credit){
@@ -3578,8 +3658,9 @@ export async function boot():Promise<void>{
     backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?80:1500,maxCachedMegabytes:quality.id==='phone'?64:400,every:quality.id==='phone'?3:1,credit});
     (window as unknown as {__tilesBackdrop?:()=>unknown}).__tilesBackdrop=()=>backdrop?.stats()??null;
   };
+  /** A decision route chosen: its scene is built and shown, ready to start. */
   const openDecision=async(set:SetEntry):Promise<DecisionRoute|null>=>{
-    decisionAsked=null;
+    decisionAsked=null;startFrom=0;
     // (The set comes beside its scene, not before it; if either does not, the map's own message says so.)
     const fetched=sets.route(set);
     const stage=fetched.then(route=>({actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}));
@@ -3591,14 +3672,10 @@ export async function boot():Promise<void>{
     const route=id?await fetched:null;
     // (The start button as the Driving Practice app words it.)
     if(id&&id===place.id){lastPreview.set(set.centre,set.id);renderDashboard()}
-    if(route&&id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
-    if(route&&id===place.id)void illustrations.show(route.title,()=>{
-      const path=decisionPath(place,route,[...kerbCars,...furniture]);
-      if(path)stagedPath={route,location:place,path};
-      return {path,roads:place.roads};
-    });
+    if(route&&id){decisionAsked=route;decisionPlace=locations.get(id)??null;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
+    if(route&&id===place.id)void illustrations.show(route.title,()=>({path:wayOf(route),roads:place.roads}));
     showStartFrom(route);
-    if(route&&tilesWanted)void startBackdrop(route);
+    if(route&&tilesWanted)startBackdrop(route).catch(e=>console.warn('[Driving Practice] no 3D map behind the streets:',e));
     return route;
   };
   // Scenarios: the routes whose centre holds what is typed (any order of words), all of them when nothing is.
@@ -3707,20 +3784,21 @@ export async function boot():Promise<void>{
   const hudProgress=byId('hud-progress');
   let placeTimer=0,lastPlace:PlaceLabel|null=null,frameNo=0,shownWheelTurn='';
   let drawnWheel={turn:0,movingBy:0};
-  // Phones draw at most FRAME_CAP frames a second (not in a headset viewer): steadier than swinging between 60 and
+  // Phones draw at most FRAME_CAP frames a second (not in a headset): steadier than swinging between 60 and
   // a stall, and cooler, so slower to throttle (a reviewer's Galaxy S21 Ultra went from 50 to 8 fps). ?fps=60 lifts it.
   const frameCap=quality.id==='phone'&&new URLSearchParams(location.search).get('fps')!=='60'?FRAME_CAP:0;
   /** Milliseconds since the last frame drawn, and the frames drawn a second (smoothed). */
   let frameMs=16.7,drawnFps=60,lastDrawn=0;
-  const fps=()=>frameCap&&!viewer.active?drawnFps:engine.getFps();
+  const fps=()=>frameCap&&!viewer.active&&!xr.active?drawnFps:engine.getFps();
   engine.runRenderLoop(()=>{
     const now=performance.now();
     // (A few milliseconds' grace: the display's own ticks are not exact.)
-    if(frameCap&&!viewer.active&&now-lastDrawn<1000/frameCap-4)return;
+    if(frameCap&&!frameCost&&!viewer.active&&!xr.active&&now-lastDrawn<1000/frameCap-4)return;
     frameMs=lastDrawn?Math.min(1000,now-lastDrawn):engine.getDeltaTime();lastDrawn=now;
     drawnFps+=(1000/Math.max(1,frameMs)-drawnFps)*Math.min(1,frameMs/500);
     perfOverlay?.begin();
     const dt=frameMs/1000;
+    headTracker.frame(frameMs);
     pollController();
     if(conditions.rain)weather.update(camera.position,performance.now()/1000);
     weather.follow({x:vehicle.state.position.x,z:vehicle.state.position.z,heading:vehicle.state.heading},carControls.isOn('main-beam')?'main':carControls.isOn('dipped')?'dipped':'off');
@@ -3751,7 +3829,7 @@ export async function boot():Promise<void>{
     const flat=vehicle.interpolatedPose(alpha);
     applyPose(vehicleNode,flat);
     if(session.state==='running')body.update(dt,vehicle.state.speed,flat.heading);else if(session.state!=='paused')body.reset();
-    const tilted=bodyToggle.checked&&!viewer.active&&!overhead;
+    const tilted=bodyToggle.checked&&!viewer.active&&!xr.active&&!overhead;
     vehicleNode.rotation.x=tilted?-body.pitch:0;vehicleNode.rotation.z=tilted?-body.roll:0;
     // The cameras and mirrors go where the car is drawn: on the ground.
     const pose=onGround(flat);
@@ -3770,7 +3848,11 @@ export async function boot():Promise<void>{
         if(performance.now()>cameraAim.until)cameraAim=null;
       }
       const r=Math.hypot(BEHIND_EYE.y,BEHIND_EYE.z);
-      if(bayDrill()){
+      if(stillView){
+        // (A still picture: the eye and what it looks at, in the car's own frame, and how wide the view is.)
+        const e=localToWorld(pose,stillView.eye),l=localToWorld(pose,stillView.look);
+        camera.fov=degToRad(stillView.fov);camera.position.set(e.x,e.y,e.z);camera.setTarget(new Vector3(l.x,l.y,l.z));
+      }else if(bayDrill()){
         // Parking in a bay: further out, framed on the car and the bay to park in (bayFraming.ts), swung round by a drag.
         const m=runtime?.examiner?.manoeuvre,aspect=engine.getAspectRatio(camera),across=camera.fov/2;
         const f=bayFraming.update(dt,pose,m?.bay&&bayHighlight.enabled?m.bay:null,{halfAcross:across,halfUp:Math.atan(Math.tan(across)/aspect),pitch:orbit.pitch},orbit.yaw,r*1.3,bayRefNow?.marks.flat());
@@ -3870,7 +3952,7 @@ export async function boot():Promise<void>{
     }
     hud.update(vehicle.state.speed,input.reverse,vehicle.indicators.state,vehicle.indicators.isLit(clock.time),fps());
     // Phones: as sharp a picture as the phone can draw at a steady frame rate (renderScale.ts).
-    if(sharpness&&session.state==='running'&&!viewer.active){const level=sharpness.update(dt,fps());if(level!==null)setSharpness(level)}
+    if(sharpness&&session.state==='running'&&!viewer.active&&!xr.active){const level=sharpness.update(dt,fps());if(level!==null)setSharpness(level)}
     if(viewerSharpness&&viewer.active){const level=viewerSharpness.update(dt,fps());if(level!==null){setSharpness(level);viewer.layout()}}
     // Approaching the edge of a generated area: say so, once per approach.
     if((edgeTimer-=dt)<=0){
@@ -3927,9 +4009,11 @@ export async function boot():Promise<void>{
       }
     }
     scene.render();
+    // (Reading a pixel back waits for the graphics chip to finish.)
+    if(frameCost){void engine.readPixels(0,0,1,1);frameCost(performance.now()-now)}
     perfOverlay?.end();
   });
-  window.addEventListener('resize',()=>{engine.resize();viewer.layout();if(decision?.frozen&&behind&&decisionFrame&&!decisionPanel.asked)showFrame(decisionFrame)});
+  window.addEventListener('resize',()=>{engine.resize();viewer.layout();if(decision?.frozen&&behind&&decisionFrame)showFrame(decisionPanel.asked?COMMIT_FRAME:decisionFrame)});
   // Turning the phone, or opening from the Home Screen, can report the new size only after the resize event: the
   // picture is resized whenever the canvas itself changes size, so it is never drawn small and stretched.
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>{engine.resize();viewer.layout()}).observe(canvas);
@@ -3940,7 +4024,6 @@ export async function boot():Promise<void>{
     session:()=>session.state,
     /** Diagnostics (review screenshots): put the car at a point on the road, stationary. Not a driving feature. */
     placeCar:(x:number,z:number,headingDeg:number)=>{vehicle.setSpawn({position:{x,y:0,z},heading:degToRad(headingDeg)});vehicle.reset()},
-    /** Diagnostics (scenario captures): open a scene built in advance (public/scenes/<id>.json.gz, named `label`). */
     /** A decision test route (src/decision/routes), opened ready to start; and how it is going. */
     openDecision:(id:string)=>{const s=findSet(id);return s?openDecision(s).then(()=>{}):Promise.resolve()},
     /** Diagnostics: one challenge of the decision test being driven, by its place in the route or its id
@@ -3960,11 +4043,16 @@ export async function boot():Promise<void>{
       records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,
     /** How many times streets have been built in this visit. */
     builds:()=>builds,
+    /** Diagnostics (scenario captures): open a scene built in advance (public/scenes/<id>.json.gz, named `label`). */
     openScene:(id:string,label:string,stage?:{actors:unknown[]})=>/^[a-z0-9-]+$/.test(id)?openArea({label,lat:0,lon:0,scene:id,...(stage?{stage}:{})}):Promise.resolve(),
     /** Diagnostics (films, tools/video): one of the road manoeuvres on its own, on the streets of a place already opened (its id). */
     openManoeuvre:(kind:ManoeuvreKind,on:string)=>{const i=CHAPTERS.flatMap(c=>c.items).find(x=>x.kind==='manoeuvre'&&x.manoeuvre===kind);return i&&EXERCISES[on]?openItem(i,'',on):Promise.resolve()},
     /** Diagnostics (scenario captures): an action as the driver's controls give it, e.g. 'indicator-left'. */
     act:(action:InputAction)=>onAction(action),
+    /** Diagnostics (still pictures, tools/stills/still.cjs): the camera behind the car placed exactly; and what is in the
+     * scene as it is held (the car, traffic, people, lights and the map), for the tool to pose. Not used in a drive. */
+    stillView:(v:typeof stillView)=>{stillView=v;stillLamps.on=!!v;setBehind(true)},
+    stillScene:()=>({scene,vehicle,place,crowd,people,parked:parkedList,cars:runtime?.traffic?.cars??[],stops:runtime?.trafficSignals?.stops??[]}),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest
@@ -3996,9 +4084,11 @@ export async function boot():Promise<void>{
     voice:()=>({...examinerVoice.stats,voice:examinerVoice.voiceName,muted:examinerVoice.muted,audio:sound.context?.state??null}),
     head:()=>({yaw:head.yaw,pitch:head.pitch}),
     look:(yaw:number,pitch:number)=>{head.recentre();head.look(yaw,pitch)},
+    /** The bay park's pin (null while it is not shown). */
+    bayPin:()=>bayHighlight.pinPlace,
     holdView:(view:ViewTarget|null)=>holdView(view,'touch'),
     /** Diagnostics: stop simulation time while views can still be turned, to compare views at one instant. */
-    freezeTime:(frozen:boolean)=>{if(session.state==='running')frozen?clock.pause():clock.resume()},
+    freezeTime:(frozen:boolean)=>{clock.hold('test',frozen)},
     camera:()=>({position:camera.position.asArray(),forward:camera.getForwardRay(1).direction.asArray(),up:camera.upVector.asArray()}),
     /** The car body on its springs now (radians: pitch positive nose down, roll positive leaning right). */
     body:()=>({pitch:body.pitch,roll:body.roll}),
@@ -4071,7 +4161,6 @@ export async function boot():Promise<void>{
     showMeshes:(prefix:string,on:boolean)=>{for(const m of scene.meshes)if(m.name.startsWith(prefix))m.setEnabled(on)},
     /** Diagnostics: switch the distance haze. */
     fog:(on:boolean)=>{scene.fogEnabled=on},
-    /** Diagnostics: what the scene costs (meshes, triangles, draw calls). */
     /** Diagnostics: signs placed in this location (kind, text, position, how placed). */
     signage:()=>({sheet:signage?.sheet??null,shelters:signPlan.shelters.map(s=>({id:s.id,x:s.x,z:s.z})),
       panels:signPlan.panels.map(p=>({id:p.id,kind:p.face.kind,text:'text' in p.face?p.face.text:'name' in p.face?p.face.name:null,x:+p.x.toFixed(2),z:+p.z.toFixed(2),y:+p.y.toFixed(2),normal:p.normal,width:+p.width.toFixed(2),placement:p.placement}))}),
@@ -4100,6 +4189,7 @@ export async function boot():Promise<void>{
       const rows=[...groups].map(([k,v])=>[k,mb(v.gpu),mb(v.kept)] as const).sort((a,b)=>b[1]-a[1]);
       return {streamed:!!world.roads,parkedSections:scene.meshes.filter(m=>m.name.startsWith('parked-cars-')).length,parkedCars:parkedList.length,gpu:mb(rows.reduce((n,r)=>n+r[1]*1e6,0)),kept:mb(rows.reduce((n,r)=>n+r[2]*1e6,0)),textures:mb(textures),top:rows.slice(0,14)};
     },
+    /** Diagnostics: what the scene costs (meshes, triangles, draw calls). */
     sceneStats:()=>{
       const meshes=scene.meshes.filter(m=>m.isEnabled()&&m.isVisible&&m.getTotalVertices()>0);
       return {meshes:meshes.length,activeMeshes:scene.getActiveMeshes().length,vertices:scene.getTotalVertices(),triangles:meshes.reduce((n,m)=>n+(m.getTotalIndices()/3),0),drawCalls:instrumentation?.drawCallsCounter.current??null,materials:scene.materials.length,textures:scene.textures.length,
@@ -4157,9 +4247,9 @@ export async function boot():Promise<void>{
     /** Day or night, dry or rain: what is shown, and a change (day, night, rain, night-rain, dusk). */
     conditions:()=>conditionsName(weather.current),
     setConditions:(name:string)=>{conditions=conditionsFromName(name);showConditions();applyConditions();return conditionsName(conditions)},
-    /** Diagnostics: the light and haze now. */
     /** Diagnostics: the assisted steering's path near the car, and the collider boxes near it. */
     assistNear:(r=30)=>{const v=vehicle.state.position;return {path:runtime?.assist?.near(v.x,v.z,r)??[],colliders:staticObstacles.near(v.x,v.z,r).map(b=>({id:b.id,x:+b.cx.toFixed(2),z:+b.cz.toFixed(2)})),surfaces:(runtime?.assist?.near(v.x,v.z,r)??[]).map(p=>surfaceAt(place,p.x,p.z)?.kind??'none')}},
+    /** Diagnostics: the light and haze now. */
     lightNow:()=>({clear:scene.clearColor.asArray().map(v=>+v.toFixed(2)),fog:[scene.fogStart,scene.fogEnd],sun:scene.getLightByName('sun')?.intensity,sky:scene.getLightByName('sky-light')?.intensity,exposure:scene.imageProcessingConfiguration.exposure,rain:!!scene.getMeshByName('weather-rain')}),
     perf:()=>perf.stats(),
     resetPerf:()=>perf.reset(),
@@ -4180,7 +4270,9 @@ export async function boot():Promise<void>{
     })
   })});
 
-  window.addEventListener('pagehide',()=>{
+  window.addEventListener('pagehide',event=>{
+    // (Kept by the browser for Back, as an iPhone keeps it: it comes back as it was, so nothing is taken down.)
+    if(event.persisted)return;
     input.dispose();xr.dispose();for(const mirror of mirrors)mirror.dispose();
     runtime?.dispose();observation.dispose();
     cockpit.dispose();world.dispose();scene.dispose();engine.dispose();
@@ -4188,6 +4280,6 @@ export async function boot():Promise<void>{
 
   session.to('ready');
   // Animated people: after the home screen is up (on a slow connection they would hold everything else up).
-  void AnimatedPeople.load(scene).then(a=>{animatedPeople=a;if(people)people.animated=a});
+  void AnimatedPeople.load(scene,Math.random,new URLSearchParams(location.search).get('people')?.split(',')).then(a=>{animatedPeople=a;if(people)people.animated=a});
   void CyclistModels.load(scene).then(m=>{cyclistModels=m;if(m)showCredit()});
 }

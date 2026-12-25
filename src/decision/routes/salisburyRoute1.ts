@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the London Road lights. They are red.'}},
   'london-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-144.4,286.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-157,308.2)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On London Road, the crossing at St Mark\'s Roundabout just ahead. The lights are red.'}},
-  'kelsey-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-222.3,729.1)},when:{actor:'kelsey-cyclist',at:p(-283.7,740.1)},frame:{yaw:0,pitch:44,shift:-4},
+  'kelsey-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-222,730.9)},when:{actor:'kelsey-cyclist',at:p(-283.7,740.1)},frame:{yaw:0,pitch:44,shift:-4},
     state:'On Kelsey Road, Manor Road just ahead on the right.'}}
 };
 
@@ -224,7 +224,7 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, Denison Rise, where the yellow car comes from, and Bishopdown Road beyond, where it goes.
       quiet:[{x:-162,z:-623,radius:18},{x:-150,z:-592,radius:24},{x:-138,z:-636,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-206,-593.2)},frame:{yaw:0,pitch:22},state:'On Bishopdown Road at 20 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(-206,-593.2)},frame:{yaw:0,pitch:22},state:'On Bishopdown Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-174.4,-619)},when:{actor:'denison-car',at:p(-155.3,-606.3)},frame:{yaw:-40,pitch:30},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-174.4,-619)},when:{actor:'denison-car',at:p(-134.4,-638.4)},frame:{yaw:-20,pitch:30},state:'Still at the give way line.'}
       },
@@ -287,7 +287,7 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-40,z:-529,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-112.9,-520.6)},frame:{yaw:15,pitch:28},state:'On Denison Rise at 20 mph, Linkway on the right.'},
+        approach:{pause:{kind:'moving',at:p(-112.9,-520.6)},frame:{yaw:15,pitch:28},state:'On Denison Rise, Linkway on the right.'},
         stopped:{pause:{kind:'stop',at:p(-36.8,-529.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -460,7 +460,7 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, and the circulating carriageway beyond it.
       quiet:[{x:-159,z:308,radius:20},{x:-163,z:335,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-131,268)},lights:'red',frame:{yaw:0,pitch:22},state:'On London Road at 30 mph, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-131,268)},lights:'red',frame:{yaw:0,pitch:22},state:'On London Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-155,303.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-157,308.2)},panel:'right',frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-155,303.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-162.7,305.3)},panel:'right',frame:{yaw:0,pitch:30},
           state:'At the crossing. The lights have turned green.'}

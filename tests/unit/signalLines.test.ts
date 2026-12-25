@@ -1,0 +1,81 @@
+import {describe,expect,it} from 'vitest';
+import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
+import {lightsAtEnd,oneStopLine} from '../../src/world/signalLines';
+import {pointAtAlong} from '../../src/world/roadGeometry';
+import {TrafficSignals} from '../../src/world/trafficSignals';
+import goodmayesJson from '../../content/locations/goodmayes.json';
+
+/** A street of 200 m west to east (drawn back: `turned`), cut in two at x 50 (`cut`), and lights with a crossing on it. */
+function street(stops:Array<[x:number,dir:1|-1]>,crossing:number,kind:'junction'|'crossing'='junction',{turned=false,cut=false}={}):Location{
+  const place=structuredClone(parseLocation(goodmayesJson)),like=place.roads.find(r=>!r.oneway&&r.lanes.count===2)!;
+  const road=(id:string,a:number,b:number):Road=>{const line:Vec2[]=[{x:a,z:0},{x:b,z:0}],r={...structuredClone(like),id,name:'High Street',level:0,centreline:turned?line.reverse():line};delete r.ends;delete r.pavementProfile;return r};
+  const roads=cut?[road('west',0,50),road('east',50,200)]:[road('all',0,200)];
+  const on=(x:number)=>{const r=roads.find((q,i)=>i===roads.length-1||x<50)!,a=r.centreline[0]!.x;return {roadId:r.id,along:Math.abs(x-a)}};
+  Object.assign(place,{roads,junctions:[],buildings:[],blocks:[],furniture:[],
+    crossings:[{id:'c',kind:'signal',...on(crossing),width:3,giveWayOffset:1,zigzagMarks:0}],
+    signals:[{id:'s',kind,position:{x:100,z:0},stops:stops.map(([x,dir])=>({...on(x),dir:turned?-dir as 1|-1:dir,line:true})),crossings:['c']}]});
+  return place;
+}
+/** Where the lines are now: across the street, for traffic going east (1) or west (-1). */
+const lines=(l:Location)=>l.signals.flatMap(g=>g.stops.filter(s=>s.line).map(s=>{const p=pointAtAlong(l.roads.find(r=>r.id===s.roadId)!,s.along);return {x:Math.round(p.x*100)/100,east:Math.sign(p.direction.x*s.dir)}}));
+
+describe('one stop line for each way in at lights',()=>{
+  it.each([{turned:false},{turned:true}])('beyond the crossing: moved back to before it (road drawn back: $turned)',opts=>{
+    const l=street([[96,1]],80,'junction',opts);oneStopLine(l);
+    expect(lines(l)).toEqual([{x:76.5,east:1}]);
+    expect(l.crossings[0]!.line).toBe(false);
+  });
+  it('on to the piece of the street before, where the map cuts it there',()=>{
+    const l=street([[60,1]],51.5,'junction',{cut:true});oneStopLine(l);
+    expect(lines(l)).toEqual([{x:48,east:1}]);expect(l.signals[0]!.stops[0]!.roadId).toBe('west');
+  });
+  it('before the crossing: left there, clear of the studs',()=>{
+    const l=street([[74,1]],80);oneStopLine(l);expect(lines(l)).toEqual([{x:74,east:1}]);
+    const near=street([[78,1]],80);oneStopLine(near);expect(lines(near)).toEqual([{x:76.5,east:1}]);
+  });
+  it('none for traffic that has left the junction, and one for traffic coming to it that the map gave none',()=>{
+    const l=street([[110,-1]],80);oneStopLine(l);
+    // (The crossing is west of the junction: going west over it is going away.)
+    expect(lines(l).sort((a,b)=>a.x-b.x)).toEqual([{x:76.5,east:1},{x:110,east:-1}]);
+  });
+  it('at a crossing on its own, one each way',()=>{
+    const l=street([[80,1],[80,-1]],80,'crossing');oneStopLine(l);
+    expect(lines(l)).toEqual([{x:76.5,east:1},{x:83.5,east:-1}]);
+  });
+  it('a second line stays where a car has room between a crossing with its own lights and the next',()=>{
+    const l=street([[76,1],[95,1]],80,'crossing');oneStopLine(l);expect(lines(l).filter(p=>p.east>0).map(p=>p.x)).toEqual([76,95]);
+  });
+  it('two the map has a few metres apart are one, and doing it again changes nothing',()=>{
+    const l=street([[88,1],[96,1]],80);oneStopLine(l);const once=structuredClone(l.signals);
+    expect(lines(l)).toHaveLength(1);oneStopLine(l);expect(l.signals).toEqual(once);
+  });
+  it('the end of the road is still known to have lights, though its stop is further back',()=>{
+    const l=street([[195,1]],176);oneStopLine(l);
+    expect(lines(l).filter(p=>p.east>0)).toEqual([{x:172.5,east:1}]);expect(lightsAtEnd(l,l.roads[0]!,true)).toBe(true);expect(lightsAtEnd(l,l.roads[0]!,false)).toBe(false);
+    // (One the map has none of is not lights at the end of its road.)
+    const added=street([[110,-1]],180,'crossing');oneStopLine(added);expect(lines(added).some(p=>p.x>170)).toBe(true);expect(lightsAtEnd(added,added.roads[0]!,true)).toBe(false);
+  });
+});
+
+const node=(m:string)=>import(/* @vite-ignore */ m);
+describe('in the scenes',()=>{
+  it.each(['upton-route-1','st-albans-route-1','forfar-route-1','glasgow-baillieston-route-1','worksop-route-1'])('%s: no way in has two lines, and nobody waits on a crossing',async id=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const l=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${id}.json.gz`)).toString()).location);
+    oneStopLine(l);
+    const stops=new TrafficSignals(l).stops,wrong:string[]=[];
+    expect(stops.length).toBeGreaterThan(3);
+    const from=(s:{x:number;z:number;heading:number},p:Vec2)=>{const fx=Math.sin(s.heading),fz=-Math.cos(s.heading),x=p.x-s.x,z=p.z-s.z;return {on:x*fx+z*fz,off:Math.abs(x*fz-z*fx)}};
+    stops.forEach((s,i)=>{
+      expect(s.line).toBe(true);
+      for(const o of stops.slice(i+1)){const r=from(s,o);if(Math.cos(o.heading-s.heading)>.8&&r.off<3&&Math.abs(r.on)<8)wrong.push(`${s.id} and ${o.id}`)}
+      for(const c of l.crossings.filter(c=>c.kind==='signal')){
+        const p=pointAtAlong(l.roads.find(r=>r.id===c.roadId)!,c.along),r=from(s,p),along=Math.abs(Math.sin(s.heading)*p.direction.x-Math.cos(s.heading)*p.direction.z);
+        // (A car at the line reaches from half a metre to 5 m behind it.)
+        if(along>.8&&r.off<3&&r.on+c.width/2>-5&&r.on-c.width/2<1.2)wrong.push(`${s.id} at ${c.id}`);
+      }
+    });
+    expect(wrong).toEqual([]);
+    for(const c of l.crossings)if(l.signals.some(g=>g.crossings.includes(c.id)))expect(c.line).toBe(false);
+  });
+});

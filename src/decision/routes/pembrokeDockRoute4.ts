@@ -201,7 +201,7 @@ export const PEMBROKE_DOCK_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-1083,z:-192,radius:22},{x:-1115,z:-200,radius:20},{x:-1050,z:-185,radius:20},{x:-1112,z:-71,radius:22},{x:-1145,z:-82,radius:30},
         {x:-1120,z:-40,radius:20},{x:-1065,z:-57,radius:24},{x:-1000,z:-40,radius:40},{x:-930,z:-22,radius:40},{x:-878,z:-8,radius:22},{x:-807,z:9,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1104.7,-100.1)},frame:{yaw:0,pitch:22},state:'Approaching the crossroads on Melville Terrace at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1104.7,-100.1)},frame:{yaw:0,pitch:22},state:'Approaching the crossroads on Melville Terrace.'},
         line:{pause:{kind:'stop',at:p(-1110.1,-78.7)},when:{actor:'fort-car',at:p(-1137.4,-80.2)},frame:{yaw:-70,pitch:26},state:'At the give way line at the crossroads.'},
         clear:{pause:{kind:'stop',at:p(-1110.1,-78.7)},when:{actor:'fort-car',at:p(-1066,-57.5)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
       },
@@ -266,7 +266,7 @@ export const PEMBROKE_DOCK_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:-431,z:441,radius:34},{x:-480,z:440,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-460.9,439.4)},frame:{yaw:-15,pitch:28},state:'On High Street at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-460.9,439.4)},frame:{yaw:-15,pitch:28},state:'On High Street.'},
         stopped:{pause:{kind:'stop',at:p(-430.9,440.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -373,7 +373,7 @@ export const PEMBROKE_DOCK_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(712.6,579.1),
       quiet:[{x:663,z:563,radius:26},{x:630,z:548,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(619.2,543.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(619.2,543.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(656.2,558.6)},lights:'red',when:{actor:'pembroke-pedestrian',at:p(664.2,561.9)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(656.2,558.6)},when:{actor:'pembroke-pedestrian',at:p(661.6,568.4)},frame:{yaw:0,pitch:30},
@@ -463,7 +463,7 @@ export const PEMBROKE_DOCK_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter
       // The turn, the end of Bush Street, and Ferry Lane past it.
       quiet:[{x:790,z:192,radius:26},{x:805,z:200,radius:16},{x:760,z:175,radius:22},{x:740,z:187,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(822.2,229.6)},frame:{yaw:0,pitch:22},state:'On Ferry Lane, coming up to the turn at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(822.2,229.6)},frame:{yaw:0,pitch:22},state:'On Ferry Lane, coming up to the turn.'},
         line:{pause:{kind:'stop',at:p(797.4,195.3)},when:{actor:'bush-pedestrian',at:p(780,188)},frame:{yaw:-10,pitch:30},
           state:'Turning into Bush Street.'},
         clear:{pause:{kind:'stop',at:p(797.4,195.3)},when:{actor:'bush-pedestrian',at:p(778.6,191.7)},frame:{yaw:-10,pitch:30},
@@ -530,7 +530,7 @@ export const PEMBROKE_DOCK_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter
       // The mini-roundabout, Laws Street to the right, where the blue car comes from, Albion Road ahead and Laws Street to the left, where it goes.
       quiet:[{x:-242,z:45,radius:22},{x:-250,z:90,radius:30},{x:-275,z:40,radius:22},{x:-236,z:0,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-203.3,52.2)},frame:{yaw:0,pitch:22},state:'On Bush Street, approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-203.3,52.2)},frame:{yaw:0,pitch:22},state:'On Bush Street, approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-236.9,26.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-247.6,91.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -549,7 +549,7 @@ export const PEMBROKE_DOCK_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter
       // The roundabout, London Road, where the black car comes from, Pier Road, Western Way and Water Street.
       quiet:[{x:-164,z:-457,radius:30},{x:-120,z:-430,radius:25},{x:-172,z:-500,radius:22},{x:-215,z:-461,radius:20},{x:-164,z:-420,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-166.4,-399)},frame:{yaw:0,pitch:22},state:'Approaching the Pier Road roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-166.4,-399)},frame:{yaw:0,pitch:22},state:'Approaching the Pier Road roundabout.'},
         line:{pause:{kind:'stop',at:p(-163.8,-427.9)},when:{actor:'ring-car',at:p(-147.2,-449.7)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-163.8,-427.9)},when:{actor:'ring-car',at:p(-194.4,-459.3)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },

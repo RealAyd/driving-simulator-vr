@@ -219,7 +219,7 @@ export const WORKSOP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Mosgrove Close behind it.
       quiet:[{x:318.6,z:-815.7,radius:34},{x:296,z:-886,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(311.8,-832.5)},frame:{yaw:-15,pitch:28},state:'On Lady Walk at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(311.8,-832.5)},frame:{yaw:-15,pitch:28},state:'On Lady Walk.'},
         stopped:{pause:{kind:'stop',at:p(318.6,-815.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -326,7 +326,7 @@ export const WORKSOP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Kingfisher Walk to the right, where the blue car comes from, and to the left.
       quiet:[{x:542,z:-630,radius:20},{x:536,z:-590,radius:30},{x:560,z:-665,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(502.8,-636.2)},frame:{yaw:0,pitch:22},state:'Approaching the end of Fulmar Way at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(502.8,-636.2)},frame:{yaw:0,pitch:22},state:'Approaching the end of Fulmar Way.'},
         line:{pause:{kind:'stop',at:p(534.9,-629.5)},when:{actor:'kingfisher-car',at:p(539.3,-594.9)},frame:{yaw:-70,pitch:26},state:'At the end of Fulmar Way.'},
         clear:{pause:{kind:'stop',at:p(534.9,-629.5)},when:{actor:'kingfisher-car',at:p(552.4,-652.8)},frame:{yaw:-30,pitch:26},state:'Still at the end of Fulmar Way.'}
       },
@@ -391,7 +391,7 @@ export const WORKSOP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Gateford Road to the right, where the red car comes from, and to the left.
       quiet:[{x:745,z:-986,radius:20},{x:785,z:-960,radius:30},{x:715,z:-1004,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(719.2,-954.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kingfisher Walk at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(719.2,-954.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kingfisher Walk.'},
         line:{pause:{kind:'stop',at:p(738.3,-977.7)},when:{actor:'ashes-car',at:p(782,-961.5)},frame:{yaw:-60,pitch:28},state:'At the end of Kingfisher Walk.'},
         clear:{pause:{kind:'stop',at:p(738.3,-977.7)},when:{actor:'ashes-car',at:p(724.4,-999.2)},frame:{yaw:-20,pitch:28},state:'Still at the end of Kingfisher Walk.'}
       },

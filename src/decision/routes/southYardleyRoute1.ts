@@ -34,7 +34,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   'gilbertstone-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(273.1,-598.6)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(296.8,-625.1)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
-    state:'On Gilbertstone Avenue at 30 mph. The Coventry Road lights are red.'}},
+    state:'On Gilbertstone Avenue. The Coventry Road lights are red.'}},
   // (In the junction: traffic queuing on Barn Lane, not the map, sets when the car gets there.)
   'richmond-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(412.2,497.4)},when:{actor:'barn-car',at:p(441.6,499.2)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Barn Lane to turn right into Richmond Road.'}},
@@ -148,7 +148,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The mouth of Gilbertstone Avenue, the junction and Coventry Road's westbound carriageway the car turns on to.
       quiet:[{x:296,z:-622,radius:16},{x:304,z:-632,radius:14},{x:282,z:-648,radius:16},{x:278,z:-600,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(267.8,-591.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Gilbertstone Avenue at 30 mph, the Coventry Road lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(267.8,-591.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Gilbertstone Avenue, the Coventry Road lights ahead.'},
         line:{pause:{kind:'stop',at:p(288.8,-616.6)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(295.6,-626.2)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(288.8,-616.6)},when:{actor:'gilbertstone-pedestrian',at:p(299.7,-622.5)},frame:{yaw:-10,pitch:30},
@@ -219,7 +219,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The pull-up, and Clay Lane behind it.
       quiet:[{x:-297,z:-559,radius:34},{x:-292,z:-640,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-295,-594.6)},frame:{yaw:-15,pitch:28},state:'On Clay Lane at 30 mph, Coventry Road behind you.'},
+        approach:{pause:{kind:'moving',at:p(-295,-594.6)},frame:{yaw:-15,pitch:28},state:'On Clay Lane.'},
         stopped:{pause:{kind:'stop',at:p(-296.6,-558.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -329,7 +329,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The junction, Barn Lane ahead, where the oncoming car comes from, and the mouth of Richmond Road.
       quiet:[{x:417,z:498,radius:20},{x:465,z:497,radius:30},{x:427,z:528,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(360.2,500.6)},frame:{yaw:0,pitch:20},state:'On Barn Lane at 30 mph, Richmond Road ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(360.2,500.6)},frame:{yaw:0,pitch:20},state:'On Barn Lane, Richmond Road ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(412.2,497.4)},when:{actor:'barn-car',at:p(441.6,499.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Richmond Road.'},
         clear:{pause:{kind:'stop',at:p(412.2,497.4)},when:{actor:'barn-car',at:p(392.9,501.2)},frame:{yaw:30,pitch:32},
@@ -397,7 +397,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The junction, Richmond Road ahead, where oncoming traffic would come from, and the mouth of Pierce Avenue.
       quiet:[{x:288,z:932,radius:18},{x:268,z:985,radius:30},{x:266,z:926,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(304.2,896)},frame:{yaw:0,pitch:20},state:'On Richmond Road at 30 mph, Pierce Avenue ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(304.2,896)},frame:{yaw:0,pitch:20},state:'On Richmond Road, Pierce Avenue ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(291,929.3)},when:{actor:'pierce-pedestrian',at:p(279.3,932.6)},frame:{yaw:-20,pitch:32},
           state:'Waiting to turn right into Pierce Avenue.'},
         clear:{pause:{kind:'stop',at:p(291,929.3)},when:{actor:'pierce-pedestrian',at:p(282,924.9)},frame:{yaw:-30,pitch:32},
@@ -468,7 +468,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The junction, Lincoln Road North to the right, where the red car comes from, and to the left, where it goes.
       quiet:[{x:-230,z:751,radius:18},{x:-214,z:700,radius:30},{x:-252,z:800,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-192.9,766.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pierce Avenue at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-192.9,766.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pierce Avenue.'},
         line:{pause:{kind:'stop',at:p(-224,755.1)},when:{actor:'lrn-car',at:p(-222.3,725.7)},frame:{yaw:-70,pitch:26},state:'At the end of Pierce Avenue.'},
         clear:{pause:{kind:'stop',at:p(-224,755.1)},when:{actor:'lrn-car',at:p(-238.6,773.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Pierce Avenue.'}
       },
@@ -534,7 +534,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // towards Oxford Drive, where it goes.
       quiet:[{x:-417,z:344,radius:16},{x:-402,z:292,radius:28},{x:-438,z:388,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-378.1,359.9)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-378.1,359.9)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-405.9,349.6)},when:{actor:'wln-car',at:p(-414.3,333)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-405.9,349.6)},when:{actor:'wln-car',at:p(-429.6,373.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },

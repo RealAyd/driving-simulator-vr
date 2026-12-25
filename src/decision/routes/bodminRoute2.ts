@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'carminow-cross':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(776.4,485.2)},when:{actor:'ring-car',at:p(789.7,494.8)},frame:{yaw:-55,pitch:40,shift:-4},
     state:'At the give way line of Carminow Cross.'}},
   // (At the line: the walls on the corner hide the roundabout's far side until there.)
-  'gilbert-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-212.6,-475.8)},when:{actor:'gilbert-car',at:p(-221.5,-489.6)},frame:{yaw:-50,pitch:40,shift:-4},
+  'gilbert-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-213.2,-474.8)},when:{actor:'gilbert-car',at:p(-221.5,-489.6)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Gilbert Road roundabout.'}},
   // (At the line: the buildings on the corner hide Turf Street until there.)
   'turf-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-786.3,-796.4)},when:{actor:'mini-car',at:p(-789.5,-818)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -140,7 +140,7 @@ export const BODMIN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Carminow Road to the right, where the red car comes from, and to the left, where it goes.
       quiet:[{x:142,z:826,radius:20},{x:105,z:833,radius:22},{x:190,z:815,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(135.6,788.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Normandy Way at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(135.6,788.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Normandy Way.'},
         line:{pause:{kind:'stop',at:p(143.1,819.1)},when:{actor:'carminow-car',at:p(117.4,825.9)},frame:{yaw:-70,pitch:26},state:'At the end of Normandy Way.'},
         clear:{pause:{kind:'stop',at:p(143.1,819.1)},when:{actor:'carminow-car',at:p(165.4,820.9)},frame:{yaw:-30,pitch:26},state:'Still at the end of Normandy Way.'}
       },
@@ -271,9 +271,9 @@ export const BODMIN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The roundabout, Priory Road west, where the black car comes from, and Gilbert Road, where it goes.
       quiet:[{x:-230,z:-486,radius:18},{x:-262,z:-494,radius:18},{x:-240,z:-455,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-198.3,-466.7)},frame:{yaw:0,pitch:22},state:'Approaching the Gilbert Road roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-212.6,-475.8)},when:{actor:'gilbert-car',at:p(-221.5,-489.6)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-212.6,-475.8)},when:{actor:'gilbert-car',at:p(-234.7,-470)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-198.3,-466.7)},frame:{yaw:0,pitch:22},state:'Approaching the Gilbert Road roundabout.'},
+        line:{pause:{kind:'stop',at:p(-213.2,-474.8)},when:{actor:'gilbert-car',at:p(-221.5,-489.6)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-213.2,-474.8)},when:{actor:'gilbert-car',at:p(-234.7,-470)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -340,7 +340,7 @@ export const BODMIN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // where it goes, and the car's own approach.
       quiet:[{x:-794,z:-803,radius:14},{x:-792,z:-830,radius:16},{x:-815,z:-775,radius:14},{x:-770,z:-790,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-759.2,-785.9)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-759.2,-785.9)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-786.3,-796.4)},when:{actor:'mini-car',at:p(-789.5,-818)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-786.3,-796.4)},when:{actor:'mini-car',at:p(-809.2,-784.9)},frame:{yaw:10,pitch:28},state:'Still at the give way line.'}
       },
@@ -406,7 +406,7 @@ export const BODMIN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:-546,z:-111,radius:34},{x:-572,z:-128,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-574.8,-130.1)},frame:{yaw:-15,pitch:28},state:'On Castle Canyke Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-574.8,-130.1)},frame:{yaw:-15,pitch:28},state:'On Castle Canyke Road.'},
         stopped:{pause:{kind:'stop',at:p(-545.6,-110.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -515,7 +515,7 @@ export const BODMIN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Castle Canyke Road to the south-east, where the white car comes from, and Beatrice Road.
       quiet:[{x:165,z:388,radius:20},{x:200,z:405,radius:24},{x:135,z:410,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(137.4,368.8)},frame:{yaw:0,pitch:20},state:'On Castle Canyke Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(137.4,368.8)},frame:{yaw:0,pitch:20},state:'On Castle Canyke Road.'},
         centre:{pause:{kind:'stop',at:p(159,381.4)},when:{actor:'oncoming-car',at:p(192.6,402.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Beatrice Road.'},
         clear:{pause:{kind:'stop',at:p(159,381.4)},when:{actor:'oncoming-car',at:p(145,376.8)},frame:{yaw:40,pitch:32},

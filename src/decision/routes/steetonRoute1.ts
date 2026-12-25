@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Station Road. They are red.'}},
   'thornhill-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-357.6,199.5)},when:{actor:'thornhill-turn-car',at:p(-395.9,189.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Thornhill Road.'}},
-  'clough-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-65.4,173.4)},when:{actor:'clough-left-car',at:p(-92.4,181.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'clough-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-62.5,173)},when:{actor:'clough-left-car',at:p(-92.4,181.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Clough Avenue, at the edge of Skipton Road.'}},
   'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(183.9,208.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Skipton Road. They are red.'}}
@@ -65,7 +65,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(330.5,-270.1),
       starts:[{actor:'station-right-car',at:p(367.9,-250.5),delay:0}],
       endAt:p(394.7,-184.5),
-      quiet:[{x:398,z:-237,radius:18},{x:396,z:-204,radius:14}],
+      quiet:[{x:398,z:-237,radius:32},{x:396,z:-204,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(381.1,-243.8)},frame:{yaw:0,pitch:22},state:'On Steeton Grove, Station Road ahead.'},
         line:{pause:{kind:'stop',at:p(397.8,-237.2)},when:{actor:'station-right-car',at:p(396.3,-204.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -189,7 +189,8 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(52.8,192.8),delay:0}],
       endAt:p(-1.7,186.0),
       selfCancel:false,
-      quiet:[{x:-2,z:186,radius:36}],
+      // (The cyclist's whole way: a car stopped short of a smaller circle stood in front of the cyclist.)
+      quiet:[{x:65,z:195,radius:80},{x:-2,z:186,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(23.2,188.0)},frame:{yaw:-15,pitch:28},state:'On Skipton Road.'},
         stopped:{pause:{kind:'stop',at:p(-1.7,186.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -245,7 +246,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(52.8,192.8),delay:0}],
       endAt:p(-36.6,183.4),
       quietUntil:p(-89.6,185.0),
-      quiet:[{x:-2,z:186,radius:42}],
+      quiet:[{x:65,z:195,radius:80},{x:-2,z:186,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(-1.7,186.0)},when:{actor:'cyclist',at:p(19.1,186.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -357,7 +358,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-288.6,21.6),
       starts:[{actor:'halsteads-pedestrian',at:p(-280.3,21.5),delay:0}],
       endAt:p(-182.5,11.4),
-      quiet:[{x:-218,z:20,radius:26}],
+      quiet:[{x:-221,z:20,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-268.3,21.7)},when:{actor:'halsteads-pedestrian',at:p(-218.5,18.2)},frame:{yaw:0,pitch:28},
           state:'On Halsteads Way.'},
@@ -403,14 +404,14 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Clough Avenue, left on to Skipton Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-72.2,94.2),
+      instructAt:p(-72.3,93.2),
       starts:[{actor:'clough-left-car',at:p(-71.4,104.7),delay:0}],
       endAt:p(-11.2,181.7),
       quiet:[{x:-65,z:173,radius:18},{x:-92,z:182,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-66.4,155.4)},frame:{yaw:0,pitch:22},state:'On Clough Avenue, Skipton Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-65.4,173.4)},when:{actor:'clough-left-car',at:p(-92.4,181.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-65.4,173.4)},when:{actor:'clough-left-car',at:p(-35.3,180.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-62.5,173)},when:{actor:'clough-left-car',at:p(-92.4,181.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-62.5,173)},when:{actor:'clough-left-car',at:p(-35.3,180.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

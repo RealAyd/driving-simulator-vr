@@ -1,3 +1,5 @@
+import {islandAt} from './roundaboutIslands';
+import {trafficIslandAt} from './trafficIslands';
 import type {Location,Road,Vec2} from '../contracts';
 import {atCorner} from './kerbCorners';
 
@@ -78,23 +80,59 @@ export function sampleRoad(road:Road,x:number,z:number):RoadSample{
   return {roadId:road.id,along:bestAlong,lateral:bestLateral,direction:{x:bestUx,z:bestUz},distance:bestDistance};
 }
 
-/** Point and travel direction at a distance along a road centreline. */
-export function pointAtAlong(road:Road,along:number):{x:number;z:number;direction:Vec2}{
+/** Point and travel direction at a distance along a road centreline (before its start or past its end: straight on from there). */
+export function pointAtAlong(road:Road,along:number):{x:number;z:number;direction:Vec2;/** Which piece of the road. */piece:number}{
   let remaining=along;
-  for(let i=0;i<road.centreline.length-1;i++){
-    const a=road.centreline[i]!,b=road.centreline[i+1]!;
+  const line=road.centreline;
+  // (The last piece with a length: the map has a few points twice, and a piece between them points nowhere.)
+  let last=line.length-2;
+  while(last>0&&line[last]!.x===line[last+1]!.x&&line[last]!.z===line[last+1]!.z)last--;
+  for(let i=0;i<=last;i++){
+    const a=line[i]!,b=line[i+1]!;
     const length=Math.hypot(b.x-a.x,b.z-a.z);
-    const last=i===road.centreline.length-2;
-    if(remaining<=length||last){
+    if(length>0&&remaining<=length||i===last){
       const ux=(b.x-a.x)/length,uz=(b.z-a.z)/length;
-      return {x:a.x+ux*remaining,z:a.z+uz*remaining,direction:{x:ux,z:uz}};
+      return {x:a.x+ux*remaining,z:a.z+uz*remaining,direction:{x:ux,z:uz},piece:i};
     }
     remaining-=length;
   }
   throw new Error(`Road ${road.id} has no segments`);
 }
 
-export type SurfaceKind='carriageway'|'pavement';
+/** The parts of a line where `ok` holds, looked at every half metre; none shorter than that. */
+export function partsOf(a:Vec2,b:Vec2,ok:(p:Vec2)=>boolean):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(1,Math.ceil(l/.5)),at=(k:number):Vec2=>({x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n}),clear=Array.from({length:n+1},(_,k)=>ok(at(k)));
+  if(clear.every(Boolean))return [[a,b]];
+  const out:Array<[Vec2,Vec2]>=[];
+  let from=-1;
+  for(let k=0;k<=n+1;k++){
+    if(clear[k]){if(from<0)from=k;continue}
+    if(from>=0&&(k-1-from)*l/n>=.5)out.push([at(from),at(k-1)]);
+    from=-1;
+  }
+  return out;
+}
+/** The parts of a wall that stand clear of the carriageways, `half` its thickness. */
+export function offRoad(location:Location,a:Vec2,b:Vec2,half:number):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
+  return partsOf(a,b,p=>[-half,half].every(d=>surfaceAt(location,p.x-u.z*d,p.z+u.x*d)?.kind!=='carriageway'));
+}
+/** The parts of a wall that do not cut across a pavement (one along it, at its edge, is let be). */
+export function offFootway(location:Location,a:Vec2,b:Vec2):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
+  return partsOf(a,b,p=>{
+    const on=surfaceAt(location,p.x,p.z),road=on?.kind==='pavement'&&location.roads.find(r=>r.id===on.roadId);
+    if(!road)return true;
+    const {direction:d}=sampleRoad(road,p.x,p.z);
+    return Math.abs(d.x*u.x+d.z*u.z)>Math.SQRT1_2;
+  });
+}
+
+/** ('island': the raised grass in the middle of a roundabout, or on a traffic island.) */
+export type SurfaceKind='carriageway'|'pavement'|'island';
+
+/** How high a roundabout's island stands above the road (metres). */
+export const ISLAND_KERB=.12;
 
 /** Each road's bounding box and the furthest its pavement reaches from the centreline (computed once per road). */
 const bounds=new WeakMap<Road,{x0:number;x1:number;z0:number;z1:number;reach:number}>();
@@ -119,32 +157,46 @@ export const nearRoad=(road:Road,x:number,z:number,reach:number)=>{
  * (so answers are the same as trying every road; a town has hundreds and this is asked many times a frame). Each road
  * is in every cell its box comes within its reach plus 2 m of. Worked out once per list of roads.
  */
-const grids=new WeakMap<readonly Road[],{count:number;cells:Map<string,Road[]>}>();
-const GRID=25;
-export function roadsNear(roads:readonly Road[],x:number,z:number):readonly Road[]{
-  let g=grids.get(roads);
+const grids=new WeakMap<readonly Road[],{count:number;cells:Map<number,Road[]>}>(),closer:typeof grids=new WeakMap();
+const GRID=25,NONE:readonly Road[]=[];
+const cellOf=(i:number,j:number)=>i*65537+j;
+/** The roads by cell, each in every cell the boxes `of` gives for it come within its reach plus 2 m of. */
+function byCell(known:typeof grids,roads:readonly Road[],of:(road:Road)=>Iterable<{x0:number;x1:number;z0:number;z1:number}>):Map<number,Road[]>{
+  let g=known.get(roads);
   if(!g||g.count!==roads.length){
     g={count:roads.length,cells:new Map()};
     for(const road of roads){
-      const b=boundsOf(road),m=b.reach+2;
-      for(let cx=Math.floor((b.x0-m)/GRID);cx<=Math.floor((b.x1+m)/GRID);cx++)for(let cz=Math.floor((b.z0-m)/GRID);cz<=Math.floor((b.z1+m)/GRID);cz++){
-        const k=`${cx},${cz}`;(g.cells.get(k)??g.cells.set(k,[]).get(k)!).push(road);
+      const m=boundsOf(road).reach+2;
+      for(const b of of(road))for(let cx=Math.floor((b.x0-m)/GRID);cx<=Math.floor((b.x1+m)/GRID);cx++)for(let cz=Math.floor((b.z0-m)/GRID);cz<=Math.floor((b.z1+m)/GRID);cz++){
+        const k=cellOf(cx,cz),list=g.cells.get(k);
+        if(!list)g.cells.set(k,[road]);else if(list.at(-1)!==road)list.push(road);
       }
     }
-    grids.set(roads,g);
+    known.set(roads,g);
   }
-  return g.cells.get(`${Math.floor(x/GRID)},${Math.floor(z/GRID)}`)??[];
+  return g.cells;
+}
+export function roadsNear(roads:readonly Road[],x:number,z:number):readonly Road[]{
+  return byCell(grids,roads,road=>[boundsOf(road)]).get(cellOf(Math.floor(x/GRID),Math.floor(z/GRID)))??NONE;
+}
+/** Those of them that come within their reach plus 2 m of the point, and few others: by each piece of a road, not the box round
+ * all of it (a long road across a town has most of the town in its box). */
+function roadsAt(roads:readonly Road[],x:number,z:number):readonly Road[]{
+  return byCell(closer,roads,function*({centreline:c}){
+    for(let i=1;i<c.length;i++){const a=c[i-1]!,b=c[i]!;yield {x0:Math.min(a.x,b.x),x1:Math.max(a.x,b.x),z0:Math.min(a.z,b.z),z1:Math.max(a.z,b.z)}}
+  }).get(cellOf(Math.floor(x/GRID),Math.floor(z/GRID)))??NONE;
 }
 
 const minis=new WeakMap<object,{width:number;height:number}|null>();
 /** The pavement round a mini-roundabout: as wide as the narrowest of its roads' (null where one has none), and its height. */
 export function roundMini(location:Location,junction:Location['junctions'][number]):{width:number;height:number}|null{
-  let known=minis.get(junction);
+  // (By its list of ways in, which grows as a scene's waits find one the map leaves out.)
+  let known=minis.get(junction.entries);
   if(known===undefined){
     const roads=location.roads.filter(r=>junction.entries.includes(r.id)||[r.centreline[0]!,r.centreline.at(-1)!].some(e=>Math.hypot(e.x-junction.position.x,e.z-junction.position.z)<junction.radius));
     const width=Math.min(3,...roads.map(r=>r.pavementWidth));
     known=roads.length&&width>0?{width,height:roads[0]!.surfaceHeight+roads[0]!.kerbHeight}:null;
-    minis.set(junction,known);
+    minis.set(junction.entries,known);
   }
   return known;
 }
@@ -158,7 +210,14 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
   for(const junction of location.junctions)
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius)
       return {height:0,kind:'carriageway',roadId:junction.id};
-  for(const road of roadsNear(location.roads,x,z)){
+  // (A road that only comes to the roundabout stops at the island's kerb, however wide its square end; one through its
+  // middle is road there.)
+  const island=islandAt(location,x,z);
+  if(island){
+    const over=[...island.through].find(r=>nearRoad(r,x,z,roadHalfWidth(r))&&sampleRoad(r,x,z).distance<=roadHalfWidth(r)),road=over??[...island.ring.roads][0]!;
+    return {height:road.surfaceHeight+(over?0:ISLAND_KERB),kind:over?'carriageway':'island',roadId:road.id};
+  }
+  for(const road of roadsAt(location.roads,x,z)){
     if(!nearRoad(road,x,z,boundsOf(road).reach))continue;
     const s=sampleRoad(road,x,z),offset=s.distance;
     const half=roadHalfWidth(road);
@@ -171,6 +230,9 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
   // Beside the roads: round a corner's curve.
   const corner=atCorner(location,x,z);
   if(corner?.kind==='carriageway')return {height:corner.road.surfaceHeight,kind:'carriageway',roadId:corner.road.id};
+  // A traffic island: paved, or grass, whatever the roads round it have on their sides.
+  const between=trafficIslandAt(location,x,z);
+  if(between)return {height:between.road.surfaceHeight+between.road.kerbHeight,kind:between.part==='grass'?'island':'pavement',roadId:result?.roadId??between.road.id};
   if(corner&&!result)return {height:corner.road.surfaceHeight+corner.road.kerbHeight,kind:'pavement',roadId:corner.road.id};
   // The pavement round a mini-roundabout, from one road's to the next.
   if(!result)for(const junction of location.junctions)
@@ -181,11 +243,15 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
   return result;
 }
 
+/** Whether there is no carriageway within `room` metres (looked for all round, corners' curves too). */
+export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'
+  &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>surfaceAt(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room)?.kind!=='carriageway');
+
 /** True when (x, z) is on any carriageway or junction other than `exceptRoadId`. */
 export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoadId:string,margin=0):boolean{
   for(const junction of location.junctions)
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+margin)return true;
-  return (margin<=2?roadsNear(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
+  return (margin<=2?roadsAt(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
 }
 
 /**
