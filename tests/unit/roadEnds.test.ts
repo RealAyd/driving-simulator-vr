@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation,type Vec2} from '../../src/contracts';
 import {closeRoadEnds,closedEnds,edgeStrips,openRoadEnds,openRoadsOut,roadEndAhead,stubEnds,ROAD_END_ID} from '../../src/world/roadEnds';
 import {RoadGround} from '../../src/world/roadGround';
-import {insidePolygon,surfaceAt} from '../../src/world/roadGeometry';
+import {backFromKerb,clearOfRoad,insidePolygon,surfaceAt} from '../../src/world/roadGeometry';
 
 /** A cul-de-sac off a through road: it ends at (0, 60) with whatever `more` puts round it. */
 const place=(more:Record<string,unknown>={})=>parseLocation({schemaVersion:1,id:'ends',name:'Ends',description:'',fidelity:'representative',drivingSide:'left',sources:[],reviewStatus:'unreviewed',
@@ -10,6 +10,15 @@ const place=(more:Record<string,unknown>={})=>parseLocation({schemaVersion:1,id:
   spawn:{position:{x:-190,z:1.5},headingDeg:90,roadId:'main'},...more});
 const at=(l:ReturnType<typeof place>)=>closedEnds(l).filter(e=>e.road.id==='close');
 const box=(x0:number,x1:number,z0:number,z1:number)=>[{x:x0,z:z0},{x:x1,z:z0},{x:x1,z:z1},{x:x0,z:z1}];
+
+describe('what is mapped on a pavement',()=>{
+  it('stands clear of the kerb, on the same pavement, and stays where it is mapped otherwise',()=>{
+    const l=place();
+    for(const [z,to] of [[3.05,3.3],[3.2,3.3],[4,4]] as const){const p=backFromKerb(l,{x:-50,z});expect(p.z).toBeGreaterThan(to-.001);expect(p.z).toBeLessThan(to+.12);expect(clearOfRoad(l,p,.29)).toBe(true);expect(surfaceAt(l,p.x,p.z)?.kind).toBe('pavement')}
+    // (Nothing on the road itself, or off the pavement, is moved by it.)
+    for(const p of [{x:-50,z:1},{x:-50,z:9}])expect(backFromKerb(l,p)).toEqual(p);
+  });
+});
 
 describe('a street that ends',()=>{
   it('ends round, its kerb and pavement going round it, with something standing behind',()=>{
