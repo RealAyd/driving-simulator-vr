@@ -38,4 +38,18 @@ describe('a question comes, whatever everyday traffic does',()=>{
     expect(gone.length).toBeGreaterThan(0);
     expect(gone[0]).toBeLessThan(40);
   });
+  it('does not stand for good behind one of the route\'s own road users that is held up itself (Chelmsford 1)',()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,c=route.challenges[1]!,still=()=>{},{x,z}=route.start,path=[{x,z},{x:x+4000,z}],id=route.actors[0]!.id;
+    const user={pose:{position:{x:x+68,z}},started:true,travelled:68,path,present:true,speed:0,setTiming:still,reset:still,placeAt(s:number){user.travelled=s;user.pose.position.x=x+s}};
+    const gone:string[]=[];
+    const scene={car:()=>({x:x+60,z,heading:Math.PI/2,speed:0,steerAngle:0}),actor:(a:string)=>a===id?user:undefined,setSignal:still,say:still,freeze:still,paused:still,finished:still,holdLights:still,
+      traffic:()=>gone.length?[]:[{id:'other',x:x+75,z,heading:Math.PI/2,speed:0,why:'blocked by '+id}],retire:(q:string)=>gone.push(q)} as unknown as RunnerScene;
+    const far={kind:'moving' as const,at:{x:x+3000,z}};
+    const runner=new DecisionRunner({...route,challenges:[{...c,starts:[],place:Object.fromEntries(Object.entries(c.place).map(([k])=>[k,{...c.place[k]!,when:undefined,pause:far}])) as never}]},path,LEARNER_CAR,scene);
+    runner.begin(null);
+    let t=0;for(;t<60&&user.travelled<70;t+=1/60){runner.controls();runner.update()}
+    expect(gone).toEqual(['other']);
+    expect(t).toBeLessThan(40);
+    expect(user.travelled).toBeGreaterThan(80);
+  });
 });

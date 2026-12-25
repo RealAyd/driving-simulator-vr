@@ -438,7 +438,7 @@ export class DecisionRunner{
       if(!within(q.x,q.z,48))continue;
       for(let d=HALF_LENGTH;d<=45;d+=1.5){
         const p=ahead(d);
-        if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');break}
+        if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){const was=v;v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');if(v<was)this.heldUser=a.id;break}
       }
     }
     const cycleSpeeds=new Map<string,number>();
@@ -572,6 +572,8 @@ export class DecisionRunner{
   /** Held up on the way to the next question, and at its line for a road user held up itself (heldUp.ts). */
   private readonly heldUp=new HeldUp();
   private readonly waitedFor=new HeldUp();
+  /** The route's road user the car was last held behind (heldBy: 'road user'). */
+  private heldUser='';
   private jamWho='';
   /** Seconds the car has stood held by background traffic (STREAM_CLEAR). */
   private streamTime=0;
@@ -654,10 +656,17 @@ export class DecisionRunner{
       // (Whoever holds it, and however it moves to and fro: added up from the last question. Red lights are waited at:
       // RED_WAIT.)
       const traffic=this.scene.traffic?.()??[],backing=this.heldBy==='backing to make room';
+      // (Or behind one of the route's own, standing: held up itself.)
+      const user=this.heldBy==='road user'?this.scene.actor(this.heldUser):undefined,behind=!!user&&user.pace!==0&&(user.speed??1)<.3;
       const both=waitsForLearner(traffic.find(q=>q.id===held))?EACH_WAITS:1;
-      if(this.heldUp.step(both/60,backing||!!held&&!atLights(held,traffic),backing?0:car0.speed)){
+      if(this.heldUp.step(both/60,backing||behind||!!held&&!atLights(held,traffic),backing?0:car0.speed)){
         const from=this.carS();
         for(const q of new Set([...traffic.filter(o=>o.id===held),...inTheWay(traffic,samples(this.path,Math.max(0,from-4),from+GIVE_WAY_AHEAD),GIVE_WAY_BESIDE)]))this.scene.retire?.(q.id);
+        if(user&&behind){
+          for(const q of inTheWay(traffic,samples(user.path,user.travelled,user.travelled+GIVE_WAY_AHEAD),GIVE_WAY_BESIDE))this.scene.retire?.(q.id);
+          // (Nobody left in its way, and still there: put on to where a question waits for it, or on out of the way.)
+          if(this.heldUp.seconds>COMES_BY)user.placeAt?.(Math.max(user.travelled+GIVE_WAY_AHEAD,...this.route.challenges.slice(this.challenge).flatMap(q=>Object.values(q.place)).filter(q=>q.when?.actor===this.heldUser).map(q=>this.mark(q)).slice(0,1)));
+        }
         this.backTo=null;
       }
     }

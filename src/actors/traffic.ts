@@ -596,6 +596,8 @@ export class Traffic implements SimModule{
       d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(Math.min(d.leg.cruise*.8,lead?lead.car.speed:Infinity),1));d.goesAge=0;
       // (Its lights red: it will not be through before anyone.)
       if(d.goes==='before'&&d.red)d.goes='meets';
+      // (Nor the next of a string, the one ahead of it still in the way out: only the first goes, the others wait.)
+      if(d.goes==='before'&&lead&&this.inQuiet(lead.car.pose.position,lead.car.halfLength+4))d.goes='meets';
     }
     return d.goes!=='meets';
   }
