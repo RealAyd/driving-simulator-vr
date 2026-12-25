@@ -408,9 +408,9 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:718,z:352,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(734.2,311.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Northern Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(725.2,344.4)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(717.8,351.4)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(726.5,344.9)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(717.8,351.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(725.2,344.4)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(711.4,348.4)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(726.5,344.9)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(711.4,348.4)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

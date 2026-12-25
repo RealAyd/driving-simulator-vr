@@ -10,7 +10,7 @@ async function asked(id:string,scenario:string){
   const written=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(written),path=decisionPath(place,written,keepClear)!;
   const c=withStops(place,written,path).challenges.find(c=>c.id===scenario)!,stops=new TrafficSignals(place).stops,at=c.lights!;
   const off=(s:(typeof stops)[number])=>Math.hypot(s.lane.x-at.x,s.lane.z-at.z),own=[...stops].sort((a,b)=>off(a)-off(b))[0]!;
-  const from=(stage:string)=>{const p=c.place[stage]!.pause.at;return {far:Math.hypot(p.x-at.x,p.z-at.z),ahead:((at.x-p.x)*Math.sin(own.heading)-(at.z-p.z)*Math.cos(own.heading))}};
+  const from=(stage:string)=>{const p=c.place[stage]?.pause.at;return p&& {far:Math.hypot(p.x-at.x,p.z-at.z),ahead:((at.x-p.x)*Math.sin(own.heading)-(at.z-p.z)*Math.cos(own.heading))}};
   return {off:off(own),from};
 }
 describe('the lights a question is about',()=>{
@@ -25,13 +25,14 @@ describe('the lights a question is about',()=>{
   ])('%s, %s: the line the car comes to (%s)',async(id,scenario)=>{
     const {off,from}=await asked(id,scenario);
     expect(off).toBeLessThan(3);
-    const first=from('approach'),last=from('clear');
-    expect(first.far).toBeLessThan(47);expect(first.ahead).toBeGreaterThan(10);
+    // (Turning green with someone still crossing, it is asked at the line alone.)
+    const first=from('approach'),last=from('clear')??from('green')!;
+    if(first){expect(first.far).toBeLessThan(47);expect(first.ahead).toBeGreaterThan(10)}
     expect(last.far).toBeLessThan(6);expect(last.ahead).toBeGreaterThan(0);
   },120_000);
   // (Its point in the middle of a wide junction: none were held. Asked once now, the lights changing with the car almost at the line.)
   it('cambridge-brookmount-court-1, hedges-drive-lights: the line the car comes to, asked close to it',async()=>{
-    const {off,from}=await asked('cambridge-brookmount-court-1','hedges-drive-lights'),at=from('amber');
+    const {off,from}=await asked('cambridge-brookmount-court-1','hedges-drive-lights'),at=from('amber')!;
     expect(off).toBeLessThan(3);expect(at.far).toBeLessThan(12);expect(at.ahead).toBeGreaterThan(5);
   },120_000);
 });

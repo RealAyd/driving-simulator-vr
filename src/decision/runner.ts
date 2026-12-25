@@ -297,6 +297,8 @@ const LINE_NEARER=3;
 const BRAKING_LATE=.5;
 /** At red lights the car stops this far behind the middle of the line (metres): with the paint, as at any line (stopLines.ts). */
 const RED_BEHIND=.6;
+/** Its middle stands this far before a line at red (metres). */
+export const RED_STANDS=HALF_LENGTH+RED_BEHIND;
 /** Stopped at red lights with no one crossing, they are green after this long (seconds): red and amber for the last of it. */
 const RED_AT_LINE=2.5;
 /** Driving on at more than this (m/s), an everyday car this near the line goes on at amber: nearer than its speed squared over AMBER_STOP
