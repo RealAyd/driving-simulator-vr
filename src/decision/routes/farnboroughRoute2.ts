@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'hercules-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-630.8,917.5)},when:{actor:'aerospace-car',at:p(-652.1,927.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Hercules Way, at the edge of Aerospace Boulevard.'}},
   // (At the line: the island's planting hides the traffic coming round from Farnborough Road north until there.)
-  'pinehurst-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(628.5,-810)},frame:{yaw:-50,pitch:40,shift:-4},
+  'pinehurst-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(628.8,-810.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of Pinehurst Roundabout.'}},
   // (At the line: the island's trees hide the traffic coming round from Westmead until there.)
   'sulzers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(253.7,-793.4)},when:{actor:'sulzers-car',at:p(244.7,-813)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -178,8 +178,8 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:611,z:-800,radius:12},{x:630,z:-812,radius:14},{x:640,z:-850,radius:18},{x:580,z:-808,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(641.3,-749.9)},frame:{yaw:0,pitch:22},state:'On Farnborough Road, Pinehurst Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(628.5,-810)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(597.1,-804.7)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(628.8,-810.5)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(573.2,-805.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

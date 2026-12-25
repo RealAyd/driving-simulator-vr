@@ -325,11 +325,11 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
             {kind:'required',id:'mirror-right',anyOf:['mirror-right'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No right mirror before turning',
               message:'Check the right mirror just before you turn: a motorcyclist may have come up beside you while you waited.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and Aldridge Road was clear: this was the time to go.'}}
+              message:'The lights were green, Aldridge Road was clear and nothing was coming towards you from Beeches Road: this was the time to go.'}}
           ],
           accepted:[['mirror-right','go'],['look-right','mirror-right','go']],
           next:{go:'done'},
-          explain:'Right mirror, then go: the lights were green and the way was clear.'
+          explain:'Right mirror, then go: the lights were green and nothing was coming towards you from Beeches Road. Turning right, you give way to oncoming traffic.'
         }
       ]
     },
@@ -513,7 +513,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
       turn:'left',
       title:'Left turn, a car waiting to turn across',
       where:'Birdbrook Road, left into Rodlington Avenue',
-      instruction:'Take the next road on the left, please.',
+      instruction:'Take the second road on the left, please.',
       instructAt:p(348.7,-312.7),
       // (Seen waiting in the road from the approach; set going once the car is in Rodlington Avenue.)
       starts:[{actor:'turning-car',at:p(396.8,-227.9),delay:2}],
