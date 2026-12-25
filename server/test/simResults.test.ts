@@ -1,4 +1,4 @@
-import {MongoMemoryServer} from 'mongodb-memory-server-core';
+import type {MongoMemoryServer} from 'mongodb-memory-server-core';
 import {afterAll,beforeAll,describe,expect,it} from 'vitest';
 import {loadConfig} from '../src/config.js';
 import {MongoStore} from '../src/mongoStore.js';
@@ -10,6 +10,7 @@ import {OutboxMailer,fakeIdentities,fakeStripe} from '../src/providers.js';
 import {Service} from '../src/service.js';
 import {MAX_ATTEMPTS,afterAnswer,practicalResult,type QueuedResult} from '../src/simResults.js';
 import {MemoryStore,type Drive} from '../src/store.js';
+import {mongoServer} from './mongoServer.js';
 
 // Simulator results for Practical's readiness score, as agreed with the Practical session (8 December 2026).
 const ended=new Date('2026-12-08T14:05:00Z');
@@ -154,7 +155,7 @@ const DAY=86400_000;
 describe('Mongo: the queue keeps one result per drive and finds those due',()=>{
   let mongo:MongoMemoryServer|null=null,store:MongoPremiumStore|null=null;
   beforeAll(async()=>{
-    mongo=await MongoMemoryServer.create();
+    mongo=await mongoServer();
     const main=await MongoStore.connect(mongo.getUri());
     store=new MongoPremiumStore(main.database);await store.indexes();
   },120_000);
