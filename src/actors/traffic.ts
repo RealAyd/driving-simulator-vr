@@ -367,6 +367,10 @@ const ON_IT=7.5,COMES_BY=3;
 const MAKE_ROOM=4;
 /** One turning right that has set off waits after all for whoever comes on at this speed or more (m/s). */
 const COMING_ON=2;
+/** Slower than this (m/s), the car ahead past a crossing is not going to make room there in time. */
+const ON_THE_MOVE=2;
+/** The room past a crossing beyond a car's own length: what it leaves to the one it stands behind, and a little. */
+const BEHIND_STOOD=3.3;
 /** One turning in waits for one coming out of there this near its end (m), and this long (s). */
 const IN_MOUTH=20,MOUTH_WAIT=20;
 /** A car with no way on chosen looks for one again this far before the end of its road (metres). */
@@ -2402,6 +2406,12 @@ export class Traffic implements SimModule{
           if(by){target=Math.min(target,short*.6);if(short<4)why=`waiting for ${by.car.id}`}
         }
       }
+      // Another road across this one part-way along: not out on to it with no room beyond. (They followed each other into the gap between
+      // the two halves of a main road, and stood across the learner's: Leicester 1, New Star Road.)
+      if(d.leg.road&&!d.waved&&!d.slip){
+        const short=this.noRoomPast(d);
+        if(short!==null&&short>car.speed*car.speed/(2*BRAKE)-.3){target=Math.min(target,Math.max(0,short*.6));if(short<3)why='no room past the crossing'}
+      }
       // A dead end (a cul-de-sac, or the edge of the area): stop short of it, pulled in and parked, and go only once the
       // learner cannot see (below).
       if(d.leg.road&&remaining<40){
@@ -3247,6 +3257,35 @@ export class Traffic implements SimModule{
     // carriageway's other half joins it there.)
     return (!!this.options.careful||on(lp))&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
   }
+
+  /** How far on (metres) to stop short of a road across this one, where the car ahead stands too near past it to stand behind; null: no need. */
+  private noRoomPast(d:Driver):number|null{
+    const road=d.leg.road!,left=d.leg.lengths.at(-1)!-d.s,on=(along:number)=>d.leg.dir*(along-d.leg.endAlong!)+left,{halfLength}=d.car;
+    for(const c of this.crossedAt(road)){
+      const from=on(c.along)-c.half-halfLength,to=on(c.along)+c.half;
+      if(from<-.3||from>30||to>left)continue;
+      const back=Math.min(...this.drivers.map(o=>o!==d&&o.car.visible&&o.leg.road===road&&o.leg.dir===d.leg.dir&&o.car.speed<ON_THE_MOVE&&left-(o.leg.lengths.at(-1)!-o.s)>halfLength?left-(o.leg.lengths.at(-1)!-o.s)-o.car.halfLength:Infinity));
+      // (One that stands short of it, or on it, is followed as anyone is.)
+      if(back>from+halfLength&&back<to+2*halfLength+BEHIND_STOOD)return from-.3;
+    }
+    return null;
+  }
+  /** Where other roads go across a road part-way along it (its points and theirs), and half how wide they are there. */
+  private crossedAt(road:Road):ReadonlyArray<{along:number;half:number}>{
+    let list=this.crossed.get(road);
+    if(!list){
+      const length=roadLength(road);
+      list=this.location.roads.flatMap(o=>o===road||o.level!==road.level?[]:o.centreline.slice(1,-1).flatMap(p=>{
+        const at=sampleRoad(road,p.x,p.z);
+        if(at.distance>.5||at.along<8||at.along>length-8)return [];
+        const a=pointAtAlong(road,at.along).direction,b=pointAtAlong(o,sampleRoad(o,p.x,p.z).along).direction,sin=Math.abs(a.x*b.z-a.z*b.x);
+        return sin<.5?[]:[{along:at.along,half:roadHalfWidth(o)/sin}];
+      }));
+      this.crossed.set(road,list);
+    }
+    return list;
+  }
+  private readonly crossed=new Map<Road,ReadonlyArray<{along:number;half:number}>>();
 
   /** One coming out of the road this car turns into that it would drive into there, on its way round. */
   private comingOut(d:Driver,turn:Bend,into:Leg):Driver|null{

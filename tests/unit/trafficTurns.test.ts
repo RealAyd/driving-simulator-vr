@@ -88,3 +88,27 @@ describe('everyday traffic turning left where one stands coming out',()=>{
     expect((await turnIn(0)).then.position.z).toBeGreaterThan(256);
   },60_000);
 });
+
+// Leicester 1, New Star Road over both halves of Thurmaston Lane: cars followed each other into the gap between them, one after another
+// across the learner's half, and it stood there for good.
+describe('everyday traffic at a road across its own',()=>{
+  type Leg={road:{id:string};dir:1|-1;lane:number;endAlong:number;lengths:number[]};
+  type Inside={location:{roads:Array<{id:string}>};drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number];s:number}>;legOf(r:unknown,dir:1|-1):Leg;place(d:unknown):void};
+  it('waits short of it until there is room past it, and then goes over',async()=>{
+    const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='leicester-cannock-street-1')!),learner={pose:{position:{x:-340,y:0,z:60},heading:0} as Pose,speed:0};
+    const traffic=new Traffic(place,{count:2,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,careful:true,oncoming:true,motorbikes:false,range:20_000}),inside=traffic as unknown as Inside;
+    traffic.fixedUpdate(1/60);
+    const leg=inside.legOf(inside.location.roads.find(r=>r.id==='new-star-road-320559294'),-1),[a,b]=inside.drivers as [Inside['drivers'][number],Inside['drivers'][number]],fresh={leg,lat:leg.lane,next:null,upcoming:undefined,via:undefined,bend:undefined,waited:0,atLine:undefined};
+    const end=leg.lengths.at(-1)!,middle={x:-401.74,z:180.22},off=()=>Math.hypot(a.car.pose.position.x-middle.x,a.car.pose.position.z-middle.z);
+    Object.assign(a,fresh,{s:end-60});Object.assign(b,fresh);a.car.speed=9;a.car.visible=b.car.visible=true;inside.place(a);
+    let then=0;
+    for(let t=0;t<40;t+=1/60){
+      if(t<14){b.s=end-5;b.car.speed=0;inside.place(b)}
+      traffic.fixedUpdate(1/60);
+      if(t<14)then=off();
+    }
+    expect(then,'its middle short of the middle of the road across').toBeGreaterThan(4);
+    expect(then,'up to it').toBeLessThan(9);
+    expect(a.s>end-10||(a as {leg?:Leg}).leg!==leg,'over it').toBe(true);
+  },60_000);
+});
