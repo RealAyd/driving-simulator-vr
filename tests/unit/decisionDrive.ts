@@ -16,7 +16,7 @@ import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
 import {ALL_ROUTES} from '../../src/decision/routes';
-import {withStops} from '../../src/decision/stopLines';
+import {giveWaysOn,withStops} from '../../src/decision/stopLines';
 import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
@@ -177,7 +177,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
     },
     finished:r=>{result=r}
-  },ringWays(place,path));
+  },ringWays(place,path),giveWaysOn(place,path));
   const start=runner.startPose(only);
   car={position:{x:start.x,y:0,z:start.z},heading:start.heading,speed:0,steerAngle:0};
   for(const a of actors.values())a.reset();

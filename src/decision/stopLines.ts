@@ -165,6 +165,9 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
   return out.sort((a,b)=>a.s-b.s);
 }
 
+/** Where a way goes over give way and STOP lines (path metres). */
+export const giveWaysOn=(place:Location,path:readonly Vec2[]):number[]=>linesOn(place,new Way(path)).filter(l=>l.line.kind==='give-way'||l.line.kind==='stop').map(l=>l.s);
+
 /** Whether the car standing at `s` is on people's way across at any of the lines, or on its zig-zags. */
 export function onWalk(way:Way,lines:readonly LineOnWay[],s:number,zigzags:boolean):LineOnWay|null{
   for(const l of lines){

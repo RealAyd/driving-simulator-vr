@@ -261,6 +261,13 @@ const CAR_HALF=2.3;
 const STREAM_CLEAR=10;
 /** And on the way, held as long (seconds) at a narrow place: Goodmayes 1, 106 s there. */
 const STREAM_LONG=15;
+/** A give way line is a question's where it stops the car this far before it, or this far past it (path metres). */
+const LINE_ASKED=14,LINE_ASKED_PAST=8;
+/** Over a give way line at this speed (m/s); looked from this near it (m), its front this short of it; the way on over the road looked at
+ * for this far (m), whoever comes this near to it (m). */
+const LINE_SPEED=3.5,LINE_LOOK=12,LINE_SHORT=.5,LINE_ACROSS=16,LINE_NEAR=1.8;
+/** A gap to go out in (seconds); and, having stood so long (s), the least. */
+const GAP=4.5,LINE_LONG=15,GAP_LEAST=3;
 /** How far round the car that spot reaches (metres). */
 const STREAM_RADIUS=24;
 /** Stood this long (seconds, backing up and all), the road user holding the car turns off as a last resort. */
@@ -467,9 +474,12 @@ export class DecisionRunner{
 
   /** `rings`: the car's way round each roundabout on the path (path metres; plan.ts ringWays). */
   constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene,
-    private readonly rings:ReadonlyArray<Pick<RingWay,'on'|'off'>&Partial<RingWay>>=[]){
+    private readonly rings:ReadonlyArray<Pick<RingWay,'on'|'off'>&Partial<RingWay>>=[],lines:readonly number[]=[]){
     this.assist=new SteeringAssist(path,params,BRAKING);
     for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
+    // (A line a question stops the car at is that question's: the car goes on from there as it was answered.)
+    const stops=route.challenges.flatMap(c=>Object.values(c.place)).filter(p=>p.pause.kind==='stop').map(p=>this.s(p.pause.at));
+    this.lines=lines.filter(l=>!stops.some(q=>q>l-LINE_ASKED&&q<l+LINE_ASKED_PAST));
     // The signal to leave each roundabout; and the one on the way in, where no challenge asks the learner for it (between two
     // scenarios, or where the question is about someone crossing).
     const asked=(on:number)=>route.challenges.some(c=>this.s(c.instructAt)<=on&&this.s(c.endAt)>=on-2
@@ -477,6 +487,35 @@ export class DecisionRunner{
     this.leaves=rings.flatMap(r=>[
       ...r.approach&&r.signal!==undefined&&!asked(r.on)?[{from:r.signal,to:r.approach==='left'?r.off+LEAVE_OFF:r.left??r.off,side:r.approach}]:[],
       ...r.left===undefined?[]:[{from:r.left,to:r.off+LEAVE_OFF,side:'left' as const}]]);
+  }
+
+  /** The give way and STOP lines on the way that no question is about (path metres). */
+  private readonly lines:readonly number[];
+  /** How long the car has stood at the next of them (seconds). */
+  private lineWait=0;
+  /**
+   * Who comes along the road the car is about to come out on to, too near to go in front of. (Between questions it went out over give way
+   * lines without looking: in front of a car 28 m off at 10.7 m/s, both then nose to nose for good. Durham 3, St John's Road.)
+   */
+  private comesAlong(line:number,s:number):string|null{
+    const way:Vec2[]=[];for(let d=line;d<=Math.min(line+LINE_ACROSS,this.assist.length);d++)way.push(this.assist.pointAt(d));
+    const a=this.assist.pointAt(line-6),b=this.assist.pointAt(line-2),mine=Math.atan2(b.x-a.x,a.z-b.z),spare=this.lineWait>LINE_LONG?GAP_LEAST:GAP;
+    for(const q of this.scene.traffic?.()??[]){
+      // (Not one of the car's own road, behind it or ahead of it; nor one going on along its way already, ahead of it: followed.)
+      if(q.speed<1||Math.cos(q.heading-mine)>.8&&Math.hypot(q.x-b.x,q.z-b.z)<20)continue;
+      if(way.some((p,k)=>{const n=way[k+1];return k>3&&!!n&&Math.hypot(p.x-q.x,p.z-q.z)<LINE_NEAR&&Math.cos(q.heading-Math.atan2(n.x-p.x,p.z-n.z))>.8}))continue;
+      // (Where it is going, as far as it gets before the car is out and away; straight on where that is not known.)
+      const reach=q.speed*(spare+Math.max(0,line-s-HALF_LENGTH)/LINE_SPEED)+(q.halfLength??HALF_LENGTH),known=this.scene.trafficWay?.(q.id)??[];
+      const from=known.at(-2)??q,to=known.at(-1)??q,h=known.length>1?Math.atan2(to.x-from.x,from.z-to.z):q.heading;
+      const on=[...known.length>1?known:[{x:q.x,z:q.z}],{x:to.x+Math.sin(h)*reach,z:to.z-Math.cos(h)*reach}];
+      let gone=0;
+      for(let i=1;i<on.length&&gone<reach;i++){
+        const u=on[i-1]!,w=on[i]!,l=Math.hypot(w.x-u.x,w.z-u.z);
+        for(let k=0;k<l&&gone+k<reach;k++){const x=u.x+(w.x-u.x)*k/l,z=u.z+(w.z-u.z)*k/l;if(way.some(p=>Math.hypot(p.x-x,p.z-z)<LINE_NEAR))return q.id}
+        gone+=l;
+      }
+    }
+    return null;
   }
 
   /** Path metres of a route point: placed in route order (placeRoutePoints), any other point by its nearest. */
@@ -718,6 +757,15 @@ export class DecisionRunner{
         return d<j.radius+12&&q.speed>.5&&(Math.sin(q.heading)*(j.x-q.x)-Math.cos(q.heading)*(j.z-q.z))/d>.5;
       });
       if(busy)v=lim(v,Math.sqrt(2*BRAKING*atLine(at-HALF_LENGTH-1)),`junction busy (${busy.id})`);
+    }
+    // A give way line on the way: come up to slowly, and gone over once nobody comes.
+    const line=this.lines.find(l=>l>s+HALF_LENGTH);
+    if(line!==undefined&&line-s<40){
+      const room=line-s-HALF_LENGTH-LINE_SHORT;
+      this.lineWait=room<2&&car.speed<.3?this.lineWait+1/60:car.speed>1?0:this.lineWait;
+      v=lim(v,Math.sqrt(LINE_SPEED**2+2*BRAKING*Math.max(0,room)),'line');
+      const by=room<LINE_LOOK?this.comesAlong(line,s):null;
+      if(by)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,room)),`junction busy (${by})`);
     }
     // Traffic lights on the way: stopped for at red (and red and amber), and at amber unless too close to stop.
     // (The way's direction at the line, not the car's now: coming out of a turn, a line just beyond it is stopped for.)
