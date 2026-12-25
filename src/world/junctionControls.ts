@@ -220,6 +220,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         if(through){[main,main2]=through;mainHalf=roadHalfWidth(main)}
       }
       if(!main)continue;
+      // (`told` roads, where a scenario waits (claude/live-words-h-z, decision/giveWay.ts), are to be let past this: `!mapped&&!told&&`.)
       if(!mapped&&(runByLights(location,piece,atEnd,own,main,main2)||main2&&offRing(piece,atEnd,rings,armsOf)))continue;
       if(own<12&&!whole)continue;
       let back=mainHalf+.5,skew=0;
@@ -272,6 +273,7 @@ const offRing=(piece:Road,atEnd:boolean,rings:readonly {roads:ReadonlySet<Road>}
  * the straighter). */
 function oneGivesWay(mouths:JunctionMouth[],armsOf:(road:Road,atEnd:boolean)=>Arm[]):JunctionMouth[]{
   const end=(m:JunctionMouth)=>m.atEnd?m.road.centreline.at(-1)!:m.road.centreline[0]!,split=mouths.filter(m=>m.main2&&m.edge?.length!==0);
+  // (And a `told` road before all these: first in this list, as a sign is.)
   const plain=(m:JunctionMouth)=>{
     const arms=armsOf(m.road,m.atEnd),out=(r:Road)=>arms.find(a=>a.road===r)?.out??0;
     return [+m.signed,+(!!m.main.name&&m.main.name===m.main2!.name),Math.min(roadHalfWidth(m.main),roadHalfWidth(m.main2!))-roadHalfWidth(m.road),apart(out(m.main),out(m.main2!))];
