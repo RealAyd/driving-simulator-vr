@@ -1,0 +1,38 @@
+name: Ahead check
+
+# Scratch: every set of the staging version driven with the app's own everyday traffic; what stands between the car and
+# what each question is about. On this branch only; deleted afterwards.
+on:
+  push:
+    branches: [claude/ahead-check]
+
+permissions:
+  contents: read
+
+jobs:
+  drives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Drive
+        run: |
+          for k in 0 1 2 3; do
+            n=$(( ${{ matrix.part }} * 4 + k ))
+            ids=$(awk -v n=$n 'NR % 48 == n' tests/unit/zz-ids.txt | tr '\n' ' ')
+            IDS="$ids" OUT="$PWD/out-$k.txt" npx vitest run tests/unit/zz-ahead2.test.ts --testTimeout=36000000 > "log-$k.txt" 2>&1 &
+            sleep 4
+          done
+          wait
+          cat out-*.txt
+          tail -n 5 log-*.txt | cut -c1-300
