@@ -59,7 +59,9 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:1929.4,z:-835.47,headingDeg:352.38},
   // Out of the car park on to City Fields Way, Meadow Way south, Tangmere Road through Tangmere and south-west, Shopwhyke Road, Longacres Way north, the A27 west to the Portfield Roundabout, Portfield Way, Westhampnett Road south-west, St James' Road, Oving Road, the A27 north from the Oving Road lights, the A27 east to the Meadow Way roundabout, Meadow Way, City Fields Way, the way in and the aisle behind York House.
   through:pts([[1927,-870],[1856,-875],[1750,-718],[1478,-321],[849,249],[-625,776],[-821,678],[-770,366],[-678,153],[-973,299],[-1365,304],[-1606,361],[-1743,730],[-1437,875],[-1201,856],[-1193,463],[-229,-47],[550,-798],[729,-898],[1730,-1090],[1835,-906],[1856,-875],[1879,-846],[1836,-815]]),
-  shifts:[{from:p(1927.6,-853.4),to:p(1910.6,-867.6),left:-1.2}],
+  shifts:[{from:p(1927.6,-853.4),to:p(1910.6,-867.6),left:-1.2},
+    // (Clear of the bollard at the roundabout.)
+    {from:p(-1521,293),to:p(-1525,294.7),left:-.3}],
   actors:[
     {id:'meadow-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEADOW_CAR)},
     {id:'longacres-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-917.9,563.2],[-916.1,562.9],[-914.0,562.4],[-911.1,561.8],[-908.9,561.4],[-907.1,561.0]])},
