@@ -22,6 +22,12 @@ export const RHD_SEAT:Readonly<SeatConfig>=Object.freeze({
 const clamp=(v:number,lo:number,hi:number)=>Math.min(hi,Math.max(lo,v));
 
 /** Head direction relative to the seat. Yaw positive = looking right. */
+/**
+ * Vehicle-local points the shoulder checks look towards: sideways and back
+ * (about 110°), the area beside the car that the door mirrors do not cover.
+ */
+export const SHOULDER_POINTS={left:{x:-1.8,y:1.1,z:.9},right:{x:2.4,y:1.1,z:.9}};
+
 export class DriverHead{
   yaw:Radians=0;
   pitch:Radians=0;
