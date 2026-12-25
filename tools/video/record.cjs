@@ -66,12 +66,13 @@ async function film(browser,c){
   await run(()=>{window.__clock.hold();document.querySelector('#start-practice').click()});
   for(let i=0;i<600&&await run(()=>window.__drivingPractice.session()!=='running');i++){await step();await sleep(20)}
   await page.addStyleTag({content:tidy(c.show??[])});
-  const begin=()=>run(([challenge,conditions])=>{
+  const begin=()=>run(([challenge,conditions,warm])=>{
     const d=window.__drivingPractice;window.__pilot.on=true;
     if(challenge!==undefined)d.decisionPractise(challenge);
     if(conditions&&d.conditions()!==conditions)d.setConditions(conditions);
     d.behindView(true);
-  },[c.challenge,c.conditions]);
+    if(warm)d.filmWarm(warm);
+  },[c.challenge,c.conditions,c.warm]);
   const drawing=on=>run(on=>{window.__clock.drawing=on},on);
   // The same place driven again and again, undrawn (`take`: which of them is filmed): the traffic is brought in afresh each
   // time, and is the same each time a clip is made. A scan says what each is like.

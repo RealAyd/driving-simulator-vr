@@ -980,7 +980,7 @@ export async function boot():Promise<void>{
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear().map(c=>FILM_TRAFFIC?{...c,radius:c.radius*FILM_TRAFFIC.quiet}:c):[],
       ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[]}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
-      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:FILM_TRAFFIC?.range??DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
+      film:!!FILM_TRAFFIC,oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:FILM_TRAFFIC?.range??DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))}):null;
@@ -3934,6 +3934,13 @@ export async function boot():Promise<void>{
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
     /** Diagnostics (films): the camera behind the car placed by the film, or null for the app's own. */
     filmCamera:(f:typeof filmCamera)=>{filmCamera=f},
+    /** Diagnostics (films): the traffic and its lights alone, moved on this many seconds while the car waits to set off. */
+    filmWarm:(seconds:number)=>{
+      const t=runtime?.traffic;if(!t)return;
+      t.staging=true;t.reset();
+      for(let s=0;s<seconds;s+=SIM_STEP){runtime?.trafficSignals?.fixedUpdate(SIM_STEP);t.fixedUpdate(SIM_STEP)}
+      t.staging=false;
+    },
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest
      * first; and the instances and textures. */
     meshStats:()=>{

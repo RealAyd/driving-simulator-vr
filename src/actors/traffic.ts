@@ -251,6 +251,8 @@ export interface TrafficOptions{
   /** How many of `count` are cyclists (after the buses). */
   cycles?:number;
   busStops?:Vec2[];
+  /** For a film: traffic is brought in ahead of the learner only (what is behind is not in the picture). */
+  film?:boolean;
   seed?:number;
   /** Traffic lights (stop lines and their state now): traffic stops at red, and at amber when it can. */
   signals?:()=>readonly LiveStop[];
@@ -292,6 +294,8 @@ export class Traffic implements SimModule{
   /** Diagnostics: why each car is slowing or waiting, and for how long it has stood. */
   reasons():Array<{id:string;why:string;waited:number}>{return this.drivers.map(d=>({id:d.car.id,why:d.why??'',waited:d.waited}))}
   private drivers:Driver[]=[];
+  /** A film's streets being filled before it starts (tools/video): traffic is brought in ahead of the learner, in sight. */
+  staging=false;
   private readonly nodes:Array<{x:number;z:number;junction:boolean;radius:number}>=[];
   private readonly minis:MiniRoundabout[]=[];
   /** Road ends at each node: road, and whether the road starts (+1, leaves the node along its direction) there. */
@@ -962,7 +966,7 @@ export class Traffic implements SimModule{
     if(this.drivers.some(o=>{
       if(o===d||!o.car.visible)return false;
       const apart=Math.hypot(o.car.pose.position.x-p.x,o.car.pose.position.z-p.z);
-      return apart<20||o.leg.road===road&&apart<(o.leg.dir===dir?follow:70);
+      return apart<(this.staging?10:20)||o.leg.road===road&&apart<(o.leg.dir===dir?follow:this.staging?20:70);
     }))return false;
     // Nor near a scenario's own road users, nor in the way one is about to go (after Skip ahead, one set down in front
     // of a road user on the move was run into: Enfield).
@@ -970,7 +974,7 @@ export class Traffic implements SimModule{
     // Not on top of a parked car (it would appear out of it), nor just behind one with no room to pull out.
     if(this.options.parked.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<9))return false;
     // Not just short of traffic lights (a car appearing there could not stop for red).
-    return !(this.options.signals?.()??[]).some(st=>Math.hypot(st.lane.x-p.x,st.lane.z-p.z)<50);
+    return this.staging||!(this.options.signals?.()??[]).some(st=>Math.hypot(st.lane.x-p.x,st.lane.z-p.z)<50);
   }
 
   /** A place for traffic to appear on a free drive: anywhere in the area out of the learner's sight. */
@@ -1009,14 +1013,16 @@ export class Traffic implements SimModule{
       const dir:1|-1=to?.dir??(road.oneway||this.rand()<.5?1:-1);
       const along=10+this.rand()*(roadLength(road)-20),p=pointAtAlong(road,along);
       const dist=Math.hypot(p.x-position.x,p.z-position.z);
-      if(dist<60||dist>this.bringIn||this.seen(p,learner)||this.inQuiet(p,10))continue;
+      if(dist>this.bringIn||this.inQuiet(p,this.staging?2:10))continue;
+      if((this.staging||this.options.film)&&(p.x-position.x)*Math.sin(learner.pose.heading)-(p.z-position.z)*Math.cos(learner.pose.heading)<10)continue;
+      if(this.staging?dist<20:dist<60||this.seen(p,learner))continue;
       if(tries<60&&!this.junctionPoints.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<70)&&this.rand()<.75)continue;
       if(!this.options.oncoming&&this.towardsLearner(road,dir,p,learner)&&this.rand()<.95)continue;
-      if(!this.clearAt(d,road,dir,p,kind,false,28))continue;
+      if(!this.clearAt(d,road,dir,p,kind,false,this.staging?16:28))continue;
       // (Its way along the road worked out only now, for a spot that will do.)
       const leg=this.legOf(road,dir,undefined,kind),length=leg.lengths.at(-1)!,s=length-dir*(leg.endAlong!-along);
       if(s<10||s>length-10)continue;
-      if(!this.intoQuiet(road,dir))return {leg,s};
+      if(this.staging||!this.intoQuiet(road,dir))return {leg,s};
       // On a road into a junction kept clear: only where its way through is clear of everyone's.
       if(!to)continue;
       const on=this.choose(leg,kind,learner,{position:{x:p.x,y:0,z:p.z},heading:headingFromDirection({x:p.direction.x*dir,z:p.direction.z*dir})});
