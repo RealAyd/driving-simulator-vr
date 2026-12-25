@@ -1,5 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,nearRoad,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import {layoutRoundabouts} from './roundaboutLayout';
 import {roundaboutRings} from './roundabouts';
 
 /**
@@ -32,7 +33,7 @@ export interface JunctionMouth{
   skew:number;
   /** Where the line really runs: along the edge of the road it gives way to, metres further back than `lineAlong`, at
    * even steps from one side of the lane to the other. Absent: straight across, at `lineAlong`. Empty: no line is
-   * painted (it joins the main road alongside, as a lane of its own). */
+   * painted (it joins the main road alongside, as a lane of its own, or goes on round a roundabout). */
   edge?:readonly number[];
 }
 
@@ -120,6 +121,26 @@ function edgeOf(road:Road,atEnd:boolean,len:number,back:number,mains:readonly Ro
   return out.every(b=>Math.abs(b)<ROUGHLY)?undefined:out;
 }
 
+/** Whether a one-way road is a piece of a roundabout: round to its own start again, keeping right (the island's side) at
+ * each point, in a ring. For the few `roundaboutRings` does not find; traffic going round one is not told to give way. */
+function goesRound(road:Road,location:Location):boolean{
+  const line:Vec2[]=[...road.centreline],start=line[0]!,used=new Set([road]);
+  while(Math.hypot(line.at(-1)!.x-start.x,line.at(-1)!.z-start.z)>.1){
+    const e=line.at(-1)!,u=line.at(-2)!,a=Math.atan2(e.z-u.z,e.x-u.x);
+    let next:Road|null=null,most=-Infinity;
+    for(const r of location.roads){
+      const p=r.centreline[0]!,q=r.centreline[1]!;
+      if(!r.oneway||used.has(r)||Math.hypot(p.x-e.x,p.z-e.z)>.1)continue;
+      const b=Math.atan2(q.z-p.z,q.x-p.x)-a,turn=Math.atan2(Math.sin(b),Math.cos(b));
+      if(turn>most){most=turn;next=r}
+    }
+    if(!next||used.size>=20)return false;
+    used.add(next);line.push(...next.centreline.slice(1));
+  }
+  const c={x:line.reduce((n,p)=>n+p.x,0)/line.length,z:line.reduce((n,p)=>n+p.z,0)/line.length},d=line.map(p=>Math.hypot(p.x-c.x,p.z-c.z)),mean=d.reduce((n,x)=>n+x,0)/d.length;
+  return mean>8&&mean<50&&d.every(x=>Math.abs(x-mean)<mean*.35);
+}
+
 const roadLength=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
 
 export function junctionMouths(location:Location):JunctionMouth[]{
@@ -181,7 +202,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         skew=(bc-ba)/(c-a);back=ba-skew*a;
       }
       if(back>len-(short?1:6))continue;
-      const onRing=!!ring&&ring.roads.has(main),edge=edgeOf(road,atEnd,len,back,onRing?[...ring.roads]:[main,...main2?[main2]:[]].filter(m=>m!==road),onRing?.3:.5,onRing?ring.line:null);
+      const onRing=!!ring&&ring.roads.has(main),edge=road.oneway&&!onRing&&goesRound(road,location)?[]:edgeOf(road,atEnd,len,back,onRing?[...ring.roads]:[main,...main2?[main2]:[]].filter(m=>m!==road),onRing?.3:.5,onRing?ring.line:null);
       out.push({id:`mouth-${road.id}-${atEnd?'end':'start'}`,road,atEnd,dir:atEnd?1:-1,lineAlong:atEnd?len-back:back,main,
         ...(main2?{main2}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{})});
     }
@@ -273,12 +294,16 @@ const ZIGZAG_CLEAR=1;
  * kerbs and the centre line, round the road's bends. */
 export function zigzagMarks(location:Location,crossing:Location['crossings'][number],side:number,mouths:readonly JunctionMouth[]):Array<{name:string;a:Vec2;b:Vec2}>{
   const road=location.roads.find(r=>r.id===crossing.roadId)!,half=roadHalfWidth(road),out:Array<{name:string;a:Vec2;b:Vec2}>=[];
+  // (None in the middle where a roundabout's splitter island is painted.)
+  const splitters=layoutRoundabouts(location).splitters.filter(p=>p.road===road);
+  const split=(along:number)=>splitters.some(p=>along>Math.min(p.noseAlong,p.tailAlong)-1&&along<Math.max(p.noseAlong,p.tailAlong)+1);
   const point=(along:number,lateral:number):Vec2=>{const p=pointAtAlong(road,crossing.along+along);return {x:p.x-p.direction.z*lateral,z:p.z+p.direction.x*lateral}};
   for(let m=0;m<crossing.zigzagMarks;m++){
     const a0=side*(crossing.width/2+crossing.giveWayOffset+.3+m*2),a1=a0+side*2;
     // (Ended before the line where this road gives way.)
     if(mouths.some(o=>o.road===road&&Math.max(a0*o.dir,a1*o.dir)>(o.lineAlong-crossing.along)*o.dir-Math.max(0,...o.edge??[])-ZIGZAG_CLEAR))break;
     for(const line of [-half+.25,0,half-.25]){
+      if(line===0&&split(crossing.along+(a0+a1)/2))continue;
       const w=line===0?.15:.25,a=point(a0,line+(m%2?w:-w)),b=point(a1,line+(m%2?-w:w));
       // Interrupted where a side road meets the kerb.
       if(!onOtherCarriageway(location,(a.x+b.x)/2,(a.z+b.z)/2,road.id,.3))out.push({name:`${m}-${line.toFixed(1)}`,a,b});

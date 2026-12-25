@@ -146,6 +146,13 @@ describe('markings at junctions',()=>{
       expect(bad.map(m=>m.id),scene).toEqual([]);
     }
   });
+  it('no line across a roundabout for the traffic going round it (Elgin, Alexandra Road)',async()=>{
+    const l=await place('elgin-route-1'),painted=junctionMouths(l).filter(m=>m.edge?.length!==0);
+    const round=(id:string)=>/^alexandra-road-(138408252|133319864\d)$/.test(id);
+    expect(painted.filter(m=>round(m.road.id)).map(m=>m.id)).toEqual([]);
+    // Its ways in keep theirs.
+    expect(painted.some(m=>m.road.id==='alexandra-road-62282922')).toBe(true);
+  });
   it('a zebra\'s zigzags end before the line where its road gives way (Rhydypenau)',async()=>{
     const l=await place('cardiff-llanishen-route-2'),mouths=junctionMouths(l),zebra=l.crossings.find(c=>c.id==='zebra-8810214244')!;
     const mouth=mouths.find(m=>m.road.id===zebra.roadId&&!m.atEnd)!;
