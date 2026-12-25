@@ -39,6 +39,9 @@ export const roadBridges=(location:Location):readonly RoadBridge[]=>built.get(lo
 export function underDeck(location:Location,p:Vec2,margin=1):boolean{
   return roadBridges(location).some(b=>insidePolygon(p,b.deck)||b.deck.some((q,i)=>segment(p,q,b.deck[(i+1)%4]!)<margin));
 }
+/** Whether a point is on top of a bridge: on its deck, or a ramp. */
+export const onBridge=(b:RoadBridge,p:Vec2):boolean=>insidePolygon(p,b.deck)
+  ||b.ramps.some(r=>r.rows.some((q,i)=>{const n=r.rows[i+1];return !!n&&insidePolygon(p,[q.left,q.right,n.right,n.left])}));
 function segment(p:Vec2,a:Vec2,b:Vec2):number{
   const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l)):0;
   return Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t);
@@ -94,13 +97,21 @@ function beside(o:Road,e:Vec2,r:Road):boolean{
   return !near(r,e,roadHalfWidth(r))&&Math.abs(d.x*at.dir.x+d.z*at.dir.z)>.9;
 }
 
+/** Two roads that meet at less than about 35 degrees (as a cosine) run into one another. */
+const MERGES=.82;
 /** A road and those that carry it on either side while it goes on alone, as one line; `joints`, where others meet it. */
 interface Chain{line:Vec2[];total:number;parts:Array<{road:Road;from:number;length:number;forward:boolean}>;joints:number[]}
 function chainOf(location:Location,road:Road,fixed:(r:Road)=>boolean):Chain{
   const list=[{road,forward:true}],roads=location.roads.filter(r=>r.centreline.length>=2),met=[false,false];
+  // (Another road that passes, running into the same one beside this: a slip road joining the main road at the end of
+  // the bridge. The two come down as one, by the road that goes on.)
+  const merging=new Set<Road>();
+  const away=(r:Road,p:Vec2)=>{const start=gap(ends(r)[0],p)<MEET,h=heading(r,start?0:roadLength(r));return start?h:{x:-h.x,z:-h.z}};
+  const joins=(o:Road,r:Road,p:Vec2)=>{const a=away(o,p),b=away(r,p);return !!o.passes&&!!r.passes&&o.level===r.level&&a.x*b.x+a.z*b.z>MERGES};
   for(const side of [0,1])for(let length=0;;){
     const last=side?list.at(-1)!:list[0]!,p=ends(last.road)[(side===1)===last.forward?1:0];
-    const others=roads.filter(r=>!list.some(m=>m.road===r)),next=others.filter(r=>ends(r).some(e=>gap(e,p)<MEET));
+    for(const r of roads)if(r!==last.road&&ends(r).some(e=>gap(e,p)<MEET)&&joins(r,last.road,p))merging.add(r);
+    const others=roads.filter(r=>!list.some(m=>m.road===r)&&!merging.has(r)),next=others.filter(r=>ends(r).some(e=>gap(e,p)<MEET));
     met[side]=next.length>0||others.some(r=>r.level===last.road.level&&near(r,p,JOINED)&&!beside(last.road,p,r));
     if(next.length!==1||fixed(next[0]!)||length>BRIDGE.ramp*2)break;
     const start=gap(ends(next[0]!)[0],p)<MEET,forward=side?start:!start;
@@ -111,7 +122,7 @@ function chainOf(location:Location,road:Road,fixed:(r:Road)=>boolean):Chain{
   const parts=list.map(m=>{const length=roadLength(m.road),p={...m,from,length};from+=length;return p});
   const joints=[...met[0]?[0]:[],...met[1]?[from]:[]];
   for(const m of parts)for(const o of roads){
-    if(parts.some(q=>q.road===o))continue;
+    if(merging.has(o)||parts.some(q=>q.road===o))continue;
     const on=(s:number)=>m.from+(m.forward?s:m.length-s);
     if(o.level===m.road.level)joints.push(...ends(o).filter(e=>near(m.road,e,JOINED)&&!beside(o,e,m.road)).map(e=>on(sampleRoad(m.road,e.x,e.z).along)));
     else if(!m.road.passes){const x=crossingOf(m.road,o);if(x)joints.push(on(x.alongA))}
@@ -126,7 +137,8 @@ export interface Parapet{line:readonly Vec2[];half:number;pavement:number;at:Vec
  */
 export function layBridges(location:Location,fixed:(r:Road)=>boolean):{dead:Array<{at:Vec2;name:string|undefined}>;parapets:Parapet[]}{
   const dead:Array<{at:Vec2;name:string|undefined}>=[],parapets:Parapet[]=[],bridges:RoadBridge[]=[],done=new Set<Road>();
-  for(const road of location.roads.filter(r=>r.passes&&r.centreline.length>=2&&!fixed(r))){
+  // (The widest first: where two come down as one, the ramp is as wide as the wider.)
+  for(const road of location.roads.filter(r=>r.passes&&r.centreline.length>=2&&!fixed(r)).sort((p,q)=>roadHalfWidth(q)-roadHalfWidth(p))){
     if(done.has(road)||!location.roads.includes(road))continue;
     const chain=chainOf(location,road,fixed),{line,total}=chain;
     // What it passes, in order along it.
@@ -172,7 +184,8 @@ export function layBridges(location:Location,fixed:(r:Road)=>boolean):{dead:Arra
         const limit=out<0?Math.max(0,...chain.joints.filter(j=>j<e.s).map(j=>j+CLEAR_OF_JOINT)):Math.min(total,...chain.joints.filter(j=>j>e.s).map(j=>j-CLEAR_OF_JOINT));
         const length=Math.min(BRIDGE.ramp,Math.max(0,(limit-e.s)*out)),far=e.s+out*(length<SHORTEST_RAMP?0:length);
         cuts.push(out<0?[far,e.s+first.clear]:[e.s-last.clear,far]);
-        if(length<SHORTEST_RAMP)continue;
+        // (Come down already, with the wider road it runs into on the bridge.)
+        if(length<SHORTEST_RAMP||bridges.some(b=>[3,length].every(d=>onBridge(b,at(e.s+out*d)))))continue;
         const n=Math.ceil(length/5),start=(p:Vec2)=>e.s+(p.x-at(e.s).x)*e.d.x+(p.z-at(e.s).z)*e.d.z,l0=start(e.left),r0=start(e.right);
         ramps.push({bank:{left:true,right:true},rows:Array.from({length:n+1},(_,i)=>{
           const t=i/n,left=i?at(l0+(far-l0)*t,-width):e.left,right=i?at(r0+(far-r0)*t,width):e.right;

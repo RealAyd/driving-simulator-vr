@@ -6,7 +6,7 @@ import {
 import {degToRad,type Location,type Road,type Vec2} from '../contracts';
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {QualityProfile} from '../engine/quality';
-import {onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
+import {ISLAND_KERB,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {PAINT,roadMarks} from './mouthMarks';
@@ -307,7 +307,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // above the road; splitters painted between the way in and the way out (white edges, diagonal hatching), with a
   // white bollard at the nose of each splitter island (its keep-left sign is in the sign plan).
   const roundabouts=layoutRoundabouts(location);
-  for(const i of roundabouts.islands)laidOnce.add(roadGround.island(i.outline,i.centre,i.y,.12));
+  for(const i of roundabouts.islands)laidOnce.add(roadGround.island(i,ISLAND_KERB));
   for(const [part,mesh] of laidOnce.meshes(scene,'roundabouts',root))add(materialOf[part],mesh);
   const paintLine=(name:string,a:{x:number;z:number},b:{x:number;z:number},width:number,y:number)=>{
     const l=Math.hypot(b.x-a.x,b.z-a.z);

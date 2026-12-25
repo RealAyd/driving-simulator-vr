@@ -14,7 +14,8 @@ const node=(m:string)=>import(/* @vite-ignore */ m);
 describe('Background traffic keeps to the road (one-lane streets, mini-roundabouts, overtaking)',()=>{
   // Before: cars in these towns had a wheel on the pavement 1.3 to 2.4% of the time (half a lane too far over on roads
   // one lane wide; round the outside of mini-roundabouts; round a bicycle where there is no room for it).
-  for(const [scene,metres] of [['chorley-route-1',900],['lanark-route-1',900]] as const)it(scene,async()=>{
+  // Swindon: into one-way streets off two-way roads, and turning round over a central reservation (.1% of the time, now none).
+  for(const [scene,metres,most] of [['chorley-route-1',900,.008],['lanark-route-1',900,.008],['swindon-route-1',1500,.0005]] as const)it(scene,async()=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
     const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location);
     // As the app sets a scene up: its roundabouts prepared, the learner on the nearest road.
@@ -33,7 +34,7 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
       }
     });
     expect(seen).toBeGreaterThan(500);
-    expect(off/seen,`${(off/seen*100).toFixed(2)}% of the time over the edge`).toBeLessThan(.008);
+    expect(off/seen,`${(off/seen*100).toFixed(2)}% of the time over the edge`).toBeLessThan(most);
   },240_000);
 
   // Before: at each junction a car turned the whole corner in one step (569 in nine minutes here), to the far side of

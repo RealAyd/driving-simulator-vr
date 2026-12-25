@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,nearRoad,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
-import {roundaboutRings} from './roundabouts';
+import {meetsRing,roundaboutRings} from './roundabouts';
 
 /**
  * Where a side road meets another road (a T-junction or crossroads mouth) and how traffic coming out is
@@ -183,7 +183,7 @@ function withRest(piece:Road,atEnd:boolean,armsOf:(road:Road,atEnd:boolean)=>Arm
 
 export function junctionMouths(location:Location):JunctionMouth[]{
   const out:JunctionMouth[]=[];
-  const rings=roundaboutRings(location).map(g=>({...g,line:[...g.roads].flatMap(r=>r.centreline)})),armsOf=armsAt(location),joined=armsAt(location,true);
+  const rings=roundaboutRings(location),armsOf=armsAt(location),joined=armsAt(location,true);
   for(const piece of location.roads){
     const own=roadLength(piece);
     if(own<.5)continue;
@@ -206,7 +206,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         if(!main||s.distance<sampleRoad(main,end.x,end.z).distance){main=o;mainHalf=half}
       }
       // On to a roundabout (the map often splits its ring where each road meets it: the piece nearest, end or not).
-      const ring=rings.find(g=>!g.roads.has(piece)&&Math.hypot(end.x-g.position.x,end.z-g.position.z)<g.reach+4);
+      const ring=rings.find(g=>!g.roads.has(piece)&&meetsRing(g,end));
       if(ring)for(const o of ring.roads){
         const s=sampleRoad(o,end.x,end.z);
         if(s.distance<roadHalfWidth(o)+1.5&&(!main||!ring.roads.has(main)||s.distance<sampleRoad(main,end.x,end.z).distance)){main=o;mainHalf=roadHalfWidth(o)}
