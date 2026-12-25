@@ -12,19 +12,19 @@ type Inside={drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number]}>
  * One everyday car on `road`, some `far` m ahead of the learner's, coming towards it at `speed`: how near it comes, whether it gets by,
  * how slowly at its slowest. The learner's car stands on its way at the point of it nearest `at`, `over` m towards the middle.
  */
-async function meet(id:string,at:{x:number;z:number},over:number,road:string,far:number,speed:number){
+async function meet(id:string,at:{x:number;z:number},over:number,road:string,far:number,speed:number,bus=false){
   const route=ALL_ROUTES.find(r=>r.id===id)!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!;
   const off=(p:{x:number;z:number})=>Math.hypot(p.x-at.x,p.z-at.z),near=path.reduce((best,p,i)=>off(p)<off(path[best]!)?i:best,0),a=path[near]!,b=path[near+1]!;
   const along=path.slice(1,near+1).reduce((l,p,i)=>l+Math.hypot(p.x-path[i]!.x,p.z-path[i]!.z),0);
   const heading=Math.atan2(b.x-a.x,-(b.z-a.z)),me={x:a.x+Math.cos(heading)*over,z:a.z+Math.sin(heading)*over};
   const learner={pose:{position:{x:me.x,y:0,z:me.z},heading},speed:0};
-  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[...kerb,...routeParking(route)],learner:()=>learner,seed:4,ways:()=>[],learnerWay:()=>({path,s:along}),oncoming:true,careful:true,motorbikes:false,range:180}),inside=traffic as unknown as Inside;
+  const traffic=new Traffic(place,{count:1,buses:bus?1:0,cycles:0,parked:[...kerb,...routeParking(route)],learner:()=>learner,seed:4,ways:()=>[],learnerWay:()=>({path,s:along}),oncoming:true,careful:true,motorbikes:false,range:180}),inside=traffic as unknown as Inside;
   traffic.fixedUpdate(1/60);
   const d=inside.drivers[0]!,on=inside.location.roads.find(r=>r.id===road)!,ahead=()=>{const p=d.car.pose.position;return (p.x-me.x)*Math.sin(heading)-(p.z-me.z)*Math.cos(heading)};
   const put=(leg:Leg,s:number)=>{Object.assign(d,{leg,next:null,upcoming:undefined,s,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d)};
   let from:[Leg,number]|undefined;
   for(const dir of [1,-1] as const){
-    const leg=inside.legOf(on,dir,undefined,'car');
+    const leg=inside.legOf(on,dir,undefined,bus?'bus':'car');
     for(let s=0;s<leg.lengths.at(-1)!;s++){put(leg,s);if(Math.abs(ahead()-far)<=1&&Math.cos(d.car.pose.heading-heading)<-.95)from=[leg,s]}
   }
   expect(from).toBeDefined();
@@ -66,6 +66,9 @@ describe('An everyday car meeting the learner\'s car',()=>{
     expect(r.by).toBe(true);
     expect(r.gap).toBeGreaterThan(.3);
     expect(r.slowest).toBeGreaterThan(1);
+  },120_000);
+  it('a bus does not put its nose into the learner\'s car there',async()=>{
+    expect((await meet('tilbury-1',{x:397.1,z:-673.3},0,'marshfoot-road-103581677',32,9,true)).gap).toBeGreaterThan(.5);
   },120_000);
 });
 

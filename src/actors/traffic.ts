@@ -2250,7 +2250,8 @@ export class Traffic implements SimModule{
           ||!this.options.careful&&along<0&&side>car.halfWidth&&car.speed<1);
         if(turning?learnerOnWay<car.halfLength+2.5:along>-1&&along<car.halfLength+3.2&&side<car.halfWidth+1.25){
           // (Nor one meeting it on its planned way, by where it will go: its nose points at the learner's car on a bend that it goes round.)
-          const clearOnWay=()=>!!planned&&!!d.leg.road&&Math.cos(learner.pose.heading-car.pose.heading)<-.7&&[.6,1.5,3,4.5,6].every(k=>{
+          // (Not a bus, whose body swings wide of its way: its nose was in the learner's car.)
+          const clearOnWay=()=>!!planned&&!!d.leg.road&&car.kind!=='bus'&&Math.cos(learner.pose.heading-car.pose.heading)<-.7&&[.6,1.5,3,4.5,6].every(k=>{
             const q=this.wayAt(d,Math.min(d.leg.lengths.at(-1)!,d.s+k));
             return !boxesOverlap({id:car.id,cx:q.x+q.dir.z*d.lat,cz:q.z-q.dir.x*d.lat,heading:headingFromDirection(q.dir),halfW:car.halfWidth+.2,halfD:car.halfLength},learnerBox);
           });
@@ -2583,7 +2584,7 @@ export class Traffic implements SimModule{
       // point, both ways pinch in towards it, and by the middle of the road there had been room. Tilbury 1, Marshfoot Road; Stafford 2,
       // Doxey Road: stopped 0.1 m apart.)
       let staysOut=false;
-      if(planned&&comingBy&&d.leg.road&&(d.leg.lane>0||d.leg.road.oneway)&&learnerAlong>-(car.halfLength+2.15+.5)&&learnerAlong<PASSING_FROM){
+      if(planned&&comingBy&&car.kind!=='bus'&&d.leg.road&&(d.leg.lane>0||d.leg.road.oneway)&&learnerAlong>-(car.halfLength+2.15+.5)&&learnerAlong<PASSING_FROM){
         // (And beside it, not back towards it on to a road whose lane begins there.)
         staysOut=learnerAlong<car.halfLength+2.15+.5&&learnerAcross<d.lat&&d.lat>laneAt(d.leg,d.s)&&this.onRoad(d,d.lat);
         if(staysOut)want=Math.max(want,d.lat);
