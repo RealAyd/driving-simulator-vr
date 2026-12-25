@@ -25,7 +25,7 @@ back to the Southampton Road lights.
 | 5 | Pull up on Northern Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 7 | Signal crossing: Northern Road | A pedestrian crossing | Slow, stop at the line; go once clear and green |
-| 8 | Traffic lights, left: Western Road on to Southampton Road | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
+| 8 | Traffic lights, ahead: Western Road on to Southampton Road | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
 
 **The mix**: lights (1, 3, 8), signal crossings (4, 7), a pedestrian stepping out (2), the pull-up and move-off pair
 (5, 6). **Not here: a roundabout or mini-roundabout challenge and emerging left or right** (the Spur Road and Portsbridge

@@ -332,7 +332,7 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Hall Street, left on to Corporation Street',
       instruction:'At the end of the road, turn right, then at the end of the road, turn left, please.',
-      instructAt:p(-148.4,-107.6),
+      instructAt:p(-114.7,-90.6),
       // (Set going as the car turns into Hall Street, so it comes along Corporation Street as the car reaches the end.)
       starts:[{actor:'corporation-car',at:p(-114,-92.9),delay:0}],
       endAt:p(-123.7,-57.9),

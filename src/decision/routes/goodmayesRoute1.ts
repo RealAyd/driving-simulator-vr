@@ -129,7 +129,7 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights and pedestrian crossing, left turn',
       where:'Goodmayes Road at the High Road lights, over the signal crossing and left on to High Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(481,-109.7),
+      instructAt:p(474.6,-47.0),
       // (Set going as the car comes up to the lights, so they are on the crossing as the car arrives, whatever held it up.)
       starts:[{actor:'goodmayes-pedestrian',at:p(481,-109.7),delay:0}],
       lights:p(484.4,-142.2),lightsAll:true,
@@ -473,7 +473,7 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Kildowan Road, right into the test centre',
       instruction:'Turn right into the test centre, please.',
-      instructAt:p(295.2,153),
+      instructAt:p(314.1,147.4),
       // (Set going as the direction is given, so it comes along Kildowan Road from Goodmayes Road as the car comes up to wait.)
       starts:[{actor:'home-car',at:p(295.2,153),delay:0}],
       endAt:p(431,140.9),

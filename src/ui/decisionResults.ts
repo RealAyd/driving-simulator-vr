@@ -1,6 +1,6 @@
 import {actionLabel} from '../decision/actions';
 import type {DecisionReport} from '../decision/report';
-import {DECISION_ROUTES} from '../decision/routes';
+import type {DecisionRoute} from '../decision/route';
 
 const LEVEL:Record<string,string>={minor:'Minor',serious:'Serious',dangerous:'Dangerous',feedback:'Note'};
 const STATUS:Record<string,string>={none:'Well judged',minor:'Minor faults',serious:'Serious fault',dangerous:'Dangerous fault',feedback:'Well judged'};
@@ -15,8 +15,9 @@ function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,className?
 /**
  * A decision mock test's results: each challenge with how it went, every decision in the order made (the buttons
  * chosen, the faults marked and why, the right decision there), and a way to practise a challenge again. Text only.
+ * `route`: the one driven.
  */
-export function renderDecisionResults(target:HTMLElement,report:DecisionReport,practise:(index:number)=>void):void{
+export function renderDecisionResults(target:HTMLElement,report:DecisionReport,route:DecisionRoute,practise:(index:number)=>void):void{
   target.replaceChildren();
   target.hidden=false;
   target.append(el('p','The app\'s assessment of your decisions, not an official test result.','decision-disclaimer'));
@@ -30,7 +31,7 @@ export function renderDecisionResults(target:HTMLElement,report:DecisionReport,p
       item.append(el('p',d.state,'decision-state'));
       const chose=el('ol',undefined,'decision-chosen');
       // (In the words the buttons had: Stop at traffic lights, not Give way.)
-      const labels=DECISION_ROUTES.find(r=>r.id===report.route)?.challenges.find(x=>x.id===c.id)?.stages.find(s=>s.id===d.stageId)?.labels;
+      const labels=route.challenges.find(x=>x.id===c.id)?.stages.find(s=>s.id===d.stageId)?.labels;
       d.sequence.forEach((a,i)=>chose.append(el('li',`${i+1}. ${labels?.[a]??actionLabel(a)}`)));
       if(d.sequence.length===0)chose.append(el('li','Nothing chosen'));
       item.append(chose);

@@ -1,5 +1,6 @@
 import {assessStage,type Stage,type StageRule} from './assess';
 import type {ChallengeDef,DecisionRoute} from './route';
+import {FIRST_EXITS} from './firstExits';
 import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
 
 /**
@@ -19,9 +20,40 @@ import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
  *   minor fault, also where a route marked it serious once the road is clear (the owner, 21 December 2026).
  * - Pulling up: stopping past or at a junction is asked only where the car passes a side road on the left on its way
  *   to the stop (the owner, 18 December 2026: Bredbury 1, Stockport Road East, has none).
+ * - Straight over a roundabout by its first way out: a left signal on the approach is not needed, and no fault
+ *   (firstExitAhead). What is said at lights is true at every light (lightsFaults).
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>noJunctionToStopBy(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(redLightStop(c))))))))};
+  return {...route,challenges:route.challenges.map(c=>noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(c))))))))))};
+}
+
+/** A left signal on the approach, marked down (going straight on). */
+export const isLeftFault=(r:StageRule):boolean=>r.kind==='distractor'&&r.action==='signal-left'&&r.fault.level!=='feedback';
+
+/**
+ * Straight over a roundabout by its first way out, with nothing on the left before it: a left signal, which the Highway
+ * Code asks for at a first exit to the left (rule 186), takes nobody in. It was a serious fault, as where there is an
+ * exit on the left to be taken for (the reviewers, 24 December 2026).
+ */
+function firstExitAhead(routeId:string,c:ChallengeDef):ChallengeDef{
+  if(c.turn||!FIRST_EXITS.has(`${routeId}/${c.id}`))return c;
+  return {...c,stages:c.stages.map(st=>({...st,rules:st.rules.map(r=>isLeftFault(r)&&'fault' in r?{...r,fault:{level:'feedback' as const,heading:r.fault.heading,title:'No signal needed',
+    message:'There is no exit on the left here: going ahead, you need no signal on the approach.'}}:r)}))};
+}
+
+/**
+ * What is said at lights, true at all of them. The same sentences stand in some 200 challenges, at junctions and at lights
+ * that only stop traffic for a crossing: nothing crosses in front there, and at many junctions there is no crossing. And
+ * turning right on green, what to look for is traffic coming the other way.
+ */
+function lightsFaults(c:ChallengeDef):ChallengeDef{
+  if(!c.lights)return c;
+  const say=(t:string)=>{
+    const red=t.replace('The lights were red, with traffic crossing in front.','The lights were red.').replace('green and the junction was clear','green and the way was clear');
+    return c.turn==='right'?red.replace(/^Green means go only if the way is clear\. Check the junction for anyone late through before you move off\.$/,
+      'Green means go only if the way is clear: turning right, give way to anyone coming towards you. Check the junction before you move off.'):red;
+  };
+  return {...c,stages:c.stages.map(st=>({...st,rules:st.rules.map(r=>({...r,fault:{...r.fault,message:say(r.fault.message)}}))}))};
 }
 
 /** A pull-up with no side road on the left on the way to the stop: no choice of stopping past or at "the junction". */
@@ -77,7 +109,7 @@ function redLightStop(c:ChallengeDef):ChallengeDef{
   const checks=['mirror-interior',go];
   const rules:StageRule[]=clear.rules.map(r=>r.kind==='required'&&r.anyOf.some(a=>LOOKS.includes(a))
     ?{...r,anyOf:[...new Set([...r.anyOf,...MIRRORS])],
-      fault:{...r.fault,message:'Green means go only if the way is clear. Check your mirror for anyone coming by, and the crossing for anyone late across, before you move off.'}}:r);
+      fault:{...r.fault,message:'Green means go only if the way is clear. Check your mirror for anyone coming by, and ahead for anyone still crossing, before you move off.'}}:r);
   const green:Stage={...clear,
     buttons:[...new Set([...clear.buttons.filter(b=>b!==go&&b!==clear.wait),...MIRRORS,...[clear.wait,go].filter((b):b is string=>!!b)])],
     neutral:[...new Set([...clear.neutral??[],...LOOKS,...MIRRORS])],
