@@ -172,6 +172,7 @@ import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
+import {RoomBehind} from '../decision/roomBehind';
 import {bareRound,frameQuestion,leaveOut,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
@@ -418,6 +419,12 @@ export async function boot():Promise<void>{
   let streetLamps:readonly Lamp[]=[];
   /** What can stand between the camera and a road user (decision/framing.ts). */
   let tall:readonly Tall[]=[];
+  /** How far the camera behind the car may be from it here (roomBehind.ts). */
+  let roomBehind=new RoomBehind([]);
+  /** The buses beside and behind the car, the route's and the traffic's. */
+  const busesNear=(p:{x:number;z:number}):Tall[]=>[...(runtime?.traffic?.cars??[]).filter(c=>c.kind==='bus'&&c.visible),...(runtime?.buses??[]).filter(b=>b.visible)]
+    .filter(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<18)
+    .map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfDepth:BUS_SIZE.halfLength,height:BUS_TALL,from:0}));
   /** The poles of the traffic lights running now. */
   let lightPoles:ReadonlyArray<{id:string;x:number;z:number}>=[];
   let conditionsCar:TransformNode|null=null;
@@ -598,7 +605,7 @@ export async function boot():Promise<void>{
     const sectionOfBuilding=new Map((layout?.town?.buildings??[]).map(t=>[t.id,sectionKey(t.ring[0]!.x,t.ring[0]!.z)]));
     signage=buildSignage(scene,modelShelters?{...signPlan,shelters:[]}:signPlan,world.root,
       p=>near?sectionOfBuilding.get(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??'')??null:null);
-    tall=tallThings(place,layout,signPlan);
+    tall=tallThings(place,layout,signPlan);roomBehind=new RoomBehind(tall);
     showBuildingSigns();
     if(modelShelters)streetModels!.placeShelters(world.root,signPlan.shelters);
     streetModels?.replaceBeacons(world.root,place);
@@ -3287,7 +3294,7 @@ export async function boot():Promise<void>{
   const setBehind=(on:boolean,keep=false)=>{
     behind=on;
     camera.minZ=nearPlane(on);
-    if(on){bayFraming.reset();if(!keep){orbit.yaw=0;orbit.pitch=bayDrill()?BAY_PITCH:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)}}
+    if(on){bayFraming.reset();roomBehind.reset();if(!keep){orbit.yaw=0;orbit.pitch=bayDrill()?BAY_PITCH:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)}}
     behindButton.setAttribute('aria-pressed',String(on));
     document.body.classList.toggle('behind',on);
     behindButton.setAttribute('aria-label',on?'Camera: back to the driver\'s seat':'Camera: switch to behind the car');
@@ -3866,8 +3873,10 @@ export async function boot():Promise<void>{
         // (At a question with a road user in it: where that picture is taken from and looks.)
         shotNow+=((decision&&shot?1:0)-shotNow)*Math.min(1,dt*4);
         const k=lastShot?shotNow:0,toward=(a:number,b:number|undefined)=>a+((b??a)-a)*k;
-        const back=toward(r,lastShot?.back),flat=back*Math.cos(orbit.pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
-        const from=localToWorld(pose,{x:flat*Math.sin(orbit.yaw),y:back*Math.sin(orbit.pitch),z:flat*Math.cos(orbit.yaw)});
+        // (Driving: nearer where a wall or a bus is behind.)
+        const room=roomBehind.update(dt,flat,vehicle.state.speed,orbit.yaw,orbit.pitch,r,busesNear(flat.position));
+        const pitch=toward(room.pitch,orbit.pitch),back=toward(room.back,lastShot?.back),off=back*Math.cos(pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
+        const from=localToWorld(pose,{x:off*Math.sin(orbit.yaw),y:back*Math.sin(pitch),z:off*Math.cos(orbit.yaw)});
         shiftNow+=((decision?cameraShift:0)-shiftNow)*Math.min(1,dt*4);
         const to=localToWorld(pose,{x:toward(shiftNow,lastShot?.look.x),y:toward(.6*(1-ahead),lastShot?.look.y),z:toward(-7*ahead*ahead,lastShot?.look.z)});
         camera.position.set(from.x,from.y,from.z);
@@ -4240,7 +4249,7 @@ export async function boot():Promise<void>{
     hands:()=>cockpit.handsTurn,
     tip:()=>({text:tipText,shown:!byId('hud-tip').hidden}),
     rotateHint:()=>!byId('rotate-hint').hidden,
-    behind:()=>({on:behind,seconds:behindSeconds,orbitYaw:orbit.yaw,camera:{x:camera.position.x,z:camera.position.z},carModel:!!learnerBody?.isEnabled(),lPlates:!!lPlates?.isEnabled()}),
+    behind:()=>({on:behind,back:camera.position.subtract(vehicleNode.position).length(),seconds:behindSeconds,orbitYaw:orbit.yaw,camera:{x:camera.position.x,z:camera.position.z},carModel:!!learnerBody?.isEnabled(),lPlates:!!lPlates?.isEnabled()}),
     viewLabel:()=>byId('hud-view-label').textContent,
     buses:()=>runtime?.buses.map(b=>({id:b.id,pose:b.pose,speed:b.speed,state:b.state,visible:b.visible,indicating:b.indicating}))??[],
     passersDetail:()=>runtime?.passers.map(p=>({id:p.id,pose:p.pose,speed:p.speed,started:p.started}))??[],

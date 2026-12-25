@@ -8,7 +8,7 @@ const o={},ids=[];
 for(let i=2;i<process.argv.length;i++){const a=process.argv[i];if(!a.startsWith('--')){ids.push(...a.split(',').filter(Boolean));continue}const [k,...v]=a.slice(2).split('=');o[k]=v.length?v.join('='):process.argv[i+1]&&!process.argv[i+1].startsWith('--')?process.argv[++i]:true}
 if(!ids.length||!o.out){console.log('questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario] [--base=url] [--phone=side] [--quality=desktop] [--passed=0] [--seed=1]');process.exit(2)}
 const ROOT=resolve(__dirname,'../..'),VIDEO=join(ROOT,'tools/video'),out=resolve(o.out);process.chdir(ROOT);
-// The app as on a phone held upright; three pictures across a sheet, two rows, each cut where the question's panel begins
+// The app in a window as tall as a phone held upright (a touch screen held so is only asked to be turned: main.ts checkRotate); three pictures across a sheet, two rows, each cut where the question's panel begins
 // at its lowest (CUT of the picture's height; the whole picture is kept beside it).
 // (--phone=side: on its side, whole, the part under the panel darkened.)
 const LYING=o.phone==='side',[W,H,ACROSS,ROWS,CUT]=LYING?[844,390,2,3,1]:[432,768,3,2,.75],SCALE=LYING?1:1.25;
@@ -33,7 +33,7 @@ const instant=()=>{
 
 async function shoot(browser,id,place,folder){
   const t0=Date.now();
-  const page=await (await browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:SCALE,isMobile:true,hasTouch:true})).newPage();
+  const page=await (await browser.newContext({viewport:{width:W,height:H},deviceScaleFactor:SCALE,isMobile:LYING,hasTouch:LYING})).newPage();
   let crashed=null,busy=0,quiet=Date.now();
   page.on('crash',()=>{crashed=new Error('the page crashed (out of memory?)')});
   page.on('pageerror',e=>say(id,'page error',String(e).slice(0,200)));
