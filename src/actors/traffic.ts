@@ -103,6 +103,8 @@ interface Driver{
    * it slips by all the same; held in a tangle all the same, body to body (seconds),
    * and who it then let go first instead. */
   heldBy?:number;tries?:number;slip?:number;
+  /** How often it could not, with no room to be clear of it after. */
+  tight?:number;
   /** Standing while this one slips by it, for this long yet (seconds). */
   stay?:{for:Driver;left:number}|undefined;
   held?:number;gaveUp?:string|undefined;
@@ -195,6 +197,8 @@ const PASSED=.6,PASSED_PADS=[.04,0] as const;
 /** Backing out from beside another it may brush it by this much (metres): side by side on a bend a centimetre apart, its front
  * swung a hair towards the other as it backed, every step of it was refused, and the two stood there for good. */
 const BRUSH=.06;
+/** A car slips by another it is tangled with into no room at all only after this many tries (MAKE_ROOM seconds each). */
+const NO_ROOM=2;
 /** One that could make only some room waits there this long for the other to come by (seconds). */
 const MADE_DO=10;
 /** As slow as this (m/s), a car in the way of a scenario's road user stays put rather than edge on. */
@@ -1509,7 +1513,12 @@ export class Traffic implements SimModule{
   private slipBy(d:Driver,o:Driver):void{
     if(d.stay||o.stay)return;
     const p=d.car.pose,q=o.car.pose,ahead=(q.position.x-p.position.x)*Math.sin(p.heading)-(q.position.z-p.position.z)*Math.cos(p.heading);
-    const [first,other]=!o.leg.road&&ahead>0&&Math.cos(q.heading-p.heading)>.3?[o,d]:[d,o];
+    // (Only with its way on clear for as far as it takes to be past: into a queue, it stood there inside the other.)
+    const free=(x:Driver)=>!this.drivers.some(y=>y!==d&&y!==o&&y.car.visible&&this.alongWay(x,y.car.pose.position,30,x.car.halfWidth+y.car.halfWidth)-y.car.halfLength-x.car.halfLength<x.car.halfLength+d.car.halfLength+o.car.halfLength);
+    const order=!o.leg.road&&ahead>0&&Math.cos(q.heading-p.heading)>.3?[o,d]:[d,o],tight=(d.tight??0)+1,first=order.find(free)??(tight>NO_ROOM?order[0]:undefined),other=first===d?o:d;
+    // (But where it does not clear, all round a roundabout standing for each other, it goes.)
+    if(!first){d.tight=tight;d.tries=2;return}
+    d.tight=0;
     first.slip=3;other.slip=0;other.stay={for:first,left:8};
   }
   /** The one a car says it is held up by. */
@@ -1637,7 +1646,8 @@ export class Traffic implements SimModule{
         const apart=Math.hypot(op.x-pos.x,op.z-pos.z);
         if(d.through===o&&apart>car.halfLength+o.car.halfLength+2)d.through=undefined;
         if(!d.through&&d.waited>3&&o.waited>3&&o.car.speed<.3&&o.through!==d&&this.drivers.indexOf(o)>i&&apart<car.halfLength+o.car.halfLength+.5)d.through=o;
-        if(d.through===o)continue;
+        // (Nor for one that stands while this one slips by it.)
+        if(d.through===o||o.stay?.for===d)continue;
         const facing=fwd.x*ofx+fwd.z*ofz;
         // Going round any roundabout: only what is on its own way round matters, whichever way it points. (A straight box
         // ahead, on the curve, points at each car waiting at a way in, one after another: this one stopped for it, it
@@ -1959,7 +1969,7 @@ export class Traffic implements SimModule{
       if(shift!==undefined){
         // (Only those going round, not one waiting at a way in, its nose over the edge; not one following this car from behind it, waiting for it. One beside it, holding
         // back for it, still counts.)
-        const others=[...this.drivers.filter(o=>o!==d&&o.car.visible&&!o.leg.road&&!(o.why===`behind ${car.id}`&&(o.car.pose.position.x-pos.x)*fwd.x+(o.car.pose.position.z-pos.z)*fwd.z<-(car.halfLength+o.car.halfLength))).map(o=>({id:o.car.id,p:o.car.pose.position,h:o.car.pose.heading,v:o.car.speed})),
+        const others=[...this.drivers.filter(o=>o!==d&&o.car.visible&&!o.leg.road&&o.stay?.for!==d&&!(o.why===`behind ${car.id}`&&(o.car.pose.position.x-pos.x)*fwd.x+(o.car.pose.position.z-pos.z)*fwd.z<-(car.halfLength+o.car.halfLength))).map(o=>({id:o.car.id,p:o.car.pose.position,h:o.car.pose.heading,v:o.car.speed})),
           {id:'learner',p:learner.pose.position,h:learner.pose.heading,v:Math.abs(learner.speed)}].filter(o=>onRing(d.leg.ring!,o.p,.5));
         for(const o of others){
           const dx=o.p.x-pos.x,dz=o.p.z-pos.z,along=dx*fwd.x+dz*fwd.z,left=dx*fwd.z-dz*fwd.x;
