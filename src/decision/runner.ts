@@ -450,7 +450,10 @@ export class DecisionRunner{
         if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){
           // (Someone walking across beyond where the car stops: it stops there, not a car's length short of them. Kept short of its
           // line, the car waited for them and they for the car: Derby 2, the crossing at Blue Peter Island, and its question never came.)
-          if(a.kind==='pedestrian'&&stop!==null&&s<=stop&&s+d>=stop+HALF_LENGTH+PAST_FRONT)break;
+          // (Measured to where they are across the way, not to where it first comes near them: Boston 1, Market Place.)
+          let over=d;
+          if(a.kind==='pedestrian')for(let e=d+.5,least=Math.hypot(p.x-q.x,p.z-q.z);e<=d+3;e+=.5){const w=ahead(e),g=Math.hypot(w.x-q.x,w.z-q.z);if(g>=least)break;least=g;over=e}
+          if(a.kind==='pedestrian'&&stop!==null&&s<=stop+.3&&s+over>=stop+HALF_LENGTH+PAST_FRONT)break;
           v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');break;
         }
       }
