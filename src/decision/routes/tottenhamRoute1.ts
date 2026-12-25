@@ -69,7 +69,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(65.5,174.9),to:p(61.05,171.89),left:-2},{from:p(56.77,166.44),to:p(48,166.4),left:.9},
     {from:p(-57.5,166.6),to:p(-67.5,166.7),left:.7},{from:p(-95.1,172.4),to:p(-104.2,173.1),left:.5}],
   actors:[
-    {id:'selby-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SELBY_CAR)},
+    {id:'selby-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SELBY_CAR)},
     {id:'whl-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WHL_EAST_CAR)},
     // On the crossing over the mouth of Wilbury Way, from the far kerb, late on the lights.
     {id:'wilbury-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-232.9,-187],[-231.1,-177.5]])},

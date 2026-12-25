@@ -189,7 +189,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
     {id:'pass-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(PASS_CAR)},
     // Across the London Road signal crossing from the left, on the red.
     {id:'london-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[536.4,231.8],[539.6,220.2]])},
-    {id:'admiralty-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(ADMIRALTY_CAR)}
+    {id:'admiralty-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ADMIRALTY_CAR)}
   ],
   challenges:[
     {

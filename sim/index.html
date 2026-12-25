@@ -867,8 +867,8 @@ html[data-text=large] .tour-tip{font-size:15px}html[data-text=larger] .tour-tip{
 html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=larger] #hud-tip,html[data-text=larger] #hud-question,html[data-text=larger] dialog.glossary{zoom:1.32}
 #home-main{gap:12px;min-width:0}
 #home-main .dashboard-hero{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#0b1829}
-.cockpit-frame{position:relative;overflow:hidden;aspect-ratio:1320/603;max-height:320px}
-#home-main .home-shot{position:absolute;top:-17.25%;left:-7.57%;width:116.37%;max-width:none;height:117.58%;aspect-ratio:auto;margin:0;border:0;border-radius:0}
+.cockpit-frame{position:relative;overflow:hidden;width:100%;aspect-ratio:1320/603;max-height:320px}
+#home-main .home-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;aspect-ratio:auto;margin:0;border:0;border-radius:0}
 #next-up{margin:0;position:relative;color:#fff!important;background:transparent!important;box-shadow:none;border:0}
 #next-up small,#home-main .mc-scenario .mc-ico{color:#35dfc7}
 #next-up.weak small{color:#ffc062}
@@ -950,7 +950,7 @@ start();
       </div>
       <div id="home-main" class="home-main">
         <div class="dashboard-hero">
-        <div class="cockpit-frame"><img class="home-shot" src="assets/home/roundabout-view.webp" width="1536" height="709" alt="Driver’s view approaching a roundabout in the simulator" fetchpriority="high"></div>
+        <div class="cockpit-frame"><img class="home-shot" src="assets/home/roundabout-view.webp" width="1536" height="710" alt="Driver’s view approaching a roundabout in the simulator" fetchpriority="high"></div>
         <button id="next-up" type="button" class="next-up" hidden><span class="next-up-txt"><small id="next-up-label">Next up</small><b id="next-up-title"></b></span><span class="next-up-go">Start</span></button>
         </div>
         <button type="button" id="home-centre"><b></b><small></small></button>

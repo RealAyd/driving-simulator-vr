@@ -61,7 +61,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
   actors:[
     // Behind the car up Gipton Approach, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'valley-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(VALLEY_CAR)},
+    {id:'valley-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(VALLEY_CAR)},
     {id:'york-car',name:'grey car',colour:'#555b63',speed:12,path:pts(YORK_CAR)},
     // On the crossing over York Road westbound at the Killingbeck lights, from the car's side.
     {id:'killingbeck-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[484.6,169.7],[480.6,161.7],[479.9,160.2]])},

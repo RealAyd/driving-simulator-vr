@@ -49,7 +49,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'pellon-new-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PELLON_NEW_CAR)},
     {id:'pellon-new-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PELLON_NEW_PEDESTRIAN)},
-    {id:'mount-pellon-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(MOUNT_PELLON_CAR)},
+    {id:'mount-pellon-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MOUNT_PELLON_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'mini-car',name:'black car',colour:'#1f2328',speed:7,path:pts(MINI_CAR)},
     {id:'stretchgate-mini-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(STRETCHGATE_MINI_CAR)},

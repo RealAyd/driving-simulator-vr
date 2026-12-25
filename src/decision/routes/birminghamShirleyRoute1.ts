@@ -52,7 +52,7 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   actors:[
     {id:'stratford-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(STRATFORD_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CROSSING_PEDESTRIAN)},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(RING_CAR)},
     {id:'foxcote-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(FOXCOTE_CAR)},
     {id:'union-car',name:'black car',colour:'#1f2328',speed:7,path:pts(UNION_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}

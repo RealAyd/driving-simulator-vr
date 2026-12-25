@@ -89,7 +89,7 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'emerge-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(EMERGE_CAR)},
     // Behind the car along Nottingham Road, past it at the kerb, and on.
     {id:'move-off-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MOVE_OFF_CAR)},
-    {id:'return-ring-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(RETURN_RING_CAR)},
+    {id:'return-ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(RETURN_RING_CAR)},
     // On the crossing at Raynesway's entry to the Raynesway Park roundabout, from the left kerb across the car's lane.
     {id:'raynesway-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,
       path:pts([[-668.2,1208.1],[-670.3,1210.8],[-672.5,1213.6],[-674.1,1215.7],[-675.1,1216.9]])}

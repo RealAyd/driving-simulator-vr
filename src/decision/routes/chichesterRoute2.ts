@@ -67,7 +67,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'james-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(JAMES_CAR)},
     {id:'oving-car',name:'black car',colour:'#1f2328',speed:7,path:pts(OVING_CAR)},
     {id:'oving-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1203.1,850.3],[-1201.4,851.0],[-1200.3,851.5],[-1197.5,852.6],[-1196.4,853.0],[-1194.7,853.7]])},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(RING_CAR)},
     {id:'fields-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(FIELDS_CAR)}
   ],
   challenges:[

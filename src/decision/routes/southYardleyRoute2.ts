@@ -80,7 +80,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
     // out on to Clay Lane, clear of the 20 mph sign's post at the kerb (as route 1).
     {from:p(-636.6,-805.7),to:p(-633.1,-814.1),left:-1}],
   actors:[
-    {id:'clay-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(CLAY_S_CAR)},
+    {id:'clay-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(CLAY_S_CAR)},
     {id:'lyndon-car',name:'green car',colour:'#15803d',speed:9,path:pts(LYNDON_CAR)},
     {id:'ulleries-car',name:'white van',colour:'#e5e7eb',speed:9,path:pts(ULLERIES_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},

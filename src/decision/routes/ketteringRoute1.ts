@@ -66,7 +66,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'pytchley-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[414.9,-89.8],[405.1,-89.4],[405,-92.6]])},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     {id:'sussex-car',name:'green car',colour:'#15803d',speed:8,path:pts(SUSSEX_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
     // Behind the car down Pytchley Road, past it at the kerb, and on towards Pytchley Lane.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],

@@ -63,7 +63,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     // Waiting at the crossing on the left, then across Station Road in front of the car.
     {id:'station-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-230.5,130.9],[-221.5,132.9]])},
     {id:'avenue-car',name:'black car',colour:'#1f2328',speed:8,path:pts(AVENUE_CAR),signals:[{from:p(-100,-385),to:p(-124,-375),side:'right'}]},
-    {id:'oncoming-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ONCOMING_CAR)},
     {id:'lodge-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(LODGE_CAR)},
     // Behind the car along Hawes Lane, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

@@ -74,7 +74,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Out of Chatham Way, ahead over the mini-roundabout (no signal) and into the service road opposite.
     {id:'chatham-car',name:'yellow car',colour:'#ca8a04',speed:8,path:pts(CHATHAM_CAR),
       signals:[{from:p(549.4,-929.6),to:p(476.5,-905.6),side:'off'}]},
-    {id:'weald-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(WEALD)},
+    {id:'weald-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(WEALD)},
     {id:'ingrave-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(INGRAVE)},
     {id:'queens-mini-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(QUEENS_MINI_CAR)},
     {id:'queens-car',name:'black car',colour:'#1f2328',speed:10,path:pts(QUEENS)},

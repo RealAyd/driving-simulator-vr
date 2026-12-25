@@ -54,7 +54,7 @@ export const WESTON_SUPER_MARE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {id:'hildesheim-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(HILDESHEIM_CROSSING_PEDESTRIAN)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'addicott-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ADDICOTT_CAR)},
-    {id:'sunnyside-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(SUNNYSIDE_CAR)}
+    {id:'sunnyside-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SUNNYSIDE_CAR)}
   ],
   challenges:[
     {

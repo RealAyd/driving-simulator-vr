@@ -60,7 +60,7 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'meadow-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEADOW_CAR)},
     {id:'portfield-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(PORTFIELD_CAR)},
     {id:'resort-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(RESORT_CAR)},
-    {id:'westhampnett-car',name:'blue car',colour:'#2563eb',speed:7,path:pts(WESTHAMPNETT_CAR)},
+    {id:'westhampnett-car',name:'blue car',colour:'#1e3a8a',speed:7,path:pts(WESTHAMPNETT_CAR)},
     {id:'bypass-car',name:'green car',colour:'#16a34a',speed:10,path:pts(BYPASS_CAR)},
     {id:'longacres-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(LONGACRES_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}

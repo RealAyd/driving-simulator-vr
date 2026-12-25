@@ -73,7 +73,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.4},{from:p(123.4,354.3),to:p(107.5,342.2),left:-.8},{from:p(232.3,441.1),to:p(250.3,455.4),left:.8},{from:p(216,464),to:p(222.3,459.5),left:1.7},{from:p(224.3,455.7),to:p(223.5,451.1),left:-1},{from:p(225.3,443.5),to:p(224.8,441),left:-.3}],
   actors:[
     {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
-    {id:'kwl-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(KWL_CAR)},
+    {id:'kwl-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(KWL_CAR)},
     {id:'ring-car',name:'green car',colour:'#16a34a',speed:8,path:pts(RING_CAR)},
     // Along Shirehampton Road from behind the car at the kerb, past it, and on west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

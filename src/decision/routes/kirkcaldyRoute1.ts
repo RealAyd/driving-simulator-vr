@@ -50,7 +50,7 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-479.8,430.6),to:p(-502.6,463.8),left:0.3},{from:p(-49.2,467.7),to:p(-27.0,456.2),left:.5},{from:p(-95.4,-35.9),to:p(-104.4,-43.8),left:1.02},{from:p(-125.2,-46.2),to:p(-128.4,-43.9),left:-0.5},{from:p(-699.8,589.1),to:p(-708.2,597.2),left:-0.5},{from:p(-428.6,531.6),to:p(-416.0,537.6),left:-0.6}],
   actors:[
     {id:'randolph-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RANDOLPH_CAR)},
-    {id:'gallatown-ring-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(GALLATOWN_RING_CAR)},
+    {id:'gallatown-ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(GALLATOWN_RING_CAR)},
     {id:'oswald-car',name:'black car',colour:'#1f2328',speed:10,path:pts(OSWALD_CAR)},
     {id:'miller-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MILLER_PEDESTRIAN)},
     {id:'rosslyn-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ROSSLYN_CROSSING_PEDESTRIAN)},

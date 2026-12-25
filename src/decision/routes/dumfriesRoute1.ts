@@ -49,7 +49,7 @@ export const DUMFRIES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MINI_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'st-marys-ring-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(ST_MARYS_RING_CAR)},
+    {id:'st-marys-ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ST_MARYS_RING_CAR)},
     {id:'lockerbie-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(LOCKERBIE_PEDESTRIAN)},
     {id:'balmoral-car',name:'black car',colour:'#1f2328',speed:10,path:pts(BALMORAL_CAR)},
     {id:'annan-car',name:'orange car',colour:'#ea580c',speed:9,path:pts(ANNAN_CAR)},

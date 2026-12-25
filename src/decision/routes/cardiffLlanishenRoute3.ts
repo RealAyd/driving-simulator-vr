@@ -60,7 +60,7 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
   shifts:[{from:p(71.6,-344.3),to:p(79.7,-350),left:1},{from:p(302,-415),to:p(316,-413),left:1.2},{from:p(326.2,-392),to:p(346,-372.4),left:.5}],
   actors:[
     {id:'parc-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PARC_CAR)},
-    {id:'avenue-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(AVENUE_CAR)},
+    {id:'avenue-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(AVENUE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     // Along Fidlas Road from behind the car at the kerb, past it, and on south.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

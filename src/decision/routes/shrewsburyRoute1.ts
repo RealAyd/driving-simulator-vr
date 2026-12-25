@@ -49,7 +49,7 @@ export const SHREWSBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'stafford-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STAFFORD_PEDESTRIAN)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
-    {id:'harlescott-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HARLESCOTT_CAR)},
+    {id:'harlescott-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HARLESCOTT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ellesmere-ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(ELLESMERE_RING_CAR)},
     {id:'archers-ring-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(ARCHERS_RING_CAR)},

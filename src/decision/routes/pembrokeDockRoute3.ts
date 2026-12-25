@@ -71,7 +71,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
     {id:'stranraer-car',name:'green car',colour:'#15803d',speed:8,path:pts(STRANRAER_CAR)},
     {id:'treowen-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(FERRY_CAR)},
     {id:'pembroke-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PEMBROKE_CAR)},
-    {id:'meyrick-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(MEYRICK_CAR)}
+    {id:'meyrick-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MEYRICK_CAR)}
   ],
   challenges:[
     {

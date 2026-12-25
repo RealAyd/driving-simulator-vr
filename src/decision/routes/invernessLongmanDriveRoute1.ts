@@ -49,7 +49,7 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
   actors:[
     {id:'longman-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(LONGMAN_PEDESTRIAN)},
     {id:'longman-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LONGMAN_CAR)},
-    {id:'henderson-drive-car',name:'blue car',colour:'#1d4ed8',speed:10,path:pts(HENDERSON_DRIVE_CAR)},
+    {id:'henderson-drive-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(HENDERSON_DRIVE_CAR)},
     {id:'henderson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(HENDERSON_PEDESTRIAN)},
     {id:'lotland-car',name:'black car',colour:'#1f2328',speed:9,path:pts(LOTLAND_CAR)},
     {id:'longman-return-car',name:'orange car',colour:'#ea580c',speed:9,path:pts(LONGMAN_RETURN_CAR)},

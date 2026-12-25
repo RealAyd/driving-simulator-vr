@@ -73,7 +73,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'townsend-car',name:'red car',colour:'#dc2626',speed:10,path:pts(TOWNSEND_CAR)},
     {id:'utting-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(UTTING_PEDESTRIAN)},
-    {id:'fairmead-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(FAIRMEAD_CAR)}
+    {id:'fairmead-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(FAIRMEAD_CAR)}
   ],
   challenges:[
     {

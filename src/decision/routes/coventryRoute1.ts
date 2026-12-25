@@ -51,7 +51,7 @@ export const COVENTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'coventry-road-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(COVENTRY_ROAD_PEDESTRIAN)},
     {id:'black-bank-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(BLACK_BANK_CAR)},
-    {id:'bayton-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(BAYTON_CAR)},
+    {id:'bayton-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BAYTON_CAR)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)}
   ],
   challenges:[

@@ -61,7 +61,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'hansa-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1049.8,846.5],[-1051.4,845.6],[-1053.0,844.7],[-1055.6,843.2],[-1057.3,842.2],[-1058.8,841.3]])},
     {id:'goodwins-car',name:'orange car',colour:'#ea580c',speed:6,path:pts(GOODWINS_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'elvington-car',name:'blue car',colour:'#2563eb',speed:6,path:pts(ELVINGTON_CAR)},
+    {id:'elvington-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(ELVINGTON_CAR)},
     {id:'qe-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(QE_CAR)},
     {id:'jubilee-car',name:'grey car',colour:'#6b7280',speed:9,path:pts(JUBILEE_CAR)}
   ],

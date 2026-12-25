@@ -74,7 +74,7 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'thame-car',name:'green car',colour:'#16a34a',speed:8,waits:true,path:pts(THAME_CAR)},
     {id:'oxford-car',name:'black car',colour:'#1f2328',speed:9,path:pts(OXFORD_CAR)},
     // (Shown waiting at Griffin Lane's give way line, then pulling out round the roundabout.)
-    {id:'griffin-ret-car',name:'blue car',colour:'#2563eb',speed:8,waits:true,path:pts(GRIFFIN_RET_CAR)},
+    {id:'griffin-ret-car',name:'blue car',colour:'#1e3a8a',speed:8,waits:true,path:pts(GRIFFIN_RET_CAR)},
     {id:'brunel-oncoming',name:'red car',colour:'#dc2626',speed:9,path:pts(BRUNEL_CAR)}
   ],
   challenges:[

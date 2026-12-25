@@ -46,7 +46,7 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
     {id:'commercial-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COMMERCIAL_PEDESTRIAN)},
     {id:'blackburn-road-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BLACKBURN_ROAD_PEDESTRIAN)},
     {id:'anchor-pedestrian',name:'pedestrian',colour:'#15803d',speed:1.3,kind:'pedestrian',path:pts(ANCHOR_PEDESTRIAN)},
-    {id:'blackburn-road-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(BLACKBURN_ROAD_CAR)},
+    {id:'blackburn-road-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BLACKBURN_ROAD_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'commercial-return-pedestrian',name:'pedestrian',colour:'#be185d',speed:1.3,kind:'pedestrian',path:pts(COMMERCIAL_RETURN_PEDESTRIAN)}
   ],

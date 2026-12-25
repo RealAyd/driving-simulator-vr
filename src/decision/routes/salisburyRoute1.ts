@@ -67,7 +67,7 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     // Along Kelsey Road and up Manor Road, past the end of Rougemont Close as the car comes out.
     {id:'manor-car',name:'orange car',colour:'#cc5a14',speed:10,path:pts(MANOR_CAR)},
-    {id:'london-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(LONDON_CAR)},
+    {id:'london-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(LONDON_CAR)},
     {id:'denison-car',name:'yellow car',colour:'#ca8a04',speed:9,path:pts(DENISON_CAR)},
     // Along Bishopdown Road and into Denison Rise behind the car, coming up to it pulled up, and past it.
     {id:'follow-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(FOLLOW_CAR)},

@@ -64,7 +64,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       path:pts([[509.2,130.4],[506.2,130.2],[503.2,130],[500.2,129.8],[498.8,128.5]])},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     {id:'robin-car',name:'red car',colour:'#b91c1c',speed:7,waits:true,path:pts(ROBIN_CAR)},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(RING_CAR)},
     // Behind the car along Ashbrow Road, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // Along the pavement of Sheepridge Road, across the mouth of Chestnut Street.

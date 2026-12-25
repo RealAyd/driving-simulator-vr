@@ -70,7 +70,7 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:10,path:pts(GREENGATE_CAR)},
     {id:'mainway-car',name:'green car',colour:'#16a34a',speed:8,path:pts(MAINWAY_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(GREENGATE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(GREENGATE_CAR)},
     // On the crossing at the Greengate Roundabout's lights, from the pavement on the car's left across to the far one.
     {id:'greengate-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-459.8,673.4],[-461.6,673.2],[-465.6,673],[-469.6,672.8],[-471.4,672.7]])},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)}

@@ -72,7 +72,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'brw-car',name:'green car',colour:'#15803d',speed:8,path:pts(BRW_CAR)},
     // Waiting at the Belton Road zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[848.1,79.1],[855.3,87.5]])},
-    {id:'return-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(LEAVE_CAR.slice(41))}
+    {id:'return-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LEAVE_CAR.slice(41))}
   ],
   challenges:[
     {

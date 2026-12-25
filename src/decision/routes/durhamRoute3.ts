@@ -69,7 +69,7 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       path:pts([[-80.8,-1829.5],[-79.1,-1827.8],[-77.3,-1826],[-75.5,-1824.2],[-73.8,-1822.5]])},
     // Behind the car along Quarry Heads Lane, past it at the kerb, and on.
     {id:'move-off-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(MOVE_OFF_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(EMERGE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(EMERGE_CAR)},
     {id:'cock-car',name:'red car',colour:'#b91c1c',speed:11,path:pts(COCK_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:11,path:pts(ONCOMING_CAR)}
   ],

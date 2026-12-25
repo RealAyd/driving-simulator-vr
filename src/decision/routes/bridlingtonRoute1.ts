@@ -51,7 +51,7 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'bessingby-ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(BESSINGBY_RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'quay-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(QUAY_CAR)},
+    {id:'quay-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(QUAY_CAR)},
     {id:'quay-road-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(QUAY_ROAD_CROSSING_PEDESTRIAN)},
     {id:'bessingby-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BESSINGBY_PEDESTRIAN)},
     {id:'enterprise-car',name:'black car',colour:'#1f2328',speed:10,path:pts(ENTERPRISE_CAR)}

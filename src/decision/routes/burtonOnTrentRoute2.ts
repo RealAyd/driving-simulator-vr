@@ -75,7 +75,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
     {id:'park-cyclist',name:'cyclist',colour:'#15803d',speed:5.5,kind:'cyclist',path:pts(PARK_CYCLIST)},
     {id:'yard-car',name:'grey car',colour:'#6b7280',speed:6,path:pts(YARD_CAR)},
     {id:'mini-cyclist',name:'cyclist',colour:'#f59e0b',speed:5,kind:'cyclist',path:pts(MINI_CYCLIST)},
-    {id:'pass-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(PASS_CAR)},
+    {id:'pass-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PASS_CAR)},
     {id:'main-car',name:'red car',colour:'#dc2626',speed:9,path:pts(MAIN_CAR)},
     // On the signal crossing over Wellington Road's northbound carriageway at First Avenue, from the middle to the far side.
     {id:'first-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-425.7,9.9],[-427.6,9.4],[-429.6,8.9],[-430.5,8.6],[-431.5,8.4],[-433.4,7.9],[-435.4,7.4],[-437.3,7.0]])},

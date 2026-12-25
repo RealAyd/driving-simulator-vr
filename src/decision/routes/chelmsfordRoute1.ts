@@ -65,7 +65,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Crossing the end of Cromar Way, right to left, still on the crossing as the lights turn green.
     {id:'cromar-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-767.3,-157.7],[-774.7,-148.3]])},
     {id:'britvic-car',name:'orange car',colour:'#cc5a14',speed:10,path:pts(BRITVIC_CAR)},
-    {id:'moulsham-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(MOULSHAM_CAR)},
+    {id:'moulsham-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(MOULSHAM_CAR)},
     // Behind the car into Hamlet Road, past it at the kerb, and right into Upper Roman Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'hamlet-car',name:'grey car',colour:'#555b63',speed:10,path:pts(HAMLET_CAR)},

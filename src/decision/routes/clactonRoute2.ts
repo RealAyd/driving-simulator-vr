@@ -65,7 +65,7 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ring-car',name:'green car',colour:'#16a34a',speed:8,path:pts(RING_CAR)},
     {id:'mini-car',name:'red car',colour:'#dc2626',speed:8,path:pts(MINI_CAR)},
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts(ZEBRA_PEDESTRIAN)},
-    {id:'alton-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(ALTON_CAR)},
+    {id:'alton-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ALTON_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'carnarvon-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CARNARVON_CAR)}
   ],
