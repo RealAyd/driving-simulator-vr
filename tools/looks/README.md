@@ -100,7 +100,7 @@ The wide lens leans people and houses outwards at the edges, and makes a car's n
 | Mark | Look, because |
 | --- | --- |
 | `learner-middle`, `learner-kerb`, `learner-hatching`, `learner-off-road` | Said "(passing a parked car)" where one is near: right if it is beside the car, wrong at a give way line with it far behind. A road with no middle line painted counts too |
-| `learner-past-line`, `learner-short` | Over 0.3 m past the painted line, or over 3 m short |
+| `learner-past-line`, `learner-short` | Over 0.3 m past the painted line, or over 1.5 m short |
 | `still-crossing` | The answer is to go, and the one waited for is still on the road |
 | `subject-hidden`, `subject-out`, `subject-under-panel`, `subject-small`, `subject-missing`, `learner-under-panel` | Hidden is told from houses, trees and vehicles, not from signs and posts: those only the eye finds |
 | `faces-road` | Someone in the crowd facing a road less than 6 m ahead with no crossing. The commonest, one cause: list the places, no more |
@@ -113,6 +113,7 @@ The wide lens leans people and houses outwards at the edges, and makes a car's n
 ```sh
 node tools/looks/frames.mjs all --part 1/3 --json <file>   # and 2/3, 3/3: about 10 minutes side by side, 2 GB each
 node tools/looks/frames.mjs morden-london-1 --screen side  # one route, the phone on its side only
+node tools/looks/frames.mjs all --drive --part 1/3 --keep <kept>   # as whole drives come to each question: who is where then, not as written (an hour)
 node tools/centres/on_foot.mjs --check                     # the words of an answer still agree with where the person is
 node tools/centres/ground_look.mjs [scene ids]            # parked cars in one another, fields the colour of brick
 CLEAR=<route ids> OUT=clear.jsonl npx vitest run tests/unit/decisionClear.test.ts   # who is still coming at a "go", and (TRAFFIC=30) everyday cars of the colour asked about

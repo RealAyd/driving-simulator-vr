@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Thornbury Street, at the edge of Leeds Road.'}},
   'rushton-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-193.3,-138.3)},when:{actor:'leeds-road-cyclist',at:p(-177.5,-159.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Leeds Road to turn right into Lower Rushton Road.'}},
-  'dick-lane-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(6.7,208.4)},when:{actor:'dick-lane-north-car',at:p(-1.5,239.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'dick-lane-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(7.2,206.8)},when:{actor:'dick-lane-north-car',at:p(-1.5,239.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lower Rushton Road, at the edge of Dick Lane.'}}
 };
 
@@ -382,8 +382,8 @@ export const BRADFORD_THORNBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:10,z:216,radius:20},{x:-6,z:250,radius:16},{x:22,z:188,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-6.1,184.6)},frame:{yaw:0,pitch:22},state:'On Lower Rushton Road, Dick Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(6.7,208.4)},when:{actor:'dick-lane-north-car',at:p(-1.5,239.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(6.7,208.4)},when:{actor:'dick-lane-north-car',at:p(20.2,189.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(7.2,206.8)},when:{actor:'dick-lane-north-car',at:p(-1.5,239.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(7.2,206.8)},when:{actor:'dick-lane-north-car',at:p(20.2,189.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

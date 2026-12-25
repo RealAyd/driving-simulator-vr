@@ -5,10 +5,9 @@ import {decisionPath} from '../../src/decision/plan';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 import {withPassedTraffic} from '../../src/decision/passing';
 import type {DecisionRoute} from '../../src/decision/route';
-import {withStops} from '../../src/decision/stopLines';
 import {BACK_TO_CENTRE,JAM_AFTER,TO_NEXT} from '../../src/decision/runner';
 import {routesWanted} from './routesWanted';
-import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {asDriven as asTheApp,drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
 /**
  * Any centre's decision routes, checked and driven headless as the pilots were: the authoring rules, the planned way
@@ -30,7 +29,7 @@ const ROUTES:DecisionRoute[]=routesWanted(env('ROUTES'),centre).map(r=>PASSED?wi
 const driven=new Map<string,Promise<DecisionRoute>>();
 const asDriven=(r:DecisionRoute)=>{
   let v=driven.get(r.id);
-  if(!v){v=PASSED?Promise.resolve(r):loadScene(r).then(({place,keepClear})=>{const path=decisionPath(place,r,keepClear);return withPassedTraffic(withStops(place,r,path),()=>1,path)});driven.set(r.id,v)}
+  if(!v){v=PASSED?Promise.resolve(r):asTheApp(r);driven.set(r.id,v)}
   return v;
 };
 
