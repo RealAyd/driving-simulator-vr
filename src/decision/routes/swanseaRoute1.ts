@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the test centre\'s road, at the edge of Langdon Road.'}},
   'langdon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(956.0,-120.4)},when:{actor:'langdon-roundabout-car',at:p(979.9,-118.9)},frame:{yaw:-35,pitch:40,shift:-2},
     state:'At the give way line of the roundabout.'}},
-  'fabian-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-40.4,-287.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'fabian-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-40,-287.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Fabian Way. They are red.'}},
   'kings-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-538.8,-288.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Fabian Way. They are red.'}},
@@ -49,7 +49,7 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Swansea: Langdon Road and Fabian Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:653,z:-35.3,headingDeg:33},
   through:pts([[748,-61.6],[891,-90.6],[182,-300],[-412,-288],[-570,-213],[-312,-174.6],[11,-154.6],[397,-136.6],[598,-121],[660,-42]]),
-  shifts:[{from:p(956.3,-121.5),to:p(958.8,-124.5),left:-0.3},{from:p(35.4,-153.6),to:p(60.4,-152.6),left:0.5},{from:p(120.6,-305.0),to:p(-66.1,-279.1),left:-1.2},{from:p(112.7,-304.0),to:p(-78.0,-277.4),left:-1.2},{from:p(104.7,-303.7),to:p(-89.8,-275.3),left:-1.2}],
+  shifts:[{from:p(956.3,-121.5),to:p(958.8,-124.5),left:-0.3},{from:p(35.4,-153.6),to:p(60.4,-152.6),left:0.5}],
   actors:[
     {id:'langdon-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LANGDON_RIGHT_CAR)},
     {id:'langdon-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(LANGDON_ROUNDABOUT_CAR)},
@@ -195,7 +195,7 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-154.6,-265.2),
       quiet:[{x:-99,z:-285,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-40.4,-287.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Fabian Way.'},
+        approach:{pause:{kind:'moving',at:p(-40,-287.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Fabian Way.'},
         line:{pause:{kind:'stop',at:p(-60.9,-283.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-60.9,-283.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
