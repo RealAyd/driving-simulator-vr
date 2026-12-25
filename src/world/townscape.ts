@@ -485,6 +485,9 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
     if(here>=CARS_A_SQUARE)continue;
     count.set(key,here+1);
     const h=hash(`park-car-${s.x.toFixed(1)},${s.z.toFixed(1)}`),model=models[h%models.length]!,size=parkedSize(CAR_MODELS[model]),heading=s.heading+(h%3===0?Math.PI:0);
+    // (Its corners too: a space mapped up to a wall is no place for a long car.)
+    const f={x:Math.sin(heading)*size.length/2,z:-Math.cos(heading)*size.length/2},r={x:-f.z*size.width/size.length,z:f.x*size.width/size.length};
+    if([-1,0,1].some(i=>[-1,1].some(j=>inBuilding({x:s.x+f.x*j+r.x*i,z:s.z+f.z*j+r.z*i},0))))continue;
     out.cars.push({id:`park-car-${i}`,model,colour:PARKED_CAR_COLOURS[(h>>>5)%PARKED_CAR_COLOURS.length]!,x:s.x,z:s.z,heading,y:-.004});
     out.colliders.push({id:`park-car-${i}`,kind:'parked-vehicle',position:{x:s.x,z:s.z},headingDeg:heading*180/Math.PI,size:{width:size.width*.9,depth:size.length,height:size.height},occludes:true,shape:'box'});
   }
@@ -561,6 +564,8 @@ function parkAtKerbs(location:Location,out:StreetLayout):void{
         // A side road joins here (its carriageway at the kerb, or just ahead or behind): keep the mouth clear.
         if([p,...ends].some(q=>{const k=kerbOf(q);return onOtherCarriageway(location,k.x,k.z,road.id,6)}))continue;
         if(location.crossings.some(x=>x.roadId===road.id&&Math.abs(x.along-along)<(x.kind==='zebra'?x.zigzagMarks*2+8:14)))continue;
+        // (Nor at traffic lights: their line, and where people cross beyond it, are not always a crossing of the place's own.)
+        if(location.signals.some(g=>g.stops.some(q=>q.roadId===road.id&&Math.abs(q.along-along)<14)))continue;
         if(out.town?.busStops.some(b=>Math.hypot(b.x-c.x,b.z-c.z)<22))continue;
         if(out.lamps.some(l=>Math.hypot(l.x-c.x,l.z-c.z)<size.length/2+.3))continue;
         if(Math.hypot(c.x-sp.x,c.z-sp.z)<30)continue;

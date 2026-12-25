@@ -1,3 +1,4 @@
+import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
 import {withPassedTraffic} from '../decision/passing';
 import {withStops} from '../decision/stopLines';
@@ -25,7 +26,7 @@ import {busVisual,cyclistVisual,deliveryCyclistVisual,motorbikeVisual,pedestrian
 import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
 import {preloadPhotos} from '../world/photoTextures';
 import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
-import {Bus,BUS_SIZE} from '../actors/bus';
+import {Bus,BUS_SIZE,BUS_TALL} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
@@ -81,14 +82,14 @@ import {MovingOffAssessor} from '../assessment/movingOff';
 import {CAR_MODELS,CarModel,PROP_ASSETS,PropLibrary,bakeParkedCars,loadCarModels,type ParkedCar} from '../assets/models';
 import {addLPlates} from '../cockpit/lPlates';
 import {learnerCarModel,roadUserCarModels,useVehicleSet,vehicleCredit} from '../assets/carSpecs';
-import {BUS_MODELS,DEFAULT_PAINT,LEARNER_PAINT,PANEL_VAN,PARKED_CAR_COLOURS,VAN_PAINT,parkedSize,type CarModelId} from '../assets/carSpecs';
+import {BUS_MODELS,DEFAULT_PAINT,LEARNER_PAINT,PANEL_VAN,PARKED_CAR_COLOURS,VAN_PAINT,fewerParked,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
 import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
-import {sweepFor,sweepPlan,type SweepUser} from '../cockpit/lookAround';
+import {lookDone,sweepFor,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
-import {DriverHead} from '../cockpit/seat';
+import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
 import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
 import {BodyMotion} from '../cockpit/bodyMotion';
@@ -211,11 +212,6 @@ const QUESTION_TOP=60;
 const FORWARD_GLANCE=degToRad(11);
 /** While a mirror view is selected the view narrows, like focusing on the glass (door mirrors are smaller). */
 const MIRROR_FOCUS_FOV={interior:degToRad(50),door:degToRad(40)};
-/**
- * Vehicle-local points the shoulder checks look towards: sideways and back
- * (about 110°), the area beside the car that the door mirrors do not cover.
- */
-const SHOULDER_POINTS={left:{x:-1.8,y:1.1,z:.9},right:{x:2.4,y:1.1,z:.9}};
 /** Recorded voices (tools/voice/make_voice.mjs): the instructor (Sonia) and the examiner (Ryan). */
 const INSTRUCTOR_CLIPS='voice/',EXAMINER_CLIPS='voice/examiner/';
 
@@ -442,10 +438,16 @@ export async function boot():Promise<void>{
     settleStart(l);
     return {position:{x:l.spawn.position.x,y:0,z:l.spawn.position.z},heading:degToRad(l.spawn.headingDeg)};
   };
+  /** What each place was last opened for (the scenario set driven there, or its map), and what the streets standing were built for:
+   * every set of a test centre has the same place id, and each has streets, signs and parked cars of its own. */
+  const openedFor=new Map<string,unknown>();
+  let builtFor:unknown=place.id,builds=0;
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
   function* locationStages(id:string):Generator<[number,string]>{
-    // (The place itself, not its id: every set of a test centre has the same one, and each opens with its own streets.)
-    if(place===locations.get(id))return;
+    const wanted=openedFor.get(id)??id;
+    // (The same again, as after "Try again": the streets stand.)
+    if(place.id===id&&builtFor===wanted){locations.set(id,place);return}
+    builtFor='';
     yield [3,'Clearing away the last place'];
     scenery=[];streets=null;placedAt=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
@@ -465,6 +467,7 @@ export async function boot():Promise<void>{
     vehicle.setSpawn(spawnOf(place));
     hud.setStatus(`${place.name} · ${place.fidelity} layout · ${quality.id} quality`);
     showCredit();
+    builtFor=wanted;builds++;
     yield [100,'Ready'];
   }
   const useLocation=(id:string)=>{for(const _ of locationStages(id)){/* all at once */}};
@@ -529,7 +532,7 @@ export async function boot():Promise<void>{
     const parked:ParkedCar[]=[
       ...place.blocks.filter(b=>b.vehicleModel&&b.vehicleModel in CAR_MODELS).map(b=>({model:b.vehicleModel as CarModelId,colour:b.colour??DEFAULT_PAINT,x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg)})),
       // (On a phone, every other car of a car park.)
-      ...(layout?.cars??[]).filter((c,i)=>!phone||i%2===0||!c.id.startsWith('park-car')).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading}))
+      ...(phone?fewerParked(layout?.cars??[]):layout?.cars??[]).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading}))
     ];
     parkedList=parked.map(c=>({model:c.model,colour:c.colour,x:c.x,z:c.z}));
     const vans=place.blocks.filter(b=>b.vehicleModel===PANEL_VAN.id).map(b=>({x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg),width:b.size.width,length:b.size.depth,height:b.size.height,colour:b.colour??VAN_PAINT}));
@@ -824,9 +827,7 @@ export async function boot():Promise<void>{
 
   const camera=new FreeCamera('driver-camera',Vector3.Zero(),scene);
   camera.inputs.clear();
-  // (No nearer than it has to be: from 5 cm, what lies 2 cm in front of a wall, a window, could not be told from the wall
-  // 60 m off, and came and went. Nothing of the car is nearer the eye than this.)
-  camera.minZ=.15;
+  camera.minZ=nearPlane(false);
   camera.maxZ=3000;
   // (Its up is worked out every frame. Otherwise Babylon does so only when the roll changes: after the seat's view, which
   // leans with the car, the view from behind kept the up of that moment, and leaned over once the car had turned a corner.)
@@ -937,7 +938,14 @@ export async function boot():Promise<void>{
       holdView(view,'touch');
       // (Who is there, said while the head holds on them.)
       if(st.sees){seen.push(st.sees.id);byId('hud-view-label').textContent=st.line!}
-      sweepTimer=window.setTimeout(()=>step(i+1),st.seconds*1000/simRate());
+      const from=clock.time;
+      const next=()=>{
+        // (A headset turns by the learner's own head: only the time counts.)
+        const rested=xr.active||viewer.active?Infinity:observation.rested(view);
+        if(session.state!=='running'||lookDone(clock.time-from,st,rested))step(i+1);
+        else sweepTimer=window.setTimeout(next,30);
+      };
+      sweepTimer=window.setTimeout(next,st.seconds*1000/simRate());
     };
     step(0);
   };
@@ -2866,6 +2874,8 @@ export async function boot():Promise<void>{
         closeRoadEnds(l,waysOf(routes),b.sea?.land);
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
         locations.set(l.id,l);
+        // (Staged for no set, as the picture tools do: always built.)
+        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene,request.lat,request.lon])));
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
         scenarios.set(lessonScenario.id,lessonScenario);
@@ -3203,6 +3213,7 @@ export async function boot():Promise<void>{
   /** `keep`: back from a look round, as the learner left it (their own swing round kept). */
   const setBehind=(on:boolean,keep=false)=>{
     behind=on;
+    camera.minZ=nearPlane(on);
     if(on){bayFraming.reset();if(!keep){orbit.yaw=0;orbit.pitch=bayDrill()?BAY_PITCH:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)}}
     behindButton.setAttribute('aria-pressed',String(on));
     document.body.classList.toggle('behind',on);
@@ -3316,7 +3327,8 @@ export async function boot():Promise<void>{
     else free.right=2*panel.left/w-1;
     // (And who and what stands about: people, the cars parked and passing, the route's own.)
     const standing=[...crowd.map(p=>({...personPose(p,clock.time),halfWidth:.25,halfLength:.25,height:1.75})),...kerbCars.map(c=>({...c,height:1.5})),
-      ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:c.kind==='bus'?3.1:1.6})),
+      ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:c.kind==='bus'?BUS_TALL:1.6})),
+      ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL})),
       ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:1.65}))];
     const seen=fromCar(vehicle.state,s,[...tall,...lightsInTheWay(lightPoles),...inTheWay(standing)]);
     return frameQuestion(frame,seen.subject,free,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},seen.tall);
@@ -3572,7 +3584,7 @@ export async function boot():Promise<void>{
     const centre=TEST_CENTRES.find(t=>t.name===set.centre);
     if(centre)void followWeather({lat:centre.lat,lon:centre.lon});
     // (No label: the scene's own name, which the pack is checked against.)
-    const id=await openArea({label:'',lat:0,lon:0,scene:set.scene,testCentre:true,stage});
+    const id=await openArea({label:'',lat:0,lon:0,scene:set.scene,testCentre:true,stage,set:set.id});
     const route=id?await fetched:null;
     // (The start button as the Driving Practice app words it.)
     if(id&&id===place.id){lastPreview.set(set.centre,set.id);renderDashboard()}
@@ -3943,6 +3955,8 @@ export async function boot():Promise<void>{
       /** The step being asked: its choices and the model answer's next action. */
       step:decisionPanel.step,
       records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,
+    /** How many times streets have been built in this visit. */
+    builds:()=>builds,
     openScene:(id:string,label:string,stage?:{actors:unknown[]})=>/^[a-z0-9-]+$/.test(id)?openArea({label,lat:0,lon:0,scene:id,...(stage?{stage}:{})}):Promise.resolve(),
     /** Diagnostics (films, tools/video): one of the road manoeuvres on its own, on the streets of a place already opened (its id). */
     openManoeuvre:(kind:ManoeuvreKind,on:string)=>{const i=CHAPTERS.flatMap(c=>c.items).find(x=>x.kind==='manoeuvre'&&x.manoeuvre===kind);return i&&EXERCISES[on]?openItem(i,'',on):Promise.resolve()},

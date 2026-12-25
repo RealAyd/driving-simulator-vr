@@ -32,7 +32,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;void R
 const BEFORE:Record<string,BeforeMerge>={
   'yard-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-17.5,6.2)},when:{actor:'hermon-car',at:p(2.3,-21.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre\'s way out, at the edge of Hermon Hill.'}},
-  'high-street-zebra':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(191.6,340.9)},when:{actor:'crossing-pedestrian',at:p(213.2,365.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'high-street-zebra':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(191.6,340.9)},when:{actor:'crossing-pedestrian',at:p(209.3,368.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On High Street, the zebra crossing just ahead.'}},
   'spratt-hall-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(152.9,622.8)},when:{actor:'oncoming-car',at:p(113.6,640.3)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting to turn right into Spratt Hall Road.'}},
@@ -433,7 +433,7 @@ export const WANSTEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-425.8,281.9),
       quiet:[{x:-435,z:321,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-437.5,372.7)},when:{actor:'stepping-pedestrian',at:p(-436.7,320.6)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-437.3,365.7)},when:{actor:'stepping-pedestrian',at:p(-435.3,320.8)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Hollybush Hill.'},
         held:{pause:{kind:'stop',at:p(-436.3,336.2)},when:{actor:'stepping-pedestrian',at:p(-429.8,321.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

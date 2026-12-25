@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the black car is in view coming round only from there.)
   'castle-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(707.22,588.22)},when:{actor:'ring-car',at:p(692.5,603.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Castle Lane roundabout.'}},
-  'station-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-287.09,914.88)},when:{actor:'zebra-pedestrian',at:p(-302.1,884.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'station-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-287.09,914.88)},when:{actor:'zebra-pedestrian',at:p(-299.3,883.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Station Drive, the zebra crossing just ahead.'}},
   // (At the line: the houses on the corner hide Barn Lane to the right until there.)
   'barn-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(127.88,-284.9)},when:{actor:'barn-car',at:p(152.8,-290.4)},frame:{yaw:-60,pitch:40,shift:-4},
