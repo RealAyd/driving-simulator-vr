@@ -290,7 +290,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-754,z:-1025,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-840.7,-1014.1)},frame:{yaw:15,pitch:28},state:'On Melbourne Avenue, Pines Road ahead on the left, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(-840.7,-1014.1)},frame:{yaw:15,pitch:28},state:'On Melbourne Avenue, Pines Road ahead on the right, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(-745.3,-1025.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -309,7 +309,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are turning right: to pull in on the left, signal left.'}},
             {kind:'before',id:'signal-junction',action:'signal-left',needs:['stop-past-junction','stop-at-junction'],any:true,fault:{level:'minor',heading:'Signals - timed',title:'Signal could be misread',
-              message:'With Pines Road just ahead on the left, a left signal given now looks like a turn into it. Choose your place first, then signal once past the junction.'}}
+              message:'A signal given before Pines Road tells the grey car you are stopping sooner than you are. Choose your place first, then signal once past the junction.'}}
           ],
           accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
           next:{then:'stopped'},

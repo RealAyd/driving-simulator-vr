@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'hilltown-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(448.8,-377.6)},when:{actor:'hilltown-roundabout-car',at:p(449.2,-351.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hilltown-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(449.8,-379)},when:{actor:'hilltown-roundabout-car',at:p(449.2,-351.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'crieve-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(856.3,-68.2)},when:{actor:'crieve-turn-car',at:p(879.2,-33.5)},frame:{yaw:-10,pitch:40,shift:-4},
+  'crieve-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(857.2,-69.2)},when:{actor:'crieve-turn-car',at:p(879.2,-33.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Crieve Road.'}},
   'crieve-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(533.1,68.4)},when:{actor:'crieve-roundabout-car',at:p(521.9,45.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'talbot-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-846.1,475.8)},when:{actor:'talbot-right-car',at:p(-825.4,449.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'talbot-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-846.8,477)},when:{actor:'talbot-right-car',at:p(-825.4,449.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Talbot Street, at the edge of Windsor Hill.'}},
   'rathfriland-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-338.2,-70.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Rathfriland Road. They are red.'}}
@@ -68,8 +68,8 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:463,z:-367,radius:16},{x:434,z:-388,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(425.8,-393.6)},frame:{yaw:0,pitch:22},state:'On Rathfriland Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(448.8,-377.6)},when:{actor:'hilltown-roundabout-car',at:p(449.2,-351.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(448.8,-377.6)},when:{actor:'hilltown-roundabout-car',at:p(470.2,-384.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(449.8,-379)},when:{actor:'hilltown-roundabout-car',at:p(449.2,-351.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(449.8,-379)},when:{actor:'hilltown-roundabout-car',at:p(470.2,-384.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -133,9 +133,9 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:856,z:-68,radius:14},{x:879,z:-34,radius:22},{x:795,z:-118,radius:16},{x:850,z:-55,radius:28}],
       place:{
         approach:{pause:{kind:'moving',at:p(828.6,-92.3)},frame:{yaw:0,pitch:20},state:'On the B8.'},
-        centre:{pause:{kind:'stop',at:p(856.3,-68.2)},when:{actor:'crieve-turn-car',at:p(879.2,-33.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(857.2,-69.2)},when:{actor:'crieve-turn-car',at:p(879.2,-33.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Crieve Road.'},
-        clear:{pause:{kind:'stop',at:p(856.3,-68.2)},when:{actor:'crieve-turn-car',at:p(842.8,-77.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(857.2,-69.2)},when:{actor:'crieve-turn-car',at:p(842.8,-77.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -415,8 +415,8 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-846,z:476,radius:18},{x:-825,z:449,radius:14},{x:-757,z:521,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-829.8,483.5)},frame:{yaw:0,pitch:22},state:'On Talbot Street, Windsor Hill ahead.'},
-        line:{pause:{kind:'stop',at:p(-846.1,475.8)},when:{actor:'talbot-right-car',at:p(-825.4,449.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-846.1,475.8)},when:{actor:'talbot-right-car',at:p(-871.2,476.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-846.8,477)},when:{actor:'talbot-right-car',at:p(-825.4,449.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-846.8,477)},when:{actor:'talbot-right-car',at:p(-871.2,476.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

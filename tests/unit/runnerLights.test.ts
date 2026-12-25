@@ -95,4 +95,19 @@ describe('what the question says is what is there',()=>{
     const seen=asked(route,()=>({x:400,z:400,heading:0,speed:0}),t=>{gone+=(t-last)*(walker.pace??1.3);last=t;return walker});
     expect(seen.map(x=>x.stage)).toEqual([line.id]);
   });
+  it('the car it waits for behind red lights, itself stopped at red across from it, is let through: they do not both stand there for good (Knaresborough 1, the Grimbald Bridge lights)',()=>{
+    const bridge=ALL_ROUTES.find(r=>r.id==='knaresborough-1')!,c=bridge.challenges.find(x=>x.id==='grimbald-bridge-lights')!,last=c.stages.at(-1)!,path=[{x:3,z:-260},{x:3,z:-100}];
+    const def={...bridge.actors.find(a=>a.id==='bridge-car')!,path},line={x:3,z:-209},own=at(-200);
+    const route:DecisionRoute={...bridge,start:{x:0,z:0,headingDeg:0},actors:[def],shifts:[],challenges:[{...c,lights:own,stages:[last],place:{[last.id]:{...c.place[last.id]!,pause:{kind:'stop',at:at(-197)},when:{actor:def.id,at:{x:3,z:-180}}}},instructAt:at(-90),endAt:at(-260),quiet:[],starts:[]}]};
+    let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},gone=47,asked=false,green:'own'|'theirs'|null=null;
+    const theirs={started:true,present:true,pace:null as number|null,path,setTiming:()=>{},reset:()=>{},get travelled(){return gone},get speed(){return gone<51&&green!=='theirs'?0:def.speed},get pose(){return {position:{x:3,y:0,z:-260+gone},heading:Math.PI}}};
+    const runner=new DecisionRunner(route,Array.from({length:41},(_,i)=>at(-10*i)),LEARNER_CAR,{car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:0}),actor:()=>theirs,
+      signals:()=>[{lane:own,heading:0,group:'bridge',state:green==='own'?'green':'red'},{lane:line,heading:Math.PI,group:'bridge',state:green==='theirs'?'green':'red'}],
+      holdLights:(p:{x:number;z:number}|null,aspect:string)=>{green=!p||aspect==='red'?null:p.z===own.z?'own':'theirs'},
+      setSignal:()=>{},say:()=>{},freeze:()=>{},finished:()=>{},paused:(q:unknown)=>{if(q)asked=true}} as unknown as RunnerScene);
+    runner.begin(null);
+    for(let t=0;t<90&&!asked;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();gone+=theirs.speed/60;if(car.speed>.1)expect(green).not.toBe('theirs')}
+    expect(asked).toBe(true);
+    expect(gone).toBeGreaterThan(75);
+  });
 });

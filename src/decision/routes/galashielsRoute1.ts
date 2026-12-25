@@ -208,12 +208,12 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       quiet:[{x:-242,z:-49,radius:16},{x:-245,z:-24,radius:14},{x:-218,z:-49,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(-241.4,-38.1)},
+          pause:{kind:'stop',at:p(-242.7,-38.5)},
           when:{actor:'paton-roundabout-car',at:p(-217.8,-49)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Paton Street Roundabout.'
         },
-        clear:{pause:{kind:'stop',at:p(-241.4,-38.1)},when:{actor:'paton-roundabout-car',at:p(-257.3,-63.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-242.7,-38.5)},when:{actor:'paton-roundabout-car',at:p(-257.3,-63.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -363,13 +363,13 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       quiet:[{x:-239,z:-368,radius:16},{x:-232,z:-335,radius:14},{x:-214,z:-359,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(-235.1,-349.0)},
+          pause:{kind:'stop',at:p(-232.5,-349)},
           when:{actor:'station-brae-roundabout-car',at:p(-213.6,-359.3)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Station Brae Roundabout.'
         },
         clear:{
-          pause:{kind:'stop',at:p(-235.1,-349.0)},
+          pause:{kind:'stop',at:p(-232.5,-349)},
           when:{actor:'station-brae-roundabout-car',at:p(-238.8,-378.6)},
           frame:{yaw:-10,pitch:28},
           state:'Still at the give way line.'
@@ -964,7 +964,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       endAt:p(32.1,26.1),
       quiet:[{x:78,z:52,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(110.3,70.4)},when:{actor:'currie-pedestrian',at:p(74.6,42.6)},frame:{yaw:0,pitch:28,shift:-4},state:'On Currie Road.'},
+        approach:{pause:{kind:'moving',at:p(109.3,71.9)},when:{actor:'currie-pedestrian',at:p(74.6,42.6)},frame:{yaw:0,pitch:28,shift:-4},state:'On Currie Road.'},
         held:{
           pause:{kind:'stop',at:p(84.4,55.3)},
           when:{actor:'currie-pedestrian',at:p(68.4,52.8)},

@@ -429,8 +429,8 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-333,z:281,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-375.2,221.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Private Road No. 1.'},
-        line:{pause:{kind:'stop',at:p(-364.8,239.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-364.8,239.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-363.4,238.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-363.4,238.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

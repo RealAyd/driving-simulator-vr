@@ -33,7 +33,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the road users the decisions wait for are set going as the car comes to its stop, so traffic on the
   // way cannot make them early.)
-  'lea-village-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-798.1,-258.4)},when:{actor:'ring-car',at:p(-801.5,-283.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'lea-village-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-798.7,-257.1)},when:{actor:'ring-car',at:p(-801.5,-283.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Lea Village roundabout.'}},
   'kitts-green-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-207.4,-300.2)},lights:'red',when:{actor:'lights-pedestrian',at:p(-164.7,-277.2)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Kitts Green Road, the East Meadway lights ahead. They are red.'}},
@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'cooks-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(706.9,-497.6)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Tile Cross Road. The lights are green.'}},
   // (At the line: the houses on the corner hide St Giles Road to the right until there.)
-  'shirestone-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(264.7,-14.9)},when:{actor:'st-giles-car',at:p(232.7,-25.4)},frame:{yaw:-70,pitch:40,shift:-4},
+  'shirestone-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(267,-13.4)},when:{actor:'st-giles-car',at:p(232.7,-25.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Shirestone Road.'}},
   'meadway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-700,-75.2)},when:{actor:'ring-car-2',at:p(-727,-73.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Meadway roundabout.'}}
@@ -73,7 +73,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
     // (Each paced to reach its point as the car reaches the line, as a driver easing up to it would.)
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // Across Kitts Green Road at the East Meadway lights, from the kerb on the car's left, on the red.
-    {id:'lights-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-163.7,-278.9],[-168.6,-270.7]])},
+    {id:'lights-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-163.7,-278.9],[-168.6,-270.7],[-170.1,-268.2]])},
     // On the crossing on East Meadway, from the kerb on the car's left, across in front of it.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[79,-345.4],[81,-334.6]])},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
@@ -96,8 +96,8 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:-800,z:-259,radius:12},{x:-806,z:-280,radius:12},{x:-760,z:-318,radius:30},{x:-830,z:-260,radius:10}],
       place:{
         approach:{pause:{kind:'moving',at:p(-766.8,-243)},frame:{yaw:0,pitch:22},state:'Approaching the Lea Village roundabout.'},
-        line:{pause:{kind:'stop',at:p(-798.1,-258.4)},when:{actor:'ring-car',at:p(-801.5,-283.5)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-798.1,-258.4)},when:{actor:'ring-car',at:p(-819.7,-252.5)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-798.7,-257.1)},when:{actor:'ring-car',at:p(-801.5,-283.5)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-798.7,-257.1)},when:{actor:'ring-car',at:p(-819.7,-252.5)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -210,7 +210,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
           neutral:['look-right'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before turning',
-              message:'Green means go only if the way is clear. Look left along the crossing and into East Meadway before you turn: someone may be late across.'}},
+              message:'Green means go only if the way is clear. Look left and into East Meadway before you turn: someone may be late across.'}},
             {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror',
               message:'Check the left mirror before you turn left: a cyclist can come up on your left while you wait at the lights.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
@@ -218,7 +218,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
           ],
           accepted:[['mirror-left','look-left','go'],['look-left','mirror-left','go'],['look-right','mirror-left','look-left','go']],
           next:{go:'done'},
-          explain:'Left mirror and a look left along the crossing, then go: the lights were green and the pedestrian was across.'
+          explain:'Left mirror and a look left, then go: the lights were green and the pedestrian was across.'
         }
       ]
     },
@@ -373,8 +373,8 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:262,z:-8,radius:18},{x:222,z:-32,radius:26},{x:300,z:20,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(286.2,-45)},frame:{yaw:0,pitch:22},state:'Approaching the end of Shirestone Road.'},
-        line:{pause:{kind:'stop',at:p(264.7,-14.9)},when:{actor:'st-giles-car',at:p(232.7,-25.4)},frame:{yaw:-80,pitch:26},state:'At the end of Shirestone Road.'},
-        clear:{pause:{kind:'stop',at:p(264.7,-14.9)},when:{actor:'st-giles-car',at:p(280.8,5.3)},frame:{yaw:-40,pitch:26},state:'Still at the end of Shirestone Road.'}
+        line:{pause:{kind:'stop',at:p(267,-13.4)},when:{actor:'st-giles-car',at:p(232.7,-25.4)},frame:{yaw:-80,pitch:26},state:'At the end of Shirestone Road.'},
+        clear:{pause:{kind:'stop',at:p(267,-13.4)},when:{actor:'st-giles-car',at:p(280.8,5.3)},frame:{yaw:-40,pitch:26},state:'Still at the end of Shirestone Road.'}
       },
       stages:[
         {

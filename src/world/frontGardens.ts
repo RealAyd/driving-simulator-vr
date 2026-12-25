@@ -1,5 +1,5 @@
 import {headingFromDirection,type Location,type Road,type Vec2} from '../contracts';
-import {insidePolygon,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {insidePolygon,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt,partsOf} from './roadGeometry';
 import {homeUnits} from './houseModels';
 import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,parkedSize} from '../assets/carSpecs';
 import type {BoundaryKind,StreetLayout} from './streetscape';
@@ -140,7 +140,8 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       if(s1-s0<.5)return;
       const start=at(s0,edge(s0)-inset),end=at(s1,edge(s1)-inset),mid={x:(start.x+end.x)/2,z:(start.z+end.z)/2};
       if(![start,mid,end].every(free)||[start,mid,end].some(p=>mapped(p)||between(p)))return;
-      for(const [a,b] of withGateways(start,end,inWay)){
+      // (Nor across a street between those, its pavements too: a long row's front with a side road's end in it. Melton Mowbray, Jarvis Drive.)
+      for(const [a,b] of partsOf(start,end,p=>!surfaceAt(location,p.x,p.z)).flatMap(([p,q])=>withGateways(p,q,inWay))){
         out.strips.push({kind:style,a,b,height:HEIGHT[style],thickness:THICKNESS[style],y:t.y});
         out.colliders.push({id:`${t.id}-front-${out.strips.length}`,kind:'hedge',position:{x:(a.x+b.x)/2,z:(a.z+b.z)/2},headingDeg:headingFromDirection({x:b.x-a.x,z:b.z-a.z})*180/Math.PI,
           size:{width:THICKNESS[style],depth:Math.hypot(b.x-a.x,b.z-a.z),height:HEIGHT[style]},occludes:false,shape:'box'});

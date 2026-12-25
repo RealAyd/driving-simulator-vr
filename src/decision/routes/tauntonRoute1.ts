@@ -27,7 +27,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'crown-close-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(147.1,9.4)},when:{actor:'west-car',at:p(177.2,-0.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Crown Close, at the edge of Venture Way.'}},
-  'venture-way-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-157.2,231.5)},when:{actor:'south-car',at:p(-174.5,195.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'venture-way-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-156.8,233)},when:{actor:'south-car',at:p(-174.5,195.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line on Venture Way.'}},
   'priorswood-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-252.4,70.5)},when:{actor:'priorswood-left-pedestrian',at:p(-270.3,70.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Priorswood Road.'}},
@@ -131,8 +131,8 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-163,z:233,radius:22},{x:-173,z:200,radius:16},{x:-172,z:258,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-134.7,217.1)},frame:{yaw:0,pitch:22},state:'On Venture Way, the give way line ahead.'},
-        line:{pause:{kind:'stop',at:p(-157.2,231.5)},when:{actor:'south-car',at:p(-174.5,195.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-157.2,231.5)},when:{actor:'south-car',at:p(-172.0,258.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-156.8,233)},when:{actor:'south-car',at:p(-174.5,195.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-156.8,233)},when:{actor:'south-car',at:p(-172.0,258.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
