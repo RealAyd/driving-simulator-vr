@@ -7,6 +7,7 @@ import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import type {Subject} from './framing';
+import {colourOf,type ColourName} from '../actors/colourNames';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
 import type {RingLanes} from '../world/roundaboutLanes';
@@ -282,6 +283,11 @@ const CLEARING_SPEED=1;
 /** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
  * long as it drives now (seconds), its middle this near the way (metres), at more than this angle to it (radians). */
 const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=Math.PI/5;
+/** Traffic going away from the car and this far from it (metres) has driven off. */
+const DRIVEN_OFF=14;
+/** Longest wait at a line for those about to come across the car's way (seconds): kept back until now, they come one behind another
+ * (Aylesbury 2, Thame Road: for 9 s), and after CLEARING the next was at the car's nose. */
+const ACROSS_WAIT=25;
 /** At a roundabout's line the car's middle is no further than this from the edge of the ring (metres). */
 const AT_RING=12;
 
@@ -843,7 +849,7 @@ export class DecisionRunner{
     // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
-    if(pause.kind==='stop'&&(!place.when||go)&&this.clearing<CLEARING&&(this.trafficAhead(c,!!place.when)||go&&this.comesAcross())){this.clearing+=1/60;return}
+    if(pause.kind==='stop'&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when))){this.clearing+=1/60;return}
     this.clearing=0;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
@@ -861,7 +867,9 @@ export class DecisionRunner{
   private trafficAhead(c:ChallengeDef,moving=false):boolean{
     const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
     const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
-    return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&q.speed<CLEARING_SPEED)&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
+    // (Nor, with the road user it names gone by, one driving off and past the car's way: a street away by the time it had left the circle.)
+    const off=(q:{x:number;z:number;heading:number})=>{const dx=q.x-car.x,dz=q.z-car.z;return Math.hypot(dx,dz)>DRIVEN_OFF&&Math.sin(q.heading)*dx-Math.cos(q.heading)*dz>0};
+    return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&(q.speed<CLEARING_SPEED||off(q)))&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private clearing=0;
   /** Any traffic about to come across the car's way just ahead, one going by a junction kept clear too: "go: the blue car had gone
@@ -992,6 +1000,13 @@ export class DecisionRunner{
     // stream of it crossing in front of the car standing at the line.)
     if(this.ending)return [...this.nextJunctions(),...this.streamClear(),...this.wayAhead()];
     return [...this.inHand().flatMap(c=>c.quiet),...this.nextJunctions(),...this.wayOut()];
+  }
+
+  /** The colours the car's next decisions name a road user by: of the challenges in hand and the one to come. */
+  named():readonly ColourName[]{
+    if(this.phase==='finished'||this.ending)return [];
+    const next=this.route.challenges[this.challenge],asked=new Set([...(next?[next]:[]),...this.inHand()].flatMap(c=>c.starts.map(st=>st.actor)));
+    return this.route.actors.filter(a=>asked.has(a.id)&&(a.kind??'car')==='car').map(a=>colourOf(a.name)).filter(n=>n!==null);
   }
 
   /**

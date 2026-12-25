@@ -18,7 +18,9 @@ export interface ChurchPlan{
   /** How high the walls round the outline are, and whether anything there is left under a flat roof. */
   walls:number;flat:boolean;
   roofs:GableRoof[];
-  tower?:{c:Vec2;along:Vec2;half:number;height:number;spire:number};
+  tower?:{c:Vec2;along:Vec2;half:number;height:number;spire:number;
+    /** An eight-sided stage on top in place of a spire, open all round (Boston's Stump): how tall. */
+    lantern?:number};
   dome?:{c:Vec2;radius:number};
   /** The main door: its middle at the ground, and the way out of it. */
   door:{at:Vec2;out:Vec2}|null;
@@ -136,8 +138,8 @@ export function planChurch(b:Pick<Building,'id'|'name'|'height'|'heightSource'|'
       if(c===null||!fits(c,half))continue;
       // (Just proud of the wall it stands at.)
       if(!CATHEDRAL.test(name))c-=.3;
-      const spire=known&&known>=60&&!/botolph/i.test(name)||!known&&total>=17&&roll%5<2?total*.45:0;
-      plan.tower={c:at(c,axis),along:way,half,height:total-spire,spire};
+      const lantern=known&&known>=60&&/botolph/i.test(name)?total*.26:0,spire=!lantern&&(known&&known>=60||!known&&total>=17&&roll%5<2)?total*.45:0;
+      plan.tower={c:at(c,axis),along:way,half,height:total-spire-lantern,spire,...(lantern?{lantern}:{})};
       if(!CATHEDRAL.test(name))plan.door={at:at(c-half,axis),out:{x:-way.x,z:-way.z}};
       break;
     }

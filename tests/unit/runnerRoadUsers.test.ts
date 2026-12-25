@@ -7,16 +7,16 @@ import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinem
 type P={x:number;z:number};
 const still=()=>{};
 /** Drives a route along `path`, its road users as `actors` say they are, until a question of `stage` is asked. */
-function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60){
+function drive(route:DecisionRoute,path:P[],actors:Record<string,unknown>,stage:string,seconds=60,traffic?:(t:number)=>object[]){
   const h=Math.atan2(path[1]!.x-path[0]!.x,-(path[1]!.z-path[0]!.z));
   let car:VehicleState={position:{x:path[0]!.x,y:0,z:path[0]!.z},heading:h,speed:0,steerAngle:0},asked=false;
-  let runner:DecisionRunner;
-  const scene={car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:(id:string)=>actors[id],setSignal:still,say:still,freeze:still,finished:still,
+  let runner:DecisionRunner,t=0;
+  const scene={...(traffic?{traffic:()=>traffic(t)}:{}),car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:(id:string)=>actors[id],setSignal:still,say:still,freeze:still,finished:still,
     paused:(q:{stage:{id:string}}|null)=>{if(q?.stage.id===stage)asked=true}} as unknown as RunnerScene;
   runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
   runner.begin(null);
-  for(let t=0;t<seconds&&!asked;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update()}
-  return {asked,z:car.position.z};
+  for(;t<seconds&&!asked;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update()}
+  return {asked,z:car.position.z,t};
 }
 const line=(a:P,b:P,n:number):P[]=>Array.from({length:n+1},(_,i)=>({x:a.x+(b.x-a.x)*i/n,z:a.z+(b.z-a.z)*i/n}));
 
@@ -27,6 +27,32 @@ describe('road users a question is about',()=>{
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},challenges:[{...first,stages:[clear],place:{[clear.id]:{...place,pause:{kind:'stop',at:at(-100)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'island-pedestrian',at:at(-20),delay:0}]}]};
     const walker={started:true,present:true,travelled:3,path:[{x:4,z:-100-beyond},{x:-4,z:-100-beyond}],pose:{position:{x:1,y:0,z:-100-beyond},heading:0},setTiming:still,reset:still};
     expect(drive(route,line(at(0),at(-400),40),{'island-pedestrian':walker},clear.id)).toMatchObject({asked:true});
+  });
+
+  describe('the answer to go, with the road user it names gone by, comes',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,quiet=[{x:0,z:-120,radius:30}];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'island-pedestrian',at:{x:-3,z:-106}}}},instructAt:at(-20),endAt:at(-150),quiet,starts:[{actor:'island-pedestrian',at:at(-20),delay:0}]}]};
+    const gone={started:true,present:true,travelled:7,path:[{x:4,z:-106},{x:-4,z:-106}],pose:{position:{x:-3.5,y:0,z:-106},heading:-Math.PI/2},setTiming:still,reset:still};
+    const asked=(traffic:(t:number)=>object[])=>drive(route,line(at(0),at(-400),40),{'island-pedestrian':gone},go.id,60,traffic);
+    const car=(x:number,z:number,heading:number,speed:number)=>({id:'traffic-1',x,z,heading,speed,halfWidth:.9,halfLength:2.2,why:''});
+    const none=asked(()=>[]);
+    it('at once with everyday traffic driving away (Bletchley 1, Rickley Lane: 3 s for a car leaving, and the grey one was 20 m off by then)',()=>{
+      expect(none.asked).toBe(true);
+      expect(asked(()=>[car(0,-115,0,8)]).t).toBeLessThan(none.t+.1);
+    });
+    it('not with one coming towards the car, for a few seconds at most',()=>{
+      const one=asked(()=>[car(3,-125,Math.PI,8)]);
+      expect(one.asked).toBe(true);
+      expect(one.t-none.t).toBeGreaterThan(5);
+      expect(one.t-none.t).toBeLessThan(7);
+    });
+    it('not with one about to come across, however many come one behind another (Aberdeen South 1, the Wellington Road roundabout)',()=>{
+      const one=asked(t=>t<none.t+12?[car(12,-106,-Math.PI/2,6)]:[]);
+      expect(one.asked).toBe(true);
+      expect(one.t-none.t).toBeGreaterThan(11);
+      expect(asked(()=>[car(12,-106,-Math.PI/2,6)]).asked,'nor for ever').toBe(true);
+    });
   });
 
   it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{

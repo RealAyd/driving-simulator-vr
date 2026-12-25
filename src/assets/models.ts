@@ -202,6 +202,9 @@ export class CarModel{
     return holder;
   }
 
+  /** Gives a copy another body colour. */
+  repaint(copy:TransformNode,colour:string):void{const p=this.paints.get(copy);if(p)p.diffuseColor=Color3.FromHexString(colour)}
+
   /** A copy's own tail lamp lens material, if the model has tail lamp lenses. */
   lens(copy:TransformNode):StandardMaterial|null{return this.lenses.get(copy)??null}
   private readonly lenses=new WeakMap<TransformNode,StandardMaterial>();

@@ -118,7 +118,7 @@ describe('churches',()=>{
     const l=place([{id:'osm-1',use:'shop',name:'St Botolph',footprint:box(0,60,-40,-16)}]);rightBuildings(l,k);
     const g=buildingGeometry(drawn(l)[0]!);
     for(const r of ['window','door','shelves','rail'] as const)expect(facesOf(g.detail,r),r).toEqual([]);
-    expect(Math.max(...heights(g.brick))).toBeGreaterThan(80);
+    expect(Math.max(...heights(g.brick),...heights(g.detail))).toBeGreaterThan(80);
     expect(g.roof.indices.length).toBeGreaterThan(0);
   });
 });
@@ -513,6 +513,12 @@ describe('petrol stations',()=>{
     }
     expect(s.panels.some(p=>p.id.endsWith('totem'))).toBe(true);
   });
+  it('leaves nothing solid where its price board is taken out of the way of the route\'s people',()=>{
+    const at=station({x:0,z:-15}),board=canopies([],at).s.colliders.find(c=>c.id.endsWith('totem'))!;
+    const {x,z}=board.position,s=canopies([],{...at,gather:{at:[],clear:[[{x:x-8,z},{x:x+8,z}]],driven:[]}}).s;
+    expect(s.panels.some(p=>p.id.endsWith('totem'))).toBe(false);
+    expect(s.colliders.some(c=>c.id.endsWith('totem'))).toBe(false);
+  });
   it('keeps off a lawn where there is hard ground too',()=>{
     const kiosk:Rough={id:'kiosk',use:'shop',footprint:box(-10,9,-40,-6)};
     const {s}=canopies([kiosk],{...station({x:0,z:-15}),areas:[{kind:'paved',polygon:box(-40,-9,-34,-5)}]});
@@ -553,5 +559,73 @@ describe('a fence the map has beside a road',()=>{
     const rail=boundaryGeometry(at(0)).detail,wood=boundaryGeometry(at(60)).detail;
     expect(facesOf(rail,'boards')).toHaveLength(0);expect(facesOf(wood,'boards').length).toBeGreaterThan(0);
     expect(Math.max(...heights(rail))).toBeLessThan(1.1);expect(rail.indices.length/3).toBeLessThan(200);
+  });
+});
+
+/** A place as it is served, put right as it opens. */
+const served=async(scene:string,kind='scenes')=>{
+  const node=(m:string):Promise<any>=>import(/* @vite-ignore */ m),{readFileSync}=await node('node:fs'),{gunzipSync}=await node('node:zlib');
+  const l=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/${kind}/${scene}.json.gz`)).toString()).location);
+  rightBuildings(l,landmarks as unknown as Landmarks);
+  return l;
+};
+const middle=(s:{a:Vec2;b:Vec2})=>({x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2});
+const within=(p:Vec2,kinds:readonly string[],l:Awaited<ReturnType<typeof served>>)=>l.areas.some(a=>kinds.includes(a.kind)&&insidePolygon(p,a.polygon));
+
+describe('odd things standing about, on real places',()=>{
+  it('Airdrie: a fence on a pavement or a paved square is a steel rail',async()=>{
+    const l=await served('airdrie-route-1'),fences=layoutTownscape(l)!.strips.filter(s=>s.kind==='fence'),on=fences.filter(s=>surfaceAt(l,middle(s).x,middle(s).z)?.kind==='pavement'||within(middle(s),['paved'],l));
+    expect(on.length).toBeGreaterThan(5);expect(on.filter(s=>!s.rail).map(middle)).toEqual([]);
+    expect(fences.filter(s=>!s.rail).length).toBeGreaterThan(20);
+    // (And the short one by the bench at the lights of question 14, on a yard.)
+    const bench=l.boundaries.filter(b=>b.kind==='fence'&&b.line.length===2&&Math.hypot(b.line[1]!.x-b.line[0]!.x,b.line[1]!.z-b.line[0]!.z)<8&&within({x:(b.line[0]!.x+b.line[1]!.x)/2,z:(b.line[0]!.z+b.line[1]!.z)/2},['yard'],l));
+    expect(bench.length).toBeGreaterThan(0);
+    expect(fences.filter(s=>s.rail&&within(middle(s),['yard'],l)).length).toBeGreaterThan(0);
+  });
+  it('Llanelli: a parapet between the pavement and the water, and a foot of stone under a house in it',async()=>{
+    const l=await served('llanelli-route-1'),out=layoutTownscape(l)!,near=(p:Vec2)=>out.strips.some(s=>s.kind==='wall'&&Math.hypot(middle(s).x-p.x,middle(s).z-p.z)<14);
+    const parapets=out.colliders.filter(c=>c.id.startsWith('water-'));
+    expect(parapets.length).toBeGreaterThan(3);
+    for(const c of parapets){expect(surfaceAt(l,c.position.x,c.position.z)?.kind).not.toBe('carriageway');expect(near(c.position)).toBe(true)}
+    for(const t of out.town!.buildings)for(const w of t.walls){
+      const m=middle(w),p={x:m.x+w.out.x*.3,z:m.z+w.out.z*.3};
+      if(within(p,['water'],l))expect(out.pads.some(q=>insidePolygon(p,q.corners)),t.id).toBe(true);
+    }
+  });
+  it('Campbeltown: no garden path is laid over the paving of its streets and squares',async()=>{
+    const l=await served('campbeltown-route-1');
+    for(const {kind,corners:[a,b,c,d]} of layoutTownscape(l)!.pads){
+      const s={x:(a.x+b.x)/2,z:(a.z+b.z)/2},e={x:(c.x+d.x)/2,z:(c.z+d.z)/2},n=Math.hypot(e.x-s.x,e.z-s.z);
+      for(let k=1.2;k<n-.5;k++){const p={x:s.x+(e.x-s.x)*k/n,z:s.z+(e.z-s.z)*k/n};expect(surfaceAt(l,p.x,p.z),`${kind} ${p.x.toFixed(1)},${p.z.toFixed(1)}`).toBeNull()}
+    }
+  });
+  it('Peterborough and Inverness: a thin tower with no name among works is a silo; elsewhere it was a tree over a shed',async()=>{
+    for(const [scene,id] of [['peterborough-route-1','ov-e4e8866886d049'],['inverness-longman-drive-route-1','ov-b9ddb03202e34d']] as const){
+      const b=(await served(scene)).buildings.find(b=>b.id===id)!;
+      expect([b.use,b.structure],id).toEqual(['structure','silo']);
+    }
+    const alone=righted([{id:'thin',use:'other',levels:6,height:19,heightSource:'reference-estimated',footprint:box(0,5,-40,-34)}])[0]!;
+    expect([alone.use,alone.height]).toEqual(['utility',3.2]);
+  });
+  it('Rothesay, Barra and Alnwick have their castles in stone, and no garden wall along them',async()=>{
+    for(const [scene,ids] of [['rothesay-route-1',['osm-362216663']],['barra-route-1',['osm-888484352']],['alnwick-route-1',['ov-5ebf4e90186b4f','ov-30e4633b3fac4b','osm-129705793']]] as const){
+      const l=await served(scene),out=layoutTownscape(l)!;
+      for(const id of ids){
+        const t=out.town!.buildings.find(t=>t.id===id)!;
+        expect(t?.structure,id).toBe('masonry');
+        expect(out.strips.filter(s=>s.kind==='wall'&&insidePolygon(middle(s),t.ring))).toEqual([]);
+        // (Its top is whole: the ground between its faces, and no more.)
+        const top=flatFaces(buildingGeometry(t).detail).filter(f=>Math.abs(f.y-(t.y+t.height-.3))<.02).reduce((n,f)=>n+areaOf(f.ring),0);
+        expect(top/areaOf(t.ring),id).toBeGreaterThan(.97);expect(top/areaOf(t.ring),id).toBeLessThan(1.03);
+      }
+    }
+  });
+  it('the free drives there have them too',async()=>{
+    for(const [centre,id] of [['rothesay','osm-362216663'],['barra','osm-888484352']] as const)expect((await served(centre,'centres')).buildings.filter(b=>b.id===id&&b.structure==='masonry'),centre).toHaveLength(1);
+  });
+  it('Boston\'s Stump is a tower with an open stage on top, 83 m high',async()=>{
+    const t=layoutTownscape(await served('boston-route-1'))!.town!.buildings.find(t=>t.id.startsWith('osm-89408633'))!,g=buildingGeometry(t);
+    expect(t.church!.tower!.lantern).toBeGreaterThan(18);
+    expect(Math.max(...heights(g.detail))).toBeGreaterThan(80);expect(Math.max(...heights(g.brick))).toBeLessThan(66);
   });
 });

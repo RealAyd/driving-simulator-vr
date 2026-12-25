@@ -358,12 +358,17 @@ export class RoadGround{
   of(road:Road,here:((x:number,z:number)=>boolean)|null=null,longest=Infinity):GroundPieces{
     const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],y=road.surfaceHeight,top=y+road.kerbHeight;
     const lay=(part:GroundPart,ring:Vec2[])=>{for(const r of this.clear(ring,{islands:true}))patches.push({part,ring:r,y:top})};
+    // A narrow strip between two carriageways is level with the road where people cross: it stood through the zebras (Newton Abbot).
+    const level=!road.pavementProfile?.some(p=>p.reservation)?[]:this.location.crossings.filter(c=>c.roadId===road.id).map(c=>{const reach=c.width/2+c.giveWayOffset;return [c.along-reach,c.along+reach] as const});
     const most=Math.min(longest,road.pavementProfile?.length?PIECE_VARYING:PIECE);
     for(const s of this.pieces.get(road)??[]){
-      const n=Math.ceil(s.length/most);
+      const n=Math.ceil(s.length/most),steps=Array.from({length:n+1},(_,k)=>s.length*k/n);
+      // (And where a crossing begins and ends.)
+      for(const [from,to] of level)for(const t of [from-s.along,to-s.along])if(t>.05&&t<s.length-.05&&steps.every(o=>Math.abs(o-t)>.05))steps.push(t);
+      steps.sort((a,b)=>a-b);
       const at=(t:number,off:number):Vec2=>({x:s.a.x+s.ux*t-s.uz*off,z:s.a.z+s.uz*t+s.ux*off});
-      for(let k=0;k<n;k++){
-        const t0=s.length*k/n,t1=s.length*(k+1)/n,mid=at((t0+t1)/2,0);
+      for(let k=0;k<steps.length-1;k++){
+        const t0=steps[k]!,t1=steps[k+1]!,mid=at((t0+t1)/2,0),along=s.along+(t0+t1)/2;
         if(here&&!here(mid.x,mid.z))continue;
         if(!this.location.junctions.some(j=>[t0,t1].every(t=>{const p=at(t,0);return Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius-.5-s.half*.5})))
           for(const ring of this.toKerb([at(t0,-s.half),at(t1,-s.half),at(t1,s.half),at(t0,s.half)],road))patches.push({part:'tarmac',y,ring});
@@ -372,6 +377,11 @@ export class RoadGround{
           // (Where it begins or ends within the piece: drawn in to nothing.)
           const more=b0.length>=b1.length?b0:b1;
           if(!more.length)continue;
+          if(side>0&&level.some(([a,b])=>along>a&&along<b)&&reservationAt(road,along)<RESERVATION.grass&&pavementWidthAt(road,along,1)<=0){
+            const o0=s.half+reservationAt(road,s.along+t0)+RESERVATION.overlap,o1=s.half+reservationAt(road,s.along+t1)+RESERVATION.overlap;
+            for(const ring of this.clear([at(t0,s.half),at(t1,s.half),at(t1,o1),at(t0,o0)],{islands:true}))patches.push({part:'tarmac',y,ring});
+            continue;
+          }
           let i0=0,i1=0;
           more.forEach((band,i)=>{
             const o0=b0[i]?.to??i0,o1=b1[i]?.to??i1,ring=[at(t0,side*(s.half+i0)),at(t1,side*(s.half+i1)),at(t1,side*(s.half+o1)),at(t0,side*(s.half+o0))];
