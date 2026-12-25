@@ -1172,7 +1172,10 @@ export class DecisionRunner{
       // (On the car's way and going on along it: past the car, or off ahead of it. It has gone by.)
       const at=on(a.travelled),next=on(a.travelled+3),k=to===0?ahead.findIndex(p=>Math.hypot(p.x-at.x,p.z-at.z)<3):-1,p=ahead[k],q=ahead[Math.min(ahead.length-1,k+3)];
       const leading=!!p&&!!q&&(q.x-p.x)*(next.x-at.x)+(q.z-p.z)*(next.z-at.z)>.7*Math.hypot(q.x-p.x,q.z-p.z)*Math.hypot(next.x-at.x,next.z-at.z);
-      if(to!==null&&a.present!==false&&!leading)return {at,meets:on(a.travelled+to),way};
+      // (Only once past where the car first comes to its way: going round a roundabout, one still to come from the right is on
+      // the car's way too, a long way on, and the picture showed the empty road behind it: Bury St Edmunds 1.)
+      const first=leading?ahead.find(q=>metresToMeet([q],a.path,0)!==null):undefined,still=first?metresToMeet([first],a.path,a.travelled):null;
+      if(to!==null&&a.present!==false&&(!leading||still!==null))return {at,meets:on(a.travelled+(still??to)),way};
       const met=metresToMeet(ahead,a.path,0);
       if(met===null)continue;
       return {at:on(Math.max(0,met-(def.kind==='pedestrian'?2:COMES_FROM))),meets:on(met),way};
