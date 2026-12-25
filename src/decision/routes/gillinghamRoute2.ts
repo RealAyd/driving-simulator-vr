@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout by Tesco.'}},
   'twydall-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-339.3,-249.6)},when:{actor:'zebra-pedestrian',at:p(-325.6,-274.8)},frame:{yaw:0,pitch:44,shift:-4},
     state:'On Twydall Lane, the zebra crossing just ahead.'}},
-  'goudhurst-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(42.8,-610.1)},when:{actor:'beechings-car',at:p(84.6,-626.3)},frame:{yaw:-45,pitch:44,shift:-4},
+  'goudhurst-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(41.3,-611.2)},when:{actor:'beechings-car',at:p(84.6,-626.3)},frame:{yaw:-45,pitch:44,shift:-4},
     state:'Approaching the mini-roundabout at the end of Goudhurst Road.'}},
   'pump-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(639.5,-391.9)},when:{actor:'pump-up-car',at:p(642.3,-366)},frame:{yaw:-45,pitch:44,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -212,7 +212,7 @@ export const GILLINGHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, Beechings Way to the right, where the brown car comes from, and to the left, where it goes.
       quiet:[{x:63,z:-638,radius:14},{x:95,z:-622,radius:24},{x:40,z:-655,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(42.8,-610.1)},frame:{yaw:0,pitch:22},state:'On Goudhurst Road at 20 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(41.3,-611.2)},frame:{yaw:0,pitch:22},state:'On Goudhurst Road at 20 mph, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(55,-629.5)},when:{actor:'beechings-car',at:p(84.6,-626.3)},frame:{yaw:-50,pitch:30},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(55,-629.5)},when:{actor:'beechings-car',at:p(35.2,-662.2)},frame:{yaw:-30,pitch:30},state:'Still at the give way line.'}
       },
