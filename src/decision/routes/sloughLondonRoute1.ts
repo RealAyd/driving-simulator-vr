@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'trelawney-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-466.1,-137.7)},when:{actor:'trelawney-zebra-pedestrian',at:p(-516.0,-148.0)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
     state:'On Trelawney Avenue, the crossing just ahead.'}},
-  'high-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(407.5,833.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'high-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(394.7,825.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on London Road. They are red.'}},
   'waterside-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(794.0,-755.6)},when:{actor:'waterside-left-pedestrian',at:p(784.1,-768.3)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Waterside Drive.'}}
@@ -428,9 +428,9 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(457.2,792.7),
       quiet:[{x:443,z:866,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(407.5,833.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on London Road.'},
-        line:{pause:{kind:'stop',at:p(425.1,844.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(425.1,844.7)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(394.7,825.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on London Road.'},
+        line:{pause:{kind:'stop',at:p(412.6,836.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(412.6,836.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -481,8 +481,8 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Left turn, someone crossing the side road',
       where:'Station Road, left into Waterside Drive',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(793.1,-721.7),
-      starts:[{actor:'waterside-left-pedestrian',at:p(793.1,-721.7),delay:0}],
+      instructAt:p(791.1,-680.8),
+      starts:[{actor:'waterside-left-pedestrian',at:p(791.1,-680.8),delay:0}],
       endAt:p(750.6,-774.1),
       quiet:[{x:784,z:-767,radius:20},{x:794,z:-764,radius:16}],
       place:{

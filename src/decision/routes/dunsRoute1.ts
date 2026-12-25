@@ -30,11 +30,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'tannage-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(22.3,-378.5)},when:{actor:'tannage-right-car',at:p(58.4,-389.8)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Tannage Brae.'}},
-  'currie-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-65.3,-62.8)},when:{actor:'currie-left-car',at:p(-89.4,-77.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'currie-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-64.4,-61.8)},when:{actor:'currie-left-car',at:p(-89.4,-77.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Easter Street, at the edge of Currie Street.'}},
   'berrywell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(486.9,116.8)},when:{actor:'berrywell-right-car',at:p(515.9,92.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Berrywell Drive.'}},
-  'station-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(23.4,74.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'station-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(25.0,81.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'new-road-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-492.5,135.2)},when:{actor:'new-road-right-car',at:p(-481.5,102.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Langtongate, at the edge of New Road.'}}
@@ -47,7 +47,7 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Duns: Tannage Brae and Bridgend: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-448.4,z:34.9,headingDeg:41},
   through:pts([[-301.4,-47],[-235.8,-147.1],[-159.6,-283.4],[41.8,-320.6],[19.1,-150.9],[13.1,49.9],[201.7,113.1],[441.2,143.6],[502.1,191.5],[420.4,372.2],[329.8,300.1],[279.8,150.5],[150.7,101],[13.1,49.9],[-90.6,-35.8],[-280.1,85.4],[-420.1,114.8],[-461.6,59.2],[-331.8,-28]]),
-  shifts:[{from:p(-357.1,-16.4),to:p(-335.2,-28.6),left:0.5}],
+  shifts:[{from:p(-357.1,-16.4),to:p(-335.2,-28.6),left:0.5},{from:p(-47.7,-80.5),to:p(-65.3,-62.8),left:1.3}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'tannage-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TANNAGE_RIGHT_CAR)},
@@ -204,13 +204,13 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The white car was coming along Teindhill Green towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The white car was coming along Preston Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the white car coming along Teindhill Green towards you has priority over you turning right.'
+          explain:'Wait: the white car coming along Preston Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -233,7 +233,7 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Emerging, left turn',
       where:'The end of Easter Street, left on to Currie Street',
-      instruction:'At the end of the road, turn left, please.',
+      instruction:'At the crossroads, turn left, please.',
       instructAt:p(4.9,-134.1),
       starts:[{actor:'currie-left-car',at:p(4.9,-134.1),delay:0}],
       endAt:p(-31.4,-20.0),
@@ -241,8 +241,8 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-65,z:-63,radius:18},{x:-89,z:-77,radius:14},{x:-32,z:-15,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-52.6,-75.6)},frame:{yaw:0,pitch:22},state:'On Easter Street, Currie Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-65.3,-62.8)},when:{actor:'currie-left-car',at:p(-89.4,-77.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-65.3,-62.8)},when:{actor:'currie-left-car',at:p(-48.6,-37.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-64.4,-61.8)},when:{actor:'currie-left-car',at:p(-89.4,-77.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-64.4,-61.8)},when:{actor:'currie-left-car',at:p(-48.6,-37.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -416,7 +416,7 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:30,z:106,radius:16},{x:60,z:105,radius:14},{x:-110,z:-20,radius:42},{x:-32,z:-15,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(69.5,103.2)},frame:{yaw:0,pitch:22},state:'On Bridgend, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(23.4,74.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(25.0,81.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(32.3,115.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

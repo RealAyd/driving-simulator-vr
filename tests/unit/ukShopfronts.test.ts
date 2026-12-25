@@ -23,7 +23,7 @@ describe('reusable UK shopfront catalogue',()=>{
 
   it('shows what each mapped Brentwood business is in its windows',()=>{
     const cases:Array<[string,string]>=[['Victoria Arms','pub'],['The Swan','pub'],['KFC','cafe'],['Greggs','cafe'],["Nando's",'cafe'],['Nest Crêperie','cafe'],
-      ['Lloyds Bank','office'],['HSBC UK','office'],['Betfred','office'],['Beresfords Letting Agents','office'],['Sue Ryder','rail'],['Cancer Research UK','rail'],
+      ['Lloyds Bank','office'],['HSBC UK','office'],['Betfred','office'],['Beresfords Letting Agents','office'],['mydentist','office'],['Sue Ryder','rail'],['Cancer Research UK','rail'],
       ['Boots','shelves'],['Iceland','shelves'],['Robert Dyas','shelves']];
     for(const [name,kind] of cases)expect(shopDisplay(name,'b',0),name).toBe(kind);
     // Unnamed units: goods on shelves or a clothes rail, the same every time.

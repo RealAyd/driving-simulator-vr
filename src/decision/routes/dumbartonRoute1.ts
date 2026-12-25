@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'croft-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-172.0,-481.3)},when:{actor:'croft-right-car',at:p(-175.5,-542.9)},frame:{yaw:-10,pitch:40,shift:-4},
+  'croft-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-175.6,-502.0)},when:{actor:'croft-right-car',at:p(-175.5,-542.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Croft Street.'}},
   'campbell-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-159.8,-631.8)},when:{actor:'campbell-emerge-car',at:p(-158.2,-659.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Campbell Street, at the edge of Main Street.'}},
@@ -122,7 +122,7 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(104.2,314.9),
       starts:[{actor:'cyclist',at:p(82.7,255.5),delay:0}],
-      endAt:p(111.6,346.6),
+      endAt:p(103.7,330.9),
       quietUntil:p(149.9,335.2),
       quiet:[{x:104,z:315,radius:42}],
       place:{
@@ -227,9 +227,9 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-172,z:-481,radius:14},{x:-176,z:-543,radius:22},{x:-154,z:-384,radius:16},{x:-172,z:-520,radius:45},{x:-38,z:-545,radius:35}],
       place:{
         approach:{pause:{kind:'moving',at:p(-166.3,-458.0)},frame:{yaw:0,pitch:20},state:'On Main Street.'},
-        centre:{pause:{kind:'stop',at:p(-172.0,-481.3)},when:{actor:'croft-right-car',at:p(-175.5,-542.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-175.6,-502.0)},when:{actor:'croft-right-car',at:p(-175.5,-542.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Croft Street.'},
-        clear:{pause:{kind:'stop',at:p(-172.0,-481.3)},when:{actor:'croft-right-car',at:p(-164.9,-461.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-175.6,-502.0)},when:{actor:'croft-right-car',at:p(-164.9,-461.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

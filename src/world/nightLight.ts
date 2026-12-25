@@ -27,6 +27,12 @@ const ACROSS=7,ALONG=11.5,REACH=30;
 /** Ground heights are kept in the picture too, in steps, up to this far above and below the car's (metres). */
 const RISE=64;
 
+/** How bright the street lamps' light is (a lit road at night is well short of the same road by day). */
+const LAMPLIGHT=.9;
+/** How much of the sky a wet road shows seen along it; how many of the nearest lanterns shine in it, how far off (metres),
+ * and how narrow their streaks are (larger: narrower). */
+const SKY_IN_ROAD=.36,LANTERNS=6,SHINE_REACH=95,STREAK=420;
+
 /** What the light is now (shared by every material). */
 const state={
   dark:false,wet:false,
@@ -35,6 +41,8 @@ const state={
   base:0,
   car:{x:0,y:0,z:0,fx:0,fz:-1},
   beam:0,main:0,lamps:1,
+  /** The lanterns that shine in a wet road: where each is, and how strongly (it fades in as it comes near enough). */
+  lanterns:new Float32Array(LANTERNS*4),
   sky:new Color3(0,0,0),lampColour:new Color3(1,.86,.66)
 };
 
@@ -51,6 +59,9 @@ uniform vec4 nlCar;
 uniform vec4 nlInfo;
 uniform vec4 nlLamp;
 uniform vec4 nlSky;
+#endif
+#if defined(NIGHTLIGHT) && defined(WETROAD)
+uniform vec4 nlLanterns[${LANTERNS}];
 #endif`;
 const LIGHT=`vec3 emissiveColor=vEmissiveColor;
 #if defined(NIGHTLIGHT) || defined(WETROAD)
@@ -79,13 +90,18 @@ vec3 nlShine=vec3(0.);
 #endif
 #ifdef WETROAD
 {
-  float nlG=1.-abs(dot(viewDirectionW,normalW)),nlF=nlSky.a*(.03+.97*nlG*nlG*nlG*nlG);
+  // (A road is rough: seen along it, it shows about a third of the sky, not all of it as a pool would.)
+  float nlG=1.-abs(dot(viewDirectionW,normalW)),nlF=nlSky.a*(.03+${SKY_IN_ROAD}*nlG*nlG*nlG*nlG);
   nlShine=nlSky.rgb*nlF;
 #ifdef NIGHTLIGHT
-  // Each lantern again, upside down in the wet: where the line of sight, thrown back up, is as high as the lanterns.
-  vec2 nlH=-viewDirectionW.xz;float nlLen=max(length(nlH),.001);
-  vec2 nlQ=vPositionW.xz+nlH/nlLen*min(5.8*nlLen/max(viewDirectionW.y,.03),140.);
-  nlShine+=nlLamp.rgb*(texture2D(nlMap,(nlQ-nlBox.xy)*nlBox.z).b*nlF*1.6);
+  // The nearest lanterns in the wet: drawn out towards the eye in long streaks, as a rough wet road does by itself.
+  float nlS=0.;
+  for(int i=0;i<${LANTERNS};i++){
+    vec3 nlTo=nlLanterns[i].xyz-vPositionW;
+    float nlH=max(0.,dot(normalW,normalize(normalize(nlTo)+viewDirectionW)));
+    nlS+=nlLanterns[i].w*exp2((nlH-1.)*${STREAK}.);
+  }
+  nlShine+=nlLamp.rgb*(nlS*nlSky.a*(.12+.88*nlG*nlG)*.75);
 #endif
 }
 #endif`;
@@ -107,7 +123,7 @@ class NightLightPlugin extends MaterialPluginBase{
     defines['NIGHTLIGHT']=state.dark&&!!state.map&&!this.owner.disableLighting;
     defines['WETROAD']=state.wet&&!!state.map&&this.wet>0;
   }
-  override getUniforms(){return {externalUniforms:['nlBox','nlCar','nlInfo','nlLamp','nlSky']}}
+  override getUniforms(){return {externalUniforms:['nlBox','nlCar','nlInfo','nlLamp','nlSky','nlLanterns']}}
   override getSamplers(samplers:string[]):void{samplers.push('nlMap')}
   // (On every draw, frozen materials too: the car moves on every frame.)
   override hardBindForSubMesh(_ubo:UniformBuffer,_scene:Scene,_engine:AbstractEngine,subMesh:SubMesh):void{
@@ -118,8 +134,9 @@ class NightLightPlugin extends MaterialPluginBase{
     e.setFloat4('nlBox',...state.box);
     e.setFloat4('nlCar',state.car.x,state.car.z,state.car.fx,state.car.fz);
     e.setFloat4('nlInfo',state.base,state.car.y,state.beam*state.lamps*(this.wet&&state.wet?.6:1),state.main);
-    e.setFloat4('nlLamp',state.lampColour.r,state.lampColour.g,state.lampColour.b,state.lamps*this.share*(this.wet&&state.wet?.75:1));
+    e.setFloat4('nlLamp',state.lampColour.r,state.lampColour.g,state.lampColour.b,LAMPLIGHT*state.lamps*this.share*(this.wet&&state.wet?.75:1));
     e.setFloat4('nlSky',state.sky.r,state.sky.g,state.sky.b,this.wet);
+    if(state.dark&&state.wet&&this.wet>0)e.setFloatArray4('nlLanterns',state.lanterns);
   }
   override getCustomCode(shaderType:string):{[point:string]:string}|null{
     if(shaderType!=='fragment')return null;
@@ -154,7 +171,7 @@ function kernel(turn:number):Uint8Array{
   return kernels[turn]!;
 }
 
-/** The lamps' light round the car, as a picture: red the light on the ground, green its height, blue the lanterns. */
+/** The lamps' light round the car, as a picture: red the light on the ground, green its height. */
 export class LampMap{
   private lamps:readonly Lamp[]=[];
   private readonly data=new Uint8Array(SIZE*SIZE*4);
@@ -179,6 +196,25 @@ export class LampMap{
     const c=state.car;c.x=car.x;c.y=car.y;c.z=car.z;c.fx=Math.sin(car.heading);c.fz=-Math.cos(car.heading);
     state.beam=beam==='off'?0:beam==='main'?1.5:1.05;state.main=beam==='main'?1:0;
     if((state.dark||state.wet)&&(!this.at||Math.max(Math.abs(car.x-this.at.x),Math.abs(car.z-this.at.z))>MOVE))this.paint(car.x,car.z);
+    if(state.dark&&state.wet)this.shine();
+  }
+
+  /** The lanterns nearest a little ahead of the car, for a wet road to shine with. */
+  private shine():void{
+    const c=state.car,x=c.x+c.fx*28,z=c.z+c.fz*28,out=state.lanterns,far:number[]=new Array(LANTERNS).fill(SHINE_REACH);
+    out.fill(0);
+    for(const l of this.lamps){
+      const lx=l.x+Math.sin(l.heading)*.8,lz=l.z-Math.cos(l.heading)*.8,d=Math.hypot(lx-x,lz-z);
+      let k=LANTERNS;
+      while(k>0&&d<far[k-1]!)k--;
+      if(k===LANTERNS)continue;
+      far.splice(k,0,d);far.pop();
+      out.copyWithin((k+1)*4,k*4,(LANTERNS-1)*4);
+      out.set([lx,this.heightAt(lx,lz)+l.y+5.7,lz,1],k*4);
+    }
+    // (Fainter towards the first one left out, so none comes or goes at once.)
+    const last=far[LANTERNS-1]!;
+    for(let k=0;k<LANTERNS;k++)if(out[k*4+3]!>0)out[k*4+3]=Math.min(1,Math.max(0,(last-far[k]!)/18));
   }
 
   private paint(cx:number,cz:number):void{
@@ -199,11 +235,6 @@ export class LampMap{
       for(let q=Math.max(0,HALF-j),e=Math.min(WIDE,SIZE-j+HALF);q<e;q++){
         let o=((j-HALF+q)*SIZE+Math.max(0,i-HALF))*4,s=q*WIDE+Math.max(0,HALF-i);
         for(const end=q*WIDE+Math.min(WIDE,SIZE-i+HALF);s<end;s++,o+=4)d[o]=Math.min(255,d[o]!+k[s]!);
-      }
-      // The lantern itself (what a wet road shows of it).
-      for(let q=-2;q<=2;q++)for(let p=-2;p<=2;p++){
-        const a=i+p,b=j+q;
-        if(a>=0&&b>=0&&a<SIZE&&b<SIZE){const o=(b*SIZE+a)*4+2;d[o]=Math.max(d[o]!,Math.round(255*Math.exp(-(p*p+q*q)/1.7)))}
       }
     }
     if(state.map?.getInternalTexture()&&state.map.getScene()===this.scene)state.map.update(d);

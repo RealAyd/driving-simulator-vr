@@ -154,7 +154,7 @@ export const SOUTHPORT_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       turn:'right',
       title:'Emerging, right turn',
       where:'Cemetery Road, right on to Portland Street',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(493.8,721.8),
       starts:[{actor:'portland-car',at:p(493.8,721.8),delay:0}],
       endAt:p(411.2,739.0),

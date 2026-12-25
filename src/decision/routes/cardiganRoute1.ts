@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {ABERYSTWYTH_RIGHT_CAR,CYCLIST,GER_Y_MEINI_RIGHT_CAR,NORTH_CROSSING_2_PEDESTRIAN,NORTH_CROSSING_PEDESTRIAN,PONT_Y_CLEIFION_ROUNDABOUT_CAR} from './cardiganRoute1Paths';
+import {ABERYSTWYTH_RIGHT_CAR,CYCLIST,GER_Y_MEINI_PEDESTRIAN,NORTH_CROSSING_2_PEDESTRIAN,NORTH_CROSSING_PEDESTRIAN,PONT_Y_CLEIFION_ROUNDABOUT_CAR} from './cardiganRoute1Paths';
 
 /**
- * Cardigan: Aberystwyth Road and North Road: eight challenges on a loop from the test centre: turning right on to Aberystwyth Road, the lights on Aberystwyth Road, a roundabout on A487, pulling up and moving off on Stryd y Priordy, a signal crossing on North Road, right into Ger-y-Meini across oncoming traffic and a signal crossing on North Road. Chosen from the map and the published evidence (content/packs/cardigan/ROUTES.md). Scene cardigan-route-1
+ * Cardigan: Aberystwyth Road and North Road: eight challenges on a loop from the test centre: turning right on to Aberystwyth Road, the lights on Aberystwyth Road, a roundabout on A487, pulling up and moving off on Pont-y-Cleifion, a signal crossing on North Road, left into Ger-y-Meini with someone crossing and a signal crossing on North Road. Chosen from the map and the published evidence (content/packs/cardigan/ROUTES.md). Scene cardigan-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -36,8 +36,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'north-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(98.9,-91.8)},lights:'red',when:{actor:'north-crossing-pedestrian',at:p(136.7,-114.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On North Road, the crossing just ahead.'}},
-  'ger-y-meini-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(673.3,-409.8)},when:{actor:'ger-y-meini-right-car',at:p(719.7,-431.6)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting to turn right into Ger-y-Meini.'}},
+  'ger-y-meini-right':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(688.2,-416.9)},when:{actor:'ger-y-meini-pedestrian',at:p(695.8,-428.0)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left into Ger-y-Meini.'}},
   'north-crossing-2':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(179.8,-123.8)},lights:'red',when:{actor:'north-crossing-2-pedestrian',at:p(141.4,-103.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On North Road, the crossing just ahead.'}}
 };
@@ -49,13 +49,13 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Cardigan: Aberystwyth Road and North Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:13.4,z:-6.8,headingDeg:148},
   through:pts([[31,20],[140,0],[270,-62],[318,-88],[355,-109],[434,-154],[583,-241],[645,-344],[633,-387],[665,-403],[718,-432],[788,-469],[859,-488],[889,-485],[917,-479],[877,-370],[757,-221],[620,-58],[432,133],[188,257],[5,252],[-91,217],[-157,169],[-123,96],[-78,27],[-29,-13],[134,-106],[338,-215],[509,-318],[633,-387],[665,-403],[684,-427],[665,-403],[633,-387],[509,-318],[338,-215],[134,-106],[10,-12]]),
-  shifts:[{from:p(43.0,38.9),to:p(48.9,45.4),left:-0.7},{from:p(666.5,-306.8),to:p(667.1,-310.1),left:-0.5},{from:p(-162.2,192.3),to:p(-163.3,190.1),left:0.2},{from:p(-146.8,143.0),to:p(-139.9,126.4),left:0.5},{from:p(-1.3,-29.9),to:p(-0.9,-27.5),left:0},{from:p(-24.9,240.2),to:p(-48.6,232.1),left:.5}],
+  shifts:[{from:p(43.0,38.9),to:p(48.9,45.4),left:-0.7},{from:p(666.5,-306.8),to:p(667.1,-310.1),left:-0.5},{from:p(-162.2,192.3),to:p(-163.3,190.1),left:0.5},{from:p(-146.8,143.0),to:p(-139.9,126.4),left:0.5},{from:p(-1.3,-29.9),to:p(-0.9,-27.5),left:0},{from:p(167.7,259.8),to:p(142.8,262.2),left:0.5}],
   actors:[
     {id:'aberystwyth-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ABERYSTWYTH_RIGHT_CAR)},
     {id:'pont-y-cleifion-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PONT_Y_CLEIFION_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'north-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(NORTH_CROSSING_PEDESTRIAN)},
-    {id:'ger-y-meini-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GER_Y_MEINI_RIGHT_CAR)},
+    {id:'ger-y-meini-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GER_Y_MEINI_PEDESTRIAN)},
     {id:'north-crossing-2-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(NORTH_CROSSING_2_PEDESTRIAN)}
   ],
   challenges:[
@@ -129,7 +129,7 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Aberystwyth Road, right at the lights on to A487',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(862.1,-489.7),
+      instructAt:p(817.7,-485.4),
       starts:[],
       lights:p(913.9,-480.5),
       endAt:p(935.0,-453.5),
@@ -188,7 +188,7 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (third exit)',
       where:'A487 at the roundabout, right on to Pont-y-Cleifion',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(400.1,168.0),
+      instructAt:p(433.1,134.8),
       starts:[{actor:'pont-y-cleifion-roundabout-car',at:p(400.1,168.0),delay:0}],
       endAt:p(282.1,257.7),
       quiet:[{x:324,z:262,radius:20},{x:342,z:227,radius:14}],
@@ -248,16 +248,16 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'stryd-y-priordy-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Stryd y Priordy, on the straight',
+      where:'Pont-y-Cleifion, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-5.4,247.8),
-      starts:[{actor:'cyclist',at:p(-5.4,247.8),delay:0}],
-      endAt:p(-48.6,232.1),
+      instructAt:p(217.7,258.4),
+      starts:[{actor:'cyclist',at:p(217.7,258.4),delay:0}],
+      endAt:p(142.8,262.2),
       selfCancel:false,
-      quiet:[{x:-49,z:232,radius:36}],
+      quiet:[{x:143,z:262,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-24.9,240.2)},frame:{yaw:-15,pitch:28},state:'On Stryd y Priordy.'},
-        stopped:{pause:{kind:'stop',at:p(-48.6,232.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(167.7,259.8)},frame:{yaw:-15,pitch:28},state:'On Pont-y-Cleifion.'},
+        stopped:{pause:{kind:'stop',at:p(142.8,262.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -304,17 +304,17 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'stryd-y-priordy-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Stryd y Priordy, from the kerb',
+      where:'Pont-y-Cleifion, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-48.6,232.1),
-      starts:[{actor:'cyclist',at:p(-5.4,247.8),delay:0}],
-      endAt:p(-81.6,220.4),
-      quietUntil:p(-119.5,207.6),
-      quiet:[{x:-49,z:232,radius:42}],
+      instructAt:p(142.8,262.2),
+      starts:[{actor:'cyclist',at:p(217.7,258.4),delay:0}],
+      endAt:p(107.9,264.8),
+      quietUntil:p(68.0,267.6),
+      quiet:[{x:143,z:262,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-48.6,232.1)},when:{actor:'cyclist',at:p(-28.3,237.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(142.8,262.2)},when:{actor:'cyclist',at:p(163.5,258.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-48.6,232.1)},when:{actor:'cyclist',at:p(-81.5,220.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(142.8,262.2)},when:{actor:'cyclist',at:p(108.0,264.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -419,64 +419,65 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'ger-y-meini-right',
-      turn:'right',
-      title:'Right turn across oncoming traffic',
-      where:'Aberystwyth Road, right into Ger-y-Meini',
-      instruction:'Take the next road on the right, please.',
-      instructAt:p(622.1,-383.1),
-      starts:[{actor:'ger-y-meini-right-car',at:p(622.1,-383.1),delay:0}],
+      turn:'left',
+      title:'Left turn, someone crossing the side road',
+      where:'Aberystwyth Road, left into Ger-y-Meini',
+      instruction:'Take the second road on the left, please.',
+      instructAt:p(651.1,-398.3),
+      starts:[{actor:'ger-y-meini-pedestrian',at:p(651.1,-398.3),delay:0}],
       endAt:p(676.9,-422.0),
       quietUntil:p(245.9,-157.0),
-      quiet:[{x:673,z:-410,radius:14},{x:720,z:-432,radius:22},{x:622,z:-383,radius:16},{x:272,z:-175,radius:32}],
+      quiet:[{x:696,z:-428,radius:20},{x:688,z:-417,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(652.0,-398.8)},frame:{yaw:0,pitch:20},state:'On Aberystwyth Road.'},
-        centre:{pause:{kind:'stop',at:p(673.3,-409.8)},when:{actor:'ger-y-meini-right-car',at:p(719.7,-431.6)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Ger-y-Meini.'},
-        clear:{pause:{kind:'stop',at:p(673.3,-409.8)},when:{actor:'ger-y-meini-right-car',at:p(656.1,-397.2)},frame:{yaw:40,pitch:32},
-          state:'Still waiting to turn right.'}
+        approach:{pause:{kind:'moving',at:p(670.2,-408.3)},frame:{yaw:0,pitch:22},state:'On Aberystwyth Road, Ger-y-Meini ahead on the left.'},
+        mouth:{pause:{kind:'stop',at:p(688.2,-416.9)},when:{actor:'ger-y-meini-pedestrian',at:p(695.8,-428.0)},frame:{yaw:10,pitch:30},
+          state:'Waiting to turn left into Ger-y-Meini.'},
+        clear:{pause:{kind:'stop',at:p(688.2,-416.9)},when:{actor:'ger-y-meini-pedestrian',at:p(689.4,-424.7)},frame:{yaw:10,pitch:30},
+          state:'Still waiting to turn left.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left in good time for Ger-y-Meini.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'centre'},
-          explain:'Interior and right mirrors, then signal right.'
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          next:{then:'mouth'},
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'centre',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
-          neutral:['look-right','look-left','mirror-right'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The blue car was coming along Aberystwyth Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
-              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing the end of Ger-y-Meini. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the blue car coming along Aberystwyth Road towards you has priority over you turning right.'
+          explain:'Wait: the pedestrian was crossing the end of Ger-y-Meini, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['look-left','mirror-right'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior','look-right'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Ger-y-Meini',
-              message:'Look into Ger-y-Meini before you turn: someone may be walking across its mouth.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and nothing else was coming: this was the time to turn.'}}
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Ger-y-Meini',
+              message:'Before you turn, look into Ger-y-Meini again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Ger-y-Meini was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['look-left','mirror-left','go'],['mirror-left','look-left','go'],['look-right','look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Check Ger-y-Meini is clear, then turn: the blue car had gone by.'
+          explain:'Look into Ger-y-Meini again and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },

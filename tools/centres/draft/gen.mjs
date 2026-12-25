@@ -90,7 +90,12 @@ for(const c of spec.challenges){
     console.log(`  line ${Math.round(lineS)} approach ${Math.round(approachS)} meet ${Math.round(meet)} m along its path (${Math.round(total)} m planned)`);
   }else if(c.type==='right'){
     const old=roadAt(place.roads,P(c.roadS??c.at-30)).road,oc=chain(old),ds=[];for(let s=c.at-50;s<=c.at-30;s+=2)ds.push(polyDist(oc,P(s)));ds.sort((a,b)=>a-b);const b0=ds[ds.length>>1];
-    let stopS=c.at-30;for(let s=c.at-30;s<=c.at+2;s+=.25){if(Math.abs(polyDist(oc,P(s))-b0)<.15)stopS=s;else break}
+    // Just before the car starts to turn: the last place it is on its usual line and still going the road's way. (A wobble
+    // round a parked car or a bend in the road further back does not count: stopping the search there had it wait 30 m short.)
+    const occ=cumOf(oc),off=s=>{const q=P(s),r=atS(oc,occ,project(oc,occ,q).s),d=Math.abs(hdg(q.dx,q.dz)-hdg(r.dx,r.dz))%180;return Math.min(d,180-d)};
+    let turnS=c.at-20;while(turnS<=c.at+2&&off(turnS)<12)turnS+=.25;
+    let stopS=turnS;while(stopS>turnS-10&&Math.abs(polyDist(oc,P(stopS))-b0)>=.15)stopS-=.25;
+    if(stopS<=turnS-10){stopS=turnS;W(`${c.id}: off its usual line at the turn: look at where it waits`)}
     stopS=c.stop??stopS-1.5;const approachS=stopS-24,d0=P(stopS-10),ch=chain(old),cc=cumOf(ch),J=project(ch,cc,P(stopS)),cd=atS(ch,cc,J.s),sign=Math.sign(cd.dx*d0.dx+cd.dz*d0.dz)||1;
     const ahead=Math.min(c.ahead??110,sign>0?cc.at(-1)-J.s-2:J.s-2),behind=Math.min(c.behind??110,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,c.actorFrom||ahead>=55,`only ${Math.round(ahead)} m of ${old.name} beyond the turn`);
     const speed=c.speed??9;
