@@ -15,7 +15,7 @@ From Heol Plasey: right into Heol Aran, right into Y Stryd Fawr, on along Heol Y
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Emerging right: Heol Aran on to Y Stryd Fawr | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 1 | Crossroads, right turn across oncoming traffic: Heol Aran on to Y Stryd Fawr | A white car coming from the road ahead | Mirrors, signal right; wait; look right and left, go |
 | 2 | Pedestrian crossing (lights): Y Stryd Fawr | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 3 | Right turn across oncoming traffic: B4391 into Ffordd y Gerddi | A grey car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 4 | Emerging left: Heol Tegid on to Y Stryd Fawr | A blue car from the right | Mirrors, signal left; look right, give way; look right and left, go |
@@ -23,6 +23,8 @@ From Heol Plasey: right into Heol Aran, right into Y Stryd Fawr, on along Heol Y
 | 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 7 | Emerging right: Cae Croes on to Stryd y Fron | A red car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 8 | Right turn across oncoming traffic: Y Stryd Fawr into Heol Tegid | A black car coming towards | Mirrors, signal right; wait; check the side road, turn |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning right, wait for the car coming the other way (1).
 
 **The mix.** Not here: no lights (the area has none on the map); no roundabout or mini-roundabout (the area has none on the map).
 

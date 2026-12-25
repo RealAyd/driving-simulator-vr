@@ -15,17 +15,19 @@ West from Stanier Road and down Brindley Road to its roundabout, east along Berk
 |---|---|---|---|
 | 1 | Signal crossing: Berkeley Way | A pedestrian crossing | Slow, stop at the line; go once clear and green |
 | 2 | Signal crossing: Berkeley Way | A pedestrian crossing | Slow, stop at the line; go once clear and green |
-| 3 | Pull up on Berkeley Way | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 3 | Pedestrian stepping out: Wainwright Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 4 | Pedestrian stepping out: Wainwright Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 5 | Pedestrian stepping out: Wainwright Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 6 | Pedestrian stepping out: Wainwright Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 7 | Pedestrian stepping out: Wainwright Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 6 | Pull up on Wainwright Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 8 | Pedestrian stepping out: Brindley Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+
+**The pull-up** (6, 7). Berkeley Way is 50 mph, too fast to be asked to stop on, so it is on Wainwright Road. It is given 166 m after the pedestrian before it (5), and the one on Brindley Road (8) 201 m after the move-off: under the usual 300 m, the most room found at a safe place on this loop.
 
 ### Checker
 
 `node tools/centres/check_route.mjs worcester-1`: 2.6 km; **54%** on likely roads (Wainwright Road 1170 m, Berkeley Way 1025 m, Brindley Road 262 m, Stanier Road 119 m, St Nicholas Lane 30 m, primary-1823544 11 m, Knightsbridge Park 3 m, unclassified-55425424 3 m); 2 of 8 at known junctions;
-spacing met. All rules met.
+the spacing as above. All rules met.
 
 ### Drive
 

@@ -32,7 +32,7 @@ service road to the test centre.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre: Rose Walk, right on to Glebe Way | A orange car coming along Glebe Way from the right | Look right, signal right, give way; look right and left, go |
+| 1 | Leaving the test centre: Rose Walk, right on to Glebe Way | An orange car coming along Rose Walk from the road ahead | Mirrors, signal right; wait; look right and left, go |
 | 2 | Pull up on Glebe Way, past Silver Lane | A cyclist behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 4 | Glebe Way roundabout, third exit into Addington Road (from Glebe Way) | A black car coming round from Addington Road, from the right, on its way to Addington Road north | Mirrors, signal right; look right, give way; look right again, go |
@@ -40,6 +40,8 @@ service road to the test centre.
 | 6 | Wood Lodge Lane, right into Stambourne Way | A blue car coming along Wood Lodge Lane the other way | Mirrors, signal right, position; wait; look into Stambourne Way, go |
 | 7 | Stambourne Way, left on to Wickham Court Road at the top of Corkscrew Hill | A grey car coming up Corkscrew Hill from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 8 | Wickham Court Road at the Glebe Way, High Street and Station Road lights, right on to Glebe Way | Green; a red car coming down Station Road the other way, going ahead | Mirrors, signal right, position; wait in the junction; look into Glebe Way, go |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning right, wait for the car coming the other way (1).
 
 **The mix** (rule 4): traffic lights (8, and the crossing's in 5), a large roundabout (4), emerging left (7) and right
 (1), a right turn across oncoming traffic (6, and 8 at the lights), a pedestrian crossing (5) and the pull-up and
@@ -268,7 +270,7 @@ as routes 1 and 3); return 51.374416, -0.010915, where it began.
 
 | # | Challenge | Where (lat, lon) | Road users | Right answer |
 |---|---|---|---|---|
-| 1 | Leaving the test centre: Rose Walk, left on to Glebe Way | 51.374873, -0.010554 | An orange car coming along Glebe Way from the right | Look right, signal left, give way; look right and left, go |
+| 1 | Leaving the test centre: Rose Walk, left on to Glebe Way | 51.374873, -0.010554 | A pedestrian crossing Glebe Way where the car turns in | Mirrors, signal left; wait; look right and left, left mirror, go |
 | 2 | Glebe Way at the Glebe Way lights, right into Station Road | 51.375748, -0.014552 | Green; a blue car coming along High Street the other way, going ahead | Mirrors, signal right, position; wait in the junction; look into Station Road, go |
 | 3 | Station Road at the West Wickham station lights, ahead on to Beckenham Road | 51.379545, -0.014414 | Red, then green | Interior mirror, slow down, no signal; wait; look, go |
 | 4 | Pull up on South Eden Park Road, past St David's Close | 51.383404, -0.019787 | The side road behind | Choose the straight clear of the side road, mirrors, signal; handbrake, neutral, cancel signal |
@@ -276,6 +278,8 @@ as routes 1 and 3); return 51.374416, -0.010915, where it began.
 | 6 | South Eden Park Road roundabout, first exit on to Monks Orchard Road | 51.386233, -0.023656 | A black car coming round from South Eden Park Road north, on the right | Mirrors, signal left; look right, give way; look right again, go |
 | 7 | High Street, the signal crossing by Surrey Road | 51.377255, -0.021747 | Red; a pedestrian crossing from the left | Interior mirror, slow down, wait at the line; check both ways, go on green |
 | 8 | High Street at the Glebe Way lights, straight on to Glebe Way | 51.375808, -0.014814 | Red, then green | Interior mirror, slow down; wait; look both ways, go |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning in, wait for the person crossing the road the car turns into (1).
 
 New examiner sentence: "At the traffic lights, go straight ahead, please." (voice clip:
 `node tools/voice/make_voice.mjs`).
