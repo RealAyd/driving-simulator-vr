@@ -5,6 +5,8 @@ import {passingRoads} from './passingRoads';
 /** The blocks that close a road's end inside the area start with this (an edge barrier: drawn as a hedge, and
  * touching one does not end a drive). */
 export const ROAD_END_ID='edge-barrier-end-';
+/** The generator's hedge across each road at the edge of the area. */
+const EDGE=/^edge-barrier-(?!hedge)/;
 /** Another road this near a road's end (metres from its centreline) joins it: a junction, not an end. */
 const JOINED=7;
 /** How far back from the end the hedge stands (metres). */
@@ -40,7 +42,7 @@ export function openRoadEnds(location:Location):Array<{road:Road;end:Vec2;back:V
  */
 export function closeRoadEnds(location:Location):void{
   if(location.blocks.some(b=>b.id.startsWith(ROAD_END_ID)))return;
-  const barriers=location.blocks.filter(b=>b.id.startsWith('edge-barrier-')&&!b.id.startsWith('edge-barrier-hedge'));
+  const barriers=location.blocks.filter(b=>EDGE.test(b.id));
   const start=location.spawn.position,added:Block[]=[];
   for(const {road,end,back} of openRoadEnds(location)){
     if(road.level!==0||passingRoads(location).has(road.id))continue;
@@ -53,3 +55,10 @@ export function closeRoadEnds(location:Location):void{
   }
   location.blocks.push(...added);
 }
+
+/**
+ * No hedge across a road that leaves the map, in a scene a route is driven in: the car keeps to its way, and the route's
+ * own road users and the traffic come in and go out by those roads. (In free drive the hedge is where the learner turns
+ * round.) Call once per location, before it is built.
+ */
+export function openRoadsOut(location:Location):void{location.blocks=location.blocks.filter(b=>!EDGE.test(b.id))}

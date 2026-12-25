@@ -30,7 +30,7 @@ import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
 import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
-import {closeRoadEnds,ROAD_END_ID} from '../world/roadEnds';
+import {closeRoadEnds,openRoadsOut,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
@@ -2848,9 +2848,9 @@ export async function boot():Promise<void>{
         if(!request.scene)choosePassing(l);
         prepareRoundabouts(l);centralReservations(l);
         // Streets from map data (not a scene built for a decision route, which is as its route was checked): a road
-        // that just ends is closed off with a hedge.
+        // that just ends is closed off with a hedge. (There, the roads off the map stand open.)
         if(!request.scene)closeRoadEnds(l);
-        else{l.kerbClear=kerbClear(request.scene);const g=gatherRound(await onScene!);if(g)l.gather=g}
+        else{openRoadsOut(l);l.kerbClear=kerbClear(request.scene);const g=gatherRound(await onScene!);if(g)l.gather=g}
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
