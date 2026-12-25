@@ -57,7 +57,6 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'chelmsford-4/southborough-crossing/approach',
   'chester-1/chester-gates-pedestrian/approach',
   'chichester-2/longacres-crossing/approach',
-  'chichester-2/oving-lights/approach',
   'crieff-1/broich-pedestrian/approach',
   'crieff-1/burrell-crossing/approach',
   'derby-alvaston-1/shardlow-crossing/approach',

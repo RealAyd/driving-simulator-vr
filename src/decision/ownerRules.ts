@@ -1,6 +1,7 @@
 import {assessStage,type Stage,type StageRule} from './assess';
 import type {ChallengeDef,DecisionRoute} from './route';
 import {WORDS_LEFT} from './doneWords';
+import {SAY_EARLIER} from './sayEarlier';
 import {FIRST_EXITS} from './firstExits';
 import {NOT_YET_IN_ROAD,OUT_IN_ROAD} from './onFoot';
 import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
@@ -26,12 +27,12 @@ import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
  *   your side" while they are still in it; "stepping off the kerb" only at the kerb, "about to cross" while they walk up to it.
  * - The answer is to go once the one waited for is past the car's way (runner.mark), not once it is out of sight: it "had gone
  *   by" (goneBy), wherever it is off to.
- * - The direction at a question is what is still to do of it (wordsLeft).
+ * - The direction at a question is what is still to do of it (wordsLeft), and it is given in good time (saidInTime).
  * - Straight over a roundabout by its first way out: a left signal on the approach is not needed, and no fault
  *   (firstExitAhead). What is said at lights is true at every light (lightsFaults).
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>wordsLeft(route.id,noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(goneBy(whereOnFoot(route.id,c)))))))))))))};
+  return {...route,challenges:route.challenges.map(c=>saidInTime(route.id,wordsLeft(route.id,noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(goneBy(whereOnFoot(route.id,c))))))))))))))};
 }
 
 /** What is said of someone on foot who is well out in the road when the answer is to wait, in every text of the stage. */
@@ -115,6 +116,11 @@ function lightsFaults(c:ChallengeDef):ChallengeDef{
   return {...c,stages:c.stages.map(st=>({...st,rules:st.rules.map(r=>({...r,fault:{...r.fault,message:say(r.fault.message)}}))}))};
 }
 
+/** A direction still being said as its question came, or only just over: said sooner. */
+function saidInTime(routeId:string,c:ChallengeDef):ChallengeDef{
+  const sayEarlier=SAY_EARLIER.get(`${routeId}/${c.id}`);
+  return sayEarlier?{...c,sayEarlier}:c;
+}
 /** By the question, the direction shown is only what is still to do: past the roundabout it named, the road ahead. */
 function wordsLeft(routeId:string,c:ChallengeDef):ChallengeDef{
   const still=WORDS_LEFT.get(`${routeId}/${c.id}`);

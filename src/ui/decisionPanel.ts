@@ -45,6 +45,8 @@ export class DecisionPanel{
   private pending:Commit|null=null;
   /** The stage's signal, where the lane and signal question has answered it (not asked again as a step). */
   private skip:string[]=[];
+  /** How many choices stood once that question was answered: with fewer (Undo), the signal is a step to be asked again. */
+  private answeredAt=0;
   private lane:CommitLane|null=null;
   private signal:CommitSignal|null=null;
 
@@ -126,6 +128,7 @@ export class DecisionPanel{
       const id=`signal-${answer.signal}`;
       if(answer.signal!=='none'&&!this.sequence.includes(id)){this.sequence.push(id);this.counts.push(1);this.hooks.look(id)}
     }
+    this.answeredAt=this.counts.length;
     this.committed=this.at.challenge.id;this.asking=null;
     if(verdict&&this.practice){
       // Practice teaches on the spot; a mock test keeps it for the results.
@@ -162,6 +165,7 @@ export class DecisionPanel{
   private undo():void{
     const n=this.counts.pop()??1;
     this.sequence.splice(this.sequence.length-n,n);
+    if(this.counts.length<this.answeredAt)this.skip=[];
   }
 
   private press(id:string):void{

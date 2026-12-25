@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'victoria-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-579.6,157.4)},when:{actor:'victoria-emerge-car',at:p(-604.3,138.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Victoria Road, at the edge of Ffordd Las.'}},
-  'marsh-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-586.1,-278.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'marsh-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-586.8,-279.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Marsh Road. They are red.'}},
   'vale-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-148.3,-126.5)},lights:'red',when:{actor:'vale-crossing-pedestrian',at:p(-112.3,-100.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Vale Road, the crossing just ahead.'}},
@@ -135,7 +135,7 @@ export const RHYL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-529.6,-303.8),
       quiet:[{x:-556,z:-311,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-586.1,-278.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Marsh Road.'},
+        approach:{pause:{kind:'moving',at:p(-586.8,-279.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Marsh Road.'},
         line:{pause:{kind:'stop',at:p(-571.5,-293.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-571.5,-293.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

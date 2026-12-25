@@ -153,5 +153,6 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     }
   };
   update();
-  return {update,poles,dispose(){root.dispose(false,true)}};
+  // (The lamps not lit just now too: no mesh has them.)
+  return {update,poles,dispose(){root.dispose(false,true);for(const m of [housing,white,...Object.values(lamps).flatMap(l=>[l.on,l.off])])m.dispose()}};
 }

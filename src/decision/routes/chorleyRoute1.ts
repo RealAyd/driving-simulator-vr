@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Harpers Lane, the crossing just ahead.'}},
   'clifford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-670.0,210.1)},lights:'red',when:{actor:'clifford-crossing-pedestrian',at:p(-647.7,251.3)},panel:'right',frame:{yaw:-10,pitch:44,shift:4},
     state:'On Clifford Street, the crossing just ahead.'}},
-  'lyons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-506.3,755.5)},when:{actor:'lyons-roundabout-car',at:p(-519.9,772.7)},frame:{yaw:-60,pitch:40,shift:2},
+  'lyons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-504.9,754.7)},when:{actor:'lyons-roundabout-car',at:p(-519.9,772.7)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
   'rossall-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-39.9,18.7)},when:{actor:'rossall-right-car',at:p(-34.0,-21.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Rossall Road.'}}
@@ -325,8 +325,8 @@ export const CHORLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-508,z:774,radius:17},{x:-513,z:740,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-516.3,730.5)},frame:{yaw:0,pitch:22},state:'On Shepherds Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-506.3,755.5)},when:{actor:'lyons-roundabout-car',at:p(-519.9,772.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-506.3,755.5)},when:{actor:'lyons-roundabout-car',at:p(-486.3,762.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-504.9,754.7)},when:{actor:'lyons-roundabout-car',at:p(-519.9,772.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-504.9,754.7)},when:{actor:'lyons-roundabout-car',at:p(-486.3,762.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
