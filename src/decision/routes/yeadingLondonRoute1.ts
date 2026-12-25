@@ -483,7 +483,7 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Mini-roundabout, left turn',
       where:'Cygnet Way at the mini-roundabout, left into the test centre',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(357.0,200.6),
+      instructAt:p(289.9,176.0),
       // (Set going as the car comes up to the mini-roundabout, so they are crossing as it turns in, whatever traffic held it up.)
       starts:[{actor:'centre-pedestrian',at:p(265.1,196.9),delay:0}],
       endAt:p(236.1,270.4),

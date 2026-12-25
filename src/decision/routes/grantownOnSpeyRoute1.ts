@@ -30,11 +30,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'forest-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(118.7,-389.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Forest Road. They are red.'}},
-  'grant-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-282.0,75.8)},when:{actor:'grant-right-car',at:p(-323.6,104.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'grant-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-289.8,82.1)},when:{actor:'grant-right-car',at:p(-323.6,104.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Grant Road.'}},
   'seafield-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-67.5,-500.6)},when:{actor:'seafield-right-car',at:p(-35.2,-488.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Grant Road, at the edge of Seafield Avenue.'}},
-  'spey-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-25.9,-277.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'spey-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-21.2,-284.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on High Street. They are red.'}}
 };
 
@@ -108,7 +108,7 @@ export const GRANTOWN_ON_SPEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Traffic lights, left turn',
       where:'Forest Road, left at the lights on to High Street',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(134.7,-377.1),
+      instructAt:p(179.2,-346.5),
       starts:[],
       lights:p(94.7,-402.5),
       endAt:p(63.1,-408.4),
@@ -173,9 +173,9 @@ export const GRANTOWN_ON_SPEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:-282,z:76,radius:14},{x:-324,z:104,radius:22},{x:-215,z:9,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-263.3,60.7)},frame:{yaw:0,pitch:20},state:'On Woodlands Terrace.'},
-        centre:{pause:{kind:'stop',at:p(-282.0,75.8)},when:{actor:'grant-right-car',at:p(-323.6,104.2)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-289.8,82.1)},when:{actor:'grant-right-car',at:p(-323.6,104.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Grant Road.'},
-        clear:{pause:{kind:'stop',at:p(-282.0,75.8)},when:{actor:'grant-right-car',at:p(-267.7,60.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-289.8,82.1)},when:{actor:'grant-right-car',at:p(-267.7,60.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -336,7 +336,7 @@ export const GRANTOWN_ON_SPEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       turn:'right',
       title:'Emerging, right turn',
       where:'The end of Grant Road, right on to Seafield Avenue',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(-124.8,-413.4),
       starts:[{actor:'seafield-right-car',at:p(-124.8,-413.4),delay:0}],
       endAt:p(-18.9,-481.4),
@@ -401,15 +401,15 @@ export const GRANTOWN_ON_SPEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Traffic lights, left turn',
       where:'High Street, left at the lights on to Spey Avenue',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-14.8,-293.9),
+      instructAt:p(16.1,-338.2),
       starts:[],
       lights:p(-40.9,-254.2),
       endAt:p(-16.4,-228.0),
       quiet:[{x:-45,z:-245,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-25.9,-277.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on High Street.'},
-        line:{pause:{kind:'stop',at:p(-37.6,-259.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-37.6,-259.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-21.2,-284.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on High Street.'},
+        line:{pause:{kind:'stop',at:p(-33.6,-265.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-33.6,-265.7)},lights:'red',frame:{yaw:10,pitch:30},state:'Waiting at the lights, before the crossing. The lights have turned green.'}
       },
       stages:[
         {

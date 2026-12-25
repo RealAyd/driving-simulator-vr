@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'centre-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(121.0,221.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'centre-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(119.3,221.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre, at the edge of Christchurch Road.'}},
   'st-cross-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(80.1,811.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Lower Stanmore Lane. They are red.'}},
@@ -67,7 +67,7 @@ export const WINCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:123,z:189,radius:18},{x:121,z:222,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(105.5,184.5)},frame:{yaw:0,pitch:22},state:'On the test centre, Christchurch Road ahead.'},
-        line:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(121.0,221.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(119.3,221.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(137.3,169.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
@@ -173,7 +173,7 @@ export const WINCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Lower Stanmore Lane, left at the lights on to St Cross Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(60.2,809.5),
+      instructAt:p(26.4,808.3),
       starts:[],
       lights:p(107.3,815.5),lightsAll:true,
       endAt:p(128.5,787.7),
@@ -464,14 +464,14 @@ export const WINCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Christchurch Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(143.4,-1.7),
-      starts:[{actor:'college-pedestrian',at:p(143.4,-1.7),delay:0}],
-      endAt:p(166.2,69.4),
-      quiet:[{x:174,z:33,radius:26}],
+      instructAt:p(176.3,21.5),
+      starts:[{actor:'college-pedestrian',at:p(176.3,21.5),delay:0}],
+      endAt:p(152.7,122.7),
+      quiet:[{x:158,z:95,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(152.8,3.9)},when:{actor:'college-pedestrian',at:p(175.4,33.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(171.2,47.0)},when:{actor:'college-pedestrian',at:p(161.7,96.1)},frame:{yaw:0,pitch:28},
           state:'On Christchurch Road.'},
-        held:{pause:{kind:'stop',at:p(177.2,17.6)},when:{actor:'college-pedestrian',at:p(168.5,32.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(164.3,80.3)},when:{actor:'college-pedestrian',at:p(154.9,94.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

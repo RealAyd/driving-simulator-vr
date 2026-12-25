@@ -21,6 +21,8 @@ import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
 import {Traffic} from '../../src/actors/traffic';
+import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
+import landmarks from '../../content/landmarks.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {layoutStreetscape} from '../../src/world/streetscape';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
@@ -35,6 +37,7 @@ export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true
   useVehicleSet('traffic');
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
+  rightBuildings(place,landmarks as unknown as Landmarks);
   place.blocks.push(...routeBlocks(route));
   prepareRoundabouts(place);centralReservations(place);
   if(clear)place.kerbClear=kerbClear(route.scene);
@@ -45,7 +48,7 @@ export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
   const layout=layoutStreetscape(place)??layoutTownscape(place);
   const signs=layoutSignage(place,layout),colliders=[...place.blocks,...(layout?.colliders??[]),...signs.colliders];
-  const furniture=streetFurniture(colliders);
+  const furniture=streetFurniture(place,colliders);
   return {place,layout,signs,kerb:kerbFootprints(layout),furniture,keepClear:[...kerbFootprints(layout),...furniture],obstacles:new StaticObstacles(colliders)};
 }
 type Box={x:number;z:number;heading:number;halfWidth:number;halfLength:number};

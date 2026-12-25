@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'dunkirk-way-lights-left':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-53.8,-26.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'dunkirk-way-lights-left':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-59.3,-31.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Chester Gates. They are red.'}},
   'powey-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-595.0,314.6)},when:{actor:'oncoming-car',at:p(-626.4,334.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Dunkirk Way to turn right into Powey Lane.'}},
@@ -110,13 +110,13 @@ export const CHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'The end of Chester Gates, left at the lights on to Dunkirk Way',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-39.8,-12.8),
+      instructAt:p(-38.5,-12.4),
       starts:[],
       lights:p(-77.43,-50.91),lightsAll:true,
       endAt:p(-103.8,-30.1),
       quiet:[{x:-77,z:-51,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-53.8,-26.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Chester Gates.'},
+        approach:{pause:{kind:'moving',at:p(-59.3,-31.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Chester Gates.'},
         line:{pause:{kind:'stop',at:p(-69.4,-41.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-69.4,-41.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -176,7 +176,7 @@ export const CHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Dunkirk Way, right into Powey Lane',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-552.0,283.6),
+      instructAt:p(-534.8,271.6),
       starts:[{actor:'oncoming-car',at:p(-552.0,283.6),delay:0}],
       endAt:p(-624.2,291.1),
       quiet:[{x:-602,z:317,radius:14},{x:-626,z:334,radius:22},{x:-580,z:304,radius:16}],
@@ -410,7 +410,7 @@ export const CHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, first exit',
       where:'Dunkirk Way at the Dunkirk Roundabout, first exit back on to Dunkirk Way',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-393.9,191.4),
+      instructAt:p(-428.7,205.4),
       starts:[{actor:'ring-car',at:p(-393.9,191.4),delay:0}],
       endAt:p(-295.6,115.4),
       quiet:[{x:-289,z:164,radius:40},{x:-316,z:185,radius:16}],
@@ -474,7 +474,7 @@ export const CHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Dunkirk Way, right at the lights into Chester Gates',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-143.2,-1.3),
+      instructAt:p(-166.2,18.0),
       starts:[],
       lights:p(-77.43,-50.91),lightsAll:true,
       endAt:p(-58.3,-32.2),

@@ -127,7 +127,7 @@ import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townsc
 import {kerbClear} from '../decision/kerbClear';
 import {gatherRound} from '../decision/gather';
 import {settleSpawn} from '../world/settleSpawn';
-import {buildStreetscape,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
+import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
 import {CompositeCollisions,pointToBox,type DynamicFootprint} from '../world/collisions';
 import {StaticObstacles} from '../world/obstacles';
@@ -139,6 +139,7 @@ import {buildSignalLights} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {plantTrees} from '../world/trees';
 import {layAreas} from '../world/groundAreas';
+import {clearOfSea,layoutClearOfSea,seaColliders,type Sea} from '../world/sea';
 import {HouseModels} from '../world/houseModels';
 import {StreetKit} from '../world/streetKit';
 import {SunShadows,rendererName,shadowsWanted} from '../world/shadows';
@@ -419,6 +420,8 @@ export async function boot():Promise<void>{
   let terrain=terrainFor(place.id);
   setGround(terrain?(x,z)=>terrain!.heightAt(x,z):null);
   let world=buildWorld(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null);
+  /** The sea at the places that have it (public/sea), by location. */
+  const seas=new Map<string,Sea>();
   // Sun shadows near the car (the sun belongs to the world, so they are remade with it).
   const shadowsOn=shadowsWanted(location.search,rendererName(engine._gl as WebGLRenderingContext|null));
   let shadows=shadowsOn?new SunShadows(scene,world.sun,quality):null;
@@ -452,7 +455,7 @@ export async function boot():Promise<void>{
     terrain=terrainFor(place.id);
     setGround(terrain?(x,z)=>terrain!.heightAt(x,z):null);
     yield [8,'Laying the roads and buildings'];
-    world=buildWorld(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null);
+    world=buildWorld(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null,terrain?null:seas.get(place.id)??null);
     if(shadowsOn){shadows=new SunShadows(scene,world.sun,quality);shadows.castOnlyUnder(cockpit.root)}
     placeModels();
     yield* dressStages(40,97);
@@ -484,7 +487,7 @@ export async function boot():Promise<void>{
   let boarding:BusStopBoarding|null=null;
   /** Cars parked at the kerb (generated areas): background traffic passes them. */
   let kerbCars:KerbFootprint[]=[];
-  /** The roadside furniture a decision test's lane path keeps clear of (lamp columns, posts, island bollards). */
+  /** The posts and bollards on the road itself (traffic islands), which a decision test's way keeps clear of. */
   let furniture:ReturnType<typeof streetFurniture>=[];
   let people!:PeopleRenderer;
   let animatedPeople:AnimatedPeople|null=null,cyclistModels:CyclistModels|null=null;
@@ -513,6 +516,8 @@ export async function boot():Promise<void>{
     const at=(k:number)=>from+(to-from)*k;
     yield [at(0),'Planning houses, shops and parked cars'];
     const layout=layoutStreetscape(place)??layoutTownscape(place);
+    const sea=terrain?null:seas.get(place.id)??null;
+    if(layout&&sea)layoutClearOfSea(layout,sea);
     streetLamps=layout?.lamps??[];
     tall=tallThings(place,layout);
     yield [at(.25),'Building houses and gardens'];
@@ -530,9 +535,9 @@ export async function boot():Promise<void>{
     // (a small street is all near: nothing changes there); the roads themselves only in a large area.
     const near=!terrain,start=spawnOf(place).position;
     scenery=world.roads?[world.roads]:[];
-    streets=layout||vans.length>0?buildStreetscape(scene,layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
+    streets=layout||vans.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
-    if(place.areas.length)scenery.push(layAreas(scene,place.areas,world.root,{paved:place.ground==='paved',hills:!!terrain},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
+    if(place.areas.length)scenery.push(layAreas(scene,place.areas,world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
     const woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
     if(woods)scenery.push(woods);
     yield [at(.55),'Parking cars'];
@@ -559,9 +564,9 @@ export async function boot():Promise<void>{
     people.animated=animatedPeople;
     for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       ...(p.kind==='stander'?{visible:()=>boarding?.visible(p.id)??true}:{})});
-    const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders];
+    const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(sea?seaColliders(sea):[])];
     staticObstacles=new StaticObstacles(colliders);
-    furniture=streetFurniture(colliders);
+    furniture=streetFurniture(place,colliders);
     sceneryStats={houses:(layout?.houses.length??0)+(layout?.town?.buildings.length??0),parkedCars:parked.length,colliders:colliders.length};
     yield [at(.88),'Laying it on the ground'];
     if(terrain)drape(world.root,terrain);
@@ -2601,13 +2606,13 @@ export async function boot():Promise<void>{
   /** The built scene each lesson with one was opened on (the exercise it became). */
   const lessonScenes=new Map<string,string>();
   /** Opens a lesson (its own streets, or Goodmayes) or a drill, ready to start; Back returns to where it was opened. */
-  const openItem=async(i:ChapterItem,from:string)=>{
+  const openItem=async(i:ChapterItem,from:string,on='goodmayes')=>{
     driveMode='lesson';
     byId('home-main').hidden=true;byId('place-list').hidden=true;
     if(i.kind==='drill')showExercise(i.exercise);
     else if(i.kind==='manoeuvre'){
       // (The road manoeuvres at Goodmayes; the bay parks in the car park.)
-      showExercise(isBayPark(i.manoeuvre)?'car-park':'goodmayes');
+      showExercise(isBayPark(i.manoeuvre)?'car-park':on);
       showLesson(LESSONS.find(x=>x.id==='manoeuvres')!);
       chosenManoeuvre=i.manoeuvre;
       lessonBack.hidden=true;
@@ -2847,6 +2852,7 @@ export async function boot():Promise<void>{
         // that just ends is closed off with a hedge.
         if(!request.scene)closeRoadEnds(l);
         else{l.kerbClear=kerbClear(request.scene);const g=gatherRound(await onScene!);if(g)l.gather=g}
+        if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
@@ -3609,7 +3615,7 @@ export async function boot():Promise<void>{
     }
   }
   /** Diagnostics: a top-down camera (or one looking at `target`) for layout review screenshots. */
-  let overhead:{x:number;z:number;height:number;target?:{x:number;y:number;z:number}}|null=null;
+  let overhead:{x:number;z:number;height:number;target?:{x:number;y:number;z:number};lens?:number}|null=null;
   /** Diagnostics (vehicle review screenshots): every vehicle model in use, side by side on the ground ahead. */
   let showcase:{root:TransformNode;stop:()=>void}|null=null;
   const vehicleShowcase=(on:boolean,spacing=7)=>{
@@ -3691,7 +3697,7 @@ export async function boot():Promise<void>{
       head.animate(dt*rate);
       if(behind)behindSeconds+=dt;
       const wantFov=behind||heldView?.endsWith('shoulder')||!heldView?HORIZONTAL_FOV:heldView==='interior'?MIRROR_FOCUS_FOV.interior:MIRROR_FOCUS_FOV.door;
-      camera.fov+=Math.max(-3*dt,Math.min(3*dt,wantFov-camera.fov));
+      if(overhead?.lens)camera.fov=degToRad(overhead.lens);else camera.fov+=Math.max(-3*dt,Math.min(3*dt,wantFov-camera.fov));
       observation.source=observationSource();
       clock.advance(dt*rate,step);
       if(watchOver)handOver();
@@ -3917,6 +3923,8 @@ export async function boot():Promise<void>{
       step:decisionPanel.step,
       records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,
     openScene:(id:string,label:string,stage?:{actors:unknown[]})=>/^[a-z0-9-]+$/.test(id)?openArea({label,lat:0,lon:0,scene:id,...(stage?{stage}:{})}):Promise.resolve(),
+    /** Diagnostics (films, tools/video): one of the road manoeuvres on its own, on the streets of a place already opened (its id). */
+    openManoeuvre:(kind:ManoeuvreKind,on:string)=>{const i=CHAPTERS.flatMap(c=>c.items).find(x=>x.kind==='manoeuvre'&&x.manoeuvre===kind);return i&&EXERCISES[on]?openItem(i,'',on):Promise.resolve()},
     /** Diagnostics (scenario captures): an action as the driver's controls give it, e.g. 'indicator-left'. */
     act:(action:InputAction)=>onAction(action),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
@@ -4063,11 +4071,13 @@ export async function boot():Promise<void>{
     /** Diagnostics (vehicle review screenshots): the learner's car, the road users' cars, the buses and every parked
      * model in a row ahead of the car (moving models in its lane, parked ones beside them); returns where each stands. */
     vehicleShowcase,
-    overhead:(view:{x:number;z:number;height:number;target?:{x:number;y:number;z:number}}|null)=>{
+    /** (`lens`: degrees across, instead of the driving view's.) */
+    overhead:(view:{x:number;z:number;height:number;target?:{x:number;y:number;z:number};lens?:number}|null)=>{
       const label=byId('hud-view-label');
       // Screenshots from this camera must not be mistaken for a driver's view.
       if(view&&!overhead)label.dataset.driverView=label.textContent??'';
       label.textContent=view?'Diagnostic camera (not a driver view)':label.dataset.driverView??label.textContent;
+      if(overhead?.lens&&!view?.lens)camera.fov=HORIZONTAL_FOV;
       overhead=view;
     },
     variant:()=>runtime?.variant?.id??null,

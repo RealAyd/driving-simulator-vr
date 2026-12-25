@@ -8,6 +8,7 @@ import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
 
 import {CAR_MODELS,PART_LOOK,parkedModelIds,parkedSize,partMaterialName,vehiclePart,type CarModelId,type CarModelSpec,type VehiclePart} from './carSpecs';
 import {versioned} from './versioned';
+import {ClothPlugin} from './cloth';
 import {applyFinish,applyParkedFinish,reflectivity,type FinishKind} from './vehicleFinish';
 // The meshopt decoder for compressed models (EXT_meshopt_compression), shipped with the app: no outside fetch.
 import meshoptDecoderUrl from 'meshoptimizer/meshopt_decoder.js?url';
@@ -33,7 +34,9 @@ interface GltfMaterial{
  */
 export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string},options:{
   /** Vertex colours stored as sRGB values (the owner's UK pack: tools/assets/uk-pack), not linear: left as they are. */
-  srgbColours?:boolean}={}):Promise<AssetContainer|null>{
+  srgbColours?:boolean;
+  /** A person: their darkest clothes as dark as cloth is, not black (cloth.ts). */
+  person?:boolean}={}):Promise<AssetContainer|null>{
   try{
     const [{LoadAssetContainerAsync}]=await Promise.all([
       import('@babylonjs/core/Loading/sceneLoader'),
@@ -100,6 +103,7 @@ export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string}
         if(vehicle&&/destination/i.test(mesh.name)&&std.diffuseTexture){
           std.name='vehicle-destination';std.emissiveTexture=std.diffuseTexture;std.emissiveColor=Color3.Black();
         }
+        if(options.person)new ClothPlugin(std);
         converted.set(pbr,std);
         container.materials.push(std);
       }

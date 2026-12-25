@@ -1,6 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {junctionMouths,mouthLane,mouthPoint} from '../world/junctionControls';
-import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {junctionMouths,mouthLane,mouthLine,mouthPoint} from '../world/junctionControls';
+import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
 import {ringWays} from './plan';
 import {placeRoutePoints} from './routePoints';
 import type {ChallengeDef,DecisionRoute,RouteActor} from './route';
@@ -34,8 +34,9 @@ export interface RoadLine{
   at:Vec2;dir:Vec2;
   /** From here to here across the road (metres left of its middle). */
   from:number;to:number;
-  /** Metres further back per metre left (a way on to a roundabout slants). */
-  skew:number;
+  /** Where it does not run straight across: points along it, from right to left, each so far left of the road's middle and so far
+   * further back than `at` (metres). */
+  along?:ReadonlyArray<{left:number;back:number}>;
   /** Where people cross beyond it: from here to here past the line, and how far zig-zags run before the line and after the crossing (metres). */
   walk?:{from:number;to:number;zigzag:number};
 }
@@ -52,11 +53,14 @@ export function roadLines(place:Location):RoadLine[]{
   const out:RoadLine[]=[],roads=new Map(place.roads.map(r=>[r.id,r]));
   const put=(id:string,kind:LineKind,road:Road,along:number,way:1|-1,edge:number,walk?:RoadLine['walk'])=>{
     const p=pointAtAlong(road,along-way*edge),dir={x:p.direction.x*way,z:p.direction.z*way},half=roadHalfWidth(road);
-    out.push({id,kind,at:{x:p.x,z:p.z},dir,from:road.oneway?-half:0,to:half,skew:0,...walk?{walk}:{}});
+    out.push({id,kind,at:{x:p.x,z:p.z},dir,from:road.oneway?-half:0,to:half,...walk?{walk}:{}});
   };
   for(const m of junctionMouths(place)){
-    const p=mouthPoint(m,m.kind==='stop'?STOP_LINE:TWO_ROWS,0),[from,to]=mouthLane(m);
-    out.push({id:m.id,kind:m.kind,at:{x:p.x,z:p.z},dir:p.dir,from,to,skew:m.kind==='stop'?0:m.skew});
+    // (Joined alongside, or carried on round a roundabout: no line is painted.)
+    if(m.edge&&!m.edge.length)continue;
+    const p=mouthPoint(m,0,0),[from,to]=mouthLane(m),d=p.dir,paint=mouthLine(m,m.kind==='stop'?STOP_LINE:TWO_ROWS,1,0);
+    const along=[...paint.map(([a])=>a),paint.at(-1)![1]].map(q=>{const dx=q.x-p.x,dz=q.z-p.z;return {left:dx*d.z-dz*d.x,back:-(dx*d.x+dz*d.z)}}).sort((a,b)=>a.left-b.left);
+    out.push({id:m.id,kind:m.kind,at:{x:p.x,z:p.z},dir:d,from,to,along});
   }
   for(const g of place.signals)g.stops.forEach((s,i)=>{const road=roads.get(s.roadId);if(road&&s.line)put(`${g.id}-${i}`,'lights',road,s.along,s.dir,SOLID)});
   for(const c of place.crossings){
@@ -66,13 +70,9 @@ export function roadLines(place:Location):RoadLine[]{
     for(const way of road.oneway?[1] as const:[1,-1] as const)
       put(`${c.id}-${way}`,c.kind==='signal'?'crossing':'zebra',road,c.along-way*(c.width/2+c.giveWayOffset),way,edge,{from,to:from+c.width,zigzag:c.kind==='signal'?0:c.zigzagMarks*2+.3});
   }
-  for(const j of place.junctions)for(const id of j.entries){
-    const road=roads.get(id);
-    if(!road)continue;
-    const a=road.centreline[0]!,b=road.centreline.at(-1)!,off=(p:Vec2)=>Math.hypot(p.x-j.position.x,p.z-j.position.z),end=off(b)<=off(a);
-    if(road.oneway&&!end)continue;
-    const p=end?b:a;
-    put(`${j.id}-${id}`,'mini',road,sampleRoad(road,p.x,p.z).along-(end?1:-1)*j.radius,end?1:-1,TWO_ROWS);
+  for(const j of place.junctions)for(const w of waysIn(place,j)){
+    const half=roadHalfWidth(w.road),d=w.direction;
+    out.push({id:`${j.id}-${w.road.id}`,kind:'mini',at:{x:w.x-d.x*TWO_ROWS,z:w.z-d.z*TWO_ROWS},dir:d,from:w.road.oneway?-half:0,to:half});
   }
   known.set(place,out);
   return out;
@@ -81,7 +81,13 @@ export function roadLines(place:Location):RoadLine[]{
 /** How far short of a line a point is (metres; negative: past it), and how far left of the road's middle. */
 function short(l:RoadLine,p:Vec2):{short:number;left:number}{
   const dx=p.x-l.at.x,dz=p.z-l.at.z,left=dx*l.dir.z-dz*l.dir.x;
-  return {short:-(dx*l.dir.x+dz*l.dir.z)-l.skew*left,left};
+  let back=0;
+  if(l.along){
+    let i=1;while(i<l.along.length-1&&l.along[i]!.left<left)i++;
+    const a=l.along[i-1]!,b=l.along[i]!;
+    back=a.back+(b.back-a.back)*Math.max(0,Math.min(1,(left-a.left)/((b.left-a.left)||1)));
+  }
+  return {short:-(dx*l.dir.x+dz*l.dir.z)-back,left};
 }
 
 /** A way, measured along. */
@@ -135,7 +141,7 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
   }
   for(const r of ringWays(place,path))if(!out.some(o=>o.line.kind==='give-way'&&Math.abs(o.s-r.on)<TOGETHER)){
     const p=way.at(r.on);
-    out.push({line:{id:`ring-${Math.round(r.on)}`,kind:'roundabout',at:p,dir:way.dir(r.on),from:-HALF,to:HALF,skew:0},s:r.on});
+    out.push({line:{id:`ring-${Math.round(r.on)}`,kind:'roundabout',at:p,dir:way.dir(r.on),from:-HALF,to:HALF},s:r.on});
   }
   return out.sort((a,b)=>a.s-b.s);
 }
