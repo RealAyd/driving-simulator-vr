@@ -1,0 +1,54 @@
+name: Live drives
+
+# Every live set the repairs of claude/live-red-lights touch, driven whole in every mode (as authored, to a pass, with
+# traffic in patterns 4 and 14, Skip ahead). On this scratch branch only; it is deleted afterwards.
+on:
+  push:
+    branches: [claude/live-drives]
+
+permissions:
+  contents: read
+
+jobs:
+  drives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        sets:
+          - "aberdeen-south-cove-2 derby-alvaston-3 greenford-horsenden-lane-1 st-helens-liverpool-2"
+          - "atherton-manchester-2 enfield-innova-1 hendon-london-1 stafford-1"
+          - "bedford-2 enfield-innova-2 huddersfield-1 stafford-2"
+          - "birmingham-kingstanding-1 enfield-innova-3 kings-lynn-1 tolworth-london-1"
+          - "birmingham-kingstanding-4 enfield-innova-4 kings-lynn-2 tolworth-london-3"
+          - "bradford-heaton-1 farnborough-1 leeds-old-fire-station-2 tolworth-london-4"
+          - "bristol-avonmouth-2 farnborough-2 loughborough-1 tottenham-1"
+          - "chadderton-1 gillingham-1 loughborough-2 tottenham-2"
+          - "chadderton-2 gillingham-2 nottingham-colwick-1 uxbridge-london-1"
+          - "chelmsford-3 gillingham-3 salisbury-2 wanstead-london-1"
+          - "chelmsford-4 gillingham-4 sheffield-middlewood-road-2 wolverhampton-1"
+          - "derby-alvaston-1 glasgow-baillieston-1 sidcup-london-2 wolverhampton-2"
+          - "derby-alvaston-2 grantham-somerby-3 st-helens-liverpool-1 worksop-2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Drive
+        run: |
+          for id in ${{ matrix.sets }}; do
+            ROUTES=$id npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=3600000 --reporter=verbose > "$id.txt" 2>&1 &
+            sleep 4
+          done
+          wait
+          bad=0
+          for id in ${{ matrix.sets }}; do
+            echo "== $id"
+            sed 's/\x1b\[[0-9;]*m//g' "$id.txt" | grep -E '✓|×|Tests |AssertionError|expected' | cut -c1-400
+            grep -qE 'failed' "$id.txt" && bad=1
+          done
+          exit $bad
