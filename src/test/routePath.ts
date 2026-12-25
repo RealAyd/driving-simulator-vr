@@ -78,6 +78,23 @@ function crossing(a:Vec2,b:Vec2,c:Vec2,d:Vec2):Vec2|null{
   const wx=c.x-b.x,wz=c.z-b.z,s=(wx*vz-wz*vx)/cr,t=(wx*uz-wz*ux)/cr;
   return s>=0&&t<=0&&s<CROSSING_REACH&&-t<CROSSING_REACH?{x:b.x+ux*s,z:b.z+uz*s}:null;
 }
+/** Where the last MEETING metres of one line cross the first of another: the point, and the points just before it on each. None within
+ * a metre of their ends, where they meet as they are. */
+function meeting(a:readonly Vec2[],b:readonly Vec2[]):{at:Vec2;i:number;j:number}|null{
+  const end=a.at(-1)!,start=b[0]!,far=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z);
+  for(let i=a.length-2;i>0&&far(a[i+1]!,end)<MEETING;i--)for(let j=0;j<b.length-2&&far(b[j]!,start)<MEETING;j++){
+    const p=a[i]!,q=a[i+1]!,r=b[j]!,t=b[j+1]!,ux=q.x-p.x,uz=q.z-p.z,vx=t.x-r.x,vz=t.z-r.z,cr=ux*vz-uz*vx;
+    if(Math.abs(cr)<1e-6)continue;
+    const u=((r.x-p.x)*vz-(r.z-p.z)*vx)/cr,v=((r.x-p.x)*uz-(r.z-p.z)*ux)/cr;
+    if(u<0||u>1||v<0||v>1)continue;
+    const at={x:p.x+ux*u,z:p.z+uz*u};
+    return far(at,end)<1&&far(at,start)<1?null:{at,i,j};
+  }
+  return null;
+}
+const MEETING=16;
+/** A corner's curve begins and ends this far either side of it (metres), where it need be no wider. */
+const CUT=5;
 /** How far beyond the end of one lane, or before the start of the next, their crossing is used for a corner (m). */
 const CROSSING_REACH=4;
 
@@ -126,6 +143,8 @@ const KINK=.9,KINK_LONG=25;
 const PAST_LINE=.4;
 /** Where the road widens to its lanes just before a line, the car is across by RAMP_END before the line (metres), over at least RAMP_LEAST. */
 const RAMP_END=7,RAMP_LEAST=6;
+/** A piece of road shorter than this (metres), as in the middle of a junction, is too short to change lane on: moved over to before it. */
+const STUB=12;
 
 /** Which way the learner is told to go at the roundabout between the end of one road and the start of the next, or at a line, where that
  * is said. */
@@ -136,6 +155,8 @@ interface LanePlan{
   lane:(leg:number,d:number)=>number;offset:(leg:number,d:number)=>number;
   /** Whether a leg ends in a turn or a roundabout, not just in the next piece of the road. */
   turns:boolean[];
+  /** Which way each leg's end leads. */
+  move:Move[];
   /** From the end of a leg on to the next line (metres), and back to the last line; and whether it next goes right. */
   next:number[];last:number[];right:boolean[];
   /** Each line and turn: on which leg, how far along them all, the way on from there, and the lane for it, taken from `from`. */
@@ -213,7 +234,7 @@ export function planLanes(legs:readonly RouteLeg[],minis:readonly MiniRoundabout
     const over=(g.lane-1)*legs[g.leg]!.road.lanes.width/EASE,room=g.s-corner,before=zones.at(-1),leave=start[g.leg+1]!,end=leave-g.s<LINE_OF?leave:g.s;
     let from=g.lane===1?g.s-QUEUE:room>=over+QUEUE?g.s-QUEUE:room>=over+QUEUE_LEAST?corner+over:corner;
     // (No room to move over gently where the road widens: across as it does, straight again by the line.)
-    if(g.lane>1&&from===corner&&flare)ramps.push({from:corner,to:corner+Math.max(RAMP_LEAST,room-(room<18?RAMP_END/2:RAMP_END))});
+    if(g.lane>1&&from===corner&&flare&&long[g.leg]!>=STUB)ramps.push({from:corner,to:corner+Math.max(RAMP_LEAST,room-(room<18?RAMP_END/2:RAMP_END))});
     if(before&&before.to>corner&&before.lane>1&&g.lane>1&&from-before.to<2*over+20)from=before.to;
     if(before)from=Math.max(from,Math.min(before.to,g.s));
     g.from=from;
@@ -224,13 +245,22 @@ export function planLanes(legs:readonly RouteLeg[],minis:readonly MiniRoundabout
     // (The same lane counted from the right, where a piece of the road before the line has fewer.)
     return !z||z.lane===1?1:Math.max(1,n-(z.lanes-z.lane));
   };
-  const offset=(i:number,d:number)=>{
+  const laid=(i:number,d:number)=>{
     const {road,dir}=legs[i]!;
     if(!road.oneway&&road.lanes.count<3)return keepLeftOffset(road,HALF_WIDTH);
     const to=laneMiddle(road,dir,lane(i,d)),s=start[i]!+d,ramp=ramps.find(q=>s>=q.from-1e-6&&s<q.to),left=laneMiddle(road,dir,1);
     return ramp?left+(to-left)*(s-ramp.from)/(ramp.to-ramp.from):to;
   };
-  return {lane,offset,gates,turns:joins.map(j=>!!j),
+  // (Its lane on the right ends where the road goes on narrower: over to the left before it does, past the line where there is one.)
+  const offset=(i:number,d:number)=>{
+    const here=laid(i,d),next=legs[i+1],left=long[i]!-d;
+    if(!next||joins[i]||here>-.05)return here;
+    const there=laid(i+1,0),over=there-here,line=Math.max(-Infinity,...gates.filter(g=>g.line&&g.leg===i&&long[i]!-(g.s-start[i]!)<LINE_OF).map(g=>g.s-start[i]!));
+    if(over<.1||-here<=roadHalfWidth(next.road)-HALF_WIDTH)return here;
+    const room=Math.max(over/PAST_LINE,Math.min(over/EASE,long[i]!-line));
+    return left<room?here+over*(1-left/room):here;
+  };
+  return {lane,offset,gates,turns:joins.map(j=>!!j),move:joins.map(j=>j?.move??'ahead'),
     next:legs.map((_,i)=>(gates.find(g=>g.s>start[i+1]!+1)?.s??Infinity)-start[i+1]!),
     last:legs.map((_,i)=>start[i+1]!-Math.max(-Infinity,...gates.filter(g=>g.line&&g.s<=start[i+1]!+1e-6).map(g=>g.s))),
     right:legs.map((_,i)=>!!gates.find(g=>g.s>start[i+1]!+1)?.right),
@@ -257,7 +287,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
       for(const c of parked){
         const ox=c.x-p.x,oz=c.z-p.z,along=ox*dx+oz*dz,left=ox*dz-oz*dx;
         // (On the centre line, such as a traffic island's bollard: passed on the right, keeping left.)
-        if(Math.abs(along)>12||Math.abs(left)>4.5)continue;
+        if(Math.abs(along)>12||Math.abs(left)>Math.max(4.5,roadHalfWidth(leg.road)))continue;
         // The parked car's extent along the road and across it.
         const hw=c.halfWidth??.9,hl=c.halfLength??2.2;
         const f=c.heading===undefined?{x:dx,z:dz}:forwardFromHeading(c.heading),r=c.heading===undefined?{x:-dz,z:dx}:rightFromHeading(c.heading);
@@ -338,8 +368,8 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
       const ahead=along[j]!-along[i]!,other=raw[j]!.leg!==p.leg&&need[j]!>=raw[j]!.lane-.05&&several(p.leg,raw[j]!.leg);
       // (Another road's lane: come to in the turn, not before it, over the line between two lanes; where the road goes on with
       // fewer, once past the line.)
-      if(other&&(turned(p.leg,raw[j]!.leg)||lanesOn(legs[p.leg]!.road,legs[p.leg]!.dir)<2&&lanesOn(legs[raw[j]!.leg]!.road,legs[raw[j]!.leg]!.dir)>1))continue;
-      if(other){const last=plan.last[raw[j]!.leg-1]!;hi=Math.min(hi,need[j]!+ahead*(last<LINE_OF?Math.max(EASE,Math.min(PAST_LINE,(p.lane-raw[j]!.lane)/(last+4))):EASE));continue}
+      if(other&&(turned(p.leg,raw[j]!.leg)||lanesOn(legs[p.leg]!.road,legs[p.leg]!.dir)<2&&lanesOn(legs[raw[j]!.leg]!.road,legs[raw[j]!.leg]!.dir)>1&&along[legEnd[j]!]!-along[legStart[j]!]!>=STUB))continue;
+      if(other){const last=plan.last[raw[j]!.leg-1]!;hi=Math.min(hi,need[j]!+ahead*(last<LINE_OF?Math.max(EASE,Math.min(PAST_LINE,(p.lane-raw[j]!.lane)/Math.max(3,last-1))):EASE));continue}
       const sameRoad=p.leg>0&&raw[j]!.leg===p.leg,start=along[legStart[i]!]!;
       // (The part of the way to it within SETTLE of the corner.)
       const settling=sameRoad?Math.max(0,Math.min(along[j]!,start+SETTLE)-along[i]!):0;
@@ -366,6 +396,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
   // turn (about 4.3 m at the least): there the curve is as wide as it can be (up to 12 m) with the whole car still on
   // the carriageway along it (`onRoad`, where given).
   const byLeg=legs.map((_,leg)=>lanePoints.filter(p=>p.leg===leg));
+  const cornered=new Set<number>();
   // The mini-roundabout at a join between two legs, to be driven round its disc. Where the roads meet at its middle
   // (mapped as one point) the lanes' ends are beside each other there, not either side of the disc: a curve round the
   // disc between them went all the way round. There the join is a corner like any other, which keeps the disc on
@@ -374,6 +405,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     const last=legs[q.leg]!,next=legs[r.leg]!;
     const m=miniBetween(minis,pointAtAlong(last.road,last.to),pointAtAlong(next.road,next.from),{x:(q.x+r.x)/2,z:(q.z+r.z)/2});
     if(!m||ringLanes(m))return m;
+    if(cornered.has(r.leg))return null;
     return Math.hypot(q.x-m.position.x,q.z-m.position.z)<m.radius/2&&Math.hypot(r.x-m.position.x,r.z-m.position.z)<m.radius/2?null:m;
   };
   // (Its middle control point: where the two lane lines cross, so the curve leaves one lane and joins the next in
@@ -388,6 +420,31 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     return out;
   };
   const beyond=(pts:readonly Vec2[],from:Vec2,cut:number)=>pts.find(p=>Math.hypot(p.x-from.x,p.z-from.z)>cut);
+  /** How often the car's middle or a side of it is off the carriageway round a corner begun and ended `cut` metres either side of it. */
+  const off=(a:readonly Vec2[],b:readonly Vec2[],cut:number)=>{
+    const q=a.at(-1)!,r=b[0]!,from=beyond([...a].reverse(),q,cut),to=beyond(b,r,cut);
+    if(!from||!to||!onRoad)return Infinity;
+    const pts=[from,...curve(q,r,from,to),to];
+    return pts.reduce((sum,m,i)=>{const n=pts[Math.min(i+1,pts.length-1)]!,o=pts[Math.max(i-1,0)]!,dx=n.x-o.x,dz=n.z-o.z,l=Math.hypot(dx,dz)||1;
+      return sum+[0,1,-1].filter(k=>!onRoad(m.x-dz/l*HALF_WIDTH*k,m.z+dx/l*HALF_WIDTH*k)).length},0);
+  };
+  // Out of or into a lane well to one side of a road of several, the two lanes cross before the roads' middles meet: turned
+  // there, not on past it to the end of the one and back to the start of the other (over the kerb inside the corner).
+  for(let leg=1;leg<legs.length;leg++){
+    const a=byLeg[leg-1]!,b=byLeg[leg]!;
+    if(!plan.turns[leg-1]||!several(leg-1,leg)||a.length<3||b.length<3)continue;
+    // (At a mini-roundabout only to the left: that way on leaves short of the disc. From there on to the end of the lane, past the
+    // way out, the way round began again and went all round it.)
+    const end=pointAtAlong(legs[leg-1]!.road,legs[leg-1]!.to),m=miniBetween(minis,end,pointAtAlong(legs[leg]!.road,legs[leg]!.from));
+    if(m&&(ringLanes(m)||plan.move[leg-1]!=='left'))continue;
+    const at=meeting(a,b);
+    if(!at)continue;
+    // (The way on to the end of the one road and from the start of the next is the wider turn: kept, unless more of it is off the road.)
+    const to=[...a.slice(0,at.i+1),{...at.at,leg:leg-1}],from=[{...at.at,leg},...b.slice(at.j+1)];
+    if(!m&&onRoad&&off(to,from,CUT)>=off(a,b,CUT))continue;
+    if(m)cornered.add(leg);
+    byLeg[leg-1]=to;byLeg[leg]=from;
+  }
   const cutAt=legs.map((_,leg)=>{
     const a=byLeg[leg-1],b=byLeg[leg];
     if(!onRoad||!a||a.length<2||!b||b.length<2)return 5;
@@ -395,14 +452,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     if(roundMini(q,r))return 5;
     const turn=Math.abs(Math.atan2((q.x-p.x)*(t.z-r.z)-(q.z-p.z)*(t.x-r.x),(q.x-p.x)*(t.x-r.x)+(q.z-p.z)*(t.z-r.z)));
     const want=Math.min(12,5*Math.tan(Math.min(turn,2.6)/2));
-    for(let cut=Math.floor(want);cut>5;cut--){
-      const from=beyond([...a].reverse(),q,cut),to=beyond(b,r,cut);
-      if(!from||!to)continue;
-      const pts=[from,...curve(q,r,from,to),to];
-      // The car's sides along the curve on the carriageway.
-      if(pts.every((m,i)=>{const n=pts[Math.min(i+1,pts.length-1)]!,o=pts[Math.max(i-1,0)]!,dx=n.x-o.x,dz=n.z-o.z,l=Math.hypot(dx,dz)||1;
-        return onRoad(m.x,m.z)&&onRoad(m.x-dz/l*HALF_WIDTH,m.z+dx/l*HALF_WIDTH)&&onRoad(m.x+dz/l*HALF_WIDTH,m.z-dx/l*HALF_WIDTH)}))return cut;
-    }
+    for(let cut=Math.floor(want);cut>CUT;cut--)if(!off(a,b,cut))return cut;
     return 5;
   });
   const out:Vec2[]=[];
@@ -419,7 +469,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     const joins=(a:Vec2|undefined,b:Vec2|undefined)=>!!a&&!!b&&Math.hypot(a.x-b.x,a.z-b.z)<JOINED;
     if(kept.length===0&&leg>0&&leg<legs.length-1&&pts.length>1&&joins(byLeg[leg-1]?.at(-1),start)&&joins(end,byLeg[leg+1]?.[0]))
       kept.push(pts[Math.floor(pts.length/2)]!);
-    const prev=leg>0?lanePoints.filter(p=>p.leg===leg-1).at(-1):undefined;
+    const prev=leg>0?byLeg[leg-1]!.at(-1):undefined;
     const from=out.at(-1),to=kept[0];
     if(prev&&from&&to){
       const c={x:(prev.x+start.x)/2,z:(prev.z+start.z)/2};

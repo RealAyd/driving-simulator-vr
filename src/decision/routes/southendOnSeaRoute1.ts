@@ -1795,8 +1795,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -391.8,
-       "z": 147.7
+       "x": -388.4,
+       "z": 146.3
       }
      },
      "lights": "red",
@@ -1811,8 +1811,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -383.7,
-       "z": 167.1
+       "x": -380.4,
+       "z": 165.7
       }
      },
      "lights": "red",

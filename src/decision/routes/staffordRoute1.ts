@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Greyfriars to the right until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-278.6,908)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-279.4,905.6)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Greyfriars Place, at the edge of Greyfriars.'}},
   'north-avenue-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-605.9,-55)},lights:'red',when:{actor:'north-avenue-pedestrian',at:p(-618.5,-81.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Stone Road, the crossing at the North Avenue lights just ahead, at red.'}},
@@ -96,8 +96,8 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-275,z:905,radius:16},{x:-255,z:945,radius:24},{x:-290,z:865,radius:20},{x:-300,z:912,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-299.2,912)},frame:{yaw:0,pitch:22},state:'Driving along Greyfriars Place.'},
-        line:{pause:{kind:'stop',at:p(-278.6,908)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:26},state:'At the end of Greyfriars Place.'},
-        clear:{pause:{kind:'stop',at:p(-278.6,908)},when:{actor:'greyfriars-car',at:p(-288.7,867.9)},frame:{yaw:-20,pitch:26},state:'Still at the end of Greyfriars Place.'}
+        line:{pause:{kind:'stop',at:p(-279.4,905.6)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:26},state:'At the end of Greyfriars Place.'},
+        clear:{pause:{kind:'stop',at:p(-279.4,905.6)},when:{actor:'greyfriars-car',at:p(-288.7,867.9)},frame:{yaw:-20,pitch:26},state:'Still at the end of Greyfriars Place.'}
       },
       stages:[
         {
