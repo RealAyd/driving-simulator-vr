@@ -38,7 +38,9 @@ test('G72: in a headset the first drive is not held by a tour on the page, every
     scene.onAfterRenderObservable.add(()=>{out.drawn++;out.tip=Math.max(out.tip,Math.abs(car.rotation.x),Math.abs(car.rotation.z));out.speed=Math.max(out.speed,D.vehicle().speed)});
     const session=(window as any).headset.activeSession,next=()=>{out.asked++;session.requestAnimationFrame(next)};session.requestAnimationFrame(next);
     const key=(type:string,code:string)=>window.dispatchEvent(new KeyboardEvent(type,{code,key:code==='KeyW'?'w':'s',bubbles:true}));
-    key('keydown','KeyW');await new Promise(r=>setTimeout(r,3000));key('keyup','KeyW');key('keydown','KeyS');await new Promise(r=>setTimeout(r,1000));
+    // (So many frames, however long they take: under way, then braking.)
+    const until=async(done:()=>boolean,most:number)=>{for(const end=Date.now()+most;!done()&&Date.now()<end;)await new Promise(r=>setTimeout(r,50))};
+    key('keydown','KeyW');await until(()=>out.asked>100&&out.speed>3,60_000);key('keyup','KeyW');key('keydown','KeyS');const n=out.asked;await until(()=>out.asked>n+40,30_000);
     return out;
   });
   expect.soft(seen.speed).toBeGreaterThan(2);
@@ -48,35 +50,39 @@ test('G72: in a headset the first drive is not held by a tour on the page, every
 });
 
 test('G72: the drive waits while the headset is off; left with its own button, it goes on on the screen; a second one starts',async({page})=>{
+  // (Two drives started in one test: each takes half a minute and more where there is no graphics card.)
+  test.setTimeout(240_000);
   await page.route(/babylonjs\.com/,r=>r.abort());
   // (The tour, not shown in the headset, would open on the screen afterwards.)
   await page.addInitScript(()=>localStorage.setItem('dp-tour-drive','1'));
   await enter(page,'./?tiles=0');
   const seen=(state:string)=>page.evaluate(s=>(window as any).headset.updateVisibilityState(s),state);
   const moves=async()=>{await page.waitForTimeout(300);const t=await read(page,'simTime()');await page.waitForTimeout(1200);return await read(page,'simTime()')>t};
-  expect(await moves()).toBe(true);
+  await expect.poll(moves,{timeout:30_000}).toBe(true);
   for(const away of ['hidden','visible-blurred']){
     await seen(away);
     expect.soft(await moves(),away).toBe(false);
     await seen('visible');
-    expect(await moves()).toBe(true);
+    await expect.poll(moves,{timeout:30_000}).toBe(true);
   }
   // (Left while its menu is over the picture, as its own button does it.)
   await seen('visible-blurred');
   await page.evaluate(()=>(window as any).headset.activeSession.end());
   await expect.poll(()=>read(page,'session()')).toBe('paused');
   await page.click('#resume-button');
-  expect(await moves()).toBe(true);
+  await expect.poll(moves,{timeout:30_000}).toBe(true);
   await page.evaluate(()=>document.getElementById('hud-pause')!.click());
   await page.click('#end-button');
   await page.click('#menu-button');
   await page.click('[data-tab=me]');
   await page.click('#xr-button');
   await expect.poll(()=>page.evaluate(()=>!!(window as any).headset.activeSession),{timeout:30_000}).toBe(true);
-  expect(await moves()).toBe(true);
+  await expect.poll(moves,{timeout:30_000}).toBe(true);
 });
 
 test('G72: driven with the headset\'s own controllers, paused from them, and its result read on the page',async({page})=>{
+  // (A whole drive, to its end, and another started: longer than the 90 s of a test where there is no graphics card.)
+  test.setTimeout(240_000);
   await page.route(/babylonjs\.com/,r=>r.abort());
   await page.addInitScript(()=>localStorage.setItem('dp-tour-drive','1'));
   await enter(page,'./?tiles=0');

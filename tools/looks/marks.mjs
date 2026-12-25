@@ -27,11 +27,22 @@ function overlap(a,b){
   return Math.max(0,least);
 }
 
+/** Lights alone, red and then green, with nobody about: 277 scenarios that wait for the owner's practice ladder (25 December 2026). */
+export const waitsForOwner=c=>!!c.lights&&!c.starts.length&&c.stages.map(s=>s.safe).join()==='wait,go'&&!Object.values(c.place).some(p=>p.when)&&c.place[c.stages[0].id].lights==='red';
+/** The colour a question's words say the lights are. */
+export const saidColour=t=>/\b(?:are|is|at|on|turned|gone|stay) (red|green)\b(?! [A-Z])/.exec(t??'')?.[1]??null;
+/** The colour a question goes by: what its words say, or its answer ("the lights were red"; none where that names both), or that they are held at red for it. */
+export const colourOf=(set,explain)=>{const told=new Set([...(explain??'').matchAll(/\blights? (?:was|were|had turned|turned|at|on) (red|green)\b/g)].map(m=>m[1]));return saidColour(set?.state)??(told.size===1?[...told][0]:set?.pause.kind==='moving'&&set.lights==='red'?'red':null)};
+/** Everyday vehicles on the car's way between its front and `to` (both path metres). `on`: a vehicle's place on the way, {s, d: metres aside}. */
+export const inBetween=(traffic,front,to,on)=>traffic.filter(t=>{const q=on(t);return !!q&&q.d<t.halfWidth+.9&&q.s+t.halfLength>front&&q.s-t.halfLength<to});
+/** A lit lamp's height by its colour (signalLights.ts), and the fewest pixels across it is read at. */
+const LAMP={red:2.85,amber:2.55,'red-amber':2.85,green:2.25},LAMP_PX=1.2;
+
 export async function marker(){
   const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),G=await E.L('/src/world/roadGeometry.ts');
   const {layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),F=await E.L('/src/decision/framing.ts'),{tallThings}=F;
-  const {planSignalPoles}=await E.L('/src/world/signalLights.ts');
-  const {roadLines,behind}=await E.L('/src/decision/stopLines.ts');
+  const {polesOf}=await E.L('/src/world/lightView.ts');
+  const {roadLines,behind,Way,withStops}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts');
   const {routeParking}=await E.L('/src/decision/plan.ts'),{TrafficSignals}=E;
   const route=id=>ALL_ROUTES.find(r=>r.id===id);
 
@@ -94,7 +105,7 @@ export async function marker(){
       ...parked.map(b=>({x:b.x,z:b.z,heading:b.heading,w:b.halfWidth,l:b.halfLength,top:1.45,from:0,what:'a parked car'}))];
 
     // (All that can stand in a picture and stays: houses, trees, posts, signs, lights, parked cars.)
-    const stops=new TrafficSignals(P).stops,plan=planSignalPoles(stops,(x,z)=>G.surfaceAt(P,x,z)?.kind==='carriageway'),front=q=>({x:-Math.sin(q.heading),z:Math.cos(q.heading)});
+    const stops=new TrafficSignals(P).stops,plan=polesOf(P),front=q=>({x:-Math.sin(q.heading),z:Math.cos(q.heading)});
     const still=[...tallThings(P,S.layout,S.signs),...F.inTheWay(parked.map(b=>({...b,height:1.5}))),
       ...F.lightsInTheWay([...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>({id:`signal-${p.on===undefined?'light':'secondary'}-${p.stop.id}`,x:p.x,z:p.z,faces:[front(p.stop),...plan.secondaries.filter(q=>q.on&&q.on===p.stop&&p.on===undefined).map(q=>front(q.stop))]})))];
     /** What picture.mjs measures of the picture as it was taken: its faults by name, and how bad it is all in all. */
@@ -105,6 +116,30 @@ export async function marker(){
       q.ground=groundRound(P,s.car,G.surfaceAt,G.insidePolygon);
       const m=measure(F,q,s.view,free,lens(w,h)),up=s.about.up,r={...m,screen,px:Math.round(m.high*h),about:up?up[0]>1?'lights':'place':s.about.gone||s.gone?'gone':'user'};
       return {bad:Math.round(badness(r)*100)/100,faults:Object.entries(FAULTS).filter(([,f])=>f(r)>0).map(([n])=>n)};
+    }
+
+    // (The car's way, and where on it each question is asked.)
+    const path=E.decisionPath(P,def,S.keepClear),way=path&&new Way(path),app=path?withStops(P,def,path):def,points=path?placeRoutePoints(app,path):new Map();
+    /** The place on the car's way nearest `p`, from path metre `a` to `b`. */
+    const onWay=(p,a,b)=>{let best=null;for(let s=Math.max(0,a);s<=Math.min(way.length,b);s+=.5){const d=far(way.at(s),p);if(!best||d<best.d)best={s,d}}return best};
+    /** The lights a challenge is about, those for the way the car comes: their line and state. */
+    const ownLights=(c,s)=>{
+      const near=stops.filter(q=>Math.cos(q.heading-s.car.heading)>.5).map(q=>({q,d:far(q.lane,c.lights)})).sort((a,b)=>a.d-b.d)[0];
+      return near&&near.d<35?{stop:near.q,state:s.states?.find(x=>x.id===near.q.id)?.state}:null;
+    };
+    /** Why no light of the set can be read in the picture (null: one can). */
+    function lampSeen(s,own,users){
+      const pose={position:{x:s.car.x,y:0,z:s.car.z},heading:s.car.heading},local=p=>F.fromCar(pose,{at:{x:p.x,z:p.z},meets:{x:p.x,z:p.z},way:[]},[]).subject.at;
+      const {w,h,free}=screens(s.screen==='side'&&s.panel[0]>s.camera.wide/2?'right':undefined)[s.screen??'upright'],l=F.lensOf(s.view,lens(w,h)),e=F.shotEye(s.view),left=new Set(s.leftOut);
+      const things=F.fromCar(pose,s.about,[...still,...F.inTheWay(users.filter(u=>!left.has(`person-${u.id}`)).map(u=>({x:u.x,z:u.z,heading:u.heading,halfWidth:u.halfWidth,halfLength:u.halfLength,height:u.kind==='bus'?4.3:u.high})))].filter(t=>!left.has(t.out)&&!left.has(t.back))).tall;
+      const why=[...plan.primaries,...plan.secondaries].filter(q=>q.stop.group===own.stop.group&&Math.cos(q.stop.heading-own.stop.heading)>.7).map(q=>{
+        const f=front(q.stop),at=local(q),to=local({x:q.x+f.x,z:q.z+f.z}),p={...at,y:LAMP[s.states?.find(x=>x.id===q.stop.id)?.state]??2.55},d=Math.hypot(at.x-e.x,at.z-e.z)||1,on=F.onScreen(e,s.view.look,p,l);
+        if(((e.x-at.x)*(to.x-at.x)+(e.z-at.z)*(to.z-at.z))/d<.25)return 'only their backs or sides';
+        if(!on||on.x<free.left||on.x>free.right||on.y<free.bottom||on.y>free.top)return 'out of the picture';
+        if(.22/Math.hypot(d,p.y-e.y)/Math.tan(l.halfAcross)*w/2<LAMP_PX)return 'too small';
+        return F.standsBetween(e,p,things.filter(t=>Math.hypot(t.x-p.x,t.z-p.z)>.6))?'behind something':null;
+      });
+      return why.includes(null)?null:[...new Set(why)].join(', ')||'none for this way';
     }
 
     /** What the app said at a question, made into one line of the file: who is where, and what is wrong with it. */
@@ -132,6 +167,18 @@ export async function marker(){
       if(line_?.to>SHORT&&!/footway|in the junction/.test(set.state)&&!(challenge.turn==='right'&&line_.what==='stop line'&&line_.to>5))mark('learner-short','learner',`the learner's car is ${line_.to} m short of the ${line_.what}`);
 
       const name=u=>u.name?`${u.name} (${u.id})`:u.id,rows=[];
+      // (All that is on the road, however far: a bus 50 m off hides the lights as well as a near one.)
+      const abroad=[...users.filter(u=>u.route||u.kind==='person'),...s.traffic.map(t=>({...t,...SIZE[t.kind]??SIZE.car,away:far(t,car)}))];
+      // The lights: the colour the words say, and one of them to be read in the picture (not once the car is past them).
+      const own_=challenge?.lights?ownLights(challenge,s):null,colour=colourOf(set,stage?.explain),ahead=own_&&(own_.stop.lane.x-car.x)*Math.sin(car.heading)-(own_.stop.lane.z-car.z)*Math.cos(car.heading)>-1;
+      if(colour&&own_?.state&&own_.state!==colour)mark('light-colour',own_.stop.id,`the question is about ${colour} lights, and they are ${own_.state}`);
+      if(colour&&ahead&&s.view&&s.about){const why=lampSeen(s,own_,abroad);if(why)mark('light-unseen',own_.stop.id,`no ${colour} light to be seen: ${why}`)}
+      // Everyday traffic on the car's way, before what the question is about: the crossing or line, or where the two ways meet.
+      const asked=points.get(app.challenges.find(c=>c.id===s.challenge)?.place[s.stage]?.pause.at),to=ahead?own_.stop.lane:s.about?.meets??s.about?.at;
+      if(way&&asked!==undefined&&to){
+        const at=onWay(car,asked-25,asked+25),end=onWay(to,at.s,at.s+140),between=end.d<12?inBetween(abroad.filter(u=>!u.route),at.s+2.05,end.s-1,u=>onWay(u,at.s-5,at.s+145)):[];
+        for(const u of between)mark('traffic-between',u.id,`${u.kind==='cycle'?'a cyclist':u.kind==='bus'?'a bus':`an everyday ${u.kind}`} (${u.id}), ${Math.round(u.away)} m off, is between the learner's car and what is asked about`);
+      }
       for(const u of users){
         const row={id:u.id,kind:u.kind,...(u.name?{name:u.name}:{}),...(about.has(u.id)?{about:true}:{}),x:r1(u.x),z:r1(u.z),headingDeg:Math.round((u.heading/RAD%360+360)%360),mph:r1((u.speed??0)*2.237),away:r1(u.away),on:surface(u),...(u.why?{why:u.why}:{})};
         if(u.kind==='person'){
