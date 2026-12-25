@@ -568,8 +568,9 @@ export interface ParkedFootprint{x:number;z:number;y:number;heading:number;width
 /** The parked cars' outlines as they are drawn (smaller than their models: carSpecs.ts). */
 export const parkedFootprints=(cars:ReadonlyArray<{model:CarModelId;x:number;z:number;y:number;heading:number}>):ParkedFootprint[]=>
   cars.map(c=>{const {width,length}=parkedSize(CAR_MODELS[c.model]);return {x:c.x,z:c.z,y:c.y,heading:c.heading,width,length}});
-/** The shade under a parked car: inside the body's outline, so it reads as shade and not as a slab the car stands on. */
-export const shadeSize=(c:{width:number;length:number})=>({width:c.width-.24,length:c.length-.4});
+/** The shade under a parked car: inside the body's outline (its width is over the mirrors), with the corners off as the
+ * body's are, so it reads as shade and not as a slab the car stands on. */
+export const shadeSize=(c:{width:number;length:number})=>({width:c.width-.42,length:c.length-.6,corner:.3});
 /** A parked panel van (project-owned geometry), filling its width × length × height box. */
 export interface VanFootprint extends ParkedFootprint{height:number;colour:string}
 
@@ -719,7 +720,8 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     const f={x:Math.sin(c.heading),z:-Math.cos(c.heading)},a={x:-f.z,z:f.x};
     const P=(u:number,v:number):V3=>[c.x+a.x*u+f.x*v,c.y+.004,c.z+a.z*u+f.z*v];
     const shade=shadeSize(c),w=shade.width/2,l=shade.length/2;
-    b.detail.flat([P(-w,-l),P(w,-l),P(w,l),P(-w,l)],COLOURS.shadow,[0,1,0]);
+    const k=shade.corner;
+    b.detail.flat([P(-w+k,-l),P(w-k,-l),P(w,-l+k),P(w,l-k),P(w-k,l),P(-w+k,l),P(-w,l-k),P(-w,-l+k)],COLOURS.shadow,[0,1,0]);
   });
 
   const material=(name:string,texture:import('../engine/babylon').DynamicTexture|null)=>{

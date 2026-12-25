@@ -60,7 +60,7 @@ describe('the shade under a parked car',()=>{
   it('stays inside the car as it is drawn, for every model',()=>{
     for(const model of Object.keys(CAR_MODELS) as CarModelId[]){
       const size=parkedSize(CAR_MODELS[model]),shade=shadeSize(parkedFootprints([{model,x:0,y:0,z:0,heading:0}])[0]!);
-      expect(shade.length,model).toBeCloseTo(size.length-.4,5);expect(shade.width,model).toBeCloseTo(size.width-.24,5);
+      expect(shade.length,model).toBeLessThanOrEqual(size.length-.4);expect(shade.width,model).toBeLessThanOrEqual(size.width-.24);
     }
   });
 });

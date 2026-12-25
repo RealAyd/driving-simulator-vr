@@ -19,12 +19,13 @@ function walling(b:Parts,t:TownBuilding):Face{
   return stone||t.palette.endsWith('brick')?(points,uvs,out)=>b.brick.polygon(points,uvs.map(([u,v])=>[u/tile,v/tile]),colour,out):(points,_,out)=>b.detail.flat(points,colour,out);
 }
 /** A pointed opening `w` wide and `h` high to its point, its middle `s` along the wall and its sill at `y`, with a stone surround. */
-function pointed(g:Geometry,P:(s:number,h:number,off:number)=>V3,s:number,y:number,w:number,h:number,out:V3,fill:RGB=GLASS,mullion=true):void{
+function pointed(g:Geometry,P:(s:number,h:number,off:number)=>V3,s:number,y:number,w:number,h:number,out:V3,fill:RGB=GLASS,mullion=true,proud=1):void{
   const arch=(k:number,off:number,colour:RGB)=>{
     const a=w/2+k,top=y+h+k*1.3,spring=y+Math.max(.2,h-w*.95);
     g.flat([P(s-a,y-k,off),P(s+a,y-k,off),P(s+a,spring,off),P(s+a*.62,(spring+top)/2+w*.12,off),P(s,top,off),P(s-a*.62,(spring+top)/2+w*.12,off),P(s-a,spring,off)],colour,out);
   };
-  arch(.14,.03,TRACERY);arch(0,.05,fill);
+  // (Far-off ones stand further out, or the two flicker into one another.)
+  arch(.14,.03*proud,TRACERY);arch(0,.05*proud,fill);
   if(mullion&&w>=1)g.flat([P(s-.05,y,.06),P(s+.05,y,.06),P(s+.05,y+h*.9,.06),P(s-.05,y+h*.9,.06)],TRACERY,out);
 }
 /** A door in a pointed arch. */
@@ -89,8 +90,8 @@ export function churchMesh(b:Parts,t:TownBuilding):void{
       for(const y of [...Array.from({length:stages},(_,k)=>height*.62*(k+1)/stages),height-.9])g.flat([P(-h-.1,y0+y,.1),P(h+.1,y0+y,.1),P(h+.1,y0+y+.25,.1),P(-h-.1,y0+y+.25,.1)],TRACERY,out);
       // The belfry's openings, and a small window below them.
       const open=Math.min(height*.22,h*1.9);
-      for(const k of h>=2.6?[-.42,.42]:[0])pointed(g,P,k*h,y0+height*.66,h*.42,open,out,LOUVRE,false);
-      for(let k=0;k<stages;k++)pointed(g,P,0,y0+height*.62*(k+.68)/stages,h*.32,h*.85,out,GLASS,false);
+      for(const k of h>=2.6?[-.42,.42]:[0])pointed(g,P,k*h,y0+height*.66,h*.42,open,out,LOUVRE,false,4);
+      for(let k=0;k<stages;k++)pointed(g,P,0,y0+height*.62*(k+.68)/stages,h*.32,h*.85,out,GLASS,false,4);
     }
     g.flat([V(-h,-h,height-.3),V(h,-h,height-.3),V(h,h,height-.3),V(-h,h,height-.3)],LEAD,[0,1,0]);
     // Its corners rise in pinnacles; a spire, eight-sided, from inside its parapet.
@@ -98,7 +99,7 @@ export function churchMesh(b:Parts,t:TownBuilding):void{
     if(spire>0)prism(g,c.x,c.z,y0+height-.3,spire,h*.92,.05,[.7,.67,.6],8);
   }
   if(plan.dome){
-    const {c,radius:r}=plan.dome,colour:RGB=[.35,.5,.42];
+    const {c,radius:r}=plan.dome,colour:RGB=/masjid|mosque|islamic|muslim|jam[ei]\b/i.test(t.name??'')?[.35,.5,.42]:[.9,.89,.85];
     prism(g,c.x,c.z,y0+plan.walls-.05,.7,r*1.02,r*1.02,TRACERY,12);
     for(let k=0;k<4;k++){const [p,q]=[k/4*Math.PI/2,(k+1)/4*Math.PI/2];prism(g,c.x,c.z,y0+plan.walls+.65+Math.sin(p)*r,(Math.sin(q)-Math.sin(p))*r,Math.cos(p)*r,Math.max(.02,Math.cos(q)*r),colour,12)}
     prism(g,c.x,c.z,y0+plan.walls+.6+r,.9,.06,.03,[.8,.68,.3],4);
@@ -154,7 +155,7 @@ export function structureMesh(b:Parts,t:TownBuilding):void{
         const d={x:(w.b.x-w.a.x)/l,z:(w.b.z-w.a.z)/l},k=Math.max(2,Math.round(l/2));
         for(let i=0;i<k;i++){const s=(i+.5)*l/k,p=P(s,0,-.22);box(g,{x:p[0],z:p[2]},y0+H,{x:-d.z,z:d.x},l/k*.55,.42,.75,flatFace([.8,.76,.67]))}
       }
-      if(l>=3.2)for(let y=3;y<H-2.4;y+=5.5)pointed(g,P,l/2,y0+y,.4,1.3,out,LOUVRE,false);
+      if(l>=3.2)for(let y=3;y<H-2.4;y+=5.5)pointed(g,P,l/2,y0+y,.4,1.3,out,LOUVRE,false,3);
     });
     lid(g,t.ring,y0+H-.3,LEAD);
   }
