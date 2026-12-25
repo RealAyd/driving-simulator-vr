@@ -142,12 +142,12 @@ export function shifted(path:Vec2[],shifts:DecisionRoute['shifts']&{}):Vec2[]{
   const spans=shifts.flatMap(h=>{
     const far=Math.hypot(h.to.x-h.from.x,h.to.z-h.from.z);let best:{a:number;b:number;off:number}|null=null;
     for(const a of passes(h.from))for(const b of passes(h.to)){const off=a.off+b.off+Math.abs(b.s-a.s-far);if(!best||off<best.off-1e-6)best={a:a.s,b:b.s,off}}
-    return best?[{a:Math.min(best.a,best.b),b:Math.max(best.a,best.b),left:h.left}]:[];
+    return best?[{a:Math.min(best.a,best.b),b:Math.max(best.a,best.b),left:h.left,ease:h.ease??SHIFT_EASE}]:[];
   });
   const smooth=(t:number)=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
   return path.map((p,i)=>{
     const s=cum[i]!;let left=0;
-    for(const sp of spans)left+=sp.left*Math.min(smooth((s-sp.a+SHIFT_EASE)/SHIFT_EASE),smooth((sp.b+SHIFT_EASE-s)/SHIFT_EASE));
+    for(const sp of spans)left+=sp.left*Math.min(smooth((s-sp.a+sp.ease)/sp.ease),smooth((sp.b+sp.ease-s)/sp.ease));
     if(!left)return p;
     const q=path[Math.min(path.length-1,i+1)]!,o=path[Math.max(0,i-1)]!,dx=q.x-o.x,dz=q.z-o.z,l=Math.hypot(dx,dz)||1;
     // (Left of the direction of travel: x east, z south.)

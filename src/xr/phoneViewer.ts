@@ -40,13 +40,17 @@ export class HeadTracker{
   private raw:{alpha:number;beta:number;gamma:number}|null=null;
   private yaw0=0;
   private stamps:number[]=[];
+  private heard=false;
   private listening=false;
+  /** How long the sensor has been silent (milliseconds), counted frame by frame; Infinity before any reading. */
+  silence=Infinity;
   /** Readings that arrived without usable angles (counted, not used). */
   invalidReadings=0;
   private drift:{startedAt:number;yaw:number}|null=null;
   private readonly onOrientation=(e:DeviceOrientationEvent)=>{
     if(e.alpha==null||e.beta==null||e.gamma==null||![e.alpha,e.beta,e.gamma].every(Number.isFinite)){this.invalidReadings++;return}
     this.raw={alpha:e.alpha,beta:e.beta,gamma:e.gamma};
+    this.heard=true;
     const now=performance.now();
     this.stamps.push(now);
     while(this.stamps.length&&now-this.stamps[0]!>1000)this.stamps.shift();
@@ -82,7 +86,16 @@ export class HeadTracker{
     return this.stamps.filter(t=>now-t<=1000).length;
   }
 
-  /** Age of the newest reading, milliseconds (Infinity before any). A large age is stale tracking. */
+  /**
+   * Once for every frame drawn. A frame that took long itself (a phone drawing a new street) held the readings back too, so it
+   * counts as a fifth of a second at most: one slow frame paused the drive with "Head tracking stopped" while the sensor was fine.
+   */
+  frame(ms:number):void{
+    this.silence=this.heard?0:this.silence+Math.min(ms,200);
+    this.heard=false;
+  }
+
+  /** Age of the newest reading, milliseconds (Infinity before any). */
   get readingAge():number{
     const last=this.stamps.at(-1);
     return last===undefined?Infinity:performance.now()-last;
