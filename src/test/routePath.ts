@@ -319,13 +319,13 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     const p=u.at,q=v.at,k=((q.x-p.x)*v.z-(q.z-p.z)*v.x)/cr,c={x:p.x+u.x*k,z:p.z+u.z*k};
     if([a.at(-1)!,b[0]!].some(m=>Math.hypot(c.x-m.x,c.z-m.z)>CROSSING_REACH+JOINED))return null;
     const middle=begin.oneway||l.road.lanes.count%2?Infinity:begin.lane;
-    // (Room for it on each road, short of the turns before and after; on the lane, and along it, where it meets each.)
+    // (On each lane, and along it, where it meets it.)
     const straight=(pts:readonly Vec2[],d:Vec2,reach:number)=>pts.every(m=>{const x=m.x-c.x,z=m.z-c.z;return Math.abs(x*d.x+z*d.z-reach)>2.5||Math.abs(x*d.z-z*d.x)<LEFT_STRAIGHT});
-    const reachOf=(pts:readonly Vec2[],d:Vec2,way:1|-1)=>Math.max(0,...pts.map(m=>way*((m.x-c.x)*d.x+(m.z-c.z)*d.z)));
-    const before=reachOf(a,u,-1),after=reachOf(b,v,1);
+    // (A point of the lane between it and the corner at the leg's other end: without one the way went back on itself.)
+    const left=(pts:readonly Vec2[],d:Vec2,way:1|-1,reach:number,other:Vec2|null)=>pts.some(m=>way*((m.x-c.x)*d.x+(m.z-c.z)*d.z)>reach+.5&&(!other||Math.hypot(m.x-other.x,m.z-other.z)>5));
     for(const radius of LEFT_RADII){
       const reach=radius*Math.tan(turn/2);
-      if(reach>before-(Math.abs(turnInto[leg-1]??0)>.3?5:0)||reach>after-(Math.abs(turnInto[leg+1]??0)>.3?5:0)||!straight(a,u,-reach)||!straight(b,v,reach))continue;
+      if(!straight(a,u,-reach)||!straight(b,v,reach)||!left(a,u,-1,reach,leg>1?a[0]!:null)||!left(b,v,1,reach,leg<legs.length-1?b.at(-1)!:null))continue;
       const o={x:c.x-u.x*reach+u.z*radius,z:c.z-u.z*reach-u.x*radius},n=Math.max(4,Math.ceil(turn*radius));
       const pts=Array.from({length:n+1},(_,i)=>{const g=turn*i/n,s=Math.sin(g),e=Math.cos(g);
         // (From the middle out to the car, turned to the left as it goes; and its heading there.)
@@ -339,6 +339,12 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     }
     return null;
   });
+  // (Two on one leg: both only where a point of it is left between them.)
+  lefts.forEach((off,k)=>{
+    const into=lefts[k-1];
+    if(into&&off&&!byLeg[k-1]!.some(p=>(p.x-into.c.x)*into.v.x+(p.z-into.c.z)*into.v.z>into.reach+.5&&(off.c.x-p.x)*off.u.x+(off.c.z-p.z)*off.u.z>off.reach+.5))lefts[k]=null;
+  });
+  const joined=()=>{
   const out:Vec2[]=[];
   for(let leg=0;leg<legs.length;leg++){
     const pts=byLeg[leg]!;
@@ -378,6 +384,16 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     }
     for(const p of kept)out.push({x:p.x,z:p.z});
   }
+  return out;
+  };
+  let out=joined();
+  // (No arc where the way would double back at either end of it, on to a leg of a metre or two.)
+  const back=(m:Vec2)=>out.some((p,i)=>{
+    const o=out[i-1],n=out[i+1];
+    return !!o&&!!n&&Math.hypot(p.x-m.x,p.z-m.z)<3&&(p.x-o.x)*(n.x-p.x)+(p.z-o.z)*(n.z-p.z)<0;
+  });
+  const bad=lefts.map(l=>!!l&&(back(l.pts[0]!)||back(l.pts.at(-1)!)));
+  if(bad.some(Boolean)){bad.forEach((b,i)=>{if(b)lefts[i]=null});out=joined()}
   // (Where the map has a mini-roundabout as one point, the joins above cross its disc: taken round it.)
   return roundMinis(out,minis.filter(m=>!ringLanes(m)),TIGHTEST_TURN,onRoad);
 }
