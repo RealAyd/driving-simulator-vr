@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'parkway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(262.0,135.9)},when:{actor:'ring-car',at:p(263.3,106.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'yeading-fork-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-317.0,158.3)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'yeading-fork-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-316.9,160.2)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Yeading Fork, at the edge of Yeading Lane.'}},
   'yeading-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-337.3,-105.1)},when:{actor:'oncoming-car',at:p(-330.9,-150.0)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Willow Tree Lane. The lights are green.'}},
@@ -243,8 +243,8 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:-227,z:-90,radius:16},{x:-322,z:160,radius:20},{x:-321,z:130,radius:14},{x:-330,z:190,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-291.9,132.0)},frame:{yaw:0,pitch:22},state:'On Yeading Fork, Yeading Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(-317.0,158.3)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-317.0,158.3)},when:{actor:'yeading-lane-car',at:p(-329.3,190.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-316.9,160.2)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-316.9,160.2)},when:{actor:'yeading-lane-car',at:p(-329.3,190.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

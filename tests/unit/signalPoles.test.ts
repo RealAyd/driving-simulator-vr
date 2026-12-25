@@ -1,8 +1,9 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
 import {TrafficSignals} from '../../src/world/trafficSignals';
+import {oneStopLine} from '../../src/world/signalLines';
 import {planSignalPoles} from '../../src/world/signalLights';
-import {roadHalfWidth,surfaceAt} from '../../src/world/roadGeometry';
+import {pointAtAlong,roadHalfWidth,surfaceAt} from '../../src/world/roadGeometry';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 
@@ -15,6 +16,7 @@ describe('traffic light poles',()=>{
     for(const file of (readdirSync('public/centres') as string[]).filter(f=>f.endsWith('.json.gz'))){
       const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/centres/${file}`)).toString()).location);
       if(loc.signals.length===0)continue;
+      oneStopLine(loc);
       const stops=new TrafficSignals(loc).stops;
       const onRoad=(x:number,z:number)=>surfaceAt(loc,x,z)?.kind==='carriageway';
       const plan=planSignalPoles(stops,onRoad);
@@ -31,4 +33,20 @@ describe('traffic light poles',()=>{
     expect(checked).toBeGreaterThan(50);
     expect(inRoad,inRoad.slice(0,10).join('\n')).toEqual([]);
   },600_000);
+  it('stand before the crossing at their line, not beyond it',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');let checked=0;const beyond:string[]=[];
+    for(const id of ['upton-route-1','st-albans-route-1','forfar-route-1']){
+      const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${id}.json.gz`)).toString()).location);
+      oneStopLine(loc);
+      const own=new Set(loc.signals.flatMap(g=>g.crossings)),crossings=loc.crossings.filter(c=>own.has(c.id)).map(c=>({c,...pointAtAlong(loc.roads.find(r=>r.id===c.roadId)!,c.along)}));
+      for(const p of planSignalPoles(new TrafficSignals(loc).stops,(x,z)=>surfaceAt(loc,x,z)?.kind==='carriageway').primaries){
+        const fx=Math.sin(p.stop.heading),fz=-Math.cos(p.stop.heading);checked++;
+        for(const q of crossings){
+          const on=(q.x-p.stop.x)*fx+(q.z-p.stop.z)*fz,off=Math.abs((q.x-p.stop.x)*fz-(q.z-p.stop.z)*fx);
+          if(on>0&&on<12&&off<3&&(p.x-p.stop.x)*fx+(p.z-p.stop.z)*fz>on-q.c.width/2)beyond.push(`${id} ${p.stop.id}`);
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(30);expect(beyond).toEqual([]);
+  });
 });

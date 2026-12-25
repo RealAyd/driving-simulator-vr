@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'coa-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(416.9,-159.1)},when:{actor:'coa-roundabout-car',at:p(391.3,-166.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'coa-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(417.8,-158)},when:{actor:'coa-roundabout-car',at:p(391.3,-166.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'chanterhill-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-23.4,-104.3)},when:{actor:'chanterhill-right-car',at:p(-34.8,-140.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lower Chanterhill Road, at the edge of Irvinestown Road.'}},
@@ -67,8 +67,8 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:398,z:-142,radius:14},{x:432,z:-169,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(439.8,-175.0)},frame:{yaw:0,pitch:22},state:'On Coa Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(416.9,-159.1)},when:{actor:'coa-roundabout-car',at:p(391.3,-166.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(416.9,-159.1)},when:{actor:'coa-roundabout-car',at:p(417.3,-136.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(417.8,-158)},when:{actor:'coa-roundabout-car',at:p(391.3,-166.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(417.8,-158)},when:{actor:'coa-roundabout-car',at:p(417.3,-136.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

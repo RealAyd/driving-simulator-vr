@@ -52,8 +52,10 @@ export class SunShadows{
     sun.orthoLeft=-HALF;sun.orthoRight=HALF;sun.orthoTop=HALF;sun.orthoBottom=-HALF;
     sun.shadowMinZ=1;sun.shadowMaxZ=260;
     this.generator=new ShadowGenerator(size,sun);
-    // Poisson sampling: soft-edged and cheap, in one pass. (Hardware PCF drew no shadows at all in testing.)
-    this.generator.usePoissonSampling=true;
+    // The four map pixels nearest are blended, each itself smoothed by the graphics processor: as many reads of the map as
+    // Poisson sampling, which weighed whole pixels, so that a long edge near the car went in steps like a staircase.
+    this.generator.usePercentageCloserFiltering=true;
+    this.generator.filteringQuality=ShadowGenerator.QUALITY_MEDIUM;
     this.generator.bias=.0015;
     this.generator.normalBias=.02;
     // Shade keeps some of the sun's light too: soft daylight shadows, not black ones.
