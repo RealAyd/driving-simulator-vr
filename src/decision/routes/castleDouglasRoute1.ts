@@ -495,14 +495,14 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Pedestrian stepping out',
       where:'B736, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(194.9,-331.8),
-      starts:[{actor:'b736-pedestrian',at:p(194.9,-331.8),delay:0}],
-      endAt:p(159.3,-239.5),
-      quiet:[{x:173,z:-274,radius:26}],
+      instructAt:p(184.2,-303.8),
+      starts:[{actor:'b736-pedestrian',at:p(184.2,-303.8),delay:0}],
+      endAt:p(148.8,-211.4),
+      quiet:[{x:162.2,z:-246,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(191.1,-320.5)},when:{actor:'b736-pedestrian',at:p(174.2,-273.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(179.8,-292.7)},when:{actor:'b736-pedestrian',at:p(163.4,-245.4)},frame:{yaw:0,pitch:28},
           state:'On the B736.'},
-        held:{pause:{kind:'stop',at:p(178.3,-289.0)},when:{actor:'b736-pedestrian',at:p(167.7,-275.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(167.5,-261)},when:{actor:'b736-pedestrian',at:p(156.9,-247.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

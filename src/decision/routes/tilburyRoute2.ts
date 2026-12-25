@@ -52,7 +52,7 @@ export const TILBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-382.1,z:830.1,headingDeg:311.9},
   // Moving off on Dock Road across from the test centre, north-west through the Russell Road mini-roundabout, the Thurrock Park Way Roundabout, Dock Approach Road (the A1089) north, the Marshfoot Road interchange, Marshfoot Road east, the Chadwell Hill roundabout, St Chad's Road south, right at the Calcutta Road lights, the Calcutta Road mini-roundabout and Dock Road back towards the test centre.
   through:pts([[-505,700],[-533,450],[-615,-300],[-541,-826],[-475,-922],[-264,-1019],[-200,-900],[169,-691],[596,-614],[651,-300],[665,-14],[517,369],[455,700],[452,1000],[100,1075],[-250,925],[-380,832]]),
-  shifts:[{from:p(91.5,-689.3),to:p(111.5,-688.9),left:0.6},{from:p(664.1,-440.2),to:p(655.4,-388.9),left:-0.5}],
+  shifts:[{from:p(91.5,-689.3),to:p(111.5,-688.9),left:0.6}],
   actors:[
     {id:'dock-van',name:'white van',colour:'#f1f5f9',speed:8,path:pts(DOCK_VAN)},
     {id:'tpw-car',name:'silver car',colour:'#cbd5e1',speed:9,path:pts(TPW_CAR)},
