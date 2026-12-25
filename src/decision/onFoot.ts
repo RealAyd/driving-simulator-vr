@@ -96,7 +96,6 @@ export const STILL_IN_ROAD:ReadonlySet<string>=new Set([
   'southport-liverpool-1/scarisbrick-pedestrian/held',
   'tilbury-2/dock-road-zebra/clear',
   'tottenham-1/wilbury-crossing/clear',
-  'tottenham-2/a10-lights/clear',
   'trowbridge-1/county-way-crossing/clear',
   'upton-1/ford-road-lights/clear',
   'uxbridge-london-2/rockingham-zebra/clear',

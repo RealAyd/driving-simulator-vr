@@ -39,12 +39,15 @@ export interface Subject{
   way?:readonly Vec2[];
 }
 
-/** What a place has that can stand between the camera and a road user: buildings, the crowns of trees, lamp posts, and
+/** What a place has that can stand between the camera and a road user: buildings, trees, lamp posts and poles, and
  * (given them) its signs and name plates with their posts, and bus shelters. */
 export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<SignPlan,'panels'|'shelters'>|null):Tall[]{
   return [
     ...[...place.blocks,...(layout?.colliders??[])].filter(b=>b.kind==='building').map(b=>({x:b.position.x,z:b.position.z,halfWidth:b.size.width/2,halfDepth:b.size.depth/2,heading:degToRad(b.headingDeg),height:b.size.height,from:0})),
     ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:t.radius*.8,halfDepth:t.radius*.8,heading:0,height:t.height,from:t.height*.35})),
+    // (Under the crown its trunk; and telegraph poles.)
+    ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:.25,halfDepth:.25,heading:0,height:t.height*.35,from:0,thin:true})),
+    ...(layout?.items??[]).filter(m=>m.kind==='pole').map(m=>({x:m.x,z:m.z,halfWidth:.15,halfDepth:.15,heading:0,height:8.4,from:0,thin:true})),
     ...(layout?.lamps??[]).map(l=>({x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true})),
     ...(signs?.panels??[]).filter(p=>p.posts.length).flatMap(p=>[
       {x:p.x,z:p.z,halfWidth:p.width/2,halfDepth:.08,heading:Math.atan2(p.normal.x,-p.normal.z),height:p.y+p.height/2,from:p.y-p.height/2,small:true},
@@ -63,7 +66,7 @@ export function fromCar(car:Pose,s:Subject,tall:readonly Tall[]):{subject:Subjec
   const local=(p:Vec2)=>{const x=p.x-c.x,z=p.z-c.z;return {x:x*cos+z*sin,z:-x*sin+z*cos}};
   return {subject:{at:local(s.at),meets:s.meets?local(s.meets):null,way:(s.way??[]).map(local),...(s.up?{up:s.up}:{}),into:s.into?local(s.into):null,...(s.gone?{gone:true}:{}),
       ...(s.also?.length?{also:s.also.map(p=>({...local(p),y:p.y}))}:{})},
-    tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin?18:t.small?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading}))};
+    tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin||t.small?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading}))};
 }
 /** A place's own framing as a camera: on its circle round the car, looking at the car, and on past it when behind it. */
 export function ownShot(f:Frame):Shot{
@@ -200,7 +203,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(hidden(e,middle,solid))c+=4;
     if(turned&&hidden(e,{...turned,y:1},solid))c+=1.5;
     if(c>=most)return Infinity;
-    if(thin.length)c+=body.filter(p=>hidden(e,p,thin)).length*.4+(hidden(e,middle,thin)?1:0)
+    if(thin.length)c+=body.filter(p=>hidden(e,p,thin)).length*.4+(hidden(e,middle,thin)?2.5:0)
       // (A post right at the camera is a bar down the whole picture, though it covers nobody.)
       +thin.reduce((s,t)=>{const d=Math.hypot(t.x-e.x,t.z-e.z);return d<NEAR_POST&&POST_AT.some(y=>y<=t.height&&inside(onScreen(e,look,{x:t.x,y,z:t.z},lens),free))?s+NEAR_POST_COST*Math.min(1,(NEAR_POST-d)/4):s},0);
     // Signs, people and vehicles: not before the car or the one asked about, nor right in front of the camera.

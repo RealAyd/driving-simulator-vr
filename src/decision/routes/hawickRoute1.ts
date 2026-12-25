@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'burns-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(496.7,-378.6)},when:{actor:'burns-right-car',at:p(473.9,-353.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Burns Road, at the edge of Burnfoot Road.'}},
-  'burnfoot-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(263.8,-243.6)},lights:'red',when:{actor:'burnfoot-crossing-pedestrian',at:p(224.9,-222.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'burnfoot-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(263.8,-243.6)},lights:'red',when:{actor:'burnfoot-crossing-pedestrian',at:p(223,-224.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Burnfoot Road, the crossing just ahead.'}},
   'north-bridge-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-788.8,534.6)},when:{actor:'north-bridge-roundabout-car',at:p(-793.0,559.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},

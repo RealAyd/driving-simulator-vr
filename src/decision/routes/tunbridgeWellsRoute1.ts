@@ -122,8 +122,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "upper-grosvenor-pedestrian",
       "at": {
-       "x": -101.4,
-       "z": 130.4
+       "x": -97.2,
+       "z": 132.9
       }
      },
      "frame": {
@@ -576,8 +576,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "quarry-zebra-pedestrian",
       "at": {
-       "x": 327.2,
-       "z": -78.7
+       "x": 324.1,
+       "z": -79.2
       }
      },
      "panel": "right",
