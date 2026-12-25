@@ -28,10 +28,10 @@ describe('no paint on paint (every scene: tools/centres/paint.mjs)',()=>{
       for(const c of zebras)expect(zigzags.some(m=>m.id.startsWith(`${c.id}-`)),c.id).toBe(true);
       expect(kinds(paint,'triangle').length).toBeGreaterThan(kinds(paint,'line').length*.6);
     });
-  it('a school beside a crossing keeps its yellow lines and its words, clear of it (Rhyl, Lee-on-the-Solent)',async()=>{
+  it('a school beside a crossing keeps its yellow lines and its words, moved along to where there is room (Rhyl, Lee-on-the-Solent)',async()=>{
     for(const scene of ['rhyl-route-1','lee-on-the-solent-route-1']){
     const l=await place(scene),paint=new RoadPaint(l);
-    expect(kinds(paint,'school').length).toBeGreaterThan(schoolFrontages(l).length*.7);
+    expect(kinds(paint,'school')).toHaveLength(schoolFrontages(l).length);
     for(const m of kinds(paint,'school'))expect(paint.markings.some(w=>w.id===m.id.replace('zigzag','words')),m.id).toBe(true);
     }
   });
@@ -89,6 +89,12 @@ describe('at lights',()=>{
     const near=(l:Location,x:number,z:number)=>l.signals.flatMap(g=>g.stops).filter(s=>{const p=pointAtAlong(l.roads.find(r=>r.id===s.roadId)!,s.along);return Math.hypot(p.x-x,p.z-z)<4}).length;
     expect(near(await place('goodmayes-london-route-1'),476.9,-157.2)).toBe(0);
     expect(near(await place('llanelli-route-1'),24.5,392.5)).toBeGreaterThan(0);
+  });
+  it('nor between two roads of one junction with no room to wait there; a slip road is no road of its own (Boston, Pen Street; Bridlington, the A165); the lights before them stay (Cambridge, Kings Hedges Drive)',async()=>{
+    const near=(l:Location,x:number,z:number)=>l.signals.flatMap(g=>g.stops).filter(s=>{const p=pointAtAlong(l.roads.find(r=>r.id===s.roadId)!,s.along);return Math.hypot(p.x-x,p.z-z)<5}).length;
+    expect(near(await place('boston-route-1'),741.5,-957)).toBe(0);
+    expect(near(await place('bridlington-route-1'),-578,-542.5)).toBe(0);
+    expect(near(await place('cambridge-brookmount-court-route-1'),-565.9,-204.5)).toBeGreaterThan(0);
   });
   it('one stop line where the road bends at the lights (Stoke, Newcastle Road)',async()=>{
     const l=await place('stoke-on-trent-newcastle-under-lyme-route-1');

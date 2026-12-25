@@ -32,6 +32,10 @@ export const FAULTS={
   'a tree over an eighth':r=>r.crown>=.125?r.crown:0,
   'the road the next comes along half hidden or more':r=>r.next>=.5?r.next:0,
   'the road turned into not in it':r=>r.into===0?1:0,
+  'the learner\'s car under a tenth of the width upright, a twelfth on its side':r=>r.own<(r.screen==='upright'?.1:1/12)?1:0,
+  'the sign it waits at behind another':r=>r.sign>=.5?1:0,
+  'a post cut open by the near plane':r=>r.cut>0?1:0,
+  'the back of a traffic light within 6 m of the camera':r=>r.backs>0?1:0,
   'no sky line':r=>r.sky<=0?1:0
 };
 /** One number for a picture's faults, for telling a better from a worse one. */
@@ -76,7 +80,7 @@ if(!process.send){
       // (An older framing.ts knows no garden walls.)
       const tall=knows?q.tall:q.tall.filter(t=>!t.low);
       for(const [name,{w,h,free}] of Object.entries(screens(q.panel))){
-        const usual=lens(w,h),t0=performance.now(),shot=F.frameQuestion(q.frame,q.subject,free,usual,tall,knows?(x,z)=>q.ground(x,z)==='grass':undefined),ms=+(performance.now()-t0).toFixed(2),use=shot??F.ownShot(q.frame),out=shot&&F.leaveOut?F.leaveOut(shot,q.subject,free,usual,tall):new Set(),m=measure(F,{...q,tall:q.tall.filter(t=>!out.has(t.out))},use,free,usual);
+        const usual=lens(w,h),t0=performance.now(),shot=F.frameQuestion(q.frame,q.subject,free,usual,tall,knows?(x,z)=>q.ground(x,z)==='grass':undefined),ms=+(performance.now()-t0).toFixed(2),use=shot??F.ownShot(q.frame),out=shot&&F.leaveOut?F.leaveOut(shot,q.subject,free,usual,tall):new Set(),m=measure(F,{...q,tall:q.tall.filter(t=>!out.has(t.out)&&!out.has(t.back))},use,free,usual);
         rows.push({route:q.route,scenario:q.scenario,stage:q.stage,screen:name,about:q.subject.up?q.subject.up[0]>1?'lights':'place':q.gone?'gone':'user',...(shot?{}:{none:true}),px:Math.round(m.high*h),lens:Math.round(F.lensOf(use,usual).halfAcross*360/Math.PI),yaw:Math.round(use.yaw),pitch:use.pitch,back:use.back,ms,without:out.size,...m});
       }
     }

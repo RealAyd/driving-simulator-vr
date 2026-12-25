@@ -2,6 +2,173 @@
 
 All 411 routes, 6,577 questions, each on a phone held upright and on its side, worked out by `again.mjs`. The scenes are without the passing traffic, which the app adds. Better and worse are by one number for each picture (`badness`).
 
+## Fifth Change: Posts at the Lens, Signs' Backs, and the Camera on Its Way
+
+25 December 2026. Before: `claude/realism` at `8aec06a0`.
+
+|  | Upright before | after | On its side before | after |
+| --- | ---: | ---: | ---: | ---: |
+| Pictures | 6577 | 6577 | 6577 | 6577 |
+| car covered (sign, post, person, car) | 16 | 5 | 57 | 28 |
+| car covered by a quarter or more | 1 | 0 | 0 | 0 |
+| the one asked about covered (sign, post, person, car) | 0 | 0 | 1 | 2 |
+| the one asked about half hidden or more | 0 | 0 | 1 | 1 |
+| the one asked about cut or out of the picture | 0 | 0 | 0 | 0 |
+| the one asked about at the very edge | 0 | 0 | 0 | 0 |
+| the one asked about under 12 px high | 9 | 10 | 8 | 8 |
+| where the next would come from hidden or out | 1 | 1 | 7 | 7 |
+| a quarter or more walls, roofs, fences near | 0 | 0 | 0 | 0 |
+| four tenths or more houses within 25 m | 1 | 1 | 0 | 0 |
+| a third or more bare grass near | 0 | 0 | 0 | 0 |
+| half or more of the two | 0 | 0 | 0 | 0 |
+| a vehicle or sign over a tenth of the picture | 19 | 20 | 15 | 15 |
+| a post over 4% of the picture | 34 | 34 | 81 | 80 |
+| things before the car over an eighth of the picture | 8 | 7 | 13 | 11 |
+| the same over a quarter | 1 | 1 | 1 | 1 |
+| a tree over an eighth | 3 | 3 | 3 | 2 |
+| the road the next comes along half hidden or more | 2 | 2 | 5 | 5 |
+| the road turned into not in it | 16 | 16 | 107 | 110 |
+| the learner's car under a tenth of the width upright, a twelfth on its side | 193 | 200 | 239 | 252 |
+| the sign it waits at behind another | 3 | 3 | 0 | 0 |
+| a post cut open by the near plane | 255 | 31 | 347 | 72 |
+| the back of a traffic light within 6 m of the camera | 8 | 0 | 7 | 0 |
+| no sky line | 2 | 3 | 8 | 10 |
+| road in the picture, mean | 16.1% | 16.1% | 28.6% | 28.7% |
+| things before the car, mean | 0.6% | 0.6% | 0.3% | 0.3% |
+| pictures with something left out | 1113 | 1487 | 1035 | 1486 |
+| height of the one asked about, median px | 19 | 19 | 18 | 18 |
+| working out, mean and 99th of 100 (ms) | 11.7, 91 | 9.8, 71 | 6.6, 45 | 5.6, 38 |
+| the same camera |  | 6441 |  | 6368 |
+| turned by up to 20 degrees, or only nearer or higher |  | 96 |  | 163 |
+| turned by 21 to 60 |  | 36 |  | 39 |
+| turned by more |  | 4 |  | 7 |
+| better (by more than .15) |  | 35 |  | 83 |
+| worse (by more than .15) |  | 12 |  | 24 |
+| worse, or with a fault it had not |  | 23 |  | 49 |
+
+- **A lamp post, pole, tree or arm within 2.4 m of the camera** is left out, whatever it hides (Swindon 2, question 8). The posts still counted as cut open are sign posts and traffic lights, which are kept; most are below the picture.
+- **The back of a traffic light** within 6 m of the camera, or over 2% of the picture, is left out with its pole (`signalLights.ts` `leaveOut`): only where every head on the pole has its back to the camera, never the one asked about.
+- **The GIVE WAY or STOP sign the car waits at** is to be seen past other signs (Swindon 2, question 5).
+- **What covers the learner's car** is looked for to its very corners: a name plate over the back bumper went unnoticed (Morden 2 `hillcross-emerge`).
+- **On the way to a question's picture and back** the camera stays this side of a wall (`roomBehind.ts` `way`). Worked out for 1,660 such moves on every eighth route: 453 frames with a wall between before, 114 now, about two at a time in the 49 moves that still have any.
+- **Bay parking** (`roomBehind.ts` `clear`): clean at its own height; dragged down low it went into the buildings behind the bays. Of 5,208 views worked out in the practice car park, 152 had a wall between before, 3 now.
+
+## Fourth Change: The Learner's Car Easy to Find
+
+25 December 2026, `claude/realism` at `8d95a4ee`. This table is all of it: before the second change (`d0f85751`) and now, on the same streets.
+
+|  | Upright before | after | On its side before | after |
+| --- | ---: | ---: | ---: | ---: |
+| Pictures | 6577 | 6577 | 6577 | 6577 |
+| car covered (sign, post, person, car) | 24 | 15 | 47 | 59 |
+| car covered by a quarter or more | 0 | 1 | 0 | 0 |
+| the one asked about covered (sign, post, person, car) | 33 | 1 | 38 | 2 |
+| the one asked about half hidden or more | 0 | 0 | 1 | 1 |
+| the one asked about cut or out of the picture | 0 | 0 | 0 | 0 |
+| the one asked about at the very edge | 0 | 0 | 0 | 0 |
+| the one asked about under 12 px high | 21 | 9 | 46 | 9 |
+| where the next would come from hidden or out | 6 | 3 | 4 | 7 |
+| a quarter or more walls, roofs, fences near | 13 | 1 | 1 | 0 |
+| four tenths or more houses within 25 m | 1 | 1 | 2 | 0 |
+| a third or more bare grass near | 0 | 0 | 0 | 0 |
+| half or more of the two | 0 | 0 | 0 | 0 |
+| a vehicle or sign over a tenth of the picture | 24 | 21 | 14 | 16 |
+| a post over 4% of the picture | 216 | 33 | 259 | 83 |
+| things before the car over an eighth of the picture | 121 | 8 | 44 | 11 |
+| the same over a quarter | 19 | 1 | 11 | 1 |
+| a tree over an eighth | 69 | 3 | 26 | 3 |
+| the road the next comes along half hidden or more | 19 | 3 | 9 | 5 |
+| the road turned into not in it | 9 | 16 | 458 | 104 |
+| the learner's car under a tenth of the width upright, a twelfth on its side | 140 | 187 | 140 | 236 |
+| no sky line | 0 | 3 | 5 | 11 |
+| road in the picture, mean | 16.1% | 16.0% | 29.7% | 28.5% |
+| things before the car, mean | 1.3% | 0.6% | 0.8% | 0.3% |
+| pictures with something left out | 0 | 1113 | 0 | 1028 |
+| height of the one asked about, median px | 18 | 19 | 19 | 18 |
+| working out, mean and 99th of 100 (ms) | 10.4, 62 | 12.0, 85 | 5.9, 34 | 6.7, 47 |
+| the same camera |  | 3849 |  | 4696 |
+| turned by up to 20 degrees, or only nearer or higher |  | 2415 |  | 1573 |
+| turned by 21 to 60 |  | 247 |  | 243 |
+| turned by more |  | 66 |  | 65 |
+| better (by more than .15) |  | 586 |  | 539 |
+| worse (by more than .15) |  | 84 |  | 120 |
+| worse, or with a fault it had not |  | 197 |  | 245 |
+
+- **The learner's car** is to be a tenth of the picture's width upright and a twelfth on its side; less costs. On its side:
+
+| | Before the second change | After it | After the third | Now |
+| --- | ---: | ---: | ---: | ---: |
+| Under a twelfth | 140 | 231 | 327 | 236 |
+| Under three quarters of that | 31 | 74 | 166 | 16 |
+| The road turned into not in it | 458 | 217 | 50 | 104 |
+
+- The two pull against each other (`OWN_COST`, `INTO_COST_WIDE` in `framing.ts`): the third change alone showed the road more often, with the car a speck.
+- **A place mapped as a wood where no wood is drawn** has a lawn's ground, not a brown floor (`trees.ts` `woodFloors`; Luton 1). That is 8,007 of the 14,197 mapped woods in the scenes; the rest keep theirs.
+
+## Third Change: The Road Turned Into, and the Camera on the Move
+
+25 December 2026. Before: the second change, on `claude/realism` at `48589847`.
+
+|  | Upright before | after | On its side before | after |
+| --- | ---: | ---: | ---: | ---: |
+| Pictures | 6577 | 6577 | 6577 | 6577 |
+| car covered (sign, post, person, car) | 15 | 13 | 50 | 52 |
+| car covered by a quarter or more | 1 | 1 | 0 | 0 |
+| the one asked about covered (sign, post, person, car) | 1 | 1 | 2 | 2 |
+| the one asked about half hidden or more | 0 | 0 | 1 | 1 |
+| the one asked about cut or out of the picture | 0 | 0 | 0 | 0 |
+| the one asked about at the very edge | 0 | 0 | 0 | 0 |
+| the one asked about under 12 px high | 9 | 8 | 7 | 8 |
+| where the next would come from hidden or out | 4 | 3 | 2 | 3 |
+| a quarter or more walls, roofs, fences near | 1 | 1 | 0 | 0 |
+| four tenths or more houses within 25 m | 1 | 1 | 0 | 0 |
+| a third or more bare grass near | 0 | 0 | 0 | 0 |
+| half or more of the two | 0 | 0 | 0 | 0 |
+| a vehicle or sign over a tenth of the picture | 21 | 21 | 16 | 16 |
+| a post over 4% of the picture | 33 | 33 | 83 | 83 |
+| things before the car over an eighth of the picture | 13 | 9 | 6 | 8 |
+| the same over a quarter | 0 | 1 | 0 | 1 |
+| a tree over an eighth | 4 | 4 | 0 | 2 |
+| the road the next comes along half hidden or more | 4 | 3 | 5 | 5 |
+| the road turned into not in it | 12 | 12 | 217 | 50 |
+| no sky line | 3 | 3 | 3 | 10 |
+| road in the picture, mean | 16.0% | 16.0% | 29.0% | 28.3% |
+| things before the car, mean | 0.6% | 0.6% | 0.3% | 0.3% |
+| pictures with something left out | 1116 | 1113 | 1000 | 1028 |
+| height of the one asked about, median px | 19 | 19 | 19 | 18 |
+| working out, mean and 99th of 100 (ms) | 9.4, 71 | 20.1, 151 | 4.9, 34 | 11.1, 82 |
+| the same camera |  | 6513 |  | 6085 |
+| turned by up to 20 degrees, or only nearer or higher |  | 42 |  | 321 |
+| turned by 21 to 60 |  | 16 |  | 121 |
+| turned by more |  | 6 |  | 50 |
+| better (by more than .15) |  | 14 |  | 69 |
+| worse (by more than .15) |  | 9 |  | 70 |
+| worse, or with a fault it had not |  | 10 |  | 81 |
+
+### What Changed
+
+- **The road turned into, on a phone on its side**: missing from 50 pictures, from 217 (104 since the fourth change). No small turn of the camera could hold it with the car and the one asked about (they are 100 degrees apart in half a screen), so the camera may go 30 or 36 m back. The learner's car is smaller in those pictures.
+- **Walls are paid for all the way to the car**, however far back the camera is; and the corner of a house or its roof over the car.
+- **On the move** (`src/decision/roomBehind.ts`: free drive, lessons, the mock test, between questions): the camera draws in and rises where a building, a wall or a bus is behind the car, quickly, and goes out again slowly.
+
+### On the Move, Counted
+
+- `chase.mjs`, straight behind, every metre of all 411 routes (1,703 km), as the camera was: never inside a building or behind one. In a tree's crown 45 m, beside a post or plate about 160 m; those are left as they are.
+- `chase.mjs --turned 90`, the view dragged to the side, 41 routes (170 km): inside or behind a building for 3,180 m as it was, 4 m now.
+- `chase.cjs`, at the wheel at ten places (four mock tests, four free drives, two lessons), two minutes each but Pwllheli (71 s in eight short drives): 0 s inside or behind anything solid. In an earlier run at Brentwood, stood still, a bus waited behind: 89 s inside it as the camera was, 0 s now.
+
+### Walls and Roofs Over a Third of the Picture
+
+Upright 5 pictures and on its side 3, as before this change; 19 and 11 before the second one. Drawn and clear: Morden 2 `cannon-hill-lights`, Pontefract 1 and 2, Folkestone 1.
+
+### Upright
+
+A touch phone held upright is asked to be turned and the drive waits, so on a phone the pictures seen are the ones on its side. The upright ones are for a tall window without touch.
+
+### Left
+
+- **The car partly covered, on its side**: 52, from 50.
+
 ## Second Change: What Stands in the Picture
 
 25 December 2026. Before: `claude/realism` at `af64549e`. Ten pairs of pictures: branch `claude/looks-framing-pictures-2`.

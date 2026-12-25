@@ -250,7 +250,7 @@ describe('markings at junctions',()=>{
   it('a zebra\'s zigzags end before the line where its road gives way (Rhydypenau)',async()=>{
     const l=await place('cardiff-llanishen-route-2'),mouths=junctionMouths(l),zebra=l.crossings.find(c=>c.id==='zebra-8810214244')!;
     const mouth=mouths.find(m=>m.road.id===zebra.roadId&&!m.atEnd)!;
-    const marks=[-1,1].flatMap(side=>zigzagMarks(l,zebra,side,mouths));
+    const marks=([-1,1] as const).flatMap(side=>zigzagMarks(l,zebra,side,mouths));
     expect(marks.length).toBeGreaterThan(9);
     for(const p of marks.flatMap(m=>[m.a,m.b]))expect((mouth.lineAlong-sampleRoad(mouth.road,p.x,p.z).along)*mouth.dir).toBeGreaterThan(.9);
   });
@@ -330,4 +330,11 @@ describe('markings at junctions',()=>{
     }
     expect(surfaceAt(await place('ballymena-route-1'),-202.3,-1040.1)?.kind).not.toBe('carriageway');
   });
+  it('a scrap cut off a pavement with road all round it is road, and no kerb stands there (Greenford, Whitton Avenue West; Enfield, Great Cambridge Road)',async()=>{
+    for(const [scene,x,z] of [['greenford-horsenden-lane-route-1',-333.5,-248.3],['enfield-innova-route-4',-1460.5,1429.7]] as const){
+      const l=await place(scene),ground=new RoadGround(l),laid=l.roads.map(r=>ground.of(r)),near=(p:Vec2)=>Math.hypot(p.x-x,p.z-z)<2;
+      expect(laid.flatMap(g=>g.patches).filter(p=>p.part!=='tarmac'&&p.ring.every(near)).length,scene).toBe(0);
+      expect(laid.flatMap(g=>g.kerbs).filter(k=>near(k.a)&&near(k.b)).length,scene).toBe(0);
+    }
+  },60_000);
 });

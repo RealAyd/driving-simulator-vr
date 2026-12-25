@@ -1,3 +1,5 @@
+import {Boxes,Spots} from './spots';
+import {all,type Steps} from './steps';
 import type {Location,Road,Vec2} from '../contracts';
 import type {StreetLayout} from './streetscape';
 import type {SignPlan} from './signage';
@@ -110,7 +112,8 @@ export function crowdOptions(location:Location):CrowdOptions{
   return location.placeName?{walkers:28,seed:31,clearNearsideBehindStart:false}:{walkers:9,seed:17,clearNearsideBehindStart:true};
 }
 
-export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:SignPlan,options=crowdOptions(location)):Person[]{
+export const layoutCrowd=(location:Location,layout:StreetLayout|null,signs:SignPlan,options=crowdOptions(location)):Person[]=>all(crowdSteps(location,layout,signs,options));
+export function* crowdSteps(location:Location,layout:StreetLayout|null,signs:SignPlan,options=crowdOptions(location)):Steps<Person[]>{
   const people:Person[]=[];
   const rand=random(options.seed);
   // Obstacles on pavements: lamp columns, trees, sign posts, bus stop poles and shelters, bins.
@@ -122,8 +125,8 @@ export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:Sig
     ...signs.panels.flatMap(p=>p.posts.map(q=>({x:q.x,z:q.z,r:.5})))
   ];
   // Obstacles by 4 m grid cell (thousands of lamps and trees in a city).
-  const cell=(x:number,z:number)=>`${Math.floor(x/4)},${Math.floor(z/4)}`;
-  const grid=new Map<string,typeof points>();
+  const cell=(x:number,z:number)=>Math.floor(x/4)*65537+Math.floor(z/4);
+  const grid=new Map<number,typeof points>();
   for(const o of points){const k=cell(o.x,o.z);(grid.get(k)??grid.set(k,[]).get(k)!).push(o)}
   const blocked=(p:Vec2,margin:number)=>{
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)
@@ -179,6 +182,7 @@ export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:Sig
   const candidates:Array<{a:Vec2;b:Vec2;y:number;out:Vec2}>=[];
   for(const road of location.roads){
     if(road.pavementWidth<1.5||location.gather)continue;
+    yield;
     const length=road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
     const half=roadHalfWidth(road);
     for(const side of [-1,1])for(let start=4;start+14<length-4;start+=26){
@@ -215,7 +219,7 @@ export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:Sig
     const n=people.length;
     people.push({kind:'walker',id:`walker-${n}`,a:c.a,b:c.b,y:c.y,out:c.out,speed:1.15+rand()*.4,offset:rand()*60,...person(n*13+5,options.walkers>50&&n%8===3)});
   }
-  if(location.gather)gather(location,location.gather,people,(p,margin=.45)=>onPavement(p,margin)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.4));
+  if(location.gather)yield* gather(location,location.gather,people,(p,margin=.45)=>onPavement(p,margin)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.4));
   return people;
 }
 
@@ -238,11 +242,12 @@ const ABREAST=.62;
  * People round each of a route's scenarios, so its streets are as busy as streets are: on their own, in twos, with a
  * child, or stopped to talk. As the rest: scenery on the pavements, never in the road, never assessed.
  */
-function gather(location:Location,{at:places,clear}:NonNullable<Location['gather']>,people:Person[],free:(p:Vec2,margin?:number)=>boolean):void{
+function* gather(location:Location,{at:places,clear}:NonNullable<Location['gather']>,people:Person[],free:(p:Vec2,margin?:number)=>boolean):Steps{
   const rand=random(77),dist=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z);
   const crossings=location.crossings.map(c=>pointAtAlong(location.roads.find(r=>r.id===c.roadId)!,c.along));
-  const open=(p:Vec2)=>free(p)&&!crossings.some(c=>dist(c,p)<CLEAR.crossing)&&dist(location.spawn.position,p)>6
-    &&!clear.some(way=>way.some((b,i)=>{const a=way[i-1]??b,dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l)):0;return Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t)<CLEAR.way}));
+  const crossed=new Spots(CLEAR.crossing,crossings),ways=new Boxes(clear.flatMap(way=>way.map((b,i)=>{const a=way[i-1]??b;return {a,b,x0:Math.min(a.x,b.x)-CLEAR.way,x1:Math.max(a.x,b.x)+CLEAR.way,z0:Math.min(a.z,b.z)-CLEAR.way,z1:Math.max(a.z,b.z)+CLEAR.way}})),25);
+  const open=(p:Vec2)=>free(p)&&!crossed.near(p,CLEAR.crossing)&&dist(location.spawn.position,p)>6
+    &&!ways.at(p).some(({a,b})=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l)):0;return Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t)<CLEAR.way});
   const wanted=places.map(at=>{
     const built=location.buildings.filter(b=>dist(b.footprint[0]!,at)<GATHER+15);
     return {at,want:built.filter(b=>b.use==='shop').length>=4?AROUND.shops:built.length>=5?AROUND.homes:AROUND.open};
@@ -251,7 +256,13 @@ function gather(location:Location,{at:places,clear}:NonNullable<Location['gather
   interface Stretch{a:Vec2;b:Vec2;y:number;key:string;from:number;to:number;length:number;out:Vec2;wide:boolean;taken:boolean}
   const stretches:Stretch[]=[];
   const along=(road:Road,side:number,lane:number,key:string,wide:boolean,lateral:(s:number)=>number,length:number)=>{
-    const p=(s:number)=>{const c=pointAtAlong(road,s),o=lateral(s);return {x:c.x-c.direction.z*side*o,z:c.z+c.direction.x*side*o}};
+    // (Each place along it is asked for again as the stretch is tried a metre longer.)
+    const been=new Map<number,Vec2>();
+    const p=(s:number):Vec2=>{
+      let q=been.get(s);
+      if(!q){const c=pointAtAlong(road,s),o=lateral(s);been.set(s,q={x:c.x-c.direction.z*side*o,z:c.z+c.direction.x*side*o})}
+      return q;
+    };
     const straight=(from:number,to:number)=>{
       const a=p(from),b=p(to),l=dist(a,b)||1,ux=(b.x-a.x)/l,uz=(b.z-a.z)/l;
       for(let s=from+2;s<to;s+=2){const q=p(s);if(Math.abs((q.x-a.x)*-uz+(q.z-a.z)*ux)>.3)return false}
@@ -276,6 +287,7 @@ function gather(location:Location,{at:places,clear}:NonNullable<Location['gather
     if(!places.some(p=>p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1))continue;
     const length=road.centreline.slice(1).reduce((n,p,i)=>n+dist(p,road.centreline[i]!),0),half=roadHalfWidth(road);
     for(const side of [-1,1]){
+      yield;
       const wide=pavementWidthAt(road,length/2,side)>=2,key=`${road.id}|${side}`;
       along(road,side,0,key,wide,s=>half+Math.max(.5,pavementWidthAt(road,s,side)*(wide?.34:.6)),length);
       if(wide)along(road,side,1,key,wide,s=>{const w=pavementWidthAt(road,s,side);return half+Math.min(w-.45,Math.max(.5,w*.34)+.95)},length);
@@ -285,6 +297,7 @@ function gather(location:Location,{at:places,clear}:NonNullable<Location['gather
   const here=(p:Person)=>p.kind==='stander'?p:{x:(p.a.x+p.b.x)/2,z:(p.a.z+p.b.z)/2};
   const add=(one:Person)=>people.push(one);
   for(const {at:place,want} of wanted){
+    yield;
     let left=want-people.filter(p=>dist(here(p),place)<GATHER).length;
     const near=stretches.filter(s=>!s.taken&&dist(middle(s),place)<GATHER).map(s=>({s,k:rand()})).sort((p,q)=>p.k-q.k).map(x=>x.s);
     for(const s of near){

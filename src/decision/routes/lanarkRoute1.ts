@@ -488,7 +488,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Hyndford Road at the Acorn Road roundabout, right on to Acorn Road',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(1080.9,619.1),
-      starts:[{actor:'acorn-return-roundabout-car',at:p(1080.9,619.1),delay:0}],
+      starts:[{actor:'acorn-return-roundabout-car',at:p(833.2,533.2),delay:0}],
       endAt:p(1169.8,693.8),
       quiet:[{x:1177,z:656,radius:14},{x:1144,z:645,radius:14}],
       place:{
