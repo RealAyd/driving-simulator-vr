@@ -15,3 +15,17 @@ test('G77: with the browser\'s storage off, a test centre chosen is the learner\
   await expect(page.locator('#drive-centre-name')).toHaveText('Salisbury');
   await expect(page.locator('#drive-choose')).toBeHidden();
 });
+
+test('G77: a browser too old to read the app is told so, not left at Loading',async({page})=>{
+  await page.route(/\/assets\/index-[^/]*\.js$/,r=>r.fulfill({contentType:'text/javascript',body:'const a=@@;'}));
+  await page.goto('./?tiles=0');
+  await expect(page.locator('#error-message')).toContainText('up-to-date');
+  await expect(page.locator('#screen-loading')).toBeHidden();
+});
+
+test('G77: a browser without WebGL 2 is told so, not shown black houses',async({page})=>{
+  await page.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,t:string,...a:unknown[]){return t==='webgl2'?null:(get as any).call(this,t,...a)} as any});
+  await page.goto('./?tiles=0');
+  await expect(page.locator('#error-message')).toContainText('up-to-date',{timeout:30_000});
+});

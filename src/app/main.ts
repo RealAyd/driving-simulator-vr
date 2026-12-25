@@ -374,6 +374,8 @@ export async function boot():Promise<void>{
     // cuts the built world to its strip is registered before any material is made.)
     if(tilesWanted)registerCorridor();
     engine=new Engine(canvas,quality.antialias,{stencil:true,preserveDrawingBuffer:false,useHighPrecisionMatrix:tilesWanted},true);
+    // (Without WebGL 2 the houses are drawn black.)
+    if(engine.webGLVersion<2){engine.dispose();throw new Error('No WebGL 2')}
   }catch(error){
     session.fail('This browser could not start 3D graphics (WebGL). Try an up-to-date Chrome, Edge, Safari or Firefox.');
     throw error;
