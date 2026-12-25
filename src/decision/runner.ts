@@ -227,6 +227,8 @@ const STREAM_RADIUS=24;
 const RETIRE_AFTER=25;
 /** Still held this long (seconds), the car backs up this far (metres) to make room; again after as long, this often. */
 const BACK_AFTER=12,BACK_DISTANCE=3.5,BACKS=2,BACK_FACED=4;
+/** The way back is laid this much further than the car backs (metres): it steers by a point behind it. */
+const BACK_BEYOND=8.5;
 /** The car has moved on once this far (metres) from where it stood; and still held this long (seconds) after one turned off,
  * the next does. */
 const STOOD_BY=5,RETIRE_AGAIN=8,ASK_SOON=3;
@@ -270,7 +272,7 @@ const PACE_HOLDABLE=Math.sqrt(2*1.5*(HOLD_SHORT-.5));
 /** A pedestrian may be paced down further: people dawdle (a share of their speed). */
 const PACE_LEAST_ON_FOOT=.15;
 /** Within this far of the start of their path (metres) someone on foot may stand and wait. */
-const KERB_WAIT=1.5;
+const KERB_WAIT=1.5,KERB_WAIT_SEEN=2;
 /** The car's half-width (metres). */
 const HALF_WIDTH=.9;
 /** Stopped this far short of where the car would touch background traffic ahead (metres, along its way). */
@@ -506,10 +508,10 @@ export class DecisionRunner{
   /** Pedals and steering for this step (assisted throughout). */
   controls():Controls{
     const car=this.scene.car(),s=this.assist.progress(car.x,car.z);
-    // Backing up a few metres to make room (face to face with a road user at a junction): straight back, slowly, and
-    // only while the way behind is clear.
+    // Backing up a few metres to make room (face to face with a road user at a junction): back along the way it came (straight
+    // back from a bend, it left the road: Castle Douglas 1), slowly, and only while the way behind is clear.
     if(this.backTo!==null){
-      if(s>this.backTo&&!this.blockedBehind(s)&&this.phase==='drive'){this.heldBy='backing to make room';return {throttle:.25,brake:0,steer:0,reverse:true}}
+      if(s>this.backTo&&!this.blockedBehind(s)&&this.phase==='drive'){this.heldBy='backing to make room';return {throttle:.25,brake:0,steer:this.assist.steerReverse({position:{x:car.x,y:0,z:car.z},heading:car.heading},car.speed),reverse:true}}
       this.backTo=null;
     }
     const steer=this.assist.steer({position:{x:car.x,y:0,z:car.z},heading:car.heading,steerAngle:car.steerAngle},car.speed);
@@ -687,10 +689,13 @@ export class DecisionRunner{
     // (Someone on foot not yet off the kerb waits there while the car is held up well short of the junction: its
     // time to get there is unknown.)
     // (So does a car shown waiting at a junction, edging out.)
-    if((def.kind==='pedestrian'?x.travelled<KERB_WAIT:!!def.waits)&&speed<.5&&d>15){x.pace=0;return}
+    // (To where a question on the move finds them stepping off it: a little past KERB_WAIT, they crept on past the moment as the car
+    // stood at the lights before. Tolworth 4, the Broadway.)
+    const off=x.travelled<(place.pause.kind==='moving'?Math.max(KERB_WAIT,Math.min(KERB_WAIT_SEEN,this.mark(place))):KERB_WAIT);
+    if((def.kind==='pedestrian'?off:!!def.waits)&&speed<.5&&d>15){x.pace=0;return}
     // (Someone on foot not yet stepped off the kerb waits there, as people do, rather than crossing early.)
     // (A car shown waiting at a junction edges out as slowly as it needs to, as drivers do, rather than early.)
-    const least=def.kind==='pedestrian'?(x.travelled<KERB_WAIT?0:PACE_LEAST_ON_FOOT):def.waits?0:PACE_LEAST;
+    const least=def.kind==='pedestrian'?(off?0:PACE_LEAST_ON_FOOT):def.waits?0:PACE_LEAST;
     // (No faster than it can stop from within HOLD_SHORT, should it be held there: a fast road user eased to its
     // least would slide past its point, and the moment would be lost.)
     // (On the move, there as the car is: the car does not wait.)
@@ -768,6 +773,7 @@ export class DecisionRunner{
     this.faceToFace=forCar&&this.heldBy.startsWith('traffic ')?this.faceToFace+1/60:0;
     if(this.faceToFace>BACK_FACED&&this.standFor>BACK_AFTER*(this.backs+1)&&this.backs<BACKS){
       this.scene.waveOn?.(held);this.backs++;this.backTo=this.carS()-BACK_DISTANCE;
+      this.assist.setReversePath(Array.from({length:BACK_DISTANCE+BACK_BEYOND+1},(_,d)=>this.assist.pointAt(s-d)));
     }
     // Longer still (no room behind to back into either): the one at the head of the jam, which holds all the others, makes
     // way or turns off (the one just ahead gone, the next is as stuck); and, near JAM_AFTER, the one just ahead after all.

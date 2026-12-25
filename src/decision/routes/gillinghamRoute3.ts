@@ -77,7 +77,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car-2',name:'red car',colour:'#b91c1c',speed:9,path:pts(HOATH_RING_CAR_2)},
     // On the crossing over Hoath Way at the Bowaters roundabout's lights, from the kerb on the car's left, on the red.
-    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[113.6,-1101.3],[125,-1102.9]])}
+    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[112.4,-1101.1],[125,-1102.9]])}
   ],
   challenges:[
     {

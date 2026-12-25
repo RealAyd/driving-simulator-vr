@@ -2,7 +2,7 @@
  * Hinckley route 1's road users' paths (scene hinckley-route-1, metres: x east, z south): lane paths planned on the scene's roads, pedestrians' straight across, and the cyclist's the car's own lane eased out round it pulled up at the kerb. Regenerate with the scene's too.
  */
 /** Across Rugby Road on the signal crossing. */
-export const RUGBY_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-248.5,-470.6],[-249.2,-468.4],[-250.3,-465],[-251.3,-461.7]];
+export const RUGBY_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-248,-472.3],[-249.2,-468.4],[-250.3,-465],[-251.3,-461.7]];
 /** Round the mini-roundabout from the right, across the car's way. */
 export const SKETCHLEY_MINI_CAR:readonly (readonly number[])[]=[[77.2,442.1],[79.4,437.5],[82.8,433.4],[83.8,432.5],[84.8,431.7],[85.7,430.8],[86.7,429.9],[91.1,427.1],[92.2,426.4],[93.3,425.8],[98.5,422.5],[99.6,421.8],[100.8,421.3],[101.9,420.7],[106.7,418.5],[109.1,417.7],[110.4,417.4],[111.6,417],[116.5,415.8],[117.7,415.4],[123.6,413.9],[124.8,413.5],[125.9,413],[128.2,412.2],[132,410.4],[133.1,407.3],[133.7,405.9],[135.2,405.5],[136.4,405.3],[138.9,404.8],[142.6,407.5],[143.8,407.2],[149.7,405.2],[150.8,404.7],[152,404.3],[154.3,403.3],[156.6,402.2],[161.2,400.2],[165.8,398.3],[167,397.9],[168.1,397.4],[169.3,397],[171.6,396],[172.8,395.6],[176.3,394.1],[179.7,392.7],[180.9,392.3],[183.2,391.3],[184.4,390.9],[189,389],[190.2,388.6],[194.9,386.7],[197.2,385.8],[199.5,384.8],[201.8,383.9],[202.9,383.4],[204.1,383],[209,381],[211.7,379.9]];
 /** Along Sketchley Road towards the car waiting to turn right. */

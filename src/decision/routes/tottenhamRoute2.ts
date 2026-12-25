@@ -63,7 +63,7 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'whl-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WHL_CAR)},
     // On the crossing over the A10's southbound side, from the far kerb, late on the lights.
-    {id:'a10-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-375.2,-259.5],[-363.6,-259.9],[-362.8,-257.5],[-362.3,-256]])},
+    {id:'a10-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-376.1,-259.5],[-363.6,-259.9],[-362.8,-257.5],[-362.3,-256]])},
     // Behind the car along The Roundway, out round it at the kerb (2.3 m to the right of the car's lane), and left
     // into Fryatt Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

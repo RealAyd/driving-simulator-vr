@@ -73,7 +73,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
     // (Each paced to reach its point as the car reaches the line, as a driver easing up to it would.)
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // Across Kitts Green Road at the East Meadway lights, from the kerb on the car's left, on the red.
-    {id:'lights-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-163.7,-278.9],[-168.6,-270.7],[-170.1,-268.2]])},
+    {id:'lights-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-162.6,-280.7],[-168.6,-270.7],[-170.1,-268.2]])},
     // On the crossing on East Meadway, from the kerb on the car's left, across in front of it.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[79,-345.4],[81,-334.6]])},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},

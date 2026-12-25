@@ -71,7 +71,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:7,path:pts(MINI_CAR)},
     // On the crossing across the mouth of Eaves Lane at the Broadway lights, from the island on the car's right across
     // its lane to the island on its left.
-    {id:'eaves-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[514.2,-24.6],[513,-22.6],[511.4,-20],[509.8,-17.4],[508.8,-15.7]])},
+    {id:'eaves-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[516,-27.6],[513,-22.6],[511.4,-20],[509.8,-17.4],[508.8,-15.7]])},
     // Along Foxdenton Lane from behind the car at the kerb, past it, and on north-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'bend-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(BEND_CAR)},
