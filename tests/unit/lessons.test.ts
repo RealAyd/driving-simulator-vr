@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
+import {settleSpawn} from '../../src/world/settleSpawn';
 import {RoadNetwork} from '../../src/test/route';
 import {Examiner} from '../../src/test/examiner';
 import {Instructor} from '../../src/lessons/instructor';
@@ -41,6 +42,9 @@ describe('lessons: routes chosen for the topic',()=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
     for(const [id,least] of [['mini-roundabouts',4],['traffic-lights',4],['crossings',5]] as const){
       const l=lesson(id),place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${l.scene}.json.gz`)).toString()).location);
+      // (From the start the app gives the place: facing somewhere to go. From the one in the file, the lights lesson looked
+      // full of lights, and from the app's it met none.)
+      settleSpawn(place);
       const streets=new RoadNetwork(place),at=streets.locate(place.spawn.position.x,place.spawn.position.z,place.spawn.headingDeg*Math.PI/180)!;
       for(let seed=1;seed<=6;seed++){
         const route=planLesson(streets,l,place,at,l.length,seed);
@@ -73,6 +77,9 @@ describe('the instructor',()=>{
     const examiner=new Examiner(net,()=>learner,{target:l.length,seed:1,say:t=>said.push(t),events,onComplete:()=>{},listener:instructor,
       planner:(s,target,seed)=>planLesson(net,l,goodmayes,s,target,seed)});
     examiner.reset();instructor.reset();
+    // (Parked: the careful one looks all round before moving off.)
+    if(careful)for(const target of ['left-shoulder','left-door','interior','right-door','right-shoulder'])events.emit('observation.dwell',{target});
+    instructor.fixedUpdate(1/60);
     const first=examiner.steps[0]!;
     for(const leg of examiner.legs.slice(0,2)){
       const n=Math.ceil(Math.abs(leg.to-leg.from));
@@ -200,7 +207,8 @@ describe('a manoeuvre on its own (Learn › Manoeuvres)',()=>{
     const leg=examiner.legs[0]!,n=Math.ceil(Math.abs(leg.to-leg.from));
     for(let k=0;k<=n&&examiner.index===0;k++){
       const p=pointAtAlong(leg.road,leg.from+(leg.to-leg.from)*k/n);
-      Object.assign(learner,{x:p.x,z:p.z,heading:Math.atan2(p.direction.x*leg.dir,-p.direction.z*leg.dir),speed:8});
+      // (In its lane, left of the middle.)
+      Object.assign(learner,{x:p.x+p.direction.z*leg.dir*1.5,z:p.z-p.direction.x*leg.dir*1.5,heading:Math.atan2(p.direction.x*leg.dir,-p.direction.z*leg.dir),speed:8});
       for(let f=0;f<8;f++){time+=1/60;examiner.fixedUpdate(1/60)}
     }
     return said;
