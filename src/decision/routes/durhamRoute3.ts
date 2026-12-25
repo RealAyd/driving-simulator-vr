@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(181,264.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Cock o\' the North roundabout.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
-  'st-johns-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1359.1,1327.9)},when:{actor:'oncoming-car',at:p(-1369.9,1281.9)},frame:{yaw:0,pitch:40,shift:-4},
+  'st-johns-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1361.7,1318.7)},when:{actor:'oncoming-car',at:p(-1369.9,1281.9)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Browney Lane to turn right into St. John\'s Road.'}}
 };
 
@@ -518,9 +518,9 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1362,z:1310,radius:16},{x:-1380,z:1270,radius:26},{x:-1340,z:1303,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1335.4,1380.7)},frame:{yaw:0,pitch:20},state:'On Browney Lane.'},
-        centre:{pause:{kind:'stop',at:p(-1359.1,1327.9)},when:{actor:'oncoming-car',at:p(-1369.9,1281.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-1361.7,1318.7)},when:{actor:'oncoming-car',at:p(-1369.9,1281.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into St. John\'s Road.'},
-        clear:{pause:{kind:'stop',at:p(-1359.1,1327.9)},when:{actor:'oncoming-car',at:p(-1338,1368.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-1361.7,1318.7)},when:{actor:'oncoming-car',at:p(-1338,1368.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -540,7 +540,7 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

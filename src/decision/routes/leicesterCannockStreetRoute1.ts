@@ -479,7 +479,7 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       place:{
         approach:{pause:{kind:'moving',at:p(-95.6,-36.9)},frame:{yaw:0,pitch:22},state:'On Wenlock Way, Cannock Street ahead.'},
         line:{pause:{kind:'stop',at:p(-85.1,-51.6)},when:{actor:'cannock-car',at:p(-56.3,-41.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-85.1,-51.6)},when:{actor:'cannock-car',at:p(-98.5,-31.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-85.1,-51.6)},when:{actor:'cannock-car',at:p(-90.4,-67)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

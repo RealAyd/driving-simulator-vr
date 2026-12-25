@@ -26,8 +26,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'portland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(450.6,766.3)},when:{actor:'portland-car',at:p(416.6,740.3)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Cemetery Road, at the edge of Portland Street.'}},
+  'portland-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(450.6,766.3)},when:{actor:'portland-car',at:p(421.3,790.7)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into Portland Street.'}},
   'part-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-186.3,277.5)},when:{actor:'part-car',at:p(-165.0,239.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Cross Street, at the edge of Part Street.'}},
   'eastbank-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(22.4,10.1)},when:{actor:'eastbank-car',at:p(41.8,23.1)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -41,7 +41,7 @@ export const SOUTHPORT_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   briefing:'Southport: Scarisbrick New Road and Portland Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:20.3,z:-13.7,headingDeg:142},
   through:pts([[150,180],[400,330],[600,600],[300,600],[-52,222],[-40,90],[0,-30]]),
-  shifts:[{from:p(244.0,549.2),to:p(225.9,529.4),left:.5}],
+  shifts:[{from:p(-432.9,181.9),to:p(-433.5,184.7),left:-0.3},{from:p(244.0,549.2),to:p(225.9,529.4),left:.5}],
   actors:[
     {id:'eastbank-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(EASTBANK_PEDESTRIAN)},
     {id:'scarisbrick-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SCARISBRICK_PEDESTRIAN)},
@@ -152,64 +152,60 @@ export const SOUTHPORT_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
     {
       id:'portland-right',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'Cemetery Road, right on to Portland Street',
+      title:'Right turn across oncoming traffic',
+      where:'Cemetery Road, right into Portland Street',
       instruction:'At the crossroads, turn right, please.',
       instructAt:p(493.8,721.8),
       starts:[{actor:'portland-car',at:p(493.8,721.8),delay:0}],
       endAt:p(411.2,739.0),
-      quiet:[{x:451,z:766,radius:18},{x:434,z:760,radius:14}],
+      quiet:[{x:451,z:766,radius:18},{x:421,z:791,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(462.6,754.2)},frame:{yaw:0,pitch:22},state:'On Cemetery Road, Portland Street ahead.'},
-        line:{pause:{kind:'stop',at:p(450.6,766.3)},when:{actor:'portland-car',at:p(416.6,740.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(450.6,766.3)},when:{actor:'portland-car',at:p(448.2,776.5)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(462.6,754.2)},frame:{yaw:0,pitch:22},state:'On Cemetery Road.'},
+        centre:{pause:{kind:'stop',at:p(450.6,766.3)},when:{actor:'portland-car',at:p(421.3,790.7)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Portland Street.'},
+        clear:{pause:{kind:'stop',at:p(450.6,766.3)},when:{actor:'portland-car',at:p(462.2,749.7)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
           neutral:['mirror-left'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Portland Street know where you are going.'}},
+              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'centre'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic coming along Portland Street from the right is the nearest, and you cross its lane.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Portland Street from the right was close. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The white car was coming along Cemetery Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Portland Street from the right was close.'
+          explain:'Wait: the white car coming along Cemetery Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for the traffic coming from the left, whose lane you join.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Portland Street',
+              message:'Look into Portland Street before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Portland Street was clear: this was the time to go.'}}
+              message:'The white car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by.'
+          explain:'Check Portland Street is clear, then turn: the white car had gone by.'
         }
       ]
     },

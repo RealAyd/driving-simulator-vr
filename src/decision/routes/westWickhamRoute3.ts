@@ -49,7 +49,7 @@ function rightTurn(o:{who:string;from:string;into:string}){
       ],
       accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
       next:{then:'centre'},
-      explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+      explain:'Interior and right mirrors, then signal right.'
     },
     {
       id:'centre',safe:'wait' as const,go:'go',wait:'give-way',
@@ -530,8 +530,8 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       turn:'left',
       title:'Traffic lights, left turn',
       where:'Glebe Way at the Glebe Way, High Street and Station Road lights, left into Wickham Court Road',
-      instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-846.4,-256.1),
+      instruction:'At the end of the road, turn left, please. Then at the traffic lights, turn left.',
+      instructAt:p(-812,-241.3),
       starts:[],
       lights:p(-945.3,-278),lightsAll:true,
       endAt:p(-941,-232.3),

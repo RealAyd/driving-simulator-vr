@@ -66,7 +66,7 @@ in).
 | 1 | Leaving the test centre, emerging right on to Somerby Hill (A52, 50 mph) | A white car coming down Somerby Hill from the left, in the far lane | Look both ways, signal right, give way; look right and left, go |
 | 2 | Bridge End Road at the London Road lights, right on to London Road | Green; a green car coming out of Springfield Road opposite, going ahead | Mirrors, signal right; wait in the junction; look both ways, go |
 | 3 | London Road at the Wharf Road lights, left into Wharf Road over its crossing | Green; a pedestrian still on the crossing just round the corner, in the car's lane | Mirrors, signal left; look into Wharf Road, give way; look both ways, go |
-| 4 | Station Road East mini-roundabout, left into Station Road East | A blue car from Station Road East already on the mini-roundabout, coming round towards the car | Mirrors, signal left; look both ways, give way; look both ways again, go |
+| 4 | Station Road East mini-roundabout, left into Station Road East | A blue car from Station Road East already on the mini-roundabout, going all the way round it to turn back | Mirrors, signal left; look both ways, give way; look both ways again, go |
 | 5 | Station Road East, right on to London Road | A black car coming up London Road from the right | Mirrors, signal right; look right, give way; look right, left and right, go |
 | 6 | Bridge End Road zebra crossing by Witham Place | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
 | 7 | Pull up on Somerby Hill, past Hillside Drive (a hill start) | A grey car behind | Choose past Hillside Drive, mirrors, signal; handbrake, neutral, cancel signal |

@@ -7,7 +7,7 @@ import {BROAD_LANE_PEDESTRIAN,CYCLIST,LOOP_CAR,LORENZO_PEDESTRIAN,PARTHENON_PEDE
 
 /**
  * Norris Green (Liverpool), the Broadway roundabouts and Lorenzo Drive: eight challenges from the test centre off
- * Falklands Approach: straight across Townsend Avenue's dual carriageway, left out of Parthenon Drive on to Strawberry
+ * Falklands Approach: right on to Townsend Avenue's dual carriageway, left out of Parthenon Drive on to Strawberry
  * Road, pulling up and moving off on Strawberry Road, the second exit at the north Broadway roundabout, left into Broad
  * Lane with someone crossing its mouth, the first exit at the Lorenzo Drive loop, and straight over the Utting Avenue East
  * lights on the way back. Parthenon Drive, Townsend Avenue, Utting Avenue, Broad Lane and Lorenzo Drive are driven between
@@ -79,13 +79,17 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   challenges:[
     {
       id:'townsend-crossroads',
-      title:'Crossroads, straight across a dual carriageway',
-      where:'Parthenon Drive, straight across Townsend Avenue\'s two carriageways towards Strawberry Road',
-      instruction:'When you\'re ready, drive out of the test centre and turn left, then left at the end of the road, and straight on at the crossroads, please.',
+      turn:'right',
+      title:'Dual carriageway, right turn',
+      // (Parthenon Drive's two ends are 33 m apart along Townsend Avenue: across the near carriageway, right on to the far
+      // one, then left.)
+      where:'Parthenon Drive, across Townsend Avenue\'s near carriageway and right on to the far one',
+      instruction:'When you\'re ready, drive out of the test centre and turn left, then at the end of the road, turn left, please. Then at the end of the road, turn right. Then take the next road on the left.',
       instructAt:p(-14.4,-164.3),
       // (Set going as the car comes along Parthenon Drive, so it comes down Townsend Avenue as the car reaches the line.)
       starts:[{actor:'townsend-car',at:p(-36.5,-269.8),delay:0}],
-      endAt:p(-90.5,-337),
+      endAt:p(-85.2,-325.8),
+      quietUntil:p(-90.5,-337),
       // The south-going carriageway at the gap, to the right, where the red car comes from, and to the left, where it goes,
       // and the gap and the north-going carriageway the car crosses into.
       quiet:[{x:-71,z:-303,radius:10},{x:-66,z:-326,radius:14},{x:-74,z:-282,radius:12},{x:-87,z:-306,radius:10},{x:-82,z:-330,radius:12}],
@@ -97,21 +101,19 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the crossroads: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going straight across: a left signal says you are turning on to Townsend Avenue, and its drivers would act on it.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going straight across: a right signal says you are turning on to Townsend Avenue, and its drivers would act on it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the crossroads',
-              message:'Slow down for the crossroads: Townsend Avenue is a dual carriageway, and you give way to both its carriageways.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right as you come to the end, so the drivers on Townsend Avenue know where you are going.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the junction',
+              message:'Slow down for the junction: Townsend Avenue is a dual carriageway, and you give way to both its carriageways.'}}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal: you were going straight across.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

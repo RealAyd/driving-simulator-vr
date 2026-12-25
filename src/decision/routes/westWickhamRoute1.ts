@@ -65,7 +65,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // roundabout into Addington Road (wide of the inside kerb first, then left of the bollard), entering the Corkscrew
   // Hill roundabout from Addington Road, and leaving it up Corkscrew Hill (out wide on the ring, then left past the
   // bollard, where the exit's kerb juts out just short of it).
-  shifts:[{from:p(103.9,-161.5),to:p(133.1,-142.2),left:.6},
+  shifts:[{from:p(136.8,404.8),to:p(139.3,401),left:.6},{from:p(458.2,115.4),to:p(452.6,113.6),left:-.6},{from:p(103.9,-161.5),to:p(133.1,-142.2),left:.6},
     {from:p(455.7,114.8),to:p(455.7,114.8),left:-1},{from:p(447.9,116.9),to:p(445.1,120.5),left:1.4},
     {from:p(165.8,399),to:p(159.4,405.6),left:1.5},
     {from:p(135.5,407.7),to:p(137,404.5),left:-1.7},{from:p(138.9,396.6),to:p(135.4,391.7),left:1.5}],
@@ -433,7 +433,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -572,7 +572,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

@@ -205,7 +205,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Bradley Boulevard, right into Long Hill Road',
       // (Given on New House Road: its end, a T 26 m on, comes first, left on to Bradley Boulevard.)
       instruction:'At the end of the road, turn left, then take the next road on the right, please.',
-      instructAt:p(376.8,-125.6),
+      instructAt:p(406.4,-113.7),
       // (Set going as the direction is given, so it comes up Bradley Boulevard as the car comes up to wait.)
       starts:[{actor:'oncoming-car',at:p(402.1,-117.5),delay:0}],
       endAt:p(346,-106.4),
@@ -236,7 +236,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -521,7 +521,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

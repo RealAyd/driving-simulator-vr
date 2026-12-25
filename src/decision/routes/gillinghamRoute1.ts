@@ -56,8 +56,8 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Will Adams Roundabout, Ito Way, the Cornwallis Roundabout, Beechings Way, Featherby Road, Sovereign Boulevard, the
   // Bowaters roundabout, Courteney Road and back into the way out.
   through:pts([[332,757],[382,566],[45,310],[-392,-40],[70,-838],[49,-715],[-100,-221],[-106,52],[381,617]]),
-  // Pulled in to the kerb on Featherby Road, past Chilham Road (no cars parked for 30 m behind and 70 m ahead).
-  shifts:[{from:p(-89.5,-295.2),to:p(-91.8,-268.4),left:.35},
+  // Pulled in to the kerb on Featherby Road, past Chilham Road (short of the bus stop before Elmfield).
+  shifts:[{from:p(-87.2,-302.9),to:p(-88.8,-289),left:0.35},
     // (Right from Beechings Way into the link to Featherby Road, both one lane: off the inside corner, which the line cut.)
     {from:p(94.9,-828.9),to:p(98.6,-813.2),left:1.4}],
   actors:[
@@ -374,7 +374,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position to the right of your lane.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -414,14 +414,14 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Featherby Road, past Chilham Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-85.5,-319.8),
-      starts:[{actor:'featherby-van',at:p(-85.5,-319.8),delay:0}],
-      endAt:p(-91.8,-268.4),
+      instructAt:p(-83.4,-338.7),
+      starts:[{actor:'featherby-van',at:p(-83.4,-338.7),delay:0}],
+      endAt:p(-88.5,-288.9),
       selfCancel:false,
-      quiet:[{x:-92,z:-268,radius:34}],
+      quiet:[{x:-88.5,z:-288.9,radius:34},{x:-84,z:-330.7,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-89.1,-300.2)},frame:{yaw:15,pitch:28},state:'On Featherby Road at 20 mph, Chilham Road just behind on the left, a van behind.'},
-        stopped:{pause:{kind:'stop',at:p(-91.8,-268.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-86.1,-310.8)},frame:{yaw:15,pitch:28},state:'On Featherby Road at 20 mph, Chilham Road just behind on the left, a van behind.'},
+        stopped:{pause:{kind:'stop',at:p(-88.5,-288.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -471,15 +471,15 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Featherby Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-91.8,-268.4),
+      instructAt:p(-88.5,-288.9),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'featherby-van',at:p(-85.5,-319.8),delay:0}],
-      endAt:p(-98.2,-220.9),
-      quiet:[{x:-92,z:-268,radius:50}],
+      starts:[{actor:'featherby-van',at:p(-83.4,-338.7),delay:0}],
+      endAt:p(-95.5,-241.5),
+      quiet:[{x:-88.5,z:-288.9,radius:40},{x:-84,z:-330.7,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-91.8,-268.4)},when:{actor:'featherby-van',at:p(-94,-274.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-88.5,-288.9)},when:{actor:'featherby-van',at:p(-88.4,-306.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-91.8,-268.4)},when:{actor:'featherby-van',at:p(-79.2,-230.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-88.5,-288.9)},when:{actor:'featherby-van',at:p(-91.9,-267.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -509,7 +509,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
               message:'Check the right mirror as well as your blind spot before moving off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The blue van had gone by, turning into Elmfield, and nothing else was coming: this was the time to move off.'}}
+              message:'The blue van had gone by, on along Featherby Road, and nothing else was coming: this was the time to move off.'}}
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},

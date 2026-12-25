@@ -9,8 +9,8 @@ import type {QualityProfile} from '../engine/quality';
 import {onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {junctionMouths,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,zigzagMarks} from './junctionControls';
-import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
+import {junctionMouths,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,triangleFinder,zigzagMarks} from './junctionControls';
+import {layoutRoundabouts,splitterMarks} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
 import {buildSea,seaGround,type Sea} from './sea';
 import type {Terrain} from './terrain';
@@ -193,6 +193,8 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   };
   const inJunction=(x:number,z:number,extra=0)=>location.junctions.some(j=>Math.hypot(x-j.position.x,z-j.position.z)<=j.radius+extra);
 
+  const mouths=junctionMouths(location);
+  const throughTriangle=triangleFinder(location,mouths);
   // Each road's carriageway, pavements, kerbs and lines (into `add`); in a large area, only what is in one cell.
   // (On real ground, in pieces short enough to follow it.)
   const roadGround=new RoadGround(location),materialOf:Record<GroundPart,StandardMaterial>={tarmac,pavement,kerb,grass},longest=terrain?ON_TERRAIN:undefined;
@@ -206,10 +208,18 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
       if(c.roadId!==road.id||c.zigzagMarks===0)return false;
       return Math.abs(sampleRoad(road,x,z).along-c.along)<c.width/2+c.giveWayOffset+.3+c.zigzagMarks*2+.5;
     });
+    // (Nor through a give way triangle, nor down the middle of a painted island.)
+    const islands=layoutRoundabouts(location).splitters.filter(p=>p.road===road).map(p=>[Math.min(p.noseAlong,p.tailAlong),Math.max(p.noseAlong,p.tailAlong)] as const);
+    const painted=(line:Mesh,offset:number,long:number)=>{
+      const {x,z}=line.position;
+      if(offset===0&&islands.length){const s=sampleRoad(road,x,z).along;if(islands.some(([a,b])=>s+long/2>a&&s-long/2<b))return true}
+      const r=line.rotation.y,ux=Math.sin(r)*long/2,uz=Math.cos(r)*long/2;
+      return throughTriangle({x:x-ux,z:z-uz},{x:x+ux,z:z+uz});
+    };
     const lines=(offset:number,dash:number,gap:number,width:number)=>{
       for(const line of markings(scene,road,offset,dash,gap,width,lineY))
         if(inJunction(line.position.x,line.position.z,.5)||onOtherCarriageway(location,line.position.x,line.position.z,road.id)
-          ||(offset===0&&zigzagged(line.position.x,line.position.z))||(inCell&&!inCell(line.position.x,line.position.z)))line.dispose();
+          ||(offset===0&&zigzagged(line.position.x,line.position.z))||painted(line,offset,gap>0?dash:1)||(inCell&&!inCell(line.position.x,line.position.z)))line.dispose();
         else{line.parent=root;add(white,line)}
     };
     // A one-way road of two lanes or more (a roundabout's ring, a slip road): lane lines between its lanes (diagram
@@ -307,11 +317,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     add(white,line);
   };
   for(const sp of roundabouts.splitters){
-    const y=sp.y+.007,edge=splitterOutline(sp),n=edge.length/2;
-    for(let k=0;k<edge.length-1;k++)paintLine(`${sp.id}-edge-${k}`,edge[k]!,edge[k+1]!,.1,y);
-    paintLine(`${sp.id}-nose`,edge.at(-1)!,edge[0]!,.1,y);
-    // Hatching: diagonal stripes from one edge to the other, a little nearer the tail on the far side.
-    for(let k=1;k<n-1;k++)paintLine(`${sp.id}-hatch-${k}`,edge[k]!,edge[2*n-1-Math.min(n-1,k+1)]!,.15,y);
+    splitterMarks(sp).forEach(({a,b,width},k)=>paintLine(`${sp.id}-${k}`,a,b,width,sp.y+.007));
   }
   for(const b of roundabouts.bollards){
     const bollard=CreateCylinder(b.id,{diameter:.4,height:.75,tessellation:12},scene);
@@ -325,7 +331,6 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   const black=material(scene,'beacon-black',new Color3(.05,.05,.05));
   const amber=material(scene,'beacon-amber',new Color3(1,.6,.1));
   amber.emissiveColor=new Color3(.9,.5,.05);
-  const mouths=junctionMouths(location);
   for(const crossing of location.crossings){
     const road=location.roads.find(r=>r.id===crossing.roadId)!;
     const half=roadHalfWidth(road);
@@ -462,11 +467,9 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     'parked-vehicle':new Color3(.85,.86,.88)
   };
   const blockMaterials=new Map<string,StandardMaterial>();
-  for(const mapped of location.blocks){
-    // The edge of the area across a road (baked as a red barrier): drawn as a hedge, the road running out into the
-    // country, not a road closure (the owner's report: it read as a closed road with traffic queueing into it).
-    const block=mapped.id.startsWith('edge-barrier-')&&!mapped.id.startsWith('edge-barrier-hedge')
-      ?{...mapped,kind:'hedge' as const,colour:undefined,size:{...mapped.size,height:1.6}}:mapped;
+  for(const block of location.blocks){
+    // (The edge of the area, and roads closed off at their ends: drawn as hedges with the streets, roadEnds.ts.)
+    if(block.id.startsWith('edge-barrier-'))continue;
     if(quality.decorativeDetail==='reduced'&&!block.occludes)continue;
     // Parked vehicles with a model and shaped blocks (memorials) are drawn with the scenery.
     if(block.vehicleModel||block.shape!=='box')continue;

@@ -205,8 +205,8 @@ other way queues on the far side).
 ## Route 4: Eagle Way and Warley Gap (scene `brentwood-route-4`, 3.7 km)
 
 South: Junction Road south-east, right on to Warley Hill, ahead at The Drive mini-roundabout, left at the crossroads into
-Eagle Way, right into Clive Road, right on to Warley Gap, right on to Warley Road, Warley Hill
-north (pulling up and moving off) and left into Junction Road.
+Eagle Way, right into Clive Road (pulling up and moving off), right on to Warley Gap, right on to Warley Road, Warley Hill
+north and left into Junction Road.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
@@ -214,37 +214,37 @@ north (pulling up and moving off) and left into Junction Road.
 | 2 | Mini-roundabout, ahead | Warley Hill at The Drive mini-roundabout, southbound (51.605569, 0.296188) | A yellow car coming up Warley Hill, round into The Drive | Interior mirror, no signal; look right, give way; look right again, go | 8 of 12 traces |
 | 3 | Turning left into a side road | Warley Hill at the Eagle Way crossroads, left into Eagle Way (51.601311, 0.292436) | Someone walking across the mouth of Eagle Way | Mirrors, signal left; look into Eagle Way, give way; look again, go | 7 of 12 traces through the crossroads |
 | 4 | Right turn across oncoming traffic | Eagle Way, right into Clive Road (51.600132, 0.298268) | A silver car coming along Eagle Way | Mirrors, signal right; wait; look into Clive Road, go | 2 of 12 traces |
-| 5 | Emerging, right turn | The end of Warley Gap, right on to Warley Road (51.599559, 0.290449) | A blue car coming down Warley Road from the right | Mirrors, signal right; look right, give way; look right and left, go | 7 of 12 traces pass this junction |
-| 6 | Pulling up on the left | Warley Hill northbound, on the straight north of the Eagle Way crossroads | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Warley Hill, the way the traces come back |
-| 7 | Moving off | Warley Hill, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 6 |
+| 5 | Pulling up on the left | Clive Road, before Warley Gap: a 30 mph road (it was on Warley Gap, at 60 mph) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Warley Gap on 3 of 12 traces |
+| 6 | Moving off | Clive Road, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 5 |
+| 7 | Emerging, right turn | The end of Warley Gap, right on to Warley Road (51.599559, 0.290449) | A blue car coming down Warley Road from the right | Mirrors, signal right; look right, give way; look right and left, go | 7 of 12 traces pass this junction |
 | 8 | Turning left into a side road | Warley Hill, left into Junction Road (51.609566, 0.298491) | Someone walking across the mouth of Junction Road | Mirrors, signal left; look into Junction Road, give way; look again, go | 11 of 12 traces return this way |
 
-**The mix**: a mini-roundabout (2), emerging right (1, 5), a right turn across oncoming traffic (4), the pull-up and
-move-off pair (6, 7), and two left turns into side roads with someone crossing (3, 8). **Not on this route: traffic
+**The mix**: a mini-roundabout (2), emerging right (1, 7), a right turn across oncoming traffic (4), the pull-up and
+move-off pair (5, 6), and two left turns into side roads with someone crossing (3, 8). **Not on this route: traffic
 lights, a pedestrian crossing, a roundabout and emerging left.** South of the centre the map has no lights or marked
 crossing, and the Warley Hill / Pastoral Way "roundabout" is a ring of one-way stubs about 10 m across that the scene
 builds as plain junctions (and the planner cannot take from Pastoral Way), so it is not used; route 3 carries the lights,
 crossings and roundabout, routes 1 and 2 emerging left.
 
-**Known junctions**: 6 of 8 (1, 2, 3, 4, 5, 8). **Overlap**: 99% of 3.7 km on confirmed or likely roads.
+**Known junctions**: 6 of 8 (1, 2, 3, 4, 7, 8). **Overlap**: 99% of 3.7 km on confirmed or likely roads.
 
 **Different from routes 1 to 3.** Route 2 comes up Warley Hill through The Drive mini-roundabout (ahead, northbound,
 nothing from The Drive) and leaves the Eagle Way crossroads from Mascalls Lane; route 4 goes through the mini-roundabout
 southbound, giving way to a car turning into The Drive, and at the crossroads turns left off Warley Hill into Eagle Way.
-Route 4 drives Warley Hill north from the crossroads to Junction Road the same way as route 2's last stretch, with
-only the pull-up and move-off on it. Route 3 turns right off Warley Hill into Junction Road at the end; route 4 pulls out of it at the start
+Route 4 drives Warley Hill north from the crossroads to Junction Road the same way as route 2's last stretch, with no
+challenge on it. Route 3 turns right off Warley Hill into Junction Road at the end; route 4 pulls out of it at the start
 and turns left into it at the end. Its own roads: Eagle Way, Clive Road, Warley Gap and Warley Road.
 
 **Engine limit**: Junction Road's last 150 m is driven both ways (out at the start, back at the end). No stop on it is
 shifted towards the kerb, and challenge 8's wait is on Warley Hill, 20 m short of the turn, clear of the way out.
 
-**Examiner sentences** (all already said on other routes): "At the end of the road, turn right, please." (1, 5), "At
+**Examiner sentences** (all already said on other routes): "At the end of the road, turn right, please." (1, 7), "At
 the mini-roundabout, follow the road ahead, please.", "At the crossroads, turn left, please.", "Take the next road on
 the right, please.", "Pull up on the left at a convenient place, please.", "Move off when you're ready, please.", "Take
 the next road on the left, please."
 
 **Drives**: `CENTRE=brentwood ROUTES=brentwood-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed
-(12 December). Tuning from the runs: the pull-up moved off Warley Gap (60 mph, too fast to be asked to stop on) to the 30 mph part of Warley Hill, and the line 0.9 m left
+(12 December). Tuning from the runs: the pull-up moved east of the cars parked along Warley Gap, and the line 0.9 m left
 past the island in the small Warley Hill / Pastoral Way ring going north (the one-way piece there is 3 m wide, and the
 car's middle crossed the island's kerb).
 
@@ -252,7 +252,7 @@ car's middle crossed the island's kerb).
 
 `node tools/centres/check_route.mjs brentwood-3`: 3.9 km, 85% on confirmed or likely roads, 8 of 8 at known junctions,
 spacing met; one note: no emerging left. Meets the bar for new routes (80%, 4 of 8).
-`node tools/centres/check_route.mjs brentwood-4`: 3.7 km, 99%, 6 of 8, spacing met; notes: no lights, roundabout,
+`node tools/centres/check_route.mjs brentwood-4`: 3.7 km, 99%, 6 of 8, spacing met but for the pull-up, 157 m on from the turn into Clive Road (no 30 mph road further on); notes: no lights, roundabout,
 emerging left or crossing (above). Meets the bar for new routes.
 
 With the evidence file in place, the checker now also reads routes 1 and 2 against it (their results are the owner's

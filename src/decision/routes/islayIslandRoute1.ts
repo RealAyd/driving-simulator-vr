@@ -45,7 +45,7 @@ export const ISLAY_ISLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Bowmore: Main Street and Moss Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:137.3,z:-84.3,headingDeg:245},
   through:pts([[60,0],[75,250],[60,360],[-30,360],[-80,200],[-150,35],[-190,-30],[-70,-150],[100,-180],[240,-160],[200,0],[50,0],[140,-78]]),
-  shifts:[{from:p(-86.1,19.9),to:p(-93.3,16.4),left:-0.7},{from:p(78.6,170.2),to:p(78.8,195.2),left:0.5},{from:p(172.3,-232.0),to:p(175.0,-233.3),left:0.6},{from:p(92.0,45.9),to:p(80.2,48.0),left:0.9}],
+  shifts:[{from:p(-86.1,19.9),to:p(-93.3,16.4),left:-0.7},{from:p(76.0,132.3),to:p(79.5,156.3),left:1.2},{from:p(172.3,-232.0),to:p(175.0,-233.3),left:0.6},{from:p(92.0,45.9),to:p(80.2,48.0),left:0.9}],
   actors:[
     {id:'main-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MAIN_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -126,14 +126,14 @@ export const ISLAY_ISLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pulling up on the left',
       where:'Low Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(76.3,135.4),
-      starts:[{actor:'cyclist',at:p(76.3,135.4),delay:0}],
-      endAt:p(78.8,195.2),
+      instructAt:p(62.2,98.3),
+      starts:[{actor:'cyclist',at:p(62.2,98.3),delay:0}],
+      endAt:p(79.5,155.2),
       selfCancel:false,
-      quiet:[{x:79,z:195,radius:36}],
+      quiet:[{x:80,z:155,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(78.6,170.2)},frame:{yaw:-15,pitch:28},state:'On Low Road.'},
-        stopped:{pause:{kind:'stop',at:p(78.8,195.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(75.5,130.7)},frame:{yaw:-15,pitch:28},state:'On Low Road.'},
+        stopped:{pause:{kind:'stop',at:p(79.5,155.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -182,15 +182,15 @@ export const ISLAY_ISLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Moving off',
       where:'Low Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(78.8,195.2),
-      starts:[{actor:'cyclist',at:p(76.3,135.4),delay:0}],
-      endAt:p(76.9,230.1),
-      quietUntil:p(74.4,270.0),
-      quiet:[{x:79,z:195,radius:42}],
+      instructAt:p(79.5,155.2),
+      starts:[{actor:'cyclist',at:p(62.2,98.3),delay:0}],
+      endAt:p(79.1,190.2),
+      quietUntil:p(77.7,227.2),
+      quiet:[{x:80,z:155,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(78.8,195.2)},when:{actor:'cyclist',at:p(77.4,174.0)},frame:{yaw:-155,pitch:28},
+        check:{pause:{kind:'stop',at:p(79.5,155.2)},when:{actor:'cyclist',at:p(76.5,134.6)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(78.8,195.2)},when:{actor:'cyclist',at:p(76.9,229.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(79.5,155.2)},when:{actor:'cyclist',at:p(79.1,190.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -462,8 +462,8 @@ export const ISLAY_ISLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:80,z:48,radius:18},{x:64,z:15,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(96.6,42.4)},frame:{yaw:0,pitch:22},state:'On High Street, Main Street ahead.'},
-        line:{pause:{kind:'stop',at:p(79.8,48.0)},when:{actor:'main-right-car',at:p(63.9,15.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(79.8,48.0)},when:{actor:'main-right-car',at:p(57.5,61.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(79.8,48.0)},when:{actor:'main-right-car',at:p(63.9,15.4)},frame:{yaw:-60,pitch:26},state:'At the end of High Street, at the edge of Main Street.'},
+        clear:{pause:{kind:'stop',at:p(79.8,48.0)},when:{actor:'main-right-car',at:p(57.5,61.1)},frame:{yaw:-10,pitch:26},state:'Still at the end of High Street.'}
       },
       stages:[
         {
@@ -494,7 +494,7 @@ export const ISLAY_ISLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Main Street from the right was close.'
+          explain:'Wait: the red car coming along Main Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

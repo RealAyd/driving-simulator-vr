@@ -8,8 +8,8 @@ import {CYCLIST,DALRYMPLE_CAR,UNION_CAR} from './greenockRoute1Paths';
 /**
  * Greenock, Union Street and Dalrymple Street: eight challenges from the test centre on Union Street: south-east along
  * Union Street, left into Patrick Street, left at the Brougham Street lights, left down Robertson Street and left on to
- * Union Street again, left into Jamaica Street, West Blackhall Street, right on to Dalrymple Street, pulling up and
- * moving off there, Laird Street and Argyle Street, West Stewart Street, Houston Street and Robertson Street, and right on to
+ * Union Street again, left into Jamaica Street, West Blackhall Street, right on to Dalrymple Street, Laird Street and
+ * Argyle Street, West Stewart Street, pulling up and moving off on Houston Street, and Robertson Street, and right on to
  * Union Street back to the test centre. Chosen from the map and the published evidence
  * (content/packs/greenock/ROUTES.md). Scene greenock-route-1 (OpenStreetMap). A practice route, not a confirmed test
  * route.
@@ -60,10 +60,10 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Union Street, Jamaica Street, West Blackhall Street, Dalrymple Street, Laird Street, Argyle Street, West Stewart
   // Street, Houston Street, Robertson Street and Union Street back to the test centre.
   through:pts([[-200,-126],[-113,-36],[-14,-134],[35,-181],[-20,-228],[-59,-263],[-109,-214],[-159,-166],[-200,-126],[-113,-36],[-58,21],[-2,80],[65,46],[176,-5],[142,-77],[138,-99],[214,-70],[272,13],[303,76],[230,106],[225,96],[155,125],[109,27],[46,-83],[-14,-134],[-108,-214],[-159,-166],[-200,-126],[-225,-152]]),
-  // Pulled in to the kerb on West Stewart Street (no side roads along it here: room for the cyclist to pass); and kept
+  // Pulled in to the kerb on Houston Street (two-way: West Stewart Street's one lane left no room; room for the cyclist to pass); and kept
   // wide of the kerbs at the tight corners from Jamaica Street, West Blackhall Street and Laird Street. and wide
   // of the kerb at the corner from Jamaica Street into West Blackhall Street.
-  shifts:[{from:p(274.5,12.9),to:p(286.2,35.1),left:.5},{from:p(168.4,-1.3),to:p(170.8,-15.8),left:-.8},{from:p(141.2,-81.4),to:p(137.8,-94.8),left:.6},{from:p(245.5,101.8),to:p(233.6,106.8),left:.45}],
+  shifts:[{from:p(165.8,120.6),to:p(160.4,122.8),left:.5},{from:p(167.8,-1),to:p(173.9,-5.6),left:.9},{from:p(243.8,102.5),to:p(235.7,106),left:.5},{from:p(21.6,-102.1),to:p(10.3,-111.9),left:.4},{from:p(168.4,-1.3),to:p(170.8,-15.8),left:-.8},{from:p(141.2,-81.4),to:p(137.8,-94.8),left:.6},{from:p(245.5,101.8),to:p(233.6,106.8),left:.45}],
   actors:[
     // Along the footway on the car's side of Union Street, across the mouth of Patrick Street.
     {id:'patrick-walker',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-103.8,-35.1],[-105.2,-36.6],[-106.6,-38.0],[-108.0,-39.5],[-109.4,-40.9],[-110.8,-42.3],[-112.2,-43.8],[-113.6,-45.2]])},
@@ -71,7 +71,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'jamaica-walker',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[7.2,80.9],[5.8,79.5],[4.4,78.0],[3.0,76.6],[1.7,75.1],[0.3,73.7],[-1.1,72.2],[-2.5,70.8]])},
     {id:'union-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(UNION_CAR)},
     {id:'dalrymple-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(DALRYMPLE_CAR)},
-    // Behind the car up West Stewart Street, out round it at the kerb, and on.
+    // Behind the car up West Stewart Street into Houston Street, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'union-car-2',name:'grey car',colour:'#555b63',speed:9,path:pts(UNION_CAR)}
   ],
@@ -389,19 +389,20 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'west-stewart-pull-up',
+      id:'houston-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Dalrymple Street, on the straight',
+      where:'Houston Street, before Patrick Street',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(259.2,-18.5),
-      starts:[{actor:'cyclist',at:p(259.2,-18.5),delay:0}],
+      instructAt:p(84.7,-21.8),
+      starts:[{actor:'cyclist',at:p(84.7,-21.8),delay:0}],
       selfCancel:false,
-      endAt:p(286.2,35.1),
-      quiet:[{x:286,z:35,radius:36}],
+      endAt:p(10.3,-111.9),
+      // The pull-up, and Houston Street behind it.
+      quiet:[{x:10,z:-112,radius:34},{x:41,z:-86,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(274.5,12.9)},frame:{yaw:-15,pitch:28},state:'On Dalrymple Street.'},
-        stopped:{pause:{kind:'stop',at:p(286.2,35.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(29.1,-95.5)},frame:{yaw:-15,pitch:28},state:'On Houston Street at 20 mph.'},
+        stopped:{pause:{kind:'stop',at:p(10.3,-111.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -445,20 +446,20 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'west-stewart-move-off',
+      id:'houston-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Dalrymple Street, from the kerb',
+      where:'Houston Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(286.2,35.1),
-      starts:[{actor:'cyclist',at:p(259.2,-18.5),delay:0}],
-      endAt:p(301.3,66.6),
-      quietUntil:p(276.6,88.7),
-      quiet:[{x:286,z:35,radius:42}],
+      instructAt:p(10.3,-111.9),
+      // (Also here, for practising this challenge on its own.)
+      starts:[{actor:'cyclist',at:p(84.7,-21.8),delay:0}],
+      endAt:p(-11.7,-130.9),
+      quiet:[{x:10,z:-112,radius:40},{x:41,z:-86,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(286.2,35.1)},when:{actor:'cyclist',at:p(275.2,17.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(10.3,-111.9)},when:{actor:'cyclist',at:p(25.4,-98.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(286.2,35.1)},when:{actor:'cyclist',at:p(301.3,66.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(10.3,-111.9)},when:{actor:'cyclist',at:p(-15.6,-134)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -470,7 +471,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['mirror-right','blind-spot-right'],any:true,fault:{level:'minor',heading:'Move off - safety',title:'Waited without looking',
               message:'Waiting was right, but check the right mirror and blind spot first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-into-cyclist',action:'go',fault:{level:'dangerous',heading:'Move off - safety',title:'Moved off into the cyclist',
-              message:'The cyclist was coming along Dalrymple Street beside you, in your blind spot. The examiner had to stop the car.'}},
+              message:'The cyclist was coming up Houston Street beside you, in your blind spot. The examiner had to stop the car.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'You are moving off to the right, away from the kerb: a left signal says the opposite.'}}
           ],
@@ -488,7 +489,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
               message:'Check the right mirror before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The cyclist had gone by and Dalrymple Street was clear behind: this was the time to go.'}}
+              message:'The cyclist had gone by and Houston Street was clear behind: this was the time to go.'}}
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},

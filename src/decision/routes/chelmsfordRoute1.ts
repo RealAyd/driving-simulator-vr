@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'st-johns-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(173.1,202)},when:{actor:'moulsham-car',at:p(215.3,159.4)},frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the St John\'s Road crossroads.'}},
   // (At the line: the corner houses hide Moulsham Street until there.)
-  'hamlet-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(298.3,85.2)},when:{actor:'hamlet-car',at:p(302.3,67.5)},frame:{yaw:-60,pitch:44,shift:-4},
+  'hamlet-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(298.3,85.2)},when:{actor:'hamlet-car',at:p(300.9,68.9)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the end of Hamlet Road. Moulsham Street is one-way, from the right.'}},
   'moulsham-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(215.4,159.4)},when:{actor:'zebra-pedestrian',at:p(204.2,177.7)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On Moulsham Street, the zebra crossing just ahead.'}}
@@ -316,7 +316,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -353,7 +353,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Pulling up on the left',
       where:'Hamlet Road, past Lady Lane',
-      instruction:'Pull up on the left at a convenient place, please.',
+      instruction:'Take the next road on the left, then pull up on the left at a convenient place, please.',
       instructAt:p(457.4,260.5),
       starts:[{actor:'cyclist',at:p(457.4,260.5),delay:0}],
       endAt:p(428.5,195.1),

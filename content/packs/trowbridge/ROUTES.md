@@ -17,11 +17,13 @@ Along Weavers Drive, up Haden Road, left into Orchard Road and right up Brown St
 | 3 | Pedestrian crossing: County Way, the signal crossing | A pedestrian crossing, lights red | Interior mirror, stop; go on green |
 | 4 | Roundabout, second exit: County Way into The Halve | A black car from Hilperton Road, on the right | Mirrors; look right, give way; look right, go |
 | 5 | Traffic lights, right turn: Union Street into Church Street | (lights red) | Mirrors, signal right; stop at the line; look, go on green |
-| 6 | Pull up on Wicker Hill | A cyclist behind | Mirrors, signal; Park, cancel signal |
+| 6 | Pull up on Stallard Street | A cyclist behind | Mirrors, signal; Park, cancel signal |
 | 7 | Move off | The cyclist coming past | Look all round, wait; again, go |
 | 8 | Pedestrian crossing: Bythesea Road, the signal crossing | A pedestrian crossing, lights red | Interior mirror, stop; go on green |
 
 **Not here**: emerging right, and a right turn across traffic away from lights. Mini-roundabouts are driven through (The Halve at Union Street, Stallard Street at Bythesea Road) but are not challenges: they come too close to the ones before.
+
+**Closer than 300 m**: moving off on Stallard Street and the crossing on Bythesea Road are 135 m apart. The streets before are one lane wide, where nobody could pass a car at the kerb, and nowhere wider is 300 m from the scenarios on both sides.
 
 **Known junctions** (2 of 8): the Hilperton Road Roundabout (4) and the Union Street and Church Street lights (5).
 
@@ -29,7 +31,7 @@ Along Weavers Drive, up Haden Road, left into Orchard Road and right up Brown St
 
 ### Checker
 
-`node tools/centres/check_route.mjs trowbridge-1`: 2.9 km; **61%** on likely roads; 2 of 8 at known junctions; spacing met. All rules met.
+`node tools/centres/check_route.mjs trowbridge-1`: 2.9 km; **61%** on likely roads; 2 of 8 at known junctions; spacing met but for that one.
 
 ### Drive
 

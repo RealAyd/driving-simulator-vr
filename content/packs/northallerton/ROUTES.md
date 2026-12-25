@@ -19,7 +19,7 @@ Up East Road, right at the mini-roundabout along Bullamoor Road, ahead at the Va
 | 5 | Move off | The cyclist coming past | Look all round, wait; again, go |
 | 6 | Pedestrian crossing: High Street, the signal crossing | A pedestrian crossing, lights red | Interior mirror, stop; go on green |
 | 7 | Roundabout, first exit: High Street into East Road | A grey car from South Parade, on the right | Mirrors, signal left; look right, give way; look right, go |
-| 8 | Traffic lights, ahead: East Road at The Link | (lights red) | Mirrors; stop at the line; look, go on green |
+| 8 | Pedestrian crossing: East Road, the signal crossing before The Link | A pedestrian crossing, lights red | Interior mirror, stop; go on green |
 
 **Not here**: emerging right and a right turn across traffic. The loop goes clockwise out and back round left turns, and its one right turn is at a mini-roundabout.
 
@@ -29,10 +29,14 @@ Up East Road, right at the mini-roundabout along Bullamoor Road, ahead at the Va
 
 ### Checker
 
-`node tools/centres/check_route.mjs northallerton-1`: 3.0 km; **65%** on likely roads; 2 of 8 at known junctions; spacing met. All rules met.
+`node tools/centres/check_route.mjs northallerton-1`: 3.0 km; **65%** on likely roads; 2 of 8 at known junctions; 7 and 8 are 276 m apart (below).
 
 ### Drive
 
 `ROUTES=northallerton-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
 
 Fixed on the way (in the route): the way held 1.2 m further left going on to the Friarage Street roundabout (it ran at the splitter bollard, and three traffic drives failed there), and 0.25 m on the bend from Forest Road into Oak Grove.
+
+### After the review, 25 December 2026
+
+Challenge 8 asked about the lights at The Link, whose stop line lies past the crossing before them, and the map does not settle where a car waits. It is now that crossing: right wherever the line is. Its words come 276 m after those of challenge 7, not 300: the crossing is the last place before the route ends.

@@ -18,7 +18,7 @@ const skip=new Set([arg('--part'),out,kept,arg('--without')]),ids=process.argv.s
 if(!ids.length){console.log('node tools/centres/car_line.mjs <route ids|all> [--part 1/4] [--json file] [--all] [--quick] [--kept dir] [--without 2]');process.exit(1)}
 const HALF=.875,LONG=2.03,NEAR_BOLLARD=.3;
 const E=await engine();
-const {AUTHORED_ROUTES}=await E.L('/src/decision/routes/index.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
+const {AUTHORED_ROUTES}=await E.L('/src/decision/routes/index.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{withStops}=await E.L('/src/decision/stopLines.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
 const inside=(p,poly)=>{let h=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)h=!h}return h};
 const routes=AUTHORED_ROUTES.map(r=>without?{...r,shifts:r.shifts?.filter(h=>Math.abs(h.left)>=without)}:r).filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1),finds=[];
 for(const r of routes){
@@ -31,10 +31,11 @@ for(const r of routes){
   const roads=new Map(place.roads.map(q=>[q.id,q])),long=new Map();
   const lengthOf=q=>long.get(q)??long.set(q,cumOf(q.centreline).at(-1)).get(q);
   // The scenarios along the way: where each is said, stops and ends.
-  const points=placeRoutePoints(r,path),stops=[],spans=[];
-  for(const c of r.challenges){
+  // (Where the car stands: at its line. The marker is where the route has it.)
+  const points=placeRoutePoints(r,path),there=withStops(place,r,path),stood=placeRoutePoints(there,path),stops=[],spans=[];
+  for(const [n,c] of r.challenges.entries()){
     const a=points.get(c.instructAt);let end=a;
-    for(const st of c.stages){const p=c.place[st.id].pause.at,s=points.get(p);stops.push({c:c.id,st:st.id,s,off:dist(p,at(path,cum,s))});end=Math.max(end,s)}
+    for(const st of c.stages){const p=c.place[st.id].pause.at,s=stood.get(there.challenges[n].place[st.id].pause.at);stops.push({c:c.id,st:st.id,s,off:dist(p,at(path,cum,points.get(p)))});end=Math.max(end,s)}
     spans.push({c:c.id,a,b:end+25});
   }
   const whose=s=>(spans.findLast(x=>s>=x.a&&s<=x.b)??spans.findLast(x=>s>=x.a)??spans[0])?.c??'';

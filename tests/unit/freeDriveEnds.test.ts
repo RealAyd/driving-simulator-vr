@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {freeDriveCentre} from './freeDrive';
-import {roadHalfWidth,sampleRoad} from '../../src/world/roadGeometry';
-import {ROAD_END_ID} from '../../src/world/roadEnds';
+import {roadHalfWidth,surfaceAt} from '../../src/world/roadGeometry';
+import {ROAD_END_ID,closedEnds} from '../../src/world/roadEnds';
 
 // The owner's report (Brentwood, free drive, assisted steering, from a phone): "ended roads and drive offs". The car
 // ran off the end of a road at 25 mph where the way ahead went straight on into the last metres before the edge of the
@@ -47,24 +47,22 @@ describe('free drive with assisted steering',()=>{
     }
   });
 
-  it('closes the roads that just end at Brentwood with a hedge, and no junction',async()=>{
+  it('closes the roads that just end at Brentwood with something behind the end, and no junction',async()=>{
     const {location}=await freeDriveCentre('brentwood-london');
-    const closed=location.blocks.filter(b=>b.id.startsWith(ROAD_END_ID));
-    const at=(x:number,z:number)=>closed.some(b=>Math.hypot(b.position.x-x,b.position.z-z)<3);
+    const closed=location.blocks.filter(b=>b.id.startsWith(ROAD_END_ID)),ends=closedEnds(location);
+    const at=(x:number,z:number)=>closed.some(b=>Math.hypot(b.position.x-x,b.position.z-z)<8);
     // Cromwell Road past The Badgers, Victoria Road short of Warley Hill, Kings Road at the station.
     expect(at(-333,-249)).toBe(true);
     expect(at(118,-307)).toBe(true);
     expect(at(162,-376)).toBe(true);
     for(const b of closed){
-      // Across one road's end only: on no other road's carriageway, and clear of the start.
-      const on=location.roads.filter(r=>sampleRoad(r,b.position.x,b.position.z).distance<=roadHalfWidth(r));
-      expect(on.length,b.id).toBe(1);
-      const road=on[0]!,ends=[road.centreline[0]!,road.centreline.at(-1)!];
-      expect(Math.min(...ends.map(e=>Math.hypot(e.x-b.position.x,e.z-b.position.z))),b.id).toBeLessThan(1.5);
+      // Behind one road's end: on no carriageway, and clear of the start.
+      expect(surfaceAt(location,b.position.x,b.position.z)?.kind,b.id).not.toBe('carriageway');
+      expect(Math.min(...ends.map(({road,end})=>Math.hypot(end.x-b.position.x,end.z-b.position.z)-roadHalfWidth(road)-road.pavementWidth)),b.id).toBeLessThan(1.5);
       expect(Math.hypot(b.position.x-location.spawn.position.x,b.position.z-location.spawn.position.z),b.id).toBeGreaterThan(15);
     }
     // (The edge barriers the area came with are kept, none doubled.)
-    const barriers=location.blocks.filter(b=>b.id.startsWith('edge-barrier-')&&!b.id.startsWith('edge-barrier-hedge'));
+    const barriers=location.blocks.filter(b=>b.id.startsWith('edge-barrier-')&&!b.id.startsWith('edge-barrier-hedge')&&!b.id.startsWith(ROAD_END_ID));
     for(const a of barriers)for(const b of barriers)if(a!==b)expect(Math.hypot(a.position.x-b.position.x,a.position.z-b.position.z),`${a.id} ${b.id}`).toBeGreaterThan(5);
   });
 });

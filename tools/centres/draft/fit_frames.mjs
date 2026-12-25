@@ -3,10 +3,10 @@
 import fs from 'node:fs';
 import {engine,cumOf,at,project} from './lib.mjs';
 import {frameFor,shows} from '../pauseFrame.mjs';
-const E=await engine();const {ALL_ROUTES:DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');const {withPassedTraffic}=await E.L('/src/decision/passing.ts');
+const E=await engine();const {ALL_ROUTES:DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');const {withPassedTraffic}=await E.L('/src/decision/passing.ts'),{withStops}=await E.L('/src/decision/stopLines.ts');
 for(const file of process.argv.slice(2)){
   const spec=JSON.parse(fs.readFileSync(file,'utf8')),r=DECISION_ROUTES.find(x=>x.id===spec.id),{place,keepClear}=await E.loadScene(r),path=E.decisionPath(place,r,keepClear),cum=cumOf(path);
-  const driven=withPassedTraffic(r,()=>1,path);let from=0;
+  const driven=withPassedTraffic(withStops(place,r,path),()=>1,path);let from=0;
   for(const c of driven.challenges){
     const i0=project(path,cum,c.instructAt,from,cum.at(-1)).s;from=Math.max(0,i0-40);
     const st=c.stages.find(s=>c.place[s.id].when&&s.safe!=='go');if(!st)continue;

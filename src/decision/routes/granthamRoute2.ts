@@ -34,10 +34,10 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
   'bridge-end-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-538.5,-33.1)},when:{actor:'springfield-car',at:p(-576.3,-24.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right on to London Road. The lights are green.'}},
-  'wharf-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-766.2,-580.8)},when:{actor:'wharf-pedestrian',at:p(-811.9,-618.2)},frame:{yaw:-10,pitch:44,shift:-4},
+  'wharf-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-774.4,-592.2)},when:{actor:'wharf-pedestrian',at:p(-811.9,-618.2)},frame:{yaw:-10,pitch:44,shift:-4},
     state:'Approaching the Wharf Road lights on green.'}},
   // (At the line: the mini-roundabout's corner hides Station Road East until there.)
-  'station-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-917.7,-238.3)},frame:{yaw:-20,pitch:40,shift:-4},
+  'station-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-923.8,-235.6)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the corner hides London Road until there.)
   'station-road-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-662.5,-327.8)},when:{actor:'london-car',at:p(-651.7,-299.8)},frame:{yaw:-75,pitch:40,shift:-4},
@@ -212,7 +212,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and the crossing just round the corner in Wharf Road.
       quiet:[{x:-790,z:-612,radius:26},{x:-812,z:-619,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-766.2,-580.8)},frame:{yaw:0,pitch:20},state:'Approaching the Wharf Road lights on green.'},
+        approach:{pause:{kind:'moving',at:p(-774.4,-592.2)},frame:{yaw:0,pitch:20},state:'Approaching the Wharf Road lights on green.'},
         turn:{pause:{kind:'stop',at:p(-805.7,-623.9)},when:{actor:'wharf-pedestrian',at:p(-811.9,-618.2)},frame:{yaw:0,pitch:32},
           state:'Turning left into Wharf Road. The lights are green.'},
         clear:{pause:{kind:'stop',at:p(-805.7,-623.9)},when:{actor:'wharf-pedestrian',at:p(-809.3,-615.6)},frame:{yaw:0,pitch:32},
@@ -279,8 +279,8 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-929,z:-235,radius:20},{x:-890,z:-252,radius:30},{x:-955,z:-265,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-951.6,-264.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-917.7,-238.3)},frame:{yaw:-20,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-953.3,-264.8)},frame:{yaw:10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-923.8,-235.6)},frame:{yaw:-20,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-906.3,-246.5)},frame:{yaw:10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -306,13 +306,13 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left','look-right'],any:true,fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking',
               message:'Look across the mini-roundabout first, so you know who you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Station Road East was already on the mini-roundabout, going round it towards you. Give way to traffic already on it. The examiner had to stop the car.'}},
+              message:'The blue car coming along Station Road East was already on the mini-roundabout, going all the way round it across your way. Give way to traffic already on it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'Creeping forward only puts the front of the car into the blue car\'s way round the mini-roundabout.'}}
           ],
           accepted:[['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Station Road East was already on the mini-roundabout, coming round towards you.'
+          explain:'Give way: the blue car coming along Station Road East was already on the mini-roundabout, going all the way round it to turn back.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -321,7 +321,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look along Station Road East',
               message:'Look along Station Road East again before you go: another car may be coming behind the blue one.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone round and up Station Road, and nothing more was coming: this was the time to go.'}}
+              message:'The blue car had gone round and back along Station Road East, and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
