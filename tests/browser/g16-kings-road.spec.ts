@@ -52,7 +52,9 @@ test('G16: Kings Road, careful: passes the bus slowly, checks the mirror, gives 
   await read(page,"holdView('interior')");
   await page.waitForFunction(()=>(window as any).__drivingPractice.events().some((e:any)=>e.type==='observation.dwell'&&e.payload.target==='interior'),null,{timeout:60_000});
   await read(page,"holdView(null)");
-  await drive(page,c=>toCrossing(c)-2.15<GIVE_WAY+2.5?0:3,
+  // (At 4 m/s, not 3: at 3 the car came to rest just as the passenger reached the far kerb, and with them there first it stood
+  // waiting for a crossing that was over.)
+  await drive(page,c=>toCrossing(c)-2.15<GIVE_WAY+2.5?0:4,
     (c,p)=>c.speed===0&&toCrossing(c)-2.15<GIVE_WAY+6&&(p.state==='preparing'||p.state==='crossing'));
   await page.screenshot({path:testInfo.outputPath('g16-03-giving-way.png')});
   await page.waitForFunction(()=>(window as any).__drivingPractice.pedestrian().state==='clear',null,{timeout:120_000});

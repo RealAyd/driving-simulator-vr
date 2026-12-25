@@ -398,13 +398,13 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The grey car coming along Bridge Road towards you was a few seconds away, and turning right you give way to it. The examiner had to stop the car.'}},
+              message:'The grey car coming towards you was a few seconds away, and turning right you give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the grey car coming along Bridge Road towards you has priority over you turning right.'
+          explain:'Wait: the grey car coming towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

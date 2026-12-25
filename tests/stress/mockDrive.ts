@@ -1,4 +1,4 @@
-import type {Pose,Vec2} from '../../src/contracts';
+import type {Pose,Road,Vec2} from '../../src/contracts';
 import {EventLog} from '../../src/app/eventLog';
 import {DIFFICULTIES} from '../../src/app/difficulty';
 import {Traffic,type TrafficCar} from '../../src/actors/traffic';
@@ -219,11 +219,14 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
         if(k&&k.right>=k.left&&(coming||time-phaseFrom<1.8))stopIn(Math.max(0,assist.length-left<8?8-(assist.length-left):0),'someone coming the other way');
         cap(4,'crossing');stopIn(Math.max(0,left-1),'at the right kerb');
       }else if(m.phase==='approach'){
-        const t=(m as unknown as {target:{along:number;dir:number}}).target;cap(4,'coming up beside it');if(k)stopIn(Math.max(0,-((k.along-t.along)*t.dir)+1.2),'beside it');
+        // (Along the street it is on: where a side road comes in, that one can be the nearer.)
+        const t=(m as unknown as {target:{road:Road;along:number;dir:number}}).target;cap(4,'coming up beside it');stopIn(Math.max(0,-((sampleRoad(t.road,x,z).along-t.along)*t.dir)+1.2),'beside it');
       }else if(m.phase==='reverse'){
         const back=(assist as unknown as {reversePath:SteeringAssist|null}).reversePath,to=back?back.length-back.progress(x,z):0;
         want=0;reverse=true;why='reversing';steer=assist.steerReverse(car,v);
-        if(time>holdUntil&&to>1.2&&!seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return on<0&&on>-7.5&&Math.abs(dx*f.z-dz*f.x)<2.2}))want=-1;
+        if(time>holdUntil&&to>1.2&&!seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;const by=Math.abs(dx*f.z-dz*f.x);
+          // (Nor while someone goes by: the front swings out.)
+          return on<0&&on>-7.5&&by<2.2||o.speed>.4&&on<4&&on>-9&&by<4}))want=-1;
         if(!looks.length&&Math.floor(time/3)!==Math.floor((time-DT)/3))look(['left-shoulder','interior','right-shoulder'],0,.2);
       }else if(m.phase==='stopping'&&time-phaseFrom>.5){want=0;brakeNow=1;why='emergency stop'}
       else if(m.phase==='arm')cap(9,'emergency stop to come');
