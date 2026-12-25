@@ -43,10 +43,11 @@ const NOSE_ROOM=.6;
 /** Whether `p` is out past the ring's carriageway (its outer edge, and a little more). */
 const past=(ring:Ring,p:Vec2)=>offRing(ring,p)>.3&&!insidePolygon(p,ring.line);
 
-const cache=new WeakMap<Location,RoundaboutLayout>();
+/** By the place's list of roads: it goes by their kerbs, which are kept so too. */
+const cache=new WeakMap<Location['roads'],RoundaboutLayout>();
 
 export function layoutRoundabouts(location:Location):RoundaboutLayout{
-  const known=cache.get(location);
+  const known=cache.get(location.roads);
   if(known)return known;
   const out:RoundaboutLayout={islands:[],splitters:[],bollards:[]};
   const rings=roundaboutRings(location),islands=ringIslands(location).length?ringIslands(location):layIslands(location,rings);
@@ -114,7 +115,7 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
       if(nose)out.bollards.push({id:`nose-${i}-${into.id}`,at:nose.at,travel:nose.travel,y:into.surfaceHeight,road:into});
     }
   });
-  cache.set(location,out);
+  cache.set(location.roads,out);
   return out;
 }
 
