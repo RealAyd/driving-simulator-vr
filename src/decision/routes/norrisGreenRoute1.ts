@@ -158,7 +158,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // Where the pedestrian crosses the slip road, and the slip road behind the car.
       quiet:[{x:128,z:-509,radius:6},{x:136,z:-478,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(133.1,-455.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the East Lancashire Road lights on the slip road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(133.1,-455.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the East Lancashire Road lights on the slip road.'},
         line:{pause:{kind:'stop',at:p(133.6,-501.3)},lights:'red',when:{actor:'slip-pedestrian',at:p(128.2,-509.2)},frame:{yaw:-20,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(133.6,-501.3)},lights:'red',when:{actor:'slip-pedestrian',at:p(131,-512.1)},frame:{yaw:-20,pitch:30},state:'Still at the lights.'}
       },
@@ -227,7 +227,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The slip road's crossing, and the slip road behind the car.
       quiet:[{x:-280,z:-300,radius:6},{x:-264,z:-321,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-242.2,-331.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the slip road\'s crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-242.2,-331.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the slip road\'s crossing.'},
         line:{pause:{kind:'stop',at:p(-277,-307.8)},lights:'red',when:{actor:'walton-pedestrian',at:p(-279.7,-300.5)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-277,-307.8)},lights:'red',when:{actor:'walton-pedestrian',at:p(-283.9,-302.1)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -479,7 +479,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // Kept clear along the narrow streets linking Sedgemoor and Abbotsford Roads: no room to meet traffic there.
       quietUntil:p(300,266),
       place:{
-        approach:{pause:{kind:'moving',at:p(182.3,392.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Parthenon Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(182.3,392.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Parthenon Drive.'},
         line:{pause:{kind:'stop',at:p(216.6,434.2)},lights:'red',when:{actor:'utting-pedestrian',at:p(240.5,441)},frame:{yaw:-30,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(216.6,434.2)},lights:'red',when:{actor:'utting-pedestrian',at:p(242.4,444.5)},frame:{yaw:-30,pitch:30},state:'Still at the lights.'}
       },

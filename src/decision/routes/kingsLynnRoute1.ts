@@ -277,7 +277,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(945.6,-815.3),
       quiet:[{x:972,z:-814,radius:16},{x:985,z:-860,radius:20},{x:1010,z:-805,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1006.8,-803.3)},frame:{yaw:0,pitch:22},state:'Approaching the Elvington mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1006.8,-803.3)},frame:{yaw:0,pitch:22},state:'Approaching the Elvington mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(977.4,-832.9)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(957.8,-813.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -343,7 +343,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-389.8,-1008.6),
       quiet:[{x:-366,z:-1021,radius:16},{x:-329,z:-1020,radius:18},{x:-402,z:-1002,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-328.6,-1020.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Queen Mary Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-328.6,-1020.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Queen Mary Road lights.'},
         line:{pause:{kind:'stop',at:p(-357.8,-1020.1)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-366.0,-1019.1)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-357.8,-1020.1)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-364.9,-1027.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -409,7 +409,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-1033.6,-968.9),
       quiet:[{x:-1031,z:-991,radius:16},{x:-989,z:-1013,radius:18},{x:-1030,z:-1012,radius:18},{x:-923,z:-1036,radius:22},{x:-956,z:-1024,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-985.0,-1013.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Tennyson Avenue lights on Gaywood Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-985.0,-1013.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Tennyson Avenue lights on Gaywood Road.'},
         line:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.0,-990.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1036.5,-991.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -478,7 +478,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-1640,z:365,radius:20}],
       quietUntil:p(-1503.4,246.1),
       place:{
-        approach:{pause:{kind:'moving',at:p(-1202.0,89.4)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1202.0,89.4)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1235.1,112.9)},frame:{yaw:-55,pitch:34},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1252.4,144.5)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
       },

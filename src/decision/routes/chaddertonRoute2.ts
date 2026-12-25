@@ -230,7 +230,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, Thompson Lane, where the yellow car comes from, and Eaves Lane, where it and the car go.
       quiet:[{x:630,z:224,radius:16},{x:660,z:240,radius:22},{x:645,z:195,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(595.8,220.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(595.8,220.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(620.8,221.6)},when:{actor:'mini-car',at:p(645.8,234.6)},frame:{yaw:-40,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(620.8,221.6)},when:{actor:'mini-car',at:p(643,199.2)},frame:{yaw:10,pitch:36},
@@ -296,7 +296,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the crossroads with Broadway past it.
       quiet:[{x:511,z:-20,radius:18},{x:535,z:-3,radius:18},{x:496,z:-34,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(534.8,-2.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(534.8,-2.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(518.7,-16.1)},lights:'red',when:{actor:'eaves-pedestrian',at:p(511.4,-20)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(518.7,-16.1)},lights:'red',when:{actor:'eaves-pedestrian',at:p(508.8,-15.7)},frame:{yaw:0,pitch:30},

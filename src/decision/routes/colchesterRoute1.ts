@@ -475,7 +475,7 @@ export const COLCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (its way in, and the car's way out), and Colne Causeway, where the black car goes.
       quiet:[{x:251,z:-224,radius:14},{x:244,z:-205,radius:14},{x:252,z:-178,radius:16},{x:256,z:-140,radius:22},{x:275,z:-212,radius:14},{x:300,z:-210,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(239.3,-240.2)},frame:{yaw:0,pitch:22},state:'Coming down Hythe Quay at 30 mph, the roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(239.3,-240.2)},frame:{yaw:0,pitch:22},state:'Coming down Hythe Quay, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(251.1,-224.3)},when:{actor:'ring-car',at:p(243.4,-209.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(251.1,-224.3)},when:{actor:'ring-car',at:p(277.4,-213.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
