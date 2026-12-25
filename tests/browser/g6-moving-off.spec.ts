@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick} from './home';
+import {driving,pick} from './home';
 
 // iPhone 14 Pro Max in landscape (CSS pixels), touch input.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
@@ -113,6 +113,7 @@ test('G6: pause freezes road users and timing during their approach; restart res
   await page.click('#menu-button');
   await pick(page,'zebra');
   await page.click('#start-practice');
+  await driving(page);
   expect(await read(page,'scenario()')).toBe('crossing-restricted-view');
   expect(await read(page,'passers()')).toEqual([]);
   expect(await read(page,'variant()')).toBeNull();
