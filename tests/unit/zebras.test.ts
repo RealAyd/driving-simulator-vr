@@ -18,10 +18,13 @@ describe('a zebra with someone on it',()=>{
     let person:{x:number;z:number}|null=null;
     const traffic=new Traffic(place,{count:26,parked:kerb,learner:()=>learner,seed:4,
       others:()=>person?[{id:'walker',pose:{position:{x:person.x,y:0,z:person.z},heading:0},speed:0,halfLength:.3,halfWidth:.3}]:[]});
+    let waited=false;
     const over=(seconds:number)=>{
+      waited=false;
       const before=new Set<string>(),seen=new Set<string>();
       for(let t=0;t<seconds;t+=1/30){
         traffic.fixedUpdate(1/30);
+        waited||=traffic.reasons().some(r=>r.why==='zebra');
         for(const c of traffic.cars.filter(c=>c.visible)){
           const on=boxesOverlap(stripes,{id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,heading:c.pose.heading,halfW:c.halfWidth,halfD:c.halfLength});
           // (Those on it, or too close to stop, as they step on to it are let off.)
@@ -36,7 +39,8 @@ describe('a zebra with someone on it',()=>{
     for(const k of [-half+.5,half-.5]){
       person=across(k);
       expect(over(30),`${k.toFixed(1)} m across`).toBe(0);
-      expect(traffic.reasons().some(r=>r.why==='zebra')).toBe(true);
+      // (While they are on it, not at the last moment only: by then there may be nobody near.)
+      expect(waited,`${k.toFixed(1)} m across: someone waits`).toBe(true);
       person=null;
       expect(over(40),'gone').toBeGreaterThan(0);
     }

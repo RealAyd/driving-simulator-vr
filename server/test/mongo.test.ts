@@ -35,16 +35,19 @@ describe.skipIf(process.env['MONGO_TESTS']!=='1')('MongoDB store: concurrency an
 
   it('three sessions, five drives completed at the same moment, each told twice: each uses one session, once; those past the last are flagged',async()=>{
     const {store,service,checkout,account}=await setup();
-    const a=await account('race@example.com');
-    await service.handleStripeEvent(checkout(a.id,'starter',299));
-    const drive=()=>service.startDrive(a.id,'free','goodmayes-free-drive'),balance=async()=>(await store.findAccount({id:a.id}))!.balance;
-    const ids=(await Promise.all(Array.from({length:5},drive))).map(d=>{if(!d.ok)throw new Error(d.reason);return d.drive.id});
-    expect(await balance()).toBe(3);
-    await Promise.all([...ids,...ids].map(id=>service.driveStatus(a.id,id,'completed')));
-    expect(await balance()).toBe(-2);
-    expect((await store.ledger({accountId:a.id})).filter(e=>e.type==='consumed')).toHaveLength(5);
-    expect((await store.flags()).filter(f=>f.kind==='completed-without-session')).toHaveLength(2);
-    expect((await drive()).ok).toBe(false);
+    // (Twenty learners, one after another: what goes wrong only when two of the calls cross seldom shows with one.)
+    for(let k=0;k<20;k++){
+      const a=await account(`race-${k}@example.com`);
+      await service.handleStripeEvent(checkout(a.id,'starter',299));
+      const drive=()=>service.startDrive(a.id,'free','goodmayes-free-drive'),balance=async()=>(await store.findAccount({id:a.id}))!.balance;
+      const ids=(await Promise.all(Array.from({length:5},drive))).map(d=>{if(!d.ok)throw new Error(d.reason);return d.drive.id});
+      expect(await balance()).toBe(3);
+      await Promise.all([...ids,...ids].map(id=>service.driveStatus(a.id,id,'completed')));
+      expect(await balance()).toBe(-2);
+      expect((await store.ledger({accountId:a.id})).filter(e=>e.type==='consumed')).toHaveLength(5);
+      expect((await store.flags()).filter(f=>f.kind==='completed-without-session'&&f.data['account']===a.id)).toHaveLength(2);
+      expect((await drive()).ok).toBe(false);
+    }
   });
 
   it('two Starter payments at the same moment grant once; replays grant nothing more',async()=>{

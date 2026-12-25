@@ -63,6 +63,21 @@ describe('people round a scenario',()=>{
     }
   });
 
+  it('does not turn round on a strip of pavement between two roads, looking about to step out into the other (Gosforth 1)',()=>{
+    const l=place('shop');l.gather={at:[{x:-100,z:0},{x:100,z:0}],clear:[],driven:[]};
+    // A second road behind the far pavement, all along it.
+    l.roads.push({...l.roads[0]!,id:'service',name:'Service Road',centreline:[{x:-250,z:-8.6},{x:250,z:-8.6}]});
+    const layout=layoutTownscape(l);
+    for(const gathered of [true,false]){
+      const people=layoutCrowd(gathered?l:{...l,gather:undefined} as typeof l,layout,layoutSignage(l,layout)).filter(p=>p.kind==='walker');
+      expect(people.length).toBeGreaterThan(5);
+      for(const p of people)for(let t=0;t<120;t+=.5){
+        const q=personPose(p,t);
+        for(let d=1;d<=2;d++)expect(surfaceAt(l,q.x+Math.sin(q.heading)*d,q.z-Math.cos(q.heading)*d)?.kind,`${p.id} at ${t} s, ${d} m on`).not.toBe('carriageway');
+      }
+    }
+  });
+
   it('has children, each with a grown-up beside them, and people stopped to talk to each other',()=>{
     const {people}=crowd('shop',true,[-160,-80,0,80,160].map(x=>({x,z:0}))),children=people.filter(p=>p.child);
     expect(children.length).toBeGreaterThan(0);
