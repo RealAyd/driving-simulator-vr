@@ -397,11 +397,12 @@ export class Traffic implements SimModule{
    * car are stuck with no way past (a decision test, where the car is driven for the learner). Where the learner can see
    * it, it makes way instead: backs, facing the car, or goes on, as one waved on; and turns off once out of sight. Only
    * asked again and still there does it go in view. */
-  retire(id:string):void{
+  // (`inView` false: asked for no more than room, it is never gone from where the learner sees it, however often.)
+  retire(id:string,inView=true):void{
     const d=this.drivers.find(x=>x.car.id===id);
     if(!d)return;
     const car=d.car,l=this.options.learner();
-    if(!car.visible||!this.seen(car.pose.position,l)||d.asked!==undefined&&this.time-d.asked<ASKED_AGAIN){car.visible=false;car.speed=0;return}
+    if(!car.visible||!this.seen(car.pose.position,l)||inView&&d.asked!==undefined&&this.time-d.asked<ASKED_AGAIN){car.visible=false;car.speed=0;return}
     d.asked=this.time;d.leaving=true;
     if(this.inWay(d,l.pose.position,20)&&Math.cos(l.pose.heading-car.pose.heading)<-.3){d.yieldTo=undefined;d.backing={for:'learner',moved:0,extra:MAKE_WAY}}
     else{d.yieldTo=undefined;d.backing=undefined;d.waved=d.letOut=LET_OUT;d.wavedByLearner=WAVED_SECONDS}
@@ -567,7 +568,7 @@ export class Traffic implements SimModule{
     if(roadHalfWidth(road)>=SINGLE_TRACK)return false;
     return this.others.some(x=>x.speed<.3&&sampleRoad(road,x.pose.position.x,x.pose.position.z).distance<roadHalfWidth(road)+.5);
   }
-  /** How far along its way (this leg, then the next) a car comes to a circle kept clear, up to `reach` metres
+  /** How far along its way a car comes to a circle kept clear, up to `reach` metres
    * (Infinity: not that soon). */
   private toQuiet(d:Driver,reach:number):number{
     const zones=this.zones;
@@ -599,8 +600,9 @@ export class Traffic implements SimModule{
       return t;
     };
     let base=-d.s;
-    for(const leg of [d.leg,d.next]){
-      if(!leg)break;
+    // (Past the end of the road it is on too: seen only once it had turned into the next, at 9 m/s, it was in the circle before it could
+    // stop. Stafford 2, Broad Eye.)
+    for(const leg of this.legsAhead(d,reach)){
       for(let i=1;i<leg.points.length;i++){
         const a0=base+leg.lengths[i-1]!,a1=base+leg.lengths[i]!;
         if(a1<0)continue;
@@ -626,10 +628,9 @@ export class Traffic implements SimModule{
     return false;
   }
 
-  /** Where a car is about to drive, in its lane, every 2 m: the rest of this leg, then through the junction and along the
-   * road it takes there. (`d`: how far off, metres; `v`: the most it goes there: slowly up to a junction and round a corner.) */
-  private wayAhead(d:Driver,reach:number):Array<WayPoint>{
-    const out:Array<WayPoint>=[],legs=[d.leg];
+  /** The roads a car is about to drive, and its ways through the junctions between them, as far as they are chosen (up to `reach` metres). */
+  private legsAhead(d:Driver,reach:number):Leg[]{
+    const legs=[d.leg];
     if(d.leg.road&&d.upcoming){
       if(d.via?.to!==d.upcoming)d.via={to:d.upcoming,leg:this.connector(d.leg,d.upcoming)};
       legs.push(d.via.leg,d.upcoming);
@@ -639,6 +640,13 @@ export class Traffic implements SimModule{
       if(last.thenVia?.to!==last.then)last.thenVia={to:last.then,leg:this.connector(last,last.then)};
       legs.push(last.thenVia.leg,last.then);far+=last.thenVia.leg.lengths.at(-1)!+last.then.lengths.at(-1)!;
     }
+    return legs;
+  }
+
+  /** Where a car is about to drive, in its lane, every 2 m: the rest of this leg, then through the junction and along the
+   * road it takes there. (`d`: how far off, metres; `v`: the most it goes there: slowly up to a junction and round a corner.) */
+  private wayAhead(d:Driver,reach:number):Array<WayPoint>{
+    const out:Array<WayPoint>=[],legs=this.legsAhead(d,reach);
     let base=-d.s;
     for(const [k,leg] of legs.entries()){
       const end=leg.lengths.at(-1)!,on=k===0&&this.runsOn(leg,d.upcoming),corner=!leg.road&&(!!leg.ring||!!leg.inLane||Math.abs(turnBetween(startDir(leg),endDir(leg)))>BEND_TURN);

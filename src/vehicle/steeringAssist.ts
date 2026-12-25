@@ -61,10 +61,13 @@ export class SteeringAssist{
   /**
    * Distance along the path of the point closest to (x, z): searched a little behind and ahead of where the car
    * was last, so a route that comes back along the same street (the other way) is not mistaken for the part being
-   * driven. Anywhere further (a reset, or well off the path) searches the whole path.
+   * driven; close by first, as round a small green a path is back where it was within 40 m (Castle Douglas 1: the car
+   * took the way out for the way in, and left the road). Anywhere further (a reset, or well off the path) searches the whole path.
    */
   progress(x:number,z:number):number{
-    const near=this.last===null?null:this.nearest(x,z,this.last-15,this.last+40);
+    const about=(ahead:number)=>this.last===null?null:this.nearest(x,z,this.last-15,this.last+ahead);
+    let near=about(12);
+    if(near&&near.d>2)near=about(40);
     const found=near&&near.d<8?near:this.nearest(x,z,-Infinity,Infinity,1.5);
     this.last=found.at;
     return found.at;

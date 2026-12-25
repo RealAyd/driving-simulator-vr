@@ -38,6 +38,10 @@ export interface TownWall{
   /** A home's front: the road-facing wall nearest its road, drawn with front doors (one per house along it). A store's: the
    * wall with its way in. */
   front:boolean;
+  /** Offices, a school, a hall, a barn: the wall its way in is on, in the middle. */
+  wayIn?:true;
+  /** A home's wall away from the road, with open ground before it: seen across a field, so not left without windows. */
+  seen?:true;
 }
 /** The colours of profiled steel a works building is clad in. */
 export type Sheeting='sheet-grey'|'sheet-pale'|'sheet-blue'|'sheet-green'|'sheet-dark';
@@ -202,7 +206,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     const first=ring[0]!,last=ring.at(-1)!;
     if(first.x===last.x&&first.z===last.z)ring.pop();
     const large=b.use==='shop'&&areaOf(b.footprint)>=STORE_AREA;
-    const walls:TownWall[]=[],gaps:number[]=[],nearest:Array<Location['roads'][number]|undefined>=[],furthest=b.use==='residential'?HOME_GAP:b.use==='utility'?SHED_GAP:large?STORE_GAP:b.use==='shop'?SHOP_GAP:FACING_GAP,beyond=Math.max(0,furthest-HOME_GAP);
+    const walls:TownWall[]=[],gaps:number[]=[],nearest:Array<Location['roads'][number]|undefined>=[],furthest=b.use==='residential'?HOME_GAP:hasWayIn(b)||large?STORE_GAP:b.use==='utility'?SHED_GAP:b.use==='shop'?SHOP_GAP:FACING_GAP,beyond=Math.max(0,furthest-HOME_GAP);
     const own=boxAround(ring),near=roadBoxes.filter(r=>own.x1>=r.x0-beyond&&own.x0<=r.x1+beyond&&own.z1>=r.z0-beyond&&own.z0<=r.z1+beyond);
     for(let i=0;i<ring.length;i++){
       const a=ring[i]!,c=ring[(i+1)%ring.length]!;
@@ -234,7 +238,9 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     // A home's front door is on the wall nearest its street (a corner house has one front, not two).
     if(b.use==='residential'){
       const k=gaps.reduce((best,g,i)=>g<gaps[best]!?i:best,0);
-      if(gaps[k]!<Infinity&&wallLength(walls[k]!)>=2.5)walls[k]!.front=true;
+      if(gaps[k]!<Infinity){if(wallLength(walls[k]!)>=2.5)walls[k]!.front=true}
+      // (Far from any road: on its widest wall.)
+      else if(walls.length)walls.reduce((a,w)=>wallLength(w)>wallLength(a)?w:a).front=true;
     }
     // A shop with no wall at the pavement: its front is the wall nearest its road; a store's, the widest one near it.
     let store=false,entrance=false;
@@ -242,6 +248,16 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       const worth=(i:number)=>wallLength(walls[i]!)<(large?6:2.5)||gaps[i]===Infinity?-Infinity:large?wallLength(walls[i]!)/(1+gaps[i]!/20):-gaps[i]!;
       const k=walls.reduce((best,_,i)=>worth(i)>worth(best)?i:best,0);
       if(walls.length&&worth(k)>-Infinity){if(large){walls[k]!.front=true;if(isBlock(b))entrance=true;else store=true}else walls[k]!.shopfront=true}
+    }
+    // Offices, a school, a hall (the test centre itself is one): the way in is on the widest wall near a road, else the widest.
+    if(hasWayIn(b)&&walls.length){
+      const worth=(i:number)=>wallLength(walls[i]!)*(gaps[i]===Infinity?.3:1/(1+gaps[i]!/20)),k=walls.reduce((best,_,i)=>worth(i)>worth(best)?i:best,0);
+      if(wallLength(walls[k]!)>=WAY_IN.wall)walls[k]!.wayIn=true;
+    }
+    // A garage or a shed that has only its side to the road: its door is in an end.
+    else if(b.use==='utility'&&!b.structure&&!paletteFor(b).startsWith('sheet')){
+      const end=(w:TownWall)=>wallLength(w)>=2.3&&wallLength(w)<=6.2,ends=walls.filter(end);
+      if(ends.length&&!ends.some(w=>w.facesRoad))ends.reduce((a,w)=>wallLength(w)<wallLength(a)?w:a).wayIn=true;
     }
     const kiosk=forecourt.has(b),pitched=b.use==='shop'&&!store&&!entrance&&!kiosk&&ring.length===4&&(b.levels??3)<=3&&areaOf(b.footprint)<SHOP_HOUSE;
     const street=`${Math.round(ring[0]!.x/70)},${Math.round(ring[0]!.z/70)}`,low=pitched&&b.heightSource==='estimated'&&b.levels===3&&(hash(street)%100<55)!==(hash(`${b.id}-height`)%6===0);
@@ -253,6 +269,11 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   }
   dressWindows(town.buildings,new Map(location.buildings.map(b=>[b.id,b])));
   const inBuilding=nearBuildings(location.buildings),inWay=inTheWay(location),middle=inTheMiddle(location);
+  for(const t of town.buildings)if(t.use==='residential'&&t.detail==='low')for(const w of t.walls){
+    if(w.facesRoad||w.front||wallLength(w)<4)continue;
+    const m={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2};
+    if(OPEN.every(d=>!inBuilding({x:m.x+w.out.x*d,z:m.z+w.out.z*d},0)))w.seen=true;
+  }
   frontGardens(location,fronts,out,inBuilding,inWay,middle);
 
   // Trees, with a trunk collider: none on a carriageway, nor in the way of a route's people and cars. As tall as measured, the
@@ -271,7 +292,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   });
   // Hedges, garden walls and fences.
   const stone=town.buildings.filter(t=>t.structure==='masonry'),churches=town.buildings.filter(t=>t.church).map(t=>{const b=boxAround(t.ring);return {ring:t.ring,x0:b.x0-BY_CHURCH,x1:b.x1+BY_CHURCH,z0:b.z0-BY_CHURCH,z1:b.z1+BY_CHURCH}});
-  const laid=(kind:'paved'|'yard')=>location.areas.filter(a=>a.kind===kind).map(a=>({ring:a.polygon,...boxAround(a.polygon)})),paved=laid('paved'),yards=laid('yard');
+  const laid=(kind:'paved'|'yard')=>location.areas.filter(a=>a.kind===kind).map(a=>({ring:a.polygon,...boxAround(a.polygon)})),paved=laid('paved'),yards=laid('yard'),fences=fenceAt(location.areas,town.buildings);
   location.boundaries.forEach((b,i)=>{const island=b.kind==='fence'&&onIsland(location,roadBoxes,yards,b.line);b.line.slice(1).forEach((end,k)=>{
     const start=b.line[k]!,thickness=THICKNESS[b.kind];
     if(Math.hypot(end.x-start.x,end.z-start.z)<.3)return;
@@ -281,7 +302,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     // (Nor does one stand across the pavement; a guard rail runs along it. On an island or a reservation it is as mapped.)
     const across=(p:Vec2,q:Vec2):Array<[Vec2,Vec2]>=>island||middle({x:(p.x+q.x)/2,z:(p.z+q.z)/2})?[[p,q]]:offFootway(location,p,q);
     offRoad(location,start,end,thickness/2).flatMap(([p,q])=>across(p,q)).flatMap(([p,q])=>withGateways(p,q,inWay)).forEach(([p,q],n)=>{
-      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},rail=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m)),height=rail?GUARD_RAIL.height:b.height;
+      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},guard=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m)),own=guard||b.kind!=='fence'?null:fences(m),rail=guard?'guard' as const:own,height=guard?GUARD_RAIL.height:own==='steel'?Math.max(b.height,FENCE.tall):own?Math.min(b.height,FENCE.low):b.height;
       out.strips.push({kind:b.kind,a:p,b:q,height,thickness,y:-.02,...(rail?{rail}:{})});
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
         size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height},occludes:false,shape:'box'});
@@ -413,6 +434,16 @@ interface Box{x0:number;x1:number;z0:number;z1:number}
 const boxAround=(ring:readonly Vec2[]):Box=>({x0:Math.min(...ring.map(p=>p.x)),x1:Math.max(...ring.map(p=>p.x)),z0:Math.min(...ring.map(p=>p.z)),z1:Math.max(...ring.map(p=>p.z))});
 const inRing=(p:Vec2,{ring,x0,x1,z0,z1}:Box&{ring:readonly Vec2[]})=>p.x>=x0&&p.x<=x1&&p.z>=z0&&p.z<=z1&&insidePolygon(p,ring);
 
+/** Boards are a garden's. A fence with no home within `home` metres, on or within `by` of a yard or a car park of at least `yard`
+ * square metres, is a works' steel one, `tall`; beside a field, a meadow, a wood or a green it is posts and rails, `low`. */
+const FENCE={yard:600,by:1.5,home:22,tall:1.8,low:1.2};
+function fenceAt(areas:Location['areas'],buildings:readonly TownBuilding[]):(p:Vec2)=>'steel'|'timber'|null{
+  const boxed=(rings:ReadonlyArray<readonly Vec2[]>)=>rings.map(ring=>({ring,...boxAround(ring)})),of=(...kinds:string[])=>areas.filter(a=>kinds.includes(a.kind)).map(a=>a.polygon);
+  const works=boxed(of('yard','parking').filter(ring=>areaOf(ring)>=FENCE.yard)),open=boxed(of('field','meadow','wood','green')),homes=boxed(buildings.filter(t=>t.use==='residential').map(t=>t.ring));
+  const by=(p:Vec2,list:ReadonlyArray<{ring:readonly Vec2[]}&Box>,d:number)=>list.some(b=>p.x>b.x0-d&&p.x<b.x1+d&&p.z>b.z0-d&&p.z<b.z1+d&&(insidePolygon(p,b.ring)||distanceToOutline(p,b.ring)<d));
+  return p=>{const steel=by(p,works,FENCE.by);return (steel||by(p,open,FENCE.by))&&!by(p,homes,FENCE.home)?steel?'steel':'timber':null};
+}
+
 /** The map has a road's guard rails as fences too: a stretch as near a kerb as `kerb`, or on a pavement or a paved square; and a
  * line no longer than `longest` with a carriageway round it in this many of twelve directions, as far as `round` (metres), or a
  * `short` one that near a road on a yard or a square: nobody fences in so little of one. */
@@ -480,6 +511,10 @@ function waterEdges(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin
 /** Whether a large building with a shop in it is a block of storeys and no shed: the map says it has them, or it is far
  * taller than a store and named as what it is. (A supermarket's upper floor is its own offices and stock.) */
 const CHAIN_STORE=/tesco|\basda\b|sainsbury|morrisons|\baldi\b|\blidl\b|b&q|b&m|waitrose|matalan|dunelm|homebase|wickes/i,NAMED_BLOCK=/hotel|\binn\b|travelodge|\bmills?\b|maltings|offices?\b|house\b|court\b|college|hospital|apartments/i;
+/** Ground is open before a wall where none of these many metres from it is in a building. */
+const OPEN=[4,9,15,22,30,40];
+const WAY_IN={wall:4,area:60};
+const hasWayIn=(b:Building)=>(b.use==='office'||b.use==='civic'||b.use==='school'||b.use==='other'||b.use==='utility'&&!paletteFor(b).startsWith('sheet'))&&!b.structure&&b.detail==='full'&&areaOf(b.footprint)>=WAY_IN.area;
 const isBlock=(b:Building)=>{
   const shed=b.business==='supermarket'||CHAIN_STORE.test(b.name??'');
   return b.heightSource==='map-levels'?(b.levels??1)>(shed?2:1):b.height>STORE_TALLEST&&!shed&&NAMED_BLOCK.test(b.name??'');

@@ -40,12 +40,12 @@ export function centreName(key:string):string{
 
 /** The Monday 00:00 (UK time) that starts the week `at` is in. */
 export function weekStart(at:Date):Date{
-  const london=new Date(at.toLocaleString('en-US',{timeZone:'Europe/London'}));
-  // (The offset in whole minutes: the local time above has no milliseconds.)
-  const offset=Math.round((london.getTime()-at.getTime())/60_000)*60_000;
-  const day=(london.getDay()+6)%7;
-  const monday=new Date(london);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-day);
-  return new Date(monday.getTime()-offset);
+  // (The offset in whole minutes: the local time has no milliseconds.)
+  const local=(t:Date)=>new Date(t.toLocaleString('en-US',{timeZone:'Europe/London'}));
+  const offset=(t:Date)=>Math.round((local(t).getTime()-t.getTime())/60_000)*60_000;
+  const monday=local(at);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+  // By that Monday's own clock: the clocks change on a Sunday, so the week's last day can be an hour out from its first.
+  return new Date(monday.getTime()-offset(new Date(monday.getTime()-offset(at))));
 }
 const londonDay=(at:Date)=>at.toLocaleDateString('en-GB',{timeZone:'Europe/London'});
 

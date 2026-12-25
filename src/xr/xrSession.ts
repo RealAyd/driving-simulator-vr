@@ -1,3 +1,5 @@
+import type {PadLike} from './controllerInput';
+import {handPad} from './handControllers';
 import {WebXRState,type Scene,type TransformNode,type WebXRDefaultExperience} from '../engine/babylon';
 
 export interface XrSupport{
@@ -68,6 +70,9 @@ export class SeatedXr{
   get active():boolean{
     return this.experience?.baseExperience.state===WebXRState.IN_XR;
   }
+
+  /** The headset's own controllers, as a game controller (null: none, or not in the headset). */
+  pad():PadLike|null{return this.active?handPad(this.experience!.baseExperience.sessionManager.session.inputSources):null}
 
   async exit():Promise<void>{
     if(this.active)await this.experience!.baseExperience.exitXRAsync();
