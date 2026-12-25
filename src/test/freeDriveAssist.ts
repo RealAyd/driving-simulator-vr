@@ -40,7 +40,8 @@ export class FreeDriveAssist{
     const turning=onPath&&this.assist.length-along>TURN_AHEAD&&[4,8,12].some(d=>Math.abs(this.assist.turnBetween(along-TURN_BEHIND,along+d))>TURNING);
     if(signal!==this.signal&&!turning){this.signal=signal;this.spent=false}
     else if(this.turnAt!==null&&along>this.turnAt+15){this.spent=true;this.turnAt=null}
-    else if(this.assist.length-along>60&&onPath)return;
+    // (Nor is a way running short worked out again there: from halfway round, the new one left the turn half made too.)
+    else if(onPath&&(turning||this.assist.length-along>60))return;
     const turn=this.signal==='off'||this.spent?null:this.signal;
     // From where the car is; at the very end of a road (the map has the street carry on as another road that the
     // junctions do not join), from the road just ahead of the car instead.
