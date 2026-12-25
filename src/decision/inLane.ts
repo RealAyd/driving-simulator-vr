@@ -6,7 +6,7 @@ import type {KerbFootprint} from '../world/townscape';
 /** Half the learner's car across, and half its length (metres). */
 const HALF=.875,LONG=2.05;
 /** Room kept beside it (metres): to a kerb, and to one at a corner; to the middle line or a hatched island; to an island's
- * bollard; to something parked (what kerbClear.test.ts takes to be out of its way, and a little more). */
+ * bollard or post; to something parked (what kerbClear.test.ts takes to be out of its way, and a little more). */
 const KERB=.25,CORNER=.1,LINE=.1,BOLLARD=.3,PARKED=.5;
 const BOLLARD_RADIUS=.17;
 /** Moved across by at most this much for each metre driven: no swerve, and no bend to brake for. */
@@ -14,10 +14,8 @@ const EASE=1/12;
 /** Past a vehicle parked on its left the car may be out over the middle line as far as leaves PASS between the two, from ALONGSIDE
  * before to as far after, eased by at most PASS_EASE for each metre driven (as routePath.ts plans it; metres). */
 const PASS=.65,ALONGSIDE=4,PASS_EASE=1/16;
-/** Half the length of the smallest vehicle: anything shorter is a post, a sign or a bollard, its footprint .6 m larger all round
- * than it is (streetFurniture, plan.ts); POST is how much of that the car may use (metres). */
+/** Half the length of the smallest vehicle (metres): anything shorter is a post or a bollard on the road (streetFurniture, plan.ts). */
 export const VEHICLE=1.2;
-const POST=.35;
 /** Into another road at more than this (radians) within TURN metres, the car crosses lines and lanes as it must; the ground
  * between the two is at most ACROSS wide. */
 const TURNING=.5,TURN=6,ACROSS=30;
@@ -63,17 +61,18 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
       return false;
     });
   };
-  const {splitters,bollards}=layoutRoundabouts(place);
+  const {splitters,bollards}=layoutRoundabouts(place),small=(c:Partial<KerbFootprint>)=>(c.halfLength??VEHICLE)<VEHICLE;
+  const posts=[...bollards.map(b=>({...b.at,radius:BOLLARD_RADIUS})),...parked.filter(small).map(c=>({x:c.x,z:c.z,radius:Math.max(c.halfWidth??0,c.halfLength??0)}))],vehicles=parked.filter(c=>!small(c));
   // How far to the right the car must move at each point at least, and may at most (metres; negative: to the left).
   // (`line`: for the middle line, which gives way to all the rest.)
   const least=new Array<number>(n).fill(-Infinity),most=new Array<number>(n).fill(Infinity),line=new Array<number>(n).fill(Infinity),out=new Array<number>(n).fill(-Infinity),hatched=new Array<boolean>(n).fill(false);
   path.forEach((p,i)=>{
     const f=ahead[i]!,r={x:-f.z,z:f.x};
-    for(const b of bollards){
-      const dx=b.at.x-p.x,dz=b.at.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z;
+    for(const b of posts){
+      const dx=b.x-p.x,dz=b.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z;
       if(Math.abs(along)>LONG+.3||Math.abs(across)>2.5)continue;
-      if(across>0)most[i]=Math.min(most[i]!,across-BOLLARD_RADIUS-BOLLARD-HALF);
-      else least[i]=Math.max(least[i]!,across+BOLLARD_RADIUS+BOLLARD+HALF);
+      if(across>0)most[i]=Math.min(most[i]!,across-b.radius-BOLLARD-HALF);
+      else least[i]=Math.max(least[i]!,across+b.radius+BOLLARD+HALF);
     }
     // Over a pavement, as at a corner cut short: as little to one side as has the whole car off it.
     const kind=(u:number,v:number)=>surfaceAt(place,p.x+f.x*u+r.x*v,p.z+f.z*u+r.z*v)?.kind;
@@ -98,19 +97,19 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
   const wanted=path.map((_,i)=>least[i]!>1e-3||most[i]!<-1e-3||line[i]!<-1e-3);
   if(!wanted.some(Boolean))return path;
   // Something parked: kept clear of on both sides, and out over the middle line for it only as far as it needs.
-  if(parked.length)path.forEach((p,i)=>{
+  if(vehicles.length)path.forEach((p,i)=>{
     let near=false;
     for(let k=i;k>=0&&cum[i]!-cum[k]!<30&&!near;k--)near=wanted[k]!;
     for(let k=i;k<n&&cum[k]!-cum[i]!<30&&!near;k++)near=wanted[k]!;
     if(!near)return;
     const f=ahead[i]!,r={x:-f.z,z:f.x};let left=Infinity,right=Infinity;
-    for(const c of parked){
+    for(const c of vehicles){
       const dx=c.x-p.x,dz=c.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z;
       if(Math.abs(along)>ALONGSIDE+LONG+4||Math.abs(across)>5)continue;
       const h=c.heading===undefined?f:forwardFromHeading(c.heading),s=c.heading===undefined?r:rightFromHeading(c.heading),hw=c.halfWidth??.9,hl=c.halfLength??2.2;
-      const vehicle=hl>=VEHICLE,wide=hl*Math.abs(h.x*r.x+h.z*r.z)+hw*Math.abs(s.x*r.x+s.z*r.z),long=hl*Math.abs(h.x*f.x+h.z*f.z)+hw*Math.abs(s.x*f.x+s.z*f.z),gap=Math.abs(across)-wide-HALF+(vehicle?0:POST+PARKED);
+      const wide=hl*Math.abs(h.x*r.x+h.z*r.z)+hw*Math.abs(s.x*r.x+s.z*r.z),long=hl*Math.abs(h.x*f.x+h.z*f.z)+hw*Math.abs(s.x*f.x+s.z*f.z),gap=Math.abs(across)-wide-HALF;
       if(Math.abs(along)<long+LONG){if(across<0)left=Math.min(left,gap);else right=Math.min(right,gap)}
-      if(vehicle&&across<0&&Math.abs(along)<long+LONG+ALONGSIDE)out[i]=Math.max(out[i]!,PASS-gap);
+      if(across<0&&Math.abs(along)<long+LONG+ALONGSIDE)out[i]=Math.max(out[i]!,PASS-gap);
     }
     if(left<Infinity)least[i]=Math.max(least[i]!,Math.min(0,PARKED-left));
     if(right<Infinity)most[i]=Math.min(most[i]!,Math.max(0,right-PARKED));

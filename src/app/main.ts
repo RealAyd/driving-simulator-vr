@@ -486,7 +486,7 @@ export async function boot():Promise<void>{
   let boarding:BusStopBoarding|null=null;
   /** Cars parked at the kerb (generated areas): background traffic passes them. */
   let kerbCars:KerbFootprint[]=[];
-  /** The roadside furniture a decision test's lane path keeps clear of (lamp columns, posts, island bollards). */
+  /** The posts and bollards on the road itself (traffic islands), which a decision test's way keeps clear of. */
   let furniture:ReturnType<typeof streetFurniture>=[];
   let people!:PeopleRenderer;
   let animatedPeople:AnimatedPeople|null=null,cyclistModels:CyclistModels|null=null;
@@ -565,7 +565,7 @@ export async function boot():Promise<void>{
       ...(p.kind==='stander'?{visible:()=>boarding?.visible(p.id)??true}:{})});
     const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(sea?seaColliders(sea):[])];
     staticObstacles=new StaticObstacles(colliders);
-    furniture=streetFurniture(colliders);
+    furniture=streetFurniture(place,colliders);
     sceneryStats={houses:(layout?.houses.length??0)+(layout?.town?.buildings.length??0),parkedCars:parked.length,colliders:colliders.length};
     yield [at(.88),'Laying it on the ground'];
     if(terrain)drape(world.root,terrain);

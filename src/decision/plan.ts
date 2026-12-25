@@ -17,8 +17,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   // (Searched as far as a long route needs: a test route runs to several kilometres.)
   const planned=start&&net.planThrough(start,route.through,20,PLAN_REACH);
   if(!planned)return null;
-  // (Round what is parked only. A post or a sign stands on the pavement: the way was steered a metre clear of each, out over the
-  // middle line and the hatching; one that would touch the car is taken away instead, kerbClear.ts.)
+  // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)
   const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
   const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
   return inLane(place,shifted(lane,route.shifts??[]),[...parked,...routeParking(route)]);
@@ -129,17 +128,14 @@ export function junctionDiscs(place:Location):Array<{x:number;z:number;radius:nu
   });
 }
 
-/** The small fixed things at the roadside the car must keep clear of (lamp columns, sign posts, bollards on traffic
- * islands), as footprints the lane path eases away from, as it does from parked cars. */
-export function streetFurniture(colliders:ReadonlyArray<Block>):Array<Vec2&{heading:number;halfWidth:number;halfLength:number}>{
-  return colliders.filter(c=>c.kind==='wall'&&Math.max(c.size.width,c.size.depth)<FURNITURE_SIZE)
-    .map(c=>({x:c.position.x,z:c.position.z,heading:c.headingDeg*Math.PI/180,halfWidth:c.size.width/2+FURNITURE_ROOM,halfLength:c.size.depth/2+FURNITURE_ROOM}));
+/** The small fixed things on the road itself (the posts and bollards of a traffic island), which the car must keep clear of. Those on
+ * the pavement are out of its way as long as it keeps to the road. */
+export function streetFurniture(place:Location,colliders:ReadonlyArray<Block>):Array<Vec2&{heading:number;halfWidth:number;halfLength:number}>{
+  return colliders.filter(c=>c.kind==='wall'&&Math.max(c.size.width,c.size.depth)<FURNITURE_SIZE&&surfaceAt(place,c.position.x,c.position.z)?.kind==='carriageway')
+    .map(c=>({x:c.position.x,z:c.position.z,heading:c.headingDeg*Math.PI/180,halfWidth:c.size.width/2,halfLength:c.size.depth/2}));
 }
 /** Smaller than this (metres, its longer side) is street furniture rather than a wall. */
 const FURNITURE_SIZE=1.2;
-/** Kept this much further from street furniture than from a parked car (metres): turning, the car's front corner
- * swings out past the line it follows. */
-const FURNITURE_ROOM=.6;
 
 /** Looked at this far before the pause (metres along the way): on the approach, short of the junction itself. */
 const APPROACH_BACK=25;

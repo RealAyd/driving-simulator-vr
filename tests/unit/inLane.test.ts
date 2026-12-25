@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Vec2} from '../../src/contracts';
 import {inLane} from '../../src/decision/inLane';
-import {decisionPath,shifted} from '../../src/decision/plan';
+import {decisionPath,shifted,streetFurniture} from '../../src/decision/plan';
 import type {DecisionRoute} from '../../src/decision/route';
 
 /** The learner's car, 1.75 m across, keeps its whole width in its lane (inLane.ts). */
@@ -29,15 +29,20 @@ describe('the car in its lane',()=>{
     expect(at(inLane(place(),out),0)).toBeLessThan(-.9);
   });
 
-  it('is out past a parked car only as far as it needs, and is not steered round a post on the pavement',()=>{
+  it('keeps clear of a post on the road, wherever it stands, and only posts on the road are looked at',()=>{
+    const post=(x:number,z:number)=>({kind:'wall' as const,id:'p',position:{x,y:0,z},size:{width:.2,depth:.2,height:1},headingDeg:0});
+    const [on,...none]=streetFurniture(place(),[post(-.4,0),post(-3.4,40)] as unknown as Parameters<typeof streetFurniture>[1]);
+    expect(on).toMatchObject({x:-.4,z:0});expect(none).toEqual([]);
+    expect(at(inLane(place(),lane(),[on!]),0)).toBeCloseTo(-.4-.1-.3-.875,1);
+  });
+
+  it('is out past a parked car only as far as it needs',()=>{
     // (Planned far out, as round a bend: a car's width and .65 m from the parked one, then in again.)
     const far=shifted(lane(),[{from:{x:-1.5,z:20},to:{x:-1.5,z:-60},left:-2.5}]),car={x:-2.1,z:0,heading:0,halfWidth:.9,halfLength:2.2};
     const way=inLane(place(),far,[car]);
     expect(at(way,0)).toBeCloseTo(-2.1+.9+.65+.875,1);expect(at(way,-50)).toBeLessThan(-.9);
     const route={id:'lane-1',title:'',scene:'lane',briefing:'',start:{x:-1.5,z:180,headingDeg:0},through:[{x:-1.5,z:-150}],actors:[],challenges:[]} as DecisionRoute;
     const town=place({},[{id:'side',name:'Side Street',centreline:[{x:0,z:-100},{x:80,z:-100}],lanes:{count:2,width:3},pavementWidth:2}]);
-    const post={x:-3.6,z:0,heading:0,halfWidth:.7,halfLength:.7};
-    expect(decisionPath(town,route,[post])).toEqual(decisionPath(town,route));
     expect(at(decisionPath(town,route,[car])!,0)).toBeGreaterThan(-.5);
   });
 
