@@ -196,7 +196,7 @@ const BACK_ROAD=4;
 const PASSED=.6,PASSED_PADS=[.04,0] as const;
 /** Backing out from beside another it may brush it by this much (metres): side by side on a bend a centimetre apart, its front
  * swung a hair towards the other as it backed, every step of it was refused, and the two stood there for good. */
-const BRUSH=.06;
+const BRUSH=.06,/** (Once refused this long, seconds.) */REFUSED=1.5;
 /** A car slips by another it is tangled with into no room at all only after this many tries (MAKE_ROOM seconds each). */
 const NO_ROOM=2;
 /** The longest single-track stretch looked along to its other end before going in (metres). */
@@ -917,6 +917,10 @@ export class Traffic implements SimModule{
   /** The way on at the end of a leg: a side road it turns into, or another road at the node (not straight back). */
   private choice(leg:Leg,kind:TrafficCar['kind'],learner:{pose:Pose},from?:Pose):Leg|null{
     let options=this.waysOn(leg,kind);
+    // (Not into a dead end too short to stand in, or with another standing in it, where there is another way: its back was across
+    // the junction.)
+    const taken=options.filter(o=>o.at===undefined&&!this.keepsGoing(o.road,o.dir)&&(roadLength(o.road)<STANDING_ROOM||roadLength(o.road)<40&&this.drivers.some(q=>q.car.visible&&q.car.parked&&q.leg.road===o.road)));
+    if(taken.length<options.length)options=options.filter(o=>!taken.includes(o));
     // (Off a road by a short piece, such as one arm of a triangle at a junction: not back on to it by the other end; nor into
     // a piece that leads only back.)
     const back=options.filter(o=>leg.came===o.road&&leg.lengths.at(-1)!<SHORT||o.at===undefined&&this.leadsBack(o.road,o.dir,leg.road!));
@@ -2882,8 +2886,9 @@ export class Traffic implements SimModule{
     // up backing after a while and goes on as before.
     if(d.s!==s0||d.lat!==lat0){
       // (Straight back without tucking in, where that alone is clear.)
-      if(this.intoAnother(d,wasPose,BRUSH)&&d.lat!==lat0){d.lat=lat0;this.place(d)}
-      b.touching=!!this.intoAnother(d,wasPose,BRUSH)||this.intoTouch(car,wasPose,car.pose,learner,false);
+      const brush=(b.stuck??0)>REFUSED?BRUSH:0;
+      if(this.intoAnother(d,wasPose,brush)&&d.lat!==lat0){d.lat=lat0;this.place(d)}
+      b.touching=!!this.intoAnother(d,wasPose,brush)||this.intoTouch(car,wasPose,car.pose,learner,false);
       if(b.touching){d.s=s0;d.lat=lat0;car.pose=wasPose;b.moved=moved0}
     }
   }
