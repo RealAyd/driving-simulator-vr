@@ -64,6 +64,12 @@ describe('the picture at a question',()=>{
     expect(bar(frameQuestion(frame,{at},free,l,[post])!)).toBe(false);
   });
 
+  it('never stands the camera at a lamp post (Maidstone 1, Loose Road: its lamp cut through by the lens)',()=>{
+    const [,free,l]=SCREENS[1]!,at={x:-1.5,z:-30},frame={yaw:-15,pitch:28},eye=shotEye(frameQuestion(frame,{at,up:[0,.5]},free,l)!);
+    const post:Tall={x:eye.x+1.2,z:eye.z+1.2,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},now=shotEye(frameQuestion(frame,{at,up:[0,.5]},free,l,[post])!);
+    expect(Math.hypot(now.x-post.x,now.z-post.z)).toBeGreaterThan(2.5);
+  });
+
   it('draws what is far off closer: someone 45 m away on an upright phone is big enough to make out, the car still whole',()=>{
     const [,free,l]=SCREENS[1]!,at={x:-4,z:-45},shot=frameQuestion({yaw:0,pitch:28},{at},free,l)!;
     expect(high(shot,at,l,844)).toBeGreaterThan(15);

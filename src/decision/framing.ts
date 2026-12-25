@@ -88,7 +88,7 @@ const SKY=.08,SKY_COST=7;
 /** What stands this near the camera fills the picture (metres). */
 const NEAR_LENS=5.5;
 /** A post this near the camera (metres) is a bar across the picture; what it costs from half that near, and the heights it is looked for at. */
-const NEAR_POST=8,NEAR_POST_COST=1,POST_AT=[.3,1.5,3,4.5,6];
+const AT_LENS=2.5,NEAR_POST=8,NEAR_POST_COST=1,POST_AT=[.3,1.5,3,4.5,6];
 /** The height looked for: the street and the sky line in the picture, the road markings still clear (degrees). */
 const LOW=22;
 /** Room kept round the car and the road user inside the free part (fractions of half the picture). */
@@ -197,8 +197,9 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(turned&&hidden(e,{...turned,y:1},solid))c+=1.5;
     if(c>=most)return Infinity;
     if(thin.length)c+=body.filter(p=>hidden(e,p,thin)).length*.4+(hidden(e,middle,thin)?1:0)
+      // (Its lamp reaches out over the road: none that near the lens at all, seen or not. Maidstone 1, Loose Road.)
       // (A post right at the camera is a bar down the whole picture, though it covers nobody.)
-      +thin.reduce((s,t)=>{const d=Math.hypot(t.x-e.x,t.z-e.z);return d<NEAR_POST&&POST_AT.some(y=>y<=t.height&&inside(onScreen(e,look,{x:t.x,y,z:t.z},lens),free))?s+NEAR_POST_COST*Math.min(1,(NEAR_POST-d)/4):s},0);
+      +thin.reduce((s,t)=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d<AT_LENS&&e.y<t.height+1)return s+4;return d<NEAR_POST&&POST_AT.some(y=>y<=t.height&&inside(onScreen(e,look,{x:t.x,y,z:t.z},lens),free))?s+NEAR_POST_COST*Math.min(1,(NEAR_POST-d)/4):s},0);
     // Signs, people and vehicles: not before the car or the one asked about, nor right in front of the camera.
     if(small.length)c+=body.filter(p=>hidden(e,p,small)).length*.6+(hidden(e,middle,small)?4.5:0)+covered.filter(p=>hidden(e,p,small)).length*1.2
       +small.filter(t=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>NEAR_LENS+Math.max(t.halfWidth,t.halfDepth))return false;const q=onScreen(e,look,{x:t.x,y:(t.from+t.height)/2,z:t.z},lens);return !!q&&Math.abs(q.x)<1.25&&q.y<free.top&&q.y>free.bottom-.6}).length*1.5;
