@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import {dist} from '../draft/lib.mjs';
 import {setEngine,ready,survey} from './engine.mjs';
 import {loops} from './loops.mjs';
-import {choose,family} from './choose.mjs';
+import {choose,family,TWO} from './choose.mjs';
 import {num} from './centre.mjs';
 
 const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),OUT=opt('out',null),WAYS=+opt('ways',24);
@@ -28,7 +28,7 @@ for(const key of keys){
     row.scenarios=every.size;row.at_junctions=[...every.values()].filter(o=>!['pull','walker','meeting'].includes(family(o))).length;row.at_known=known.length;
     for(;made<want;made++){
       const left=want-made,knownEach=known.filter(o=>!used.has(o.key)).length/left;let best=null;
-      for(const size of [8,7]){for(const v of S){const b=choose(v.W,v.offers,{count:size,used,had,knownEach,width:90,sets:have+made});if(b&&(!best||b.sc>best.sc))best={...b,size}}if(best)break}
+      for(const [size,most] of [[8,TWO],[7,TWO]]){for(const v of S){const b=choose(v.W,v.offers,{count:size,most,used,had,knownEach,width:90,sets:have+made});if(b&&(!best||b.sc>best.sc))best={...b,size}}if(best)break}
       if(!best)break;if(best.size===7)row.sevens=(row.sevens??0)+1;for(const o of best.l){used.add(o.key);had[family(o)]=(had[family(o)]??0)+1}
     }
     row.sets=have+made;

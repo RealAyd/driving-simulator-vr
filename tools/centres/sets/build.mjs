@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import {dist} from '../draft/lib.mjs';
 import {setEngine,ready,survey,clearWays} from './engine.mjs';
 import {loops} from './loops.mjs';
-import {choose,family} from './choose.mjs';
+import {choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
 import {judgeKit,onTheMap,driven} from './judge.mjs';
 import {num} from './centre.mjs';
@@ -47,9 +47,10 @@ const kinds={};for(const o of every.values())kinds[o.kind]=(kinds[o.kind]??0)+1;
 
 /** The roads a route drives, and which way: how alike two ways round are. */
 function roadsOf(r){const p=C.net.planThrough(C.net.locate(r.start.x,r.start.z,r.start.headingDeg*Math.PI/180),r.through,20,12000);return new Set((p?.legs??[]).map(l=>`${l.road.id}|${l.dir}`))}
+const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
 const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
-for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));taken.add(k.title);loopsDone.push(new Set(k.roads))}
+for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));see(k.spots);taken.add(k.title);loopsDone.push(new Set(k.roads))}
 const wanted=(ONLY??Array.from({length:TO},(_,i)=>i+1)).filter(n=>!done.has(n));
 
 for(const n of wanted){
@@ -60,12 +61,13 @@ for(const n of wanted){
     const supply={};for(const o of every.values())if(!used.has(o.key)&&!banned.has(o.key))supply[family(o)]=(supply[family(o)]??0)+1;
     const scarce=Object.keys(supply).filter(f=>supply[f]/left<1.3),rare={families:new Set(scarce),each:Math.max(1,Math.ceil(scarce.reduce((s,f)=>s+supply[f],0)/left))};
     let best=null;
-    for(const size of [8,7]){
+    // (Eight, with one person stepping out at most; eight with two; then seven.)
+    for(const [size,many] of [[8,undefined],[8,TWO],[7,undefined]]){
       for(const v of surveys){
         // (Worked out again only where something about it has changed.)
         const out=apart.get(v.no)??new Set(),stamp=`${n}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
-        v.best??={};if(v.best[size]?.stamp!==stamp)v.best[size]={stamp,b:choose(v.W,v.offers,{count:size,used,banned,had,knownEach:knownLeft/left,exclude:out,rare,sets:loopsDone.length,width:180})};
-        const b=v.best[size].b;if(!b)continue;
+        v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,rare,seen,sets:loopsDone.length,width:180})};
+        const b=v.best[slot].b;if(!b)continue;
         // (Its own streets, where there are others; and no longer than it need be.)
         // (A way much like another set's loses to one that is not, however good its scenarios.)
         const like=Math.max(0,...loopsDone.map(done=>v.round.legs.reduce((s,l)=>s+(done.has(`${l.road.id}|${l.dir}`)?Math.abs(l.to-l.from):0),0)/v.W.length)),sc=b.sc-12*like*like-.55*Math.max(0,v.W.length/1000-4)-(v.tried??0)*1.2;
@@ -116,8 +118,8 @@ for(const n of wanted){
   }
   const secs=Math.round((Date.now()-start)/1000);
   if(!good){say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s`);log.sets.push({id,made:false,tries,secs});continue}
-  const {set,chosen,W,title}=good;taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
-  fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,title,keys:chosen.map(o=>o.key),families:chosen.map(family),roads,ids:set.challenges.map(c=>c.id),known:chosen.filter(o=>o.known).length}));
+  const {set,chosen,W,title}=good;taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o));see(spots(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
+  fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,title,keys:chosen.map(o=>o.key),families:chosen.map(family),spots:chosen.flatMap(spots),roads,ids:set.challenges.map(c=>c.id),known:chosen.filter(o=>o.known).length}));
   say(`${id} MADE: ${title}, ${good.size} scenarios, ${(W.length/1000).toFixed(1)} km, ${Math.round(W.round.share*100)}% known, ${chosen.filter(o=>o.known).length} at known junctions; ${chosen.map(o=>o.kind).join(', ')}; ${tries.length} failed tries, ${secs} s`);
   log.sets.push({id,made:true,size:good.size,length:Math.round(W.length),share:+W.round.share.toFixed(2),kinds:chosen.map(o=>o.kind),tries,secs});
 }

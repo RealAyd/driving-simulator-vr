@@ -1,7 +1,7 @@
 // Every scenario a way round has room for, each set up in full (where it is said, where the car waits, who comes and
 // where they are at each question) and thrown out here if the streets do not bear it. What reviewers found wrong in the
 // drafted routes (December 2026) is each a test below, so the drives only see what is right on the map.
-import {cumOf,at,project,dist,hdg} from '../draft/lib.mjs';
+import {cumOf,at,project,dist,hdg,roadAt} from '../draft/lib.mjs';
 import {CARS,PEOPLE,ORDINAL,marking} from './kinds.mjs';
 import {KNOWN_NEAR} from './centre.mjs';
 import {pullUpProblems} from '../pullUpPlace.mjs';
@@ -67,8 +67,12 @@ export function offers(E,C,W,X){
     // (Earlier on the same lane, on a road driven twice: the app would take the direction to be there.)
     const S0=W.at(o.said);o.twice=passes(W,S0,2.3).filter(s=>s<o.said-8);
     const pts=[W.at(o.said),W.at(o.end),...o.stops.map(W.at)],k=known(pts);
-    out.push({...o,known:k&&k.d<KNOWN_NEAR?k.k.name:null,first:Math.min(...o.stops)});
+    out.push({...o,street:nameOf(W.road(Math.min(...o.stops))),known:k&&k.d<KNOWN_NEAR?k.k.name:null,first:Math.min(...o.stops)});
   };
+  /** The road someone is on at a place, as the words name it. */
+  const roadOf=p=>nameOf(roadAt(place.roads,p)?.road);
+  /** Turned into a road that is another by name a few metres on (a short piece at a junction): nothing right to call it. */
+  const sameOn=(m,B)=>[14,24].every(d=>{const n=nameOf(W.road(Math.min(W.length,m.s+d)));return n===B});
   const ways=(m)=>`${Math.round(m.at.x/12)},${Math.round(m.at.z/12)}|${m.from.road.name}|${m.to.road.name}|${Math.round(((m.goes%360)+360)%360/30)}`;
   /** The common shape of a scenario where the car stops, waits for someone and then goes. */
   const waitFor=({id,kind,turn,title,where,said,instruction,stop,end,who,colour,speed,path,t,frames,states,quiet,mark,more={},users='car',stages=['approach','clear'],key,sTurn})=>{
@@ -95,6 +99,7 @@ export function offers(E,C,W,X){
     const mouth=C.mouths.map(q=>({q,o:W.near(q.at,Math.max(0,m.s-30),m.s+4)})).filter(q=>q.o&&q.o.d<2.2&&Math.abs(wrap(q.q.heading-W.head(q.o.s)))<40).sort((a,b)=>b.o.s-a.o.s)[0];
     // (Lights or a crossing between where the car would wait and the road it takes: another question than the one asked.)
     if(C.F.stops.some(q=>passes(W,q,3.4).some(s=>s>m.s-32&&s<m.s+15))||C.F.cross.some(q=>passes(W,q,q.half+1).some(s=>s>m.s-24&&s<m.s+15))){why(tag,'lights or a crossing in it');continue}
+    if(!centre(B)&&!sameOn(m,B)){why(tag,'the road turned into changes its name');continue}
     const starting=turns[0]===m&&m.s<75,ahead=side(-38,38,a=>a.canOut);
     if(mouth){ // ---- out of a road that gives way
       if(Math.abs(m.goes)<50||mouth.q.kind==='stop')continue;
@@ -113,10 +118,11 @@ export function offers(E,C,W,X){
         const cycle=who==='cyclist',path=drive(E,C,inn,outn,cycle?80:115,150);if(!path){why(tag,`${kind}: no way for the ${who}`);return}
         const joins=outn.road===m.to.road&&outn.dir===m.to.dir,secs=dir==='left'?AWAY.left:AWAY.right;
         const t=timed(path,speed,stop,secs,{reach:m.s-stop+(joins?22:7),...(joins?{follow:cycle?20:30}:{clear:cycle?4:6})});if(!t){why(tag,`${kind}: the ${who} does not come across`);return}
+        const along=roadOf(t.wait);if(!along||along===A)return;
         waitFor({id:`${slug(B)}-${dir}`,kind,turn:dir,title,where,said,instruction,stop,end,who,colour,speed,path,t,sTurn:m.s,
           frames:kind==='emerge-right-left'?[[60,40,4],[-20,26]]:[[dir==='left'?-45:-50,40,...(dir==='left'?[]:[4])],[dir==='left'?10:-10,26]],
           states:[`At the end of ${the(from)}, at the edge of ${the(B)}.`,'Still at the give way line.'],
-          quiet:[[W.at(stop),18],[t.wait,14]],mark:marking(kind==='emerge-left-cyclist'?'emerge-left':kind==='emerge-right-cyclist'?'emerge-right':kind,{who,road:the(road)}),key:`${kind}|${ways(m)}`});
+          quiet:[[W.at(stop),18],[t.wait,14]],mark:marking(kind==='emerge-left-cyclist'?'emerge-left':kind==='emerge-right-cyclist'?'emerge-right':kind,{who,road:the(along)}),key:`${kind}|${ways(m)}`});
       };
       const slow=speedOn(R?.road??m.to.road);
       if(dir==='left'){offer('emerge-left',R,Lo,...nextCar(),slow);offer('emerge-left-cyclist',R,Lo,'cyclist','#15803d',5.8)}
@@ -144,8 +150,9 @@ export function offers(E,C,W,X){
         const road=nameOf(inn.road);if(!road)continue;
         const path=drive(E,C,inn,outn,who==='cyclist'?80:115,95);if(!path){why(tag,`${kind}: no way for the ${who}`);continue}
         const t=timed(path,speed,stop,AWAY.across,{reach:m.s-stop+8,clear:who==='cyclist'?5:8});if(!t){why(tag,`${kind}: the ${who} does not come across`);continue}
+        const along=roadOf(t.wait);if(!along)continue;
         waitFor({id:ID,kind,turn:'right',title:'Right turn across oncoming traffic',where,said,instruction,stop,end,who,colour,speed,path,t,sTurn:m.s,frames:[[-10,40,-4],[40,32]],
-          states:[`Waiting to turn right into ${the(to)}.`,'Still waiting to turn right.'],quiet:[[W.at(stop),14],[t.wait,22],[W.at(said),16]],mark:marking(kind,{who,road:the(road),to:the(to)}),key:`${kind}|${ways(m)}`});
+          states:[`Waiting to turn right into ${the(to)}.`,'Still waiting to turn right.'],quiet:[[W.at(stop),14],[t.wait,22],[W.at(said),16]],mark:marking(kind,{who,road:the(along),to:the(to)}),key:`${kind}|${ways(m)}`});
       }
     }
     if(!endsAtCentre){ // ---- someone on foot across the end of the road turned into
@@ -183,7 +190,8 @@ export function offers(E,C,W,X){
     // (The planner's count of the same exits, and the drawn roads': where they differ nobody can say which it is.)
     const all=m.e.d.options.filter(o=>o.road.id!==m.from.road.id||o.dir!==-m.from.dir),count=all.map(o=>({o,a:round(hdgOf(o,J))})).sort((a,b)=>a.a-b.a).findIndex(q=>q.o===m.e.o)+1;
     if(!mine||mine!==count||mine>4||exits[mine-1].road.id!==m.to.road.id){why(tag,`exit ${mine} by the map, ${count} by the planner`);return}
-    const dir=past>=32?'right':past<=-50&&mine===1?'left':past<24&&past>-42?null:undefined;if(dir===undefined||past>150){why(tag,`exit ${Math.round(past)} degrees past ahead: neither way`);return}
+    const dir=past>=45?'right':past<=-50&&mine===1?'left':past<20&&past>-40?null:undefined;if(dir===undefined||past>150){why(tag,`exit ${Math.round(past)} degrees past ahead: neither way`);return}
+    if(!sameOn({s:mini?off:ring.off},B)){why(tag,'the road turned into changes its name');return}
     if(!laneRight(stop,dir)){why(tag,'in the wrong lane');return}
     const said=say(stop);if(said===null){why(tag,'no room to say it');return}
     const first=!dir&&mine===1,kind=`${mini?'mini':'ring'}-${dir??(first?'first':'ahead')}`,ord=ORDINAL[mine];
@@ -212,7 +220,7 @@ export function offers(E,C,W,X){
     for(const s of passes(W,st,3.3)){
       if(Math.abs(wrap(st.heading-W.head(s)))>45||s<60)continue;
       const m=W.moves.find(q=>q.turns&&!q.ring&&q.s>s-4&&q.s<s+42),A=nameOf(W.road(s-10));if(!A||W.moves.some(q=>q.ring&&Math.abs(q.s-s)<45))continue;
-      const dir=m?(m.goes>0?'right':'left'):null,B=m?nameOf(m.to.road):null,tag=`${A} lights ${dir??'ahead'}`;if(m&&(!B||centre(B)))continue;
+      const dir=m?(m.goes>0?'right':'left'):null,B=m?nameOf(m.to.road):null,tag=`${A} lights ${dir??'ahead'}`;if(m&&(!B||centre(B)||!sameOn(m,B)))continue;
       const other=B??W.sides.filter(q=>q.name&&q.name!==A&&q.s>s-4&&q.s<s+40).map(q=>q.name)[0]??C.place.roads.filter(r=>r.name&&r.name!==A&&r.centreline.some(p=>dist(p,G)<22)).map(r=>r.name)[0];if(!other)continue;
       const stop=s-6.5,end=m?ends(m,28):s+42,ask=stop-21;if(end===null||!enough(end)||ask<12)continue;
       if(W.moves.some(q=>q!==m&&q.turns&&q.s>ask-6&&q.s<end+3)){why(tag,'another turn too close');continue}
@@ -227,7 +235,7 @@ export function offers(E,C,W,X){
         let wait=m.s-30;while(wait<m.s&&Math.abs(wrap(W.head(wait+SHORT)-W.head(wait)))<12)wait+=.5;
         if(!inn||!outn||!opposite||wait<s-7){why(tag,'nobody can come the other way');continue}
         const [who,colour]=nextCar(),path=drive(E,C,inn,outn,115,90);if(!path||!stands(wait,tag))continue;
-        const t=timed(path,9,wait,AWAY.across,{reach:m.s-wait+8,clear:8});if(!t)continue;
+        const t=timed(path,9,wait,AWAY.across,{reach:m.s-wait+8,clear:8});if(!t||roadOf(t.wait)!==opposite)continue;
         const said2=say(Math.min(wait,ask+15),Math.max(0,...before.map(q=>q+16)));if(said2===null)continue;
         waitFor({id,kind:'lights-oncoming',turn:'right',title:'Traffic lights, right turn',where:`${cap(the(A))}, right at the lights into ${the(B)}`,said:said2,instruction:'At the traffic lights, turn right, please.',stop:wait,end,who,colour,speed:9,path,t,sTurn:m.s,
           frames:[[0,32,-4],[30,32]],states:[`Waiting in the junction to turn right into ${the(B)}. The lights are green.`,'Still waiting in the junction. The lights are green.'],quiet:[[G,24],[t.wait,20]],mark:marking('lights-oncoming',{who,opposite:the(opposite),to:the(B)}),

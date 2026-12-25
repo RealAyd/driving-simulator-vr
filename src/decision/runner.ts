@@ -1001,15 +1001,21 @@ export class DecisionRunner{
     // (Or past the lights of the challenge in hand, waiting at other lights it runs on to: Avonmouth 2, from the Crowley
     // Way crossing on through the St Andrews roundabout's lights.)
     const pastOwn=!!c&&s>this.s(c.lights!)+PAST_OWN_LIGHTS;
-    if((!c||pastOwn)&&!this.ending&&this.phase==='drive'){
+    if((!c||pastOwn)&&this.phase==='drive'){
       // (Or queued behind traffic waiting there: Salisbury 2, Sheffield 2.)
       const ahead=this.heldBy.match(/^traffic (\S+)$/)?.[1],queued=!!ahead&&/^(lights|behind )/.test((this.scene.traffic?.()??[]).find(q=>q.id===ahead)?.why??'');
       this.redWait=(this.heldBy==='lights'||queued)&&car.speed<.05?this.redWait+1/60:car.speed>1?0:this.redWait;
-      if(this.redWait>RED_WAIT&&!this.greenAt)this.greenAt=this.stopAhead(RETURN_LIGHTS);
+      // (The line the queue ahead waits at, where that is another than the car's own: going another way at a big junction
+      // it had a stage of its own, red for as long as the car's was held green, and both stood there for good: Green Lane
+      // and Goodmayes Lane. Looked at again each time the car has stood that long: others may have joined since.)
+      if(this.redWait>RED_WAIT){
+        const line=queued?this.lineOf(ahead!):null;
+        if(line||!this.greenAt){this.greenAt=line??this.stopAhead(RETURN_LIGHTS);this.redWait=line?0:this.redWait}
+      }
     }
     if(this.greenAt&&car.speed>1){const ahead=this.stopAhead(RETURN_LIGHTS);if(!ahead||ahead.x!==this.greenAt.x||ahead.z!==this.greenAt.z){this.greenAt=null;this.redWait=0}}
     const own=pastOwn&&this.greenAt?null:c;
-    const at=own?.lights??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
+    const at=own?.lights??this.greenAt??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):null);
     const red=!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&!this.trafficBefore(c.lights!);
     const others=this.phase==='finished'?[]:this.lightsForOthers();
     const aspect=red?'red':own?.lightsAll?'all-green':'green',key=(at?`${at.x},${at.z},${aspect}`:'')+others.map(p=>`;${p.x},${p.z}`).join('');
@@ -1053,6 +1059,21 @@ export class DecisionRunner{
   private redWait=0;
   /** Lights changed for the car after a long wait at red (RED_WAIT), held green until it is past them. */
   private greenAt:Vec2|null=null;
+
+  /** The red stop line a background road user waits at, or the one at the head of its queue does; null when none does. */
+  private lineOf(id:string):Vec2|null{
+    const traffic=this.scene.traffic?.()??[];
+    let q=traffic.find(x=>x.id===id);
+    for(let n=0;n<8&&q;n++){const next=q.why?.match(/^behind (\S+)/)?.[1];if(!next)break;q=traffic.find(x=>x.id===next)}
+    if(!q||q.why!=='lights')return null;
+    const fx=Math.sin(q.heading),fz=-Math.cos(q.heading);
+    let best:Vec2|null=null,least=20;
+    for(const st of this.scene.signals?.()??[]){
+      const dx=st.lane.x-q.x,dz=st.lane.z-q.z,on=dx*fx+dz*fz;
+      if(st.state!=='green'&&on>0&&on<least&&Math.abs(dx*fz-dz*fx)<=2.5&&Math.cos(st.heading-q.heading)>=.8){least=on;best={x:st.lane.x,z:st.lane.z}}
+    }
+    return best;
+  }
 
   /** The stop line of the next traffic lights on the car's way within `reach` metres (for the car's direction), or null. */
   private stopAhead(reach:number):Vec2|null{

@@ -1,0 +1,30 @@
+import {describe,expect,it} from 'vitest';
+import type {Vec2} from '../../src/contracts';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
+import {LEARNER_CAR} from '../../src/vehicle/kinematics';
+
+describe('standing in a queue at red lights',()=>{
+  // Goodmayes, Green Lane and Goodmayes Lane: the car's own line was held green and the queue's, a stage of its own,
+  // stayed red for as long: neither moved again.
+  it('turns the line the queue waits at green, though the car goes another way',()=>{
+    // (Its one scenario is far up the road.)
+    const real=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,first=real.challenges[0]!,on=(z:number)=>({x:0,z});
+    const far={...first,instructAt:on(-300),endAt:on(-380),quietUntil:undefined,lights:undefined,starts:[],place:Object.fromEntries(first.stages.map(q=>[q.id,{...first.place[q.id]!,when:undefined,pause:{kind:'stop' as const,at:on(-350)}}]))};
+    const route={...real,start:{x:0,z:0,headingDeg:0},challenges:[far],actors:[]} as unknown as typeof real;
+    const own={id:'own',lane:{x:0,z:-22},heading:0,state:'red'},queues={id:'queue',lane:{x:-6,z:-18},heading:-.5,state:'red'};
+    let green:Vec2|null=null,queue=false;const still=()=>{};
+    const ahead=(id:string,x:number,z:number,why:string,heading=0)=>({id,x,z,heading,speed:0,halfWidth:.9,halfLength:2.15,why});
+    const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,signals:()=>[own,queues],
+      traffic:()=>queue?[ahead('a',0,-6.5,'behind b'),ahead('b',-1.5,-10,'lights',-.5)]:[ahead('a',0,-6.5,'lights')],
+      holdLights:(at:Vec2|null)=>{green=at},setSignal:still,say:still,freeze:still,paused:still,finished:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,[{x:0,z:1},{x:0,z:-400}],LEARNER_CAR,scene);
+    runner.begin(null);
+    const stand=(seconds:number)=>{for(let i=0;i<seconds*60;i++){runner.controls();runner.update()}};
+    stand(14);
+    expect(green).toEqual(own.lane);
+    // (One has pulled in ahead since, waiting at the other line.)
+    queue=true;stand(14);
+    expect(green).toEqual(queues.lane);
+  });
+});
