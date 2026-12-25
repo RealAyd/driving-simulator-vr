@@ -356,7 +356,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(769.1,80.4),
       quiet:[{x:781,z:6,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(780.7,6.4)},when:{actor:'cyclist',at:p(783.6,-15.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(780.7,6.4)},when:{actor:'cyclist',at:p(781.6,-9.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(780.7,6.4)},when:{actor:'cyclist',at:p(775.3,40.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
