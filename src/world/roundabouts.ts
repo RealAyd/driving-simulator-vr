@@ -147,7 +147,7 @@ export function prepareRoundabouts(location:Location):void{
   layIslands(location,rings);
 }
 
-const views=new WeakMap<Location,Location>();
+const views=new WeakMap<Location['roads'],Location>();
 
 /**
  * The place as the route planner, the traffic and the assisted steering drive it: each ring is one junction (like a
@@ -158,7 +158,7 @@ const views=new WeakMap<Location,Location>();
 export function drivingView(location:Location):Location{
   const rings=roundaboutRings(location);
   if(!rings.length)return location;
-  const known=views.get(location);
+  const known=views.get(location.roads);
   if(known)return known;
   const roads=location.roads.filter(r=>!rings.some(g=>g.roads.has(r)));
   const view:Location={...location,roads,
@@ -172,6 +172,6 @@ export function drivingView(location:Location):Location{
       return ring;
     })]};
   kerbsAsIn(view,location);
-  views.set(location,view);
+  views.set(location.roads,view);
   return view;
 }
