@@ -6,15 +6,21 @@ import type {KerbFootprint} from '../world/townscape';
 /** Half the learner's car across, and half its length (metres). */
 const HALF=.875,LONG=2.05;
 /** Room kept beside it (metres): to a kerb, and to one at a corner; to the middle line or a hatched island; to an island's
- * bollard; to something parked. */
-const KERB=.25,CORNER=.1,LINE=.1,BOLLARD=.3,PARKED=.45;
+ * bollard; to something parked (what kerbClear.test.ts takes to be out of its way, and a little more). */
+const KERB=.25,CORNER=.1,LINE=.1,BOLLARD=.3,PARKED=.5;
 const BOLLARD_RADIUS=.17;
 /** Moved across by at most this much for each metre driven: no swerve, and no bend to brake for. */
 const EASE=1/12;
-/** Something parked, or a post, this near the car's left side has it out over the middle line, this far before and after (metres). */
-const PRESSED=.75,PRESSED_REACH=28;
-/** Into another road at more than this (radians) within TURN metres, the car crosses lines and lanes as it must. */
-const TURNING=.3,TURN=6;
+/** Past a vehicle parked on its left the car may be out over the middle line as far as leaves PASS between the two, from ALONGSIDE
+ * before to as far after, eased by at most PASS_EASE for each metre driven (as routePath.ts plans it; metres). */
+const PASS=.65,ALONGSIDE=4,PASS_EASE=1/16;
+/** Half the length of the smallest vehicle: anything shorter is a post, a sign or a bollard, its footprint .6 m larger all round
+ * than it is (streetFurniture, plan.ts); POST is how much of that the car may use (metres). */
+export const VEHICLE=1.2;
+const POST=.35;
+/** Into another road at more than this (radians) within TURN metres, the car crosses lines and lanes as it must; the ground
+ * between the two is at most ACROSS wide. */
+const TURNING=.5,TURN=6,ACROSS=30;
 /** The furthest over a corner is looked for room (metres). */
 const OVER=2;
 
@@ -42,19 +48,25 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     }
     return on;
   });
+  // (Whether the way leaves this road, or came into it, within TURN: between two roads it is on neither, and round a sharp bend
+  // for a moment on none, then on the same one again.)
   const turning=(i:number)=>{
-    const d=roads[i]!.dir,away=(j:number)=>{
-      if(roads[j]?.road===roads[i]!.road)return false;
-      const e=roads[j]?.dir??ahead[j]!;return Math.abs(Math.atan2(d.x*e.z-d.z*e.x,d.x*e.x+d.z*e.z))>TURNING;
-    };
-    for(let j=i;j>=0&&cum[i]!-cum[j]!<TURN;j--)if(away(j))return true;
-    for(let j=i;j<n&&cum[j]!-cum[i]!<TURN;j++)if(away(j))return true;
-    return false;
+    const {road,dir:d}=roads[i]!;
+    return [-1,1].some(way=>{
+      for(let j=i+way,left=Infinity;j>=0&&j<n;j+=way){
+        const far=Math.abs(cum[j]!-cum[i]!),o=roads[j];
+        if(o&&(o.road===road||Math.abs(Math.atan2(d.x*o.dir.z-d.z*o.dir.x,d.x*o.dir.x+d.z*o.dir.z))<=TURNING))left=Infinity;
+        else if(o)return true;
+        else left=Math.min(left,far);
+        if(Math.min(left,far)>TURN||far-left>ACROSS)return false;
+      }
+      return false;
+    });
   };
   const {splitters,bollards}=layoutRoundabouts(place);
   // How far to the right the car must move at each point at least, and may at most (metres; negative: to the left).
   // (`line`: for the middle line, which gives way to all the rest.)
-  const least=new Array<number>(n).fill(-Infinity),most=new Array<number>(n).fill(Infinity),line=new Array<number>(n).fill(Infinity);
+  const least=new Array<number>(n).fill(-Infinity),most=new Array<number>(n).fill(Infinity),line=new Array<number>(n).fill(Infinity),out=new Array<number>(n).fill(-Infinity),hatched=new Array<boolean>(n).fill(false);
   path.forEach((p,i)=>{
     const f=ahead[i]!,r={x:-f.z,z:f.x};
     for(const b of bollards){
@@ -80,6 +92,7 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     if(right<HALF+KERB+2&&kerb(1,right))most[i]=Math.min(most[i]!,right-HALF-KERB);
     if(road.oneway||road.lanes.count%2)return;
     const island=splitters.find(s=>s.road===road&&(on.along-s.noseAlong)*(on.along-s.tailAlong)<=0);
+    hatched[i]=!!island;
     if(island||!turning(i))line[i]=-across-(island?island.width/2*(1-(on.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0)-HALF-LINE;
   });
   const wanted=path.map((_,i)=>least[i]!>1e-3||most[i]!<-1e-3||line[i]!<-1e-3);
@@ -90,16 +103,15 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     for(let k=i;k>=0&&cum[i]!-cum[k]!<30&&!near;k--)near=wanted[k]!;
     for(let k=i;k<n&&cum[k]!-cum[i]!<30&&!near;k++)near=wanted[k]!;
     if(!near)return;
-    const f=ahead[i]!,r={x:-f.z,z:f.x};let left=Infinity,right=Infinity,pressed=false;
+    const f=ahead[i]!,r={x:-f.z,z:f.x};let left=Infinity,right=Infinity;
     for(const c of parked){
       const dx=c.x-p.x,dz=c.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z;
-      if(Math.abs(along)>PRESSED_REACH+3||Math.abs(across)>5)continue;
+      if(Math.abs(along)>ALONGSIDE+LONG+4||Math.abs(across)>5)continue;
       const h=c.heading===undefined?f:forwardFromHeading(c.heading),s=c.heading===undefined?r:rightFromHeading(c.heading),hw=c.halfWidth??.9,hl=c.halfLength??2.2;
-      const wide=hl*Math.abs(h.x*r.x+h.z*r.z)+hw*Math.abs(s.x*r.x+s.z*r.z),long=hl*Math.abs(h.x*f.x+h.z*f.z)+hw*Math.abs(s.x*f.x+s.z*f.z),gap=Math.abs(across)-wide-HALF;
+      const vehicle=hl>=VEHICLE,wide=hl*Math.abs(h.x*r.x+h.z*r.z)+hw*Math.abs(s.x*r.x+s.z*r.z),long=hl*Math.abs(h.x*f.x+h.z*f.z)+hw*Math.abs(s.x*f.x+s.z*f.z),gap=Math.abs(across)-wide-HALF+(vehicle?0:POST+PARKED);
       if(Math.abs(along)<long+LONG){if(across<0)left=Math.min(left,gap);else right=Math.min(right,gap)}
-      if(across<0&&gap<PRESSED)pressed=true;
+      if(vehicle&&across<0&&Math.abs(along)<long+LONG+ALONGSIDE)out[i]=Math.max(out[i]!,PASS-gap);
     }
-    if(pressed)line[i]=Infinity;
     if(left<Infinity)least[i]=Math.max(least[i]!,Math.min(0,PARKED-left));
     if(right<Infinity)most[i]=Math.min(most[i]!,Math.max(0,right-PARKED));
   });
@@ -110,6 +122,10 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     const a=roads[i-1],b=roads[i],own=a&&b&&a.road===b.road?b.across-a.across:0,ease=i?(cum[i]!-cum[i-1]!)*EASE:0;
     return {up:Math.max(0,-own)+ease,down:Math.max(0,own)+ease};
   });
+  const outer=(i:number,j:number,own:number)=>{out[i]=Math.max(out[i]!,out[j]!-own+(cum[Math.max(i,j)]!-cum[Math.min(i,j)]!)*(EASE-PASS_EASE))};
+  for(let i=1;i<n;i++)outer(i,i-1,step[i]!.down);
+  for(let i=n-2;i>=0;i--)outer(i,i+1,step[i+1]!.up);
+  path.forEach((_,i)=>{if(!hatched[i])line[i]=Math.max(line[i]!,out[i]!)});
   for(let i=1;i<n;i++){least[i]=Math.max(least[i]!,least[i-1]!-step[i]!.down);for(const m of [most,line])m[i]=Math.min(m[i]!,m[i-1]!+step[i]!.up)}
   for(let i=n-2;i>=0;i--){least[i]=Math.max(least[i]!,least[i+1]!-step[i+1]!.up);for(const m of [most,line])m[i]=Math.min(m[i]!,m[i+1]!+step[i+1]!.down)}
   return path.map((p,i)=>{

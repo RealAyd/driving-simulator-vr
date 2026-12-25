@@ -1,7 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Vec2} from '../../src/contracts';
 import {inLane} from '../../src/decision/inLane';
-import {shifted} from '../../src/decision/plan';
+import {decisionPath,shifted} from '../../src/decision/plan';
+import type {DecisionRoute} from '../../src/decision/route';
 
 /** The learner's car, 1.75 m across, keeps its whole width in its lane (inLane.ts). */
 describe('the car in its lane',()=>{
@@ -26,6 +27,25 @@ describe('the car in its lane',()=>{
     expect(at(inLane(place(),out,[car]),0)).toBeCloseTo(-.3,1);
     // (No car there: it stays on its own side.)
     expect(at(inLane(place(),out),0)).toBeLessThan(-.9);
+  });
+
+  it('is out past a parked car only as far as it needs, and is not steered round a post on the pavement',()=>{
+    // (Planned far out, as round a bend: a car's width and .65 m from the parked one, then in again.)
+    const far=shifted(lane(),[{from:{x:-1.5,z:20},to:{x:-1.5,z:-60},left:-2.5}]),car={x:-2.1,z:0,heading:0,halfWidth:.9,halfLength:2.2};
+    const way=inLane(place(),far,[car]);
+    expect(at(way,0)).toBeCloseTo(-2.1+.9+.65+.875,1);expect(at(way,-50)).toBeLessThan(-.9);
+    const route={id:'lane-1',title:'',scene:'lane',briefing:'',start:{x:-1.5,z:180,headingDeg:0},through:[{x:-1.5,z:-150}],actors:[],challenges:[]} as DecisionRoute;
+    const town=place({},[{id:'side',name:'Side Street',centreline:[{x:0,z:-100},{x:80,z:-100}],lanes:{count:2,width:3},pavementWidth:2}]);
+    const post={x:-3.6,z:0,heading:0,halfWidth:.7,halfLength:.7};
+    expect(decisionPath(town,route,[post])).toEqual(decisionPath(town,route));
+    expect(at(decisionPath(town,route,[car])!,0)).toBeGreaterThan(-.5);
+  });
+
+  it('keeps to its side of the middle line round a bend in the road it is on',()=>{
+    const bent=place({centreline:[{x:0,z:200},{x:0,z:0},{x:80,z:-160}]}),k=Math.hypot(80,160),ux=80/k,uz=-160/k;
+    // (Planned on the middle line round the bend: its right side .875 m over it.)
+    const way=inLane(bent,[...Array.from({length:60},(_,i)=>({x:-1.5+Math.max(0,1.5-Math.max(0,177-i*3-20)/10),z:177-i*3})),...Array.from({length:50},(_,i)=>{const s=3+i*3,off=Math.min(1.5,Math.max(0,s-20)/10);return {x:ux*s+uz*off,z:uz*s-ux*off}})]);
+    for(const p of way){const s=p.x*ux+p.z*uz,right=p.z>=0?p.x:(s>0?-(p.x*uz-p.z*ux):0);if(p.z>4||s>4)expect(right,`${p.x.toFixed(1)}, ${p.z.toFixed(1)}`).toBeLessThan(-.9)}
   });
 
   it('is on its own side by the time a one-way road becomes a two-way one',()=>{

@@ -6,18 +6,21 @@ import {drivingView} from '../world/roundabouts';
 import {leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
-import {inLane} from './inLane';
+import {inLane,VEHICLE} from './inLane';
 import type {DecisionRoute} from './route';
 
 /** The lane the car drives on a decision route: planned through the route's points on the place's roads (its
  * roundabouts prepared), as a mock test route is. Null when the points cannot be reached in that order. */
-export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyArray<Vec2>=[]):Vec2[]|null{
+export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Vec2[]|null{
   const net=new RoadNetwork(place);
   const start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
   // (Searched as far as a long route needs: a test route runs to several kilometres.)
   const planned=start&&net.planThrough(start,route.through,20,PLAN_REACH);
   if(!planned)return null;
-  const lane=routeLanePath(planned.legs,[...parked,...routeParking(route)],drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
+  // (Round what is parked only. A post or a sign stands on the pavement: the way was steered a metre clear of each, out over the
+  // middle line and the hatching; one that would touch the car is taken away instead, kerbClear.ts.)
+  const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
+  const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
   return inLane(place,shifted(lane,route.shifts??[]),[...parked,...routeParking(route)]);
 }
 
