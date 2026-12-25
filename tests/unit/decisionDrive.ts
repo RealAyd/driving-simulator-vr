@@ -4,6 +4,7 @@ import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {gatherRound,waysOf} from '../../src/decision/gather';
+import {giveWayWhereWaited} from '../../src/decision/giveWay';
 import {metresToMeet,samples} from '../../src/decision/gap';
 import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
 import {ownWays} from '../../src/actors/ownWays';
@@ -48,7 +49,7 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   rightBuildings(place,landmarks as unknown as Landmarks);
   place.blocks.push(...routeBlocks(route));
-  prepareRoundabouts(place);centralReservations(place);oneStopLine(place);
+  prepareRoundabouts(place);giveWayWhereWaited(place,ALL_ROUTES.filter(r=>r.scene===route.scene));centralReservations(place);oneStopLine(place);
   if(clear)place.kerbClear=kerbClear(route.scene);
   // (Where the route's people walk is kept clear, and people gather round its scenarios: as the app does.)
   const round=gatherRound(ALL_ROUTES.filter(r=>r.scene===route.scene));if(round)place.gather=round;
@@ -123,6 +124,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     traffic:()=>{const why=new Map((background?.reasons()??[]).map(r=>[r.id,r.why])),by=background?.goingBy();return others().map(c=>({id:c.id,goingBy:!!by?.has(c.id),x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,why:why.get(c.id)??''}))},
     junctions:()=>junctions,
     narrowStop:()=>background?.learnerStop()??null,
+    trafficWay:id=>background?.way(id)??[],
     waveOn:id=>background?.waveOn(id),
     retire:id=>{background?.retire(id);retired.push(id)},
     signals:()=>lights.stops,
@@ -140,6 +142,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       const by=background?.goingBy();
       const inQuiet=others().filter(c=>{
         if(by?.has(c.id))return false;
+        // (Nor one standing at its own red light or line, off everyone's way, where nothing says that nobody is there: runner.ts, atOwnLine.)
+        if(runner.atOwnLine(c.id))return false;
         const dx=c.pose.position.x-car.position.x,dz=c.pose.position.z-car.position.z;
         const towards=-(Math.sin(c.pose.heading)*dx-Math.cos(c.pose.heading)*dz)>0;
         // (Within 45 m: what is in the picture; one far up the road is not.)

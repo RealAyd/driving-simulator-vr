@@ -121,7 +121,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Pulled in to the kerb on South Eden Park Road (no cars parked along it in the scene: room for the cyclist to pass).
   // And kept left of the splitter island's bollard leaving the Wickham Road roundabout on to High Street (the line
   // passed 1.6 m from it, and the car touched it).
-  shifts:[{from:p(-238.4,-281.3),to:p(-265.2,-311),left:.35},{from:p(-550.9,339.3),to:p(-545.9,344.8),left:.6}],
+  shifts:[{from:p(-238.4,-281.3),to:p(-267.2,-313.2),left:0.6},{from:p(-550.9,339.3),to:p(-545.9,344.8),left:.6}],
   actors:[
     {id:'leave-test-centre-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLEBE_PEDESTRIAN)},
     {id:'high-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_CAR)},
