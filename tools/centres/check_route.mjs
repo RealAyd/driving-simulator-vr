@@ -63,8 +63,8 @@ function onPath(cum,path,p,from=0,to=Infinity){
   for(let i=1;i<path.length;i++){if(cum[i]<from||cum[i-1]>to)continue;const a=path[i-1],b=path[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1e-9;
     const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l))),d=Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z);
     const o={d,s:cum[i-1]+t*l,across:((p.x-a.x)*-dz+(p.z-a.z)*dx)/l,dir:{x:dx/l,z:dz/l}};
-    // (The first pass within 12 m, not the nearest: a loop passes its start twice.)
-    if(first===null&&d<12)first=o;
+    // (The first pass within 12 m, not the nearest: a loop passes its start twice. The nearest point of that pass.)
+    if(first===null?d<12:d<first.d&&cum[i-1]<first.s+15)first=o;
     if(!best||d<best.d)best=o}
   return first&&first.d<=best.d+6?first:best;
 }
