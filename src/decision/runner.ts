@@ -528,8 +528,10 @@ export class DecisionRunner{
         if(Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))<.8)continue;
         // (The line itself, not the first point near it: the car stood up to 2.5 m further back than it needed to, and short of
         // where a question at the line is asked.)
-        let line=d;while(line<d+3.5&&Math.hypot(ahead(line+.1).x-st.lane.x,ahead(line+.1).z-st.lane.z)<Math.hypot(ahead(line).x-st.lane.x,ahead(line).z-st.lane.z))line+=.1;
-        const room=line-HALF_LENGTH-RED_BEHIND;
+        const off=(m:number)=>{const w=ahead(m);return Math.hypot(w.x-st.lane.x,w.z-st.lane.z)};
+        let line=d;while(line<d+3.5&&off(line+.1)<off(line))line+=.1;
+        // (Straight out of a turn there is less way to slow in, and the car still at an angle: a little further back.)
+        const room=line-HALF_LENGTH-RED_BEHIND-(Math.abs(this.assist.turnBetween(s+Math.max(0,line-9),s+line))>.5?.4:0);
         // (At amber, decided once as it changes: on through if too close to stop then, otherwise stopped for, braking
         // gently; not stopping for it first, then too close to stop later, on into the red.)
         if(st.state==='amber'&&!this.amberGo.has(st.id))this.amberGo.set(st.id,room<car.speed*car.speed/6+1);
