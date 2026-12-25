@@ -1,4 +1,4 @@
-import {saveCentre,savedCentre} from './savedCentre';
+import {goneTown,saveCentre,savedCentre} from './savedCentre';
 import {NotArrived,OWN_PLACES,fetchOwnPlace,ownPlace,ownPlaceName} from './ownPlaces';
 import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
@@ -2742,7 +2742,12 @@ export async function boot():Promise<void>{
       driveRow('Goodmayes','Ready now','#a3e635',DRIVE_ICON.place,()=>{driveMode='free';showExercise('goodmayes');byId('exercise-back').textContent='← Drive'}),
       driveRow('Somewhere else','Any town, postcode or test centre','#94a3b8',DRIVE_ICON.place,()=>{byId('drive-pane').hidden=true;showHome(elsewhereMode)}));
   }
-  const showPicker=()=>{byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'})};
+  const showPicker=()=>{
+    byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'});
+    // (Their centre was taken off the list: its town typed for them.)
+    const town=goneTown(),query=byId<HTMLInputElement>('drive-query');
+    if(town){query.value=town;query.dispatchEvent(new Event('input'))}
+  };
   const keepCentre=(r:import('../generator/area').AreaRequest)=>{
     saveCentre(r);
     renderDrive();renderDashboard();
@@ -3316,9 +3321,11 @@ export async function boot():Promise<void>{
     finally{clock.hold('entering',false)}
   };
   xrButton.addEventListener('click',()=>{
+    if(startingPaid)return;
+    startingPaid=true;
     showExercise('zebra');
-    start('crossing-restricted-view');
-    void enterHeadset();
+    // (A drive like any other: the same check as Start, and counted once it is completed.)
+    void startPaid('crossing-restricted-view').then(()=>{if(session.state==='running')return enterHeadset()}).catch(notDriven).finally(()=>{startingPaid=false});
   });
   for(const id of ['resume-button','restart-button','retry-button'])byId(id).addEventListener('click',()=>{if(backToHeadset)void enterHeadset()});
   // (The Pause menu and the results are on the page, which cannot be seen in the headset: out to them.)
