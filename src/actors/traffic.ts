@@ -380,6 +380,8 @@ const CREEP_BESIDE=.7,CREEP_ROOM=.3;
 const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5,TUCK=.55;
 /** Meeting the learner, the two ways are compared this far ahead (metres); nearer than PASSING they cross, not pass. */
 const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
+/** Waiting to turn right: clear of the learner's way by this much, looked at this far along it (metres). */
+const TURN_CLEAR=.35,TURN_SEES=90;
 /** What an everyday car needs over its own width to go between the learner's and one parked (metres). */
 const BETWEEN=.35;
 /** Lights at amber that were seen at green no longer ago than this (seconds) have only just changed. */
@@ -2384,9 +2386,10 @@ export class Traffic implements SimModule{
           else if(toLine<20){target=Math.min(target,Math.max(0,(toLine-.3)*.6));if(toLine<4)why=clear?'stop line':'giving way'}
         }
         else if((d.leg.rightTurn||!node?.junction&&turnOn>SIGNAL_TURN&&this.facing(d.leg).length)&&d.atLine!=='going'&&remaining<25){
-          const clear=!this.oncomingComing(d,learner);
-          if(clear&&remaining<8)d.atLine='going';
-          else if(!clear){target=Math.min(target,Math.max(0,(remaining-1.5)*.6));if(remaining<5)why='turning right'}
+          // (Its nose not yet round into the way the learner's car will go: its turn begins short of the end of its lane. Durham 2, the A690.)
+          const clear=!this.oncomingComing(d,learner),toStop=Math.min(remaining-1.5,planned?this.shortOf(d,planned,remaining):Infinity);
+          if(clear&&(remaining<8||toStop<2.5))d.atLine='going';
+          else if(!clear){target=Math.min(target,Math.max(0,toStop*.6));if(remaining<5||toStop<3.5)why='turning right'}
         }
         else if(busy&&!mouth&&node?.junction&&!d.waved){
           // Waiting to go on to a roundabout: the nose at its edge, never in the way round (the map's roads often end
@@ -2954,6 +2957,22 @@ export class Traffic implements SimModule{
       else if(left<-.4&&left>d.lat-3.2)room.right=Math.max(room.right,Math.min(d.leg.lane,left+half+hw));
     }
     return room;
+  }
+
+  /** How far on it can go, up to `most`, with its body out of the way the learner's car will take (Infinity where nothing is in that way, or it is in it already). */
+  private shortOf(d:Driver,planned:{path:readonly Vec2[];s:number},most:number):number{
+    const {halfWidth,halfLength}=d.car,p=d.car.pose.position,theirs:Box[]=[];
+    let run=0;
+    for(let i=1;i<planned.path.length;i++){
+      const a=planned.path[i-1]!,b=planned.path[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);run+=l;
+      if(run<planned.s)continue;
+      if(run>planned.s+TURN_SEES)break;
+      if(Math.hypot(b.x-p.x,b.z-p.z)<most+halfLength+6)theirs.push({id:'learner',cx:(a.x+b.x)/2,cz:(a.z+b.z)/2,heading:Math.atan2(b.x-a.x,a.z-b.z),halfW:.9+TURN_CLEAR,halfD:l/2});
+    }
+    const inWay=(k:number)=>{const q=this.bodyAt(d,d.s+k,d.lat);return theirs.some(o=>boxesOverlap({id:d.car.id,cx:q.x,cz:q.z,heading:headingFromDirection(q.dir),halfW:halfWidth,halfD:halfLength},o))};
+    if(!theirs.length||inWay(0))return Infinity;
+    for(let k=.5;k<most;k+=.5)if(inWay(k))return k-.5;
+    return Infinity;
   }
 
   /** Whether it is going round a roundabout, or at the way in to one. */

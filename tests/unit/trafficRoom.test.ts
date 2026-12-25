@@ -89,3 +89,29 @@ it('the gap between two cars is the shortest there is, corner to corner too',()=
   expect(gapBetween(car(0,0),car(2.1,-4.4))).toBeCloseTo(.5,6);
   expect(gapBetween(car(0,0),car(1.5,-1,.4))).toBe(0);
 });
+
+// Durham 2, the A690: its turn begins short of the end of its lane, and it waited there with its nose round in the learner's way.
+it('waits to turn right with its nose out of the way the learner\'s car will go',async()=>{
+  const route=ALL_ROUTES.find(r=>r.id==='durham-2')!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,along=[0];
+  for(let i=1;i<path.length;i++)along.push(along[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
+  const near=path.reduce((best,p,i)=>Math.hypot(p.x-85.1,p.z+1650.8)<Math.hypot(path[best]!.x-85.1,path[best]!.z+1650.8)?i:best,0);
+  const on=(s:number)=>{const i=Math.max(1,along.findIndex(l=>l>=s)),a=path[i-1]!,b=path[i]!,k=(s-along[i-1]!)/(along[i]!-along[i-1]!);return {position:{x:a.x+(b.x-a.x)*k,y:0,z:a.z+(b.z-a.z)*k},heading:Math.atan2(b.x-a.x,a.z-b.z)}};
+  let s=along[near]!-45;
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[...kerb,...routeParking(route)],learner:()=>({pose:on(s),speed:9}),seed:4,ways:()=>[],learnerWay:()=>({path,s}),oncoming:true,careful:true,motorbikes:false,range:180}),inside=traffic as unknown as Inside&{sideRoads:Map<Road,Array<{road:Road;dir:1|-1;along:number}>>};
+  traffic.fixedUpdate(1/60);
+  const d=inside.drivers[0]!,road=inside.location.roads.find(r=>r.id==='a690-8132430')!;
+  // (Its way by chance: until it is the one that turns off there.)
+  let leg:Leg&{rightTurn?:boolean;exit?:{road:Road}};
+  let tries=0;do leg=([1,-1] as const).map(dir=>inside.legOf(road,dir,undefined,'car') as typeof leg).find(l=>l.rightTurn&&l.exit?.road.id==='residential-433169899')??leg!;while(!leg&&++tries<200);
+  expect(leg).toBeDefined();
+  Object.assign(d,{leg,next:null,upcoming:undefined,s:Math.max(0,leg.lengths.at(-1)!-20),lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d);d.car.visible=true;d.car.speed=8;
+  let gap=Infinity;
+  for(let k=0;k<11*60;k++){
+    s+=9/60;traffic.fixedUpdate(1/60);
+    const me=on(s),{pose,halfWidth,halfLength}=d.car;
+    gap=Math.min(gap,gapBetween({x:me.position.x,z:me.position.z,heading:me.heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+  }
+  expect(gap).toBeGreaterThan(.25);
+  // (And goes once it is by.)
+  expect(d.leg===leg).toBe(false);
+},120_000);
