@@ -78,16 +78,17 @@ export function nearShape(kind:TreeKind):TreeShape{
   const card=boughs(s,LEAVES[kind],MODEL[kind],rand);
   if(kind==='conifer'){
     stem(s,[0,0,0],[0,H*.8,0],.16,.05,5);
+    // (No bough smaller than `least`: the thin ones near the top left the stem bare between them.)
     const tiers=8;
     for(let i=0;i<tiers;i++){
-      const y=base+(H-base)*(i+.3)/(tiers+.7),r=R*(1-i/(tiers+1)),n=i<4?5:3;
-      card([0,y,0],[rand()*.2-.1,1,rand()*.2-.1],r*2.1,.75);
+      const y=base+(H-base)*(i+.3)/(tiers+.7),r=R*(1-i/(tiers+1))**.85,n=i<4?5:3,least=1.85-i*.09;
+      card([0,y,0],[rand()*.2-.1,1,rand()*.2-.1],Math.max(r*2.1,least*1.25),.75);
       for(let k=0;k<n;k++){
         const a=(k+rand()*.5)/n*Math.PI*2+i;
-        card([Math.cos(a)*r*.5,y+r*.12,Math.sin(a)*r*.5],[Math.cos(a)*.75,.65,Math.sin(a)*.75],r*1.25,.85+rand()*.2);
+        card([Math.cos(a)*r*.5,y+r*.12,Math.sin(a)*r*.5],[Math.cos(a)*.75,.65,Math.sin(a)*.75],Math.max(r*1.25,least),.85+rand()*.2);
       }
     }
-    for(const [y,size] of [[H-1.35,1.7],[H-.6,1.2]] as const){card([0,y,0],[1,.1,0],size,1);card([0,y,0],[0,.1,1],size,1)}
+    for(const [y,size] of [[H-1.15,.8],[H-.45,.8]] as const){card([0,y,0],[1,.1,0],size,1);card([0,y,0],[0,.1,1],size,1)}
     return s;
   }
   stem(s,[0,0,0],[0,base+half*.9,0],.19,.08,5);
@@ -151,16 +152,36 @@ function greenOf(t:Tree,alone:boolean):V3{
 /** A wood's clumps: no two beside one another as tall or as wide. At its edge (fewer others than EDGE.others within EDGE.reach
  * metres) one in four is left out and one in three is only thicket, so that daylight and stems show and it is no wall. */
 const EDGE={reach:15,others:5};
-export function woodOf(woods:Location['woods']):Tree[]{
-  const cells=new Map<string,Array<{x:number;z:number}>>(),cell=(v:number)=>Math.floor(v/EDGE.reach);
+type Clump={x:number;z:number};
+/** The others within reach of each clump. */
+function neighbours(woods:readonly Clump[]):(w:Clump)=>Clump[]{
+  const cells=new Map<string,Clump[]>(),cell=(v:number)=>Math.floor(v/EDGE.reach);
   for(const w of woods){const k=`${cell(w.x)},${cell(w.z)}`;(cells.get(k)??cells.set(k,[]).get(k)!).push(w)}
+  return w=>{const out:Clump[]=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of cells.get(`${cell(w.x)+i},${cell(w.z)+j}`)??[])if(o!==w&&Math.hypot(o.x-w.x,o.z-w.z)<EDGE.reach)out.push(o);return out};
+}
+export function woodOf(woods:Location['woods']):Tree[]{
+  const near=neighbours(woods);
   return woods.flatMap((w):Tree[]=>{
-    let others=-1;
-    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of cells.get(`${cell(w.x)+i},${cell(w.z)+j}`)??[])if(Math.hypot(o.x-w.x,o.z-w.z)<EDGE.reach)others++;
-    const roll=hash(w.x,w.z,8),edge=others<EDGE.others,low=edge&&roll>.67;
+    const roll=hash(w.x,w.z,8),edge=near(w).length<EDGE.others,low=edge&&roll>.67;
     if(roll<(edge?.25:.05))return [];
     return [{x:w.x,z:w.z,height:low?2.2+hash(w.x,w.z,6)*2.4:w.h*(.74+hash(w.x,w.z,6)*.5),radius:w.r*(low?.62:.8+hash(w.x,w.z,7)*.26),y:-.1}];
   });
+}
+/** A wood of one or two clumps is no wood: three to six trees by themselves stand there, not one giant bush. The woods without
+ * those, and the trees. */
+export function loneTrees(woods:Location['woods']):{woods:Location['woods'];trees:Tree[]}{
+  const near=neighbours(woods),trees:Tree[]=[];
+  const rest=woods.filter(w=>{
+    const by=near(w);
+    if(by.length>1||by.length===1&&near(by[0]!).length>1)return true;
+    const n=(by.length?2:3)+Math.floor(hash(w.x,w.z,9)*(by.length?2:4));
+    for(let k=0;k<n;k++){
+      const a=(k+hash(w.x,w.z,10+k)*.5)/n*Math.PI*2,d=w.r*(.35+hash(w.x,w.z,20+k)*.4),height=w.h*(.62+hash(w.x,w.z,30+k)*.4);
+      trees.push({x:w.x+Math.cos(a)*d,z:w.z+Math.sin(a)*d,height,radius:Math.min(3.4,1+height*.17)*(.85+hash(w.x,w.z,40+k)*.3),y:-.02});
+    }
+    return false;
+  });
+  return {woods:rest,trees};
 }
 /** The greens of a wood: beech and oak, ash, holly and ivy. */
 const WOOD:readonly V3[]=[[1.02,1,.82],[.86,1.02,.86],[.74,.86,.76],[1.12,1.08,.78]];
