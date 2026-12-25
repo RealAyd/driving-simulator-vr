@@ -205,7 +205,7 @@
       }
       if(!best)throw new Error(`no way in: ${JSON.stringify({kerb,target})}`);
       say('parallel park',{kerb:+kerb.toFixed(2),...best,wheel:undefined});
-driver.shot={along:h,at:{x:at.x,z:at.z},back:up?9:7.6,side:up?2.6:3.6,up:up?8.4:4.8,lens:up?50:62,look:{ahead:up?-4.6:-3.6,right:-1.5,up:0}};
+driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:8.4,side:up?2.2:3.4,up:up?8.6:5,lens:up?50:62,look:{ahead:up?-5.6:-4.2,right:up?-2.4:-1.8,up:0}};
       mark('back');
       yield* go(best.length,best.wheel,{speed:creep,back:true,slow:.5});
       mark('parked');

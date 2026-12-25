@@ -24,16 +24,16 @@ async function screens(page,cdp,c,{run,until,drawing,view,scale,size}){
   if(c.hide)await page.addStyleTag({content:`${c.hide}{visibility:hidden!important}`});
   // (Its sound starts with the first tap, as a phone allows: here, just before the film.)
   await run(()=>{window.__clock.hold();document.dispatchEvent(new Event('click',{bubbles:true}))});
-  const step=(sound=true)=>run(async([ms,sound])=>{await window.__clock.step(ms);if(sound)await window.__filmSound.step(ms)},[FRAME,sound]);
+  const step=(sound=true,ms=FRAME)=>run(async([ms,sound])=>{await window.__clock.step(ms);if(sound)await window.__filmSound.step(ms)},[ms,sound]);
   /** One frame of the steps; those left out are gone through without drawing or sound until the next that is filmed. */
   const next=async what=>{
     let skipped=0;
-    for(const end=Date.now()+300000;;skipped++){
+    for(let end=Date.now()+150000;;skipped++){
       const now=await run(()=>window.__hand.frame());
-      if(now!=='skip'){if(skipped){await drawing(true);for(let i=0;i<2;i++)await step(false)}return now}
+      if(now!=='skip'&&now!=='fast'){if(skipped){await drawing(true);for(let i=0;i<2;i++)await step(false)}return now}
       if(Date.now()>end)throw new Error(`waited too long for ${await run(()=>window.__hand.missing)} (${what})`);
       if(!skipped)await drawing(false);
-      await step(false);await sleep(4);
+      await step(false,now==='fast'?100:FRAME);if(now==='skip')await sleep(4);else end=Date.now()+150000;
     }
   };
   if(c.before){await run(s=>window.__hand.begin(s),c.before);while(await next('before the film')!=='over')await step()}

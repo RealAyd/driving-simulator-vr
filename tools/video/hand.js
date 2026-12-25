@@ -75,7 +75,7 @@
       if(s.mark)hand.marks[s.mark]=hand.frames*DT;
       if(s.do)new Function(s.do)();
       // (Not filmed: the app's own time runs on until it is so.)
-      if(s.until){const so=new Function(`return ${s.until}`);hand.missing=s.until;while(!so())yield 'skip';hand.missing=null}
+      if(s.until){const so=new Function(`return ${s.until}`);hand.missing=s.until;while(!so())yield s.fast?'fast':'skip';hand.missing=null}
       if(s.watch){const so=new Function(`return ${s.watch}`);for(let t=0;t<(s.most??20)&&!so();t+=DT)yield}
       if(s.tap)yield* tap(s.tap,s.at);
       if(s.type!==undefined)yield* type(s.type,s.into,s.each);
@@ -86,13 +86,13 @@
   };
   Object.assign(hand,{
     begin(list){steps=run(list);hand.frames=0;hand.marks={}},
-    /** One frame of the steps: "skip" (time to be moved on, but not filmed), "on", or "over" once all are done. */
+    /** One frame of the steps: "skip" (time to be moved on, but not filmed; "fast": by a tenth of a second), "on", or "over" once all are done. */
     frame(){
       if(!steps)return 'over';
       const {done,value}=steps.next();
       if(done){steps=null;return 'over'}
-      if(value!=='skip')hand.frames++;
-      return value==='skip'?'skip':'on';
+      if(!value)hand.frames++;
+      return value??'on';
     }
   });
   Object.defineProperty(window,'__hand',{value:hand});
