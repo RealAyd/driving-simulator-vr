@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the industrial estate road, at the edge of Yetholm Road.'}},
   'jedburgh-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-411.6,351.0)},when:{actor:'jedburgh-mini-car',at:p(-445.8,322.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'square-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-562.3,-190.3)},when:{actor:'square-right-car',at:p(-587.2,-241.6)},frame:{yaw:-10,pitch:40,shift:-4},
+  'square-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-569.1,-203.6)},when:{actor:'square-right-car',at:p(-587.2,-241.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into The Square.'}},
   'rose-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-327.5,-309.9)},when:{actor:'rose-lane-mini-car',at:p(-297.9,-307.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -49,7 +49,7 @@ export const KELSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Kelso: Kelso Bridge and Hunter\'s Bridge: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-74.1,z:696.6,headingDeg:228},
   through:pts([[-214.3,731.3],[-339.3,459.6],[-531.3,83.9],[-482,-63.1],[-480.3,-282.4],[-350.5,-309],[-194.7,-388.2],[126.6,-345.3],[241.5,-30],[88,357.4],[-121.2,538.5],[-209,738.1],[-129.4,740.8]]),
-  shifts:[{from:p(-647.1,307.0),to:p(-654.3,283.0),left:.5}],
+  shifts:[{from:p(-653.7,268.0),to:p(-649.0,243.6),left:0.5},{from:p(-565.5,-196.4),to:p(-569.1,-203.6),left:0.6}],
   actors:[
     {id:'yetholm-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(YETHOLM_RIGHT_CAR)},
     {id:'jedburgh-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(JEDBURGH_MINI_CAR)},
@@ -136,7 +136,7 @@ export const KELSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-393.4,372.0)},frame:{yaw:0,pitch:22},state:'On Station Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-411.6,351.0)},when:{actor:'jedburgh-mini-car',at:p(-445.8,322.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-411.6,351.0)},when:{actor:'jedburgh-mini-car',at:p(-419.8,347.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-411.6,351.0)},when:{actor:'jedburgh-mini-car',at:p(-431.7,353.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -164,13 +164,13 @@ export const KELSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The grey car was coming towards you and turning right at the mini-roundabout, across your way. Give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
               message:'Edging out put the car in the grey car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming round from your right was close.'
+          explain:'Give way: the grey car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -194,14 +194,14 @@ export const KELSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'the road by the river, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-620.9,340.5),
-      starts:[{actor:'cyclist',at:p(-620.9,340.5),delay:0}],
-      endAt:p(-654.3,283.0),
+      instructAt:p(-640.0,319.9),
+      starts:[{actor:'cyclist',at:p(-640.0,319.9),delay:0}],
+      endAt:p(-649.0,243.6),
       selfCancel:false,
-      quiet:[{x:-654,z:283,radius:36}],
+      quiet:[{x:-649,z:244,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-647.1,307.0)},frame:{yaw:-15,pitch:28},state:'On the road by the river.'},
-        stopped:{pause:{kind:'stop',at:p(-654.3,283.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-653.7,268.0)},frame:{yaw:-15,pitch:28},state:'On the road by the river.'},
+        stopped:{pause:{kind:'stop',at:p(-649.0,243.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -250,15 +250,15 @@ export const KELSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'the road by the river, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-654.3,283.0),
-      starts:[{actor:'cyclist',at:p(-620.9,340.5),delay:0}],
-      endAt:p(-650.5,248.3),
-      quietUntil:p(-636.8,210.8),
-      quiet:[{x:-654,z:283,radius:42}],
+      instructAt:p(-649.0,243.6),
+      starts:[{actor:'cyclist',at:p(-640.0,319.9),delay:0}],
+      endAt:p(-636.8,210.8),
+      quietUntil:p(-616.3,182.1),
+      quiet:[{x:-649,z:244,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-654.3,283.0)},when:{actor:'cyclist',at:p(-647.3,303.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-649.0,243.6)},when:{actor:'cyclist',at:p(-652.2,264.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-654.3,283.0)},when:{actor:'cyclist',at:p(-650.4,248.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-649.0,243.6)},when:{actor:'cyclist',at:p(-636.8,210.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -305,12 +305,12 @@ export const KELSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-514.2,-111.3),
       starts:[{actor:'square-right-car',at:p(-514.2,-111.3),delay:0}],
       endAt:p(-549.5,-232.4),
-      quiet:[{x:-562,z:-190,radius:14},{x:-587,z:-242,radius:22},{x:-514,z:-111,radius:16}],
+      quiet:[{x:-569,z:-204,radius:14},{x:-587,z:-242,radius:22},{x:-514,z:-111,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-550.0,-169.6)},frame:{yaw:0,pitch:20},state:'On Bridge Street.'},
-        centre:{pause:{kind:'stop',at:p(-562.3,-190.3)},when:{actor:'square-right-car',at:p(-587.2,-241.6)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-569.1,-203.6)},when:{actor:'square-right-car',at:p(-587.2,-241.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into The Square.'},
-        clear:{pause:{kind:'stop',at:p(-562.3,-190.3)},when:{actor:'square-right-car',at:p(-548.4,-173.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-569.1,-203.6)},when:{actor:'square-right-car',at:p(-558.8,-191.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -334,13 +334,13 @@ export const KELSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The blue car was coming along Bridge Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The blue car was coming towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the blue car coming along Bridge Street towards you has priority over you turning right.'
+          explain:'Wait: the blue car coming towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -398,13 +398,13 @@ export const KELSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The red car was coming towards you and turning right at the mini-roundabout, across your way. Give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
               message:'Edging out put the car in the red car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming round from your right was close.'
+          explain:'Give way: the red car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

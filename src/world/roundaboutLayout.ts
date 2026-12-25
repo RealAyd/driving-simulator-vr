@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {pointAtAlong,roadHalfWidth} from './roadGeometry';
+import {onOtherCarriageway,pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {toLine} from './roadParts';
 import {roundaboutRings,type Ring} from './roundabouts';
 
@@ -34,6 +34,8 @@ export interface RoundaboutLayout{islands:Island[];splitters:Splitter[];bollards
 const length=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
 /** A splitter's length, and the most it narrows each lane to (a car's half-width and a margin from the lane's middle). */
 const SPLITTER_LENGTH=14,LANE_KEEP=.9+.35;
+/** A bollard at an island's nose stands at least this far from every carriageway (metres). */
+const NOSE_ROOM=.4;
 
 /** The ring's centreline in order round it (its pieces end to start). */
 function ringLine(ring:Ring):Vec2[]{
@@ -136,8 +138,10 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
           if(!q||qd>18||(q.x-a.x)*lx+(q.z-a.z)*lz>=0)continue;
           const gap=qd-(roadHalfWidth(into)+roadHalfWidth(away));
           if(gap<1.2)continue;
-          const k=roadHalfWidth(into)+gap/2;
-          nose={at:{x:a.x+(q.x-a.x)/qd*k,z:a.z+(q.z-a.z)/qd*k},travel};
+          const k=roadHalfWidth(into)+gap/2,at={x:a.x+(q.x-a.x)/qd*k,z:a.z+(q.z-a.z)/qd*k};
+          // (On the island: where the way out is that of another arm, what lies between the two is the ring itself, or a third road.)
+          if(onOtherCarriageway(location,at.x,at.z,'',NOSE_ROOM))continue;
+          nose={at,travel};
           break;
         }
       }

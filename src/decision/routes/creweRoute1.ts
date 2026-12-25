@@ -19,7 +19,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
   briefing:'Crewe, Nantwich Road and Edleston Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:65.72,z:159.49,headingDeg:268},
   through:[p(-71,163),p(-128,300),p(-3,368),p(169,233),p(145,-182),p(128,-475),p(-122,-440),p(-149,-224),p(-107,-10),p(9,128),p(30,160)],
-  shifts:[{from:p(224,-478.8),to:p(232.5,-453.1),left:0.5},{from:p(-28.3,-15),to:p(-4.3,-15),left:0.4},{from:p(-126.8,-399.8),to:p(-130.2,-375),left:0.5}],
+  shifts:[{from:p(224,-478.8),to:p(230,-476),left:-0.4},{from:p(224,-478.8),to:p(232.5,-453.1),left:0.5},{from:p(-28.3,-15),to:p(-4.3,-15),left:0.4},{from:p(-126.8,-399.8),to:p(-130.2,-375),left:0.5}],
   actors:[
     {id:'walthall-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(WALTHALL_LEFT_CAR)},
     {id:'nantwich-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(NANTWICH_LEFT_CAR)},

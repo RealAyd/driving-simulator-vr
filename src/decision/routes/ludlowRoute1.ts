@@ -296,14 +296,14 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Temeside, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-440.0,89.4),
-      starts:[{actor:'temeside-pedestrian',at:p(-440.0,89.4),delay:0}],
+      instructAt:p(-450.0,88.8),
+      starts:[{actor:'temeside-pedestrian',at:p(-450.0,88.8),delay:0}],
       endAt:p(-345.2,113.7),
-      quiet:[{x:-558,z:87,radius:30},{x:-379,z:99,radius:26}],
+      quiet:[{x:-558,z:87,radius:30},{x:-389,z:97,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-428.1,90.5)},when:{actor:'temeside-pedestrian',at:p(-378.4,97.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-438.1,90.1)},when:{actor:'temeside-pedestrian',at:p(-388.2,93.9)},frame:{yaw:0,pitch:28},
           state:'On Temeside.'},
-        held:{pause:{kind:'stop',at:p(-394.4,94.5)},when:{actor:'temeside-pedestrian',at:p(-380.6,103.7)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-404.4,93.7)},when:{actor:'temeside-pedestrian',at:p(-389.9,100.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

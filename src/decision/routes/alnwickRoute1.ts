@@ -49,7 +49,7 @@ export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Alnwick: Bondgate Without and Green Batt: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:15.1,z:-51.9,headingDeg:178},
   through:pts([[16,-35],[19,-3],[80,-23],[141,-64],[285,66],[572,249],[874,401],[1006,394],[969,324],[1006,352],[874,401],[572,249],[285,66],[141,-64],[45,-131],[-86,-140],[-177,-107],[-211,-89],[-261,-59],[-275,-10],[-195,27],[-75,20],[8,25],[-53,20],[-195,27],[-275,-10],[-261,-59],[-211,-89],[-177,-107],[-142,-123],[-101,-45],[-36,20],[19,-3],[15,-45]]),
-  shifts:[{from:p(35.2,26.5),to:p(42.2,9.3),left:-0.7},{from:p(-92.7,16.9),to:p(-91.2,18.1),left:-0.2},{from:p(18.0,11.1),to:p(19.4,9.2),left:-0.35},{from:p(527.6,223.5),to:p(505.4,212.0),left:0.5}],
+  shifts:[{from:p(35.2,26.5),to:p(42.2,9.3),left:-0.7},{from:p(-92.7,16.9),to:p(-91.2,18.1),left:-0.2},{from:p(18.0,11.1),to:p(19.4,9.2),left:-0.35},{from:p(527.6,223.5),to:p(505.4,212.0),left:0.5},{from:p(996.5,418.1),to:p(1003.7,412.6),left:-0.5}],
   actors:[
     {id:'hotspur-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HOTSPUR_LEFT_CAR)},
     {id:'bondgate-without-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BONDGATE_WITHOUT_ZEBRA_PEDESTRIAN)},
