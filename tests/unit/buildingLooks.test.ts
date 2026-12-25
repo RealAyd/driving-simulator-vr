@@ -662,7 +662,9 @@ describe('yards, woods and long rows, on real places',()=>{
   /** How far a point is from the middle of the nearest road. */
   const fromRoad=(l:Awaited<ReturnType<typeof served>>,p:Vec2)=>Math.min(...l.roads.map(r=>sampleRoad(r,p.x,p.z).distance));
   for(const scene of ['basildon-route-1','telford-route-1','worcester-route-1'])it(`${scene}: an estate has verges with ways in, not one sheet of tarmac`,async()=>{
-    const l=await served(scene),out=layoutTownscape(l)!,verges=out.ground!.map(g=>g.polygon),count=(kind:string)=>out.pads.filter(p=>p.kind===kind).length;
+    // (Its roundabouts laid first, as the app does: finishPlace.)
+    const l=await served(scene);prepareRoundabouts(l);
+    const out=layoutTownscape(l)!,verges=out.ground!.map(g=>g.polygon),count=(kind:string)=>out.pads.filter(p=>p.kind===kind).length;
     expect(verges.length).toBeGreaterThan(300);expect(out.ground!.every(g=>g.kind==='verge')).toBe(true);
     for(const kind of ['kerb','patch','concrete','joint','line'])expect(count(kind),kind).toBeGreaterThan(5);
     // On the yard and on nothing else: no road, no pavement, no building; and no car parked on the grass.

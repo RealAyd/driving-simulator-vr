@@ -312,6 +312,9 @@ const AT_LINE=1.2,SHORT_FOR=8,SHORT_STAND=3;
  * long as it drives now (seconds), its middle this near the way (metres; of one longer than a car, the length of it), at more than this angle
  * to it (radians). */
 const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=Math.PI/5;
+/** Nor with one facing the car out on its half of the road, coming or standing, this far along its way (metres): less than this between
+ * its side and the middle of the car's way. */
+const OUT_TO=24,OUT_ROOM=1.2;
 /** Traffic going away from the car and this far from it (metres) has driven off. */
 const DRIVEN_OFF=14;
 /** Why everyday traffic stands at a line of its own (Traffic.reasons). */
@@ -1027,12 +1030,15 @@ export class DecisionRunner{
     // (Coming round a roundabout from the right, whichever way out it takes: nobody at the line can tell.)
     const all=(this.scene.traffic?.()??[]).map(({goingBy:_,...q})=>q);
     if((this.scene.junctions?.()??[]).some(j=>j.ring&&Math.hypot(car.x-j.x,car.z-j.z)<j.radius+AT_RING&&ringGiveWay(j.ring,d=>this.assist.pointAt(s+d),{x:car.x,z:car.z,halfLength:HALF_LENGTH},all,id=>(this.standing.get(id)??0)>=STANDING_WAITS)))return true;
-    for(let d=ACROSS_FROM;d<=ACROSS_TO&&s+d<this.assist.length;d+=1){const p=this.assist.pointAt(s+d),q=this.assist.pointAt(s+d+1);way.push({x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,p.z-q.z)})}
+    const far:typeof way=[];
+    for(let d=ACROSS_FROM;d<=OUT_TO&&s+d<this.assist.length;d+=1){const p=this.assist.pointAt(s+d),q=this.assist.pointAt(s+d+1);far.push({x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,p.z-q.z)});if(d<=ACROSS_TO)way.push(far.at(-1)!)}
     return all.some(q=>{
+      // (Out round a cyclist at the mouth the car turns into, with nowhere to pull in: "Warley Hill was clear", Brentwood 1.)
+      const fx=Math.sin(q.heading),fz=-Math.cos(q.heading),half=q.halfLength??HALF_LENGTH,longer=Math.max(0,half-HALF_LENGTH);
+      if(far.some(p=>{const on=Math.max(-half,Math.min(half,(p.x-q.x)*fx+(p.z-q.z)*fz));return Math.cos(q.heading-p.heading)<-.8&&Math.hypot(q.x+fx*on-p.x,q.z+fz*on-p.z)<(q.halfWidth??.95)+OUT_ROOM}))return true;
       if(q.speed<CLEARING_SPEED)return false;
-      // (All of it, from tail to nose: a bus whose middle had passed, half of it still across the car's way. Grantham 4, "the way was clear".)
-      const fx=Math.sin(q.heading),fz=-Math.cos(q.heading),longer=Math.max(0,(q.halfLength??HALF_LENGTH)-HALF_LENGTH);
-      // (Turning, or about to: along its own way. Straight on from its heading, one turning in across the car's nose was missed: Enfield
+      // (All of it, from tail to nose: a bus whose middle had passed, half of it still across the car's way. Grantham 4, "the way was clear".
+      // Turning, or about to: along its own way. Straight on from its heading, one turning in across the car's nose was missed: Enfield
       // Innova 2, Queen's Drive.)
       const turns=this.scene.trafficWay?.(q.id)??[],reach=longer+q.speed*ACROSS_SECONDS;
       for(let i=1,on=0;i<turns.length;i++){
@@ -1548,7 +1554,7 @@ export class DecisionRunner{
       const leading=!!p&&!!q&&(q.x-p.x)*(next.x-at.x)+(q.z-p.z)*(next.z-at.z)>.7*Math.hypot(q.x-p.x,q.z-p.z)*Math.hypot(next.x-at.x,next.z-at.z);
       if(to!==null&&a.present!==false&&!leading)return {at,meets:on(a.travelled+to),...seen};
       // (Still to come by, its way clear of the car's, so that there is no reason to wait for it: the answer speaks of it, so it is shown.)
-      if(to===null&&id===place.when?.actor&&a.present!==false&&!c.passed&&this.firstAsked(c,id)&&this.isAhead(at,next,ahead[0]!))return {at,...seen};
+      if(to===null&&id===place.when?.actor&&a.present!==false&&!c.passed&&this.firstAsked(c,id)&&ahead.length>0&&this.isAhead(at,next,ahead[0]!))return {at,...seen};
       const met=metresToMeet(ahead.slice(0,GONE_REACH),a.path,0)??metresToMeet(ahead,a.path,0);
       if(met===null)continue;
       return {at:on(Math.max(0,met-(def.kind==='pedestrian'?2:COMES_FROM))),meets:on(met),...seen,gone:true};
