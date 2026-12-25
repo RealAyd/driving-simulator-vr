@@ -49,6 +49,8 @@ export interface PlanOptions{
   forced?:Array<{road:Road;dir:1|-1}>;
   /** How much a lesson wants a junction and way through it (0: no preference): taken more often. */
   prefer?:(j:JunctionChoice)=>number;
+  /** Into a street again rather than end the route short (a mock test in a small area). */
+  again?:boolean;
 }
 export interface Route{steps:RouteStep[];legs:RouteLeg[];length:number}
 
@@ -215,7 +217,19 @@ export class RoadNetwork{
         const lastSide=!deadEnd?undefined:[...sides].reverse().find(d=>this.leadsOn(d.options[0]!))
           ??sides.filter(d=>this.reach(d.options[0]!)>furthest(end!.options)+50).sort((a,b)=>this.reach(b.options[0]!)-this.reach(a.options[0]!))[0];
         let taken:{d:Decision;o:Option}|null=null;
-        for(const d of ds){
+        // Again and again if need be: any way off this road from which one can drive on for ever (where none can, the furthest), the
+        // least driven of them.
+        if(options.again&&!options.forced?.length){
+          const ways=ds.flatMap(d=>d.options.map(o=>({d,o}))),forEver=ways.filter(w=>this.goesOn(w.o));
+          // (A side road straight after the last turn leaves no time to signal: only where no other goes on.)
+          const later=forEver.filter(w=>w.d.kind==='end'||Math.abs(w.d.along-pos.along)>35),on=later.length?later:forEver;
+          const far=Math.max(0,...ways.map(w=>this.reach(w.o))),may=on.length?on:ways.filter(w=>this.reach(w.o)>=Math.max(MIN_ONWARD,far*.8));
+          const count=(w:{o:Option})=>uses(w.o.road)+(key(w.o.road)!==key(pos.road)&&entered.slice(-RECENT).includes(key(w.o.road))?1:0);
+          const least=Math.min(...may.map(count)),few=may.filter(w=>count(w)===least);
+          taken=few[Math.floor(rand()*few.length)]??null;
+          if(!taken){ok=steps.length>0;break}
+        }
+        if(!taken)for(const d of ds){
           // On the way to a junction the lesson needs: the roads given, in order.
           const next=forced[0];
           if(next){
@@ -552,6 +566,18 @@ export class RoadNetwork{
     return !end||end.options.some(o=>this.leadsOn(o))?Infinity:Math.abs(end.along-pos.along);
   }
 
+  /** Whether one can drive on for ever from an option: some way on from it comes round to where it has been. */
+  private goesOn(o:Option):boolean{
+    if(!this.endless){
+      // (All the places a route can be, less those with no way on, again and again: what is left leads into a loop.)
+      const ways=this.ways(),on=new Set(ways.keys());
+      for(let fewer=true;fewer;){fewer=false;for(const k of on)if(!ways.get(k)!.some(([,next])=>next!==null&&on.has(next))){on.delete(k);fewer=true}}
+      this.endless=on;
+    }
+    return this.endless.has(this.stateKey(o.road,o.dir,o.from));
+  }
+  private endless:ReadonlySet<string>|null=null;
+
   /**
    * Whether driving on along an option leads on: at least LEADS_ON metres more driving are possible from it, however
    * many junctions later, without a dead end or the edge of the area (a road whose every way on soon ends in one
@@ -627,9 +653,11 @@ export class RoadNetwork{
    * Every place a route can be (a road, a direction, where it joined it), all of them reached from any road's start,
    * and how far one can drive on from each (worked out again until nothing changes; capped, so it settles).
    */
-  private reaches():Map<string,number>{
-    if(this.reachOf)return this.reachOf;
-    const states=new Map<string,RoadPos>();
+  private readonly states=new Map<string,RoadPos>();
+  /** Each place's ways on: [metres to the junction, the place it leads to (none: just the road to its end)]. */
+  private ways():Map<string,Array<[number,string|null]>>{
+    if(this.waysOn)return this.waysOn;
+    const states=this.states;
     const queue:RoadPos[]=this.location.roads.flatMap(r=>[{road:r,dir:1 as const,along:0},...(r.oneway?[]:[{road:r,dir:-1 as const,along:len(r)}])]);
     for(const p of queue)states.set(this.stateKey(p.road,p.dir,p.along),p);
     while(queue.length){
@@ -639,12 +667,18 @@ export class RoadNetwork{
         if(!states.has(k)){const p={road:o.road,dir:o.dir,along:o.from};states.set(k,p);queue.push(p)}
       }
     }
-    // Each place's ways on: [metres to the junction, the place it leads to (none: just the road to its end)].
     const ways=new Map<string,Array<[number,string|null]>>();
     for(const [k,p] of states)ways.set(k,this.decisions(p).flatMap(d=>{
       const to=Math.abs(d.along-p.along);
       return [[to,null] as [number,string|null],...d.options.map(o=>[to,this.stateKey(o.road,o.dir,o.from)] as [number,string|null])];
     }));
+    return this.waysOn=ways;
+  }
+  private waysOn:Map<string,Array<[number,string|null]>>|null=null;
+  /** How far one can drive on from each place. */
+  private reaches():Map<string,number>{
+    if(this.reachOf)return this.reachOf;
+    const ways=this.ways(),states=this.states;
     // The longest way on without driving any road twice (round a small loop at the end of a cul-de-sac for ever
     // leads nowhere), up to LEADS_ON: searched way by way, stopping as soon as one goes that far.
     const reach=new Map<string,number>();

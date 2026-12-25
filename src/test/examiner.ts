@@ -1,6 +1,7 @@
 import type {EventSink,Seconds,SimModule} from '../contracts';
 import {RoadNetwork,type RoadPos,type Route,type RouteLeg,type RouteStep} from './route';
 import {stopPlace} from './pullUp';
+import {pointAtAlong} from '../world/roadGeometry';
 import {isTellMeAnswer,type ShowMeQuestion,type TellMeQuestion} from './vehicleChecks';
 import {Manoeuvre,isBayPark,type ManoeuvreFault,type ManoeuvreInput,type ManoeuvreKind} from './manoeuvres';
 
@@ -32,12 +33,57 @@ export interface ExaminerListener{
   manoeuvreDone?(kind:ManoeuvreKind,faults:readonly ManoeuvreFault[],notes:readonly string[]):void;
 }
 
-/** Preview and examiner must make the same choice on roads with few turns. */
+/** So many routes are looked at for a mock test (a small area has few good ones); one that scores this near its length is taken. */
+const TRIES=24,GOOD=.9;
+/** Metres driven for the first time count whole, the second time this much; more often than that, against the route. */
+const SECOND=.4,MORE=-.5,PIECE=10;
+/** After the last direction the road carries on at least this far with no turn (metres): room to be asked to pull up, and to do it.
+ * Without it a route counts this much less; so far on the way is planned. */
+const PULL_UP_ROOM=190,NO_ROOM=400,ONWARD=320;
+
+/**
+ * A mock test's way: the longest of several with the least driven again, ending where there is road enough to pull up. Preview and
+ * examiner must make the same choice, so all of it goes by the seed.
+ */
 export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number):Route{
-  const route=net.plan(pos,length,seed);
-  return route.steps.length<length/600
-    ?net.planFor(pos,length,seed,r=>r.steps.length+r.length/length,8):route;
+  let best:Route|null=null,most=-Infinity;
+  for(let k=0;k<TRIES;k++){
+    // (The usual mix first, no street again: in most towns that is a whole test.)
+    const {route,score}=ended(net,net.plan(pos,length+NO_ROOM,seed+k*7919,k<4?{}:{again:true}));
+    if(score>most){best=route;most=score}
+    if(most>=length*GOOD)break;
+  }
+  return best??net.plan(pos,length,seed);
 }
+/** A route up to where it is best ended, and what it is worth (metres). */
+function ended(net:RoadNetwork,route:Route):{route:Route;score:number}{
+  const driven=new Map<string,number>(),worth:number[]=[],ends:number[]=[];
+  let sum=0,so=0;
+  for(const l of route.legs){
+    const from=Math.min(l.from,l.to),to=Math.max(l.from,l.to);
+    for(let p=Math.floor(from/PIECE);p*PIECE<to;p++){
+      const key=`${l.road.id}|${p}`,n=driven.get(key)??0,m=Math.min(to,(p+1)*PIECE)-Math.max(from,p*PIECE);
+      driven.set(key,n+1);sum+=m*(n===0?1:n===1?SECOND:MORE);
+    }
+    ends.push(so+=to-from);worth.push(sum);
+  }
+  let best:{route:Route;score:number}={route,score:route.length>0?-NO_ROOM:-Infinity};
+  route.steps.forEach((s,i)=>{
+    const leg=ends.findIndex(e=>Math.abs(e-s.distance)<.5),next=route.legs[leg+1];
+    if(leg<0||!next)return;
+    const {legs}=net.wayAhead({road:next.road,dir:next.dir,along:next.from},null,ONWARD);
+    let room=0;
+    for(const [k,l] of legs.entries()){if(k>0&&turned(legs[k-1]!,l)>.6)break;room+=Math.abs(l.to-l.from)}
+    const score=worth[leg]!-(room<PULL_UP_ROOM?NO_ROOM:0);
+    if(score>best.score)best={route:{steps:route.steps.slice(0,i+1),legs:[...route.legs.slice(0,leg+1),...legs],length:s.distance},score};
+  });
+  return best;
+}
+/** How much the way turns from one leg to the next (radians). */
+const turned=(a:RouteLeg,b:RouteLeg)=>{
+  const p=pointAtAlong(a.road,a.to).direction,q=pointAtAlong(b.road,b.from).direction,d=(p.x*q.x+p.z*q.z)*a.dir*b.dir;
+  return Math.acos(Math.max(-1,Math.min(1,d)));
+};
 
 export const TELL_ME_INTRO='Before we start, I\'m going to ask you a vehicle safety question.';
 export const BRIEFING='This is your mock driving test. Please follow the road ahead, unless traffic signs direct you otherwise or I ask you to turn. I\'ll give you directions in good time. Move off when you\'re ready.';
