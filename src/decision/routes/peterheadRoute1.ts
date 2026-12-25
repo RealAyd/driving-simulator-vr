@@ -47,7 +47,7 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Peterhead: Peterhead Bypass and South Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-11.9,z:-31.3,headingDeg:50},
   through:pts([[29,-37],[47,31],[-8,64],[-94,49],[-281,15],[-631,-41],[-948,-194],[-1168,-469],[-1248,-812],[-1293,-1164],[-1302,-1343],[-1173,-1424],[-1107,-1592],[-897,-1655],[-518,-1689],[-268,-1725],[-257,-1690],[-233,-1612],[-207,-1503],[-190,-1402],[-167,-1268],[-145,-1148],[-131,-1065],[-102,-1029],[-50,-1036],[40,-1047],[187,-1075],[174,-1188],[193,-1215],[216,-1196],[226,-1129],[264,-1074],[244,-1038],[236,-990],[310,-834],[465,-559],[535,-263],[222,-139],[4,-45]]),
-  shifts:[{from:p(-123.0,-1029.6),to:p(-121.6,-1028.3),left:-0.2},{from:p(10.7,-47.5),to:p(8.7,-47.2),left:-0.2},{from:p(-214.5,-1550.5),to:p(-209.3,-1526.1),left:0.5}],
+  shifts:[{from:p(-123.0,-1029.6),to:p(-121.6,-1028.3),left:-0.2},{from:p(10.7,-47.5),to:p(8.7,-47.2),left:-0.2},{from:p(-214.5,-1550.5),to:p(-209.3,-1526.1),left:0.5},{from:p(-267.4,-1748.7),to:p(-271.5,-1741.3),left:-0.6}],
   actors:[
     {id:'south-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SOUTH_RIGHT_CAR)},
     {id:'kinmundy-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(KINMUNDY_ROUNDABOUT_CAR)},

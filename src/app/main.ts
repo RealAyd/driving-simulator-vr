@@ -30,7 +30,7 @@ import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
 import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
-import {closeRoadEnds,ROAD_END_ID} from '../world/roadEnds';
+import {closeRoadEnds,edgeStrips,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
@@ -124,7 +124,7 @@ import {buildWorld} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
 import {kerbClear} from '../decision/kerbClear';
-import {gatherRound} from '../decision/gather';
+import {gatherRound,waysOf} from '../decision/gather';
 import {settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
@@ -534,7 +534,8 @@ export async function boot():Promise<void>{
     // (a small street is all near: nothing changes there); the roads themselves only in a large area.
     const near=!terrain,start=spawnOf(place).position;
     scenery=world.roads?[world.roads]:[];
-    streets=layout||vans.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
+    const edges=edgeStrips(place);
+    streets=layout||vans.length>0||edges.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{edges,houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
     if(place.areas.length)scenery.push(layAreas(scene,place.areas,world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
     const woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
@@ -2847,10 +2848,10 @@ export async function boot():Promise<void>{
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         if(!request.scene)choosePassing(l);
         prepareRoundabouts(l);centralReservations(l);
-        // Streets from map data (not a scene built for a decision route, which is as its route was checked): a road
-        // that just ends is closed off with a hedge.
-        if(!request.scene)closeRoadEnds(l);
-        else{l.kerbClear=kerbClear(request.scene);const g=gatherRound(await onScene!);if(g)l.gather=g}
+        // A road that just ends is closed off, but where a route of the scene goes on.
+        const routes=onScene?await onScene:[];
+        if(request.scene){l.kerbClear=kerbClear(request.scene);const g=gatherRound(routes);if(g)l.gather=g}
+        closeRoadEnds(l,waysOf(routes),b.sea?.land);
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
@@ -3840,12 +3841,12 @@ export async function boot():Promise<void>{
     if((edgeTimer-=dt)<=0){
       edgeTimer=.5;
       const {x,z}=vehicle.state.position;
-      const barrier=session.state==='running'?place.blocks.find(b=>b.id.startsWith('edge-barrier')&&!b.id.startsWith('edge-barrier-hedge')&&Math.hypot(b.position.x-x,b.position.z-z)<35):undefined;
+      const barrier=session.state==='running'?place.blocks.find(b=>b.id.startsWith('edge-barrier')&&!b.id.startsWith('edge-barrier-hedge')&&!b.id.startsWith(ROAD_END_ID)&&Math.hypot(b.position.x-x,b.position.z-z)<35):undefined;
       // (Or the assisted steering's way ahead only ends, with no route to follow: the car is being stopped before the end.)
       const ending=session.state==='running'&&steeringNow()==='assist'&&(endWatch()?.roomToEnd(vehicle.pose)??Infinity)<35;
-      const near=!!barrier||ending;
-      // A road closed off inside the area (a cul-de-sac, a street the map data stops on) is not the area's edge.
-      if(near&&!edgeWarned)hud.setTask(barrier&&!barrier.id.startsWith(ROAD_END_ID)?'End of the mapped area ahead. Turn round, or tap R to reverse.':'Road ends ahead');
+      // (A road closed off inside the area, a cul-de-sac, is not the area's edge; a route knows its way past them.)
+      const near=!!barrier||ending||session.state==='running'&&!decision&&roadEndAhead(place,vehicle.state.position,vehicle.pose.heading,35);
+      if(near&&!edgeWarned)hud.setTask(barrier?'End of the mapped area ahead. Turn round, or tap R to reverse.':'Road ends ahead');
       edgeWarned=near;
     }
     // Location label: the street the car is on (a few times a second; the DOM only changes with the street).
