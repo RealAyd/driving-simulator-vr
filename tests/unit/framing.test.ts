@@ -83,6 +83,12 @@ describe('the picture at a question',()=>{
     const shot=frameQuestion(frame,s(true),free,l,[van])!;
     expect(standsBetween(eye,lamp,[van])).toBe(true);
     expect(standsBetween(shotEye(shot),lamp,[van])).toBe(false);expect(sees(shot,lamp,free,l)).not.toBeNull();
+    // (From its front: from beside it, only its back was in the picture. Uxbridge 2, the test centre.)
+    const beside={at:{x:-2.6,z:-5},up:[2.1,3.05] as const,also:[{x:-2.6,z:-5,y:2.6,told:true}]},e=shotEye(frameQuestion({yaw:75,pitch:52,shift:-6},beside,free,l)!);
+    expect(e.z+5).toBeGreaterThan(.3*Math.hypot(e.x+2.6,e.z+5)-1e-6);
+    // (And what can be left out of the picture is, before it.)
+    const post={...van,out:'lamp-1',thin:true,halfWidth:.2,halfDepth:.2,small:false};
+    expect(leaveOut({...frameQuestion(frame,s(false),free,l)!},s(true),free,l,[post]).has('lamp-1')).toBe(true);
   });
 
   it('keeps a lamp post right at the camera out of the picture, though it covers nobody (Tilbury 1, the mini-roundabout: a bar from top to bottom)',()=>{

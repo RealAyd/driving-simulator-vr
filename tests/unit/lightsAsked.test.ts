@@ -19,6 +19,9 @@ describe('the lights a question is about',()=>{
     ['northwich-1','winnington-lane-lights','the same'],
     ['southampton-maybush-1','romsey-crossing','the line of the way back was nearer; asked 78 m off'],
     ['hinckley-1','brookside-lights','the car stood at a line half a kilometre on'],
+    ['portsmouth-1','western-road-lights','its point 31 m past the line'],
+    ['guildford-1','moorfield-lights','the line moved back from where the map had it'],
+    ['birmingham-kingstanding-4','kingstanding-lights','a line inside the junction was nearer its point'],
     ['grantham-somerby-3','barrowby-crossing','asked 86 m off']
   ])('%s, %s: the line the car comes to (%s)',async(id,scenario)=>{
     const {off,from}=await asked(id,scenario);

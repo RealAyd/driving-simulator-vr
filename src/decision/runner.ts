@@ -1547,7 +1547,7 @@ export class DecisionRunner{
       if(met===null)continue;
       return {at:on(Math.max(0,met-(def.kind==='pedestrian'?2:COMES_FROM))),meets:on(met),...seen,gone:true};
     }
-    return this.focus(c,s,way,into,light);
+    return this.focus(c,s,way,into,light,seen.also?.filter(p=>'told' in p)??[]);
   }
 
   /** Whether the stage in hand is about this road user though its way is clear of the car's: one to wait for (signalling to turn
@@ -1561,13 +1561,13 @@ export class DecisionRunner{
 
   /** The place a question with no road user in it is about: the places to pull up, the lights, where the car is to stop or
    * turn; and a car waiting there, which the question may speak of. */
-  private focus(c:ChallengeDef,s:number,way:Vec2[],into:Vec2|null,light:Vec2|null):Subject{
+  private focus(c:ChallengeDef,s:number,way:Vec2[],into:Vec2|null,light:Vec2|null,told:NonNullable<Subject['also']>):Subject{
     const spots=c.place[this.stage]!.spots;
     if(spots?.length)return {at:spots[Math.floor(spots.length/2)]!,up:[0,1.5],way,also:spots.map(p=>({x:p.x,z:p.z,y:.2}))};
     const here=this.assist.pointAt(s),on=this.assist.pointAt(s+2);
     const near=(p:Vec2)=>(p.x-here.x)*(on.x-here.x)+(p.z-here.z)*(on.z-here.z)>0&&Math.hypot(p.x-here.x,p.z-here.z)<SUBJECT_AHEAD*.75;
     const also=c.starts.flatMap(st=>{const a=this.scene.actor(st.actor);return a&&(a.present||a.started)&&near(a.pose.position)?[{x:a.pose.position.x,z:a.pose.position.z,y:1}]:[]});
-    if(light)return {at:light,up:LIGHT_UP,way,into,also};
+    if(light)return {at:light,up:LIGHT_UP,way,into,also:[...also,...told]};
     // (Waiting to go on to a roundabout: the right is looked at, for whoever comes round. East Kilbride 1.)
     const ring=this.rings.find(r=>r.from&&s<=r.on+1&&r.on-s<RING_NEAR);
     if(ring)return {at:ring.from!,meets:this.assist.pointAt(ring.on+2),way,into,also,gone:true};

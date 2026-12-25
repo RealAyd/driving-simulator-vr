@@ -48,17 +48,17 @@ for(const written of ALL_ROUTES.filter(r=>(ids.includes('all')||ids.includes(r.i
     const seen=F.fromCar(pose,subject,[...fixed,...F.inTheWay([...actors.values()].filter(a=>a.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:p.size.height??1.6})))]);
     // The heads of the set that face the car, or the way it came to them.
     const mine=heads.filter(h=>h.stop.group===own.group&&Math.cos(h.stop.heading-own.heading)>.7).map(h=>({...h,at:local(h),lit:h.stop.state,back:local({x:h.x-Math.sin(h.stop.heading),z:h.z+Math.cos(h.stop.heading)})}));
-    const see=(eye,shows)=>mine.map(h=>{
+    const see=(eye,shows,out=new Set())=>mine.map(h=>{
       const p={x:h.at.x,y:LAMP[h.lit]??2.55,z:h.at.z},to={x:p.x-eye.x,z:p.z-eye.z},d=Math.hypot(to.x,to.z),n={x:h.back.x-h.at.x,z:h.back.z-h.at.z};
-      const why=-(to.x*n.x+to.z*n.z)/d<.25?'its side or back':shows(p,d)??(F.standsBetween(eye,p,seen.tall.filter(t=>Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x-eye.x,t.z-eye.z)>.6))?'behind something':null);
+      const why=-(to.x*n.x+to.z*n.z)/d<.25?'its side or back':shows(p,d)??(F.standsBetween(eye,p,seen.tall.filter(t=>!out.has(t.out)&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x-eye.x,t.z-eye.z)>.6))?'behind something':null);
       return {near:h.near,d:+d.toFixed(0),lit:h.lit,why};
     });
     const judge=list=>{const ok=list.find(h=>!h.why);return !list.length?'none faces the car':!ok?[...new Set(list.map(h=>h.why))].join(', '):words&&!list.some(h=>!h.why&&h.lit===words)?`shows ${ok.lit}, said ${words}`:null};
     row.driver=judge(see(SEAT,(p,d)=>{const f=-(p.z-SEAT.z),x=Math.abs(p.x-SEAT.x);return f<=0||x>f*ROUND?'to the side':(p.y-SEAT.y)>f*UP?'over the roof':d>FAR?'far':null}));
     const bare=F.bareRound(P,pose);
     for(const [name,{w,h,free}] of Object.entries(screens(pl.panel))){
-      const usual=lens(w,h),shot=F.frameQuestion(pl.frame,seen.subject,free,usual,seen.tall,bare)??F.ownShot(pl.frame),l=F.lensOf(shot,usual),e=F.shotEye(shot);
-      row[name]=judge(see(e,(p,d)=>{const q=F.onScreen(e,shot.look,p,l);return !q||q.x<free.left||q.x>free.right||q.y<free.bottom||q.y>free.top?'out of the picture':.22/Math.hypot(d,p.y-e.y)/Math.tan(l.halfAcross)*w/2<PIXELS?'too small':null}));
+      const usual=lens(w,h),shot=F.frameQuestion(pl.frame,seen.subject,free,usual,seen.tall,bare)??F.ownShot(pl.frame),l=F.lensOf(shot,usual),e=F.shotEye(shot),out=F.leaveOut(shot,seen.subject,free,usual,seen.tall);
+      row[name]=judge(see(e,(p,d)=>{const q=F.onScreen(e,shot.look,p,l);return !q||q.x<free.left||q.x>free.right||q.y<free.bottom||q.y>free.top?'out of the picture':.22/Math.hypot(d,p.y-e.y)/Math.tan(l.halfAcross)*w/2<PIXELS?'too small':null},out));
     }
     if(LIST&&(row.driver||row.upright||row.side))console.log(`${r.id} ${c.id}/${st.id} p(${row.x},${row.z})${past?' past them':''} [${words??'-'}] seat: ${row.driver??'seen'} | upright: ${row.upright??'seen'} | side: ${row.side??'seen'} | ${row.far} m ${pl.state}`);
   }});
