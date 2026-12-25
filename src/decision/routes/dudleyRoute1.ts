@@ -451,7 +451,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-118.8,-41.9),
       quiet:[{x:-118,z:-85,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-116.9,-101.8)},when:{actor:'step-pedestrian',at:p(-122.2,-80)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-116.9,-101.8)},when:{actor:'step-pedestrian',at:p(-120.3,-80)},frame:{yaw:0,pitch:28},
           state:'On Second Avenue at 20 mph.'},
         held:{pause:{kind:'stop',at:p(-117.3,-91.9)},when:{actor:'step-pedestrian',at:p(-112.2,-80)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

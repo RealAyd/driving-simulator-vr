@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'horsforth-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(356.6,126.3)},when:{actor:'ring-car',at:p(352.2,159.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'horsforth-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(367.5,138.5)},when:{actor:'ring-car',at:p(352.2,159.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'alexandra-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-295.1,245.0)},when:{actor:'broadway-car',at:p(-335.6,247.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Broadway to turn right into Alexandra Road.'}},
@@ -66,7 +66,7 @@ export const HORSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(247.3,-118.8),
       quiet:[{x:218,z:-153,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(177.8,-197.5)},when:{actor:'low-lane-pedestrian',at:p(222.5,-156.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(177.8,-197.5)},when:{actor:'low-lane-pedestrian',at:p(218.8,-153.7)},frame:{yaw:0,pitch:28},
           state:'On Low Lane.'},
         held:{pause:{kind:'stop',at:p(205.0,-168.1)},when:{actor:'low-lane-pedestrian',at:p(213.5,-149.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -117,8 +117,8 @@ export const HORSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:375,z:170,radius:32},{x:350,z:100,radius:16},{x:335,z:164,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(346.0,91.8)},frame:{yaw:0,pitch:22},state:'On Low Lane, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(356.6,126.3)},when:{actor:'ring-car',at:p(352.2,159.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(356.6,126.3)},when:{actor:'ring-car',at:p(407.1,156.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(367.5,138.5)},when:{actor:'ring-car',at:p(352.2,159.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(367.5,138.5)},when:{actor:'ring-car',at:p(407.1,156.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -410,7 +410,7 @@ export const HORSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(18.6,60.1),
       quiet:[{x:-25,z:48,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-67.2,33.8)},when:{actor:'broadgate-pedestrian',at:p(-18.7,44.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-67.2,33.8)},when:{actor:'broadgate-pedestrian',at:p(-20,49.8)},frame:{yaw:0,pitch:28},
           state:'On Broadgate Lane.'},
         held:{pause:{kind:'stop',at:p(-39.5,45.2)},when:{actor:'broadgate-pedestrian',at:p(-21.7,56.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,FERRY_CAR,MEYRICK_CAR,PEMBROKE_CAR,STRANRAER_CAR,VIC_CAR} from './pembrokeDockRoute3Paths';
+import {CYCLIST,FERRY_CAR,MEYRICK_CAR,MILITARY_EMERGE_PEDESTRIAN,PEMBROKE_CAR,STRANRAER_CAR,VIC_CAR} from './pembrokeDockRoute3Paths';
 
 /**
  * Pembroke Dock route 3, Pennar and Military Road: eight challenges from the test centre in the Royal Dockyard on
@@ -30,6 +30,8 @@ const WRONG_RIGHT:Fault={level:'serious',heading:'Signals - correctly',title:'Si
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first taken where the
  * hazard is in view: at the line where a corner hides it until there, in the road where the oncoming car sets when the
  * car gets there. */
+const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a pedestrian',
+  message:'Sounding the horn at someone crossing can startle them into a fall. Wait for them to cross.'};
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Victoria Road to the right until there.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-405.9,-190.5)},when:{actor:'victoria-car',at:p(-430.9,-187.6)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -40,9 +42,8 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Stranraer Lane to the right until there.)
   'links-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-584.2,432.6)},when:{actor:'stranraer-car',at:p(-579.5,461.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Links Drive mini-roundabout.'}},
-  // (At the line: the houses on the corner hide Ferry Road to the right until there.)
-  'military-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'treowen-car',at:p(-112.5,552.7)},frame:{yaw:-70,pitch:40,shift:-4},
-    state:'At the end of Military Road.'}},
+  'military-emerge':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'military-emerge-pedestrian',at:p(-93.0,506.8)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left into Treowen Road.'}},
   'pembroke-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-77.4,-228.6)},when:{actor:'pembroke-car',at:p(-71.1,-257.2)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'At the give way line of the Pembroke Street mini-roundabout.'}},
   // (At the line: the walls on the corner hide Meyrick Owen Way to the right until there.)
@@ -69,7 +70,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
     // Behind the car along Military Road, past it at the kerb, and on through the Links Drive mini-roundabout.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'stranraer-car',name:'green car',colour:'#15803d',speed:8,path:pts(STRANRAER_CAR)},
-    {id:'treowen-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(FERRY_CAR)},
+    {id:'military-emerge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MILITARY_EMERGE_PEDESTRIAN)},
     {id:'pembroke-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PEMBROKE_CAR)},
     {id:'meyrick-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MEYRICK_CAR)}
   ],
@@ -394,19 +395,17 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
     {
       id:'military-emerge',
       turn:'left',
-      title:'Emerging, left turn',
-      where:'Military Road, left on to Treowen Road',
+      title:'Left turn, someone crossing the road',
+      where:'Military Road, left into Treowen Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-197.9,499.5),
-      // (Set going as the car comes back along Military Road, so it comes up Ferry Road as the car gets to the line.)
-      starts:[{actor:'treowen-car',at:p(-414,458.8),delay:0}],
+      starts:[{actor:'military-emerge-pedestrian',at:p(-414,458.8),delay:0}],
       endAt:p(-93,480.2),
-      // The junction, Ferry Road to the right, where the red car comes from, and Treowen Road to the left.
       quiet:[{x:-96,z:517,radius:22},{x:-110,z:560,radius:30},{x:-93,z:480,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-129.2,512.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Military Road at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'treowen-car',at:p(-112.5,552.7)},frame:{yaw:-70,pitch:26},state:'At the end of Military Road.'},
-        clear:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'treowen-car',at:p(-93,481.1)},frame:{yaw:-30,pitch:26},state:'Still at the end of Military Road.'}
+        mouth:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'military-emerge-pedestrian',at:p(-93.0,506.8)},frame:{yaw:10,pitch:30},state:'Waiting to turn left into Treowen Road.'},
+        clear:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'military-emerge-pedestrian',at:p(-85.0,505.9)},frame:{yaw:10,pitch:30},state:'Still waiting to turn left into Treowen Road.'}
       },
       stages:[
         {
@@ -416,43 +415,43 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach, so the traffic on Treowen Road knows where you are going.'}},
+              message:'Signal left in good time: you are turning left, into Treowen Road.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic in the lane you join comes from the right, up Ferry Road.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming up Ferry Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the red car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing Treowen Road. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming up Ferry Road from the right was close.'
+          explain:'Wait: the pedestrian was crossing Treowen Road, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: something may be coming down Treowen Road or overtaking towards you.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The red car had gone by and Treowen Road was clear: this was the time to go.'}}
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right too before you go: someone may be coming along from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Before you turn, look into Treowen Road again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Treowen Road was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','look-left','mirror-left','go'],['look-left','look-right','mirror-left','go'],['mirror-left','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the red car had gone by and Treowen Road was clear.'
+          explain:'Look right and left and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },

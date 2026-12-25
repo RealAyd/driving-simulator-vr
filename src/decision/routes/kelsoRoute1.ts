@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'coldstream-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-89.9,-492.6)},when:{actor:'coldstream-roundabout-car',at:p(-64.0,-489.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'rotary-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-150.5,563.5)},lights:'red',when:{actor:'rotary-crossing-pedestrian',at:p(-183.6,594.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'rotary-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-151,563.9)},lights:'red',when:{actor:'rotary-crossing-pedestrian',at:p(-186.2,591.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Rotary Way, the crossing just ahead.'}}
 };
 

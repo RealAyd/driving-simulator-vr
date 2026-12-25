@@ -301,7 +301,7 @@ export const INVERARAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-185.4,-123.6),
       quiet:[{x:-173,z:-90,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-198.3,-50.2)},when:{actor:'avenue-pedestrian',at:p(-174.4,-90.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-195.5,-52)},when:{actor:'avenue-pedestrian',at:p(-172.3,-90.3)},frame:{yaw:0,pitch:28},
           state:'On the road from Barn Park.'},
         held:{pause:{kind:'stop',at:p(-176.1,-74.7)},when:{actor:'avenue-pedestrian',at:p(-167.4,-90.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -478,7 +478,7 @@ export const INVERARAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-37.4,212.4),
       quiet:[{x:177,z:-157,radius:26},{x:36,z:220,radius:42},{x:0,z:216,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(212.7,-191.8)},when:{actor:'main-pedestrian',at:p(178.5,-155.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(209.1,-187.6)},when:{actor:'main-pedestrian',at:p(177.3,-156.5)},frame:{yaw:0,pitch:28},
           state:'On Main Street South.'},
         held:{pause:{kind:'stop',at:p(188.7,-167.8)},when:{actor:'main-pedestrian',at:p(173.6,-160.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

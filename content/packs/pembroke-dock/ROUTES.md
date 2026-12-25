@@ -187,9 +187,11 @@ Way mini-roundabout. Departure 51.694603, -4.952243 (as routes 1 and 2); return 
 | 3 | Pull up on Military Road, between Phillips Lane and Davies Lane | 51.685742, -4.953983 | The side roads either side | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | 51.685742, -4.953983 | A cyclist coming along Military Road from behind | Mirror and blind spot, wait; again, go |
 | 5 | Links Drive mini-roundabout, straight ahead along Military Road | 51.685954, -4.956006 | A green car coming up Stranraer Lane from the right, over into Links Drive | Interior mirror, no signal; look right, give way; look right again, go |
-| 6 | Military Road, left at its end on to Treowen Road | 51.685198, -4.949114 | A red car coming up Ferry Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 6 | Military Road, left at its end on to Treowen Road | 51.685198, -4.949114 | A pedestrian crossing Treowen Road where the car turns in | Mirrors, signal left; wait; look right and left, left mirror, go |
 | 7 | Pembroke Street mini-roundabout, left into Melville Street | 51.691894, -4.948662 | A white car coming down Pembroke Street, going round into Melville Street | Mirrors, signal left; look right, give way; look right again, go |
 | 8 | Admiralty Way mini-roundabout from Melville Terrace, straight ahead | 51.693711, -4.952652 | A blue car coming along Meyrick Owen Way from the right, over into Whites Farm Way | Interior mirror, no signal; look right, give way; look right again, go |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning in, wait for the person crossing the road the car turns into (6).
 
 New examiner sentences: "When you're ready, drive on, go straight ahead at the mini-roundabout and at the crossroads,
 then turn left at the end of the road, please." and "At the mini-roundabout, go straight ahead, please." (voice clips:
