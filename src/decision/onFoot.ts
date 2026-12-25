@@ -266,6 +266,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'rhyl-1/vale-crossing/approach',
   'rochdale-manchester-1/milnrow-crossing/approach',
   'rothesay-1/castle-left/approach',
+  'rothesay-1/castle-right/approach',
   'scarborough-1/asquith-left/approach',
   'scunthorpe-1/frodingham-crossing/approach',
   'sheffield-handsworth-1/retford-crossing/approach',
