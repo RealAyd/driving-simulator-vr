@@ -137,8 +137,8 @@ export function wordChecks(E,route,place,path,mouths,app){
     }
 
     // Where it waits.
-    if(/emerg|leaving/i.test(c.title)&&!round&&!lights&&stops.length&&!/moving|crossing/i.test(c.title)){
-      const q=at(path,cum,line),mine=mouths.some(m=>dist(m.at,q)<11&&Math.abs(wrap(m.heading-head(line)))<55);
+    if(/emerg|leaving/i.test(c.title)&&!round&&!lights&&stops.length&&!/moving|crossing/i.test(c.title)&&!c.stages.some(s=>s.rules.some(r=>r.id==='turned-across'))){
+      const q=at(path,cum,line),mine=mouths.some(m=>{const o=project(path,cum,m.at,Math.max(0,line-3),line+30);return dist(m.at,q)<11&&Math.abs(wrap(m.heading-head(line)))<55||!!o&&o.d<4.5&&Math.abs(wrap(m.heading-head(o.s-3)))<55});
       if(!mine){const theirs=mouths.filter(m=>dist(m.at,q)<30).map(m=>named(m.road)).filter(Boolean);flag('line',`waits at a give way line, but its road has none there${theirs.length?` (${[...new Set(theirs)].join(', ')} has)`:''}`)}
     }
     if(signal==='right'&&!round&&stops.length&&goes>30&&!/emerg|leaving|lights/i.test(c.title)){
