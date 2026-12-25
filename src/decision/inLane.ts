@@ -13,7 +13,7 @@ const BOLLARD_RADIUS=.17;
 const EASE=1/12;
 /** Where that is too gentle to get from one thing to keep clear of to the next, up to this many times as steep, this near there (metres). */
 const STEEP=3,STEEP_NEAR=8;
-/** Looked at again once moved, this many times at most: moved over, the car also points another way. */
+/** Looked at again once moved, this many times at most, for the kerbs, bollards and posts: moved over, the car also points another way. */
 const LOOKS=3;
 /** Past a vehicle parked on its left the car may be out over the middle line as far as leaves PASS between the two, from ALONGSIDE
  * before to as far after, eased by at most PASS_EASE for each metre driven (as routePath.ts plans it; metres). */
@@ -52,7 +52,7 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     close.push(b);from.push(close.length-1);
   }
   let way=close;const seen:Seen=new Map();
-  for(let k=0;k<LOOKS;k++){const next=kept(place,way,parked,seen);if(next===way)break;way=next}
+  for(let k=0;k<LOOKS;k++){const next=kept(place,way,parked,seen,k>0);if(next===way)break;way=next}
   if(way===close)return path;
   const out=[way[0]!];
   const between=(a:number,b:number):void=>{
@@ -68,7 +68,7 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
 type Seen=Map<Vec2,{f:Vec2;on:On|null;least:number;most:number}>;
 
 /** The way kept in its lane at each of its points (the same way where it fits as it is). */
-function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,seen:Seen):Vec2[]{
+function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,seen:Seen,again:boolean):Vec2[]{
   const n=path.length;
   const cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
   const ahead=path.map((_,i)=>{const a=path[Math.max(0,i-1)]!,b=path[Math.min(n-1,i+1)]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;return {x:(b.x-a.x)/l,z:(b.z-a.z)/l}});
@@ -137,7 +137,7 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
       if(across>0||(b.travel&&Math.abs(b.travel.x*f.x+b.travel.z*f.z)>PASSED))most[i]=Math.min(most[i]!,across-b.radius-BOLLARD-HALF);
       else least[i]=Math.max(least[i]!,across+b.radius+BOLLARD+HALF);
     }
-    if(!on)return;
+    if(!on||again)return;
     const {road,across}=on;
     if(road.oneway||road.lanes.count%2)return;
     const island=splitters.find(s=>s.road===road&&(on.along-s.noseAlong)*(on.along-s.tailAlong)<=0);
