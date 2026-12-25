@@ -101,6 +101,8 @@ const OCTAGON=.75,TRIANGLE=.86,SIGN_BOTTOM=2.1;
 const KEEP_LEFT=.45,KEEP_LEFT_BOTTOM=.75,BOLLARD=.2;
 /** Chevrons on a roundabout's island (diagram 515): the board's height and its lower edge above the island. */
 const CHEVRON_HEIGHT=.6,CHEVRON_BOTTOM=.5;
+/** Its posts stand this far in from the island's kerb (metres): a car round the edge has its corners over it. */
+const CHEVRON_ROOM=.5;
 /** Petrol station canopy: the depth of its edge fascia, and where the pump islands stand (share of its length out
  * from the middle; metres either side of the centre line). */
 export const CANOPY_FASCIA=.9,PUMP_ALONG=.32,PUMP_APART=1;
@@ -321,12 +323,16 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
           if(along>0&&side+along*.1<bd){bd=side+along*.1;best=q}
         }
         if(!best)continue;
-        const c=island.centre,d=Math.hypot(best.x-c.x,best.z-c.z)||1,off=(inset:number)=>({x:best!.x+(c.x-best!.x)/d*inset,z:best!.z+(c.z-best!.z)/d*inset});
-        // (Further in where a road through the middle, or a corner's curve, takes the island's edge.)
-        const at=[1.2,2.4,3.6,4.8].map(k=>off(Math.min(k,d*.3))).find(q=>surfaceAt(location,q.x,q.z)?.kind!=='carriageway');
+        // In from the edge, as straight as the edge runs there (a long island's middle may be far along it): as far in as its
+        // posts want to stand clear of the kerb, and of a road through the middle or a corner's curve that takes the edge.
+        const c=island.centre,k=island.outline.indexOf(best),n=island.outline.length,u=island.outline[(k+1)%n]!,v=island.outline[(k+n-1)%n]!,l=Math.hypot(u.x-v.x,u.z-v.z)||1;
+        const s=insidePolygon({x:best.x-(u.z-v.z)/l*.3,z:best.z+(u.x-v.x)/l*.3},island.outline)?1:-1,inward={x:-(u.z-v.z)/l*s,z:(u.x-v.x)/l*s};
+        const most=Math.hypot(best.x-c.x,best.z-c.z)*.6,width=island.ring.radius>14?2.4:1.6,r={x:-m.dir.z,z:m.dir.x};
+        const ends=(at:Vec2)=>[-1,1].map(e=>({x:at.x+r.x*e*(width/2-.15),z:at.z+r.z*e*(width/2-.15)}));
+        const at=[1.2,1.8,2.4,3.6,4.8].map(d=>Math.min(d,most)).map(d=>({x:best!.x+inward.x*d,z:best!.z+inward.z*d}))
+          .find(p=>[p,...ends(p)].every(q=>insidePolygon(q,island.outline)&&toLine(q,island.outline)>CHEVRON_ROOM&&surfaceAt(location,q.x,q.z)?.kind!=='carriageway'));
         if(!at)continue;
-        const width=island.ring.radius>14?2.4:1.6,r={x:-m.dir.z,z:m.dir.x};
-        const posts=[-1,1].map(k=>({x:at.x+r.x*k*(width/2-.15),z:at.z+r.z*k*(width/2-.15),y:island.y+.12,height:CHEVRON_BOTTOM+CHEVRON_HEIGHT,radius:.04}));
+        const posts=ends(at).map(q=>({...q,y:island.y+.12,height:CHEVRON_BOTTOM+CHEVRON_HEIGHT,radius:.04}));
         plan.panels.push({id:`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-chevrons`,face:{kind:'chevrons'},x:at.x,y:island.y+.12+CHEVRON_BOTTOM+CHEVRON_HEIGHT/2,z:at.z,
           normal:{x:-m.dir.x,z:-m.dir.z},width,height:CHEVRON_HEIGHT,twoSided:false,round:false,posts,
           placement:`estimated: on the island, facing the way in from ${road.name??road.id}`});
