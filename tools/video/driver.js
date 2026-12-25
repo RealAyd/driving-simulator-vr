@@ -328,7 +328,7 @@ driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:9.6,side:up?2.2:3.4,up:up?8
       const c0=car(),h=c0.h,up=upright();
       yield* wait(.8);
       const bay=greenBay(),b=from(c0,h,bay),side=Math.sign(b.right);
-      driver.shot={along:h,back:up?10.5:9,side:up?-side*2.4:-side*3.4,up:up?7.2:5.2,lens:up?50:66,look:{ahead:2.5,right:side*1.2,up:.2}};
+      driver.shot={along:h,back:10.5,side:up?-side*2.4:-side*3.4,up:up?7.2:5.6,lens:up?50:66,look:{ahead:up?2.5:.6,right:side*1.2,up:up?.2:0}};
       const stop=b.ahead+past;
       yield* go(stop-run,straight,{speed,on:true});
       mark('start');
@@ -359,7 +359,7 @@ driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:9.6,side:up?2.2:3.4,up:up?8
       const c0=car(),h=c0.h,up=upright();
       yield* wait(.8);
       const bay=greenBay(),b=from(c0,h,bay),side=Math.sign(b.right),ramp=1.35,neighbours=beside(bay);
-      driver.shot={along:h,back:up?10.5:9,side:up?-side*2.4:-side*3.4,up:up?7.2:5.2,lens:up?50:66,look:{ahead:2.5,right:side*1.2,up:.2}};
+      driver.shot={along:h,back:10.5,side:up?-side*2.4:-side*3.4,up:up?7.2:5.6,lens:up?50:66,look:{ahead:up?2.5:.6,right:side*1.2,up:up?.2:0}};
       const wheel=(first,held,way=side)=>wheelAt([[first,held,way]],ramp),full=held=>2*ramp+held;
       const held=solve(n=>turned(drive(c0,wheel(0,n),full(n)+.1,1).h,h+side*Math.PI/2),2,8);
       const reach=from(c0,h,drive(c0,wheel(0,held),full(held)+.1,1)),first=b.ahead-reach.ahead,len=first+full(held)+.1+side*b.right-side*reach.right+bay.depth/2-HALF_LENGTH-back,space=room(neighbours);
