@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Lingard Lane to the right until there.)
   'essex-return':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(97.5,-194.5)},when:{actor:'lingard-west-car',at:p(113.3,-214.7)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'At the give way line of the Essex Road mini-roundabout.'}},
-  'centre-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(358.9,-256.5)},when:{actor:'home-pedestrian',at:p(382,-266.4)},panel:'right',frame:{yaw:30,pitch:40,shift:4},
+  'centre-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(371,-258.3)},when:{actor:'home-pedestrian',at:p(382,-266.4)},panel:'right',frame:{yaw:30,pitch:40,shift:4},
     state:'At the corner of the test centre\'s road.'}}
 };
 
@@ -535,8 +535,8 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:380,z:-266,radius:16},{x:362,z:-257,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(342.2,-253.7)},frame:{yaw:0,pitch:22},state:'Coming along Lingard Lane, the test centre\'s road ahead on the left.'},
-        line:{pause:{kind:'stop',at:p(358.9,-256.5)},when:{actor:'home-pedestrian',at:p(382,-266.4)},panel:'right',frame:{yaw:30,pitch:30},state:'At the corner of the test centre\'s road.'},
-        clear:{pause:{kind:'stop',at:p(358.9,-256.5)},when:{actor:'home-pedestrian',at:p(367,-264)},panel:'right',frame:{yaw:20,pitch:30},state:'Still at the corner.'}
+        line:{pause:{kind:'stop',at:p(371,-258.3)},when:{actor:'home-pedestrian',at:p(382,-266.4)},panel:'right',frame:{yaw:30,pitch:30},state:'At the corner of the test centre\'s road.'},
+        clear:{pause:{kind:'stop',at:p(371,-258.3)},when:{actor:'home-pedestrian',at:p(367,-264)},panel:'right',frame:{yaw:20,pitch:30},state:'Still at the corner.'}
       },
       stages:[
         {
