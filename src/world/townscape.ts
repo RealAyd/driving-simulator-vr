@@ -7,9 +7,9 @@ import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
-import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
+import {THICKNESS,gardenSteps,type HomeFront} from './frontGardens';
 import {underDeck} from './roadBridges';
-import {dressYards} from './yards';
+import {yardSteps} from './yards';
 import {linesAlong} from './junctionControls';
 import {distanceToOutline} from './polygons';
 import {offTheRoad} from './offTheRoad';
@@ -287,7 +287,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     const m={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2};
     if(OPEN.every(d=>!inBuilding({x:m.x+w.out.x*d,z:m.z+w.out.z*d},0)))w.seen=true;
   }
-  yield* frontGardens(location,fronts,out,inBuilding,inWay,middle);
+  yield* gardenSteps(location,fronts,out,inBuilding,inWay,middle);
 
   // Trees, with a trunk collider: none on a carriageway, nor in the way of a route's people and cars. As tall as measured, the
   // crown as wide as that height usually is; over a road only where it is high enough for a lorry under it.
@@ -337,7 +337,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   });
 
   town.areas.push(...location.areas);
-  const onVerge=yield* dressYards(location,out,inBuilding,inWay,(t,length)=>rollerDoors(length,t.height));
+  const onVerge=yield* yardSteps(location,out,inBuilding,inWay,(t,length)=>rollerDoors(length,t.height));
   yield* fillCarParks(location,out,(p,margin)=>inBuilding(p,margin)||onVerge(p),p=>inWay(p,1.8,2)||cleared(p,2));
 
   for(const [i,f] of location.furniture.entries()){

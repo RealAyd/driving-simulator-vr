@@ -23,7 +23,7 @@ describe('a building the map has a little over the kerb',()=>{
     for(const [pavement,over] of [[2,.4],[2,.1],[1,.3],[0,.4],[0,1.2]] as const){
       const l=street(pavement),ring=turned(over),back=offTheRoad(l,ring);
       expect(onRoad(l,ring)).toBe(true);expect(onRoad(l,back),`${pavement} ${over}`).toBe(false);
-      expect(Math.max(...back.map(p=>p.z))).toBeLessThanOrEqual(-3-pavement+.15);
+      expect(Math.max(...back.map(p=>p.z))).toBeLessThanOrEqual(-3-pavement+.01);
       expect(Math.max(...back.map(p=>p.z))).toBeGreaterThan(-3-pavement-.2);
       expect(back).toHaveLength(4);
       expect(areaOf(back)).toBeGreaterThan(areaOf(ring)*.6);

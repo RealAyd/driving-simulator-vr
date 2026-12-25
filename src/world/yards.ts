@@ -30,7 +30,7 @@ const shaped=(ring:readonly Vec2[]):Shape=>({ring,x0:Math.min(...ring.map(p=>p.x
 const within=(p:Vec2,list:readonly Shape[])=>list.some(s=>p.x>s.x0&&p.x<s.x1&&p.z>s.z0&&p.z<s.z1&&insidePolygon(p,s.ring));
 
 /** Adds it to the layout; `doorsOf`: the roller doors along a wall. Returns whether a point is on the grass (no space for a car). */
-export function* dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,doorsOf:(t:TownBuilding,length:number)=>{at:number[];wide:number}):Steps<(p:Vec2)=>boolean>{
+export function* yardSteps(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,doorsOf:(t:TownBuilding,length:number)=>{at:number[];wide:number}):Steps<(p:Vec2)=>boolean>{
   const yards=location.areas.filter(a=>a.kind==='yard'&&areaOf(a.polygon)>=YARD.least).map(a=>shaped(a.polygon));
   if(!yards.length)return ()=>false;
   // (What the map does say of the ground there stays: a car park, a way in, water, a lawn is under the yard anyway.)

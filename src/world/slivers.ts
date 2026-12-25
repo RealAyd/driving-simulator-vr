@@ -69,7 +69,7 @@ export function rounds(roads:readonly Road[],most:number,pieces:number):Array<{l
 
 /** Every sliver between `roads`; `onRoad`: whether a place is on a carriageway as drawn without them; `ring`: the roads round
  * roundabouts. */
-export function* slivers(roads:readonly Road[],onRoad:(x:number,z:number)=>boolean,ring:ReadonlySet<Road>=new Set()):Steps<Sliver[]>{
+export function* sliverSteps(roads:readonly Road[],onRoad:(x:number,z:number)=>boolean,ring:ReadonlySet<Road>=new Set()):Steps<Sliver[]>{
   const out:Sliver[]=[];
   for(const {line,ways:loop,ring:around,middle} of rounds(roads,ROUND,PIECES)){
     // (A ring driven one way round has an island in it.)

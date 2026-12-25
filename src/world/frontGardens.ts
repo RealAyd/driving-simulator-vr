@@ -7,7 +7,7 @@ import type {TownBuilding,TownWall} from './townscape';
 import {withGateways,type InTheWay} from './routeWays';
 import {boxesMeet,standsOn} from './parkedCars';
 import {Spots} from './spots';
-import type {Steps} from './steps';
+import {all,type Steps} from './steps';
 
 /**
  * What stands between a mapped home and the pavement: a path to each front door, a drive where there is room (most
@@ -80,7 +80,8 @@ function onHardGround(areas:Location['areas']):(p:Vec2)=>boolean{
   return p=>!!cells.get(`${Math.floor(p.x/CELL)},${Math.floor(p.z/CELL)}`)?.some(b=>p.x>=b.x0&&p.x<=b.x1&&p.z>=b.z0&&p.z<=b.z1&&insidePolygon(p,b.polygon));
 }
 
-export function* frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,between:(p:Vec2)=>boolean=()=>false):Steps{
+export const frontGardens=(...of:Parameters<typeof gardenSteps>):void=>all(gardenSteps(...of));
+export function* gardenSteps(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,between:(p:Vec2)=>boolean=()=>false):Steps{
   const mapped=nearBoundary(location.boundaries),hard=location.ground==='paved'?()=>true:onHardGround(location.areas),cars=new Spots(7,out.cars.map(standsOn));
   for(const {building:t,wall:w,road} of fronts){
     yield;

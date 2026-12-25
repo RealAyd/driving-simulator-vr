@@ -32,22 +32,27 @@ function cutBack(from:readonly Vec2[],road:(p:Vec2)=>boolean,taken:(p:Vec2)=>boo
   for(let round=0;round<8;round++){
     const p=reaching(ring,road).next().value as Vec2|undefined;
     if(!p)return ring;
-    // The nearest clear ground.
-    let clear:Vec2|null=null;
-    for(let d=STEP;d<=ROUND&&!clear;d+=STEP)for(let k=0;k<WAYS&&!clear;k++){
-      const a=k*2*Math.PI/WAYS,q={x:p.x+Math.cos(a)*d,z:p.z+Math.sin(a)*d};
-      if(!taken(q))clear=q;
+    // Which way clear ground is nearest.
+    let way:Vec2|null=null;
+    for(let d=STEP;d<=ROUND&&!way;d+=STEP)for(let k=0;k<WAYS&&!way;k++){
+      const a=k*2*Math.PI/WAYS,u={x:Math.cos(a),z:Math.sin(a)};
+      if(!taken({x:p.x+u.x*d,z:p.z+u.z*d}))way=u;
     }
-    if(!clear)return null;
-    // The wall that most faces the road there, moved in as far as that; the next, where that takes too much.
-    const n={x:clear.x-p.x,z:clear.z-p.z},walls=ring.flatMap((a,i)=>{
+    if(!way)return null;
+    // The wall that most faces the road there is moved straight in until the place is clear; the next, where that takes too much.
+    const {x,z}=way,walls=ring.flatMap((a,i)=>{
       const b=ring[(i+1)%ring.length]!,l=Math.hypot(b.x-a.x,b.z-a.z);
-      return l<.3?[]:[{x:(b.x-a.x)/l,z:(b.z-a.z)/l}];
-    }).map(u=>({u,faces:Math.abs(n.x*-u.z+n.z*u.x)})).sort((a,b)=>b.faces-a.faces);
+      if(l<.3)return [];
+      const u={x:(b.x-a.x)/l,z:(b.z-a.z)/l},faces=x*-u.z+z*u.x;
+      return [{u,inward:faces>0?1 as const:-1 as const,faces:Math.abs(faces)}];
+    }).sort((a,b)=>b.faces-a.faces);
     let best:Vec2[]|null=null;
-    for(const {u,faces} of walls){
-      if(faces<.02)break;
-      const cut=cutToSide(ring,clear,{x:clear.x+u.x,z:clear.z+u.z},n.x*-u.z+n.z*u.x>0?1:-1).filter((q,k,all)=>{const n=all[(k+1)%all.length]!;return Math.hypot(q.x-n.x,q.z-n.z)>.05});
+    for(const {u,inward,faces} of walls){
+      if(faces<.1)break;
+      let to:Vec2|null=null;
+      for(let d=STEP;d<=ROUND&&!to;d+=STEP){const q={x:p.x-u.z*inward*d,z:p.z+u.x*inward*d};if(!taken(q))to=q}
+      if(!to)continue;
+      const cut=cutToSide(ring,to,{x:to.x+u.x,z:to.z+u.z},inward).filter((q,k,all)=>{const n=all[(k+1)%all.length]!;return Math.hypot(q.x-n.x,q.z-n.z)>.05});
       if(cut.length>2&&areaOf(cut)>=whole*(1-MOST)){best=cut;break}
     }
     if(!best)return null;
