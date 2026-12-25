@@ -1,6 +1,6 @@
 // Where the free drive begins at every test centre, as the learner sees it: from the seat and from behind the car, on sheets
 // to be looked at. Serve dist-sim first (npx vite preview --config sim/vite.config.ts, or --base).
-//   NODE_PATH=$(npm root -g) node tools/looks/starts.cjs --out <folder> [--part=0/2] [--only=Goodmayes (London);Bala] [--phone=up|side]
+//   NODE_PATH=$(npm root -g) PW_CHROMIUM=/opt/pw-browsers/chromium node tools/looks/starts.cjs --out=<folder> [--part=0/2] [--only=Goodmayes (London);Bala] [--phone=up|side]
 //     [--base=http://localhost:4173]
 const {chromium}=require('playwright');const {readFileSync,mkdirSync,existsSync}=require('fs');const {join,resolve}=require('path');
 const o=Object.fromEntries(process.argv.slice(2).map(a=>{const [k,...v]=a.replace(/^--/,'').split('=');return [k,v.join('=')||true]}));
@@ -36,13 +36,13 @@ async function shoot(browser,name){
   }finally{await context.close()}
 }
 (async()=>{
-  let browser=await chromium.launch(),n=0;
+  let browser=await chromium.launch(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{}),n=0;
   for(const name of names){
     if(existsSync(join(out,`${slug(name)}-behind.jpg`))&&!o.again)continue;
     const t=Date.now();
     for(let k=0;k<2;k++)try{const p=await shoot(browser,name);console.log(name,p.x.toFixed(1),p.z.toFixed(1),`${((Date.now()-t)/1000).toFixed(0)} s`);break}
-    catch(e){console.log('FAILED',name,String(e).split('\n')[0]);await browser.close().catch(()=>{});browser=await chromium.launch()}
-    if(++n%15===0){await browser.close();browser=await chromium.launch()}
+    catch(e){console.log('FAILED',name,String(e).split('\n')[0]);await browser.close().catch(()=>{});browser=await chromium.launch(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{})}
+    if(++n%15===0){await browser.close();browser=await chromium.launch(process.env.PW_CHROMIUM?{executablePath:process.env.PW_CHROMIUM}:{})}
   }
   await browser.close();
 })();
