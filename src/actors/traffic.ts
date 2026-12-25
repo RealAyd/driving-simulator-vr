@@ -79,6 +79,8 @@ interface Driver{
   /** The turn at the end of this road, or the one it is coming out of (null: none there); by way of a short piece of road
    * between the two, where the corner is at one end of that and the road carries on at the other. */
   bend?:{from:Leg;via?:Leg|undefined;to:Leg;turn:Bend|null}|undefined;
+  /** Who keeps the junction it waits at busy. */
+  busyBy?:string|undefined;
   /** The way on at the end of this road, chosen in good time before it (to signal for it). */
   upcoming?:Leg|null|undefined;
   /** The signal for the turn coming up (worked out with the way on; kept round a roundabout). */
@@ -123,7 +125,9 @@ interface Driver{
     /** More room wanted than the first time (the other could still not get by). */
     extra?:number}|undefined;
   /** Tucked in, waiting for this one to come by (the learner, or a car's id) after backing up; and for how long. */
-  yieldTo?:{for:string;waited:number;extra?:number}|undefined;
+  yieldTo?:{for:string;waited:number;extra?:number;
+    /** With what room it could make, not all it wanted: for no longer than MADE_DO. */
+    madeDo?:boolean}|undefined;
   /** On its way by the learner standing (or getting nowhere) beside its way, on this side of it. */
   byLeft?:boolean;
   /** The lights last seen at green, ahead in its lane, and when. */
@@ -179,6 +183,10 @@ const STANDING_ROOM=12;
 /** The least of its road a car has behind it to back up (metres). At 4 m, a bus and a motorbike come out on to a road side by
  * side, each 3 m along it, each in the other's way, stood there for good. */
 const BACK_ROOM=2;
+/** The shortest road a car backs on to round a corner (metres). */
+const BACK_ROAD=4;
+/** One that could make only some room waits there this long for the other to come by (seconds). */
+const MADE_DO=10;
 /** As slow as this (m/s), a car in the way of a scenario's road user stays put rather than edge on. */
 const CRAWL=1.8;
 /** A scenario's road user standing in the way this long (seconds) is gone by rather than waited for. */
@@ -1449,7 +1457,7 @@ export class Traffic implements SimModule{
 
   /** The one a car says it is held up by. */
   private heldUpBy(d:Driver):Driver|undefined{
-    const by=/(?:blocked by|crossing|waiting for|behind|letting|facing) (\S+)/.exec(d.why??'')?.[1];
+    const by=d.why==='junction busy'?d.busyBy:/(?:blocked by|crossing|waiting for|behind|letting|facing) (\S+)/.exec(d.why??'')?.[1];
     return by===undefined?undefined:this.drivers.find(x=>x.car.id===by);
   }
   /** Whether a car waits for this one, or for one that does (three on a narrow bend, each waiting for the next, stood there). */
@@ -1973,9 +1981,11 @@ export class Traffic implements SimModule{
           if(off&&arc>across+8&&round(lanes!,at.along,project(lanes!,off).along)<arc-across)return false;
           return arc<across||arc>lanes!.length-across||arc-across<Math.max(6,speed*3);
         };
-        const busy=ring?this.drivers.some(o=>o!==d&&o.car.visible&&!o.leg.road&&fromRight(o.car.pose.position,o.car.speed,o.car.halfLength,o.leg.points.at(-1)))
-          ||fromRight(learner.pose.position,Math.abs(learner.speed),2.15)||this.others.some(o=>(o.speed>.3||!!o.ahead?.().length)&&fromRight(o.pose.position,o.speed,o.halfLength)):this.drivers.some(o=>{
+        const holder=this.drivers.find(ring?o=>o!==d&&o.car.visible&&!o.leg.road&&fromRight(o.car.pose.position,o.car.speed,o.car.halfLength,o.leg.points.at(-1)):o=>{
           if(o===d||!o.car.visible||d.through===o)return false;
+          // (Not one standing there for this one, or for one that waits for it: in the mouth of the side road, letting by the
+          // one queued behind this car, each stood for good.)
+          if(o.car.speed<.3&&d.waited>2&&this.waitsOn(o,car.id))return false;
           // (Not one waiting at its give way or STOP line out of a side road: it is waiting for this one. Nor one standing
           // for the learner: until the learner moves it goes nowhere, and this car may be what the learner waits for.)
           // (Nor one stood at a dead end: it goes nowhere until out of the learner's sight.)
@@ -2006,14 +2016,16 @@ export class Traffic implements SimModule{
           // at another way in, or gone.
           if(node?.junction)return !o.leg.road&&r<node.radius+6&&this.comesBy(d,o);
           return r<reach&&r<mine-.5&&(o.car.speed>.3||d.waited<2||this.drivers.indexOf(o)<i||d.waited<8);
-        })||othersComing(point,reach)||(()=>{
+        });
+        d.busyBy=holder?.car.id;
+        const busy=!!holder||(ring?fromRight(learner.pose.position,Math.abs(learner.speed),2.15)||this.others.some(o=>(o.speed>.3||!!o.ahead?.().length)&&fromRight(o.pose.position,o.speed,o.halfLength)):othersComing(point,reach)||(()=>{
           // The learner holds the junction while moving through it or standing in it, not when parked near it; nor
           // once it has stood a while, letting this car go (each waiting for the other: this one goes first).
           const r=Math.hypot(learner.pose.position.x-point.x,learner.pose.position.z-point.z);
           if(r<reach&&r<5&&d.waited>5&&Math.abs(learner.speed)<.3&&!d.waved){d.waved=6;return false}
           // (Nor waiting short of a narrow place for those coming, as this one.)
           return r<reach&&(Math.abs(learner.speed)>.5||(r<5&&!d.waved&&!d.letOut));
-        })();
+        })());
         // Out of a side road with give way or STOP lines: wait at the line for a safe gap in the main road's traffic
         // (and stop there first at STOP); turning right off the main road, wait for a gap in the oncoming traffic.
         const mouth=!d.leg.exit?this.mouths.get(`${d.leg.road.id}|${d.leg.dir>0?1:0}`):undefined;
@@ -2213,10 +2225,10 @@ export class Traffic implements SimModule{
         // queue, backed for as it backed itself, and done with that: it is followed again.)
         const theirs=this.drivers.find(o=>o.car.id===y.for),along0=Math.cos((them??car).pose.heading-car.pose.heading);
         if(theirs&&(along0<-.5&&theirs.car.speed<.3&&(theirs.turn?.room??Infinity)<4&&!['learner','queue'].includes(theirs.turn!.who)||y.for!=='learner'&&along0>.7&&!theirs.backing&&!theirs.yieldTo))d.yieldTo=undefined;
-        else if(!them||!this.inWay(d,them.pose.position,40,2.4+Math.max(0,them.halfLength-HALF_LENGTH))||y.waited>40||learnerWaiting||heldUp)d.yieldTo=undefined;
+        else if(!them||!this.inWay(d,them.pose.position,40,2.4+Math.max(0,them.halfLength-HALF_LENGTH))||y.waited>(y.madeDo?MADE_DO:40)||learnerWaiting||heldUp)d.yieldTo=undefined;
         // Still in its way (it stands close, not getting by): back up further, for more room.
         // (Not the learner standing a while with room to get by it: that one is waiting for this car, which goes.)
-        else if(y.waited>4&&(Math.abs(them.speed)<.3||y.for==='learner'&&this.learnerIdle>5)&&along<car.halfLength+them.halfLength+12&&(y.extra??0)<24&&!(y.for==='learner'&&this.learnerIdle>5&&roomBy)){
+        else if(!y.madeDo&&y.waited>4&&(Math.abs(them.speed)<.3||y.for==='learner'&&this.learnerIdle>5)&&along<car.halfLength+them.halfLength+12&&(y.extra??0)<24&&!(y.for==='learner'&&this.learnerIdle>5&&roomBy)){
           d.yieldTo=undefined;d.backing={for:y.for,moved:0,extra:(y.extra??0)+8};
         }
         else{target=0;why=`letting ${y.for} by`;want=Math.max(want,tuckIn)}
@@ -2683,9 +2695,10 @@ export class Traffic implements SimModule{
   /** Whether a car just come on to its road can back round the corner it came by, on to the road before. */
   private backsRound(d:Driver):boolean{
     const b=d.bend;
-    // (Or just come on to a junction: off it again, on to the road it came by.)
-    if(!d.leg.road)return !!b&&!b.via&&!!b.from.road&&d.next===b.to&&d.s<BACK_ROOM&&b.from.lengths.at(-1)!>BACK_MAX;
-    return !!b?.turn&&!b.via&&b.to===d.leg&&!!b.from.road&&b.turn.middle<.1&&d.s<b.turn.after&&b.from.lengths.at(-1)!>BACK_MAX;
+    if(!b?.from.road||b.from.lengths.at(-1)!<BACK_ROAD)return false;
+    // (Or just come on to a junction: off it again, on to the road it came by. Anywhere across a plain one.)
+    if(!d.leg.road)return d.next===(b.via??b.to)&&(!d.leg.ring&&!d.leg.inLane||d.s<BACK_ROOM);
+    return b.via?b.via===d.leg:b.to===d.leg&&!!b.turn&&d.s<b.turn.after;
   }
   /**
    * Backing up out of the way of one met face to face where neither could get by (a narrow street, parked cars):
@@ -2695,11 +2708,16 @@ export class Traffic implements SimModule{
    */
   private backUp(d:Driver,learner:{pose:Pose;speed:number},dt:number){
     const b=d.backing!,car=d.car,pos=car.pose.position,fwd={x:Math.sin(car.pose.heading),z:-Math.cos(car.pose.heading)};
-    // (Back at the start of its road: on round the corner it came by, from the end of the road before, the same spot.)
+    // (Back at the start of its road: on round the corner it came by, across the junction, and on to the road before.)
     if(d.s<.001&&this.backsRound(d)){
-      const {from,to}=d.bend!,end=from.lengths.at(-1)!;
-      d.lat+=laneAt(from,end)-(d.leg.road?laneAt(to,0):d.leg.lane);
-      d.s=end;d.leg=from;d.upcoming=to;d.next=null;d.atLine=undefined;d.signal=this.signalFor(from,to);
+      const {from,via,to}=d.bend!,next=via??to,across=d.leg.road?this.connector(from,next):null,l=across?.lengths.at(-1)??0;
+      if(across&&l>.1){d.lat+=across.lane-laneAt(d.leg,0);d.leg=across;d.next=next;d.s=l}
+      else{
+        const end=from.lengths.at(-1)!;
+        d.lat+=laneAt(from,end)-(d.leg.road?laneAt(d.leg,0):d.leg.lane);
+        d.s=end;d.leg=from;d.next=null;d.signal=this.signalFor(from,next);
+      }
+      d.upcoming=d.leg.road?next:undefined;d.atLine=undefined;d.ringEdge=undefined;
     }
     const s0=d.s,lat0=d.lat,moved0=b.moved,wasPose=car.pose;
     const them=this.other(b.for,learner);
@@ -2735,7 +2753,12 @@ export class Traffic implements SimModule{
     }
     // Cannot back (just out of a junction, traffic behind): on as before, creeping past where there is room, and not
     // backing again for a while.
-    else if(b.stuck>4){d.backing=undefined;d.faceOff=-10;car.speed=0;d.waited=0}else if(!stuck){
+    // (Having made some room, it waits there a moment for the other to use it: come forward again at once, the two
+    // backed for each other in turn, for good.)
+    else if(b.stuck>4){
+      d.backing=undefined;d.faceOff=-10;car.speed=0;d.waited=0;
+      if(b.moved>.4&&b.for!=='learner')d.yieldTo={for:b.for,waited:0,madeDo:true};
+    }else if(!stuck){
       const back=Math.min(d.s,BACK_SPEED*dt);
       d.s-=back;b.moved+=back;car.speed=0;
     }
