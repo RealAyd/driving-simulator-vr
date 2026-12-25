@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
+import {settleSpawn} from '../../src/world/settleSpawn';
 import {RoadNetwork} from '../../src/test/route';
 import {Examiner} from '../../src/test/examiner';
 import {Instructor} from '../../src/lessons/instructor';
@@ -41,6 +42,9 @@ describe('lessons: routes chosen for the topic',()=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
     for(const [id,least] of [['mini-roundabouts',4],['traffic-lights',4],['crossings',5]] as const){
       const l=lesson(id),place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${l.scene}.json.gz`)).toString()).location);
+      // (From the start the app gives the place: facing somewhere to go. From the one in the file, the lights lesson looked
+      // full of lights, and from the app's it met none.)
+      settleSpawn(place);
       const streets=new RoadNetwork(place),at=streets.locate(place.spawn.position.x,place.spawn.position.z,place.spawn.headingDeg*Math.PI/180)!;
       for(let seed=1;seed<=6;seed++){
         const route=planLesson(streets,l,place,at,l.length,seed);

@@ -3,8 +3,9 @@ import {BAY_CORRECTIONS_ALLOWED,judgeAngle,judgeBay,judgeKerbGap} from '../exami
 import {BAY_TURN,aislePosition,bayFit,bayPaths,freeBays,type BayFit} from '../world/carPark';
 import {pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {judgeMoveOff,judgeTurn,type Look} from '../assessment/routine';
-import {junctionPoints} from './pullUp';
+import {junctionsOf,safeToStop} from './pullUp';
 import {routeLanePath} from './routePath';
+import type {KerbFootprint} from '../world/townscape';
 
 /**
  * The test's manoeuvres, asked for by the examiner part-way through the drive (DVSA: one of parallel parking, bay
@@ -151,7 +152,49 @@ function at(road:Road,along:number,dir:1|-1,left:number):Vec2{
   const p=pointAtAlong(road,along),t={x:p.direction.x*dir,z:p.direction.z*dir};
   return {x:p.x+t.z*left,z:p.z-t.x*left};
 }
+/** Which way a car faces along a road there. */
+const headingOn=(road:Road,along:number,dir:1|-1)=>{const d=pointAtAlong(road,along).direction;return Math.atan2(d.x*dir,-d.z*dir)};
+/** In a free stretch of kerb, the car stops this far along it (metres). */
+const GAP_STOP=11;
+/** Room beside the car past anything parked (metres), and past its ends, for a way to be clear. */
+const BESIDE=.2,PAST_ENDS=.3;
+/** Pulling up on the right: over in RIGHT_ACROSS metres, RIGHT_ALONG along the kerb, then back RIGHT_BACK; and RIGHT_AHEAD in front
+ * to drive out again. */
+const RIGHT_ACROSS=20,RIGHT_ALONG=12,RIGHT_BACK=CAR_LENGTH*2.2,RIGHT_AHEAD=8;
+/** Whether the car keeps clear of every parked car along a way. */
+function wayClear(way:readonly Vec2[],parked:readonly Vec2[]):boolean{
+  return way.every((p,i)=>{
+    const q=way[i+1]??p,o=way[i+1]?p:way[i-1]??p,l=Math.hypot(q.x-o.x,q.z-o.z)||1,f={x:(q.x-o.x)/l,z:(q.z-o.z)/l};
+    return !parked.some(c=>{
+      const dx=c.x-p.x,dz=c.z-p.z;
+      if(Math.abs(dx)>9||Math.abs(dz)>9)return false;
+      const {halfWidth=.9,halfLength=2.2,heading}=c as Vec2&Partial<KerbFootprint>,h=heading===undefined?f:{x:Math.sin(heading),z:-Math.cos(heading)};
+      const cos=Math.abs(h.x*f.x+h.z*f.z),sin=Math.abs(h.x*f.z-h.z*f.x);
+      return Math.abs(dx*f.x+dz*f.z)<halfLength*cos+halfWidth*sin+CAR_LENGTH/2+PAST_ENDS&&Math.abs(dx*f.z-dz*f.x)<halfWidth*cos+halfLength*sin+HALF_WIDTH+BESIDE;
+    });
+  });
+}
 const roadLength=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
+
+/** Room between the learner's car and the one it stops alongside, to park behind it (metres). */
+const ALONGSIDE=.45;
+/** More than three car lengths from the car parked in front to the next one behind: the space, and a gap (metres). */
+const PARK_SPARE=2.6;
+/** The car to park behind: where it is, and half its width. */
+interface ParkTarget{road:Road;dir:1|-1;along:number;left:number;wide:number}
+/** Parallel parking, assisted: along the lane (past parked cars) to alongside the car at the kerb, then back in behind it on an
+ * S-curve. (The path aims at the kerb line: following it, the car settles about 25 cm out, inside the 30 cm the examiner engine
+ * calls good.) */
+function parkWays(t:ParkTarget,from:number,parked:readonly Vec2[]):{fwd:Vec2[];rev:Vec2[]}{
+  const half=roadHalfWidth(t.road),beside=t.left-t.wide-HALF_WIDTH-ALONGSIDE,kerb=half-HALF_WIDTH,startBack=t.along+t.dir*CAR_LENGTH*.3,endBack=t.along-t.dir*(CAR_LENGTH*2+.8);
+  const fwd=routeLanePath([{road:t.road,dir:t.dir,from,to:startBack}],parked).map(p=>{
+    const s=sampleRoad(t.road,p.x,p.z).along,f=Math.min(1,Math.max(0,1-((t.along-s)*t.dir-CAR_LENGTH)/12)),e=f*f*(3-2*f),q=at(t.road,s,t.dir,Math.min(beside,half/2));
+    return {x:p.x+(q.x-p.x)*e,z:p.z+(q.z-p.z)*e};
+  });
+  const rev:Vec2[]=[];
+  for(let i=0;i<=12;i++){const f=i/12,e=f*f*(3-2*f);rev.push(at(t.road,startBack+(endBack-startBack)*f,t.dir,beside+(kerb-beside)*e))}
+  return {fwd,rev};
+}
 
 export class Manoeuvre{
   phase='start';
@@ -171,7 +214,7 @@ export class Manoeuvre{
   private worstKerb={min:Infinity,max:-Infinity};
   private stop:{at:number;speed:number;heading:number;braked:number|null;prev:number;offRoad:boolean;drift:number}|null=null;
   private fastFor=0;
-  private target:{road:Road;dir:1|-1;along:number;left:number}|null=null;
+  private target:ParkTarget|null=null;
   private moveOffFrom=0;
   private junctions:Vec2[]|null=null;
   /** What the emergency stop is waiting for (diagnostics). */
@@ -251,7 +294,7 @@ export class Manoeuvre{
           const half=roadHalfWidth(k.road),kerb=half-HALF_WIDTH-.35;
           // Along the lane (out past any parked cars before the gap, as the lane path does), then in to the kerb
           // within the gap, ending in its middle: room in front to pull out again.
-          const stopAt=spot.start+k.dir*11;
+          const stopAt=spot.start+k.dir*GAP_STOP;
           const path=routeLanePath([{road:k.road,dir:k.dir,from:k.along,to:stopAt}],this.input.parked).map(p=>{
             const s=sampleRoad(k.road,p.x,p.z).along,f=Math.min(1,Math.max(0,((s-spot.start)*k.dir-1)/8)),e=f*f*(3-2*f);
             const q=at(k.road,s,k.dir,kerb);
@@ -275,7 +318,7 @@ export class Manoeuvre{
         // (Following traffic further back has room to stop: the examiner checks behind first, as on the test.)
         const behind=this.input.traffic().some(t=>{const dx=t.x-l.x,dz=t.z-l.z,a=dx*fwd.x+dz*fwd.z;return a<0&&a>-18&&Math.abs(dx*fwd.z-dz*fwd.x)<3});
         // No junction in the next 40 m (road pieces on the map can be short: the junctions are what matter).
-        this.junctions??=junctionPoints(loc);
+        this.junctions??=junctionsOf(loc);
         const roomAhead=!!k&&!this.junctions.some(p=>{const dx=p.x-l.x,dz=p.z-l.z,a=dx*fwd.x+dz*fwd.z;return a>0&&a<40&&Math.abs(dx*fwd.z-dz*fwd.x)<10});
         this.waiting=`fast ${this.fastFor.toFixed(1)} s, traffic close behind: ${behind}, room ahead: ${roomAhead}`;
         if(this.fastFor>1.5&&!behind&&roomAhead){
@@ -319,12 +362,8 @@ export class Manoeuvre{
       case 'start':{
         this.input.say(RIGHT_ASK);this.askedAt=now;
         // Assisted: across to the right kerb and along it, then straight back along it.
-        if(k){
-          const half=roadHalfWidth(k.road),o=-(half-HALF_WIDTH-.35);
-          const fwd:Vec2[]=[];
-          for(let d=0;d<=45;d+=3){const blend=Math.min(1,Math.max(0,(d-8)/20));fwd.push(at(k.road,k.along+k.dir*d,k.dir,(half/2)*(1-blend)+o*blend))}
-          this.input.setPath?.(fwd,null);
-        }
+        const way=k&&(Manoeuvre.rightWay(this.input.location,this.input.parked,k)??Manoeuvre.rightWay(this.input.location,[],k,false));
+        if(way)this.input.setPath?.(way,null);
         this.go('crossing');return;
       }
       case 'crossing':{
@@ -337,7 +376,7 @@ export class Manoeuvre{
           if(this.signalAt===null)this.fault('signals-necessary','minor','Signals – necessary: no right signal before crossing to the right-hand side.','signal right before you move across');
           // Crossed in front of someone coming the other way.
           const fwd={x:Math.sin(l.heading),z:-Math.cos(l.heading)};
-          if(this.input.traffic().some(t=>{const dx=t.x-l.x,dz=t.z-l.z,a=dx*fwd.x+dz*fwd.z;return Math.cos(t.heading-l.heading)<-.7&&a>0&&a<30&&t.speed>2}))
+          if(this.input.traffic().some(t=>{const dx=t.x-l.x,dz=t.z-l.z,a=dx*fwd.x+dz*fwd.z;return Math.cos(t.heading-l.heading)<-.7&&a>0&&a<30&&Math.abs(dx*fwd.z-dz*fwd.x)<8&&t.speed>2}))
             this.fault('reverse-right-observation','serious','Reverse / right – observation: crossed to the right in front of an oncoming vehicle.','wait for oncoming traffic to pass before you cross to the right');
         }
         if(this.stillFor>1.5&&k&&k.right<k.left){
@@ -379,6 +418,40 @@ export class Manoeuvre{
     }
   }
 
+  /** Whether there is room for one here: a stretch of kerb free of parked cars, junctions, zig-zags and bus stops, and a
+   * way there clear of every parked car (asked before the learner is). */
+  static roomFor(kind:ManoeuvreKind,location:Location,parked:readonly Vec2[],l:{x:number;z:number;heading:number}):boolean{
+    if(isBayPark(kind))return true;
+    if(kind==='parallel-park')return !!Manoeuvre.parkingTarget(location,parked,l);
+    const k=kerbPosition(location,l.x,l.z,l.heading);
+    return !!k&&!!(kind==='pull-up-right'?Manoeuvre.rightWay(location,parked,k):Manoeuvre.kerbGapAhead(location,parked,k));
+  }
+
+  /** The way across to the right-hand kerb and along it to where the car stops, with room to reverse two car lengths and to
+   * drive out again (null: none on this road; `strict` false: wherever the road goes). */
+  static rightWay(location:Location,parked:readonly Vec2[],k:{road:Road;along:number;dir:1|-1;left:number},strict=true):Vec2[]|null{
+    if(strict&&(k.road.oneway||k.road.lanes.count>2))return null;
+    const half=roadHalfWidth(k.road),len=roadLength(k.road),kerb=-(half-HALF_WIDTH-.35),room=k.dir>0?len-k.along:k.along;
+    for(let from=8;from<=(strict?90:8);from+=4){
+      const stop=from+RIGHT_ACROSS+RIGHT_ALONG;
+      if(strict&&stop+RIGHT_AHEAD>room)return null;
+      // Along the lane (past parked cars as the lane path goes), then over.
+      const lane=routeLanePath([{road:k.road,dir:k.dir,from:k.along,to:k.along+k.dir*Math.min(room,stop)}],parked);
+      const way=lane.map(p=>{
+        const s=sampleRoad(k.road,p.x,p.z).along,f=Math.min(1,Math.max(0,((s-k.along)*k.dir-from)/RIGHT_ACROSS)),e=f*f*(3-2*f),q=at(k.road,s,k.dir,kerb);
+        return {x:p.x+(q.x-p.x)*e,z:p.z+(q.z-p.z)*e};
+      });
+      if(!strict)return way.length>1?way:null;
+      // Clear on from the crossing, and along the kerb behind and in front of where it stops.
+      const kerbside:Vec2[]=[];
+      for(let d=stop-RIGHT_BACK;d<=stop+RIGHT_AHEAD;d+=2)kerbside.push(at(k.road,k.along+k.dir*d,k.dir,kerb));
+      const stops=[stop,stop-RIGHT_BACK].map(d=>k.along+k.dir*d);
+      if(way.length>1&&wayClear(way.filter(p=>(sampleRoad(k.road,p.x,p.z).along-k.along)*k.dir>=from),parked)&&wayClear(kerbside,parked)
+        &&stops.every(a=>{const p=at(k.road,a,k.dir,kerb);return safeToStop(location,p.x,p.z,headingOn(k.road,a,k.dir))}))return way;
+    }
+    return null;
+  }
+
   /** The next free stretch of left kerb ahead on this road (no parked car, at least 20 m long, from 20 m on). */
   static kerbGapAhead(location:Location,parked:readonly Vec2[],k:{road:Road;along:number;dir:1|-1}):{start:number;end:number}|null{
     const half=roadHalfWidth(k.road),len=roadLength(k.road);
@@ -386,7 +459,10 @@ export class Manoeuvre{
     for(let d=20;d<160;d+=2){
       const start=k.along+k.dir*d,end=start+k.dir*20;
       if(end<4||end>len-12||start<4||start>len-12)break;
-      if(!taken.some(a=>(a-start)*k.dir>-CAR_LENGTH&&(a-end)*k.dir<CAR_LENGTH))return {start,end};
+      if(taken.some(a=>(a-start)*k.dir>-CAR_LENGTH&&(a-end)*k.dir<CAR_LENGTH))continue;
+      // (Where the car stands in it: clear of side roads, zig-zags and bus stops.)
+      const p=at(k.road,start+k.dir*GAP_STOP,k.dir,half-HALF_WIDTH-.35);
+      if(safeToStop(location,p.x,p.z,headingOn(k.road,start+k.dir*GAP_STOP,k.dir)))return {start,end};
     }
     return null;
   }
@@ -396,20 +472,18 @@ export class Manoeuvre{
     const k=kerbPosition(location,l.x,l.z,l.heading);
     if(!k)return null;
     const half=roadHalfWidth(k.road),len=roadLength(k.road);
-    let best:{road:Road;dir:1|-1;along:number;left:number}|null=null;
-    for(const c of parked){
-      const s=sampleRoad(k.road,c.x,c.z);
-      if(s.distance>half+2)continue;
-      const ahead=(s.along-k.along)*k.dir;
-      const left=-s.lateral*k.dir;
-      if(ahead<25||ahead>140||left<half-2.2)continue;
-      // Room behind it (no other parked car within three car lengths), and away from the road's ends.
-      if(parked.some(o=>o!==c&&(()=>{const so=sampleRoad(k.road,o.x,o.z);const back=(s.along-so.along)*k.dir;return so.distance<=half+2&&-so.lateral*k.dir>half-2.2&&back>0&&back<CAR_LENGTH*3})()))continue;
-      const behindEnd=k.dir>0?s.along-CAR_LENGTH*3:len-s.along-CAR_LENGTH*3;
-      if(behindEnd<15||(k.dir>0?len-s.along:s.along)<15)continue;
-      if(!best||ahead<(best.along-k.along)*k.dir)best={road:k.road,dir:k.dir,along:s.along,left};
+    const row=parked.map(c=>({c,s:sampleRoad(k.road,c.x,c.z)})).filter(({s})=>s.distance<=half+2&&-s.lateral*k.dir>=half-2.2)
+      .map(({c,s})=>({c,along:s.along,ahead:(s.along-k.along)*k.dir,left:-s.lateral*k.dir})).sort((a,b)=>a.ahead-b.ahead);
+    for(const t of row){
+      if(t.ahead<25||t.ahead>140)continue;
+      // Room behind it (the space, and the next parked car clear of it), and away from the road's ends.
+      if(row.some(o=>o.ahead<t.ahead&&t.ahead-o.ahead<CAR_LENGTH*3+PARK_SPARE))continue;
+      const behindEnd=k.dir>0?t.along-CAR_LENGTH*3:len-t.along-CAR_LENGTH*3;
+      if(behindEnd<15||(k.dir>0?len-t.along:t.along)<15)continue;
+      const target={road:k.road,dir:k.dir,along:t.along,left:t.left,wide:(t.c as Partial<KerbFootprint>).halfWidth??.9},{fwd,rev}=parkWays(target,k.along,parked),end=rev.at(-1)!;
+      if(wayClear(fwd,parked)&&wayClear(rev.slice(-1),parked)&&safeToStop(location,end.x,end.z,headingOn(k.road,t.along-k.dir*CAR_LENGTH*2,k.dir)))return target;
     }
-    return best;
+    return null;
   }
 
   // ---- Parallel park behind a car at the kerb ----
@@ -419,19 +493,7 @@ export class Manoeuvre{
         this.target=Manoeuvre.parkingTarget(this.input.location,this.input.parked,l);
         if(!this.target){this.notes.push('Parallel parking was not asked for: no parked car with room behind it on this road.');this.skipped=this.done=true;return}
         this.input.say(PARK_ASK);
-        const t=this.target,half=roadHalfWidth(t.road);
-        // Assisted: alongside the parked car, then reversing in behind it on an S-curve to the kerb.
-        // (The path aims at the kerb line: following it, the car settles about 25 cm out, inside the 30 cm the examiner engine calls good.)
-        const beside=t.left-2.1,kerb=half-HALF_WIDTH;
-        const here=k?k.along:t.along-t.dir*40;
-        const fwd:Vec2[]=[];
-        for(let s=here;(s-t.along)*t.dir<CAR_LENGTH*.3;s+=t.dir*2)fwd.push(at(t.road,s,t.dir,Math.min(beside,half/2)));
-        const rev:Vec2[]=[];
-        const startBack=t.along+t.dir*CAR_LENGTH*.3,endBack=t.along-t.dir*(CAR_LENGTH*2+.8);
-        for(let i=0;i<=12;i++){
-          const f=i/12,e=f*f*(3-2*f);
-          rev.push(at(t.road,startBack+(endBack-startBack)*f,t.dir,beside+(kerb-beside)*e));
-        }
+        const t=this.target,{fwd,rev}=parkWays(t,k?k.along:t.along-t.dir*40,this.input.parked);
         this.input.setPath?.(fwd,rev);
         this.go('approach');return;
       }
@@ -440,7 +502,7 @@ export class Manoeuvre{
         if(!k)return;
         const ahead=(k.along-t.along)*t.dir;
         if(this.stillFor>1&&ahead>-CAR_LENGTH&&ahead<CAR_LENGTH*3){this.stoppedAt=now;this.moveOffFrom=now;this.go('reverse')}
-        else if(ahead>40){this.notes.push('Drove past the car to park behind.');this.input.setPath?.(null,null);this.done=true}
+        else if(ahead>40){this.notes.push('Drove past the car to park behind.');this.input.setPath?.(null,null);this.skipped=this.done=true}
         return;
       }
       case 'reverse':{
@@ -560,7 +622,7 @@ export class Manoeuvre{
           this.input.setPath?.(null,bayPaths(this.bay!,l,CAR_LENGTH/2,this.along).reverseInFrom(l),true);
           this.go('reverse');
         }
-        else if(past>BAY_PAST_LIMIT){this.notes.push('Drove on past the bay without reversing into it.');this.input.setPath?.(null,null);this.input.target?.(null);this.done=true}
+        else if(past>BAY_PAST_LIMIT){this.notes.push('Drove on past the bay without reversing into it.');this.input.setPath?.(null,null);this.input.target?.(null);this.skipped=this.done=true}
         return;
       }
       case 'reverse':{

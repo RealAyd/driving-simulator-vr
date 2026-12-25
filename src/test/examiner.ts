@@ -25,9 +25,10 @@ export interface ExaminerListener{
   tellMe?(question:TellMeQuestion,correct:boolean,answer:string):void;
   /** The show me question was asked (while driving). */
   showMe?(question:ShowMeQuestion):void;
-  /** A manoeuvre (or the emergency stop) was asked for, and how it went once finished. */
+  /** A manoeuvre (or the emergency stop) was asked for, and how it went once finished (`skipped`: not done, no place for it
+   * or driven past it). */
   manoeuvreStart?(kind:ManoeuvreKind):void;
-  manoeuvreDone?(kind:ManoeuvreKind,faults:readonly ManoeuvreFault[],notes:readonly string[]):void;
+  manoeuvreDone?(kind:ManoeuvreKind,faults:readonly ManoeuvreFault[],notes:readonly string[],skipped?:boolean):void;
 }
 
 /** Preview and examiner must make the same choice on roads with few turns. */
@@ -52,6 +53,9 @@ const CLOSE_AFTER=90;
 /** A junction this close after another: the learner is through the first one sooner (and may be into this one). */
 const QUICK_AFTER=40;
 
+/** After the last manoeuvre of a lesson on them (metres), and how often its route is made longer for one with no room yet. */
+const LAST_STRETCH=300,LONGER=4;
+
 export class Examiner implements SimModule{
   readonly id='examiner';
   steps:RouteStep[]=[];
@@ -64,6 +68,14 @@ export class Examiner implements SimModule{
   /** The manoeuvre being done (phase 'manoeuvre'). */
   manoeuvre:Manoeuvre|null=null;
   private manoeuvresDone=0;
+  /** Asked for without being done (driven past, no straight for the emergency stop), and times the route was made longer for
+   * one still to ask for. */
+  private tries=0;
+  private longer=0;
+  /** When room for the next manoeuvre was last looked for (seconds). */
+  private lookedFor=-Infinity;
+  /** Metres of route driven before the way now planned. */
+  private before=0;
   /** The last thing said (the Task button repeats it). */
   lastSaid='';
   private time=0;
@@ -115,7 +127,7 @@ export class Examiner implements SimModule{
     const pos=this.net.locate(l.x,l.z,l.heading);
     if(!pos)return false;
     const route=this.options.planner?this.options.planner(pos,length,seed):planMock(this.net,pos,length,seed);
-    this.steps=route.steps;this.legs=route.legs;
+    this.steps=route.steps;this.legs=route.legs;this.before=this.routeDone;
     this.index=0;this.toldAhead=-1;this.spoken=false;this.near=false;this.offRoute=0;this.closest=Infinity;
     this.options.onPlan?.();
     return true;
@@ -123,7 +135,7 @@ export class Examiner implements SimModule{
 
   reset():void{
     this.time=0;this.phase=this.options.tellMe?'tell-me':'briefing';this.stoppedFor=0;this.sincePullUp=0;this.routeDone=0;this.lastSaid='';this.pullUpAsked=false;
-    this.tellMeAsked=false;this.showMeAsked=false;this.sinceDirection=0;this.lastRedirect=-Infinity;this.manoeuvre=null;this.manoeuvresDone=0;
+    this.tellMeAsked=false;this.showMeAsked=false;this.sinceDirection=0;this.lastRedirect=-Infinity;this.manoeuvre=null;this.manoeuvresDone=0;this.tries=0;this.longer=0;this.lookedFor=-Infinity;this.before=0;
     this.plan(this.options.target,this.options.seed);
   }
 
@@ -162,14 +174,18 @@ export class Examiner implements SimModule{
         this.manoeuvre=null;
         const only=!!this.options.manoeuvresOnly;
         // (A bay park with no free bay: nothing else to try in the car park, so the drive ends.)
-        if(only&&m.skipped){if(isBayPark(m.kind)){this.phase='stopping';this.time=0;this.say(this.endWords)}else{this.phase='driving';this.sinceDirection=0}return}
-        this.manoeuvresDone++;
-        this.options.listener?.manoeuvreDone?.(m.kind,m.faults,m.notes);
-        this.options.events.emit('examiner.manoeuvre',{kind:m.kind,done:true,faults:m.faults.length});
+        if(only&&m.skipped&&isBayPark(m.kind)){this.phase='stopping';this.time=0;this.say(this.endWords);return}
+        // Not done, on a lesson: asked for again further on (once more, on a lesson with others to come).
+        const again=m.skipped&&!!this.options.words&&(only||++this.tries<2);
+        if(!again){this.manoeuvresDone++;this.tries=0}
+        this.options.listener?.manoeuvreDone?.(m.kind,m.faults,m.notes,m.skipped);
+        this.options.events.emit('examiner.manoeuvre',{kind:m.kind,done:!m.skipped,faults:m.faults.length});
         if(only&&this.manoeuvresDone>=(this.options.manoeuvres?.length??0)){this.phase='stopping';this.time=0;this.say(this.endWords);return}
         // On from here: the rest of the route planned from where the car now is.
         this.phase='driving';this.sinceDirection=0;
-        this.plan(Math.max(600,this.options.target-this.routeDone),this.options.seed+101*this.manoeuvresDone);
+        // (A lesson on them, all done: a last short stretch.)
+        const all=!!this.options.words&&this.manoeuvresDone>=(this.options.manoeuvres?.length??0);
+        this.plan(all?LAST_STRETCH:Math.max(600,this.options.target-this.routeDone),this.options.seed+101*this.manoeuvresDone+13*this.tries);
       }
       return;
     }
@@ -184,7 +200,7 @@ export class Examiner implements SimModule{
       const share=this.options.words?1:Math.min(this.steps.length-1,Math.ceil((this.manoeuvresDone+1)*this.steps.length/(kinds.length+1)));
       // (A bay park on its own: asked for at once, from a standstill in the car park's aisle.)
       const atOnce=!!next&&!!this.options.manoeuvresOnly&&isBayPark(next);
-      if(next&&input&&(atOnce||(this.options.manoeuvresOnly||this.index>=Math.max(1,share))&&this.sinceDirection>3&&l.speed>3&&!this.spoken&&(!step||Math.hypot(l.x-step.at.x,l.z-step.at.z)>QUIET))){
+      if(next&&input&&(atOnce||(this.options.manoeuvresOnly||this.index>=Math.max(1,share))&&this.sinceDirection>3&&l.speed>3&&!this.spoken&&(!step||Math.hypot(l.x-step.at.x,l.z-step.at.z)>QUIET)&&this.roomFor(next,input,l))){
         this.manoeuvre=new Manoeuvre(next,{...input,say:text=>this.say(text)});
         this.phase='manoeuvre';
         this.options.listener?.manoeuvreStart?.(next);
@@ -199,6 +215,8 @@ export class Examiner implements SimModule{
         this.options.events.emit('examiner.question',{kind:'show-me',id:q.id});
         this.options.listener?.showMe?.(q);
       }
+      // A manoeuvre of the lesson still to ask for (nowhere had room for it): further on for a place that has.
+      if(!step&&next&&this.options.words&&this.longer<LONGER){this.longer++;this.plan(600,this.options.seed+59*this.longer);if(this.steps.length)return}
       if(!step){this.phase='pull-up';this.sincePullUp=0;return}
       // (From the ring's edge at a roundabout bigger than a mini: its middle is tens of metres from where cars go.)
       const ring=step.kind==='roundabout'?this.net.location.junctions.find(j=>j.id.startsWith('ring-')&&Math.hypot(j.position.x-step.at.x,j.position.z-step.at.z)<2):undefined;
@@ -234,7 +252,7 @@ export class Examiner implements SimModule{
         // proper, or well past.
         if(!followed&&(!along||!pos.road.name||this.net.length(pos.road)<40)&&d<this.closest+60)return;
         this.options.listener?.done?.(step,followed);
-        this.routeDone=Math.max(this.routeDone,step.distance);
+        this.routeDone=Math.max(this.routeDone,this.before+step.distance);
         if(followed){
           this.index++;this.spoken=false;this.near=false;this.offRoute=0;this.closest=Infinity;
           // Already told (with the last one): it counts as given now, without saying it again.
@@ -297,6 +315,13 @@ export class Examiner implements SimModule{
       return;
     }
     if(this.phase==='stopping'&&this.time>2.5){this.phase='finished';this.options.onComplete()}
+  }
+
+  /** Looked for twice a second: whether this is a place for a manoeuvre. */
+  private roomFor(kind:ManoeuvreKind,input:Omit<ManoeuvreInput,'say'>,l:ExaminerLearner):boolean{
+    if(this.time-this.lookedFor<.5)return false;
+    this.lookedFor=this.time;
+    return Manoeuvre.roomFor(kind,input.location,input.parked,l);
   }
 
   private redirect(step:RouteStep){

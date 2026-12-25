@@ -32,6 +32,10 @@ export function stopPlace(location:Location,x:number,z:number,heading:number):St
   return {road:best.road,kerbGap:half+right-HALF_WIDTH,rightSide:!best.road.oneway&&right>.5};
 }
 
+const pointsOf=new WeakMap<Location,Vec2[]>();
+/** The same, worked out once for a place whose roads stand. */
+export function junctionsOf(location:Location):Vec2[]{let p=pointsOf.get(location);if(!p)pointsOf.set(location,p=junctionPoints(location));return p}
+
 /** Places where two roads meet: road ends that join another road, and mini-roundabouts. */
 export function junctionPoints(location:Location):Vec2[]{
   const out:Vec2[]=location.junctions.map(j=>({x:j.position.x,z:j.position.z}));
@@ -43,6 +47,10 @@ export function junctionPoints(location:Location):Vec2[]{
   }
   return out;
 }
+
+/** Whether stopping there would be allowed and safe, as judged below: clear of junctions, zig-zags and bus stops. */
+export const safeToStop=(location:Location,x:number,z:number,heading:number):boolean=>
+  !judgePullUp(location,junctionsOf(location),[],x,z,heading).some(f=>f.key==='junction'||f.key==='zig-zags'||f.key==='bus-stop');
 
 export interface PullUpFault{key:string;severity:'minor'|'serious';text:string}
 

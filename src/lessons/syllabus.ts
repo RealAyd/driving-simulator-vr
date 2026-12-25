@@ -50,6 +50,8 @@ export interface Lesson{
   score:(j:JunctionChoice)=>number;
   /** A junction the route must reach (the area's mini-roundabout or traffic lights), by the shortest way there. */
   goal?:(j:JunctionChoice)=>boolean;
+  /** How many of those the way is planned through, one after another (six), before it goes on as usual. */
+  goals?:number;
   /** Extra score for a route (crossings passed, for example). */
   routeScore?:(route:Route,location:Location)=>number;
   /** A built scene (public/scenes/) with plenty of the lesson's junctions; without one, the lesson is at Goodmayes. */
@@ -61,10 +63,10 @@ export interface Lesson{
 }
 
 /** Crossings the route drives over (zebra and signal crossings on the roads and stretches it uses). */
-export function crossingsOn(route:Route,location:Location):number{
+export function crossingsOn(route:Route,location:Location,kind?:'zebra'|'signal'):number{
   let n=0;
   for(const c of location.crossings)
-    if(route.legs.some(l=>l.road.id===c.roadId&&c.along>=Math.min(l.from,l.to)-1&&c.along<=Math.max(l.from,l.to)+1))n++;
+    if((!kind||c.kind===kind)&&route.legs.some(l=>l.road.id===c.roadId&&c.along>=Math.min(l.from,l.to)-1&&c.along<=Math.max(l.from,l.to)+1))n++;
   return n;
 }
 
@@ -113,7 +115,7 @@ export const LESSONS:readonly Lesson[]=[
     ],
     rules:'Highway Code rules 170–172 (junctions, stop and give way lines).',
     coaching:['routine','emerge'],length:1600,score:s=>s.kind==='end'?4:0},
-  {id:'crossroads',number:5,title:'Crossroads and priority',summary:'Who goes first: turning right against oncoming traffic, offside to offside.',
+  {id:'crossroads',number:5,scene:'bangor-route-1',title:'Crossroads and priority',summary:'Who goes first: turning right against oncoming traffic, offside to offside.',
     objective:'Deal with crossroads safely: priority when turning right, and turning right with an oncoming car also turning right.',
     say:'Let\'s practise crossroads. Traffic can come from three directions, so slow down and look each way.',
     steps:['Mirrors, signal, slow down','Look right, left and ahead','Turning right: let oncoming traffic go first','No lines or signs: nobody has priority'],
@@ -137,7 +139,7 @@ export const LESSONS:readonly Lesson[]=[
     ],
     rules:'Highway Code rules 184–190 (roundabouts and mini-roundabouts).',
     coaching:['routine','roundabout','signals'],length:1800,score:s=>s.kind==='roundabout'?6:0,goal:j=>j.kind==='roundabout',needs:'mini-roundabouts'},
-  {id:'traffic-lights',number:7,scene:'chadderton-route-1',title:'Traffic lights',summary:'Red, red and amber, green, amber; stop lines; green only if the way is clear.',
+  {id:'traffic-lights',number:7,scene:'heckmondwike-route-1',title:'Traffic lights',summary:'Red, red and amber, green, amber; stop lines; green only if the way is clear.',
     objective:'Approach and go through traffic lights correctly, at the right speed, stopping at the line when you should.',
     say:'Let\'s practise traffic lights. Arrive at a speed you can stop from.',
     steps:['Mirrors, then ease off early','Red, or red and amber: stop at the line','Amber: stop if you safely can','Green: go only if the way is clear'],
@@ -158,8 +160,8 @@ export const LESSONS:readonly Lesson[]=[
       'Do not wave people across: there may be traffic they cannot see.'
     ],
     rules:'Highway Code rules 191–199 (pedestrian crossings).',
-    coaching:['routine','crossings'],length:1800,score:()=>0,routeScore:(r,l)=>crossingsOn(r,l)*4,needs:'pedestrian crossings'},
-  {id:'signals',number:9,title:'Signals: when and when not to',summary:'Signal to help others; no signal straight ahead; cancel after the turn.',
+    coaching:['routine','crossings'],length:1800,score:()=>0,routeScore:(r,l)=>(crossingsOn(r,l)+crossingsOn(r,l,'zebra'))*4,needs:'pedestrian crossings'},
+  {id:'signals',number:9,scene:'luton-route-1',title:'Signals: when and when not to',summary:'Signal to help others; no signal straight ahead; cancel after the turn.',
     objective:'Signal clearly and in good time when it helps others, not when it does not, and cancel after use.',
     say:'Let\'s practise signals. Mirrors come first, and going straight ahead needs no signal.',
     steps:['Mirrors before every signal','Signal in good time, not too early','Straight ahead: no signal','Check it cancels after the turn'],
@@ -169,7 +171,7 @@ export const LESSONS:readonly Lesson[]=[
       'Cancel the signal after the turn. A signal does not give you priority.'
     ],
     rules:'Highway Code rules 103–104 (signals).',
-    coaching:['routine','signals'],length:1800,score:s=>s.turn==='ahead'?4:2},
+    coaching:['routine','signals'],length:1800,score:s=>s.turn==='ahead'?4:2,goal:j=>j.turn==='ahead',goals:2},
   {id:'mixed',number:10,title:'Putting it together',summary:'All the junctions on one drive, with less help from the instructor.',
     objective:'Drive a route with every kind of junction the area has, using the routine without reminders.',
     say:'This drive puts everything together. I\'ll help less this time.',
@@ -201,16 +203,27 @@ export const LESSONS:readonly Lesson[]=[
 export function planLesson(net:RoadNetwork,lesson:Lesson,location:Location,start:RoadPos,target:number,seed:number):Route{
   const goal=lesson.goal??(lesson.score({kind:'side',turn:'left',crossroads:false,at:{x:0,z:0}})>=4||lesson.score({kind:'side',turn:'right',crossroads:false,at:{x:0,z:0}})>=4||lesson.score({kind:'end',turn:'left',crossroads:false,at:{x:0,z:0}})>=4
     ?(j:JunctionChoice)=>lesson.score(j)>=4:null);
-  const forced:Array<{road:Road;dir:1|-1}>=[];
+  // The way to each junction of the lesson's kind, one after another.
+  const ways:Array<Array<{road:Road;dir:1|-1}>>=[];
   if(goal){
     const visited:Array<{x:number;z:number}>=[];
-    let pos=start;
-    for(let i=0;i<6;i++){
-      const next=net.wayTo(pos,j=>goal(j)&&!visited.some(v=>Math.hypot(v.x-j.at.x,v.z-j.at.z)<25),seed+i,900);
+    let pos=start,faced:NonNullable<ReturnType<RoadNetwork['wayTo']>>['faced']=[];
+    for(let i=0;i<(lesson.goals??6);i++){
+      const next=net.wayTo(pos,j=>goal(j)&&!visited.some(v=>Math.hypot(v.x-j.at.x,v.z-j.at.z)<25),seed+i,900,faced);
       if(!next)break;
-      forced.push(...next.way);visited.push(next.at);pos=next.end;
+      ways.push(next.way);visited.push(next.at);pos=next.end;faced=next.faced;
     }
   }
   const score=(r:Route)=>r.steps.reduce((n,st)=>n+lesson.score(st),0)+(lesson.routeScore?.(r,location)??0);
-  return net.planFor(start,target,seed,score,forced.length?6:20,{...(forced.length?{forced}:{}),prefer:lesson.score});
+  // All of them if the drive can go on from there; where it soon runs out of streets not just driven, fewer, and on from
+  // there as usual: the lesson is its full length either way.
+  let best:Route|null=null;
+  for(let n=ways.length;n>=0;n--){
+    const forced=ways.slice(0,n).flat();
+    if(n===0&&best&&best.length>=target*.7)break;
+    const route=net.planFor(start,target,seed,score,forced.length?6:lesson.routeScore?80:20,{...(forced.length?{forced}:{}),prefer:lesson.score});
+    if(!best||route.length>=target*.7&&(best.length<target*.7||score(route)>score(best)))best=route;
+    if(route.length>=target*.9&&n===ways.length)break;
+  }
+  return best!;
 }

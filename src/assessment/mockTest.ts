@@ -47,6 +47,8 @@ export interface MockTestInput{
 interface Watch{step:RouteStep;signalled:boolean;wrongSignal:boolean;maxSpeed:number;directionEvent:string|null;
   /** When the direction was given, the signal for this turn first went on, and the car reached the junction. */
   directionAt:number;signalAt:number|null;turnAt:number|null;
+  /** When this junction became the next one (judgeTurn). */
+  nextAt:number;
   /** The signal for this turn was already on from the turn before (see `direction`). */
   carried?:boolean;
   /** The other way's signal still on from the turn just made (see `direction`). */
@@ -134,7 +136,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     // for that one count for this one too.
     const directionAt=this.lastTurn&&step.distance-this.lastTurn.distance<SAME_JUNCTION?Math.min(this.input.now(),this.lastTurn.at):this.input.now();
     this.lastTurn={distance:step.distance,at:directionAt};
-    this.watch={step,signalled:false,wrongSignal:false,maxSpeed:0,directionEvent:ev?.id??null,directionAt,signalAt:null,turnAt:null};
+    this.watch={step,signalled:false,wrongSignal:false,maxSpeed:0,directionEvent:ev?.id??null,directionAt,signalAt:null,turnAt:null,nextAt:this.input.now()};
     // A roundabout bigger than a mini: judged by its ring, not by its middle (it is tens of metres across).
     const ring=step.kind==='roundabout'?this.rings.find(j=>Math.hypot(j.position.x-step.at.x,j.position.z-step.at.z)<2):undefined;
     if(ring){
@@ -169,7 +171,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     if(turning){
       const turn=step.turn as 'left'|'right';
       // A mirror check just before the direction counts too (planning ahead).
-      const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now());
+      const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now(),w.nextAt);
       if(!j.interior&&!j.side){
         if(j.mirrorsAfterSignal)this.fault('mirrors-signalling',`${id}-mirrors`,'minor',
           `Use of mirrors – signalling: the mirrors were checked only after signalling ${turn} for ${into}. Check them first, then signal.`,ev);
@@ -207,7 +209,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     const where=`at the roundabout (${exit})`;
     if(step.turn!=='ahead'){
       const turn=step.turn as 'left'|'right';
-      const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now());
+      const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now(),w.nextAt);
       if(!j.interior&&!j.side)this.fault('mirrors-change-direction',`${id}-mirrors`,'minor',
         `Use of mirrors – change direction: no mirror check before ${w.signalled?'signalling and ':''}going ${turn} ${where}.`,ev);
       if(!w.signalled)this.fault('signals-necessary',`${id}-signal`,'minor',
@@ -370,7 +372,8 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       if(e.type==='vehicle.collision'&&!e.payload['struck'])this.fault('control-collision',`collision-${String(e.payload['obstacleId'])}`,'dangerous',`Control: collision with ${String(e.payload['obstacleId']).replace(/-\d+$/,'').replace(/-/g,' ')} at ${mph(Number(e.payload['speed'])||0).toFixed(0)} mph.`,[e.id]);
     }
     if(evs.length)this.lastEvent=Math.max(this.lastEvent,Number(evs.at(-1)!.id.slice(3)));
-    this.looks=this.looks.filter(lk=>now-lk.time<30);
+    // (Kept while a junction is still to come, however long the wait at its lights.)
+    this.looks=this.looks.filter(lk=>now-lk.time<30||!!this.watch&&lk.time>=this.watch.directionAt-4);
 
     // Moving off: a look all round, and a current look to the right just before going (routine.ts).
     if(!this.movedOff&&speed>.5){
@@ -424,7 +427,8 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       if(l.indicator==='off'){w.carried=false;w.leftover=undefined}
       if(l.indicator!=='off'){
         if(turn!=='ahead'&&l.indicator===turn){w.signalled=true;if(!w.carried)w.signalAt??=now}
-        else if(l.indicator!==w.leftover&&Math.hypot(x-w.step.at.x,z-w.step.at.z)<40)w.wrongSignal=true;
+        // (Left to leave a mini-roundabout, whichever way was signalled on the approach: right, not wrong.)
+        else if(l.indicator!==w.leftover&&Math.hypot(x-w.step.at.x,z-w.step.at.z)<40&&!(w.step.kind==='roundabout'&&w.turnAt!==null&&l.indicator==='left'))w.wrongSignal=true;
       }
       if(Math.hypot(x-w.step.at.x,z-w.step.at.z)<12)w.maxSpeed=Math.max(w.maxSpeed,speed);
     }
