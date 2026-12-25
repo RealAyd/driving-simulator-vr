@@ -197,6 +197,8 @@ export class Service{
     const email=normaliseEmail(rawEmail);
     const c=await this.store.findLoginCode({email});
     if(!c||c.usedAt||c.expiresAt<new Date()||c.attempts>=CODE_ATTEMPTS)return null;
+    // (Counted before it is looked at: guesses sent all at once each found the count at nothing.)
+    if(!await this.store.rateHit(`code:${c.id}`,CODE_MINUTES*60_000,CODE_ATTEMPTS))return null;
     if(!sameHash(c.codeHash,sha256(`${email}:${code.trim()}`))){await this.store.updateLoginCode(c.id,{attempts:c.attempts+1});return null}
     await this.store.updateLoginCode(c.id,{usedAt:new Date()});
     return this.signIn('email',{sub:email,email,emailVerified:true},c.ref);

@@ -50,6 +50,17 @@ describe.skipIf(process.env['MONGO_TESTS']!=='1')('MongoDB store: concurrency an
     }
   });
 
+  it('a limit counts every one of a burst, the first of its window too',async()=>{
+    const {store}=await setup();
+    for(let k=0;k<10;k++){
+      const r=await Promise.all(Array.from({length:20},()=>store.rateHit(`burst:${k}`,60_000,5)));
+      expect(r.filter(Boolean)).toHaveLength(5);
+    }
+    expect(await store.rateHit('short',20,1)).toBe(true);expect(await store.rateHit('short',20,1)).toBe(false);
+    await new Promise(r=>setTimeout(r,40));
+    expect(await store.rateHit('short',20,1)).toBe(true);
+  });
+
   it('two Starter payments at the same moment grant once; replays grant nothing more',async()=>{
     const {store,service,checkout,account}=await setup();
     const a=await account('starter@example.com');
