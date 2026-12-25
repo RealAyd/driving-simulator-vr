@@ -376,6 +376,9 @@ const OUT_BY=3;
 /** Going by the learner standing beside its way, facing it: at a walking pace with less room between than this (metres), and,
  * careful, with no less than CREEP_ROOM. */
 const CREEP_BESIDE=.7,CREEP_ROOM=.3;
+/** Room left beside the learner's car coming the other way on its planned way, where the road has it (metres), from this far off;
+ * standing askew it takes more of the road, up to this much each side of its middle. */
+const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5;
 /** Lights at amber that were seen at green no longer ago than this (seconds) have only just changed. */
 const SAW_CHANGE=1;
 /** One leading the learner is no further to the side than this (metres), and this much more for each metre ahead (a bend). */
@@ -2611,6 +2614,9 @@ export class Traffic implements SimModule{
       // (And one coming the other way, alongside: not pulled out across into it, round something on its
       // side, as it comes by.)
       const comingBy=Math.cos(learner.pose.heading-car.pose.heading)<-.5;
+      // (Met on its planned way: over towards this side's kerb in good time, as far as leaves ROOM_BY between the two.)
+      if(planned&&comingBy&&d.leg.road&&(d.leg.lane>0||d.leg.road.oneway)&&learnerAlong>-(car.halfLength+2.15+.5)&&learnerAlong<ROOM_FROM&&learnerAcross<d.lat)
+        want=Math.max(want,Math.min(tuckIn,learnerAcross+car.halfWidth+Math.min(learnerHalf,LEARNER_ASKEW)+ROOM_BY));
       if(d.leg.road&&learnerAlong>-(car.halfLength+2.15+.5)&&learnerAlong<car.halfLength+2.15+(comingBy?2:1)&&(comingBy||Math.cos(learner.pose.heading-car.pose.heading)>.5)){
         const clear=car.halfWidth+.9+.45;
         // (Nor back over towards it while it is beside: turning in, it is nearer at its corners than across the middle: Bredbury 2.)

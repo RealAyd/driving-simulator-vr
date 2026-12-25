@@ -1,3 +1,4 @@
+import {packed} from './packed';
 import {Mesh,Color3,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import type {Location,Vec2} from '../contracts';
 import {areaOf,insidePolygon} from './roadGeometry';
@@ -176,7 +177,7 @@ export function layAreas(scene:Scene,areas:Location['areas'],parent:TransformNod
       }
       const data=new VertexData(),mesh=new Mesh(`${NAME(on)}-${key}`,scene);
       data.positions=positions;data.normals=normals;data.colors=colors;data.uvs=uvs;data.indices=indices;
-      data.applyToMesh(mesh,true);
+      packed(data).applyToMesh(mesh,true);
       if(on==='grass'||on==='paving'||on==='verge')mapWorldUVs(mesh,PHOTO[on]);
       mesh.material=materials.get(on)!;mesh.parent=parent;mesh.receiveShadows=on!=='water';mesh.isPickable=false;
       meshes.push(mesh);
