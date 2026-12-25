@@ -162,7 +162,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the junction past it.
       quiet:[{x:-618,z:-84,radius:22},{x:-605,z:-55,radius:18},{x:-630,z:-110,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-605.9,-55)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-605.9,-55)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-615.7,-75.8)},lights:'red',when:{actor:'north-avenue-pedestrian',at:p(-618.5,-81.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-615.7,-75.8)},lights:'red',when:{actor:'north-avenue-pedestrian',at:p(-612.7,-84.6)},frame:{yaw:0,pitch:30},
@@ -410,7 +410,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Parkside Avenue.
       quiet:[{x:-731,z:-1150,radius:20},{x:-690,z:-1160,radius:26},{x:-775,z:-1140,radius:22},{x:-742,z:-1182,radius:16},{x:-722,z:-1128,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-765.6,-1142.6)},frame:{yaw:0,pitch:20},state:'On Beaconside at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-765.6,-1142.6)},frame:{yaw:0,pitch:20},state:'On Beaconside.'},
         centre:{pause:{kind:'stop',at:p(-738.9,-1151.1)},when:{actor:'oncoming-car',at:p(-690.6,-1159)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Parkside Avenue.'},
         clear:{pause:{kind:'stop',at:p(-738.9,-1151.1)},when:{actor:'oncoming-car',at:p(-765.2,-1139)},frame:{yaw:-40,pitch:32},
@@ -548,7 +548,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // car's way.)
       quiet:[{x:-25,z:1026,radius:16},{x:-70,z:1047,radius:22},{x:-23,z:1065,radius:24},{x:57,z:924,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-6.6,1001.8)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-6.6,1001.8)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-19.3,1018.6)},when:{actor:'mini-car',at:p(-49.5,1036)},frame:{yaw:-70,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-19.3,1018.6)},when:{actor:'mini-car',at:p(-22.5,1062.7)},frame:{yaw:-20,pitch:36},

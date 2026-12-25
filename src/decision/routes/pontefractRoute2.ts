@@ -134,7 +134,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(576.0,-138.6),
       quiet:[{x:606,z:-97,radius:40},{x:596,z:-50,radius:14},{x:660,z:-117,radius:18},{x:577,z:-135,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(591.4,-36.6)},frame:{yaw:0,pitch:22},state:'Approaching the Colorado Way roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(591.4,-36.6)},frame:{yaw:0,pitch:22},state:'Approaching the Colorado Way roundabout.'},
         line:{pause:{kind:'stop',at:p(596.1,-63.9)},when:{actor:'ring-car',at:p(617.4,-70.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(596.1,-63.9)},when:{actor:'ring-car',at:p(579.0,-80.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -201,7 +201,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-14.1,-371.2),
       quiet:[{x:-14,z:-371,radius:40},{x:2,z:-336,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1.6,-335.7)},frame:{yaw:-15,pitch:28},state:'On Colorado Way at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(1.6,-335.7)},frame:{yaw:-15,pitch:28},state:'On Colorado Way.'},
         stopped:{pause:{kind:'stop',at:p(-14.1,-371.2)},frame:{yaw:20,pitch:30},state:'Stopped at the side of the road.'}
       },
       stages:[

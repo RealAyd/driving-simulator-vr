@@ -33,7 +33,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * third: a pedestrian on the footway, then a car from the right, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
   'boreham-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-183.2,51.9)},lights:'red',when:{actor:'boreham-pedestrian',at:p(-152.8,66.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Lordship Lane at 20 mph. The crossing\'s lights are red.'}},
+    state:'On Lordship Lane. The crossing\'s lights are red.'}},
   // (At the line: the road users the decisions wait for are set going as the car comes to its stop, so traffic on the
   // way cannot make them early; the first decision is taken where the car waits.)
   'awlfield-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(754.4,53.6)},when:{actor:'tgr-car',at:p(773.2,41)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -164,7 +164,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, Lordship Lane just before it, and on towards the Boreham Road lights.
       quiet:[{x:-155,z:69,radius:22},{x:-180,z:54,radius:14},{x:-130,z:76,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-183.2,51.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Lordship Lane at 20 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-183.2,51.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Lordship Lane, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-164.9,62.2)},lights:'red',when:{actor:'boreham-pedestrian',at:p(-152.8,66.6)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-164.9,62.2)},when:{actor:'boreham-pedestrian',at:p(-155.8,73.3)},frame:{yaw:0,pitch:30},
@@ -232,7 +232,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Lordship Lane behind it, with the mouth of Walpole Road.
       quiet:[{x:264,z:101,radius:34},{x:205,z:96,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(234.3,98.4)},frame:{yaw:-15,pitch:28},state:'On Lordship Lane at 20 mph, past Walpole Road.'},
+        approach:{pause:{kind:'moving',at:p(234.3,98.4)},frame:{yaw:-15,pitch:28},state:'On Lordship Lane, past Walpole Road.'},
         stopped:{pause:{kind:'stop',at:p(264.1,100.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -348,7 +348,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:756,z:42,radius:16},{x:785,z:38,radius:22},{x:725,z:46,radius:14},
         {x:757,z:-20,radius:30},{x:760,z:-70,radius:24},{x:700,z:-96,radius:35},{x:625,z:-98,radius:40},{x:545,z:-101,radius:40},{x:485,z:-103,radius:25}],
       place:{
-        approach:{pause:{kind:'moving',at:p(753.6,71.5)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(753.6,71.5)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(754.4,53.6)},when:{actor:'tgr-car',at:p(773.2,41)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(754.4,53.6)},when:{actor:'tgr-car',at:p(731.9,45.4)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
       },
@@ -421,7 +421,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:440,z:-105,radius:14},{x:443,z:-138,radius:20},{x:440,z:-75,radius:18},{x:410,z:-106,radius:20},
         {x:387,z:-98,radius:14},{x:360,z:-106,radius:24},{x:335,z:-65,radius:30},{x:332,z:-10,radius:30},{x:330,z:45,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(472.3,-104.1)},frame:{yaw:0,pitch:22},state:'Approaching the Waltheof Avenue roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(472.3,-104.1)},frame:{yaw:0,pitch:22},state:'Approaching the Waltheof Avenue roundabout.'},
         line:{pause:{kind:'stop',at:p(449.3,-103.1)},when:{actor:'ring-car',at:p(442.6,-118.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(449.3,-103.1)},when:{actor:'ring-car',at:p(441.1,-87.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -489,7 +489,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Lordship Lane to the right, where the grey car comes from, and to the left.
       quiet:[{x:329,z:107,radius:22},{x:290,z:104,radius:30},{x:365,z:108,radius:28}],
       place:{
-        approach:{pause:{kind:'moving',at:p(329.5,81.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kevelioc Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(329.5,81.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kevelioc Road.'},
         line:{pause:{kind:'stop',at:p(329.85,99.8)},when:{actor:'kevelioc-car',at:p(311,105.1)},frame:{yaw:-60,pitch:28},state:'At the end of Kevelioc Road.'},
         clear:{pause:{kind:'stop',at:p(329.85,99.8)},when:{actor:'kevelioc-car',at:p(361.9,107.3)},frame:{yaw:-20,pitch:28},state:'Still at the end of Kevelioc Road.'}
       },
@@ -554,7 +554,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The way in, the junction, and Lordship Lane ahead, where the oncoming blue car comes from.
       quiet:[{x:-724,z:28,radius:14},{x:-716,z:32,radius:16},{x:-752,z:47,radius:26},{x:-795,z:67,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-684.7,18.5)},frame:{yaw:0,pitch:20},state:'On Lordship Lane at 20 mph, the test centre\'s way in ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-684.7,18.5)},frame:{yaw:0,pitch:20},state:'On Lordship Lane, the test centre\'s way in ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-713.6,32.3)},when:{actor:'oncoming-car',at:p(-753.3,47.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(-713.6,32.3)},when:{actor:'oncoming-car',at:p(-704.5,24.1)},frame:{yaw:-30,pitch:32},
