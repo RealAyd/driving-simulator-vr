@@ -40,11 +40,18 @@ export interface Subject{
   way?:readonly Vec2[];
 }
 
+/** A pitched roof with its chimney stacks, over the eaves (metres). */
+const ROOF=3.4;
 /** What a place has that can stand between the camera and a road user: buildings, the crowns of trees, lamp posts, and
  * (given them) its signs and name plates with their posts, and bus shelters. */
 export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<SignPlan,'panels'|'shelters'>|null):Tall[]{
   return [
     ...[...place.blocks,...(layout?.colliders??[])].filter(b=>b.kind==='building').map(b=>({x:b.position.x,z:b.position.z,halfWidth:b.size.width/2,halfDepth:b.size.depth/2,heading:degToRad(b.headingDeg),height:b.size.height,from:0})),
+    // (A building in the town is walls as high as its eaves: the roof on them, and the stacks on that, hide as much.)
+    ...(layout?.town?.buildings??[]).filter(b=>b.roof==='pitched'&&b.ring.length===4).map(b=>{
+      const [p,q,r,s]=b.ring as [Vec2,Vec2,Vec2,Vec2],long=(u:Vec2,v:Vec2)=>Math.hypot(v.x-u.x,v.z-u.z);
+      return {x:(p.x+q.x+r.x+s.x)/4,z:(p.z+q.z+r.z+s.z)/4,halfWidth:(long(p,q)+long(r,s))/4,halfDepth:(long(q,r)+long(s,p))/4,heading:Math.atan2(q.z-p.z,q.x-p.x),height:b.y+b.height+ROOF,from:b.y+b.height-.3};
+    }),
     // (A conifer is widest near the ground, its lowest branches a tenth of the way up.)
     ...(layout?.trees??[]).map(t=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35)}}),
     ...(layout?.lamps??[]).map(l=>({x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true})),

@@ -100,4 +100,12 @@ describe('what can stand before a road user',()=>{
     expect(a!.from).toBeLessThan(1.3);expect(a!.halfWidth).toBeCloseTo(2,5);
     expect(b!.from).toBeGreaterThan(3);
   });
+  it('the pitched roof of a building in the town, over its walls; a flat one has none',()=>{
+    const ring=[{x:0,z:0},{x:12,z:0},{x:12,z:8},{x:0,z:8}],of=(roof:string)=>tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{ring,roof,height:6,y:0}]}} as unknown as StreetLayout);
+    expect(of('flat')).toEqual([]);
+    const [r]=of('pitched');
+    expect(r).toMatchObject({x:6,z:4,halfWidth:6,halfDepth:4});expect(r!.from).toBeLessThan(6);
+    // (From a camera above the eaves, over the roof, to the street beyond; and over the stacks.)
+    expect(standsBetween({x:6,y:9,z:12},{x:6,y:1,z:-14},[r!])).toBe(true);expect(standsBetween({x:6,y:20,z:12},{x:6,y:14,z:-4},[r!])).toBe(false);
+  });
 });
