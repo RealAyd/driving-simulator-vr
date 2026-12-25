@@ -301,7 +301,7 @@ const PACE_HOLDABLE=Math.sqrt(2*1.5*(HOLD_SHORT-.5));
 /** A pedestrian may be paced down further: people dawdle (a share of their speed). */
 const PACE_LEAST_ON_FOOT=.15;
 /** Within this far of the start of their path (metres) someone on foot may stand and wait. */
-const KERB_WAIT=1.5,KERB_WAIT_SEEN=2;
+const KERB_WAIT=1.5;
 /** The car's half-width (metres). */
 const HALF_WIDTH=.9;
 /** Stopped this far short of where the car would touch background traffic ahead (metres, along its way). */
@@ -755,13 +755,10 @@ export class DecisionRunner{
     // (Someone on foot not yet off the kerb waits there while the car is held up well short of the junction: its
     // time to get there is unknown.)
     // (So does a car shown waiting at a junction, edging out.)
-    // (To where a question on the move finds them stepping off it: a little past KERB_WAIT, they crept on past the moment as the car
-    // stood at the lights before. Tolworth 4, the Broadway.)
-    const off=x.travelled<(place.pause.kind==='moving'?Math.max(KERB_WAIT,Math.min(KERB_WAIT_SEEN,this.mark(place))):KERB_WAIT);
-    if((def.kind==='pedestrian'?off:!!def.waits)&&speed<.5&&d>15){x.pace=0;return}
+    if((def.kind==='pedestrian'?x.travelled<KERB_WAIT:!!def.waits)&&speed<.5&&d>15){x.pace=0;return}
     // (Someone on foot not yet stepped off the kerb waits there, as people do, rather than crossing early.)
     // (A car shown waiting at a junction edges out as slowly as it needs to, as drivers do, rather than early.)
-    const least=def.kind==='pedestrian'?(off?0:PACE_LEAST_ON_FOOT):def.waits?0:PACE_LEAST;
+    const least=def.kind==='pedestrian'?(x.travelled<KERB_WAIT?0:PACE_LEAST_ON_FOOT):def.waits?0:PACE_LEAST;
     // (There well before the car, however slowly they go, someone on foot stands at their point until it comes: eased on past it, they
     // were across and gone with the car still held up behind a queue. Gillingham 2, the Twydall zebra.)
     // (With everyday traffic ahead of the car they let it go by first, from the kerb, while there is time: in the road it stopped for
@@ -1087,7 +1084,10 @@ export class DecisionRunner{
         if([...this.started].some(k=>k.endsWith(`/${st.actor}`))){this.started.add(key);continue}
         // (Nor someone on foot in front of the everyday car the learner follows, which would stand there for them: once it is by.)
         const moment=this.route.actors.find(a=>a.id===st.actor)?.kind==='pedestrian'?this.momentOf(ch,st.actor):null;
-        if(moment&&this.oneBetween(s,this.s(moment.place.when!.at)))continue;
+        // (Not once the car stands at its line for them: a queue beyond it kept them, and the car, there for good. Castle Douglas 1, St
+        // Andrew Street.)
+        const atLine=moment?.place.pause.kind==='stop'&&car.speed<.05&&this.s(moment.place.pause.at)-s<=SHORT_FOR;
+        if(moment&&!atLine&&this.oneBetween(s,this.s(moment.place.when!.at)))continue;
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
         const onStart=from&&!this.route.actors.find(a=>a.id===st.actor)?.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)):[];
