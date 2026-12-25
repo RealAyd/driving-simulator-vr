@@ -1,6 +1,7 @@
 import {degToRad,type Location,type Pose,type Vec2,type Vec3} from '../contracts';
 import type {SignPlan} from '../world/signage';
 import type {StreetLayout} from '../world/streetscape';
+import {kindOf} from '../world/trees';
 
 /**
  * The picture at a question, from outside the learner's car: the car, the road user the question is about and the
@@ -39,14 +40,22 @@ export interface Subject{
   way?:readonly Vec2[];
 }
 
+/** A pitched roof with its chimney stacks, over the eaves (metres). */
+const ROOF=3.4;
 /** What a place has that can stand between the camera and a road user: buildings, trees, lamp posts and poles, and
  * (given them) its signs and name plates with their posts, and bus shelters. */
 export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<SignPlan,'panels'|'shelters'>|null):Tall[]{
   return [
     ...[...place.blocks,...(layout?.colliders??[])].filter(b=>b.kind==='building').map(b=>({x:b.position.x,z:b.position.z,halfWidth:b.size.width/2,halfDepth:b.size.depth/2,heading:degToRad(b.headingDeg),height:b.size.height,from:0})),
-    ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:t.radius*.8,halfDepth:t.radius*.8,heading:0,height:t.height,from:t.height*.35})),
+    // (A building in the town is walls as high as its eaves: the roof on them, and the stacks on that, hide as much.)
+    ...(layout?.town?.buildings??[]).filter(b=>b.roof==='pitched'&&b.ring.length===4).map(b=>{
+      const [p,q,r,s]=b.ring as [Vec2,Vec2,Vec2,Vec2],long=(u:Vec2,v:Vec2)=>Math.hypot(v.x-u.x,v.z-u.z);
+      return {x:(p.x+q.x+r.x+s.x)/4,z:(p.z+q.z+r.z+s.z)/4,halfWidth:(long(p,q)+long(r,s))/4,halfDepth:(long(q,r)+long(s,p))/4,heading:Math.atan2(q.z-p.z,q.x-p.x),height:b.y+b.height+ROOF,from:b.y+b.height-.3};
+    }),
+    // (A conifer is widest near the ground, its lowest branches a tenth of the way up.)
+    ...(layout?.trees??[]).map(t=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35)}}),
     // (Under the crown its trunk; and telegraph poles.)
-    ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:.25,halfDepth:.25,heading:0,height:t.height*.35,from:0,thin:true})),
+    ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:.25,halfDepth:.25,heading:0,height:t.height*(kindOf(t)==='conifer'?.1:.35),from:0,thin:true})),
     ...(layout?.items??[]).filter(m=>m.kind==='pole').map(m=>({x:m.x,z:m.z,halfWidth:.15,halfDepth:.15,heading:0,height:8.4,from:0,thin:true})),
     // (And the arm with the lamp, out over the road: Aberfeldy 1, Taybridge Drive, its end right at the lens.)
     ...(layout?.lamps??[]).flatMap(l=>[{x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},

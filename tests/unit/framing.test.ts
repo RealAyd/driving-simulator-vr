@@ -1,9 +1,10 @@
+import type {Location,Pose} from '../../src/contracts';
+import type {StreetLayout} from '../../src/world/streetscape';
+import {kindOf} from '../../src/world/trees';
 import {describe,expect,it} from 'vitest';
 import {BUS_SIZE,BUS_TALL} from '../../src/actors/bus';
 import {BUS_MODELS} from '../../src/assets/carSpecs';
 import {frameQuestion,fromCar,inTheWay,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
-import type {Location,Pose} from '../../src/contracts';
-import type {StreetLayout} from '../../src/world/streetscape';
 
 /** The screens the Simulator is used on: a phone on its side with the panel at the left, one held upright with the panel
  * underneath, and a computer. */
@@ -138,5 +139,22 @@ describe('the picture at a question',()=>{
       const into={x:16,z:-20},shot=frameQuestion({yaw:0,pitch:32},{at:{x:3,z:-34},into,gone},free,l)!;
       expect(sees(shot,{...into,y:.3},free,l)).not.toBeNull();
     }
+  });
+});
+
+describe('what can stand before a road user',()=>{
+  it('a conifer hides what is behind it almost from the ground up; under a broad-leaved crown there is a view',()=>{
+    const trees=Array.from({length:60},(_,i)=>({x:i*7,z:3,height:10,radius:2,y:0})),pine=trees.find(t=>kindOf(t)==='conifer')!,oak=trees.find(t=>kindOf(t)==='broad')!;
+    const [a,b]=[pine,oak].map(t=>tallThings({blocks:[]} as unknown as Location,{trees:[t]} as unknown as StreetLayout)[0]!);
+    expect(a!.from).toBeLessThan(1.3);expect(a!.halfWidth).toBeCloseTo(2,5);
+    expect(b!.from).toBeGreaterThan(3);
+  });
+  it('the pitched roof of a building in the town, over its walls; a flat one has none',()=>{
+    const ring=[{x:0,z:0},{x:12,z:0},{x:12,z:8},{x:0,z:8}],of=(roof:string)=>tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{ring,roof,height:6,y:0}]}} as unknown as StreetLayout);
+    expect(of('flat')).toEqual([]);
+    const [r]=of('pitched');
+    expect(r).toMatchObject({x:6,z:4,halfWidth:6,halfDepth:4});expect(r!.from).toBeLessThan(6);
+    // (From a camera above the eaves, over the roof, to the street beyond; and over the stacks.)
+    expect(standsBetween({x:6,y:9,z:12},{x:6,y:1,z:-14},[r!])).toBe(true);expect(standsBetween({x:6,y:20,z:12},{x:6,y:14,z:-4},[r!])).toBe(false);
   });
 });
