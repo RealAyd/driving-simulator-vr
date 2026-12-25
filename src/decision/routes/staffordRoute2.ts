@@ -66,7 +66,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the bend, where the cyclist is back in).
   // And 0.8 m right through the left turns from Pans Road into Greyfriars Place and from Greyfriars Way into the way in
   // (as planned, the car's corner crossed the inside kerb at both).
-  shifts:[{from:p(-301.3,102.5),to:p(-311.2,103.3),left:.5},{from:p(178,-146.3),to:p(180,-155.7),left:-.8},
+  shifts:[{from:p(-284.4,98.2),to:p(-301.7,102.6),left:0.5},{from:p(178,-146.3),to:p(180,-155.7),left:-.8},
     {from:p(-19.6,-330.1),to:p(-9.7,-322.2),left:-.8},
     // And 2.5 m left where Foregate Street runs on into Snow Hill: the scene puts a roundabout's chevron board at the end
     // of Foregate Street, on the car's line (the car touched it).
@@ -121,7 +121,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -302,21 +302,21 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Mahogany Drive, past Spruce Way',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-265.6,93.1),
+      instructAt:p(-256.4,90.6),
       // (The cyclist is set going by the move-off, once the car is stopped: set going here, it would catch the car up
       // and pass it before it stopped.)
       starts:[],
-      endAt:p(-311.2,103.3),
+      endAt:p(-301.6,103.0),
       // (And the rest of the estate, Timberfields Road and Mahogany Drive, narrow with cars parked along them: kept clear
       // until the car is coming back down Timberfields Road. With traffic, a car met it face to face there.)
       quietUntil:p(-284.6,-8.9),
       selfCancel:false,
       // The pull-up, the stretch of Mahogany Drive behind it, and the estate's roads.
-      quiet:[{x:-311,z:103,radius:34},{x:-285,z:98,radius:30},{x:-215,z:130,radius:30},{x:-250,z:80,radius:30},{x:-345,z:105,radius:30},
+      quiet:[{x:-301,z:102,radius:34},{x:-285,z:98,radius:30},{x:-215,z:130,radius:30},{x:-250,z:80,radius:30},{x:-345,z:105,radius:30},
         {x:-400,z:60,radius:30},{x:-360,z:5,radius:30},{x:-300,z:-20,radius:30},{x:-270,z:20,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-289.6,100)},frame:{yaw:-15,pitch:28},state:'On Mahogany Drive, past the Spruce Way turning.'},
-        stopped:{pause:{kind:'stop',at:p(-311.2,103.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-284.2,98.7)},frame:{yaw:-15,pitch:28},state:'On Mahogany Drive, past the Spruce Way turning.'},
+        stopped:{pause:{kind:'stop',at:p(-301.6,103.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -365,15 +365,15 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Mahogany Drive, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-311.2,103.3),
+      instructAt:p(-301.6,103.0),
       // (Set going as the car stops at the kerb, 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(-311.2,103.3),delay:0}],
-      endAt:p(-328.4,107.9),
-      quiet:[{x:-311,z:103,radius:40},{x:-285,z:98,radius:30}],
+      starts:[{actor:'cyclist',at:p(-301.6,103.0),delay:0}],
+      endAt:p(-319.3,105.1),
+      quiet:[{x:-301,z:102,radius:40},{x:-285,z:98,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-311.2,103.3)},when:{actor:'cyclist',at:p(-293.4,101.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-301.6,103.0)},when:{actor:'cyclist',at:p(-284.3,98.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-311.2,103.3)},when:{actor:'cyclist',at:p(-329,107.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-301.6,103.0)},when:{actor:'cyclist',at:p(-319.7,104.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

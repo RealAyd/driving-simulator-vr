@@ -47,7 +47,7 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Kirkcaldy, Randolph Road and Rosslyn Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-19.5,z:5.7,headingDeg:224},
   through:pts([[-80,-20],[-170,0],[-300,95],[-418,330],[-470,430],[-490,480],[-600,545],[-680,640],[-520,725],[-440,600],[-390,570],[-200,540],[33,250],[-12,-4]]),
-  shifts:[{from:p(-479.8,430.6),to:p(-502.6,463.8),left:0.3},{from:p(-49.2,467.7),to:p(-27.0,456.2),left:.5},{from:p(-95.4,-35.9),to:p(-104.4,-43.8),left:1.02},{from:p(-125.2,-46.2),to:p(-128.4,-43.9),left:-0.5},{from:p(-699.8,589.1),to:p(-708.2,597.2),left:-0.5},{from:p(-428.6,531.6),to:p(-416.0,537.6),left:-0.6}],
+  shifts:[{from:p(-501.8,437.5),to:p(-507.5,439),left:-.6},{from:p(-115.2,-46.7),to:p(-117.9,-45.9),left:-1.4},{from:p(-479.8,430.6),to:p(-502.6,463.8),left:0.3},{from:p(-212.9,545.8),to:p(-190.3,535.1),left:0.5},{from:p(-95.4,-35.9),to:p(-104.4,-43.8),left:1.02},{from:p(-125.2,-46.2),to:p(-128.4,-43.9),left:-0.5},{from:p(-699.8,589.1),to:p(-708.2,597.2),left:-0.5},{from:p(-428.6,531.6),to:p(-416.0,537.6),left:-0.6}],
   actors:[
     {id:'randolph-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RANDOLPH_CAR)},
     {id:'gallatown-ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(GALLATOWN_RING_CAR)},
@@ -365,14 +365,14 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Randolph Place, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-109.4,497.1),
-      starts:[{actor:'cyclist',at:p(-109.4,497.1),delay:0}],
-      endAt:p(-27.0,456.2),
+      instructAt:p(-273.1,575.2),
+      starts:[{actor:'cyclist',at:p(-273.1,575.2),delay:0}],
+      endAt:p(-190.5,534.6),
       selfCancel:false,
-      quiet:[{x:-43,z:464,radius:40},{x:-192,z:537,radius:45},{x:-107,z:497,radius:45}],
+      quiet:[{x:-207,z:542,radius:40},{x:-192,z:537,radius:45},{x:-107,z:497,radius:45}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-49.2,467.7)},frame:{yaw:-15,pitch:28},state:'On Randolph Place.'},
-        stopped:{pause:{kind:'stop',at:p(-27.0,456.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-213.1,545.4)},frame:{yaw:-15,pitch:28},state:'On Randolph Place.'},
+        stopped:{pause:{kind:'stop',at:p(-190.5,534.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -421,14 +421,14 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Randolph Place, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-27.0,456.2),
-      starts:[{actor:'cyclist',at:p(-109.4,497.1),delay:0}],
-      endAt:p(0.1,435.9),
-      quiet:[{x:-43,z:464,radius:46},{x:-192,z:537,radius:45},{x:-107,z:497,radius:45}],
+      instructAt:p(-190.5,534.6),
+      starts:[{actor:'cyclist',at:p(-273.1,575.2),delay:0}],
+      endAt:p(-158.5,520.4),
+      quiet:[{x:-207,z:542,radius:46},{x:-192,z:537,radius:45},{x:-107,z:497,radius:45}],
       place:{
-        check:{pause:{kind:'stop',at:p(-27.0,456.2)},when:{actor:'cyclist',at:p(-45.1,466.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-190.5,534.6)},when:{actor:'cyclist',at:p(-208.8,545.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-27.0,456.2)},when:{actor:'cyclist',at:p(-0.4,436.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-190.5,534.6)},when:{actor:'cyclist',at:p(-159.5,520.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

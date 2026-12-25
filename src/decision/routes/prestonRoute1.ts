@@ -58,7 +58,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-447,380],[-94,261],[-30,356],[30,270],[70,70],[370,-25],[650,-31],[715,-48],[519,-252],[372,-399],[30,-462],
     [-340,-498],[-570,-453],[-650,-230],[-662,-93],[-540,-8],[-428,124],[-170,85],[65,140],[30,280],[-30,356],[-94,261],[-447,380],[-610,356]]),
   // Pulled in to the kerb on Larches Avenue (no cars parked along this stretch: room for the cyclist to pass).
-  shifts:[{from:p(-653.3,-176.5),to:p(-659,-117),left:.8},
+  shifts:[{from:p(-658.8,-124.4),to:p(-661.1,-64.7),left:0.8},
     // (Wide round the tight corner into Larches Lane: the wheels clear its kerb.)
     {from:p(-662.4,-34),to:p(-649.4,-27.6),left:-.8}],
   actors:[
@@ -230,7 +230,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -467,17 +467,17 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Larches Avenue, north of Larches Lane',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-644.4,-251.0),
+      instructAt:p(-650.6,-199.0),
       // (The cyclist is set going by the move-off, once the car is stopped: set going here, it would catch the car up
       // and pass it before it stopped, whenever traffic held the car up on Larches Avenue.)
       starts:[],
-      endAt:p(-659,-117),
+      endAt:p(-660.3,-64.7),
       selfCancel:false,
       // The pull-up, and the mouth of Larches Lane ahead.
-      quiet:[{x:-659,z:-117,radius:34},{x:-664,z:-30,radius:16}],
+      quiet:[{x:-661,z:-65,radius:34},{x:-664,z:-30,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-653.3,-176.5)},frame:{yaw:-15,pitch:28},state:'On Larches Avenue at 20 mph.'},
-        stopped:{pause:{kind:'stop',at:p(-659,-117)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-658.0,-124.4)},frame:{yaw:-15,pitch:28},state:'On Larches Avenue at 20 mph.'},
+        stopped:{pause:{kind:'stop',at:p(-660.3,-64.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -526,15 +526,15 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Larches Avenue, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-659,-117),
+      instructAt:p(-660.3,-64.7),
       // (Set going as the car stops at the kerb, 60 m behind it.)
-      starts:[{actor:'cyclist',at:p(-659,-117),delay:0}],
-      endAt:p(-660.9,-69),
-      quiet:[{x:-659,z:-117,radius:40},{x:-664,z:-30,radius:18}],
+      starts:[{actor:'cyclist',at:p(-660.3,-64.7),delay:0}],
+      endAt:p(-662.3,-42.8),
+      quiet:[{x:-661,z:-65,radius:40},{x:-664,z:-30,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(-659,-117)},when:{actor:'cyclist',at:p(-659.4,-133)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-660.3,-64.7)},when:{actor:'cyclist',at:p(-661.5,-80.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-659,-117)},when:{actor:'cyclist',at:p(-660.5,-98)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-660.3,-64.7)},when:{actor:'cyclist',at:p(-662.7,-45.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

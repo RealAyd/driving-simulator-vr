@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,DIXTON_MINI_CAR,DIXTON_RIGHT_CAR,DIXTON_ROUNDABOUT_CAR,MONNOW_CROSSING_PEDESTRIAN,OSBASTON_RIGHT_CAR,ROCKFIELD_ZEBRA_PEDESTRIAN} from './monmouthRoute1Paths';
+import {CYCLIST,DIXTON_PEDESTRIAN,DIXTON_RIGHT_CAR,DIXTON_ROUNDABOUT_CAR,MONNOW_CROSSING_PEDESTRIAN,OSBASTON_RIGHT_CAR,ROCKFIELD_ZEBRA_PEDESTRIAN} from './monmouthRoute1Paths';
 
 /**
- * Monmouth: Dixton Road and Monnow Street: eight challenges on a loop from the test centre: right into Dixton Road across oncoming traffic, pulling up and moving off on Dixton Road, a roundabout on Dixton Road, a mini-roundabout on Dixton Road, a signal crossing on Monnow Street, a zebra crossing on Rockfield Road and turning right on to Osbaston Road. Chosen from the map and the published evidence (content/packs/monmouth/ROUTES.md). Scene monmouth-route-1
+ * Monmouth: Dixton Road and Monnow Street: eight challenges on a loop from the test centre: right into Dixton Road across oncoming traffic, pulling up and moving off on Dixton Road, a roundabout on Dixton Road, someone stepping out on Dixton Road, a signal crossing on Monnow Street, a zebra crossing on Rockfield Road and turning right on to Osbaston Road. Chosen from the map and the published evidence (content/packs/monmouth/ROUTES.md). Scene monmouth-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -32,8 +32,6 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Dixton Road.'}},
   'dixton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(543.2,-544.5)},when:{actor:'dixton-roundabout-car',at:p(532.9,-522.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'dixton-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(75.6,-274.3)},when:{actor:'dixton-mini-car',at:p(54.4,-250.1)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the mini-roundabout.'}},
   'monnow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-553.9,333.3)},lights:'red',when:{actor:'monnow-crossing-pedestrian',at:p(-580.8,370.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Monnow Street, the crossing just ahead.'}},
   'rockfield-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-952.3,288.6)},when:{actor:'rockfield-zebra-pedestrian',at:p(-983.5,248.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
@@ -54,7 +52,7 @@ export const MONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'dixton-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DIXTON_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'dixton-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(DIXTON_ROUNDABOUT_CAR)},
-    {id:'dixton-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(DIXTON_MINI_CAR)},
+    {id:'dixton-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(DIXTON_PEDESTRIAN)},
     {id:'monnow-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MONNOW_CROSSING_PEDESTRIAN)},
     {id:'rockfield-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(ROCKFIELD_ZEBRA_PEDESTRIAN)},
     {id:'osbaston-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(OSBASTON_RIGHT_CAR)}
@@ -295,65 +293,49 @@ export const MONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'dixton-mini',
-      title:'Mini-roundabout, ahead',
-      where:'Dixton Road at the mini-roundabout, ahead on to Dixton Road',
-      instruction:'At the mini-roundabout, follow the road ahead, please.',
-      instructAt:p(126.7,-339.8),
-      starts:[{actor:'dixton-mini-car',at:p(126.7,-339.8),delay:0}],
-      endAt:p(47.7,-236.4),
-      quiet:[{x:66,z:-261,radius:16},{x:86,z:-289,radius:14}],
+      title:'Pedestrian stepping out',
+      where:'Dixton Road, someone stepping out',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(347.4,-477.3),
+      starts:[{actor:'dixton-pedestrian',at:p(347.4,-477.3),delay:0}],
+      endAt:p(258.6,-433.4),
+      quiet:[{x:292,z:-450,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(92.4,-296.7)},frame:{yaw:0,pitch:22},state:'On Dixton Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(75.6,-274.3)},when:{actor:'dixton-mini-car',at:p(54.4,-250.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(75.6,-274.3)},when:{actor:'dixton-mini-car',at:p(79.2,-285.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(336.7,-471.9)},when:{actor:'dixton-pedestrian',at:p(293.0,-447.3)},frame:{yaw:0,pitch:28},
+          state:'On Dixton Road.'},
+        held:{pause:{kind:'stop',at:p(306.2,-456.8)},when:{actor:'dixton-pedestrian',at:p(289.4,-454.7)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
         {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the mini-roundabout',
-              message:'Slow down for the mini-roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
-          next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming round from your right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and nothing else was coming round: this was the time to go.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone by.'
+          explain:'Go on: the pedestrian was across.'
         }
       ]
     },

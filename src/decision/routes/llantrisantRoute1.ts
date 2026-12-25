@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'miskin-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-374.7,201.5)},when:{actor:'miskin-mini-car',at:p(-339.9,205.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'new-mill-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-258.4,209.9)},when:{actor:'new-mill-turn-car',at:p(-208.5,192.7)},frame:{yaw:-10,pitch:40,shift:-4},
+  'new-mill-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-243.2,205.9)},when:{actor:'new-mill-turn-car',at:p(-208.5,192.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into New Mill Corner.'}},
   'school-road-roundabout-back':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(73.7,-120.5)},when:{actor:'school-road-roundabout-back-car',at:p(98.0,-125.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
@@ -234,8 +234,8 @@ export const LLANTRISANT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Miskin Crescent, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-245.7,186.0),
-      starts:[{actor:'cyclist',at:p(-245.7,186.0),delay:0}],
+      instructAt:p(-336.3,119.0),
+      starts:[{actor:'cyclist',at:p(-245.7,186.0),delay:3}],
       endAt:p(-370.8,90.3),
       selfCancel:false,
       quiet:[{x:-371,z:90,radius:36},{x:-222,z:195,radius:36}],
@@ -345,12 +345,12 @@ export const LLANTRISANT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-349.5,197.9),
       starts:[{actor:'new-mill-turn-car',at:p(-349.5,197.9),delay:0}],
       endAt:p(-241.8,230.8),
-      quiet:[{x:-258,z:210,radius:14},{x:-208,z:193,radius:22},{x:-350,z:198,radius:16},{x:-232,z:218,radius:34}],
+      quiet:[{x:-243,z:206,radius:14},{x:-208,z:193,radius:22},{x:-350,z:198,radius:16},{x:-232,z:218,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-282.2,212.2)},frame:{yaw:0,pitch:20},state:'On the B4264.'},
-        centre:{pause:{kind:'stop',at:p(-258.4,209.9)},when:{actor:'new-mill-turn-car',at:p(-208.5,192.7)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-243.2,205.9)},when:{actor:'new-mill-turn-car',at:p(-208.5,192.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into New Mill Corner.'},
-        clear:{pause:{kind:'stop',at:p(-258.4,209.9)},when:{actor:'new-mill-turn-car',at:p(-278.6,215.4)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-243.2,205.9)},when:{actor:'new-mill-turn-car',at:p(-257.8,213.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

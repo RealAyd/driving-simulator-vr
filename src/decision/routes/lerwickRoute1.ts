@@ -32,13 +32,13 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of King Harald Street, at the edge of Scalloway Road.'}},
   'south-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.4,12.5)},lights:'red',when:{actor:'south-crossing-pedestrian',at:p(-368.0,45.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On South Road, the crossing just ahead.'}},
-  'south-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-704.5,243.7)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'south-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-703.5,244.8)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'lochside-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-730.4,-210.7)},lights:'red',when:{actor:'lochside-crossing-pedestrian',at:p(-728.4,-256.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On North Lochside, the crossing just ahead.'}},
   'north-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-668.2,-576.6)},when:{actor:'north-roundabout-car',at:p(-654.4,-596.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'harald-into':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-230.4,-655.3)},when:{actor:'harald-into-car',at:p(-171.1,-663.5)},frame:{yaw:-10,pitch:40,shift:-4},
+  'harald-into':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-213.1,-657.5)},when:{actor:'harald-into-car',at:p(-171.1,-663.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into King Harald Street.'}}
 };
 
@@ -49,7 +49,7 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Lerwick: South Road and Clickimin Loch: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-88,z:-275,headingDeg:165},
   through:pts([[-70,-190],[-150,-68],[-500,140],[-600,197],[-690,225],[-720,0],[-690,-400],[-600,-660],[-409,-672],[-198,-647],[-150,-500],[-88,-280]]),
-  shifts:[{from:p(-732.2,244.2),to:p(-725.0,231.2),left:-0.6},{from:p(-688.7,150.9),to:p(-685.2,126.2),left:.5}],
+  shifts:[{from:p(-732.2,244.2),to:p(-725.0,231.2),left:-0.6},{from:p(-688.7,150.9),to:p(-685.2,126.2),left:.5},{from:p(-689.3,231.1),to:p(-704.5,243.7),left:1.7},{from:p(-221.0,-656.5),to:p(-213.1,-657.5),left:0.6}],
   actors:[
     {id:'harald-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HARALD_RIGHT_CAR)},
     {id:'south-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SOUTH_CROSSING_PEDESTRIAN)},
@@ -64,16 +64,16 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'harald-right',
       turn:'right',
       title:'Emerging, right turn',
-      where:'Leaving the test centre: the end of King Harald Street, right on to Scalloway Road',
-      instruction:'At the end of the road, turn right, please.',
+      where:'Leaving the test centre: King Harald Street, right on to Scalloway Road',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(-72.0,-217.2),
       starts:[{actor:'harald-right-car',at:p(-72.0,-217.2),delay:0}],
       endAt:p(-88.2,-74.0),
       quiet:[{x:-42,z:-86,radius:18},{x:-73,z:-78,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-45.6,-104.0)},frame:{yaw:0,pitch:22},state:'On King Harald Street, Scalloway Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-41.7,-86.4)},when:{actor:'harald-right-car',at:p(-73.0,-78.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-41.7,-86.4)},when:{actor:'harald-right-car',at:p(-19.1,-74.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-41.7,-86.4)},when:{actor:'harald-right-car',at:p(-73.0,-78.2)},frame:{yaw:-60,pitch:26},state:'At the end of King Harald Street, at the edge of Scalloway Road.'},
+        clear:{pause:{kind:'stop',at:p(-41.7,-86.4)},when:{actor:'harald-right-car',at:p(-19.1,-74.0)},frame:{yaw:-10,pitch:26},state:'Still at the end of King Harald Street.'}
       },
       stages:[
         {
@@ -104,7 +104,7 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Scalloway Road from the right was close.'
+          explain:'Wait: the white car coming along Scalloway Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -200,8 +200,8 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-721,z:257,radius:20},{x:-691,z:232,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-681.8,228.3)},frame:{yaw:0,pitch:22},state:'On South Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-704.5,243.7)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-704.5,243.7)},when:{actor:'south-roundabout-car',at:p(-707.1,266.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-703.5,244.8)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-703.5,244.8)},when:{actor:'south-roundabout-car',at:p(-707.1,266.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -495,12 +495,12 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-317.5,-653.9),
       starts:[{actor:'harald-into-car',at:p(-317.5,-653.9),delay:0}],
       endAt:p(-193.1,-631.6),
-      quiet:[{x:-230,z:-655,radius:14},{x:-171,z:-664,radius:22},{x:-317,z:-654,radius:16}],
+      quiet:[{x:-213,z:-658,radius:14},{x:-171,z:-664,radius:22},{x:-317,z:-654,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-254.3,-653.1)},frame:{yaw:0,pitch:20},state:'On North Road.'},
-        centre:{pause:{kind:'stop',at:p(-230.4,-655.3)},when:{actor:'harald-into-car',at:p(-171.1,-663.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-213.1,-657.5)},when:{actor:'harald-into-car',at:p(-171.1,-663.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into King Harald Street.'},
-        clear:{pause:{kind:'stop',at:p(-230.4,-655.3)},when:{actor:'harald-into-car',at:p(-250.9,-649.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-213.1,-657.5)},when:{actor:'harald-into-car',at:p(-228.4,-652.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -524,13 +524,13 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The red car was coming along North Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The red car was coming towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the red car coming along North Road towards you has priority over you turning right.'
+          explain:'Wait: the red car coming towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

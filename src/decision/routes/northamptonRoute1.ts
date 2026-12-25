@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the roundabout's island and its planting hide the traffic coming round until there.)
-  'mill-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(151.7,-496.8)},when:{actor:'ring-car',at:p(150.7,-508.91)},frame:{yaw:-60,pitch:40,shift:-4},
+  'mill-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(151.7,-496.8)},when:{actor:'ring-car',at:p(154.2,-518.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Mill Lane roundabout.'}},
   'mill-lane-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-50.1,-313.2)},lights:'red',when:{actor:'mill-lane-pedestrian',at:p(-85.3,-297.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Mill Lane. The lights are red.'}},
@@ -56,13 +56,13 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Harlestone Road roundabout, Harlestone Road, Warren Road, Dallington Road, Merthyr Road, the Merthyr Road
   // roundabout, Gladstone Road north again, and Heathfield Way towards the test centre.
   through:pts([[400,-200],[340,-280],[150,-500],[100,-470],[-84,-296],[-370,195],[-300,330],[-99,569],[150,339],[97,252],[300,10],[417,-86],[380,-200],[359,-246],[410,-271]]),
-  shifts:[{from:p(423.2,-109.8),to:p(418.5,-121.7),left:-.2},
+  shifts:[{from:p(414.6,-100.3),to:p(416.2,-103.2),left:-.7},{from:p(413.9,-97.5),to:p(418.2,-105.9),left:-1.2},
     // Left from Harlestone Road into Warren Road, wide of the corner's kerb (the line cut it).
     {from:p(-101.1,563),to:p(-94.8,564.2),left:-1.1},
     // Out of the test centre's way in, kept off its left-hand corner on to Heathfield Way.
     {from:p(398.6,-223.5),to:p(384.4,-249.9),left:-.8},
     // Pulled in to the kerb on Merthyr Road (its cars are parked on the other side: room for the cyclist to pass).
-    {from:p(229,86.2),to:p(250.8,58.8),left:.4},
+    {from:p(224.9,91.7),to:p(240.6,72.1),left:0.4},
     // Into the Merthyr Road roundabout, kept clear of the bollard on the nose of the splitter island.
     {from:p(404.6,-78.9),to:p(411.3,-83.3),left:1.45},
     // (And straight back in to the left, round the kerb on the corner into the roundabout.)
@@ -154,7 +154,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:152,z:-497,radius:14},{x:156,z:-528,radius:18},{x:110,z:-512,radius:14},{x:115,z:-484,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(182,-474.7)},frame:{yaw:0,pitch:22},state:'Approaching the Mill Lane roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(151.7,-496.8)},when:{actor:'ring-car',at:p(150.7,-508.91)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(151.7,-496.8)},when:{actor:'ring-car',at:p(154.2,-518.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(151.7,-496.8)},when:{actor:'ring-car',at:p(115.87,-500.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -417,15 +417,15 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Merthyr Road, between Aberdare Road and the Merthyr Road loop',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(189.9,135.6),
-      starts:[{actor:'cyclist',at:p(229,86.2),delay:0}],
-      endAt:p(250.8,58.8),
+      instructAt:p(179.7,148.9),
+      starts:[{actor:'cyclist',at:p(218.8,99.5),delay:0}],
+      endAt:p(240.3,71.9),
       selfCancel:false,
       // The pull-up, and the mouth of the Merthyr Road loop ahead.
-      quiet:[{x:250,z:59,radius:34},{x:272,z:34,radius:16}],
+      quiet:[{x:240,z:72,radius:34},{x:272,z:34,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(235.3,78.5)},frame:{yaw:-15,pitch:28},state:'On Merthyr Road at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(250.8,58.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(224.6,91.4)},frame:{yaw:-15,pitch:28},state:'On Merthyr Road at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(240.3,71.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -474,15 +474,15 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Merthyr Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(250.8,58.8),
+      instructAt:p(240.3,71.9),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(229,86.2),delay:0}],
-      endAt:p(275.5,27.5),
-      quiet:[{x:250,z:59,radius:40},{x:272,z:34,radius:18}],
+      starts:[{actor:'cyclist',at:p(218.8,99.5),delay:0}],
+      endAt:p(265.3,40.8),
+      quiet:[{x:240,z:72,radius:40},{x:272,z:34,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(250.8,58.8)},when:{actor:'cyclist',at:p(244.05,69.98)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(240.3,71.9)},when:{actor:'cyclist',at:p(233.4,83.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(250.8,58.8)},when:{actor:'cyclist',at:p(272.37,31.52)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(240.3,71.9)},when:{actor:'cyclist',at:p(262.2,44.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -556,7 +556,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

@@ -19,11 +19,13 @@ Down Croft Street and Thornbank Street, right up Abbotsford Road, by Braw Lads B
 | 3 | Roundabout, right (second exit): Currie Road into Station Brae | A blue car coming round | Mirrors, signal right; look right, give way; look right, go |
 | 4 | Pull up on Melrose Road | A cyclist behind | Mirrors, signal; Park, cancel signal |
 | 5 | Move off | The cyclist coming past | Look all round, wait; again, go |
-| 6 | Emerging right: Glenfield Crescent on to Glenfield Road West | A silver car | Mirrors, signal right; look both ways, give way; look again, go |
+| 6 | Right turn: Glenfield Crescent into Glenfield Road West | Someone crossing the side road | Mirrors, signal right; wait; look right, go |
 | 7 | Someone stepping out on Currie Road | A pedestrian crossing the road | Interior mirror, stop; wait until they are across, go |
 | 8 | Roundabout, first exit: Currie Road at the Gala Water Roundabout | A grey car from Currie Road north, on the right | Mirrors, signal left; look right, give way; look right, go |
 
 **Not here**: traffic lights, a mini-roundabout, a crossing, emerging left and a right turn across traffic. The loop is roundabouts and give ways, all right turns; it meets no lights and no marked crossing.
+
+The map does not say who gives way at the junction of 6, so nothing asked there depends on it.
 
 **Known junctions** (3 of 8): Thornbank Street and Abbotsford Road (1; our reading), the Station Brae Roundabout (3) and the Gala Water Roundabout (8).
 

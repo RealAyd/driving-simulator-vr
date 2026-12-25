@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'hildesheim-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(111.6,-475.8)},lights:'red',when:{actor:'hildesheim-crossing-pedestrian',at:p(72.3,-475.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'hildesheim-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(111.6,-475.8)},lights:'red',when:{actor:'hildesheim-crossing-pedestrian',at:p(72.3,-477.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Hildesheim Bridge, the crossing just ahead.'}},
   'locking-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(401.6,-544.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Locking Road. They are red.'}},
@@ -216,7 +216,7 @@ export const WESTON_SUPER_MARE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       id:'hildesheim-crossing',
       title:'Pedestrian crossing',
       where:'Hildesheim Bridge, the signal crossing',
-      instruction:'Follow the road ahead, please.',
+      instruction:'Follow the road ahead, please. Then at the roundabout, take the third exit, that\'s to the right.',
       instructAt:p(138.5,-462.6),
       starts:[{actor:'hildesheim-crossing-pedestrian',at:p(138.5,-462.6),delay:0}],
       lights:p(72.7,-480.5),
@@ -224,9 +224,9 @@ export const WESTON_SUPER_MARE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:73,z:-480,radius:10}],
       place:{
         approach:{pause:{kind:'moving',at:p(111.6,-475.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Hildesheim Bridge, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(76.6,-481.5)},lights:'red',when:{actor:'hildesheim-crossing-pedestrian',at:p(70.4,-478.5)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(76.6,-481.5)},lights:'red',when:{actor:'hildesheim-crossing-pedestrian',at:p(71.7,-480.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(76.6,-481.5)},lights:'red',when:{actor:'hildesheim-crossing-pedestrian',at:p(66.4,-485.9)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(76.6,-481.5)},lights:'red',when:{actor:'hildesheim-crossing-pedestrian',at:p(71.0,-483.2)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

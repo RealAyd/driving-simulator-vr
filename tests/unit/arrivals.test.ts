@@ -4,6 +4,7 @@ import type {ChallengeDef,DecisionRoute,RouteActor} from '../../src/decision/rou
 import {frameQuestion,fromCar,ownShot,shows,tallThings,type Frame,type Free,type Lens} from '../../src/decision/framing';
 import {layoutCrowd,personPose} from '../../src/world/crowd';
 import {withPassedTraffic} from '../../src/decision/passing';
+import {withStops} from '../../src/decision/stopLines';
 import {decisionPath} from '../../src/decision/plan';
 import {drive,loadScene} from './decisionDrive';
 
@@ -38,7 +39,7 @@ const SCREENS=([['phone',844,390,381],['computer',1280,720,345]] as const).map((
 
 /** Everything the review needs, for each decision on a route. */
 async function arrivals(authored:DecisionRoute){
-  const {place:area,layout,signs,kerb,keepClear}=await loadScene(authored),route=withPassedTraffic(authored,()=>gone?0:1,decisionPath(area,authored,keepClear));
+  const {place:area,layout,signs,kerb,keepClear}=await loadScene(authored),way=decisionPath(area,authored,keepClear),route=withPassedTraffic(withStops(area,authored,way),()=>gone?0:1,way);
   const steps:Step[]=[],g=globalThis as {__driveTrace?:(x:object)=>void};
   g.__driveTrace=x=>{const s=x as Step;steps.push({t:s.t,car:{position:{x:s.car.position.x,z:s.car.position.z},heading:s.car.heading,speed:s.car.speed},state:s.state,heldBy:s.heldBy,actors:s.actors.map(a=>({id:a.id,x:a.x,z:a.z,speed:a.speed})),traffic:s.traffic.map(q=>({id:q.id,x:q.x,z:q.z,heading:q.heading,speed:q.speed}))})};
   const run=await drive({},null,traffic,undefined,route,true);

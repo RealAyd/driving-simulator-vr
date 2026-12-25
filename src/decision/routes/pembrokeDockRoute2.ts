@@ -219,15 +219,16 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       instructAt:p(-132.83,236.68),
       starts:[{actor:'western-pedestrian',at:p(-132.83,236.68),delay:0}],
       lights:p(-76.6,201.1),
-      // (Ends past the turn from London Road into Tremeyrick Street, 14 m past the Pier Road roundabout: kept quiet to
-      // there, as there is no room for the car to turn in while traffic comes through the junction.)
-      endAt:p(159.68,59.08),
+      endAt:p(-65.7,184.8),
+      // (Kept quiet past the turn from London Road into Tremeyrick Street, 14 m past the Pier Road roundabout: there is no
+      // room for the car to turn in while traffic comes through the junction.)
+      quietUntil:p(159.68,59.08),
       quiet:[{x:-78,z:203,radius:26},{x:-100,z:220,radius:20},{x:115,z:55,radius:24},{x:150,z:69,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-101.46,220.49)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-81.31,203.39)},lights:'red',when:{actor:'western-pedestrian',at:p(-78.3,203.2)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-87.8,209.2)},lights:'red',when:{actor:'western-pedestrian',at:p(-78.3,203.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-81.31,203.39)},when:{actor:'western-pedestrian',at:p(-74.2,207.6)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-87.8,209.2)},when:{actor:'western-pedestrian',at:p(-74.2,207.6)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing. The lights have turned green.'}
       },
       stages:signalCrossing('Western Way')
@@ -255,8 +256,8 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       turn:'right',
       title:'Roundabout, turn right',
       where:'Pembroke Ferry at the roundabout, right (third exit) on to Waterloo Road',
-      instruction:'At the roundabout, turn right, the third exit, please.',
-      instructAt:p(657.7,-501.8),
+      instruction:'At the end of the road, turn right, please. Then at the roundabout, take the third exit, that\'s to the right.',
+      instructAt:p(604.1,-439.9),
       starts:[{actor:'ferry-car',at:p(626.82,-469.09),delay:0}],
       endAt:p(713.85,-439.01),
       // The entry, the roundabout's south and west sides, where the black car comes round from Waterloo Road, and Waterloo

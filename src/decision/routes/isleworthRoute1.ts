@@ -83,7 +83,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Fleming Way, right on to Worton Road',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(241.81,-436.47),
-      starts:[{actor:'worton-car',at:p(241.81,-436.47),delay:0},{actor:'blue-car',at:p(241.81,-436.47),delay:0}],
+      starts:[{actor:'worton-car',at:p(241.81,-436.47),delay:1.5},{actor:'blue-car',at:p(241.81,-436.47),delay:0}],
       endAt:p(275.7,-485.9),
       // The way out, Worton Road to the right, where the orange car comes from, and to the left. (And the Ruskin Road
       // mini-roundabout the orange car goes on round: a bus waiting at it, its front out over the give way line, was run
@@ -186,7 +186,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position to the right of your lane.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -259,7 +259,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'turn'},
-          explain:'Interior and right mirrors, signal right, then position to the right of your lane.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'turn',safe:'wait',go:'go',wait:'give-way',

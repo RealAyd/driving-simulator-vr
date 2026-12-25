@@ -34,7 +34,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
-  'warren-road-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(391.1,-46.8)},when:{actor:'oncoming-car',at:p(425.7,-14)},frame:{yaw:0,pitch:40,shift:-4},
+  'warren-road-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(396.4,-41.7)},when:{actor:'oncoming-car',at:p(425.7,-14)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Hawthorn Road to turn right into Warren Road.'}},
   // (At the line: the roundabout's island hides the traffic coming round until there.)
   'college-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(355.8,456)},when:{actor:'ring-car',at:p(344.6,468)},frame:{yaw:-55,pitch:40,shift:-4},
@@ -249,9 +249,9 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
       quiet:[{x:404,z:-35,radius:20},{x:430,z:-10,radius:24},{x:385,z:-10,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(380.6,-57.4)},frame:{yaw:0,pitch:20},state:'On Hawthorn Road at 30 mph.'},
-        centre:{pause:{kind:'stop',at:p(391.1,-46.8)},when:{actor:'oncoming-car',at:p(425.7,-14)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(396.4,-41.7)},when:{actor:'oncoming-car',at:p(425.7,-14)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Warren Road.'},
-        clear:{pause:{kind:'stop',at:p(391.1,-46.8)},when:{actor:'oncoming-car',at:p(379.5,-53.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(396.4,-41.7)},when:{actor:'oncoming-car',at:p(379.5,-53.7)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -271,7 +271,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -377,7 +377,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(647.6,320.5),
       starts:[],
-      lights:p(731.1,256.5),lightsAll:true,
+      lights:p(707.3,272.2),lightsAll:true,
       endAt:p(698.9,235.5),
       // The junction, and Hawthorn Road north-west of it.
       quiet:[{x:731,z:256,radius:28},{x:700,z:236,radius:20}],

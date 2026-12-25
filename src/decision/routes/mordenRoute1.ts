@@ -34,9 +34,9 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-775.9,159.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Tudor Drive lights. They are red.'}},
-  // (At the line: the house on the corner hides Ridge Road until there.)
+  // (At the line: the houses on the corner hide Ridge Road until there.)
   'forest-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-251.6,506.1)},when:{actor:'ridge-car',at:p(-253.3,525.8)},frame:{yaw:-60,pitch:28},
-    state:'At the give way line.'}},
+    state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the houses on the corner hide Reigate Avenue until there.)
   'reigate-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(311.4,692.6)},when:{actor:'reigate-car',at:p(292.9,714.6)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Glastonbury Road.'}},
@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line, as above: the corner hides Epsom Road to the right.)
   'elm-road-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-564.8,-36.6)},when:{actor:'epsom-car',at:p(-549.1,-62.9)},frame:{yaw:-65,pitch:40,shift:-4},
     state:'At the end of Elm Road West.'}},
-  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-695,121.7)},when:{actor:'stonecot-car',at:p(-752.3,180.5)},frame:{yaw:0,pitch:40,shift:-4},
+  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-695,121.7)},when:{actor:'stonecot-car',at:p(-736.2,162.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'On Epsom Road, the test centre\'s way in just ahead on the right.'}}
 };
 
@@ -59,7 +59,9 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Avenue, Sutton Common Road, Woodstock Avenue, Elm Road West, Epsom Road and back into the service road.
   through:pts([[-491,350],[-44,347],[138,403],[315,699],[150,830],[-150,650],[-450,400],[-599,151],[-531,-13],[-640,50],[-750,150]]),
   // Pulled in to the kerb on Forest Road, past Romany Gardens (no cars parked along it: room for the cyclist to pass).
-  shifts:[{from:p(-66,362.8),to:p(-45.2,345.6),left:.35}],
+  shifts:[{from:p(-66,362.8),to:p(-45.2,345.6),left:.35},
+    // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
+    {from:p(-729,145.7),to:p(-733.3,147.2),left:-.5}],
   actors:[
     // Crossing Sutton Common Road, right to left, on the far side of the junction, still crossing as the lights turn green.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-737.4,196],[-730.2,185.2]])},
@@ -554,7 +556,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

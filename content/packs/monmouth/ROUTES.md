@@ -19,7 +19,7 @@ From the test centre: left into Old Dixton Road, on along St. James' Square, on 
 | 2 | Pull up on Dixton Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 4 | Roundabout, right: Dixton Road at the roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
-| 5 | Mini-roundabout, ahead: Dixton Road at the mini-roundabout | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 5 | Pedestrian stepping out: Dixton Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 6 | Pedestrian crossing (lights): Monnow Street | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 7 | Zebra crossing: Rockfield Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 8 | Emerging right: Inglis Bridge on to Osbaston Road | A red car from the right | Mirrors, signal right; look right, give way; look right and left, go |
@@ -41,3 +41,7 @@ Each of the four drives passes after the last change (the right answers; traffic
 Fixed on the way: small islands our own layout rule had put on the Blestium Street, B4293 and Cinderhill Street arms taken out, after checking that the map has none there.
 
 No new examiner sentences; without a clip: none.
+
+### After the review, 25 December 2026
+
+No road joins the mini-roundabout on Dixton Road, so no car could come round it: challenge 5 (`dixton-mini`) is now someone stepping out on Dixton Road before it.

@@ -1,5 +1,6 @@
 import {reviewAsk,markReviewed} from './reviewPrompt';
 import {withPassedTraffic} from '../decision/passing';
+import {withStops} from '../decision/stopLines';
 import {Viewport} from '@babylonjs/core/Maths/math.viewport';
 import locationJson from '../../content/locations/representative-residential-straight.json';
 import crossingJson from '../../content/scenarios/crossing-restricted-view.json';
@@ -30,7 +31,7 @@ import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
 import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
-import {closeRoadEnds,ROAD_END_ID} from '../world/roadEnds';
+import {closeRoadEnds,edgeStrips,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
@@ -124,7 +125,7 @@ import {buildWorld} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
 import {kerbClear} from '../decision/kerbClear';
-import {gatherRound} from '../decision/gather';
+import {gatherRound,waysOf} from '../decision/gather';
 import {settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
@@ -169,7 +170,7 @@ import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
-import {frameQuestion,fromCar,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
+import {frameQuestion,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
 
@@ -386,6 +387,8 @@ export async function boot():Promise<void>{
   let streetLamps:readonly Lamp[]=[];
   /** What can stand between the camera and a road user (decision/framing.ts). */
   let tall:readonly Tall[]=[];
+  /** The poles of the traffic lights running now. */
+  let lightPoles:ReadonlyArray<{id:string;x:number;z:number}>=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{
     // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
@@ -518,7 +521,6 @@ export async function boot():Promise<void>{
     const sea=terrain?null:seas.get(place.id)??null;
     if(layout&&sea)layoutClearOfSea(layout,sea);
     streetLamps=layout?.lamps??[];
-    tall=tallThings(place,layout);
     yield [at(.25),'Building houses and gardens'];
     // (And the vehicles a decision route parks, and the cars in a car park's bays: passed as the kerb's own are.)
     kerbCars=[...kerbFootprints(layout),...place.blocks.filter(b=>b.id.startsWith('route-parked-')||b.id.startsWith('bay-car-')).map(b=>({x:b.position.x,z:b.position.z,heading:degToRad(b.headingDeg),halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
@@ -534,7 +536,8 @@ export async function boot():Promise<void>{
     // (a small street is all near: nothing changes there); the roads themselves only in a large area.
     const near=!terrain,start=spawnOf(place).position;
     scenery=world.roads?[world.roads]:[];
-    streets=layout||vans.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
+    const edges=edgeStrips(place);
+    streets=layout||vans.length>0||edges.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{edges,houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
     if(place.areas.length)scenery.push(layAreas(scene,place.areas,world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
     const woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
@@ -554,6 +557,7 @@ export async function boot():Promise<void>{
     const sectionOfBuilding=new Map((layout?.town?.buildings??[]).map(t=>[t.id,sectionKey(t.ring[0]!.x,t.ring[0]!.z)]));
     signage=buildSignage(scene,modelShelters?{...signPlan,shelters:[]}:signPlan,world.root,
       p=>near?sectionOfBuilding.get(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??'')??null:null);
+    tall=tallThings(place,layout,signPlan);
     showBuildingSigns();
     if(modelShelters)streetModels!.placeShelters(world.root,signPlan.shelters);
     streetModels?.replaceBeacons(world.root,place);
@@ -599,6 +603,11 @@ export async function boot():Promise<void>{
   let roadUserCars:CarModel[]=[];
   // The learner's own car: its own model (the Peugeot 208), else the first road user's.
   let carModel:CarModel|null=null;
+  /** A route's own road user: a van where the questions call it a van, a car where they call it a car. */
+  const routeCarModel=(name:string|undefined,i:number)=>{
+    const van=/\bvan\b/.test(name??''),fit=roadUserCars.filter(m=>(m.spec.id==='tc-minivan')===van),from=fit.length?fit:roadUserCars;
+    return from.length?from[i%from.length]!:null;
+  };
   const roadUserModel=(i:number)=>roadUserCars.length?roadUserCars[i%roadUserCars.length]!:null;
   // The owner's UK pack (tools/assets/uk-pack): the motorbike, and the delivery cyclist (about one cyclist in four).
   const packModels:{motorbike:RoadUserModel|null;deliveryCyclist:RoadUserModel|null}={motorbike:null,deliveryCyclist:null};
@@ -970,7 +979,8 @@ export async function boot():Promise<void>{
     // (A scenario's own road users stop at red too.)
     if(trafficSignals)for(const p of passers)p.signals=()=>trafficSignals.stops;
     const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops,(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway'):null;
-    for(const pole of signalLights?.poles??[])dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
+    lightPoles=signalLights?.poles??[];
+    for(const pole of lightPoles)dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     // Background traffic on generated areas' roads: solid, never assessed.
     // (A decision test's streets are busier: the car drives itself, and the traffic is what is to be read.)
     const decisionStreets=!!decisionAsked&&scenario.locationId===decisionLocation;
@@ -1009,7 +1019,7 @@ export async function boot():Promise<void>{
         :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
-      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),roadUserModel(i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
+      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:p.def.body==='cyclist'?[cyclistVisual(scene,p.id,p.def.colour,()=>p.pose,()=>p.present&&drawn(p.pose),()=>cyclistModels,()=>vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,'cyclist',()=>p.present&&drawn(p.pose)))]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),routeCarModel(p.def.name,i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
       ...buses.map(b=>busVisual(scene,b,BUS_SIZE,{...lamps(()=>b.speed),time:()=>clock.time},busModels[b.def.deck]))
     ];
     // Route guidance on the road is optional: off for an independent attempt, on while learning the controls.
@@ -2847,10 +2857,10 @@ export async function boot():Promise<void>{
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         if(!request.scene)choosePassing(l);
         prepareRoundabouts(l);centralReservations(l);
-        // Streets from map data (not a scene built for a decision route, which is as its route was checked): a road
-        // that just ends is closed off with a hedge.
-        if(!request.scene)closeRoadEnds(l);
-        else{l.kerbClear=kerbClear(request.scene);const g=gatherRound(await onScene!);if(g)l.gather=g}
+        // A road that just ends is closed off, but where a route of the scene goes on.
+        const routes=onScene?await onScene:[];
+        if(request.scene){l.kerbClear=kerbClear(request.scene);const g=gatherRound(routes);if(g)l.gather=g}
+        closeRoadEnds(l,waysOf(routes),b.sea?.land);
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
@@ -2899,7 +2909,7 @@ export async function boot():Promise<void>{
     runtime=buildExercise(path?{...scenario,assistPath:path}:scenario,!!options.familiarisation);
     // (?passed=0 or 1: the traffic waited for always still to come, or always gone by; tests pin it.)
     const passed=new URLSearchParams(location.search).get('passed');
-    const driven=asked&&withPassedTraffic(asked,passed==='0'?()=>1:passed==='1'?()=>0:Math.random,path);
+    const driven=asked&&withPassedTraffic(withStops(place,asked,path),passed==='0'?()=>1:passed==='1'?()=>0:Math.random,path);
     decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,ringWays(place,path)),practice:null,frozen:false,result:null}:null;
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)
@@ -3301,7 +3311,11 @@ export async function boot():Promise<void>{
     if(panel.width>w*.6)free.bottom=1-2*Math.min(panel.top/h,.45);
     else if(panel.left<w/2)free.left=2*panel.right/w-1;
     else free.right=2*panel.left/w-1;
-    const seen=fromCar(vehicle.state,s,tall);
+    // (And who and what stands about: people, the cars parked and passing, the route's own.)
+    const standing=[...crowd.map(p=>({...personPose(p,clock.time),halfWidth:.25,halfLength:.25,height:1.75})),...kerbCars.map(c=>({...c,height:1.5})),
+      ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:c.kind==='bus'?3.1:1.6})),
+      ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:1.65}))];
+    const seen=fromCar(vehicle.state,s,[...tall,...lightsInTheWay(lightPoles),...inTheWay(standing)]);
     return frameQuestion(frame,seen.subject,free,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},seen.tall);
   };
   /** The framing of a decision: from behind the car, turned and raised. */
@@ -3412,6 +3426,11 @@ export async function boot():Promise<void>{
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:id=>runtime?.traffic?.retire(id),
     signals:()=>runtime?.trafficSignals?.stops??[],
+    lightHead:at=>{
+      const near=<T extends {x:number;z:number}>(list:readonly T[],p:{x:number;z:number},far:number)=>list.reduce<{t:T;d:number}|null>((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
+      const stop=near((runtime?.trafficSignals?.stops??[]).map(q=>q.lane),at,12);
+      return near(lightPoles,stop??at,14);
+    },
     holdLights:(at,aspect,others)=>runtime?.trafficSignals?.hold(at,aspect,others),
     canStand:at=>!staticObstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
     setSignal:side=>{
@@ -3695,7 +3714,7 @@ export async function boot():Promise<void>{
       const rate=simRate();
       head.animate(dt*rate);
       if(behind)behindSeconds+=dt;
-      const wantFov=behind||heldView?.endsWith('shoulder')||!heldView?HORIZONTAL_FOV:heldView==='interior'?MIRROR_FOCUS_FOV.interior:MIRROR_FOCUS_FOV.door;
+      const wantFov=behind&&decision&&shot?2*(shot.halfAcross??HORIZONTAL_FOV/2):behind||heldView?.endsWith('shoulder')||!heldView?HORIZONTAL_FOV:heldView==='interior'?MIRROR_FOCUS_FOV.interior:MIRROR_FOCUS_FOV.door;
       if(overhead?.lens)camera.fov=degToRad(overhead.lens);else camera.fov+=Math.max(-3*dt,Math.min(3*dt,wantFov-camera.fov));
       observation.source=observationSource();
       clock.advance(dt*rate,step);
@@ -3839,12 +3858,12 @@ export async function boot():Promise<void>{
     if((edgeTimer-=dt)<=0){
       edgeTimer=.5;
       const {x,z}=vehicle.state.position;
-      const barrier=session.state==='running'?place.blocks.find(b=>b.id.startsWith('edge-barrier')&&!b.id.startsWith('edge-barrier-hedge')&&Math.hypot(b.position.x-x,b.position.z-z)<35):undefined;
+      const barrier=session.state==='running'?place.blocks.find(b=>b.id.startsWith('edge-barrier')&&!b.id.startsWith('edge-barrier-hedge')&&!b.id.startsWith(ROAD_END_ID)&&Math.hypot(b.position.x-x,b.position.z-z)<35):undefined;
       // (Or the assisted steering's way ahead only ends, with no route to follow: the car is being stopped before the end.)
       const ending=session.state==='running'&&steeringNow()==='assist'&&(endWatch()?.roomToEnd(vehicle.pose)??Infinity)<35;
-      const near=!!barrier||ending;
-      // A road closed off inside the area (a cul-de-sac, a street the map data stops on) is not the area's edge.
-      if(near&&!edgeWarned)hud.setTask(barrier&&!barrier.id.startsWith(ROAD_END_ID)?'End of the mapped area ahead. Turn round, or tap R to reverse.':'Road ends ahead');
+      // (A road closed off inside the area, a cul-de-sac, is not the area's edge; a route knows its way past them.)
+      const near=!!barrier||ending||session.state==='running'&&!decision&&roadEndAhead(place,vehicle.state.position,vehicle.pose.heading,35);
+      if(near&&!edgeWarned)hud.setTask(barrier?'End of the mapped area ahead. Turn round, or tap R to reverse.':'Road ends ahead');
       edgeWarned=near;
     }
     // Location label: the street the car is on (a few times a second; the DOM only changes with the street).

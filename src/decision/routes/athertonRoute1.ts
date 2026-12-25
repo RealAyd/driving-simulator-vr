@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island and the bend of the entry hide the traffic coming round until there.)
   'wigan-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(246.5,190.4)},when:{actor:'ring-car',at:p(226.8,194.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Wigan Road roundabout.'}},
-  'talbot-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-289.2,387.4)},when:{actor:'talbot-car',at:p(-306.4,377.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'talbot-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-289.7,385.2)},when:{actor:'talbot-car',at:p(-306.4,377.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Talbot Roundabout.'}},
   // (Where the car waits to turn: the oncoming car, not the map, sets when it gets there.)
   'test-centre-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-271.9,-315.8)},when:{actor:'oncoming-car',at:p(-231.7,-326.9)},frame:{yaw:-20,pitch:40,shift:-4},
@@ -344,8 +344,8 @@ export const ATHERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-288,z:388,radius:14},{x:-308,z:397,radius:26},{x:-335,z:355,radius:18},{x:-318,z:432,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-277.1,367.2)},frame:{yaw:0,pitch:22},state:'On Wigan Road, the Talbot Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-289.2,387.4)},when:{actor:'talbot-car',at:p(-306.4,377.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-289.2,387.4)},when:{actor:'talbot-car',at:p(-291.4,412.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-289.7,385.2)},when:{actor:'talbot-car',at:p(-306.4,377.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-289.7,385.2)},when:{actor:'talbot-car',at:p(-291.4,412.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

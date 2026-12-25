@@ -252,7 +252,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-31.5,337.8),
       // (Set going as the car comes down Wykebeck Valley Road, so it is there whatever held the car up on the way.)
-      starts:[{actor:'york-car',at:p(-31.5,337.8),delay:0}],
+      starts:[{actor:'york-car',at:p(-15.5,388),delay:0}],
       endAt:p(42.1,373.2),
       quietUntil:p(569.2,122.8),
       // The junction, York Road to the right, where the grey car comes from, and York Road ahead; and York Road westbound coming
@@ -546,7 +546,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
