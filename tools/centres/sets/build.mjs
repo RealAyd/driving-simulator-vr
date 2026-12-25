@@ -30,6 +30,9 @@ const count=(f,n=1)=>{if(f)had[f]=(had[f]??0)+n};
 for(const r of C.sets)for(const c of r.challenges){const f=familyOf(c);count(f);const last=c.stages.at(-1).id;if(f)there.push({f,at:c.place[last].pause.at,turn:c.turn})}
 const isThere=(W,o)=>there.some(t=>t.f===family(o)&&(f=>f)(dist(W.at(o.stops.at(-1)),t.at)<26)&&(!t.turn||!o.goes||t.turn===o.goes));
 
+// Along a straight there is no junction to tell two places apart by: another set's of the same kind is kept this far from (metres).
+const STRAIGHT=60,STRAIGHTS=new Set(['pull','walker','meeting']),stood=there.filter(t=>STRAIGHTS.has(t.f));
+const near=(W,o)=>STRAIGHTS.has(family(o))&&stood.some(t=>t.f===family(o)&&dist(W.at(o.stops.at(-1)),t.at)<STRAIGHT);
 const corners_=new Set(),surveys=[],every=new Map();
 // (All the ways there will be, first: the parked cars they squeeze by are taken out once, before anything is set up.)
 const waysOf=C=>[0,1,2,3].map(i=>loops(C,C.G,{want:i?Math.round(WAYS/2):WAYS,seed:(SEED+i)*7919,tries:WAYS*60}));
@@ -49,9 +52,10 @@ const kinds={};for(const o of every.values())kinds[o.kind]=(kinds[o.kind]??0)+1;
 /** The roads a route drives, and which way: how alike two ways round are. */
 function roadsOf(r){const p=C.net.planThrough(C.net.locate(r.start.x,r.start.z,r.start.headingDeg*Math.PI/180),r.through,20,12000);return new Set((p?.legs??[]).map(l=>`${l.road.id}|${l.dir}`))}
 const seen=new Map(),see=list=>list.forEach(q=>seen.set(q,(seen.get(q)??0)+1));
+const standsOf=set=>set.challenges.forEach(c=>{const f=familyOf(c),q=Object.values(c.place).at(-1).pause;if(STRAIGHTS.has(f))stood.push({f,at:{x:q[1],z:q[2]}})});
 const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
-for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));see(k.spots);taken.add(k.title);loopsDone.push(new Set(k.roads))}
+for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));see(k.spots);standsOf(JSON.parse(fs.readFileSync(`${OUT}/${f}`,'utf8')));taken.add(k.title);loopsDone.push(new Set(k.roads))}
 const wanted=(ONLY??Array.from({length:TO},(_,i)=>i+1)).filter(n=>!done.has(n));
 
 for(const n of wanted){
@@ -66,6 +70,7 @@ for(const n of wanted){
     for(const [size,many] of [[8,undefined],[8,TWO],[7,undefined]]){
       for(const v of surveys){
         // (Worked out again only where something about it has changed.)
+        for(const o of v.offers)if(near(v.W,o))used.add(o.key);
         const out=apart.get(v.no)??new Set(),stamp=`${n}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
         v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,rare,seen,sets:loopsDone.length,width:180})};
         const b=v.best[slot].b;if(!b)continue;
@@ -123,7 +128,7 @@ for(const n of wanted){
   }
   const secs=Math.round((Date.now()-start)/1000);
   if(!good){say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s`);log.sets.push({id,made:false,tries,secs});continue}
-  const {set,chosen,W,title}=good;taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o));see(spots(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
+  const {set,chosen,W,title}=good;standsOf(set);taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o));see(spots(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
   fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,title,keys:chosen.map(o=>o.key),families:chosen.map(family),spots:chosen.flatMap(spots),roads,ids:set.challenges.map(c=>c.id),known:chosen.filter(o=>o.known).length}));
   say(`${id} MADE: ${title}, ${good.size} scenarios, ${(W.length/1000).toFixed(1)} km, ${Math.round(W.round.share*100)}% known, ${chosen.filter(o=>o.known).length} at known junctions; ${chosen.map(o=>o.kind).join(', ')}; ${tries.length} failed tries, ${secs} s`);
   log.sets.push({id,made:true,size:good.size,length:Math.round(W.length),share:+W.round.share.toFixed(2),kinds:chosen.map(o=>o.kind),tries,secs});

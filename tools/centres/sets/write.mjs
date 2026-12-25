@@ -12,12 +12,12 @@ function numbered(chosen){
   }
   return out;
 }
-/** The two roads driven most, for the title: not a pair another set of the centre has. */
+/** The two roads driven most, for the title: not a pair another set of the centre has, either way round. */
 export function titleOf(C,W,taken){
   const by=new Map();
   for(const l of W.round.legs){const n=l.road.name;if(!n||/test centre/i.test(n))continue;by.set(n,(by.get(n)??0)+Math.abs(l.to-l.from))}
   const names=[...by].sort((a,b)=>b[1]-a[1]).map(q=>q[0]);
-  for(let j=1;j<names.length;j++)for(let i=0;i<j;i++){const t=`${C.name}: ${names[i]} and ${names[j]}`;if(!taken.has(t))return t}
+  for(let j=1;j<names.length;j++)for(let i=0;i<j;i++){const t=(a,b)=>`${C.name}: ${a} and ${b}`;if(!taken.has(t(names[i],names[j]))&&!taken.has(t(names[j],names[i])))return t(names[i],names[j])}
   return `${C.name}: ${names[0]}`;
 }
 export function writeSet(C,W,chosen,{id,title}){

@@ -57,7 +57,7 @@ describe('the sets written as data',()=>{
       expect(same,key).toEqual([]);
     }
   });
-  it('no two sets of a centre have the same title',()=>{
-    for(const key of new Set(ids.map(centre))){const t=ALL_ROUTES.filter(r=>centre(r.id)===key).map(r=>r.title);expect(new Set(t).size,key).toBe(t.length)}
+  it('no two sets of a centre have the same title, either way round',()=>{
+    for(const key of new Set(ids.map(centre))){const t=ALL_ROUTES.filter(r=>centre(r.id)===key).map(r=>r.title.replace(/^(.*: )(.*) and (.*)$/,(_,c:string,a:string,b:string)=>c+[a,b].sort().join(' and ')));expect(new Set(t).size,key).toBe(t.length)}
   });
 });
