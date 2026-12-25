@@ -28,7 +28,8 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
 export interface RingWay{
   /** Where it crosses on to the ring's carriageway, and where it is off the ring. */
   on:number;off:number;
-  /** From where it signals left to leave (just past the exit before its own; absent leaving by the first exit). */
+  /** From where it signals left to leave: just past the exit before its own, or once it is on the ring where none is before
+   * it. Absent where it has signalled left on the way in. */
   left?:number;
   /** Its exit (1: the first), and the signal on the way in: right for an exit past twelve o'clock, left for a first exit to
    * the left, none going ahead (Highway Code 186). */
@@ -75,7 +76,7 @@ export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
       let start=on;
       while(start>1&&on-start<RING_SIGNAL&&Math.abs(wrap(heading(start-1)-heading(on-10)))<LAST_TURN)start--;
       const last=out.at(-1);
-      out.push({on,off,...leave?{left:s[leave.from]!}:{},exit,approach,from:Math.min(on,Math.max(start,last?last.off:0))});
+      out.push({on,off,...leave?{left:s[leave.from]!}:exit===1&&approach!=='left'?{left:Math.min(on+3,off)}:{},exit,approach,from:Math.min(on,Math.max(start,last?last.off:0))});
     }
     i=k;
   }

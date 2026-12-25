@@ -24,6 +24,7 @@ describe("the learner's car signals for its exit at every roundabout",()=>{
   it.each([
     // Route, where on its way (metres), its exit, the signal on the way in, and whether it changes to the left to leave.
     ['haddington-1',1258,1,'left',false],
+    ['elgin-1',553,1,null,true],
     ['swindon-1',930,2,null,true],
     ['yeovil-1',1835,2,'right',true],
     ['weston-super-mare-1',1248,3,'right',true],
