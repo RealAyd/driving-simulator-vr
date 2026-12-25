@@ -673,11 +673,15 @@ export class Traffic implements SimModule{
   private goesOn(d:Driver,learner:{pose:Pose}):boolean{
     if(!this.options.ways)return false;
     if(d.goes===undefined||(d.goesAge??Infinity)>=THROUGH_EVERY){
-      // (The road it takes at the junction chosen in good time: its way through is what is asked about.)
-      if(d.leg.road&&d.upcoming===undefined&&d.leg.lengths.at(-1)!-d.s<THROUGH_REACH*.7){
+      // (The road it takes at the junction chosen in good time: its way through is what is asked about. Chosen again with none
+      // found, the junction in a circle; and not let in without one: taken for one that stops there and meets nobody, it chose its
+      // way in the middle, and stood there at the question. Pembroke Dock 2, Warrington 2.)
+      const kept=!!d.leg.road&&this.inQuiet(d.leg.points.at(-1)!);
+      if(d.leg.road&&(d.upcoming===undefined||d.upcoming===null&&kept)&&d.leg.lengths.at(-1)!-d.s<THROUGH_REACH*.7){
         d.upcoming=this.choose(d.leg,d.car.kind,learner,d.car.pose);
         d.signal=this.signalFor(d.leg,d.upcoming);
       }
+      if(d.upcoming===null&&kept){d.goes='meets';d.goesAge=0;return false}
       d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1));d.goesAge=0;
       // (Its lights red: it will not be through before anyone.)
       if(d.goes==='before'&&d.red)d.goes='meets';
