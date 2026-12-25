@@ -45,6 +45,8 @@ const MARKS:ReadonlyArray<{what:string;level:FaultLevel;fits:(q:Slip)=>boolean}>
     fits:q=>isSignal(q)&&SIGNALS.every(s=>q.done.has(s))&&!askedSignals(q.challenge).some(s=>q.after.includes(s))},
   {what:'signals the wrong way, or with no turn to make',level:'minor',
     fits:isSignal},
+  {what:'signals before the mirrors',level:'minor',
+    fits:q=>q.rule.kind==='before'&&SIGNALS.includes(q.rule.action)&&q.rule.needs.every(n=>n.startsWith('mirror-'))},
   {what:'looks in a door mirror first, then the interior one',level:'feedback',
     fits:q=>q.rule.kind==='before'&&/^mirror-(?:left|right)$/.test(q.rule.action)&&q.rule.needs.every(n=>n==='mirror-interior'&&q.after.includes(n))}
 ];
