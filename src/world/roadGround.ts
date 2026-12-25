@@ -98,8 +98,7 @@ export class RoadGround{
       if(all.length<2||this.inJunction(at))continue;
       // (Not a stub: a last bit of road that stops before it is as long as it is wide.)
       const stub=(a:Arm)=>a.straight<a.half&&(p=>node(p).arms.length<2)({x:at.x+a.ux*a.straight,z:at.z+a.uz*a.straight});
-      const arms=all.filter(a=>!stub(a));
-      if(arms.length<2)continue;
+      const whole=all.filter(a=>!stub(a)),arms=whole.length>1?whole:all;
       arms.sort((p,q)=>p.angle-q.angle);
       const joints:Joint[]=[],gap=(a:Arm,b:Arm)=>((b.angle-a.angle)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)||2*Math.PI;
       arms.forEach((a,i)=>{const b=arms[(i+1)%arms.length]!,corner=this.corner(at,a,b,gap(a,b));if(corner)joints.push(corner)});
