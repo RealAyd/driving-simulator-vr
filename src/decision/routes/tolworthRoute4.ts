@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'broadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(824,477)},lights:'red',when:{actor:'broadway-pedestrian',at:p(803.2,440)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Tolworth Broadway. The lights are red.'}},
   'ewell-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(584,203)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'Approaching the Ewell Road lights on Tolworth Broadway. They are red.'}}
+    state:'Approaching the lights on Ewell Road. They are red.'}}
 };
 
 export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({

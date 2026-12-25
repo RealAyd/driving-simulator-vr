@@ -158,7 +158,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and Glebe Way behind it, with the mouth of Silver Lane.
       quiet:[{x:133,z:-142,radius:34},{x:100,z:-164,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(103.9,-161.5)},frame:{yaw:-15,pitch:28},state:'On Glebe Way, past Silver Lane.'},
+        approach:{pause:{kind:'moving',at:p(103.9,-161.5)},frame:{yaw:-15,pitch:28},state:'On Glebe Way.'},
         stopped:{pause:{kind:'stop',at:p(133.1,-142.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

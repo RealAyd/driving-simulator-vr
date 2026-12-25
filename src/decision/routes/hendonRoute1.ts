@@ -279,7 +279,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of Egerton Gardens, which the cyclist passes coming up behind.
       quiet:[{x:194,z:491,radius:34},{x:233,z:436,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(223.7,451)},frame:{yaw:-15,pitch:28},state:'On The Burroughs, Egerton Gardens just on the left.'},
+        approach:{pause:{kind:'moving',at:p(223.7,451)},frame:{yaw:-15,pitch:28},state:'On The Burroughs, just past Egerton Gardens.'},
         stopped:{pause:{kind:'stop',at:p(194.2,491.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
