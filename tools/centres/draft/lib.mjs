@@ -11,10 +11,11 @@ export async function engine(){
   const {TrafficSignals}=await L('/src/world/trafficSignals.ts');
   const {parseLocation}=await L('/src/contracts/index.ts'),{routeBlocks}=await L('/src/decision/plan.ts');
   const {prepareRoundabouts}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts'),{settleSpawn}=await L('/src/world/settleSpawn.ts');
+  const {giveLanes}=await L('/src/world/roadLanes.ts');
   /** A route's roads, crossings and lights only (no buildings or parked cars): ten times quicker than loadScene. */
   const loadRoads=route=>{
     const place=parseLocation(JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
-    place.blocks.push(...routeBlocks(route));prepareRoundabouts(place);centralReservations(place);settleSpawn(place);
+    giveLanes(place,JSON.parse(fs.readFileSync('content/roadLanes.json','utf8')));place.blocks.push(...routeBlocks(route));prepareRoundabouts(place);centralReservations(place);settleSpawn(place);
     return place;
   };
   return {vite,L,loadScene,loadRoads,decisionPath,roundaboutRings,drivingView,TrafficSignals};

@@ -3,6 +3,7 @@ import {buildCentre,centreBbox} from './buildCentre.js';
 import {fetchPacked} from '../assets/packed';
 import {hasFile} from '../assets/versioned';
 import {loadLandmarks,rightBuildings} from '../world/rightBuildings';
+import {giveLanes,loadRoadLanes} from '../world/roadLanes';
 import {Sea,type SeaPack} from '../world/sea';
 
 /**
@@ -110,8 +111,8 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   progress('Getting the streets…',5);
   const file=asked.scene?`${asked.scene}.json.gz`:asked.centre?centreFile(asked.centre):null;
   // (At the same time: the sea is a few kB beside the place's own file.)
-  const [pack,stage,water,landmarks]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${file}`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage,
-    file?loadSea(file,fetcher):null,file?loadLandmarks():null]);
+  const [pack,stage,water,landmarks,lanes]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${file}`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage,
+    file?loadSea(file,fetcher):null,file?loadLandmarks():null,file?loadRoadLanes():null]);
   if(asked.scene&&!pack)throw new Error(`Scene ${asked.scene} not found`);
   const request=asked.scene&&!asked.label?{...asked,label:pack!.centre}:asked;
   const id=`area-${slug(request.label)}`;
@@ -127,7 +128,7 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
     built='Built just now from OpenStreetMap data';
   }
   const location=parseLocation(raw);
-  rightBuildings(location,landmarks);
+  rightBuildings(location,landmarks);giveLanes(location,lanes);
   if(stage&&!stage.lived)location.streetParking=0;
   if(stage?.blocks)location.blocks.push(...stage.blocks);
   const scenario=parseScenario({

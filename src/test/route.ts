@@ -376,8 +376,13 @@ export class RoadNetwork{
    */
   planThrough(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Route|null{
     // Points of `through` from index `wp` passed driving `road` one way from `a` to `b` (how many).
+    // (A road nowhere near the next point passes none: told from the box round it, without walking along it.)
+    const boxes=new Map<Road,[number,number,number,number]>();
+    const box=(r:Road)=>{const xs=r.centreline.map(p=>p.x),zs=r.centreline.map(p=>p.z),b:[number,number,number,number]=[Math.min(...xs)-near,Math.max(...xs)+near,Math.min(...zs)-near,Math.max(...zs)+near];boxes.set(r,b);return b};
     const passes=(road:Road,dir:1|-1,a:number,b:number,wp:number)=>{
       let k=wp;
+      const next=through[k],[x0,x1,z0,z1]=boxes.get(road)??box(road);
+      if(!next||next.x<x0||next.x>x1||next.z<z0||next.z>z1)return k;
       for(let s=a;k<through.length&&(dir>0?s<=b:s>=b);s+=dir*2){
         const p=pointAtAlong(road,s);
         while(k<through.length&&Math.hypot(p.x-through[k]!.x,p.z-through[k]!.z)<near)k++;
