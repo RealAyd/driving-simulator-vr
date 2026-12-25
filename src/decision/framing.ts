@@ -45,7 +45,9 @@ export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<S
   return [
     ...[...place.blocks,...(layout?.colliders??[])].filter(b=>b.kind==='building').map(b=>({x:b.position.x,z:b.position.z,halfWidth:b.size.width/2,halfDepth:b.size.depth/2,heading:degToRad(b.headingDeg),height:b.size.height,from:0})),
     ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:t.radius*.8,halfDepth:t.radius*.8,heading:0,height:t.height,from:t.height*.35})),
-    ...(layout?.lamps??[]).map(l=>({x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true})),
+    // (And the arm with the lamp, out over the road: Aberfeldy 1, Taybridge Drive, its end right at the lens.)
+    ...(layout?.lamps??[]).flatMap(l=>[{x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},
+      {x:l.x+Math.sin(l.heading)*.55,z:l.z-Math.cos(l.heading)*.55,halfWidth:.15,halfDepth:.6,heading:l.heading,height:6.05,from:5.75,small:true}]),
     ...(signs?.panels??[]).filter(p=>p.posts.length).flatMap(p=>[
       {x:p.x,z:p.z,halfWidth:p.width/2,halfDepth:.08,heading:Math.atan2(p.normal.x,-p.normal.z),height:p.y+p.height/2,from:p.y-p.height/2,small:true},
       ...p.posts.map(q=>({x:q.x,z:q.z,halfWidth:.08,halfDepth:.08,heading:0,height:q.height,from:0,thin:true}))]),
@@ -88,7 +90,7 @@ const SKY=.08,SKY_COST=7;
 /** What stands this near the camera fills the picture (metres). */
 const NEAR_LENS=5.5;
 /** A post this near the camera (metres) is a bar across the picture; what it costs from half that near, and the heights it is looked for at. */
-const AT_LENS=3.8,NEAR_POST=9,NEAR_POST_COST=1.6,POST_AT=[.3,1.5,3,4.5,6];
+const AT_LENS=2.5,NEAR_POST=9,NEAR_POST_COST=1.6,POST_AT=[.3,1.5,3,4.5,6];
 /** The height looked for: the street and the sky line in the picture, the road markings still clear (degrees). */
 const LOW=22;
 /** Room kept round the car and the road user inside the free part (fractions of half the picture). */
