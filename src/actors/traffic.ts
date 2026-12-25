@@ -588,7 +588,10 @@ export class Traffic implements SimModule{
         d.upcoming=this.choose(d.leg,d.car.kind,learner,d.car.pose);
         d.signal=this.signalFor(d.leg,d.upcoming);
       }
-      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1));d.goesAge=0;
+      // (In a queue, no faster than the one ahead: taken to be gone in good time, a string of cars was still crawling out of
+      // St John's Road across the learner's way when the question came: Chelmsford 1, Moulsham Street.)
+      const lead=d.why?.startsWith('behind ')?this.drivers.find(o=>o.car.id===d.why!.slice(7)):undefined;
+      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(Math.min(d.leg.cruise*.8,lead?lead.car.speed:Infinity),1));d.goesAge=0;
       // (Its lights red: it will not be through before anyone.)
       if(d.goes==='before'&&d.red)d.goes='meets';
     }
