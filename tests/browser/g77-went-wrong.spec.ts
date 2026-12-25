@@ -63,3 +63,18 @@ test('G77: the picture lost while the cars are still loading: the app opens agai
   await expect.poll(()=>page.evaluate(()=>(window as any).before??false).catch(()=>true),{timeout:30_000}).toBe(false);
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
 });
+
+test('G77: motion refused for the phone\'s holder: said where it can be seen',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.addInitScript(()=>{Object.defineProperty(navigator,'standalone',{value:true});(DeviceOrientationEvent as any).requestPermission=async()=>'denied'});
+  await page.goto('./?tiles=0&quality=phone');
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+  await page.click('[data-tab=drive]');
+  await page.locator('#drive-more button',{hasText:'Goodmayes'}).click();
+  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:60_000});
+  await expect(page.locator('#busy')).toBeHidden({timeout:60_000});
+  await page.evaluate(()=>{for(let e=document.getElementById('viewer-familiarise');e;e=e.parentElement)if(e.tagName==='DETAILS')(e as HTMLDetailsElement).open=true});
+  await page.click('#viewer-familiarise');
+  await expect(page.locator('#viewer-status')).toContainText('refused');
+  await expect(page.locator('#viewer-status')).toBeInViewport({ratio:1});
+});

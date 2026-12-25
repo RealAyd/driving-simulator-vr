@@ -1931,6 +1931,7 @@ export async function boot():Promise<void>{
         viewerStatus.textContent=permission==='denied'
           ?'Motion access was refused, so the view cannot follow your head. Allow motion access for this site (Safari: aA › Website Settings) and try again.'
           :'This browser has no motion sensor support.';
+        viewerStatus.scrollIntoView({block:'nearest'});
         return;
       }
       viewerStatus.textContent='';
