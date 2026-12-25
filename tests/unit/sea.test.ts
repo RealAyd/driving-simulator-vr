@@ -2,7 +2,7 @@ import {describe,expect,it,vi} from 'vitest';
 import {headingFromDirection,parseLocation,type Location,type Vec2} from '../../src/contracts';
 import {groundPieces} from '../../src/world/groundAreas';
 import {areaOf,insidePolygon,roadHalfWidth} from '../../src/world/roadGeometry';
-import {Sea,clearOfSea,layoutClearOfSea,seaColliders,type SeaPack} from '../../src/world/sea';
+import {Sea,rockFeet,clearOfSea,layoutClearOfSea,seaColliders,type SeaPack} from '../../src/world/sea';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {layoutTownscape} from '../../src/world/townscape';
 import coast from '../fixtures/coast.json';
@@ -73,6 +73,26 @@ describe('the sea (public/sea, tools/centres/real/sea.py)',()=>{
       expect(inSea(middles),name).toEqual([]);
     }
   },60_000);
+
+  it('has its rocks meet at the corners, across the map\'s squares too, and their ends closed',()=>{
+    const key=(p:Vec2)=>`${Math.round(p.x*10)},${Math.round(p.z*10)}`;
+    let corners=0,apart=0,ends=0;
+    for(const name of ['lochgilphead-route-1','penzance-route-1']){
+      const sea=seaOf(name),feet=rockFeet(sea),pieces:Array<{a:Vec2;b:Vec2}>=[];
+      for(const [,list] of sea.rings())for(const {edges,ring} of list)ring.forEach((a,i)=>{const b=ring[(i+1)%ring.length]!;if(edges[i]==='2'&&Math.hypot(b.x-a.x,b.z-a.z)>=.02)pieces.push({a,b})});
+      const from=new Map(pieces.map(p=>[key(p.a),p]));
+      for(const {a,b} of pieces){
+        const {foot,open}=feet(a,b).to,next=from.get(key(b));
+        // (Out in the water, not under the land.)
+        expect(Math.hypot(foot.x-b.x,foot.z-b.z)).toBeLessThan(4.2);
+        if(open){ends++;continue}
+        const other=feet(next!.a,next!.b).from.foot;
+        corners++;if(Math.hypot(foot.x-other.x,foot.z-other.z)>.05)apart++;
+      }
+      expect(pieces.length).toBeGreaterThan(100);
+    }
+    expect(corners).toBeGreaterThan(500);expect(apart).toBe(0);expect(ends).toBeLessThan(corners/5);
+  });
 
   it('stops a car at the edge, and nowhere on a road',()=>{
     const faults:string[]=[];

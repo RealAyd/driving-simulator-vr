@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'blackburn-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-349.1,-150.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Blackburn Road lights on Earcroft Way. They are red.'}},
-  'hector-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-335.8,114.5)},when:{actor:'blackburn-road-car',at:p(-358.5,100.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hector-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-349.5,118.3)},when:{actor:'blackburn-road-car',at:p(-358.5,100.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Hector Road, at the edge of Blackburn Road.'}}
 };
 
@@ -41,7 +41,7 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
   briefing:'Blackburn with Darwen, Earcroft Way and Blackburn Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:34.6,z:-2.07,headingDeg:356.57},
   through:pts([[29,-119],[-40,-149],[-110,-180],[-160,-290],[-250,-230],[-380,-140],[-405,-110],[-370,12],[-351,175],[-327,322],[-238,277],[-137,220],[-171,99],[-279,109],[-372,13],[-403,-105],[-282,-214],[-217,-311],[-153,-319],[-129,-206],[-40,-149],[20,-150],[30,-60]]),
-  shifts:[{from:p(-303.0,-196.5),to:p(-284.0,-212.8),left:.7}],
+  shifts:[{from:p(-156.9,-274.6),to:p(-145.9,-252.0),left:1.1}],
   actors:[
     {id:'commercial-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COMMERCIAL_PEDESTRIAN)},
     {id:'blackburn-road-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BLACKBURN_ROAD_PEDESTRIAN)},
@@ -269,8 +269,8 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       quiet:[{x:-346,z:117,radius:20},{x:-360,z:88,radius:14},{x:-360,z:114,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-308.1,111.9)},frame:{yaw:0,pitch:22},state:'On Hector Road, Blackburn Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-335.8,114.5)},when:{actor:'blackburn-road-car',at:p(-358.5,100.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-335.8,114.5)},when:{actor:'blackburn-road-car',at:p(-353.7,147.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-349.5,118.3)},when:{actor:'blackburn-road-car',at:p(-358.5,100.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-349.5,118.3)},when:{actor:'blackburn-road-car',at:p(-353.7,147.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -325,16 +325,16 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       id:'earcroft-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Earcroft Way, on the straight',
+      where:'Mary Leaver Way, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-365.7,-155.5),
-      starts:[{actor:'cyclist',at:p(-365.7,-155.5),delay:0}],
-      endAt:p(-284.0,-212.8),
+      instructAt:p(-162.6,-296.7),
+      starts:[{actor:'cyclist',at:p(-162.6,-296.7),delay:0}],
+      endAt:p(-145.9,-252.0),
       selfCancel:false,
-      quiet:[{x:-298,z:-201,radius:40}],
+      quiet:[{x:-146,z:-252,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-303.0,-196.5)},frame:{yaw:-15,pitch:28},state:'On Earcroft Way.'},
-        stopped:{pause:{kind:'stop',at:p(-284.0,-212.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-156.9,-274.6)},frame:{yaw:-15,pitch:28},state:'On Mary Leaver Way.'},
+        stopped:{pause:{kind:'stop',at:p(-145.9,-252.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -381,17 +381,17 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       id:'earcroft-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Earcroft Way, from the kerb',
+      where:'Mary Leaver Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-284.0,-212.8),
-      starts:[{actor:'cyclist',at:p(-365.7,-155.5),delay:0}],
-      endAt:p(-259.9,-238.1),
+      instructAt:p(-145.9,-252.0),
+      starts:[{actor:'cyclist',at:p(-162.6,-296.7),delay:0}],
+      endAt:p(-134.9,-219.0),
       quietUntil:p(-6.3,-151.4),
-      quiet:[{x:-298,z:-201,radius:46},{x:-135,z:-218,radius:40},{x:-64,z:-148,radius:25},{x:-108,z:-145,radius:25}],
+      quiet:[{x:-146,z:-252,radius:42},{x:-135,z:-218,radius:40},{x:-64,z:-148,radius:25},{x:-108,z:-145,radius:25}],
       place:{
-        check:{pause:{kind:'stop',at:p(-284.0,-212.8)},when:{actor:'cyclist',at:p(-296.5,-199.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-145.9,-252.0)},when:{actor:'cyclist',at:p(-156.5,-270.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-284.0,-212.8)},when:{actor:'cyclist',at:p(-260.5,-234.7)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-145.9,-252.0)},when:{actor:'cyclist',at:p(-134.9,-219.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
