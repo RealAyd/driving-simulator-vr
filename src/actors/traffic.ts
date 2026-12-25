@@ -380,6 +380,8 @@ const CREEP_BESIDE=.7,CREEP_ROOM=.3;
 const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5,TUCK=.55;
 /** Meeting the learner, the two ways are compared this far ahead (metres); nearer than PASSING they cross, not pass. */
 const PASSING_FROM=30,PASSING=1.2,ROOM_EACH=.45;
+/** What an everyday car needs over its own width to go between the learner's and one parked (metres). */
+const BETWEEN=.35;
 /** Lights at amber that were seen at green no longer ago than this (seconds) have only just changed. */
 const SAW_CHANGE=1;
 /** One leading the learner is no further to the side than this (metres), and this much more for each metre ahead (a bend). */
@@ -2515,6 +2517,9 @@ export class Traffic implements SimModule{
         // (Out, and stopped by one coming: back in, too.)
         const stoodOut=streets&&car.speed<.1&&!!d.why?.startsWith('blocked by');
         d.heldBack=behind&&!alongside&&!place.going&&((oncoming.some(o=>o.along<along+(o.stood&&(streets||facingIdle&&learnerAlong>0&&learnerAlong<o.along)?10:25))&&(d.lat>d.leg.lane-.2||!!d.heldBack))||blocked||stoodOut);
+        // (Nor with the learner's car beside it, or just past it, and no room between the two: it went by through the van. Guildford 1, Old Farm Road.)
+        if(planned&&!isLearner&&along>qHalfLength+car.halfLength&&Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>0&&Math.abs(learnerAlong-along)<qHalfLength+2.15+car.halfLength
+          &&d.lat+left-((q as Partial<KerbFootprint>).halfWidth??.9)-learnerAcross-learnerHalf<2*car.halfWidth+BETWEEN)d.heldBack=true;
         if(d.heldBack){target=Math.min(target,Math.max(0,(along-qHalfLength-car.halfLength-2.5)*.5));car.speed=Math.min(car.speed,target+.5);if(target<.5&&!why)why='held back'}
         else if(!isLearner){
           // Out far enough to clear its side (its own width, not a typical car's) with a little room.
