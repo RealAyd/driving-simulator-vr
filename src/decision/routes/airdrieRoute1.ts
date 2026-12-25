@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'alexander-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-423.0,317.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'alexander-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-423.0,317.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Aitchison Street. They are red.'}},
   'deedes-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-747.1,513.5)},lights:'red',when:{actor:'deedes-crossing-pedestrian',at:p(-786.1,542.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Deedes Street, the crossing just ahead.'}},
@@ -57,9 +57,10 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   challenges:[
     {
       id:'alexander-lights',
-      title:'Traffic lights, ahead',
-      where:'Aitchison Street, the Alexander Street lights',
-      instruction:'Follow the road ahead, please.',
+      turn:'right',
+      title:'Traffic lights, right turn',
+      where:'Aitchison Street, right at the lights on to Alexander Street',
+      instruction:'At the lights, turn right, please.',
       instructAt:p(-402.9,302.8),
       starts:[],
       lights:p(-443.9,344.4),lightsAll:true,
@@ -67,26 +68,23 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-444,z:344,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-423.0,317.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Aitchison Street.'},
-        line:{pause:{kind:'stop',at:p(-440.5,335.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-440.5,335.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-438.8,331.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-438.8,331.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red. Slow down to stop at the line.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right in good time: you are turning right at the lights.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the lights were red.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -325,15 +323,15 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic coming along Deedes Street from the right is the nearest, and you cross its lane.'}},
+              message:'Look right first: the traffic coming along Alexander Street from the right is the nearest, and you cross its lane.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Deedes Street from the right was close. The examiner had to stop the car.'}},
+              message:'The white car coming along Alexander Street from the right was close. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Deedes Street from the right was close.'
+          explain:'Give way: the white car coming along Alexander Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -407,15 +405,15 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Stirling Street, left at the lights on to Bank Street',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(386.0,111.8),
+      instructAt:p(338.3,116.8),
       starts:[],
       lights:p(449.6,105.1),lightsAll:true,
       endAt:p(440.2,54.7),
       quiet:[{x:450,z:105,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(410.9,109.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stirling Street.'},
-        line:{pause:{kind:'stop',at:p(435.8,106.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(435.8,106.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(431.2,107.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(431.2,107.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -466,15 +464,15 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'South Bridge Street, left at the lights on to High Street',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(366.8,-120.9),
+      instructAt:p(392.0,-80.0),
       starts:[],
       lights:p(333.9,-175.9),lightsAll:true,
       endAt:p(290.0,-149.4),
       quiet:[{x:334,z:-176,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(353.9,-142.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on South Bridge Street.'},
-        line:{pause:{kind:'stop',at:p(341.1,-163.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(341.1,-163.7)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(343.9,-159.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(343.9,-159.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

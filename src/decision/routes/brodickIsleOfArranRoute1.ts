@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Alma Road, at the edge of Shore Road.'}},
   'glencloy-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-443.8,-187.2)},when:{actor:'glencloy-left-pedestrian',at:p(-456.5,-188.7)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Glencloy Road.'}},
-  'sheean-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-651.4,20.5)},when:{actor:'sheean-right-car',at:p(-694.9,61.4)},frame:{yaw:-10,pitch:40,shift:-4},
+  'sheean-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-666.3,35.3)},when:{actor:'sheean-right-car',at:p(-694.9,61.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Sheean Drive.'}},
   'glencloy-left-return':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-558.0,-92.1)},when:{actor:'glencloy-left-return-car',at:p(-571.5,-68.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the end of Sheean Drive, at the edge of Glencloy Road.'}},
@@ -194,12 +194,12 @@ export const BRODICK_ISLE_OF_ARRAN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       instructAt:p(-612.1,-23.7),
       starts:[{actor:'sheean-right-car',at:p(-612.1,-23.7),delay:0}],
       endAt:p(-693.0,19.9),
-      quiet:[{x:-651,z:21,radius:14},{x:-695,z:61,radius:22},{x:-612,z:-24,radius:16}],
+      quiet:[{x:-666,z:35,radius:14},{x:-695,z:61,radius:22},{x:-612,z:-24,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-635.8,2.3)},frame:{yaw:0,pitch:20},state:'On Glencloy Road.'},
-        centre:{pause:{kind:'stop',at:p(-651.4,20.5)},when:{actor:'sheean-right-car',at:p(-694.9,61.4)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-666.3,35.3)},when:{actor:'sheean-right-car',at:p(-694.9,61.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Sheean Drive.'},
-        clear:{pause:{kind:'stop',at:p(-651.4,20.5)},when:{actor:'sheean-right-car',at:p(-639.1,3.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-666.3,35.3)},when:{actor:'sheean-right-car',at:p(-653.7,18.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -505,13 +505,13 @@ export const BRODICK_ISLE_OF_ARRAN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The red car was coming along Shore Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The red car was coming along the A841 towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the red car coming along Shore Road towards you has priority over you turning right.'
+          explain:'Wait: the red car coming along the A841 towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
