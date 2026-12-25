@@ -85,6 +85,8 @@ interface Driver{
   busyBy?:string|undefined;
   /** When it next asks whether its way out has since been taken (queuedOut). */
   outAt?:number;
+  /** How often it has been let slip by another since it last drove on. */
+  slips?:number;
   /** The way on at the end of this road, chosen in good time before it (to signal for it). */
   upcoming?:Leg|null|undefined;
   /** The signal for the turn coming up (worked out with the way on; kept round a roundabout). */
@@ -1594,7 +1596,7 @@ export class Traffic implements SimModule{
     // (But where it does not clear, all round a roundabout standing for each other, it goes.)
     if(!first){d.tight=tight;d.tries=2;return}
     d.tight=0;
-    first.slip=3;other.slip=0;other.stay={for:first,left:8};
+    first.slip=3;first.slips=(first.slips??0)+1;other.slip=0;other.stay={for:first,left:8};
   }
   /** The one a car says it is held up by. */
   private heldUpBy(d:Driver):Driver|undefined{
@@ -2471,7 +2473,7 @@ export class Traffic implements SimModule{
         // Held by one standing in its way at a junction (a bus swinging out past a car at its line): the one on its road backs
         // to make room. Or on a bend, that one waiting for this one in turn.
         this.tangled(d,held,dt);
-        if(car.speed>2)d.tries=0;
+        if(car.speed>2)d.tries=d.slips=0;
         // (And a scenario's own road users, standing (a car waiting at a junction's mouth) or on the move: a bus's
         // body sweeping round a mini-roundabout is held short of one going by it.)
         for(const o of this.others){
@@ -2761,7 +2763,9 @@ export class Traffic implements SimModule{
     for(const o of this.drivers){
       if(o===d||!o.car.visible)continue;
       // (At a roundabout, one that slips by out of a knot nobody could back out of still does.)
-      if(d.slip&&o.car.speed<.3&&this.atRoundabout(d))continue;
+      // (Elsewhere only the third time, the first two having done nothing: four or five in each other's way on a street with
+      // nowhere to back to stood there for good. Morden, Rutland Drive.)
+      if(d.slip&&o.car.speed<.3&&((d.slips??0)>2||this.atRoundabout(d)))continue;
       const q=o.car.pose.position,reach=car.halfLength+o.car.halfLength+.6,dx=q.x-p.x,dz=q.z-p.z;
       if(dx*dx+dz*dz>reach*reach)continue;
       // (Brushing it already: no deeper.)
