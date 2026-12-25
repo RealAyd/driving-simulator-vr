@@ -272,8 +272,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // STOP and GIVE WAY signs, beside the line, where the map has one (unsigned give way lines have none).
   for(const m of junctionMouths(location)){
     if(!m.signed)continue;
-    standing(`${m.id}-sign`,{kind:m.kind},m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8],m.kind==='stop'?OCTAGON:TRIANGLE,
-      m.kind==='stop'?'octagon':'triangle-down',`${m.kind==='stop'?'STOP':'GIVE WAY'} at the ${m.road.name??m.road.id} mouth`);
+    // (On its left; where the corner, a building or a lamp leaves no room there, on its right.)
+    for(const side of [1,-1] as const)if(standing(`${m.id}-sign`,{kind:m.kind},m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8,10,12],m.kind==='stop'?OCTAGON:TRIANGLE,
+      m.kind==='stop'?'octagon':'triangle-down',`${m.kind==='stop'?'STOP':'GIVE WAY'} at the ${m.road.name??m.road.id} mouth`,side))break;
   }
   const SPEED_BACK=[4,6,8,10,12,15,18,22];
   // Speed limit signs where one road runs on into another with a different mapped limit, facing traffic entering it

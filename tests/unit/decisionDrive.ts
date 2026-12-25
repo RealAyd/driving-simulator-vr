@@ -3,12 +3,10 @@ import {useVehicleSet} from '../../src/assets/carSpecs';
 import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
-import {gatherRound,waysOf} from '../../src/decision/gather';
-import {giveWayWhereWaited} from '../../src/decision/giveWay';
+import {finishPlace} from '../../src/decision/finishPlace';
 import {metresToMeet,samples} from '../../src/decision/gap';
-import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
+import {drivingView} from '../../src/world/roundabouts';
 import {ownWays} from '../../src/actors/ownWays';
-import {centralReservations} from '../../src/world/dualCarriageway';
 import {kerbClear} from '../../src/decision/kerbClear';
 import {settleSpawn} from '../../src/world/settleSpawn';
 import {surfaceAt} from '../../src/world/roadGeometry';
@@ -17,13 +15,11 @@ import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
 import {ALL_ROUTES} from '../../src/decision/routes';
-import {oneStopLine} from '../../src/world/signalLines';
 import {withStops} from '../../src/decision/stopLines';
 import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
 import {Traffic} from '../../src/actors/traffic';
-import {closeRoadEnds,openRoadsOut} from '../../src/world/roadEnds';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
@@ -49,11 +45,7 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   rightBuildings(place,landmarks as unknown as Landmarks);
   place.blocks.push(...routeBlocks(route));
-  prepareRoundabouts(place);giveWayWhereWaited(place,ALL_ROUTES.filter(r=>r.scene===route.scene));centralReservations(place);oneStopLine(place);
-  if(clear)place.kerbClear=kerbClear(route.scene);
-  // (Where the route's people walk is kept clear, and people gather round its scenarios: as the app does.)
-  const round=gatherRound(ALL_ROUTES.filter(r=>r.scene===route.scene));if(round)place.gather=round;
-  closeRoadEnds(place,waysOf(ALL_ROUTES.filter(r=>r.scene===route.scene)));openRoadsOut(place);
+  finishPlace(place,{scene:route.scene,routes:ALL_ROUTES.filter(r=>r.scene===route.scene),clear});
   // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)
   settleSpawn(place);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
