@@ -329,6 +329,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       if(onOtherCarriageway(location,p.x,p.z,road.id,.4)||onOtherCarriageway(location,outer.x,outer.z,road.id,.2))return null;
       // (Nor in any road's surface as the car meets it: a junction's mouth or a turning circle.)
       if(surfaceAt(location,p.x,p.z)?.kind==='carriageway')return null;
+      // (Nor right at the kerb where it curves round a corner: a car turning there sweeps close by it.)
+      if([0,1,2,3,4,5,6,7].some(k=>cornerRoad(location,p.x+Math.cos(k*Math.PI/4)*.7,p.z+Math.sin(k*Math.PI/4)*.7)))return null;
       if(crossingsOn(road.id).some(c=>Math.abs(c.along-along)<c.width/2+5))return null;
       if(underDeck(location,p)||inBuilding(p,.8)||inWay(p,.5,1.3)||cleared(p,CLEARED)||out.trees.some(t=>Math.hypot(t.x-p.x,t.z-p.z)<1.5))return null;
       return p;
