@@ -28,6 +28,8 @@ Cannock Street.
 | 7 | Emerging right: Cannock Street on to Wenlock Way | A red car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 8 | Emerging right: Wenlock Way on to Cannock Street | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
+**The pull-up** (3, 4). Further along Thurmaston Lane a car at the kerb leaves others 1.4 m, too little to pass, so it is on the two-lane part just past the roundabout. It is given 188 m after the left turn on to Humberstone Lane (2): under the usual 300 m, as past there it has lanes for the next junction, then is one lane wide.
+
 **The mix**: emerging left (1, 2) and right (7, 8), the pull-up and move-off pair (3, 4), lights (5), a pedestrian
 stepping out (6). **Not here: a roundabout or mini-roundabout challenge, a right turn across traffic and a pedestrian
 crossing** (the Troon Way and Victoria Road East roundabouts are driven but carry no challenge; no mini-roundabout in
@@ -36,8 +38,8 @@ the area).
 ### Checker
 
 `node tools/centres/check_route.mjs leicester-cannock-street-1`: 2.7 km; **67%** on likely roads (Thurmaston Lane 740 m,
-Cannock Street 639 m, Barkbythorpe Road 354 m, Humberstone Lane 85 m); 3 of 8 at known junctions; spacing met. All rules
-met.
+Cannock Street 639 m, Barkbythorpe Road 354 m, Humberstone Lane 85 m); 4 of 8 at known junctions; the spacing as above. All
+rules met.
 
 ### Drive
 

@@ -99,6 +99,10 @@ export interface DecisionRunResult extends DecisionResult{
 
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
+/** The fastest it goes with the wheel right over (m/s). */
+const FULL_LOCK=3;
+/** The second road user waited for at a line comes this long after the first (seconds): time for that one to have gone by. */
+const AFTER_FIRST=5;
 /** A road user started nearer (startNearer): due at its point this long after the car's estimated arrival (pacing
  * holds it back if early), and never started nearer than START_LEAD_S of its travel, at most START_LEAD_M metres; the
  * car, more than START_FAR metres off, taken to come at about its cruising speed; no background traffic within
@@ -296,7 +300,7 @@ export class DecisionRunner{
   /** `rings`: the car's way round each roundabout on the path (path metres; plan.ts ringWays). */
   constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene,
     rings:ReadonlyArray<{on:number;off:number;left?:number}>=[]){
-    this.assist=new SteeringAssist(path,params);
+    this.assist=new SteeringAssist(path,params,BRAKING);
     for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
     this.leaves=rings.flatMap(r=>r.left===undefined?[]:[{from:r.left,to:r.off}]);
   }
@@ -431,6 +435,8 @@ export class DecisionRunner{
       const k=Math.abs(this.assist.turnBetween(s+d,s+d+6))/6;
       if(k>1e-3)v=lim(v,Math.sqrt(LATERAL/k+2*BRAKING*d),'bend');
     }
+    // (At full lock: no faster until it is round. Faster, the wheels turn it less and it runs wide.)
+    if(Math.abs(steer)>.95)v=lim(v,FULL_LOCK,'bend');
     const stop=this.stopAt();
     if(stop!==null)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,stop-s-.2)),'stop');
     // (Already stopped there, within the 1.2 m a stop counts from: it stays put for the moment. Held a little short by
@@ -819,7 +825,10 @@ export class DecisionRunner{
   private startNearer(c:ChallengeDef,id:string,delay:number,s:number):void{
     const x=this.scene.actor(id),def=this.route.actors.find(a=>a.id===id),moment=this.momentOf(c,id);
     if(!x?.startFrom||!def||!moment||def.waits)return;
-    const eta=this.carIn(moment.place,s)+(moment.place.pause.kind==='moving'?0:START_SLACK)+(moment.next?NEXT_SLACK:0);
+    // (Waited for at a line after another road user has gone by there: that much later, or it was at the car's side as the first
+    // was still coming. Isleworth 1, Fleming Way: "the right was clear", and the orange car 25 m off on the right.)
+    const stops=moment.next?[]:Object.values(c.place).filter(q=>q.pause.kind==='stop'&&q.when),after=stops.includes(moment.place)&&stops[0]!.when!.actor!==id;
+    const eta=this.carIn(moment.place,s)+(moment.place.pause.kind==='moving'?0:START_SLACK)+(moment.next?NEXT_SLACK:0)+(after?AFTER_FIRST:0);
     const mark=this.actorAt(id,moment.place.when!.at),lead=Math.max(def.speed*(eta-delay),Math.min(START_LEAD_M,def.speed*START_LEAD_S));
     // (Not set down by background traffic: started nearer only where its way there is clear, stepping back towards the
     // start of its path until it is. Put down beside one, the two met.)

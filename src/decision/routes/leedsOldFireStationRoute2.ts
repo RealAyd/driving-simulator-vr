@@ -7,8 +7,8 @@ import {CYCLIST,ONCOMING_CAR,VALLEY_CAR,YORK_CAR} from './leedsOldFireStationRou
 
 /**
  * Leeds (The Old Fire Station), York Road: eight challenges from the test centre on Gipton Approach, south and east
- * where route 1 goes north: pulling up and moving off on Gipton Approach, right at its end on to Wykebeck Valley Road,
- * left on to York Road, east to the Killingbeck lights and back along York Road over its crossing and through the Selby Road lights, and right at the
+ * where route 1 goes north: right at the end of Gipton Approach on to Wykebeck Valley Road,
+ * left on to York Road, pulling up and moving off there, east to the Killingbeck lights and back along York Road over its crossing and through the Selby Road lights, and right at the
  * Gipton Approach lights for the centre. Chosen from the map and the published evidence
  * (content/packs/leeds-old-fire-station/ROUTES.md).
  * Scene leeds-old-fire-station-route-2 (OpenStreetMap). A practice route, not a confirmed test route.
@@ -56,10 +56,10 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
   // The car park, Gipton Approach north-east, Wykebeck Valley Road south, York Road east to Oak Tree Lane and
   // back west, right at the Gipton Approach lights, and Gipton Approach to the car park.
   through:pts([[-496.6,388.9],[-401.6,323.9],[-201.6,143.9],[-40,330],[150,320],[700,10],[300,250],[-150,478],[-501.6,415.9],[-521.6,393.9]]),
-  // Out of the car park clear of the kerb tip between its way out and the gap across (as route 1). Kept out from the island tip turning right at the end of Gipton Approach (the car crossed it), and clear of the street-name post turning right off York Road into it. Pulled in to the kerb on Gipton Approach (no cars parked along it: room for the cyclist to pass).
-  shifts:[{from:p(-492,395.1),to:p(-487.3,396.6),left:1.5},{from:p(-126,80),to:p(-110.8,88.1),left:0.8},{from:p(-543.4,487.7),to:p(-548,480.6),left:1},{from:p(-376,302.9),to:p(-357.4,286.3),left:0.5}],
+  // Out of the car park clear of the kerb tip between its way out and the gap across (as route 1). Kept out from the island tip turning right at the end of Gipton Approach (the car crossed it), and clear of the street-name post turning right off York Road into it. Pulled in to the kerb on York Road.
+  shifts:[{from:p(-492,395.1),to:p(-487.3,396.6),left:1.5},{from:p(-126,80),to:p(-110.8,88.1),left:0.8},{from:p(-543.4,487.7),to:p(-548,480.6),left:1},{from:p(353.3,203.4),to:p(375.5,191.8),left:.5}],
   actors:[
-    // Behind the car up Gipton Approach, out round it at the kerb, and on.
+    // Behind the car along York Road, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'valley-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(VALLEY_CAR)},
     {id:'york-car',name:'grey car',colour:'#555b63',speed:12,path:pts(YORK_CAR)},
@@ -72,113 +72,6 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
     {id:'oncoming-car',name:'orange car',colour:'#cc5a14',speed:11,path:pts(ONCOMING_CAR)}
   ],
   challenges:[
-    {
-      id:'gipton-pull-up',
-      turn:'left',
-      title:'Pulling up on the left',
-      where:'Gipton Approach, past Brander Approach',
-      instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-397,322),
-      starts:[{actor:'cyclist',at:p(-435.8,354.7),delay:0}],
-      endAt:p(-357.4,286.3),
-      selfCancel:false,
-      // The pull-up, and Brander Approach behind it.
-      quiet:[{x:-337.8,z:269,radius:34},{x:-404,z:327,radius:14}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-376,302.9)},frame:{yaw:-15,pitch:28},state:'On Gipton Approach at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(-357.4,286.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','signal-left','signal-right','stop-at-junction','stop-past-junction'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
-              message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
-            {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: on the straight past Brander Approach, clear of the junction.'}},
-            {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
-              message:'Never stop within 10 metres of a junction: drivers coming out of Brander Approach could not see past you.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'A right signal says you are turning right: to pull in on the left, signal left.'}}
-          ],
-          accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
-          next:{then:'stopped'},
-          explain:'Choose a place on the straight, clear of Brander Approach; mirrors, then signal left.'
-        },
-        {
-          id:'stopped',safe:'approach',
-          buttons:['handbrake','neutral','signal-off','hazards','horn'],
-          rules:[
-            {kind:'required',id:'handbrake',anyOf:['handbrake'],fault:{level:'minor',heading:'Control - parking brake',title:'Handbrake not on',
-              message:'Put the handbrake on when you stop: the car must not roll.'}},
-            {kind:'required',id:'neutral',anyOf:['neutral'],fault:{level:'minor',heading:'Control - gears',title:'Left in gear',
-              message:'Select neutral once the handbrake is on.'}},
-            {kind:'required',id:'cancel',anyOf:['signal-off'],fault:{level:'minor',heading:'Signals - correctly',title:'Signal left on',
-              message:'Cancel the signal once you have stopped: left on, others may wait, thinking you are about to turn.'}},
-            {kind:'before',id:'handbrake-first',action:'neutral',needs:['handbrake'],fault:{level:'minor',heading:'Control - parking brake',title:'Neutral before the handbrake',
-              message:'Handbrake first, then neutral: in that order the car cannot roll.'}},
-            {kind:'distractor',id:'hazards',action:'hazards',fault:{level:'feedback',heading:'Signals - correctly',title:'Hazard lights not needed',
-              message:'Hazard lights are for warning of a hazard or an obstruction, not for a normal stop at the kerb.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
-          ],
-          accepted:[['handbrake','neutral','signal-off'],['handbrake','signal-off','neutral'],['signal-off','handbrake','neutral']],
-          next:{then:'done'},
-          explain:'Handbrake on, neutral, and cancel the signal.'
-        }
-      ]
-    },
-    {
-      id:'gipton-move-off',
-      turn:'right',
-      title:'Moving off',
-      where:'Gipton Approach, from the kerb',
-      instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-357.4,286.3),
-      // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(-435.8,354.7),delay:0}],
-      endAt:p(-307,242),
-      quiet:[{x:-337.8,z:269,radius:50}],
-      place:{
-        check:{pause:{kind:'stop',at:p(-357.4,286.3)},when:{actor:'cyclist',at:p(-376,302.8)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-357.4,286.3)},when:{actor:'cyclist',at:p(-331.4,263)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
-      },
-      stages:[
-        {
-          id:'check',safe:'wait',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-right','blind-spot-right','signal-right','signal-left','give-way','go'],
-          neutral:['signal-right'],
-          rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['mirror-right','blind-spot-right'],any:true,fault:{level:'minor',heading:'Move off - safety',title:'Waited without looking',
-              message:'Waiting was right, but check the mirror and blind spot first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-into-cyclist',action:'go',fault:{level:'dangerous',heading:'Move off - safety',title:'Moved off into the cyclist',
-              message:'The cyclist was just behind you, coming past. Let them go by before you move off. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'You are moving off to the right, away from the kerb: a left signal misleads the cyclist behind.'}}
-          ],
-          accepted:[['mirror-interior','mirror-right','give-way'],['mirror-right','blind-spot-right','give-way'],['mirror-interior','mirror-right','blind-spot-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Mirror and blind spot, then wait: the cyclist was coming past.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-right','blind-spot-right','signal-right','give-way','go'],
-          neutral:['mirror-interior','signal-right'],
-          rules:[
-            {kind:'required',id:'fresh-blind-spot',anyOf:['blind-spot-right'],when:'go',fault:{level:'serious',heading:'Move off - safety',title:'No blind spot check before moving off',
-              message:'Look over your right shoulder just before you move off: another cyclist or a motorcyclist can be there, out of the mirror\'s view.'}},
-            {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
-              message:'Check the right mirror as well as your blind spot before moving off.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The cyclist had gone by, on up Gipton Approach, and nothing else was coming: this was the time to move off.'}}
-          ],
-          accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
-          next:{go:'done'},
-          explain:'Right mirror and blind spot again, then move off: the cyclist had gone by.'
-        }
-      ]
-    },
     {
       id:'valley-emerge',
       turn:'right',
@@ -308,6 +201,112 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look right and left again, then go: the grey car had gone by and York Road was clear.'
+        }
+      ]
+    },
+    {
+      id:'gipton-pull-up',
+      turn:'left',
+      title:'Pulling up on the left',
+      where:'York Road, on the straight',
+      instruction:'Pull up on the left at a convenient place, please.',
+      instructAt:p(322.6,220.1),
+      starts:[{actor:'cyclist',at:p(322.6,220.1),delay:0}],
+      endAt:p(375.5,191.8),
+      selfCancel:false,
+      quiet:[{x:376,z:192,radius:36}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(353.3,203.4)},frame:{yaw:-15,pitch:28},state:'On York Road.'},
+        stopped:{pause:{kind:'stop',at:p(375.5,191.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','signal-left','signal-right','stop-at-junction','stop-past-junction'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
+              message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
+            {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
+              message:'Choose where to stop before you pull in: on the straight, well clear of the junctions.'}},
+            {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
+              message:'Never stop within 10 metres of a junction: drivers coming out of Brander Approach could not see past you.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A right signal says you are turning right: to pull in on the left, signal left.'}}
+          ],
+          accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
+          next:{then:'stopped'},
+          explain:'Choose a place on the straight, clear of the junctions; mirrors, then signal left.'
+        },
+        {
+          id:'stopped',safe:'approach',
+          buttons:['handbrake','neutral','signal-off','hazards','horn'],
+          rules:[
+            {kind:'required',id:'handbrake',anyOf:['handbrake'],fault:{level:'minor',heading:'Control - parking brake',title:'Handbrake not on',
+              message:'Put the handbrake on when you stop: the car must not roll.'}},
+            {kind:'required',id:'neutral',anyOf:['neutral'],fault:{level:'minor',heading:'Control - gears',title:'Left in gear',
+              message:'Select neutral once the handbrake is on.'}},
+            {kind:'required',id:'cancel',anyOf:['signal-off'],fault:{level:'minor',heading:'Signals - correctly',title:'Signal left on',
+              message:'Cancel the signal once you have stopped: left on, others may wait, thinking you are about to turn.'}},
+            {kind:'before',id:'handbrake-first',action:'neutral',needs:['handbrake'],fault:{level:'minor',heading:'Control - parking brake',title:'Neutral before the handbrake',
+              message:'Handbrake first, then neutral: in that order the car cannot roll.'}},
+            {kind:'distractor',id:'hazards',action:'hazards',fault:{level:'feedback',heading:'Signals - correctly',title:'Hazard lights not needed',
+              message:'Hazard lights are for warning of a hazard or an obstruction, not for a normal stop at the kerb.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['handbrake','neutral','signal-off'],['handbrake','signal-off','neutral'],['signal-off','handbrake','neutral']],
+          next:{then:'done'},
+          explain:'Handbrake on, neutral, and cancel the signal.'
+        }
+      ]
+    },
+    {
+      id:'gipton-move-off',
+      turn:'right',
+      title:'Moving off',
+      where:'York Road, from the kerb',
+      instruction:'Move off when you\'re ready, please.',
+      instructAt:p(375.5,191.8),
+      starts:[{actor:'cyclist',at:p(322.6,220.1),delay:0}],
+      endAt:p(407.6,177.9),
+      quietUntil:p(441.3,161.9),
+      quiet:[{x:376,z:192,radius:42}],
+      place:{
+        check:{pause:{kind:'stop',at:p(375.5,191.8)},when:{actor:'cyclist',at:p(357.3,202.6)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(375.5,191.8)},when:{actor:'cyclist',at:p(407.5,177.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+      },
+      stages:[
+        {
+          id:'check',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-right','blind-spot-right','signal-right','signal-left','give-way','go'],
+          neutral:['signal-right'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['mirror-right','blind-spot-right'],any:true,fault:{level:'minor',heading:'Move off - safety',title:'Waited without looking',
+              message:'Waiting was right, but check the mirror and blind spot first so you know what you are waiting for.'}},
+            {kind:'unsafe',id:'pulled-into-cyclist',action:'go',fault:{level:'dangerous',heading:'Move off - safety',title:'Moved off into the cyclist',
+              message:'The cyclist was just behind you, coming past. Let them go by before you move off. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'You are moving off to the right, away from the kerb: a left signal misleads the cyclist behind.'}}
+          ],
+          accepted:[['mirror-interior','mirror-right','give-way'],['mirror-right','blind-spot-right','give-way'],['mirror-interior','mirror-right','blind-spot-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Mirror and blind spot, then wait: the cyclist was coming past.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-right','blind-spot-right','signal-right','give-way','go'],
+          neutral:['mirror-interior','signal-right'],
+          rules:[
+            {kind:'required',id:'fresh-blind-spot',anyOf:['blind-spot-right'],when:'go',fault:{level:'serious',heading:'Move off - safety',title:'No blind spot check before moving off',
+              message:'Look over your right shoulder just before you move off: another cyclist or a motorcyclist can be there, out of the mirror\'s view.'}},
+            {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
+              message:'Check the right mirror as well as your blind spot before moving off.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
+              message:'The cyclist had gone by, on up York Road, and nothing else was coming: this was the time to move off.'}}
+          ],
+          accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
+          next:{go:'done'},
+          explain:'Right mirror and blind spot again, then move off: the cyclist had gone by.'
         }
       ]
     },

@@ -2648,11 +2648,10 @@
  },
  "newport-isle-of-wight-1": {
   "share": 0.78,
-  "known": 5,
+  "known": 4,
   "challenges": [
    "dodnor-left",
    "medina-lights",
-   "river-mini",
    "daish-mini",
    "monks-turn"
   ]
