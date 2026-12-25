@@ -45,3 +45,16 @@ export function withGateways(a:Vec2,b:Vec2,inWay:InTheWay):Array<[Vec2,Vec2]>{
   }
   return out;
 }
+
+/** A post, lamp or sign this near one of the places kept clear (`kerbClear`: src/decision/kerbClear.ts) is the one meant; a
+ * bus stop's pole there goes this far back (metres). */
+export const CLEARED=.5;
+
+/**
+ * Whether a sign's post or a splitter island's bollard is left out at a place: it would stand where a route's own people
+ * walk or its cars drive, or it is one named in `kerbClear`.
+ */
+export function takenAway(location:Pick<Location,'gather'|'kerbClear'>):(p:Vec2)=>boolean{
+  const inWay=inTheWay(location);
+  return p=>inWay(p,.35,1.15)||!!location.kerbClear?.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<CLEARED);
+}

@@ -2,7 +2,7 @@ import {headingFromDirection,type Block,type Building,type Location,type Vec2} f
 import type {Palette,StreetLayout,Tree} from './streetscape';
 import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
-import {inTheWay,withGateways} from './routeWays';
+import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
@@ -107,9 +107,6 @@ const BESIDE=14;
 const TRUNK_CLEAR=1.1;
 /** A tree's lowest branches, as a share of its height (trees.ts), and how high they are over a road (metres). */
 const LOWEST_BRANCH=.27,OVER_ROAD=4.6;
-/** A post, lamp or sign this near one of the places kept clear (`kerbClear`: src/decision/kerbClear.ts) is the one meant; a
- * bus stop's pole there goes this far back (metres). */
-export const CLEARED=.5;
 const STOP_BACK=1.5;
 const DOOR_COLOURS=['#f2f1ec','#1d2024','#26412f','#1f2b47','#7d1d17','#5b6168','#3d5f6e'];
 const FASCIAS=['#1f2a37','#14261c','#3b1f24','#22252a','#2b3a55','#4a3b2a','#0f3d3e'];
