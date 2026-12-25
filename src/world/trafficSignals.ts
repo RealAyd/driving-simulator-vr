@@ -1,5 +1,5 @@
 import type {Location,Road,Seconds,SignalGroup,SimModule} from '../contracts';
-import {pointAtAlong} from './roadGeometry';
+import {pointAtAlong,roadHalfWidth} from './roadGeometry';
 
 /**
  * Traffic lights that run: each set (a junction, or a crossing) cycles through its stages in the UK sequence,
@@ -24,6 +24,8 @@ export interface LiveStop{
   x:number;z:number;heading:number;
   /** Middle of the lane at the line (where traffic stops). */
   lane:{x:number;z:number};
+  /** On a road of several lanes that way: how far to the left of `lane` they run, from and to (metres; less than 0: to its right). */
+  lanes?:{from:number;to:number};
   state:Aspect;
 }
 
@@ -51,9 +53,9 @@ export class TrafficSignals implements SimModule{
         if(!road)return;
         const p=pointAtAlong(road,s.along),hx=p.direction.x*s.dir,hz=p.direction.z*s.dir;
         // The left lane's middle: left of travel is (hz, −hx); one-way roads use their middle.
-        const off=road.oneway?0:road.lanes.width/2;
+        const off=road.oneway?0:road.lanes.width/2,half=roadHalfWidth(road),several=road.lanes.count>(road.oneway?1:2);
         live.push({id:`${group.id}-${i}`,group:group.id,road,along:s.along,dir:s.dir,line:s.line,x:p.x,z:p.z,heading:Math.atan2(hx,-hz),
-          lane:{x:p.x+hz*off,z:p.z-hx*off},state:'red'});
+          lane:{x:p.x+hz*off,z:p.z-hx*off},...(several?{lanes:{from:(road.oneway?-half:0)-off,to:half-off}}:{}),state:'red'});
       });
       // Stages: approaches along one line together (headings within about 30° of every other in the stage, either
       // way along the line).
