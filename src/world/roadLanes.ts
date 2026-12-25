@@ -62,6 +62,10 @@ export function laneMiddle(road:Road,dir:1|-1,lane:number):number{
   return roadHalfWidth(road)-(Math.max(1,Math.min(Math.max(1,n),lane))-.5)*road.lanes.width;
 }
 
+/** The middle of the lane to keep to, metres left of the road's middle as it is driven: the left-hand one (half of its own half, on a
+ * narrow road with one lane mapped for both ways). */
+export const leftLane=(road:Road,dir:1|-1):number=>road.oneway||road.lanes.count>2?laneMiddle(road,dir,1):road.lanes.width*road.lanes.count/4;
+
 /** The lanes whose arrows lead that way; none where the map has no arrows there. */
 export function arrowLanes(road:Road,dir:1|-1,move:Move):number[]{
   const {arrows}=lanesEach(road),list=arrows?dir>0?arrows.ahead:arrows.back:[],letter=move==='ahead'?'t':move[0]!;

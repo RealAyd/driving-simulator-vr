@@ -45,7 +45,7 @@ export const MILL_HILL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
   briefing:'Mill Hill (London), The Broadway and Bunn\'s Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-16.83,z:16.62,headingDeg:315.37},
   through:pts([[-60,-30],[-150,-160],[-226,-341],[-195,-380],[-100,-436],[95,-551],[146,-643],[338,-546],[392,-116],[421,93],[540,79],[541,175],[632,212],[721,212],[722,301],[630,316],[431,260],[204,107],[30,47],[-5,18]]),
-  shifts:[{from:p(-132.1,-112.9),to:p(-142.2,-135.7),left:.62},{from:p(545.6,165.9),to:p(544.3,181.8),left:-.6}],
+  shifts:[{from:p(-132.1,-112.9),to:p(-142.2,-135.7),left:.62}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'broadway-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BROADWAY_CROSSING_PEDESTRIAN)},

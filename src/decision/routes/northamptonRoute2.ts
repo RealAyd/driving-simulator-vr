@@ -66,9 +66,9 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Into the Merthyr Road roundabout, kept clear of the bollard on the nose of the splitter island (as route 1).
     {from:p(146.3,-282.7),to:p(153,-287.1),left:1.45},
     // (And straight back in to the left, round the kerb on the corner into the roundabout.)
-    {from:p(155.8,-294.2),to:p(155.3,-300.1),left:-.6},
+    
     // Off the roundabout on to Gladstone Road, kept off the kerb on the left.
-    {from:p(156.3,-301.8),to:p(161.3,-314.5),left:-.8}],
+    ],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // Behind the car along Gladstone Road, past it at the kerb, and on towards St Francis Avenue.

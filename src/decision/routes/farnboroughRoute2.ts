@@ -72,13 +72,14 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // stops in its lane, as on Leicester's Little Glen Road.)
   // Eased away from the car parked at the left kerb before the Aerospace Boulevard roundabout (back in before the way
   // in), as on route 1.
-  shifts:[{from:p(409.4,767.8),to:p(393.2,809.8),left:1.2},{from:p(-415,903.6),to:p(-401,902.5),left:-.6},
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-415,903.6),to:p(-401,902.5),left:-.6},
     // (Clear of the bollard at the start of the roundabout's splitter island, out and back, as on route 1.)
-    {from:p(-381,900.8),to:p(-378.7,900.1),left:.3},{from:p(-358.9,882.8),to:p(-345,885.5),left:-1.5},
+    {from:p(-381,900.8),to:p(-378.7,900.1),left:.3},
     // (Off the kerb on the right where Elles Road narrows to one lane south-west of Sulzers Roundabout.)
-    {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-373.2,910.7),to:p(-375.3,907.7),left:-1.3},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6},
+    {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-376.5,894.5),to:p(-376,892.3),left:-1.2},
+    
     // In to the kerb for the stop: room for the cyclist to go by.
     {from:p(-762,-713.4),to:p(-754.9,-714.5),left:.3}],
   actors:[

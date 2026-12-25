@@ -58,9 +58,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
   // to the Charleston Road North lights, Charleston Road North and Charleston Road south over the zebra, Cove Road west,
   // Wellington Road south, and ahead at the roundabout on to Wellington Road south-west.
   through:pts([[-250,160],[56,-490],[390,-875],[338,-290],[390,95],[-110,398],[-345,485],[-405,646]]),
-  // Kept clear of the splitter island's bollard going on to the Wellington Road roundabout and its kerb corner coming off it, and
-  // pulled in to the kerb on Charleston Road North, past Charleston Park (room for the cyclist to pass).
-  shifts:[{from:p(-342.5,638.7),to:p(-356.7,631.4),left:.8},
+  shifts:[
     {from:p(384.5,-553.6),to:p(360.6,-528.1),left:.85}],
   actors:[
     {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RING_CAR)},

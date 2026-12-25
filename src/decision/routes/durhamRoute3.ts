@@ -59,7 +59,8 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-1148.5,663.7],[-1304.8,461.9],[-1347.8,91.9],[-870.8,-604.1],[-269,-1519],[48,-1883],[452,-2072],[592,-2048],[746,-1735],
     [1012,-1408],[1108,-1145],[628,-461],[307,95],[340.1,1525.9],[369.1,2075.9],[-47,2243],[-1314,1409],[-1112.8,1087.9]]),
   // Pulled in to the kerb on Quarry Heads Lane, between Pimlico and the Quarryheads Lane roundabout (no cars parked).
-  shifts:[{from:p(804.6,-1624.7),to:p(812.3,-1606.3),left:.6},{from:p(-440.9,-1258.1),to:p(-437.1,-1299.2),left:.9},
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(804.6,-1624.7),to:p(812.3,-1606.3),left:.6},
     // (Waiting at the end of Quarryheads Lane: room for the car that turns in beside it.)
     {from:p(1228.6,-1467.9),to:p(1236.6,-1470.3),left:.3}],
   actors:[

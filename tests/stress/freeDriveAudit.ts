@@ -1,4 +1,5 @@
 import {headingDelta,type Location,type Pose,type Road,type Vec2} from '../../src/contracts';
+import {lanesOn,leftLane} from '../../src/world/roadLanes';
 import {Traffic,type TrafficCar} from '../../src/actors/traffic';
 import {DIFFICULTIES} from '../../src/app/difficulty';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
@@ -53,7 +54,7 @@ export function auditStart(fd:FreeDrivePlace):Fault[]{
     // (Right of the middle, as the car faces: negative is its own left half.)
     if(!on.road.oneway&&half>=2.6&&on.right+HALF_W>.1)fault('over the middle line',on.right+HALF_W,`half the road is ${half.toFixed(1)} m`);
     const lanes=on.road.lanes;
-    if(on.road.oneway&&lanes.count>1&&on.right+(lanes.count-1)*lanes.width/2>.8)fault('not in the left-hand lane of a one-way road',on.right+(lanes.count-1)*lanes.width/2);
+    const dir=on.dot<0?-1:1,off=on.right+leftLane(on.road,dir);if(lanes.count>1&&lanesOn(on.road,dir)>1&&off>.8)fault('not in the left-hand lane',off);
     const kerb=on.road.oneway?half-Math.abs(on.right)-HALF_W:half+on.right-HALF_W;
     if(kerb<ROOM&&half>=2.6)fault('near the kerb',kerb);
     const others=roadsNear(place.roads,p.x,p.z).filter(r=>r!==on.road&&r.level===on.road.level);
