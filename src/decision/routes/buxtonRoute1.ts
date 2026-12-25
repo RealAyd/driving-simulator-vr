@@ -486,7 +486,7 @@ export const BUXTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Dale Road, the second road on the left at the lights, Green Lane',
       instruction:'Take the second road on the left, please.',
-      instructAt:p(-432.7,-281.1),
+      instructAt:p(-393.5,-303.1),
       starts:[],
       lights:p(-484.1,-261.4),
       endAt:p(-508.4,-230.6),

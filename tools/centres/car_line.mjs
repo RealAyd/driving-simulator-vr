@@ -17,18 +17,20 @@ import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {engine,cumOf,at,dist,r1} from './draft/lib.mjs';
 const HALF=.875,LONG=2.03,NEAR_BOLLARD=.3;
+// Planned to turn more than this (radians) within 4 m, the car cannot follow (0.85 is as tight as it goes round; src/test/drivable.ts).
+const TIGHT=1.25;
 const inside=(p,poly)=>{let h=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)h=!h}return h};
 const SAY={kerb:'over the kerb',verge:'off the edge of the road',middle:'over the middle line',hatching:'on the hatched island',bollard:'too near a bollard',marker:'the marker is off the way driven'};
 /** The app's own modules this needs. */
 export async function lineKit(E){
-  const {placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{withStops}=await E.L('/src/decision/stopLines.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
-  return {placeRoutePoints,withStops,routeParking,layoutRoundabouts,splitterOutline,G};
+  const {placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{withStops}=await E.L('/src/decision/stopLines.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{Line}=await E.L('/src/test/drivable.ts'),{layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),G=await E.L('/src/world/roadGeometry.ts');
+  return {placeRoutePoints,withStops,routeParking,layoutRoundabouts,splitterOutline,G,Line};
 }
 /** A find in words. */
 export const sayLine=f=>f.text??`${SAY[f.kind]??SAY[f.kind.replace('stands: ','')]} by ${f.most} m${f.length?` for ${f.length} m`:''} at p(${f.x},${f.z})`;
 /** What the car runs over on a route's way (`path`, planned with `clear` kept out of the way), or as it drives it (`driven`:
  * [x, z, heading] every so often): one find a stretch. */
-export function carLine({placeRoutePoints,withStops,routeParking,layoutRoundabouts,splitterOutline,G},r,place,clear,path,ALL=false,driven=null){
+export function carLine({placeRoutePoints,withStops,routeParking,layoutRoundabouts,splitterOutline,G,Line},r,place,clear,path,ALL=false,driven=null){
   const finds=[];
   const beside=[...clear,...routeParking(r)];
   if(!path)return [{route:r.id,challenge:'',kind:'no way',text:'no way planned'}];
@@ -86,6 +88,8 @@ export function carLine({placeRoutePoints,withStops,routeParking,layoutRoundabou
   for(let s=2;s<Z-2;s+=driven?.5:1){const g=look(s);for(const kind of ['kerb','verge','middle','hatching','bollard']){if(g[kind]){const o=open[kind]??={a:s,most:0,at:s};if(g[kind]>o.most){o.most=g[kind];o.at=s}}else close(kind,s)}}
   for(const kind of Object.keys(open))close(kind,Z);
   if(driven)return finds;
+  const way=new Line(path);
+  for(let s=4;s<L-4;s+=.5)if(way.turn(s)>TIGHT){let a=s;for(let k=s;k<s+4;k+=.5)if(way.turn(k)>way.turn(a))a=k;const m=way.at(a);finds.push({route:r.id,challenge:whose(a),kind:'tight',most:+way.turn(a).toFixed(2),length:4,x:r1(m.x),z:r1(m.z),s:Math.round(a),text:`turns ${way.turn(a).toFixed(2)} radians within 4 m at p(${r1(m.x)},${r1(m.z)}): the car goes round 0.85`});s=a+4}
   for(const t of stops){const g=look(Math.min(L-2,Math.max(2,t.s)));for(const kind of ['kerb','middle','hatching'])if((g[kind]??0)>=.1)finds.push({route:r.id,challenge:t.c,stage:t.st,kind:`stands: ${kind}`,most:+g[kind].toFixed(2),length:0,x:r1(at(path,cum,t.s).x),z:r1(at(path,cum,t.s).z),s:Math.round(t.s)})}
   for(const t of stops)if(t.off>1.2)finds.push({route:r.id,challenge:t.c,stage:t.st,kind:'marker',most:+t.off.toFixed(2),length:0,x:r1(at(path,cum,t.s).x),z:r1(at(path,cum,t.s).z),s:Math.round(t.s)});
   return finds;
