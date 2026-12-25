@@ -44,13 +44,13 @@ road's approach, then 40).
 ### Map fixes (`osm-patches.json`)
 
 The service road off Monks Brook to the Innovation Centre is named "Driving Test Centre", so the car can start and
-finish there. The 28 m slip road off Medina Way to River Way has no name on the map; the planner does not turn on to
-an unnamed road under 40 m, so it is named as the road it leaves.
+finish there. The 28 m slip road off Medina Way to River Way, and the slip road left from Parkhurst Road to Medina Way (ways 1066131119 and 888274668), have no name on the map; the planner does not turn on to
+an unnamed road under 40 m, so each is named: the first as the road it leaves, the second as the road it joins.
 
 ### Checker
 
 `node tools/centres/check_route.mjs newport-isle-of-wight-1`: 3.2 km; **78%** on likely roads; 5 of 8 at known
-junctions; spacing met; the review checks pass. All rules met.
+junctions; the review checks pass. 3 and 4 are 250 m apart (below).
 
 ### Drive
 
@@ -71,4 +71,4 @@ All four drives, every challenge on its own, the checker and the pull-up check p
 
 Challenges 3 and 4 are said 250 m apart, not 300: the words for the mini-roundabout come after the fork before it, and those for pulling up 80 m before the place. The two places are 290 m apart.
 
-Not put right: at the Parkhurst Road lights (2) the car turns left from a lane marked ahead only. Left turns have their own slip road (OpenStreetMap ways 1066131119 and 888274668, no name, under 40 m, so the planner leaves them out). It needs them named in `osm-patches.json` and the scene built again; the lights point is then p(-241.9,35.8).
+At the Parkhurst Road lights (2) the car turned left from a lane marked ahead only. It now takes the slip road for left turns, and waits at its lights.

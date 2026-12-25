@@ -235,7 +235,7 @@ export const LLANTRISANT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Miskin Crescent, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-336.3,119.0),
-      starts:[{actor:'cyclist',at:p(-245.7,186.0),delay:0}],
+      starts:[{actor:'cyclist',at:p(-245.7,186.0),delay:3}],
       endAt:p(-370.8,90.3),
       selfCancel:false,
       quiet:[{x:-371,z:90,radius:36},{x:-222,z:195,radius:36}],
