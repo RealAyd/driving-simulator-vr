@@ -243,7 +243,7 @@ export const BALLACHULISH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       place:{
         approach:{pause:{kind:'moving',at:p(-654.3,412.0)},when:{actor:'loan-fern-pedestrian',at:p(-667.5,447.8)},frame:{yaw:0,pitch:28},
           state:'On Loan Fern.'},
-        held:{pause:{kind:'stop',at:p(-660.8,433.0)},when:{actor:'loan-fern-pedestrian',at:p(-673.3,443.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-658.9,434.1)},when:{actor:'loan-fern-pedestrian',at:p(-673.3,443.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

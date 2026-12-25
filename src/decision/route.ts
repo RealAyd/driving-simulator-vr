@@ -54,6 +54,8 @@ export interface ChallengeDef extends ChallengeLogic{
   instruction:string;instructAt:Vec2;
   /** What is left of it by the first question, where some is done by then (doneWords.ts): shown and said again there instead. */
   still?:string;
+  /** Said this much sooner than instructAt (metres), so that it is heard out in good time (sayEarlier.ts). */
+  sayEarlier?:number;
   /** Road users set going when the car passes a point (after `delay` seconds). */
   starts:readonly {actor:string;at:Vec2;delay:number}[];
   /** How each stage is set up in the scene. */

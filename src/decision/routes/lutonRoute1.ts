@@ -391,7 +391,7 @@ export const LUTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-455,z:-250,radius:40},{x:-443,z:-324,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-452,-271.3)},frame:{yaw:-15,pitch:28},state:'On Brantwood Road.'},
+        approach:{pause:{kind:'moving',at:p(-450.7,-271.1)},frame:{yaw:-15,pitch:28},state:'On Brantwood Road.'},
         stopped:{pause:{kind:'stop',at:p(-454.9,-249.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
