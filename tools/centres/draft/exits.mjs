@@ -1,13 +1,44 @@
-// node exits.mjs <slug or route id>... : each roundabout instruction against the arms the scene's roads really make (ends on the ring, same level). Uses the route in index.ts.
-// The scene leaves out some real arms (motorway slips, supermarket entrances), which count: check a flagged one on the full map before changing it.
-import {engine,cumOf,at,project,dist,hdg} from './lib.mjs';
-const E=await engine();const {ALL_ROUTES:DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');const O=['','first','second','third','fourth','fifth','sixth','seventh'];
-for(const s of process.argv.slice(2)){const r=DECISION_ROUTES.find(q=>q.id===s||q.id===s+'-1');if(!r){console.log(s,'not wired');continue}const {place,keepClear}=await E.loadScene(r);const p=E.decisionPath(place,r,keepClear),c=cumOf(p);const rings=E.roundaboutRings(place).map(g=>({x:g.position.x,z:g.position.z,r:g.reach}));let from=0;
-  for(const ch of r.challenges){const s0=project(p,c,ch.instructAt,from,from+1700)?.s??from;from=s0;const m=/take the (\w+) exit/.exec(ch.instruction);if(!m)continue;
-    let g=null,i0=0;for(let i=1;i<p.length&&!g;i++)if(c[i]>s0){const k=rings.find(q=>dist(p[i],q)<q.r+2);if(k){g=k;i0=i}}if(!g){console.log(`${s} ${ch.id}: says ${m[1]}, no roundabout found on the path <<< CHECK`);continue}let k=i0;while(k<p.length-1&&dist(p[k],g)<g.r+2)k++;
-    const ring=place.roads.filter(q=>q.oneway&&[q.centreline[0],q.centreline.at(-1)].every(e=>dist(e,g)<g.r+3)&&q.centreline.every(e=>dist(e,g)<g.r+6));
-    const A=hdg(p[i0-4].x-g.x,p[i0-4].z-g.z),B=hdg(p[Math.min(p.length-1,k+4)].x-g.x,p[Math.min(p.length-1,k+4)].z-g.z);const rel=v=>(v-A+360)%360;
-    const outs=[];for(const q of place.roads){if(ring.includes(q))continue;for(const e of [0,1]){if(e&&q.oneway)continue;const l=e?[...q.centreline].reverse():q.centreline;if(!ring.some(w=>w.centreline.some((v,j)=>dist(v,l[0])<1.2)))continue;if(dist(l.at(-1),g)<g.r+3)continue;const u=at(l,cumOf(l),Math.min(18,cumOf(l).at(-1)));const v=rel(hdg(u.x-g.x,u.z-g.z));if(!outs.some(o=>Math.abs(o.b-v)<8))outs.push({b:v,n:q.name??q.id})}}
-    outs.sort((a,b)=>a.b-b.b);let t=rel(B);if(t<25)t+=360;for(const o of outs)if(o.b<12)o.b+=360;outs.sort((a,b)=>a.b-b.b);const near=outs.map((o,i)=>({i,d:Math.abs(o.b-t)})).sort((a,b)=>a.d-b.d)[0];
-    console.log(`${s} ${ch.id}: says ${m[1]}, map ${near?O[near.i+1]:'?'} ${near&&O[near.i+1]===m[1]?'ok':'<<< CHECK'} | leaves at ${Math.round(t)} | exits ${outs.map(o=>`${o.n}@${Math.round(o.b)}`).join(', ')}`)}}
+// node tools/centres/draft/exits.mjs <route ids or centre slugs, or all> [--part 1/3] : each roundabout exit the examiner names against the ways out of the
+// roundabout the car goes through, as the app reads the scene's roads. About 5 s a route.
+// The scene leaves out some real arms (a supermarket's entrance, a service road), and they count: look at a flagged one on the
+// full map (OpenStreetMap) before changing the words, and put it in IN_LIFE with what the map shows.
+import {engine,cumOf,project,dist} from './lib.mjs';
+/** Looked at on OpenStreetMap: the words are right, and what the scene lacks or the app does not read as a roundabout. */
+const IN_LIFE={
+  'isleworth-fleming-way-1/mogden-roundabout':'a service road is the first exit, before Rugby Road; not in the scene',
+  'chichester-1/westhampnett-roundabout':'a service road is the first exit, before Portfield Way; not in the scene',
+  'huddersfield-2/bradford-roundabout':'a service road is the first exit, before Bradford Road; not in the scene',
+  'boston-1/liquorpond-roundabout':'the A52, on to Liquorpond Street, is the first exit',
+  'gillingham-2/leave-test-centre':'the small roundabout by Tesco: Courteney Road on is the first exit',
+  'derby-alvaston-2/blue-peter-crossing':'Shardlow Road is the first exit (the short link beside it is the same way out)',
+  'norris-green-liverpool-2/lorenzo-loop':'a loop of one-way roads: Lorenzo Drive north-west is the first way off it',
+  'blyth-1/broadway-circle':'Broadway Circle: after two roads, Princess Louise Road is the third exit (car park entrances not counted)'
+};
+const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{joinsJunction}=await E.L('/src/world/miniRoundabout.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts');
+const O=['','first','second','third','fourth','fifth','sixth','seventh'],T=2*Math.PI,turn=d=>((d%T)+T)%T,deg=a=>Math.round(a*180/Math.PI);
+const args=process.argv.slice(2),pi=args.indexOf('--part'),[part,of]=pi<0?[1,1]:args.splice(pi,2)[1].split('/').map(Number);
+const routes=(args.includes('all')?ALL_ROUTES:args.map(s=>ALL_ROUTES.find(q=>q.id===s||q.id===s+'-1')??(console.log(s,'not wired'),null)).filter(Boolean)).filter((_,i)=>i%of===part-1);
+let asked=0,wrong=0;
+for(const r of routes){
+  const named=r.challenges.filter(c=>/take the (\w+) exit/.test(c.instruction));if(!named.length)continue;
+  const {place,keepClear}=await E.loadScene(r),view=E.drivingView(place),path=E.decisionPath(place,r,keepClear),cum=cumOf(path),placed=placeRoutePoints(r,path);
+  for(const c of named){
+    asked++;const says=/take the (\w+) exit/.exec(c.instruction)[1],s0=placed.get(c.instructAt)??project(path,cum,c.instructAt).s,known=IN_LIFE[`${r.id}/${c.id}`];
+    const say=(ok,text)=>{if(!ok&&!known)wrong++;console.log(`${r.id} ${c.id}: says ${says}, ${text} ${ok?'ok':known?`ok in life: ${known}`:'<<< CHECK'}`)};
+    // (The roundabout the way comes into next, and where it leaves it for good: a big one's way can swing wide between two arms.)
+    let j=null,i0=0;for(let i=1;i<path.length&&!j&&cum[i]<s0+1000;i++)if(cum[i]>s0){j=view.junctions.find(q=>dist(path[i],q.position)<q.radius+1.5);i0=i}
+    if(!j){say(false,'no roundabout found on the way');continue}
+    let i1=i0;for(let i=i0;i<path.length&&cum[i]<cum[i1]+70;i++)if(dist(path[i],j.position)<j.radius+1.5)i1=i;
+    const ang=p=>Math.atan2(p.x-j.position.x,-(p.z-j.position.z)),inAt=ang(path[Math.max(0,i0-2)]),out=turn(ang(path[Math.min(path.length-1,i1+3)])-inAt);
+    // Each road that can be driven away from it, by how far round it is from the way in.
+    const ways=view.roads.flatMap(q=>{const l=q.centreline;return [[l[0],l[1]],...(q.oneway?[]:[[l.at(-1),l.at(-2)]])].filter(([e])=>joinsJunction(j,e))
+      .map(([e,n])=>({name:q.name??q.id,line:l,both:!q.oneway,at:turn(ang(dist(e,j.position)>2?e:n)-inAt)}))}).filter(w=>w.at>(w.both?.4:.15)).sort((a,b)=>a.at-b.at);
+    // (Its own: the road its way keeps to from there; where none is kept to, the nearest by angle.)
+    const near=(p,l)=>{let b=9;for(let i=1;i<l.length;i++){const dx=l[i].x-l[i-1].x,dz=l[i].z-l[i-1].z,u=Math.max(0,Math.min(1,((p.x-l[i-1].x)*dx+(p.z-l[i-1].z)*dz)/(dx*dx+dz*dz||1)));b=Math.min(b,Math.hypot(l[i-1].x+dx*u-p.x,l[i-1].z+dz*u-p.z))}return b};
+    const after=path.filter((_,i)=>i>i1&&cum[i]<cum[i1]+90);for(const w of ways)w.kept=after.filter(p=>near(p,w.line)<2.5).length;
+    const own=ways.reduce((b,w)=>!b||w.kept>b.kept||w.kept===b.kept&&Math.abs(w.at-out)<Math.abs(b.at-out)?w:b,null),n=O[ways.indexOf(own)+1];
+    say(n===says,`the way out is the ${n??'?'} (${own?.name}) | leaves at ${deg(out)} | exits ${ways.map(w=>`${w.name}@${deg(w.at)}`).join(', ')} |`);
+  }
+}
+console.log(`${wrong} of ${asked} named exits to look at`);
 await E.vite.close();process.exit(0);
