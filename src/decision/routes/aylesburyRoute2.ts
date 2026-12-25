@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line at the end of Smeaton Close, Brunel Road ahead.'}},
   // (At the line: the planting on the island hides the traffic coming round from Coldharbour Way south until there.)
   'griffin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-170.4,-396.7)},when:{actor:'griffin-car',at:p(-160.9,-377.2)},frame:{yaw:-50,pitch:40,shift:-4},
-    state:'At the give way line of the Griffin Lane roundabout, in the right-hand lane.'}},
+    state:'At the give way line of the Griffin Lane roundabout.'}},
   // (At the line: the planting on the island hides the traffic coming round from Ellen Road until there.)
   'thame-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(178.4,662.5)},when:{actor:'thame-car',at:p(199.4,676)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Thame Road South roundabout, in the right-hand lane.'}},

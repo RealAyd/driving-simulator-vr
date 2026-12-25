@@ -33,6 +33,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `node tools/centres/car_line.mjs <ids>` (the learner's whole car in its lane; the planner sees to it, `src/decision/inLane.ts`),
    `node tools/centres/lanes.mjs <ids>` (the lane it is in at each line, of two or more: `src/world/roadLanes.ts`; the map's lanes and arrows
    are in `content/roadLanes.json`: run `lane_tags.py` after making a scene),
+   the same as it is really driven: `DRIVEN=<ids> OUT=<folder> … drivenLine.test.ts`, then `car_line.mjs <ids> --driven <folder>`
+   (the car cuts inside a corner planned too tight for it: `src/test/drivable.ts`),
    `node tools/centres/over_at_line.mjs <ids|all>` (where it waits over the middle, or astride two lanes),
    `WAYS=<ids> npx vitest run tests/unit/vehicleWays.test.ts` (no wheel off the road), `KERB=<ids> … kerbClear.test.ts`
    (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),
@@ -60,6 +62,7 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    (`src/decision/sayEarlier.ts`). `node tools/centres/passed_names.mjs <ids|all>` lists words that name what is behind the car.
    `node tools/centres/word_facts.mjs all --out <dir> --part n/3` drives every route and writes who is where at each question (an hour);
    `node tools/centres/word_reads.mjs <dir>` lists the words that do not fit it.
+   `node tools/centres/word_things.mjs all` lists every text (feedback and results too) that names a line, light, crossing, lane, roundabout or road that is not there (no drives: minutes).
    `node tools/centres/paint.mjs` counts the metres of one road marking lying on another in every scene (`--list`: where); the
    markings are all in `src/world/roadPaint.ts`.
 8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the

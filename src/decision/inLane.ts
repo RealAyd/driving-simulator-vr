@@ -6,10 +6,12 @@ import {layoutRoundabouts} from '../world/roundaboutLayout';
 import type {KerbFootprint} from '../world/townscape';
 
 /** Half the learner's car across, and half its length (metres). */
-const HALF=.875,LONG=2.05;
+export const HALF=.875;
+const LONG=2.05;
 /** Room kept beside it (metres): to a kerb, and to one at a corner; to the middle line or a hatched island; to an island's
  * bollard or post; to something parked (what kerbClear.test.ts takes to be out of its way, and a little more). */
-const KERB=.25,CORNER=.1,LINE=.1,BOLLARD=.3,PARKED=.5;
+export const KERB=.25;
+const CORNER=.1,LINE=.1,BOLLARD=.3,PARKED=.5;
 const BOLLARD_RADIUS=.17;
 /** Moved across by at most this much for each metre driven: no swerve, and no bend to brake for. */
 const EASE=1/12;

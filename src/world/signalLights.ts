@@ -30,9 +30,11 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
     const fx=Math.sin(stop.heading),fz=-Math.cos(stop.heading),lx=fz,lz=-fx;
     const side=half+.45;
     let at:{x:number;z:number}|null=null;
-    // On its own kerb, back along it and further out; failing that, on the far kerb.
-    search:for(const across of [side,side+.6,side+1.2,-side,-side-.6])for(const ahead of [.8,-1,-3,-5,-8,-12,-16]){
-      const x=stop.x+lx*across+fx*ahead,z=stop.z+lz*across+fz*ahead;
+    // On its own kerb by the line or further out, or just past it; failing that, by the line on the far kerb; only then back along
+    // either. (Where a side road comes in at the line it went 12 m back along its own kerb, behind the car waiting for it.)
+    const near=[side,side+.6,side+1.2],far=[-side,-side-.6];
+    search:for(const [across,ahead] of [[near,[.8,-1,-3]],[near,[2.5,4,6]],[far,[.8,-1,-3,2.5,4]],[near,[-5,-8,-12,-16]],[far,[-5,-8,-12,-16]]] as const)for(const v of across)for(const u of ahead){
+      const x=stop.x+lx*v+fx*u,z=stop.z+lz*v+fz*u;
       if(clear(x,z)){at={x,z};break search}
     }
     primaries.push(at?{stop,...at,pole:true}:{stop,x:stop.x+lx*side+fx*.8,z:stop.z+lz*side+fz*.8,pole:false});

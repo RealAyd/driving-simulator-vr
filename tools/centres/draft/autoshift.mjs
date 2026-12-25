@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import {engine,cumOf,at} from './lib.mjs';
 const f=process.argv[2],plan=JSON.parse(fs.readFileSync(f,'utf8'));if(plan.handShifts){console.log('shifts set by hand');process.exit(0)}
-const E=await engine();const {shifted}=await E.L('/src/decision/plan.ts');const {surfaceAt}=await E.L('/src/world/roadGeometry.ts');
+const E=await engine();const {shifted}=await E.L('/src/decision/shifts.ts');const {surfaceAt}=await E.L('/src/world/roadGeometry.ts');
 const base={id:'c',scene:plan.scene,start:plan.start,through:plan.through.map(([x,z])=>({x,z})),actors:[],challenges:[]};
 const {place,keepClear,obstacles}=await E.loadScene({...base,shifts:[]});
 const p0=E.decisionPath(place,{...base,shifts:[]},keepClear),c0=cumOf(p0);const pt=s=>{const q=at(p0,c0,s);return {x:q.x,z:q.z}};

@@ -266,11 +266,10 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'station-lights',
-      turn:'left',
-      title:'Traffic lights, left turn',
-      where:'Station Road at the West Wickham station lights, left into Beckenham Road',
-      instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(128.1,164),
+      title:'Traffic lights, straight ahead',
+      where:'Station Road at the West Wickham station lights, straight on to Beckenham Road',
+      instruction:'At the traffic lights, go straight ahead, please.',
+      instructAt:p(134,208.4),
       starts:[],
       lights:p(105.6,113.3),lightsAll:true,
       endAt:p(82.6,75.4),
@@ -281,7 +280,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
         line:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
-      stages:redLights({turn:'left',road:'Station Road',into:'Beckenham Road',danger:'Red Lodge Road and Beckenham Road'})
+      stages:redLights({road:'Station Road',into:'Beckenham Road',danger:'Red Lodge Road and Ravenswood Crescent'})
     },
     {
       id:'eden-pull-up',
@@ -529,7 +528,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Traffic lights, straight ahead',
       where:'High Street at the Glebe Way, Station Road and Wickham Court Road lights, straight on to Glebe Way',
       instruction:'At the traffic lights, go straight ahead, please.',
-      instructAt:p(28.4,524.5),
+      instructAt:p(-12.7,515.9),
       starts:[],
       lights:p(85.7,535.6),lightsAll:true,
       endAt:p(116.9,541.1),

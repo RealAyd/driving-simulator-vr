@@ -98,7 +98,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-right'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
-              message:'Look left as well as right: turning right, you join the far lane of Somerby Hill, and its traffic comes from the left, down from the Somerby Hill roundabout at 50 mph.'}},
+              message:'Look left as well as right: turning right, you join the far lane of Somerby Hill, and its traffic comes from the left, down the hill at 50 mph.'}},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right so the drivers on Somerby Hill know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
