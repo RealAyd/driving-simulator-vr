@@ -36,6 +36,8 @@ export class AdaptiveScale{
     this.floor=Math.min(this.index,at(coarsest));
   }
   get level():number{return SCALE_LEVELS[this.index]!}
+  /** Goes on from this level, found while loading (settleLevel): it still steps back should the phone struggle there. */
+  settle(level:number):void{const i=SCALE_LEVELS.findIndex(l=>l<=level);if(i>=0){this.index=Math.max(this.floor,i);this.slowFor=0;this.fastFor=0}}
   /** The frame rate over the last `dt` seconds; returns the new level when it changes. */
   update(dt:number,fps:number):number|null{
     this.time+=dt;
@@ -55,4 +57,18 @@ export class AdaptiveScale{
     }
     return null;
   }
+}
+
+/**
+ * The sharpest level a frame can be drawn at within `budgetMs`, going finer from `start` while it can: found behind the loading
+ * screen, so a drive opens as sharp as it will be rather than sharpening a step every few seconds under way. `cost`: what a
+ * frame costs at a level (ms). A phone too slow at the start's level is not asked for more.
+ */
+export async function settleLevel(start:number,cost:(level:number)=>Promise<number>,budgetMs:number):Promise<number>{
+  let held=start;
+  for(const level of SCALE_LEVELS)if(level<=start){
+    if(await cost(level)>budgetMs)break;
+    held=level;
+  }
+  return held;
 }

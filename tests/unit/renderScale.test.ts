@@ -1,5 +1,5 @@
 import {expect,it} from 'vitest';
-import {AdaptiveScale} from '../../src/engine/renderScale';
+import {AdaptiveScale,settleLevel} from '../../src/engine/renderScale';
 
 const run=(s:AdaptiveScale,seconds:number,fps:number)=>{for(let t=0;t<seconds;t+=.5)s.update(.5,fps);return s.level};
 
@@ -51,4 +51,19 @@ it('capped at 30 frames a second, a phone keeping up at 30 is sharpened, and one
   expect(run(s,7,30)).toBe(1.25);
   expect(run(s,3.5,20)).toBe(1.5);
   expect(run(new AdaptiveScale(1.5,2.5,{cap:30}),7,25)).toBe(1.5);
+});
+
+it('settled while loading: a drive opens at the sharpest level the phone draws in time, and asks a slow one for no more',async()=>{
+  const asked:number[]=[],cost=(perPixel:number)=>async(level:number)=>{asked.push(level);return 4+perPixel/level**2};
+  expect(await settleLevel(2,cost(10),22)).toBe(1);
+  expect(await settleLevel(2,cost(30),22)).toBe(1.5);
+  asked.length=0;
+  expect(await settleLevel(2,cost(200),22)).toBe(2);
+  expect(asked).toEqual([2]);
+  // It goes on from there: still stepping back should the drive prove dearer.
+  const s=new AdaptiveScale(2,2.5,{cap:30});
+  s.settle(1);
+  expect(s.level).toBe(1);
+  expect(run(s,30,30)).toBe(1);
+  expect(run(s,3.5,20)).toBe(1.25);
 });
