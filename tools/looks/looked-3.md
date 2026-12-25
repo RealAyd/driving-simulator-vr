@@ -1,8 +1,10 @@
 # Looked at: Fifty Routes (looks-3)
 
-25 December 2026, on `claude/realism` at `da2b7a8`, merged with `d26245f9` after. Every sheet opened. 803 questions: 641 right at once, 111 mended in the route or its parked cars, 51 left (the causes below, C1 to C8, or known already).
+25 December 2026, on `claude/realism` at `da2b7a8`, merged with `d26245f9` and `cd6c0056` after. Every sheet opened. 803 questions: 641 right at once, 111 mended in the route or its parked cars, 51 left (the causes below, C1 to C8, or known already).
 
-Blyth, Brodick and Huntly are held routes: `questions.cjs` waits 300 s for one and fails. Their pictures came from a build with them unlisted, not committed.
+Blyth, Brodick and Huntly are held routes: `questions.cjs` waits 300 s for one and fails. Their pictures came from a build with them unlisted, not committed. `decisionDrive.centre` passes them over too; `decisionDrive.alone` drives them, and they pass.
+
+![Before and after](examples-3.jpg)
 
 ## Causes in the code
 
@@ -16,6 +18,8 @@ Blyth, Brodick and Huntly are held routes: `questions.cjs` waits 300 s for one a
 | C6 | Markings drawn over one another. `src/world/buildWorld.ts` paints each road's own without looking at the next | Abergavenny 1 `monmouth-left` p(11.9,71.2), two give way lines; Carmarthen 1 `bronwydd-roundabout` p(427.9,-584.4), triangles; Newton Abbot 1 `station-zebra` p(-180.8,-62.4), a grey strip over the zig-zags |
 | C7 | A car of the traffic 1.5 m inside a parked one. Likely `src/actors/traffic.ts`: it does not go out round one parked just past a bend | Larne 1 `antiville-pedestrian` p(-77.4,-261) |
 | C8 | Two wooden sheds on a traffic island. The map's small buildings, drawn as garden sheds | West Didsbury 1 `princess-lights-west` p(-290.4,179.2) |
+
+The front L plate and the front of the roof box are mirror-written in every moving-off question (FINDINGS 1, `src/cockpit/lPlates.ts`): still so, and left, as the learner's car is not to be changed.
 
 Mended in the code, with a test: the picture was taken from inside a bus standing behind the car (Ludlow 1 `sheet-roundabout`; a bus over much of it at Swindon 1 `hillmead-roundabout`, Skipton 1 `eller-lane-roundabout`). Buses are now as tall for the camera as they are drawn, and the camera does not stand in a vehicle.
 
@@ -38,7 +42,7 @@ The numbers are the questions on the route's sheets.
 | birmingham-kingstanding-3 | 15 | 13 | 7: asked nearer. 15: the car on its own side at the mini-roundabout, not 1.2 m over |  |
 | birmingham-kingstanding-4 | 16 | 13 | 2: the car that had gone by is white, not grey | 9, 10: kerb (known) |
 | brentwood-1 | 25 | 21 | 4: words and picture agree that someone is crossing. 20: no "at 20 mph" at 25 | 24, 25: no give way line (C1) |
-| brentwood-2 | 16 | 10 | 1: asked before the turn, where the signal is still to be given. 3: asked at the line, the red car in view. 4: the van is the blue one | 3, 4: name plate over the car (C3). 12, 13: no give way line (C1). 14: the black car 9 pixels high |
+| brentwood-2 | 16 | 10 | 1: asked at the corner, before the turn, where the signal is still to be given and the person on the zebra is seen past the shop. 3: asked at the line, the red car in view. 4: the van is the blue one | 3, 4: name plate over the car (C3). 12, 13: no give way line (C1). 14: the black car 9 pixels high |
 | brentwood-3 | 16 | 14 |  | 13, 14: right-hand of two lanes, going ahead (C4) |
 | brentwood-4 | 16 | 12 |  | 1, 2, 13: name plate over the car (C3). 16: a wall fills half (C5) |
 | cambridge-brookmount-court-1 | 16 | 12 | 3, 11: asked with the pedestrian on the road, and nearer. 15, 16: on its own side at the line |  |
