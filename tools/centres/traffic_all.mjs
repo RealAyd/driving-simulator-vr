@@ -2,7 +2,7 @@
 // junctions of the scene, the lights working, the learner's car standing off the road. Counted, each with where and why:
 //   spin   turned on the spot, or more than 20 degrees in a step       jump    moved over 1.5 m in a step (not brought back elsewhere)
 //   stand  stood over 45 s (not parked, nor in a queue at red lights)   never   one of those that had not moved again by the end
-//   ov     seconds two vehicles were in one another                     wrong   against the traffic: round a roundabout, or in a one-way street
+//   ov     seconds two vehicles were in one another, by over 6 cm    brush   seconds they touched, by less                     wrong   against the traffic: round a roundabout, or in a one-way street
 //   wheel  a wheel off the road (looked at five times a second)         off     its middle off the road
 //
 //   node tools/centres/traffic_all.mjs <scene ids|all|centres> --out <file> [--part 1/4] [--minutes 5] [--seed 1] [--cars 30]
@@ -15,13 +15,13 @@
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 const args=process.argv.slice(2),arg=(n,d)=>{const i=args.indexOf(n);return i<0?d:args[i+1]};
-const KINDS=['spin','jump','stand','never','ov','wrong','wheel','off'];
+const KINDS=['spin','jump','stand','never','ov','brush','wrong','wheel','off'];
 const lines=files=>files.flatMap(f=>fs.existsSync(f)?fs.readFileSync(f,'utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l)):[]);
 /** The arguments after `n`, up to the next one that starts with --. */
 const list=n=>{const i=args.indexOf(n);if(i<0)return [];const rest=args.slice(i+1),k=rest.findIndex(a=>a.startsWith('--'));return k<0?rest:rest.slice(0,k)};
 if(args.includes('--sum')){
   const now=lines(list('--sum')),then=lines(list('--than')),worst=+arg('--worst',15),both=then.length?now.filter(p=>then.some(q=>q.place===p.place)):now;
-  const row=(name,l)=>`${name.padEnd(8)}${String(l.length).padStart(7)}${KINDS.map(k=>String(Math.round(l.reduce((n,p)=>n+p.n[k],0)*10)/10).padStart(9)).join('')}${String(l.reduce((n,p)=>n+p.n.seen,0)).padStart(10)}`;
+  const row=(name,l)=>`${name.padEnd(8)}${String(l.length).padStart(7)}${KINDS.map(k=>String(Math.round(l.reduce((n,p)=>n+(p.n[k]??0),0)*10)/10).padStart(9)).join('')}${String(l.reduce((n,p)=>n+p.n.seen,0)).padStart(10)}`;
   console.log(`${''.padEnd(8)} places${KINDS.map(k=>k.padStart(9)).join('')}      seen`);
   if(then.length)console.log(row('before',then.filter(p=>both.some(q=>q.place===p.place))));
   console.log(row('now',both));
@@ -72,8 +72,8 @@ function measure(dir,id){
   const drivers=traffic.drivers,last=new Map(),still=new Map(),back=new Map(),offT=new Map(),pairs=new Map(),dt=1/30;
   const road=d=>`${d.leg.road?.id??(d.leg.ring?'ring':'junction')}${d.leg.road?` s${d.s.toFixed(1)}/${d.leg.lengths.at(-1).toFixed(1)}`:''}`,who=d=>`${d.car.id} ${d.car.kind} '${d.why??''}' ${road(d)}`,xz=p=>`${p.x.toFixed(0)},${p.z.toFixed(0)}`;
   /** Who it all hangs on: followed from the one standing through those each is held up by. */
-  const chain=d=>{const seen=[d];let q=d;for(let k=0;k<6;k++){const by=/traffic-\d+/.exec(q.why??'')?.[0],o=by&&drivers.find(x=>x.car.id===by);if(!o)break;if(seen.includes(o)){seen.push(o);break}seen.push(o);q=o}return seen};
-  const box=c=>({id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,heading:c.pose.heading,halfW:c.halfWidth,halfD:c.halfLength});
+  const chain=d=>{const seen=[d];let q=d;for(let k=0;k<6;k++){const by=q.why==='junction busy'?q.busyBy:/traffic-\d+/.exec(q.why??'')?.[0],o=by&&drivers.find(x=>x.car.id===by);if(!o)break;if(seen.includes(o)){seen.push(o);break}seen.push(o);q=o}return seen};
+  const box=(c,less=0)=>({id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,heading:c.pose.heading,halfW:c.halfWidth-less,halfD:c.halfLength-less});
   let step=0;
   for(let t=0;t<minutes*60;t+=dt,step++){
     lights?.fixedUpdate(dt);traffic.fixedUpdate(dt);
@@ -110,13 +110,14 @@ function measure(dir,id){
         const fx=Math.sin(h),fz=-Math.cos(h),w=c.halfWidth-.45;
         if([-.6,.6].some(a=>[-1,1].some(k=>surfaceAt(loc,p.x+fx*a*c.halfLength-fz*k*w,p.z+fz*a*c.halfLength+fx*k*w)?.kind!=='carriageway'))){n.wheel++;note('wheel',p,`at ${xz(p)}: ${who(d)} lat${d.lat.toFixed(2)}`)}
         for(const o of about)if(o.car.id<id&&Math.hypot(o.car.pose.position.x-p.x,o.car.pose.position.z-p.z)<c.halfLength+o.car.halfLength+1&&boxesOverlap(box(c),box(o.car))){
+          if(!boxesOverlap(box(c,.03),box(o.car,.03))){n.brush+=.2;continue}
           n.ov+=.2;const k=`${id}/${o.car.id}`;if(t-(pairs.get(k)??-9)>1)note('ov',p,`${xz(p)}, t${t.toFixed(0)}: ${who(d)} / ${who(o)}`);pairs.set(k,t);
         }
       }
     }
   }
   for(const s of still.values())if(s.a){n.never++;s.a.never=true;s.a.most=Math.max(s.a.most??0,Math.round(s.t))}
-  n.ov=Math.round(n.ov*10)/10;
+  for(const k of ['ov','brush'])n[k]=Math.round(n[k]*10)/10;
   return {place:id,spot:{x:Math.round(spot.x),z:Math.round(spot.z)},lights:loc.signals.length,n,at};
 }
 function wayOf(road,p){
