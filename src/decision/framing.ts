@@ -165,6 +165,9 @@ const CAR={halfWidth:.95,halfLength:2.25,height:1.8};
 /** Where something is looked for before it: its sides from end to end, at the sills and at the windows. (To its very corners: Morden 2, a
  * street's name over the back bumper.) */
 const BODY:readonly Vec3[]=[...[-1,1].flatMap(x=>[-2,-1,0,1,2].flatMap(z=>[.45,1.25].map(y=>({x:x*.75,y,z})))),...[-1,1].flatMap(x=>[-1,1].flatMap(z=>[.15,.4,.75].map(y=>({x:x*.85,y,z:z*2.2}))))];
+/** The same all round the car, a quarter of a metre apart: a post is slim enough to stand over the boot between two of those (Knaresborough 2).
+ * For what is left out, asked once; not for every camera tried. */
+const OUTLINE:readonly Vec3[]=[.15,.45,.75,1.25].flatMap(y=>[...[-.85,.85].flatMap(x=>Array.from({length:19},(_,i)=>({x,y,z:(i-9)*.245}))),...[-2.2,2.2].flatMap(z=>[-.6,-.35,-.1,.1,.35,.6].map(x=>({x,y,z})))]);
 /** The car is no wider in the picture than this (of its whole width, 2) without cost: the picture is of the road ahead of it. */
 const CAR_WIDE=.46,CAR_WIDE_COST=9;
 /** And no narrower than this (of the whole width), or it is hard to find: what half of it costs. */
@@ -470,7 +473,8 @@ function cameras(up:boolean,high:number):Camera[]{
 const ON_ROAD=2,TAKES={crown:.06,person:.03,post:.018,trunk:.03},OUT_RAYS=[30,16] as const;
 /** Nearer the camera than this (metres) it is cut open by the near plane (app/nearPlane.ts) or as good as on the lens, whatever it hides. */
 const CUT_BY=2.4;
-/** The back of a traffic light: left out this near the camera (metres), or where it takes this much of the picture. */
+/** The back of a traffic light: left out this near the camera (metres), or where it takes this much of the picture; and wherever it is over the
+ * car or the one asked about (Knaresborough 2, York Road). */
 const LIGHT_BACK={near:6,takes:.02};
 /** Whether any lamps on a traffic light's pole can be read from the camera: not from behind, nor from nearly beside or above, under their hoods
  * (Brentwood 1, the High Street: two heads back to back right under the camera). */
@@ -485,19 +489,19 @@ const distanceTo=(e:Vec3,t:Tall)=>Math.hypot(Math.max(0,Math.hypot(t.x-e.x,t.z-e
 export function leaveOut(shot:Shot,subject:Subject,free:Free,usual:Lens,tall:readonly Tall[]):Set<string>{
   const e=shotEye(shot),lens=lensOf(shot,usual),on=viewFrom(e,shot.look,lens),{at,meets}=subject,[foot,top]=subject.up??[.1,1.6],far=Math.hypot(at.x,at.z)||1,wide=subject.up?.3:.7,car=Math.hypot(e.x,e.z);
   const boxes=tall.map(boxOf),may=boxes.filter(t=>t.out),out=new Set<string>();
-  const body=BODY;
   const user:Vec3[]=[-1,0,1].flatMap(k=>[.12,.5,.88].map(h=>({x:at.x-at.z/far*wide*k,y:foot+(top-foot)*h,z:at.z+at.x/far*wide*k})));
   // (And a light whose colour the question says.)
   const lamps:Vec3[]=(subject.also??[]).filter(p=>p.told).map(p=>({x:p.x,y:p.y,z:p.z})).filter(p=>inside(on(p),free));
   const road:Vec3[]=meets?[0,.17,.33,.5,.67,.83].map(k=>({x:at.x+(meets.x-at.x)*k,y:.6,z:at.z+(meets.z-at.z)*k})).filter(p=>inside(on(p),free)):[];
+  const covers=(t:Box)=>[...OUTLINE,...user,...lamps].some(p=>hidden(e,p,[t]));
   // (Nobody at the very place asked about: it may be them.)
   for(const t of may){
     if(out.has(t.out!)||t.small&&Math.hypot(t.x-at.x,t.z-at.z)<1)continue;
-    if(distanceTo(e,t)<CUT_BY||[...body,...user,...lamps].some(p=>hidden(e,p,[t]))||road.filter(p=>hidden(e,p,[t])).length>=(t.thin?ON_ROAD:1))out.add(t.out!);
+    if(distanceTo(e,t)<CUT_BY||covers(t)||road.filter(p=>hidden(e,p,[t])).length>=(t.thin?ON_ROAD:1))out.add(t.out!);
   }
   // (Never one asked about, nor one that shows its lamps.)
   const backs=boxes.filter(t=>t.back&&Math.hypot(t.x-at.x,t.z-at.z)>1&&Math.hypot(t.x-e.x,t.z-e.z)<car&&!showsLamps(e,t));
-  for(const t of backs)if(distanceTo(e,t)<LIGHT_BACK.near)out.add(t.back!);
+  for(const t of backs)if(distanceTo(e,t)<LIGHT_BACK.near||covers(t))out.add(t.back!);
   const near=may.filter(t=>!out.has(t.out!)&&Math.hypot(t.x-e.x,t.z-e.z)<car);
   if(!near.length&&!backs.length)return out;
   const tanX=Math.tan(lens.halfAcross),tanY=Math.tan(lens.halfUp);
