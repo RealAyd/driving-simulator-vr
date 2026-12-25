@@ -15,7 +15,7 @@ import {drive,loadScene} from './decisionDrive';
  *   CLEAR=all PART=1/3 ...                                                                          (a third of them all)
  *
  * A line a question: `coming` (within COMING seconds of the car's way), `early` ("had gone off along ..." and it has metres to go to
- * where the route has it) and `same` (cars of the colour named, within NEAR metres of the car).
+ * where the route has it) and `same` (cars of the colour named, within NEAR metres of the car, of those `close`).
  */
 const env=(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env??{};
 const [part,parts]=(env['PART']??'1/1').split('/').map(Number) as [number,number];
@@ -53,8 +53,9 @@ const GONE_OFF=/\bhad (?:gone (?!by\b|across\b|ahead\b|\.|and\b|clear)|turned (?
       }
       const early=st.safe==='go'&&w&&who&&GONE_OFF.test(st.explain)&&p.user?+p.user.left.toFixed(1):0;
       const named=who&&(who.kind??'car')==='car'?colourOf(who.name):null;
-      const same=named?p.traffic.filter(q=>q.kind==='car'&&colourOf(q.colour)===named&&Math.hypot(q.x-p.car.position.x,q.z-p.car.position.z)<NEAR&&(q.x-p.car.position.x)*fx+(q.z-p.car.position.z)*fz>-12).map(q=>q.id):[];
-      rows.push({route:route.id,q:`${c.id}/${st.id}`,safe:st.safe,explain:st.explain,...(coming.length?{coming}:{}),...(early>3?{early}:{}),...(same.length?{same}:{})});
+      const close=named?p.traffic.filter(q=>q.kind==='car'&&Math.hypot(q.x-p.car.position.x,q.z-p.car.position.z)<NEAR&&(q.x-p.car.position.x)*fx+(q.z-p.car.position.z)*fz>-12):[];
+      const same=close.filter(q=>colourOf(q.colour)===named).map(q=>q.id);
+      rows.push({route:route.id,q:`${c.id}/${st.id}`,safe:st.safe,explain:st.explain,...(coming.length?{coming}:{}),...(early>3?{early}:{}),...(same.length?{same}:{}),...(close.length?{asked:named,close:close.map(q=>`${q.id} ${q.colour}`)}:{})});
     }
     const {appendFileSync}=await import(/* @vite-ignore */ 'node:fs' as string);
     appendFileSync(env['OUT']??'clear.jsonl',rows.map(x=>JSON.stringify(x)+'\n').join(''));
