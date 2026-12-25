@@ -1,5 +1,5 @@
 import {CHAPTERS} from '../lessons/chapters';
-import {routeCentre} from '../decision/routeCentres';
+import {setCentre} from '../decision/sets';
 
 /**
  * Links straight into training: vr.drivingpractice.live/practice/moving-off, /scenario/brentwood-1, /test/brentwood.
@@ -86,7 +86,7 @@ export function resolveDeepLink(path:string,routes:readonly string[],centres:rea
     if(!name)return {kind:'scenarios'};
     const from=extra===undefined?1:Number(extra);
     if(!Number.isInteger(from)||from<1)return null;
-    const at=(r:string)=>[r.replace(/-\d+$/,''),slug(routeCentre(r)??'')];
+    const at=(r:string)=>[r.replace(/-\d+$/,''),slug(setCentre(r)??'')];
     const route=routes.includes(name)?name:routes.find(r=>at(r).includes(name))??routes.find(r=>at(r).some(a=>a.startsWith(`${name}-`)));
     return route?{kind:'scenario',route,from:from-1}:null;
   }

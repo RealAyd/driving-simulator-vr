@@ -285,7 +285,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Traffic lights, left turn',
       where:'Edinburgh Road at the Easterhouse Road lights, left into Easterhouse Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(220.3,348.5),
+      instructAt:p(190.0,335.3),
       starts:[],
       lights:p(286.4,377.2),lightsAll:true,
       endAt:p(337,374.6),
@@ -526,7 +526,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Right turn across oncoming traffic',
       where:'Springhill Parkway, right into Parkway Court and the test centre',
       instruction:'Turn right into the test centre, please.',
-      instructAt:p(251.3,-285.4),
+      instructAt:p(284.0,-281.5),
       // (Set going as the car comes off the roundabout, so it is there whatever held the car up on the way.)
       starts:[{actor:'oncoming-car',at:p(274.4,-283.2),delay:0}],
       endAt:p(210.2,-312.9),

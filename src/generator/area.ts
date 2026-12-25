@@ -1,6 +1,6 @@
 import {parseLocation,parseScenario,type Block,type Location,type Scenario} from '../contracts';
 import {buildCentre,centreBbox} from './buildCentre.js';
-import {versioned} from '../assets/versioned';
+import {fetchPacked} from '../assets/packed';
 
 /**
  * Areas built on the phone: the OpenStreetMap data round a point (a test centre from the list, a postcode, a
@@ -23,15 +23,19 @@ export interface AreaRequest{
   /**
    * A staged scene (scenario captures, tools/scenes/capture.cjs): road users scripted for it (scenario actors) and the
    * streets quiet otherwise (no background traffic or kerbside parking: what is there is what the decision needs).
+   * A promise: fetched beside the scene's pack.
    */
-  stage?:{actors:unknown[];
+  stage?:Stage|Promise<Stage>;
+}
+/** What is staged on a scene. */
+export interface Stage{actors:unknown[];
     /** Lived in as anywhere else (parked cars, people, background traffic), not quiet: a decision test, which keeps
      * each junction in hand to its own road users. */
     lived?:boolean;
     /** A decision mock test on the scene: its name, briefing and where the drive starts. */
     title?:string;briefing?:string;start?:{position:{x:number;z:number};headingDeg:number};
     /** Vehicles the drive parks (an obstruction to pass), added to the location's blocks. */
-    blocks?:readonly Block[]};
+    blocks?:readonly Block[];
 }
 export interface BuiltArea{location:Location;scenario:Scenario;mockTest:Scenario;lesson:Scenario;summary:string;
   /** Where the place's scene origin is on the Earth (null: not known, as for a scene without one). */
@@ -57,18 +61,8 @@ export function packCentre(centre:string,half:number,date:string,summary:string,
 
 /** A test centre's pack, if it was built in advance and this browser can unpack it (null: build it here). */
 async function loadPack(centre:string|null,fetcher:typeof fetch,file=`centres/${centreFile(centre??'')}`):Promise<CentrePack|null>{
-  const Stream=(globalThis as {DecompressionStream?:typeof DecompressionStream}).DecompressionStream;
-  if(!Stream)return null;
-  try{
-    const r=await fetcher(versioned(file));
-    if(!r.ok)return null;
-    // Gzipped as stored; some servers unzip it on the way (Content-Encoding), then it is the JSON already.
-    const bytes=new Uint8Array(await r.arrayBuffer());
-    const zipped=bytes[0]===0x1f&&bytes[1]===0x8b;
-    const text=zipped?await new Response(new Blob([bytes]).stream().pipeThrough(new Stream('gzip'))).text():new TextDecoder().decode(bytes);
-    const pack=JSON.parse(text) as CentrePack;
-    return pack.version===1&&(centre===null||pack.centre===centre)?pack:null;
-  }catch{return null}
+  const pack=await fetchPacked<CentrePack>(file,fetcher);
+  return pack?.version===1&&(centre===null||pack.centre===centre)?pack:null;
 }
 
 /** Downloads the map data (smaller squares where the map is too dense for one call). */
@@ -101,7 +95,7 @@ export function locationFromMap(request:AreaRequest,xml:string,half:number,start
 /** `progress` gets each step with the percent done (0–100). */
 export async function buildArea(asked:AreaRequest,progress:(step:string,percent:number)=>void=()=>{},fetcher:typeof fetch=fetch.bind(globalThis)):Promise<BuiltArea>{
   progress('Getting the streets…',5);
-  const pack=asked.scene?await loadPack(asked.label||null,fetcher,`scenes/${asked.scene}.json.gz`):asked.centre?await loadPack(asked.centre,fetcher):null;
+  const [pack,stage]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${asked.scene}.json.gz`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage]);
   if(asked.scene&&!pack)throw new Error(`Scene ${asked.scene} not found`);
   const request=asked.scene&&!asked.label?{...asked,label:pack!.centre}:asked;
   const id=`area-${slug(request.label)}`;
@@ -117,16 +111,16 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
     built='Built just now from OpenStreetMap data';
   }
   const location=parseLocation(raw);
-  if(request.stage&&!request.stage.lived)location.streetParking=0;
-  if(request.stage?.blocks)location.blocks.push(...request.stage.blocks);
+  if(stage&&!stage.lived)location.streetParking=0;
+  if(stage?.blocks)location.blocks.push(...stage.blocks);
   const scenario=parseScenario({
     schemaVersion:1,id:`${id}-free-drive`,locationId:id,
-    title:request.stage?.title??`${request.label} (free drive)`,
+    title:stage?.title??`${request.label} (free drive)`,
     learningObjective:`Practise driving the streets ${request.testCentre?'round the test centre':'here'}: junctions, crossings, bus stops and parked cars, at your own pace.`,
-    briefing:request.stage?.briefing??`${request.label}\n\nDrive anywhere you like in the ${(2*half/1000).toFixed(1)} km square round ${request.testCentre?'the test centre':'this point'}, keeping to the left and to the speed limits.\n\nThere is no set route and nothing is scored. The drive ends after a minute and a half, if you leave the road or if you hit something.\n\n${built}: roads, crossings and mapped buildings follow the map; houses where the map has none are typical terraces, and the ground is flat. It is not an official test route.`,
+    briefing:stage?.briefing??`${request.label}\n\nDrive anywhere you like in the ${(2*half/1000).toFixed(1)} km square round ${request.testCentre?'the test centre':'this point'}, keeping to the left and to the speed limits.\n\nThere is no set route and nothing is scored. The drive ends after a minute and a half, if you leave the road or if you hit something.\n\n${built}: roads, crossings and mapped buildings follow the map; houses where the map has none are typical terraces, and the ground is flat. It is not an official test route.`,
     rubricId:'none',
     controllerDriving:{assistedSpeedMph:25,accelerationLimit:1.5},
-    ...(request.stage?{actors:request.stage.actors,end:{timeLimitSeconds:STAGE_TIME_LIMIT},...(request.stage.start?{start:request.stage.start}:{})}:{end:{completeAfterSeconds:90,timeLimitSeconds:150}})
+    ...(stage?{actors:stage.actors,end:{timeLimitSeconds:STAGE_TIME_LIMIT},...(stage.start?{start:stage.start}:{})}:{end:{completeAfterSeconds:90,timeLimitSeconds:150}})
   });
   const mockTest=parseScenario({
     schemaVersion:1,id:`${id}-mock-test`,locationId:id,

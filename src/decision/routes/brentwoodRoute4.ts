@@ -446,7 +446,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Warley Gap, right on to Warley Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-312.3,641.5),
+      instructAt:p(-263.9,657.4),
       // (Set going as the car comes along Warley Gap, so it comes down Warley Road as the car reaches the end.)
       starts:[{actor:'warley-road-car',at:p(-312.3,641.5),delay:0}],
       endAt:p(-319,611),

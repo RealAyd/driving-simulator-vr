@@ -20,7 +20,7 @@ Right on to Caledon Green, left at the roundabout down Beancross Road, left at t
 | 1 | Emerging right: Roseland Hall on to Caledon Green | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 2 | Roundabout, left: Beancross Road at Beancross Roundabout | A grey car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 3 | Traffic lights, ahead: Newlands Road at Central Avenue | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
-| 4 | Roundabout, ahead: South Marshall Street at the Wood Street roundabout | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 4 | Roundabout, right (second exit): South Marshall Street at the Wood Street roundabout | A blue car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 5 | Emerging left: Dundas Street on to Union Road | A red car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 6 | Pedestrian crossing (lights): Station Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 7 | Pull up on Earl's Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |

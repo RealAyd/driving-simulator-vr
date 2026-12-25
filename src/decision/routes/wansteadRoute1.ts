@@ -365,7 +365,7 @@ export const WANSTEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights at a roundabout',
       where:'Hollybush Hill at the Green Man Roundabout lights, all the way round and back along Hollybush Hill',
       instruction:'At the roundabout, go all the way round and back along Hollybush Hill, please.',
-      instructAt:p(-467.9,763.3),
+      instructAt:p(-450.0,725.3),
       starts:[],
       lights:p(-505.5,836.2),
       endAt:p(-489.1,876.2),

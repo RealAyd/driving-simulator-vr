@@ -1,0 +1,6 @@
+{
+ "every":{"size":"1920x1080","scale":1,"seconds":20,"conditions":"day"},
+ "clips":[
+  {"name":"01-main-roundabout-right","route":"oban-1","challenge":"argyll-roundabout","take":2,"takeSeconds":62,"from":28.6,"seconds":15,"cuts":{"10":0.2}}
+ ]
+}

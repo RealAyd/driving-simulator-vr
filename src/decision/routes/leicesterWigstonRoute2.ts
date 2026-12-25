@@ -328,7 +328,7 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       title:'Emerging, left turn',
       where:'The end of Dorset Avenue, left on to Gloucester Crescent',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(292.9,-84.1),
+      instructAt:p(272.8,-51.0),
       // (Set going as the car comes along Dorset Avenue, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'gloucester-car',at:p(292.9,-84.1),delay:0}],
       endAt:p(327.6,-138.3),
