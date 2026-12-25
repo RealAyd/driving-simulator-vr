@@ -72,7 +72,7 @@ function ended(net:RoadNetwork,route:Route):{route:Route;score:number}{
   route.steps.forEach((s,i)=>{
     const leg=ends.findIndex(e=>Math.abs(e-s.distance)<.5),next=route.legs[leg+1];
     if(leg<0||!next)return;
-    const {legs}=net.wayAhead({road:next.road,dir:next.dir,along:next.from},null,ONWARD);
+    const legs=onward(net,{road:next.road,dir:next.dir,along:next.from});
     let room=0;
     for(const [k,l] of legs.entries()){if(k>0&&turned(legs[k-1]!,l)>.6)break;room+=Math.abs(l.to-l.from)}
     const score=worth[leg]!-(room<PULL_UP_ROOM?NO_ROOM:0);
@@ -80,6 +80,12 @@ function ended(net:RoadNetwork,route:Route):{route:Route;score:number}{
   });
   return best;
 }
+/** On along the road, short of its end where it leads nowhere (the barrier at the edge of the area, a hedge). */
+function onward(net:RoadNetwork,pos:RoadPos):RouteLeg[]{
+  const {legs,ends}=net.wayAhead(pos,null,ONWARD),last=legs.at(-1);
+  return !ends||!last?legs:[...legs.slice(0,-1),{...last,to:last.to-last.dir*Math.min(SHORT_OF_END,Math.abs(last.to-last.from)/2)}];
+}
+const SHORT_OF_END=14;
 /** How much the way turns from one leg to the next (radians). */
 const turned=(a:RouteLeg,b:RouteLeg)=>{
   const p=pointAtAlong(a.road,a.to).direction,q=pointAtAlong(b.road,b.from).direction,d=(p.x*q.x+p.z*q.z)*a.dir*b.dir;
@@ -177,7 +183,7 @@ export class Examiner implements SimModule{
     if(!pos)return false;
     const route=this.options.planner?this.options.planner(pos,length,seed):planMock(this.net,pos,length,seed);
     // (Nowhere to be sent from here: on along the road, for as far as it goes.)
-    this.steps=route.steps;this.legs=route.legs.length?route.legs:this.net.wayAhead(pos,null,ONWARD).legs;this.planFrom=this.routeDone;
+    this.steps=route.steps;this.legs=route.legs.length?route.legs:onward(this.net,pos);this.planFrom=this.routeDone;
     this.index=0;this.toldAhead=-1;this.spoken=false;this.near=false;this.offRoute=0;this.closest=Infinity;
     this.options.onPlan?.();
     return true;

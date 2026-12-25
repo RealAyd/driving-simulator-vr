@@ -125,6 +125,19 @@ describe('steering help and marking',()=>{
     marks.done(step,true);
     expect(marks.current.filter(q=>/^mirrors|^signals/.test(q.ruleId)).map(q=>q.explanation)).toEqual([]);
   },60_000);
+  it('two turns a few metres apart: the second has no time for mirrors and a signal of its own; a few seconds on, it has',async()=>{
+    const fd=await open('Alnwick'),marked=(gap:number)=>{
+      let time=0;const events=new EventLog(()=>time),car={x:0,z:0,heading:0,speed:4};
+      const marks=new MockTestAssessor({location:fd.place,events,now:()=>time,traffic:()=>[],parked:[],learner:()=>({pose:{position:{x:car.x,y:0,z:car.z},heading:car.heading},speed:car.speed,indicator:'off',surface:'carriageway'})});
+      marks.reset();
+      const step=planMock(fd.net,startOf(fd),3000,1).steps.find(s=>s.turn!=='ahead'&&s.kind!=='roundabout')!,p=(r:typeof step.to,back:number)=>{const at=sampleRoad(r.road,step.at.x,step.at.z).along,q=pointAtAlong(r.road,at-r.dir*back);Object.assign(car,{x:q.x,z:q.z,heading:Math.atan2(q.direction.x*r.dir,-q.direction.z*r.dir)})};
+      p(step.from,gap>2?25:3);marks.direction(step);
+      for(let t=0;t<gap;t+=.1){time+=.1;marks.fixedUpdate(.1)}
+      p(step.to,-6);time+=.1;marks.fixedUpdate(.1);marks.done(step,true);
+      return marks.current.filter(q=>/^mirrors|^signals/.test(q.ruleId)).length;
+    };
+    expect(marked(.8)).toBe(0);expect(marked(8)).toBe(2);
+  },60_000);
   it('only its own road\'s light counts for a car, not the one beside it for a lane that turns off (Bridgend, Langenau Strasse)',async()=>{
     const stops=(await open('Bridgend')).signals()!.stops,own=stops.find(s=>s.id==='signals-5-3')!,beside=stops.find(s=>s.id==='signals-5-4')!;
     expect([forAnotherRoad(own,stops,own.road,own.dir),forAnotherRoad(beside,stops,own.road,own.dir),forAnotherRoad(beside,stops,beside.road,beside.dir)]).toEqual([false,true,false]);

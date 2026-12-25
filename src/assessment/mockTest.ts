@@ -14,7 +14,7 @@ import {DVSA_SOURCE,type ShowMeQuestion,type TellMeQuestion} from '../test/vehic
 import {forAnotherRoad,type Aspect,type LiveStop} from '../world/trafficSignals';
 import type {Vec2} from '../contracts';
 import {drivingView} from '../world/roundabouts';
-import {approachLanesFor,laneAt,laneOnRoad,lanesFor,onRing,project,ringLanes,turnOf,type RingLanes} from '../world/roundaboutLanes';
+import {ahead as ringAhead,approachLanesFor,laneAt,laneOnRoad,lanesFor,onRing,project,ringLanes,turnOf,type RingLanes} from '../world/roundaboutLanes';
 
 /**
  * Mock driving test marking, in the shape of the DVSA marking sheet (DL25): driving faults (recorded as "minor"),
@@ -32,6 +32,8 @@ const SAME_JUNCTION=20;
 const INTO_LANE=12;
 /** A signal, its mirrors first, is in good time where there are this many seconds between the direction and the turn. */
 const TIME_TO_SIGNAL=5;
+/** And in less than this from the turn before there is no time for either (seconds). */
+const AT_ONCE=2;
 /** Looks from this long before a direction still count for its junction (seconds). */
 const LOOKS_BEFORE=16;
 /** The front this far past a line is over it (metres): on it, the car has stopped at it. */
@@ -157,7 +159,9 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
         // And a small ring is gone round straight on in the left lane, as the steering help does: the right is too tight.)
         const end=(r:RouteStep['from'],x:'on'|'off')=>{const d=pointAtAlong(r.road,x==='on'===r.dir>0?1e9:0).direction;return {x:d.x*r.dir,z:d.z*r.dir}};
         const points=turnOf(end(step.from,'on'),end(step.to,'off'));
-        for(const l of [...lanesFor(rl.lanes,exit,exits,points),...(exit===2&&points==='ahead'&&rl.length<SMALL_RING?[1]:[])])if(!allowed.includes(l))allowed.push(l);
+        // (And the way out of its own road, just past the way in: an exit to some, none to others. The steering help counts it.)
+        const line=step.from.road.centreline,on=project(rl,step.from.dir>0?line.at(-1)!:line[0]!).along,own=rl.exits.some(e=>{const d=ringAhead(rl,on,e);return d>2&&d<7});
+        for(const l of [...lanesFor(rl.lanes,exit,exits,points),...(own?lanesFor(rl.lanes,exit+1,exits+1,turn):[]),...(exit===2&&points==='ahead'&&rl.length<SMALL_RING?[1]:[])])if(!allowed.includes(l))allowed.push(l);
         this.watch.ring.lanes=rl;this.watch.ring.allowed=allowed;
       }
     }
@@ -180,8 +184,10 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     const turning=step.turn!=='ahead';
     const id=`turn-${this.directions}`;
     if(w.ring){this.doneRoundabout(w,step,id,ev);return}
+    // (Two turns a car's length apart: the second begins as the first ends, with no time for mirrors or a signal between them.)
+    const atOnce=(w.turnAt??this.input.now())-w.givenAt<AT_ONCE;
     // The routine, in order: interior mirror, the mirror on the side of the turn, signal, turn (routine.ts).
-    if(turning){
+    if(turning&&!atOnce){
       const turn=step.turn as 'left'|'right';
       // A mirror check just before the direction counts too (planning ahead).
       const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now());
@@ -198,7 +204,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       if(w.signalled&&j.signalLate&&(w.turnAt??Infinity)-w.givenAt>=TIME_TO_SIGNAL)this.fault('signals-timed',`${id}-late-signal`,'minor',
         `Signals – timed: the ${turn} signal for ${into} came only as you turned; signal in good time, after the mirrors.`,ev);
     }
-    if(turning&&!w.signalled)this.fault('signals-necessary',`${id}-signal`,'minor',
+    if(turning&&!w.signalled&&!atOnce)this.fault('signals-necessary',`${id}-signal`,'minor',
       `Signals – necessary: no ${step.turn} signal before turning ${step.turn} into ${into}.`,ev);
     if(w.wrongSignal)this.fault('signals-correctly',`${id}-wrong-signal`,w.signalled?'minor':'serious',
       w.signalled?`Signals – correctly: a signal the wrong way before turning ${step.turn} into ${into}.`
