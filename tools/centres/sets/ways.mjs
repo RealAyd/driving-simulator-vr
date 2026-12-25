@@ -22,7 +22,7 @@ export function measured(C,path){
       if(!best||d<best.d)best={d,s:cum[i-1]+t*l,across:((p.x-a.x)*-dz+(p.z-a.z)*dx)/l}}
     return best;
   };
-  // Where the app would ease the car over between two places (plan.ts shifted: each at the nearest point of the whole way):
+  // Where the app would ease the car over between two places (shifts.ts shifted: each at the nearest point of the whole way):
   // on a road driven twice they can fall on two passes, and the car be moved over all the way between them.
 W.spans=(a,b,s,off=1.4)=>{
     const here=p=>{let n=0,last=-99,at=0;for(let i=1;i<path.length;i++){const u=path[i-1],v=path[i],dx=v.x-u.x,dz=v.z-u.z,t=Math.max(0,Math.min(1,((p.x-u.x)*dx+(p.z-u.z)*dz)/(dx*dx+dz*dz||1e-9)));if(Math.hypot(u.x+dx*t-p.x,u.z+dz*t-p.z)<off){if(cum[i]-last>12){n++;at=cum[i]}last=cum[i]}}return n===1?at:null};
