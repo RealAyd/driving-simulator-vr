@@ -149,14 +149,35 @@ function laneFor(leg:RouteLeg,next:RouteLeg|undefined,minis:readonly MiniRoundab
   return turn>RIGHT_TURN?-outer:outer;
 }
 
+/** A road's own sharp corner (more than CORNER radians at one point, at least CORNER_FROM metres from where the leg begins and
+ * ends) is a turn like one into another road: the leg in two there, so that it gets a curve. (Two-way roads: on a one-way road
+ * of two lanes the lane would be chosen for a turn.) */
+const CORNER=.7,CORNER_FROM=8;
+function atCorners(leg:RouteLeg):RouteLeg[]{
+  if(leg.road.oneway)return [leg];
+  const line=leg.road.centreline,lo=Math.min(leg.from,leg.to)+CORNER_FROM,hi=Math.max(leg.from,leg.to)-CORNER_FROM,cuts:number[]=[];
+  let along=0;
+  for(let i=1;i+1<line.length;i++){
+    const a=line[i-1]!,b=line[i]!,c=line[i+1]!;
+    along+=Math.hypot(b.x-a.x,b.z-a.z);
+    const ux=b.x-a.x,uz=b.z-a.z,vx=c.x-b.x,vz=c.z-b.z;
+    if(along>Math.max(lo,(cuts.at(-1)??-Infinity)+2*CORNER_FROM)&&along<hi&&Math.abs(Math.atan2(ux*vz-uz*vx,ux*vx+uz*vz))>CORNER)cuts.push(along);
+  }
+  if(leg.dir<0)cuts.reverse();
+  // (Each part's ends a hair inside its own piece of the road: the way there is read off the piece it lies on.)
+  const ends=[leg.from,...cuts,leg.to];
+  return ends.slice(1).map((to,i)=>({...leg,from:ends[i]!+(i?leg.dir*.01:0),to:to-(i<cuts.length?leg.dir*.01:0)}));
+}
+
 /**
  * The lane path along a mock test route, for assisted steering: points every 3 m in the left lane; past parked
  * cars, out towards the crown of the road (as a driver would), or between cars parked on both sides, easing in and
  * out over several metres. Offsets are metres left of the centreline. Each parked car is passed by its own size
  * (a van is wider than a small hatchback) with a clear gap; one given only as a point is taken as a typical car.
  */
-export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,minis:readonly MiniRoundabout[]=[],
+export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,minis:readonly MiniRoundabout[]=[],
   onRoad?:(x:number,z:number)=>boolean):Vec2[]{
+  const legs=planned.flatMap(atCorners);
   const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean}>=[];
   for(const [legIndex,leg] of legs.entries()){
     const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3)),lane=laneFor(leg,legs[legIndex+1],minis);

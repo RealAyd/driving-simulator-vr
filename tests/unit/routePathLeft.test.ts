@@ -40,4 +40,16 @@ describe('the way round a left turn',()=>{
       }
     }
   });
+
+  it('a road\'s own sharp corner has a curve too, either way round and driven either way',()=>{
+    for(const z of [-60,60])for(const dir of [1,-1] as const){
+      const l=parseLocation({schemaVersion:1,id:'bend',name:'Bend',description:'',fidelity:'representative',drivingSide:'left',sources:[],reviewStatus:'unreviewed',
+        roads:[{id:'bend',name:'Bend',centreline:[{x:-60,z:0},{x:0,z:0},{x:0,z}],lanes:{count:2,width:3},pavementWidth:2}],crossings:[],buildings:[],spawn:{position:{x:-50,z:-1.5},headingDeg:90,roadId:'bend'}});
+      const path=routeLanePath([{road:l.roads[0]!,dir,from:dir>0?0:120,to:dir>0?120:0}],[],[],(x,y)=>surfaceAt(l,x,y)?.kind==='carriageway');
+      for(let i=1;i+1<path.length;i++){
+        const t=heading(path[i]!,path[i+1]!)-heading(path[i-1]!,path[i]!);
+        expect(Math.abs(Math.atan2(Math.sin(t),Math.cos(t))),`${z} ${dir}: ${path[i]!.x.toFixed(1)}, ${path[i]!.z.toFixed(1)}`).toBeLessThan(.5);
+      }
+    }
+  });
 });

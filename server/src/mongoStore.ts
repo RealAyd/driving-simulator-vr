@@ -110,22 +110,13 @@ export class MongoStore implements Store{
   }
   async appendLedger(e:Omit<LedgerEntry,'id'|'createdAt'>,opts:{requireBalance?:boolean}={}){
     const doc={...e,_id:randomUUID(),createdAt:new Date()} as Doc<LedgerEntry>;
-    const field=e.pot?`allowances.${e.pot}`:'balance';
-    if(opts.requireBalance&&e.sessionsDelta<0){
-      // Take the sessions first (only if there are enough: one atomic update, so two drives started at once cannot
-      // both have the last one), then record why; undone if this was recorded already.
-      const taken=await this.accounts.updateOne({_id:e.accountId,[field]:{$gte:-e.sessionsDelta}},{$inc:{[field]:e.sessionsDelta}});
-      if(taken.modifiedCount===0)return 'insufficient' as const;
-      try{await this.entries.insertOne(doc)}catch(err){
-        await this.accounts.updateOne({_id:e.accountId},{$inc:{[field]:-e.sessionsDelta}});
-        if(duplicate(err))return 'duplicate' as const;
-        throw err;
-      }
-      return 'ok' as const;
-    }
-    // The unique idempotency key first: a webhook delivered twice (even at the same moment) moves the balance once.
+    const field=e.pot?`allowances.${e.pot}`:'balance',enough=opts.requireBalance&&e.sessionsDelta<0;
+    // The unique idempotency key first: a webhook delivered twice, a drive's end told twice (even at the same moment) moves
+    // the balance once, and does not touch it in between, when another drive ending just then would find nothing left.
     try{await this.entries.insertOne(doc)}catch(err){if(duplicate(err))return 'duplicate' as const;throw err}
-    await this.accounts.updateOne({_id:e.accountId},{$inc:{[field]:e.sessionsDelta}});
+    // Where there have to be enough: one atomic update, so two drives ending at once cannot both have the last one.
+    const moved=await this.accounts.updateOne({_id:e.accountId,...(enough?{[field]:{$gte:-e.sessionsDelta}}:{})},{$inc:{[field]:e.sessionsDelta}});
+    if(enough&&moved.modifiedCount===0){await this.entries.deleteOne({_id:doc._id});return 'insufficient' as const}
     return 'ok' as const;
   }
   async ledger(q:LedgerQuery){
