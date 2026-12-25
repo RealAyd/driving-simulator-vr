@@ -240,7 +240,7 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Mini-roundabout, ahead',
       where:'Bradley Boulevard at the Ashbrow Road mini-roundabout, second exit, ahead on Ashbrow Road',
       instruction:'At the mini-roundabout, take the second exit, please.',
-      instructAt:p(-99.9,-164.4),
+      instructAt:p(-61.0,-187.0),
       // (Seen waiting at Ashbrow Road's line from the approach; set going once the car is round.)
       starts:[{actor:'waiting-car',at:p(-153.4,-133.4),delay:1}],
       endAt:p(-153.4,-133.4),

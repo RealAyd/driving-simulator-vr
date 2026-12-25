@@ -1,7 +1,10 @@
 // Where a route's words, signals and stopping places do not fit the road: the faults reviewers kept finding by hand
 // (December 2026), looked for on every scenario. A line is a place to look at, not always a fault.
 //
-//   node tools/centres/word_checks.mjs <route ids or all> [--part 1/4] [--json <file>]
+//   node tools/centres/word_checks.mjs <route ids or all> [--part 1/4] [--json <file>] [--full]
+//
+// --full: with the parked cars and everything at the kerb, as the app has them (ten times slower): the car's way bends
+// round them, which can move a place on a road driven twice to the wrong pass.
 //
 // - signal: the signal asked for, against the way the car goes (at a roundabout: how far round its exit is; Highway
 //   Code 186: right for an exit past straight ahead).
@@ -14,6 +17,13 @@
 // - mouth: someone on foot starts or ends in the middle of a side road.
 // - oncoming: turning right on green with a road opposite, and nothing said about traffic coming from it.
 // - pull-up: a stop in a bend, on a fast road, or across from a bus stop.
+// - never: the road user a wait is about never comes near the car's way, or is past it already.
+// - time: there is time to go before it comes (also after src/decision/passing.ts has brought it nearer).
+// - in the way: the answer is go, and a road user is still across the car's way.
+// - unsaid: "follow the road ahead", and the car turns off, or the road ends, within the scenario.
+// - one-way: a road user drives against a one-way road.
+// - place: the app takes a place for another pass of the same road (src/decision/routePoints.ts).
+// - still: the car hardly moves between two scenarios, or in the whole route.
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {engine,cumOf,at,project,dist,roadAt,hdg,sceneFeatures} from './draft/lib.mjs';
@@ -29,6 +39,9 @@ const PLAIN=12;
 const PAST=35,BEFORE=55;
 /** Waiting to turn right, the car stands no further than this short of where it starts to turn (metres). */
 const TURN_SHORT=13;
+/** With this long before the road user comes (seconds), there was time to go: right across oncoming traffic, out to the left,
+ * out to the right. The app brings it nearer by NEARER in two drives of three. */
+const TIME={across:5,left:7,right:8},NEARER=.7;
 
 /** Every time the way passes within `near` of a point (one for each pass), or the nearest it comes. */
 function passes(path,cum,p,near=7){
@@ -64,7 +77,7 @@ export function inOrder(path,cum,route){
 }
 
 /** What to look at on a route: [{challenge, kind, text, to?}] (`to`: a better place, scene metres). */
-export function wordChecks(E,route,place,path,mouths){
+export function wordChecks(E,route,place,path,mouths,app){
   const cum=cumOf(path),F=sceneFeatures(E,place),where=inOrder(path,cum,route),out=[],end=cum.at(-1);
   const head=(s,b=3)=>{const a=at(path,cum,s-b),c=at(path,cum,s+b);return hdg(c.x-a.x,c.z-a.z)},spot=s=>{const q=at(path,cum,s);return {x:Math.round(q.x*10)/10,z:Math.round(q.z*10)/10}};
   const p=q=>`p(${q.x},${q.z})`,named=r=>r?.name??null,roadOn=q=>roadAt(place.roads,q)?.road,half=r=>r.lanes.count*r.lanes.width/2;
@@ -137,6 +150,50 @@ export function wordChecks(E,route,place,path,mouths){
       if(on){flag('crossing',`${st.id}: waits on top of the ${on.kind} crossing`);break}
     }
 
+    // Who a wait is about: coming, and near enough to wait for; and out of the way when the answer is to go.
+    for(const st of c.stages){
+      const pl=c.place[st.id],who=pl.when&&route.actors.find(a=>a.id===pl.when.actor);if(!who||pl.pause.kind!=='stop')continue;
+      const s=w[st.id],way=app.samples(path,s,s+45),wc=cumOf(who.path),is=project(who.path,wc,pl.when.at)?.s??0,foot=who.kind==='pedestrian';
+      if(st.safe==='wait'&&!foot){
+        const m=app.metresToMeet(way,who.path,is);
+        if(m===null)flag('never',`${st.id}: the car waits for the ${who.name}, which never comes near its way${app.metresToMeet(way,who.path,0)===null?'':', or is past it by then'}`);
+        else if(!lights&&!round&&!moving&&!pull&&!walk){
+          const t=NEARER*m/who.speed,kind=/emerg|leaving/i.test(c.title)?(signal??'right'):signal==='right'?'across':null;
+          if(kind&&t>TIME[kind])flag('time',`${st.id}: the car waits for the ${who.name}, ${(m/who.speed).toFixed(1)} s away (${t.toFixed(1)} s once brought nearer): time to go`);
+        }
+      }
+      if(st.safe==='go'){
+        const q=at(who.path,wc,is),near=way.slice(foot?2:3,foot?14:26).findIndex(k=>dist(k,q)<(foot?1.6:2.1));
+        // (Not one driving on ahead of the car, the same way.)
+        const same=Math.abs(wrap(hdg(q.dx,q.dz)-head(s+Math.max(0,near)+3)))<50;
+        if(near>=0&&!(same&&!foot))flag('in the way',`${st.id}: the answer is to go, with the ${who.name} ${near+(foot?2:3)} m on in the car's way`);
+      }
+    }
+    // Against a one-way road.
+    for(const a of route.actors.filter(a=>a.kind!=='pedestrian'&&c.starts.some(q=>q.actor===a.id))){
+      const wc=cumOf(a.path);let run=0,on=null;
+      for(let s=1;s<wc.at(-1)-1&&run<10;s+=2){
+        const q=at(a.path,wc,s),r=roadOn(q);
+        const o=r?.oneway?project(r.centreline,cumOf(r.centreline),q):null,k=o?at(r.centreline,cumOf(r.centreline),o.s):null;
+        if(k&&o.d<half(r)-.4&&Math.abs(wrap(hdg(k.dx,k.dz)-hdg(q.dx,q.dz)))>130){run+=2;on=r}else run=0;
+      }
+      if(run>=10)flag('one-way',`the ${a.name} drives against ${named(on)??'a one-way road'}`);
+    }
+    // Following the road, with a turn off it on the way.
+    if(/follow the road|straight (?:on|ahead)/i.test(said)&&!round&&!moving&&n>0){
+      for(let s=w.said+4;s<(w.end??line);s+=3){
+        const t=turned(s);if(Math.abs(t)<55)continue;
+        const own=mouths.some(m=>dist(m.at,at(path,cum,s))<14&&Math.abs(wrap(m.heading-head(Math.max(0,s-8))))<45),on=onAhead(s-6,s);
+        if(own||on){flag('unsaid',`"${said}", and ${r0(s-w.said)} m on the car turns ${t>0?'right':'left'} (${r0(Math.abs(t))}°)${own?' at the end of its road':`, with ${named(on)??'a road'} going on ahead`}`);break}
+      }
+    }
+    // Where the app takes its places to be.
+    for(const [k,q] of [['said',c.instructAt],...c.stages.map(s=>[s.id,c.place[s.id].pause.at]),['end',c.endAt]]){
+      const its=app.points.get(q);
+      if(its!==undefined&&Math.abs(its-w[k])>12)flag('place',`${k==='said'?'the direction':k}: the app takes it ${r0(Math.abs(its-w[k]))} m too ${its<w[k]?'early':'late'} (the road is driven twice)`);
+    }
+    if(n>0&&!moving&&first-where[n-1][route.challenges[n-1].stages[0].id]<25)flag('still',`the car has gone ${r0(first-where[n-1][route.challenges[n-1].stages[0].id])} m since the scenario before`);
+
     // The words about who is there.
     for(const st of c.stages){
       const pl=c.place[st.id],who=pl.when&&route.actors.find(a=>a.id===pl.when.actor);if(!who||who.kind==='pedestrian')continue;
@@ -175,6 +232,11 @@ export function wordChecks(E,route,place,path,mouths){
   return out.map(f=>({route:route.id,...f,...(f.to?{text:`${f.text} -> ${p(f.to)}`}:{})}));
 }
 
+/** What the app itself works with, as wordChecks takes it. */
+export async function appOf(E,route,path){
+  const {metresToMeet,samples}=await E.L('/src/decision/gap.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts');
+  return {metresToMeet,samples,points:placeRoutePoints(route,path)};
+}
 /** The give way and stop lines of a scene, as wordChecks takes them. */
 export async function mouthsOf(E,place){
   const {junctionMouths,mouthPoint}=await E.L('/src/world/junctionControls.ts');
@@ -182,15 +244,15 @@ export async function mouthsOf(E,place){
 }
 
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
-  const args=process.argv.slice(2),opt=k=>{const i=args.indexOf(k);return i<0?null:args.splice(i,2)[1]},json=opt('--json'),[part,of]=(opt('--part')??'1/1').split('/').map(Number);
-  if(!args.length){console.error('Usage: node tools/centres/word_checks.mjs <route ids or all> [--part 1/4] [--json <file>]');process.exit(2)}
+  const args=process.argv.slice(2),full=args.includes('--full')&&!!args.splice(args.indexOf('--full'),1),opt=k=>{const i=args.indexOf(k);return i<0?null:args.splice(i,2)[1]},json=opt('--json'),[part,of]=(opt('--part')??'1/1').split('/').map(Number);
+  if(!args.length){console.error('Usage: node tools/centres/word_checks.mjs <route ids or all> [--part 1/4] [--json <file>] [--full]');process.exit(2)}
   const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts');
   const routes=(args.includes('all')?ALL_ROUTES:args.map(id=>ALL_ROUTES.find(r=>r.id===id)??(console.error(`no route ${id}`),process.exitCode=1,null)).filter(Boolean)).filter((_,i)=>i%of===part-1);
   let found=0;
   for(const route of routes){
-    const place=E.loadRoads(route),path=E.decisionPath(place,route,[]);
+    const app=full?await E.loadScene(route):null,place=app?.place??E.loadRoads(route),path=E.decisionPath(place,route,app?.keepClear??[]);
     if(!path){console.log(`${route.id}: no way`);continue}
-    const list=wordChecks(E,route,place,path,await mouthsOf(E,place));found+=list.length;
+    const list=wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,path));found+=list.length;
     for(const f of list)console.log(`${f.route} ${f.challenge} [${f.kind}] ${f.text}`);
     if(json)fs.appendFileSync(json,list.map(f=>JSON.stringify(f)+'\n').join(''));
   }

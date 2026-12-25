@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'loop-road-crossroads-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-375.2,221.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Private Road No. 1. They are red.'}},
-  'private-road-5-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(309.4,330.2)},when:{actor:'oncoming-car',at:p(349.2,335.7)},frame:{yaw:-10,pitch:40,shift:-4},
+  'private-road-5-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(317.4,330.4)},when:{actor:'oncoming-car',at:p(349.2,335.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Private Road No. 5.'}}
 };
 
@@ -490,9 +490,9 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:309,z:330,radius:14},{x:349,z:336,radius:22},{x:255,z:336,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(285.4,330.6)},frame:{yaw:0,pitch:20},state:'On Private Road No. 3.'},
-        centre:{pause:{kind:'stop',at:p(309.4,330.2)},when:{actor:'oncoming-car',at:p(349.2,335.7)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(317.4,330.4)},when:{actor:'oncoming-car',at:p(349.2,335.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Private Road No. 5.'},
-        clear:{pause:{kind:'stop',at:p(309.4,330.2)},when:{actor:'oncoming-car',at:p(287.4,333.5)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(317.4,330.4)},when:{actor:'oncoming-car',at:p(287.4,333.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

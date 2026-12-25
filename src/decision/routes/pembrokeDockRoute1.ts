@@ -152,7 +152,7 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Emerging, right turn',
       where:'Market Street, right on to Market Place',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-739.5,83.3),
+      instructAt:p(-737.6,76.6),
       // (Set going as the car turns into Market Street, so it is there whatever held the car up on the way.)
       starts:[{actor:'market-car',at:p(-739.5,83.3),delay:0}],
       endAt:p(-686.1,41.4),

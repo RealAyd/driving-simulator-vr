@@ -464,7 +464,7 @@ export const ROCHDALE_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Mini-roundabout, right turn',
       where:'Crawford Street at the Vavasour Street mini-roundabout, right on to Vavasour Street',
       instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(-118.4,205.9),
+      instructAt:p(-160.4,207.2),
       starts:[{actor:'mini-car',at:p(-118.4,205.9),delay:0}],
       endAt:p(-72.7,239.5),
       quiet:[{x:-78,z:203,radius:14},{x:-77,z:228,radius:14},{x:-82,z:180,radius:12}],
