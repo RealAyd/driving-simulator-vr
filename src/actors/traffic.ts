@@ -100,7 +100,10 @@ interface Driver{
   /** Held by another standing in its way, at a junction (seconds), how often room has been made for it since, and how long
    * it slips by all the same; held in a tangle all the same, body to body (seconds),
    * and who it then let go first instead. */
-  heldBy?:number;tries?:number;slip?:number;held?:number;gaveUp?:string|undefined;
+  heldBy?:number;tries?:number;slip?:number;
+  /** Standing while this one slips by it, for this long yet (seconds). */
+  stay?:{for:Driver;left:number}|undefined;
+  held?:number;gaveUp?:string|undefined;
   /** Waved on by the learner standing waiting for it (seconds left): it no longer waits for the learner, only keeps
    * from touching it. */
   wavedByLearner?:number;
@@ -1406,7 +1409,9 @@ export class Traffic implements SimModule{
     let best:Bend|null=null,least=Infinity;
     // (Carrying on, over to the next lane where there is room: before the end of the one road, or after, not always half and
     // half: into a two-way road out of a one-way street half as wide, its wheels were over the kerb.)
-    for(const [reach,on] of x?BENDS.map(r=>[r,r] as const):OVER){
+    // (Not short of where the lane of either itself moves over: along that a car is behind its lane, and off the road.)
+    const over=OVER.filter(([b,a])=>(from.splitEnd===undefined||b>=CARRY_ON)&&(to.splitStart===undefined||a>=CARRY_ON));
+    for(const [reach,on] of x?BENDS.map(r=>[r,r] as const):over){
       const wide=reach-(x?.[0]??0),far=on+(x?.[1]??0),last=!x||reach===BENDS.at(-1),before=by&&!by.first?past(wide):wide,after=by?.first?past(far):far;
       if(by&&(by.first?after:before)<=by.gap||before<.4||after<.4||!last&&(before>most0||after>most1))continue;
       const b0=Math.min(before,most0),a0=Math.min(after,most1),B=by&&!by.first?lane(...by.at(b0)):lane(from,L-b0),A=by?.first?lane(...by.at(a0)):lane(to,a0),m=meet(B,B.dir,A,A.dir);
@@ -1455,6 +1460,14 @@ export class Traffic implements SimModule{
     return best;
   }
 
+  /** Two tangled on a junction where neither can back: the one in front slips by, and the other stands until it is clear. (Both
+   * let go at once, they drove off side by side, one inside the other.) */
+  private slipBy(d:Driver,o:Driver):void{
+    if(d.stay||o.stay)return;
+    const p=d.car.pose,q=o.car.pose,ahead=(q.position.x-p.position.x)*Math.sin(p.heading)-(q.position.z-p.position.z)*Math.cos(p.heading);
+    const [first,other]=!o.leg.road&&ahead>0&&Math.cos(q.heading-p.heading)>.3?[o,d]:[d,o];
+    first.slip=3;other.slip=0;other.stay={for:first,left:8};
+  }
   /** The one a car says it is held up by. */
   private heldUpBy(d:Driver):Driver|undefined{
     const by=d.why==='junction busy'?d.busyBy:/(?:blocked by|crossing|waiting for|behind|letting|facing) (\S+)/.exec(d.why??'')?.[1];
@@ -2267,6 +2280,11 @@ export class Traffic implements SimModule{
       // Its whole body a little further on against every other vehicle's (a bus's corner sweeping round a turn, a car
       // waiting at a give way line beside the way in): hold where moving on would run into one it is not touching yet.
       if(d.slip)d.slip=Math.max(0,d.slip-dt);
+      if(d.stay){
+        const o=d.stay.for,q=o.car.pose.position;d.stay.left-=dt;
+        if(d.stay.left<=0||!o.car.visible||Math.hypot(q.x-pos.x,q.z-pos.z)>car.halfLength+o.car.halfLength+1)d.stay=undefined;
+        else{target=0;car.speed=0;why=`letting ${o.car.id} by`}
+      }
       if(car.speed>.05||target>.05){
         const step=.5+car.speed*.4,boxOf=(c:TrafficCar,ahead=0)=>({id:c.id,cx:c.pose.position.x+Math.sin(c.pose.heading)*ahead,cz:c.pose.position.z-Math.cos(c.pose.heading)*ahead,heading:c.pose.heading,halfW:c.halfWidth,halfD:c.halfLength+.1});
         const next=boxOf(car,step),now=boxOf(car);
@@ -2294,7 +2312,7 @@ export class Traffic implements SimModule{
             why=`blocked by ${o.car.id}`;held=o;
             if(d.through===o&&(d.held=(d.held??0)+dt)>2.5){
               d.held=0;d.through=undefined;
-              if(o.gaveUp===car.id){o.gaveUp=undefined;if(d.leg.road&&d.s>4)d.backing={for:o.car.id,moved:0};else d.slip=3}else{d.gaveUp=o.car.id;o.through=d}
+              if(o.gaveUp===car.id){o.gaveUp=undefined;if(d.leg.road&&d.s>4)d.backing={for:o.car.id,moved:0};else this.slipBy(d,o)}else{d.gaveUp=o.car.id;o.through=d}
             }
             break;
           }
@@ -2307,7 +2325,7 @@ export class Traffic implements SimModule{
           d.heldBy=0;d.tries=(d.tries??0)+1;
           // (Room made twice and still not by, two buses and a car on a small mini each in the next one's way: it slips by,
           // rather than stand there for good.)
-          if(d.tries>2){d.tries=0;d.slip=3}
+          if(d.tries>2){d.tries=0;this.slipBy(d,held)}
           else{
           // (Neither on a road with any of it behind: nobody backs round a roundabout. This one edges on, past it by
           // centimetres.)
