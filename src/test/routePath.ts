@@ -81,9 +81,9 @@ function crossing(a:Vec2,b:Vec2,c:Vec2,d:Vec2):Vec2|null{
 const CROSSING_REACH=4;
 
 /** A left turn (more than LEFT_FROM radians, less than LEFT_TO) is an arc from the one lane to the other, its radius (the car's
- * middle) the widest that fits from LEFT_WIDEST down to TIGHTEST_TURN: the whole car on the road round the kerb, and on its own
- * half of the road it turns into. Its lanes are taken as straight as far as the arc reaches (within LEFT_STRAIGHT metres). */
-const LEFT_FROM=.6,LEFT_TO=2.3,LEFT_WIDEST=7,LEFT_STRAIGHT=.3,LEFT_WAY=[3,9] as const;
+ * middle) the first that fits of LEFT_RADII: the whole car on the road round the kerb, and on its own half of the road it turns
+ * into. (No wider than it needs: a wide one begins well before the line where the car waits, and it would stand there askew.) Its lanes are taken as straight as far as the arc reaches (within LEFT_STRAIGHT metres). */
+const LEFT_FROM=.6,LEFT_TO=2.3,LEFT_RADII=[5.1,5.4,5.7,6,6.5,7,4.9,TIGHTEST_TURN],LEFT_STRAIGHT=.3,LEFT_WAY=[3,9] as const;
 
 /** Off a mini-roundabout: the way round ends going round the disc, and the road out leaves at an angle to that (as
  * much as a right angle, more where the road is mapped from a point beside the ring), so the last LEAVE_MINI metres
@@ -312,7 +312,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
   });
   const lefts=legs.map((l,leg)=>{
     const a=byLeg[leg-1],b=byLeg[leg],begin=raw.find(p=>p.leg===leg);
-    if(!onRoad||!a||a.length<2||!b||b.length<2||!begin||roundMini(a.at(-1)!,b[0]!))return null;
+    if(!onRoad||!a||a.length<2||!b||b.length<2||!begin||minis.some(m=>[a.at(-1)!,b[0]!].some(p=>Math.hypot(p.x-m.position.x,p.z-m.position.z)<m.radius+3)))return null;
     const u=wayOf(a,true),v=wayOf(b,false),cr=u.x*v.z-u.z*v.x,turn=-Math.atan2(cr,u.x*v.x+u.z*v.z);
     if(turn<LEFT_FROM||turn>LEFT_TO)return null;
     // Where the lanes cross.
@@ -323,7 +323,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     const straight=(pts:readonly Vec2[],d:Vec2,reach:number)=>pts.every(m=>{const x=m.x-c.x,z=m.z-c.z;return Math.abs(x*d.x+z*d.z-reach)>2.5||Math.abs(x*d.z-z*d.x)<LEFT_STRAIGHT});
     const reachOf=(pts:readonly Vec2[],d:Vec2,way:1|-1)=>Math.max(0,...pts.map(m=>way*((m.x-c.x)*d.x+(m.z-c.z)*d.z)));
     const before=reachOf(a,u,-1),after=reachOf(b,v,1);
-    for(let radius=LEFT_WIDEST;radius>=TIGHTEST_TURN;radius-=.3){
+    for(const radius of LEFT_RADII){
       const reach=radius*Math.tan(turn/2);
       if(reach>before-(Math.abs(turnInto[leg-1]??0)>.3?5:0)||reach>after-(Math.abs(turnInto[leg+1]??0)>.3?5:0)||!straight(a,u,-reach)||!straight(b,v,reach))continue;
       const o={x:c.x-u.x*reach+u.z*radius,z:c.z-u.z*reach-u.x*radius},n=Math.max(4,Math.ceil(turn*radius));
