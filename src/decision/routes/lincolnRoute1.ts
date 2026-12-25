@@ -47,7 +47,7 @@ export const LINCOLN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Lincoln: Doddington Road and Kingsley Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-376.2,z:-50.5,headingDeg:20},
   through:pts([[-250,-112],[0,-10],[185,-120],[400,-150],[700,-30],[700,120],[300,222],[-200,255],[-500,130],[-595,-80],[-450,-215],[-365,-75]]),
-  shifts:[{from:p(77.6,234.1),to:p(52.7,236.7),left:.5}],
+  shifts:[{from:p(77.6,234.1),to:p(52.7,236.7),left:.5},{from:p(185.1,-210.9),to:p(187.8,-225.6),left:1.0}],
   actors:[
     {id:'sadler-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SADLER_RIGHT_CAR)},
     {id:'doddington-right-car',name:'grey car',colour:'#9ca3af',speed:13,path:pts(DODDINGTON_RIGHT_CAR)},

@@ -255,7 +255,7 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Wentworth Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-554.1,315.9),
+      instructAt:p(-532.2,336.3),
       starts:[{actor:'cyclist',at:p(-554.1,315.9),delay:0}],
       endAt:p(-589.7,286.8),
       selfCancel:false,

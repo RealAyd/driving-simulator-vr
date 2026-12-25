@@ -159,15 +159,15 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Tomkinson Road from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Haunchwood Road from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Tomkinson Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The blue car coming along Haunchwood Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Tomkinson Road from the right was close.'
+          explain:'Give way: the blue car coming along Haunchwood Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -426,14 +426,14 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Earls Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(354.1,-251.4),
-      starts:[{actor:'earls-pedestrian',at:p(354.1,-251.4),delay:0}],
-      endAt:p(258.3,-173.0),
-      quiet:[{x:291,z:-203,radius:26}],
+      instructAt:p(363.8,-253.2),
+      starts:[{actor:'earls-pedestrian',at:p(363.8,-253.2),delay:0}],
+      endAt:p(283.9,-197.3),
+      quiet:[{x:311,z:-224,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(335.5,-244.1)},when:{actor:'earls-pedestrian',at:p(294.2,-200.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(352.0,-251.2)},when:{actor:'earls-pedestrian',at:p(311.8,-223.0)},frame:{yaw:0,pitch:28},
           state:'On Earls Road.'},
-        held:{pause:{kind:'stop',at:p(304.6,-215.7)},when:{actor:'earls-pedestrian',at:p(286.0,-209.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(323.2,-235.6)},when:{actor:'earls-pedestrian',at:p(308.7,-226.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

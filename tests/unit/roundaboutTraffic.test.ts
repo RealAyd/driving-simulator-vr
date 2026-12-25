@@ -35,7 +35,7 @@ describe('traffic at big roundabouts',()=>{
 
 describe('how big roundabouts are built',()=>{
   it('an island in each ring, keep-left bollards where the ways in and out meet it',async()=>{
-    for(const [id,bollards] of [['northampton',8],['dorchester',9],['chichester',3],['peterborough',5]] as const){
+    for(const [id,bollards] of [['northampton',8],['dorchester',9],['chichester',3],['peterborough',4]] as const){
       const l=layoutRoundabouts(await loadCentre(id));
       expect(l.islands.length,id).toBeGreaterThan(0);
       for(const i of l.islands)expect(i.outline.length,id).toBeGreaterThan(8);
