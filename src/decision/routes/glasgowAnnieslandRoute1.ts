@@ -448,9 +448,9 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       // The crossing place, and the Alderman Road merge just past it (in traffic the car stood there for a minute and a half).
       quiet:[{x:-212,z:-168,radius:26},{x:-143,z:-221,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-232.3,-152.3)},when:{actor:'step-pedestrian',at:p(-211.2,-174)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-232.3,-152.3)},when:{actor:'step-pedestrian',at:p(-209.5,-171.9)},frame:{yaw:0,pitch:28},
           state:'On Anniesland Road at 30 mph.'},
-        held:{pause:{kind:'stop',at:p(-218,-163.3)},when:{actor:'step-pedestrian',at:p(-206.5,-168.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-218,-163.3)},when:{actor:'step-pedestrian',at:p(-205.8,-167.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

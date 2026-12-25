@@ -76,6 +76,15 @@ describe('what the question says is what is there',()=>{
     expect(seen).toHaveLength(1);
     expect(seen[0]!.other.x).toBeLessThan(-10);
   });
+  it('nor is one about to, though the junction was not kept clear of it (Aberdeen South 1, the Wellington Road roundabout: an orange car)',()=>{
+    const c=from.challenges.find(x=>x.id==='potters-lane-right')!,last=c.stages.find(x=>x.id==='clear')!,far={x:-100,z:-205};
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],shifts:[],challenges:[{...c,stages:[last],place:{clear:{...c.place['clear']!,pause:{kind:'stop',at:at(-197)},when:{actor:'potters-car',at:far}}},instructAt:at(-90),endAt:at(-260),quiet:[],starts:[]}]};
+    const gone={x:-120,z:-205,heading:-Math.PI/2,speed:9,started:true,travelled:220,present:true,path:[{x:100,z:-205},{x:-200,z:-205}]};
+    let since=0;
+    const seen=asked(route,(car,t)=>{since||=car.position.z<-195&&car.speed<.1?t:0;return {x:since?25-(t-since)*8:25,z:-205,heading:-Math.PI/2,speed:8}},()=>gone);
+    expect(seen).toHaveLength(1);
+    expect(seen[0]!.other.x).toBeLessThan(0);
+  });
   it.each([[-203,'Upton 2, Arrowe Park Road'],[-201.1,'nearer still: Tottenham 2, the A10 crossing']] as const)('comes, with someone crossing close beyond the line, at %s, who is held until the car is there (%s)',(z,_where)=>{
     const upton=ALL_ROUTES.find(r=>r.id==='upton-2')!,c=upton.challenges.find(x=>x.id==='arrowe-crossing')!,line=c.stages.find(x=>x.id==='line')??c.stages.at(-1)!;
     const who={...upton.actors.find(a=>a.id==='crossing-pedestrian')!,path:[{x:6,z},{x:-6,z}]};

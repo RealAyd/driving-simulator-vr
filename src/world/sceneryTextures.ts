@@ -11,7 +11,8 @@ import {SHOP_DISPLAYS} from '../assets/ukShopfronts';
 /** Region of the detail sheet, in texture coordinates (v up). */
 export interface Region{u0:number;v0:number;u1:number;v1:number}
 
-const SHEET=512;
+/** The detail sheet's size (pixels). */
+const SHEET=512,SHEET_HIGH=640;
 /** Pixel rectangles on the detail sheet (x, y from the top-left, width, height). */
 const AREAS={
   flat:[2,2,28,28],
@@ -35,13 +36,18 @@ const AREAS={
   produce:[100,388,88,120],
   gifts:[196,388,88,120],
   screens:[292,388,88,120],
-  furniture:[388,388,88,120]
+  furniture:[388,388,88,120],
+  bank:[4,516,88,120],
+  garage:[100,516,88,120],
+  blinds:[196,516,88,120],
+  posters:[292,516,88,120],
+  plain:[388,516,88,120]
 } as const;
 export type RegionName=keyof typeof AREAS;
 
 function region([x,y,w,h]:readonly number[]):Region{
   // Half a pixel in from each edge so filtering does not pick up neighbours.
-  return {u0:(x!+.5)/SHEET,u1:(x!+w!-.5)/SHEET,v0:1-(y!+h!-.5)/SHEET,v1:1-(y!+.5)/SHEET};
+  return {u0:(x!+.5)/SHEET,u1:(x!+w!-.5)/SHEET,v0:1-(y!+h!-.5)/SHEET_HIGH,v1:1-(y!+.5)/SHEET_HIGH};
 }
 export const REGIONS=Object.fromEntries(Object.entries(AREAS).map(([k,v])=>[k,region(v)])) as Record<RegionName,Region>;
 
@@ -51,8 +57,8 @@ function random(seed:number){
 }
 const grey=(v:number)=>{const c=Math.round(Math.max(0,Math.min(1,v))*255);return `rgb(${c},${c},${c})`};
 
-function texture(scene:Scene,name:string,size:number,draw:(ctx:CanvasRenderingContext2D)=>void,wrap:boolean):DynamicTexture{
-  const tex=new DynamicTexture(name,{width:size,height:size},scene,true);
+function texture(scene:Scene,name:string,size:number,draw:(ctx:CanvasRenderingContext2D)=>void,wrap:boolean,high=size):DynamicTexture{
+  const tex=new DynamicTexture(name,{width:size,height:high},scene,true);
   draw(tex.getContext() as unknown as CanvasRenderingContext2D);
   tex.update(true);
   tex.wrapU=tex.wrapV=wrap?Texture.WRAP_ADDRESSMODE:Texture.CLAMP_ADDRESSMODE;
@@ -101,7 +107,7 @@ export function detailTexture(scene:Scene):DynamicTexture{
   return texture(scene,'scenery-detail',SHEET,ctx=>{
     const rand=random(3);
     ctx.fillStyle=grey(1);
-    ctx.fillRect(0,0,SHEET,SHEET);
+    ctx.fillRect(0,0,SHEET,SHEET_HIGH);
     // Window: white frame, two casements and a top light, glass darker at the bottom (sky reflected at the top).
     {
       const [x,y,w,h]=AREAS.window;
@@ -176,10 +182,19 @@ export function detailTexture(scene:Scene):DynamicTexture{
       {
         const [x,y,w,h]=AREAS.shelves;
         interior(x,y,w,h,'#6f7478','#3b4044');
+        // (Tins, bottles and boxes of one sort together, a few of each, with gaps and prices: no row of books.)
         for(let k=0;k<4;k++){
           const sy=y+18+k*26;
-          for(let i=x+3;i<x+w-6;){const bw=5+rand()*7,bh=8+rand()*12;ctx.fillStyle=pick();ctx.fillRect(i,sy+18-bh,bw,bh);i+=bw+1+rand()*2}
+          for(let i=x+3;i<x+w-10;){
+            const sort=Math.floor(rand()*3),n=2+Math.floor(rand()*2),colour=pick(),bw=sort===1?4:sort===0?7:11,bh=sort===1?15:sort===0?9:12;
+            for(let c=0;c<n&&i+bw<x+w-2;c++,i+=bw+1){
+              ctx.fillStyle=colour;ctx.fillRect(i,sy+18-bh,bw,bh);
+              if(sort===1){ctx.fillRect(i+1,sy+18-bh-3,2,3);ctx.fillStyle='#f1ede2';ctx.fillRect(i,sy+18-8,bw,4)}else{ctx.fillStyle='#f1ede2';ctx.fillRect(i+1,sy+18-bh+3,bw-2,3)}
+            }
+            i+=3+rand()*4;
+          }
           ctx.fillStyle='#c9ccce';ctx.fillRect(x,sy+18,w,3);
+          ctx.fillStyle='#e6c12f';for(let i=x+8;i<x+w-6;i+=19)ctx.fillRect(i,sy+18,6,3);
         }
       }
       {
@@ -264,6 +279,54 @@ export function detailTexture(scene:Scene):DynamicTexture{
         ctx.fillStyle='#e0b44c';ctx.fillRect(x+16,y+72,12,11);
         ctx.fillStyle='#2d2a27';ctx.fillRect(x+76,y+56,2,46);ctx.fillStyle='#ffe9b0';ctx.beginPath();ctx.moveTo(x+70,y+58);ctx.lineTo(x+84,y+58);ctx.lineTo(x+81,y+44);ctx.lineTo(x+73,y+44);ctx.closePath();ctx.fill();
       }
+      {
+        // A bank: a frosted window over a panel in its colour, and the cash machine in the wall beside it.
+        const [x,y,w,h]=AREAS.bank;
+        interior(x,y,w,h,'#c3cad0','#98a2aa');
+        ctx.fillStyle='rgba(240,245,248,.75)';ctx.fillRect(x+2,y+46,w-34,h-48);ctx.fillStyle='#2f4c6e';ctx.fillRect(x+2,y+40,w-34,7);
+        ctx.fillStyle='#e8edf0';ctx.fillRect(x+8,y+12,40,20);ctx.fillStyle='#2f4c6e';ctx.fillRect(x+11,y+15,22,4);ctx.fillStyle='#8a959d';ctx.fillRect(x+11,y+22,32,2);ctx.fillRect(x+11,y+26,26,2);
+        ctx.fillStyle='#3b4650';ctx.fillRect(x+w-30,y+4,30,h-4);ctx.fillStyle='#2f6fa8';ctx.fillRect(x+w-28,y+36,26,7);ctx.fillStyle='#f4f6f7';ctx.fillRect(x+w-24,y+38,18,3);
+        ctx.fillStyle='#aeb8bf';ctx.fillRect(x+w-27,y+45,24,34);ctx.fillStyle='#17324a';ctx.fillRect(x+w-24,y+48,14,11);ctx.fillStyle='#6fb3d8';ctx.fillRect(x+w-23,y+49,12,8);
+        ctx.fillStyle='#4b555c';for(let r=0;r<3;r++)for(let c=0;c<3;c++)ctx.fillRect(x+w-23+c*4,y+62+r*4,3,3);
+        ctx.fillStyle='#22282d';ctx.fillRect(x+w-9,y+50,4,2);ctx.fillRect(x+w-23,y+75,16,2);
+      }
+      {
+        // Tyres on a rack and in a stack, oil, and a price poster.
+        const [x,y,w,h]=AREAS.garage;
+        interior(x,y,w,h,'#b9bec1','#6c7276');
+        const tyre=(cx:number,cy:number,r:number)=>{for(const [k,c] of [[1,'#1d1e20'],[.62,'#8d9296'],[.5,'#55595d'],[.16,'#c9cdd0']] as const){ctx.fillStyle=c;ctx.beginPath();ctx.arc(cx,cy,r*k,0,Math.PI*2);ctx.fill()}};
+        for(const cy of [30,60]){for(const cx of [14,40])tyre(x+cx,y+cy,12);ctx.fillStyle='#d2552f';ctx.fillRect(x+1,y+cy+12,54,3)}
+        for(let k=0;k<4;k++){ctx.fillStyle='#1d1e20';ctx.fillRect(x+6,y+h-9-k*9,36,8);ctx.fillStyle='#3a3c3f';ctx.fillRect(x+6,y+h-6-k*9,36,1)}
+        ctx.fillStyle='#f3d13c';ctx.fillRect(x+60,y+16,24,34);ctx.fillStyle='#c22f28';ctx.fillRect(x+63,y+20,18,8);ctx.fillStyle='#2a2a2a';for(const d of [32,37,42])ctx.fillRect(x+63,y+d,18,2);
+        ctx.fillStyle='#c9ccce';ctx.fillRect(x+54,y+92,32,3);for(let i=0;i<3;i++){ctx.fillStyle=['#2d6aa3','#c8402f','#3d7f4a'][i]!;ctx.fillRect(x+57+i*10,y+76,7,16);ctx.fillStyle='#e8e8e4';ctx.fillRect(x+58+i*10,y+82,5,5)}
+      }
+      {
+        // Upright blinds, drawn across.
+        const [x,y,w,h]=AREAS.blinds;
+        interior(x,y,w,h,'#8f9698','#5c6264');
+        for(let i=0;i<13;i++){const c=214+Math.floor(rand()*22);ctx.fillStyle=`rgb(${c},${c-2},${c-10})`;ctx.fillRect(x+1+i*6.7,y+7,5.2,h-24);ctx.fillStyle='rgba(60,60,60,.35)';ctx.fillRect(x+1+i*6.7+5,y+7,1,h-24)}
+        ctx.fillStyle='#e9e6df';ctx.fillRect(x,y+3,w,5);ctx.fillRect(x,y+h-16,w,4);
+      }
+      {
+        // A pale board behind the glass with a few posters and a card with the opening hours.
+        const [x,y,w,h]=AREAS.posters;
+        interior(x,y,w,h,'#d3d1ca','#a5a29a');
+        for(const [px,py,pw,ph,c] of [[7,16,30,42,'#3d6f8f'],[45,20,34,26,'#c8773f'],[47,54,26,38,'#5f8a5a']] as const){
+          ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(x+px+1,y+py+1,pw,ph);ctx.fillStyle='#f3f0e8';ctx.fillRect(x+px,y+py,pw,ph);
+          ctx.fillStyle=c;ctx.fillRect(x+px+2,y+py+2,pw-4,ph*.55);ctx.fillStyle='#8c8a84';for(let k=0;k<3;k++)ctx.fillRect(x+px+4,y+py+ph*.68+k*4,pw-8-k*5,1.5);
+        }
+        ctx.fillStyle='#fbfaf6';ctx.fillRect(x+12,y+70,18,22);ctx.fillStyle='#6a6862';for(let k=0;k<6;k++)ctx.fillRect(x+14,y+73+k*3,14,1);
+        ctx.fillStyle='#7d7a72';ctx.fillRect(x,y+104,w,h-104);
+      }
+      {
+        // A plain backcloth between two curtains, a vase on a low stand.
+        const [x,y,w,h]=AREAS.plain;
+        interior(x,y,w,h,'#c5bfb3','#958f83');
+        for(const cx of [0,70])for(let i=0;i<4;i++){ctx.fillStyle=i%2?'#6f7f86':'#7f9098';ctx.fillRect(x+cx+i*4.5,y+6,4.5,h-24)}
+        ctx.fillStyle='#ece8df';ctx.fillRect(x+30,y+78,28,h-78);ctx.fillStyle='#4f7480';ctx.beginPath();ctx.ellipse(x+44,y+70,7,9,0,0,Math.PI*2);ctx.fill();
+        for(const [dx,dy] of [[0,-24],[-8,-18],[8,-19],[-4,-30],[5,-28]]){ctx.strokeStyle='#4d6b3f';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x+44,y+63);ctx.lineTo(x+44+dx!,y+68+dy!);ctx.stroke();ctx.fillStyle='#5f8650';ctx.beginPath();ctx.arc(x+44+dx!,y+67+dy!,4,0,Math.PI*2);ctx.fill()}
+        ctx.fillStyle='#6c665b';ctx.fillRect(x,y+h-14,w,14);
+      }
       // Glass: a sky reflection at the top and two diagonal highlights on every display.
       for(const key of SHOP_DISPLAYS){
         const [x,y,w,h]=AREAS[key];
@@ -279,5 +342,5 @@ export function detailTexture(scene:Scene):DynamicTexture{
       ctx.fillStyle=grey(.86);ctx.fillRect(x,y,w,h);
       for(let i=0;i<600;i++){ctx.fillStyle=grey(.72+rand()*.28);ctx.fillRect(x+rand()*(w-2),y+rand()*(h-3),1.5,3)}
     }
-  },false);
+  },false,SHEET_HIGH);
 }

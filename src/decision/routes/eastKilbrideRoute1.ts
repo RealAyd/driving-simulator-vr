@@ -111,7 +111,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the orange car was coming along Old Coach Road from the right was close, in the lane you were turning into.'
+          explain:'Give way: the orange car coming along Old Coach Road from the right was close, in the lane you were turning into.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -140,7 +140,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       starts:[],
       endAt:p(243.5,-415.2),
       // The entry, the roundabout, and East Mains Road, where the car goes.
-      quiet:[{x:277.7,z:-405.2,radius:14},{x:276.4,z:-409.4,radius:18},{x:243.5,z:-415.2,radius:16}],
+      quiet:[{x:297.5,z:-428.7,radius:26},{x:277.7,z:-405.2,radius:14},{x:276.4,z:-409.4,radius:18},{x:243.5,z:-415.2,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(287.2,-381.6)},frame:{yaw:0,pitch:22},state:'On Old Coach Road, the Mavor Roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(277.7,-405.2)},frame:{yaw:-60,pitch:28},state:'At the give way line. Nothing close is coming round.'}
@@ -191,7 +191,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       starts:[],
       endAt:p(-184.8,-293.1),
       // The entry, the roundabout, and East Mains Road south, where the car goes.
-      quiet:[{x:-123.9,z:-329.3,radius:14},{x:-127.6,z:-326.8,radius:18},{x:-184.8,z:-293.1,radius:16}],
+      quiet:[{x:-152.1,z:-327.9,radius:22},{x:-123.9,z:-329.3,radius:14},{x:-127.6,z:-326.8,radius:18},{x:-184.8,z:-293.1,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-103.0,-344.0)},frame:{yaw:0,pitch:22},state:'On East Mains Road, the Markethill Roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-123.9,-329.3)},frame:{yaw:-60,pitch:28},state:'At the give way line. Nothing close is coming round.'}
@@ -453,7 +453,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car was coming up Main Street from the right was close, in the lane you were turning into.'
+          explain:'Give way: the grey car coming up Main Street from the right was close, in the lane you were turning into.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

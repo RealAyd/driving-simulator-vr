@@ -38,8 +38,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Twydall Lane, the zebra crossing just ahead.'}},
   'goudhurst-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(41.3,-611.2)},when:{actor:'beechings-car',at:p(84.6,-626.3)},frame:{yaw:-45,pitch:44,shift:-4},
     state:'Approaching the mini-roundabout at the end of Goudhurst Road.'}},
-  'pump-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(620.7,-406.7)},when:{actor:'pump-up-car',at:p(642.3,-366)},frame:{yaw:-45,pitch:44,shift:-4},
-    state:'On Beechings Way, approaching the Pump Lane mini-roundabout.'}},
+  'pump-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(639.5,-391.9)},when:{actor:'pump-up-car',at:p(642.3,-366)},frame:{yaw:-45,pitch:44,shift:-4},
+    state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the hedges on the corner hide London Road to the right until there.)
   'london-road-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(262.8,314.5)},when:{actor:'london-car',at:p(238,315.8)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the end of Pump Lane.'}},

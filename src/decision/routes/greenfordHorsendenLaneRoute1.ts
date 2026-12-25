@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'whitton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-20.9,-174.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-67.3,-181.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Whitton Avenue East, the crossing just ahead. Its lights are red.'}},
-  'greenford-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-398.6,-108.2)},when:{actor:'zebra-pedestrian',at:p(-411.0,-64.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'greenford-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-398.6,-108.2)},when:{actor:'zebra-pedestrian',at:p(-412.6,-64.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Greenford Road, the zebra crossing just ahead.'}},
   'test-centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(169.7,223.2)},when:{actor:'oncoming-car',at:p(173.5,255.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Horsenden Lane North to turn right into the test centre.'}}

@@ -207,6 +207,9 @@ export const TO_NEXT='Driving to the next scenario.',BACK_TO_CENTRE='Driving bac
 const ANNOUNCE_AFTER=150;
 /** A line this much nearer a junction than where the car would be held for traffic on it (metres) is still short of it. */
 const LINE_NEARER=3;
+/** Braking hard for lights that have just changed, the car runs on this much further than it means to (metres): it comes up the
+ * last of the way at a creep. */
+const BRAKING_LATE=.5;
 /** At red lights the car stops this far behind the middle of the line (metres): with the paint, as at any line (stopLines.ts). */
 const RED_BEHIND=.6;
 /** Stopped at red lights with no one crossing, they change after this long (seconds). */
@@ -260,6 +263,9 @@ function boxGap(a:Box,b:Box):number{
 const CLEARING=6;
 /** Slower than this (m/s), traffic in the junction is waiting, not crossing. */
 const CLEARING_SPEED=1;
+/** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
+ * long as it drives now (seconds), its middle this near the way (metres), at more than this angle to it (radians). */
+const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=Math.PI/5;
 
 /** The left signal stays on this far past where the car leaves a roundabout (metres). */
 const LEAVE_OFF=8;
@@ -456,9 +462,10 @@ export class DecisionRunner{
         if(Math.hypot(p.x-q.x,p.z-q.z)>=2.2)continue;
         // (Someone crossing beyond where the car is to stop: it goes up to there. Stood further back for them, the question never came,
         // as they were held back until the car was at its line: Upton 2, Arrowe Park Road.)
-        // (Measured to them, not to where the way first comes near them: Tottenham 2, the A10 crossing.)
-        let them=d;while(Math.hypot(ahead(them+.5).x-q.x,ahead(them+.5).z-q.z)<Math.hypot(ahead(them).x-q.x,ahead(them).z-q.z))them+=.5;
-        const upTo=stop!==null&&a.kind==='pedestrian'&&s+them>stop+HALF_LENGTH+WALKER_CLEAR?Math.max(d-FOLLOW,stop-s):d-FOLLOW;
+        // (Measured to where they are across the way, not to where it first comes near them: Boston 1, Market Place; Tottenham 2, the A10.)
+        let over=d;
+        if(a.kind==='pedestrian')for(let e=d+.5,least=Math.hypot(p.x-q.x,p.z-q.z);e<=d+3;e+=.5){const w=ahead(e),g=Math.hypot(w.x-q.x,w.z-q.z);if(g>=least)break;least=g;over=e}
+        const upTo=stop!==null&&a.kind==='pedestrian'&&s+over>stop+HALF_LENGTH+WALKER_CLEAR?Math.max(d-FOLLOW,stop-s):d-FOLLOW;
         v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,upTo)),'road user');break;
       }
     }
@@ -525,16 +532,21 @@ export class DecisionRunner{
       for(let d=0;d<=60;d+=1.5){
         const p=ahead(d);
         if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)>2.5)continue;
-        const q=ahead(d+1);
-        if(Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))<.8)continue;
         // (The line itself, not the first point near it: the car stood up to 2.5 m further back than it needed to, and short of
-        // where a question at the line is asked.)
-        let line=d;while(line<d+3.5&&Math.hypot(ahead(line+.1).x-st.lane.x,ahead(line+.1).z-st.lane.z)<Math.hypot(ahead(line).x-st.lane.x,ahead(line).z-st.lane.z))line+=.1;
+        // where a question at the line is asked. And the way's direction there: judged a little before it, on a bend, the lights
+        // were not taken for the car's until too late to stop gently.)
+        const over=(k:number)=>{const g=ahead(k);return (g.x-st.lane.x)*Math.sin(st.heading)-(g.z-st.lane.z)*Math.cos(st.heading)>=0};
+        let line=d;while(line<d+3.5&&!over(line))line+=.1;
+        const e=ahead(line-1),f=ahead(line),l=Math.hypot(f.x-e.x,f.z-e.z)||1;
+        if(((f.x-e.x)*Math.sin(st.heading)-(f.z-e.z)*Math.cos(st.heading))/l<.8)continue;
+        // (Come to at a slant, one front corner is there before its middle.)
+        const slant=Math.abs((f.x-e.x)*Math.cos(st.heading)+(f.z-e.z)*Math.sin(st.heading))/l;
+        line-=slant*HALF_WIDTH;
         const room=line-HALF_LENGTH-RED_BEHIND;
         // (At amber, decided once as it changes: on through if too close to stop then, otherwise stopped for, braking
         // gently; not stopping for it first, then too close to stop later, on into the red.)
         if(st.state==='amber'&&!this.amberGo.has(st.id))this.amberGo.set(st.id,room<car.speed*car.speed/6+1);
-        if(!(st.state==='amber'&&this.amberGo.get(st.id)))v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,room)),'lights');
+        if(!(st.state==='amber'&&this.amberGo.get(st.id)))v=lim(v,Math.max(Math.sqrt(2*BRAKING*Math.max(0,room-BRAKING_LATE)),Math.min(room,BRAKING_LATE)),'lights');
         break;
       }
     }
@@ -796,7 +808,7 @@ export class DecisionRunner{
     // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
-    if(pause.kind==='stop'&&(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when)){this.clearing+=1/60;return}
+    if(pause.kind==='stop'&&(!place.when||go)&&this.clearing<CLEARING&&(this.trafficAhead(c,!!place.when)||go&&this.comesAcross())){this.clearing+=1/60;return}
     this.clearing=0;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
@@ -817,6 +829,20 @@ export class DecisionRunner{
     return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&q.speed<CLEARING_SPEED)&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private clearing=0;
+  /** Any traffic about to come across the car's way just ahead, one going by a junction kept clear too: "go: the blue car had gone
+   * off", said with the next one at the car's nose (Aberdeen South 1, the Wellington Road roundabout). */
+  private comesAcross():boolean{
+    const s=this.carS(),way:{x:number;z:number;heading:number}[]=[];
+    for(let d=ACROSS_FROM;d<=ACROSS_TO&&s+d<this.assist.length;d+=1){const p=this.assist.pointAt(s+d),q=this.assist.pointAt(s+d+1);way.push({x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,p.z-q.z)})}
+    return (this.scene.traffic?.()??[]).some(q=>{
+      if(q.speed<CLEARING_SPEED)return false;
+      const vx=Math.sin(q.heading)*q.speed,vz=-Math.cos(q.heading)*q.speed;
+      return way.some(p=>{
+        const t=Math.max(0,Math.min(ACROSS_SECONDS,((p.x-q.x)*vx+(p.z-q.z)*vz)/(q.speed*q.speed)));
+        return Math.hypot(q.x+vx*t-p.x,q.z+vz*t-p.z)<ACROSS_NEAR&&Math.abs(Math.sin(q.heading-p.heading))>Math.sin(ACROSS_ANGLE);
+      });
+    });
+  }
   private endWait=0;
 
   /**
@@ -1232,12 +1258,22 @@ export class DecisionRunner{
       const at=on(a.travelled),next=on(a.travelled+3),near=ahead.findIndex(p=>Math.hypot(p.x-at.x,p.z-at.z)<3),k=to===0||near>0&&Math.hypot(ahead[near]!.x-ahead[0]!.x,ahead[near]!.z-ahead[0]!.z)>OFF_AHEAD?near:-1,p=ahead[k],q=ahead[Math.min(ahead.length-1,k+3)];
       const leading=!!p&&!!q&&(q.x-p.x)*(next.x-at.x)+(q.z-p.z)*(next.z-at.z)>.7*Math.hypot(q.x-p.x,q.z-p.z)*Math.hypot(next.x-at.x,next.z-at.z);
       if(to!==null&&a.present!==false&&!leading)return {at,meets:on(a.travelled+to),...seen};
+      // (Still to come by, its way clear of the car's, so that there is no reason to wait for it: the answer speaks of it, so it is shown.)
+      if(to===null&&id===place.when?.actor&&a.present!==false&&!c.passed&&this.firstAsked(c,id)&&this.isAhead(at,next,ahead[0]!))return {at,...seen};
       const met=metresToMeet(ahead.slice(0,GONE_REACH),a.path,0)??metresToMeet(ahead,a.path,0);
       if(met===null)continue;
       return {at:on(Math.max(0,met-(def.kind==='pedestrian'?2:COMES_FROM))),meets:on(met),...seen,gone:true};
     }
     return this.focus(c,s,way,into,light);
   }
+
+  /** Whether the stage in hand is the first of its challenge to wait on this road user's place, and its answer is to go. */
+  private firstAsked(c:ChallengeDef,id:string|undefined):boolean{
+    const i=c.stages.findIndex(x=>x.id===this.stage);
+    return c.stages[i]?.safe==='go'&&!c.stages.slice(0,i).some(x=>c.place[x.id]?.when?.actor===id);
+  }
+  /** Whether someone at `at`, on their way to `next`, is still coming towards the car. */
+  private isAhead(at:Vec2,next:Vec2,car:Vec2):boolean{return (next.x-at.x)*(car.x-at.x)+(next.z-at.z)*(car.z-at.z)>0}
 
   /** The place a question with no road user in it is about: the places to pull up, the lights, where the car is to stop or
    * turn; and a car waiting there, which the question may speak of. */

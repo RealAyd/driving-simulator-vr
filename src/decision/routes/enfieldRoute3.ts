@@ -63,6 +63,8 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     [1405,-1229.6],[1366,-1143.6],[1395,-1120.6]]),
   // Pulled in to the kerb on Hoe Lane, west of Mapleton Crescent (no cars parked along this stretch).
   shifts:[{from:p(-600.6,166.1),to:p(-574.9,158),left:.6},
+    // Out of the test centre: kept to the left of its slanting way out as far as the give way line, not cutting the corner.
+    {from:p(1371.9,-1119.6),to:p(1368.2,-1118.1),left:1},
     // Left from Hertford Road into Green Street: out wide of the inside corner's kerb (the way planned on the scene's
     // roads turns at the corner itself).
     {from:p(-465.2,1206.2),to:p(-458.5,1209.2),left:-1.4},{from:p(-463.6,1207.6),to:p(-463.6,1207.6),left:-1.4},
@@ -92,9 +94,9 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of the way out, Solar Way to the right, where the van comes from, and to the left, where it goes.
       quiet:[{x:1366,z:-1119,radius:16},{x:1372,z:-1165,radius:24},{x:1360,z:-1080,radius:24}],
       place:{
-        line:{pause:{kind:'stop',at:p(1370.4,-1118.3)},when:{actor:'leave-van',at:p(1368.6,-1158.2)},frame:{yaw:-60,pitch:32},
+        line:{pause:{kind:'stop',at:p(1368.9,-1117.4)},when:{actor:'leave-van',at:p(1368.6,-1158.2)},frame:{yaw:-60,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Solar Way.'},
-        clear:{pause:{kind:'stop',at:p(1370.4,-1118.3)},when:{actor:'leave-van',at:p(1361.4,-1087.3)},frame:{yaw:-20,pitch:32},
+        clear:{pause:{kind:'stop',at:p(1368.9,-1117.4)},when:{actor:'leave-van',at:p(1361.4,-1087.3)},frame:{yaw:-20,pitch:32},
           state:'Still at the edge of Solar Way.'}
       },
       stages:[

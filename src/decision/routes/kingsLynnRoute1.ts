@@ -42,9 +42,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Gayton Road roundabout.'}},
   'elvington-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(977.4,-832.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Elvington mini-roundabout.'}},
-  'gayton-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.6,-1021.0)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-366.2,-1017.9)},frame:{yaw:0,pitch:52,shift:-6},
+  'gayton-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.6,-1021.0)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-366,-1019.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Gayton Road, the crossing at the Queen Mary Road lights just ahead, at red.'}},
-  'tennyson-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-993.9,-1012.4)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1028.3,-990.5)},frame:{yaw:0,pitch:52,shift:-6},
+  'tennyson-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-993.9,-1012.4)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.4,-990.7)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Gaywood Road, the Tennyson Avenue lights just ahead, at red.'}},
   'goodwins-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1235.1,112.9)},frame:{yaw:-55,pitch:40,shift:-4},
     state:'At the give way line of the Vancouver Avenue mini-roundabout.'}},
@@ -66,8 +66,8 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'jubilee-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(JUBILEE_CAR)},
     {id:'gayton-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(GAYTON_CAR)},
     {id:'elvington-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(ELVINGTON_CAR)},
-    {id:'gayton-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-366.4,-1016.1],[-366.2,-1017.9],[-366.0,-1019.1],[-365.6,-1022.0],[-365.1,-1025.7],[-364.9,-1027.5]])},
-    {id:'tennyson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1026.5,-990.3],[-1028.3,-990.5],[-1030.0,-990.7],[-1033.0,-991.0],[-1034.7,-991.1],[-1036.5,-991.3]])},
+    {id:'gayton-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-366.2,-1017.9],[-366,-1019.1],[-365.6,-1022],[-365.1,-1025.7],[-364.9,-1027.5]])},
+    {id:'tennyson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1029.2,-990.6],[-1030,-990.7],[-1033,-991],[-1034.7,-991.1],[-1036.5,-991.3]])},
     {id:'vancouver-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(VANCOUVER_CAR)},
     {id:'south-gates-car',name:'green car',colour:'#16a34a',speed:8,path:pts(SOUTH_GATES_CAR)}
   ],
@@ -297,7 +297,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-left','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror: Gayton Road ahead is the first exit, so a left signal is right, and none is fine too.'
+          explain:'Interior mirror: Gayton Road ahead is the first exit, so a left signal is correct, and no signal is fine too.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -433,7 +433,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, signal left, then slow down: the lights were red, with someone crossing.'
+          explain:'Interior and left mirrors, signal left, then slow down: the lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -441,12 +441,12 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-interior'],
           rules:[
             {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red and the pedestrian was crossing in front of you. The examiner had to stop the car.'}},
+              message:'The lights were red. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
+          explain:'Wait at the line: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -496,7 +496,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-left','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror: Vancouver Avenue is the first exit, nearly straight on, so a left signal is right, and none is fine too.'
+          explain:'Interior mirror: Vancouver Avenue is the first exit, nearly straight on, so a left signal is correct, and no signal is fine too.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

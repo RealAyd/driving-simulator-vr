@@ -35,9 +35,9 @@ void PED_HORN;void HORN;void WRONG_LEFT;void WRONG_RIGHT;
 const BEFORE:Record<string,BeforeMerge>={
   'oldmedow-end':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1031.5,607.2)},when:{actor:'hansa-car',at:p(-1026.0,585.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Oldmedow Road, at the edge of Hansa Road.'}},
-  'hansa-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1039.4,813.4)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1051.4,845.6)},frame:{yaw:0,pitch:52,shift:-6},
+  'hansa-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1039.4,813.4)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1052,845.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Hansa Road, the Hardwick Road lights just ahead, at red.'}},
-  'goodwins-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1233.8,127.2)},when:{actor:'goodwins-car',at:p(-1231.9,115.7)},frame:{yaw:-40,pitch:40,shift:-4},
+  'goodwins-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1233.8,127.2)},when:{actor:'goodwins-car',at:p(-1222.3,122.2)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Goodwins Road mini-roundabout.'}},
   'elvington-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(962.0,-817.0)},when:{actor:'elvington-car',at:p(967.1,-815.3)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Elvington mini-roundabout.'}},
@@ -58,7 +58,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-1673.8,377.4),to:p(-1695.2,356.4),left:1.8},{from:p(-1686.1,338.4),to:p(-1674.2,334.5),left:-1.2},{from:p(-1233.1,-146.7),to:p(-1231.4,-166.6),left:0.5}],
   actors:[
     {id:'hansa-car',name:'silver car',colour:'#cbd5e1',speed:8,path:pts(HANSA_CAR)},
-    {id:'hansa-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1049.8,846.5],[-1051.4,845.6],[-1053.0,844.7],[-1055.6,843.2],[-1057.3,842.2],[-1058.8,841.3],[-1060.4,840.4]])},
+    {id:'hansa-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1050.9,845.9],[-1051.4,845.6],[-1053,844.7],[-1055.6,843.2],[-1057.3,842.2],[-1058.8,841.3],[-1060.4,840.4]])},
     {id:'goodwins-car',name:'orange car',colour:'#ea580c',speed:6,path:pts(GOODWINS_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'elvington-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(ELVINGTON_CAR)},
@@ -211,8 +211,8 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1227,z:121,radius:16},{x:-1290,z:95,radius:22},{x:-1215,z:60,radius:18},{x:-1262,z:150,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1254.3,141.8)},frame:{yaw:0,pitch:22},state:'Approaching the Goodwins Road mini-roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-1233.8,127.2)},when:{actor:'goodwins-car',at:p(-1231.9,115.7)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1233.8,127.2)},when:{actor:'goodwins-car',at:p(-1229.4,125.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-1233.8,127.2)},when:{actor:'goodwins-car',at:p(-1222.3,122.2)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-1233.8,127.2)},when:{actor:'goodwins-car',at:p(-1243.8,113.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -227,7 +227,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
               message:'You are going straight on: a right signal says you are going round past your exit.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
-              message:'Slow down for a mini-roundabout: the orange car was already coming to it from the right.'}}
+              message:'Slow down for a mini-roundabout: the orange car was already coming to it from the other side.'}}
           ],
           accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
@@ -241,13 +241,13 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic coming round from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
-              message:'The orange car from the left-hand arm of Goodwins Road was already on the mini-roundabout, coming round in front of you to turn right into Vancouver Avenue. The examiner had to stop the car.'}},
+              message:'The orange car coming the other way along Goodwins Road was coming over the mini-roundabout, turning right in front of you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
               message:'The orange car was already at the mini-roundabout: creeping forward only puts the front of the car into its way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the orange car from Goodwins Road, on your left, was already on the mini-roundabout, coming round in front of you.'
+          explain:'Give way: the orange car coming the other way was coming over the mini-roundabout, turning right across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -257,11 +257,11 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the orange car went round. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The orange car had gone off down Vancouver Avenue behind you and nothing more was coming: this was the time to go.'}}
+              message:'The orange car had gone off along Goodwins Road on your left and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the orange car had gone round and off down Vancouver Avenue.'
+          explain:'Look right again, then go: the orange car had gone round and off to your left.'
         }
       ]
     },

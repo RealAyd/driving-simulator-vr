@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'chain-caul-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-103.2,122.7)},when:{actor:'oncoming-car',at:p(-136.7,131.1)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Navigation Way to turn right into Chain Caul Way.'}},
   // (Waiting to turn: the pedestrian is already crossing the end of Chain Caul Road.)
-  'chain-caul-road-turn':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-546.7,147.1)},when:{actor:'mouth-pedestrian',at:p(-556,152.2)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+  'chain-caul-road-turn':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-546.7,147.1)},when:{actor:'mouth-pedestrian',at:p(-557,152.2)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting on Chain Caul Way to turn left into Chain Caul Road.'}}
 };
 
@@ -67,7 +67,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     // Along Chain Caul Way's footway, across the end of Chain Caul Road.
-    {id:'mouth-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-546,151.6],[-575,153.2]])}
+    {id:'mouth-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-555.8,152.1],[-575,153.2]])}
   ],
   challenges:[
     {

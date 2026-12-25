@@ -8,6 +8,7 @@ import {BAY_REVERSE_LOOKAHEAD,bayFit,bayLines,bayPaths,freeBays,inBay} from '../
 import {bayReading,judgeBay} from '../../src/examiner/rules';
 import {phraseFile,sentences} from '../../src/audio/phrases';
 import instructorClips from '../../public/voice/index.json';
+import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,kerbCarModels,parkedSize,useVehicleSet,type CarModelId} from '../../src/assets/carSpecs';
 import carParkJson from '../../content/locations/practice-car-park.json';
 
 const carPark=parseLocation(carParkJson);
@@ -101,6 +102,20 @@ describe('the car park',()=>{
     const row=carPark.bays.filter(b=>b.id.startsWith('aisle-a-e'));
     // n bays in a row: n + 1 side lines and n back lines.
     expect(bayLines(row)).toHaveLength(2*row.length+1);
+  });
+  it('its cars are those of the streets, at their own sizes and in the streets\' colours',()=>{
+    useVehicleSet('traffic');
+    const streets=new Set<string>([...driveCarModels(),...kerbCarModels()]),models=new Set(parkedBlocks.map(b=>b.vehicleModel!));
+    useVehicleSet('current');
+    expect(models.size).toBeGreaterThanOrEqual(5);
+    for(const b of parkedBlocks){
+      expect(streets.has(b.vehicleModel!),b.id).toBe(true);
+      // (Not the earlier set's two, which read as one colour all over close by.)
+      expect(b.vehicleModel,b.id).not.toMatch(/^batch-b-/);
+      expect(PARKED_CAR_COLOURS as readonly string[],b.id).toContain(b.colour);
+      const s=parkedSize(CAR_MODELS[b.vehicleModel as CarModelId]);
+      expect(b.size.width,b.id).toBeCloseTo(s.width,3);expect(b.size.depth,b.id).toBeCloseTo(s.length,3);expect(b.size.height,b.id).toBeCloseTo(s.height,3);
+    }
   });
   it('parked cars sit inside their bays',()=>{
     for(const b of parkedBlocks){

@@ -2,9 +2,9 @@
  * Tunbridge Wells route 1's road users' paths (scene tunbridge-wells-route-1, metres: x east, z south): lane paths on the scene's roads, pedestrians' straight across, and the cyclist's the car's own lane eased out round it pulled up at the kerb. Regenerate with the scene's too.
  */
 /** Across Upper Grosvenor Road. */
-export const UPPER_GROSVENOR_PEDESTRIAN:readonly (readonly number[])[]=[[-102.3,129.9],[-99.2,131.7],[-96.2,133.5],[-93.2,135.2],[-90.2,137]];
+export const UPPER_GROSVENOR_PEDESTRIAN:readonly (readonly number[])[]=[[-98.2,132.3],[-96.2,133.5],[-93.2,135.2],[-90.2,137]];
 /** Over the crossing on Quarry Road. */
-export const QUARRY_ZEBRA_PEDESTRIAN:readonly (readonly number[])[]=[[328.2,-78.5],[324.8,-79.1],[321.3,-79.7],[317.9,-80.3],[314.4,-80.9]];
+export const QUARRY_ZEBRA_PEDESTRIAN:readonly (readonly number[])[]=[[325.3,-79],[321.3,-79.7],[317.9,-80.3],[314.4,-80.9]];
 /** Along Norman Road behind the car, out round it at the kerb, and on. */
 export const CYCLIST:readonly (readonly number[])[]=[[241.9,15.1],[236.4,12.7],[230.9,10.3],[225.3,8.6],[222.3,13.7],[219.6,19],[216.5,24.2],[213.4,29.3],[210.5,34.5],[208.3,40.2],[206.2,45.8],[204,51.4],[202.1,57.1],[200.1,62.8],[198.1,68.4],[195.9,74],[193.6,79.6],[191.3,85.1],[189,90.7],[187.1,96.3],[185,102],[183,107.6],[179.1,118.5],[178.1,121.5],[177.4,124.3],[176.6,127.2],[175.8,130.1],[175,133],[174,135.8],[173,138.7],[171.9,141.5],[170.9,144.2],[169.8,147.1],[168.7,149.8],[167.6,152.5],[166.3,155.3],[165,158],[163.7,160.8],[162.7,163.6],[161.7,166.5],[160.7,169.3],[159.7,172.2],[159,175.2],[158.4,178.1],[157.7,181],[156.8,183.8],[155.8,186.5],[153.2,193],[148.5,193.3]];
 /** Down St John's Road, over the mini-roundabout and on along Mount Ephraim. */

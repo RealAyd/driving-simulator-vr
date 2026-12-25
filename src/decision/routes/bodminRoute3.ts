@@ -56,7 +56,7 @@ export const BODMIN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[516.7,556.1],[580.7,680.1],[385.7,558.1],[185.7,412.1],[281.7,795.1],[243.7,586.1],[47.7,167.1],[-19.3,35.1],[-179.3,-115.9],[-394.3,-138.9],[-552.3,-340.9],[-587.3,-560.9],[-479.3,-718.9],[-369.3,-533.9],[-145.3,-186.9],[-27.3,23.1],[162.7,73.1]]),
   // Pulled in to the kerb on Beacon Road. And wide of the corners turning left from Beatrice Road into Normandy Way and
   // from Respryn Road on to Lostwithiel Road.
-  shifts:[{from:p(-556.1,-403.1),to:p(-556.8,-433),left:.35},{from:p(187.2,364.7),to:p(169.9,364.3),left:-1},{from:p(456.4,364.1),to:p(454.6,370.5),left:-.9}],
+  shifts:[{from:p(-556.1,-403.1),to:p(-556.8,-433),left:.35},{from:p(456.4,364.1),to:p(454.6,370.5),left:-.9}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'carminow-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(CARMINOW_CAR)},
