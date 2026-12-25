@@ -364,6 +364,8 @@ const ON_IT=7.5,COMES_BY=3;
 const MAKE_ROOM=4;
 /** Further than this into where a turn's curve would be (metres), a car whose way was not chosen before goes round without it. */
 const LATE_TURN=1;
+/** A car with no way on chosen looks for one again this far before the end of its road (metres). */
+const TURN_ROOM=14;
 /** One of two turning across each other backs this far for the other (metres), waits for it so long (seconds) or until it is this far
  * off (metres). */
 const ACROSS_BACK=6,ACROSS_WAITS=12,ACROSS_GONE=16;
@@ -2732,6 +2734,13 @@ export class Traffic implements SimModule{
       // Signalling: for the turn coming up, in good time (the way on chosen now), round a roundabout and off it.
       {
         const remaining=d.leg.lengths.at(-1)!-d.s;
+        // (None found then, every one closed: again before the end, while there is room for a turn. Chosen at the end, it went round on
+        // the spot, 2 m in a step. Out of the learner's sight, with none still, it turns off here.)
+        if(d.leg.road&&d.upcoming===null&&remaining<TURN_ROOM&&!d.backing&&this.waysOn(d.leg,car.kind).length){
+          d.upcoming=this.choose(d.leg,car.kind,learner,car.pose);
+          d.signal=this.signalFor(d.leg,d.upcoming);
+          if(!d.upcoming&&!this.seen(car.pose.position,learner)){car.visible=false;continue}
+        }
         if(d.leg.road&&d.upcoming===undefined&&remaining<(lanesOn(d.leg.road,d.leg.dir)>1?LANE_AHEAD:SIGNAL_AHEAD)){
           d.upcoming=this.choose(d.leg,car.kind,learner,car.pose);
           d.signal=this.signalFor(d.leg,d.upcoming);

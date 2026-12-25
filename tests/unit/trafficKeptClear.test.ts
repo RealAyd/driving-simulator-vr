@@ -260,3 +260,26 @@ it('one already going round a corner goes on round it though the road there has 
   expect(tried).toBeGreaterThan(3);
   expect(worst,'metres in a step').toBeLessThan(1.2);
 },120_000);
+
+it('one that found no way on in good time looks again while there is room for the turn (Brentwood 1, Eastfield Road: round on the spot at the end, 2 m in a step)',async()=>{
+  type P={x:number;z:number};type Leg={points:P[];lengths:number[];lane:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='stafford-2')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:0};
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,keepClear:()=>[],careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:Array<{oneway?:boolean}>};drivers:Array<Record<string,unknown>&{leg:Leg;car:{speed:number;visible:boolean;pose:{position:P}}}>;legOf(r:unknown,dir:1|-1):Leg;waysOn(l:Leg,kind:string):Array<{make():Leg}>;
+      bend(a:Leg,b:Leg,car:unknown):{before:number}|null;place(d:unknown):void;fixedUpdate(dt:number):void};
+  const d=traffic.drivers[0]!;
+  let tried=0,worst=0;
+  for(const r of traffic.location.roads)for(const dir of r.oneway?[1] as const:[1,-1] as const){
+    if(tried>=12)break;
+    const leg=traffic.legOf(r,dir),ways=traffic.waysOn(leg,'car').map(o=>o.make());
+    if(leg.lengths.at(-1)!<40||!ways.length||!ways.every(w=>(traffic.bend(leg,w,d.car)?.before??0)>4))continue;
+    Object.assign(d,{leg,s:leg.lengths.at(-1)!-20,lat:leg.lane,next:null,upcoming:null,via:undefined,bend:undefined,came:undefined,backing:undefined,yieldTo:undefined,waited:0,goes:undefined,leaving:undefined});
+    d.car.speed=4;d.car.visible=true;traffic.place(d);
+    const p=d.car.pose.position;learner.pose.position={x:p.x+24,y:0,z:p.z+4};
+    let was={...p};
+    for(let i=0;i<1500&&d.car.visible&&d.leg===leg;i++){traffic.fixedUpdate(1/60);const q=d.car.pose.position;if(d.car.visible)worst=Math.max(worst,Math.hypot(q.x-was.x,q.z-was.z));was={...q}}
+    if(d.leg!==leg)tried++;
+  }
+  expect(tried).toBeGreaterThan(3);
+  expect(worst,'metres in a step').toBeLessThan(.6);
+},120_000);
