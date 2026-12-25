@@ -1954,9 +1954,11 @@ export class Traffic implements SimModule{
       let learnerToPass:{along:number;left:number}|null=null;
       // (Out alongside a parked car on its side: it cannot pull back in here.)
       let alongside=false;
-      if(d.leg.lane>0&&car.kind!=='bus')for(const q of obstacles){
+      if(d.leg.lane>0)for(const q of obstacles){
         const dx=q.x-pos.x,dz=q.z-pos.z,along=dx*fwd.x+dz*fwd.z;
         if(along>=PASS_AHEAD||along<-8)continue;
+        // (On its own side of the road, wherever across it this one is: tucked in to the kerb, or a cyclist, it is in line
+        // with those parked there, not beside them, and drove into them.)
         // How far it is to this car's left, measured across the road where it stands (on a bend, measured across
         // this car's own heading, a car parked at the kerb ahead looks to be nearly straight ahead).
         const at=this.wayAt(d,Math.max(0,Math.min(d.leg.lengths.at(-1)!,d.s+along)));
@@ -1966,7 +1968,7 @@ export class Traffic implements SimModule{
         // (Alongside one on its side, measured from its lane: out round the learner it is further to the left.)
         if(!isLearner&&Math.abs(along)<qHalfLength+car.halfLength+.5&&left>.4&&d.lat+left-d.leg.lane<3.2)alongside=true;
         // Behind it once the two cars no longer overlap along the road (and a little more).
-        if(along<-(qHalfLength+car.halfLength+.5)||along>=PASS_AHEAD||(isLearner?!canGoRound(roundSpare):left<=.4)||left>=3.2)continue;
+        if(along<-(qHalfLength+car.halfLength+.5)||along>=PASS_AHEAD||(isLearner?!canGoRound(roundSpare):d.lat+left<=.4)||left>=3.2)continue;
         if(!pass||along<pass.along)pass={q,along,left,isLearner,qHalfLength};
         if(isLearner)learnerToPass={along,left};
       }
@@ -1978,12 +1980,17 @@ export class Traffic implements SimModule{
         // Out but not yet alongside it, and no room to squeeze by a car coming: back into the lane behind it, and wait
         // there until nothing is coming (not edging out again into the same squeeze: held back).
         const behind=along>qHalfLength+car.halfLength+.8;
-        d.heldBack=behind&&!alongside&&!place.going&&((oncoming.some(o=>o.along<along+25)&&(d.lat>d.leg.lane-.2||!!d.heldBack))||blocked);
+        // (Out, and stopped by one coming: back in, too.)
+        const stoodOut=car.speed<.1&&!!d.why?.startsWith('blocked by');
+        d.heldBack=behind&&!alongside&&!place.going&&((oncoming.some(o=>o.along<along+25)&&(d.lat>d.leg.lane-.2||!!d.heldBack))||blocked||stoodOut);
         if(d.heldBack){target=Math.min(target,Math.max(0,(along-qHalfLength-car.halfLength-2.5)*.5));car.speed=Math.min(car.speed,target+.5);if(target<.5&&!why)why='held back'}
         else if(!isLearner){
           // Out far enough to clear its side (its own width, not a typical car's) with a little room.
           const qHalfWidth=(q as Partial<KerbFootprint>).halfWidth??.9;
           want=Math.min(d.leg.lane,d.lat+left-qHalfWidth-car.halfWidth-(tight?.1:.35));
+          // (From close behind it, out first, then on.)
+          const nose=along-qHalfLength-car.halfLength;
+          if(nose>-.3&&nose<4&&left-qHalfWidth-car.halfWidth<.05)target=Math.min(target,Math.max(.6,(nose-.4)*.8));
         }
         // Out round the learner: well clear of it, as far as the road (and anything parked on the far side) allows.
         if(!d.heldBack&&learnerToPass)
@@ -2049,6 +2056,9 @@ export class Traffic implements SimModule{
         if(learnerAcross<d.lat&&d.lat-learnerAcross>clear-.6)want=Math.max(want,Math.min(tuckIn,learnerAcross+clear));
         else if(learnerAcross>d.lat&&learnerAcross-d.lat>clear-.6)want=Math.min(want,learnerAcross-clear);
       }
+      // Nor in to the kerb where one is parked beside it; nor out, for one further on, into one parked on the other side.
+      const beside=this.parkedRoom(d);
+      want=Math.min(Math.max(want,beside.right),beside.left);
       // Its wheels stay on the road, whatever it is going round. (Where a road splits, as far over as its lane there is.)
       if(d.leg.road){
         const room=Math.max(roadHalfWidth(d.leg.road)-car.halfWidth-.05,0),lane=laneAt(d.leg,d.s);
@@ -2311,6 +2321,22 @@ export class Traffic implements SimModule{
     return false;
   }
 
+  /** How far across its way it can be here, by the cars parked beside it (metres left of its way): at most `left`, for those
+   * on its own side; at least `right`, for those on the other. `behind`: and as far back as this, for one backing. */
+  private parkedRoom(d:Driver,behind=0):{left:number;right:number}{
+    const room={left:Infinity,right:-Infinity};
+    if(!d.leg.road||d.leg.lane<=0)return room;
+    const p=d.car.pose.position,fx=Math.sin(d.car.pose.heading),fz=-Math.cos(d.car.pose.heading),hw=d.car.halfWidth+.1;
+    for(const q of this.parkedBy(d)){
+      const dx=q.x-p.x,dz=q.z-p.z,along=dx*fx+dz*fz,reach=d.car.halfLength+(q.halfLength??2.2);
+      if(along>reach+3||along<-reach-.2-behind)continue;
+      const at=this.wayAt(d,Math.max(0,Math.min(d.leg.lengths.at(-1)!,d.s+along))),left=(q.x-at.x)*at.dir.z-(q.z-at.z)*at.dir.x,half=q.halfWidth??.9;
+      if(left>.4&&left<d.lat+3.2&&along<reach+.2)room.left=Math.min(room.left,left-half-hw);
+      else if(left<-.4&&left>d.lat-3.2)room.right=Math.max(room.right,Math.min(d.leg.lane,left+half+hw));
+    }
+    return room;
+  }
+
   /** Whether it is going round a roundabout, or at the way in to one. */
   private atRoundabout(d:Driver):boolean{
     if(!d.leg.road)return !!d.leg.ring||!!d.leg.inLane;
@@ -2469,7 +2495,7 @@ export class Traffic implements SimModule{
     // swung across the learner's back corner, there beside it.)
     const behindLearner=b.for==='learner'&&Math.cos(learner.pose.heading-car.pose.heading)>.85;
     if(d.leg.road&&!behindLearner){
-      const tuck=Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1);
+      const tuck=Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1,this.parkedRoom(d,1.5).left);
       d.lat+=Math.max(-SIDEWAYS*dt,Math.min(SIDEWAYS*dt,tuck-d.lat));
     }
     d.why=`backing for ${b.for}`;
