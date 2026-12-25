@@ -66,6 +66,21 @@ describe('the answer to go, at a roundabout',()=>{
   });
 });
 
+describe('the answer to go, with something long',()=>{
+  it('is not asked while the tail of a bus is still across the way, its middle gone by (Grantham 4: "the way was clear")',async()=>{
+    const {route}=await routeOf('brentwood-1'),path=[{x:0,z:0},{x:0,z:-200}],still=()=>{};
+    const across=(past:number,halfLength:number)=>{
+      const bus={id:'other',x:past,z:-10,heading:Math.PI/2,speed:5,halfLength};
+      const scene={car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,traffic:()=>[bus],setSignal:still,say:still,freeze:still,paused:still,finished:still,holdLights:still} as unknown as RunnerScene;
+      return (new DecisionRunner(route,path,LEARNER_CAR,scene) as unknown as {comesAcross():boolean}).comesAcross();
+    };
+    expect(across(-15,2.2)).toBe(true);
+    expect(across(4,2.2)).toBe(false);
+    expect(across(4,5.8)).toBe(true);
+    expect(across(9,5.8)).toBe(false);
+  });
+});
+
 describe('the start of a test',()=>{
   it("is the start of the car's way, though a later part of it comes by the same place (Carmarthen 1 asked every question there)",async()=>{
     const {route}=await routeOf('brentwood-1'),{x,z}=route.start;

@@ -10,10 +10,12 @@ import {insidePolygon,pavementWidthAt,roadHalfWidth,surfaceAt} from './roadGeome
  */
 type Area=Location['areas'][number];
 const PAVED:ReadonlySet<Area['kind']>=new Set(['paved','yard','parking','access','street']);
-/** The widest gap closed, the longest along the road, how often it is measured there, how far the piece goes under the pavements
- * round it (metres: the pavement is a kerb higher and has no back, so from a car the ground is seen under its edge), and the rim
- * that is no gap: `underPavements` covers it. */
-const WIDE=2.5,LONG=8,EVERY=.4,UNDER=.8,LEAST=.2;
+/** How far ground goes on under a pavement (metres): the pavement is a kerb higher and has no back, so from a car what lies under
+ * its edge is seen. */
+export const UNDER=.8;
+/** The widest gap closed, the longest along the road, how often it is measured there, and the rim that is no gap:
+ * `underPavements` covers it. */
+const WIDE=2.5,LONG=8,EVERY=.4,LEAST=.2;
 const CELL=8;
 const cell=(i:number,j:number)=>i*65537+j,cellAt=(x:number,z:number)=>cell(Math.floor(x/CELL),Math.floor(z/CELL));
 

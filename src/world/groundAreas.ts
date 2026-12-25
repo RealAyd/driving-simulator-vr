@@ -1,11 +1,11 @@
 import {Mesh,Color3,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import type {Location,Vec2} from '../contracts';
 import {areaOf} from './roadGeometry';
-import {bayLines,baysOf} from './carParks';
+import {bayArrows,bayLines,baysOf} from './carParks';
 import {CellStream,type StreamRange} from './cellStream';
 import type {Sea} from './sea';
 import {mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {triangulate} from './polygons';
+import {clipToSquare,triangulate} from './polygons';
 import type {RGB} from './streetscapeMesh';
 import {waterMaterial} from './water';
 
@@ -15,11 +15,12 @@ import {waterMaterial} from './water';
  * roads use, coloured for each. Drawn in sections near the car, each surface of a section one draw call.
  */
 type Kind=Location['areas'][number]['kind'];
-type Surface='grass'|'tarmac'|'paving'|'plain'|'water';
+type Surface='grass'|'tarmac'|'paving'|'plain'|'water'|'verge';
 /** What each kind is made of and its colour there (times the photo's; for 'plain', the colour itself): one of `tints`, by
- * where it is. In the order they lie, the lowest first. */
+ * where it is. In the order they lie, the lowest first. (A ploughed field is a dull brown, stubble a pale straw: with less
+ * blue in them they came out as orange as brick, Chester 1.) */
 const LOOK:Record<Kind,{on:Surface;tints:readonly RGB[]}>={
-  field:{on:'grass',tints:[[1.95,1.62,1.2],[1.5,1.05,.92],[1.08,1.08,.88],[1.65,1.48,1.05]]},
+  field:{on:'grass',tints:[[1.72,1.5,1.55],[1.16,.92,1.14],[1.08,1.08,.88],[1.5,1.4,1.3]]},
   meadow:{on:'grass',tints:[[1.16,1.14,.88],[1.05,1.1,.86],[1.22,1.15,.9]]},
   wood:{on:'grass',tints:[[.84,.8,.66]]},
   green:{on:'grass',tints:[[1,1.07,.9]]},
@@ -32,13 +33,19 @@ const LOOK:Record<Kind,{on:Surface;tints:readonly RGB[]}>={
   street:{on:'tarmac',tints:[[1,1,1]]},
   paved:{on:'paving',tints:[[1,1,1],[1.05,1,.94],[.94,.93,.92]]},
   sand:{on:'plain',tints:[[.78,.69,.5]]},
-  water:{on:'water',tints:[[1,1,1]]}
+  water:{on:'water',tints:[[1,1,1]]},
+  verge:{on:'verge',tints:[[1,1.07,.9],[1.06,1.1,.9],[.96,1.03,.86]]}
 };
 const ORDER=Object.keys(LOOK) as Kind[];
-const PHOTO:Record<Exclude<Surface,'plain'|'water'>,SurfaceKind>={grass:'grass',tarmac:'asphalt',paving:'paving'};
+/** Which of its kind's colours an area has. */
+const tintOf=(a:Location['areas'][number]):RGB=>{const {tints}=LOOK[a.kind],o=a.like??a.polygon[0]!;return tints[Math.abs(Math.round(o.x*7.3+o.z*3.1))%tints.length]!};
+/** The middle colour of the grass photo (0 to 1), and what a field comes out as: the photo times its colour. */
+const GRASS_PHOTO:RGB=[.42,.46,.29];
+export const fieldPaint=(a:Location['areas'][number]):RGB=>tintOf(a).map((v,i)=>v*GRASS_PHOTO[i]!) as [number,number,number];
+const PHOTO:Record<Exclude<Surface,'plain'|'water'>,SurfaceKind>={grass:'grass',verge:'grass',tarmac:'asphalt',paving:'paving'};
 /** How far each surface is pushed back in depth, so that far off, where a centimetre of height no longer tells, the ones
  * above still show over it and the roads over them all. The open ground: buildWorld.ts. */
-const BEHIND:Record<Surface,number>={grass:3,tarmac:2,paving:1,plain:1,water:1};
+const BEHIND:Record<Surface,number>={grass:3,tarmac:2,paving:1,plain:1,water:1,verge:1};
 export const GROUND_BEHIND=4;
 
 const SECTION=200;
@@ -47,22 +54,6 @@ const ON_HILLS=20;
 const LINES:RGB=[.86,.86,.84];
 /** A yard is wide open: the road's photo is laid larger there (metres) and turned, or its repeats would show. */
 const TARMAC_REPEAT=7.3;
-
-/** The part of a triangle (or any polygon with no inside corners) inside a square. */
-export function clipToSquare(ring:readonly Vec2[],x0:number,z0:number,size:number):Vec2[]{
-  let p=[...ring];
-  for(const [axis,at,keep] of [['x',x0,1],['x',x0+size,-1],['z',z0,1],['z',z0+size,-1]] as const){
-    const out:Vec2[]=[];
-    p.forEach((a,i)=>{
-      const b=p[(i+1)%p.length]!,da=(a[axis]-at)*keep,db=(b[axis]-at)*keep;
-      if(da>=0)out.push(a);
-      if(da>=0!==db>=0){const t=da/(da-db);out.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t})}
-    });
-    p=out;
-    if(p.length<3)return [];
-  }
-  return p;
-}
 
 const sum=(rings:readonly Vec2[][])=>rings.reduce((s,r)=>s+areaOf(r),0);
 
@@ -85,7 +76,7 @@ export function groundPieces(areas:Location['areas'],base:number,above:number,cu
     }
   };
   for(const a of areas){
-    const look=LOOK[a.kind],y=base+above*(1+ORDER.indexOf(a.kind)),o=a.like??a.polygon[0]!,tint=look.tints[Math.abs(Math.round(o.x*7.3+o.z*3.1))%look.tints.length]!,tris=triangulate(a.polygon);
+    const look=LOOK[a.kind],y=base+above*(1+ORDER.indexOf(a.kind)),tint=tintOf(a),tris=triangulate(a.polygon);
     const faces=tris.flatMap((_,i)=>i%3?[]:[[a.polygon[tris[i]!]!,a.polygon[tris[i+1]!]!,a.polygon[tris[i+2]!]!]]);
     if(!sea)for(const t of faces)add(look.on,t,y,tint);
     else{
@@ -94,7 +85,7 @@ export function groundPieces(areas:Location['areas'],base:number,above:number,cu
       if((a.kind==='water'||a.kind==='sand')&&sum(parts)<.6*sum(faces))continue;
       for(const p of parts)add(look.on,p,y,tint);
     }
-    if(a.kind==='parking')for(const line of bayLines(baysOf(a.polygon)))add('plain',line,y+above*4,LINES);
+    if(a.kind==='parking'){const bays=baysOf(a.polygon);for(const line of [...bayLines(bays),...bayArrows(a.polygon,bays)])add('plain',line,y+above*4,LINES)}
   }
   return sections;
 }
@@ -132,7 +123,7 @@ export function layAreas(scene:Scene,areas:Location['areas'],parent:TransformNod
       const data=new VertexData(),mesh=new Mesh(`${NAME(on)}-${key}`,scene);
       data.positions=positions;data.normals=normals;data.colors=colors;data.uvs=uvs;data.indices=indices;
       data.applyToMesh(mesh,true);
-      if(on==='grass'||on==='paving')mapWorldUVs(mesh,PHOTO[on]);
+      if(on==='grass'||on==='paving'||on==='verge')mapWorldUVs(mesh,PHOTO[on]);
       mesh.material=materials.get(on)!;mesh.parent=parent;mesh.receiveShadows=on!=='water';mesh.isPickable=false;
       meshes.push(mesh);
       yield;
