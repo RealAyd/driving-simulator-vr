@@ -186,6 +186,8 @@ export function lineFor(way:Way,lines:readonly LineOnWay[],s:number):LineOnWay|n
     const by=behind(way,s,l.line),give=l.line.kind==='give-way'||l.line.kind==='roundabout';
     // (A line round the corner, though the front is level with it where it stands, is not one the car has come to.)
     if(by<0&&l.s-s>FRONT+ROUND_CORNER)return [];
+    // (Past it by the way the car has come: once it has turned, the line it turned at is still level with it, metres behind.)
+    if(s+FRONT-l.s>PAST_GIVE_WAY+FRONT)return [];
     // (Lights and crossings on the road the car is turning into are not what it waits at.)
     if(by>AHEAD||by<-(give?PAST_GIVE_WAY:PAST)||(!give&&l.line.kind!=='mini'&&by>0&&h.x*l.line.dir.x+h.z*l.line.dir.z<.8))return [];
     return [{l,by}];
@@ -308,8 +310,10 @@ export function standFor(place:Location,way:Way,lines:readonly LineOnWay[],c:Cha
   return line?{s:standAt(way,line),line}:{s};
 }
 
-/** The lights held for a challenge are the nearest within this of its point for them (metres; as trafficSignals.ts `hold`). */
-const HOLD_WITHIN=15;
+/** The lights held for a challenge are at the nearest line on the car's way within this of its point for them (metres). Further than
+ * trafficSignals.ts `hold` looks: the point may be the middle of a wide junction (Northwich 1, Winnington Lane: held by nothing, they
+ * showed red where the words had them green). */
+const HOLD_WITHIN=30;
 /** The stop line on the way of the lights a challenge is about: the nearest its point for them, where the line is or where the map had it. */
 export function lightsFor(way:Way,lines:readonly LineOnWay[],c:ChallengeDef):LineOnWay|null{
   const p=c.lights;

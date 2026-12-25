@@ -304,7 +304,7 @@ export const FORT_WILLIAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:611,z:-135,radius:26},{x:718,z:-82,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(599.2,-183.9)},when:{actor:'inverness-pedestrian',at:p(613.0,-136.0)},frame:{yaw:0,pitch:28},
-          state:'On Earl of Inverness Road.'},
+          state:'On Montrose Avenue.'},
         held:{pause:{kind:'stop',at:p(606.7,-150.8)},when:{actor:'inverness-pedestrian',at:p(606.3,-133.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
