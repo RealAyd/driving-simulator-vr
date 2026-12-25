@@ -278,12 +278,10 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     // (A castle's wall is mapped as a garden's too: the castle stands there.)
     if(stone.length){const m={x:(start.x+end.x)/2,z:(start.z+end.z)/2};if(stone.some(t=>insidePolygon(m,t.ring)||distanceToOutline(m,t.ring)<BY_STONE))return}
     // (Cut where a road goes through it, as the road is drawn: a garden wall mapped to the middle of a street's corner.)
-    offRoad(location,start,end,thickness/2).flatMap(([p,q])=>{
-      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},rail=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m));
-      // (Nor a garden's wall across the pavement in front of it: only guard rails stand there.)
-      return (rail?[[p,q] as [Vec2,Vec2]]:offFootway(location,p,q)).flatMap(([a,c])=>withGateways(a,c,inWay)).map(([a,c])=>({p:a,q:c,rail}));
-    }).forEach(({p,q,rail},n)=>{
-      const height=rail?GUARD_RAIL.height:b.height;
+    // (Nor does one stand across the pavement; a guard rail runs along it. On an island or a reservation it is as mapped.)
+    const across=(p:Vec2,q:Vec2):Array<[Vec2,Vec2]>=>island||middle({x:(p.x+q.x)/2,z:(p.z+q.z)/2})?[[p,q]]:offFootway(location,p,q);
+    offRoad(location,start,end,thickness/2).flatMap(([p,q])=>across(p,q)).flatMap(([p,q])=>withGateways(p,q,inWay)).forEach(([p,q],n)=>{
+      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},rail=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m)),height=rail?GUARD_RAIL.height:b.height;
       out.strips.push({kind:b.kind,a:p,b:q,height,thickness,y:-.02,...(rail?{rail}:{})});
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
         size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height},occludes:false,shape:'box'});

@@ -26,11 +26,19 @@ async function laidOut(name:string){
 const along=(a:Vec2,b:Vec2):Vec2[]=>{const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.5));return Array.from({length:n+1},(_,k)=>({x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n}))};
 
 describe('nothing solid stands in the road or across a pavement',()=>{
-  it('no front garden wall runs across a side road (Melton Mowbray, Jarvis Drive)',async()=>{
-    const {l,layout}=await laidOut('melton-mowbray'),near=layout.strips.filter(s=>Math.hypot((s.a.x+s.b.x)/2+292,(s.a.z+s.b.z)/2+284)<25);
-    expect(near.length).toBeGreaterThan(0);
-    expect(near.flatMap(s=>along(s.a,s.b)).filter(p=>surfaceAt(l,p.x,p.z)?.kind==='carriageway')).toEqual([]);
-  },60_000);
+  // (Melton Mowbray, Jarvis Drive: the front of a long row, with the end of a side road in it.)
+  it('no front garden wall runs across a side road',()=>{
+    const road=(id:string,name:string,a:Vec2,b:Vec2,pavementWidth:number)=>({id,name,centreline:[a,b],lanes:{count:2,width:2.5},pavementWidth});
+    for(let at=-36;at<=16;at++){
+      const l=parseLocation({schemaVersion:1,id:'row',name:'Row',description:'',fidelity:'representative',drivingSide:'left',sources:[],reviewStatus:'unreviewed',
+        roads:[road('street','Mill Lane',{x:-100,z:0},{x:100,z:0},2),road('side','Jarvis Drive',{x:at,z:0},{x:at,z:-8},0)],
+        buildings:[{id:'row-1',footprint:[{x:-40,z:-19},{x:20,z:-19},{x:20,z:-11},{x:-40,z:-11}],height:6,use:'residential',levels:2}],
+        spawn:{position:{x:-90,z:1.5},headingDeg:90,roadId:'street'}});
+      const {strips}=layoutTownscape(l)!;
+      expect(strips.length).toBeGreaterThan(0);
+      expect(strips.flatMap(s=>along(s.a,s.b)).filter(p=>surfaceAt(l,p.x,p.z)),`side road at ${at}`).toEqual([]);
+    }
+  });
 
   it('no part of a container is on a road (Hinckley, by the mini-roundabout)',async()=>{
     const {l,layout}=await laidOut('hinckley'),boxes=layout.colliders.filter(c=>c.id.startsWith('container-'));
@@ -44,8 +52,8 @@ describe('nothing solid stands in the road or across a pavement',()=>{
     }
   },60_000);
 
-  it('no garden wall of the map cuts across a pavement (Crawley)',async()=>{
-    const {l,layout}=await laidOut('crawley'),across=layout.strips.filter(s=>!s.rail).filter(s=>{
+  it.each(['crawley','belfast'])('no wall, fence or guard rail of the map stands across a pavement (%s)',async name=>{
+    const {l,layout}=await laidOut(name),across=layout.strips.filter(s=>{
       const len=Math.hypot(s.b.x-s.a.x,s.b.z-s.a.z),u={x:(s.b.x-s.a.x)/len,z:(s.b.z-s.a.z)/len};
       return along(s.a,s.b).filter(p=>{
         const on=surfaceAt(l,p.x,p.z),road=on?.kind==='pavement'&&l.roads.find(r=>r.id===on.roadId);
@@ -54,7 +62,7 @@ describe('nothing solid stands in the road or across a pavement',()=>{
         return Math.abs(d.x*u.x+d.z*u.z)<.7;
       }).length>=3;
     });
-    expect(across).toEqual([]);
+    expect(across.map(s=>s.a)).toEqual([]);
   },60_000);
 });
 
