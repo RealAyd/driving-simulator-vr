@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Cheriton Road, the crossing just ahead.'}},
   'beachborough-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-818.8,-754.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Cheriton Road. They are red.'}},
-  'earls-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-195.2,-224.4)},when:{actor:'earls-right-car',at:p(-141.9,-221.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'earls-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-195.3,-223)},when:{actor:'earls-right-car',at:p(-141.9,-221.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Shorncliffe Road to turn right into Earls Avenue.'}}
 };
 
@@ -486,8 +486,8 @@ export const FOLKESTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-184,z:-224,radius:20},{x:-137,z:-221,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-228.2,-225.2)},frame:{yaw:0,pitch:20},state:'On Shorncliffe Road.'},
-        centre:{pause:{kind:'stop',at:p(-195.2,-224.4)},when:{actor:'earls-right-car',at:p(-141.9,-221.2)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Earls Avenue.'},
-        clear:{pause:{kind:'stop',at:p(-195.2,-224.4)},when:{actor:'earls-right-car',at:p(-196.9,-221.1)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
+        centre:{pause:{kind:'stop',at:p(-195.3,-223)},when:{actor:'earls-right-car',at:p(-141.9,-221.2)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Earls Avenue.'},
+        clear:{pause:{kind:'stop',at:p(-195.3,-223)},when:{actor:'earls-right-car',at:p(-196.9,-221.1)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {

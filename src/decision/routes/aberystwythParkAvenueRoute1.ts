@@ -49,7 +49,7 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
   briefing:'Aberystwyth: Boulevard St Brieuc and Northgate Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-562,z:12,headingDeg:40},
   through:pts([[-419,37],[-150,224],[45,337],[282,479],[609,608],[709,461],[650,239],[335,-61],[83,-157],[-251,-489],[-405,-605],[-560,-635],[-584,-592],[-585,-509],[-700,-435],[-738,-288],[-658,-192],[-558,7]]),
-  shifts:[{from:p(-584.3,-631.5),to:p(-588.7,-622.8),left:-0.9},{from:p(-620.9,-482.8),to:p(-626.1,-479.9),left:-0.75},{from:p(-788.1,-369.2),to:p(-790.3,-362.7),left:-0.5},{from:p(-679.9,-222.2),to:p(-675.0,-214.7),left:0.6},{from:p(563.0,627.6),to:p(585.4,616.4),left:0.5}],
+  shifts:[{from:p(-584.3,-631.5),to:p(-588.7,-622.8),left:-0.9},{from:p(-620.9,-482.8),to:p(-626.1,-479.9),left:-1.9},{from:p(-788.1,-369.2),to:p(-790.3,-362.7),left:-0.5},{from:p(-679.9,-222.2),to:p(-675.0,-214.7),left:0.6},{from:p(563.0,627.6),to:p(585.4,616.4),left:0.5}],
   actors:[
     {id:'boulevard-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BOULEVARD_RIGHT_CAR)},
     {id:'parc-y-llyn-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PARC_Y_LLYN_ROUNDABOUT_CAR)},

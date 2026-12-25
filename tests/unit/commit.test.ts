@@ -23,6 +23,8 @@ describe('the lane and signal before a junction',()=>{
     expect(rightAnswer({kind:'roundabout',direction:'ahead',lanes:2})).toEqual({lane:'left',signal:'none'});
     expect(rightAnswer({kind:'roundabout',direction:'right',lanes:2})).toEqual({lane:'right',signal:'right'});
     expect(rightAnswer({kind:'junction',direction:'right',lanes:1})).toEqual({lane:null,signal:'right'});
+    // (The map's arrows send traffic going ahead to the right-hand lane.)
+    expect(rightAnswer({kind:'roundabout',direction:'ahead',lanes:2,lane:'right'})).toEqual({lane:'right',signal:'none'});
     expect(commitQuestion({kind:'roundabout',direction:'ahead',lanes:1})).toBe('What do you signal on the way in?');
     expect(commitQuestion({kind:'roundabout',direction:'ahead',lanes:2})).toBe('Which lane, and what do you signal on the way in?');
     expect(commitQuestion({kind:'junction',direction:'right',lanes:1})).toBe('What do you signal?');

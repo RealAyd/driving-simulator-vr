@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'port-lane-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-296.6,-698.4)},when:{actor:'emerge-car',at:p(-274.2,-701.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Port Lane.'}},
   // (At the line: the roundabout's island hides the traffic coming round until there.)
-  'haven-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(250.2,-223.2)},when:{actor:'ring-car',at:p(243.4,-209.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'haven-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(252.1,-226)},when:{actor:'ring-car',at:p(243.4,-209.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Haven Road roundabout.'}},
   // (At the line: the corner hides Whitehall Road until there.)
   'haven-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(652.5,159.5)},when:{actor:'mini-car',at:p(642.8,180.7)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -476,8 +476,8 @@ export const COLCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:251,z:-224,radius:14},{x:244,z:-205,radius:14},{x:252,z:-178,radius:16},{x:256,z:-140,radius:22},{x:275,z:-212,radius:14},{x:300,z:-210,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(239.3,-240.2)},frame:{yaw:0,pitch:22},state:'Coming down Hythe Quay, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(250.2,-223.2)},when:{actor:'ring-car',at:p(243.4,-209.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(250.2,-223.2)},when:{actor:'ring-car',at:p(277.4,-213.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(252.1,-226)},when:{actor:'ring-car',at:p(243.4,-209.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(252.1,-226)},when:{actor:'ring-car',at:p(277.4,-213.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

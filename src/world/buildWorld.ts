@@ -35,7 +35,7 @@ export interface BuiltWorld{
 const GROUND_MARGIN=900;
 
 /** Cell size for a large area's roads (metres). */
-const ROAD_CELL=200;
+const ROAD_CELL=300;
 
 /** The longest piece of road laid on real ground (metres). */
 const ON_TERRAIN=2;

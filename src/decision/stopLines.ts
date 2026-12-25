@@ -1,5 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,mouthLane,mouthLine,mouthPoint,zigzagsOf} from '../world/junctionControls';
+import {dividerOf} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
 import {withStepsOff} from './onFootAt';
 import {ringWays} from './plan';
@@ -61,7 +62,7 @@ export function roadLines(place:Location):RoadLine[]{
   const out:RoadLine[]=[],roads=new Map(place.roads.map(r=>[r.id,r]));
   const put=(id:string,kind:LineKind,road:Road,along:number,way:1|-1,edge:number,more:Pick<RoadLine,'walk'|'mapped'>={})=>{
     const p=pointAtAlong(road,along-way*edge),dir={x:p.direction.x*way,z:p.direction.z*way},half=roadHalfWidth(road);
-    out.push({id,kind,at:{x:p.x,z:p.z},dir,from:road.oneway?-half:0,to:half,...more});
+    out.push({id,kind,at:{x:p.x,z:p.z},dir,from:road.oneway?-half:dividerOf(road)*way,to:half,...more});
   };
   for(const m of junctionMouths(place)){
     // (Joined alongside, or carried on round a roundabout: no line is painted.)
@@ -221,7 +222,7 @@ const RUNS_ON=6;
 export interface Opening{
   /** Level with the middle of the side road, on the road the car is on; and that road's direction. */
   at:Vec2;dir:Vec2;
-  /** The car's own side of the road ends this far to the right of there: at its middle, or a one-way road's far kerb (metres). */
+  /** The car's own side of the road ends this far to the right of there: at the line between the two ways, or a one-way road's far kerb (metres). */
   side:number;
   /** The side road, and the middle of the turn (path metres). */
   road:Road;s:number;
@@ -246,7 +247,8 @@ export function openingAfter(place:Location,way:Way,s:number):Opening|null{
   const from=way.at(mid-ROUND),to=way.at(mid+ROUND),side=roadUnder(place,to,into);
   if(!side)return null;
   // (Where the side road's middle, carried on, meets the middle of the car's road.)
-  const main=roadUnder(place,from,dir),right={x:-dir.z,z:dir.x},off=main&&!main.road.oneway?main.off:0;
+  const main=roadUnder(place,from,dir),right={x:-dir.z,z:dir.x},k=main&&main.s.direction.x*dir.x+main.s.direction.z*dir.z<0?-1:1;
+  const across=main?main.s.lateral*k:0,off=main&&!main.road.oneway?-across:0;
   const a={x:from.x+right.x*off,z:from.z+right.z*off},c=pointAtAlong(side.road,side.s.along),g=side.s.direction;
   const den=dir.x*g.z-dir.z*g.x;
   if(Math.abs(den)<.3)return null;
@@ -255,8 +257,7 @@ export function openingAfter(place:Location,way:Way,s:number):Opening|null{
   // (The car's own road ends there: it is coming out of a side road, not turning into one.)
   const past=roadHalfWidth(side.road)+RUNS_ON;
   if(![0,-2,2].some(v=>surfaceAt(place,at.x+dir.x*past+right.x*(v-1),at.z+dir.z*past+right.z*(v-1))?.kind==='carriageway'))return null;
-  const across=main?main.s.lateral*(main.s.direction.x*dir.x+main.s.direction.z*dir.z>0?1:-1):0;
-  return {at,dir,side:main?.road.oneway?roadHalfWidth(main.road)-across:0,road:side.road,s:mid};
+  return {at,dir,side:!main?0:main.road.oneway?roadHalfWidth(main.road)-across:-dividerOf(main.road)*k,road:side.road,s:mid};
 }
 /** How far short of level with an opening the front of the car is, standing at `s` (metres; negative: past it). */
 export const shortOf=(way:Way,s:number,o:Opening):number=>Math.min(...way.front(s).map(p=>(o.at.x-p.x)*o.dir.x+(o.at.z-p.z)*o.dir.z));
