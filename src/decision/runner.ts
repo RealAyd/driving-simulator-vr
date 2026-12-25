@@ -298,6 +298,12 @@ const CLEARING_SPEED=1;
 const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=Math.PI/5;
 /** Traffic going away from the car and this far from it (metres) has driven off. */
 const DRIVEN_OFF=14;
+/** Why everyday traffic stands at a line of its own (Traffic.reasons). */
+const OWN_LINE=/^(lights|giving way|junction busy)$/;
+/** Words that say nobody is there, not only that nobody is coming. */
+const SAYS_NOBODY=/\b(?:no one|nobody|no-one)(?: else)? (?:was |is )?(?:waiting|there|about|using|in\b|on\b|to give way)|nothing else was in it|road (?:was|is) (?:clear|empty)|\b(?:empty|deserted)\b/i;
+/** Off a way: this far to the side of it (metres, middle to line). */
+const LINE_BESIDE=2.8;
 /** Longest wait at a line for those about to come across the car's way (seconds): kept back until now, they come one behind another
  * (Aylesbury 2, Thame Road: for 9 s), and after CLEARING the next was at the car's nose. */
 const ACROSS_WAIT=25;
@@ -921,6 +927,21 @@ export class DecisionRunner{
     this.scene.paused({challenge:c,stage,place,index:this.challenge,of:this.route.challenges.length});
   }
 
+  /**
+   * Everyday traffic standing at its own red light or give way line, or in a queue behind one that does, as the learner sees at any
+   * junction: it is not coming, and no question waits for it. Only off the way of the car and of whoever the question is about, and
+   * not where the question's words say that nobody is there.
+   */
+  atOwnLine(id:string):boolean{
+    const all=this.scene.traffic?.()??[],q=all.find(x=>x.id===id),c=this.route.challenges[this.challenge],stage=c?.stages.find(x=>x.id===this.stage),place=c?.place[this.stage];
+    if(!q||!c||!stage||!place||Math.abs(q.speed)>=.3)return false;
+    const queue=this.queueOf(id).map(x=>all.find(y=>y.id===x)!);
+    if(!OWN_LINE.test(queue.at(-1)!.why??'')||queue.some(x=>Math.abs(x.speed)>=.3))return false;
+    if(SAYS_NOBODY.test([stage.explain,place.state,...stage.rules.map(r=>r.fault?.message??'')].join(' ')))return false;
+    const s=this.carS(),near=(way:readonly Vec2[])=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LINE_BESIDE+Math.max(0,(q.halfLength??HALF_LENGTH)-HALF_LENGTH));
+    if(near(samples(this.path,s,s+SUBJECT_AHEAD)))return false;
+    return !c.stages.some(x=>{const w=c.place[x.id]?.when,a=w&&this.scene.actor(w.actor);return !!w&&!!a&&a.present!==false&&near(samples(a.path,a.travelled,this.actorAt(w.actor,w.at)+GONE_PAST))});
+  }
   /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it), that will clear: not
    * one waiting on one of the route's own road users (queued behind one standing where the moment shows it, it goes
    * nowhere until after the moment; waited for, the moment came late, that road user already set going: Brentwood 2,
@@ -931,7 +952,7 @@ export class DecisionRunner{
     const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
     // (Nor, with the road user it names gone by, one driving off and past the car's way: a street away by the time it had left the circle.)
     const off=(q:{x:number;z:number;heading:number})=>{const dx=q.x-car.x,dz=q.z-car.z;return Math.hypot(dx,dz)>DRIVEN_OFF&&Math.sin(q.heading)*dx-Math.cos(q.heading)*dz>0};
-    return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&(q.speed<CLEARING_SPEED||off(q)))&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
+    return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&(q.speed<CLEARING_SPEED||off(q)))&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&!this.atOwnLine(q.id)&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private clearing=0;
   /** Any traffic about to come across the car's way just ahead, one going by a junction kept clear too: "go: the blue car had gone

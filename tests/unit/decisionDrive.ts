@@ -141,6 +141,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       const by=background?.goingBy();
       const inQuiet=others().filter(c=>{
         if(by?.has(c.id))return false;
+        // (Nor one standing at its own red light or line, off everyone's way, where nothing says that nobody is there: runner.ts, atOwnLine.)
+        if(runner.atOwnLine(c.id))return false;
         const dx=c.pose.position.x-car.position.x,dz=c.pose.position.z-car.position.z;
         const towards=-(Math.sin(c.pose.heading)*dx-Math.cos(c.pose.heading)*dz)>0;
         // (Within 45 m: what is in the picture; one far up the road is not.)
