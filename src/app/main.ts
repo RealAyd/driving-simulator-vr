@@ -3221,6 +3221,8 @@ export async function boot():Promise<void>{
     catch(error){hud.setStatus(`VR could not start: ${(error as Error).message}`)}
   });
   xr.onExit=()=>{if(session.state==='running')pause()};
+  // (Held, not paused: the Pause menu cannot be seen in a headset. The drive goes on when the learner is back.)
+  xr.onAway=away=>{clock.hold('away',away);if(away)sound.hush()};
 
   hud.setStatus(`${place.name} · ${place.fidelity} layout · ${quality.id} quality`);
 

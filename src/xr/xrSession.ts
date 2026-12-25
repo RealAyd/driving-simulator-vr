@@ -28,6 +28,8 @@ export class SeatedXr{
   /** The headset has been asked for: from the tap until it is left, or could not start (`active`: once it shows the picture). */
   wanted=false;
   onExit:()=>void=()=>{};
+  /** The learner is away from the picture: the headset taken off, or its own menu over it; false once they are back, or have left. */
+  onAway:(away:boolean)=>void=()=>{};
 
   constructor(private readonly scene:Scene,private readonly seatNode:TransformNode){}
 
@@ -53,7 +55,9 @@ export class SeatedXr{
     await base.enterXRAsync('immersive-vr','local');
     base.camera.parent=this.seatNode;
     base.camera.position.set(0,0,0);
-    base.sessionManager.onXRSessionEnded.addOnce(()=>{this.wanted=false;this.onExit()});
+    base.sessionManager.onXRSessionEnded.addOnce(()=>{this.wanted=false;this.onAway(false);this.onExit()});
+    const session=base.sessionManager.session;
+    session.addEventListener('visibilitychange',()=>this.onAway(session.visibilityState!=='visible'));
   }
 
   /** Makes the current physical head position the seat position. */
