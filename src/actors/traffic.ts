@@ -191,7 +191,10 @@ const BACK_ROOM=2;
 /** The shortest road a car backs on to round a corner (metres). */
 const BACK_ROAD=4;
 /** Two going opposite ways have passed each other once their middles are this far by (of their two half lengths). */
-const PASSED=.6;
+const PASSED=.6,PASSED_PADS=[.04,0] as const;
+/** Backing out from beside another it may brush it by this much (metres): side by side on a bend a centimetre apart, its front
+ * swung a hair towards the other as it backed, every step of it was refused, and the two stood there for good. */
+const BRUSH=.06;
 /** One that could make only some room waits there this long for the other to come by (seconds). */
 const MADE_DO=10;
 /** As slow as this (m/s), a car in the way of a scenario's road user stays put rather than edge on. */
@@ -250,7 +253,7 @@ const wheelsOf=(kind:TrafficCar['kind']):readonly [number,number]=>kind==='bus'?
  * way (metres). */
 const BEND_TURN=.45,CARRY_ON=6;
 /** From how far before the end of a road that carries on, and to how far after, a car moves over to the next one's lane. */
-const OVER=[[CARRY_ON,CARRY_ON],[1,9],[9,1],[3,12],[12,3]] as const;
+const OVER=[[CARRY_ON,CARRY_ON],[1,9],[9,1],[3,12],[12,3],[CARRY_ON,12],[12,CARRY_ON],[CARRY_ON,18],[18,CARRY_ON]] as const;
 /** Between a corner and a road that carries on, a piece of road shorter than this is driven as part of the corner (metres). */
 const SHORT=12;
 /** A learner standing in the road is passed only this far to one side, centre to centre (metres): two half-widths
@@ -1486,6 +1489,21 @@ export class Traffic implements SimModule{
     return best;
   }
 
+  /** Held by one standing in its way that waits for this one in turn, a while: the one with road behind it backs to make room. */
+  private tangled(d:Driver,held:Driver|undefined,dt:number):void{
+    // (Not from nothing each time it is held up by something else for a moment.)
+    const car=d.car;
+    d.heldBy=held&&held.car.speed<.3&&car.speed<.3&&(!d.leg.road||!held.leg.road||this.waitsOn(held,car.id))?(d.heldBy??0)+dt:car.speed<.3?Math.max(0,(d.heldBy??0)-dt/2):0;
+    if(!held||d.heldBy<=MAKE_ROOM||held.backing||d.yieldTo)return;
+    d.heldBy=0;d.tries=(d.tries??0)+1;
+    // (Room made twice and still not by, two buses and a car on a small mini each in the next one's way: it slips by,
+    // rather than stand there for good.)
+    if(d.tries>2){d.tries=0;this.slipBy(d,held);return}
+    // (Neither on a road with any of it behind: nobody backs round a roundabout. This one edges on, past it by centimetres.)
+    const backer=[held,d].find(x=>x.leg.road&&x.s>BACK_ROOM||this.backsRound(x));
+    if(!backer)d.waved=6;
+    else if(!backer.yieldTo)backer.backing={for:(backer===d?held:d).car.id,moved:0};
+  }
   /** Two tangled on a junction where neither can back: the one in front slips by, and the other stands until it is clear. (Both
    * let go at once, they drove off side by side, one inside the other.) */
   private slipBy(d:Driver,o:Driver):void{
@@ -2349,20 +2367,7 @@ export class Traffic implements SimModule{
         }
         // Held by one standing in its way at a junction (a bus swinging out past a car at its line): the one on its road backs
         // to make room. Or on a bend, that one waiting for this one in turn.
-        d.heldBy=held&&held.car.speed<.3&&car.speed<.3&&(!d.leg.road||!held.leg.road||this.waitsOn(held,car.id))?(d.heldBy??0)+dt:0;
-        if(held&&d.heldBy>MAKE_ROOM&&!held.backing&&!d.yieldTo){
-          d.heldBy=0;d.tries=(d.tries??0)+1;
-          // (Room made twice and still not by, two buses and a car on a small mini each in the next one's way: it slips by,
-          // rather than stand there for good.)
-          if(d.tries>2){d.tries=0;this.slipBy(d,held)}
-          else{
-          // (Neither on a road with any of it behind: nobody backs round a roundabout. This one edges on, past it by
-          // centimetres.)
-          const backer=[held,d].find(x=>x.leg.road&&x.s>BACK_ROOM||this.backsRound(x));
-          if(!backer)d.waved=6;
-          else if(!backer.yieldTo)backer.backing={for:(backer===d?held:d).car.id,moved:0};
-          }
-        }
+        this.tangled(d,held,dt);
         if(car.speed>2)d.tries=0;
         // (And a scenario's own road users, standing (a car waiting at a junction's mouth) or on the move: a bus's
         // body sweeping round a mini-roundabout is held short of one going by it.)
@@ -2445,7 +2450,7 @@ export class Traffic implements SimModule{
         if(into){d.s=s;d.lat=lat}
       }
       if(into)why=`blocked by ${into}`;
-      if(into||this.intoTouch(car,wasPose,car.pose,learner,edging)){Object.assign(d,was);car.pose=wasPose;car.speed=0;d.why=into?why:`kept off${why?` (${why})`:''}`}
+      if(into||this.intoTouch(car,wasPose,car.pose,learner,edging)){Object.assign(d,was);car.pose=wasPose;car.speed=0;d.why=into?why:`kept off${why?` (${why})`:''}`;if(into)this.tangled(d,this.drivers.find(o=>o.car.id===into),dt)}
       // Signalling: for the turn coming up, in good time (the way on chosen now), round a roundabout and off it.
       {
         const remaining=d.leg.lengths.at(-1)!-d.s;
@@ -2636,12 +2641,12 @@ export class Traffic implements SimModule{
     return !!n?.junction&&Math.hypot(p.x-n.x,p.z-n.z)<n.radius+10||d.s<10&&this.minis.some(m=>m&&Math.hypot(p.x-m.position.x,p.z-m.position.z)<m.radius+10);
   }
 
-  /** Another vehicle this one's last step brought it into (it was clear of it before): no two are ever one inside the
-   * other, whatever lets them by each other. */
-  private intoAnother(d:Driver,from:Pose):string|null{
+  /** Another vehicle this one's last step brought it into (it was clear of it before; `brush`: by more than this): no two are
+   * ever one inside the other, whatever lets them by each other. */
+  private intoAnother(d:Driver,from:Pose,brush=0):string|null{
     const car=d.car,p=car.pose.position;
     let to:Box|null=null,was:Box|null=null;
-    const box=(q:Pose,c:TrafficCar):Box=>({id:c.id,cx:q.position.x,cz:q.position.z,heading:q.heading,halfW:c.halfWidth,halfD:c.halfLength});
+    const box=(q:Pose,c:TrafficCar):Box=>({id:c.id,cx:q.position.x,cz:q.position.z,heading:q.heading,halfW:c.halfWidth-brush/2,halfD:c.halfLength-brush/2});
     for(const o of this.drivers){
       if(o===d||!o.car.visible)continue;
       // (At a roundabout, one that slips by out of a knot nobody could back out of still does.)
@@ -2658,7 +2663,10 @@ export class Traffic implements SimModule{
   private bodiesNear(car:TrafficCar,learner:{pose:Pose},edging:boolean,reach:number){
     const pos=car.pose.position;
     const others=this.others;
-    return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(edging?this.options.careful?KEEP_OFF.edgingCareful:KEEP_OFF.edging:KEEP_OFF.learner) as readonly number[],way:false,v:0},
+    // (All but past the learner's car, going the other way, on is away from it: only not to touch it. Easing back into its lane
+    // brought its tail a little nearer, so it did not go on either, and stood there for good.)
+    const p=learner.pose.position,h=car.pose.heading,passed=Math.cos(learner.pose.heading-h)<-.7&&(p.x-pos.x)*Math.sin(h)-(p.z-pos.z)*Math.cos(h)<-(car.halfLength+2.15)*PASSED;
+    return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(passed?PASSED_PADS:edging?this.options.careful?KEEP_OFF.edgingCareful:KEEP_OFF.edging:KEEP_OFF.learner) as readonly number[],way:false,v:0},
       ...others.map(o=>({id:o.id,pose:o.pose,halfWidth:o.halfWidth??(o.halfLength>1?.9:.3),halfLength:o.halfLength,pads:KEEP_OFF.other as readonly number[],way:false,v:o.speed})),
       // (Not where its way runs this car's way: one ahead on it is followed by it, as it follows traffic, and held back
       // it would be run into from behind. Unless it is closer than the road user can stop for it (braking at 4 m/s²,
@@ -2827,8 +2835,8 @@ export class Traffic implements SimModule{
     // up backing after a while and goes on as before.
     if(d.s!==s0||d.lat!==lat0){
       // (Straight back without tucking in, where that alone is clear.)
-      if(this.intoAnother(d,wasPose)&&d.lat!==lat0){d.lat=lat0;this.place(d)}
-      b.touching=!!this.intoAnother(d,wasPose)||this.intoTouch(car,wasPose,car.pose,learner,false);
+      if(this.intoAnother(d,wasPose,BRUSH)&&d.lat!==lat0){d.lat=lat0;this.place(d)}
+      b.touching=!!this.intoAnother(d,wasPose,BRUSH)||this.intoTouch(car,wasPose,car.pose,learner,false);
       if(b.touching){d.s=s0;d.lat=lat0;car.pose=wasPose;b.moved=moved0}
     }
   }

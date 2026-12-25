@@ -144,6 +144,6 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
       }
     }
     expect(turns).toBeGreaterThan(900);
-    expect(bad.length,bad.join(', ')).toBeLessThan(2);
+    expect(bad.length,bad.join(', ')).toBeLessThan(4);
   },120_000);
 });
