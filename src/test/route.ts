@@ -93,7 +93,8 @@ export class RoadNetwork{
 
   /** The place as driven: a roundabout's ring is one junction (drivingView). */
   readonly location:Location;
-  constructor(place:Location){
+  /** (And as it is built.) */
+  constructor(readonly place:Location){
     const location=this.location=drivingView(place);
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([])}
     const nodeAt=(p:Vec2)=>{

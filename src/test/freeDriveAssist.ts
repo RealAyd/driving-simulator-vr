@@ -4,8 +4,8 @@ import {SteeringAssist} from '../vehicle/steeringAssist';
 import type {VehicleParams} from '../vehicle/kinematics';
 import type {IndicatorState} from '../vehicle/indicators';
 import {wayKey,type RoadNetwork,type RouteLeg} from './route';
+import {ownWay} from './ownWay';
 import {routeLanePath} from './routePath';
-import {pointToBox} from '../world/collisions';
 import {pointAtAlong,surfaceAt} from '../world/roadGeometry';
 
 /**
@@ -35,7 +35,8 @@ export class FreeDriveAssist{
     // In a turn (the path turning sharply just here), a change of signal waits until the car is out of it: the way
     // worked out again from the middle of a junction left the turn half made, and the car ran wide off the road (a
     // signal cancelled, or the next one given, a moment early).
-    const turning=onPath&&this.assist.length-along>TURN_AHEAD&&Math.abs(this.assist.turnBetween(along-TURN_BEHIND,along+TURN_AHEAD))>TURNING;
+    // (Looked at bit by bit: one way and then the other, an S at a junction, is a turn though it ends up as it began.)
+    const turning=onPath&&this.assist.length-along>TURN_AHEAD&&[4,8,12].some(d=>Math.abs(this.assist.turnBetween(along-TURN_BEHIND,along+d))>TURNING);
     if(signal!==this.signal&&!turning){this.signal=signal;this.spent=false}
     else if(this.turnAt!==null&&along>this.turnAt+15){this.spent=true;this.turnAt=null}
     else if(this.assist.length-along>60&&onPath)return;
@@ -55,7 +56,7 @@ export class FreeDriveAssist{
       for(let tries=0;tries<OTHER_WAYS;tries++){
         const way=this.net.wayAhead(pos,turn,undefined,undefined,Math.max(0,speed*speed-TURN_SPEED*TURN_SPEED)/(2*TURN_BRAKING),avoid);
         const onRoad=(x:number,z:number)=>surfaceAt(this.net.location,x,z)?.kind==='carriageway';
-        const line=withRoom(routeLanePath(way.legs,this.parked,this.net.location.junctions,onRoad),this.parked,onRoad),bad=line.length<2?null:tooTight(line);
+        const line=ownWay(this.net.place,routeLanePath(way.legs,this.parked,this.net.location.junctions,onRoad),this.parked),bad=line.length<2?null:tooTight(line);
         // The one that goes furthest before the car must stop (the first of those that lead on).
         const goes=bad!==null?pathLength(line.slice(0,bad+1)):way.ends?pathLength(line):Infinity;
         if(goes>furthest){furthest=goes;({turnAt,ends}=way);path=line;tight=bad}
@@ -128,7 +129,7 @@ export class FreeDriveAssist{
 /** The path turns by more than TURNING radians between TURN_BEHIND metres back and TURN_AHEAD on: the car is in a turn. */
 const TURNING=.5,TURN_BEHIND=4,TURN_AHEAD=12;
 /** A turn of more than ROUND_TURN radians between ROUND_BEHIND metres back and ROUND_AHEAD on is driven at ROUND_SPEED (m/s). */
-const ROUND_TURN=1.35,ROUND_BEHIND=7,ROUND_AHEAD=5,ROUND_SPEED=3.4;
+const ROUND_TURN=1.75,ROUND_BEHIND=7,ROUND_AHEAD=5,ROUND_SPEED=3.4;
 /** The road just ahead carries on the car's way when it starts within about 60° of the car's heading (the cosine). */
 const CARRIES_ON=.5;
 /** A path starting more than this far ahead of the car (metres) is joined to the car. */
@@ -170,46 +171,5 @@ const IMPOSSIBLE=2.2,TIGHT_SPAN=8;
 
 /** So many ways are looked at for one without such a turn; the turn is at the leg that begins this near it (metres). */
 const OTHER_WAYS=5,TURN_AT=20;
-
-/** The car's half width, and the room it keeps from a bollard or a parked car, and from the kerb (metres). */
-const HALF_WIDTH=.9,FROM_THINGS=.3,FROM_KERB=.1;
-/** The path is moved over at most this far, eased in and out over EASED metres either side, tried in steps of STEP. */
-const MOST=1.2,EASED=7,STEP=.15;
-
-/**
- * The path moved over where the car would brush something beside it: the bollard of an island where a road leaves a
- * roundabout, a car parked at a corner, the kerb of a sharp turn. The lane is worked out along each road; the curves that join
- * two roads are not, and it is there that it came too near.
- */
-function withRoom(path:Vec2[],things:readonly KerbFootprint[],onRoad:(x:number,z:number)=>boolean):Vec2[]{
-  if(path.length<3)return path;
-  const x0=Math.min(...path.map(p=>p.x))-5,x1=Math.max(...path.map(p=>p.x))+5,z0=Math.min(...path.map(p=>p.z))-5,z1=Math.max(...path.map(p=>p.z))+5;
-  const near=things.filter(t=>t.x>x0&&t.x<x1&&t.z>z0&&t.z<z1);
-  const along=[0];for(let i=1;i<path.length;i++)along.push(along[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
-  // (To the right of the way at each point.)
-  const right=path.map((_,i)=>{const a=path[Math.max(0,i-1)]!,b=path[Math.min(path.length-1,i+1)]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;return {x:-(b.z-a.z)/l,z:(b.x-a.x)/l}});
-  const clear=(i:number,off:number,side:1|-1)=>{
-    const x=path[i]!.x+right[i]!.x*off,z=path[i]!.z+right[i]!.z*off,w=HALF_WIDTH+FROM_KERB;
-    if(!onRoad(x+right[i]!.x*side*w,z+right[i]!.z*side*w))return false;
-    return near.every(t=>{
-      if(Math.abs(t.x-x)>5||Math.abs(t.z-z)>5||((t.x-x)*right[i]!.x+(t.z-z)*right[i]!.z)*side<0)return true;
-      return pointToBox(x,z,{position:{x:t.x,y:0,z:t.z},heading:t.heading},t.halfWidth,t.halfLength)>=HALF_WIDTH+FROM_THINGS;
-    });
-  };
-  const over=path.map((_,i)=>{
-    const l=clear(i,0,-1),r=clear(i,0,1);
-    if(l===r)return 0;
-    const way=l?-1:1;
-    for(let off=STEP;off<=MOST;off+=STEP)if(clear(i,way*off,1)&&clear(i,way*off,-1))return way*off;
-    return 0;
-  });
-  if(!over.some(Boolean))return path;
-  const moved=path.map((_,i)=>{
-    let most=0,least=0;
-    for(let j=0;j<path.length;j++){const d=Math.abs(along[j]!-along[i]!);if(!over[j]||d>=EASED)continue;const o=over[j]!*(1-d/EASED);most=Math.max(most,o);least=Math.min(least,o)}
-    return most+least;
-  });
-  return path.map((p,i)=>i&&moved[i]?{x:p.x+right[i]!.x*moved[i]!,z:p.z+right[i]!.z*moved[i]!}:p);
-}
 
 const pathLength=(path:readonly Vec2[])=>path.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-path[i]!.x,p.z-path[i]!.z),0);
