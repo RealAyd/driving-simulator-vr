@@ -32,6 +32,8 @@ test('G29: a learner is not let in; the admin sees the overview, finds a custome
   await expect(page.locator('#denied')).toBeVisible();
   await expect(page.locator('#tabs')).toBeHidden();
   await page.click('#signout');
+  // (Signed out, the page loads again by itself: opened again before that, one stops the other.)
+  await expect(page.locator('#signin')).toBeVisible();
 
   await signIn(page,'boss@example.com');
   await expect(page.locator('#tabs')).toBeVisible();
