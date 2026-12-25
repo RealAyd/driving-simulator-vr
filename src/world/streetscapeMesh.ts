@@ -768,11 +768,14 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   // (Unlit, added to the window under it: weather.ts shows these after dark.)
   const windowLights=new StandardMaterial('window-lights',scene);
   windowLights.disableLighting=true;windowLights.diffuseColor=Color3.Black();windowLights.specularColor=Color3.Black();windowLights.emissiveColor=Color3.White();
-  windowLights.alphaMode=1;windowLights.transparencyMode=2;windowLights.alpha=.999;windowLights.disableDepthWrite=true;windowLights.zOffset=-2;
+  windowLights.alphaMode=1;windowLights.transparencyMode=2;windowLights.alpha=.999;windowLights.disableDepthWrite=true;windowLights.zOffset=-2;windowLights.zOffsetUnits=-8;
   const detail=detailTexture(scene);
   // (Shop windows are lit with their own picture; the plain ones use its white corner.)
   windowLights.diffuseTexture=detail;
   const materials=[material('scenery-brick',null),material('scenery-roof',null),material('scenery-detail',detail)];
+  // (Windows and shop fronts lie on their walls: drawn in front of them however far off; the names over the shops in front
+  // of those, signageMesh.ts.)
+  materials[2]!.zOffset=-1;materials[2]!.zOffsetUnits=-4;
   // Brick and roof slates: CC0 photos in light grey (photoTextures.ts), the drawn textures until they load. The brick
   // photo has 6 bricks by 20 courses, the drawn brick's 0.9 m repeat 4 by 12; the slates' photo covers 1.5 m, the drawn
   // roof's repeat 1 m.
