@@ -1,6 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {closedEnds,openMouths} from './roadEnds';
-import {kerbCorners,type KerbCorner} from './kerbCorners';
+import {filledSlivers,kerbCorners,type KerbCorner} from './kerbCorners';
 import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth,roundMini} from './roadGeometry';
 
 /**
@@ -92,6 +92,10 @@ export class RoadGround{
       });
     }
     for(const c of kerbCorners(location)){const j=this.corner(c),list=this.joints.get(c.road);if(list)list.push(j);else this.joints.set(c.road,[j])}
+    for(const {at,ring,road} of filledSlivers(location)){
+      this.lay(ring);
+      const j:Joint={at,tarmac:ring,parts:[],kerbs:[]},list=this.joints.get(road);if(list)list.push(j);else this.joints.set(road,[j]);
+    }
     // Mini-roundabouts are drawn as discs (buildWorld.ts): pavements stop at them.
     for(const j of location.junctions)this.lay(Array.from({length:48},(_,k)=>({x:j.position.x+Math.cos(k*Math.PI/24)*j.radius,z:j.position.z+Math.sin(k*Math.PI/24)*j.radius})));
     const closed=new Map(closedEnds(location).map(e=>[e.end,e.road])),mouths=new Map(openMouths(location).map(e=>[e.end,e.road]));
