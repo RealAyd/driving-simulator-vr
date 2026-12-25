@@ -19,7 +19,7 @@ describe('traffic behind the learner at a red light',()=>{
       const p=pointAtAlong(road,at),h=Math.atan2(p.direction.x,-p.direction.z),left={x:p.direction.z,z:-p.direction.x},w=road.lanes.width/2;
       const learner={pose:{position:{x:p.x+left.x*w,y:0,z:p.z+left.z*w},heading:h},speed:0};
       const line=pointAtAlong(road,at+8);
-      const stop:LiveStop={id:'test',group:'test',road,along:at+8,dir:1,line:true,x:line.x,z:line.z,heading:h,lane:{x:line.x+left.x*w,z:line.z+left.z*w},state:'red'};
+      const stop:LiveStop={id:'test',group:'test',road,along:at+8,dir:1,line:true,x:line.x,z:line.z,heading:h,lane:{x:line.x+left.x*w,z:line.z+left.z*w},reach:2.5,state:'red'};
       const traffic=new Traffic(loc,{count:16,parked:kerbFootprints(layoutTownscape(loc)!),learner:()=>learner,seed,signals:()=>[stop]});
       let round=0;
       for(let t=0;t<120;t+=1/30){

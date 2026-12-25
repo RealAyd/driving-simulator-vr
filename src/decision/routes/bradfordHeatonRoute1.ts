@@ -190,7 +190,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       place:{
         approach:{pause:{kind:'moving',at:p(-382.9,194.6)},when:{actor:'toller-lane-pedestrian',at:p(-330.8,216.8)},frame:{yaw:0,pitch:28},
           state:'On Toller Lane.'},
-        held:{pause:{kind:'stop',at:p(-346.6,213.2)},when:{actor:'toller-lane-pedestrian',at:p(-333.4,223.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-346.2,211.9)},when:{actor:'toller-lane-pedestrian',at:p(-333.4,223.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

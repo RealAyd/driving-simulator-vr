@@ -23,6 +23,8 @@ import {Traffic} from '../../src/actors/traffic';
 import {lookFirst} from '../../src/actors/stepOut';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
+import {giveLanes} from '../../src/world/roadLanes';
+import roadLanes from '../../content/roadLanes.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {layoutStreetscape} from '../../src/world/streetscape';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
@@ -44,7 +46,7 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   useVehicleSet('traffic');
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
-  rightBuildings(place,landmarks as unknown as Landmarks);
+  rightBuildings(place,landmarks as unknown as Landmarks);giveLanes(place,roadLanes);
   place.blocks.push(...routeBlocks(route));
   finishPlace(place,{scene:route.scene,routes:ALL_ROUTES.filter(r=>r.scene===route.scene),clear});
   // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)

@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Barrowby Road roundabout.'}},
   'barrowby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1256.4,-1210.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-1166.4,-1205.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Barrowby Road. The crossing\'s lights are red.'}},
-  'asda-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-470.3,-1053.1)},when:{actor:'asda-car',at:p(-463.2,-1033.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'asda-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-470.1,-1055.1)},when:{actor:'asda-car',at:p(-463.2,-1033.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Asda roundabout.'}},
   'belton-lane-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(26.9,-1404.4)},when:{actor:'oncoming-car',at:p(32.1,-1436.1)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Belton Lane. The lights are green.'}}
@@ -465,8 +465,8 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-466,z:-1051,radius:12},{x:-459,z:-1031,radius:14},{x:-452,z:-1018,radius:12},{x:-452,z:-1063,radius:10},{x:-425,z:-1057,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-498.7,-1062.2)},frame:{yaw:0,pitch:22},state:'Approaching the Asda roundabout.'},
-        line:{pause:{kind:'stop',at:p(-470.3,-1053.1)},when:{actor:'asda-car',at:p(-463.2,-1033.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-470.3,-1053.1)},when:{actor:'asda-car',at:p(-455.7,-1071.1)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-470.1,-1055.1)},when:{actor:'asda-car',at:p(-463.2,-1033.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-470.1,-1055.1)},when:{actor:'asda-car',at:p(-455.7,-1071.1)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

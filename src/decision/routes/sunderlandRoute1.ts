@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Riverbank Road, at the edge of Castletown Way.'}},
   'wessington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-187.6,241.2)},when:{actor:'wessington-roundabout-car',at:p(-183.3,264.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'wessington-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(311.3,77.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'wessington-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(311.1,76)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Wessington Way. They are red.'}},
   'castletown-way-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(391.2,-215.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Castletown Way. They are red.'}}
@@ -45,7 +45,7 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Sunderland: Castletown Way and Wessington Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:189.7,z:-141.4,headingDeg:85},
   through:pts([[-100,205],[200,100],[366,20],[388,-240],[174,-235],[115,-190]]),
-  shifts:[{from:p(-18.8,48.1),to:p(-43.4,52.4),left:.5},{from:p(326.3,76.0),to:p(336.3,75.6),left:1.8}],
+  shifts:[{from:p(-18.8,48.1),to:p(-43.4,52.4),left:.5}],
   actors:[
     {id:'riverbank-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RIVERBANK_RIGHT_CAR)},
     {id:'castletown-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CASTLETOWN_PEDESTRIAN)},
@@ -349,9 +349,9 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(352.5,46.8),
       quiet:[{x:362,z:92,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(311.3,77.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wessington Way.'},
-        line:{pause:{kind:'stop',at:p(332.2,74)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(332.2,74)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(311.1,76)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wessington Way.'},
+        line:{pause:{kind:'stop',at:p(332.1,73.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(332.1,73.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
