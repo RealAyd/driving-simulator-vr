@@ -218,6 +218,8 @@ const BUS_BENDS=[14,11,...BENDS] as const,BUS_WIDE=[0,1,2] as const;
 const BUS_ON=[[2.8,1.1],[-2.8,1.1],[5.6,.7],[-5.6,.7],[0,1]] as const;
 /** How far over from where it means to be a bus moves to keep all of itself over the road (metres; to its left). */
 const BUS_OVER=[0,-.3,.3,-.6,.6,-.9,-1.2,-1.5] as const;
+/** A touch that a bus is out of again this much further on (metres) is a graze. */
+const GRAZE=.15;
 /** A turn with more of a bus off the road than this, on the way round, is one it does not take where there is another way. */
 const BUS_TURN_OFF=3;
 /** A learner standing this near a junction (metres along the road) is just round the corner for a car turning in. */
@@ -1341,6 +1343,8 @@ export class Traffic implements SimModule{
     const end=d.leg.lengths.at(-1)!,here=laneOn(d.leg,d.s),ons=[0,.6,1.5].map(t=>Math.min(end,d.s+t*(1+d.car.speed)));
     let best=want,least=Infinity;
     for(const by of BUS_OVER){
+      // (Round a roundabout its way is drawn in its lane: a little to one side at most, not over the island's edge.)
+      if(!d.leg.road&&Math.abs(by)>.3)continue;
       const off=ons.reduce((n,s)=>{const {x,z,dir}=this.bodyAt(d,s,want+by+laneOn(d.leg,s)-here);return n+this.busOffAt(x,z,dir)},0);
       if(off<least){least=off;best=want+by}
       if(!off)break;
@@ -2267,7 +2271,9 @@ export class Traffic implements SimModule{
           else{
           // (Neither on a road with any of it behind: nobody backs round a roundabout. This one edges on, past it by
           // centimetres.)
-          const backer=[held,d].find(x=>x.leg.road&&x.s>4);
+          // (Tried once, with both only just out of the junction: the one with a car's step behind it. They stood for minutes at the
+          // mouth of Ashgrove Road, Goodmayes.)
+          const least=d.tries>1?1.5:4,backer=[held,d].find(x=>x.leg.road&&x.s>least);
           if(!backer)d.waved=6;
           else if(!backer.yieldTo)backer.backing={for:(backer===d?held:d).car.id,moved:0};
           }
@@ -2510,9 +2516,17 @@ export class Traffic implements SimModule{
       const q=o.car.pose.position,reach=car.halfLength+o.car.halfLength+.6,dx=q.x-p.x,dz=q.z-p.z;
       if(dx*dx+dz*dz>reach*reach)continue;
       const them=box(o.car.pose,o.car);
-      if(boxesOverlap(to??=box(car.pose,car),them)&&!boxesOverlap(was??=box(from,car),them))return o.car.id;
+      if(boxesOverlap(to??=box(car.pose,car),them)&&!boxesOverlap(was??=box(from,car),them)&&!this.grazes(d,them))return o.car.id;
     }
     return null;
+  }
+
+  /** Whether a bus only grazes another as its back swings by, clear of it again a hand further on (millimetres, that it stood for
+   * for good: Basildon, Paycocke Road). */
+  private grazes(d:Driver,them:Box):boolean{
+    if(d.car.kind!=='bus')return false;
+    const {x,z,dir}=this.bodyAt(d,d.s+GRAZE,d.lat);
+    return !boxesOverlap({id:d.car.id,cx:x,cz:z,heading:headingFromDirection(dir),halfW:d.car.halfWidth,halfD:d.car.halfLength},them);
   }
 
   /** The learner and a scenario's own road users within reach of this car, each with the room kept from it (KEEP_OFF). */
