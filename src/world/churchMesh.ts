@@ -81,7 +81,7 @@ export function churchMesh(b:Parts,t:TownBuilding):void{
     }
   }
   if(plan.tower){
-    const {c,along:a,half:h,height,spire}=plan.tower,s={x:-a.z,z:a.x},V=(u:number,v:number,y:number):V3=>[c.x+a.x*u+s.x*v,y0+y,c.z+a.z*u+s.z*v];
+    const {c,along:a,half:h,height,spire,lantern=0}=plan.tower,great=height>40,s={x:-a.z,z:a.x},V=(u:number,v:number,y:number):V3=>[c.x+a.x*u+s.x*v,y0+y,c.z+a.z*u+s.z*v];
     for(const [d,e] of [[a,s],[s,a],[{x:-a.x,z:-a.z},s],[{x:-s.x,z:-s.z},a]] as const){
       const out:V3=[d.x,0,d.z],P=(k:number,y:number,off:number):V3=>[c.x+d.x*(h+off)+e.x*k,y,c.z+d.z*(h+off)+e.z*k];
       face([P(-h,y0,0),P(h,y0,0),P(h,y0+height,0),P(-h,y0+height,0)],[[0,0],[h*2,0],[h*2,height],[0,height]],out);
@@ -91,11 +91,27 @@ export function churchMesh(b:Parts,t:TownBuilding):void{
       // The belfry's openings, and a small window below them.
       const open=Math.min(height*.22,h*1.9);
       for(const k of h>=2.6?[-.42,.42]:[0])pointed(g,P,k*h,y0+height*.66,h*.42,open,out,LOUVRE,false,4);
-      for(let k=0;k<stages;k++)pointed(g,P,0,y0+height*.62*(k+.68)/stages,h*.32,h*.85,out,GLASS,false,4);
+      // (A great tower has tall windows in each stage, side by side, between buttresses at its corners.)
+      if(great){
+        for(let k=0;k<stages;k++)for(const x of [-.36,.36])pointed(g,P,x*h,y0+height*.62*(k+.2)/stages,h*.46,height*.62/stages*.55,out,GLASS,false,4);
+        for(const x of [-1,1]){const u=x*(h-.5);face([P(u-.7,y0,.5),P(u+.7,y0,.5),P(u+.7,y0+height*.94,.5),P(u-.7,y0+height*.94,.5)],[[0,0],[1.4,0],[1.4,height*.94],[0,height*.94]],out);
+          for(const v of [-.7,.7]){const q=u+v,n:V3=[e.x*Math.sign(v),0,e.z*Math.sign(v)];face([P(q,y0,0),P(q,y0,.5),P(q,y0+height*.94,.5),P(q,y0+height*.94,0)],[[0,0],[.5,0],[.5,height*.94],[0,height*.94]],n)}}
+      }else for(let k=0;k<stages;k++)pointed(g,P,0,y0+height*.62*(k+.68)/stages,h*.32,h*.85,out,GLASS,false,4);
     }
     g.flat([V(-h,-h,height-.3),V(h,-h,height-.3),V(h,h,height-.3),V(-h,h,height-.3)],LEAD,[0,1,0]);
     // Its corners rise in pinnacles; a spire, eight-sided, from inside its parapet.
     for(const i of [-1,1])for(const j of [-1,1]){const p=V(i*(h-.25),j*(h-.25),0);prism(g,p[0],p[2],y0+height-.3,Math.min(3.2,h*.75),.26,.03,TRACERY,4)}
+    if(lantern){
+      // Eight sides, each with a tall opening the light comes through, a course round its head and a pinnacle at every corner.
+      const r=h*.74,flat=r*Math.cos(Math.PI/8),wide=r*Math.sin(Math.PI/8);
+      prism(g,c.x,c.z,y0+height-.3,lantern,r,r*.97,COLOURS.ashlar,8);
+      prism(g,c.x,c.z,y0+height+lantern-.9,.35,r*1.03,r*1.03,TRACERY,8);
+      for(let i=0;i<8;i++){
+        const t=(i+.5)*Math.PI/4,d={x:Math.cos(t),z:Math.sin(t)},k=i*Math.PI/4;
+        pointed(g,(u,y,off)=>[c.x+d.x*(flat+off)-d.z*u,y,c.z+d.z*(flat+off)+d.x*u],0,y0+height+lantern*.12,wide*1.1,lantern*.6,[d.x,0,d.z],LOUVRE,false,4);
+        prism(g,c.x+Math.cos(k)*r,c.z+Math.sin(k)*r,y0+height+lantern-.6,2.4,.24,.03,TRACERY,4);
+      }
+    }
     if(spire>0)prism(g,c.x,c.z,y0+height-.3,spire,h*.92,.05,[.7,.67,.6],8);
   }
   if(plan.dome){

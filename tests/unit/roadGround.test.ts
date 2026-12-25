@@ -1,10 +1,11 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,schoolFrontages,triangleFinder,zigzagMarks} from '../../src/world/junctionControls';
+import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,schoolFrontages,zigzagMarks} from '../../src/world/junctionControls';
+import {RoadPaint,overlaps} from '../../src/world/roadPaint';
 import {kerbCorners} from '../../src/world/kerbCorners';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
-import {insidePolygon,onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
 import {layoutSignage} from '../../src/world/signage';
 import {layoutStreetscape} from '../../src/world/streetscape';
@@ -195,6 +196,16 @@ describe('small roundabouts, and roads through big ones',()=>{
       expect(on,i.id).toEqual([]);
     }
   });
+  it('a narrow strip between two carriageways is level with the road where people cross (Newton Abbot, the station)',async()=>{
+    const l=await place('newton-abbot-route-1'),ground=new RoadGround(l);let strips=0;
+    for(const c of l.crossings.filter(c=>c.id==='zebra-9237618353'||c.id==='zebra-148518050')){
+      const road=l.roads.find(r=>r.id===c.roadId)!,p=pointAtAlong(road,c.along),off=roadHalfWidth(road)+.08,at=(on:number)=>({x:p.x-p.direction.z*off+p.direction.x*on,z:p.z+p.direction.x*off+p.direction.z*on});
+      const over=(q:Vec2)=>ground.of(road).patches.filter(s=>insidePolygon(q,s.ring)).map(s=>s.part);
+      for(const on of [-1.5,0,1.5])expect([...new Set(over(at(on)))],c.id).toEqual(['tarmac']);
+      strips+=[-7,7].filter(on=>over(at(on)).includes('kerb')).length;
+    }
+    expect(strips).toBeGreaterThan(0);
+  });
   it('a mini-roundabout has its pavement and kerb all round, open where its roads come in (Basildon)',async()=>{
     const l=await place('basildon-route-1'),ground=new RoadGround(l);
     expect(l.junctions.length).toBeGreaterThan(2);
@@ -261,16 +272,18 @@ describe('markings at junctions',()=>{
     expect(met.length/mouths.length).toBeGreaterThan(.9);
   });
   it('a middle line is kept out of the triangles (Swindon, Sparcells)',async()=>{
-    const l=await place('swindon-route-2'),mouths=junctionMouths(l),through=triangleFinder(l,mouths);
-    const [apex,a,b]=mouths.flatMap(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0?mouthTriangles(l,m):[])[0]!,base={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
-    expect(through(apex,base)).toBe(true);
-    expect(through({x:apex.x+(apex.x-base.x),z:apex.z+(apex.z-base.z)},{x:apex.x+2*(apex.x-base.x),z:apex.z+2*(apex.z-base.z)})).toBe(false);
+    const l=await place('swindon-route-2'),paint=new RoadPaint(l),triangles=paint.markings.filter(m=>m.kind==='triangle'),lines=l.roads.map(r=>paint.laneLines(r));
+    expect(triangles.length).toBeGreaterThan(20);
+    expect(overlaps([...triangles,...lines])).toEqual([]);
   });
   it('a school\'s yellow zig-zags are not painted over a zebra\'s white ones (Aberdeen South 2, Charleston Road)',async()=>{
     const l=await place('aberdeen-south-cove-route-2'),fronts=schoolFrontages(l),over=fronts.filter(f=>l.crossings.some(c=>c.roadId===f.road.id&&Math.abs(c.along-f.along)<f.length/2));
     expect(over.length).toBeGreaterThan(0);
-    for(const f of over)expect(f.bare,f.id).toBe(true);
-    expect(schoolFrontages({...l,crossings:[]}).some(f=>f.bare)).toBe(false);
+    const paint=new RoadPaint(l).markings,yellow=(id:string)=>paint.filter(m=>m.id===`${id}-zigzag`||m.id===`${id}-words`);
+    expect(overlaps(paint).filter(o=>[o.over,o.under].some(m=>m.kind==='school'||m.words?.text==='SCHOOL KEEP CLEAR')).map(o=>o.over.id)).toEqual([]);
+    // (Left where there is room for them.)
+    const clear=new RoadPaint({...l,crossings:[]}).markings;
+    for(const f of over)expect(yellow(f.id).flatMap(m=>m.strokes).length,f.id).toBeLessThan(clear.find(m=>m.id===`${f.id}-zigzag`)!.strokes.length);
   });
   it('a give way triangle is not painted over a zebra just before the line (Hendon 2, the Grahame Park Way roundabout)',async()=>{
     const l=await place('hendon-london-route-2'),mouths=junctionMouths(l).filter(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0);let near=0;

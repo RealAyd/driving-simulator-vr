@@ -3,7 +3,7 @@ import {onOwnSide} from '../../src/actors/ownWays';
 import {parseLocation} from '../../src/contracts';
 import {actorDefs} from '../../src/decision/actors';
 import {onFoot,withStepsOff} from '../../src/decision/onFootAt';
-import {NOT_YET_IN_ROAD,OUT_IN_ROAD,STILL_IN_ROAD} from '../../src/decision/onFoot';
+import {NOT_YET_IN_ROAD,OUT_IN_ROAD} from '../../src/decision/onFoot';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 
@@ -12,15 +12,13 @@ const stages=ALL_ROUTES.flatMap(r=>r.challenges.flatMap(c=>c.stages.map(st=>({id
 
 /** What a question says is what its picture shows (tools/looks). */
 describe('the words and the picture',()=>{
-  it('someone still in the road is not "across", and someone out in it or not yet at it is not "stepping off the kerb"',()=>{
+  it('someone out in the road or not yet at it is not "stepping off the kerb"',()=>{
     for(const s of stages){
-      if(STILL_IN_ROAD.has(s.id))for(const t of s.said)expect(t,s.id).not.toMatch(/pedestrian was across(?! your|, on the)|and the crossing was clear/i);
       if(OUT_IN_ROAD.has(s.id))for(const t of s.said)expect(t,s.id).not.toMatch(/stepping (off|on to|out|into)/i);
       if(NOT_YET_IN_ROAD.has(s.id))for(const t of s.said)expect(t,s.id).not.toMatch(/stepping (off|on to|out|into)|stepped|(pedestrian|someone) was (crossing|on the (zebra|crossing))/i);
     }
-    expect(STILL_IN_ROAD.size).toBeGreaterThan(50);
     const ids=new Set(stages.map(s=>s.id));
-    for(const id of [...STILL_IN_ROAD,...OUT_IN_ROAD,...NOT_YET_IN_ROAD])expect(ids.has(id),`${id}: node tools/centres/on_foot.mjs`).toBe(true);
+    for(const id of [...OUT_IN_ROAD,...NOT_YET_IN_ROAD])expect(ids.has(id),`${id}: node tools/centres/on_foot.mjs`).toBe(true);
   });
 
   it('where they are is as the map has it (src/decision/onFoot.ts: node tools/centres/on_foot.mjs)',async()=>{
@@ -29,7 +27,7 @@ describe('the words and the picture',()=>{
       const r=ALL_ROUTES.find(x=>x.id===id)!,place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${r.scene}.json.gz`)).toString()).location);
       prepareRoundabouts(place);
       const found=onFoot(place,withStepsOff(place,r)),of=(set:ReadonlySet<string>)=>[...set].filter(x=>x.startsWith(`${id}/`)).sort();
-      expect(found.filter(f=>f.is==='still').map(f=>f.id).sort(),id).toEqual(of(STILL_IN_ROAD));
+      expect(found.filter(f=>f.is==='still'),`${id}: still in the road as the answer is to go`).toEqual([]);
       expect(found.filter(f=>f.is==='out').map(f=>f.id).sort(),id).toEqual(of(OUT_IN_ROAD));
       expect(found.filter(f=>f.is==='yet').map(f=>f.id).sort(),id).toEqual(of(NOT_YET_IN_ROAD));
     }

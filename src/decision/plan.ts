@@ -3,7 +3,7 @@ import {RoadNetwork} from '../test/route';
 import {routeLanePath} from '../test/routePath';
 import {surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
-import {leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
+import {leaveSignal,onRing,pointAt,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
 import {inLane,VEHICLE} from './inLane';
@@ -25,9 +25,13 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
 
 /** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it crosses on to the
  * ring's carriageway; `left`, from where it signals left to leave (just past the exit before its own; absent leaving
- * by the first exit, signalled on the approach); `off`, where it is off the ring. */
-export function ringWays(place:Location,path:readonly Vec2[]):Array<{on:number;off:number;left?:number}>{
-  const rings=drivingView(place).junctions.map(j=>ringLanes(j)).filter(r=>!!r),out:Array<{on:number;off:number;left?:number}>=[];
+ * by the first exit, signalled on the approach); `off`, where it is off the ring; `from`, the place on the ring where whoever
+ * comes round from the right would be, a little before the car's way in. */
+export interface RingWay{on:number;off:number;left?:number;from?:Vec2}
+/** How far back round the ring `from` is (metres, and no more than this share of it). */
+const ROUND_BACK=18,ROUND_SHARE=.3;
+export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
+  const rings=drivingView(place).junctions.map(j=>ringLanes(j)).filter(r=>!!r),out:RingWay[]=[];
   if(!rings.length)return out;
   const s=[0];
   for(let i=1;i<path.length;i++)s.push(s[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
@@ -42,7 +46,8 @@ export function ringWays(place:Location,path:readonly Vec2[]):Array<{on:number;o
       let j=i;while(j>0&&s[i]!-s[j]!<8&&outside(path[j]!)<0)j--;
       const a=outside(path[j]!),b=j<path.length-1?outside(path[j+1]!):a;
       const edge=a>0&&b<a?s[j]!+(s[j+1]!-s[j]!)*Math.min(1,a/(a-b)):s[i]!;
-      out.push({on:edge,off:s[k]!,...leave?{left:s[leave.from]!}:{}});
+      const {x,z}=pointAt(r,project(r,path[i]!).along-Math.min(ROUND_BACK,r.length*ROUND_SHARE),0);
+      out.push({on:edge,off:s[k]!,from:{x,z},...leave?{left:s[leave.from]!}:{}});
     }
     i=k;
   }

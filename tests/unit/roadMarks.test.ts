@@ -1,28 +1,25 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Vec2} from '../../src/contracts';
 import {junctionMouths} from '../../src/world/junctionControls';
-import {PAINT,roadMarks} from '../../src/world/mouthMarks';
+import {RoadPaint} from '../../src/world/roadPaint';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {oneStopLine} from '../../src/world/signalLines';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 const off=(p:Vec2,a:Vec2,b:Vec2)=>{const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));return Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)};
 
-/** Give way lines, triangles and zig-zags of different roads, none painted over another (mouthMarks.ts). */
+/** Give way lines, triangles and zig-zags of different roads, none painted over another (roadPaint.ts). */
 describe('road markings',()=>{
   it.each(['abergavenny-route-1','carmarthen-route-1','newton-abbot-route-1','aylesbury-route-1'])('%s: none runs over the next road\'s, and every line is still there',async id=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
     const l=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${id}.json.gz`)).toString()).location);
     prepareRoundabouts(l);oneStopLine(l);
-    const mouths=junctionMouths(l),marks=roadMarks(l,mouths),strokes:Array<{by:string;level:number;a:Vec2;b:Vec2;half:number}>=[];
-    for(const m of mouths){
-      if(m.edge?.length===0){expect(marks.mouths.has(m)).toBe(false);continue}
-      const own=marks.mouths.get(m)!;
-      expect(own.lines.length,m.id).toBeGreaterThan(0);
-      for(const [a,b] of own.lines)strokes.push({by:m.id,level:m.road.level,a,b,half:(m.kind==='stop'?PAINT.stop:PAINT.giveWay)/2});
-      for(const [p,q,r] of own.triangles)for(const [a,b] of [[p,q],[p,r],[q,r]] as const)strokes.push({by:m.id,level:m.road.level,a,b,half:PAINT.triangle/2});
+    const marks=new RoadPaint(l).markings,strokes:Array<{by:string;level:number;a:Vec2;b:Vec2;half:number}>=[];
+    for(const m of junctionMouths(l)){
+      const own=marks.find(q=>q.id===`${m.id}-line`);
+      if(m.edge?.length===0)expect(own).toBeUndefined();else expect(own?.strokes.length??0,m.id).toBeGreaterThan(0);
     }
-    for(const [key,list] of marks.zigzags)for(const z of list)strokes.push({by:key.split('|')[0]!,level:l.roads.find(r=>r.id===l.crossings.find(c=>c.id===key.split('|')[0])!.roadId)!.level,a:z.a,b:z.b,half:PAINT.zigzag/2});
+    for(const m of marks)if(/^(line|triangle|zigzag)$/.test(m.kind))for(const {a,b,width} of m.strokes)strokes.push({by:m.id.replace(/-(line|triangle-\d+|zigzag--?1)$/,''),level:m.level,a,b,half:width/2});
     const over:string[]=[];
     strokes.forEach((s,i)=>{for(const t of strokes.slice(i+1)){
       if(t.by===s.by||t.level!==s.level||Math.hypot(t.a.x-s.a.x,t.a.z-s.a.z)>8)continue;
