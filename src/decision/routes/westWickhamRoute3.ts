@@ -580,7 +580,7 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Look into Wickham Court Road and at the crossings for anyone late through the lights before you turn.'}},
+              message:'Green means go only if the way is clear. Look into Wickham Court Road for anyone late through the lights before you turn.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
               message:'The lights were green and the way into Wickham Court Road was clear: this was the time to go.'}}
           ],

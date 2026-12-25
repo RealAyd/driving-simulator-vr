@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Haydon Road roundabout, in the right-hand lane.'}},
   // (At the line: the planting on the island hides the traffic coming round from Arncott Way until there.)
   'brunel-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-398.2,225.5)},when:{actor:'arncott-car',at:p(-414.4,202)},frame:{yaw:-50,pitch:40,shift:-4},
-    state:'At the give way line of the Brunel Road roundabout, in the right-hand lane.'}}
+    state:'At the give way line of the Brunel Road roundabout.'}}
 };
 
 export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({

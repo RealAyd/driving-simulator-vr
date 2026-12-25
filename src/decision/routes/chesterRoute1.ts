@@ -110,7 +110,7 @@ export const CHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'The end of Chester Gates, left at the lights on to Dunkirk Way',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-38.5,-12.4),
+      instructAt:p(-6.5,19.2),
       starts:[],
       lights:p(-77.43,-50.91),lightsAll:true,
       endAt:p(-103.8,-30.1),
