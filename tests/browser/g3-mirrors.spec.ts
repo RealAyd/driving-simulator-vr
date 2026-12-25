@@ -18,9 +18,10 @@ async function count(page:Page,rect:Rect,colour:'purple'|'yellow'){
     const ctx=c.getContext('2d')!;ctx.drawImage(img,0,0);
     const px=ctx.getImageData(0,0,c.width,c.height).data;
     let n=0,sx=0;
+    // (Yellow: the side in shade too, not the brown of a fence.)
     for(let i=0;i<px.length;i+=4){
       const r=px[i]!,g=px[i+1]!,b=px[i+2]!;
-      if(colour==="purple"?r>90&&b>150&&g<90:r>140&&g>110&&b<80&&r>=g){n++;sx+=(i/4)%c.width}
+      if(colour==="purple"?r>90&&b>150&&g<90:r>115&&g>.75*r&&g<=r&&b<80&&r-b>70){n++;sx+=(i/4)%c.width}
     }
     return {n,x:n?sx/n/c.width:NaN};
   },[png,colour] as const);
