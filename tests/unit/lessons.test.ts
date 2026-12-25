@@ -214,3 +214,17 @@ describe('a manoeuvre on its own (Learn › Manoeuvres)',()=>{
     expect(said.at(-1)).toMatch(/^At the end of the road|^Take the|^At the|turn/);
   });
 });
+
+describe('a crossing with lights ahead',()=>{
+  it('is spoken of where its lights face the learner, not on the way out of a junction, where none do',()=>{
+    const l=structuredClone(goodmayes),road=l.roads.find(r=>!r.oneway&&r.centreline.length>1&&net.length(r)>150)!;
+    l.crossings=[{id:'c',roadId:road.id,along:90,kind:'signal',width:3,giveWayOffset:1.5,zigzagMarks:0}];
+    const p=pointAtAlong(road,55),on=pointAtAlong(road,86),heading=Math.atan2(p.direction.x,-p.direction.z),said=(facing:boolean)=>{
+      const out:string[]=[],stop:LiveStop={id:'s',group:'g',road,along:86,dir:facing?1:-1,line:true,x:on.x,z:on.z,heading:facing?heading:heading+Math.PI,lane:{x:on.x,z:on.z},state:'green'};
+      const i=new Instructor({location:l,lesson:lesson('crossings'),events:new EventLog(()=>0),now:()=>0,learner:()=>({x:p.x,z:p.z,heading,speed:8,indicator:'off'}),traffic:()=>[],signals:()=>[stop],parked:[],say:t=>out.push(t)});
+      i.reset();i.fixedUpdate(1/60);return out;
+    };
+    expect(said(true)).toEqual(['Crossing with lights ahead: be ready to stop.']);
+    expect(said(false)).toEqual([]);
+  });
+});

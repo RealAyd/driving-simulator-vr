@@ -37,6 +37,9 @@ const BEHIND=.05;
 const RESERVATION={kerb:.15,grass:.6,overlap:.12} as const;
 /** The kerb round a traffic island's grass lies this far above it (metres), and an island is laid in squares this big. */
 const ABOVE=.004,SQUARE=8;
+/** A scrap no bigger than this (square metres) with road all round, looked for this far out from its edges, is road (its ends, narrower than
+ * NARROW, may touch the next scrap); and a kerb with road again THIN behind it is none (metres). */
+const LOOSE=.3,AROUND=.05,THIN=.12,NARROW=.25;
 const CELL=16;
 /** A road runs on as others, all of them this near straight ahead (radians). */
 const ONWARD=1;
@@ -414,9 +417,28 @@ export class RoadGround{
     return false;
   }
 
+  /** Whether a place is on a carriageway. */
+  private bare(x:number,z:number):boolean{return this.over(x-.001-TOUCH,x+.001+TOUCH,z-.001-TOUCH,z+.001+TOUCH).some(t=>t.ring.every((a,i)=>cross(a,t.ring[(i+1)%t.ring.length]!,{x,z})>=0))}
+  /** Whether a scrap cut off a pavement (or a verge) has road on every side: it is no island, and lies in the road. */
+  private loose(ring:readonly Vec2[]):boolean{
+    if(area(ring)>LOOSE)return false;
+    const edges=ring.map((a,i)=>{const b=ring[(i+1)%ring.length]!;return {a,b,l:Math.hypot(b.x-a.x,b.z-a.z)}}).filter(e=>e.l>.01),long=edges.filter(e=>e.l>=NARROW);
+    // (Not its narrow ends: a thin strip in pieces, or the tip of a pavement drawn out along a road.)
+    return (long.length?long:edges).every(({a,b,l})=>{
+      const o={x:(b.z-a.z)/l*AROUND,z:-(b.x-a.x)/l*AROUND};
+      return [.02,.25,.5,.75,.98].every(t=>this.bare(a.x+(b.x-a.x)*t+o.x,a.z+(b.z-a.z)*t+o.z));
+    });
+  }
+  /** Whether what a kerb stands before is thinner than THIN all along, with road behind it again; or is only the tip of such a strip,
+   * with road on both sides of it. */
+  private thin({a,b,out}:KerbFace):boolean{
+    const x=b.x-a.x,z=b.z-a.z,l=Math.hypot(x,z)||1,road=(t:number,back:number)=>this.bare(a.x+x*t-out.x*back,a.z+z*t-out.z*back);
+    return [.1,.5,.9].every(t=>road(t,THIN))||l<NARROW&&road(-AROUND/l,AROUND)&&road(1+AROUND/l,AROUND);
+  }
+
   of(road:Road,here:((x:number,z:number)=>boolean)|null=null,longest=Infinity):GroundPieces{
     const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],y=road.surfaceHeight,top=y+road.kerbHeight;
-    const lay=(part:GroundPart,ring:Vec2[])=>{for(const r of this.clear(ring,{islands:true,between:true}))patches.push({part,ring:r,y:top})};
+    const lay=(part:GroundPart,ring:Vec2[])=>{for(const r of this.clear(ring,{islands:true,between:true}))patches.push(this.loose(r)?{part:'tarmac',ring:r,y}:{part,ring:r,y:top})};
     const most=Math.min(longest,road.pavementProfile?.length?PIECE_VARYING:PIECE);
     for(const s of this.pieces.get(road)??[]){
       const n=Math.ceil(s.length/most);
@@ -438,15 +460,15 @@ export class RoadGround{
             i0=o0;i1=o1;
           });
           const out={x:s.uz*side,z:-s.ux*side};
-          for(const [a,b] of this.kerb(at(t0,side*s.half),at(t1,side*s.half),out))kerbs.push({a,b,out,y0:y,y1:top});
+          for(const [a,b] of this.kerb(at(t0,side*s.half),at(t1,side*s.half),out)){const k={a,b,out,y0:y,y1:top};if(!this.thin(k))kerbs.push(k)}
         }
       }
     }
     for(const j of this.joints.get(road)??[]){
       if(here&&!here(j.at.x,j.at.z))continue;
       if(j.tarmac.length)for(const ring of this.toKerb(j.tarmac,road,true))patches.push({part:'tarmac',ring,y});
-      for(const p of j.parts)if(p.part==='tarmac')for(const ring of this.toKerb(p.ring,road,true))patches.push({...p,ring});else for(const ring of this.clear(p.ring,{islands:true,between:!j.island}))patches.push({...p,ring});
-      for(const k of j.kerbs)for(const [a,b] of this.kerb(k.a,k.b,k.out))kerbs.push({...k,a,b});
+      for(const p of j.parts)if(p.part==='tarmac')for(const ring of this.toKerb(p.ring,road,true))patches.push({...p,ring});else for(const ring of this.clear(p.ring,{islands:true,between:!j.island}))patches.push(this.loose(ring)?{part:'tarmac',ring,y}:{...p,ring});
+      for(const k of j.kerbs)for(const [a,b] of this.kerb(k.a,k.b,k.out))if(!this.thin({...k,a,b}))kerbs.push({...k,a,b});
     }
     for(const k of kerbs)patches.push(...this.edging(k));
     return {patches,kerbs};

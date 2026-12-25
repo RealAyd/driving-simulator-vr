@@ -438,7 +438,7 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'the A5, right into Gortrush Industrial Estate',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(159.1,-241.8),
+      instructAt:p(157.1,-256.7),
       starts:[{actor:'gortrush-turn-car',at:p(160.3,-232.9),delay:0}],
       endAt:p(142.3,-163.4),
       quiet:[{x:168,z:-184,radius:14},{x:174,z:-144,radius:22},{x:160,z:-233,radius:16}],

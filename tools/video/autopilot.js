@@ -33,4 +33,8 @@
   // The last thing the app does as it stops for a question is set a 700 ms timer: answered there and then.
   clock.onTimer=ms=>{if(pilot.on&&!answering&&ms===700&&window.__drivingPractice?.decision()?.state==='paused')pilot.answer()};
   Object.defineProperty(window,'__pilot',{value:pilot});
+  // (The app asks for a phone held upright to be turned, and holds the drive until it is. Not here: pictures and films are taken
+  // either way up.)
+  const media=window.matchMedia.bind(window);
+  window.matchMedia=q=>media(/portrait.*coarse/.test(q)?'not all':q);
 })();

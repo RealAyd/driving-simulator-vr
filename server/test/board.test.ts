@@ -37,6 +37,9 @@ describe('leaderboards: names, centres, weeks, points',()=>{
     expect(weekStart(new Date('2026-07-15T12:00:00Z')).toISOString()).toBe('2026-07-12T23:00:00.000Z');
     // The same Monday however many milliseconds into a second it is asked.
     expect(weekStart(new Date('2026-11-19T15:00:00.490Z')).toISOString()).toBe('2026-11-16T00:00:00.000Z');
+    // The Sundays the clocks change (October back, March forward) belong to the Monday before them.
+    expect(weekStart(new Date('2026-10-25T15:00:00Z')).toISOString()).toBe('2026-10-18T23:00:00.000Z');
+    expect(weekStart(new Date('2027-03-28T15:00:00Z')).toISOString()).toBe('2027-03-22T00:00:00.000Z');
   });
   it('points: 10 for a finished test, 20 more for a pass, one off per driving fault; implausible results do not count',()=>{
     expect(pointsOf(mock('a',10,true,4))).toBe(26);
