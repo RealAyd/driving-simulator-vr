@@ -254,6 +254,10 @@ describe('road users a question is about',()=>{
     expect(r.asked).toBe(true);
     expect(r.t,'the first question waits for it').toBeGreaterThan(17);
     expect(off,'set going').toBe(0);
+    // (On its way already, as the car behind at a pull-up is: the first question does not wait for one that only drives off. Morden 2,
+    // Churston Drive.)
+    const away=(started:boolean)=>drive(route,line(at(0),at(-400),40),{cyclist:{...cyclist,started,present:started}},go.id,60,()=>[{id:'traffic-1',x:0,z:-122,heading:0,speed:5,halfWidth:.9,halfLength:2.2,why:''}]).t;
+    expect(away(false)-away(true)).toBeGreaterThan(5);
   });
 
   it('one waiting short of a junction kept clear with the car stood behind it is waved on (Gillingham 2, Twydall Lane: each waited for the other, 25 s)',()=>{

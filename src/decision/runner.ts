@@ -1074,7 +1074,7 @@ export class DecisionRunner{
     // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
-    if(pause.kind==='stop'&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when))){this.clearing+=1/60;return}
+    if(pause.kind==='stop'&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when||this.nextComing(c)))){this.clearing+=1/60;return}
     if(pause.kind==='stop'&&go&&this.clearing<CLEARING_LONG&&this.longAcross(c,!!place.when)){this.clearing+=1/60;return}
     this.clearing=0;
     this.phase='paused';
@@ -1199,6 +1199,12 @@ export class DecisionRunner{
   private sameStand(c:ChallengeDef,next:ChallengeDef,id:string):boolean{
     const here=c.place[this.stage]?.pause,then=this.momentOf(next,id)?.place.pause;
     return here?.kind==='stop'&&then?.kind==='stop'&&Math.abs(this.s(here.at)-this.s(then.at))<AT_LINE;
+  }
+  /** Whether one the next question is about, asked where the car stands now, is on its way already: this one is not kept for traffic
+   * that only drives off, or that one has gone by (Morden 2, Churston Drive: 14 m past, the car just behind at the pull-up). */
+  private nextComing(c:ChallengeDef):boolean{
+    const next=this.route.challenges[this.route.challenges.indexOf(c)+1];
+    return this.only===null&&!!next&&next.starts.some(st=>this.scene.actor(st.actor)?.started&&this.sameStand(c,next,st.actor));
   }
   /** The moment a road user is set going for: the first that waits for it, in the challenge that starts it or the next. */
   private momentOf(c:ChallengeDef,id:string):{place:StagePlace;next:boolean}|null{
