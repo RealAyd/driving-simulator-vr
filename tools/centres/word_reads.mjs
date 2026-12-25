@@ -44,7 +44,8 @@ export function misfits({s,q,who,on,foot,roadNames,loop=false}){
         else if(to<-.5&&v.far>8)flag('coming',`the ${main.name} goes away from the car, ${r0(v.far)} m off`);
         else if(v.far/main.speed>8&&/close/.test(own))flag('coming',`"close": the ${main.name} is ${r0(v.far)} m off at ${main.speed} m/s`);
       }
-      if(s.safe==='go'&&!q.gone&&/had (?:gone|passed|turned)/.test(own)&&to>.7&&v.far>6&&main.speed>.5)flag('gone',`the ${main.name} is still coming, ${r0(v.far)} m off`);
+      // (Just clear of the car's way, it may still face it.)
+      if(s.safe==='go'&&(!q.gone||v.far>14)&&/had (?:gone|passed|turned)/.test(own)&&to>.7&&v.far>6&&main.speed>.5)flag('gone',`the ${main.name} is still coming, ${r0(v.far)} m off`);
       if(/\bwait(?:s|ing)\b/.test(own.replace(/(?:behind|while) .*$/,''))&&/car waits|car waiting/.test(own)&&main.speed>1)flag('coming',`"waiting": the ${main.name} goes at ${main.speed} m/s`);
       if(/towards you|other way|opposite/.test(own)&&s.safe==='wait'&&Math.abs(v.bearing)>75)flag('side',`"towards you": it is ${r0(Math.abs(v.bearing))} degrees to the ${v.bearing>0?'right':'left'}`);
     }else if(foot){
@@ -81,7 +82,7 @@ export function misfits({s,q,who,on,foot,roadNames,loop=false}){
   }
   // The car's own road, and whether it moves.
   const own1=/^(?:On|Waiting on|Stopped at the kerb on|At the end of|Still at the end of) (.+?)(?=, | to turn|\.|$| at the| past)/.exec(state)?.[1];
-  if(own1&&/^[A-Z]/.test(own1)&&on.length&&!on.some(n=>n===plain(own1)||n.includes(plain(own1))||plain(own1).includes(n)))flag('on',`"${own1}": the car is on ${on.join(', ')}${roadNames.has(plain(own1))?'':' (no road of that name here)'}`);
+  if(own1&&/^[A-Z]/.test(own1)&&on.length&&!on.map(plain).some(n=>n===plain(own1)||n.includes(plain(own1))||plain(own1).includes(n)))flag('on',`"${own1}": the car is on ${on.join(', ')}${roadNames.has(plain(own1))?'':' (no road of that name here)'}`);
   if(/^(?:Stopped|Still|Waiting)/.test(state)&&car.speed>.5)flag('still',`"${state.split(' ')[0]}": the car goes at ${car.speed} m/s`);
   if(/^Approaching|^Coming up/.test(state)&&car.speed<.3)flag('still',`"${state.split(' ')[0]}": the car stands still`);
   if(/short of where the pedestrian crossed/.test(state)&&foot&&foot.meets!==null&&(foot.meets<2||foot.meets>40))flag('foot',`"short of where the pedestrian crossed": the car is ${foot.meets<0?`${(-foot.meets).toFixed(0)} m past it`:`${foot.meets.toFixed(0)} m from it`}`);
