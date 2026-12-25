@@ -367,6 +367,8 @@ const ON_IT=7.5,COMES_BY=3;
 const MAKE_ROOM=4;
 /** One turning right that has set off waits after all for whoever comes on at this speed or more (m/s). */
 const COMING_ON=2;
+/** One turning in waits for one coming out of there this near its end (m), and this long (s). */
+const IN_MOUTH=20,MOUTH_WAIT=20;
 /** A car with no way on chosen looks for one again this far before the end of its road (metres). */
 const TURN_ROOM=14;
 /** It backs at least this far (metres): less, and the next one of a ring is in the same place again. */
@@ -1929,6 +1931,7 @@ export class Traffic implements SimModule{
         }
         // Across the road ahead (turning in or out of a side road): stop for it if it is moving, or if it is waiting
         // and has the turn first (two cars waiting for each other take turns, by their order), or is right in front.
+        else if(this.turnsClearOf(d,o))continue;
         else if(facing>=-.5){
           const dx=op.x-pos.x,dz=op.z-pos.z,close=Math.hypot(dx,dz)<car.halfLength+o.car.halfLength+1;
           const first=this.drivers.indexOf(o)<i;
@@ -2392,6 +2395,12 @@ export class Traffic implements SimModule{
           if(toEdge<8&&!(edged&&toEdge<-.5)){target=Math.min(target,Math.max(0,(toEdge-.5)*.6));if(toEdge<2)why='junction busy'}
         }
         else if(busy&&remaining<7&&!mouth&&!onward&&!d.waved){target=0;why='junction busy'}
+        // Turning in where one coming out stands in the way: it waits in its own lane, barely into the turn. (It set off, and stood half in,
+        // across the learner's lane: Herne Bay 1, Gorse Lane.)
+        if(!mouth&&!node?.junction&&Math.abs(turnOn)>SIGNAL_TURN&&!d.waved&&!d.slip&&d.waited<MOUTH_WAIT){
+          const turn=this.bendOf(d),short=turn?remaining-turn.before*.6-.3:0,by=turn&&short>car.speed*car.speed/(2*BRAKE)?this.comingOut(d,turn,d.upcoming!):null;
+          if(by){target=Math.min(target,short*.6);if(short<4)why=`waiting for ${by.car.id}`}
+        }
       }
       // A dead end (a cul-de-sac, or the edge of the area): stop short of it, pulled in and parked, and go only once the
       // learner cannot see (below).
@@ -3237,6 +3246,25 @@ export class Traffic implements SimModule{
     // (Careful: wherever the learner comes from towards the mouth, not only along the main road as mapped: a split
     // carriageway's other half joins it there.)
     return (!!this.options.careful||on(lp))&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
+  }
+
+  /** One coming out of the road this car turns into that it would drive into there, on its way round. */
+  private comingOut(d:Driver,turn:Bend,into:Leg):Driver|null{
+    const out=this.drivers.filter(o=>o!==d&&o.car.visible&&!o.car.parked&&o.leg.road===into.road&&o.leg.dir!==into.dir&&o.leg.lengths.at(-1)!-o.s<IN_MOUTH);
+    if(!out.length)return null;
+    const gone=this.into(d,turn),from=d.s+Math.max(0,-gone),to=d.s+turn.before+turn.middle+turn.after-gone+d.car.halfLength,{halfWidth,halfLength}=d.car,beside=d.lat-laneOn(d.leg,d.s);
+    for(let s=from,was=this.onWay(d,s,beside);s<to;s++){
+      const p=this.onWay(d,s+1,beside),heading=headingFromDirection({x:p.x-was.x,z:p.z-was.z}),me={id:d.car.id,cx:p.x,cz:p.z,heading,halfW:halfWidth+.2,halfD:halfLength};
+      const by=out.find(({car:o})=>boxesOverlap(me,{id:o.id,cx:o.pose.position.x,cz:o.pose.position.z,heading:o.pose.heading,halfW:o.halfWidth,halfD:o.halfLength}));
+      if(by)return by;
+      was=p;
+    }
+    return null;
+  }
+  /** Whether a car turning into a road goes clear of one that stands there, coming out: its nose points at that one half way round. */
+  private turnsClearOf(d:Driver,o:Driver):boolean{
+    const turn=o.car.speed<.3?this.bending(d):null,into=turn?d.bend!.to:null;
+    return !!into&&o.leg.road===into.road&&o.leg.dir!==into.dir&&this.comingOut(d,turn!,into)===null;
   }
 
   /** Oncoming traffic (or the learner) that makes turning right off the main road unsafe now. */
