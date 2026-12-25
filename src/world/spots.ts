@@ -36,6 +36,12 @@ export class Boxes<T extends Box>{
     for(const n of this.cells.get(Math.floor(x/this.cell)*65537+Math.floor(z/this.cell))??[]){const b=this.all[n]!;if(x>=b.x0&&x<=b.x1&&z>=b.z0&&z<=b.z1)out.push(b)}
     return out;
   }
+  /** Whether any may be there. */
+  any(box:Box):boolean{
+    for(let i=Math.floor(box.x0/this.cell);i<=Math.floor(box.x1/this.cell);i++)for(let j=Math.floor(box.z0/this.cell);j<=Math.floor(box.z1/this.cell);j++)
+      for(const n of this.cells.get(i*65537+j)??[]){const b=this.all[n]!;if(box.x1>=b.x0&&box.x0<=b.x1&&box.z1>=b.z0&&box.z0<=b.z1)return true}
+    return false;
+  }
   over(box:Box):T[]{
     const found=new Set<number>();
     this.each(box,k=>{for(const n of this.cells.get(k)??[]){const b=this.all[n]!;if(box.x1>=b.x0&&box.x0<=b.x1&&box.z1>=b.z0&&box.z0<=b.z1)found.add(n)}});

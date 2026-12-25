@@ -34,6 +34,7 @@ describe('things found by the box round them',()=>{
     for(let k=0;k<400;k++){
       const p={x:n(k*11+3)*1.2,z:n(k*5+2)*1.2},b={x0:p.x,x1:p.x+k%90,z0:p.z,z1:p.z+k%70};
       expect(by.at(p).map(q=>q.i)).toEqual(all.filter(q=>p.x>=q.x0&&p.x<=q.x1&&p.z>=q.z0&&p.z<=q.z1).map(q=>q.i));
+      expect(by.any(b)).toBe(by.over(b).length>0);
       expect(by.over(b).map(q=>q.i)).toEqual(all.filter(q=>b.x1>=q.x0&&b.x0<=q.x1&&b.z1>=q.z0&&b.z0<=q.z1).map(q=>q.i));
     }
   });

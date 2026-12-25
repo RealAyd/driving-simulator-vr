@@ -12,6 +12,7 @@ import {underDeck} from './roadBridges';
 import {dressYards} from './yards';
 import {linesAlong} from './junctionControls';
 import {distanceToOutline} from './polygons';
+import {offTheRoad} from './offTheRoad';
 import {Boxes,Spots} from './spots';
 import {all,type Steps} from './steps';
 import {knownDisplay,shopWindows,type ShopWindow} from '../assets/ukShopfronts';
@@ -196,14 +197,21 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     // (A short wall's middle falls between those.)
     return L>.05&&on(L/2);
   });
+  // (Those with no piece of a road near are on none: most of a town. A corner's kerb curves out past its roads' own.)
+  const CORNER=6,pieces=new Boxes([...location.roads.flatMap(r=>r.centreline.slice(1).map((q,i)=>{
+    const p=r.centreline[i]!,m=roadHalfWidth(r)+CORNER;
+    return {x0:Math.min(p.x,q.x)-m,x1:Math.max(p.x,q.x)+m,z0:Math.min(p.z,q.z)-m,z1:Math.max(p.z,q.z)+m};
+  })),...location.junctions.map(({position:p,radius:r})=>({x0:p.x-r,x1:p.x+r,z0:p.z-r,z1:p.z+r}))],25);
   const fronts:HomeFront[]=[],forecourt=forecourtShops(location);
   const besideTower=(ring:readonly Vec2[])=>location.buildings.some(o=>o.use==='structure'&&areaOf(o.footprint)<130&&Math.abs(o.footprint[0]!.x-ring[0]!.x)<120&&Math.abs(o.footprint[0]!.z-ring[0]!.z)<120&&o.footprint.some(p=>distanceToOutline(p,ring)<BESIDE));
   for(const b of location.buildings){
     yield;
-    if(acrossRoad(b.footprint)||intoRoad(b.footprint))continue;
-    const ring=[...b.footprint];
+    const beside=pieces.any(boxAround(b.footprint));
+    if(beside&&(acrossRoad(b.footprint)||intoRoad(b.footprint)))continue;
+    let ring=[...b.footprint];
     const first=ring[0]!,last=ring.at(-1)!;
     if(first.x===last.x&&first.z===last.z)ring.pop();
+    if(beside)ring=[...offTheRoad(location,ring)];
     const large=b.use==='shop'&&areaOf(b.footprint)>=STORE_AREA;
     const walls:TownWall[]=[],gaps:number[]=[],nearest:Array<Location['roads'][number]|undefined>=[],furthest=b.use==='residential'?HOME_GAP:b.use==='utility'?SHED_GAP:large?STORE_GAP:b.use==='shop'?SHOP_GAP:FACING_GAP,beyond=Math.max(0,furthest-HOME_GAP);
     const own=boxAround(ring),near=roadsBy.over({x0:own.x0-beyond,x1:own.x1+beyond,z0:own.z0-beyond,z1:own.z1+beyond});
