@@ -1,6 +1,7 @@
-import type {Location} from '../contracts';
-import {pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import type {Location,Road,Vec2} from '../contracts';
+import {pavementWidthAt,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,type RoadSample} from './roadGeometry';
 import {roundaboutRings} from './roundabouts';
+import {besidePlaces} from './trafficIslands';
 
 /** How far apart (centreline to centreline, metres) the two halves of a dual carriageway can be. */
 const MEDIAN_REACH=25;
@@ -20,8 +21,15 @@ export function centralReservations(location:Location):void{
   const ring=new Set(roundaboutRings(location).flatMap(g=>[...g.roads]));
   const oneway=location.roads.filter(r=>r.oneway&&!ring.has(r)&&r.centreline.length>=2);
   const length=(r:typeof oneway[number])=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
+  /** Whether a third road lies between a place on one half and the other half. */
+  const between=(p:Vec2,s:RoadSample,...halves:Road[])=>{
+    const q={x:p.x-s.direction.z*-s.lateral,z:p.z+s.direction.x*-s.lateral};
+    return [.25,.5,.75].some(t=>{const x=p.x+(q.x-p.x)*t,z=p.z+(q.z-p.z)*t;return roadsNear(location.roads,x,z).some(r=>!halves.includes(r)&&sampleRoad(r,x,z).distance<roadHalfWidth(r))});
+  };
+  const places=besidePlaces(location);
   for(const road of oneway){
     if(road.pavementWidth<=0)continue;
+    const place=places.get(road);
     const L=length(road),half=roadHalfWidth(road);
     const profile:Array<{along:number;left:number;right:number;reservation?:number}>=[];
     let any=false;
@@ -29,15 +37,23 @@ export function centralReservations(location:Location):void{
       const p=pointAtAlong(road,along);
       let gap=Infinity;
       for(const o of oneway){
-        if(o===road)continue;
+        // (Nor beside houses, a car park or a field between them.)
+        if(o===road||place?.has(p.piece))continue;
         const s=sampleRoad(o,p.x,p.z);
-        // The other way, on this one's right (both keep left, so each has the other on its right).
-        if(s.distance<MEDIAN_REACH&&s.distance>half&&s.lateral>0&&p.direction.x*s.direction.x+p.direction.z*s.direction.z<-.7)gap=Math.min(gap,s.distance-half-roadHalfWidth(o));
+        // The other way, on this one's right (both keep left, so each has the other on its right), and beside it: not
+        // past its end, nor over another road.
+        if(s.distance<MEDIAN_REACH&&s.distance>half&&s.lateral>s.distance-.05&&p.direction.x*s.direction.x+p.direction.z*s.direction.z<-.7&&!between(p,s,road,o))gap=Math.min(gap,s.distance-half-roadHalfWidth(o));
       }
       const median=gap<Infinity;
       any||=median;
       profile.push({along,left:pavementWidthAt(road,along,-1),right:median?0:pavementWidthAt(road,along,1),...(median?{reservation:Math.max(0,gap/2)}:{})});
       if(along>=L)break;
+    }
+    // (Wider than it is long, on part of the road: only another road that happens to pass.)
+    for(let i=0;i<profile.length;){
+      let j=i;while(profile[j]?.reservation!==undefined)j++;
+      if(j>i&&j-i<profile.length&&(j-i)*STEP<2*Math.max(...profile.slice(i,j).map(p=>p.reservation!)))for(let k=i;k<j;k++){profile[k]!.right=pavementWidthAt(road,profile[k]!.along,1);delete profile[k]!.reservation}
+      i=Math.max(j,i+1);
     }
     if(any)road.pavementProfile=profile;
   }

@@ -5,7 +5,7 @@ import {bayLines,baysOf} from './carParks';
 import {CellStream,type StreamRange} from './cellStream';
 import type {Sea} from './sea';
 import {mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {triangulate} from './polygons';
+import {clipToSquare,triangulate} from './polygons';
 import type {RGB} from './streetscapeMesh';
 import {waterMaterial} from './water';
 
@@ -47,22 +47,6 @@ const ON_HILLS=20;
 const LINES:RGB=[.86,.86,.84];
 /** A yard is wide open: the road's photo is laid larger there (metres) and turned, or its repeats would show. */
 const TARMAC_REPEAT=7.3;
-
-/** The part of a triangle (or any polygon with no inside corners) inside a square. */
-export function clipToSquare(ring:readonly Vec2[],x0:number,z0:number,size:number):Vec2[]{
-  let p=[...ring];
-  for(const [axis,at,keep] of [['x',x0,1],['x',x0+size,-1],['z',z0,1],['z',z0+size,-1]] as const){
-    const out:Vec2[]=[];
-    p.forEach((a,i)=>{
-      const b=p[(i+1)%p.length]!,da=(a[axis]-at)*keep,db=(b[axis]-at)*keep;
-      if(da>=0)out.push(a);
-      if(da>=0!==db>=0){const t=da/(da-db);out.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t})}
-    });
-    p=out;
-    if(p.length<3)return [];
-  }
-  return p;
-}
 
 const sum=(rings:readonly Vec2[][])=>rings.reduce((s,r)=>s+areaOf(r),0);
 

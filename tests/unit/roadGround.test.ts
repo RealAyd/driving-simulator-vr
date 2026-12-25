@@ -89,7 +89,9 @@ describe('the ground where roads meet',()=>{
         const r=c.radius+d,x=c.centre.x+(p.x-c.centre.x)*r/c.radius,z=c.centre.z+(p.z-c.centre.z)*r/c.radius;
         if(r<=0)continue;
         points++;
-        if((is('tarmac',x,z)?'carriageway':is('pavement',x,z)?'pavement':undefined)!==surfaceAt(l,x,z)?.kind)apart++;
+        // (Grass is known where it is a traffic island's; not down the middle of a road in two halves.)
+        const known=surfaceAt(l,x,z)?.kind;
+        if((is('tarmac',x,z)?'carriageway':is('pavement',x,z)?'pavement':is('grass',x,z)&&known==='island'?'island':undefined)!==known)apart++;
       }
     });
     expect(points).toBeGreaterThan(1000);
@@ -101,7 +103,7 @@ describe('the ground where roads meet',()=>{
     expect(sizes[sizes.length>>1]).toBeCloseTo(4.5,1);
     for(const c of kerbCorners(l)){
       const p=c.arc[c.arc.length>>1]!,k=Math.min(.9,.9/c.radius);
-      expect(surfaceAt(l,p.x+(c.centre.x-p.x)*k,p.z+(c.centre.z-p.z)*k)?.kind).toBe('pavement');
+      expect(surfaceAt(l,p.x+(c.centre.x-p.x)*k,p.z+(c.centre.z-p.z)*k)?.kind,`${c.at.x}, ${c.at.z}`).toMatch(/^(pavement|island)$/);
     }
   });
 
