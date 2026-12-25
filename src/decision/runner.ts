@@ -7,6 +7,7 @@ import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import type {Subject} from './framing';
+import {colourOf,type ColourName} from '../actors/colourNames';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
 import type {RingLanes} from '../world/roundaboutLanes';
@@ -258,12 +259,22 @@ const CYCLE_STOPPING_ROOM=1;
 
 type Box={x:number;z:number;heading:number;halfWidth:number;halfLength:number};
 /** Roughly how far apart two boxes are (metres; 0 or less: they touch), from each one's corners and side middles. */
-function boxGap(a:Box,b:Box):number{
-  const pts=(c:Box)=>{const fx=Math.sin(c.heading),fz=-Math.cos(c.heading),rx=-fz,rz=fx;
-    return [-1,0,1].flatMap(i=>[-1,1].map(j=>({x:c.x+fx*i*c.halfLength+rx*j*c.halfWidth,z:c.z+fz*i*c.halfLength+rz*j*c.halfWidth})))};
-  const out=(p:{x:number;z:number},c:Box)=>{const dx=p.x-c.x,dz=p.z-c.z,fx=Math.sin(c.heading),fz=-Math.cos(c.heading);
-    return Math.max(Math.abs(dx*fx+dz*fz)-c.halfLength,Math.abs(dx*fz-dz*fx)-c.halfWidth)};
-  return Math.min(...pts(a).map(p=>out(p,b)),...pts(b).map(p=>out(p,a)));
+function boxGap(a:Box,b:Box):number{return Math.min(cornersTo(a,b),cornersTo(b,a))}
+/** The nearest of a's corners and side middles to b. */
+function cornersTo(a:Box,b:Box):number{
+  const fx=Math.sin(a.heading),fz=-Math.cos(a.heading),rx=-fz,rz=fx,gx=Math.sin(b.heading),gz=-Math.cos(b.heading);
+  let least=Infinity;
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j+=2){
+    const dx=a.x+fx*i*a.halfLength+rx*j*a.halfWidth-b.x,dz=a.z+fz*i*a.halfLength+rz*j*a.halfWidth-b.z;
+    least=Math.min(least,Math.max(Math.abs(dx*gx+dz*gz)-b.halfLength,Math.abs(dx*gz-dz*gx)-b.halfWidth));
+  }
+  return least;
+}
+/** Whether two boxes are nearer than `than` metres. (Most are streets apart: seen from their middles, without their corners.) */
+export function nearer(a:Box,b:Box,than:number):boolean{
+  const apart=Math.hypot(a.x-b.x,a.z-b.z),ra=a.halfLength+a.halfWidth,rb=b.halfLength+b.halfWidth;
+  if((apart-Math.max(ra,rb))*Math.SQRT1_2-Math.max(ra,rb)>than)return false;
+  return boxGap(a,b)<than;
 }
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
 const CLEARING=6;
@@ -272,6 +283,11 @@ const CLEARING_SPEED=1;
 /** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
  * long as it drives now (seconds), its middle this near the way (metres), at more than this angle to it (radians). */
 const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=Math.PI/5;
+/** Traffic going away from the car and this far from it (metres) has driven off. */
+const DRIVEN_OFF=14;
+/** Longest wait at a line for those about to come across the car's way (seconds): kept back until now, they come one behind another
+ * (Aylesbury 2, Thame Road: for 9 s), and after CLEARING the next was at the car's nose. */
+const ACROSS_WAIT=25;
 /** At a roundabout's line the car's middle is no further than this from the edge of the ring (metres). */
 const AT_RING=12;
 
@@ -506,7 +522,7 @@ export class DecisionRunner{
         // waited for, as the car eases out round parked cars.)
         const oncoming=off>Math.PI-TURNING_ACROSS&&q.speed<1.5&&!(narrowRoom&&q.why==='waiting for learner');
         const margin=TRAFFIC_MARGIN+(across?ACROSS_ROOM:0)+(oncoming?ONCOMING_ROOM:0)+(cycleStopping?CYCLE_STOPPING_ROOM:0);
-        if(Math.min(boxGap(me,other),boxGap(me,soon))<margin){
+        if(nearer(me,other,margin)||nearer(me,soon,margin)){
           // (Stopped a car's length short of where it would touch; at once, where it already nearly does.)
           v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-TRAFFIC_GAP)),`traffic ${q.id}`);
           break;
@@ -629,7 +645,7 @@ export class DecisionRunner{
     for(let d=1;d<=4;d+=1){
       const p=this.assist.pointAt(s-d),r=this.assist.pointAt(s-d+1);
       const me={x:p.x,z:p.z,heading:Math.atan2(r.x-p.x,-(r.z-p.z)),halfWidth:HALF_WIDTH+.2,halfLength:HALF_LENGTH};
-      if(others.some(o=>boxGap(me,o)<.3))return true;
+      if(others.some(o=>nearer(me,o,.3)))return true;
     }
     return false;
   }
@@ -833,7 +849,7 @@ export class DecisionRunner{
     // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
-    if(pause.kind==='stop'&&(!place.when||go)&&this.clearing<CLEARING&&(this.trafficAhead(c,!!place.when)||go&&this.comesAcross())){this.clearing+=1/60;return}
+    if(pause.kind==='stop'&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when))){this.clearing+=1/60;return}
     this.clearing=0;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
@@ -851,7 +867,9 @@ export class DecisionRunner{
   private trafficAhead(c:ChallengeDef,moving=false):boolean{
     const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
     const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
-    return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&q.speed<CLEARING_SPEED)&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
+    // (Nor, with the road user it names gone by, one driving off and past the car's way: a street away by the time it had left the circle.)
+    const off=(q:{x:number;z:number;heading:number})=>{const dx=q.x-car.x,dz=q.z-car.z;return Math.hypot(dx,dz)>DRIVEN_OFF&&Math.sin(q.heading)*dx-Math.cos(q.heading)*dz>0};
+    return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&(q.speed<CLEARING_SPEED||off(q)))&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private clearing=0;
   /** Any traffic about to come across the car's way just ahead, one going by a junction kept clear too: "go: the blue car had gone
@@ -984,6 +1002,13 @@ export class DecisionRunner{
     return [...this.inHand().flatMap(c=>c.quiet),...this.nextJunctions(),...this.wayOut()];
   }
 
+  /** The colours the car's next decisions name a road user by: of the challenges in hand and the one to come. */
+  named():readonly ColourName[]{
+    if(this.phase==='finished'||this.ending)return [];
+    const next=this.route.challenges[this.challenge],asked=new Set([...(next?[next]:[]),...this.inHand()].flatMap(c=>c.starts.map(st=>st.actor)));
+    return this.route.actors.filter(a=>asked.has(a.id)&&(a.kind??'car')==='car').map(a=>colourOf(a.name)).filter(n=>n!==null);
+  }
+
   /**
    * The car's way ahead, and that of the road users of the challenges in hand: each point with the soonest (seconds from
    * now) it is reached; past where the car next decides, when it does. Everyday traffic whose way through the circles
@@ -1091,11 +1116,18 @@ export class DecisionRunner{
     // (Or past the lights of the challenge in hand, waiting at other lights it runs on to: Avonmouth 2, from the Crowley
     // Way crossing on through the St Andrews roundabout's lights.)
     const pastOwn=!!c&&s>this.s(c.lights!)+PAST_OWN_LIGHTS;
-    if((!c||pastOwn)&&!this.ending&&this.phase==='drive'){
+    if((!c||pastOwn)&&this.phase==='drive'){
       // (Or queued behind traffic waiting there: Salisbury 2, Sheffield 2.)
       const ahead=this.heldBy.match(/^traffic (\S+)$/)?.[1],queued=!!ahead&&/^(lights|behind )/.test((this.scene.traffic?.()??[]).find(q=>q.id===ahead)?.why??'');
       this.redWait=(this.heldBy==='lights'||queued)&&car.speed<.05?this.redWait+1/60:car.speed>1?0:this.redWait;
-      if(this.redWait>RED_WAIT&&!this.greenAt)this.greenAt=this.stopAhead(RETURN_LIGHTS);
+      // (The line the queue ahead waits at, where that is another than the car's own: going another way at a big junction
+      // it had a stage of its own, red for as long as the car's was held green, and both stood there for good: Green Lane
+      // and Goodmayes Lane. Looked at again each time the car has stood that long: others may have joined since.)
+      if(this.redWait>RED_WAIT){
+        // (The queue gone, and the car at its own line, red while the queue's is held: its own again.)
+        const line=queued?this.lineOf(ahead!):this.heldBy==='lights'?this.stopAhead(RETURN_LIGHTS):null;
+        if(line){this.greenAt=line;this.redWait=0}else this.greenAt??=this.stopAhead(RETURN_LIGHTS);
+      }
     }
     // (Until past the second, where two lines of the set are close together: Loughborough 1, King Street, 5 m apart, where it turned
     // red in front of the car. Not one red with the first green, for another way in: that is waited at as any other.)
@@ -1107,7 +1139,7 @@ export class DecisionRunner{
     const own=pastOwn&&this.greenAt?null:c;
     // (One the car waits for at a narrow place, itself at red lights: green for it until it is out, whatever else.)
     this.letOut=this.heldBy.startsWith('narrow ')&&this.phase==='drive'?this.waitsFor()??this.letOut:null;
-    const at=this.letOut??own?.lights??(!c&&!this.ending&&this.phase!=='finished'?this.lightsNotAsked():null)??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
+    const at=this.letOut??own?.lights??this.greenAt??(this.phase==='finished'?null:this.ending?this.stopAhead(RETURN_LIGHTS):c?null:this.lightsNotAsked());
     const red=!this.letOut&&!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&(this.phase!=='drive'||!this.trafficBefore(c.lights!));
     const others=this.phase==='finished'?[]:this.lightsForOthers();
     const aspect=red?'red':own?.lightsAll&&!this.letOut?'all-green':'green',key=(at?`${at.x},${at.z},${aspect}`:'')+others.map(p=>`;${p.x},${p.z}`).join('');
@@ -1182,6 +1214,26 @@ export class DecisionRunner{
   private redWait=0;
   /** Lights changed for the car after a long wait at red (RED_WAIT), held green until it is past them. */
   private greenAt:(Vec2&{group:string})|null=null;
+
+  /** The queue a background road user stands in: it, the one it is behind, and so on up to the head. */
+  private queueOf(id:string):string[]{
+    const why=new Map((this.scene.traffic?.()??[]).map(q=>[q.id,q.why??''])),out=[id];
+    for(let next=id;out.length<8;out.push(next)){next=why.get(next)?.match(/^behind (\S+)/)?.[1]??'';if(!why.has(next)||out.includes(next))break}
+    return out;
+  }
+
+  /** The red stop line a background road user waits at, or the one at the head of its queue does; null when none does. */
+  private lineOf(id:string):(Vec2&{group:string})|null{
+    const head=this.queueOf(id).at(-1),q=(this.scene.traffic?.()??[]).find(x=>x.id===head);
+    if(!q||q.why!=='lights')return null;
+    const fx=Math.sin(q.heading),fz=-Math.cos(q.heading);
+    let best:(Vec2&{group:string})|null=null,least=20;
+    for(const st of this.scene.signals?.()??[]){
+      const dx=st.lane.x-q.x,dz=st.lane.z-q.z,on=dx*fx+dz*fz;
+      if(st.state!=='green'&&on>0&&on<least&&Math.abs(dx*fz-dz*fx)<=2.5&&Math.cos(st.heading-q.heading)>=.8){least=on;best={x:st.lane.x,z:st.lane.z,group:st.group}}
+    }
+    return best;
+  }
 
   /** The stop line of the next traffic lights on the car's way within `reach` metres (for the car's direction), or null. */
   private stopAhead(reach:number):(Vec2&{group:string;state:string})|null{

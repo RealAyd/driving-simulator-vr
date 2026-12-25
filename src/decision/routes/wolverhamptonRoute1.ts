@@ -251,7 +251,7 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-225.8,1034.7),
       quiet:[{x:-246,z:1018,radius:16},{x:-265,z:968,radius:18},{x:-226,z:1035,radius:18},{x:-262,z:1009,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-264.7,967.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Birmingham New Road lights on Manor Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-264.7,967.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Birmingham New Road lights on Manor Road.'},
         line:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-237.6,1024.7)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-240.3,1028.3)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },
@@ -449,7 +449,7 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(144.4,-100.1),
       quiet:[{x:169,z:-92,radius:16},{x:204,z:-83,radius:18},{x:144,z:-100,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(203.8,-82.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the signal crossing on Millfields Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(203.8,-82.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the signal crossing on Millfields Road.'},
         line:{pause:{kind:'stop',at:p(176.7,-89.8)},lights:'red',when:{actor:'millfields-pedestrian',at:p(169.0,-91.1)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(176.7,-89.8)},lights:'red',when:{actor:'millfields-pedestrian',at:p(167.8,-87.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -516,7 +516,7 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-303.6,-193.9),
       quiet:[{x:-301,z:-220,radius:16},{x:-242,z:-242,radius:18},{x:-304,z:-194,radius:18},{x:-300,z:-250,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-242.1,-242.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Manor Road lights on Millfields Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-242.1,-242.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Manor Road lights on Millfields Road.'},
         line:{pause:{kind:'stop',at:p(-269.2,-249.6)},lights:'red',when:{actor:'manor-pedestrian',at:p(-302.1,-219.9)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-269.2,-249.6)},lights:'red',when:{actor:'manor-pedestrian',at:p(-306.1,-220.3)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },

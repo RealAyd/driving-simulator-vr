@@ -159,7 +159,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       // The mini-roundabout, Lyndon Road to the right, where the green car comes from, and Ulleries Road, where it goes.
       quiet:[{x:217,z:213,radius:16},{x:190,z:248,radius:28},{x:255,z:214,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(223.84,168.23)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(223.84,168.23)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(218.6,201.5)},when:{actor:'lyndon-car',at:p(201.8,226.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(218.6,201.5)},when:{actor:'lyndon-car',at:p(240.6,212.7)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
@@ -225,7 +225,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       // The junction, Ulleries Road ahead, where the white van comes from, and the mouth of Moordown Avenue.
       quiet:[{x:698,z:213,radius:20},{x:750,z:204,radius:32},{x:704,z:232,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(653.89,219.44)},frame:{yaw:0,pitch:20},state:'On Ulleries Road at 30 mph, Moordown Avenue ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(653.89,219.44)},frame:{yaw:0,pitch:20},state:'On Ulleries Road, Moordown Avenue ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(688.86,212.31)},when:{actor:'ulleries-car',at:p(718.4,209.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Moordown Avenue.'},
         clear:{pause:{kind:'stop',at:p(688.86,212.31)},when:{actor:'ulleries-car',at:p(660.5,221.4)},frame:{yaw:30,pitch:32},
@@ -294,7 +294,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       // Highwood Avenue, where the car leaves.
       quiet:[{x:707,z:590,radius:14},{x:711,z:620,radius:34},{x:725,z:660,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(706.49,567.45)},frame:{yaw:0,pitch:22},state:'Approaching the Castle Lane roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(706.49,567.45)},frame:{yaw:0,pitch:22},state:'Approaching the Castle Lane roundabout.'},
         line:{pause:{kind:'stop',at:p(707.22,588.22)},when:{actor:'ring-car',at:p(692.5,603.9)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(707.22,588.22)},when:{actor:'ring-car',at:p(734.5,606)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
@@ -361,7 +361,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       selfCancel:false,
       quiet:[{x:276,z:853,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(285.44,805.77)},frame:{yaw:15,pitch:28},state:'On Castle Lane at 30 mph, Arundel Crescent behind on the left, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(285.44,805.77)},frame:{yaw:15,pitch:28},state:'On Castle Lane, Arundel Crescent behind on the left, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(276.19,852.78)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -468,7 +468,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-309.99,860.25),
       quiet:[{x:-298,z:883,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-287.09,914.88)},frame:{yaw:0,pitch:22},state:'On Station Drive at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-287.09,914.88)},frame:{yaw:0,pitch:22},state:'On Station Drive, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-297.12,890.11)},when:{actor:'zebra-pedestrian',at:p(-299.8,883.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-297.12,890.11)},when:{actor:'zebra-pedestrian',at:p(-293.6,881)},frame:{yaw:0,pitch:30},
@@ -535,7 +535,7 @@ export const SOUTH_YARDLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       // left, where it goes.
       quiet:[{x:125,z:-290,radius:18},{x:175,z:-292,radius:30},{x:85,z:-287,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(130.43,-249.23)},frame:{yaw:0,pitch:22},state:'Approaching the end of Richmond Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(130.43,-249.23)},frame:{yaw:0,pitch:22},state:'Approaching the end of Richmond Road.'},
         line:{pause:{kind:'stop',at:p(127.88,-284.9)},when:{actor:'barn-car',at:p(152.8,-290.4)},frame:{yaw:-70,pitch:26},state:'At the end of Richmond Road.'},
         clear:{pause:{kind:'stop',at:p(127.88,-284.9)},when:{actor:'barn-car',at:p(101,-287.8)},frame:{yaw:30,pitch:26},state:'Still at the end of Richmond Road.'}
       },

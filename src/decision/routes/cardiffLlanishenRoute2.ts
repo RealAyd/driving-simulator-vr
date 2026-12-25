@@ -63,8 +63,8 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   // And, coming back, kept off the kerb build-out before the Fidlas Road mini-roundabout (the line ran along its edge)
   // and off the splitter island leaving it. Kept 1.2 m right going into the Heath Halt Road roundabout on Heathwood
   // Road, clear of the bollard on its splitter's nose.
-  shifts:[{from:p(450.9,-281.4),to:p(441,-320.1),left:.35},{from:p(541,113),to:p(546,105),left:.7},{from:p(321.55,-760.87),to:p(295.81,-762.24),left:1.6},
-    {from:p(316.89,-762.5),to:p(307.62,-762.49),left:1},
+  shifts:[{from:p(450.9,-281.4),to:p(441,-320.1),left:.35},{from:p(541,113),to:p(546,105),left:.7},{from:p(321.55,-760.87),to:p(295.81,-762.24),left:1.3},
+    {from:p(316.89,-762.5),to:p(307.62,-762.49),left:.8},
     {from:p(403.18,254.7),to:p(398.19,261.12),left:-1.2},
     // (Between the lamp on the left and the grass on the right.)
     {from:p(284.2,-761),to:p(281.4,-756.5),left:1.4}],
@@ -154,7 +154,7 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // The crossing, the approach to it, and Tŷ Glas Avenue past it.
       quiet:[{x:-92,z:-697,radius:22},{x:-125,z:-692,radius:18},{x:-62,z:-701,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-129.4,-692.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-129.4,-692.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-100.7,-696.7)},lights:'red',when:{actor:'tyglas-pedestrian',at:p(-91.7,-697.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-100.7,-696.7)},lights:'red',when:{actor:'tyglas-pedestrian',at:p(-91.7,-692.6)},frame:{yaw:0,pitch:30},
@@ -223,7 +223,7 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // it goes, and the car's own approach.
       quiet:[{x:284,z:-767,radius:16},{x:330,z:-757,radius:22},{x:262,z:-784,radius:16},{x:255,z:-746,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(256.4,-745.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(256.4,-745.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(275.2,-762.8)},when:{actor:'mini-car',at:p(291.9,-762.1)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(275.2,-762.8)},when:{actor:'mini-car',at:p(259.9,-789.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -292,7 +292,7 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // Road, where it goes.
       quiet:[{x:562,z:98,radius:20},{x:530,z:125,radius:22},{x:582,z:78,radius:16},{x:577,z:124,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(543.9,45.2)},frame:{yaw:0,pitch:22},state:'Approaching the Rhydypenau roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(543.9,45.2)},frame:{yaw:0,pitch:22},state:'Approaching the Rhydypenau roundabout.'},
         line:{pause:{kind:'stop',at:p(557.9,79.4)},when:{actor:'ring-car',at:p(556.5,92.8)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(557.9,79.4)},when:{actor:'ring-car',at:p(575.3,113.3)},frame:{yaw:-25,pitch:28},state:'Still at the give way line.'}
       },
@@ -365,7 +365,7 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
         {x:-484,z:700,radius:40},{x:-486,z:620,radius:40},{x:-470,z:540,radius:40},{x:-400,z:512,radius:40},{x:-330,z:468,radius:40},
         {x:-260,z:425,radius:40},{x:-190,z:381,radius:40},{x:-120,z:336,radius:40},{x:-72,z:308,radius:30},{x:-42,z:288,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-428.3,755.1)},frame:{yaw:0,pitch:20},state:'On Heathwood Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-428.3,755.1)},frame:{yaw:0,pitch:20},state:'On Heathwood Road.'},
         centre:{pause:{kind:'stop',at:p(-447.9,767.1)},when:{actor:'oncoming-car',at:p(-481,784)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Heathway.'},
         clear:{pause:{kind:'stop',at:p(-447.9,767.1)},when:{actor:'oncoming-car',at:p(-419.5,746.1)},frame:{yaw:40,pitch:32},
@@ -434,7 +434,7 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // Cenydd Road opposite.
       quiet:[{x:-38,z:285,radius:20},{x:-15,z:325,radius:28},{x:-68,z:262,radius:24},{x:-20,z:262,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-61.3,298.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of St Isan Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-61.3,298.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of St Isan Road.'},
         line:{pause:{kind:'stop',at:p(-45.2,287)},when:{actor:'maes-car',at:p(-26.8,306.1)},frame:{yaw:-60,pitch:26},state:'At the end of St Isan Road.'},
         clear:{pause:{kind:'stop',at:p(-45.2,287)},when:{actor:'maes-car',at:p(-61.4,266.4)},frame:{yaw:-10,pitch:26},state:'Still at the end of St Isan Road.'}
       },
@@ -499,7 +499,7 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:441,z:-320,radius:34},{x:452,z:-276,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(450.9,-281.4)},frame:{yaw:-15,pitch:28},state:'On Fidlas Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(450.9,-281.4)},frame:{yaw:-15,pitch:28},state:'On Fidlas Road.'},
         stopped:{pause:{kind:'stop',at:p(441,-320.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

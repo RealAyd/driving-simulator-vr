@@ -59,7 +59,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Featherby Road, past Chilham Road (short of the bus stop before Elmfield).
   shifts:[{from:p(-87.2,-302.9),to:p(-88.8,-289),left:0.35},
     // (Right from Beechings Way into the link to Featherby Road, both one lane: off the inside corner, which the line cut.)
-    {from:p(94.9,-828.9),to:p(98.6,-813.2),left:1.4}],
+    {from:p(94.9,-828.9),to:p(98.6,-813.2),left:.7}],
   actors:[
     {id:'courteney-van',name:'blue van',colour:'#1e4a7a',speed:9,path:pts(COURTENEY_VAN)},
     {id:'courteney-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(COURTENEY_CAR)},
@@ -286,7 +286,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The entry, the circulating carriageway to the right, where the black car comes round, and Ito Way's way on.
       quiet:[{x:-383,z:187,radius:16},{x:-387,z:170,radius:16},{x:-393,z:140,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-346,194.5)},frame:{yaw:0,pitch:22},state:'Approaching the Will Adams Roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-346,194.5)},frame:{yaw:0,pitch:22},state:'Approaching the Will Adams Roundabout.'},
         line:{pause:{kind:'stop',at:p(-380.5,186.4)},when:{actor:'ito-car',at:p(-386.6,178)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-380.5,186.4)},when:{actor:'ito-car',at:p(-402,208)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
@@ -420,7 +420,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-88.5,z:-288.9,radius:34},{x:-84,z:-330.7,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-86.1,-310.8)},frame:{yaw:15,pitch:28},state:'On Featherby Road at 20 mph, Chilham Road just behind on the left, a van behind.'},
+        approach:{pause:{kind:'moving',at:p(-86.1,-310.8)},frame:{yaw:15,pitch:28},state:'On Featherby Road, Chilham Road just behind on the left, a van behind.'},
         stopped:{pause:{kind:'stop',at:p(-88.5,-288.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -533,7 +533,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (And the ends of The Chase and Hanway on the way down Featherby Road: a car waiting to come out there met the car.)
       quiet:[{x:-120,z:248,radius:16},{x:-150,z:240,radius:30},{x:-103,z:78,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-113.3,219.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Featherby Road at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(-113.3,219.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Featherby Road.'},
         line:{pause:{kind:'stop',at:p(-119.5,242.8)},when:{actor:'sovereign-car',at:p(-137.9,244.3)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-119.5,242.8)},when:{actor:'sovereign-car',at:p(-94.4,256.9)},frame:{yaw:-30,pitch:26},state:'Still at the give way line.'}
       },

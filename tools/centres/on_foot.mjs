@@ -1,6 +1,7 @@
-// Where someone on foot is when a question about them comes: still in the road as the answer is to go ("had passed your side",
-// not "was across"), or well out in it, or not yet at it, where the words would have them stepping off the kerb. Writes src/decision/onFoot.ts, which
-// src/decision/ownerRules.ts words the answers by; run again after moving a crossing, a road's kerbs or a pedestrian's point.
+// Where someone on foot is when a question about them comes: well out in the road, or not yet at it, where the words would have
+// them stepping off the kerb. Writes src/decision/onFoot.ts, which src/decision/ownerRules.ts words the answers by; run again after
+// moving a crossing, a road's kerbs or a pedestrian's point. Names whoever is still in the road as the answer is to go: their way
+// does not reach the pavement (withStepsOff).
 //
 //   node tools/centres/on_foot.mjs [--check]
 import fs from 'node:fs';
@@ -15,10 +16,6 @@ for(const r of ALL_ROUTES){
 const list=a=>a.sort().map(x=>`  '${x}'`).join(',\n');
 const text=`/** Where someone on foot is when a question about them comes (route/challenge/stage). Written by tools/centres/on_foot.mjs. */
 
-/** The answer is to go, and they are still in the road: past the car's side, not across it. */
-export const STILL_IN_ROAD:ReadonlySet<string>=new Set([
-${list(still)}
-]);
 /** The answer is to wait, and they are well out in the road: not stepping off the kerb. */
 export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
 ${list(out)}
@@ -28,6 +25,6 @@ export const NOT_YET_IN_ROAD:ReadonlySet<string>=new Set([
 ${list(yet)}
 ]);
 `,file='src/decision/onFoot.ts',was=fs.existsSync(file)?fs.readFileSync(file,'utf8'):'';
-console.log(`${still.length} still in the road as the answer is to go, ${out.length} well out in it, ${yet.length} not yet at it`);
+console.log(`${still.length} still in the road as the answer is to go${still.map(x=>` ${x}`).join('')}; to be waited for: ${out.length} well out in it, ${yet.length} not yet at it`);
 if(process.argv.includes('--check')){if(was!==text)console.log(`${file} is out of date: node tools/centres/on_foot.mjs`)}else fs.writeFileSync(file,text);
-await E.vite.close();process.exit(process.argv.includes('--check')&&was!==text?1:0);
+await E.vite.close();process.exit(still.length||process.argv.includes('--check')&&was!==text?1:0);

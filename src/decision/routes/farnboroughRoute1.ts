@@ -236,7 +236,7 @@ export const FARNBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Queens Gate Road to the left, and Government House Road ahead and behind.
       quiet:[{x:90,z:570,radius:22},{x:40,z:569,radius:16},{x:84,z:540,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(26.2,567.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Queens Gate Road lights at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(26.2,567.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Queens Gate Road lights.'},
         line:{pause:{kind:'stop',at:p(56.8,568.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(56.8,568.6)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

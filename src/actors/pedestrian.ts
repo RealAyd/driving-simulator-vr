@@ -1,5 +1,5 @@
 import type {EventSink,Location,PedestrianActorDef,Seconds,SimModule,Vec2} from '../contracts';
-import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
 
 export type PedestrianState='waiting'|'preparing'|'crossing'|'clear';
 
@@ -135,4 +135,19 @@ export function onwardPath(location:Location,def:PedestrianActorDef):Vec2[]{
     path.push(q);
   }
   return path;
+}
+
+/**
+ * The way on from where someone's written way ends (a decision test's pedestrian): the longest of straight ahead and either way
+ * along the road beside them, on the pavement all the way; none where there is no pavement.
+ */
+export function onwardFrom(location:Location,way:readonly Vec2[]):Vec2[]{
+  const end=way.at(-1)!,from=way.filter(p=>Math.hypot(end.x-p.x,end.z-p.z)>.1).at(-1);
+  const [near]=roadsNear(location.roads,end.x,end.z).map(road=>({road,at:sampleRoad(road,end.x,end.z)})).sort((a,b)=>a.at.distance-roadHalfWidth(a.road)-(b.at.distance-roadHalfWidth(b.road)));
+  if(!from||!near)return [];
+  const {road,at}=near,l=Math.hypot(end.x-from.x,end.z-from.z),side=Math.sign(at.lateral)||1,lateral=Math.max(Math.abs(at.lateral),roadHalfWidth(road)+STEP_ON);
+  const paved=(on:(d:number)=>Vec2)=>{const out:Vec2[]=[];for(let d=1;d<=WALK_ON;d++){const p=on(d);if(surfaceAt(location,p.x,p.z)?.kind!=='pavement')break;out.push(p)}return out};
+  const beside=(sign:number)=>paved(d=>{const p=pointAtAlong(road,at.along+sign*d);return {x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral}});
+  const on=[paved(d=>({x:end.x+(end.x-from.x)/l*d,z:end.z+(end.z-from.z)/l*d})),beside(1),beside(-1)].reduce((a,b)=>b.length>a.length?b:a);
+  return on.length?[{...end},...on]:[];
 }

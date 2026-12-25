@@ -161,7 +161,7 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       // The entry, the roundabout, the bypass's way in, where the black car comes from, and Raynesway north, where both go.
       quiet:[{x:-700,z:1239,radius:14},{x:-674.5,z:1242.1,radius:26},{x:-650,z:1228,radius:14},{x:-706,z:1196,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-724.7,1244.8)},frame:{yaw:0,pitch:22},state:'Approaching the Raynesway Park roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-724.7,1244.8)},frame:{yaw:0,pitch:22},state:'Approaching the Raynesway Park roundabout.'},
         line:{pause:{kind:'stop',at:p(-705.3,1240.5)},when:{actor:'ring-car',at:p(-692.7,1254.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-705.3,1240.5)},when:{actor:'ring-car',at:p(-706.8,1191.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -227,7 +227,7 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing, the approach to it, and the way on towards the Willowcroft Road lights.
       quiet:[{x:496,z:-382,radius:14},{x:476,z:-396,radius:14},{x:520,z:-366,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(475.6,-396.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(475.6,-396.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(491.8,-386.3)},lights:'red',when:{actor:'nottingham-pedestrian',at:p(495.7,-382)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(491.8,-386.3)},lights:'red',when:{actor:'nottingham-pedestrian',at:p(492.7,-377.4)},frame:{yaw:0,pitch:30},
@@ -538,7 +538,7 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing, the approach to it, and the roundabout past it.
       quiet:[{x:-671,z:1211,radius:14},{x:-688,z:1196,radius:16},{x:-675,z:1242,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-696.6,1181.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-696.6,1181.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights.'},
         line:{pause:{kind:'stop',at:p(-678,1208.8)},lights:'red',when:{actor:'raynesway-pedestrian',at:p(-670.3,1210.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-678,1208.8)},lights:'red',when:{actor:'raynesway-pedestrian',at:p(-675.1,1216.9)},frame:{yaw:0,pitch:30},

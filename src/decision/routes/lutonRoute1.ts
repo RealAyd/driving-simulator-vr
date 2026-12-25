@@ -497,7 +497,7 @@ export const LUTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-152.5,-176.5),
       quiet:[{x:-177,z:-201,radius:20},{x:-148,z:-229,radius:26},{x:-152,z:-176,radius:22},{x:-159,z:-184,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-208,-181.3)},frame:{yaw:0,pitch:20},state:'On Cardiff Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-208,-181.3)},frame:{yaw:0,pitch:20},state:'On Cardiff Road.'},
         centre:{pause:{kind:'stop',at:p(-184.6,-200)},when:{actor:'oncoming-car',at:p(-156.8,-222.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Adelaide Street.'},
         clear:{pause:{kind:'stop',at:p(-184.6,-200)},when:{actor:'oncoming-car',at:p(-155.8,-179.9)},frame:{yaw:-40,pitch:32},

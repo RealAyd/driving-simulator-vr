@@ -152,7 +152,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-828,z:633,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-807.2,642.1)},frame:{yaw:-15,pitch:28},state:'On Somerby Hill at 20 mph, past Somerby Grove.'},
+        approach:{pause:{kind:'moving',at:p(-807.2,642.1)},frame:{yaw:-15,pitch:28},state:'On Somerby Hill, past Somerby Grove.'},
         stopped:{pause:{kind:'stop',at:p(-828.2,632.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb, on the hill.'}
       },
       stages:[
@@ -479,7 +479,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // queues for the pedestrian.)
       quiet:[{x:-1246,z:180,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1246.8,163.4)},frame:{yaw:0,pitch:22},state:'On Harrowby Road at 25 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-1246.8,163.4)},frame:{yaw:0,pitch:22},state:'On Harrowby Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-1244.2,185.3)},when:{actor:'zebra-pedestrian',at:p(-1242.6,193)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-1244.2,185.3)},when:{actor:'zebra-pedestrian',at:p(-1248.7,193.7)},frame:{yaw:0,pitch:30},
