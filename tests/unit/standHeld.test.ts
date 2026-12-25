@@ -42,6 +42,11 @@ it('the one just ahead, held up by others behind it, is asked twice before the c
   expect(retired[0]!.id).toBe('traffic-2');
   expect(retired.filter(r=>r.id==='traffic-1')[1]!.t).toBeLessThan(45);
 },60_000);
+it('and so it is with each head of the queue going in turn (Garretts Green 1: 48.8 s)',async()=>{
+  const {retired}=await faced(t=>[{id:'traffic-1',why:`behind traffic-${t<30?2:3}`},{id:`traffic-${t<30?2:3}`,why:'',back:7}]);
+  expect(retired.slice(0,2).map(r=>r.id)).toEqual(['traffic-2','traffic-3']);
+  expect(retired.filter(r=>r.id==='traffic-1')[1]!.t).toBeLessThan(45);
+},60_000);
 // (Goodmayes 1: one after another came through a narrow place, the car waiting 106 s for a gap.)
 it('held long at a narrow place, the car has the next ones wait',async()=>{
   const one=(back:number)=>(t:number)=>[{id:`traffic-${Math.floor(t/5)}`,why:'',back}];

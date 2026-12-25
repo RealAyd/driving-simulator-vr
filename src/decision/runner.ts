@@ -223,7 +223,7 @@ const RETIRE_AFTER=25;
 const BACK_AFTER=12,BACK_DISTANCE=3.5,BACKS=2,BACK_FACED=4;
 /** The car has moved on once this far (metres) from where it stood; and still held this long (seconds) after one turned off,
  * the next does. */
-const STOOD_BY=5,RETIRE_AGAIN=8;
+const STOOD_BY=5,RETIRE_AGAIN=8,ASK_SOON=3;
 /** On the way back, the junctions within this far ahead (metres) are kept clear. */
 const RETURN_CLEAR=90;
 /** Skip ahead (the learner's choice, on a long way between challenges): offered with more than SKIP_MIN path metres
@@ -718,9 +718,11 @@ export class DecisionRunner{
   private wavedOn=new Set<string>();
   /** Whoever was last asked to make way in this stand. */
   private lastAsked='';
+  /** When the next is asked (seconds stood). */
+  private askAt=RETIRE_AFTER;
   /** Long held at a narrow place by one coming through after another: the next ones wait for the car. */
   private stream=false;
-  private moved():void{this.standFor=0;this.stream=false;this.lastAsked='';this.backs=0;this.asked=0;this.atRed=0;this.wavedOn.clear()}
+  private moved():void{this.standFor=0;this.stream=false;this.lastAsked='';this.askAt=RETIRE_AFTER;this.backs=0;this.asked=0;this.atRed=0;this.wavedOn.clear()}
 
   /**
    * Held by everyday traffic a long while: ever stronger ways out, so the test never stands still for good. Counted from
@@ -750,12 +752,14 @@ export class DecisionRunner{
     }
     // Longer still (no room behind to back into either): the one at the head of the jam, which holds all the others, makes
     // way or turns off (the one just ahead gone, the next is as stuck); and, near JAM_AFTER, the one just ahead after all.
-    if(this.standFor>RETIRE_AFTER+this.asked*RETIRE_AGAIN){
+    if(this.standFor>this.askAt){
       this.asked++;
       // (Sooner, in time to be asked twice before then, with the head asked already and still there: in the learner's sight one
       // first makes way, and is only gone the second time. Asked once by then, the car stood 49 s.)
       const head=this.headOf(held),who=this.standFor>JAM_AFTER-(head===this.lastAsked?2:1)*RETIRE_AGAIN?held:head;
       this.lastAsked=who;
+      // (That one again soon: there is no time left for another round. Garretts Green 1, 48.8 s, each head in turn asked first.)
+      this.askAt=this.standFor+(this.standFor>JAM_AFTER-RETIRE_AGAIN?ASK_SOON:RETIRE_AGAIN);
       this.scene.retire?.(who);
     }
   }
