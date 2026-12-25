@@ -20,7 +20,8 @@ In this order. Each of 2 to 5 works on the file as the one before it made it, an
 What a building is (a church, a chimney, a castle's tower) the area builder reads from the map's tags by itself. For places
 made before it did, `landmarks.py` lists them by id in `content/landmarks.json`, and the app puts them right as a place opens
 (`src/world/rightBuildings.ts`, which also takes out doubles, lowers houses a slip made into towers, and lays a petrol
-station's forecourt). Run it again only after adding old files.
+station's forecourt). Run it again only after adding old files. `castles.py` adds, to the same file, the walls of a castle the
+map has only as lines.
 
 ## Where it comes from
 

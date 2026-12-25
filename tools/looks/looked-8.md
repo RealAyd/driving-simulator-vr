@@ -6,10 +6,10 @@ Every question of 49 routes as a picture. Three places before (above) and after:
 | --- | --- | --- |
 | atherton-manchester-1 | 16 | Mended: a car over the middle (9). Left: a bus fills a corner behind the car (8, 10); half of it grass (4) |
 | atherton-manchester-2 | 16 | Mended: "clear both ways" with cars going by (2). Left: plate and post before the car (1, 2, 12) |
-| bedford-1 | 16 | Mended: a car over the middle (7). Left: over the middle at the line, a car parked behind (9, 10) |
+| bedford-1 | 16 | Mended: a car over the middle (7). Mended in the code: over the middle at the line, a car parked behind (9, 10) |
 | bedford-2 | 16 | Mended: "the lights have turned green" and they were red (16: the scenario's end was on the first pass of the road). "At the give way line" where none is painted (12). Left: the line is on the other arm (11, 12) |
 | bradford-thornbury-1 | 16 | Right |
-| bury-manchester-1 | 16 | Mended: a car over the middle (15). Left: over the middle at the line, a car parked behind (15, 16) |
+| bury-manchester-1 | 16 | Mended: a car over the middle (15). Mended in the code: over the middle at the line, a car parked behind (15, 16) |
 | chertsey-london-1 | 16 | Right. Left: no line at the end of the slip, one at its start (15, 16) |
 | chertsey-london-2 | 16 | Right |
 | grantham-somerby-1 | 16 | Right. Mended in the code: the mini-roundabout's surface was ribbed (9, 10) |
@@ -52,7 +52,7 @@ Every question of 49 routes as a picture. Three places before (above) and after:
 | winchester-1 | 16 | Mended: a car over the middle (1) |
 | ashford-london-middlesex-1 | 16 | Right (held: not on offer) |
 | fort-william-1 | 16 | Right (held) |
-| lairg-1 | 16 | Right (held). Left: over the middle at the line, a car parked behind (15, 16); the camera far to the side, the one asked about at the edge (9) |
+| lairg-1 | 16 | Held. Mended in the code: over the middle at the line, a car parked behind (15, 16). Left: the camera far to the side, the one asked about at the edge (9) |
 
 ## Left, by cause
 
@@ -60,7 +60,7 @@ Every question of 49 routes as a picture. Three places before (above) and after:
 
 | Cause | Places |
 | --- | --- |
-| **Over the middle line at a give way line, a parked car well behind it.** Likely `src/decision/inLane.ts`: out past a parked car, the way is eased back at 1/16 a metre at most (`PASS_EASE`), and the line comes first | bedford-1 9, 10 `curlew-emerge` p(170.2,-153.8) 0.5 m; bury-manchester-1 15, 16 `kenyon-emerge` p(-338.8,-289.4) 0.9 m, turning left; lairg-1 15, 16 `main-right` p(160.1,320.6) 0.5 m. Waiting to turn right, a wheel on the line, nothing parked: scarborough-1 13, 14 `hinderwell-right` p(42.6,-404) 0.2 m |
+| **Over the middle line at a give way line.** Mended: no car is parked within 18 m before a line on its own side (`townscape.ts`), and the car keeps to its own side until it has stopped, though it turns right from there (`inLane.ts`). `tools/centres/over_at_line.mjs` counts them | bedford-1 9, 10; bury-manchester-1 15, 16; lairg-1 15, 16; and others not of this list |
 | **No give way line on the learner's road.** `src/world/junctionControls.ts`: `splitMain` takes the wrong pair for the main road (Bedford), or the line goes to the start of a slip and not its end (Chertsey) | bedford-2 11, 12 `shakespeare-emerge` p(-38.5,418.4): the line is on Shakespeare Road; chertsey-london-1 15, 16 `slip-emerge` p(-381.1,174.6): it is behind the car, and wavy; loughborough-1 17, 18 `forest-roundabout` p(-707.3,658.5); the side road at bury-manchester-1 7, 8 `willow-right` p(430.5,-139.5) |
 | **A right turn at a roundabout from the left of two lanes.** Likely `src/test/routePath.ts` `laneFor`: the ring has one lane, the way in two for its last 27 m | montrose-1 9, 10 `basin-view-roundabout-2` p(-638.8,-1205.7). birmingham-cocks-moors-woods-1 11, 12 `maypole-roundabout`: the middle of three for the fourth exit. The other right turns at roundabouts here are in the right lane |
 | **A signal post for traffic leaving the junction**, its back to the learner, before the learner's own red light. The scene has two stops at one place, one each way (`signals-8`, Manor Road, along 351.97, `dir` 1 and -1) | wolverhampton-1 7, 8 `rookery-lights` p(-262.9,979.8) and 15, 16 `manor-road-lights` p(-253.8,-245.6); wolverhampton-2 3 `parkfield-lights` p(-304.5,-221.6) |
