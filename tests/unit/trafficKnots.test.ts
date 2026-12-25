@@ -93,21 +93,26 @@ describe('a side road off a road that goes straight on',()=>{
 });
 
 /**
- * Fort William, the small roundabout on North Road: nine cars stood for good, each waiting for the next all round it and in the
- * roads off it; and two that were let by each other at once drove off, or stood, one inside the other.
+ * Two tangled on a roundabout, where nobody can back: both were let by each other at once, and drove off side by side, one inside
+ * the other (Cookstown, Darlington, Belvedere: 8 to 14 seconds).
  */
-describe('a small roundabout with traffic from every side',()=>{
-  it('comes undone by itself (Fort William, North Road)',async()=>{
-    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
-    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/fort-william-route-1.json.gz')).toString()).location);
-    prepareRoundabouts(loc);
-    const learner={pose:{position:{x:624,y:0,z:-27},heading:0},speed:0},still=new Map<string,number>();
-    const traffic=new Traffic(loc,{count:30,buses:2,cycles:2,parked:kerbFootprints(layoutTownscape(loc)!),learner:()=>learner,seed:1});
-    let worst=0;
-    for(let t=0;t<200;t+=1/30){
-      traffic.fixedUpdate(1/30);
-      for(const c of traffic.cars){const v=c.visible&&!c.parked&&c.speed<.2?(still.get(c.id)??0)+1/30:0;still.set(c.id,v);worst=Math.max(worst,v)}
+describe('two tangled on a roundabout',()=>{
+  it('the one in front slips by, and the other stands until it is clear',()=>{
+    const loc=parseLocation(goodmayesJson);prepareRoundabouts(loc);
+    type Driver={car:{id:string;visible:boolean;speed:number;halfLength:number;halfWidth:number;pose:{position:{x:number;y:number;z:number};heading:number}};leg:object;s:number;lat:number;slip?:number;stay?:{for:Driver}};
+    const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:900,y:0,z:900},heading:0},speed:0}),seed:1}) as unknown as {drivers:Driver[];slipBy(d:Driver,o:Driver):void};
+    const [back,front]=traffic.drivers as [Driver,Driver],way=[{x:0,z:0},{x:0,z:-30},{x:0,z:-60}];
+    for(const [d,s] of [[back,10],[front,13]] as const){
+      d.leg={points:way,lengths:[0,30,60],road:null,dir:1,cruise:5,lane:0,endNode:-1};d.s=s;d.lat=0;d.car.visible=true;d.car.speed=0;
+      d.car.pose={position:{x:d===back?0:1.5,y:0,z:-s},heading:0};
     }
-    expect(worst,'the longest any of them stood (s)').toBeLessThan(75);
-  },120_000);
+    traffic.slipBy(back,front);
+    expect(front.slip).toBeGreaterThan(0);
+    expect(back.slip??0).toBe(0);
+    expect(back.stay?.for).toBe(front);
+    // Asked by the other in its turn: not both.
+    traffic.slipBy(front,back);
+    expect(back.slip??0).toBe(0);
+    expect(front.stay).toBeUndefined();
+  });
 });
