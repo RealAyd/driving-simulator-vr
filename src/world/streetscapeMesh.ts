@@ -33,7 +33,7 @@ export const COLOURS={
   lawn:[.43,.56,.33],path:[.86,.84,.79],drive:[.7,.66,.62],
   lamp:[.36,.4,.4],lantern:[.88,.88,.84],wallBrick:[.68,.42,.33],grate:[1,1,1],shadow:[.26,.26,.27],
   ashlar:[.8,.77,.7],concrete:[.72,.71,.68],felt:[.3,.31,.33],glass:[.16,.2,.24],opening:[.1,.11,.12],carPark:[.33,.34,.36],
-  'sheet-grey':[.62,.65,.67],'sheet-pale':[.8,.81,.79],'sheet-blue':[.38,.47,.57],'sheet-green':[.42,.5,.44],'sheet-dark':[.36,.38,.41],sheetRoof:[.6,.62,.63],shutter:[.74,.76,.77],
+  'sheet-grey':[.62,.65,.67],'sheet-pale':[.8,.81,.79],'sheet-blue':[.38,.47,.57],'sheet-green':[.42,.5,.44],'sheet-dark':[.36,.38,.41],sheetRoof:[.6,.62,.63],rail:[.6,.63,.64],shutter:[.74,.76,.77],
   signWhite:[.93,.93,.9],busRed:[.75,.12,.1],accessPath:[.5,.5,.5],street:[.26,.27,.29]
 } satisfies Record<string,RGB>;
 const BRICK_TILE=.9,ROOF_TILE=1,STOREY=3.2;
@@ -265,11 +265,21 @@ function house(b:Builders,h:House):void{
   }
 }
 
+/** The steel guard rail between a pavement or an island and the road: posts, two rails and upright bars, seen through. */
+function guardRail(g:Geometry,s:Strip,f:Vec2,len:number):void{
+  const at=(d:number,h:number):V3=>[s.a.x+f.x*d,s.y+h,s.a.z+f.z*d],bar=(d0:number,d1:number,h0:number,h1:number)=>g.flat([at(d0,h0),at(d1,h0),at(d1,h1),at(d0,h1)],COLOURS.rail);
+  const panels=Math.max(1,Math.round(len/2)),bars=Math.max(1,Math.round(len/.22));
+  for(let i=0;i<=panels;i++){const d=Math.min(len-.03,Math.max(.03,i*len/panels));box(g,{x:s.a.x+f.x*d,z:s.a.z+f.z*d},s.y,f,.05,.05,s.height,flatFace(COLOURS.rail))}
+  bar(0,len,s.height-.05,s.height);bar(0,len,.12,.16);
+  for(let i=1;i<bars;i++)bar(i*len/bars-.01,i*len/bars+.01,.16,s.height-.05);
+}
+
 /** Walls, hedges and fences; long runs are split so fence boards and hedge texture keep their scale. */
 function boundary(b:Builders,s:Strip):void{
   const dx=s.b.x-s.a.x,dz=s.b.z-s.a.z,len=Math.hypot(dx,dz);
   if(len<.05)return;
   const f={x:dx/len,z:dz/len};
+  if(s.rail){guardRail(b.detail,s,f,len);return}
   const piece=s.kind==='wall'?len:s.kind==='hedge'?2.2:1.83;
   const n=Math.max(1,Math.round(len/piece));
   for(let i=0;i<n;i++){
@@ -486,6 +496,12 @@ function townBuilding(b:Builders,t:TownBuilding):void{
   flatArea(b.detail,t.ring,H-.25,COLOURS.felt);
 }
 
+/** One wall's, hedge's, fence's or rail's faces by themselves (tests). */
+export function boundaryGeometry(s:Strip):Builders{
+  const b:Builders={brick:new Geometry(),roof:new Geometry(),detail:new Geometry(),lights:new Geometry()};
+  boundary(b,s);
+  return b;
+}
 /** One building's faces by themselves, with nothing drawn (tests). */
 export function buildingGeometry(t:TownBuilding):Builders{
   const b:Builders={brick:new Geometry(),roof:new Geometry(),detail:new Geometry(),lights:new Geometry()};
