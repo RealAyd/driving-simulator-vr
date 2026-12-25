@@ -14,7 +14,7 @@ Every question of 49 routes as a picture. Three places before (above) and after:
 | chertsey-london-2 | 16 | Right |
 | grantham-somerby-1 | 16 | Right. Mended in the code: the mini-roundabout's surface was ribbed (9, 10) |
 | grantham-somerby-2 | 16 | Mended: a STOP line called a give way line (9, 10); someone on the crossing hidden by the shop on the corner (5); the car passing far over on the other side (15); ribs (7, 8) |
-| grantham-somerby-3 | 16 | Right (`kfc-lights`, 3 km from the start, is taken last) |
+| grantham-somerby-3 | 16 | Right |
 | grantham-somerby-4 | 16 | Right. Left: "the way was clear" with a bus crossing (2); plate and post before the one asked about (5, 13) |
 | herne-bay-1 | 16 | Mended: two cars over the middle (1, 3). Left: a house wall fills a quarter, a plate before the car (8) |
 | herne-bay-2 | 16 | Right. Left: a plate before the one asked about (13) |
