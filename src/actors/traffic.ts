@@ -98,7 +98,11 @@ interface Driver{
   /** Held by another standing in its way, at a junction (seconds), how often room has been made for it since, and how long
    * it slips by all the same; held in a tangle all the same, body to body (seconds),
    * and who it then let go first instead. */
-  heldBy?:number;tries?:number;slip?:number;held?:number;gaveUp?:string|undefined;
+  heldBy?:number;tries?:number;
+  /** Seconds stood side by side with another at the end of a road, neither able to go on round without being in the other's
+   * place; and how far (metres) it eases back for it. */
+  abreast?:number;easeBack?:number;
+  slip?:number;held?:number;gaveUp?:string|undefined;
   /** Waved on by the learner standing waiting for it (seconds left): it no longer waits for the learner, only keeps
    * from touching it. */
   wavedByLearner?:number;
@@ -1458,6 +1462,7 @@ export class Traffic implements SimModule{
     }
     this.unknot(dt);
     const planned=this.options.learnerWay?.()??null;
+    this.learnerStill=Math.abs(learner.speed)<.3?this.learnerStill+dt:0;
     const turningIn=this.turningIn=planned&&this.options.careful?this.learnerTurn(planned,learner):null;
     this.narrow.step(planned&&{...planned,speed:Math.abs(learner.speed)},dt);
     // The learner held up where it should be: at lights not at green (up to 40 m before the line, facing it), or behind a
@@ -1500,6 +1505,13 @@ export class Traffic implements SimModule{
         return at;
       });
       if(d.backing){this.backUp(d,learner,dt);continue}
+      if(d.easeBack){
+        const from=d.s,pose=car.pose,by=Math.min(d.easeBack,d.s,BACK_SPEED*dt);
+        // (Straight back, not round the bend: its turn is chosen again.)
+        d.upcoming=undefined;d.via=undefined;d.bend=undefined;d.s-=by;car.speed=0;this.place(d);
+        if(by<=0||!this.roomBehind(d)||this.intoAnother(d,pose)){d.s=from;car.pose=pose;d.easeBack=0}
+        else{d.easeBack=Math.max(0,d.easeBack-by);d.why='letting another round';if(d.easeBack<.01){d.easeBack=0;d.waited=0}continue}
+      }
       // What is ahead in this car's path (a box 3.8 m wide, 40 m long): traffic going the same way, and the learner.
       let gap=Infinity;
       let why='';
@@ -2350,6 +2362,12 @@ export class Traffic implements SimModule{
         if(into){d.s=s;d.lat=lat}
       }
       if(into)why=`blocked by ${into}`;
+      // Two side by side at a sharp corner between two roads, each waiting for the other to be out of the place it comes round
+      // to (a car beside a cyclist: The Roddens, Larne): the one with more road behind it drops back and lets the other round.
+      const twin=into&&was.leg.road&&was.leg.lengths.at(-1)!-was.s<6?this.drivers.find(o=>o.car.id===into):undefined;
+      d.abreast=twin&&twin.car.speed<.3&&twin.why===`blocked by ${car.id}`?(was.abreast??0)+dt:0;
+      if(twin&&d.abreast>2&&was.s>8&&!twin.easeBack&&car.kind!=='cycle'){was.easeBack=4;d.abreast=0}
+      was.abreast=d.abreast;
       if(into||this.intoTouch(car,wasPose,car.pose,learner,edging)){Object.assign(d,was);car.pose=wasPose;car.speed=0;d.why=into?why:`kept off${why?` (${why})`:''}`}
       // Signalling: for the turn coming up, in good time (the way on chosen now), round a roundabout and off it.
       {
@@ -2470,11 +2488,14 @@ export class Traffic implements SimModule{
 
   /** The learner's way round the turn it is about to make, this step (`learnerTurn`). */
   private turningIn:ReturnType<Traffic['learnerTurn']>=null;
+  /** Seconds the learner has stood still. */
+  private learnerStill=0;
   private wayLengths:{path:readonly Vec2[];at:number[]}|null=null;
   /** The learner's way round the turn it is coming up to, as a road user's way (every metre of the next 16, from where it turns):
    * null going straight on, or standing. A little wide: it does not keep to it to the centimetre. */
   private learnerTurn(way:{path:readonly Vec2[];s:number},learner:{pose:Pose;speed:number}):Parameters<Traffic['meetsWay']>[1]|null{
-    if(Math.abs(learner.speed)<.3&&this.learnerIdle>3)return null;
+    // (Its own clock: `learnerIdle` starts again wherever it is held up as it should be. It stands for them, then, as often as not.)
+    if(this.learnerStill>1.5)return null;
     const {path,s}=way;
     if(this.wayLengths?.path!==path){const at=[0];for(let i=1;i<path.length;i++)at.push(at[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));this.wayLengths={path,at}}
     const at=this.wayLengths!.at,poses:Pose[]=[];
