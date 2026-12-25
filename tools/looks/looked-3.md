@@ -29,6 +29,14 @@ Mended in the code, with a test: the picture was taken from inside a bus standin
 - **Pushed out by a parked car a few metres off** at a line, at a pull-up or stopped for someone crossing: that car is taken away (`src/decision/kerbClear.ts` names them).
 - **Words:** a car of the wrong colour, from the wrong side, a right signal for an exit straight ahead, "was coming ... was close".
 
+## Left by the checks
+
+The same on the routes before this work, and not mended here:
+
+- **Directions** (`word_checks.mjs --full`): Huntly 1 `depot-pedestrian`, "Follow the road ahead" 4 m before the road bends 60° right at its end; Letchworth 1 `hillshott-mini`, said before the mini-roundabout ahead of the one asked about; Ludlow 1 `sheet-roundabout`, 2.6 s before the question (was 2.3; no room for more). Norris Green 1 and 2 `townsend-crossroads` and Belvedere 2 `leave-test-centre`: the checker reads the bend, the signal is right.
+- **Kerb** (`car_line.mjs`): Birmingham Kingstanding 4 `college-roundabout`, .4 m over for 4 m at p(357.4,458).
+- **Closer than 300 m** (`check_route.mjs`): Belvedere 2 (6 and 7), Brentwood 1 (six pairs, and 12 scenarios), Greenock 1 (1 and 2, 3 and 4), Letchworth 1 (2 and 3), Norris Green 1 (6 and 7). Known junctions too few: Blyth 1, Cambridge Brookmount 1. Greenock 1: 37% on confirmed roads.
+
 ## Route by route
 
 The numbers are the questions on the route's sheets.
