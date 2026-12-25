@@ -558,11 +558,11 @@ export const GILLINGHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
               message:'Green means go only if the crossing is clear. Look both ways along it for anyone hurrying across late before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The pedestrian was nearly across and the lights were green: this was the time to go.'}}
+              message:'The pedestrian was across and the lights were green: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look both ways along the crossing, then go: the pedestrian was across your half and the lights were green.'
+          explain:'Look both ways along the crossing, then go: the pedestrian was across and the lights were green.'
         }
       ]
     }

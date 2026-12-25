@@ -81,6 +81,8 @@ The wide lens leans people and houses outwards at the edges, and makes a car's n
 node tools/looks/frames.mjs all --part 1/3 --json <file>   # and 2/3, 3/3: about 10 minutes side by side, 2 GB each
 node tools/looks/frames.mjs morden-london-1 --screen side  # one route, the phone on its side only
 node tools/centres/on_foot.mjs --check                     # the words of an answer still agree with where the person is
+node tools/centres/ground_look.mjs [scene ids]            # parked cars in one another, fields the colour of brick
+CLEAR=<route ids> OUT=clear.jsonl npx vitest run tests/unit/decisionClear.test.ts   # who is still coming at a "go", and (TRAFFIC=30) everyday cars of the colour asked about
 ```
 
 `frames.mjs` works out the camera as the app does for a phone upright and on its side, and names what is hidden and by what (a building, a sign, a person, a vehicle), what is small, out of the picture, or before the car. `--later` finds the first point further on where a hidden road user is seen. `on_foot.mjs` (without `--check`) writes `src/decision/onFoot.ts`: run it after moving a pedestrian, a stop or a road.

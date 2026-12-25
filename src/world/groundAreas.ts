@@ -17,9 +17,10 @@ import {waterMaterial} from './water';
 type Kind=Location['areas'][number]['kind'];
 type Surface='grass'|'tarmac'|'paving'|'plain'|'water';
 /** What each kind is made of and its colour there (times the photo's; for 'plain', the colour itself): one of `tints`, by
- * where it is. In the order they lie, the lowest first. */
+ * where it is. In the order they lie, the lowest first. (A ploughed field is a dull brown, stubble a pale straw: with less
+ * blue in them they came out as orange as brick, Chester 1.) */
 const LOOK:Record<Kind,{on:Surface;tints:readonly RGB[]}>={
-  field:{on:'grass',tints:[[1.95,1.62,1.2],[1.5,1.05,.92],[1.08,1.08,.88],[1.65,1.48,1.05]]},
+  field:{on:'grass',tints:[[1.72,1.5,1.55],[1.16,.92,1.14],[1.08,1.08,.88],[1.5,1.4,1.3]]},
   meadow:{on:'grass',tints:[[1.16,1.14,.88],[1.05,1.1,.86],[1.22,1.15,.9]]},
   wood:{on:'grass',tints:[[.84,.8,.66]]},
   green:{on:'grass',tints:[[1,1.07,.9]]},
@@ -35,6 +36,11 @@ const LOOK:Record<Kind,{on:Surface;tints:readonly RGB[]}>={
   water:{on:'water',tints:[[1,1,1]]}
 };
 const ORDER=Object.keys(LOOK) as Kind[];
+/** Which of its kind's colours an area has. */
+const tintOf=(a:Location['areas'][number]):RGB=>{const {tints}=LOOK[a.kind],o=a.polygon[0]!;return tints[Math.abs(Math.round(o.x*7.3+o.z*3.1))%tints.length]!};
+/** The middle colour of the grass photo (0 to 1), and what a field comes out as: the photo times its colour. */
+const GRASS_PHOTO:RGB=[.42,.46,.29];
+export const fieldPaint=(a:Location['areas'][number]):RGB=>tintOf(a).map((v,i)=>v*GRASS_PHOTO[i]!) as [number,number,number];
 const PHOTO:Record<Exclude<Surface,'plain'|'water'>,SurfaceKind>={grass:'grass',tarmac:'asphalt',paving:'paving'};
 /** How far each surface is pushed back in depth, so that far off, where a centimetre of height no longer tells, the ones
  * above still show over it and the roads over them all. The open ground: buildWorld.ts. */
@@ -85,7 +91,7 @@ export function groundPieces(areas:Location['areas'],base:number,above:number,cu
     }
   };
   for(const a of areas){
-    const look=LOOK[a.kind],y=base+above*(1+ORDER.indexOf(a.kind)),o=a.polygon[0]!,tint=look.tints[Math.abs(Math.round(o.x*7.3+o.z*3.1))%look.tints.length]!,tris=triangulate(a.polygon);
+    const look=LOOK[a.kind],y=base+above*(1+ORDER.indexOf(a.kind)),tint=tintOf(a),tris=triangulate(a.polygon);
     const faces=tris.flatMap((_,i)=>i%3?[]:[[a.polygon[tris[i]!]!,a.polygon[tris[i+1]!]!,a.polygon[tris[i+2]!]!]]);
     if(!sea)for(const t of faces)add(look.on,t,y,tint);
     else{
