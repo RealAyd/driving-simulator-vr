@@ -7,7 +7,7 @@
 // try failed). The full checks come after (check.mjs). See README.md here.
 import fs from 'node:fs';
 import {dist} from '../draft/lib.mjs';
-import {setEngine,ready,survey} from './engine.mjs';
+import {setEngine,ready,survey,clearWays} from './engine.mjs';
 import {loops} from './loops.mjs';
 import {choose,family} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
@@ -18,7 +18,7 @@ import {cornerOf} from './ways.mjs';
 const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]};
 const TO=+opt('to',10),ONLY=opt('only',null)?.split(',').map(Number),WAYS=+opt('ways',90),SEED=+opt('seed',1),OUT=opt('out','content/sets'),BAN=opt('ban',null),key=args[0];
 const t0=Date.now(),mins=()=>((Date.now()-t0)/60000).toFixed(1),say=(...a)=>console.log(`[${mins()}]`,...a);
-const E=await setEngine(),K=await judgeKit(E),C=await ready(E,key);
+const E=await setEngine(),K=await judgeKit(E);let C=await ready(E,key);
 fs.mkdirSync(OUT,{recursive:true});
 
 // What the centre's sets have already: neither the same scenarios, nor the same mix again.
@@ -30,21 +30,26 @@ for(const r of C.sets)for(const c of r.challenges){const f=familyOf(c);count(f);
 const isThere=(W,o)=>there.some(t=>t.f===family(o)&&(f=>f)(dist(W.at(o.stops.at(-1)),t.at)<26)&&(!t.turn||!o.goes||t.turn===o.goes));
 
 const corners_=new Set(),surveys=[],every=new Map();
-let seed=SEED;
-function look(n){
-  const L=loops(C,C.G,{want:n,seed:seed++*7919,tries:n*60});let made=0;
+// (All the ways there will be, first: the parked cars they squeeze by are taken out once, before anything is set up.)
+const waysOf=C=>[0,1,2,3].map(i=>loops(C,C.G,{want:i?Math.round(WAYS/2):WAYS,seed:(SEED+i)*7919,tries:WAYS*60}));
+C=await clearWays(E,key,C,c=>waysOf(c).flat(),say);
+const batches=waysOf(C);
+function look(){
+  const L=batches.shift()??[];let made=0;
   for(const round of L){
     const v=survey(E,C,round,{carFrom:surveys.length});if(!v)continue;made++;if(v.W.moves.some(m=>corners_.has(cornerOf(m))))continue;
     v.offers=v.offers.filter(o=>!isThere(v.W,o));v.round=round;v.no=surveys.length;surveys.push(v);for(const o of v.offers)every.set(o.key,o);
   }
   say(`${made} ways round looked at, ${surveys.length} in all; ${every.size} different scenarios, ${[...every.values()].filter(o=>o.known).length} at known junctions`);
 }
-look(WAYS);
+look();
 const kinds={};for(const o of every.values())kinds[o.kind]=(kinds[o.kind]??0)+1;say(Object.entries(kinds).map(q=>q.join(' ')).join(', '));
 
-const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),drivenRoads=new Map(),log={centre:key,sets:[],ways:0};
+/** The roads a route drives, and which way: how alike two ways round are. */
+function roadsOf(r){const p=C.net.planThrough(C.net.locate(r.start.x,r.start.z,r.start.headingDeg*Math.PI/180),r.through,20,12000);return new Set((p?.legs??[]).map(l=>`${l.road.id}|${l.dir}`))}
+const used=new Set(),banned=new Set(BAN&&fs.existsSync(BAN)?JSON.parse(fs.readFileSync(BAN,'utf8')):[]),failed=new Map(),loopsDone=C.sets.map(roadsOf),log={centre:key,sets:[],ways:0};
 const done=new Set(C.sets.map(r=>num(r.id)));
-for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));taken.add(k.title);for(const [r,l] of k.roads)drivenRoads.set(r,(drivenRoads.get(r)??0)+l)}
+for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));taken.add(k.title);loopsDone.push(new Set(k.roads))}
 const wanted=(ONLY??Array.from({length:TO},(_,i)=>i+1)).filter(n=>!done.has(n));
 
 for(const n of wanted){
@@ -56,12 +61,13 @@ for(const n of wanted){
       for(const v of surveys){
         const b=choose(v.W,v.offers,{count:size,used,banned,had,knownEach:knownLeft/left,exclude:apart.get(v.no)??new Set(),width:240});if(!b)continue;
         // (Its own streets, where there are others; and no longer than it need be.)
-        const again=v.round.legs.reduce((s,l)=>s+Math.abs(l.to-l.from)*Math.min(1,(drivenRoads.get(l.road.id)??0)/3),0)/v.W.length,sc=b.sc-5*again-.55*Math.max(0,v.W.length/1000-4)-(v.tried??0)*1.2;
+        // (A way much like another set's loses to one that is not, however good its scenarios.)
+        const like=Math.max(0,...loopsDone.map(done=>v.round.legs.reduce((s,l)=>s+(done.has(`${l.road.id}|${l.dir}`)?Math.abs(l.to-l.from):0),0)/v.W.length)),sc=b.sc-12*like*like-.55*Math.max(0,v.W.length/1000-4)-(v.tried??0)*1.2;
         if(!best||sc>best.sc)best={v,b,sc,size};
       }
       if(best)break;
     }
-    if(!best||best.size<8&&sinceNew<2&&surveys.length<WAYS*4){if(surveys.length>=WAYS*4){tries.push({why:'nothing left that fits'});break}look(Math.round(WAYS/2));sinceNew++;continue}
+    if(!best||best.size<8&&sinceNew<2&&batches.length){if(!batches.length){tries.push({why:'nothing left that fits'});break}look();sinceNew++;continue}
     const {v}=best;
     // (A corner on it has been eased since it was looked at: looked at again first.)
     if(v.stale){v.stale=false;const now=survey(E,C,v.round,{carFrom:v.no});if(now){v.W=now.W;v.offers=now.offers.filter(o=>!isThere(v.W,o))}else v.offers=[];continue}
@@ -89,7 +95,8 @@ for(const n of wanted){
     const corners=new Set();
     for(const f of faults){
       if(!f.at||!['off the road','solid'].includes(f.check)||/route-parked/.test(f.text))continue;
-      const m=W.moves.map(m=>({m,d:dist(m.at,f.at)})).sort((a,b)=>a.d-b.d)[0];if(!m||m.d>30)continue;
+      // (The pass it was on, where the way comes by twice: the one its place is nearest to.)
+      const m=W.moves.filter(m=>dist(m.at,f.at)<30).map(m=>({m,d:W.near(f.at,m.s-35,m.s+35).d})).sort((a,b)=>a.d-b.d)[0];if(!m)continue;
       const c=cornerOf(m.m);if(corners.has(c))continue;corners.add(c);
       const side=W.near(f.at,m.m.s-40,m.m.s+40).across,had=C.corners.get(c)??0,next=Math.round((had+(f.check==='solid'?-1:1)*(side<0?-.4:.4))*10)/10;
       if(Math.abs(next)>.9||had&&Math.sign(next-had)!==Math.sign(had)){corners_.add(c);say(`  corner left out: ${c}`)}else{C.corners.set(c,next);say(`  corner eased ${next}: ${c}`)}
@@ -98,14 +105,15 @@ for(const n of wanted){
     // (A parked van in someone's way, or the car out round it into another parked car: the van's doing.)
     const van=set.challenges.find(c=>/-meeting(-\d+)?$/.test(c.id))?.id,by=f=>van&&(/route-parked/.test(f.text)||f.check==='parked')?van:f.challenge;
     const keys=[...new Set(faults.map(f=>by(f)&&keyOf(by(f))).filter(Boolean))];
-    if(!keys.length){v.offers=[]}out(keys,faults);
+    if(!keys.length||faults.some(f=>/does not finish/.test(f.text)))v.offers=[];
+    out(keys,faults);
   }
   const secs=Math.round((Date.now()-start)/1000);
   if(!good){say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s`);log.sets.push({id,made:false,tries,secs});continue}
-  const {set,chosen,W,title}=good;taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o))});const roads=W.round.legs.map(l=>[l.road.id,1]);for(const [r] of roads)drivenRoads.set(r,(drivenRoads.get(r)??0)+1);
+  const {set,chosen,W,title}=good;taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
   fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,title,keys:chosen.map(o=>o.key),families:chosen.map(family),roads,ids:set.challenges.map(c=>c.id),known:chosen.filter(o=>o.known).length}));
   say(`${id} MADE: ${title}, ${good.size} scenarios, ${(W.length/1000).toFixed(1)} km, ${Math.round(W.round.share*100)}% known, ${chosen.filter(o=>o.known).length} at known junctions; ${chosen.map(o=>o.kind).join(', ')}; ${tries.length} failed tries, ${secs} s`);
   log.sets.push({id,made:true,size:good.size,length:Math.round(W.length),share:+W.round.share.toFixed(2),kinds:chosen.map(o=>o.kind),tries,secs});
 }
-log.minutes=+mins();fs.writeFileSync(`${OUT}/${key}.log.json`,JSON.stringify(log,null,1));
+log.cleared=C.cleared;log.corners=[...C.corners];log.minutes=+mins();fs.writeFileSync(`${OUT}/${key}.log.json`,JSON.stringify(log,null,1));
 say('done');process.exit(0);

@@ -8,19 +8,9 @@ export const pt=p=>[r1(p.x),r1(p.z)];
 export const half=r=>r.lanes.count*r.lanes.width/2;
 export const nameOf=r=>r?.name??null;
 
-export const cornerOf=m=>`${m.from.road.id}|${m.from.dir}>${m.to.road.id}|${m.to.dir}`;
-/** A loop's way, with the car moved over at corners it was seen to cut (C.corners: metres to the left, by corner). */
-export function wayOf(E,C,round,shifts=[]){
-  const W=plain(E,C,round,shifts);if(!W||!C.corners?.size)return W;
-  const more=W.moves.flatMap(m=>{const left=C.corners.get(cornerOf(m));return left?[{from:W.at(m.s-6),to:W.at(m.s+2),left}]:[]});
-  if(!more.length)return W;
-  const V=plain(E,C,round,[...shifts,...more]);if(V)V.eased=more.map(h=>[...pt(h.from),...pt(h.to),h.left]);return V;
-}
-/** The way of a loop as the app plans it, and its junctions along it. Null when the planner cannot do it. */
-function plain(E,C,round,shifts){
-  const through=throughOf(C,round),route={id:'x',scene:C.scene,start:C.start,through,shifts,actors:[],challenges:[]};
-  const path=E.decisionPath(C.place,route,C.keepClear);if(!path)return null;
-  const cum=cumOf(path),W={round,through,path,cum,length:cum.at(-1)};
+/** A way, measured: places along it, how near things are to it, the roads under it and the parked cars beside it. */
+export function measured(C,path){
+  const cum=cumOf(path),W={path,cum,length:cum.at(-1)};
   W.head=(s,b=2)=>{const a=W.at(s-b),c=W.at(s+b);return hdg(c.x-a.x,c.z-a.z)};
   W.turned=(s,b=9)=>wrap(W.head(Math.min(W.length,s+b))-W.head(Math.max(0,s-b)));
   const index=s=>{let a=0,b=cum.length-1;while(a<b){const m=(a+b)>>1;if(cum[m]<s)a=m+1;else b=m}return a};
@@ -32,22 +22,44 @@ function plain(E,C,round,shifts){
       if(!best||d<best.d)best={d,s:cum[i-1]+t*l,across:((p.x-a.x)*-dz+(p.z-a.z)*dx)/l}}
     return best;
   };
+  // Where the app would ease the car over between two places (plan.ts shifted: each at the nearest point of the whole way):
+  // on a road driven twice they can fall on two passes, and the car be moved over all the way between them.
+  W.spans=(a,b,s)=>{const p=W.near(a)?.s,q=W.near(b)?.s;return q>p&&q-p<60&&Math.abs(p-s)<45};
   // (Which 20 m squares it goes through: most of the map is nowhere near it.)
   const cells=new Set();for(const p of path){const x=Math.floor(p.x/20),z=Math.floor(p.z/20);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)cells.add(`${x+i},${z+j}`)}
   W.close=p=>cells.has(`${Math.floor(p.x/20)},${Math.floor(p.z/20)}`);
-  // Its junctions: each where the way comes nearest to it, in order.
-  let run=0,last=0;W.moves=[];
-  for(const [i,e] of round.way.entries()){
-    run+=Math.abs(round.legs[i].to-round.legs[i].from);
-    const q=W.near(e.d.at,Math.max(last,run-60-run*.02),run+60+run*.02);if(!q||q.d>45)return null;
-    const s=q.s,goes=wrap(W.head(Math.min(W.length,s+20),3)-W.head(Math.max(0,s-18),3));last=Math.max(last,s-5);
-    W.moves.push({s,e,from:{road:round.legs[i].road,dir:round.legs[i].dir},to:{road:e.o.road,dir:e.o.dir},goes,ring:e.d.roundabout,turns:Math.abs(goes)>38||e.d.roundabout,at:{x:e.d.at.x,z:e.d.at.z}});
-  }
   const roads=new Map();W.road=s=>{const k=Math.round(s*2);let r=roads.get(k);if(!r)roads.set(k,r=roadAt(nearby(),W.at(k/2)).road);return r};
   let few=null;const nearby=()=>few??=C.place.roads.filter(r=>r.centreline.some((p,i)=>W.close(p)||i>0&&dist(p,r.centreline[i-1])>18&&Array.from({length:Math.ceil(dist(p,r.centreline[i-1])/18)},(_,k,n=Math.ceil(dist(p,r.centreline[i-1])/18))=>({x:p.x+(r.centreline[i-1].x-p.x)*k/n,z:p.z+(r.centreline[i-1].z-p.z)*k/n})).some(W.close)));
   W.kerb=C.kerb.filter(W.close);
   // (Left of the middle of a two-way road, or null on a one-way one: how well the car keeps to its own side.)
   W.left=s=>{const r=W.road(s);if(r.oneway)return null;const c=r.centreline,q=project(c,cumOf(c),W.at(s)),u=at(c,cumOf(c),q.s),p=W.at(s);return q.across*(Math.sign(u.dx*p.dx+u.dz*p.dz)||1)*-1};
+  return W;
+}
+export const cornerOf=m=>`${m.from.road.id}|${m.from.dir}>${m.to.road.id}|${m.to.dir}`;
+/** A loop's way, with the car moved over at corners it was seen to cut (C.corners: metres to the left, by corner). */
+export function wayOf(E,C,round,shifts=[]){
+  const W=plain(E,C,round,shifts);if(!W||!C.corners?.size)return W;
+  const more=W.moves.flatMap(m=>{const left=C.corners.get(cornerOf(m));return left?[{from:W.at(m.s-6),to:W.at(m.s+2),left}]:[]});
+  if(!more.length)return W;
+  // (Driven twice, or its places taken for another pass: such a way is left alone.)
+  const eased=W.moves.filter(m=>C.corners.get(cornerOf(m)));if(more.some((h,i)=>!W.spans(h.from,h.to,eased[i].s)))return null;
+  const V=plain(E,C,round,[...shifts,...more]);if(V)V.eased=more.map(h=>[...pt(h.from),...pt(h.to),h.left]);return V;
+}
+/** The way of a loop as the app plans it, and its junctions along it. Null when the planner cannot do it. */
+function plain(E,C,round,shifts){
+  const through=throughOf(C,round),route={id:'x',scene:C.scene,start:C.start,through,shifts,actors:[],challenges:[]};
+  const path=E.decisionPath(C.place,route,C.keepClear);if(!path)return null;
+  const W=Object.assign(measured(C,path),{round,through}),{cum}=W;void cum;
+  // Its junctions: each where the way comes nearest to it, in order.
+  let run=0,last=0,slack=60;W.moves=[];
+  for(const [i,e] of round.way.entries()){
+    run+=Math.abs(round.legs[i].to-round.legs[i].from);
+    // (Round a big roundabout the way keeps its radius from the middle, and is longer than the map's straight lines.)
+    const R=e.d.roundabout?C.net.location.junctions.find(j=>dist(j.position,e.d.at)<1)?.radius??12:0;if(R)slack+=R*3;
+    const q=W.near(e.d.at,Math.max(last,run-slack-run*.02),run+slack+run*.02);if(!q||q.d>R+25)return null;
+    const s=q.s,goes=wrap(W.head(Math.min(W.length,s+20),3)-W.head(Math.max(0,s-18),3));last=Math.max(last,s-5);
+    W.moves.push({s,e,from:{road:round.legs[i].road,dir:round.legs[i].dir},to:{road:e.o.road,dir:e.o.dir},goes,ring:e.d.roundabout,turns:Math.abs(goes)>38||e.d.roundabout,at:{x:e.d.at.x,z:e.d.at.z}});
+  }
   return W;
 }
 

@@ -1,0 +1,41 @@
+// Every check a set must pass before it is ready, run by themselves on sets already in content/sets, and the result kept
+// with each (content/sets/results/<id>.json).
+//
+//   node tools/centres/sets/check.mjs <set ids> [--part 1/3] [--dir <scratch>]
+//
+// The checks are the ones every route has (tools/centres/README.md): nothing here is looser. A line the review sheet
+// marks "??" fails the set unless REASONS explains it.
+import fs from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import path from 'node:path';
+
+const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),dir=opt('dir','node_modules/.sets');
+const ids=args.filter((_,i)=>i%of===part-1);fs.mkdirSync(dir,{recursive:true});fs.mkdirSync('content/sets/results',{recursive:true});
+const run=(cmd,a,env={})=>{const r=spawnSync(cmd,a,{encoding:'utf8',env:{...process.env,...env},maxBuffer:1<<28});return {ok:r.status===0,text:`${r.stdout}\n${r.stderr}`}};
+const test=(file,env)=>run('npx',['vitest','run',`tests/unit/${file}.test.ts`,'--reporter=default'],env),node=(...a)=>run('node',a);
+const wrong=t=>[...new Set(t.split('\n').filter(l=>/AssertionError|^\s+[-+]\s|×|NOT MET|Error:/.test(l)).map(l=>l.trim()))].slice(0,14);
+
+/** What the sheet may say of a good set, and why it is right all the same. */
+const REASONS=[
+[/^names "Select Drive": not a road in this scene$/,'the gear, not a road'],
+];
+
+for(const id of ids){
+  const at=Date.now(),out={},note=(k,ok,what=[])=>{out[k]=ok?'pass':{fail:what}};
+  const tmp=f=>path.join(dir,`${id}-${f}`);for(const f of ['kerb','ways','solid','arrivals'])fs.rmSync(tmp(f),{force:true});
+  // Against the map.
+  {const r=node('tools/centres/check_route.mjs',id);note('check_route',r.ok,wrong(r.text));const s=/likely roads: (\d+)%/.exec(r.text),k=/known junctions: (\d+) of (\d+)/.exec(r.text),l=/: ([\d.]+) km/.exec(r.text);out.km=l?+l[1]:null;out.known_roads=s?+s[1]:null;out.known_junctions=k?+k[1]:null;out.scenarios=k?+k[2]:null}
+  {const r=node('tools/centres/word_checks.mjs',id,'--full'),l=r.text.split('\n').filter(x=>x.startsWith(`${id} `));note('word_checks',r.ok&&!l.length&&/1 routes, 0 to look at/.test(r.text),l)}
+  {const r=node('tools/centres/draft/exits.mjs',id),l=r.text.split('\n').filter(x=>/CHECK/.test(x));note('exits',r.ok&&!l.length,l)}
+  {const r=node('tools/centres/review_sheet.mjs',id,'--out',tmp('sheet')),l=fs.existsSync(`${tmp('sheet')}/${id}.md`)?fs.readFileSync(`${tmp('sheet')}/${id}.md`,'utf8').split('\n').filter(x=>x.startsWith('?? ')).map(x=>x.slice(3)):['no sheet'];
+    const left=l.filter(x=>!REASONS.some(([re])=>re.test(x)));note('review_sheet',r.ok&&!left.length,left);if(l.length>left.length)out.explained=l.filter(x=>!left.includes(x)).map(x=>`${x} (${REASONS.find(([re])=>re.test(x))[1]})`)}
+  {const r=test('kerbClear',{KERB:id,OUT:tmp('kerb')}),k=fs.existsSync(tmp('kerb'))?JSON.parse(fs.readFileSync(tmp('kerb'),'utf8').trim().split('\n').at(-1)):null,kept=new Set((JSON.parse(fs.readFileSync('src/decision/kerbClear.json','utf8'))[k?.scene]??[]).map(String)),more=(k?.at??[null]).filter(p=>!kept.has(String(p)));note('kerbClear',r.ok&&!!k&&!more.length,more.map(p=>`a parked car in the way at ${p}`))}
+  for(const [k,f,e] of [['vehicleWays','vehicleWays','WAYS'],['solidWays','solidWays','SOLID']]){const r=test(f,{[e]:id});note(k,r.ok,wrong(r.text))}
+  {const r=test('arrivals',{ARRIVALS:id,OUT:tmp('arrivals')}),p=run('python3',['-I','tools/centres/arrivals.py',tmp('arrivals'),'--all']),l=p.text.split('\n').filter(x=>/^ {2,}[\d.-]+ /.test(x)).map(x=>x.trim());note('arrivals',r.ok&&p.ok&&!l.length,l)}
+  // Driven.
+  {const r=test('decisionDrive.alone',{ALONE:id});note('alone',r.ok,wrong(r.text))}
+  {const r=test('decisionDrive.centre',{ROUTES:id});note('drives',r.ok&&/6 passed/.test(r.text),wrong(r.text));fs.writeFileSync(tmp('drives.txt'),r.text)}
+  const checks=Object.entries(out).filter(([,v])=>v==='pass'||v?.fail),ready=checks.every(([,v])=>v==='pass');
+  fs.writeFileSync(`content/sets/results/${id}.json`,JSON.stringify({id,ready,...out,minutes:+((Date.now()-at)/60000).toFixed(1)},null,1)+'\n');
+  console.log(`${id}: ${ready?'READY':`not ready: ${checks.filter(([,v])=>v!=='pass').map(([k,v])=>`${k}: ${v.fail.slice(0,2).join(' | ').slice(0,300)}`).join('; ')}`} (${((Date.now()-at)/60000).toFixed(1)} min)`);
+}

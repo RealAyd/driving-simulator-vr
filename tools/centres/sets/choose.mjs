@@ -23,6 +23,7 @@ export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),
     const next=new Map();
     for(const b of layer)for(const o of list){
       if(o.said<b.from+APART||o.said<b.end+5)continue;
+      if(o.twice?.some(s=>s>b.end-64))continue;
       const f=family(o),n=b.n[f]??0;if(n>=(MOST[f]??2))continue;
       // (Room for those still to come.)
       if(o.said+(slots-k-1)*APART+60>W.length)break;

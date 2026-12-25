@@ -73,7 +73,7 @@ export function throughOf(C,round){
 }
 
 /** Many different ways round, `min` to `max` metres, at least `share` of each on known roads. */
-export function loops(C,G,{seed=1,tries=3000,want=150,min=2300,max=7500,share=.5}={}){
+export function loops(C,G,{seed=1,tries=3000,want=150,min=2300,max=8800,share=.5}={}){
   const rand=random(seed),roads=[...G.nodes.values()].map(n=>n.pos).filter(p=>lengthOf(p.road)>35);
   const list=[...new Map(roads.map(p=>[`${p.road.id}|${p.dir}`,p])).values()],w=list.map(p=>(C.knownRoads.has(p.road.id)?4:1)*Math.min(3,lengthOf(p.road)/80)),sum=w.reduce((a,b)=>a+b,0);
   const draw=()=>{let r=rand()*sum;for(let i=0;i<w.length;i++)if((r-=w[i])<0)return list[i];return list.at(-1)};

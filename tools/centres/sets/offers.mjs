@@ -56,6 +56,7 @@ export function offers(E,C,W,X){
     if(l!==null&&l<.9){
       // (Too near the middle of its road: moved over, as far as the kerb allows.)
       const more=Math.min(half(W.road(s))-1.3,1.5)-l;if(X.settled||l<-.8||l+more<.95)return why(name,`would wait ${l.toFixed(1)} m left of the middle`),false;
+      if(!W.spans(W.at(s-9),W.at(s),s))return why(name,'driven twice'),false;
       over=[...pt(W.at(s-9)),...pt(W.at(s)),Math.round(more*100)/100];
     }
     if(C.F.cross.some(k=>{const o=W.near(k,Math.max(0,s-4),s+4);return o&&o.d<3.5&&Math.abs(o.s-s)<3.9}))return why(name,'would wait on a crossing'),false;
@@ -63,12 +64,16 @@ export function offers(E,C,W,X){
   };
   const add=o=>{
     if(over){o.over=over;over=null}
+    // (Earlier on the same lane, on a road driven twice: the app would take the direction to be there.)
+    const S0=W.at(o.said);o.twice=passes(W,S0,2.3).filter(s=>s<o.said-8);
     const pts=[W.at(o.said),W.at(o.end),...o.stops.map(W.at)],k=known(pts);
     out.push({...o,known:k&&k.d<KNOWN_NEAR?k.k.name:null,first:Math.min(...o.stops)});
   };
   const ways=(m)=>`${Math.round(m.at.x/12)},${Math.round(m.at.z/12)}|${m.from.road.name}|${m.to.road.name}|${Math.round(((m.goes%360)+360)%360/30)}`;
   /** The common shape of a scenario where the car stops, waits for someone and then goes. */
   const waitFor=({id,kind,turn,title,where,said,instruction,stop,end,who,colour,speed,path,t,frames,states,quiet,mark,more={},users='car',stages=['approach','clear'],key,sTurn})=>{
+    // (Going by the waiting car with room to spare: checked where it stands.)
+    if(users==='car'){const q=W.at(stop);if(path.some((p,i)=>i&&project([path[i-1],p],[0,1],q).d<2.35)){why(where,`the ${who} would brush past the car`);return}}
     const actor=`${id}-${who==='cyclist'?'cyclist':users}`;
     add({id,kind,key,said,stops:[stop],end,turnAt:sTurn,challenge:{id,...(turn?{turn}:{}),title,where,instruction,instructAt:pt(W.at(said)),starts:[[actor,...pt(W.at(said)),0]],endAt:pt(W.at(end)),
       quiet:quiet.map(([p,r])=>[Math.round(p.x),Math.round(p.z),r]),
@@ -121,8 +126,9 @@ export function offers(E,C,W,X){
     const theirs=C.mouths.some(q=>q.road.id===m.to.road.id&&dist(q.at,m.at)<half(m.from.road)+16),goesOn=arms.some(a=>Math.abs(a.rel)<40);
     const endsAtCentre=centre(B);
     if(!theirs&&!endsAtCentre||!goesOn){why(tag,'the map does not say who gives way');continue}
-    let bend=m.s-25;const h0=W.head(m.s-25);while(bend<m.s+10&&Math.abs(wrap(W.head(bend)-h0))<12)bend+=.5;
-    const stop=bend-(dir==='right'?SHORT:4.5),end=endsAtCentre?m.s+14:ends(m,30);if(stop<8||end===null||!enough(end)||!stands(stop,tag)||!laneRight(stop,dir))continue;
+    // (Where it starts to bend, seen from where it waits.)
+    const back=dir==='right'?SHORT:4.5;let stop=m.s-32;while(stop<m.s&&Math.abs(wrap(W.head(stop+back)-W.head(stop)))<12)stop+=.5;
+    const end=endsAtCentre?m.s+14:ends(m,30);if(stop<8||end===null||!enough(end)||!stands(stop,tag)||!laneRight(stop,dir))continue;
     // Said after the roads on that side before it, or as the second.
     const same=sides(0,m.s-9).filter(q=>q.side===dir&&q.s>m.s-140&&q.road!==m.to.road.id).map(q=>q.s).sort((a,b)=>b-a);
     let instruction=`Take the next road on the ${dir}, please.`,said=say(stop,(same[0]??-9)+5);
@@ -216,7 +222,7 @@ export function offers(E,C,W,X){
       const h=W.head(s-3)*Math.PI/180,over={x:G.x+Math.sin(h)*20,z:G.z-Math.cos(h)*20},facing=place.roads.find(r=>{const c=r.centreline,o=project(c,cumOf(c),over);if(o.d>6)return false;const q=at(c,cumOf(c),o.s),g=Math.abs(wrap(hdg(q.dx,q.dz)-h*180/Math.PI));return (g<35&&!r.oneway||g>145)&&r!==m?.to.road});
       if(dir==='right'&&facing){ // on green, for the car coming the other way
         const J={x:m.at.x,z:m.at.z},arms=armsAt(C,J,m.from.road.level).map(a=>({...a,rel:wrap(a.out-W.head(s-3))})),inn=arms.filter(a=>Math.abs(a.rel)<40&&a.canIn)[0],outn=arms.filter(a=>Math.abs(a.rel)>140&&a.canOut)[0],opposite=nameOf(inn?.road);
-        let bend=m.s-22;const h0=W.head(m.s-24);while(bend<m.s+10&&Math.abs(wrap(W.head(bend)-h0))<12)bend+=.5;const wait=bend-SHORT;
+        let wait=m.s-30;while(wait<m.s&&Math.abs(wrap(W.head(wait+SHORT)-W.head(wait)))<12)wait+=.5;
         if(!inn||!outn||!opposite||wait<s-7){why(tag,'nobody can come the other way');continue}
         const [who,colour]=nextCar(),path=drive(E,C,inn,outn,115,90);if(!path||!stands(wait,tag))continue;
         const t=timed(path,9,wait,AWAY.across,{reach:m.s-wait+8,clear:8});if(!t)continue;
@@ -236,7 +242,8 @@ export function offers(E,C,W,X){
   }
 
   // ---- crossings away from junctions
-  const straightOn=(a,b)=>!turns.some(m=>m.s>a-4&&m.s<b+6)&&!C.F.stops.some(q=>C.F.groups.find(g=>g.id===q.group).kind==='junction'&&passes(W,q,3.3).some(s=>s>a&&s<b));
+const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='junction').flatMap(q=>passes(W,q,3.3));
+  const straightOn=(a,b)=>!turns.some(m=>m.s>a-4&&m.s<b+6)&&!atLights.some(s=>s>a&&s<b);
   for(const k of C.F.cross)for(const s of passes(W,k,k.half+1)){
     const road=W.road(s),A=nameOf(road),z=k.kind==='zebra',tag=`${A} ${k.kind}`;if(!A||!['zebra','signals'].includes(z?'zebra':'signals')||s<90||!enough(s,30))continue;
     if(C.F.groups.some(g=>g.kind==='junction'&&dist(g,k)<34)||C.F.rings.concat(C.F.minis).some(g=>dist(g,k)<g.r+12)){why(tag,'part of a junction');continue}
@@ -254,6 +261,8 @@ export function offers(E,C,W,X){
       actors:[{id:actor,name:'pedestrian',colour:PEOPLE[Math.round(s)%4],speed:1.3,kind:'pedestrian',path:walk.map(pt)}]});
   }
 
+  /** The map within 60 m of a place: all that decides whether a car can pull up there. */
+  const around=P=>({roads:place.roads.filter(r=>r.centreline.some((p,i)=>dist(p,P)<60||i>0&&dist(p,r.centreline[i-1])>60&&project([r.centreline[i-1],p],[0,dist(p,r.centreline[i-1])],P).d<60)),furniture:place.furniture.filter(f=>f.kind==='bus-stop'&&dist(f.position,P)<60)});
   // ---- along a straight: pulling up and moving off, someone stepping out, a parked van and a car coming
   const bus=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position??f);
   for(let s=95;s<W.length-60;s+=9){
@@ -271,7 +280,7 @@ export function offers(E,C,W,X){
           const wide=2.55-in_,smooth=t=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)},ride=[];
           for(let q=Math.max(1,I-78);q<=Math.min(W.length-2,s+120);q+=4){const v=W.at(q),o=wide*Math.min(smooth((q-(s-32))/16),smooth((s+34-q)/16));ride.push({x:v.x-v.dz*o,z:v.z+v.dx*o})}
           const rc=cumOf(ride),by=project(ride,rc,P,rc.at(-1)>200?s-I+20:0).s,spot=d=>{const q=at(ride,rc,by+d);return {x:q.x,z:q.z}},hit=W.kerb.some(k=>ride.some(q=>dist(q,k)<k.halfWidth+1.3));
-          if(!hit&&by>70&&!pullUpProblems(place,{id:'x',title:'Pulling up',instructAt:W.at(I),stages:[{id:'approach'},{id:'stopped'}],place:{approach:{pause:{at:W.at(s-25)}},stopped:{pause:{at:sh}}}},null).length)add({id:`${id}-pull-up`,kind:'pull',key:`pull|${cell}`,said:I,stops:[s-25,s],end,moveSaid:s,shifts:[[...pt(W.at(s-25)),...pt(sh),r1(in_*10)/10]],
+          if(!hit&&by>70&&W.spans(W.at(s-25),sh,s)&&!pullUpProblems(around(P),{id:'x',title:'Pulling up',instructAt:W.at(I),stages:[{id:'approach'},{id:'stopped'}],place:{approach:{pause:{at:W.at(s-25)}},stopped:{pause:{at:sh}}}},null).length)add({id:`${id}-pull-up`,kind:'pull',key:`pull|${cell}`,said:I,stops:[s-25,s],end,moveSaid:s,shifts:[[...pt(W.at(s-25)),...pt(sh),r1(in_*10)/10]],
             challenge:{id:`${id}-pull-up`,turn:'left',title:'Pulling up on the left',where:`${cap(the(A))}, on the straight`,instruction:'Pull up on the left at a convenient place, please.',instructAt:pt(W.at(I)),starts:[['cyclist',...pt(W.at(I)),0]],endAt:pt(sh),selfCancel:false,quiet:[[Math.round(sh.x),Math.round(sh.z),36]],
               place:{approach:{pause:['moving',...pt(W.at(s-25))],frame:[-15,28],state:`On ${the(A)}.`},stopped:{pause:['stop',...pt(sh)],frame:[20,30],state:'Stopped at the kerb.'}},...marking(passed?'pull-up-past':'pull-up')},
             also:{id:`${id}-move-off`,turn:'right',title:'Moving off',where:`${cap(the(A))}, from the kerb`,instruction:'Move off when you\'re ready, please.',instructAt:pt(sh),starts:[['cyclist',...pt(W.at(I)),0]],endAt:pt(W.at(end)),quietUntil:pt(W.at(Math.min(W.length-3,s+72))),quiet:[[Math.round(sh.x),Math.round(sh.z),42]],
@@ -311,7 +320,8 @@ export function passes(W,p,near){
   if(!W.close(p))return [];
   const out=[];let run=null;
   for(let i=1;i<W.path.length;i++){
-    const q=project([W.path[i-1],W.path[i]],[W.cum[i-1],W.cum[i]],p);
+    const a=W.path[i-1],b=W.path[i];if(Math.abs(a.x-p.x)>40||Math.abs(a.z-p.z)>40)continue;
+    const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1e-9))),q={d:Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z),s:W.cum[i-1]+(W.cum[i]-W.cum[i-1])*t};
     if(q.d<near){if(!run||W.cum[i-1]-run.last>12){run={d:q.d,s:q.s,last:W.cum[i]};out.push(run)}else{run.last=W.cum[i];if(q.d<run.d){run.d=q.d;run.s=q.s}}}
   }
   return out.map(q=>q.s);
@@ -325,6 +335,16 @@ export function sidesOf(C,W){
       const q=W.at(s),l=dist(e,n)||1,off=((n.x-e.x)*-q.dz+(n.z-e.z)*q.dx)/l,own=W.road(Math.max(0,s-8)),next=W.road(Math.min(W.length,s+8));
       if(Math.abs(off)<.42||r===own||r===next||(r.level??0)!==(own.level??0))continue;
       out.push({s,side:off>0?'right':'left',road:r.id,name:r.name??null,out:!(r.oneway&&end)});
+    }
+  }
+  // (And the roads that go straight across: a mouth on each side.)
+  for(const r of C.place.roads)for(let i=1;i<r.centreline.length-1;i++){
+    const e=r.centreline[i],n=r.centreline[i+1];
+    for(const s of passes(W,e,4)){
+      const q=W.at(s),l=dist(e,n)||1,off=((n.x-e.x)*-q.dz+(n.z-e.z)*q.dx)/l,own=W.road(Math.max(0,s-8)),next=W.road(Math.min(W.length,s+8));
+      if(Math.abs(off)<.5||r===own||r===next||(r.level??0)!==(own.level??0))continue;
+      const one=off>0?'right':'left',other=off>0?'left':'right';
+      out.push({s,side:one,road:r.id,name:r.name??null,out:true},{s,side:other,road:r.id,name:r.name??null,out:!r.oneway});
     }
   }
   return out.sort((a,b)=>a.s-b.s);
