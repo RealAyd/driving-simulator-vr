@@ -184,11 +184,11 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'check-junction',anyOf:['look-left','look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before turning',
               message:'Green means go only if the way is clear. Look both ways across the junction for anyone late through the lights, and at the crossings, before you turn.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the junction was clear: this was the time to go.'}}
+              message:'The lights were green and nothing was coming towards you from Bullsmoor Lane: this was the time to go.'}}
           ],
           accepted:[['look-left','look-right','go'],['look-right','look-left','go'],['look-left','look-right','mirror-right','go']],
           next:{go:'done'},
-          explain:'Look both ways across the junction, then turn right: the lights were green and the way was clear.'
+          explain:'Look both ways across the junction, then turn right: the lights were green and nothing was coming towards you from Bullsmoor Lane. Turning right, you give way to oncoming traffic.'
         }
       ]
     },

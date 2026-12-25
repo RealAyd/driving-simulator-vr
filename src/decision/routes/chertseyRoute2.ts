@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the slip, by Pyrcroft Road.'}},
   'staines-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-400.1,-419)},when:{actor:'ring-car',at:p(-396.3,-443.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Staines Road roundabout.'}},
-  'guildford-street-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(439.1,-244.5)},when:{actor:'london-car',at:p(468.9,-225.5)},frame:{yaw:0,pitch:40,shift:-4},
+  'guildford-street-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(444.6,-241.1)},when:{actor:'london-car',at:p(468.9,-225.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting to turn right into Guildford Street.'}},
   'abbots-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(117.7,149.2)},lights:'red',when:{actor:'abbots-pedestrian',at:p(107.8,180.2)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Abbots Way at 20 mph, the Pyrcroft Road lights ahead. They are red.'}},
@@ -403,9 +403,9 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:450,z:-236,radius:18},{x:478,z:-221,radius:26},{x:440,z:-212,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(413.5,-259.3)},frame:{yaw:0,pitch:20},state:'On Windsor Street, Guildford Street ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(439.1,-244.5)},when:{actor:'london-car',at:p(468.9,-225.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(444.6,-241.1)},when:{actor:'london-car',at:p(468.9,-225.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Guildford Street.'},
-        clear:{pause:{kind:'stop',at:p(439.1,-244.5)},when:{actor:'london-car',at:p(419.6,-252.2)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(444.6,-241.1)},when:{actor:'london-car',at:p(419.6,-252.2)},frame:{yaw:30,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -26,9 +26,9 @@ export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
   'montrose-1/wharf-pull-up',
   'northwich-1/winnington-pull-up',
   'peterhead-1/meethill-pull-up',
-  'preston-1/larches-pull-up',
   'sale-1/derbyshire-pull-up',
   'sidcup-london-1/ellenborough-pull-up',
+  'stafford-2/mahogany-pull-up',
   'tolworth-london-3/king-charles-pull-up',
   'upton-1/leeswood-pull-up',
   'warwick-wedgenock-house-1/cape-pull-up'
