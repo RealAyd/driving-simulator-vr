@@ -65,7 +65,7 @@ export const STORNOWAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Mol a Deas, the signal crossing',
       instruction:'Follow the road ahead, please.',
       instructAt:p(-408.2,575.2),
-      starts:[{actor:'beach-crossing-pedestrian',at:p(-408.2,575.2),delay:2.3}],
+      starts:[{actor:'beach-crossing-pedestrian',at:p(-390.3,573.4),delay:0}],
       lights:p(-338.34,577.32),
       endAt:p(-313.8,581.8),
       quiet:[{x:-338,z:577,radius:18}],

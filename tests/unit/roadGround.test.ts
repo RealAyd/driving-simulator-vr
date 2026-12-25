@@ -1,8 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,zigzagMarks} from '../../src/world/junctionControls';
-import {RoadPaint,onStroke,overlaps,type PaintKind} from '../../src/world/roadPaint';
+import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,schoolFrontages,zigzagMarks} from '../../src/world/junctionControls';
+import {RoadPaint,overlaps} from '../../src/world/roadPaint';
 import {kerbCorners} from '../../src/world/kerbCorners';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
 import {insidePolygon,onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
@@ -142,14 +142,16 @@ describe('a roundabout\'s island',()=>{
 });
 
 describe('small roundabouts, and roads through big ones',()=>{
-  it('an island\'s grass lies on no road: a ring wider in places, one through its middle (Farnborough, Queen\'s Roundabout)',async()=>{
-    const l=await place('farnborough-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
+  it('an island\'s grass lies on no road: a ring wider in places, two roads through its middle (Farnborough, Middlesbrough)',async()=>{
     let over=0;
+    for(const id of ['farnborough-route-1','middlesbrough-route-1']){
+    const l=await place(id),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
     for(const i of islands){
-      const {patches}=ground.island(i.outline,i.centre,i.y,.12);
+      const {patches}=ground.island(i,.12);
       expect(patches.length,i.id).toBeGreaterThan(0);
       // Places all over the roads, a little in from their edges and ends.
-      for(const r of l.roads)for(let s=1;s<r.centreline.length;s++){
+      // (A road that only comes to the ring stops at the island's kerb, below.)
+      for(const r of l.roads)if(!i.ring.roads.has(r)&&!i.through.has(r))continue;else for(let s=1;s<r.centreline.length;s++){
         const a=r.centreline[s-1]!,b=r.centreline[s]!,len=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/len,z:(b.z-a.z)/len},half=roadHalfWidth(r)-.2;
         if(Math.hypot(a.x-i.centre.x,a.z-i.centre.z)>i.ring.reach+len+10)continue;
         for(let t=.2;t<len-.1;t+=.7)for(let off=-half;off<=half;off+=half/5){
@@ -160,8 +162,39 @@ describe('small roundabouts, and roads through big ones',()=>{
         }
       }
     }
+    }
     // (Its outline alone would lie on the road.)
     expect(over).toBeGreaterThan(20);
+  });
+  it('a roundabout\'s island is known all over, but where a road goes through it, and is drawn as it is known (Elgin, Farnborough, Middlesbrough)',async()=>{
+    for(const id of ['elgin-route-1','farnborough-route-1','middlesbrough-route-1']){
+      const l=await place(id),ground=new RoadGround(l),{islands}=layoutRoundabouts(l),on:string[]=[];
+      if(id==='middlesbrough-route-1')expect(islands.some(i=>i.through.size>0)).toBe(true);
+      const roads=l.roads.filter(r=>islands.some(i=>r.centreline.some(p=>Math.hypot(p.x-i.centre.x,p.z-i.centre.z)<i.ring.reach+5)));
+      const tarmac=roads.flatMap(r=>ground.of(r).patches.filter(p=>p.part==='tarmac'));
+      for(const i of islands){
+        const grass=ground.island(i,.12).patches;
+        for(const q of i.outline)for(const k of [.3,.6,.9]){
+          const p={x:i.centre.x+(q.x-i.centre.x)*k+.013,z:i.centre.z+(q.z-i.centre.z)*k+.007},road=[...i.through].some(r=>sampleRoad(r,p.x,p.z).distance<=roadHalfWidth(r));
+          if(surfaceAt(l,p.x,p.z)?.kind!==(road?'carriageway':'island'))on.push(`known ${i.id} ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
+          if(tarmac.some(s=>insidePolygon(p,s.ring))!==road||grass.some(s=>insidePolygon(p,s.ring))===road)on.push(`drawn ${i.id} ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
+        }
+      }
+      expect(on,id).toEqual([]);
+    }
+  },30_000);
+  it('no pavement of a road that comes to a roundabout runs on across its island (Elgin)',async()=>{
+    const l=await place('elgin-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
+    const paved=l.roads.flatMap(r=>ground.of(r).patches.filter(p=>p.part==='pavement'));
+    expect(islands.length).toBeGreaterThan(4);
+    for(const i of islands){
+      const near=paved.filter(s=>s.ring.some(p=>Math.hypot(p.x-i.centre.x,p.z-i.centre.z)<i.ring.reach+20)),on:string[]=[];
+      for(const q of i.outline)for(const k of [.3,.6,.9]){
+        const p={x:i.centre.x+(q.x-i.centre.x)*k,z:i.centre.z+(q.z-i.centre.z)*k};
+        if(near.some(s=>insidePolygon(p,s.ring)))on.push(`${p.x.toFixed(0)}, ${p.z.toFixed(0)}`);
+      }
+      expect(on,i.id).toEqual([]);
+    }
   });
   it('a mini-roundabout has its pavement and kerb all round, open where its roads come in (Basildon)',async()=>{
     const l=await place('basildon-route-1'),ground=new RoadGround(l);
@@ -232,6 +265,15 @@ describe('markings at junctions',()=>{
     const l=await place('swindon-route-2'),paint=new RoadPaint(l),triangles=paint.markings.filter(m=>m.kind==='triangle'),lines=l.roads.map(r=>paint.laneLines(r));
     expect(triangles.length).toBeGreaterThan(20);
     expect(overlaps([...triangles,...lines])).toEqual([]);
+  });
+  it('a school\'s yellow zig-zags are not painted over a zebra\'s white ones (Aberdeen South 2, Charleston Road)',async()=>{
+    const l=await place('aberdeen-south-cove-route-2'),fronts=schoolFrontages(l),over=fronts.filter(f=>l.crossings.some(c=>c.roadId===f.road.id&&Math.abs(c.along-f.along)<f.length/2));
+    expect(over.length).toBeGreaterThan(0);
+    const paint=new RoadPaint(l).markings,yellow=(id:string)=>paint.filter(m=>m.id===`${id}-zigzag`||m.id===`${id}-words`);
+    expect(overlaps(paint).filter(o=>[o.over,o.under].some(m=>m.kind==='school'||m.words?.text==='SCHOOL KEEP CLEAR')).map(o=>o.over.id)).toEqual([]);
+    // (Left where there is room for them.)
+    const clear=new RoadPaint({...l,crossings:[]}).markings;
+    for(const f of over)expect(yellow(f.id).flatMap(m=>m.strokes).length,f.id).toBeLessThan(clear.find(m=>m.id===`${f.id}-zigzag`)!.strokes.length);
   });
   it('a give way triangle is not painted over a zebra just before the line (Hendon 2, the Grahame Park Way roundabout)',async()=>{
     const l=await place('hendon-london-route-2'),mouths=junctionMouths(l).filter(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0);let near=0;

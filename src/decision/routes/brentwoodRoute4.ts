@@ -216,7 +216,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mouth of Eagle Way, and Warley Hill at it.
       quiet:[{x:-196,z:450,radius:18},{x:-185,z:425,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-181.3,418.5)},frame:{yaw:0,pitch:22},state:'On Warley Hill at 30 mph, the crossroads ahead.'},
+        approach:{pause:{kind:'moving',at:p(-181.3,418.5)},frame:{yaw:0,pitch:22},state:'On Warley Hill, the crossroads ahead.'},
         line:{pause:{kind:'stop',at:p(-196.4,442.1)},when:{actor:'eagle-pedestrian',at:p(-191.9,450)},panel:'right',frame:{yaw:-20,pitch:34,shift:-3},state:'Slowed to turn into Eagle Way.'},
         clear:{pause:{kind:'stop',at:p(-196.4,442.1)},when:{actor:'eagle-pedestrian',at:p(-195,457)},panel:'right',frame:{yaw:-30,pitch:34,shift:-3},state:'Still waiting to turn in.'}
       },
@@ -519,7 +519,7 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mouth of Junction Road, and Warley Hill at it.
       quiet:[{x:220,z:-490,radius:16},{x:221,z:-462,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(217.1,-451.3)},frame:{yaw:0,pitch:22},state:'On Warley Hill at 30 mph, Junction Road ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(217.1,-451.3)},frame:{yaw:0,pitch:22},state:'On Warley Hill, Junction Road ahead on the left.'},
         line:{pause:{kind:'stop',at:p(222.2,-476.9)},when:{actor:'junction-pedestrian',at:p(217.8,-490.3)},panel:'right',frame:{yaw:-20,pitch:34,shift:-3},state:'Slowed to turn into Junction Road.'},
         clear:{pause:{kind:'stop',at:p(222.2,-476.9)},when:{actor:'junction-pedestrian',at:p(219.1,-497.9)},panel:'right',frame:{yaw:-30,pitch:34,shift:-3},state:'Still waiting to turn in.'}
       },

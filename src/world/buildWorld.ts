@@ -6,7 +6,7 @@ import {
 import {degToRad,type Location,type Road,type Vec2} from '../contracts';
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {QualityProfile} from '../engine/quality';
-import {pointAtAlong,roadHalfWidth} from './roadGeometry';
+import {ISLAND_KERB,pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {RoadPaint,type Marking} from './roadPaint';
@@ -249,7 +249,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // Roundabouts bigger than a mini (roundaboutLayout.ts): the central island, a kerb round grass raised a kerb's height
   // above the road, and a white bollard at the nose of each splitter island (its keep-left sign is in the sign plan).
   const roundabouts=layoutRoundabouts(location);
-  for(const i of roundabouts.islands)laidOnce.add(roadGround.island(i.outline,i.centre,i.y,.12));
+  for(const i of roundabouts.islands)laidOnce.add(roadGround.island(i,ISLAND_KERB));
   for(const [part,mesh] of laidOnce.meshes(scene,'roundabouts',root))add(materialOf[part],mesh);
   for(const b of standingBollards(location,roundabouts)){
     const bollard=CreateCylinder(b.id,{diameter:.4,height:.75,tessellation:12},scene);
@@ -371,6 +371,8 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     dispose(){
       roads?.dispose();
       root.dispose(false,true);
+      // (Those nothing here is drawn with too.)
+      for(const m of [black,amber,yellow])m.dispose();
       hemi.dispose();
       sun.dispose();
     }

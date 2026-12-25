@@ -153,7 +153,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-463,z:-689,radius:24},{x:-469,z:-728,radius:26},{x:-460,z:-662,radius:24},{x:-466,z:-640,radius:20},{x:-487,z:-677,radius:18},
         {x:-508,z:-666,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-421.5,-710.1)},frame:{yaw:0,pitch:22},state:'Approaching the Morrisons roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-421.5,-710.1)},frame:{yaw:0,pitch:22},state:'Approaching the Morrisons roundabout.'},
         line:{pause:{kind:'stop',at:p(-447.3,-693.5)},when:{actor:'ring-car',at:p(-460,-702.9)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-447.3,-693.5)},when:{actor:'ring-car',at:p(-475.6,-683.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -291,7 +291,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:72,z:649,radius:34},{x:30,z:676,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(38,670.1)},frame:{yaw:-15,pitch:28},state:'On Heathwood Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(38,670.1)},frame:{yaw:-15,pitch:28},state:'On Heathwood Road.'},
         stopped:{pause:{kind:'stop',at:p(72.1,649.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -403,7 +403,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:516,z:150,radius:22},{x:545,z:132,radius:30},{x:485,z:170,radius:24},{x:440,z:198,radius:40},{x:370,z:242,radius:40},
         {x:300,z:287,radius:40},{x:225,z:331,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(540,191.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cefn Carnau Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(540,191.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cefn Carnau Road.'},
         line:{pause:{kind:'stop',at:p(518.6,156.4)},when:{actor:'isan-car',at:p(528.3,143.5)},frame:{yaw:-70,pitch:26},state:'At the end of Cefn Carnau Road.'},
         clear:{pause:{kind:'stop',at:p(518.6,156.4)},when:{actor:'isan-car',at:p(500.8,161.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Cefn Carnau Road.'}
       },
@@ -471,7 +471,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:141,z:353,radius:22},{x:144,z:315,radius:30},{x:139,z:392,radius:26},{x:146,z:250,radius:45},{x:148,z:160,radius:45},
         {x:151,z:70,radius:45},{x:153,z:-10,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(188.7,351.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of St Isan Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(188.7,351.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of St Isan Road.'},
         line:{pause:{kind:'stop',at:p(148,354.3)},when:{actor:'heathway-car',at:p(143.4,334.5)},frame:{yaw:-70,pitch:26},state:'At the end of St Isan Road.'},
         clear:{pause:{kind:'stop',at:p(148,354.3)},when:{actor:'heathway-car',at:p(142.2,373.3)},frame:{yaw:-10,pitch:26},state:'Still at the end of St Isan Road.'}
       },

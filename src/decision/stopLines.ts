@@ -331,12 +331,12 @@ function roomToPass(way:Way,from:number,to:number,users:readonly RouteActor[]):n
   return s;
 }
 
-/** The car counts as stopped up to 1.2 m short of its place (runner.ts): what it sets going is set going before that (metres). */
-const START_SHORT=1.5;
 /** A question on the move comes this far after its direction at least (metres). */
 const SAID=8;
 /** The car stops for a line from this far off with ease, seeing its question on the way (metres). */
 const ROOM_TO_STOP=24;
+/** The car counts as stopped up to 1.2 m short of its place (runner.ts): what it sets going is set going before that (metres). */
+const START_SHORT=1.5;
 
 /** The route with the car standing where it should at each stop, and people stepping off the kerb as it is asked about them. Everything told by the car's place there follows from it. */
 export function withStops(place:Location,written:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
@@ -353,23 +353,23 @@ export function withStops(place:Location,written:DecisionRoute,path:readonly Vec
       const later=stops.slice(i+1).some((y,k)=>y.s>x.s+1&&at[i+1+k]!.line&&at[i+1+k]!.line===at[i]!.line);
       return later||Math.abs(at[i]!.s-x.s)<.05?[]:[[x.id,way.at(at[i]!.s)] as const];
     });
-    const to=new Map(moved);
+    const to=new Map<string,Vec2>(moved),stands=new Map(stops.map((x,i)=>[x.id,to.has(x.id)?at[i]!.s:x.s]));
     // (Asked on the way to lights whose line moved back: as far before them as it was, or far enough to stop for them; not before it
     // is said.)
     if(back>1)for(const st of c.stages){
       const p=c.place[st.id]!.pause;if(p.kind!=='moving')continue;
       const s=points.get(p.at)!,gap=lights!.s+back-s,need=lights!.s-Math.min(gap,ROOM_TO_STOP);
-      if(gap>0&&s>need)to.set(st.id,way.at(Math.max(Math.min(s,points.get(c.instructAt)!+SAID),need)));
+      if(gap>0&&s>need){const by=Math.max(Math.min(s,points.get(c.instructAt)!+SAID),need);to.set(st.id,way.at(by));stands.set(st.id,by)}
     }
     // (Written at the old stop, a road user's start may now lie past where the car stands: it would never set off, and the car
     // would wait for it for good. Gillingham 1, the Will Adams Roundabout.)
     const starts=c.starts.map(st=>{
-      const first=c.stages.find(x=>c.place[x.id]?.when?.actor===st.actor),i=stops.findIndex(x=>x.id===first?.id);
-      if(i<0)return st;
-      const last=(to.has(stops[i]!.id)?at[i]!.s:stops[i]!.s)-START_SHORT;
+      const first=c.stages.find(x=>c.place[x.id]?.when?.actor===st.actor),there=first&&stands.get(first.id);
+      if(there===undefined)return st;
+      const last=there-START_SHORT;
       return points.get(st.at)!>last?{...st,at:way.at(Math.max(0,last))}:st;
     });
-    if(!moved.length&&!lights&&starts.every((st,i)=>st===c.starts[i]))return c;
+    if(!to.size&&!lights&&starts.every((st,i)=>st===c.starts[i]))return c;
     // (The lights held for the car are the ones at that line: held by the nearest to this point.)
     return {...c,starts,...lights?{lights:way.at(lights.s)}:{},place:Object.fromEntries(Object.entries(c.place).map(([id,p])=>[id,to.has(id)?{...p,pause:{...p.pause,at:to.get(id)!}}:p]))};
   })};

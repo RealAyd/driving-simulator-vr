@@ -154,7 +154,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the ends of King Charles' Road and Red Lion Road either side.
       quiet:[{x:-3,z:316,radius:20},{x:-22,z:305,radius:16},{x:-44,z:328,radius:12},{x:26,z:334,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-17.8,307.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-17.8,307.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-10.4,310.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-2.6,316.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-10.4,310.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-4.9,321.6)},frame:{yaw:0,pitch:30},
@@ -400,7 +400,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of Alexandra Drive, and Raeburn Avenue past it.
       quiet:[{x:505,z:-418,radius:20},{x:515,z:-430,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(516.5,-387.4)},frame:{yaw:0,pitch:22},state:'On Raeburn Avenue at 20 mph, Alexandra Drive ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(516.5,-387.4)},frame:{yaw:0,pitch:22},state:'On Raeburn Avenue, Alexandra Drive ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(511.1,-407.6)},when:{actor:'mouth-pedestrian',at:p(504.6,-420.6)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Alexandra Drive.'},
         clear:{pause:{kind:'stop',at:p(511.1,-407.6)},when:{actor:'mouth-pedestrian',at:p(502.8,-406.5)},frame:{yaw:10,pitch:30},
@@ -537,7 +537,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Sage Yard, Douglas Road ahead, where the oncoming grey car comes from, and the end of Douglas Road.
       quiet:[{x:-252,z:257,radius:14},{x:-258,z:290,radius:26},{x:-270,z:330,radius:26},{x:-238,z:222,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-242.5,231.8)},frame:{yaw:0,pitch:20},state:'On Douglas Road at 20 mph, the test centre ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-242.5,231.8)},frame:{yaw:0,pitch:20},state:'On Douglas Road, the test centre ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-246.4,251.5)},when:{actor:'oncoming-car',at:p(-257.7,280)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(-246.4,251.5)},when:{actor:'oncoming-car',at:p(-240.9,222.4)},frame:{yaw:-30,pitch:32},

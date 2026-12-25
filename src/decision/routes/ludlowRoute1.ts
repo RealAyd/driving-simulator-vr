@@ -458,7 +458,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, ahead (second exit)',
       where:'Sheet Road at the Ludlow Bypass roundabout, ahead on to Sheet Road',
       instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(452.9,89.1),
+      instructAt:p(444.1,87),
       starts:[{actor:'sheet-roundabout-car',at:p(452.9,89.1),delay:0}],
       endAt:p(577.6,112.8),
       quiet:[{x:534,z:109,radius:24},{x:495,z:97,radius:14}],

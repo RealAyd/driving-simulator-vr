@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,nearRoad,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
-import {roundaboutRings} from './roundabouts';
+import {meetsRing,roundaboutRings} from './roundabouts';
 
 /**
  * Where a side road meets another road (a T-junction or crossroads mouth) and how traffic coming out is
@@ -183,7 +183,7 @@ function withRest(piece:Road,atEnd:boolean,armsOf:(road:Road,atEnd:boolean)=>Arm
 
 export function junctionMouths(location:Location):JunctionMouth[]{
   const out:JunctionMouth[]=[];
-  const rings=roundaboutRings(location).map(g=>({...g,line:[...g.roads].flatMap(r=>r.centreline)})),armsOf=armsAt(location),joined=armsAt(location,true);
+  const rings=roundaboutRings(location),armsOf=armsAt(location),joined=armsAt(location,true);
   for(const piece of location.roads){
     const own=roadLength(piece);
     if(own<.5)continue;
@@ -206,7 +206,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         if(!main||s.distance<sampleRoad(main,end.x,end.z).distance){main=o;mainHalf=half}
       }
       // On to a roundabout (the map often splits its ring where each road meets it: the piece nearest, end or not).
-      const ring=rings.find(g=>!g.roads.has(piece)&&Math.hypot(end.x-g.position.x,end.z-g.position.z)<g.reach+4);
+      const ring=rings.find(g=>!g.roads.has(piece)&&meetsRing(g,end));
       if(ring)for(const o of ring.roads){
         const s=sampleRoad(o,end.x,end.z);
         if(s.distance<roadHalfWidth(o)+1.5&&(!main||!ring.roads.has(main)||s.distance<sampleRoad(main,end.x,end.z).distance)){main=o;mainHalf=roadHalfWidth(o)}
@@ -410,7 +410,8 @@ export function schoolFrontages(location:Location):SchoolFrontage[]{
     const len=roadLength(best.road);
     if(len<40||best.s.along<15||best.s.along>len-15)continue;
     if(out.some(f=>f.road===best!.road&&Math.abs(f.along-best!.s.along)<60))continue;
-    out.push({id:`school-${b.id}`,road:best.road,along:best.s.along,side:best.s.lateral>=0?1:-1,length:Math.min(30,len-30),...(b.name?{name:b.name}:{})});
+    const {road,s:{along}}=best,length=Math.min(30,len-30);
+    out.push({id:`school-${b.id}`,road,along,side:best.s.lateral>=0?1:-1,length,...(b.name?{name:b.name}:{})});
   }
   return out;
 }

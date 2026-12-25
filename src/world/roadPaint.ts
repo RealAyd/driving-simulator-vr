@@ -49,10 +49,10 @@ class Laid{
   }
   /** Whether any of a stroke's middle line is on paint. */
   touches({a,b}:Stroke,level:number,more:number):boolean{return along(a,b).some(p=>this.under(p,level,more).size>0)}
-  /** What is left of strokes kept `more` metres off the paint there is: pieces `least` metres long or more. */
+  /** What is left of strokes, all their width kept `more` metres off the paint there is: pieces `least` metres long or more. */
   clear(strokes:readonly Stroke[],level:number,more:number,least:number):Stroke[]{
     return strokes.flatMap(s=>{
-      const ps=along(s.a,s.b),free=ps.map(p=>!this.under(p,level,more).size);
+      const ps=along(s.a,s.b),free=ps.map(p=>!this.under(p,level,more+s.width/2).size);
       if(free.every(Boolean))return [s];
       const out:Stroke[]=[],n=ps.length-1,l=Math.hypot(s.b.x-s.a.x,s.b.z-s.a.z);
       for(let i=0;i<=n;i++){
@@ -81,6 +81,8 @@ function allOver(ground:readonly Vec2[]):Vec2[]{
 /** Bare road between two markings (metres). A zebra has two marks of its zigzags on a side at least: where a give way triangle
  * leaves room for fewer, the triangle goes. */
 const GAP=.15,LEAST_ZIGZAGS=2;
+/** A line cut to less than this much of itself is left out. */
+const LEAST_LINE=.2;
 /** A school's stretch of kerb is painted where this much of it is clear (metres), and its words have a metre more than they are long. */
 const LEAST_SCHOOL=8;
 
@@ -131,14 +133,14 @@ function standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,zi
     lay({id:`${j.id}-${road.id}-${i}`,kind:'mini',level:road.level,y:.012,strokes:laid.clear(strokes,road.level,.05,.3)});
   });
   // At a STOP the word, at a give way line its triangles: where there is room for the whole of them.
-  // (Two ways in side by side can come to the same place: the one with a sign has its line first, and no scrap of the other's.)
+  // (Two ways in side by side can come to the same place: the one with a sign has its line first, then the wider, and no scrap of the other's.)
   const whole:Marking[]=[],long=(ss:readonly Stroke[])=>ss.reduce((n,{a,b})=>n+Math.hypot(b.x-a.x,b.z-a.z),0);
   const line=(id:string,level:number,y:number,strokes:Stroke[])=>{
-    const left=laid.clear(strokes,level,.05,.2),there=long(left)>=long(strokes)/2;
+    const left=laid.clear(strokes,level,.05,.2),there=long(left)>=Math.max(1,long(strokes)*LEAST_LINE);
     if(there)lay({id:`${id}-line`,kind:'line',level,y,strokes:left});
     return there;
   };
-  for(const m of [...mouths].sort((a,b)=>+b.signed-+a.signed)){
+  for(const m of [...mouths].sort((a,b)=>+b.signed-+a.signed||roadHalfWidth(b.road)-roadHalfWidth(a.road))){
     if(m.edge?.length===0)continue;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013,level=m.road.level;
     if(m.kind==='stop'){
