@@ -377,7 +377,8 @@ export class Manoeuvre{
           if(this.input.traffic().some(t=>{const o=kerbPosition(this.input.location,t.x,t.z,t.heading),a=o&&o.road===k.road?(o.along-k.along)*k.dir:0;return a>0&&a<30&&o!.dir!==k.dir&&t.speed>2}))
             this.fault('reverse-right-observation','serious','Reverse / right – observation: crossed to the right in front of an oncoming vehicle.','wait for oncoming traffic to pass before you cross to the right');
         }
-        if(this.stillFor>1.5&&k&&k.right<k.left){
+        // (Out from the kerb still, it may be waiting for someone to come by.)
+        if(k&&k.right<k.left&&this.stillFor>(k.right<=1.2?1.5:8)){
           if(k.right>1.2)this.fault('reverse-right-control','minor',`Reverse / right – control: stopped ${k.right.toFixed(1)} m from the right kerb (draft: within 1.2 m).`,'stop closer to the kerb');
           this.input.say(RIGHT_REVERSE);this.stoppedAt=now;
           const half=roadHalfWidth(k.road),o=-(half-HALF_WIDTH-.35),rev:Vec2[]=[];
