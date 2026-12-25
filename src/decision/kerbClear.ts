@@ -12,10 +12,10 @@ import data from './kerbClear.json';
  * Where a parked car a few metres off had the car standing out over the middle at a line, at a pull-up or for someone crossing
  * (25 December 2026): huddersfield-route-1 (79.2, -272.8); birmingham-kingstanding-route-3 (-792.1, -766.5);
  * cambridge-brookmount-court-route-1 (-558.9, -215.4); chesterfield-route-2 (141.7, 142), (139.4, 147);
- * norwich-peachman-way-route-1 (161.9, 907.6), (116.2, 940.3); stevenage-route-2 (433, -225.6), (-492.8, -192.3);
+ * norwich-peachman-way-route-1 (161.9, 907.6), (116.2, 940.3); stevenage-route-2 (433, -225.6), (422.2, -228.2), (-492.8, -192.3);
  * heckmondwike-route-1 (321.3, 9.6), (299.8, 13.3); larne-route-1 (-90, -231.4), (-85.1, -241.6); ludlow-route-1 (-412, 90.4);
  * abergavenny-route-1 (146.4, 467.1); ullapool-route-1 (-283.1, 369.7), (-289.4, 349.3), (-293.2, 337.8);
- * newton-abbot-route-1 (17.2, 288.1), (-14.6, -275.7).
+ * newton-abbot-route-1 (17.2, 288.1), (-14.6, -275.7); huntly-route-1 (134.1, -73.2), (129.7, -64.3), (-140.2, -96.4).
  */
 const SCENES=data as unknown as Record<string,[number,number][]>;
 export const kerbClear=(scene:string):Vec2[]=>(SCENES[scene]??[]).map(([x,z])=>({x,z}));

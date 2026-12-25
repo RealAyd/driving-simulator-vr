@@ -25,7 +25,7 @@ const WRONG_LEFT:Fault={level:'serious',heading:'Signals - correctly',title:'Sig
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts); Brook Street keeps a third:
  * the red light, then a car blocking the turn on green, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
-  'crescent-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(531.6,-251)},when:{actor:'zebra-pedestrian',at:p(516.1,-270.9)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
+  'crescent-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(534.5,-265)},when:{actor:'zebra-pedestrian',at:p(516.1,-270.9)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On Warley Hill, coming to Crescent Road. A zebra crossing is just inside it.'}},
   'kavanaghs-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-357.6,-562.6)},when:{actor:'london-car',at:p(-337.2,-578.9)},frame:{yaw:-70,pitch:44,shift:-4},
     state:'At the give way line at the end of Kavanaghs Road.'}},
