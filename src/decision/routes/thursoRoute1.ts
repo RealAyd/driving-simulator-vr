@@ -474,7 +474,7 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(52.0,-143.3),
       quiet:[{x:61,z:-155,radius:26},{x:71,z:-184,radius:42},{x:157,z:-188,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(90.9,-188.2)},when:{actor:'pennyland-pedestrian',at:p(62.6,-154.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(90.9,-186.6)},when:{actor:'pennyland-pedestrian',at:p(62.6,-154.3)},frame:{yaw:0,pitch:28},
           state:'On Pennyland Drive.'},
         held:{pause:{kind:'stop',at:p(66.9,-169.8)},when:{actor:'pennyland-pedestrian',at:p(56.1,-156.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

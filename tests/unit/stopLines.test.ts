@@ -69,6 +69,13 @@ describe('the car stands at its line',()=>{
     expect(behind(way,stood(place,route({line:{at,state:'At the give way line of the roundabout.'}}),OUT)['line']!,line!.line)).toBeCloseTo(STOP_BEHIND,1);
     expect(way.at(stood(place,route({held:{at,state:'Waiting behind the van.'}}),OUT)['held']!).z).toBeCloseTo(30,1);
   });
+  it('but not one a loop of the way comes to later, near as it is across the ground (Bradford Thornbury 1)',()=>{
+    // (Out along the main road, round and back up the side road: its line is 30 m from the stop, and 300 on.)
+    const loop:Vec2[]=[{x:-32,z:LANE},{x:-90,z:LANE},{x:-95,z:130},{x:-LANE,z:130},{x:-LANE,z:40},{x:-LANE,z:9},{x:-6,z:LANE},{x:-90,z:LANE}];
+    const place=streets(false,false),way=new Way(loop),at={x:-60,z:LANE};
+    expect(linesOn(place,way)[0]!.s).toBeGreaterThan(200);
+    expect(way.at(stood(place,route({line:{at,state:'At the give way line.'}},{},loop),loop)['line']!).x).toBeCloseTo(-60,1);
+  });
   it.each(ways)('a STOP line (%s, %s)',(a,b)=>{
     const place=streets(a,b,(_,__,side)=>{side.ends={[b?'end':'start']:'stop'} as Road['ends'] & {}}),way=new Way(OUT),[line]=linesOn(place,way);
     expect(line!.line.kind).toBe('stop');
@@ -213,6 +220,9 @@ describe('on the routes',()=>{
         if(s<last-.1)wrong.push(`${key}/${st.id}: before the question before it`);
         last=s;
         const {line}=pause.kind==='stop'?standFor(place,way,lines,c,st.id,was.get(c.place[st.id]!.pause.at)!):{line:undefined};
+        // (Never at a line of another place the way comes to later: 776 m on, the car stood at red lights for good. Hinckley 1, Brookside.)
+        const from=was.get(c.place[st.id]!.pause.at)!;
+        if(Math.abs(s-from)>40)wrong.push(`${key}/${st.id}: ${(s-from).toFixed(0)} m on from where it is written`);
         if(!line)continue;
         const by=behind(way,s,line.line),excused=EXCEPTIONS[key]??EXCEPTIONS[`${key}/${st.id}`];
         if(by<0||by>1&&!excused)wrong.push(`${key}/${st.id}: ${by.toFixed(2)} m behind ${line.line.id}`);

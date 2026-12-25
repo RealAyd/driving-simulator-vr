@@ -37,6 +37,11 @@ describe('where a pull-up stops',()=>{
     expect(pullUpPlace(place(),stop(-30,.8),way)!.kerb).toBeCloseTo(.3,5);
     expect(pullUpProblems(place(),stop(-30,.8),way)).toEqual([]);
   });
+  it('a slip road leaving beside the car is no kerb to stop at',()=>{
+    const slip={...road('Slip',[{x:-1.5,z:20},{x:-3,z:-10},{x:-6,z:-50},{x:-14,z:-90}],1),oneway:true},at={...place(),roads:[place().roads[0]!,slip]} as unknown as Location;
+    expect(pullUpProblems(at,stop(-30))).toContainEqual(expect.stringContaining('another road runs beside it on the left, Slip'));
+    expect(pullUpProblems(at,stop(120))).toEqual([]);
+  });
   it('every pull-up on the routes held to it stops in a good place',async()=>{
     // (Routes built before the check, 22 December 2026, are listed by tools/centres/pull_up_places.mjs until each is put right.)
     const HELD=['goodmayes-london-1','clacton-on-sea-1','clacton-on-sea-2','guildford-1','borehamwood-london-1','bradford-heaton-1','bradford-thornbury-1','glasgow-anniesland-1','greenford-horsenden-lane-1','leicester-cannock-street-1','pinner-london-1','southampton-maybush-1','swindon-1','swindon-2'];

@@ -8,7 +8,7 @@ export const HARPERS_ROUNDABOUT_CAR:readonly (readonly number[])[]=[[17.7,-559.8
 /** Across Harpers Lane on the zebra crossing. */
 export const HARPERS_ZEBRA_PEDESTRIAN:readonly (readonly number[])[]=[[-513.3,-402],[-513.3,-405.5],[-513.3,-409],[-513.3,-412.5],[-513.3,-416]];
 /** Across Clifford Street on the signal crossing. */
-export const CLIFFORD_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-646.8,250.9],[-650,252.3],[-653.3,253.6],[-656.5,255],[-659.7,256.4]];
+export const CLIFFORD_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-646.8,250.9],[-650,252.3],[-653.3,253.6],[-656.5,255],[-659.7,256.4],[-666.7,259.4]];
 /** Round the roundabout from the right, across the car's way. */
 export const LYONS_ROUNDABOUT_CAR:readonly (readonly number[])[]=[[-499.2,843.1],[-499.3,838.1],[-499.5,833.1],[-500,828.1],[-500.5,823.1],[-501.2,818.2],[-503.1,813.6],[-505.3,809.2],[-507.4,804.6],[-509.9,800.3],[-512.7,796.2],[-515.1,791.8],[-516.4,787],[-517.2,782.1],[-518.9,777.4],[-520,772.5],[-519.4,767.6],[-517.1,763.2],[-513.2,760.2],[-508.3,759.3],[-503.7,761],[-499.7,764],[-495.3,766.1],[-490.5,764.9],[-486,762.7],[-481.6,760.3],[-477.2,758],[-472.6,755.9],[-468.1,753.8],[-463.4,752],[-458.7,750.2],[-454,748.5],[-449.3,747],[-444.6,745.3],[-439.8,743.8],[-435,742.3],[-430.2,740.9],[-425.5,739.4],[-424.9,739.2]];
 /** Along Lyons Lane behind the car, out round it at the kerb, and on. */

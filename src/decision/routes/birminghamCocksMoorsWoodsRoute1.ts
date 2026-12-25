@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the test centre\'s road, at the edge of Alcester Road South.'}},
   'school-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(708.0,-234.9)},when:{actor:'school-roundabout-car',at:p(718.9,-215.0)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'maypole-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(255.2,734.4)},when:{actor:'maypole-lane-roundabout-car',at:p(230.5,747.6)},frame:{yaw:-80,pitch:44,shift:4},
+  'maypole-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(256.1,734.9)},when:{actor:'maypole-lane-roundabout-car',at:p(230.5,747.6)},frame:{yaw:-80,pitch:44,shift:4},
     state:'At the give way line of the roundabout.'}},
   'maypole-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-229.5,760.4)},when:{actor:'maypole-roundabout-car',at:p(-246.3,742.2)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
@@ -304,8 +304,8 @@ export const BIRMINGHAM_COCKS_MOORS_WOODS_ROUTE_1:DecisionRoute=withTurnButtons(
       quiet:[{x:249,z:747,radius:7},{x:264,z:719,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(269.6,710.5)},frame:{yaw:0,pitch:22},state:'On Highters Heath Lane, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(255.2,734.4)},when:{actor:'maypole-lane-roundabout-car',at:p(230.5,747.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(255.2,734.4)},when:{actor:'maypole-lane-roundabout-car',at:p(271.0,746.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(256.1,734.9)},when:{actor:'maypole-lane-roundabout-car',at:p(230.5,747.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(256.1,734.9)},when:{actor:'maypole-lane-roundabout-car',at:p(271.0,746.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

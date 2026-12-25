@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'lewis-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-594.5,-142.9)},when:{actor:'lewis-mini-car',at:p(-582.9,-167.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'harbour-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-544.3,-366.6)},lights:'red',when:{actor:'harbour-crossing-pedestrian',at:p(-502.6,-353.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Harbour Street, the crossing just ahead.'}}
+    state:'On Port Rodie, the crossing just ahead.'}}
 };
 
 export const STRANRAER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -495,7 +495,7 @@ export const STRANRAER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-478.0,-348.7),
       quiet:[{x:-503,z:-350,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-544.3,-366.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Harbour Street, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-544.3,-366.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Port Rodie, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-511.7,-353.4)},lights:'red',when:{actor:'harbour-crossing-pedestrian',at:p(-502.8,-351.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-511.7,-353.4)},lights:'red',when:{actor:'harbour-crossing-pedestrian',at:p(-503.5,-343.8)},frame:{yaw:0,pitch:30},

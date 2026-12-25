@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'kestrel-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(383.8,-218.5)},when:{actor:'mini-car',at:p(410.5,-214.6)},frame:{yaw:-30,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the houses on the corner hide Brickhill Drive to the right until there.)
-  'curlew-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(168.3,-156.4)},when:{actor:'brickhill-car',at:p(142.2,-125.4)},frame:{yaw:-70,pitch:40,shift:-4},
+  'curlew-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(169.3,-157.1)},when:{actor:'brickhill-car',at:p(142.2,-125.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Curlew Crescent, at the edge of Brickhill Drive.'}},
   // (Waiting to turn: the pedestrian is already crossing the end of Gainsborough Rise.)
   'gainsborough-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-56.7,147.6)},when:{actor:'mouth-pedestrian',at:p(-61.1,166.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
@@ -337,8 +337,8 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:170,z:-152,radius:5},{x:142,z:-124,radius:24},{x:200,z:-168,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(158.4,-171.4)},frame:{yaw:0,pitch:22},state:'On Curlew Crescent, Brickhill Drive ahead.'},
-        line:{pause:{kind:'stop',at:p(168.3,-156.4)},when:{actor:'brickhill-car',at:p(142.2,-125.4)},frame:{yaw:-70,pitch:26},state:'At the give way line, Brickhill Drive ahead.'},
-        clear:{pause:{kind:'stop',at:p(168.3,-156.4)},when:{actor:'brickhill-car',at:p(205.8,-170.4)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(169.3,-157.1)},when:{actor:'brickhill-car',at:p(142.2,-125.4)},frame:{yaw:-70,pitch:26},state:'At the give way line, Brickhill Drive ahead.'},
+        clear:{pause:{kind:'stop',at:p(169.3,-157.1)},when:{actor:'brickhill-car',at:p(205.8,-170.4)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

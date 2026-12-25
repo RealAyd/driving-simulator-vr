@@ -47,7 +47,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'harrowby-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-1246.8,163.4)},when:{actor:'zebra-pedestrian',at:p(-1242.6,193)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Harrowby Road, the zebra crossing just ahead.'}},
   // (At the line: the blue car is in view coming round only from there.)
-  'somerby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1325.3,1292.4)},when:{actor:'ring-car',at:p(1322.1,1317.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'somerby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1325.1,1295.4)},when:{actor:'ring-car',at:p(1322.1,1317.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Somerby Hill roundabout.'}}
 };
 
@@ -548,8 +548,8 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:1415,z:1205,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(1262.1,1275)},frame:{yaw:0,pitch:22},state:'Approaching the Somerby Hill roundabout.'},
-        line:{pause:{kind:'stop',at:p(1325.3,1292.4)},when:{actor:'ring-car',at:p(1322.1,1317.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(1325.3,1292.4)},when:{actor:'ring-car',at:p(1372.7,1278)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(1325.1,1295.4)},when:{actor:'ring-car',at:p(1322.1,1317.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(1325.1,1295.4)},when:{actor:'ring-car',at:p(1372.7,1278)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
