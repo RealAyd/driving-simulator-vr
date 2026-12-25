@@ -1,0 +1,48 @@
+name: Live all
+
+# Every set that is live, driven whole in the same four traffic patterns on what is live and on the repaired version: one line a drive
+# ("FAIR new|old {...}"), nothing asserted. On this scratch branch only; it is deleted afterwards.
+on:
+  push:
+    branches: [claude/live-all]
+
+permissions:
+  contents: read
+
+jobs:
+  fair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+    name: part ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: how, sparse-checkout: fair}
+      - uses: actions/checkout@v4
+        with: {path: new, ref: fd20f01a08ab9a946cea1c42f715a5772bf5fc96}
+      - uses: actions/checkout@v4
+        with: {path: old, ref: d21ce8a1ee06a2329c823835eaebbaf64aa43244}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: new/package-lock.json
+      - run: cd new && npm ci
+      - run: cp -r new/node_modules old/node_modules
+      - name: Drive
+        run: |
+          cp how/fair/fair.test.ts new/tests/unit/zz-fair.test.ts
+          cp how/fair/fair.test.ts old/tests/unit/zz-fair.test.ts
+          read -r a b c d <<< "$(sed -n '${{ matrix.part }}p' how/fair/sets.txt)"
+          drive(){ v=$1; shift; cd $v; for s in "$@"; do
+            SET=$s DRIVES="4 14 skip4 21" npx vitest run tests/unit/zz-fair.test.ts --testTimeout=3600000 --disable-console-intercept --reporter=verbose 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E '^FAIR|Tests |Error' | sed "s/^FAIR /FAIR $v /"
+          done; }
+          drive new $a $b & sleep 5
+          drive new $c $d & sleep 5
+          drive old $a $b & sleep 5
+          drive old $c $d &
+          wait
