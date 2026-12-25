@@ -105,7 +105,8 @@ function corners(location:Location):KerbCorner[]{
   };
   /** The circle of radius `r` touching the kerb along `a` (on its right going away) and whatever `b` says is how far off. */
   const touching=(a:Side,b:(p:Vec2)=>number,r:number):Vec2|null=>{
-    const fit=(c:Vec2)=>Math.min(nearest(a,c).off,b(c))-r;
+    // (The other kerb first: most places are ruled out by it.)
+    const fit=(c:Vec2)=>{const d=b(c)-r;return d<-.01?d:Math.min(d,nearest(a,c).off-r)};
     // (Where its middle can be: beside each piece, and swung round the point between two on the outside of a bend.)
     let was:Vec2|null=null,turned=0;
     const look=(c:Vec2):Vec2|null=>{
@@ -244,15 +245,23 @@ function corners(location:Location):KerbCorner[]{
   return out;
 }
 
-interface Known{count:number;all:KerbCorner[];cells:Map<number,KerbCorner[]>}
+/** A curve as it is looked up: the area it shapes (its ring, and a box round that), and its circles squared. */
+interface Shape{corner:KerbCorner;ring:Vec2[];x0:number;x1:number;z0:number;z1:number;outer:number;inner:number}
+interface Known{count:number;all:KerbCorner[];cells:Map<number,Shape[]>}
 const known=new WeakMap<readonly Road[],Known>();
+/** Places seen another way (roundabouts as junctions: roundabouts.ts), whose kerbs are the place's own. */
+const views=new WeakMap<readonly Road[],Location>();
+export const kerbsAsIn=(view:Location,location:Location):void=>{views.set(view.roads,location)};
 function of(location:Location):Known{
   let k=known.get(location.roads);
   if(!k||k.count!==location.roads.length){
+    const own=views.get(location.roads);
+    if(own)return of(own);
     k={count:location.roads.length,all:corners(location),cells:new Map()};
-    for(const c of k.all){
-      const xs=[...c.arc,...c.middle].map(p=>p.x),zs=[...c.arc,...c.middle].map(p=>p.z);
-      for(let i=Math.floor(Math.min(...xs)/CELL);i<=Math.floor(Math.max(...xs)/CELL);i++)for(let j=Math.floor(Math.min(...zs)/CELL);j<=Math.floor(Math.max(...zs)/CELL);j++){
+    for(const corner of k.all){
+      const ring=[corner.centre,...corner.middle],xs=ring.map(p=>p.x),zs=ring.map(p=>p.z),inner=corner.radius-corner.pave;
+      const c:Shape={corner,ring,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),outer:corner.radius*corner.radius,inner:inner*inner};
+      for(let i=Math.floor(c.x0/CELL);i<=Math.floor(c.x1/CELL);i++)for(let j=Math.floor(c.z0/CELL);j<=Math.floor(c.z1/CELL);j++){
         const q=i*65537+j,list=k.cells.get(q);if(list)list.push(c);else k.cells.set(q,[c]);
       }
     }
@@ -267,12 +276,14 @@ export const kerbCorners=(location:Location):readonly KerbCorner[]=>of(location)
  * it, or nothing. */
 export function atCorner(location:Location,x:number,z:number):{road:Road;kind:'carriageway'|'pavement'}|null{
   const list=of(location).cells.get(Math.floor(x/CELL)*65537+Math.floor(z/CELL));
+  if(!list)return null;
   let behind:Road|null=null;
-  if(list)for(const c of list){
-    const dx=x-c.centre.x,dz=z-c.centre.z,d2=dx*dx+dz*dz,inner=c.radius-c.pave;
-    if(d2<inner*inner||!insidePolygon({x,z},[c.centre,...c.middle]))continue;
-    if(d2>=c.radius*c.radius)return {road:c.road,kind:'carriageway'};
-    behind=c.road;
+  for(const c of list){
+    if(x<c.x0||x>c.x1||z<c.z0||z>c.z1)continue;
+    const dx=x-c.corner.centre.x,dz=z-c.corner.centre.z,d2=dx*dx+dz*dz;
+    if(d2<c.inner||!insidePolygon({x,z},c.ring))continue;
+    if(d2>=c.outer)return {road:c.corner.road,kind:'carriageway'};
+    behind=c.corner.road;
   }
   return behind&&{road:behind,kind:'pavement'};
 }
