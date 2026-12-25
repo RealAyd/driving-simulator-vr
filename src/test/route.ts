@@ -472,13 +472,12 @@ export class RoadNetwork{
   private past(b:Behind,pos:RoadPos,d:Decision,o:Option):Behind{
     return {swing:d.roundabout?0:(Math.abs(d.along-pos.along)<ONE_AFTER?b.swing:0)+o.angle,leg:{road:pos.road,dir:pos.dir,from:pos.along,to:d.along}};
   }
-  /** Whether the car can go that way: not over a kerb, nor off a roundabout by a way out right beside the way in, on its left (no
-   * room to go on to the ring and off it again), and round it if it is sharp or brings it back the way it came. */
+  /** Whether the car can go that way: not over a kerb; and where it is sharp, brings it back the way it came, or is a way off a
+   * roundabout right beside the way on to it, on its left, only if there is room to get round. */
   private canGo(b:Behind,pos:RoadPos,d:Decision,o:Option,canTurn:(legs:readonly RouteLeg[])=>boolean):boolean{
     if(o.kerb)return false;
-    if(d.roundabout)return !this.hardBy(d.at,pos,o);
-    const soon=Math.abs(d.along-pos.along)<ONE_AFTER;
-    if(Math.abs((soon?b.swing:0)+o.angle)<=HAIRPIN&&Math.abs(o.angle)<=SHARP)return true;
+    const soon=!d.roundabout&&Math.abs(d.along-pos.along)<ONE_AFTER;
+    if(d.roundabout?!this.hardBy(d.at,pos,o):Math.abs((soon?b.swing:0)+o.angle)<=HAIRPIN&&Math.abs(o.angle)<=SHARP)return true;
     return canTurn([...soon&&b.leg?[b.leg]:[],{road:pos.road,dir:pos.dir,from:pos.along,to:d.along},{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
   }
 
