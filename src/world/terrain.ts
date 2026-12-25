@@ -29,13 +29,6 @@ export class Terrain{
   get lowest():number{return Math.min(...this.data.heights)}
 }
 
-/** Terrain for a location, if one has been built. */
-const files=import.meta.glob('../../content/terrain/*.json',{eager:true,import:'default'}) as Record<string,TerrainData>;
-export function terrainFor(locationId:string):Terrain|null{
-  const data=Object.values(files).find(d=>d.locationId===locationId);
-  return data?new Terrain(data):null;
-}
-
 /** Lifts moving things: heights per frame, never baked into geometry. */
 const skip=(m:AbstractMesh)=>m.name==='sky-dome'||m.name==='verge-beyond'||m.hasThinInstances||!!m.skeleton;
 

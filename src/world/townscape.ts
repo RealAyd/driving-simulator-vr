@@ -1,18 +1,21 @@
 import {headingFromDirection,type Block,type Building,type Location,type Vec2} from '../contracts';
 import type {Palette,StreetLayout,Tree} from './streetscape';
-import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
+import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
-import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
+import {THICKNESS,gardenSteps,type HomeFront} from './frontGardens';
 import {underDeck} from './roadBridges';
-import {dressYards} from './yards';
+import {yardSteps} from './yards';
 import {linesAlong} from './junctionControls';
 import {distanceToOutline} from './polygons';
-import {Spots} from './spots';
+import {offTheRoad} from './offTheRoad';
+import {paintSteps} from './roadPaint';
+import {Boxes,Spots} from './spots';
+import {all,type Steps} from './steps';
 import {knownDisplay,shopWindows,type ShopWindow} from '../assets/ukShopfronts';
 import {planChurch,type ChurchPlan} from './churches';
 
@@ -161,7 +164,8 @@ function paletteFor(b:Building):TownBuilding['palette']{
   }
 }
 
-export function layoutTownscape(location:Location):StreetLayout|null{
+export const layoutTownscape=(location:Location):StreetLayout|null=>all(townscapeSteps(location));
+export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   if(location.buildings.length===0&&location.trees.length===0&&location.townLampSpacing===0&&location.furniture.length===0)return null;
   const out:StreetLayout={houses:[],strips:[],pads:[],lamps:[],trees:[],items:[],bins:[],drains:[],cars:[],colliders:[],
     town:{buildings:[],areas:[],busStops:[],obelisks:[]}};
@@ -188,7 +192,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     const pave=Math.max(road.pavementWidth,...(road.pavementProfile??[]).flatMap(q=>[q.left,q.right]));
     const m=roadHalfWidth(road)+pave+HOME_GAP+1;
     return {road,length:roadLength(road),x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
-  });
+  }),roadsBy=new Boxes(roadBoxes);
   // Nor one whose walls stand on a carriageway (an outline mapped over the road's edge, or a road mapped too wide):
   // a wall in the lane would stop the car, and traffic, where nothing should.
   const intoRoad=(ring:readonly Vec2[])=>ring.some((a,i)=>{
@@ -198,16 +202,24 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     // (A short wall's middle falls between those.)
     return L>.05&&on(L/2);
   });
+  // (Those with no piece of a road near are on none: most of a town. A corner's kerb curves out past its roads' own.)
+  const CORNER=6,pieces=new Boxes([...location.roads.flatMap(r=>r.centreline.slice(1).map((q,i)=>{
+    const p=r.centreline[i]!,m=roadHalfWidth(r)+CORNER;
+    return {x0:Math.min(p.x,q.x)-m,x1:Math.max(p.x,q.x)+m,z0:Math.min(p.z,q.z)-m,z1:Math.max(p.z,q.z)+m};
+  })),...location.junctions.map(({position:p,radius:r})=>({x0:p.x-r,x1:p.x+r,z0:p.z-r,z1:p.z+r}))],25);
   const fronts:HomeFront[]=[],forecourt=forecourtShops(location);
   const besideTower=(ring:readonly Vec2[])=>location.buildings.some(o=>o.use==='structure'&&areaOf(o.footprint)<130&&Math.abs(o.footprint[0]!.x-ring[0]!.x)<120&&Math.abs(o.footprint[0]!.z-ring[0]!.z)<120&&o.footprint.some(p=>distanceToOutline(p,ring)<BESIDE));
   for(const b of location.buildings){
-    if(acrossRoad(b.footprint)||intoRoad(b.footprint))continue;
-    const ring=[...b.footprint];
+    yield;
+    const beside=pieces.any(boxAround(b.footprint));
+    if(beside&&(acrossRoad(b.footprint)||intoRoad(b.footprint)))continue;
+    let ring=[...b.footprint];
     const first=ring[0]!,last=ring.at(-1)!;
     if(first.x===last.x&&first.z===last.z)ring.pop();
+    if(beside)ring=[...offTheRoad(location,ring)];
     const large=b.use==='shop'&&areaOf(b.footprint)>=STORE_AREA;
     const walls:TownWall[]=[],gaps:number[]=[],nearest:Array<Location['roads'][number]|undefined>=[],furthest=b.use==='residential'?HOME_GAP:hasWayIn(b)||large?STORE_GAP:b.use==='utility'?SHED_GAP:b.use==='shop'?SHOP_GAP:FACING_GAP,beyond=Math.max(0,furthest-HOME_GAP);
-    const own=boxAround(ring),near=roadBoxes.filter(r=>own.x1>=r.x0-beyond&&own.x0<=r.x1+beyond&&own.z1>=r.z0-beyond&&own.z0<=r.z1+beyond);
+    const own=boxAround(ring),near=roadsBy.over({x0:own.x0-beyond,x1:own.x1+beyond,z0:own.z0-beyond,z1:own.z1+beyond});
     for(let i=0;i<ring.length;i++){
       const a=ring[i]!,c=ring[(i+1)%ring.length]!;
       const len=Math.hypot(c.x-a.x,c.z-a.z);
@@ -267,33 +279,38 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     const k=walls.findIndex(w=>w.front);
     if(k>=0&&nearest[k])fronts.push({building:town.buildings.at(-1)!,wall:walls[k]!,road:nearest[k]});
   }
+  yield;
   dressWindows(town.buildings,new Map(location.buildings.map(b=>[b.id,b])));
   const inBuilding=nearBuildings(location.buildings),inWay=inTheWay(location),middle=inTheMiddle(location);
-  for(const t of town.buildings)if(t.use==='residential'&&t.detail==='low')for(const w of t.walls){
+  for(const [i,t] of town.buildings.entries())if(t.use==='residential'&&t.detail==='low')for(const w of t.walls){
+    if(i%50===0)yield;
     if(w.facesRoad||w.front||wallLength(w)<4)continue;
     const m={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2};
     if(OPEN.every(d=>!inBuilding({x:m.x+w.out.x*d,z:m.z+w.out.z*d},0)))w.seen=true;
   }
-  frontGardens(location,fronts,out,inBuilding,inWay,middle);
+  yield* gardenSteps(location,fronts,out,inBuilding,inWay,middle);
 
   // Trees, with a trunk collider: none on a carriageway, nor in the way of a route's people and cars. As tall as measured, the
   // crown as wide as that height usually is; over a road only where it is high enough for a lorry under it.
   const cleared=(p:Vec2,d:number)=>!!location.kerbClear?.some(q=>Math.abs(q.x-p.x)<d&&Math.abs(q.z-p.z)<d);
-  location.trees.forEach((t,i)=>{
+  for(const [i,t] of location.trees.entries()){
+    if(i%50===0)yield;
     const surface=surfaceAt(location,t.x,t.z);
-    if(surface?.kind==='carriageway'||inWay(t,TRUNK_CLEAR,TRUNK_CLEAR+.2)||cleared(t,TRUNK_CLEAR))return;
+    if(surface?.kind==='carriageway'||inWay(t,TRUNK_CLEAR,TRUNK_CLEAR+.2)||cleared(t,TRUNK_CLEAR))continue;
     const h=hash(`tree-${i}`),height=t.h?t.h*(.96+(h%100)/1250):7.5+(h%100)/40;
     let radius=Math.min(5,1+height*.17)*(.9+((h>>8)%100)/450);
     let kerb=Infinity;
-    for(const {road,x0,x1,z0,z1} of roadBoxes)if(t.x>x0&&t.x<x1&&t.z>z0&&t.z<z1)kerb=Math.min(kerb,sampleRoad(road,t.x,t.z).distance-roadHalfWidth(road));
+    for(const {road,x0,x1,z0,z1} of roadsBy.at(t))if(t.x>x0&&t.x<x1&&t.z>z0&&t.z<z1)kerb=Math.min(kerb,sampleRoad(road,t.x,t.z).distance-roadHalfWidth(road));
     if(height*LOWEST_BRANCH<OVER_ROAD)radius=Math.max(1.1,Math.min(radius,kerb+.3));
     out.trees.push({x:t.x,z:t.z,height,radius,y:surface?surface.height:-.02,street:kerb<5});
     out.colliders.push({id:`tree-${i}`,kind:'wall',position:{x:t.x,z:t.z},headingDeg:0,size:{width:.45,depth:.45,height:4},occludes:true,shape:'box'});
-  });
+  }
   // Hedges, garden walls and fences.
   const stone=town.buildings.filter(t=>t.structure==='masonry'),churches=town.buildings.filter(t=>t.church).map(t=>{const b=boxAround(t.ring);return {ring:t.ring,x0:b.x0-BY_CHURCH,x1:b.x1+BY_CHURCH,z0:b.z0-BY_CHURCH,z1:b.z1+BY_CHURCH}});
   const laid=(kind:'paved'|'yard')=>location.areas.filter(a=>a.kind===kind).map(a=>({ring:a.polygon,...boxAround(a.polygon)})),paved=laid('paved'),yards=laid('yard'),fences=fenceAt(location.areas,town.buildings);
-  location.boundaries.forEach((b,i)=>{const island=b.kind==='fence'&&onIsland(location,roadBoxes,yards,b.line);b.line.slice(1).forEach((end,k)=>{
+  for(const [i,b] of location.boundaries.entries()){
+    yield;
+    const island=b.kind==='fence'&&onIsland(location,roadBoxes,yards,b.line);b.line.slice(1).forEach((end,k)=>{
     const start=b.line[k]!,thickness=THICKNESS[b.kind];
     if(Math.hypot(end.x-start.x,end.z-start.z)<.3)return;
     // (A castle's wall is mapped as a garden's too: the castle stands there.)
@@ -307,9 +324,9 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
         size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height},occludes:false,shape:'box'});
     });
-  })});
+  })}
 
-  waterEdges(location,out,inBuilding,inWay);
+  yield* waterEdges(location,out,inBuilding,inWay);
 
   // Post boxes, benches, bins, bollards, cycle stands and poles: not in a route's ways, nor at a crossing.
   const crossings=location.crossings.flatMap(x=>{const road=location.roads.find(r=>r.id===x.roadId);return road?[pointAtAlong(road,x.along)]:[]});
@@ -321,8 +338,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   });
 
   town.areas.push(...location.areas);
-  const onVerge=dressYards(location,out,inBuilding,inWay,(t,length)=>rollerDoors(length,t.height));
-  fillCarParks(location,out,(p,margin)=>inBuilding(p,margin)||onVerge(p),p=>inWay(p,1.8,2)||cleared(p,2));
+  const onVerge=yield* yardSteps(location,out,inBuilding,inWay,(t,length)=>rollerDoors(length,t.height));
+  yield* fillCarParks(location,out,(p,margin)=>inBuilding(p,margin)||onVerge(p),p=>inWay(p,1.8,2)||cleared(p,2));
 
   for(const [i,f] of location.furniture.entries()){
     if(f.kind!=='bus-stop')continue;
@@ -378,6 +395,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   const crossingsOn=(roadId:string)=>location.crossings.filter(c=>c.roadId===roadId);
   const nearJunction=(p:Vec2,extra:number)=>location.junctions.some(j=>Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius+extra);
   for(const road of location.roads){
+    yield;
     if(road.pavementWidth<=0)continue;
     const half=roadHalfWidth(road);
     const length=road.centreline.slice(1).reduce((s,p,i)=>s+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
@@ -415,7 +433,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       out.drains.push({x:p.x,z:p.z,heading:headingFromDirection(p.direction),y:road.surfaceHeight+.008});
     }
   }
-  if(location.streetParking>0)parkAtKerbs(location,out);
+  if(location.streetParking>0)yield* parkAtKerbs(location,out);
   // (Taken away after the rest are placed, so those stand where they always have.)
   const clear=location.kerbClear;
   if(clear?.length){
@@ -470,11 +488,12 @@ function onIsland(location:Location,roads:RoadBoxes,yards:ReadonlyArray<{ring:re
 const PARAPET={height:.95,thick:.3,back:.25},FOOT=1.1;
 /** Where a river, a pond or a canal comes up to a pavement there is a low wall, and to a house a foot of stone: the map has the
  * water under both. (The sea has its own edge: sea.ts.) */
-function waterEdges(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:ReturnType<typeof inTheWay>):void{
+function* waterEdges(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:ReturnType<typeof inTheWay>):Steps{
   const waters=location.areas.filter(a=>a.kind==='water').map(a=>({ring:a.polygon,...boxAround(a.polygon)}));
   if(!waters.length)return;
   const wet=(p:Vec2)=>waters.some(w=>inRing(p,w)),meets=(b:Box,m:number)=>waters.some(w=>b.x0-m<w.x1&&b.x1+m>w.x0&&b.z0-m<w.z1&&b.z1+m>w.z0);
   for(const road of location.roads){
+    yield;
     const half=roadHalfWidth(road);
     if(!meets(boxAround(road.centreline),half+5))continue;
     const length=roadLength(road);
@@ -498,7 +517,8 @@ function waterEdges(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin
       end();
     }
   }
-  for(const t of out.town?.buildings??[]){
+  for(const [i,t] of (out.town?.buildings??[]).entries()){
+    if(i%50===0)yield;
     if(!meets(boxAround(t.ring),FOOT))continue;
     for(const w of t.walls){
       const l=wallLength(w),u={x:(w.b.x-w.a.x)/l,z:(w.b.z-w.a.z)/l},at=(s:number,off:number):Vec2=>({x:w.a.x+u.x*s+w.out.x*off,z:w.a.z+u.z*s+w.out.z*off});
@@ -573,23 +593,24 @@ const onCarriageway=(location:Location,c:Vec2,u:Vec2):boolean=>[-1,-.5,0,.5,1].s
   const along=a*CONTAINER.length/2,across=b*CONTAINER.width/2;
   return surfaceAt(location,c.x+u.x*along-u.z*across,c.z+u.z*along+u.x*across)?.kind==='carriageway';
 }));
-function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,kept:(p:Vec2)=>boolean):void{
+function* fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,kept:(p:Vec2)=>boolean):Steps{
   const roads=location.roads.map(road=>{
     const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),m=SEEN+roadHalfWidth(road);
     return {road,x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
-  });
+  }),roadsBy=new Boxes(roads);
   const spaces:Array<Vec2&{heading:number;turn:number}>=[],near=(p:Vec2,list:readonly Vec2[],d:number)=>list.some(q=>Math.abs(q.x-p.x)<d&&Math.abs(q.z-p.z)<d);
   // (In no order: a car park filled from one end looks odd.)
   const add=(p:Vec2,heading:number)=>spaces.push({x:p.x,z:p.z,heading,turn:hash(`space-${p.x.toFixed(1)},${p.z.toFixed(1)}`)});
   // (Metres from the road's edge. Clear of the pavement too: some car parks are mapped up to the road's own line.)
   const seen=(p:Vec2,from=4.6)=>{
-    const d=Math.min(Infinity,...roads.filter(r=>p.x>r.x0&&p.x<r.x1&&p.z>r.z0&&p.z<r.z1).map(r=>sampleRoad(r.road,p.x,p.z).distance-roadHalfWidth(r.road)));
+    const d=Math.min(Infinity,...roadsBy.at(p).map(r=>sampleRoad(r.road,p.x,p.z).distance-roadHalfWidth(r.road)));
     return d>from&&d<SEEN&&!near(p,[location.spawn.position],7)&&!kept(p);
   };
   for(const area of location.areas){
     if(area.kind!=='parking'&&area.kind!=='yard')continue;
+    yield;
     const xs=area.polygon.map(p=>p.x),zs=area.polygon.map(p=>p.z),[x0,x1,z0,z1]=[Math.min(...xs),Math.max(...xs),Math.min(...zs),Math.max(...zs)];
-    if(!roads.some(r=>r.x0<x1&&r.x1>x0&&r.z0<z1&&r.z1>z0))continue;
+    if(!roadsBy.over({x0,x1,z0,z1}).length)continue;
     const yard=area.kind==='yard',trees=out.trees.filter(t=>t.x>x0-2&&t.x<x1+2&&t.z>z0-2&&t.z<z1+2);
     let bays=baysOf(area.polygon,p=>near(p,trees,.9)||inBuilding(p,yard?1.9:.1));
     if(yard){
@@ -611,6 +632,7 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
   // Nose in to the works buildings, between the doors.
   for(const t of out.town?.buildings??[]){
     if(!t.palette.startsWith('sheet'))continue;
+    yield;
     for(const w of t.walls){
       const len=wallLength(w),{at,wide}=rollerDoors(len,t.height);
       if(!w.facesRoad||len<9)continue;
@@ -626,10 +648,11 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
   }
   spaces.sort((a,b)=>a.turn-b.turn);
   const models=kerbCarModels(),count=new Map<string,number>();
-  const standing:KerbFootprint[]=out.cars.map(standsOn);
+  const standing=new Spots<KerbFootprint>(7,out.cars.map(standsOn));
   for(const [i,s] of spaces.entries()){
     const key=`${Math.floor(s.x/SQUARE)},${Math.floor(s.z/SQUARE)}`,here=count.get(key)??0;
     if(here>=CARS_A_SQUARE)continue;
+    yield;
     count.set(key,here+1);
     const h=hash(`park-car-${s.x.toFixed(1)},${s.z.toFixed(1)}`),model=models[h%models.length]!,size=parkedSize(CAR_MODELS[model]),heading=s.heading+(h%3===0?Math.PI:0);
     // (Its corners too: a space mapped up to a wall is no place for a long car.)
@@ -637,13 +660,18 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
     if([-1,0,1].some(i=>[-1,1].some(j=>inBuilding({x:s.x+f.x*j+r.x*i,z:s.z+f.z*j+r.z*i},0))))continue;
     // (Nor where another stands: two car parks mapped over one another, a row of spaces across a yard's. Northallerton 1.)
     const box={x:s.x,z:s.z,heading,halfWidth:size.width/2,halfLength:size.length/2};
-    if(standing.some(o=>Math.hypot(o.x-box.x,o.z-box.z)<7&&boxesMeet(o,box)))continue;
-    standing.push(box);
+    if(standing.near(box,7,o=>boxesMeet(o,box)))continue;
+    standing.add(box);
     out.cars.push({id:`park-car-${i}`,model,colour:PARKED_CAR_COLOURS[(h>>>5)%PARKED_CAR_COLOURS.length]!,x:s.x,z:s.z,heading,y:-.004});
     out.colliders.push({id:`park-car-${i}`,kind:'parked-vehicle',position:{x:s.x,z:s.z},headingDeg:heading*180/Math.PI,size:{width:size.width*.9,depth:size.length,height:size.height},occludes:true,shape:'box'});
   }
 }
 
+/** Leaves out the car-park cars a phone does not draw (fewerParked), and what stood solid for each of them. */
+export function thinCarParks(layout:Pick<StreetLayout,'cars'|'colliders'>):void{
+  const cars=fewerParked(layout.cars),kept=new Set(cars),gone=new Set(layout.cars.filter(c=>!kept.has(c)).map(c=>c.id));
+  layout.cars=cars;layout.colliders=layout.colliders.filter(c=>!gone.has(c.id));
+}
 /** A car parked at the kerb as other road users must pass it: where, which way, and its half-size (metres). */
 export interface KerbFootprint extends Vec2{heading:number;halfWidth:number;halfLength:number}
 /** The cars parked at the kerbs in a layout, with their drawn sizes. */
@@ -668,20 +696,24 @@ const JUNCTION_CLEAR=10;
  * own side by the line only from here on (Bury 1, Kenyon Street: it waited .9 m over the middle). */
 const BEFORE_LINE=18;
 
-function parkAtKerbs(location:Location,out:StreetLayout):void{
+function* parkAtKerbs(location:Location,out:StreetLayout):Steps{
   const sp=location.spawn.position;
   // (Each street's own run of chance, and the same draws for a place left empty: a change on one street moves no car on
   // another, nor on along its own.)
   let seed=0;
   const rand=()=>{seed=Math.imul(seed^(seed>>>15),2246822507)+0x9e3779b9>>>0;return (seed>>>8)/16777216};
-  const parked:Array<{x:number;z:number;road:string;side:number;along:number;length:number}>=[];
+  const parked=new Spots(8);
   // Each road's outline, widened by the clearance kept from junctions (a quick test before measuring to it).
   const boxes=location.roads.map(road=>{
     const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),m=JUNCTION_CLEAR+roadHalfWidth(road);
-    return {road,box:{x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m}};
-  });
-  const lines=linesAlong(location),lamps=new Spots(4,out.lamps);
+    return {road,x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
+  }),roadsBy=new Boxes(boxes);
+  yield;
+  const lines=linesAlong(location),lamps=new Spots(4,out.lamps),blocks=new Spots(12,location.blocks.map(b=>b.position)),stops=new Spots(22,out.town?.busStops??[]);
+  // (No car stands on the zigzags at a crossing or outside a school.)
+  const {markings}=yield* paintSteps(location),zigzags=new Spots(4,markings.flatMap(m=>m.kind==='zigzag'||m.kind==='school'?m.strokes.flatMap(({a,b})=>[a,b]):[]));
   for(const road of location.roads){
+    yield;
     if(road.oneway||road.lanes.count<2||road.markings.centre!=='none'||road.pavementWidth<=0)continue;
     const half=roadHalfWidth(road);
     const length=road.centreline.slice(1).reduce((s,p,i)=>s+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
@@ -715,7 +747,7 @@ function parkAtKerbs(location:Location,out:StreetLayout):void{
         }
         // Not within 10 m of a junction (Highway Code rule 243), whether or not the junction is listed: no other
         // road's carriageway within 10 m of either end of the car. (A car turning in has straightened up by then.)
-        if(boxes.some(({road:o,box})=>o.id!==road.id&&ends.some(q=>q.x>box.x0&&q.x<box.x1&&q.z>box.z0&&q.z<box.z1&&sampleRoad(o,q.x,q.z).distance-roadHalfWidth(o)<JUNCTION_CLEAR-1)))continue;
+        if(ends.some(q=>roadsBy.at(q).some(({road:o})=>o.id!==road.id&&sampleRoad(o,q.x,q.z).distance-roadHalfWidth(o)<JUNCTION_CLEAR-1)))continue;
         // Not just before a line on its side: it faces the way the traffic there goes.
         if(lines.get(road.id)?.some(l=>l.dir===(side<0?1:-1)&&(l.along-along)*l.dir>0&&(l.along-along)*l.dir-size.length/2<BEFORE_LINE))continue;
         // A side road joins here (its carriageway at the kerb, or just ahead or behind): keep the mouth clear.
@@ -723,14 +755,14 @@ function parkAtKerbs(location:Location,out:StreetLayout):void{
         if(location.crossings.some(x=>x.roadId===road.id&&Math.abs(x.along-along)<(x.kind==='zebra'?x.zigzagMarks*2+8:14)))continue;
         // (Nor at traffic lights: their line, and where people cross beyond it, are not always a crossing of the place's own.)
         if(location.signals.some(g=>g.stops.some(q=>q.roadId===road.id&&Math.abs(q.along-along)<14)))continue;
-        if(out.town?.busStops.some(b=>Math.hypot(b.x-c.x,b.z-c.z)<22))continue;
-        if(lamps.near(c,size.length/2+.3))continue;
+        if(stops.near(c,22))continue;
+        if(lamps.near(c,size.length/2+.3)||zigzags.near(c,size.length/2+.5))continue;
         if(Math.hypot(c.x-sp.x,c.z-sp.z)<30)continue;
-        if(location.blocks.some(b=>Math.hypot(b.position.x-c.x,b.position.z-c.z)<12))continue;
+        if(blocks.near(c,12))continue;
         // Not overlapping another parked car (one on a crossing street's kerb, at a corner).
-        if(parked.some(q=>Math.hypot(q.x-c.x,q.z-c.z)<size.length+.6))continue;
+        if(parked.near(c,size.length+.6))continue;
         const heading=headingFromDirection(side<0?p.direction:{x:-p.direction.x,z:-p.direction.z});
-        parked.push({...c,road:road.id,side,along,length:size.length});
+        parked.add(c);
         const id=`kerb-car-${out.cars.length}`;
         out.cars.push({id,model,colour,x:c.x,z:c.z,heading,y:road.surfaceHeight+.006});
         out.colliders.push({id,kind:'parked-vehicle',position:c,headingDeg:heading*180/Math.PI,size:{width:size.width*.9,depth:size.length,height:size.height},occludes:true,shape:'box'});

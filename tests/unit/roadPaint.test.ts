@@ -28,10 +28,10 @@ describe('no paint on paint (every scene: tools/centres/paint.mjs)',()=>{
       for(const c of zebras)expect(zigzags.some(m=>m.id.startsWith(`${c.id}-`)),c.id).toBe(true);
       expect(kinds(paint,'triangle').length).toBeGreaterThan(kinds(paint,'line').length*.6);
     });
-  it('a school beside a crossing keeps its yellow lines and its words, clear of it (Rhyl, Lee-on-the-Solent)',async()=>{
+  it('a school beside a crossing keeps its yellow lines and its words, moved along to where there is room (Rhyl, Lee-on-the-Solent)',async()=>{
     for(const scene of ['rhyl-route-1','lee-on-the-solent-route-1']){
     const l=await place(scene),paint=new RoadPaint(l);
-    expect(kinds(paint,'school').length).toBeGreaterThan(schoolFrontages(l).length*.7);
+    expect(kinds(paint,'school')).toHaveLength(schoolFrontages(l).length);
     for(const m of kinds(paint,'school'))expect(paint.markings.some(w=>w.id===m.id.replace('zigzag','words')),m.id).toBe(true);
     }
   });

@@ -99,7 +99,7 @@ export function roundaboutRings(location:Location):Ring[]{
     if(!mapped&&(radius<4||Math.max(...d.map(x=>Math.abs(x-radius)))>radius*.35))continue;
     // Nor one round buildings the map has (a one-way system round a block, a church in the middle of the street); a hut
     // or a substation on a roundabout's island is none.
-    const built=location.buildings.reduce((n,b)=>n+(b.source!=='approximate'&&b.footprint.some(p=>insidePolygon(p,points))?areaOf(b.footprint):0),0);
+    const inside=within(points),built=mapped?0:location.buildings.reduce((n,b)=>n+(b.source!=='approximate'&&b.footprint.some(inside)?areaOf(b.footprint):0),0);
     if(!mapped&&built>Math.min(BLOCK.area,BLOCK.share*areaOf(points)))continue;
     for(const r of chain)used.add(r);
     const line=points.filter((p,i)=>{const q=points[(i+1)%points.length]!;return Math.hypot(p.x-q.x,p.z-q.z)>.05});
@@ -113,6 +113,11 @@ export function roundaboutRings(location:Location):Ring[]{
   return rings;
 }
 
+/** Whether a point is inside a ring (asked of every corner of every building: the box round the ring first). */
+const within=(ring:readonly Vec2[])=>{
+  const xs=ring.map(p=>p.x),zs=ring.map(p=>p.z),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
+  return (p:Vec2)=>p.x>=x0&&p.x<=x1&&p.z>=z0&&p.z<=z1&&insidePolygon(p,ring);
+};
 /**
  * Rings made ready to build and drive (call once per location, before it is built):
  * - closed, where the map's shortest pieces are not among our roads;
@@ -141,8 +146,8 @@ export function prepareRoundabouts(location:Location):void{
     const profile=r.pavementProfile?.length?r.pavementProfile:[0,length(r)].map(along=>({along,left:r.pavementWidth,right:r.pavementWidth}));
     r.pavementProfile=profile.map(p=>({...p,[side]:0}));
   }
-  const islands=rings.map(g=>[...g.roads].flatMap(r=>r.centreline));
-  location.buildings=location.buildings.filter(b=>b.source!=='approximate'&&b.use!=='residential'||!islands.some(line=>b.footprint.some(p=>insidePolygon(p,line))));
+  const islands=rings.map(g=>within([...g.roads].flatMap(r=>r.centreline)));
+  location.buildings=location.buildings.filter(b=>b.source!=='approximate'&&b.use!=='residential'||!islands.some(inside=>b.footprint.some(inside)));
   cutPassingRoads(location,rings);
   layIslands(location,rings);
   roadsChanged(location);

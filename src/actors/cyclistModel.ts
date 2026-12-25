@@ -1,3 +1,4 @@
+import {inViewTogether} from './inView';
 import {cloneSharing} from '../assets/vehicleFinish';
 import {Color3,StandardMaterial,TransformNode,type Scene} from '../engine/babylon';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
@@ -17,6 +18,9 @@ export const CYCLIST_CREDIT='bicycle: patrakeevasveta, helmet: MR.Sirapop (Sketc
 const SCALE=.95;
 /** Metres the bicycle rolls in one clip: two turns of its wheels, one of the cranks. */
 const METRES_PER_CLIP=4.68*SCALE;
+
+/** A cyclist, the bicycle and all: a ball of this many metres. */
+const FIGURE=1.8;
 
 const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0};
 
@@ -64,7 +68,8 @@ export class CyclistModels{
       m.material=paint;
       paints.push(paint);
     }
-    for(const m of holder.getChildMeshes()){m.isPickable=false;m.alwaysSelectAsActiveMesh=true}
+    for(const m of holder.getChildMeshes())m.isPickable=false;
+    inViewTogether(holder.getChildMeshes(),holder,FIGURE);
     return {
       roll:metres=>{
         const t=((metres/METRES_PER_CLIP)%1+1)%1;

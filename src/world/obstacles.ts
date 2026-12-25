@@ -45,12 +45,12 @@ export class StaticObstacles implements CollisionQuery{
     this.boxes.forEach((b,k)=>{
       const r=Math.hypot(b.halfW,b.halfD);
       for(let i=Math.floor((b.cx-r)/CELL);i<=Math.floor((b.cx+r)/CELL);i++)
-        for(let j=Math.floor((b.cz-r)/CELL);j<=Math.floor((b.cz+r)/CELL);j++){const key=`${i},${j}`;(this.cells.get(key)??this.cells.set(key,[]).get(key)!).push(k)}
+        for(let j=Math.floor((b.cz-r)/CELL);j<=Math.floor((b.cz+r)/CELL);j++){const key=i*65537+j;(this.cells.get(key)??this.cells.set(key,[]).get(key)!).push(k)}
     });
   }
 
   /** Box indices by 20 m cell: each box in every cell its reach (half diagonal) touches. */
-  private readonly cells=new Map<string,number[]>();
+  private readonly cells=new Map<number,number[]>();
 
   firstCollision(pose:Pose,halfWidth:number,halfLength:number):string|null{
     const vehicle:Box={id:'vehicle',cx:pose.position.x,cz:pose.position.z,heading:pose.heading,halfW:halfWidth,halfD:halfLength};
@@ -59,7 +59,7 @@ export class StaticObstacles implements CollisionQuery{
     const r=Math.hypot(halfWidth,halfLength),near=new Set<number>();
     for(let i=Math.floor((vehicle.cx-r)/CELL);i<=Math.floor((vehicle.cx+r)/CELL);i++)
       for(let j=Math.floor((vehicle.cz-r)/CELL);j<=Math.floor((vehicle.cz+r)/CELL);j++)
-        for(const k of this.cells.get(`${i},${j}`)??[])near.add(k);
+        for(const k of this.cells.get(i*65537+j)??[])near.add(k);
     for(const k of [...near].sort((a,b)=>a-b)){
       const box=this.boxes[k]!;
       // Cheap distance reject before the exact test.
