@@ -1,8 +1,8 @@
 import {INFO,IMPROVE,type AttemptResult,type Location,type Pose,type Seconds,type SimEvent,type SimModule,type Severity} from '../contracts';
 import {FindingLog} from './findingLog';
 import {verdict} from '../examiner/rules';
-import {pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
-import {junctionMouths,type JunctionMouth} from '../world/junctionControls';
+import {sampleRoad} from '../world/roadGeometry';
+import {giveWayLines,goesInFront,type GiveWayLine} from './giveWayLines';
 import type {EventLog} from '../app/eventLog';
 import type {ExaminerListener} from '../test/examiner';
 import type {RouteStep} from '../test/route';
@@ -27,6 +27,8 @@ export const MOCK_TEST_RUBRIC='mock-test-0.1';
 const mph=(v:number)=>v*2.237;
 /** Turns this close together on the route (metres) are one junction for the mirror checks. */
 const SAME_JUNCTION=20;
+/** The front this far past a line is over it (metres): on it, the car has stopped at it. */
+const LINE_OVER=.5;
 
 export interface MockTestInput{
   location:Location;
@@ -75,14 +77,15 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
   private pavement=0;
   private cancelBy:{time:number;turn:'left'|'right';incident:string}|null=null;
   private redirects=0;
-  private inRoundabout=-1;
   private directions=0;
   /** After the request to pull up: what was done before stopping. */
   private pulling:{mirror:boolean;signalled:boolean;others:boolean;event:string|null}|null=null;
   private readonly junctions:Vec2[];
-  /** STOP lines (mapped STOP signs), and the approach to each: how far past the line, the slowest speed on it. */
-  private readonly stopLines:JunctionMouth[];
-  private stopApproach=new Map<string,{past:number;slowest:number}>();
+  /** The lines where the car gives way or stops, and the approach to each: how far past it the front is, the slowest speed on the way. */
+  private readonly lines:GiveWayLine[];
+  private approach=new Map<string,{past:number;slowest:number}>();
+  /** When the car last went in front of someone. */
+  private wentInFront=-Infinity;
   /** Each stop line being approached: where the car's front was, the light then, and the amber judgement. */
   private lights=new Map<string,{front:number;last:Aspect;couldStop:boolean;waitingGreen:number}>();
   /** Points on the routine that are not faults on the marking sheet (the report's "to improve"). */
@@ -101,14 +104,14 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
   constructor(private readonly input:MockTestInput){
     this.junctions=junctionPoints(input.location);
     this.rings=drivingView(input.location).junctions.filter(j=>j.id.startsWith('ring-')&&j.radius>=12);
-    this.stopLines=junctionMouths(input.location).filter(m=>m.kind==='stop');
+    this.lines=giveWayLines(input.location);
     this.reset();
   }
 
   reset():void{
     this.log=new FindingLog(MOCK_TEST_RUBRIC,this.input.events,this.input.now);
     this.watch=null;this.lastTurn=null;this.looks=[];this.movedOff=false;this.speeding=null;this.speedIncidents=0;this.following=0;this.followingIncidents=0;
-    this.wrongSide=0;this.wrongSideIncident=0;this.pavement=0;this.cancelBy=null;this.redirects=0;this.inRoundabout=-1;this.directions=0;this.pulling=null;this.checks=[];this.advice=[];this.manoeuvring=null;this.showing=null;this.showMeFrom=null;this.lights.clear();
+    this.wrongSide=0;this.wrongSideIncident=0;this.pavement=0;this.cancelBy=null;this.redirects=0;this.directions=0;this.pulling=null;this.checks=[];this.advice=[];this.manoeuvring=null;this.showing=null;this.showMeFrom=null;this.lights.clear();
     const last=this.input.events.events.at(-1);
     this.lastEvent=last?Number(last.id.slice(3)):0;
   }
@@ -409,16 +412,6 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
         if(d<r.radius+12)r.entrySpeed=Math.max(r.entrySpeed,speed);
         if(d<r.radius){
           r.entered=true;w.turnAt=now;
-          // Coming on in front of traffic going round from the right (it would be there within 2 s).
-          const c=w.step.at,a=Math.atan2(z-c.z,x-c.x);
-          const cut=this.input.traffic().some(t=>{
-            const rt=Math.hypot(t.x-c.x,t.z-c.z);
-            if(rt>r.radius+1||t.speed<1)return false;
-            const arc=(((a-Math.atan2(t.z-c.z,t.x-c.x))%(2*Math.PI))+2*Math.PI)%(2*Math.PI)*rt;
-            return arc>2&&(arc-4.5)/t.speed<2;
-          });
-          if(cut)this.fault('junctions-observation',`roundabout-${Math.round(now)}`,'serious',
-            'Junctions – observation: came on to the roundabout in front of traffic already going round from the right (give way to traffic from the right, rule 185).');
         }
       }else if(!r.exited){
         if(l.indicator==='left')r.left=true;
@@ -512,16 +505,29 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       m.front=along;m.last=st.state;
     }
 
-    // STOP signs: the car must come to a stop at the line, even when the way is clear.
-    for(const m of this.stopLines){
-      const s=sampleRoad(m.road,front.x,front.z),p=pointAtAlong(m.road,s.along);
-      const past=(s.along-m.lineAlong)*m.dir,towards=(p.direction.x*fwd.x+p.direction.z*fwd.z)*m.dir;
-      if(s.distance>roadHalfWidth(m.road)+1||towards<.6||past<-25||past>6){this.stopApproach.delete(m.id);continue}
-      let a=this.stopApproach.get(m.id);
-      if(!a){a={past,slowest:speed};this.stopApproach.set(m.id,a)}
-      if(past<.5)a.slowest=Math.min(a.slowest,speed);
-      if(a.past<.5&&past>=.5&&a.slowest>.3)this.fault('traffic-signs',`stop-${m.id}-${Math.round(now)}`,'serious',
-        `Response to signs – traffic signs: did not stop at the STOP line coming out of ${m.road.name??'the road'} (slowest ${mph(a.slowest).toFixed(0)} mph). At a STOP sign you must stop, even when the road is clear.`);
+    // Give way and STOP lines: judged once, as the car's front goes over what is painted. At a STOP it must have stopped, even
+    // when the way is clear; at any of them, not in front of someone who goes first.
+    for(const m of this.lines){
+      if(Math.abs(m.at.x-front.x)>30||Math.abs(m.at.z-front.z)>30)continue;
+      const past=m.dir.x*fwd.x+m.dir.z*fwd.z<.6?null:m.past(front);
+      if(past===null||past<-25||past>6){this.approach.delete(m.id);continue}
+      let a=this.approach.get(m.id);
+      if(!a){a={past,slowest:speed};this.approach.set(m.id,a)}
+      if(past<LINE_OVER)a.slowest=Math.min(a.slowest,speed);
+      if(a.past<LINE_OVER&&past>=LINE_OVER){
+        if(m.stop&&a.slowest>.3)this.fault('traffic-signs',`stop-${m.id}-${Math.round(now)}`,'serious',
+          `Response to signs – traffic signs: did not stop at the STOP line coming out of ${m.road.name??'the road'} (slowest ${mph(a.slowest).toFixed(0)} mph). At a STOP sign you must stop, even when the road is clear.`);
+        const turn=this.watch?.step.turn??(l.indicator==='off'?null:l.indicator);
+        // (Two lines close together, on one way out, are one mistake.)
+        if(speed>.3&&now-this.wentInFront>3&&goesInFront(m,{x,z,heading,speed},this.input.traffic(),turn)){
+          this.wentInFront=now;
+          if(m.kind==='side-road')this.fault('junctions-give-way',`give-way-${m.id}-${Math.round(now)}`,'serious',
+            `Junctions – observation: came out of ${m.road.name??'the side road'} over the ${m.stop?'STOP':'give way'} line in front of a vehicle on the main road. Wait behind the line until nobody has to slow down for you.`);
+          else this.fault('junctions-observation',`roundabout-${Math.round(now)}`,'serious',m.kind==='mini'
+            ?'Junctions – observation: went over the line on to the mini-roundabout while another vehicle was on it or about to arrive (give way to traffic from the right).'
+            :'Junctions – observation: came on to the roundabout in front of traffic already going round from the right (give way to traffic from the right, rule 185).');
+        }
+      }
       a.past=past;
     }
 
@@ -533,20 +539,6 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
         l.surface==='pavement'?'Control – steering: the car mounted the pavement.':'Control – steering: the car left the road.');
     }else this.pavement=0;
 
-    // Mini-roundabouts: entering while another vehicle is on it, or coming on from close by.
-    const rb=this.input.location.junctions.findIndex(j=>j.kind==='mini-roundabout'&&Math.hypot(j.position.x-x,j.position.z-z)<j.radius);
-    if(rb>=0&&rb!==this.inRoundabout){
-      const j=this.input.location.junctions[rb]!;
-      const conflict=this.input.traffic().some(t=>{
-        const d=Math.hypot(t.x-j.position.x,t.z-j.position.z);
-        if(d<j.radius+1)return true;
-        // Approaching it (heading towards the middle) within 12 m.
-        const to={x:j.position.x-t.x,z:j.position.z-t.z};
-        return d<j.radius+12&&t.speed>1&&(to.x*Math.sin(t.heading)-to.z*Math.cos(t.heading))/d>.7;
-      });
-      if(conflict)this.fault('junctions-observation',`roundabout-${Math.round(now)}`,'serious','Junctions – observation: entered the mini-roundabout while another vehicle was on it or about to arrive (give way to traffic from the right).');
-    }
-    this.inRoundabout=rb;
   }
 
   /** The result: pass or fail, with every fault. */

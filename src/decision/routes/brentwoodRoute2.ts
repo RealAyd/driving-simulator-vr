@@ -58,7 +58,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Well behind the red car (it turns off, left, behind the car).
     {id:'london-van',name:'blue van',colour:'#1e4a7a',speed:10,yields:true,path:pts(LONDON_VAN)},
     // Behind the car to its pull-up on London Road, and past it.
-    {id:'pullup-van',name:'grey van',colour:'#555b63',speed:12.5,yields:true,path:pts(PULLUP_VAN)},
+    {id:'pullup-van',name:'grey van',colour:'#555b63',speed:13.4,yields:true,path:pts(PULLUP_VAN)},
     // Stopped just into Mascalls Lane, in the way of the car turning in; then on, and right into Mascalls Gardens.
     {id:'brook-car',name:'brown car',colour:'#6b4226',speed:9,waits:true,path:pts(BROOK_CAR)},
     {id:'warley-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(WARLEY_CAR)},

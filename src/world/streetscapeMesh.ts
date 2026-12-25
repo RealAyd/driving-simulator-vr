@@ -1,4 +1,5 @@
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
+import {itemId,lampId,NONE,rewrite,type LeftOut} from './leaveOut';
 import type {Vec2} from '../contracts';
 import {BAY,EAVES,framePoint,type Frame,type House,type HouseUnit,type StreetItem,type StreetLayout,type Strip} from './streetscape';
 import {rollerDoors,type Obelisk,type TownBuilding} from './townscape';
@@ -809,6 +810,8 @@ export interface BuiltStreetscape{
   /** The street kit's models (streetKit.ts), and the buildings its pubs, restaurants and Victorian rows stand in for. */
   readonly kit:readonly KitPlacement[];
   readonly kitBuildings:ReadonlySet<string>;
+  /** Not drawn until told otherwise: those lamp posts and poles (`lampId`, `itemId`). */
+  leaveOut(out:LeftOut):void;
   /** Whether a section (`sectionKey`) is built now. */
   built(key:string):boolean;
   dispose():void;
@@ -860,18 +863,23 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     if(p.kind==='path'||p.kind==='drive')b.detail.regionQuad(pts as [V3,V3,V3,V3],REGIONS.paving,p.kind==='path'?COLOURS.path:COLOURS.drive,[0,1,0]);
     else b.detail.flat(pts,YARD_TONES[p.kind],[0,1,0]);
   });
-  for(const l of street.lamps)at(l.x,l.z,b=>{
+  // (Where in a section's mesh the numbers of each lamp post and pole are.)
+  const parts=new Map<string,Array<{id:string;from:number;to:number}>>(),marked=(id:string,x:number,z:number,draw:(b:Builders)=>void)=>at(x,z,b=>{
+    const from=b.detail.positions.length,key=sectionKey(x,z);draw(b);
+    (parts.get(key)??parts.set(key,[]).get(key)!).push({id,from,to:b.detail.positions.length});
+  });
+  street.lamps.forEach((l,i)=>marked(lampId(i),l.x,l.z,b=>{
     prism(b.detail,l.x,l.z,l.y,6,.09,.06,COLOURS.lamp);
     const f={x:Math.sin(l.heading),z:-Math.cos(l.heading)};
     box(b.detail,{x:l.x+f.x*.35,z:l.z+f.z*.35},l.y+5.9,f,.08,.75,.08,flatFace(COLOURS.lamp));
     box(b.detail,{x:l.x+f.x*.8,z:l.z+f.z*.8},l.y+5.78,f,.26,.6,.14,flatFace(COLOURS.lantern));
-  });
+  }));
   for(const bin of street.bins)at(bin.x,bin.z,b=>{
     const f={x:Math.sin(bin.heading),z:-Math.cos(bin.heading)};
     box(b.detail,bin,bin.y,f,.58,.72,1,flatFace(hex(bin.colour)));
     box(b.detail,bin,bin.y+1,f,.62,.78,.05,flatFace(hex(bin.colour).map(c=>c*.8) as RGB));
   });
-  for(const i of street.items)at(i.x,i.z,b=>streetItem(b.detail,i));
+  street.items.forEach((m,i)=>m.kind==='pole'?marked(itemId(i),m.x,m.z,b=>streetItem(b.detail,m)):at(m.x,m.z,b=>streetItem(b.detail,m)));
   for(const d of street.drains)at(d.x,d.z,b=>{
     const f={x:Math.sin(d.heading),z:-Math.cos(d.heading)},a={x:-f.z,z:f.x};
     const P=(u:number,v:number):V3=>[d.x+a.x*u+f.x*v,d.y,d.z+a.z*u+f.z*v];
@@ -914,7 +922,10 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   // roof's repeat 1 m.
   applyPhoto(materials[0]!,'brick',[4/6,12/20],()=>brickTexture(scene),{anisotropy:4,ownsFallback:true});
   applyPhoto(materials[1]!,'roof',1/1.5,()=>roofTexture(scene),{anisotropy:4,ownsFallback:true});
+  let out=NONE;const places=new Map<Mesh,Map<string,{at:number;place:Float32Array}>>();
+  const hide=(mesh:Mesh,id:string,hidden:boolean)=>{const p=places.get(mesh)?.get(id);if(p)rewrite(mesh,'position',p.at,hidden?new Float32Array(p.place.length).fill(-50):p.place)};
   const cells=new CellStream(CHUNK,work.keys(),function*(key){
+    parts.delete(key);
     // (A step for each house or item, and one for each of the section's three meshes.)
     const b:Builders={brick:new Geometry(),roof:new Geometry(),detail:new Geometry(),lights:new Geometry()};
     for(const draw of work.get(key)!){draw(b);yield}
@@ -924,6 +935,11 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
       // (Receiving from the start: the materials are frozen, so a mesh only takes shadows if it does when first drawn.
       // Harmless without shadows.)
       if(m){m.receiveShadows=true;meshes.push(m)}
+      if(m&&kind==='detail'){
+        places.set(m,new Map((parts.get(key)??[]).map(p=>[p.id,{at:p.from,place:new Float32Array(g.positions.slice(p.from,p.to))}])));
+        m.onDisposeObservable.add(()=>places.delete(m));
+        for(const id of out)hide(m,id,true);
+      }
       yield;
     }
     const placed=modelHouses.get(key);
@@ -942,6 +958,10 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     modelHouses:modelled.placements,
     kit:kitPlan.placements,
     kitBuildings:kitPlan.replaced,
+    leaveOut(now){
+      for(const mesh of places.keys()){for(const id of out)if(!now.has(id))hide(mesh,id,false);for(const id of now)if(!out.has(id))hide(mesh,id,true)}
+      out=now;
+    },
     built:key=>cells.has(key),
     dispose(){
       cells.dispose();

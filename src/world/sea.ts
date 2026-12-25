@@ -1,6 +1,6 @@
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
-import {insidePolygon} from './roadGeometry';
+import {insidePolygon,roadsChanged} from './roadGeometry';
 import {GROUND_BEHIND} from './groundAreas';
 import type {StreetLayout} from './streetscape';
 import {clipToSquare,triangulate} from './polygons';
@@ -116,6 +116,7 @@ export function clearOfSea(location:Location,sea:Sea):void{
     end();
     return out;
   });
+  roadsChanged(location);
 }
 
 /** The same for what the streets' layout adds: parked cars, garden trees, walls and paths, containers. */
