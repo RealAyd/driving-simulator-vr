@@ -15,8 +15,6 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'barnsley-1/intake-left/approach',
   'barnstaple-1/pilton-pedestrian/approach',
   'bedford-2/manton-crossing/approach',
-  'belfast-1/boucher-pedestrian/approach',
-  'belfast-1/stockmans-pedestrian/approach',
   'birmingham-garretts-green-3/kitts-green-lights/approach',
   'birmingham-kings-heath-1/hawkhurst-mouth-left/approach',
   'birmingham-kingstanding-2/old-oscott-left/approach',
