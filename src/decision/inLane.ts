@@ -1,5 +1,6 @@
 import {forwardFromHeading,rightFromHeading,type Location,type Road,type Vec2} from '../contracts';
 import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {linesAlong} from '../world/junctionControls';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
 import type {KerbFootprint} from '../world/townscape';
 
@@ -23,6 +24,11 @@ export const VEHICLE=1.2;
 /** Into another road at more than this (radians) within TURN metres, the car crosses lines and lanes as it must; the ground
  * between the two is at most ACROSS wide. */
 const TURNING=.5,TURN=6,ACROSS=30;
+/** Up to where it stands at a line it is still on its own side, though it turns from there: this far back from the line to this far
+ * (metres, to its middle). */
+const STANDS=1.5,STRAIGHT=14;
+/** Along its road and not yet turning out of it: within 11 degrees (cosine), a little more than it waits at (stopLines.ts). */
+const STILL=.98;
 /** The furthest over a corner is looked for room (metres). */
 const OVER=2;
 /** The way is looked at this often at least (metres): planned, a straight road has a point every 8 or 9 m, and a bollard, a kerb's
@@ -32,7 +38,7 @@ const CLOSE=1.5,FLAT=.01;
 const PASSED=.7;
 
 /** The road driven along at a point: how far right of its middle the car is, and its direction, as driven. */
-interface On{road:Road;off:number;across:number;along:number;dir:Vec2;
+interface On{road:Road;way:1|-1;off:number;across:number;along:number;dir:Vec2;same:number;
   /** Whether the whole car is well within this road there, away from any roundabout: nothing else need be looked for under it. */
   within:boolean}
 
@@ -82,25 +88,26 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
       const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z,k=same>0?1:-1;
       if(s.distance>roadHalfWidth(road)+.6||Math.abs(same)<.94||(on&&on.off<=s.distance))continue;
       const within=s.distance+HALF+LONG*(Math.sqrt(Math.max(0,1-same*same))+.1)<roadHalfWidth(road)&&!islands.some(l=>Math.hypot(l.centre.x-p.x,l.centre.z-p.z)<60);
-      on={road,off:s.distance,across:k*s.lateral,along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k},within};
+      on={road,way:k,off:s.distance,across:k*s.lateral,along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k},same:Math.abs(same),within};
     }
     return on;
   });
+  const lines=linesAlong(place),beforeLine=(on:On)=>!!lines.get(on.road.id)?.some(l=>l.dir===on.way&&(l.along-on.along)*l.dir>STANDS&&(l.along-on.along)*l.dir<STRAIGHT);
   // (Whether the way leaves this road, or came into it, within TURN: between two roads it is on neither, and round a sharp bend
   // for a moment on none, then on the same one again.)
-  const turning=(i:number)=>{
+  const turned=(i:number,way:1|-1)=>{
     const {road,dir:d}=roads[i]!;
-    return [-1,1].some(way=>{
-      for(let j=i+way,left=Infinity;j>=0&&j<n;j+=way){
-        const far=Math.abs(cum[j]!-cum[i]!),o=roads[j];
-        if(o&&(o.road===road||Math.abs(Math.atan2(d.x*o.dir.z-d.z*o.dir.x,d.x*o.dir.x+d.z*o.dir.z))<=TURNING))left=Infinity;
-        else if(o)return true;
-        else left=Math.min(left,far);
-        if(Math.min(left,far)>TURN||far-left>ACROSS)return false;
-      }
-      return false;
-    });
+    for(let j=i+way,left=Infinity;j>=0&&j<n;j+=way){
+      const far=Math.abs(cum[j]!-cum[i]!),o=roads[j],by=o?Math.atan2(d.x*o.dir.z-d.z*o.dir.x,d.x*o.dir.x+d.z*o.dir.z):0;
+      if(o&&(o.road===road||Math.abs(by)<=TURNING))left=Infinity;
+      else if(o)return by;
+      else left=Math.min(left,far);
+      if(Math.min(left,far)>TURN||far-left>ACROSS)return 0;
+    }
+    return 0;
   };
+  // (Waiting in the road to turn right out of it, the car is still straight, on its own side.)
+  const turning=(i:number)=>!!turned(i,-1)||(by=>!!by&&!(by>0&&roads[i]!.same>=STILL))(turned(i,1));
   const small=(c:Partial<KerbFootprint>)=>(c.halfLength??VEHICLE)<VEHICLE;
   // (A bollard has a post of its own among what is on the road: that is the bollard, with the side it is passed on.)
   const itself=(c:Vec2)=>bollards.some(b=>Math.hypot(b.at.x-c.x,b.at.z-c.z)<.5);
@@ -146,7 +153,7 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
     if(road.oneway||road.lanes.count%2)return;
     const island=splitters.find(s=>s.road===road&&(on.along-s.noseAlong)*(on.along-s.tailAlong)<=0);
     hatched[i]=!!island;
-    if(island||!turning(i))line[i]=-across-(island?island.width/2*(1-(on.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0)-HALF-LINE;
+    if(island||beforeLine(on)||!turning(i))line[i]=-across-(island?island.width/2*(1-(on.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0)-HALF-LINE;
   });
   const wanted=path.map((_,i)=>least[i]!>1e-3||most[i]!<-1e-3||line[i]!<-1e-3);
   if(!wanted.some(Boolean))return path;
