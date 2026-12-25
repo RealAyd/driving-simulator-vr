@@ -13,6 +13,7 @@ import {SteeringAssist} from '../../src/vehicle/steeringAssist';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
 import {crossedBefore,junctionMouths} from '../../src/world/junctionControls';
 import {pointAtAlong,sampleRoad} from '../../src/world/roadGeometry';
+import {ahead,project,ringLanes} from '../../src/world/roundaboutLanes';
 import {RoadPaint} from '../../src/world/roadPaint';
 import {forAnotherRoad} from '../../src/world/trafficSignals';
 import {openFreeDrive,type FreeDrivePlace} from './freeDrivePlace';
@@ -30,6 +31,18 @@ describe('the way of a mock test',()=>{
     for(const c of ['Featherstone','Upton','Canterbury']){
       const fd=await open(c);
       for(const seed of [1,4])expect(planMock(fd.net,startOf(fd),3000,seed).length,`${c} ${seed}`).toBeGreaterThan(2300);
+    }
+  },60_000);
+  it('does not go off a roundabout right beside the way on to it (Norwich, Green Lane North; Derby, Alvaston)',async()=>{
+    // (No room to go on to the ring and off it again: the car went round and round, never past it.)
+    for(const c of ['Norwich (Peachman Way)','Derby (Alvaston)']){
+      const fd=await open(c);
+      for(let seed=1;seed<=4;seed++)for(const s of planMock(fd.net,startOf(fd),3000,seed).steps){
+        const j=fd.net.location.junctions.find(j=>Math.hypot(j.position.x-s.at.x,j.position.z-s.at.z)<.5),ring=j&&ringLanes(j);
+        if(!ring||s.kind!=='roundabout')continue;
+        const end=(p:Pick<RoadPos,'road'|'dir'>,first:boolean)=>p.dir>0===first?p.road.centreline[0]!:p.road.centreline.at(-1)!;
+        expect(ahead(ring,project(ring,end(s.from,false)).along,project(ring,end(s.to,true)).along),`${c} ${seed}: ${s.say}`).toBeGreaterThan(8);
+      }
     }
   },60_000);
   it('ends where there is road enough to be asked to pull up, and to do it',async()=>{

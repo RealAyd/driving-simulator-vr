@@ -2,7 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
-import {ahead as roundFrom,project,ringLanes} from '../world/roundaboutLanes';
+import {ahead as roundFrom,project,ringLanes,type RingLanes} from '../world/roundaboutLanes';
 import {Boxes,Spots} from '../world/spots';
 import {all,type Steps} from '../world/steps';
 
@@ -250,8 +250,9 @@ export class RoadNetwork{
           return options.canTurn!([...before?[before]:[],here,{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
         };
         const ds=this.decisions(pos).map(d=>{
-          if(!options.canTurn||d.roundabout)return d;
-          const left=d.options.filter(o=>round(d,o));
+          if(!options.canTurn)return d;
+          // (Nor off a roundabout by a way out right beside the way in, on its left: no room to go on to the ring and off it again.)
+          const left=d.options.filter(o=>d.roundabout?!this.hardBy(d.at,from,o):round(d,o));
           return left.length===d.options.length?d:{...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null};
         }).filter(d=>d.kind==='end'||d.options.length>0);
         // A road that ends in a dead end (the edge of the area): the last side road off it is the way on.
@@ -431,14 +432,24 @@ export class RoadNetwork{
   private wayRound(at:Vec2,pos:RoadPos,o:Option):{exit:number;exits:number;turn:Turn}|null{
     const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5),r=j&&ringLanes(j);
     if(!r)return null;
-    const on=pos.dir>0?pos.road.centreline.at(-1)!:pos.road.centreline[0]!,off=o.dir>0?o.road.centreline[0]!:o.road.centreline.at(-1)!,from=project(r,on).along;
-    let own=roundFrom(r,from,project(r,off).along);
-    // (Out beside the way in: on its left, the first exit; on its right, all the way round.)
-    const way=dirAt(pos.road,pos.dir>0?len(pos.road):0,pos.dir);
-    if(own<BESIDE_IN&&(off.x-on.x)*way.z-(off.z-on.z)*way.x<=0)own+=r.length;
+    const {from,own}=this.outOf(r,pos,o);
     const outs=r.exits.map(e=>roundFrom(r,from,e)).filter(d=>d>RING_NEAR&&d<r.length-RING_NEAR),exit=outs.filter(d=>d<own-RING_NEAR).length+1,share=own/r.length;
     const turn:Turn=share>=MOST_ROUND?'right':Math.abs(o.angle)<.6?'ahead':share<=1-MOST_ROUND||o.angle<0?'left':'right';
     return {exit,exits:Math.max(exit,outs.length+(own>r.length-RING_NEAR?1:0)),turn};
+  }
+
+  /** Where a way in meets a roundabout, and how far round from it a way out leaves (metres). */
+  private outOf(r:RingLanes,pos:RoadPos,o:Option):{from:number;own:number}{
+    const on=pos.dir>0?pos.road.centreline.at(-1)!:pos.road.centreline[0]!,off=o.dir>0?o.road.centreline[0]!:o.road.centreline.at(-1)!,from=project(r,on).along;
+    const own=roundFrom(r,from,project(r,off).along),way=dirAt(pos.road,pos.dir>0?len(pos.road):0,pos.dir);
+    // (Out beside the way in: on its left, the first exit; on its right, all the way round.)
+    return {from,own:own<BESIDE_IN&&(off.x-on.x)*way.z-(off.z-on.z)*way.x<=0?own+r.length:own};
+  }
+
+  /** Whether a way off a roundabout is right beside the way in, on its left. */
+  private hardBy(at:Vec2,pos:RoadPos,o:Option):boolean{
+    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5),r=j&&ringLanes(j);
+    return !!r&&this.outOf(r,pos,o).own<BESIDE_IN;
   }
 
   private choice(d:Decision,o:Option):JunctionChoice{
@@ -621,7 +632,7 @@ export class RoadNetwork{
   }
 
   /** Whether one can drive on for ever from an option: some way on from it comes round to where it has been. */
-  private goesOn(o:Option):boolean{
+  goesOn(o:{road:Road;dir:1|-1;from:number}):boolean{
     if(!this.endless){
       // (All the places a route can be, less those with no way on, again and again: what is left leads into a loop.)
       const ways=this.ways(),on=new Set(ways.keys());
