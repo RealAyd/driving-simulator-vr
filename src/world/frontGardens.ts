@@ -17,7 +17,7 @@ export const THICKNESS={wall:.22,hedge:.6,fence:.06} as const;
 const SHALLOW=1.1,DEEP=16;
 const DRIVE_WIDTH=2.7,DRIVE_DEPTH=4.9,PATH=.5;
 /** From here on a drive is looked at for what is built on it: nearer, there is the house's own wall (metres). */
-const AT_WALL=.3;
+const AT_WALL=.3,AT_PAVEMENT=.7;
 /** Drives with a car on them (of 100), and the room left behind it, short of the pavement (metres). */
 const CARS=62,CAR_ROOM=.3;
 
@@ -102,10 +102,11 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       for(let d=AT_WALL;d<end;d++)if(inBuilding(at(s,d),0))return true;
       return false;
     });
-    // (A home on a corner, looking across the side road at the road it fronts: no path or drive of its is laid over the side road.)
+    // (A home on a corner, looking across the side road at the road it fronts: no path or drive of its is laid over the side road, nor
+    // over its pavement, a square or a yard: a slab of another colour there.)
     const overRoad=(s0:number,s1:number)=>[s0,s1].some(s=>{
       const end=edge(s);
-      for(let d=AT_WALL;d<end;d+=.5){const p=at(s,d);if(surfaceAt(location,p.x,p.z)?.kind==='carriageway')return true}
+      for(let d=AT_WALL;d<end;d+=.5){const p=at(s,d),on=surfaceAt(location,p.x,p.z)?.kind;if(on==='carriageway'||d<end-AT_PAVEMENT&&(on||hard(p)))return true}
       return false;
     });
     const y=t.y+.008,style=styleOf(road,t),units=homeUnits(t,len),gaps:Array<[number,number]>=[];
