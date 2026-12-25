@@ -132,6 +132,8 @@ const GAP_AHEAD=35,GAP_SHOWN=20;
 /** The picture at a question shows whoever comes into the car's way within this (metres); once they have gone by, their
  * road this far back from where they crossed. */
 const SUBJECT_AHEAD=80,COMES_FROM=25;
+/** Said of what the lights show (not a road's name: "on Green Lane"). */
+const LIGHTS_SAID=/\b(?:are|is|at|on|turned|gone|stay) (?:red|green)\b(?! [A-Z])/;
 /** A light's lamps, from the lowest to the highest (metres above the road). A place asked about, with nothing to say where: this
  * far ahead. The car has turned once its heading is TURNED (radians) from now, within TURN_REACH metres; the road it turned
  * into is shown INTO metres on. */
@@ -1569,7 +1571,7 @@ export class DecisionRunner{
     const c=this.route.challenges[this.challenge],place=c?.place[this.stage];
     if(!c||!place)return null;
     const s=this.carS(),ahead=samples(this.path,s,s+SUBJECT_AHEAD),way=samples(this.path,s+3,s+12),into=this.turnsInto(c,s),light=this.lightAhead(c,s);
-    const seen={way,into,...(light?{also:[{...light,y:LIGHT_UP[0]}]}:{})};
+    const seen={way,into,...(light?{also:[{...light,...(LIGHTS_SAID.test(place.state)?{y:(LIGHT_UP[0]+LIGHT_UP[1])/2,told:true}:{y:LIGHT_UP[0]})}]}:{})};
     // (Where there is nothing to wait for, whoever is on their way for the next question is not what this one is about: the
     // cyclist still far behind as the car pulls up.)
     const decides=['wait','go'].includes(c.stages.find(x=>x.id===this.stage)?.safe??'');
@@ -1587,7 +1589,7 @@ export class DecisionRunner{
       if(met===null)continue;
       return {at:on(Math.max(0,met-(def.kind==='pedestrian'?2:COMES_FROM))),meets:on(met),...seen,gone:true};
     }
-    return this.focus(c,s,way,into,light);
+    return this.focus(c,s,way,into,light,seen.also?.filter(p=>'told' in p)??[]);
   }
 
   /** Whether the stage in hand is about this road user though its way is clear of the car's: one to wait for (signalling to turn
@@ -1601,13 +1603,13 @@ export class DecisionRunner{
 
   /** The place a question with no road user in it is about: the places to pull up, the lights, where the car is to stop or
    * turn; and a car waiting there, which the question may speak of. */
-  private focus(c:ChallengeDef,s:number,way:Vec2[],into:Vec2|null,light:Vec2|null):Subject{
+  private focus(c:ChallengeDef,s:number,way:Vec2[],into:Vec2|null,light:Vec2|null,told:NonNullable<Subject['also']>):Subject{
     const spots=c.place[this.stage]!.spots;
     if(spots?.length)return {at:spots[Math.floor(spots.length/2)]!,up:[0,1.5],way,also:spots.map(p=>({x:p.x,z:p.z,y:.2}))};
     const here=this.assist.pointAt(s),on=this.assist.pointAt(s+2);
     const near=(p:Vec2)=>(p.x-here.x)*(on.x-here.x)+(p.z-here.z)*(on.z-here.z)>0&&Math.hypot(p.x-here.x,p.z-here.z)<SUBJECT_AHEAD*.75;
     const also=c.starts.flatMap(st=>{const a=this.scene.actor(st.actor);return a&&(a.present||a.started)&&near(a.pose.position)?[{x:a.pose.position.x,z:a.pose.position.z,y:1}]:[]});
-    if(light)return {at:light,up:LIGHT_UP,way,into,also};
+    if(light)return {at:light,up:LIGHT_UP,way,into,also:[...also,...told]};
     // (Waiting to go on to a roundabout: the right is looked at, for whoever comes round. East Kilbride 1.)
     const ring=this.rings.find(r=>r.from&&s<=r.on+1&&r.on-s<RING_NEAR);
     if(ring)return {at:ring.from!,meets:this.assist.pointAt(ring.on+2),way,into,also,gone:true};

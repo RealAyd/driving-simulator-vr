@@ -46,7 +46,9 @@ export interface Subject{
   /** They have gone by: `at` is where the next one would come from, and the road turned into matters as much. */
   gone?:boolean;
   /** What else belongs in the picture (`y` above the road): the lights at a crossing, a car waiting at the side road. */
-  also?:ReadonlyArray<Vec2&{y:number}>;
+  also?:ReadonlyArray<Vec2&{y:number;
+    /** The question says what it shows (a light): out of the picture or behind something, it cannot be answered. */
+    told?:boolean}>;
   /** Where its way meets the car's. */
   meets?:Vec2|null;
   /** The car's way from here, for the next few metres. */
@@ -102,7 +104,7 @@ export function fromCar(car:Pose,s:Subject,tall:readonly Tall[]):{subject:Subjec
   const {position:c,heading}=car,cos=Math.cos(heading),sin=Math.sin(heading);
   const local=(p:Vec2)=>{const x=p.x-c.x,z=p.z-c.z;return {x:x*cos+z*sin,z:-x*sin+z*cos}};
   return {subject:{at:local(s.at),meets:s.meets?local(s.meets):null,way:(s.way??[]).map(local),...(s.up?{up:s.up}:{}),into:s.into?local(s.into):null,...(s.gone?{gone:true}:{}),
-      ...(s.also?.length?{also:s.also.map(p=>({...local(p),y:p.y}))}:{})},
+      ...(s.also?.length?{also:s.also.map(p=>({...p,...local(p)}))}:{})},
     tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin||t.small||t.low||t.leaves&&!t.out?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading}))};
 }
 /** A place's own framing as a camera: on its circle round the car, looking at the car, and on past it when behind it. */
@@ -163,6 +165,10 @@ const BESIDE=.03;
 const COVERED={any:4,each:14,most:10,wall:24},POST_OVER={any:1,each:7,most:3.5};
 /** The same of whoever is asked about: by a house, a garden wall, a plate or someone, a post (besides what their middle hidden costs). */
 const USER_OVER={house:4,wall:8,plate:7,post:5};
+/** A light whose colour the question says, not to be seen in the picture. */
+const TOLD_COST=6;
+/** It is seen from the side the car comes from: this far round from square on at most (a cosine). */
+const FACED=.3;
 /** Something before either of them that can be left out of the picture (`leaveOut`): what each costs, and all of them. */
 const LEFT_OUT={each:1.1,most:3};
 const CAR_AT:Vec2={x:0,z:0};
@@ -313,8 +319,9 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const round=tall.filter(t=>!t.small||Math.hypot(t.x,t.z)>1&&Math.hypot(t.x-at.x,t.z-at.z)>1);
   // (Gone by, with a road to turn into: either may be left out where no picture holds both, at a price.)
   const loose=!!subject.gone&&!!into,must=loose?car:[...car,...user],extra:Vec3[]=[...(subject.meets?[subject.meets]:[]),...(subject.way??[])].map(p=>({x:p.x,y:0,z:p.z}));
-  const others=(subject.also??[]).map(p=>({x:p.x,y:p.y,z:p.z})),turned:Vec3|null=into?{x:into.x,y:.3,z:into.z}:null;
+  const others=(subject.also??[]).map(p=>({x:p.x,y:p.y,z:p.z,told:!!p.told})),turned:Vec3|null=into?{x:into.x,y:.3,z:into.z}:null;
   const large=usual.halfUp<usual.halfAcross?SEEN_WIDE:SEEN;
+  const known=new Map<Vec3,Box[]>(),aside=(p:Vec3)=>known.get(p)??known.set(p,tall.filter(t=>!t.low&&!t.out&&Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x,t.z)<Math.hypot(p.x,p.z)+25)).get(p)!;
   const intoCost=usual.halfUp<usual.halfAcross?INTO_COST_WIDE:INTO_COST;
   const ownWide=usual.halfUp<usual.halfAcross?OWN_WIDE.wide:OWN_WIDE.tall;
   const lenses=CLOSER.map(k=>closer(usual,k));
@@ -341,6 +348,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(post)c+=Math.min(POST_OVER.most,POST_OVER.any+post*POST_OVER.each);
     if(whoBy.length)over+=(hidden(e,middle,whoBy)?2.5:0)+share(e,covered,whoBy)*USER_OVER.plate;
     if(whoPost.length)over+=(hidden(e,middle,whoPost)?1.5:0)+share(e,covered,whoPost)*USER_OVER.post;
+    // (The lamp itself, its own pole and head aside, and what is left out of the picture: `leaveOut`.)
+    for(const p of others)if(p.told&&(e.z-p.z<FACED*Math.hypot(e.x-p.x,e.z-p.z)||hidden(e,p,aside(p))))c+=TOLD_COST;
     if(soft.length)c+=Math.min(LEFT_OUT.most,new Set([...before(e,CAR_AT,3,soft).filter(t=>body.some(p=>hidden(e,p,[t]))),...before(e,at,wide,soft).filter(t=>covered.some(p=>hidden(e,p,[t])))].map(t=>t.out)).size*LEFT_OUT.each);
     // (Where the next one would come from is a stretch of road: something before a part of it hides less.)
     return c+over*(subject.gone?.6:1);
@@ -363,7 +372,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     c+=SEEN_COST*Math.min(3.5,less)+(subject.up||subject.gone?0:TINY_COST*Math.min(1.5,Math.max(0,less-TINY)));
     if(turned){const q=on(turned);if(!inside(q,free))c+=intoCost}
     for(const p of whole)if(!inside(on(p),free))c+=CUT_COST;
-    for(const p of others)if(!inside(on(p),free))c+=.8;
+    for(const p of others)if(!inside(on(p),free))c+=p.told?TOLD_COST:.8;
     if(extra.length)c+=extra.filter(p=>!inside(on(p),free)).length/extra.length*1.5;
     if(c>=most)return Infinity;
     if(from.hides===undefined)from.hides=hides(e);
@@ -452,11 +461,13 @@ export function leaveOut(shot:Shot,subject:Subject,free:Free,usual:Lens,tall:rea
   const boxes=tall.map(boxOf),may=boxes.filter(t=>t.out),out=new Set<string>();
   const body:Vec3[]=[-1,1].flatMap(x=>[-2,-1,0,1,2].flatMap(z=>[.45,1.25].map(y=>({x:x*.75,y,z}))));
   const user:Vec3[]=[-1,0,1].flatMap(k=>[.12,.5,.88].map(h=>({x:at.x-at.z/far*wide*k,y:foot+(top-foot)*h,z:at.z+at.x/far*wide*k})));
+  // (And a light whose colour the question says.)
+  const lamps:Vec3[]=(subject.also??[]).filter(p=>p.told).map(p=>({x:p.x,y:p.y,z:p.z})).filter(p=>inside(on(p),free));
   const road:Vec3[]=meets?[0,.17,.33,.5,.67,.83].map(k=>({x:at.x+(meets.x-at.x)*k,y:.6,z:at.z+(meets.z-at.z)*k})).filter(p=>inside(on(p),free)):[];
   // (Nobody at the very place asked about: it may be them.)
   for(const t of may){
     if(out.has(t.out!)||t.small&&Math.hypot(t.x-at.x,t.z-at.z)<1)continue;
-    if([...body,...user].some(p=>hidden(e,p,[t]))||road.filter(p=>hidden(e,p,[t])).length>=(t.thin?ON_ROAD:1))out.add(t.out!);
+    if([...body,...user,...lamps].some(p=>hidden(e,p,[t]))||road.filter(p=>hidden(e,p,[t])).length>=(t.thin?ON_ROAD:1))out.add(t.out!);
   }
   const near=may.filter(t=>!out.has(t.out!)&&Math.hypot(t.x-e.x,t.z-e.z)<car);
   if(!near.length)return out;

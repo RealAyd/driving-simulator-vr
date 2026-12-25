@@ -12,12 +12,14 @@ export interface SignalPolePlan{
   secondaries:Array<{stop:LiveStop;x:number;z:number;on:LiveStop|null}>;
 }
 
+/** Where a driver stopped at the line sits: behind it, and right of the lane's middle (metres); and how far to the side a light across
+ * the junction may be to be in view of them (as a tangent: 40 degrees). */
+const SEAT={back:2.7,right:.35},IN_VIEW=.84;
 /**
  * Pole positions, never in a carriageway (`onRoad`). A primary that would be (a side road's mouth at the line) moves
- * back along its own kerb. A secondary with no opposing pole to share stood 12 m past the line on the far side: at a
- * junction that is often in the road beyond (the owner's report, Wakefield: a pole in the middle of the lane, and the
- * assisted car ran into it). It now stands where it is off the road (past the line or at it, on the far side), or not
- * at all.
+ * back along its own kerb. The second light is across the junction, in view of a driver stopped at the line: on the
+ * opposing light's pole where that is in view, else on a pole of its own past the line, far right or left, wherever it
+ * is off the road; with none of these in view, the one nearest to it.
  */
 export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean):SignalPolePlan{
   // (A pole is 11 cm across: clear of the road by a little more.)
@@ -40,20 +42,30 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
   }
   const secondaries:SignalPolePlan['secondaries']=[];
   for(const stop of stops){
-    const fx=Math.sin(stop.heading),fz=-Math.cos(stop.heading);
+    const fx=Math.sin(stop.heading),fz=-Math.cos(stop.heading),half=roadHalfWidth(stop.road);
+    // How far to the side the driver stopped at the line has it (as a tangent); nowhere ahead: no use.
+    const aside=(p:{x:number;z:number})=>{
+      const x=p.x-stop.lane.x+fx*SEAT.back-fz*-SEAT.right,z=p.z-stop.lane.z+fz*SEAT.back+fx*-SEAT.right,on=x*fx+z*fz;
+      return on<SEAT.back?Infinity:Math.abs(x*fz-z*fx)/on;
+    };
+    // Back to back with the light of the traffic coming the other way: the nearest that is in view.
     let best:{p:SignalPolePlan['primaries'][number];d:number}|null=null;
     for(const p of primaries){
       const o=p.stop;
       if(o.group!==stop.group||Math.cos(o.heading-stop.heading)>-.85)continue;
       const d=(p.x-stop.x)*fx+(p.z-stop.z)*fz;
-      if(d>4&&d<60&&(!best||d<best.d))best={p,d};
+      if(d>4&&d<60&&aside(p)<IN_VIEW&&(!best||d<best.d))best={p,d};
     }
     if(best){secondaries.push({stop,x:best.p.x-fx*.26,z:best.p.z-fz*.26,on:best.p.stop});continue}
-    const half=roadHalfWidth(stop.road);
-    for(const ahead of [12,8,4,.8]){
-      const x=stop.x+fx*ahead-fz*(half+.45),z=stop.z+fz*ahead+fx*(half+.45);
-      if(clear(x,z)){secondaries.push({stop,x,z,on:null});break}
+    // Or on a pole of its own across the junction, on the far right or the far left: the first in view, or the most nearly so.
+    let own:{x:number;z:number;aside:number}|null=null;
+    search:for(const out of [0,.6,1.2,2.2,3.5])for(const side of [1,-1])for(const ahead of [12,8,16,20,25,30,6,4,.8]){
+      const across=side*(half+.45+out),p={x:stop.x+fx*ahead-fz*across,z:stop.z+fz*ahead+fx*across},a=aside(p);
+      if(own&&a>=own.aside||!clear(p.x,p.z))continue;
+      own={...p,aside:a};
+      if(a<IN_VIEW)break search;
     }
+    if(own)secondaries.push({stop,x:own.x,z:own.z,on:null});
   }
   return {primaries,secondaries};
 }
