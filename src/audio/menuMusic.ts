@@ -4,6 +4,7 @@
  * downloaded after the first tap (browsers play nothing before one), looped through the app's own audio context.
  * The learner's switch is in Me; it stays off once turned off.
  */
+import {fetchArriving} from '../assets/arriving';
 import {versioned} from '../assets/versioned';
 
 /** What decides whether the music plays. */
@@ -89,7 +90,7 @@ export class MenuMusic{
     if(!ctx||this.starting||this.tone?.until===Infinity||this.failures>2)return;
     this.starting=true;
     try{
-      this.bytes??=fetch(versioned(MENU_MUSIC.url),{priority:'low'}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.arrayBuffer()});
+      this.bytes??=fetchArriving(versioned(MENU_MUSIC.url),{priority:'low'}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.arrayBuffer()});
       const bytes=await this.bytes;
       // (A copy: decoding empties what it is given, and coming back to the menus needs no second download.)
       if(musicPlays(this.now))this.buffer??=await ctx.decodeAudioData(bytes.slice(0));
