@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'oswald-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-410.8,405.9)},when:{actor:'oswald-car',at:p(-419.3,443.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Rosslyn Street to turn right into Oswald Road.'}},
-  'rosslyn-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-470.8,667.9)},lights:'red',when:{actor:'rosslyn-crossing-pedestrian',at:p(-456.2,628.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'rosslyn-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-470.8,667.9)},lights:'red',when:{actor:'rosslyn-crossing-pedestrian',at:p(-453.2,629.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Rosslyn Street, the crossing just ahead.'}},
   'test-centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-30.1,25.0)},when:{actor:'oncoming-car',at:p(-56.3,-0.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Randolph Place to turn right into the test centre.'}}
@@ -256,7 +256,7 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-654.9,569.6),
       quiet:[{x:-613,z:553,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-557.1,531.5)},when:{actor:'miller-pedestrian',at:p(-611.1,558.9)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-557.1,531.5)},when:{actor:'miller-pedestrian',at:p(-612.1,555.7)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Miller Street.'},
         held:{pause:{kind:'stop',at:p(-594.4,545.8)},when:{actor:'miller-pedestrian',at:p(-614.9,547.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
