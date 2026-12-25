@@ -159,6 +159,8 @@ const MOTORBIKE_EVERY=15,MOTORBIKE_AT=8;
 const CYCLE_KERB=.85;
 /** Room left passing a cyclist (Highway Code rule 163: at least 1.5 m at up to 30 mph). */
 const CYCLE_ROOM=1.5;
+/** Room a car wants, its own length besides, to pull in between a cyclist it passes and whatever is ahead of them (metres). */
+const PULL_IN=4;
 /** A carriageway narrower than this (metres) has room for one car at a time: traffic gives way to the learner on it. */
 const NARROW=5.8;
 /** Backing up out of the learner's way: this fast (m/s), at most this far (m). */
@@ -340,6 +342,9 @@ const OUT_BY=3;
 /** Going by the learner standing beside its way, facing it: at a walking pace with less room between than this (metres), and,
  * careful, with no less than CREEP_ROOM. */
 const CREEP_BESIDE=.7,CREEP_ROOM=.3;
+/** Room left beside the learner's car coming the other way on its planned way, where the road has it (metres), from this far off;
+ * standing askew it takes more of the road, up to this much each side of its middle. */
+const ROOM_BY=.65,ROOM_FROM=24,LEARNER_ASKEW=1.5;
 /** Lights at amber that were seen at green no longer ago than this (seconds) have only just changed. */
 const SAW_CHANGE=1;
 /** One leading the learner is no further to the side than this (metres), and this much more for each metre ahead (a bend). */
@@ -2341,14 +2346,23 @@ export class Traffic implements SimModule{
       const besideParked=!!pass&&!pass.isLearner&&pass.along<pass.qHalfLength+car.halfLength+1;
       if(tuck&&!besideParked&&d.leg.road)want=Math.max(want,Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.05));
       // A cyclist ahead in this lane: pass it with 1.5 m to spare (rule 163) when the road ahead is clear of oncoming
-      // traffic and no junction is close; otherwise stay behind it, following, as any slower vehicle.
+      // traffic, no junction is close and there is room to pull in ahead of it; otherwise stay behind it, following, as any
+      // slower vehicle. (One waiting behind a bus at its stop was passed, and the car stood beside it over the middle of the road: Brentwood 1.)
+      const pullsIn=(o:Driver,front:number)=>{
+        const inLane=(q:Pose,half:number)=>{
+          const dx=q.position.x-pos.x,dz=q.position.z-pos.z,along=dx*fwd.x+dz*fwd.z;
+          return along>front&&along-half<front+2*car.halfLength+PULL_IN&&d.lat+dx*fwd.z-dz*fwd.x>d.leg.lane-1.3&&Math.cos(q.heading-car.pose.heading)>.7;
+        };
+        return !inLane(learner.pose,2.15)&&!this.others.some(q=>q.halfLength>.5&&inLane(q.pose,q.halfLength))
+          &&!this.drivers.some(q=>q!==d&&q!==o&&q.car.visible&&q.car.kind!=='cycle'&&inLane(q.car.pose,q.car.halfLength));
+      };
       if(car.kind!=='cycle'&&d.leg.road&&!giveWay)for(const o of this.drivers){
         if(o.car.kind!=='cycle'||!o.car.visible||o===d)continue;
         const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z,left=dx*fwd.z-dz*fwd.x;
         if(along<-(car.halfLength+2)||along>30||Math.cos(o.car.pose.heading-car.pose.heading)<.8||Math.abs(left)>3)continue;
         // (Already alongside: carry on past it. On a road too narrow for that room, it waits behind.)
         const past=d.lat+left-(CYCLE.halfWidth+car.halfWidth+CYCLE_ROOM);
-        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&remaining>along+25))
+        if(along<car.halfLength+1||(past>-(roadHalfWidth(d.leg.road)-car.halfWidth)&&!oncoming.some(x=>x.along<along+70)&&remaining>along+25&&pullsIn(o,along+CYCLE.halfLength)))
           want=Math.min(want,past);
       }
       const tuckIn=d.leg.road?Math.min(d.leg.lane+.55,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1):d.leg.lane;
@@ -2392,6 +2406,9 @@ export class Traffic implements SimModule{
       // (And one coming the other way, alongside: not pulled out across into it, round something on its
       // side, as it comes by.)
       const comingBy=Math.cos(learner.pose.heading-car.pose.heading)<-.5;
+      // (Met on its planned way: over towards this side's kerb in good time, as far as leaves ROOM_BY between the two.)
+      if(planned&&comingBy&&d.leg.road&&(d.leg.lane>0||d.leg.road.oneway)&&learnerAlong>-(car.halfLength+2.15+.5)&&learnerAlong<ROOM_FROM&&learnerAcross<d.lat)
+        want=Math.max(want,Math.min(tuckIn,learnerAcross+car.halfWidth+Math.min(learnerHalf,LEARNER_ASKEW)+ROOM_BY));
       if(d.leg.road&&learnerAlong>-(car.halfLength+2.15+.5)&&learnerAlong<car.halfLength+2.15+(comingBy?2:1)&&(comingBy||Math.cos(learner.pose.heading-car.pose.heading)>.5)){
         const clear=car.halfWidth+.9+.45;
         // (Nor back over towards it while it is beside: turning in, it is nearer at its corners than across the middle: Bredbury 2.)
