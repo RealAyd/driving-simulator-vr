@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'highland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(112.6,189.1)},when:{actor:'highland-right-car',at:p(87.8,165.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'highland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(113.4,190.1)},when:{actor:'highland-right-car',at:p(87.8,165.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Highland Avenue, at the edge of the main road.'}},
   'rankins-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-345.9,-539.5)},when:{actor:'rankins-right-car',at:p(-365.3,-572.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Rankin\'s Brae.'}},
@@ -70,8 +70,8 @@ export const DUNOON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:113,z:189,radius:18},{x:88,z:166,radius:14},{x:173,z:134,radius:42},{x:229,z:94,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(124.5,175.6)},frame:{yaw:0,pitch:22},state:'On Highland Avenue, the main road ahead.'},
-        line:{pause:{kind:'stop',at:p(112.6,189.1)},when:{actor:'highland-right-car',at:p(87.8,165.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(112.6,189.1)},when:{actor:'highland-right-car',at:p(119.6,210.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(113.4,190.1)},when:{actor:'highland-right-car',at:p(87.8,165.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(113.4,190.1)},when:{actor:'highland-right-car',at:p(119.6,210.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

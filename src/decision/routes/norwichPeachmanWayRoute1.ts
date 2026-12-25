@@ -217,7 +217,7 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       place:{
         approach:{pause:{kind:'moving',at:p(134.2,927.9)},when:{actor:'maple-pedestrian',at:p(165.3,906.1)},frame:{yaw:0,pitch:28},
           state:'On Maple Way.'},
-        held:{pause:{kind:'stop',at:p(153.2,916.6)},when:{actor:'maple-pedestrian',at:p(169.5,911.7)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(152.1,915.1)},when:{actor:'maple-pedestrian',at:p(169.5,911.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -361,7 +361,7 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       place:{
         approach:{pause:{kind:'moving',at:p(-339.5,626.2)},when:{actor:'peachman-pedestrian',at:p(-369.4,602.4)},frame:{yaw:0,pitch:28},
           state:'On Peachman Way.'},
-        held:{pause:{kind:'stop',at:p(-356.5,612.2)},when:{actor:'peachman-pedestrian',at:p(-364.1,597.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-357.3,613.2)},when:{actor:'peachman-pedestrian',at:p(-364.1,597.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

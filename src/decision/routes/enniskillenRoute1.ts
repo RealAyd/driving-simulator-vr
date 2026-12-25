@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'coa-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(417.8,-158)},when:{actor:'coa-roundabout-car',at:p(391.3,-166.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'chanterhill-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-23.4,-104.3)},when:{actor:'chanterhill-right-car',at:p(-34.8,-140.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'chanterhill-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-23.1,-103.2)},when:{actor:'chanterhill-right-car',at:p(-34.8,-140.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lower Chanterhill Road, at the edge of Irvinestown Road.'}},
   'cherrymount-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-643.0,-838.4)},when:{actor:'cherrymount-roundabout-car',at:p(-630.9,-860.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -180,8 +180,8 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-24,z:-106,radius:18},{x:-35,z:-140,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-11.0,-115.4)},frame:{yaw:0,pitch:22},state:'On Lower Chanterhill Road, Irvinestown Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-23.4,-104.3)},when:{actor:'chanterhill-right-car',at:p(-34.8,-140.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-23.4,-104.3)},when:{actor:'chanterhill-right-car',at:p(-29.1,-86.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-23.1,-103.2)},when:{actor:'chanterhill-right-car',at:p(-34.8,-140.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-23.1,-103.2)},when:{actor:'chanterhill-right-car',at:p(-29.1,-86.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

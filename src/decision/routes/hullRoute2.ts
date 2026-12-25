@@ -33,7 +33,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Clough Road to the right until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(589.7,-293.4)},when:{actor:'clough-car',at:p(559.6,-286.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(590.9,-293.3)},when:{actor:'clough-car',at:p(559.6,-286.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Reservoir Road, at the edge of Clough Road.'}},
   // (At the line: the houses on the corner hide Air Street to the right until there.)
   'air-street-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(435.1,438.2)},when:{actor:'mini-car',at:p(419.7,449.8)},frame:{yaw:-45,pitch:40,shift:-4},
@@ -95,8 +95,8 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:590,z:-286,radius:14},{x:560,z:-287,radius:24},{x:622,z:-283,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(590.5,-305.4)},frame:{yaw:0,pitch:22},state:'On Reservoir Road, Clough Road ahead.'},
-        line:{pause:{kind:'stop',at:p(589.7,-293.4)},when:{actor:'clough-car',at:p(559.6,-286.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(589.7,-293.4)},when:{actor:'clough-car',at:p(619.3,-282.5)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(590.9,-293.3)},when:{actor:'clough-car',at:p(559.6,-286.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(590.9,-293.3)},when:{actor:'clough-car',at:p(619.3,-282.5)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

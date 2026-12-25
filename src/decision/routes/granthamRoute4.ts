@@ -34,18 +34,18 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
-  'sandon-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1761.2,-419.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'Approaching the Sandon Road lights. They are red.'}},
+  'sandon-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1762.6,-420.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the lights on Sandon Road. They are red.'}},
   // (At the line: the houses on the corners hide Harrowby Lane to the right until there.)
   'signal-road-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1426.6,-1331.4)},when:{actor:'signal-car',at:p(-1399.7,-1323.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Signal Road.'}},
-  'new-beacon-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1118.9,-1295.1)},when:{actor:'mini-car',at:p(-1114.3,-1279.3)},frame:{yaw:-40,pitch:40,shift:-4},
+  'new-beacon-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1118.6,-1296.1)},when:{actor:'mini-car',at:p(-1114.3,-1279.3)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'harrowby-lane-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-933.9,-1317.8)},when:{actor:'zebra-pedestrian',at:p(-874.1,-1335.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Harrowby Lane, the zebra crossing just ahead.'}},
   'cold-harbour-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1307.6,564.7)},when:{actor:'cold-harbour-car',at:p(1290.1,594)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of High Dike, at Cold Harbour.'}},
-  'somerby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(997.6,1291.4)},when:{actor:'ring-car',at:p(973,1289.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'somerby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(996.3,1291.2)},when:{actor:'ring-car',at:p(973,1289.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Somerby Roundabout.'}}
 };
 
@@ -86,7 +86,7 @@ export const GRANTHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // ahead of the learner met one coming the other way, and the two stood nose to nose).
       quiet:[{x:-1752,z:-482,radius:22},{x:-1773,z:-400,radius:20},{x:-1722,z:-482,radius:14},{x:-1754,z:-525,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1761.2,-419.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Sandon Road lights.'},
+        approach:{pause:{kind:'moving',at:p(-1762.6,-420.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Sandon Road lights.'},
         line:{pause:{kind:'stop',at:p(-1750.1,-462.2)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-1750.1,-462.2)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -215,8 +215,8 @@ export const GRANTHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1103,z:-1287,radius:14},{x:-1118,z:-1272,radius:16},{x:-1085,z:-1270,radius:12},{x:-1080,z:-1296,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1158.7,-1295.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
-        line:{pause:{kind:'stop',at:p(-1118.9,-1295.1)},when:{actor:'mini-car',at:p(-1114.3,-1279.3)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1118.9,-1295.1)},when:{actor:'mini-car',at:p(-1038.8,-1297.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-1118.6,-1296.1)},when:{actor:'mini-car',at:p(-1114.3,-1279.3)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-1118.6,-1296.1)},when:{actor:'mini-car',at:p(-1038.8,-1297.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -521,8 +521,8 @@ export const GRANTHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:998,z:1292,radius:12},{x:985,z:1292,radius:14},{x:965,z:1290,radius:14},{x:1006,z:1312,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(1014.8,1249.3)},frame:{yaw:0,pitch:22},state:'Approaching the Somerby Roundabout.'},
-        line:{pause:{kind:'stop',at:p(997.6,1291.4)},when:{actor:'ring-car',at:p(973,1289.8)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(997.6,1291.4)},when:{actor:'ring-car',at:p(1010.3,1314.8)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(996.3,1291.2)},when:{actor:'ring-car',at:p(973,1289.8)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(996.3,1291.2)},when:{actor:'ring-car',at:p(1010.3,1314.8)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -532,7 +532,7 @@ export const GRANTHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Turning right at a roundabout, signal right on the approach, so the traffic round it knows you are not leaving on Grantham Road, High Dike or the relief road.'}},
+              message:'Turning right at a roundabout, signal right on the approach, so the traffic round it knows you are going on past the first three exits.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}

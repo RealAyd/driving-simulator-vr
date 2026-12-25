@@ -219,7 +219,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The pull-up, and Clay Lane behind it.
       quiet:[{x:-297,z:-559,radius:34},{x:-292,z:-640,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-295,-594.6)},frame:{yaw:-15,pitch:28},state:'On Clay Lane, Coventry Road behind you.'},
+        approach:{pause:{kind:'moving',at:p(-295,-594.6)},frame:{yaw:-15,pitch:28},state:'On Clay Lane.'},
         stopped:{pause:{kind:'stop',at:p(-296.6,-558.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

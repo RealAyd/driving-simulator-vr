@@ -67,7 +67,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'van-diemans-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[1013.2,-83.6],[1010.8,-84.8],[1008.3,-85.9],[1005.8,-87],[1003.4,-88.2]])},
     {id:'princes-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(PRINCES_CAR)},
     // On the crossing on Princes Road by Moulsham Drive, from the pavement on the car's left across to the far one.
-    {id:'princes-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[351.3,445.8],[350.3,443.6],[349.2,441.1],[348.2,438.6]])},
+    {id:'princes-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[351.3,445.8],[350.3,443.6],[349.2,441.1],[348.2,438.6],[347.1,435.8]])},
     {id:'britvic-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(BRITVIC_CAR)}
   ],
   challenges:[

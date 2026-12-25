@@ -359,7 +359,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Look both ways and into Common Edge Road, then go: the lights were green and the pedestrian was across.'
+          explain:'Look for anyone still crossing, and along Common Edge Road, then go: the lights were green and the pedestrian was across.'
         }
       ]
     },

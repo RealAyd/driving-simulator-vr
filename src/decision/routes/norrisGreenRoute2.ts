@@ -523,7 +523,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'lorenzo-lights',
-      title:'Traffic lights, someone crossing',
+      title:'Someone crossing at the traffic lights',
       where:'Lorenzo Drive at the Utting Avenue East lights, straight across into Parthenon Drive',
       instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(264.3,90.8),
