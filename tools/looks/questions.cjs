@@ -19,7 +19,7 @@ const UP={w:432,h:768,cut:.75};
  * traffic different the second time). */
 const STEP=200,LONGEST=+(o.longest??150);
 /** A picture of fewer bytes than this has nothing on it. */
-const BLANK=12000;
+const BLANK=14000;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),say=(id,...a)=>console.log(new Date().toISOString().slice(11,19),id,...a);
 const HIDE=`#hud,body>*:not(#sim-canvas):not(:has(#sim-canvas)){visibility:hidden!important}#hud *{visibility:hidden!important}`;
 
@@ -49,6 +49,7 @@ async function shoot(browser,id,place,folder){
   await page.addInitScript({content:`${['pageClock.js','autopilot.js'].map(f=>readFileSync(join(VIDEO,f),'utf8')).join('\n')}
     {let a=${(+o.seed||1)>>>0};Math.random=()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
     window.__resized=0;addEventListener('resize',()=>{window.__resized++});
+    {const ask=matchMedia.bind(window);window.matchMedia=q=>ask(/portrait.*coarse/.test(q)?'not all':q)} // (A phone held upright is asked to turn, and the drive waits for it.)
     try{localStorage.setItem('dp-visits-off','1');${o.conditions?`localStorage.setItem('dp-conditions','${String(o.conditions).replace(/[^a-z-]/g,'')}')`:''}}catch{}`});
   await page.goto(`${base}/?${new URLSearchParams({tiles:'0',passed:String(o.passed??0),quality:o.quality??'desktop',shadows:'1'})}`);
   await until('the app',()=>!!window.__drivingPractice);
@@ -76,7 +77,7 @@ async function shoot(browser,id,place,folder){
       // (The browser may show the canvas cleared, not drawn, just after a turn: drawn again until there is something on it.)
       for(let i=0;i<8;i++){
         if(i)await run(async()=>{const c=window.__clock;c.drawing=true;await c.step(1);await c.step(1);c.drawing=false});
-        b=Buffer.from((await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,clip:{x:0,y:0,width:w,height:h,scale:1}})).data,'base64');
+        b=Buffer.from((await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,clip:{x:0,y:0,width:w,height:h,scale:SCALE}})).data,'base64');
         if(b.length>BLANK)break;
         if(i===7)say(id,`${file} is blank`);
       }

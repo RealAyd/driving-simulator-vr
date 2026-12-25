@@ -97,7 +97,7 @@ export async function marker(){
     // (All that can stand in a picture and stays: houses, trees, posts, signs, lights, parked cars.)
     const stops=new TrafficSignals(P).stops,plan=planSignalPoles(stops,(x,z)=>G.surfaceAt(P,x,z)?.kind==='carriageway'),front=q=>({x:-Math.sin(q.heading),z:Math.cos(q.heading)});
     const still=[...tallThings(P,S.layout,S.signs),...F.inTheWay(parked.map(b=>({...b,height:1.5}))),
-      ...F.lightsInTheWay([...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>({id:`${p.on===undefined?'light':'secondary'}-${p.stop.id}`,x:p.x,z:p.z,faces:[front(p.stop),...plan.secondaries.filter(q=>q.on&&q.on===p.stop&&p.on===undefined).map(q=>front(q.stop))]})))];
+      ...F.lightsInTheWay([...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>({id:`signal-${p.on===undefined?'light':'secondary'}-${p.stop.id}`,x:p.x,z:p.z,faces:[front(p.stop),...plan.secondaries.filter(q=>q.on&&q.on===p.stop&&p.on===undefined).map(q=>front(q.stop))]})))];
     /** What picture.mjs measures of the picture as it was taken: its faults by name, and how bad it is all in all. */
     function measured(s,screen,users){
       if(!s.view||!s.about)return null;
