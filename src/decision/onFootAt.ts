@@ -55,7 +55,9 @@ const STEP=.1;
 export function withStepsOff(place:Location,route:DecisionRoute):DecisionRoute{
   const inRoad=(p:Vec2)=>surfaceAt(place,p.x,p.z)?.kind==='carriageway';
   const paths=new Map<string,Vec2[]>();
-  for(const a of route.actors)if(a.kind==='pedestrian'){const way=toPavement(place,a.path);if(way)paths.set(a.id,way)}
+  for(const a of route.actors)if(a.kind==='pedestrian'){
+    const way=toPavement(place,a.path),from=fromPavement(place,way??a.path);if(from??way)paths.set(a.id,(from??way)!);
+  }
   const challenges=route.challenges.map(c=>{
     const to=new Map<string,Vec2>();
     for(const st of c.stages){
@@ -103,6 +105,13 @@ function toPavement(place:Location,path:readonly Vec2[]):Vec2[]|null{
     return [...path,kind(on)==='carriageway'?p:on];
   }
   return null;
+}
+/** Someone's way starting on the pavement, where it was written to start in the road: from the nearest place off it, a step back. (They
+ * stood there in the road until the learner's car came: Tolworth 4, 20 s.) Null where it is right. */
+function fromPavement(place:Location,path:readonly Vec2[]):Vec2[]|null{
+  if(surfaceAt(place,path[0]!.x,path[0]!.z)?.kind!=='carriageway')return null;
+  const back=[...path].reverse(),way=toPavement(place,back);
+  return way&&way.length>path.length?way.reverse():null;
 }
 /** How far along a path its point `i` is (metres). */
 const along=(path:readonly Vec2[],i:number)=>path.slice(1,i+1).reduce((s,q,k)=>s+Math.hypot(q.x-path[k]!.x,q.z-path[k]!.z),0);

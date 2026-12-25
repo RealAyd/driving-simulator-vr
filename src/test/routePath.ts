@@ -134,7 +134,7 @@ function leaveMini(m:MiniRoundabout,round:Vec2[],to:Vec2|undefined,onRoad?:(x:nu
 }
 
 /** A roundabout shorter than this round its middle (metres; about 11 m radius) is driven in on the left lane. */
-const SMALL_RING=70;
+export const SMALL_RING=70;
 
 /** Turning right by more than this at the end of a leg (radians) takes the right-hand lane of a one-way road. */
 const RIGHT_TURN=.5;
@@ -310,7 +310,7 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
   const plan=planLanes(legs,minis,lines,told);
   const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean}>=[];
   for(const [legIndex,leg] of legs.entries()){
-    const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3));
+    const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3)),wide=Math.max(4.5,roadHalfWidth(leg.road));
     const line=leg.road.centreline,long=line.slice(1).reduce((s,q,i)=>s+Math.hypot(q.x-line[i]!.x,q.z-line[i]!.z),0);
     for(let k=0;k<=n;k++){
       const lane=plan.offset(legIndex,Math.abs(leg.to-leg.from)*k/n);
@@ -319,11 +319,11 @@ export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Parti
       for(const c of parked){
         const ox=c.x-p.x,oz=c.z-p.z,along=ox*dx+oz*dz,left=ox*dz-oz*dx;
         // (On the centre line, such as a traffic island's bollard: passed on the right, keeping left.)
-        if(Math.abs(along)>12||Math.abs(left)>Math.max(4.5,roadHalfWidth(leg.road)))continue;
+        if(Math.abs(along)>12||Math.abs(left)>wide)continue;
         // (Beside another part of the road, round a bend from here: from here it can seem to stand on the other side of the way, and
         // the way went over to it instead of round it. Passed where it is.)
         const by=sampleRoad(leg.road,c.x,c.z);
-        if(by.distance<Math.max(4.5,roadHalfWidth(leg.road))&&by.along>.1&&by.along<long-.1&&(-by.lateral*leg.dir>=.3)!==(left>=.3))continue;
+        if(by.distance<wide&&by.along>.1&&by.along<long-.1&&(-by.lateral*leg.dir>=.3)!==(left>=.3))continue;
         // The parked car's extent along the road and across it.
         const hw=c.halfWidth??.9,hl=c.halfLength??2.2;
         const f=c.heading===undefined?{x:dx,z:dz}:forwardFromHeading(c.heading),r=c.heading===undefined?{x:-dz,z:dx}:rightFromHeading(c.heading);

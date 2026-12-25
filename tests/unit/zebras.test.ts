@@ -16,7 +16,7 @@ describe('a zebra with someone on it',()=>{
     // (The learner's car well off the road, close by: the traffic is brought in round it.)
     const learner={pose:{position:{...across(half+25),y:0},heading:0},speed:0};
     let person:{x:number;z:number}|null=null;
-    const traffic=new Traffic(place,{count:26,parked:kerb,learner:()=>learner,seed:4,
+    const traffic=new Traffic(place,{count:26,parked:kerb,learner:()=>learner,seed:3,
       others:()=>person?[{id:'walker',pose:{position:{x:person.x,y:0,z:person.z},heading:0},speed:0,halfLength:.3,halfWidth:.3}]:[]});
     let waited=false;
     const over=(seconds:number)=>{

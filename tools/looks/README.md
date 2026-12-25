@@ -17,6 +17,8 @@ One command for a helper's share (part 3 of 8 of all the routes, the held ones t
 
 A phone held upright only asks to be turned: learners on a phone see the picture on its side. The upright one is a tall window without touch. A fault in the first matters more.
 
+**Not taken**: scenarios that are lights alone, red and then green, with nobody about (277 of them). They wait for the owner, are listed at the end of `doubtful.md`, and are a line without a picture on the sheets. Spend no time on them; `--plain` takes them.
+
 Look at the doubtful sheets first, then at **every** sheet of every route: most faults have no red line, and a red line is often as it should be. Open the whole picture before writing a fault down.
 
 ## Check in Each Picture
@@ -100,9 +102,12 @@ The wide lens leans people and houses outwards at the edges, and makes a car's n
 | Mark | Look, because |
 | --- | --- |
 | `learner-middle`, `learner-kerb`, `learner-hatching`, `learner-off-road` | Said "(passing a parked car)" where one is near: right if it is beside the car, wrong at a give way line with it far behind. A road with no middle line painted counts too |
-| `learner-past-line`, `learner-short` | Over 0.3 m past the painted line, or over 3 m short |
+| `learner-past-line`, `learner-short` | Over 0.3 m past the painted line, or over 1.5 m short |
 | `still-crossing` | The answer is to go, and the one waited for is still on the road |
 | `subject-hidden`, `subject-out`, `subject-under-panel`, `subject-small`, `subject-missing`, `learner-under-panel` | Hidden is told from houses, trees and vehicles, not from signs and posts: those only the eye finds |
+| `traffic-between` | An everyday car, bus or cyclist on the car's way before the crossing, line or meeting place asked about. Always wrong on the move: the learner cannot judge what is behind it (Cambridge 1) |
+| `light-colour` | The lights are not the colour the words, or else the answer, say. Always wrong |
+| `light-unseen` | They say a colour, and no lamp for the car's way can be read in the picture: out of it, too small, or something before it |
 | `faces-road` | Someone in the crowd facing a road less than 6 m ahead with no crossing. The commonest, one cause: list the places, no more |
 | `on-road`, `crosses-anywhere` | On foot on a road over 6 m from a crossing: in the crowd (always wrong), or the route's own (a pedestrian question, or someone crossing a side road's end, may mean it) |
 | `vehicle-middle`, `vehicle-kerb`, `vehicle-off-road`, `overlap`, `in-building` | Traffic passing parked cars is over the middle as it should be |
@@ -113,6 +118,7 @@ The wide lens leans people and houses outwards at the edges, and makes a car's n
 ```sh
 node tools/looks/frames.mjs all --part 1/3 --json <file>   # and 2/3, 3/3: about 10 minutes side by side, 2 GB each
 node tools/looks/frames.mjs morden-london-1 --screen side  # one route, the phone on its side only
+node tools/looks/frames.mjs all --drive --part 1/3 --keep <kept>   # as whole drives come to each question: who is where then, not as written (an hour)
 node tools/centres/on_foot.mjs --check                     # the words of an answer still agree with where the person is
 node tools/centres/ground_look.mjs [scene ids]            # parked cars in one another, fields the colour of brick
 CLEAR=<route ids> OUT=clear.jsonl npx vitest run tests/unit/decisionClear.test.ts   # who is still coming at a "go", and (TRAFFIC=30) everyday cars of the colour asked about

@@ -1,5 +1,5 @@
-import {laneMiddle,lanesOn} from './roadLanes';
 import {degToRad,type Location,type Pose,type Road} from '../contracts';
+import {lanesOn,leftLane} from './roadLanes';
 import {RoadNetwork,type RoadPos} from '../test/route';
 import {FreeDriveAssist} from '../test/freeDriveAssist';
 import {LEARNER_CAR} from '../vehicle/kinematics';
@@ -41,8 +41,6 @@ const WAYS=[900,600,220] as const;
 
 /** Within this far of the middle of its lane (metres). */
 const IN_LANE=.7;
-/** The left-hand lane's middle, metres left of the road's middle as it is driven (a narrow road with one lane mapped: half of its half). */
-const leftLane=(r:Road,dir:1|-1)=>!r.oneway&&r.lanes.count<2?r.lanes.width/4:laneMiddle(r,dir,1);
 
 const lengthOf=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
 /** Points of a car's box, `room` wider all round (its ends, middle and between). */
@@ -54,8 +52,7 @@ const outline=(p:Pose,wide:number,long:number)=>{
 /** Whether a car may stand at `pose` to begin a drive: wholly in its lane, not in a junction or a side road's mouth, on a
  * roundabout, a crossing, a painted island or just before traffic lights. */
 export function standsClear(l:Location,road:Road,pose:Pose):boolean{
-  const {x,z}=pose.position,half=roadHalfWidth(road),{along,lateral,direction}=sampleRoad(road,x,z);
-  const dir=direction.x*Math.sin(pose.heading)-direction.z*Math.cos(pose.heading)<0?-1:1;
+  const {x,z}=pose.position,half=roadHalfWidth(road),{along,lateral,direction}=sampleRoad(road,x,z),dir=direction.x*Math.sin(pose.heading)-direction.z*Math.cos(pose.heading)<0?-1:1;
   // (More lanes than one its way: in the left-hand one, not in the next or on the line between them.)
   if((road.oneway||lanesOn(road,dir)>1)&&Math.abs(-lateral*dir-leftLane(road,dir))>IN_LANE)return false;
   if(!outline(pose,HALF_WIDTH+(half>=WIDE?ROOM:0),HALF_LENGTH).every(p=>surfaceAt(l,p.x,p.z)?.kind==='carriageway'))return false;
