@@ -47,3 +47,8 @@ Every question of these routes looked at as a picture, 25 December 2026. "Words"
 | newton-stewart-1 | 16 | 13 | 13: on the crossing when asked, was behind the light's pole; 15: 4 m nearer, was behind the corner house | 11: name plate at the red car |
 | nuneaton-1 | 16 | 13 | | 4: a tree's crown in the corner; 11: a trunk; 15: no give way line at the end of Beaumont Road |
 | rugby-1 | 16 | 15 | (1, 5: moved to the kerb, were 1 m short) | 13: name plate at the grey car |
+| speke-liverpool-1 | 16 | 12 | 9: at the kerb when asked | 1: name plate at the white car, a bus beside it; 3: a lamp post across the picture; 8: name plate over the learner's car |
+| swansea-1 | 16 | 12 | | 1, 2: no give way line at the end of the test centre's road; 7, 8: give way triangles on Fabian Way just past the lights |
+| wallasey-1 | 16 | 13 | 9: words; 11, 12: off the middle line | |
+| yeading-london-1 | 16 | 13 | 1, 2: middle lane for the second exit, was the right-hand one; 15: words | |
+| aberdeen-south-cove-2 | 16 | 13 | 12: the school's yellow zig-zags over the zebra's white ones (code) | 1: name plate at the blue car; 16: a bus roof in the corner |
