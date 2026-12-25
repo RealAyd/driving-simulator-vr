@@ -75,7 +75,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The test centre\'s way out, right on to Tudor Drive',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(464.95,527.2),
-      starts:[{actor:'tudor-car',at:p(464.95,527.2),delay:0},{actor:'lights-car',at:p(464.95,527.2),delay:0}],
+      starts:[{actor:'tudor-car',at:p(464.95,527.2),delay:0},{actor:'lights-car',at:p(464.95,527.2),delay:2.5}],
       // (The Tudor Drive lights held green all round: the blue car comes through them from Sutton Common Road.)
       lights:p(517.3,576.3),lightsAll:true,
       endAt:p(443.9,525.9),
@@ -307,7 +307,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

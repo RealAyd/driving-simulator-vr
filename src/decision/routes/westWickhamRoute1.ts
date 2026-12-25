@@ -31,6 +31,8 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
+  'leave-test-centre':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-166.4,-335.4)},when:{actor:'leave-car',at:p(-146.6,-367.6)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting at the crossroads to turn right on to Glebe Way.'}},
   // (At the line: the island and the trees on the roundabout's west side hide the car coming round until there.)
   'glebe-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(450.9,75.4)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:40,shift:4},
     state:'At the give way line of the Glebe Way roundabout.'}},
@@ -82,55 +84,62 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {
       id:'leave-test-centre',
       turn:'right',
-      title:'Leaving the test centre, emerging right',
+      title:'Leaving the test centre: crossroads, right turn',
       where:'Rose Walk by the test centre, right on to Glebe Way',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(-204.4,-267),
-      // (Set going as the car nears the end of Rose Walk, so it comes up as the car stops at the line.)
       starts:[{actor:'leave-car',at:p(-184.2,-301.5),delay:0}],
       endAt:p(-140,-327.5),
-      // The end of Rose Walk, Glebe Way to the right, where the orange car comes from, and to the left.
-      quiet:[{x:-162,z:-339,radius:16},{x:-125,z:-315,radius:28},{x:-195,z:-357,radius:22}],
+      quiet:[{x:-147,z:-368,radius:14},{x:-162,z:-339,radius:16},{x:-125,z:-315,radius:28},{x:-195,z:-357,radius:22}],
       place:{
-        line:{pause:{kind:'stop',at:p(-166.4,-335.4)},when:{actor:'leave-car',at:p(-142.4,-324.8)},frame:{yaw:60,pitch:32},
-          state:'At the end of Rose Walk, at the edge of Glebe Way.'},
-        clear:{pause:{kind:'stop',at:p(-166.4,-335.4)},when:{actor:'leave-car',at:p(-180.3,-349)},frame:{yaw:20,pitch:32},
-          state:'Still at the end of Rose Walk.'}
+        approach:{pause:{kind:'moving',at:p(-174.4,-319.3)},frame:{yaw:0,pitch:22},state:'Waiting at the crossroads to turn right on to Glebe Way.'},
+        centre:{pause:{kind:'stop',at:p(-166.4,-335.4)},when:{actor:'leave-car',at:p(-146.6,-367.6)},frame:{yaw:-10,pitch:30},state:'Waiting at the crossroads to turn right on to Glebe Way.'},
+        clear:{pause:{kind:'stop',at:p(-166.4,-335.4)},when:{actor:'leave-car',at:p(-173.6,-315.4)},frame:{yaw:-10,pitch:30},state:'Still waiting at the crossroads to turn right on to Glebe Way.'}
       },
       stages:[
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','signal-right','signal-left','give-way','go'],
-          neutral:['look-left','mirror-right'],
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic in the near lane of Glebe Way, which you cross, comes from the right.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right so the drivers on Glebe Way know what you are doing.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
-              message:'The orange car coming along Glebe Way from the right was a few seconds away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
+              message:'Signal right in good time, so everyone round you knows you are turning.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          next:{then:'centre'},
+          explain:'Interior and right mirrors, then signal right.'
+        },
+        {
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
+          rules:[
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The orange car was coming along Rose Walk towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
+          ],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal right and wait: the orange car coming along Glebe Way from the right was close, in the lane you were crossing.'
+          explain:'Wait: the orange car coming along Rose Walk towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go','horn'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
-            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: turning right, you join the far lane, and its traffic comes from the left.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:HORN},
+            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Look left too before you go: someone may be coming along Glebe Way from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right, into Glebe Way, before you turn: someone may be coming along it, or walking across it.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The orange car had gone by and Glebe Way was clear both ways: this was the time to go.'}}
+              message:'The orange car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the orange car had gone by and Glebe Way was clear both ways.'
+          explain:'Look right and left, then turn: the orange car had gone by.'
         }
       ]
     },
@@ -424,7 +433,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -563,7 +572,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

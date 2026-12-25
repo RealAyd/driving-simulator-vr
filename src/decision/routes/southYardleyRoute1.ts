@@ -33,7 +33,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
-  'gilbertstone-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(274.3,-597.5)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(295.6,-626.2)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
+  'gilbertstone-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(274.3,-597.5)},lights:'red',when:{actor:'gilbertstone-pedestrian',at:p(296.8,-625.1)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Gilbertstone Avenue at 30 mph. The Coventry Road lights are red.'}},
   // (In the junction: traffic queuing on Barn Lane, not the map, sets when the car gets there.)
   'richmond-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(412.2,497.4)},when:{actor:'barn-car',at:p(441.6,499.2)},frame:{yaw:0,pitch:40,shift:-4},
@@ -352,7 +352,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -420,7 +420,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

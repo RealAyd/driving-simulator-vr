@@ -51,11 +51,10 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
   // Kingstanding Road, Hawthorn Road, Warren Farm Road, the mini-roundabout, Dulwich Road, Plumstead Road, Chingford
   // Road, Warren Farm Road, the lights again, Dyas Road, the roundabout, Birdbrook Road and Rodlington Avenue.
   through:pts([[-485,-270],[-305,-95],[45,-45],[235,72],[395,102],[485,180],[425,330],[145,120],[-25,-20],[-80,18],[-355,-140],[-480,-300],[-425,-329]]),
-  // The first exit at the Dyas Road roundabout, a small one with bollards on its splitters: the car's line kept 0.45 m
-  // left between the entry's bollards, then 1 m right on the way off (the car's body crossed the pavement's edge on
+  // The first exit at the Dyas Road roundabout, a small one: the car's line 1 m right on the way off (the car's body crossed the pavement's edge on
   // the inside of the exit). Then pulled in to the kerb on Chingford Road (no cars parked either side there: room for
   // the cyclist to pass).
-  shifts:[{from:p(-488.1,-255.9),to:p(-490.2,-251.5),left:.45},{from:p(-483.4,-241.5),to:p(-482.4,-239.6),left:-1},{from:p(292.7,260.8),to:p(274.6,243.5),left:.5},
+  shifts:[{from:p(-483.4,-241.5),to:p(-482.4,-239.6),left:-1},{from:p(292.7,260.8),to:p(274.6,243.5),left:.5},
     // The sharp right out of Warren Farm Road at the lights, a one-lane way: kept 0.6 m left round it (the car's body
     // crossed the pavement's edge on the inside of the turn).
     {from:p(-63.7,18),to:p(-67.8,27.6),left:.6},
@@ -281,7 +280,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',
@@ -441,7 +440,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quiet:[{x:-63,z:15,radius:16},{x:-48,z:52,radius:18},{x:-80,z:25,radius:14},{x:-118,z:-8,radius:16},{x:-140,z:-19,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-48.6,-8.5)},frame:{yaw:-10,pitch:30,shift:-2},
-          state:'On Warren Farm Road, coming to the lights. They are green; a car waits at red on Hawthorn Road, ahead on your left.'}
+          state:'On Warren Farm Road, coming to the lights. They are green.'}
       },
       stages:[
         {
@@ -456,11 +455,11 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left as you turn: Hawthorn Road\'s traffic comes from your left, and you need to know it has stopped for its red light.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green for you and the black car on Hawthorn Road was stopped at its red: there was no one to give way to.'}}
+              message:'The lights were green for you: there was no one to give way to.'}}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','look-left','go'],['mirror-right','mirror-interior','signal-right','look-left','go'],['mirror-interior','mirror-right','signal-right','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Interior and right mirrors, signal right, look left, then turn without stopping: the lights were green for you and the black car on Hawthorn Road was held at red.'
+          explain:'Interior and right mirrors, signal right, look left, then turn without stopping: the lights were green for you.'
         }
       ]
     },

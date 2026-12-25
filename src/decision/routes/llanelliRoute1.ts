@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Toft Place.'}},
   'hall-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-40.7,424.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Gelli Onn. They are red.'}},
-  'pembrey-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-439.5,373.4)},lights:'red',when:{actor:'pembrey-crossing-pedestrian',at:p(-484.2,381.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'pembrey-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-439.5,373.4)},lights:'red',when:{actor:'pembrey-crossing-pedestrian',at:p(-484.6,378.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Pembrey Road, the crossing just ahead.'}},
   'thomas-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1.7,398.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Gelli Onn. They are red.'}}

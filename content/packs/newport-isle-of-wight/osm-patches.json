@@ -14,5 +14,21 @@
   "k": "name",
   "v": "Medina Way",
   "why": "The 28 m slip road off Medina Way to River Way: unnamed on the map, and the planner does not turn on to an unnamed road under 40 m, so it is named as the road it leaves."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1066131119,
+  "k": "name",
+  "v": "Medina Way",
+  "why": "The slip road for turning left off Parkhurst Road at its lights: unnamed on the map and under 40 m, so the planner drove past it and turned left from a lane marked ahead only. Named as the road it joins (25 December 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 888274668,
+  "k": "name",
+  "v": "Medina Way",
+  "why": "The slip road for turning left off Parkhurst Road at its lights: unnamed on the map and under 40 m, so the planner drove past it and turned left from a lane marked ahead only. Named as the road it joins (25 December 2026)."
  }
 ]

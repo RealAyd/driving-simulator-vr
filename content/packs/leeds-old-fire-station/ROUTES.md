@@ -109,25 +109,24 @@ roundabout's entry). Tested on the engine at commit 927949b.
 
 ## Route 2: York Road (scene `leeds-old-fire-station-route-2`, 3.2 km)
 
-South and east, where route 1 goes north. Left out of the car park on to Gipton Approach (pulling up and moving off on
-it), right at its end on to Wykebeck Valley Road, left at its end on to York Road (the A64, a dual carriageway), east
+South and east, where route 1 goes north. Left out of the car park on to Gipton Approach, right at its end on to Wykebeck Valley Road, left at its end on to York Road (the A64, a dual carriageway), pulling up and moving off on it, east
 through the Killingbeck lights to the Oak Tree Lane lights and back west by the Magnolia Road slip, over York Road's
 signal crossing by Highways and through the Selby Road lights, right at the Gipton Approach lights and up Gipton Approach to the
 car park.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Pull up on Gipton Approach, past Brander Approach | A cyclist behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
-| 2 | Move off | The cyclist coming past, on up Gipton Approach | Mirror and blind spot, wait; again, go |
-| 3 | The end of Gipton Approach, right on to Wykebeck Valley Road | A blue car coming up Wykebeck Valley Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 4 | The end of Wykebeck Valley Road, left on to York Road | A grey car coming along York Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 1 | The end of Gipton Approach, right on to Wykebeck Valley Road | A blue car coming up Wykebeck Valley Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 2 | The end of Wykebeck Valley Road, left on to York Road | A grey car coming along York Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 3 | Pull up on York Road eastbound | A cyclist behind | Choose the straight clear of junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | The cyclist coming past, on along York Road | Mirror and blind spot, wait; again, go |
 | 5 | York Road westbound at the Killingbeck lights (traffic lights) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
 | 6 | York Road westbound, the signal crossing by Highways | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
 | 7 | York Road westbound at the Selby Road lights (traffic lights) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
 | 8 | York Road at the Gipton Approach lights, right into Gipton Approach | Green; an orange car coming through the other way | Mirrors, signal right, position; wait in the junction; look into Gipton Approach, go |
 
-**The mix**: traffic lights (5, 7, 8) with pedestrian crossings (5, 6, 7), emerging right (3) and left (4), a right turn
-across oncoming traffic (8, at the lights) and the pull-up and move-off pair (1, 2). **Not on this route: a roundabout
+**The mix**: traffic lights (5, 7, 8) with pedestrian crossings (5, 6, 7), emerging right (1) and left (2), a right turn
+across oncoming traffic (8, at the lights) and the pull-up and move-off pair (3, 4). **Not on this route: a roundabout
 and a mini-roundabout** (route 1 has both, and the lists' others are north of the centre, on route 1's side): south and
 east of the centre the roads are York Road, a dual carriageway, and the estates off it. Three of the eight are signal
 crossings on York Road: the roads south and east give no other kind at the spacing the rules ask, and the crossings
@@ -135,7 +134,7 @@ beyond a junction's own line (the Killingbeck lights eastbound, the Oak Tree Lan
 stops at the junction's line. The way back east to west is the map's: York Road through the Oak Tree Lane lights and
 the Magnolia Road slip.
 
-**Known junctions**: 4 of 8: the end of Gipton Approach (3), the end of Wykebeck Valley Road on York Road (4), the York
+**Known junctions**: 4 of 8: the end of Gipton Approach (1), the end of Wykebeck Valley Road on York Road (2), the York
 Road / Selby Road lights (7) and the York Road / Gipton Approach lights (8).
 
 **Overlap**: 92% of 3.2 km on likely roads (York Road 2.00 km, Gipton Approach 0.59, Wykebeck Valley Road 0.35); not
@@ -143,7 +142,7 @@ named: the car park aisle and the slips at the Killingbeck and Oak Tree Lane jun
 an older centre, so their roads count only further out; Gipton Approach is the centre's own road.
 
 **Two routes together**: both leave the car park on to Gipton Approach and drive it to its end (route 1 turns left
-there, route 2 right; route 1's first challenge is the way out, route 2's the pull-up on it). They share nothing else
+there, route 2 right; route 1's first challenge is the way out, route 2's the right turn at its end). They share nothing else
 but Gipton Approach back to the car park (route 1 down its south-west carriageway, route 2 up the north-east one).
 16 different challenges.
 
@@ -154,6 +153,7 @@ junctions, spacing met); the mix as above.
 
 ### Found on the map
 
+- **The pull-up** is on York Road (40 mph): on Gipton Approach a car at the kerb leaves others 1.2 m, too little to pass.
 - **York Road is a dual carriageway** with no right turns at Wykebeck Valley Road or Oak Tree Lane: the car goes east
   and comes back by the Magnolia Road slip at the Oak Tree Lane lights.
 - **The signal crossings' stop points** are where the car stops for the red (2 to 4 m short of the line).

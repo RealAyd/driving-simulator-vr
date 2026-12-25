@@ -61,7 +61,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing on Highfield Lane, from the far (north) kerb across the car's lane, on the red.
-    {id:'highfield-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-260.4,-329.7],[-257.6,-321.9],[-260.4,-320.9]])},
+    {id:'highfield-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-260.4,-329.7],[-257.6,-321.9],[-256.1,-317.7]])},
     {id:'newbold-car',name:'green car',colour:'#15803d',speed:9,path:pts(NEWBOLD_CAR)},
     // Behind the car along Tapton View Road, past it at the kerb, and left into Highfield View Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -207,7 +207,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
         approach:{pause:{kind:'moving',at:p(-211.4,-344)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-250.4,-327.1)},lights:'red',when:{actor:'highfield-pedestrian',at:p(-259.86,-328.19)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-250.4,-327.1)},lights:'red',when:{actor:'highfield-pedestrian',at:p(-257.6,-321.9)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-250.4,-327.1)},lights:'red',when:{actor:'highfield-pedestrian',at:p(-257,-320.2)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -541,7 +541,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position to the right of your lane.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line at the end of Lambourne Crescent.'}},
   'morrisons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(165,124.2)},when:{actor:'ring-car',at:p(158.5,115.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Morrisons roundabout.'}},
-  'thornhill-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(157.7,-196.6)},when:{actor:'zebra-pedestrian',at:p(160.3,-219)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'thornhill-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(157.7,-196.6)},when:{actor:'zebra-pedestrian',at:p(161.4,-218.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Thornhill Road, the zebra crossing just ahead.'}},
   // (At the line: the houses on the corner hide Heol y Deri to the right until there.)
   'deri-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-865.5,-73.4)},when:{actor:'deri-car',at:p(-887,-85.3)},frame:{yaw:-60,pitch:40,shift:-4},

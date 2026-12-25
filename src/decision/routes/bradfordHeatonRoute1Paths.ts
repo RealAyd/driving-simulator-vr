@@ -14,4 +14,4 @@ export const LILYCROFT_CYCLIST:readonly (readonly number[])[]=[[186.8,217.1],[19
 /** Across Heaton Road from the near footway. */
 export const HEATON_ROAD_PEDESTRIAN:readonly (readonly number[])[]=[[330.9,-141.4],[333.7,-143.5],[336.5,-145.6],[339.3,-147.7],[342.1,-149.8]];
 /** Across Scotchman Road from the near footway. */
-export const SCOTCHMAN_PEDESTRIAN:readonly (readonly number[])[]=[[105,-192.2],[103,-195],[101.1,-197.9],[99.1,-200.8],[97.1,-203.7]];
+export const SCOTCHMAN_PEDESTRIAN:readonly (readonly number[])[]=[[102.9,-195.2],[101.1,-197.9],[99.1,-200.8],[97.1,-203.7]];

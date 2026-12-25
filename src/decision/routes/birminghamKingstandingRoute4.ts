@@ -118,11 +118,11 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
               message:'Look left too before you go: someone may be walking across the end of the road, or coming up Birdbrook Road on your side.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and Birdbrook Road was clear both ways: this was the time to go.'}}
+              message:'The white car had gone by and Birdbrook Road was clear both ways: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the grey car had gone by and Birdbrook Road was clear.'
+          explain:'Look right and left again, then go: the white car had gone by and Birdbrook Road was clear.'
         }
       ]
     },
@@ -271,7 +271,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

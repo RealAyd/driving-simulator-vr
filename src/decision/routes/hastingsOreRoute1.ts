@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'ridge-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(99.2,437.8)},when:{actor:'ridge-car',at:p(68.0,443.8)},frame:{yaw:-45,pitch:20},
     state:'At the end of Ivyhouse Lane, at the edge of The Ridge.'}},
-  'ridge-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-287.2,226.9)},when:{actor:'ridge-zebra-pedestrian',at:p(-326.1,208.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'ridge-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-287.2,226.9)},when:{actor:'ridge-zebra-pedestrian',at:p(-323.8,204.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On The Ridge, the crossing just ahead.'}},
   'pilot-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-432.6,144.7)},when:{actor:'pilot-car',at:p(-406.8,152.6)},frame:{yaw:-75,pitch:20},
     state:'At the end of Pilot Road, at the edge of The Ridge.'}},
@@ -303,7 +303,7 @@ export const HASTINGS_ORE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quietUntil:p(-417.1,437.1),
       quiet:[{x:-552,z:434,radius:26},{x:-752,z:466,radius:24},{x:-706,z:461,radius:24},{x:-660,z:455,radius:24},{x:-614,z:447,radius:24},{x:-568,z:437,radius:24},{x:-522,z:429,radius:24},{x:-476,z:432,radius:24},{x:-436,z:446,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-610.7,446.5)},when:{actor:'ochiltree-pedestrian',at:p(-553.4,428.3)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-595.9,443)},when:{actor:'ochiltree-pedestrian',at:p(-552,433.9)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Ochiltree Road.'},
         held:{pause:{kind:'stop',at:p(-571.6,438.1)},when:{actor:'ochiltree-pedestrian',at:p(-550.7,440.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -415,7 +415,7 @@ export const HASTINGS_ORE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-142.9,339.2),
       quiet:[{x:-178,z:312,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-221.8,270.1)},when:{actor:'ridge-pedestrian',at:p(-174.3,307.2)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-210.4,280.3)},when:{actor:'ridge-pedestrian',at:p(-178.4,311.6)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On The Ridge.'},
         held:{pause:{kind:'stop',at:p(-193.1,298.0)},when:{actor:'ridge-pedestrian',at:p(-182.5,316.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

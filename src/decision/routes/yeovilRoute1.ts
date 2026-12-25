@@ -34,11 +34,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'larkhill-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(100.7,-862.8)},when:{actor:'mini-car',at:p(124.0,-848.9)},frame:{yaw:-65,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
-  'larkhill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(393.2,-335.6)},lights:'red',when:{actor:'larkhill-crossing-pedestrian',at:p(419.7,-301.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'larkhill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(399.4,-325.3)},lights:'red',when:{actor:'larkhill-crossing-pedestrian',at:p(415.7,-299.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Larkhill Road, the crossing just ahead.'}},
   'preston-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(584.4,365.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Larkhill Road. They are red.'}},
-  'abbots-meade-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(83.7,561.1)},when:{actor:'abbots-meade-car',at:p(41.6,550.5)},frame:{yaw:-10,pitch:40,shift:-4},
+  'abbots-meade-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(83.7,561.1)},when:{actor:'abbots-meade-car',at:p(41.6,550.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Preston Road to turn right into Abbots Meade.'}}
 };
 
@@ -487,8 +487,8 @@ export const YEOVIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:79,z:558,radius:20},{x:117,z:572,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(122.6,574.0)},frame:{yaw:0,pitch:20},state:'On Preston Road.'},
-        centre:{pause:{kind:'stop',at:p(83.7,561.1)},when:{actor:'abbots-meade-car',at:p(41.6,550.5)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Abbots Meade.'},
-        clear:{pause:{kind:'stop',at:p(83.7,561.1)},when:{actor:'abbots-meade-car',at:p(121.9,570.5)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
+        centre:{pause:{kind:'stop',at:p(83.7,561.1)},when:{actor:'abbots-meade-car',at:p(41.6,550.4)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Abbots Meade.'},
+        clear:{pause:{kind:'stop',at:p(83.7,561.1)},when:{actor:'abbots-meade-car',at:p(121.9,570.4)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {

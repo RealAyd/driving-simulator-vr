@@ -15,20 +15,22 @@ From B736: left into C3s, right into Old Military Road, right into C15s, on alon
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Pull up on B736 | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 2 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 3 | Emerging right: the C3s on to the B736 | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 4 | Right turn across oncoming traffic: King Street into St Andrew Street | A grey car coming towards | Mirrors, signal right; wait; check the side road, turn |
+| 1 | Emerging right: the C3s on to the B736 | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 2 | Pull up on B736, in the 30 mph part | A cyclist behind | Mirrors, place, signal; Park, cancel signal |
+| 3 | Move off | The cyclist coming past | Look all round, wait; again, go |
+| 4 | Right turn: King Street into St Andrew Street | Someone crossing the side road | Mirrors, signal right; wait; look right, go |
 | 5 | Emerging right: Queen Street on to King Street | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 6 | Right turn across oncoming traffic: St Andrew Street into King Street | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
+| 6 | Left turn: King Street into Queen Street | Someone crossing the side road | Mirrors, signal left; wait; look left, left mirror, go |
 | 7 | Emerging left: Queen Street on to King Street | A black car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 8 | Pedestrian stepping out: B736 | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 
 **The mix.** Not here: no lights (the area has none on the map); no roundabout or mini-roundabout (the area has some, but none on this loop where a challenge fits with the others); no pedestrian crossing (the area has some, but none on this loop where a challenge fits with the others).
 
+**Priority.** Neither the map nor the web says who gives way where King Street meets St Andrew Street, so nothing asked there depends on it: someone is crossing the road the car turns into. Nobody is asked to pull up on the 60 mph part of the B736.
+
 **Known junctions**: 4 of 8 by the checker (our reading: the source lists roads, not junctions).
 
-**Challenge positions** (lat, lon): 1 54.93060, -3.93629; 2 54.93057, -3.93630; 3 54.92952, -3.93817; 4 54.93893, -3.93218; 5 54.93646, -3.93317; 6 54.93900, -3.93193; 7 54.93646, -3.93317; 8 54.93391, -3.93330.
+**Challenge positions** (lat, lon): 1 54.92952, -3.93817; 2 54.93407, -3.93330; 3 54.93428, -3.93316; 4 54.93893, -3.93218; 5 54.93642, -3.93324; 6 54.93653, -3.93338; 7 54.93642, -3.93324; 8 54.93430, -3.93309.
 
 ### Checker
 

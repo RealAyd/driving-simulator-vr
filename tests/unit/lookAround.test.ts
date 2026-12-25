@@ -1,5 +1,8 @@
 import {describe,expect,it} from 'vitest';
-import {GLANCE,HELD,inView,sweepFor,sweepPlan,type SweepUser} from '../../src/cockpit/lookAround';
+import {GLANCE,HELD,inView,lookDone,sweepFor,sweepPlan,type SweepMoment,type SweepUser} from '../../src/cockpit/lookAround';
+import {ALL_MIRRORS} from '../../src/cockpit/mirror';
+import {ObservationTracker} from '../../src/cockpit/observation';
+import {DriverHead,RHD_SEAT,SHOULDER_POINTS} from '../../src/cockpit/seat';
 import type {Pose} from '../../src/contracts';
 
 // Heading 0 faces -Z (north): ahead is -z, right is +x.
@@ -37,5 +40,28 @@ describe('360° observation',()=>{
     expect(plan[0]!.line).toBe('A van behind you');
     expect(plan[1]!.sees).toBeNull();
     expect(plan[2]!.line).toBe('A cyclist in your right blind spot');
+  });
+  // (As the app runs it: the head turns, the tracker counts. The last blind spot, all the way round from the other
+  // shoulder, never counted: "no look over your right shoulder" after the 360° button.)
+  const moments:SweepMoment[]=[{speed:0,reversing:false,parked:true,indicator:'right'},{speed:0,reversing:false,parked:true,indicator:'left'},
+    {speed:0,reversing:true,parked:false,indicator:'off'},{speed:9,reversing:false,parked:false,indicator:'left'}];
+  it.each([60,30,12])('every look of one press counts, at %i pictures a second',fps=>{
+    const [interior,right,left]=ALL_MIRRORS;
+    const points:Record<string,{at:{x:number;y:number;z:number};radius:number}>={interior:{at:interior.glass,radius:9},'right-door':{at:right.glass,radius:8},
+      'left-door':{at:left.glass,radius:8},'right-shoulder':{at:SHOULDER_POINTS.right,radius:20},'left-shoulder':{at:SHOULDER_POINTS.left,radius:20}};
+    for(const m of moments){
+      const head=new DriverHead(RHD_SEAT),counted:string[]=[],views=sweepFor(m);
+      const tracker=new ObservationTracker(Object.entries(points).map(([id,p])=>({id,position:()=>p.at,angularRadius:p.radius*Math.PI/180})),()=>me,
+        p=>head.eyeWorld(p),p=>head.lookWorld(p),{emit:(_type:string,seen:{target:string})=>{counted.push(seen.target)}} as never);
+      let time=0;
+      for(const view of views){
+        head.hold(head.aimAt(points[view]!.at));
+        const st=sweepPlan([view],me,[])[0]!;
+        let held=0;
+        while(!lookDone(held,st,tracker.rested(view))){head.animate(1/fps);held+=1/fps;tracker.fixedUpdate(1/fps,time+=1/fps)}
+        expect(held).toBeLessThan(1.3);
+      }
+      expect(views.filter(v=>!counted.includes(v))).toEqual([]);
+    }
   });
 });

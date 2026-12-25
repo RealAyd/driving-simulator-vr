@@ -30,9 +30,9 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'holywell-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(484.5,346.4)},when:{actor:'newbold-car',at:p(462.55,376.35)},frame:{yaw:-30,pitch:44,shift:-4},
-    state:'Approaching the Holywell Cross mini-roundabout.'}},
-  'saltergate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,565.9)},frame:{yaw:0,pitch:52,shift:-6},
+  'holywell-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(467.4,379.2)},frame:{yaw:-30,pitch:44,shift:-4},
+    state:'At the give way line of the Holywell Cross mini-roundabout.'}},
+  'saltergate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,567.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Saltergate. The lights are red.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'st-margarets-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-38.7,490.7)},when:{actor:'saltergate-car',at:p(-74.5,477.1)},frame:{yaw:0,pitch:40,shift:-4},
@@ -303,7 +303,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
           next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'centre',safe:'wait',go:'go',wait:'give-way',

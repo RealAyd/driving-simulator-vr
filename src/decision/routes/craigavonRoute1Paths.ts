@@ -1,7 +1,7 @@
 /**
  * Craigavon route 1's road users' paths (scene craigavon-route-1, metres: x east, z south): lane paths planned on the scene's roads, pedestrians' straight across, and the cyclist's the car's own lane eased out round it pulled up at the kerb. Regenerate with the scene's too.
  */
-/** Along Carn Road from the right, past the end of Divinity Drive. */
+/** Along Carn Road from the right, past the end of Diviny Drive. */
 export const DIVINITY_RIGHT_CAR:readonly (readonly number[])[]=[[326,-460.9],[323,-456.9],[320.1,-452.8],[317.1,-448.8],[314.2,-444.7],[311.2,-440.7],[308.3,-436.6],[305.4,-432.6],[302.4,-428.6],[299.5,-424.5],[296.5,-420.5],[293.6,-416.4],[290.7,-412.4],[287.7,-408.3],[284.8,-404.3],[281.9,-400.2],[278.9,-396.2],[276,-392.1],[273,-388.1],[270.1,-384.1],[267.2,-380],[264.4,-375.8],[261.7,-371.6],[259,-367.4],[256.3,-363.2],[253.6,-359],[250.7,-354.9],[247.7,-351],[244.6,-347],[241.6,-343],[238.6,-339],[235.5,-335.1],[232.4,-331.2],[229.3,-327.3],[226.1,-323.4],[223,-319.5],[219.9,-315.5],[216.8,-311.6],[216.6,-311.4]];
 /** Across Charlestown Road from the near footway. */
 export const CHARLESTOWN_PEDESTRIAN:readonly (readonly number[])[]=[[188.4,-852.7],[186,-855.2],[183.5,-857.7],[181.1,-860.3],[178.6,-862.8]];

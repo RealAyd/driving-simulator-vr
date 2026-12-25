@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'yarm-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(217.3,-120.3)},when:{actor:'yarm-car',at:p(241.4,-107.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre\'s road, at the edge of Yarm Road.'}},
-  'yarm-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-569.8,-401.9)},lights:'red',when:{actor:'yarm-crossing-pedestrian',at:p(-617.7,-406.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'yarm-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-580.9,-404.0)},lights:'red',when:{actor:'yarm-crossing-pedestrian',at:p(-617.0,-410.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Yarm Road, the crossing just ahead.'}},
   'geneva-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-845.4,-467.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Yarm Road. They are red.'}},
@@ -424,7 +424,7 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (And past the parked car before it, with no room to meet a car.)
       quiet:[{x:-505,z:-146,radius:26},{x:-600,z:-144,radius:28}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-564.9,-144.9)},when:{actor:'harris-pedestrian',at:p(-505.3,-150.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-547.0,-147.0)},when:{actor:'harris-pedestrian',at:p(-505.2,-148.6)},frame:{yaw:0,pitch:28},
           state:'On Harris Street.'},
         held:{pause:{kind:'stop',at:p(-523.0,-145.5)},when:{actor:'harris-pedestrian',at:p(-504.4,-138.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

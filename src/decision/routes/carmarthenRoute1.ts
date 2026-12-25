@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-560.6,600.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Old Station Road. They are red.'}},
-  'priory-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-372.1,199.2)},lights:'red',when:{actor:'priory-crossing-pedestrian',at:p(-345.8,159.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'priory-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-364.8,189.7)},lights:'red',when:{actor:'priory-crossing-pedestrian',at:p(-343.5,161.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Priory Street, the crossing just ahead.'}},
   'tanerdy-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(402.7,-565.6)},when:{actor:'tanerdy-roundabout-car',at:p(414.3,-556.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Hafod Cwnin, at the edge of Bronwydd Road.'}},
   'bronwydd-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(426.8,-583.8)},when:{actor:'bronwydd-roundabout-car',at:p(408.8,-567.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'spilman-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-562.5,431.5)},lights:'red',when:{actor:'spilman-crossing-pedestrian',at:p(-584.2,471.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'spilman-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-568.8,441.7)},lights:'red',when:{actor:'spilman-crossing-pedestrian',at:p(-586.1,470.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Spilman Street, the crossing just ahead.'}}
 };
 
@@ -49,7 +49,7 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Carmarthen: Priory Street and Bronwydd Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-446.3,z:518.7,headingDeg:225},
   through:pts([[-489,554],[-598,666],[-581,757],[-489,821],[-483,830],[-581,756],[-598,666],[-593,566],[-557,420],[-441,317],[-327,144],[-102,-73],[106,-243],[263,-478],[480,-626],[505,-700],[532,-820],[608,-831],[522,-659],[263,-478],[106,-243],[-102,-73],[-327,144],[-441,317],[-557,420],[-594,562],[-438,511]]),
-  shifts:[{from:p(395.4,-565.6),to:p(402.4,-565.6),left:1.1},{from:p(599.4,-798.9),to:p(597.5,-791.2),left:1},{from:p(427.2,-586.8),to:p(426.7,-580.9),left:0.5},{from:p(100.7,-240.5),to:p(117.2,-259.3),left:0.5},{from:p(408.2,-559.4),to:p(404.9,-563.2),left:-0.4}],
+  shifts:[{from:p(395.4,-565.6),to:p(402.4,-565.6),left:1.1},{from:p(599.4,-798.9),to:p(597.5,-791.2),left:1},{from:p(427.2,-586.8),to:p(426.7,-580.9),left:0.5},{from:p(100.7,-240.5),to:p(117.2,-259.3),left:0.5}],
   actors:[
     {id:'priory-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PRIORY_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
