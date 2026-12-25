@@ -64,7 +64,7 @@ export const SHEFFIELD_HANDSWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       where:'The end of Orgreave Way, right on to Retford Road',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(221.1,-299.4),
-      starts:[{actor:'exit-car',at:p(221.1,-299.4),delay:0}],
+      starts:[{actor:'exit-car',at:p(267.7,-331.9),delay:0}],
       endAt:p(157.3,-301.9),
       quiet:[{x:181,z:-274,radius:14},{x:164,z:-298,radius:18},{x:200,z:-249,radius:16}],
       place:{

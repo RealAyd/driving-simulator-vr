@@ -528,7 +528,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Hoath Lane at the Hoath Way roundabout, right (third exit) on to Hoath Way north',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-836.7,158.9),
-      starts:[{actor:'ring-car',at:p(-829.8,160.3),delay:0}],
+      starts:[{actor:'ring-car',at:p(-822.2,193.6),delay:0}],
       endAt:p(-916.7,36.8),
       // The entry, the roundabout to the right, where the black car comes round from Hoath Way (north), and the way round.
       quiet:[{x:-883,z:150,radius:12},{x:-893,z:126,radius:14},{x:-912,z:118,radius:14},{x:-893,z:174,radius:12}],

@@ -1,11 +1,11 @@
 import type {Location,Vec2} from '../contracts';
-import {pointAtAlong,surfaceAt} from './roadGeometry';
-import {planSignalPoles,type SignalPolePlan} from './signalLights';
+import {pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry';
+import {SEAT,planSignalPoles,type SignalPolePlan} from './signalLights';
 import {TrafficSignals,type LiveStop} from './trafficSignals';
 
 /**
- * Whether drivers coming to traffic lights can read the near one: from 40 m to 5 m before their line, nothing we put up by rule
- * (a sign, another light's head) stands between them and its lamps. Used where those are placed; tools/centres/light_view.mjs
+ * Whether drivers coming to traffic lights can read the near one, from 40 m to 5 m before their line, and stopped at it the one across
+ * the junction: nothing we put up by rule (a sign, another light's head) stands between them and its lamps. Used where those are placed; tools/centres/light_view.mjs
  * counts what is still in the way.
  */
 export interface LightView{stop:LiveStop;light:Vec2;eyes:Vec2[]}
@@ -28,7 +28,13 @@ const wayIn=(location:Location,stop:LiveStop):Vec2[]=>{
   return out;
 };
 export function lightViews(location:Location,plan:SignalPolePlan=polesOf(location)):LightView[]{
-  return plan.primaries.map(({stop,x,z})=>({stop,light:{x,z},eyes:wayIn(location,stop)}));
+  // (At the line itself, in each lane, the near one is far to the side: there they look at the one across the junction. Aberdeen South 2, Charleston
+  // Road North: a road's name stood before it.)
+  const seats=({x,z,heading,road}:LiveStop):Vec2[]=>{
+    const fx=Math.sin(heading),fz=-Math.cos(heading),half=roadHalfWidth(road),from=road.oneway?-half:0,lanes=Math.max(1,Math.round((half-from)/road.lanes.width)),wide=(half-from)/lanes;
+    return Array.from({length:lanes},(_,k)=>{const left=from+wide*(k+.5)-SEAT.right;return {x:x-fx*SEAT.back+fz*left,z:z-fz*SEAT.back-fx*left}});
+  };
+  return [...plan.primaries.map(({stop,x,z})=>({stop,light:{x,z},eyes:wayIn(location,stop)})),...plan.secondaries.map(({stop,x,z})=>({stop,light:{x,z},eyes:seats(stop)}))];
 }
 const plans=new WeakMap<Location['roads'],SignalPolePlan>();
 /** Where a place's lights stand (once a place: its signals are settled before it is built). */

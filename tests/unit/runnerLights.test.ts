@@ -87,6 +87,16 @@ describe('what the question says is what is there',()=>{
     expect(seen).toHaveLength(1);
     expect(seen[0]!.other.x).toBeLessThan(-q.radius-5.7);
   });
+  it('a bus only passing holds up no question about one that has gone by (Brentwood 1, leaving the test centre: the red car was 54 m on)',()=>{
+    const c=from.challenges.find(x=>x.id==='potters-lane-right')!,last=c.stages.find(x=>x.id==='clear')!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],shifts:[],challenges:[{...c,stages:[last],place:{clear:{...c.place['clear']!,pause:{kind:'stop',at:at(-197)},when:{actor:'potters-car',at:{x:-100,z:-205}}}},instructAt:at(-90),endAt:at(-260),quiet:[{x:0,z:-215,radius:30}],starts:[]}]};
+    const gone={x:-120,z:-205,heading:-Math.PI/2,speed:9,started:true,travelled:220,present:true,path:[{x:100,z:-205},{x:-200,z:-205}]};
+    let since=0;
+    // (Going off to the right, across no way of the car's.)
+    const seen=asked(route,(car,t)=>{since||=car.position.z<-195&&car.speed<.1?t:0;return {x:12+(since?(t-since)*4:0),z:-215,heading:Math.PI/2,speed:4,halfWidth:1.275,halfLength:5.75}},()=>gone);
+    expect(seen).toHaveLength(1);
+    expect(seen[0]!.other.x).toBeLessThan(13);
+  });
   it('nor is one about to, though the junction was not kept clear of it (Aberdeen South 1, the Wellington Road roundabout: an orange car)',()=>{
     const c=from.challenges.find(x=>x.id==='potters-lane-right')!,last=c.stages.find(x=>x.id==='clear')!,far={x:-100,z:-205};
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],shifts:[],challenges:[{...c,stages:[last],place:{clear:{...c.place['clear']!,pause:{kind:'stop',at:at(-197)},when:{actor:'potters-car',at:far}}},instructAt:at(-90),endAt:at(-260),quiet:[],starts:[]}]};

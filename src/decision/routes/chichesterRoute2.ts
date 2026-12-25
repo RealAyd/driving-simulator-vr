@@ -531,7 +531,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Take the next road on the left, please. Turn right into the test centre, please.',
       instructAt:p(1835.3,-955.4),
       // (Set going as the car turns into City Fields Way, so it is there whatever held the car up.)
-      starts:[{actor:'fields-car',at:p(1840.5,-876.8),delay:0}],
+      starts:[{actor:'fields-car',at:p(1835.7,-901.1),delay:0}],
       endAt:p(1881.1,-841.2),
       quiet:[{x:1871,z:-869,radius:18},{x:1915,z:-873,radius:26},{x:1841,z:-877,radius:16}],
       place:{
