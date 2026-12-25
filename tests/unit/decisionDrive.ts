@@ -114,10 +114,10 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     const at=samples(x.path,0,Infinity).reduce((best,q,i)=>{const d=far(q);return d<best.d?{d,i}:best},{d:Infinity,i:0}).i;
     return {off:Math.min(far(x.pose.position),Math.abs(at-x.travelled)),left:at-x.travelled,meets:metresToMeet(samples(path,s,s+20),x.path,x.travelled),speed:x.def.speed};
   };
-  /** For a question on the move: the everyday traffic on the car's way between it and what the question is about (its lights, the line the
+  /** For a question on the move (but one to pull up): the everyday traffic on the car's way between it and what the question is about (its lights, the line the
    * car stops at next, whoever it names), how far on (metres); and one off that way that hides whoever it names (`on` null). */
   const inFront=(p:PausedAt):Array<{id:string;kind:string;on:number|null;speed:number;why:string}>=>{
-    if(p.place.pause.kind!=='moving')return [];
+    if(p.place.pause.kind!=='moving'||p.stage.safe==='approach')return [];
     const s=(runner as unknown as {carS():number}).carS(),way=samples(path,s,s+90),next=p.challenge.stages.slice(p.challenge.stages.indexOf(p.stage)+1).map(x=>p.challenge.place[x.id]!.pause).find(q=>q.kind==='stop');
     const at=(q:{x:number;z:number}|undefined,near:number)=>{let best=near,on=-1;if(q)way.forEach((w,i)=>{const d=Math.hypot(w.x-q.x,w.z-q.z);if(d<best){best=d;on=i}});return on};
     const who=p.place.when&&actors.get(p.place.when.actor),stop=at(next?.at,3),to=Math.max(at(p.place.lights?p.challenge.lights:undefined,8),stop<0?-1:stop+2,who?at(who.pose.position,8):-1);

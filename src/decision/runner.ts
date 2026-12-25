@@ -1169,13 +1169,14 @@ export class DecisionRunner{
   }
 
   /** What a question on the move is about, on the car's way (path metres): its lights, the line the car stops at next, or where the road
-   * user it waits for comes to that way. Null: nothing ahead. */
+   * user it waits for comes to that way. Null: nothing ahead (pulling up: one in front is no matter). */
   private about(c:ChallengeDef,place:StagePlace):number|null{
     if(this.abouts.has(place))return this.abouts.get(place)!;
-    const from=this.s(place.pause.at),next=c.stages.slice(c.stages.findIndex(x=>c.place[x.id]===place)+1).map(x=>c.place[x.id]!.pause).find(p=>p.kind==='stop');
+    const k=c.stages.findIndex(x=>c.place[x.id]===place),pullUp=c.stages[k]!.safe==='approach';
+    const from=this.s(place.pause.at),next=c.stages.slice(k+1).map(x=>c.place[x.id]!.pause).find(p=>p.kind==='stop');
     let near=8,who=-1;
     if(place.when)samples(this.path,from,from+FIRST_REACH).forEach((p,i)=>{const d=Math.hypot(p.x-place.when!.at.x,p.z-place.when!.at.z);if(d<near){near=d;who=from+i}});
-    const list=[...(place.lights&&c.lights?[this.s(c.lights)]:[]),...(next?[this.s(next.at)+HALF_LENGTH]:[]),who].filter(v=>v>=from&&v<from+FIRST_REACH),to=list.length?Math.max(...list):null;
+    const list=[...(place.lights&&c.lights?[this.s(c.lights)]:[]),...(next?[this.s(next.at)+HALF_LENGTH]:[]),who].filter(v=>v>=from&&v<from+FIRST_REACH),to=list.length&&!pullUp?Math.max(...list):null;
     this.abouts.set(place,to);
     return to;
   }

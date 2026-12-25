@@ -189,6 +189,10 @@ describe('road users a question is about',()=>{
       expect(r.z,'the car still on its way to the line').toBeGreaterThan(-125);
       expect(ask(bus,3.2).t,'one in the other lane is no matter').toBeLessThan(r.t-5);
     });
+    it('no matter where the car is asked to pull up',()=>{
+      const pullUp:DecisionRoute={...route,challenges:[{...route.challenges[0]!,stages:[{...stages[0]!,safe:'approach'},stages[1]!]}]};
+      expect(ask(bus,0,pullUp).t).toBeLessThan(ask(bus).t-5);
+    });
     it('one that stands there for good does not keep the question from coming',()=>expect(ask(t=>Math.max(-47-8*t,-128)).asked).toBe(true));
     it('hung back for from the moment the car goes on in the scenario before',()=>{
       // (That one's question at z = -20, and its end at z = -95: from there on, 4.5 m/s is no longer slow enough.)
