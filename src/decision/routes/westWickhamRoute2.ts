@@ -204,7 +204,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the traffic lights, turn right, then at the mini-roundabout, turn right, please.',
       instructAt:p(-207.2,-150.6),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'avenue-car',at:p(-132.6,-337.6),delay:0}],
+      starts:[{actor:'avenue-car',at:p(-167.5,-278.9),delay:0}],
       endAt:p(-104.9,-388.3),
       // The mini-roundabout, The Avenue to the right, where the black car comes from, and Red Lodge Road ahead, where it
       // goes; and the ends of Pickhurst Rise and Rays Road just before it.
@@ -337,7 +337,7 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-19.5,-308.7),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'lodge-car',at:p(-102.1,-343.3),delay:0}],
+      starts:[{actor:'lodge-car',at:p(-60.8,-330.3),delay:0}],
       endAt:p(-135.1,-321.9),
       // The junction, Red Lodge Road to the right, where the red car comes from (with the mini-roundabout), and to the
       // left; and the end of Rays Road across it.

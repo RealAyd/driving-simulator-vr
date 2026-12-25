@@ -397,7 +397,7 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(70.6,-277.8),
       // (Set going as the car comes up to the line, so it comes round as the car gets there, whatever held it up.)
-      starts:[{actor:'ring-car',at:p(12.9,-333),delay:0}],
+      starts:[{actor:'ring-car',at:p(59,-287),delay:0}],
       endAt:p(-28.3,-309.1),
       // The roundabout, Pier Road, where the black car comes from, Western Way, Water Street and Tremeyrick Street.
       quiet:[{x:-29,z:-357,radius:30},{x:-40,z:-400,radius:25},{x:-72,z:-362,radius:22},{x:-29,z:-305,radius:20},{x:20,z:-375,radius:24}],
@@ -464,7 +464,7 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       instruction:'At the crossroads, turn right, please.',
       instructAt:p(-57,-141.7),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'laws-car',at:p(-65.3,-97.4),delay:0}],
+      starts:[{actor:'laws-car',at:p(-53.2,-163.7),delay:0}],
       endAt:p(-115.7,-81.4),
       // (And Dimond Street and Queen Street, narrow with cars parked, kept quiet until the car is at the end of Queen
       // Street.)

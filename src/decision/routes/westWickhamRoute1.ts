@@ -262,7 +262,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the roundabout, turn right, the third exit, please.',
       instructAt:p(397.9,37.2),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(423.3,61),delay:0}],
+      starts:[{actor:'ring-car',at:p(402,41.5),delay:0}],
       endAt:p(445.5,120),
       // (And the Addington Road crossing, the short road on its far side and Addington Road on to the Corkscrew Hill
       // roundabout, kept quiet from here until the car is at the crossing: in traffic, cars stopped there for the red, and
@@ -473,7 +473,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-344.7,-28.9),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'emerge-car',at:p(-326.7,-45.5),delay:0}],
+      starts:[{actor:'emerge-car',at:p(-347.6,-23),delay:0}],
       endAt:p(-310.3,-78.7),
       // (And the Wickham Crescent junction on Wickham Court Road, kept quiet from here until the car is at the Glebe Way
       // lights: in traffic, cars queued out of Wickham Crescent and one turning into it knotted there, the car held
@@ -543,7 +543,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-439.8,-360.3),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'lights-car',at:p(-452.2,-387.7),delay:0}],
+      starts:[{actor:'lights-car',at:p(-428.2,-334.8),delay:0}],
       lights:p(-456.1,-410.6),lightsAll:true,
       endAt:p(-424.4,-416.8),
       // The junction, Station Road ahead, where the oncoming red car comes from, and Glebe Way to the right.

@@ -258,7 +258,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-1384.8,-324.8),
       // (Set going once the car is in the junction, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'sandon-car',at:p(-1363.5,-475.1),delay:0}],
+      starts:[{actor:'sandon-car',at:p(-1383.4,-406.4),delay:0}],
       lights:p(-1363.6,-473.7),lightsAll:true,
       endAt:p(-1307.7,-488.9),
       // The junction, and Sandon Road ahead, where the oncoming brown car comes from.
@@ -540,7 +540,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the fifth exit, back along Somerby Hill, please.',
       instructAt:p(1213,1265.2),
       // (Set going once the car is at the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(1321.3,1291.8),delay:0}],
+      starts:[{actor:'ring-car',at:p(1205.5,1263.7),delay:0}],
       endAt:p(1308.8,1304.3),
       // The roundabout, the Grantham Southern Relief Road, where the blue car comes from, and High Dike north, where it
       // goes (both carriageways: traffic queuing in to the roundabout there would meet it).

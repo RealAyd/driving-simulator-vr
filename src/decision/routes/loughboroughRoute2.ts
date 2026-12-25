@@ -519,7 +519,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // (Set going at the direction: it has 200 m to come from the station, and arrives while the car waits to turn.)
       // (Set going as the car comes to its stop, from about 67 m off its point: it comes at its own speed while the car
       // waits, never early and held, whatever held the car up at the North Road lights.)
-      starts:[{actor:'return-car',at:p(1126.8,-95.4),delay:0}],
+      starts:[{actor:'return-car',at:p(1077.1,-109.1),delay:0}],
       endAt:p(1131,-50.9),
       // Gordon Road, and Station Boulevard ahead, where the oncoming blue car comes from.
       quiet:[{x:1150,z:-84,radius:20},{x:1175,z:-62,radius:34}],

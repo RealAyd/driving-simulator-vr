@@ -406,7 +406,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, turn right, the third exit, please.',
       instructAt:p(74.1,74.3),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(73.3,124.2),delay:0}],
+      starts:[{actor:'ring-car',at:p(75.4,65),delay:0}],
       endAt:p(54.4,166.4),
       // (And Weir Hall Avenue on to the next roundabout and through it, narrow beside the splitter islands, kept quiet
       // until the car is past it: in traffic, a car coming the other way met the car face to face at its entry.)
