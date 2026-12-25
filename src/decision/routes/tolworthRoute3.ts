@@ -454,7 +454,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(-212.6,-262.7),
       starts:[],
-      lights:p(-134.2,-128.1),lightsAll:true,
+      lights:p(-151.5,-156.9),lightsAll:true,
       endAt:p(-110.5,-117.4),
       // The junction, and Ewell Road east of it.
       quiet:[{x:-134,z:-128,radius:26},{x:-110,z:-117,radius:20}],

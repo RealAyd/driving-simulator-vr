@@ -36,4 +36,10 @@ describe('red lights on roads of several lanes',()=>{
     expect(run.pauses.map(p=>p.at.stage.id)).toEqual(asked(route.challenges[i]!).map(s=>s.id));
     expect(run.result).not.toBeNull();
   },60_000);
+  // (Named by the middle of the junction, over 15 m from every stop line, no lights were held: they changed by themselves, and the car was asked
+  // about them only once it stood there.)
+  it.each(['tolworth-london-3','tolworth-london-4','birmingham-kingstanding-4'])('%s: the lights of every scenario are near a stop line, so they are held',async id=>{
+    const route=DECISION_ROUTES.find(r=>r.id===id)!,{place}=await loadScene(route),{stops}=new TrafficSignals(place);
+    for(const c of route.challenges)if(c.lights)expect(Math.min(...stops.map(st=>Math.hypot(st.lane.x-c.lights!.x,st.lane.z-c.lights!.z))),c.id).toBeLessThan(15);
+  },30_000);
 });
