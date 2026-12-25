@@ -26,9 +26,17 @@ async function count(page:Page,rect:Rect,colour:'purple'|'yellow'){
   },[png,colour] as const);
 }
 const mirror=async(page:Page,id:string):Promise<Rect>=>(await read(page,'mirrors()')).find((m:any)=>m.id===id);
-const userZ=(page:Page,id:string,below:number)=>page.waitForFunction(([id,below])=>{
-  const p=(window as any).__drivingPractice.passersDetail().find((x:any)=>x.id===id);return p&&p.started&&p.pose.position.z<below;
-},[id,below] as const,{timeout:180_000});
+/**
+ * Waits for a road user coming from behind to be `at` metres away (or up to 4 m nearer), and stops time there and then,
+ * in the page itself: on a slow machine the car had gone by before the test could answer. One that is past already comes
+ * round again.
+ */
+const holdAt=(page:Page,id:string,at:number)=>page.waitForFunction(([id,at])=>{
+  const app=(window as any).__drivingPractice,p=app.passersDetail().find((x:any)=>x.id===id),z=p?.pose.position.z;
+  if(!p?.started||z>=at||z<at-4)return false;
+  app.freezeTime(true);
+  return true;
+},[id,at] as const,{timeout:180_000});
 const overlaps=(a:Rect,b:Rect)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
 /** No HUD control may cover a mirror's glass. */
 async function controlsClear(page:Page,rect:Rect){
@@ -82,8 +90,7 @@ test('G3: all three mirrors are findable, unobstructed and show the purple car a
   await expect(page.locator('#hud-view-label')).toHaveText('View: Forward');
 
   // 1. The purple car approaching from behind on the right: interior mirror (right half of the glass) and right mirror.
-  await userZ(page,'purple-car',18);
-  await read(page,'freezeTime(true)');
+  await holdAt(page,'purple-car',18);
   await read(page,"selectView('interior')");
   await page.waitForTimeout(900);
   const inInterior=await count(page,await mirror(page,'interior'),'purple');
@@ -103,8 +110,7 @@ test('G3: all three mirrors are findable, unobstructed and show the purple car a
 
   // 2. Alongside: gone from the right mirror; the right shoulder check shows it.
   await read(page,'freezeTime(false)');
-  await userZ(page,'purple-car',-.5);
-  await read(page,'freezeTime(true)');
+  await holdAt(page,'purple-car',-.5);
   await read(page,"selectView('right-door')");
   await page.waitForTimeout(900);
   // Counted in the mirror's own image: on screen, the real car is seen through the window around the glass.
@@ -123,23 +129,20 @@ test('G3: all three mirrors are findable, unobstructed and show the purple car a
   // mirror, past your car's own side; closer, your car hides it there but the interior mirror shows it.
   await read(page,"selectView('forward')");
   await read(page,'freezeTime(false)');
-  await userZ(page,'cyclist',34);
-  await read(page,'freezeTime(true)');
+  await holdAt(page,'cyclist',34);
   await read(page,"selectView('left-door')");
   await page.waitForTimeout(1100);
   const leftFar=await count(page,await mirror(page,'left-door'),'yellow');
   await page.screenshot({path:testInfo.outputPath('g3-04-left-mirror.png')});
   await read(page,'freezeTime(false)');
-  await userZ(page,'cyclist',12.5);
-  await read(page,'freezeTime(true)');
+  await holdAt(page,'cyclist',12.5);
   await read(page,"selectView('interior')");
   await page.waitForTimeout(1100);
   const interiorNear=await count(page,await mirror(page,'interior'),'yellow');
   await page.screenshot({path:testInfo.outputPath('g3-05-interior-cyclist.png')});
   // 4. It moves out to pass on your right: right shoulder.
   await read(page,'freezeTime(false)');
-  await userZ(page,'cyclist',1);
-  await read(page,'freezeTime(true)');
+  await holdAt(page,'cyclist',1);
   await read(page,"selectView('right-shoulder')");
   await page.waitForTimeout(1100);
   const shoulderCyclist=await count(page,{left:0,top:0,right:932,bottom:320},'yellow');
