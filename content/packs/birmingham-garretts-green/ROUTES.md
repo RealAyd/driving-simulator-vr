@@ -107,7 +107,7 @@ right into Granby Avenue, left into the test centre.
 | 4 | Sedgemere Road mini-roundabout, left from Queens Road | A green car coming up Queens Road, from the right, going round across the car's way into Sedgemere Road | Mirrors, signal left; look right, give way; look right again, go |
 | 5 | Pull up on Cockshut Hill | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 7 | Sheldon Heath Road roundabout, right (fourth exit) on to Garretts Green Lane | A black car coming round from Sheldon Heath Road, from the right, on its way to Sheldon Heath Road north-west | Mirrors, signal right; look right, give way; look right again, go |
+| 7 | Sheldon Heath Road roundabout, ahead (fourth exit) on Garretts Green Lane | A black car coming round from Sheldon Heath Road, from the right, on its way to Sheldon Heath Road north-west | Interior mirror, no signal; look right, give way; look right again, go |
 | 8 | Garretts Green Lane, right into Granby Avenue | A grey car coming down Garretts Green Lane the other way, going ahead | Mirrors, signal right; wait in the mouth of the junction; look into Granby Avenue, go |
 
 **The mix** (rule 4): traffic lights (3, and the crossing's lights in 2), a large roundabout (7) and a mini-roundabout

@@ -34,7 +34,7 @@ void PED_HORN;void HORN;void WRONG_LEFT;void WRONG_RIGHT;void SPEED_UP;void MIRR
 const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-295.5,58.0)},when:{actor:'spring-car',at:p(-292.1,97.5)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the estate road, at the edge of Spring Road.'}},
-  'rookery-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-263.0,979.7)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-246.6,1019.1)},frame:{yaw:0,pitch:52,shift:-6},
+  'rookery-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-263.0,979.7)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-237.6,1024.7)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Manor Road, the Birmingham New Road lights just ahead, at red.'}},
   'coseley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(923.0,243.8)},when:{actor:'coseley-car',at:p(935.8,246.0)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of Coseley Road Island.'}},
@@ -58,11 +58,11 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   actors:[
     {id:'spring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SPRING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(SPRING_CYCLIST)},
-    {id:'rookery-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-243.4,1014.8],[-244.5,1016.2],[-245.6,1017.7],[-246.6,1019.1],[-247.7,1020.6],[-248.8,1022.0]])},
+    {id:'rookery-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-235.8,1022.3],[-237.0,1023.9],[-238.2,1025.5],[-239.4,1027.1],[-240.6,1028.7],[-240.9,1029.1]])},
     {id:'coseley-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(COSELEY_CAR)},
     {id:'high-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(HIGH_CAR)},
-    {id:'millfields-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[170.8,-96.8],[170.2,-94.9],[169.6,-93.0],[169.0,-91.1],[168.4,-89.2],[167.8,-87.3]])},
-    {id:'manor-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-296.2,-219.3],[-298.1,-219.5],[-300.1,-219.7],[-302.1,-219.9],[-304.1,-220.1],[-306.1,-220.3]])}
+    {id:'millfields-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[171.2,-97.9],[170.8,-96.8],[170.2,-94.9],[169.6,-93.0],[169.0,-91.1],[168.4,-89.2],[167.8,-87.3]])},
+    {id:'manor-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-296.2,-219.3],[-298.1,-219.5],[-300.1,-219.7],[-302.1,-219.9],[-304.1,-220.1],[-306.1,-220.3],[-308.8,-220.6]])}
   ],
   challenges:[
     {
@@ -252,8 +252,8 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-246,z:1018,radius:16},{x:-265,z:968,radius:18},{x:-226,z:1035,radius:18},{x:-262,z:1009,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-264.7,967.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Birmingham New Road lights on Manor Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-246.6,1019.1)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-248.8,1022.0)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-237.6,1024.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-260.6,995.6)},lights:'red',when:{actor:'rookery-pedestrian',at:p(-240.3,1028.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {
