@@ -12,7 +12,7 @@ address seen on one page in pass 1 is not the listed one. `content/sources/pass2
 ## 2. Choose
 
 St Ninians Road (all 15 traces), Newhouse and Randolph Terrace (9 each) both ways, and Wellgreen Road (11), closed by
-Lennox Avenue and Williamfield Avenue at the south end and Upper Craigs at the north. The first loop went by Main
+Lennox Avenue and Williamfield Avenue at the south end and the Wellgreen roundabout at the north (first by Upper Craigs, whose right turn on to Wellgreen is banned). The first loop went by Main
 Street and Burghmuir Road: more roundabouts, but 43% on traced roads, under the bar.
 
 ## 3. Build
