@@ -196,7 +196,7 @@ const BACK_ROAD=4;
 const PASSED=.6,PASSED_PADS=[.04,0] as const;
 /** Backing out from beside another it may brush it by this much (metres): side by side on a bend a centimetre apart, its front
  * swung a hair towards the other as it backed, every step of it was refused, and the two stood there for good. */
-const BRUSH=.06,/** (Once refused this long, seconds.) */REFUSED=1.5;
+const BRUSH=.05,/** (Once refused this long, seconds.) */REFUSED=1.5;
 /** A car slips by another it is tangled with into no room at all only after this many tries (MAKE_ROOM seconds each). */
 const NO_ROOM=2;
 /** The longest single-track stretch looked along to its other end before going in (metres). */
@@ -1536,7 +1536,8 @@ export class Traffic implements SimModule{
     // rather than stand there for good.)
     if(d.tries>2){d.tries=0;this.slipBy(d,held);return}
     // (Neither on a road with any of it behind: nobody backs round a roundabout. This one edges on, past it by centimetres.)
-    const backer=[held,d].find(x=>x.leg.road&&x.s>BACK_ROOM||this.backsRound(x));
+    // (The one in the way first; where that did not do, itself.)
+    const backer=(d.tries===1?[held,d]:[d,held]).find(x=>x.leg.road&&x.s>BACK_ROOM||this.backsRound(x));
     if(!backer)d.waved=6;
     else if(!backer.yieldTo)backer.backing={for:(backer===d?held:d).car.id,moved:0};
   }
@@ -2696,16 +2697,18 @@ export class Traffic implements SimModule{
    * ever one inside the other, whatever lets them by each other. */
   private intoAnother(d:Driver,from:Pose,brush=0):string|null{
     const car=d.car,p=car.pose.position;
-    let to:Box|null=null,was:Box|null=null;
-    const box=(q:Pose,c:TrafficCar):Box=>({id:c.id,cx:q.position.x,cz:q.position.z,heading:q.heading,halfW:c.halfWidth-brush/2,halfD:c.halfLength-brush/2});
+    const box=(q:Pose,c:TrafficCar,less:number):Box=>({id:c.id,cx:q.position.x,cz:q.position.z,heading:q.heading,halfW:c.halfWidth-less/2,halfD:c.halfLength-less/2});
     for(const o of this.drivers){
       if(o===d||!o.car.visible)continue;
       // (At a roundabout, one that slips by out of a knot nobody could back out of still does.)
       if(d.slip&&o.car.speed<.3&&this.atRoundabout(d))continue;
       const q=o.car.pose.position,reach=car.halfLength+o.car.halfLength+.6,dx=q.x-p.x,dz=q.z-p.z;
       if(dx*dx+dz*dz>reach*reach)continue;
-      const them=box(o.car.pose,o.car);
-      if(boxesOverlap(to??=box(car.pose,car),them)&&!boxesOverlap(was??=box(from,car),them))return o.car.id;
+      // (Brushing it already: no deeper.)
+      for(const less of brush?[brush]:[0,BRUSH]){
+        const them=box(o.car.pose,o.car,less);
+        if(boxesOverlap(box(car.pose,car,less),them)&&!boxesOverlap(box(from,car,less),them))return o.car.id;
+      }
     }
     return null;
   }
