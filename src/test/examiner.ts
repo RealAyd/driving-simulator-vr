@@ -13,7 +13,9 @@ import {Manoeuvre,isBayPark,type ManoeuvreFault,type ManoeuvreInput,type Manoeuv
 
 export interface ExaminerLearner{x:number;z:number;heading:number;speed:number;
   /** Traffic stopped close in front (queueing, not pulling up). */
-  blocked?:boolean}
+  blocked?:boolean;
+  /** Lights against the learner just ahead (waiting at them, however near the kerb). */
+  atLights?:boolean}
 /** Told about each direction and how it went (the mock test assessor scores the manoeuvres). */
 export interface ExaminerListener{
   direction?(step:RouteStep):void;
@@ -57,6 +59,12 @@ const QUICK_AFTER=40;
 const LAST_STRETCH=300,LONGER=4;
 /** Pulling up is asked for this far after the last turn (metres). */
 const PULL_UP_AFTER=60;
+
+/** Lights not at green just ahead of a car, for traffic going its way. */
+export const heldAtLights=(car:{x:number;z:number;heading:number},stops:readonly {heading:number;lane:{x:number;z:number};state:string}[]):boolean=>{
+  const fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
+  return stops.some(s=>{const dx=s.lane.x-car.x,dz=s.lane.z-car.z,a=dx*fx+dz*fz;return s.state!=='green'&&Math.cos(s.heading-car.heading)>.8&&a>-1&&a<20&&Math.abs(dx*fz-dz*fx)<4});
+};
 
 export class Examiner implements SimModule{
   readonly id='examiner';
@@ -311,7 +319,7 @@ export class Examiner implements SimModule{
         this.sincePullUp=0;
       }
       if(this.pullUpAsked){
-        this.stoppedFor=l.speed<.3?this.stoppedFor+dt:0;
+        this.stoppedFor=l.speed<.3&&!l.atLights?this.stoppedFor+dt:0;
         // Stopped at the side of the road; or stopped a while out in the road with nothing in front (a poor
         // place, but it is where the learner chose). Waiting in a queue is not pulling up.
         const place=stopPlace(this.net.location,l.x,l.z,l.heading);

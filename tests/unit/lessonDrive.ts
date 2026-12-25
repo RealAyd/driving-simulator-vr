@@ -10,7 +10,7 @@ import {streetFurniture} from '../../src/decision/plan';
 import {Way,linesOn,type LineOnWay} from '../../src/decision/stopLines';
 import {Instructor,type RoutineStep} from '../../src/lessons/instructor';
 import {LESSONS,planLesson} from '../../src/lessons/syllabus';
-import {Examiner} from '../../src/test/examiner';
+import {Examiner,heldAtLights} from '../../src/test/examiner';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {MANOEUVRE_NAMES,MOVE_OFF_WORDS,Manoeuvre,isBayPark,kerbPosition,type ManoeuvreFault,type ManoeuvreKind} from '../../src/test/manoeuvres';
 import {RoadNetwork,type RouteStep} from '../../src/test/route';
@@ -143,7 +143,7 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
   const only=o.only;
   const words={briefing:`${only?'':`${lesson.say} `}${MOVE_OFF_WORDS}`,pullUp:'That\'s the end of the lesson route. Pull up on the left at the next safe place, please.',end:'Well done. Let\'s go through how it went.'};
   const examiner:Examiner=new Examiner(net,()=>{const f={x:Math.sin(car.heading),z:-Math.cos(car.heading)};
-    return {x:car.position.x,z:car.position.z,heading:car.heading,speed:Math.abs(car.speed),blocked:others().some(c=>{const dx=c.x-car.position.x,dz=c.z-car.position.z,a=dx*f.x+dz*f.z;return a>0&&a<12&&Math.abs(dx*f.z-dz*f.x)<2})}},{
+    return {x:car.position.x,z:car.position.z,heading:car.heading,speed:Math.abs(car.speed),blocked:others().some(c=>{const dx=c.x-car.position.x,dz=c.z-car.position.z,a=dx*f.x+dz*f.z;return a>0&&a<12&&Math.abs(dx*f.z-dz*f.x)<2}),atLights:heldAtLights({x:car.position.x,z:car.position.z,heading:car.heading},signals?.stops??[])}},{
     target:lesson.length,seed,events,words,toTheEnd:!!lesson.routeScore&&!lesson.goal,alone:s=>(o.reminders??true)&&s.kind==='roundabout'&&lesson.coaching.includes('roundabout'),planner:(s,target,sd)=>planLesson(net,lesson,location,s,target,sd),
     say:t=>say(t,'direction'),onComplete:()=>{over=true},onPlan:()=>{if(examiner)routePath()},
     manoeuvres:only?[only]:lesson.manoeuvres??[],...(only?{manoeuvresOnly:true}:{}),
