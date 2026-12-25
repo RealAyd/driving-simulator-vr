@@ -141,13 +141,13 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // values for the day and changes them with the conditions). The two together just over 1 on level ground: the
   // material clamps the light at 1 before the texture.
   const hemi=new HemisphericLight('sky-light',new Vector3(0,1,0),scene);
-  hemi.intensity=.66;
+  hemi.intensity=.62;
   hemi.diffuse=new Color3(.93,.965,1);
-  hemi.groundColor=new Color3(.74,.72,.68);
+  hemi.groundColor=new Color3(.84,.81,.76);
   // Afternoon sun from the south-west (shining north-east: x east, z south), low enough for shadows to model buildings
   // and cars and to reach across the road.
   const sun=new DirectionalLight('sun',SUN_DIRECTION.clone(),scene);
-  sun.intensity=.56;
+  sun.intensity=.58;
   sun.diffuse=new Color3(1,.96,.88);
 
   const tarmac=material(scene,'tarmac',new Color3(.24,.25,.27));
