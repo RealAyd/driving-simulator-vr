@@ -1,5 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {convexPieces} from './polygons';
+import {layoutRoundabouts} from './roundaboutLayout';
 import {closedEnds,openMouths} from './roadEnds';
 import {kerbCorners,type KerbCorner} from './kerbCorners';
 import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth,roundMini} from './roadGeometry';
@@ -47,6 +48,13 @@ interface Joint{at:Vec2;tarmac:Vec2[];parts:GroundPatch[];kerbs:KerbFace[]}
 const ISLAND_FOLD=.02;
 const cross=(a:Vec2,b:Vec2,p:Vec2)=>(b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x);
 const area=(ring:readonly Vec2[])=>{let s=0;for(let i=0;i<ring.length;i++){const a=ring[i]!,b=ring[(i+1)%ring.length]!;s+=a.x*b.z-b.x*a.z}return s/2};
+/** An island in pieces with no inside corners: from its middle, where the middle sees all of its edge; a long, bent one in
+ * triangles. */
+function islandPieces(outline:readonly Vec2[],centre:Vec2):Vec2[][]{
+  const turn=Math.sign(area(outline))||1,next=(i:number)=>outline[(i+1)%outline.length]!;
+  const wedges=outline.map((p,i)=>cross(centre,p,next(i))*turn/2),back=wedges.reduce((n,a)=>n+Math.max(0,-a),0);
+  return back<ISLAND_FOLD*Math.abs(area(outline))?outline.map((p,i)=>(wedges[i]!>0)===turn>0?[centre,p,next(i)]:[centre,next(i),p]):convexPieces(outline);
+}
 /** The part of `ring` on one side of the line a→b (`inside`: the side a piece lies on whose edge it is). */
 function cut(ring:readonly Vec2[],a:Vec2,b:Vec2,inside:boolean):Vec2[]{
   const out:Vec2[]=[],k=inside?1:-1;
@@ -73,8 +81,15 @@ export class RoadGround{
   /** Each joint is laid with one of the roads that meet there. */
   private readonly joints=new Map<Road,Joint[]>();
   private asked=0;
+  /** The roundabouts' islands: no pavement of a road that comes to one runs on across them. */
+  private readonly islands:Tarmac[]=[];
 
   constructor(private readonly location:Location){
+    for(const {outline,centre} of layoutRoundabouts(location).islands)for(const ring of islandPieces(outline,centre)){
+      if(area(ring)<=1e-4)continue;
+      const xs=ring.map(p=>p.x),zs=ring.map(p=>p.z);
+      this.islands.push({ring,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),asked:0});
+    }
     const nodes=new Map<string,{at:Vec2;arms:Arm[]}>();
     const node=(p:Vec2)=>{const k=`${Math.round(p.x*50)}|${Math.round(p.z*50)}`;return nodes.get(k)??nodes.set(k,{at:p,arms:[]}).get(k)!};
     for(const road of location.roads){
@@ -126,10 +141,7 @@ export class RoadGround{
   /** A roundabout's island, without what any road through it covers: its top and its kerb. */
   island(outline:readonly Vec2[],centre:Vec2,y:number,high:number):GroundPieces{
     const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],turn=Math.sign(area(outline))||1,next=(i:number)=>outline[(i+1)%outline.length]!;
-    // (From its middle, where the middle sees all of its edge; a long, bent one in triangles.)
-    const wedges=outline.map((p,i)=>cross(centre,p,next(i))*turn/2),back=wedges.reduce((n,a)=>n+Math.max(0,-a),0);
-    const fan=back<ISLAND_FOLD*Math.abs(area(outline));
-    for(const ring of fan?outline.map((p,i)=>(wedges[i]!>0)===turn>0?[centre,p,next(i)]:[centre,next(i),p]):convexPieces(outline))
+    for(const ring of islandPieces(outline,centre))
       if(area(ring)>1e-4)for(const r of this.clear(ring))patches.push({part:'grass',ring:r,y:y+high});
     outline.forEach((p,i)=>{
       const q=next(i);
@@ -176,19 +188,20 @@ export class RoadGround{
     return out;
   }
 
-  /** A piece of pavement without what any carriageway covers. */
-  private clear(ring:Vec2[]):Vec2[][]{
+  /** A piece of pavement without what any carriageway covers (nor any roundabout's island: `off`). */
+  private clear(ring:Vec2[],off=false):Vec2[][]{
     let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
     for(const p of ring){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}
     let left=[ring];
-    for(const t of this.over(x0,x1,z0,z1)){
+    const islands=off?this.islands.filter(t=>t.x0<x1-TOUCH&&t.x1>x0+TOUCH&&t.z0<z1-TOUCH&&t.z1>z0+TOUCH):[];
+    for(const t of [...this.over(x0,x1,z0,z1),...islands]){
       const next:Vec2[][]=[];
       for(const r of left){
         if(apart(t.ring,r)||apart(r,t.ring)){next.push(r);continue}
         let rest=r;
         for(let i=0;i<t.ring.length&&rest.length>2;i++){
-          const a=t.ring[i]!,b=t.ring[(i+1)%t.ring.length]!,off=cut(rest,a,b,false);
-          if(off.length>2&&area(off)>.002)next.push(off);
+          const a=t.ring[i]!,b=t.ring[(i+1)%t.ring.length]!,beyond=cut(rest,a,b,false);
+          if(beyond.length>2&&area(beyond)>.002)next.push(beyond);
           rest=cut(rest,a,b,true);
         }
       }
@@ -320,7 +333,7 @@ export class RoadGround{
 
   of(road:Road,here:((x:number,z:number)=>boolean)|null=null,longest=Infinity):GroundPieces{
     const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],y=road.surfaceHeight,top=y+road.kerbHeight;
-    const lay=(part:GroundPart,ring:Vec2[])=>{for(const r of this.clear(ring))patches.push({part,ring:r,y:top})};
+    const lay=(part:GroundPart,ring:Vec2[])=>{for(const r of this.clear(ring,true))patches.push({part,ring:r,y:top})};
     const most=Math.min(longest,road.pavementProfile?.length?PIECE_VARYING:PIECE);
     for(const s of this.pieces.get(road)??[]){
       const n=Math.ceil(s.length/most);
@@ -349,7 +362,7 @@ export class RoadGround{
     for(const j of this.joints.get(road)??[]){
       if(here&&!here(j.at.x,j.at.z))continue;
       if(j.tarmac.length)patches.push({part:'tarmac',ring:j.tarmac,y});
-      for(const p of j.parts)if(p.part==='tarmac')patches.push(p);else for(const ring of this.clear(p.ring))patches.push({...p,ring});
+      for(const p of j.parts)if(p.part==='tarmac')patches.push(p);else for(const ring of this.clear(p.ring,true))patches.push({...p,ring});
       for(const k of j.kerbs)for(const [a,b] of this.kerb(k.a,k.b,k.out))kerbs.push({...k,a,b});
     }
     return {patches,kerbs};

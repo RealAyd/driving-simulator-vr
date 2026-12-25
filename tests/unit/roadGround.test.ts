@@ -161,6 +161,19 @@ describe('small roundabouts, and roads through big ones',()=>{
     // (Its outline alone would lie on the road.)
     expect(over).toBeGreaterThan(20);
   });
+  it('no pavement of a road that comes to a roundabout runs on across its island (Elgin)',async()=>{
+    const l=await place('elgin-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
+    const paved=l.roads.flatMap(r=>ground.of(r).patches.filter(p=>p.part==='pavement'));
+    expect(islands.length).toBeGreaterThan(4);
+    for(const i of islands){
+      const near=paved.filter(s=>s.ring.some(p=>Math.hypot(p.x-i.centre.x,p.z-i.centre.z)<i.ring.reach+20)),on:string[]=[];
+      for(const q of i.outline)for(const k of [.3,.6,.9]){
+        const p={x:i.centre.x+(q.x-i.centre.x)*k,z:i.centre.z+(q.z-i.centre.z)*k};
+        if(near.some(s=>insidePolygon(p,s.ring)))on.push(`${p.x.toFixed(0)}, ${p.z.toFixed(0)}`);
+      }
+      expect(on,i.id).toEqual([]);
+    }
+  });
   it('a mini-roundabout has its pavement and kerb all round, open where its roads come in (Basildon)',async()=>{
     const l=await place('basildon-route-1'),ground=new RoadGround(l);
     expect(l.junctions.length).toBeGreaterThan(2);
