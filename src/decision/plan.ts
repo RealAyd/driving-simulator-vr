@@ -14,6 +14,7 @@ import {commitFor} from './commit';
 import {inLaneAtLines} from './atLine';
 import {inLane,VEHICLE} from './inLane';
 import {squareTurns} from './squareTurn';
+import {smoothed} from './smoothWay';
 import {Way} from './stopLines';
 import {shifted,toKerb} from './shifts';
 import type {DecisionRoute} from './route';
@@ -54,7 +55,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),toldOn(place,route));
   const all=[...parked,...routeParking(route)];
   const way=squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,all)),all),route,all);
-  return drivable(place,inLaneAtLines(place,way,laneGates(place,route),all),all);
+  return smoothed(place,drivable(place,inLaneAtLines(place,way,laneGates(place,route),all),all),route,all);
 }
 
 /** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */
