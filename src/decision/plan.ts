@@ -2,6 +2,7 @@ import type {Block,Location,Vec2} from '../contracts';
 import {RoadNetwork} from '../test/route';
 import {routeLanePath} from '../test/routePath';
 import {surfaceAt} from '../world/roadGeometry';
+import {inLaneAtLights} from './laneAtLights';
 import {drivingView} from '../world/roundabouts';
 import {leaveSignal,onRing,project,ringLanes,stretchAt} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
@@ -16,8 +17,9 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   // (Searched as far as a long route needs: a test route runs to several kilometres.)
   const planned=start&&net.planThrough(start,route.through,20,PLAN_REACH);
   if(!planned)return null;
-  const lane=routeLanePath(planned.legs,[...parked,...routeParking(route)],drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
-  return shifted(lane,route.shifts??[]);
+  const beside=[...parked,...routeParking(route)];
+  const lane=routeLanePath(planned.legs,beside,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
+  return inLaneAtLights(place,shifted(lane,route.shifts??[]),beside);
 }
 
 /** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it crosses on to the
