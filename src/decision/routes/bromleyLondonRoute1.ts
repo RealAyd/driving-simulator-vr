@@ -376,7 +376,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(-179.6,-95.1),
       quiet:[{x:-166,z:-57,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-168.6,-14)},when:{actor:'burnt-ash-north-pedestrian',at:p(-166.3,-57.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-164,-23.5)},when:{actor:'burnt-ash-north-pedestrian',at:p(-166.3,-57.4)},frame:{yaw:0,pitch:28},
           state:'On Burnt Ash Lane.'},
         held:{pause:{kind:'stop',at:p(-161.1,-42.4)},when:{actor:'burnt-ash-north-pedestrian',at:p(-161.3,-59.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
