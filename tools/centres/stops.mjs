@@ -2,17 +2,18 @@
 // minus: past it), or, waiting to turn right off a road, how far short of level with the middle of the side road. As written in the
 // route, and as the app has it (src/decision/stopLines.ts puts a stop at its line). Changes nothing.
 //
-//   node tools/centres/stops.mjs <route ids|all> [--part 1/4] [--json file] [--kept dir] [--list]
+//   node tools/centres/stops.mjs <route ids|all> [--part 1/4] [--json file] [--kept dir] [--parked dir] [--list]
 //
 // --list: every stop at a line outside 0.3 to 1 m, and every right turn more than 4 m short or past, as the app has them.
 // It says `on` where the car stands on a crossing or on zig-zags.
 // --kept: a folder for the ways planned, written on the first run and read on the next (three times quicker; empty it after a
-// change to a route or the planner). The way is without parked cars: they move it across the road, not along it.
+// change to a route or the planner). The way is without parked cars: they move it across the road, not along it, but out beside one
+// a car waiting to turn right may stop further back. --parked: with them, as car_line.mjs --kept wrote them to that folder.
 // Several --json files counted together: node tools/centres/stops.mjs --count <file> <file> ...
 import fs from 'node:fs';
-const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1]},LIST=process.argv.includes('--list'),out=arg('--json'),kept=arg('--kept'),[part,of]=arg('--part','1/1').split('/').map(Number);
-const skip=new Set([arg('--part'),out,kept]),ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&!skip.has(a)).flatMap(a=>a.split(',')).filter(Boolean);
-if(!ids.length){console.log('node tools/centres/stops.mjs <route ids|all> [--part 1/4] [--json file] [--kept dir] [--list]');process.exit(1)}
+const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1]},LIST=process.argv.includes('--list'),out=arg('--json'),kept=arg('--kept'),parked=arg('--parked'),[part,of]=arg('--part','1/1').split('/').map(Number);
+const skip=new Set([arg('--part'),out,kept,parked]),ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&!skip.has(a)).flatMap(a=>a.split(',')).filter(Boolean);
+if(!ids.length){console.log('node tools/centres/stops.mjs <route ids|all> [--part 1/4] [--json file] [--kept dir] [--parked dir] [--list]');process.exit(1)}
 const KINDS={'give-way':'give way',stop:'stop line',lights:'lights',zebra:'zebra',crossing:'other crossing',mini:'mini-roundabout',roundabout:'roundabout, no line painted'};
 /** Counts per kind: how many, in the right place, and how far off (10%, middle, 90%). */
 function count(rows){
@@ -31,7 +32,7 @@ const {engine}=await import('./draft/lib.mjs'),E=await engine();
 const {AUTHORED_ROUTES}=await E.L('/src/decision/routes/index.ts'),S=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts');
 const routes=AUTHORED_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1),rows=[],r2=v=>Math.round(v*100)/100;
 for(const r of routes){
-  const place=E.loadRoads(r),file=kept&&`${kept}/${r.id}.json`,had=file&&fs.existsSync(file),path=had?JSON.parse(fs.readFileSync(file,'utf8')):E.decisionPath(place,r,[]);
+  const place=E.loadRoads(r),file=kept&&`${kept}/${r.id}.json`,had=file&&fs.existsSync(file),path=had?JSON.parse(fs.readFileSync(file,'utf8')):E.decisionPath(place,r,parked?JSON.parse(fs.readFileSync(`${parked}/${r.id}.json`,'utf8')):[]);
   if(!path){console.log(`${r.id}: no way planned`);continue}
   if(file&&!had){fs.mkdirSync(kept,{recursive:true});fs.writeFileSync(file,JSON.stringify(path))}
   const way=new S.Way(path),lines=S.linesOn(place,way),app=S.withStops(place,r,path),was=placeRoutePoints(r,path),now=placeRoutePoints(app,path);

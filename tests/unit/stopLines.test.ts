@@ -138,13 +138,8 @@ const EXCEPTIONS:Record<string,string>={
   'brentwood-1/leave-test-centre/footway':'asked before the footway',
   'sheffield-middlewood-road-1/leave-test-centre/footway':'asked before the footway',
   'pembroke-dock-1/dimond-right':'the car it waits for turns across just past the line',
-  'bodmin-1/castle-canyke-emerge':'the car it waits for cuts over the line',
   'clacton-on-sea-1/carnarvon-crossing':'the pedestrian walks before the line',
-  'ludlow-1/steventon-right':'the car it waits for turns across just past the line',
   'chelmsford-2/primrose-emerge':'the pedestrian crosses before the line',
-  'colchester-2/leave-test-centre':'the pedestrian on the footway crosses before the line',
-  'colchester-2/blackheath-emerge':'the car it waits for cuts over the line',
-  'leeds-old-fire-station-1/leave-test-centre':'the car it waits for cuts over the line',
   'wrexham-1/croesnewydd-crossing':'the pedestrian walks before the line',
   'atherton-manchester-2/mealhouse-crossing':'the pedestrian walks close by the line'
 };
@@ -171,6 +166,7 @@ describe('on the routes',()=>{
         if(!line)continue;
         const by=behind(way,s,line.line),excused=EXCEPTIONS[key]??EXCEPTIONS[`${key}/${st.id}`];
         if(by<0||by>1&&!excused)wrong.push(`${key}/${st.id}: ${by.toFixed(2)} m behind ${line.line.id}`);
+        if(excused&&by<=1&&!EXCEPTIONS[key])wrong.push(`${key}/${st.id}: at its line now, no exception`);
       }
     });
     expect(wrong).toEqual([]);
