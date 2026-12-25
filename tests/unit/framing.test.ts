@@ -56,6 +56,14 @@ describe('the picture at a question',()=>{
   const sees=(shot:Shot,p:{x:number;y:number;z:number},free:Free,l:Lens)=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top?q:null};
   const high=(shot:Shot,at:{x:number;z:number},l:Lens,h:number,foot=0,top=1.7)=>{const u=lensOf(shot,l),e=shotEye(shot),q=(y:number)=>onScreen(e,shot.look,{...at,y},u)!.y;return (q(top)-q(foot))*h/2};
 
+  it('keeps a lamp post right at the camera out of the picture, though it covers nobody (Tilbury 1, the mini-roundabout: a bar from top to bottom)',()=>{
+    const [,free,l]=SCREENS[1]!,at={x:6,z:-14},frame={yaw:0,pitch:26},bare=frameQuestion(frame,{at},free,l)!,eye=shotEye(bare);
+    const post:Tall={x:eye.x-1.6,z:eye.z-3.5,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true};
+    const bar=(s:Shot)=>[.3,1.5,3,4.5,6].some(y=>{const q=onScreen(shotEye(s),s.look,{x:post.x,y,z:post.z},lensOf(s,l));return !!q&&Math.abs(q.x)<1&&q.y>free.bottom&&q.y<free.top});
+    expect(bar(bare)).toBe(true);
+    expect(bar(frameQuestion(frame,{at},free,l,[post])!)).toBe(false);
+  });
+
   it('draws what is far off closer: someone 45 m away on an upright phone is big enough to make out, the car still whole',()=>{
     const [,free,l]=SCREENS[1]!,at={x:-4,z:-45},shot=frameQuestion({yaw:0,pitch:28},{at},free,l)!;
     expect(high(shot,at,l,844)).toBeGreaterThan(15);
