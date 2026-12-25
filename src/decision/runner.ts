@@ -207,6 +207,8 @@ const LEAD_CLEAR=60;
  * front the car hangs back, from this far before the question's point (metres) and no slower than this (m/s), until it is this far
  * past what the question is about (metres). One with any of its body this near the middle of the car's way (metres) is on it. */
 const FIRST_FROM=150,FIRST_SLOWEST=4.5,FIRST_PAST=2,FIRST_BESIDE=1.6;
+/** Over the last of it, this far before the question (metres), it goes as slowly as those do who queue there (m/s). */
+const FIRST_NEAR=60,FIRST_QUEUE=3;
 /** What a question on the move is about is looked for this far on from its point (metres), and one in front that stands is taken to go
  * on at this (m/s). */
 const FIRST_REACH=70,FIRST_GOES=3;
@@ -635,7 +637,9 @@ export class DecisionRunner{
       const c=this.ending||this.released&&this.only!==null?undefined:this.route.challenges[this.challenge+(this.released?1:0)],place=c?.place[this.released?c.stages[0]!.id:this.stage];
       if(c&&place?.pause.kind==='moving'){
         const to=this.s(place.pause.at)-s;
-        if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(FIRST_SLOWEST,to/f.clear),`behind ${f.id}`);
+        // (A question about a car or a van does not wait: at 4.5 m/s the car came up behind a queue at the mini-roundabout, and was asked with
+        // one of it 25 m in front. Brentwood 2, The Drive.)
+        if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(to<FIRST_NEAR?FIRST_QUEUE:FIRST_SLOWEST,to/f.clear),`behind ${f.id}`);
         // (Someone on foot who waited for it is still on their way: the car is there no sooner than they are.)
         if(this.footHeld===place){const left=this.footLeft(place);if(left>0)v=lim(v,Math.max(FIRST_SLOWEST,to/left),'someone on foot')}
       }

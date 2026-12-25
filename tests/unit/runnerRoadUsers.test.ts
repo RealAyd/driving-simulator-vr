@@ -189,6 +189,14 @@ describe('road users a question is about',()=>{
       expect(r.z,'the car still on its way to the line').toBeGreaterThan(-125);
       expect(ask(bus,3.2).t,'one in the other lane is no matter').toBeLessThan(r.t-5);
     });
+    it('through first too where they queue, and the question, about a car, does not wait (Brentwood 2, The Drive mini-roundabout)',()=>{
+      const own={...from.actors[0]!,id:'own-car',kind:'car' as const,path:[at(-300),at(-150)]},first=route.challenges[0]!;
+      const about:DecisionRoute={...route,actors:[own],challenges:[{...first,place:{...first.place,[near]:{...first.place[near]!,when:{actor:'own-car',at:at(-150)}}}}]};
+      const r=ask(t=>t<6?-47-8*t:-95-2.4*(t-6),0,about);
+      expect(r.asked).toBe(true);
+      expect(r.front+5.5).toBeLessThan(-142);
+      expect(r.z,'asked where it is written').toBeGreaterThan(-104);
+    });
     it('no matter where the car is asked to pull up',()=>{
       const pullUp:DecisionRoute={...route,challenges:[{...route.challenges[0]!,stages:[{...stages[0]!,safe:'approach'},stages[1]!]}]};
       expect(ask(bus,0,pullUp).t).toBeLessThan(ask(bus).t-5);
