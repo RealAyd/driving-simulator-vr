@@ -187,7 +187,7 @@ const known=new WeakMap<Location,{of:readonly unknown[];mouths:readonly Junction
 /** Where every side road of a place meets another. (Kept: the paint, the signs, the traffic, the parked cars and the way a set is
  * driven all ask, and it takes a moment to work out.) */
 export function junctionMouths(location:Location):readonly JunctionMouth[]{
-  const of=[location.roads,location.signals,location.junctions,location.crossings],was=known.get(location);
+  const of=[location.roads,location.signals,location.junctions,location.crossings,location.giveWay],was=known.get(location);
   if(was?.of.every((list,i)=>list===of[i]))return was.mouths;
   const mouths=findMouths(location);
   known.set(location,{of,mouths});
