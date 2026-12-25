@@ -1,5 +1,9 @@
 import {describe,expect,it} from 'vitest';
 import {freeDriveCentre} from './freeDrive';
+import {openFreeDrive} from './freeDrivePlace';
+import type {Pose} from '../../src/contracts';
+import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
+import {LEARNER_CAR} from '../../src/vehicle/kinematics';
 import {roadHalfWidth,surfaceAt} from '../../src/world/roadGeometry';
 import {ROAD_END_ID,closedEnds} from '../../src/world/roadEnds';
 
@@ -44,6 +48,18 @@ describe('free drive with assisted steering',()=>{
         expect(r.hits,`${id}, seed ${seed}, signals ${signals}`).toEqual([]);
         expect(r.metres,`${id}, seed ${seed}, signals ${signals}`).toBeGreaterThan(4000);
       }
+    }
+  });
+
+  it('signalling left off a roundabout, the way goes on down the road, not to a stop before the hairpin round its island (Chichester, The Street)',async()=>{
+    const {net,kerb}=await openFreeDrive('Chichester');
+    const pose={position:{x:-95.4,y:0,z:-275.3},heading:37/57.3} as Pose;
+    const straight=net.locate(-95.4,-275.3,pose.heading,true);
+    expect(straight?.road.id).toBe('the-street-3173938');
+    for(const signal of ['off','left'] as const){
+      const a=new FreeDriveAssist(net,kerb,LEARNER_CAR);
+      a.update(pose,signal,5);
+      expect(a.roomToEnd(pose),signal).toBeGreaterThan(100);
     }
   });
 

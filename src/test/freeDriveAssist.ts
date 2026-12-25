@@ -62,7 +62,9 @@ export class FreeDriveAssist{
         // The one that goes furthest before the car must stop (the first of those that lead on).
         const goes=bad!==null?pathLength(line.slice(0,bad+1)):way.ends?pathLength(line):Infinity;
         if(goes>furthest){furthest=goes;({turnAt,ends}=way);path=line;tight=bad}
-        if(bad===null||turn)break;
+        // (The turning signalled is the driver's own choice; a bend before it, or with none to take, is not: signalling left off a
+        // roundabout, the car stood for good before a hairpin back round its island. Chichester, The Street.)
+        if(bad===null||way.turnAt!==null&&way.turnAt-TURN_AT<pathLength(line.slice(0,bad+1)))break;
         // The turn that bends there: the leg beginning nearest to it.
         let into:RouteLeg|null=null,near=TURN_AT;
         for(const leg of way.legs.slice(1)){const p=pointAtAlong(leg.road,leg.from),d=Math.hypot(p.x-line[bad]!.x,p.z-line[bad]!.z);if(d<near){near=d;into=leg}}
