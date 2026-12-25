@@ -6,7 +6,7 @@ import {
 import {degToRad,type Location,type Road} from '../contracts';
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {QualityProfile} from '../engine/quality';
-import {onOtherCarriageway,pavementWidthAt,reservationAt,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import {onOtherCarriageway,pavementWidthAt,reservationAt,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {junctionMouths,mouthLane,mouthLinePoint,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
@@ -336,17 +336,14 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     disc.position.set(j.position.x,.012,j.position.z);
     disc.parent=root;
     add(white,disc);
-    for(const roadId of j.entries){
-      const road=location.roads.find(r=>r.id===roadId)!;
-      const half=roadHalfWidth(road);
-      const end=road.centreline.at(-1)!;
-      const stop=pointAtAlong(road,sampleRoad(road,end.x,end.z).along-j.radius);
+    for(const stop of waysIn(location,j)){
+      const {road}=stop,half=roadHalfWidth(road);
       const heading=Math.atan2(stop.direction.x,-stop.direction.z);
       const rx=-stop.direction.z,rz=stop.direction.x;
       // Two-way roads: only the half carrying traffic into the junction (left of travel).
       const to=road.oneway?half:0;
       for(const row of [-.15,-.55])for(let lateral=-half+.1;lateral<to-.3;lateral+=.9){
-        const dash=CreateGround(`${j.id}-${roadId}-giveway-${row}-${lateral.toFixed(1)}`,{width:.6,height:.2},scene);
+        const dash=CreateGround(`${j.id}-${road.id}-giveway-${row}-${lateral.toFixed(1)}`,{width:.6,height:.2},scene);
         dash.position.set(stop.x+rx*(lateral+.3)+stop.direction.x*row,.012,stop.z+rz*(lateral+.3)+stop.direction.z*row);
         dash.rotation.y=rotationYFromHeading(heading);
         dash.parent=root;
