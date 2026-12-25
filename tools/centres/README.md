@@ -30,6 +30,7 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    (the cyclist close behind as the car moves off) can be checked in a test file of the centre's own.
 
 6. **Ways.** Each prints what is wrong; `PART=1/4` splits it, `OUT=<file>` writes it down, `all` takes every route:
+   `node tools/centres/car_line.mjs <ids>` (the learner's whole car in its lane; the planner sees to it, `src/decision/inLane.ts`),
    `WAYS=<ids> npx vitest run tests/unit/vehicleWays.test.ts` (no wheel off the road), `KERB=<ids> … kerbClear.test.ts`
    (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),
    `BRIDGES=<ids> … roadBridges.test.ts`, and `ARRIVALS=<ids> OUT=<file> … arrivals.test.ts` with
