@@ -56,7 +56,7 @@ export async function freeDriveCentre(id:string):Promise<{location:Location;net:
       if(signals&&t>=next){signal=signal==='off'?(rand()<.5?'left':'right'):'off';next=t+(signal==='off'?4+rand()*10:8+rand()*12)}
       assist.update(car,signal,car.speed);
       const a=assist.assist;
-      const brake=Math.max(a.brakeFor(car,car.speed),assist.brakeForEnd(car,car.speed));
+      const brake=Math.max(a.brakeFor(car,car.speed),assist.brakeForEnd(car,car.speed),assist.brakeForTurn(car,car.speed));
       car=stepVehicle(car,{throttle:brake>0||car.speed>11.2?0:1,brake,steer:a.steer(car,car.speed)},LEARNER_CAR,dt);
       report.metres+=car.speed*dt;
       const where=()=>{const n=nearest(car.position.x,car.position.z);return `${car.position.x.toFixed(0)},${car.position.z.toFixed(0)} (${n.road.name??n.road.id}, ${n.along.toFixed(0)} m along, ${n.d.toFixed(1)} m off its middle)`};
@@ -88,6 +88,8 @@ export async function freeDriveCentre(id:string):Promise<{location:Location;net:
         car=n.road.oneway?{position:{x:sp.position.x,y:0,z:sp.position.z},heading:sp.headingDeg*Math.PI/180,speed:0,steerAngle:0}
           :{position:{x:p.x+d.z*lane,y:0,z:p.z-d.x*lane},heading:Math.atan2(d.x,-d.z),speed:0,steerAngle:0};
         assist=new FreeDriveAssist(net,kerb,LEARNER_CAR);signal='off';next=t+6;
+        // (On the way it is about to drive, out past a car parked just there: not set down close behind that.)
+        if(!n.road.oneway){assist.update(car,'off',0);const on=assist.assist.pointAt(0);car={...car,position:{x:on.x,y:0,z:on.z}}}
       }
     }
     return report;
