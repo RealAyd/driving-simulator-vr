@@ -55,6 +55,8 @@ const QUICK_AFTER=40;
 
 /** After the last manoeuvre of a lesson on them (metres), and how often its route is made longer for one with no room yet. */
 const LAST_STRETCH=300,LONGER=4;
+/** Pulling up is asked for this far after the last turn (metres). */
+const PULL_UP_AFTER=60;
 
 export class Examiner implements SimModule{
   readonly id='examiner';
@@ -74,6 +76,8 @@ export class Examiner implements SimModule{
   private longer=0;
   /** When room for the next manoeuvre was last looked for (seconds). */
   private lookedFor=-Infinity;
+  /** Metres of the route after its last direction. */
+  private tail=0;
   /** Metres of route driven before the way now planned. */
   private before=0;
   /** The last thing said (the Task button repeats it). */
@@ -108,6 +112,11 @@ export class Examiner implements SimModule{
     planner?:(start:RoadPos,target:number,seed:number)=>Route;
     /** What is said to begin, to ask for the pull-up, and at the end (an instructor's words on a lesson). */
     words?:{briefing?:string;pullUp?:string;end?:string};
+    /** A junction to be told on its own, not with the one close after it (how to signal there is said with it). */
+    alone?:(step:RouteStep)=>boolean;
+    /** Driven to the route's end before the pull-up, not only to its last direction (what the lesson is about may be on the
+     * road after it). */
+    toTheEnd?:boolean;
     /** Manoeuvres to ask for, in order, spread over the drive (manoeuvres.ts), and what they need from the car. */
     manoeuvres?:readonly ManoeuvreKind[];
     manoeuvreInput?:Omit<ManoeuvreInput,'say'>;
@@ -127,6 +136,7 @@ export class Examiner implements SimModule{
     const pos=this.net.locate(l.x,l.z,l.heading);
     if(!pos)return false;
     const route=this.options.planner?this.options.planner(pos,length,seed):planMock(this.net,pos,length,seed);
+    this.tail=route.length-(route.steps.at(-1)?.distance??0);
     this.steps=route.steps;this.legs=route.legs;this.before=this.routeDone;
     this.index=0;this.toldAhead=-1;this.spoken=false;this.near=false;this.offRoute=0;this.closest=Infinity;
     this.options.onPlan?.();
@@ -227,7 +237,7 @@ export class Examiner implements SimModule{
         // The next junction straight after this one (too close to be told after this turn in good time): both at
         // once, as examiners do ("Take the next road on the left, then at the end of the road, turn right").
         const after=this.steps[this.index+1];
-        if(after&&after.distance-step.distance<CLOSE_AFTER){
+        if(after&&after.distance-step.distance<CLOSE_AFTER&&!this.options.alone?.(step)){
           this.say(`${step.say} ${/^Then /.test(after.say)?after.say:`Then ${after.say[0]!.toLowerCase()}${after.say.slice(1)}`}`);
           this.toldAhead=this.index+1;
         }else this.say(step.say);
@@ -263,7 +273,7 @@ export class Examiner implements SimModule{
             this.options.listener?.direction?.(next);
             // And the one after it, if that is close too (three junctions in a row): told now.
             const after=this.steps[this.index+1];
-            if(after&&after.distance-next.distance<CLOSE_AFTER){
+            if(after&&after.distance-next.distance<CLOSE_AFTER&&!this.options.alone?.(next)){
               this.say(/^Then /.test(after.say)?after.say:`Then ${after.say[0]!.toLowerCase()}${after.say.slice(1)}`);
               this.toldAhead=this.index+1;
             }
@@ -287,7 +297,7 @@ export class Examiner implements SimModule{
       // Some distance after the last turn, then the request (sooner if the road ahead ends: never driven into a
       // dead end or off the edge of the map to find a place).
       const pos=this.pullUpAsked?null:this.net.locate(l.x,l.z,l.heading);
-      if((this.sincePullUp>60||!!pos&&this.net.roomAhead(pos)<120)&&!this.pullUpAsked){
+      if((this.sincePullUp>Math.max(PULL_UP_AFTER,this.options.toTheEnd?this.tail:0)||!!pos&&this.net.roomAhead(pos)<120)&&!this.pullUpAsked){
         this.pullUpAsked=true;
         this.say(this.pullUpWords);
         this.options.events.emit('examiner.direction',{text:this.pullUpWords,turn:'pull-up'});

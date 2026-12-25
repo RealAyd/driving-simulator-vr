@@ -138,7 +138,7 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
   const assessor=new MockTestAssessor({location,events,now:()=>time,learner:()=>({pose:pose(),speed:car.speed,indicator,surface}),traffic:others,parked,signals:()=>signals?.stops??[]});
   const instructor=new Instructor({location,lesson,events,now:()=>time,learner:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:Math.abs(car.speed),indicator}),traffic:others,signals:()=>signals?.stops??[],parked,
     say:t=>say(t,'instructor'),show:t=>said.push({at:time,text:t,by:'shown',from:time,to:time}),
-    unsay:t=>{const parts=new Set(sentences(t));waiting=waiting.filter(w=>{if(!parts.has(w.text))return true;w.unsaid=true;return false})},reminders:o.reminders??true,assisted:()=>true});
+    unsay:t=>{const parts=new Set(sentences(t));waiting=waiting.filter(w=>{if(!parts.has(w.text))return true;w.unsaid=true;return false})},reminders:o.reminders??true,assisted:()=>true,next:()=>examiner.steps[examiner.index]?.at??null});
   const run:LessonRun={finished:false,why:'',seconds:0,metres:0,planned:0,steps:[],said,manoeuvres:[],crossings:0,notes:[],counts:{manoeuvres:0,good:0,improve:0},findings:[],hits:[],offRoad:[],stood:[],missing:false,moveOffTicks:[]};
   const listeners=[assessor,instructor],minis=drivingView(location).junctions,onRoad=(x:number,z:number)=>surfaceAt(location,x,z)?.kind==='carriageway';
   // The assisted steering, and the lines on its way.
@@ -146,13 +146,13 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
   const follow=(p:Vec2[],route:boolean)=>{if(p.length<2)return;path=p;if(onAfter)assist=new SteeringAssist(p,LEARNER_CAR);else assist.setPath(p);const e=p.at(-1)!,b=p.at(-2)!,l=Math.hypot(e.x-b.x,e.z-b.z)||1;way=new Way([...p,{x:e.x+(e.x-b.x)/l*60,z:e.z+(e.z-b.z)/l*60}]);lines=route?linesOn(location,way):[];own=!route;onAfter=false};
   const after=new FreeDriveAssist(net,parked,LEARNER_CAR);let onAfter=false;
   const routePath=()=>follow(routeLanePath(examiner.legs,parked,minis,onRoad),true);
-  let over=false;
+  let over=false,routeS:number|null=null;
   const looks=()=>events.events.filter(e=>e.type==='observation.dwell').slice(-40).reverse().map(e=>({time:e.time,target:String(e.payload['target'])}));
   const only=o.only;
   const words={briefing:`${only?'':`${lesson.say} `}${MOVE_OFF_WORDS}`,pullUp:'That\'s the end of the lesson route. Pull up on the left at the next safe place, please.',end:'Well done. Let\'s go through how it went.'};
   const examiner:Examiner=new Examiner(net,()=>{const f={x:Math.sin(car.heading),z:-Math.cos(car.heading)};
     return {x:car.position.x,z:car.position.z,heading:car.heading,speed:Math.abs(car.speed),blocked:others().some(c=>{const dx=c.x-car.position.x,dz=c.z-car.position.z,a=dx*f.x+dz*f.z;return a>0&&a<12&&Math.abs(dx*f.z-dz*f.x)<2})}},{
-    target:lesson.length,seed,events,words,planner:(s,target,sd)=>planLesson(net,lesson,location,s,target,sd),
+    target:lesson.length,seed,events,words,toTheEnd:!!lesson.routeScore&&!lesson.goal,alone:s=>(o.reminders??true)&&s.kind==='roundabout'&&lesson.coaching.includes('roundabout'),planner:(s,target,sd)=>planLesson(net,lesson,location,s,target,sd),
     say:t=>say(t,'direction'),onComplete:()=>{over=true},onPlan:()=>{if(examiner)routePath()},
     manoeuvres:only?[only]:lesson.manoeuvres??[],...(only?{manoeuvresOnly:true}:{}),
     listener:{
@@ -255,7 +255,7 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
       if(!spot||!k||k.angle>.2||k.left>4.5)return false;
       const half=roadHalfWidth(k.road),to=spot.start+k.dir*12;
       const p=routeLanePath([{road:k.road,dir:k.dir,from:k.along,to}],parked).map(p=>{const a=sampleRoad(k.road,p.x,p.z).along,f=Math.min(1,Math.max(0,((a-spot.start)*k.dir-1)/8)),e=f*f*(3-2*f),q=pointAtAlong(k.road,a),lx=q.direction.z*k.dir,lz=-q.direction.x*k.dir,w=half-1.2;return {x:p.x+(q.x+lx*w-p.x)*e,z:p.z+(q.z+lz*w-p.z)*e}});
-      follow(p,false);glance('interior','left-door');signal('left',time+1.4);return true;
+      const from=onAfter?null:s;follow(p,false);routeS=from===null?null:from+assist.length;glance('interior','left-door');signal('left',time+1.4);return true;
     };
     if(pullIn&&!m&&!own&&!turn&&car.speed>1&&pull())pullIn=false;
     if(own&&!m){const left=assist.length-assist.progress(x,z);stopFor(left-.4,'pulling up');if(left<1.2&&car.speed<.2&&!parkedAt){parkedAt=time;signal('off',time+.3)}}
@@ -282,7 +282,7 @@ export async function driveLesson(place:Place,id:string,o:{seed?:number;mistakes
     }else phase='';
     if(!moving&&(setOff===null||time<setOff))stopFor(0,'before moving off');
     if(parkedAt&&(setOff===null||time<setOff))stopFor(0,'parked');
-    else if(parkedAt&&setOff!==null){parkedAt=0;setOff=null;routePath();signal('off',time+3)}
+    else if(parkedAt&&setOff!==null){parkedAt=0;setOff=null;routePath();if(routeS!==null)assist.placedAt(routeS);signal('off',time+3)}
     if(!moving&&setOff!==null&&time>=setOff){moving=true;setOff=null;signal('off',time+3)}
     if(!back){
       const bend=assist.brakeFor(car,car.speed);

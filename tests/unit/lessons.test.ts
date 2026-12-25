@@ -77,6 +77,9 @@ describe('the instructor',()=>{
     const examiner=new Examiner(net,()=>learner,{target:l.length,seed:1,say:t=>said.push(t),events,onComplete:()=>{},listener:instructor,
       planner:(s,target,seed)=>planLesson(net,l,goodmayes,s,target,seed)});
     examiner.reset();instructor.reset();
+    // (Parked: the careful one looks all round before moving off.)
+    if(careful)for(const target of ['left-shoulder','left-door','interior','right-door','right-shoulder'])events.emit('observation.dwell',{target});
+    instructor.fixedUpdate(1/60);
     const first=examiner.steps[0]!;
     for(const leg of examiner.legs.slice(0,2)){
       const n=Math.ceil(Math.abs(leg.to-leg.from));

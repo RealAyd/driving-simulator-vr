@@ -1127,7 +1127,7 @@ export async function boot():Promise<void>{
       signals:()=>trafficSignals?.stops??[],parked:kerbCars,
       say:text=>{examinerVoice.say(text,true);hud.setTask(text)},show:text=>hud.setTask(text),
       unsay:text=>{examinerVoice.unsay(text);if(byId('hud-task').textContent===text)hud.setTask(runtime?.examiner?.lastSaid??examiner?.lastSaid??'',false)},
-      reminders:level.reminders,pulledUp:()=>{carParked=true},assisted:()=>steeringNow()==='assist'}):null;
+      reminders:level.reminders,pulledUp:()=>{carParked=true},assisted:()=>steeringNow()==='assist',next:()=>examiner?.steps[examiner.index]?.at??null}):null;
     // The examiner tells the marking and the instructor about each direction.
     const listeners:ExaminerListener[]=[mockAssessor,instructor].filter((x):x is NonNullable<typeof x>=>!!x);
     const listener:ExaminerListener={
@@ -1152,7 +1152,8 @@ export async function boot():Promise<void>{
       // A lesson: its own route (the topic's junctions), the instructor's words, no vehicle safety questions.
       ...(lesson?{
         planner:(start,target,seed)=>planLesson(net,lesson,place,start,target,seed),
-        words:lessonWords!
+        words:lessonWords!,toTheEnd:!!lesson.routeScore&&!lesson.goal,
+        alone:s=>level.reminders&&s.kind==='roundabout'&&lesson.coaching.includes('roundabout')
       }:{tellMe:pick(TELL_ME,testSeed),showMe:pick(SHOW_ME,Math.floor(testSeed/7))}),
       askTellMe:q=>{
         hud.setTask(examiner!.lastSaid,false);
