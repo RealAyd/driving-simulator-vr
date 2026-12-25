@@ -3159,12 +3159,6 @@ export class Traffic implements SimModule{
     if(d.s!==s0||d.lat!==lat0){
       // (Straight back without tucking in, where that alone is clear.)
       if(this.intoAnother(d,wasPose)&&d.lat!==lat0){d.lat=lat0;this.place(d)}
-      // (And straight back, not along the turn it was about to make, one beside it there: its way on is chosen again.)
-      if(d.leg.road&&d.s>BACK_ROOM&&d.upcoming&&this.intoAnother(d,wasPose)){
-        const {upcoming,via,bend}=d;
-        d.upcoming=undefined;d.via=undefined;d.bend=undefined;this.place(d);
-        if(this.intoAnother(d,wasPose)){Object.assign(d,{upcoming,via,bend});this.place(d)}
-      }
       b.touching=!!this.intoAnother(d,wasPose)||this.intoTouch(car,wasPose,car.pose,learner,false);
       if(b.touching){d.s=s0;d.lat=lat0;car.pose=wasPose;b.moved=moved0}
     }
