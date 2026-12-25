@@ -1119,7 +1119,8 @@ export class DecisionRunner{
     // (Not set down by background traffic or the learner's car: started nearer only where its way there is clear, stepping
     // back towards the start of its path until it is. Put down beside one, the two met.)
     const traffic=this.scene.traffic?.()??[],from=x.path[0]!;
-    if(def.kind!=='pedestrian'&&moment.place.pause.kind==='stop'&&car.speed>DRIVING_ON){
+    // (One as fast as the car keeps up with it, and may be shown behind it on the way: Brentwood 2's van.)
+    if(def.kind!=='pedestrian'&&def.speed<CRUISE&&moment.place.pause.kind==='stop'&&car.speed>DRIVING_ON){
       const at=Math.max(0,mark-lead),p=pointAt(x.path,at),q=pointAt(x.path,at+3),stop=this.s(moment.place.pause.at),to=moment.place.when!.at;
       if(stop-s>BEHIND_FROM&&Math.hypot(to.x-moment.place.pause.at.x,to.z-moment.place.pause.at.z)<NEARER_CAR)for(let d=-NEARER_CAR;s+d<stop;d+=2){
         const a=this.assist.pointAt(s+d),b=this.assist.pointAt(s+d+3),e=this.assist.pointAt(stop-3),f=this.assist.pointAt(stop);
