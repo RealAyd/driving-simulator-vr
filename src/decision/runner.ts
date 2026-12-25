@@ -6,6 +6,7 @@ import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} 
 import {ACTION_SIGNAL} from './actions';
 import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
+import {plainGreen} from './plainGreen';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import type {Subject} from './framing';
 import {colourOf,type ColourName} from '../actors/colourNames';
@@ -1166,6 +1167,7 @@ export class DecisionRunner{
     // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
     if(pause.kind==='stop'&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
     this.clearing=0;
+    if(plainGreen(c,this.stage)){this.released=true;return}
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
     this.holdLights();
