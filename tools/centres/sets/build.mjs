@@ -135,7 +135,7 @@ for(const n of wanted){
     // (A parked van in someone's way, or the car out round it into another parked car: the van's doing.)
     const van=set.challenges.find(c=>/-meeting(-\d+)?$/.test(c.id))?.id,by=f=>van&&(/route-parked/.test(f.text)||f.check==='parked')?van:f.challenge;
     const keys=[...new Set(faults.map(f=>by(f)&&keyOf(by(f))).filter(Boolean))];
-    if(!keys.length||faults.some(f=>/does not finish/.test(f.text)))v.offers=[];
+    if(!keys.length||faults.some(f=>/does not finish|^stands \d/.test(f.text)))v.offers=[];
     out(keys,faults);
   }
   const secs=Math.round((Date.now()-start)/1000);
