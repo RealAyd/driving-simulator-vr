@@ -4,7 +4,7 @@ import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type 
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
-import {areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {backFromKerb,areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
 import {THICKNESS,gardenSteps,type HomeFront} from './frontGardens';
@@ -360,8 +360,8 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
 
   // Post boxes, benches, bins, bollards, cycle stands and poles: not in a route's ways, nor at a crossing.
   const crossings=location.crossings.flatMap(x=>{const road=location.roads.find(r=>r.id===x.roadId);return road?[pointAtAlong(road,x.along)]:[]});
-  location.items.forEach((m,i)=>{
-    const surface=surfaceAt(location,m.x,m.z),close=(p:Vec2,d:number)=>Math.abs(p.x-m.x)<d&&Math.abs(p.z-m.z)<d;
+  location.items.forEach((mapped,i)=>{
+    const m={...mapped,...backFromKerb(location,{x:mapped.x,z:mapped.z})},surface=surfaceAt(location,m.x,m.z),close=(p:Vec2,d:number)=>Math.abs(p.x-m.x)<d&&Math.abs(p.z-m.z)<d;
     if(surface?.kind==='carriageway'||inWay(m,1.2,1.4)||cleared(m,1.2)||crossings.some(p=>close(p,9))||close(location.spawn.position,5))return;
     out.items.push({kind:m.kind,x:m.x,z:m.z,y:surface?surface.height:-.02,heading:m.facingDeg*Math.PI/180});
     if(m.kind!=='bench'&&m.kind!=='cycle-stand')out.colliders.push({id:`item-${i}`,kind:'wall',position:{x:m.x,z:m.z},headingDeg:0,size:{width:.4,depth:.4,height:1},occludes:false,shape:'box'});
@@ -411,6 +411,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       const from=at,off=[...Array(160).keys()].map(k=>{const r=(Math.floor(k/16)+1)*.8,t=k%16*Math.PI/8;return {x:from.x+Math.cos(t)*r,z:from.z+Math.sin(t)*r}}).find(p=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'&&!cleared(p,CLEARED)&&!inBuilding(p,.3));
       if(off){at=off;on=surfaceAt(location,at.x,at.z)}
     }
+    at=backFromKerb(location,at);
     town.busStops.push({id:`bus-stop-${i}`,x:at.x,z:at.z,heading:f.facingDeg*Math.PI/180,y:on?on.height:0,
       traffic,out:outN,pavement:pavementWidthAt(road.r,road.s.along,side),...(f.name?{name:f.name}:{}),...(f.indicator?{indicator:f.indicator}:{}),shelter:f.shelter});
     out.colliders.push({id:`bus-stop-${i}`,kind:'wall',position:at,headingDeg:0,size:{width:.2,depth:.2,height:3.1},occludes:false,shape:'box'});
