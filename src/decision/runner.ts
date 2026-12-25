@@ -207,6 +207,9 @@ export const TO_NEXT='Driving to the next scenario.',BACK_TO_CENTRE='Driving bac
 const ANNOUNCE_AFTER=150;
 /** A line this much nearer a junction than where the car would be held for traffic on it (metres) is still short of it. */
 const LINE_NEARER=3;
+/** Braking hard for lights that have just changed, the car runs on this much further than it means to (metres): it comes up the
+ * last of the way at a creep. */
+const BRAKING_LATE=.5;
 /** At red lights the car stops this far behind the middle of the line (metres): with the paint, as at any line (stopLines.ts). */
 const RED_BEHIND=.6;
 /** Stopped at red lights with no one crossing, they change after this long (seconds). */
@@ -523,16 +526,21 @@ export class DecisionRunner{
       for(let d=0;d<=60;d+=1.5){
         const p=ahead(d);
         if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)>2.5)continue;
-        const q=ahead(d+1);
-        if(Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))<.8)continue;
         // (The line itself, not the first point near it: the car stood up to 2.5 m further back than it needed to, and short of
-        // where a question at the line is asked.)
-        let line=d;while(line<d+3.5&&Math.hypot(ahead(line+.1).x-st.lane.x,ahead(line+.1).z-st.lane.z)<Math.hypot(ahead(line).x-st.lane.x,ahead(line).z-st.lane.z))line+=.1;
+        // where a question at the line is asked. And the way's direction there: judged a little before it, on a bend, the lights
+        // were not taken for the car's until too late to stop gently.)
+        const over=(k:number)=>{const g=ahead(k);return (g.x-st.lane.x)*Math.sin(st.heading)-(g.z-st.lane.z)*Math.cos(st.heading)>=0};
+        let line=d;while(line<d+3.5&&!over(line))line+=.1;
+        const e=ahead(line-1),f=ahead(line),l=Math.hypot(f.x-e.x,f.z-e.z)||1;
+        if(((f.x-e.x)*Math.sin(st.heading)-(f.z-e.z)*Math.cos(st.heading))/l<.8)continue;
+        // (Come to at a slant, one front corner is there before its middle.)
+        const slant=Math.abs((f.x-e.x)*Math.cos(st.heading)+(f.z-e.z)*Math.sin(st.heading))/l;
+        line-=slant*HALF_WIDTH;
         const room=line-HALF_LENGTH-RED_BEHIND;
         // (At amber, decided once as it changes: on through if too close to stop then, otherwise stopped for, braking
         // gently; not stopping for it first, then too close to stop later, on into the red.)
         if(st.state==='amber'&&!this.amberGo.has(st.id))this.amberGo.set(st.id,room<car.speed*car.speed/6+1);
-        if(!(st.state==='amber'&&this.amberGo.get(st.id)))v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,room)),'lights');
+        if(!(st.state==='amber'&&this.amberGo.get(st.id)))v=lim(v,Math.max(Math.sqrt(2*BRAKING*Math.max(0,room-BRAKING_LATE)),Math.min(room,BRAKING_LATE)),'lights');
         break;
       }
     }
