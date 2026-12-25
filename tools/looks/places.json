@@ -1,0 +1,10 @@
+[
+ {"name":"shops","title":"Shopping street","route":"northallerton-1","challenge":5,"seconds":4},
+ {"name":"homes","title":"Street of homes","route":"heckmondwike-1","challenge":1,"seconds":14},
+ {"name":"dual","title":"Dual carriageway","route":"norris-green-liverpool-1","challenge":2,"seconds":14},
+ {"name":"roundabout","title":"Big roundabout","route":"chelmsford-4","challenge":4,"seconds":4},
+ {"name":"village","title":"Village","route":"callander-1","challenge":1,"seconds":4},
+ {"name":"industrial","title":"Industrial estate","route":"omagh-1","challenge":4,"seconds":14},
+ {"name":"coast","title":"Coast road","route":"eastbourne-1","challenge":2,"seconds":4},
+ {"name":"trees","title":"Street with trees","route":"tolworth-london-1","challenge":4,"seconds":4}
+]

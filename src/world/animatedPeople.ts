@@ -114,7 +114,7 @@ export class AnimatedPeople{
   static async load(scene:Scene,pick:()=>number=Math.random):Promise<AnimatedPeople|null>{
     const some=(all:readonly string[],n:number)=>all.map(url=>({url,k:pick()})).sort((a,b)=>a.k-b.k).slice(0,n).map(x=>x.url);
     const urls=[...some(PERSON_MODELS,ANIMATED_AT_ONCE-CHILDREN_AT_ONCE),...some(CHILD_MODELS,CHILDREN_AT_ONCE)];
-    const containers=await Promise.all(urls.map(url=>loadModel(scene,url)));
+    const containers=await Promise.all(urls.map(url=>loadModel(scene,url,undefined,{person:true})));
     return containers.some(c=>c)?new AnimatedPeople(scene,containers,CHILDREN_AT_ONCE,urls):null;
   }
 
