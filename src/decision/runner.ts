@@ -454,7 +454,9 @@ export class DecisionRunner{
         if(Math.hypot(p.x-q.x,p.z-q.z)>=2.2)continue;
         // (Someone crossing beyond where the car is to stop: it goes up to there. Stood further back for them, the question never came,
         // as they were held back until the car was at its line: Upton 2, Arrowe Park Road.)
-        const upTo=stop!==null&&a.kind==='pedestrian'&&s+d>stop+HALF_LENGTH+WALKER_CLEAR?Math.max(d-FOLLOW,stop-s):d-FOLLOW;
+        // (Measured to them, not to where the way first comes near them: Tottenham 2, the A10 crossing.)
+        let them=d;while(Math.hypot(ahead(them+.5).x-q.x,ahead(them+.5).z-q.z)<Math.hypot(ahead(them).x-q.x,ahead(them).z-q.z))them+=.5;
+        const upTo=stop!==null&&a.kind==='pedestrian'&&s+them>stop+HALF_LENGTH+WALKER_CLEAR?Math.max(d-FOLLOW,stop-s):d-FOLLOW;
         v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,upTo)),'road user');break;
       }
     }
