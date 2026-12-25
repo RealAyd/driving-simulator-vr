@@ -1,9 +1,9 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
-import {decisionPath,routeBlocks} from '../../src/decision/plan';
+import {decisionPath,routeBlocks,shifted} from '../../src/decision/plan';
 import {placeRoutePoints} from '../../src/decision/routePoints';
 import {AUTHORED_ROUTES} from '../../src/decision/routes';
-import {Way,linesOn,onWalk,openingAfter,shortOf,withStops} from '../../src/decision/stopLines';
+import {Way,behind,lineFor,linesOn,onWalk,openingAfter,shortOf,withStops} from '../../src/decision/stopLines';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {settleSpawn} from '../../src/world/settleSpawn';
@@ -33,6 +33,21 @@ describe('where the learner waits',()=>{
     const {place,way,s}=await at('hendon-london-2','gpw-roundabout');
     expect(onWalk(way,linesOn(place,way),s,false)).toBeNull();
   },60_000);
+  it('at the line before the corner, not one round it that the front is level with (Goodmayes 1)',async()=>{
+    const {place,way,s}=await at('goodmayes-london-1','goodmayes-lights'),line=lineFor(way,linesOn(place,way),s)!;
+    expect(line.s-s).toBeLessThan(4);expect(line.line.id).toBe('signals-4-0');
+  },60_000);
+  it('at the give way line that only the front goes over, turning sharp left (Bradford Thornbury 1)',async()=>{
+    const {place,way,s}=await at('bradford-thornbury-1','dick-lane-left'),line=lineFor(way,linesOn(place,way),s)!;
+    expect(line.line.kind).toBe('give-way');expect(behind(way,s,line.line)).toBeCloseTo(.5,1);
+  },60_000);
+});
+
+describe('the way moved over by hand',()=>{
+  it('eases in and out over the length it says (Morden 1, the gap in the island)',()=>{
+    const path=Array.from({length:101},(_,i)=>({x:i,z:0})),moved=(ease?:number)=>shifted(path,[{from:path[45]!,to:path[55]!,left:-1,...ease?{ease}:{}}]).filter(p=>Math.abs(p.z)>.001).map(p=>p.x);
+    expect([moved(5)[0],moved(5).at(-1)]).toEqual([41,59]);expect([moved()[0],moved().at(-1)]).toEqual([32,68]);
+  });
 });
 
 describe('the lights where the learner waits',()=>{
