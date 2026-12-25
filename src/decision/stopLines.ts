@@ -53,10 +53,10 @@ const TWO_ROWS=.65,STOP_LINE=.3,SOLID=.15,ONE_ROW=.1;
 
 /** The line of its lights is this far before a crossing at most (metres). */
 const LINE_BEFORE=13;
-const known=new WeakMap<Location,RoadLine[]>();
+const known=new WeakMap<Location['roads'],RoadLine[]>();
 /** Every line painted across a lane of the place's roads. */
 export function roadLines(place:Location):RoadLine[]{
-  const had=known.get(place);
+  const had=known.get(place.roads);
   if(had)return had;
   const out:RoadLine[]=[],roads=new Map(place.roads.map(r=>[r.id,r]));
   const put=(id:string,kind:LineKind,road:Road,along:number,way:1|-1,edge:number,more:Pick<RoadLine,'walk'|'mapped'>={})=>{
@@ -87,7 +87,7 @@ export function roadLines(place:Location):RoadLine[]{
     const half=roadHalfWidth(w.road),d=w.direction;
     out.push({id:`${j.id}-${w.road.id}`,kind:'mini',at:{x:w.x-d.x*TWO_ROWS,z:w.z-d.z*TWO_ROWS},dir:d,from:w.road.oneway?-half:0,to:half});
   }
-  known.set(place,out);
+  known.set(place.roads,out);
   return out;
 }
 
