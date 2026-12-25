@@ -3642,7 +3642,7 @@ export async function boot():Promise<void>{
   };
   /** A decision route chosen: its scene is built and shown, ready to start. */
   const openDecision=async(set:SetEntry):Promise<DecisionRoute|null>=>{
-    decisionAsked=null;
+    decisionAsked=null;startFrom=0;
     // (The set comes beside its scene, not before it; if either does not, the map's own message says so.)
     const fetched=sets.route(set);
     const stage=fetched.then(route=>({actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}));
