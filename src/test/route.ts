@@ -51,8 +51,9 @@ export interface PlanOptions{
   prefer?:(j:JunctionChoice)=>number;
   /** Into a street again rather than end the route short (a mock test in a small area). */
   again?:boolean;
-  /** Not round a hairpin made of turnings one straight after another (a route worked out afresh; the scenario sets' own ways are given). */
-  noHairpins?:boolean;
+  /** Whether the car gets round a sharp turn, or two one just after the other, by these legs: asked where the way turns back on itself
+   * (a route worked out afresh; the scenario sets' own ways are given). */
+  canTurn?:(legs:readonly RouteLeg[])=>boolean;
 }
 export interface Route{steps:RouteStep[];legs:RouteLeg[];length:number}
 
@@ -72,9 +73,9 @@ const LEADS_ON=800;
 const MIN_ONWARD=200;
 /** A street turned into is not turned into again until this many others have been (no circling one block). */
 const RECENT=3;
-/** A junction this near the last one is one with it to the car (metres); and the two together may turn it no more than this
- * (radians, 150 degrees). */
-const ONE_AFTER=9,HAIRPIN=2.6;
+/** A junction this near the last one is one with it to the car (metres). Turned by more than this over the two, or by one sharp turn
+ * (radians; 150 and 112 degrees), whether it gets round is looked into. */
+const ONE_AFTER=16,HAIRPIN=2.6,SHARP=1.95;
 /** A road square across the car's way counts as this much further off (metres): locate, `along`. */
 const ASKEW=6;
 /** Driving a start leaves before the first junction (metres). */
@@ -225,13 +226,18 @@ export class RoadNetwork{
       /** How far the way has turned over the last junctions, each straight after the one before (radians). */
       let swing=0;
       while(distance<target&&steps.length<80){
-        // (Not round two or three turnings one after another that bring it back the way it came: each is one a car can make, but
-        // together they are a hairpin, round the island of a split mouth. Bletchley, Rickley Lane.)
-        const from=pos,swung=(d:Decision,o:Option)=>(Math.abs(d.along-from.along)<ONE_AFTER?swing:0)+o.angle;
+        // (Not where it cannot get round: a sharp turn between narrow kerbs, or two turnings one after another that bring it back the way
+        // it came, round the island of a split mouth. Bletchley, Rickley Lane.)
+        const from=pos,soon=(d:Decision)=>Math.abs(d.along-from.along)<ONE_AFTER,swung=(d:Decision,o:Option)=>(soon(d)?swing:0)+o.angle;
+        const round=(d:Decision,o:Option)=>{
+          if(Math.abs(swung(d,o))<=HAIRPIN&&Math.abs(o.angle)<=SHARP)return true;
+          const before=soon(d)?legs.at(-1):undefined,here={road:from.road,dir:from.dir,from:from.along,to:d.along};
+          return options.canTurn!([...before?[before]:[],here,{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
+        };
         const ds=this.decisions(pos).map(d=>{
-          if(!options.noHairpins||d.roundabout||d.options.every(o=>Math.abs(swung(d,o))<=HAIRPIN))return d;
-          const left=d.options.filter(o=>Math.abs(swung(d,o))<=HAIRPIN);
-          return {...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null};
+          if(!options.canTurn||d.roundabout)return d;
+          const left=d.options.filter(o=>round(d,o));
+          return left.length===d.options.length?d:{...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null};
         }).filter(d=>d.kind==='end'||d.options.length>0);
         // A road that ends in a dead end (the edge of the area): the last side road off it is the way on.
         const end=ds.at(-1),deadEnd=!!end&&end.kind==='end'&&!end.options.some(o=>this.leadsOn(o));

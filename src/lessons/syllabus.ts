@@ -1,6 +1,7 @@
 import type {ManoeuvreKind} from '../test/manoeuvres';
 import type {Location,Road} from '../contracts';
-import type {JunctionChoice,RoadNetwork,RoadPos,Route} from '../test/route';
+import type {JunctionChoice,RoadNetwork,RoadPos,Route,RouteLeg} from '../test/route';
+import {canTurn} from '../test/canTurn';
 
 /**
  * Driving lessons: one topic each, in the order a learner usually meets them, taught to the UK standard (The
@@ -212,5 +213,5 @@ export function planLesson(net:RoadNetwork,lesson:Lesson,location:Location,start
     }
   }
   const score=(r:Route)=>r.steps.reduce((n,st)=>n+lesson.score(st),0)+(lesson.routeScore?.(r,location)??0);
-  return net.planFor(start,target,seed,score,forced.length?6:20,{...(forced.length?{forced}:{noHairpins:true}),prefer:lesson.score});
+  return net.planFor(start,target,seed,score,forced.length?6:20,{...(forced.length?{forced}:{canTurn:(legs:readonly RouteLeg[])=>canTurn(net,legs)}),prefer:lesson.score});
 }

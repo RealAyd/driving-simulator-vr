@@ -2,6 +2,7 @@ import type {EventSink,Seconds,SimModule} from '../contracts';
 import {RoadNetwork,type RoadPos,type Route,type RouteLeg,type RouteStep} from './route';
 import {stopPlace} from './pullUp';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
+import {canTurn} from './canTurn';
 import {standsAtLine} from '../assessment/giveWayLines';
 import {isTellMeAnswer,type ShowMeQuestion,type TellMeQuestion} from './vehicleChecks';
 import {Manoeuvre,isBayPark,type ManoeuvreFault,type ManoeuvreInput,type ManoeuvreKind} from './manoeuvres';
@@ -40,7 +41,7 @@ const TRIES=24,GOOD=.9;
 const SECOND=.4,MORE=-.5,PIECE=10;
 /** After the last direction the road carries on at least this far with no turn (metres): room to be asked to pull up, and to do it.
  * Without it a route counts this much less; so far on the way is planned. */
-const PULL_UP_ROOM=190,NO_ROOM=400,ONWARD=320;
+const PULL_UP_ROOM=175,NO_ROOM=400,ONWARD=320;
 
 /**
  * A mock test's way: the longest of several with the least driven again, ending where there is road enough to pull up. Preview and
@@ -50,7 +51,7 @@ export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number):
   let best:Route|null=null,most=-Infinity;
   for(let k=0;k<TRIES;k++){
     // (The usual mix first, no street again: in most towns that is a whole test.)
-    const {route,score}=ended(net,net.plan(pos,length+NO_ROOM,seed+k*7919,{noHairpins:true,...(k<4?{}:{again:true})}));
+    const {route,score}=ended(net,net.plan(pos,length+NO_ROOM,seed+k*7919,{canTurn:legs=>canTurn(net,legs),...(k<4?{}:{again:true})}));
     if(score>most){best=route;most=score}
     if(most>=length*GOOD)break;
   }
@@ -74,16 +75,17 @@ function ended(net:RoadNetwork,route:Route):{route:Route;score:number}{
     if(leg<0||!next)return;
     const legs=onward(net,{road:next.road,dir:next.dir,along:next.from});
     let room=0;
-    for(const [k,l] of legs.entries()){if(k>0&&turned(legs[k-1]!,l)>.6)break;room+=Math.abs(l.to-l.from)}
+    for(const l of legs)room+=Math.abs(l.to-l.from);
     const score=worth[leg]!-(room<PULL_UP_ROOM?NO_ROOM:0);
     if(score>best.score)best={route:{steps:route.steps.slice(0,i+1),legs:[...route.legs.slice(0,leg+1),...legs],length:s.distance},score};
   });
   return best;
 }
-/** On along the road, short of its end where it leads nowhere (the barrier at the edge of the area, a hedge). */
+/** On along the road, short of its end where it leads nowhere (the barrier at the edge of the area, a hedge), and short of where it
+ * turns: nobody is told of a turn after the last direction. */
 function onward(net:RoadNetwork,pos:RoadPos):RouteLeg[]{
-  const {legs,ends}=net.wayAhead(pos,null,ONWARD),last=legs.at(-1);
-  return !ends||!last?legs:[...legs.slice(0,-1),{...last,to:last.to-last.dir*Math.min(SHORT_OF_END,Math.abs(last.to-last.from)/2)}];
+  const {legs,ends}=net.wayAhead(pos,null,ONWARD),turn=legs.findIndex((l,i)=>i>0&&turned(legs[i-1]!,l)>.6),on=turn<0?legs:legs.slice(0,turn),last=on.at(-1);
+  return turn<0&&!ends||!last?on:[...on.slice(0,-1),{...last,to:last.to-last.dir*Math.min(SHORT_OF_END,Math.abs(last.to-last.from)/2)}];
 }
 const SHORT_OF_END=14;
 /** How much the way turns from one leg to the next (radians). */
