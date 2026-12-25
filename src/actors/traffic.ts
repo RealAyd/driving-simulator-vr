@@ -250,6 +250,8 @@ const BUS_ON=[[2.8,1.1],[-2.8,1.1],[5.6,.7],[-5.6,.7],[0,1]] as const;
 const BUS_OVER=[0,-.3,.3,-.6,.6,-.9,-1.2,-1.5] as const;
 /** A bus moving over looks at others this near (metres), and does not move over at one. */
 const BUS_LOOKS=20;
+/** How far a bus moves aside in a step from one its back swings at (metres). */
+const BUS_AWAY=.03;
 /** Room between a bus and a bollard's middle (metres). */
 const BOLLARD_BY=.3;
 /** A touch that a bus is out of again this much further on (metres) is a graze. */
@@ -2538,10 +2540,11 @@ export class Traffic implements SimModule{
       // if that brought it into touch after all (the check above looks along this leg only).
       let into=this.intoAnother(d,wasPose);
       // (Side by side with one coming by on a narrow street: on without moving over, or over without going on, where one
-      // of the two alone keeps clear of it.)
+      // of the two alone keeps clear of it. A bus, straightening up, also on and a little away: its back swung out at a cyclist
+      // beside it, and the two stood for good. Atherton 2, Mealhouse Lane.)
       if(into&&d.leg===was.leg){
         const s=d.s,lat=d.lat;
-        for(const [a,b] of [[s,lat0],[was.s,lat]] as const){
+        for(const [a,b] of [[s,lat0],...(car.kind==='bus'?[[s,lat0+BUS_AWAY],[s,lat0-BUS_AWAY]] as const:[]),[was.s,lat]] as const){
           if(a===s&&b===lat)continue;
           d.s=a;d.lat=b;this.place(d);
           if(!this.intoAnother(d,wasPose)){if(a!==s){car.speed=0;d.why=why=`blocked by ${into}`}into=null;break}
