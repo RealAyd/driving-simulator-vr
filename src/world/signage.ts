@@ -102,7 +102,7 @@ const KEEP_LEFT=.45,KEEP_LEFT_BOTTOM=.75,BOLLARD=.2;
 /** Chevrons on a roundabout's island (diagram 515): the board's height and its lower edge above the island. */
 const CHEVRON_HEIGHT=.6,CHEVRON_BOTTOM=.5;
 /** Its posts stand this far in from the island's kerb (metres): a car round the edge has its corners over it. */
-const CHEVRON_ROOM=.5;
+const CHEVRON_ROOM=.65;
 /** Petrol station canopy: the depth of its edge fascia, and where the pump islands stand (share of its length out
  * from the middle; metres either side of the centre line). */
 export const CANOPY_FASCIA=.9,PUMP_ALONG=.32,PUMP_APART=1;

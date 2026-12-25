@@ -786,7 +786,8 @@ export async function boot():Promise<void>{
   vehicle=new VehicleController(spawn,controls,{
     surfaceHeightAt:(x,z)=>surfaceAt(place,x,z)?.height??null,
     groundHeight:0,
-    surfaceKindAt:(x,z)=>surfaceAt(place,x,z)?.kind??'none'
+    // (Up on a roundabout's island is off the road.)
+    surfaceKindAt:(x,z)=>{const kind=surfaceAt(place,x,z)?.kind;return kind&&kind!=='island'?kind:'none'}
   },new CompositeCollisions({firstCollision:(pose,w,l)=>staticObstacles.firstCollision(pose,w,l)},dynamicFootprints),events);
 
   // ---- Cockpit, mirrors, camera ----

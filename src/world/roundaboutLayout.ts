@@ -1,6 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry';
-import {toLine} from './roadParts';
+import {layIslands,offRing,ringIslands} from './roundaboutIslands';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 
 /**
@@ -15,7 +15,9 @@ export interface Island{id:string;centre:Vec2;
   outline:Vec2[];
   /** The ring's carriageway half-width (where it is narrowest), and the road height. */
   half:number;y:number;
-  ring:Ring}
+  ring:Ring;
+  /** Roads through its middle. */
+  through:ReadonlySet<Road>}
 
 export interface Splitter{id:string;road:Road;
   /** Along the road at the ring's edge (where the nose is) and at its far end (the tail, where it narrows to nothing). */
@@ -35,49 +37,21 @@ const length=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.
 /** A splitter's length, and the most it narrows each lane to (a car's half-width and a margin from the lane's middle). */
 const SPLITTER_LENGTH=14,LANE_KEEP=.9+.35;
 /** A bollard at an island's nose stands at least this far from every carriageway (metres). */
-const NOSE_ROOM=.4;
+const NOSE_ROOM=.6;
 
-/** The island's edge this often at most (metres along the ring's centreline). */
-const EDGE_STEP=2;
-/** How far `p` is from the ring's carriageway (metres; less than nothing on it), as wide as it is there. */
-const offRing=(ring:Ring,p:Vec2)=>Math.min(...[...ring.roads].map(r=>toLine(p,r.centreline,false)-roadHalfWidth(r)));
 /** Whether `p` is out past the ring's carriageway (its outer edge, and a little more). */
 const past=(ring:Ring,p:Vec2)=>offRing(ring,p)>.3&&!insidePolygon(p,ring.line);
 
-/**
- * The inner edge of the ring's carriageway: from each place on its centreline towards the middle, as far as the whole
- * of the carriageway reaches, as wide as it is there. (By half its width only, as it was, the island lay over the road
- * wherever the map draws the ring with long straight pieces or it is not round.)
- * Of a long or bent ring, whose middle does not see all of it: straight in from each place on its centreline (the right,
- * going round clockwise), where that is clear of the rest of it.
- */
-function islandEdge(ring:Ring,half:number):Vec2[]{
-  const {line,position:c}=ring,long=Math.max(...line.map(p=>Math.abs(Math.hypot(p.x-c.x,p.z-c.z)-ring.radius)))>ring.radius*.35;
-  const out=line.flatMap((p,i)=>{
-    const q=line[(i+1)%line.length]!,l=Math.hypot(q.x-p.x,q.z-p.z)||1,n=Math.max(1,Math.ceil(l/EDGE_STEP));
-    return Array.from({length:n},(_,k)=>{
-      const t=(k+(long?.5:0))/n,o={x:p.x+(q.x-p.x)*t,z:p.z+(q.z-p.z)*t},d=Math.hypot(o.x-c.x,o.z-c.z)||1;
-      const u=long?{x:-(q.z-p.z)/l,z:(q.x-p.x)/l}:{x:(c.x-o.x)/d,z:(c.z-o.z)/d};
-      if(long){const s=-offRing(ring,o)+.02;return {x:o.x+u.x*s,z:o.z+u.z*s}}
-      // (Walking in: as far again as is still wanting to be clear of it all.)
-      let s=half;
-      for(let m=0;m<12&&s<d;m++){const off=offRing(ring,{x:o.x+u.x*s,z:o.z+u.z*s});if(off>-.01)break;s-=off}
-      return {x:o.x+u.x*Math.min(s,d),z:o.z+u.z*Math.min(s,d)};
-    });
-  });
-  return long?out.filter(p=>insidePolygon(p,line)&&offRing(ring,p)>-.01):out;
-}
 const cache=new WeakMap<Location,RoundaboutLayout>();
 
 export function layoutRoundabouts(location:Location):RoundaboutLayout{
   const known=cache.get(location);
   if(known)return known;
   const out:RoundaboutLayout={islands:[],splitters:[],bollards:[]};
-  roundaboutRings(location).forEach((ring,i)=>{
-    const c=ring.position,half=Math.min(...[...ring.roads].map(roadHalfWidth)),y=[...ring.roads][0]!.surfaceHeight;
-    // The island: all that is inside the ring's carriageway.
-    const outline=ring.radius-half>=1.5?islandEdge(ring,half):[];
-    if(ring.radius-half>=1.5)out.islands.push({id:`island-${i}`,centre:c,outline,half,y,ring});
+  const rings=roundaboutRings(location),islands=ringIslands(location).length?ringIslands(location):layIslands(location,rings);
+  rings.forEach((ring,i)=>{
+    const c=ring.position,y=[...ring.roads][0]!.surfaceHeight,island=islands.find(x=>x.ring===ring);
+    if(island)out.islands.push({id:`island-${i}`,centre:c,outline:island.outline,half:island.half,y,ring,through:island.through});
     // Splitters on two-way roads meeting the ring wide enough for one between their lanes.
     for(const road of location.roads){
       if(road.oneway||ring.roads.has(road)||road.splitter==='none')continue;
@@ -117,7 +91,7 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
       // side the island is on, driving on the left) is wide enough for a bollard.
       const aways=oneway.filter(r=>r!==into&&meetsRing(ring,r.centreline[0]!));
       let nose:{at:Vec2;travel:Vec2}|null=null;
-      for(let back=edge+1;back<=Math.min(L-1,edge+17)&&!nose;back+=.5){
+      for(let back=edge+1;back<=Math.min(L-1,edge+20)&&!nose;back+=.5){
         const a=pointAtAlong(into,L-back),travel=a.direction,lx=travel.z,lz=-travel.x;
         for(const away of aways){
           let q:Vec2|null=null,qd=Infinity;
@@ -127,7 +101,7 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
           }
           if(!q||qd>18||(q.x-a.x)*lx+(q.z-a.z)*lz>=0)continue;
           const gap=qd-(roadHalfWidth(into)+roadHalfWidth(away));
-          if(gap<1.2)continue;
+          if(gap<2*NOSE_ROOM+.05)continue;
           const k=roadHalfWidth(into)+gap/2,at={x:a.x+(q.x-a.x)/qd*k,z:a.z+(q.z-a.z)/qd*k};
           // (On the island: where the way out is that of another arm, what lies between the two is the ring itself, or a third road.
           // Nor where the kerb's curve at a corner takes the road over it.)

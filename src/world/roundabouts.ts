@@ -4,6 +4,7 @@ import {makeRingLanes,setRingLanes} from './roundaboutLanes';
 import {joinsJunction} from './miniRoundabout';
 import {toLine} from './roadParts';
 import {kerbsAsIn} from './kerbCorners';
+import {layIslands} from './roundaboutIslands';
 import {cutPassingRoads} from './passingRoads';
 import {ROUNDABOUT_WAYS,STREET_WAYS,isWay} from './mapRoundabouts';
 
@@ -143,6 +144,7 @@ export function prepareRoundabouts(location:Location):void{
   const islands=rings.map(g=>[...g.roads].flatMap(r=>r.centreline));
   location.buildings=location.buildings.filter(b=>b.source!=='approximate'&&b.use!=='residential'||!islands.some(line=>b.footprint.some(p=>insidePolygon(p,line))));
   cutPassingRoads(location,rings);
+  layIslands(location,rings);
 }
 
 const views=new WeakMap<Location,Location>();

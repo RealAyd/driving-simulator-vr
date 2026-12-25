@@ -146,10 +146,11 @@ describe('small roundabouts, and roads through big ones',()=>{
     for(const id of ['farnborough-route-1','middlesbrough-route-1']){
     const l=await place(id),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
     for(const i of islands){
-      const {patches}=ground.island(i.outline,i.centre,i.y,.12);
+      const {patches}=ground.island(i,.12);
       expect(patches.length,i.id).toBeGreaterThan(0);
       // Places all over the roads, a little in from their edges and ends.
-      for(const r of l.roads)for(let s=1;s<r.centreline.length;s++){
+      // (A road that only comes to the ring stops at the island's kerb, below.)
+      for(const r of l.roads)if(!i.ring.roads.has(r)&&!i.through.has(r))continue;else for(let s=1;s<r.centreline.length;s++){
         const a=r.centreline[s-1]!,b=r.centreline[s]!,len=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/len,z:(b.z-a.z)/len},half=roadHalfWidth(r)-.2;
         if(Math.hypot(a.x-i.centre.x,a.z-i.centre.z)>i.ring.reach+len+10)continue;
         for(let t=.2;t<len-.1;t+=.7)for(let off=-half;off<=half;off+=half/5){
@@ -164,6 +165,23 @@ describe('small roundabouts, and roads through big ones',()=>{
     // (Its outline alone would lie on the road.)
     expect(over).toBeGreaterThan(20);
   });
+  it('a roundabout\'s island is known all over, but where a road goes through it, and is drawn as it is known (Elgin, Farnborough, Middlesbrough)',async()=>{
+    for(const id of ['elgin-route-1','farnborough-route-1','middlesbrough-route-1']){
+      const l=await place(id),ground=new RoadGround(l),{islands}=layoutRoundabouts(l),on:string[]=[];
+      if(id==='middlesbrough-route-1')expect(islands.some(i=>i.through.size>0)).toBe(true);
+      const roads=l.roads.filter(r=>islands.some(i=>r.centreline.some(p=>Math.hypot(p.x-i.centre.x,p.z-i.centre.z)<i.ring.reach+5)));
+      const tarmac=roads.flatMap(r=>ground.of(r).patches.filter(p=>p.part==='tarmac'));
+      for(const i of islands){
+        const grass=ground.island(i,.12).patches;
+        for(const q of i.outline)for(const k of [.3,.6,.9]){
+          const p={x:i.centre.x+(q.x-i.centre.x)*k+.013,z:i.centre.z+(q.z-i.centre.z)*k+.007},road=[...i.through].some(r=>sampleRoad(r,p.x,p.z).distance<=roadHalfWidth(r));
+          if(surfaceAt(l,p.x,p.z)?.kind!==(road?'carriageway':'island'))on.push(`known ${i.id} ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
+          if(tarmac.some(s=>insidePolygon(p,s.ring))!==road||grass.some(s=>insidePolygon(p,s.ring))===road)on.push(`drawn ${i.id} ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
+        }
+      }
+      expect(on,id).toEqual([]);
+    }
+  },30_000);
   it('no pavement of a road that comes to a roundabout runs on across its island (Elgin)',async()=>{
     const l=await place('elgin-route-1'),ground=new RoadGround(l),{islands}=layoutRoundabouts(l);
     const paved=l.roads.flatMap(r=>ground.of(r).patches.filter(p=>p.part==='pavement'));
