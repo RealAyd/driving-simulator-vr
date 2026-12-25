@@ -806,3 +806,17 @@ describe('grass, lone trees and kerbs, on real places',()=>{
     expect(over.length/kerbs.length).toBeLessThan(.01);
   });
 });
+
+it('a front of several bays does not show the same picture in panes next to each other (Luton, Brentwood)',()=>{
+  const t=drawn(place([{id:'long-shop',use:'shop',name:'Corner Convenience Store',business:'convenience',levels:1,height:4,footprint:box(0,28,-19,-7)}]))[0]!,front=t.walls.find(w=>w.shopfront)!;
+  expect(front).toBeTruthy();
+  const g=buildingGeometry(t).detail,r=REGIONS.shelves,lo=Math.min(r.u0,r.u1)-1e-6,hi=Math.max(r.u0,r.u1)+1e-6,vlo=Math.min(r.v0,r.v1)-1e-6,vhi=Math.max(r.v0,r.v1)+1e-6,panes:Array<{x:number;looks:string}>=[];
+  for(let k=0;k+3<g.positions.length/3;k+=4){
+    const at=[0,1,2,3].map(n=>({x:g.positions[(k+n)*3]!,z:g.positions[(k+n)*3+2]!,u:g.uvs[(k+n)*2]!,v:g.uvs[(k+n)*2+1]!}));
+    if(at.every(p=>Math.abs(p.z+7)<.3&&p.u>=lo&&p.u<=hi&&p.v>=vlo&&p.v<=vhi)&&Math.abs(at[0]!.v-at[2]!.v)>1e-4&&Math.abs(at[0]!.u-at[1]!.u)>1e-4)panes.push({x:(at[0]!.x+at[1]!.x)/2,looks:`${at[0]!.u.toFixed(4)}>${at[1]!.u.toFixed(4)}`});
+  }
+  panes.sort((a,b)=>a.x-b.x);
+  expect(panes.length).toBeGreaterThanOrEqual(8);
+  for(let i=1;i<panes.length;i++)expect(panes[i]!.looks,`pane ${i}`).not.toBe(panes[i-1]!.looks);
+  expect(new Set(panes.map(p=>p.looks)).size).toBeGreaterThanOrEqual(3);
+});
