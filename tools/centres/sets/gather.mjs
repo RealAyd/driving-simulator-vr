@@ -17,4 +17,4 @@ for(const f of fs.existsSync(DIR)?fs.readdirSync(DIR):[]){
 if(added)fs.writeFileSync(KERB,`{\n${Object.keys(kerb).sort().map(s=>` ${JSON.stringify(s)}:${JSON.stringify(kerb[s])}`).join(',\n')}\n}\n`);
 console.log(`${centres} centres, ${sets} sets; ${added} parked cars taken out`);
 run('tools/routes/sets.mjs');
-if(!process.argv.includes('--quick'))for(const a of [['tools/centres/pull_up_junctions.mjs'],['tools/centres/first_exits.mjs'],['tools/centres/on_foot.mjs'],['tools/centres/still_crossing.mjs'],['tools/routes/sets.mjs'],['tools/centres/check_route.mjs','--all','--json','src/decision/routeEvidence.json'],['tools/centres/centre_routes.mjs']])run(...a);
+if(!process.argv.includes('--quick'))for(const a of [['tools/centres/pull_up_junctions.mjs'],['tools/centres/first_exits.mjs'],['tools/centres/on_foot.mjs'],['tools/centres/still_crossing.mjs'],['tools/routes/sets.mjs'],['tools/centres/check_route.mjs','--all','--json','src/decision/routeEvidence.json'],['tools/centres/centre_routes.mjs','--new']])run(...a);
