@@ -4,7 +4,7 @@ import {insidePolygon} from '../world/roadGeometry';
 import {itemId,lampId,treeId} from '../world/leaveOut';
 import type {SignPlan} from '../world/signage';
 import type {StreetLayout} from '../world/streetscape';
-import {kindOf,woodOf} from '../world/trees';
+import {kindOf,loneTrees,woodOf} from '../world/trees';
 
 /**
  * The picture at a question, from outside the learner's car: the car, the road user the question is about and the
@@ -60,6 +60,8 @@ const LID=.2;
 /** What a place has that can stand between the camera and a road user: buildings, trees, lamp posts and poles, and
  * (given them) its signs and name plates with their posts, and bus shelters. */
 export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<SignPlan,'panels'|'shelters'>|null):Tall[]{
+  // (In the order they are planted, main.ts: the map's own, then those of a wood too small to be one.)
+  const lone=loneTrees(place.woods??[]),trees=[...(layout?.trees??[]),...lone.trees];
   return [
     ...[...place.blocks,...(layout?.colliders??[])].filter(b=>b.kind==='building').map(b=>({x:b.position.x,z:b.position.z,halfWidth:b.size.width/2,halfDepth:b.size.depth/2,heading:degToRad(b.headingDeg),height:b.size.height,from:0})),
     // (A building in the town is walls as high as its eaves: the roof on them, and the stacks on that, hide as much.)
@@ -73,13 +75,13 @@ export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<S
       return {x,z,halfWidth:(x1-x0)/2,halfDepth:(z1-z0)/2,heading:0,height:b.y+b.height,from:b.y+b.height-LID,ring:b.ring.map(p=>({x:p.x-x,z:p.z-z}))};
     }),
     // (A conifer is widest near the ground, its lowest branches a tenth of the way up.)
-    ...(layout?.trees??[]).map((t,i)=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35),leaves:true,out:treeId(i)}}),
+    ...trees.map((t,i)=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35),leaves:true,out:treeId(i)}}),
     // (A wood: leaves from the ground up, and too many together for any to be left out.)
-    ...woodOf(place.woods??[]).map(t=>({x:t.x,z:t.z,halfWidth:t.radius*.8,halfDepth:t.radius*.8,heading:0,height:t.height,from:0,leaves:true})),
+    ...woodOf(lone.woods).map(t=>({x:t.x,z:t.z,halfWidth:t.radius*.8,halfDepth:t.radius*.8,heading:0,height:t.height,from:0,leaves:true})),
     ...(layout?.items??[]).filter(m=>m.kind==='container').map(m=>({x:m.x,z:m.z,halfWidth:1.22,halfDepth:3.03,heading:m.heading,height:2.59,from:0})),
     ...(layout?.strips??[]).map(b=>({x:(b.a.x+b.b.x)/2,z:(b.a.z+b.b.z)/2,halfWidth:Math.hypot(b.b.x-b.a.x,b.b.z-b.a.z)/2,halfDepth:b.thickness/2,heading:Math.atan2(b.b.z-b.a.z,b.b.x-b.a.x),height:b.height,from:0,low:true,...(b.rail?{thin:true}:{})})),
     // (Under the crown its trunk; and telegraph poles.)
-    ...(layout?.trees??[]).map((t,i)=>({out:treeId(i),x:t.x,z:t.z,halfWidth:.25,halfDepth:.25,heading:0,height:t.height*(kindOf(t)==='conifer'?.1:.35),from:0,thin:true})),
+    ...trees.map((t,i)=>({out:treeId(i),x:t.x,z:t.z,halfWidth:.25,halfDepth:.25,heading:0,height:t.height*(kindOf(t)==='conifer'?.1:.35),from:0,thin:true})),
     ...(layout?.items??[]).flatMap((m,i)=>m.kind==='pole'?[{out:itemId(i),x:m.x,z:m.z,halfWidth:.15,halfDepth:.15,heading:0,height:8.4,from:0,thin:true}]:[]),
     // (And the arm with the lamp, out over the road: Aberfeldy 1, Taybridge Drive, its end right at the lens.)
     ...(layout?.lamps??[]).flatMap((l,i)=>[{out:lampId(i),x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},
