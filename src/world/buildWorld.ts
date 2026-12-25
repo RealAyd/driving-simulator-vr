@@ -11,7 +11,7 @@ import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {PAINT,roadMarks} from './mouthMarks';
 import {junctionMouths,mouthLane,mouthLineBack,mouthPoint,schoolFrontages,triangleFinder} from './junctionControls';
-import {layoutRoundabouts,splitterMarks} from './roundaboutLayout';
+import {layoutRoundabouts,splitterMarks,standingBollards} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
 import {buildSea,seaGround,type Sea} from './sea';
 import type {Terrain} from './terrain';
@@ -321,7 +321,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   for(const sp of roundabouts.splitters){
     splitterMarks(sp).forEach(({a,b,width},k)=>paintLine(`${sp.id}-${k}`,a,b,width,sp.y+.007));
   }
-  for(const b of roundabouts.bollards){
+  for(const b of standingBollards(location,roundabouts)){
     const bollard=CreateCylinder(b.id,{diameter:.4,height:.75,tessellation:12},scene);
     bollard.position.set(b.at.x,b.y+.375,b.at.z);
     bollard.parent=root;
