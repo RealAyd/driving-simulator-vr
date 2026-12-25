@@ -135,7 +135,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'primrose-emerge',
       turn:'left',
-      title:'Emerging, left turn, pedestrian crossing',
+      title:'Emerging, left turn, someone crossing',
       where:'Primrose Hill, left on to Rainsford Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(276.5,25.9),

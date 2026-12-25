@@ -4034,7 +4034,9 @@ export async function boot():Promise<void>{
     runtime?.renderVisuals();
     showBayReading();
     showBayReference();
-    people.update(clock.time,vehicle.state.position);
+    // (Seen from where the picture was last taken: the question's own camera, behind the car or the seat.)
+    const from=scene.activeCamera??camera,ahead=from.getForwardRay(1).direction,level=Math.hypot(ahead.x,ahead.z)||1;
+    people.update(clock.time,vehicle.state.position,undefined,{x:from.globalPosition.x,z:from.globalPosition.z,fx:ahead.x/level,fz:ahead.z/level});
     // Where the car goes, once a second (the report's map).
     if(session.state==='running'&&clock.time-(driveTrack.at(-1)?.t??-9)>=1)driveTrack.push({t:clock.time,x:vehicle.state.position.x,z:vehicle.state.position.z});
     tiltSteer=tilt.read(dt);
