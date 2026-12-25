@@ -247,6 +247,7 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
         }
       }
       if(!main)continue;
+      if(!mapped&&!told&&!rings.some(g=>[...g.roads].some(r=>nearRoad(r,end.x,end.z,SLIP_END*2)&&sampleRoad(r,end.x,end.z).distance<SLIP_END*2))&&carriesOn(piece,atEnd,main,armsOf))continue;
       if(!mapped&&!told&&(runByLights(location,piece,atEnd,own,main,main2,ring?.roads.has(main)?ring:undefined)||main2&&offRing(piece,atEnd,rings,armsOf)))continue;
       if(own<12&&!whole&&!told)continue;
       let back=mainHalf+.5,skew=0;
@@ -306,16 +307,57 @@ export function crossedBefore(location:Location,road:Road,atEnd:boolean,line:num
   return first;
 }
 
+/** The street itself, going straight on past the end of a slip road that joins it (its end a few metres from a cut in the street on the
+ * map): it is the slip road that gives way. Middlesbrough, Cargo Fleet Lane; Scarborough, Seamer Road. */
+const SLIP_END=12;
+const carriesOn=(piece:Road,atEnd:boolean,main:Road,armsOf:(road:Road,atEnd:boolean)=>Arm[])=>{
+  if(!main.oneway||!piece.name||main.name===piece.name)return false;
+  const end=atEnd?piece.centreline.at(-1)!:piece.centreline[0]!,arms=armsOf(piece,atEnd),own=arms.find(a=>a.road===piece&&a.atEnd===atEnd);
+  const on=own&&arms.find(a=>a!==own&&a.road.name===piece.name&&Math.PI-apart(a.out,own.out)<STRAIGHT);
+  if(!on||arms.some(a=>a.road===main))return false;
+  const last=[false,true].find(e=>{const p=e?main.centreline.at(-1)!:main.centreline[0]!;return Math.hypot(p.x-end.x,p.z-end.z)<SLIP_END});
+  // (It ends there, and is not one that goes across: nothing but the street at its end.)
+  return last!==undefined&&armsOf(main,last).every(a=>a.road===main||a.road.name===piece.name);
+};
 /** The lights this road was let on by hold the junction it comes to: they say who goes. That is so where the road it meets has a
  * stop of the same set, or two others that come to the same place have (a crossing's lights on the way to a roundabout do not).
- * Metres back from its end, and how near its end the others' are. */
-const LIT=45,SAME_PLACE=25;
+ * Metres back from its end, how near its end the others' are, and how far back the other traffic's lights where it is a link of one lane
+ * (further, it joins them on its own), and how far back the lights of a way across. */
+const LIT=45,SAME_PLACE=25,LIT_LINK=33,LIT_ACROSS=60;
 const runByLights=(location:Location,piece:Road,atEnd:boolean,own:number,main:Road,main2:Road|undefined,ring:Ring|undefined)=>location.signals.some(g=>{
-  if(g.kind!=='junction'||!g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)&&(atEnd?own-s.along:s.along)<LIT))return false;
-  if(g.stops.some(s=>s.roadId===main.id||s.roadId===main2?.id))return true;
+  if(g.kind!=='junction')return false;
+  // (On it, or on the short piece before it.)
+  const from=g.stops.find(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)&&(atEnd?own-s.along:s.along)<LIT_ACROSS)??(own<LIT?g.stops.find(s=>{
+    const r=s.roadId!==piece.id&&location.roads.find(r=>r.id===s.roadId);if(!r||r.name!==piece.name||r.oneway!==piece.oneway)return false;
+    const p=s.dir>0?r.centreline.at(-1)!:r.centreline[0]!,q=atEnd?piece.centreline[0]!:piece.centreline.at(-1)!;
+    return Math.hypot(p.x-q.x,p.z-q.z)<.5&&own+(s.dir>0?roadLength(r)-s.along:s.along)<LIT;
+  }):undefined);
+  if(!from)return false;
+  const near=from.roadId===piece.id&&(atEnd?own-from.along:from.along)<LIT;
+  if(near&&g.stops.some(s=>s.roadId===main.id||s.roadId===main2?.id))return true;
   const end=atEnd?piece.centreline.at(-1)!:piece.centreline[0]!,ends=(r:Road)=>[r.centreline[0]!,r.centreline.at(-1)!];
+  // Every other way in to where it ends has just been let on by the same lights too: two streams, one at a time. (Gillingham,
+  // Sovereign Boulevard; Leeds, Thorpe Park.)
+  const coming=location.roads.filter(r=>r!==piece&&r.level===piece.level).flatMap(r=>([1,-1] as const).flatMap(dir=>{
+    if(r.oneway&&dir<0)return [];
+    const s=sampleRoad(r,end.x,end.z),to=Math.max(0,Math.min(roadLength(r),s.along-dir*10));
+    if(s.distance>1.5||Math.abs(to-s.along)<1)return [];
+    const p=pointAtAlong(r,to),d=Math.hypot(end.x-p.x,end.z-p.z)||1;return [{x:(end.x-p.x)/d,z:(end.z-p.z)/d}];
+  }));
+  const lit=(c:Vec2)=>g.stops.some(s=>{
+    const r=location.roads.find(r=>r.id===s.roadId);if(!r||r===piece||s===from)return false;
+    const p=pointAtAlong(r,s.along),x=end.x-p.x,z=end.z-p.z,d=Math.hypot(x,z),far=piece.lanes.count>1?LIT:LIT_LINK;
+    return d<far&&(x*p.direction.x+z*p.direction.z)*s.dir>.5*d&&x*c.x+z*c.z>.7*d;
+  });
+  if((near||from.roadId!==piece.id)&&coming.length&&coming.every(lit))return true;
+  // Or it is a way across inside the junction, past other roads of it since its lights. (Rugby, Lawford Road.)
   const others=location.roads.filter(r=>r!==piece&&g.stops.some(s=>s.roadId===r.id));
-  return others.filter(r=>ring?ring.roads.has(r)||ends(r).some(p=>meetsRing(ring,p)):ends(r).some(p=>Math.hypot(p.x-end.x,p.z-end.z)<SAME_PLACE)).length>1;
+  const start=from.roadId===piece.id?from.along:atEnd?0:own,over=(atEnd?own-start:start)-3;
+  for(let d=3;d<over;d+=.5){
+    const p=pointAtAlong(piece,start+d*(atEnd?1:-1));
+    if(others.some(r=>r.name!==piece.name&&r.level===piece.level&&nearRoad(r,p.x,p.z,.6)&&sampleRoad(r,p.x,p.z).distance<.4))return true;
+  }
+  return near&&others.filter(r=>ring?ring.roads.has(r)||ends(r).some(p=>meetsRing(ring,p)):ends(r).some(p=>Math.hypot(p.x-end.x,p.z-end.z)<SAME_PLACE)).length>1;
 });
 /** A roundabout's way out where it comes together again with the way in, beyond the island between them: its traffic goes on. (The
  * map may have either as a two-way street: Lee-on-the-Solent, Stubbington Lane.) */

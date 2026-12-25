@@ -1,3 +1,4 @@
+import {saveCentre,savedCentre} from './savedCentre';
 import {NotArrived,OWN_PLACES,fetchOwnPlace,ownPlace,ownPlaceName} from './ownPlaces';
 import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
@@ -381,6 +382,8 @@ export async function boot():Promise<void>{
     // cuts the built world to its strip is registered before any material is made.)
     if(tilesWanted)registerCorridor();
     engine=new Engine(canvas,quality.antialias,{stencil:true,preserveDrawingBuffer:false,useHighPrecisionMatrix:tilesWanted},true);
+    // (Without WebGL 2 the houses are drawn black.)
+    if(engine.webGLVersion<2){engine.dispose();throw new Error('No WebGL 2')}
   }catch(error){
     session.fail('This browser could not start 3D graphics (WebGL). Try an up-to-date Chrome, Edge, Safari or Firefox.');
     throw error;
@@ -715,6 +718,20 @@ export async function boot():Promise<void>{
   streetKitLoading=drawnHouses?null:StreetKit.load(scene,quality.id==='phone').then(kit=>{streetKit=kit});
 
   const clock=new FixedStepClock(SIM_STEP);
+  // The phone may take the graphics card back (an iPhone does, from a page put away) and mostly gives it back at once: the
+  // drive waits for it. Not given back in five seconds of being looked at, it is said, with Reload, not left dark.
+  let lostTimer=0;
+  engine.onContextLostObservable.add(()=>{
+    clock.hold('lost');
+    const loading=!drivingModelsReady;let seconds=0;
+    clearInterval(lostTimer);
+    lostTimer=window.setInterval(()=>{if(!document.hidden&&++seconds>=5){clearInterval(lostTimer);session.fail('Reload to try again.')}},1000);
+    engine.onContextRestoredObservable.addOnce(()=>{
+      clearInterval(lostTimer);
+      // (What was on its way to it comes back as something else: the mirrors showed a wall. Nothing is under way yet.)
+      if(loading&&session.state==='ready')location.reload();else clock.hold('lost',false);
+    });
+  });
   const events=new EventLog(()=>clock.time);
   /** The car's position about once a second during the attempt (the mock test report draws it). */
   const driveTrack:Array<{t:number;x:number;z:number}>=[];
@@ -1923,6 +1940,7 @@ export async function boot():Promise<void>{
         viewerStatus.textContent=permission==='denied'
           ?'Motion access was refused, so the view cannot follow your head. Allow motion access for this site (Safari: aA › Website Settings) and try again.'
           :'This browser has no motion sensor support.';
+        viewerStatus.scrollIntoView({block:'nearest'});
         return;
       }
       viewerStatus.textContent='';
@@ -2655,8 +2673,6 @@ export async function boot():Promise<void>{
     byId('exercise-back').textContent=back;
   });
   // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
-  const CENTRE_KEY='dp-centre';
-  const savedCentre=():import('../generator/area').AreaRequest|null=>{try{const v=JSON.parse(localStorage.getItem(CENTRE_KEY)??'null');return v&&typeof v.lat==='number'&&typeof v.lon==='number'&&typeof v.label==='string'?v:null}catch{return null}};
   const centreName=(r:import('../generator/area').AreaRequest)=>r.centre??r.label.replace(/ test centre$/,'');
   {const c=savedCentre();void followWeather(c?{lat:c.lat,lon:c.lon}:weatherAt)}
   const driveTile=(colour:string,svg:string)=>{const t=document.createElement('span');t.className='tile icon';t.style.setProperty('--c',colour);t.innerHTML=svg;return t};
@@ -2726,7 +2742,7 @@ export async function boot():Promise<void>{
   }
   const showPicker=()=>{byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'})};
   const keepCentre=(r:import('../generator/area').AreaRequest)=>{
-    try{localStorage.setItem(CENTRE_KEY,JSON.stringify(r))}catch{/* this visit only */}
+    saveCentre(r);
     renderDrive();renderDashboard();
     const then=afterPick;afterPick=null;
     if(then)void driveAtCentreOf(r,then);
@@ -3022,7 +3038,7 @@ export async function boot():Promise<void>{
     }finally{building=false}
   };
   // A test centre chosen here becomes the learner's (when none is kept yet): next time the cards open Drive at it.
-  const firstCentre=(request:import('../generator/area').AreaRequest)=>{if((request.testCentre||request.centre)&&!savedCentre())try{localStorage.setItem(CENTRE_KEY,JSON.stringify(request))}catch{/* this visit only */}};
+  const firstCentre=(request:import('../generator/area').AreaRequest)=>{if((request.testCentre||request.centre)&&!savedCentre())saveCentre(request)};
   setUpAreaSearch(byId<HTMLInputElement>('area-query'),byId('area-results'),areaStatus,request=>{firstCentre(request);void openArea(request)});
   setUpCentreBrowser(byId('centre-browser'),request=>{firstCentre(request);byId('area-status').scrollIntoView({block:'nearest'});void openArea(request)});
 
@@ -3489,7 +3505,7 @@ export async function boot():Promise<void>{
   const showLeftOut=()=>{
     const out=shot&&behind&&decision?.frozen&&session.state==='running'?shotOut:NONE;
     if(out===leftOut)return;
-    leftOut=out;streets?.leaveOut(out);woods?.leaveOut(out);lights?.leaveOut(out);
+    leftOut=out;streets?.leaveOut(out);woods?.leaveOut(out);lights?.leaveOut(out);signage?.leaveOut(out);
   };
   /** The framing of the decision paused at (the camera goes back to it after a look). */
   let decisionFrame:Frame|null=null;
@@ -3624,7 +3640,7 @@ export async function boot():Promise<void>{
     narrowStop:()=>runtime?.traffic?.learnerStop()??null,
     trafficWay:id=>runtime?.traffic?.way(id)??[],
     waveOn:id=>runtime?.traffic?.waveOn(id),
-    retire:(id,inView)=>runtime?.traffic?.retire(id,inView),
+    retire:(id,inView,by)=>runtime?.traffic?.retire(id,inView,by),
     signals:()=>runtime?.trafficSignals?.stops??[],
     lightHead:at=>{
       const near=<T extends {x:number;z:number}>(list:readonly T[],p:{x:number;z:number},far:number)=>list.reduce<{t:T;d:number}|null>((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;

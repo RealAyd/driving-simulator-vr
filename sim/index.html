@@ -42,12 +42,14 @@ fetch('/api/visits',{method:'POST',credentials:'same-origin',keepalive:true,head
 <title>Driving Practice Simulator (preview)</title>
 <link rel="canonical" href="https://vr.drivingpractice.live/">
 <script>
-/* The app's own code did not arrive (a connection lost, or a page from before an update): said, not left at Loading. */
+/* The app's own code did not arrive (a connection lost, or a page from before an update), or this browser is too old to
+   read it: said, not left at Loading. */
 addEventListener('error',function(e){
-  if(!e.target||e.target.tagName!=='SCRIPT'||e.target.type!=='module'||window.__drivingPractice)return;
+  var unread=/SyntaxError/.test(e.message||'')&&/\/assets\//.test(e.filename||'');
+  if(!unread&&(!e.target||e.target.tagName!=='SCRIPT'||e.target.type!=='module')||window.__drivingPractice)return;
   function say(){
     document.getElementById('screen-loading').hidden=true;document.getElementById('screen-error').hidden=false;
-    document.getElementById('error-message').textContent='Reload to try again.';
+    document.getElementById('error-message').textContent=unread?'This browser is too old. Try an up-to-date Chrome, Edge, Safari or Firefox.':'Reload to try again.';
     document.getElementById('error-reload').onclick=function(){location.reload()};
   }
   if(document.readyState==='loading')addEventListener('DOMContentLoaded',say);else say();
