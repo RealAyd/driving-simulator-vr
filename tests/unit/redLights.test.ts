@@ -5,6 +5,7 @@ import {decisionPath} from '../../src/decision/plan';
 import {atLight} from '../../src/decision/runner';
 import {roadHalfWidth} from '../../src/world/roadGeometry';
 import {TrafficSignals} from '../../src/world/trafficSignals';
+import {asked} from '../../src/decision/plainGreen';
 
 /** Every light whose line the car's way goes over, and from how far before it the car sees it (metres; none: never). */
 async function seen(id:string){
@@ -30,8 +31,9 @@ describe('red lights on roads of several lanes',()=>{
     expect(lines.filter(l=>l.from===null).map(l=>l.id)).toEqual([]);
   },30_000);
   // (Held red until its question has been: stopped by the light a step short of where the question is asked, the car stood there for good.)
-  it.each([['leeds-old-fire-station-2','selby-crossing'],['huddersfield-1','fartown-lights']])('%s, %s: stood at its red light, the car is asked every question',async(id,challenge)=>{
+  it.each([['leeds-old-fire-station-2','selby-crossing'],['huddersfield-1','fartown-lights']])('%s, %s: stood at its red light, the car is asked every question and drives on',async(id,challenge)=>{
     const route=DECISION_ROUTES.find(r=>r.id===id)!,i=route.challenges.findIndex(c=>c.id===challenge),run=await drive({},i,0,undefined,route);
-    expect(run.pauses.map(p=>p.at.stage.id)).toEqual(route.challenges[i]!.stages.map(s=>s.id));
+    expect(run.pauses.map(p=>p.at.stage.id)).toEqual(asked(route.challenges[i]!).map(s=>s.id));
+    expect(run.result).not.toBeNull();
   },60_000);
 });

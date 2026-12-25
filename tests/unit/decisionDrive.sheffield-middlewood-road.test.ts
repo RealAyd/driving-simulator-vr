@@ -17,7 +17,7 @@ const PAUSES:Record<string,string[]>={
     'wadsley-pull-up/approach','wadsley-pull-up/stopped',
     'wadsley-move-off/check','wadsley-move-off/clear',
     'middlewood-crossing/approach','middlewood-crossing/clear',
-    'leppings-lights/approach','leppings-lights/clear',
+    'leppings-lights/approach',
     'winn-gardens-right/approach','winn-gardens-right/clear'],
   'sheffield-middlewood-road-2':['leave-test-centre/approach','leave-test-centre/clear',
     'parkside-lights/approach','parkside-lights/green','parkside-lights/clear',
@@ -26,7 +26,7 @@ const PAUSES:Record<string,string[]>={
     'wordsworth-pull-up/approach','wordsworth-pull-up/stopped',
     'wordsworth-move-off/check','wordsworth-move-off/clear',
     'wordsworth-emerge/approach','wordsworth-emerge/clear',
-    'herries-lights/approach','herries-lights/clear']
+    'herries-lights/approach']
 };
 /** Where each drive ends: back in the test centre's car park off Winn Gardens. */
 const END:Record<string,{x:number;z:number}>={

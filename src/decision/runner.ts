@@ -5,6 +5,7 @@ import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} 
 import {ACTION_SIGNAL} from './actions';
 import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
+import {plainGreen} from './plainGreen';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
@@ -776,6 +777,7 @@ export class DecisionRunner{
     // is let clear first, for a few seconds at most. (Not where the moment is set by a road user's position.)
     if(pause.kind==='stop'&&!place.when&&this.clearing<CLEARING&&this.trafficAhead(c)){this.clearing+=1/60;return}
     this.clearing=0;
+    if(plainGreen(c,this.stage)){this.released=true;return}
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
     this.holdLights();
