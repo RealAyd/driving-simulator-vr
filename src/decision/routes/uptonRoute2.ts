@@ -33,9 +33,9 @@ const BEFORE:Record<string,BeforeMerge>={
   'arrowe-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-338.1,-25.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-334.8,-52.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Arrowe Park Road. The lights are red.'}},
   // (In the junction: the oncoming car, not the map, sets when the car gets there.)
-  'ford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-358.9,-340.3)},when:{actor:'moreton-car',at:p(-352.99,-362.06)},frame:{yaw:0,pitch:40,shift:-4},
+  'ford-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-360,-340.2)},when:{actor:'moreton-car',at:p(-352.99,-362.06)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Ford Road. The lights are green.'}},
-  'upton-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(392,-378.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'upton-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(391.9,-379.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Upton Road lights. They are red.'}},
   'houghton-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(218.2,35.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Houghton Road lights. They are red.'}},
@@ -204,9 +204,9 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-357,z:-340,radius:24},{x:-356,z:-380,radius:30},{x:-330,z:-338,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-358.2,-320.3)},frame:{yaw:0,pitch:20},state:'Approaching the Ford Road lights on green.'},
-        centre:{pause:{kind:'stop',at:p(-358.9,-340.3)},when:{actor:'moreton-car',at:p(-352.99,-362.06)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-360,-340.2)},when:{actor:'moreton-car',at:p(-352.99,-362.06)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right into Ford Road. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(-358.9,-340.3)},when:{actor:'moreton-car',at:p(-354.09,-310.35)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-360,-340.2)},when:{actor:'moreton-car',at:p(-354.09,-310.35)},frame:{yaw:40,pitch:32},
           state:'Still waiting in the junction.'}
       },
       stages:[
@@ -385,8 +385,8 @@ export const UPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:428,z:-365,radius:28},{x:448,z:-400,radius:22},{x:420,z:-330,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(379,-375.5)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the lights at the end of Ford Road.'},
-        line:{pause:{kind:'stop',at:p(411.5,-374.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(411.5,-374.1)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(412.2,-375.7)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(412.2,-375.7)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

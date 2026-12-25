@@ -1,5 +1,5 @@
 import type {Location,Road,SignalGroup,SignalStop,Vec2} from '../contracts';
-import {pointAtAlong,roadsNear,sampleRoad} from './roadGeometry';
+import {nearRoad,pointAtAlong,roadsNear,sampleRoad} from './roadGeometry';
 
 /**
  * One stop line for each way in at traffic lights. The map gives the lights a point each (or none: 10 m back from the junction)
@@ -57,6 +57,8 @@ function back(location:Location,s:Spot,metres:number):Spot{
 
 /** How far `to` is ahead of a line going its way (metres), when it is on the same way in; null when it is not. */
 function ahead(line:Spot,to:Spot):number|null{
+  // (Along one road, however it bends in between: Stoke, Newcastle Road.)
+  if(line.road===to.road&&line.dir===to.dir&&Math.abs(to.along-line.along)<=BEFORE)return (to.along-line.along)*line.dir;
   const a=place(line),b=place(to);
   if(along(a.dir,b.dir)<.8)return null;
   const x=b.at.x-a.at.x,z=b.at.z-a.at.z,on=x*a.dir.x+z*a.dir.z,off=Math.abs(x*a.dir.z-z*a.dir.x);
@@ -78,8 +80,9 @@ export function oneStopLine(location:Location):void{
 }
 
 /** Two stops at one place are for the two ways along a road (metres); a junction is looked for this far from a stop, or this far where
- * people cross at it; and of two junctions the stop is for the one nearer by this much. */
-const ONE_PLACE=1.5,JUNCTION=30,OUT=20,NEARER=3;
+ * people cross at it; and of two junctions the stop is for the one nearer by this much. Two ways' stops
+ * this close are one set of lights; a junction of the set is looked for this far ahead. */
+const ONE_PLACE=1.5,JUNCTION=30,OUT=20,NEARER=3,BESIDE=12,AHEAD=35;
 /** Where the map has no crossing at the lights, people cross between the two lines, this far apart (metres). */
 const BETWEEN=7;
 /** The ends of roads where another road meets them, or three or more ends come together. */
@@ -112,7 +115,19 @@ function eachWay(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Ro
   };
   const crossed=(s:SignalStop)=>crossings.some(c=>c.roadId===s.roadId&&Math.abs(c.along-s.along)<9);
   const two=(s:SignalStop)=>!!roads.get(s.roadId)&&!roads.get(s.roadId)!.oneway;
+  // Where the roads of the set itself meet. A stop close beyond there going away, with one coming in beside it, is for traffic let go
+  // already, though the map has the two at points of their own, each side of the people's crossing.
+  const own=[...new Set(group.stops.flatMap(s=>roads.get(s.roadId)??[]))],off=(p:Vec2,q:Vec2)=>Math.hypot(p.x-q.x,p.z-q.z);
+  const joins=own.flatMap(a=>[a.centreline[0]!,a.centreline.at(-1)!].filter(e=>own.some(b=>b!==a&&b.level===a.level&&nearRoad(b,e.x,e.z,2)&&sampleRoad(b,e.x,e.z).distance<2)));
+  const leaving=(s:SignalStop)=>{
+    if(!two(s)||!group.stops.some(o=>o.roadId===s.roadId&&o.dir!==s.dir&&Math.abs(o.along-s.along)<BESIDE))return false;
+    const {at,dir}=place({road:roads.get(s.roadId)!,along:s.along,dir:s.dir}),join=joins.reduce<Vec2|null>((a,b)=>a&&off(a,at)<=off(b,at)?a:b,null),near=join?off(join,at):Infinity;
+    // (Not where another of the set's junctions is ahead: a slip road can end just behind the line of the main one. Llanelli, Goodmayes.)
+    if(joins.some(j=>{const d=off(j,at);return d<AHEAD&&(j.x-at.x)*dir.x+(j.z-at.z)*dir.z>.3*d}))return false;
+    return near<(crossed(s)?OUT:JUNCTION)&&(join!.x-at.x)*dir.x+(join!.z-at.z)*dir.z<-.3*near;
+  };
   if(group.kind==='junction')return group.stops.filter(s=>{
+    if(leaving(s))return false;
     if(!two(s)||!group.stops.some(o=>o.roadId===s.roadId&&o.dir!==s.dir&&Math.abs(o.along-s.along)<ONE_PLACE))return true;
     // (The junction is where the set's lights are: a slip road's end nearer by is not it.)
     const {at,dir}=place({road:roads.get(s.roadId)!,along:s.along,dir:s.dir});
