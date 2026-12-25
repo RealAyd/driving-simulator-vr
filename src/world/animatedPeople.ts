@@ -111,8 +111,9 @@ export class AnimatedPeople{
    * Loads one visit's people, a different handful each time (`pick`: 0 to 1), so there is more variety for the same
    * download; null if none can be loaded (the instanced figures are then used for everyone).
    */
-  static async load(scene:Scene,pick:()=>number=Math.random):Promise<AnimatedPeople|null>{
-    const some=(all:readonly string[],n:number)=>all.map(url=>({url,k:pick()})).sort((a,b)=>a.k-b.k).slice(0,n).map(x=>x.url);
+  static async load(scene:Scene,pick:()=>number=Math.random,named:readonly string[]=[]):Promise<AnimatedPeople|null>{
+    // (`named`: those asked for first, for a picture that says who is in it: tools/stills.)
+    const some=(all:readonly string[],n:number)=>all.map(url=>({url,k:named.some(q=>url.endsWith(`/${q}.glb`))?-1:pick()})).sort((a,b)=>a.k-b.k).slice(0,n).map(x=>x.url);
     const urls=[...some(PERSON_MODELS,ANIMATED_AT_ONCE-CHILDREN_AT_ONCE),...some(CHILD_MODELS,CHILDREN_AT_ONCE)];
     const containers=await Promise.all(urls.map(url=>loadModel(scene,url)));
     return containers.some(c=>c)?new AnimatedPeople(scene,containers,CHILDREN_AT_ONCE,urls):null;

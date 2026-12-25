@@ -15,7 +15,7 @@ const meet=(P,Q)=>[P,Q].every(S=>S.every((a,i)=>{const b=S[(i+1)%4],nx=b.z-a.z,n
 let bad=0;
 for(const s of readSet()){
   if(want.length&&!want.some(w=>s.name.toLowerCase().includes(w)))continue;
-  const say=[],route=AUTHORED_ROUTES.find(r=>r.id===s.route),place=route&&E.loadRoads(route);
+  const say=[],route=AUTHORED_ROUTES.find(r=>r.id===s.route),scene=route&&await E.loadScene(route),place=scene?.place;
   // Across and down the picture (0 to 1), for a point at a height.
   const h=rad(s.learner.heading),[ex,ey,ez]=s.eye,[lx,ly,lz]=s.look,v=[lx-ex,ly-ey,lz-ez],n=Math.hypot(...v),F=v.map(q=>q/n),m=Math.hypot(F[0],F[2]),R=[-F[2]/m,0,F[0]/m],U=[R[1]*F[2]-R[2]*F[1],R[2]*F[0]-R[0]*F[2],R[0]*F[1]-R[1]*F[0]],t=Math.tan(rad((s.fov??44)/2));
   const seen=(p,y)=>{const dx=p.x-s.learner.x,dz=p.z-s.learner.z,q=[dx*Math.cos(h)+dz*Math.sin(h)-ex,y-ey,-(dx*Math.sin(h)-dz*Math.cos(h))-ez],d=F[0]*q[0]+F[1]*q[1]+F[2]*q[2];return d<.5?null:{x:.5+(R[0]*q[0]+R[2]*q[2])/d/t/2,y:.5-(U[0]*q[0]+U[1]*q[1]+U[2]*q[2])/d/t/2*9/16}};
@@ -40,8 +40,8 @@ for(const s of readSet()){
   });
   // The learner's car where the app drives it (a manoeuvre stands off that way on purpose: `opposite`).
   if(route&&!s.learner.opposite){
-    const path=E.decisionPath(place,route,[]),cum=cumOf(path);let best=null;
-    for(let k=0;k<cum.at(-1);k+=.25){const p=at(path,cum,k),d=dist(p,s.learner);if(turn(hdg(p.dx,p.dz),s.learner.heading)<25&&(!best||d<best.d))best={d,turn:turn(hdg(p.dx,p.dz),s.learner.heading)}}
+    const path=E.decisionPath(place,route,scene.keepClear),cum=cumOf(path);let best=null;
+    for(let i=1;i<path.length;i++)if(dist(path[i],s.learner)<cum[i]-cum[i-1]+2)for(let k=cum[i-1];k<=cum[i];k+=.1){const p=at(path,cum,k),d=dist(p,s.learner);if(turn(hdg(p.dx,p.dz),s.learner.heading)<25&&(!best||d<best.d))best={d,turn:turn(hdg(p.dx,p.dz),s.learner.heading)}}
     if(!best||best.d>.45||best.turn>6)say.push(`the learner's car is ${best?best.d.toFixed(1)+' m and '+best.turn.toFixed(0)+' degrees':'nowhere near'} off the way driven`);
   }
   const edge=p=>place.roads.reduce((a,r)=>{const q=sampleRoad(r,p.x,p.z),d=q.distance-r.lanes.count*r.lanes.width/2;return d<a.d?{d,way:hdg(q.direction.x,q.direction.z)}:a},{d:Infinity,way:0});
@@ -60,6 +60,8 @@ for(const s of readSet()){
     if(p.steppingOut||wayOn(p))return;
     const kind=q=>surfaceAt(place,q.x,q.z)?.kind,ahead=k=>({x:p.x+Math.sin(rad(p.heading))*k,z:p.z-Math.cos(rad(p.heading))*k});
     if(kind(p)==='carriageway'){say.push(`${who} is in the road`);return}
+    const hit=k=>scene.obstacles.firstCollision({position:{...ahead(k),y:0},heading:rad(p.heading)},.25,.25);
+    if(hit(0)||(p.kind.endsWith('walk')&&hit(1.2)))say.push(`${who} is in or at something fixed`);
     const e=edge(p);
     if(p.kind.endsWith('walk')){
       let k=0;while(k<=STEPS&&kind(ahead(k))!=='carriageway')k+=.25;

@@ -30,14 +30,14 @@ function readSet(file=path.join(__dirname,'set.txt')){
 async function launch(){return chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})}
 
 /** A page with a route's scene open and held still, its own traffic and people ready to be placed. `seed`: who is about (the people's looks differ). */
-async function open(browser,route,seed=1,shadows=1){
+async function open(browser,route,seed=1,shadows=1,people=[]){
   // (Opened and built as a very small picture: software drawing is slow, and the building waits for it.)
   const p=await browser.newPage({viewport:SMALL,deviceScaleFactor:2});
   p.on('pageerror',e=>console.log('page error',e.message.slice(0,160)));
   await p.addInitScript(s=>{let a=s*7919;Math.random=()=>{a=(a+0x6d2b79f5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}},seed);
   // (A route's scene, or a practice of the app's own: practice/reverse-bay is its car park.)
   const practice=route.startsWith('practice/');
-  await p.goto(`${BASE}/?${practice?`go=${route}&`:''}quality=desktop&shadows=${shadows}&time=day&weather=dry`);
+  await p.goto(`${BASE}/?${practice?`go=${route}&`:''}quality=desktop&shadows=${shadows}&time=day&weather=dry${people.length?`&people=${people.join()}`:''}`);
   await p.waitForFunction(()=>!!window.__drivingPractice);
   await p.waitForFunction(()=>window.__drivingPractice.people().animatedModelsLoaded,null,{timeout:60000});
   if(!practice)await p.evaluate(r=>window.__drivingPractice.openDecision(r),route);
@@ -134,7 +134,7 @@ if(require.main===module)(async()=>{
   const [,,dir,...names]=process.argv,b=await launch();
   fs.mkdirSync(dir,{recursive:true});
   for(const s of readSet().filter(s=>!names.length||names.some(n=>s.name.toLowerCase().includes(n.toLowerCase())))){
-    const p=await open(b,s.route,s.seed);
+    const p=await open(b,s.route,s.seed,1,s.people.flatMap(q=>q.as??[]));
     await pose(p,s);await built(p);await shoot(p,path.join(dir,`${s.name}.jpg`));
     const n=await vehicles(p,s);console.log(`${s.name}: ${n.whole} vehicles whole in the picture${n.cut?`, ${n.cut} cut off at the edge`:''}`);await p.close();
   }

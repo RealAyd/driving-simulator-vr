@@ -4148,6 +4148,6 @@ export async function boot():Promise<void>{
 
   session.to('ready');
   // Animated people: after the home screen is up (on a slow connection they would hold everything else up).
-  void AnimatedPeople.load(scene).then(a=>{animatedPeople=a;if(people)people.animated=a});
+  void AnimatedPeople.load(scene,Math.random,new URLSearchParams(location.search).get('people')?.split(',')).then(a=>{animatedPeople=a;if(people)people.animated=a});
   void CyclistModels.load(scene).then(m=>{cyclistModels=m;if(m)showCredit()});
 }
