@@ -28,4 +28,19 @@ describe('road users a question is about',()=>{
     const walker={started:true,present:true,travelled:3,path:[{x:4,z:-105.5},{x:-4,z:-105.5}],pose:{position:{x:1,y:0,z:-105.5},heading:0},setTiming:still,reset:still};
     expect(drive(route,line(at(0),at(-400),40),{'island-pedestrian':walker},clear.id)).toMatchObject({asked:true});
   });
+
+  it('the second car waited for at a line comes when the first has gone by (Isleworth 1, Fleming Way: both came at once)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='isleworth-fleming-way-1')!,c=from.challenges[0]!,due:Record<string,number>={};
+    const user=(id:string,mark:P)=>{
+      const def=from.actors.find(a=>a.id===id)!;
+      let to=0,best=Infinity,s=0;
+      def.path.forEach((p,i)=>{if(i)s+=Math.hypot(p.x-def.path[i-1]!.x,p.z-def.path[i-1]!.z);const d=Math.hypot(p.x-mark.x,p.z-mark.z);if(d<best){best=d;to=s}});
+      return {started:false,present:true,travelled:0,path:def.path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(at:number)=>{due[id]=(to-at)/def.speed}};
+    };
+    const start={x:from.start.x,z:from.start.z},stop=c.place['line']!.pause.at;
+    drive({...from,start:{...start,headingDeg:0},challenges:[c]},[...line(start,c.instructAt,6),...line(c.instructAt,stop,6).slice(1)],
+      {'worton-car':user('worton-car',c.place['line']!.when!.at),'blue-car':user('blue-car',c.place['left']!.when!.at)},'line',25);
+    const delay=(id:string)=>c.starts.find(s=>s.actor===id)!.delay;
+    expect(due['blue-car']!+delay('blue-car')-due['worton-car']!-delay('worton-car')).toBeGreaterThan(4);
+  });
 });
