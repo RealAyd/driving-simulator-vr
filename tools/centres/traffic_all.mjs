@@ -52,12 +52,14 @@ const {prepareRoundabouts,drivingView}=await L('/src/world/roundabouts.ts'),{rin
 const {TrafficSignals}=await L('/src/world/trafficSignals.ts'),{boxesOverlap}=await L('/src/world/obstacles.ts'),{useVehicleSet}=await L('/src/assets/carSpecs.ts');
 useVehicleSet('traffic');
 
-/** The spot off the road beside the busiest junctions: where the most roads end within 120 m. */
+/** The spot off the road beside the busiest junctions: where the most roads end within 120 m. (Five metres clear of every
+ * road: at the edge of one, cars turning there kept off the learner's, and stood.) */
 function spotOf(loc){
   const ends=loc.roads.flatMap(r=>[r.centreline[0],r.centreline.at(-1)]);
   let c=ends[0],most=-1;
   for(const p of ends){const n=ends.filter(q=>Math.abs(q.x-p.x)<120&&Math.abs(q.z-p.z)<120&&Math.hypot(q.x-p.x,q.z-p.z)<120).length;if(n>most){most=n;c=p}}
-  for(let e=8;e<80;e+=6)for(let k=0;k<36;k++){const a=k*Math.PI/18,p={x:c.x+Math.cos(a)*e,z:c.z+Math.sin(a)*e};if(!surfaceAt(loc,p.x,p.z))return p}
+  const clear=p=>!surfaceAt(loc,p.x,p.z)&&Array.from({length:12},(_,k)=>k*Math.PI/6).every(a=>[2.5,5].every(d=>surfaceAt(loc,p.x+Math.cos(a)*d,p.z+Math.sin(a)*d)?.kind!=='carriageway'));
+  for(let e=8;e<200;e+=6)for(let k=0;k<36;k++){const a=k*Math.PI/18,p={x:c.x+Math.cos(a)*e,z:c.z+Math.sin(a)*e};if(clear(p))return p}
   return c;
 }
 function measure(dir,id){
