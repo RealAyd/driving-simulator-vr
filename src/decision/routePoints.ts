@@ -10,6 +10,9 @@ const BEFORE_INSTRUCTION=300;
 /** A challenge's instruction may come this far before the end of the one before (metres). */
 const BEFORE_LAST_END=60;
 
+/** A challenge's end may be this far short of its last pause (metres). */
+const END_SHORT=4;
+
 /** Path metres of the point nearest p, of every pass within SAME_ROAD of the nearest, the first at or after `from`. */
 export function placeOnPath(path:readonly Vec2[],p:Vec2,from=-Infinity):number{
   const near:{s:number;d:number}[]=[];
@@ -51,7 +54,9 @@ export function placeRoutePoints(route:DecisionRoute,path:readonly Vec2[]):Map<V
       const s=at.get(pl.pause.at)!;pause=Math.max(pause,s-BEFORE_LAST_END);last=Math.max(last,s);
     }
     put(c.lights,from);
-    put(c.endAt,last);
+    // (Or a little before it: written where the car pulls up, and the stop put a metre further on, it was taken for the next time
+    // the car came by there, 3 km on, and the question about moving off with it: Bromley 1, Burnt Ash Lane.)
+    put(c.endAt,last-END_SHORT);
     put(c.quietUntil,at.get(c.endAt)!-BEFORE_LAST_END);
     lastEnd=at.get(c.endAt)!;
   }
