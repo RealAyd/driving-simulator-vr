@@ -46,7 +46,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'pine-grove-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-189.4,978)},when:{actor:'hvd-car',at:p(-182.3,1010.6)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Pine Grove.'}},
   'hoath-roundabout-back':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(40.2,-117.2)},when:{actor:'ring-car-2',at:p(46.6,-92.5)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the Hoath Way roundabout.'}},
+    state:'Past the first roundabout, at the give way line of the second.'}},
   'bowaters-back':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(113.6,-1061.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(115,-1101.5)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Hoath Way, the Bowaters roundabout\'s lights ahead. They are red.'}}
 };

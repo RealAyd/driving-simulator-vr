@@ -1,5 +1,6 @@
 import type {Building,Location,Vec2} from '../contracts';
 import {areaOf,insidePolygon,surfaceAt} from './roadGeometry';
+import {canopyPlaces} from './fuelStations';
 import {convexPieces,cutToSide,distanceToOutline,sharedArea} from './polygons';
 
 /**
@@ -8,7 +9,7 @@ import {convexPieces,cutToSide,distanceToOutline,sharedArea} from './polygons';
  * slip in the data made as tall as towers; two outlines on the same ground; and a petrol station on a lawn.
  */
 export interface Landmarks{
-  /** OpenStreetMap ids of the places of worship, several to a line. */
+  /** The places of worship, several to a line: OpenStreetMap ids, or a building's whole id where it is not from there. */
   churches:readonly string[];
   /** Building id: what it is and, where known, how tall (metres). */
   structures:Readonly<Record<string,readonly unknown[]>>;
@@ -26,12 +27,20 @@ export function rightBuildings(location:Location,landmarks:Landmarks|null):void{
   if(!location.buildings.length)return;
   if(landmarks)nameLandmarks(location.buildings,landmarks);
   lowerHouses(location.buildings);
+  lowerSheds(location.buildings);
+  lowerSchools(location.buildings);
   location.buildings=partOverlaps(location.buildings);
+  layMovedForecourts(location);
 }
 
 /** A petrol station's forecourt (metres): how wide along the road, how far behind the pumps, and the furthest it reaches to a
  * road; and two stations this near each other are one, mapped twice. */
 const FORECOURT={wide:26,behind:12,reach:30,same:12};
+/**
+ * A copy to look for the road on (surfaceAt) here, always: the roads are not finished yet (prepareRoundabouts), and what is
+ * kept of the ones looked at, kerbs round corners that are no more, would stay.
+ */
+const beforeFinished=(l:Location):Location=>({...l,roads:l.roads.map(r=>({...r})),junctions:l.junctions.map(j=>({...j}))});
 /** Its canopy (signage.ts), to see what is under it. */
 const CANOPY={length:14,width:8};
 
@@ -45,9 +54,7 @@ function layForecourts(location:Location):void{
   });
   if(!stations.length)return;
   const hard=location.areas.filter(a=>HARD.has(a.kind)).map(a=>a.polygon);
-  // (Looked at on a copy: the roads are not finished yet (prepareRoundabouts), and what surfaceAt keeps of them, kerbs round
-  // corners that are no more, would stay.)
-  const early={...location,roads:location.roads.map(r=>({...r})),junctions:location.junctions.map(j=>({...j}))};
+  const early=beforeFinished(location);
   for(const f of stations){
     const t=f.facingDeg*Math.PI/180,road={x:Math.sin(t),z:-Math.cos(t)},side={x:-road.z,z:road.x};
     const at=(along:number,out:number):Vec2=>({x:f.position.x+side.x*along+road.x*out,z:f.position.z+side.z*along+road.z*out});
@@ -63,8 +70,24 @@ function layForecourts(location:Location):void{
   }
 }
 
+/** The same under a canopy that stands away from its mapped point (fuelStations.ts), on a lawn. */
+function layMovedForecourts(location:Location):void{
+  if(!location.furniture.some(f=>f.kind==='fuel-station'))return;
+  const early=beforeFinished(location),place=canopyPlaces(early,location.buildings);
+  for(const f of location.furniture){
+    if(f.kind!=='fuel-station')continue;
+    const c=place(f);
+    if(!c?.moved||c.hard)continue;
+    const at=(along:number,out:number):Vec2=>({x:c.x+c.axis.x*along+c.toRoad.x*out,z:c.z+c.axis.z*along+c.toRoad.z*out}),w=c.length/2+3;
+    let edge=c.width/2;
+    while(edge<FORECOURT.reach&&!surfaceAt(early,at(0,edge).x,at(0,edge).z))edge+=.5;
+    if(edge>=FORECOURT.reach)edge=c.width/2+2;
+    location.areas.push({kind:'access',polygon:[at(-w,edge+.5),at(w,edge+.5),at(w,-c.width/2-3),at(-w,-c.width/2-3)]});
+  }
+}
+
 function nameLandmarks(buildings:Building[],{churches,structures,towers}:Landmarks):void{
-  const worship=new Set(churches.flatMap(line=>line.split(' ')).map(id=>`osm-${id}`));
+  const worship=new Set(churches.flatMap(line=>line.split(' ')).map(id=>id.includes('-')?id:`osm-${id}`));
   for(const b of buildings){
     const id=baseId(b.id),known=structures[id],tower=towers[id];
     if(known){
@@ -122,6 +145,28 @@ function lowerHouses(buildings:Building[]):void{
     }
   }
   for(const change of changes)change();
+}
+
+/** A shed or a garage covers less than this (square metres), a small store or workshop less than STORE; and how high the
+ * walls of each go, whatever was measured (metres): what stood over them was a tree or the house beside them. */
+const SHED={area:60,height:3.2},STORE={area:200,height:6};
+/** Garden sheds and garages made as tall as houses are as low as their neighbours'. (One with a name is what it says: a
+ * fire station's practice tower.) */
+function lowerSheds(buildings:Building[]):void{
+  for(const b of buildings){
+    if(b.use!=='utility'||b.heightSource==='map-levels'||(b.levels??1)>1||b.name||b.height<=SHED.height)continue;
+    const area=areaOf(b.footprint),most=area<SHED.area?SHED.height:area<STORE.area?STORE.height:Infinity;
+    if(b.height>most)b.height=most;
+  }
+}
+
+/** A school is no taller than this many storeys, unless the map says so or a block as tall is within `near` metres; one
+ * measured taller (a mast or a crane over it) has `most`. */
+const SCHOOL={storeys:5,near:80,most:3};
+function lowerSchools(buildings:Building[]):void{
+  const tall=buildings.filter(b=>b.use==='school'&&b.heightSource!=='map-levels'&&(b.levels??2)>SCHOOL.storeys);
+  const alone=tall.filter(b=>!buildings.some(o=>o!==b&&!tall.includes(o)&&(o.levels??2)>SCHOOL.storeys&&o.footprint.some(p=>distanceToOutline(p,b.footprint)<SCHOOL.near)));
+  for(const b of alone){b.levels=SCHOOL.most;b.height=SCHOOL.most*3+.6;b.heightSource='estimated'}
 }
 
 /** Two buildings much the same height (metres apart at most) that share this much ground (square metres, and of the

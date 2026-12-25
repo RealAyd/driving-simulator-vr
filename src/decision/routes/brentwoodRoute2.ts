@@ -25,10 +25,10 @@ const WRONG_LEFT:Fault={level:'serious',heading:'Signals - correctly',title:'Sig
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts); Brook Street keeps a third:
  * the red light, then a car blocking the turn on green, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
-  'crescent-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(532,-275.7)},when:{actor:'zebra-pedestrian',at:p(516.1,-270.9)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
-    state:'Turned into Crescent Road, the zebra crossing just ahead.'}},
-  'kavanaghs-emerge':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-349.3,-547.9)},when:{actor:'london-car',at:p(-330.1,-582.5)},frame:{yaw:-70,pitch:44,shift:-4},
-    state:'Approaching the end of Kavanaghs Road.'}},
+  'crescent-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(534.5,-265)},when:{actor:'zebra-pedestrian',at:p(516.1,-270.9)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
+    state:'On Warley Hill, coming to Crescent Road. A zebra crossing is just inside it.'}},
+  'kavanaghs-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-357.6,-562.6)},when:{actor:'london-car',at:p(-337.2,-578.9)},frame:{yaw:-70,pitch:44,shift:-4},
+    state:'At the give way line at the end of Kavanaghs Road.'}},
   'brook-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1051.5,-204.6)},lights:'red',panel:'right',frame:{yaw:10,pitch:44,shift:5},
     state:'Approaching the lights. They are red.'}},
   // (At the line: the buildings on the corner hide the road to the right until there.)
@@ -189,7 +189,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the van was far enough back for a left turn.'
+          explain:'Look right and left again, then go: the blue van was far enough back for a left turn.'
         }
       ]
     },

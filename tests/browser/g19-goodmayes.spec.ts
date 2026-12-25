@@ -41,6 +41,9 @@ test('G19: Goodmayes free drive starts on real ground and drives off along the r
   // turning on the left, Granton Road, without hitting anything or leaving the road.
   await page.click('#hud-ind-left');
   // (Wall-clock time: on a slow software-rendered test machine the simulation runs at a few frames a second.)
+  // A free drive ends after a minute and a half, so the car is driven steadily: the pedal off at 14 mph and the brake
+  // only over 20 mph, then slowly round the turn. (Each press lasts at least one look, which is long on a slow machine:
+  // braking for every little bit of speed had the car stopping and starting all the way, and the drive ended first.)
   const end=Date.now()+240_000;
   let held:string|null=null;
   const hold=async(key:string|null)=>{if(held===key)return;if(held)await page.keyboard.up(held);if(key)await page.keyboard.down(key);held=key};
@@ -49,13 +52,17 @@ test('G19: Goodmayes free drive starts on real ground and drives off along the r
     // Giving way as a learner should: held back for a car close ahead in the car's path (one coming the other way
     // while the learner is out past parked cars on its own side included).
     const fx=Math.sin(v.heading),fz=-Math.cos(v.heading);
-    const blocked=(await read(page,'traffic()')).some((c:{visible:boolean;pose:{position:{x:number;z:number}}})=>{
-      if(!c.visible)return false;
-      const ox=c.pose.position.x-v.position.x,oz=c.pose.position.z-v.position.z,a=ox*fx+oz*fz;
-      // (Or alongside, going by: wait for it to clear before moving on.)
-      return a>0&&a<14&&Math.abs(ox*fz-oz*fx)<2.1||Math.abs(a)<5&&Math.abs(ox*fz-oz*fx)<2.6;
+    // One that has stopped a little way off, or backed up, is letting the learner by: on past it, slowly. (Waiting for it
+    // as it waited for the learner, the two stood there until the drive was over.)
+    const cars=(await read(page,'traffic()')).filter((c:{visible:boolean})=>c.visible).map((c:{speed:number;pose:{position:{x:number;z:number}}})=>{
+      const ox=c.pose.position.x-v.position.x,oz=c.pose.position.z-v.position.z;
+      return {ahead:ox*fx+oz*fz,side:Math.abs(ox*fz-oz*fx),still:Math.abs(c.speed)<.3};
     });
-    await hold(blocked?(Math.abs(v.speed)>.2?'KeyS':null):Math.abs(v.speed)<5?'KeyW':Math.abs(v.speed)>7?'KeyS':null);
+    const inWay=cars.filter((c:{ahead:number;side:number})=>c.ahead>0&&c.ahead<14&&c.side<2.1);
+    // (Or alongside, going by: wait for it to clear before moving on.)
+    const blocked=inWay.some((c:{ahead:number;still:boolean})=>!c.still||c.ahead<7)||cars.some((c:{ahead:number;side:number})=>Math.abs(c.ahead)<5&&c.side<2.6);
+    const speed=Math.abs(v.speed),turning=Math.hypot(v.position.x+188,v.position.z-50)<30,[go,stop]=inWay.length?[2,3.5]:turning?[4,6.5]:[6.5,9];
+    await hold(blocked?(speed>.2?'KeyS':null):speed<go?'KeyW':speed>stop?'KeyS':null);
     await page.waitForTimeout(150);
     expect(await read(page,'session()')).toBe('running');
   }

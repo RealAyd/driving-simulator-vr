@@ -135,13 +135,15 @@ zebra and its signal crossing, and through the Poplars Island roundabout on to C
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Leaving the test centre, right on to Capesthorne Road | A blue car coming down Capesthorne Road from the left, from Poplars Island | Mirrors, signal right; look both ways, give way; look both ways again, go |
-| 2 | School Road, right on to Long Lane | An orange car coming along Long Lane from the right, round the bend | Mirrors, signal right; look right, give way; look right and left, go |
+| 2 | School Road, right on to Long Lane | A pedestrian crossing Long Lane where the car turns in | Mirrors, signal right; wait; look right and left, go |
 | 3 | Long Lane, right into Fisher Avenue | A white van coming along Long Lane the other way, going ahead | Mirrors, signal right; wait; look into Fisher Avenue, go |
 | 4 | Northway roundabout, right (third exit) on to Howson Road | A black car coming round from Howson Road, on the right | Mirrors, signal right; look right, give way; look right again, go |
 | 5 | Pull up on Howson Road, in a gap between the parked cars | A grey car behind | Choose a gap clear of the parked cars, mirrors, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | The grey car coming past | Mirrors, wait; mirror and blind spot, go |
 | 7 | Poplars Avenue zebra crossing | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
 | 8 | Poplars Avenue signal crossing by Poplars Island | Red; a pedestrian crossing from the left | Interior mirror, then stop; on green, the interior mirror, then go |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning in, wait for the person crossing the road the car turns into (2).
 
 **The mix**: traffic lights at a pedestrian crossing (8), a zebra crossing (7), a roundabout (4), emerging right (1, 2),
 a right turn across oncoming traffic (3), and the pull-up and move-off pair (5, 6). **No mini-roundabout or emerging

@@ -323,9 +323,9 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       quiet:[{x:391,z:347,radius:18}],
       place:{
         approach:{
-          pause:{kind:'moving',at:p(391.7,397)},
+          pause:{kind:'moving',at:p(391.4,391.7)},
           lights:'red',
-          when:{actor:'bute-crossing-pedestrian',at:p(386.3,346.8)},
+          when:{actor:'bute-crossing-pedestrian',at:p(390.7,347.1)},
           panel:'right',
           frame:{yaw:0,pitch:28,shift:4},
           state:'On Bute Drive, the crossing just ahead.'
@@ -463,8 +463,8 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       quiet:[{x:524,z:105,radius:18}],
       place:{
         approach:{
-          pause:{kind:'moving',at:p(504.3,150.2)},
-          when:{actor:'bute-zebra-pedestrian',at:p(520.3,103.5)},
+          pause:{kind:'moving',at:p(507,145.8)},
+          when:{actor:'bute-zebra-pedestrian',at:p(524.6,104.7)},
           panel:'right',
           frame:{yaw:0,pitch:28,shift:4},
           state:'On Bute Drive, the crossing just ahead.'

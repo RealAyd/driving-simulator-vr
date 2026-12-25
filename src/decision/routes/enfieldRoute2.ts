@@ -53,6 +53,10 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Road south, Mollison Avenue east, the Mollison Avenue roundabout, and Solar Way into the test centre's way in.
   through:pts([[377,531],[-100,459],[-540,300],[-513,135],[-300,-25],[-215,-150],[-100,-245],[150,-237],[300,-77],[430,11],[533,-10],[524,-134],[400,-255],[148,-230],[-150,-237],[-420,-1],[-513,135],[-526,240],[-300,454],[200,454],[377,531],[445.1,618]]),
   shifts:[
+    // Out of the test centre: kept to the left of its slanting way out as far as the give way line, not cutting the corner.
+    {from:p(374.2,620.1),to:p(370.4,621.2),left:1.3},
+    // The end of Queen's Drive: whole in its lane at the give way line.
+    {from:p(498.2,-251),to:p(498,-254.3),left:.45},
     // Through the Bullsmoor Lane lights on to Hertford Road north, kept off the kerb on the right where the two halves join.
     {from:p(-553.4,370.5),to:p(-548.9,354.7),left:1},
     // Through the Britannia Road lights, kept off the corner of the island on the right past the second stop line.
@@ -87,9 +91,9 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The way out, Solar Way to the left (south), where the green car comes from, and to the right, where it goes.
       quiet:[{x:368,z:620,radius:18},{x:362,z:650,radius:26},{x:368,z:588,radius:22}],
       place:{
-        line:{pause:{kind:'stop',at:p(372.5,622.1)},when:{actor:'solar-car',at:p(363.55,633.74)},frame:{yaw:60,pitch:32},
+        line:{pause:{kind:'stop',at:p(371.6,622)},when:{actor:'solar-car',at:p(363.55,633.74)},frame:{yaw:60,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Solar Way.'},
-        clear:{pause:{kind:'stop',at:p(372.5,622.1)},when:{actor:'solar-car',at:p(368.15,590.03)},frame:{yaw:-30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(371.6,622)},when:{actor:'solar-car',at:p(368.15,590.03)},frame:{yaw:-30,pitch:32},
           state:'Still at the edge of Solar Way.'}
       },
       stages:[

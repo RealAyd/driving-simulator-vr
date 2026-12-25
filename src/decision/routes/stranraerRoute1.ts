@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'lewis-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-594.5,-142.9)},when:{actor:'lewis-mini-car',at:p(-582.9,-167.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'harbour-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-544.3,-366.6)},lights:'red',when:{actor:'harbour-crossing-pedestrian',at:p(-502.4,-356.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'harbour-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-544.3,-366.6)},lights:'red',when:{actor:'harbour-crossing-pedestrian',at:p(-502.6,-353.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Harbour Street, the crossing just ahead.'}}
 };
 

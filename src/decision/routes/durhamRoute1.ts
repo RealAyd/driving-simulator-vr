@@ -204,7 +204,7 @@ export const DURHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the mouths of Black Road and Littleburn Lane beside it.
       quiet:[{x:906,z:-699,radius:22},{x:889,z:-676,radius:18},{x:886,z:-694,radius:14},{x:912,z:-686,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(887.7,-674.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(887.7,-674.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(900.4,-693)},lights:'red',when:{actor:'langley-pedestrian',at:p(905.5,-701)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(900.4,-693)},lights:'red',when:{actor:'langley-pedestrian',at:p(903.1,-702.5)},frame:{yaw:0,pitch:30},
@@ -274,7 +274,7 @@ export const DURHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of Church Square behind.
       quiet:[{x:-233,z:-301,radius:34},{x:-180,z:-318,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-185.7,-316.2)},frame:{yaw:-15,pitch:28},state:'On Brandon Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-185.7,-316.2)},frame:{yaw:-15,pitch:28},state:'On Brandon Lane.'},
         stopped:{pause:{kind:'stop',at:p(-233.4,-301.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -383,7 +383,7 @@ export const DURHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Pit Lane to the right, where the grey car comes from, and the road to the left, where it goes.
       quiet:[{x:-1032,z:-170,radius:20},{x:-1048,z:-205,radius:26},{x:-1018,z:-130,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1000.9,-179.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Brandon Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1000.9,-179.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Brandon Lane.'},
         line:{pause:{kind:'stop',at:p(-1025.8,-170.5)},when:{actor:'pit-car',at:p(-1041.1,-190.2)},frame:{yaw:-70,pitch:26},state:'At the end of Brandon Lane.'},
         clear:{pause:{kind:'stop',at:p(-1025.8,-170.5)},when:{actor:'pit-car',at:p(-1023,-144.1)},frame:{yaw:30,pitch:26},state:'Still at the end of Brandon Lane.'}
       },
@@ -448,7 +448,7 @@ export const DURHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, the A690 to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:-297,z:454,radius:20},{x:-330,z:470,radius:26},{x:-265,z:442,radius:24},{x:-370,z:495,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-319.5,432.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Sawmill Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-319.5,432.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Sawmill Lane.'},
         line:{pause:{kind:'stop',at:p(-299.7,449.6)},when:{actor:'a690-car',at:p(-322.3,467.2)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-299.7,449.6)},when:{actor:'a690-car',at:p(-270.5,443.3)},frame:{yaw:30,pitch:26},state:'Still at the give way line.'}
       },
@@ -517,7 +517,7 @@ export const DURHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, the crossing before it, the A690 to the north-east, where the white car comes from, and Browney Lane.
       quiet:[{x:0,z:337,radius:20},{x:-36,z:353,radius:18},{x:45,z:314,radius:26},{x:20,z:354,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-54.9,358.9)},frame:{yaw:0,pitch:20},state:'On the A690 at 30 mph. The crossing ahead is at green.'},
+        approach:{pause:{kind:'moving',at:p(-54.9,358.9)},frame:{yaw:0,pitch:20},state:'On the A690. The crossing ahead is at green.'},
         centre:{pause:{kind:'stop',at:p(-10,339.5)},when:{actor:'oncoming-car',at:p(20,328.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Browney Lane.'},
         clear:{pause:{kind:'stop',at:p(-10,339.5)},when:{actor:'oncoming-car',at:p(-24.6,350.1)},frame:{yaw:-40,pitch:32},

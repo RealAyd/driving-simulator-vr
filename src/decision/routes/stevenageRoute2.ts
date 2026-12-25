@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings beside the way out hide Primett Road to the right until there.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-527.4,-139.8)},when:{actor:'primett-cyclist',at:p(-515.5,-122.0)},frame:{yaw:60,pitch:40,shift:4},
     state:'At the end of the car park\'s way out, at the edge of Primett Road.'}},
-  'sish-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(8.5,128.3)},lights:'red',when:{actor:'sish-pedestrian',at:p(42.0,123.5)},frame:{yaw:0,pitch:44,shift:-3},
+  'sish-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(8.5,128.3)},lights:'red',when:{actor:'sish-pedestrian',at:p(42.0,125.2)},frame:{yaw:0,pitch:44,shift:-3},
     state:'On Sish Lane, the crossing lights just ahead, at red.'}},
   // (Where the car waits: on Sish Lane, short of the turn, the person crossing the end of Barclay Crescent in view.)
   'barclay-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(518.5,91.9)},when:{actor:'barclay-pedestrian',at:p(528.0,85.8)},frame:{yaw:-10,pitch:36,shift:2},
@@ -58,9 +58,10 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[
     // Round the Pound Avenue mini-roundabout to the third exit: 0.7 m tighter, clear of the speed limit sign's post on
     // the way off (as route 1 there).
-    {from:p(-301.5,44.0),to:p(-312.0,40.0),left:-.7}
+    {from:p(-301.5,44.0),to:p(-312.0,40.0),left:-.7},
+    // Pulled in to the kerb on Haycroft Road.
+    {from:p(458.5,-221.1),to:p(444.0,-224.3),left:.4}
   ],
-  // (No pull-in to the kerb for the stop on Haycroft Road: the car stops in its lane, and the blue car goes out round it.)
   actors:[
     {id:'primett-cyclist',name:'cyclist',colour:'#15803d',speed:5,kind:'cyclist',path:pts(PRIMETT_CYCLIST)},
     // On the signal crossing over Sish Lane, from the far pavement across to the near one.
@@ -282,7 +283,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:444,z:-224,radius:40},{x:480,z:-217,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(479.4,-217.6)},frame:{yaw:-15,pitch:28},state:'On Haycroft Road at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(444.0,-224.3)},frame:{yaw:20,pitch:30},state:'Stopped at the side of the road.'}
+        stopped:{pause:{kind:'stop',at:p(444.0,-224.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -336,8 +337,8 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(420.9,-231.0),
       quiet:[{x:444,z:-224,radius:40},{x:480,z:-217,radius:30},{x:405,z:-233,radius:24}],
       place:{
-        check:{pause:{kind:'stop',at:p(444.0,-224.3)},when:{actor:'pass-car',at:p(462.0,-222.8)},frame:{yaw:-155,pitch:26},
-          state:'Stopped at the side of the road.'},
+        check:{pause:{kind:'stop',at:p(444.0,-224.3)},when:{actor:'pass-car',at:p(461.6,-221.6)},frame:{yaw:-155,pitch:26},
+          state:'Stopped at the kerb.'},
         clear:{pause:{kind:'stop',at:p(444.0,-224.3)},when:{actor:'pass-car',at:p(420.9,-231.0)},frame:{yaw:-170,pitch:26},
           state:'Still stopped at the side of the road.'}
       },

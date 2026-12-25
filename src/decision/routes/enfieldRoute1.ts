@@ -61,9 +61,8 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Mandeville Road, Hertford Road, Mollison Avenue, the Mollison Avenue roundabout, Solar Way and back into the centre.
   through:pts([[565,-83],[640,64],[721,259],[689,426],[592,519],[201,482],[-172,454],[-510,268],[-285,149],[-338,-78],[-380,-237],[340,-428],[600,-439],[583,-300],[660,-273]]),
   // Pulled in to the kerb on Totteridge Road, with no car parked opposite (room for the cyclist to pass). And through
-  // the small Innova Way roundabout: kept left on the way in, clear of the bollard on Solar Way's splitter island, then
-  // right round the island, so the car does not cut the corner on to the footway on the way out into Innova Way.
-  shifts:[{from:p(-299.7,283.9),to:p(-295.9,283.4),left:-.6},{from:p(553.9,43.6),to:p(559.6,47.3),left:-1.2},{from:p(-489.8,273.5),to:p(-459.8,275),left:.35},{from:p(558.8,46.5),to:p(561.4,49.5),left:-1.2},
+  // the small Innova Way roundabout: kept left on the way in, clear of the bollard on Solar Way's splitter island.
+  shifts:[{from:p(550.2,24.4),to:p(549,36.3),left:.5},{from:p(-299.7,283.9),to:p(-295.9,283.4),left:-.6},{from:p(-489.8,273.5),to:p(-459.8,275),left:.35},
     // And clear of the kerbs on the inside of the right turns at the Hertford Road lights (the planned line runs along
     // the left kerb into Hertford Road) and the Bullsmoor Lane lights (along the right kerb into Mollison Avenue).
     {from:p(-737.8,366.2),to:p(-735.4,363),left:-1},{from:p(-338.5,-502.5),to:p(-334.5,-505.1),left:1.2},

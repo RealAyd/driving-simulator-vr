@@ -16,6 +16,7 @@ import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
 import {ALL_ROUTES} from '../../src/decision/routes';
+import {oneStopLine} from '../../src/world/signalLines';
 import {withStops} from '../../src/decision/stopLines';
 import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
@@ -40,7 +41,7 @@ export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   rightBuildings(place,landmarks as unknown as Landmarks);
   place.blocks.push(...routeBlocks(route));
-  prepareRoundabouts(place);centralReservations(place);
+  prepareRoundabouts(place);centralReservations(place);oneStopLine(place);
   if(clear)place.kerbClear=kerbClear(route.scene);
   // (Where the route's people walk is kept clear, and people gather round its scenarios: as the app does.)
   const round=gatherRound(ALL_ROUTES.filter(r=>r.scene===route.scene));if(round)place.gather=round;
@@ -173,7 +174,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     }
     {const d=ctl.steer-lastSteer;if(Math.abs(d)>.1){const dir=Math.sign(d);if(steerDir&&dir!==steerDir&&car.speed>2)reversals++;steerDir=dir;lastSteer=ctl.steer}}
     lights.fixedUpdate(DT);
-    for(const a of actors.values()){a.fixedUpdate(DT);const d=Math.hypot(a.pose.position.x-car.position.x,a.pose.position.z-car.position.z);if(a.started&&a.present&&d<closest){closest=d;closestWho=`${a.id} at ${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)})`}}
+    for(const a of actors.values()){a.fixedUpdate(DT);const d=Math.hypot(a.pose.position.x-car.position.x,a.pose.position.z-car.position.z);if(a.started&&a.present&&d<closest){closest=d;closestWho=`${a.id} (${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) at ${t.toFixed(1)} s, the car (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)})`}}
     background?.fixedUpdate(DT);
     // Background traffic: how close it comes to the learner's car and to the route's own road users (boxes).
     const me={x:car.position.x,z:car.position.z,heading:car.heading,halfWidth:.9,halfLength:2.15};

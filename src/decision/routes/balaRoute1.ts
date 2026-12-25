@@ -28,8 +28,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'y-stryd-fawr-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-19.0,-32.8)},when:{actor:'y-stryd-fawr-right-car',at:p(0.3,-61.3)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Heol Aran, at the edge of Y Stryd Fawr.'}},
+  'y-stryd-fawr-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-19.0,-32.8)},when:{actor:'y-stryd-fawr-right-car',at:p(-44.2,-62.4)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting at the crossroads to turn right on to Y Stryd Fawr.'}},
   'y-stryd-fawr-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(262.6,-315.1)},lights:'red',when:{actor:'y-stryd-fawr-crossing-pedestrian',at:p(292.3,-347.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Y Stryd Fawr, the crossing just ahead.'}},
   'ffordd-y-gerddi-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(449.4,-153.9)},when:{actor:'ffordd-y-gerddi-right-car',at:p(458.5,-113.1)},frame:{yaw:-10,pitch:40,shift:-4},
@@ -63,17 +63,17 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'y-stryd-fawr-right',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Heol Aran, right on to Y Stryd Fawr',
+      title:'Crossroads, right turn across oncoming traffic',
+      where:'The crossroads at the end of Heol Aran, right on to Y Stryd Fawr',
       instruction:'At the crossroads, turn right, please.',
       instructAt:p(18.7,10.6),
       starts:[{actor:'y-stryd-fawr-right-car',at:p(18.7,10.6),delay:0}],
       endAt:p(10.6,-76.4),
-      quiet:[{x:-19,z:-33,radius:18},{x:0,z:-61,radius:14}],
+      quiet:[{x:-44,z:-62,radius:14},{x:-19,z:-33,radius:18},{x:0,z:-61,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-7.1,-19.3)},frame:{yaw:0,pitch:22},state:'On Heol Aran, Y Stryd Fawr ahead.'},
-        line:{pause:{kind:'stop',at:p(-19.0,-32.8)},when:{actor:'y-stryd-fawr-right-car',at:p(0.3,-61.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-19.0,-32.8)},when:{actor:'y-stryd-fawr-right-car',at:p(-39.3,-23.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        centre:{pause:{kind:'stop',at:p(-19.0,-32.8)},when:{actor:'y-stryd-fawr-right-car',at:p(-44.2,-62.4)},frame:{yaw:-10,pitch:30},state:'Waiting at the crossroads to turn right on to Y Stryd Fawr.'},
+        clear:{pause:{kind:'stop',at:p(-19.0,-32.8)},when:{actor:'y-stryd-fawr-right-car',at:p(-3.1,-18.8)},frame:{yaw:-10,pitch:30},state:'Still waiting at the crossroads to turn right on to Y Stryd Fawr.'}
       },
       stages:[
         {
@@ -83,44 +83,42 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Y Stryd Fawr know where you are going.'}},
+              message:'Signal right in good time, so everyone round you knows you are turning.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'centre'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Y Stryd Fawr from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Y Stryd Fawr from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The white car was coming along Heol Arenig towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Y Stryd Fawr from the right was close.'
+          explain:'Wait: the white car coming along Heol Arenig towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+              message:'Look left too before you go: someone may be coming along Y Stryd Fawr from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right, into Y Stryd Fawr, before you turn: someone may be coming along it, or walking across it.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Y Stryd Fawr was clear: this was the time to go.'}}
+              message:'The white car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by.'
+          explain:'Look right and left, then turn: the white car had gone by.'
         }
       ]
     },
@@ -201,7 +199,7 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(89.7,-149.1),
       quiet:[{x:449,z:-154,radius:14},{x:459,z:-113,radius:22},{x:431,z:-231,radius:16},{x:297,z:33,radius:30},{x:108,z:-166,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(439.7,-196.9)},frame:{yaw:0,pitch:20},state:'On B4391.'},
+        approach:{pause:{kind:'moving',at:p(439.7,-196.9)},frame:{yaw:0,pitch:20},state:'On the B4391.'},
         centre:{pause:{kind:'stop',at:p(449.4,-153.9)},when:{actor:'ffordd-y-gerddi-right-car',at:p(458.5,-113.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Ffordd y Gerddi.'},
         clear:{pause:{kind:'stop',at:p(449.4,-153.9)},when:{actor:'ffordd-y-gerddi-right-car',at:p(442.2,-173.7)},frame:{yaw:40,pitch:32},
@@ -228,13 +226,13 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The grey car was coming along B4391 towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The grey car was coming along the B4391 towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the grey car coming along B4391 towards you has priority over you turning right.'
+          explain:'Wait: the grey car coming along the B4391 towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

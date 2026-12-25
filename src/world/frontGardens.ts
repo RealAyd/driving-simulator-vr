@@ -16,6 +16,8 @@ export const THICKNESS={wall:.22,hedge:.6,fence:.06} as const;
 /** Shallowest and deepest front garden given one (metres from the front wall to the back of the pavement). */
 const SHALLOW=1.1,DEEP=16;
 const DRIVE_WIDTH=2.7,DRIVE_DEPTH=4.9,PATH=.5;
+/** From here on a drive is looked at for what is built on it: nearer, there is the house's own wall (metres). */
+const AT_WALL=.3;
 /** Drives with a car on them (of 100), and the room left behind it, short of the pavement (metres). */
 const CARS=62,CAR_ROOM=.3;
 
@@ -94,22 +96,36 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
     // (Half way out, and across: a home beside a yard, over a shop or on a square opens straight onto it.)
     if([.15,.5,.85].some(k=>hard(at(len*k,edge(len*k)/2))))continue;
     const free=(p:Vec2)=>!surfaceAt(location,p.x,p.z)&&!inBuilding(p,.1);
+    // Whether a porch, a wing or the house next door stands on a drive between `s0` and `s1`: each metre of it, middle and sides.
+    const builtOn=(s0:number,s1:number)=>(s0===s1?[s0]:[s0,(s0+s1)/2,s1]).some(s=>{
+      const end=edge(s);
+      for(let d=AT_WALL;d<end;d++)if(inBuilding(at(s,d),0))return true;
+      return false;
+    });
+    // (A home on a corner, looking across the side road at the road it fronts: no path or drive of its is laid over the side road.)
+    const overRoad=(s0:number,s1:number)=>[s0,s1].some(s=>{
+      const end=edge(s);
+      for(let d=AT_WALL;d<end;d+=.5){const p=at(s,d);if(surfaceAt(location,p.x,p.z)?.kind==='carriageway')return true}
+      return false;
+    });
     const y=t.y+.008,style=styleOf(road,t),units=homeUnits(t,len),gaps:Array<[number,number]>=[];
     for(const h of units){
       const d=h.door;
-      if(hard(at(d,edge(d)/2)))continue;
+      if(hard(at(d,edge(d)/2))||overRoad(d-PATH,d+PATH))continue;
       out.pads.push({kind:'path',corners:[at(d-PATH,edge(d-PATH)),at(d+PATH,edge(d+PATH)),at(d+PATH,0),at(d-PATH,0)],y});
       gaps.push([d-PATH-.05,d+PATH+.05]);
       // A drive on the side away from the door, where a car fits clear of the pavement.
       const own=hash(`${t.id}-drive-${h.from.toFixed(1)}`)%100;
       if(h.to-h.from<4.6||edge((h.from+h.to)/2)<DRIVE_DEPTH||own>=(h.to-h.from>6?66:42))continue;
       const away=d>(h.from+h.to)/2,s0=away?h.from+.15:h.to-.15-DRIVE_WIDTH,s1=s0+DRIVE_WIDTH;
-      if(!free(at((s0+s1)/2,edge((s0+s1)/2)-1))||hard(at((s0+s1)/2,edge((s0+s1)/2)/2)))continue;
+      if(!free(at((s0+s1)/2,edge((s0+s1)/2)-1))||hard(at((s0+s1)/2,edge((s0+s1)/2)/2))||builtOn(s0,s1)||overRoad(s0,s1))continue;
       out.pads.push({kind:'drive',corners:[at(s0,edge(s0)),at(s1,edge(s1)),at(s1,0),at(s0,0)],y:y-.002});
       parkOn(`${t.id}-drive-${h.from.toFixed(1)}`,(s0+s1)/2,edge((s0+s1)/2),at,n,y,out,(p,a,b)=>hard(p)||inWay(p,a,b));
       gaps.push([s0-.05,s1+.05]);
     }
     if(!style||middle<1.6&&style==='hedge')continue;
+    // (None across the front of a wing, or of a shop that stands before the house: that one has doors of its own.)
+    for(let s=.5;s<len;s++)if(builtOn(s,s))gaps.push([s-.5,s+.5]);
     // The boundary itself, between the openings.
     const inset=THICKNESS[style]/2+.05;
     gaps.sort((a,b)=>a[0]-b[0]);

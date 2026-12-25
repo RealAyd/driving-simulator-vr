@@ -1,9 +1,10 @@
 import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
-import {inTheWay} from './routeWays';
+import {takenAway} from './routeWays';
 import type {StreetLayout} from './streetscape';
-import {CLEARED,nearBuildings,type BusStop} from './townscape';
+import {nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {canopyPlaces} from './fuelStations';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {roundaboutRings} from './roundabouts';
@@ -149,6 +150,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     !stops.some(s=>Math.hypot(s.x-p.x,s.z-p.z)<margin+.5)&&
     !plan.panels.some(s=>s.posts.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<margin+.3));
   const onPavement=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='pavement';
+  /** No road within `room` of it on any side: at a bend or a corner the kerb is nearer than the road's width says. */
+  const offRoad=(p:Vec2,room:number)=>[0,1,2,3,4,5,6,7].every(k=>surfaceAt(location,p.x+Math.cos(k*Math.PI/4)*room,p.z+Math.sin(k*Math.PI/4)*room)?.kind!=='carriageway');
   const nearBuilding=nearBuildings(buildings),clearOfBuildings=(p:Vec2,margin:number)=>!nearBuilding(p,margin);
   const height=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.height??0;
   const post=(p:Vec2,h:number,radius:number):Post=>({x:p.x,z:p.z,y:height(p),height:h,radius});
@@ -158,7 +161,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // Free-standing plates on two posts, set along the street they name so traffic on the other road reads them.
   const ends:Array<{road:Location['roads'][number];at:Vec2;into:Vec2;key:string;clearFrom:number}>=[];
   for(const road of location.roads){
-    if(!road.name)continue;
+    // (A number is not a name: no street has a plate that says C13 or A487.)
+    if(!road.name||/^[ABCDMU]\d+(\(M\))?$/.test(road.name))continue;
     const length=roadLength(road);
     for(const start of [true,false]){
       const end=start?road.centreline[0]!:road.centreline.at(-1)!;
@@ -233,7 +237,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       const p=at(back),l0=left(p.dir),l={x:l0.x*side,z:l0.z*side};
       for(const off of [half+.55,half+.9]){
         const c={x:p.x+l.x*off,z:p.z+l.z*off};
-        if(!onPavement(c)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1))continue;
+        if(!onPavement(c)||!offRoad(c,.4)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1))continue;
         // Not on a corner: well back from every other road's kerb, where a turning car could clip the post.
         if(location.roads.some(o=>o!==road&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+2.5))continue;
         const y=height(c);
@@ -388,23 +392,14 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   }
 
   // ---- Petrol stations: a canopy over the pumps beside the road, with the chain's fascia, and a price board. ----
+  const canopy=canopyPlaces(location,buildings);
   for(const [i,f] of location.furniture.entries()){
     if(f.kind!=='fuel-station')continue;
     const brand=brandSign(f.name??'',f.brand);
     const style=brand??{text:f.name??'PETROL',background:TRADE_SIGNS.fuel.background,colour:TRADE_SIGNS.fuel.colour,weight:'800'};
-    const facing=f.facingDeg*Math.PI/180,toRoad={x:Math.sin(facing),z:-Math.cos(facing)},axis={x:-toRoad.z,z:toRoad.x};
-    const H=4.8;
-    // The canopy as near the mapped point as it fits (smaller on a tight forecourt): clear of the carriageway and
-    // of buildings.
-    const tries=[[14,8],[10,7]].flatMap(([L,W])=>[0,-3,3,-6,6,9,12].flatMap(back=>[0,-4,4,-8,8].map(side=>({L:L!,W:W!,back,side}))));
-    for(const {L,W,back,side} of tries){
-      const c={x:f.position.x-toRoad.x*back+axis.x*side,z:f.position.z-toRoad.z*back+axis.z*side};
-      const corners=[-1,1].flatMap(a=>[-1,1].map(k=>({x:c.x+axis.x*a*L/2+toRoad.x*k*W/2,z:c.z+axis.z*a*L/2+toRoad.z*k*W/2})));
-      // Every point of the canopy (a grid over it, not only its corners) off the carriageway and clear of buildings,
-      // and no building's corner under it.
-      const grid=[-1,-.5,0,.5,1].flatMap(a=>[-1,0,1].map(k=>({x:c.x+axis.x*a*L/2+toRoad.x*k*W/2,z:c.z+axis.z*a*L/2+toRoad.z*k*W/2})));
-      if(!grid.every(p=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'&&clearOfBuildings(p,.5))||
-        buildings.some(b=>b.footprint.some(q=>insidePolygon(q,corners.length===4?[corners[0]!,corners[1]!,corners[3]!,corners[2]!]:corners))))continue;
+    const H=4.8,at=canopy(f);
+    if(at){
+      const {axis,toRoad,length:L,width:W}=at,c={x:at.x,z:at.z};
       plan.canopies.push({id:`fuel-${i}`,x:c.x,z:c.z,y:height(c),axis,away:{x:-toRoad.x,z:-toRoad.z},length:L,width:W,height:H,text:style.text,background:style.background,colour:style.colour});
       // Columns (and the pump islands between them) are solid.
       for(const a of [-1,1])for(const k of [-1,1]){
@@ -429,13 +424,11 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
           placement:'petrol station sign by the road (estimated position)'});
         collider(`fuel-${i}-totem`,totem,1,3.8);
       }
-      break;
     }
   }
   // (None in the way of a route's own people and cars.)
   // (Nor where it would stand in the way of the learner's or a road user's line: kerbClear.)
-  const inWay=inTheWay(location),cleared=(p:Vec2)=>!!location.kerbClear?.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<CLEARED);
-  const gone=plan.panels.filter(p=>p.posts.some(q=>inWay(q,.35,1.15)||cleared(q))).flatMap(p=>p.posts);
+  const taken=takenAway(location),gone=plan.panels.filter(p=>p.posts.some(taken)).flatMap(p=>p.posts);
   if(gone.length){
     plan.panels=plan.panels.filter(p=>!p.posts.some(q=>gone.includes(q)));
     plan.colliders=plan.colliders.filter(c=>!gone.some(q=>q.x===c.position.x&&q.z===c.position.z));

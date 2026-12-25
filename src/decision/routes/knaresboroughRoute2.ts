@@ -428,7 +428,7 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       place:{
         approach:{pause:{kind:'moving',at:p(-32.1,-545.8)},frame:{yaw:0,pitch:22},state:'On Stockwell Lane, the Chain Lane mini-roundabouts ahead.'},
         line:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(15.6,-573.9)},frame:{yaw:40,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(-3.5,-555.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(-17.1,-548.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -473,11 +473,11 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
             {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
               message:'Look right too before you go: at a mini-roundabout the traffic from the right has priority.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone off along Stockwell Lane behind you and nothing more was coming: this was the time to go.'}}
+              message:'The blue car had gone round, clear of your way, and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look left and right again, then go: the blue car had gone round and off along Stockwell Lane behind you.'
+          explain:'Look left and right again, then go: the blue car had gone round, clear of your way.'
         }
       ]
     },

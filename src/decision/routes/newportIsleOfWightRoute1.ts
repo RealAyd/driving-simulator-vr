@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,DAISH_MINI_CAR,DODNOR_LEFT_CAR,MANNERS_PEDESTRIAN,MONKS_TURN_CAR,RIVER_MINI_CAR} from './newportIsleOfWightRoute1Paths';
+import {CYCLIST,DAISH_MINI_CAR,DODNOR_LEFT_CAR,MANNERS_PEDESTRIAN,MONKS_TURN_CAR,RIVER_PEDESTRIAN} from './newportIsleOfWightRoute1Paths';
 
 /**
  * Newport (Isle of Wight) route 1 ("Medina Way and River Way"): out of St Cross Business Park by Monks Brook and Dodnor Lane, left at the lights down Medina Way, off to River Way, and back by Manners View, Daish Way and Dodnor Lane. Chosen from the map and the published evidence (content/packs/newport-isle-of-wight/ROUTES.md). Scene newport-isle-of-wight-route-1
@@ -30,10 +30,8 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'dodnor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-48.4,-401.3)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Monks Brook, at the edge of Dodnor Lane.'}},
-  'medina-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-214.2,8.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'medina-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-213.5,11)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Parkhurst Road. They are red.'}},
-  'river-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(165.3,515.2)},when:{actor:'river-mini-car',at:p(157.1,493.7)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the mini-roundabout.'}},
   'daish-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-153.7,-146.5)},when:{actor:'daish-mini-car',at:p(-154.9,-168.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'monks-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-63.0,-396.5)},when:{actor:'monks-turn-car',at:p(-46.6,-434.3)},frame:{yaw:-10,pitch:40,shift:-4},
@@ -47,10 +45,11 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
   briefing:'Newport (Isle of Wight) route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:10,z:-521,headingDeg:75},
   through:pts([[60,-495],[30,-430],[0,-405],[-120,-250],[-190,-60],[-224,36],[-150,213],[40,460],[186,553],[170,514],[158,440],[142,330],[200,130],[250,-60],[150,-110],[-60,-145],[-110,-260],[-50,-395],[0,-407],[60,-497],[20,-519]]),
-  shifts:[{from:p(-195.7,-61.3),to:p(-201.2,-40.0),left:0.3},{from:p(-200.4,-26.2),to:p(-198.6,-22.7),left:0.75},{from:p(216.8,62.1),to:p(220.4,53.9),left:0.47},{from:p(228.9,15.0),to:p(228.9,15.0),left:-1.1},{from:p(236.3,11.1),to:p(238.4,5.5),left:0.9},{from:p(62.2,-485.7),to:p(62.3,-493.7),left:-0.5},{from:p(139.3,274.3),to:p(142.1,249.4),left:0.5}],
+  // (Along Parkhurst Road to the lights, in the left-hand of its three lanes for the left turn.)
+  shifts:[{from:p(-206,7.2),to:p(-223.7,12.3),left:2.6},{from:p(-195.7,-61.3),to:p(-201.2,-40.0),left:0.3},{from:p(-200.4,-26.2),to:p(-198.6,-22.7),left:0.75},{from:p(216.8,62.1),to:p(220.4,53.9),left:0.47},{from:p(228.9,15.0),to:p(228.9,15.0),left:-1.1},{from:p(236.3,11.1),to:p(238.4,5.5),left:0.9},{from:p(62.2,-485.7),to:p(62.3,-493.7),left:-0.5},{from:p(139.3,274.3),to:p(142.1,249.4),left:0.5}],
   actors:[
     {id:'dodnor-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DODNOR_LEFT_CAR)},
-    {id:'river-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(RIVER_MINI_CAR)},
+    {id:'river-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(RIVER_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'manners-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MANNERS_PEDESTRIAN)},
     {id:'daish-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(DAISH_MINI_CAR)},
@@ -133,7 +132,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       endAt:p(-241.1,56.0),
       quiet:[{x:-279,z:27,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-214.2,8.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Parkhurst Road.'},
+        approach:{pause:{kind:'moving',at:p(-213.5,11)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Parkhurst Road.'},
         line:{pause:{kind:'stop',at:p(-238.4,30.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-238.4,30.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -182,63 +181,49 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
     },
     {
       id:'river-mini',
-      turn:'right',
-      title:'Mini-roundabout, turn right',
-      where:'the slip road at the River Way mini-roundabout, right on to River Way',
-      instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(191.2,539.6),
-      starts:[{actor:'river-mini-car',at:p(182.7,555.0),delay:0}],
-      endAt:p(156.3,490.5),
-      quiet:[{x:153,z:512,radius:16},{x:182,z:521,radius:14}],
+      title:'Pedestrian stepping out',
+      where:'River Way, someone stepping out',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(155.0,500.3),
+      starts:[{actor:'river-pedestrian',at:p(155.0,500.3),delay:0}],
+      endAt:p(153.8,400.9),
+      quiet:[{x:159,z:438,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(188.4,528.2)},frame:{yaw:0,pitch:22},state:'On the slip road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(165.3,515.2)},when:{actor:'river-mini-car',at:p(157.1,493.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(165.3,515.2)},when:{actor:'river-mini-car',at:p(146.3,532.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(156.6,488.4)},when:{actor:'river-pedestrian',at:p(158.2,438.5)},frame:{yaw:0,pitch:28},
+          state:'On River Way.'},
+        held:{pause:{kind:'stop',at:p(158.5,455.5)},when:{actor:'river-pedestrian',at:p(162.8,438.2)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
         {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
           neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are turning right at the mini-roundabout.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'Edging out put the car in the grey car\'s way. Wait at the line until it has gone by.'}}
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming round from your right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and nothing else was coming round: this was the time to go.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the grey car had gone by.'
+          explain:'Go on: the pedestrian was across.'
         }
       ]
     },
