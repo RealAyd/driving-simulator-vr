@@ -41,6 +41,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'bromley-london-1/plaistow-pedestrian/approach',
   'burton-on-trent-2/park-right/approach',
   'callander-1/glen-left/approach',
+  'cambridge-brookmount-court-1/hedges-crossing/green',
   'campbeltown-1/dalaruan-pedestrian/approach',
   'campbeltown-1/millknowe-pedestrian/approach',
   'cardiff-llanishen-1/birchgrove-lights/approach',
