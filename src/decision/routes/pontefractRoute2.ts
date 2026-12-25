@@ -52,7 +52,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Ridge roundabout, Colorado Way north to the roundabout at its top, Thunderhead Ridge back south, the Thunderhead Ridge
   // roundabout, Colorado Way south-east over the crossing, the Colorado Way roundabout, Whistler Drive, and back in.
   through:pts([[480,85],[530,-205],[350,-285],[150,-300],[-80,-518],[-180,-655],[-245,-560],[-126,-423],[-34,-253],[141,-165],[342,-60],[560,-70],[505,40],[440,138],[351.8,120.2]]),
-  shifts:[
+  shifts:[{from:p(-8.1,-357.5),to:p(-14.1,-371.2),left:.5},
     // Through the small roundabout on Tomahawk Trail, a tight left between the pavement's corner and the bollard on
     // Tomahawk Trail's splitter: kept right going round, then left on the way off.
     {from:p(481.2,-231.5),to:p(474.0,-238.0),left:-1.9},{from:p(464.0,-251.0),to:p(452.0,-253.0),left:1.1}
