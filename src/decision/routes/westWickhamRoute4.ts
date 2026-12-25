@@ -99,7 +99,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(116.9,136.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the station lights on Station Road. They are red.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
-  'eden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-534,-626)},when:{actor:'ring-car',at:p(-541,-670)},frame:{yaw:-55,pitch:40,shift:-4},
+  'eden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-544.4,-641.9)},when:{actor:'ring-car',at:p(-541,-670)},frame:{yaw:-55,pitch:40,shift:-4},
     state:'At the give way line of the South Eden Park Road roundabout.'}},
   'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-423.1,369.4)},lights:'red',when:{actor:'high-pedestrian',at:p(-392.6,374.1)},panel:'right',frame:{yaw:0,pitch:50,shift:4},
     state:'Approaching the crossing. The lights are red.'}},
@@ -143,7 +143,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The end of Rose Walk, Glebe Way to the right, where the orange car comes from, and to the left.
       quiet:[{x:380,z:630,radius:18},{x:420,z:645,radius:28},{x:345,z:612,radius:22}],
       place:{
-        line:{pause:{kind:'stop',at:p(376.3,638.6)},when:{actor:'glebe-car',at:p(421.5,644.6)},frame:{yaw:60,pitch:32},
+        line:{pause:{kind:'stop',at:p(376.3,638.6)},when:{actor:'glebe-car',at:p(404.5,632.5)},frame:{yaw:60,pitch:32},
           state:'At the end of Rose Walk, at the edge of Glebe Way.'},
         clear:{pause:{kind:'stop',at:p(376.3,638.6)},when:{actor:'glebe-car',at:p(374.8,613.1)},frame:{yaw:20,pitch:32},
           state:'Still at the end of Rose Walk.'}
@@ -396,8 +396,8 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-550,z:-665,radius:34},{x:-533,z:-720,radius:26},{x:-590,z:-700,radius:20},{x:-590,z:-612,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-516.7,-595.7)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-534,-626)},when:{actor:'ring-car',at:p(-541,-670)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-534,-626)},when:{actor:'ring-car',at:p(-573,-640.7)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-544.4,-641.9)},when:{actor:'ring-car',at:p(-541,-670)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-544.4,-641.9)},when:{actor:'ring-car',at:p(-573,-640.7)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
