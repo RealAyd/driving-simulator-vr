@@ -45,7 +45,7 @@ export const SCARBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Scarborough, Seamer Road and Hinderwell Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-33.3,z:-24.8,headingDeg:180},
   through:pts([[3.7,19],[23,-60],[57,-300],[65,-780],[-20,-825],[-100,-870],[-20,-948],[75,-900],[28,-500],[12.9,-381.4],[-111.6,-244.7],[-89.5,-69.1],[-79,5.5],[-54.6,55.1],[-35.2,23.2],[3.7,19]]),
-  shifts:[{from:p(56.3,-283.8),to:p(56.6,-308.8),left:0.5},{from:p(-68.9,37.3),to:p(-50.1,41.6),left:-0.6}],
+  shifts:[{from:p(56.3,-283.8),to:p(56.6,-311.8),left:0.66},{from:p(-68.9,37.3),to:p(-50.1,41.6),left:-0.6}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'asquith-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ASQUITH_LEFT_PEDESTRIAN)},

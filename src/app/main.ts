@@ -567,7 +567,7 @@ export async function boot():Promise<void>{
     const edges=edgeStrips(place);
     streets=layout||vans.length>0||edges.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{edges,houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
-    if(place.areas.length)scenery.push(layAreas(scene,place.areas,world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
+    if(place.areas.length)scenery.push(layAreas(scene,[...place.areas,...(layout?.ground??[])],world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
     const woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
     if(woods)scenery.push(woods);
     yield [at(.55),'Parking cars'];
@@ -2972,6 +2972,7 @@ export async function boot():Promise<void>{
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
     if(decision)for(const p of runtime.passers){
       p.followsLearner=p.def.yieldsToLearner;p.goneAtEnd=!decision.route.actors.find(a=>a.id===p.id)?.parks;
+      p.offRoad=!onCarriageway(p.path[0]!.x,p.path[0]!.z);
       if(p.def.body==='pedestrian'&&p.goneAtEnd)p.onward=onwardFrom(place,p.path,q=>!staticObstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:0},PEDESTRIAN_RADIUS,PEDESTRIAN_RADIUS));
       const traffic=runtime.traffic;
       p.traffic=traffic&&(()=>traffic.cars.filter(c=>c.visible).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed})));

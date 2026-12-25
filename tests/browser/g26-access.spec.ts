@@ -139,6 +139,7 @@ test('G26: invite a friend from the home screen: the friend signs in with 2 free
   await expect(inviter.locator('#account-chip')).toHaveText('2 drives',{timeout:30_000});
   await inviter.click('#account-chip');
   await expect(inviter.locator('#invite-stats')).toContainText('1 joined with your link · 2 free drives earned');
+  await inviter.close();
 });
 
 test('G26: blocking access.json does not open the paid app: where the accounts service answers, drives still go through it (the free try)',async({page})=>{

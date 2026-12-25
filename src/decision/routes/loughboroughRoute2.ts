@@ -62,7 +62,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Pulled in to the kerb on Belton Road, past Bottleacre Lane and short of Stanford Hill (no cars parked along it).
   // And kept off the kerb going out of the one-way square at the North Road lights, and coming back, off the crossing
   // island on the left as it threads the gap between two islands into Station Boulevard, and past it.
-  shifts:[{from:p(765.9,146.2),to:p(746.5,150.9),left:.35},{from:p(1039.8,-87.8),to:p(1036.8,-74.2),left:.6},{from:p(1032.9,-97.4),to:p(1044,-115),left:-.4},{from:p(1045.2,-113.7),to:p(1052.6,-113.4),left:.7}],
+  shifts:[{from:p(765.9,146.2),to:p(743.6,151.6),left:0.59},{from:p(1039.8,-87.8),to:p(1036.8,-74.2),left:.6},{from:p(1032.9,-97.4),to:p(1044,-115),left:-.4},{from:p(1045.2,-113.7),to:p(1052.6,-113.4),left:.7}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
     // Crossing Belton Road at the lights, from the far side into the lane the car turns into, still crossing on green.

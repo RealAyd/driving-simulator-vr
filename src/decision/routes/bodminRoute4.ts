@@ -61,7 +61,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-964,-408],[-1076,-307],[-1013,17],[-968,-142],[-738,-178],[-450,-240],[-290,-265],[11,-216],[45,-25],[205,207],[356,219],
     [306,-59],[456,158],[598,407],[761,418]]),
   // Pulled in to the kerb on Higher Bore Street.
-  shifts:[{from:p(-531.2,-603.8),to:p(-561.2,-602),left:.35}],
+  shifts:[{from:p(-531.2,-603.8),to:p(-561.2,-602),left:0.58}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'lost-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(LOST_CAR)},

@@ -47,7 +47,7 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
   briefing:'Leicester (Cannock Street): Barkbythorpe Road and Thurmaston Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-48.3,z:-35.3,headingDeg:307},
   through:pts([[-130.0,-97.0],[-367.0,-131.0],[-532.0,15.0],[-402.0,180.0],[-87.0,471.0],[97.0,365.0],[142.0,157.0],[53.0,157.0],[-4.0,197.0],[-129.0,284.0],[-128.0,160.0],[-119.0,7.0],[-60.0,-47.0]]),
-  shifts:[{from:p(141.0,195.0),to:p(120.0,157.5),left:-0.8},{from:p(-519.1,110.7),to:p(-497.0,122.3),left:.5}],
+  shifts:[{from:p(141.0,195.0),to:p(120.0,157.5),left:-0.8},{from:p(-519.1,110.7),to:p(-494.3,123.7),left:0.65}],
   actors:[
     {id:'barkbythorpe-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BARKBYTHORPE_CAR)},
     {id:'humberstone-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(HUMBERSTONE_CAR)},

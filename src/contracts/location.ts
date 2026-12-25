@@ -195,10 +195,10 @@ export const BuildingSchema=z.object({
  * a playing field, farmland, a wood, water (map data; the rest is grass); a garden
  * around houses and an access route (footway, service road) are drawn from
  * map data and our estimate (see the location's description). A street is
- * the carriageway of a mapped road not driven in the exercise (surface only).
+ * the carriageway of a mapped road not driven in the exercise (surface only). 'verge': grass laid over a yard along its road (yards.ts).
  */
 export const AreaSchema=z.object({
-  kind:z.enum(['grass','parking','garden','green','access','street','paved','yard','pitch','field','meadow','wood','sand','water']),
+  kind:z.enum(['grass','parking','garden','green','access','street','paved','yard','pitch','field','meadow','wood','sand','water','verge']),
   polygon:z.array(point).min(3)
 }).strict();
 
