@@ -318,6 +318,8 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   // where the map cuts it short.)
   const standing=(id:string,face:SignFace,road:Road,along:number,dir:1|-1,
     backs:number[],size:number,shape:'octagon'|'triangle-up'|'triangle-down'|'round'|'upright',why:string,side:1|-1=1,least=false)=>{
+    // (GIVE WAY and STOP stand at the line, where the kerb curves: a metre further back they are beside the car waiting there, not before it.)
+    const room=face.kind==='give-way'||face.kind==='stop'?.4:KERB_ROOM;
     // (Where there is no such place: on a traffic island, or nearer a corner.)
     const places=function*(corner:number,island:boolean):Generator<Place>{
       for(const back of backs){
@@ -326,7 +328,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
         const half=roadHalfWidth(p.road),l0=left(p.dir),l={x:l0.x*side,z:l0.z*side},street=new Set([road,p.road]);
         for(const off of [half+.55,half+.9,half+1.25]){
           const c={x:p.x+l.x*off,z:p.z+l.z*off};
-          if(!onPavement(c)&&!(island&&surfaceAt(location,c.x,c.z)?.kind==='island')||!offRoad(c,KERB_ROOM)||crossed(c.x,c.z)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1)||hidesLight(c,p.dir,size,SIGN_BOTTOM,SIGN_BOTTOM+size))continue;
+          if(!onPavement(c)&&!(island&&surfaceAt(location,c.x,c.z)?.kind==='island')||!offRoad(c,room)||crossed(c.x,c.z)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1)||hidesLight(c,p.dir,size,SIGN_BOTTOM,SIGN_BOTTOM+size))continue;
           // Not on a corner: well back from every other road's kerb, where a turning car could clip the post.
           if(location.roads.some(o=>!street.has(o)&&nearRoad(o,c.x,c.z,roadHalfWidth(o)+corner)&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+corner))continue;
           yield {c,dir:p.dir,eyes:comingTo(p.road,p.along,p.way,p.dir),put(){

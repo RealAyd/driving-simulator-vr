@@ -48,7 +48,9 @@ for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id
       if(only&&only!==name)continue;
       const usual=lens(w,h),t0=performance.now(),shot=F.frameQuestion(pl.frame,seen.subject,free,usual,seen.tall,bare),ms=Math.round(performance.now()-t0),use=shot??F.ownShot(pl.frame),l=F.lensOf(use,usual),e=F.shotEye(use),at=seen.subject.at,[lo,hi]=seen.subject.up??[.1,1.6];
       const on=p=>F.onScreen(e,use.look,p,l),inside=q=>!!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top,mid={x:at.x,y:(lo+hi)/2,z:at.z},a=on({...at,y:lo}),b=on({...at,y:hi});
-      const others=seen.tall.filter(t=>!t.small||Math.hypot(t.x-at.x,t.z-at.z)>1&&Math.hypot(t.x,t.z)>1),by=(p,k)=>F.standsBetween(e,p,others.filter(t=>k==='solid'?!t.thin&&!t.small:t[k]));
+      // (What the app takes this picture without: main.ts, while it stands still for a question.)
+      const out=shot?F.leaveOut(shot,seen.subject,free,usual,seen.tall):new Set(),drawn=seen.tall.filter(t=>!out.has(t.out)&&!out.has(t.back));
+      const others=drawn.filter(t=>!t.small||Math.hypot(t.x-at.x,t.z-at.z)>1&&Math.hypot(t.x,t.z)>1),by=(p,k)=>F.standsBetween(e,p,others.filter(t=>k==='solid'?!t.thin&&!t.small:t[k]));
       const body=[-1,1].flatMap(x=>[-2,0,2].map(z=>({x:x*.7,y:.9,z})));
       const marks=[...!shot?['no camera']:[],...!inside(on(mid))?['out']:[],...by(mid,'solid')?['behind a building']:[],...by(mid,'small')?['behind a sign, person or vehicle']:[],...by({x:0,y:1.2,z:0},'solid')?['car hidden']:[],...body.filter(p=>by(p,'small')).length>1?['something before the car']:[],...body.filter(p=>by(p,'thin')).length>1?['a post before the car']:[],...seen.subject.into&&!inside(on({x:seen.subject.into.x,y:.3,z:seen.subject.into.z}))?['road turned into not in it']:[]];
       const px=a&&b?Math.round((b.y-a.y)*h/2):0,down=Math.atan2(e.y-use.look.y,Math.hypot(use.look.x-e.x,use.look.z-e.z)),sky=(free.top-Math.tan(down)/Math.tan(l.halfUp))/(free.top-free.bottom);
@@ -69,7 +71,7 @@ for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id
         for(let d=2;d<40;d+=2){car={...runner.poseAt(s+d),speed:6,steerAngle:0};runner.assist.placedAt(s+d);if(seenFrom()){said=`seen by the car from p(${car.x.toFixed(1)},${car.z.toFixed(1)}), ${d} m on`;break}}
         console.log(`${r.id} ${c.id}/${st.id}: ${said}`);car=was;runner.assist.placedAt(s);
       }
-      rows.push({route:r.id,scenario:c.id,stage:st.id,screen:name,about:user?gone?'gone':'user':subject.up[0]>1?'lights':'place',px,carPx,far:Math.round(Math.hypot(at.x,at.z)),sky:+sky.toFixed(2),lens:Math.round(l.halfAcross*360/Math.PI),yaw:use.yaw,pitch:use.pitch,back:use.back,ms,...measure(F,scene,use,free,usual),marks});
+      rows.push({route:r.id,scenario:c.id,stage:st.id,screen:name,about:user?gone?'gone':'user':subject.up[0]>1?'lights':'place',px,carPx,far:Math.round(Math.hypot(at.x,at.z)),sky:+sky.toFixed(2),lens:Math.round(l.halfAcross*360/Math.PI),yaw:use.yaw,pitch:use.pitch,back:use.back,ms,without:out.size,...measure(F,{...scene,tall:drawn},use,free,usual),marks});
     }
   }});
   if(keep){fs.writeFileSync(`${keep}/${r.id}.json.gz`,gzipSync(kept.map(x=>JSON.stringify(x)).join('\n'),{level:3}));kept.length=0}

@@ -117,3 +117,21 @@ describe('one-way streets',()=>{
     expect([...no,...arrows].filter(p=>views.some(v=>hides(v,{x:p.x,z:p.z,half:p.width/2,from:p.y-p.height/2,to:p.y+p.height/2,normal:p.normal})>0)).map(p=>p.id)).toEqual([]);
   },LONG);
 });
+
+describe('zig-zags at a crossing with lights',()=>{
+  const marks=async(id:string,crossing:string,side:1|-1)=>{
+    const {place}=await scene(id),{zigzagsAt,junctionMouths}=await import('../../src/world/junctionControls'),c=place.crossings.find(q=>q.id===crossing)!,road=place.roads.find(r=>r.id===c.roadId)!;
+    const by=new Map<number,number[]>();
+    for(const {mark,a,b} of zigzagsAt(place,c,side,junctionMouths(place)).marks)by.set(mark,[...by.get(mark)??[],sampleRoad(road,(a.x+b.x)/2,(a.z+b.z)/2).lateral].sort((x,y)=>x-y));
+    return {by,road};
+  };
+  it('beside a side road only the line at its own kerb stops (White Hart Lane, Tottenham: all three did)',async()=>{
+    const {by}=await marks('tottenham-route-1','signal-38458677',1);
+    expect([...by.values()].map(l=>l.length)).toEqual([3,3,3,2,2,2,2,3]);
+  },LONG);
+  it('between two lanes that go the same way too, where the lane line is bare (Milton Road, Cambridge)',async()=>{
+    const {by,road}=await marks('cambridge-brookmount-court-route-1','signal-513928669',1),{lanesEach}=await import('../../src/world/roadLanes'),{ahead,back}=lanesEach(road);
+    expect(ahead+back).toBe(3);
+    expect(by.get(0)).toHaveLength(4);
+  },LONG);
+});
