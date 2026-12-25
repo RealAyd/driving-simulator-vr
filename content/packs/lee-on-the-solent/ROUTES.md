@@ -33,3 +33,7 @@ West along Daedalus Drive, right at the lights up Stubbington Lane, right at the
 ### Drives
 
 `ROUTES=lee-on-the-solent-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` and `ALONE=lee-on-the-solent-1 npx vitest run tests/unit/decisionDrive.alone.test.ts`: all four drives (the right answers, traffic patterns 4 and 14, Skip ahead) and the drive alone pass, run after the last change (23 December 2026).
+
+### After the review, 25 December 2026
+
+Challenge 4 said "take the third exit", which depends on how the exits are counted (a slip road leaves there too). It now says "turn right".

@@ -68,8 +68,8 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-370,z:283,radius:18},{x:-343,z:300,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-380.9,297.5)},frame:{yaw:0,pitch:22},state:'On Park Street, New Church Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-369.7,283.5)},when:{actor:'park-emerge-car',at:p(-342.8,300.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-369.7,283.5)},when:{actor:'park-emerge-car',at:p(-382.5,262.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-369.7,283.5)},when:{actor:'park-emerge-car',at:p(-342.8,300.4)},frame:{yaw:-60,pitch:26},state:'At the end of Park Street, at the edge of New Church Street.'},
+        clear:{pause:{kind:'stop',at:p(-369.7,283.5)},when:{actor:'park-emerge-car',at:p(-382.5,262.9)},frame:{yaw:-10,pitch:26},state:'Still at the end of Park Street.'}
       },
       stages:[
         {
@@ -100,7 +100,7 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along New Church Street from the right was close.'
+          explain:'Wait: the white car coming along New Church Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

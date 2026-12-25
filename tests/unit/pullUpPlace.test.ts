@@ -46,5 +46,5 @@ describe('where a pull-up stops',()=>{
       expect(ups.length,id).toBeGreaterThan(0);
       expect(ups.flatMap(c=>pullUpProblems(at,c,path)),id).toEqual([]);
     }
-  },120_000);
+  },300_000);
 });

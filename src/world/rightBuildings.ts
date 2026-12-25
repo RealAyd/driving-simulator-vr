@@ -8,7 +8,7 @@ import {convexPieces,cutToSide,distanceToOutline,sharedArea} from './polygons';
  * slip in the data made as tall as towers; two outlines on the same ground; and a petrol station on a lawn.
  */
 export interface Landmarks{
-  /** OpenStreetMap ids of the places of worship, several to a line. */
+  /** The places of worship, several to a line: OpenStreetMap ids, or a building's whole id where it is not from there. */
   churches:readonly string[];
   /** Building id: what it is and, where known, how tall (metres). */
   structures:Readonly<Record<string,readonly unknown[]>>;
@@ -26,6 +26,7 @@ export function rightBuildings(location:Location,landmarks:Landmarks|null):void{
   if(!location.buildings.length)return;
   if(landmarks)nameLandmarks(location.buildings,landmarks);
   lowerHouses(location.buildings);
+  lowerSheds(location.buildings);
   location.buildings=partOverlaps(location.buildings);
 }
 
@@ -61,7 +62,7 @@ function layForecourts(location:Location):void{
 }
 
 function nameLandmarks(buildings:Building[],{churches,structures,towers}:Landmarks):void{
-  const worship=new Set(churches.flatMap(line=>line.split(' ')).map(id=>`osm-${id}`));
+  const worship=new Set(churches.flatMap(line=>line.split(' ')).map(id=>id.includes('-')?id:`osm-${id}`));
   for(const b of buildings){
     const id=baseId(b.id),known=structures[id],tower=towers[id];
     if(known){
@@ -119,6 +120,19 @@ function lowerHouses(buildings:Building[]):void{
     }
   }
   for(const change of changes)change();
+}
+
+/** A shed or a garage covers less than this (square metres), a small store or workshop less than STORE; and how high the
+ * walls of each go, whatever was measured (metres): what stood over them was a tree or the house beside them. */
+const SHED={area:60,height:3.2},STORE={area:200,height:6};
+/** Garden sheds and garages made as tall as houses are as low as their neighbours'. (One with a name is what it says: a
+ * fire station's practice tower.) */
+function lowerSheds(buildings:Building[]):void{
+  for(const b of buildings){
+    if(b.use!=='utility'||b.heightSource==='map-levels'||(b.levels??1)>1||b.name||b.height<=SHED.height)continue;
+    const area=areaOf(b.footprint),most=area<SHED.area?SHED.height:area<STORE.area?STORE.height:Infinity;
+    if(b.height>most)b.height=most;
+  }
 }
 
 /** Two buildings much the same height (metres apart at most) that share this much ground (square metres, and of the

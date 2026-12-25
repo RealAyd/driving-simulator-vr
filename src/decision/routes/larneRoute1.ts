@@ -43,7 +43,7 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Larne: Antiville Road and Pound Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:-638,z:20.2,headingDeg:139},
   through:pts([[-625,40],[-510,134],[-491,253],[-499,288],[-485,359],[-396,362],[-133,208],[88,132],[239,88],[428,76],[430,22],[332,-56],[291,-105],[222,-178],[124,-390],[27,-387],[-81,-254],[-169,9],[-340,221],[-413,309],[-499,288],[-491,253],[-510,134],[-625,40]]),
-  shifts:[{from:p(261.9,-136.0),to:p(244.1,-153.5),left:.5}],
+  shifts:[{from:p(261.9,-136.0),to:p(244.1,-153.5),left:.5},{from:p(495.3,67.0),to:p(498.8,60.3),left:-.5}],
   actors:[
     {id:'ballyboley-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BALLYBOLEY_PEDESTRIAN)},
     {id:'antiville-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ANTIVILLE_ROUNDABOUT_CAR)},

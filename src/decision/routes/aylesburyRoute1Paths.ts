@@ -1,8 +1,8 @@
 /**
  * Aylesbury route 1's road users' paths (scene aylesbury-route-1, metres: x east, z south): lane paths planned on the scene's roads (the white car's eased 2 m out round a car parked on Smeaton Close); the cyclist's the car's own line on Griffin Lane, eased out round the car pulled up. Regenerate with the scene's tools when the scene is rebuilt (content/packs/aylesbury/HOW_WE_BUILT_IT.md).
  */
-/** Up Smeaton Close to its end and left into the business park's service way. */
-export const SMEATON_CAR:readonly (readonly number[])[]=[[-436.7,30.9],[-439.0,29.1],[-441.3,27.4],[-443.6,25.6],[-446.0,23.9],[-448.3,22.1],[-450.6,20.3],[-452.9,18.6],[-455.2,16.8],[-457.5,14.9],[-459.5,12.7],[-461.5,10.5],[-463.5,8.3],[-465.6,6.2],[-467.9,4.4],[-470.2,2.7],[-472.5,0.9],[-474.8,-0.9],[-477.1,-2.7],[-479.4,-4.5],[-481.8,-6.1],[-484.4,-7.6],[-487.0,-9.0],[-489.6,-10.3],[-492.2,-11.7],[-495.6,-10.9],[-498.8,-7.8],[-500.9,-5.8],[-503.1,-3.8],[-505.2,-1.8],[-507.3,0.2],[-509.4,2.2],[-511.5,4.2],[-513.6,6.2],[-515.7,8.2],[-517.8,10.2],[-520,12.2],[-522.1,14.2],[-524.2,16.2],[-526.3,18.2],[-528.4,20.2]];
+/** Across the road the car turns into. */
+export const SMEATON_PEDESTRIAN:readonly (readonly number[])[]=[[-479.9,-12.6],[-481.9,-10],[-484,-7.4],[-486,-4.8],[-488,-2.2]];
 /** Down Rabans Lane through the Brunel Road mini-roundabout, ahead into Rabans Lane west. */
 export const RABANS_CYCLIST:readonly (readonly number[])[]=[[-652.2,-80.7],[-654.4,-78.9],[-656.6,-77.1],[-658.8,-75.3],[-661.1,-73.5],[-663.3,-71.7],[-665.5,-69.9],[-667.7,-68.1],[-669.9,-66.3],[-672.1,-64.5],[-674.3,-62.7],[-677.4,-59.6],[-679.7,-56.6],[-681.9,-53.6],[-684.7,-50],[-684.5,-47.8],[-684.8,-45],[-686.6,-42.7],[-689.4,-41.9],[-692.2,-42.8],[-696.8,-41.9],[-699.5,-40.7],[-702.1,-39.4],[-704.6,-38],[-707.2,-36.6],[-709.8,-35.1],[-712.4,-33.7],[-715,-32.3],[-717.5,-30.8],[-720.1,-29.4],[-722.7,-28],[-725.3,-26.5],[-727.9,-25.1]];
 /** West along Bicester Road through the Rabans Lane mini-roundabout. */

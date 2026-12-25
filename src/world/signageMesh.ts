@@ -460,6 +460,8 @@ export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode,sect
   // Signs are retroreflective and lit: a little self-illumination keeps lettering legible in shade.
   material.emissiveColor=new Color3(.14,.14,.14);
   material.backFaceCulling=true;
+  // (In front of the shop fronts they are on, which are drawn in front of their walls: streetscapeMesh.ts.)
+  material.zOffset=-2;material.zOffsetUnits=-8;
   material.freeze();
   const mesh=g.mesh('signage',scene,material,parent);
   const sections=new Map<string,Mesh>();

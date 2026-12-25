@@ -7,7 +7,7 @@ nobody lives in (chimneys, tanks, silos, monuments, castle towers), though their
 
 Places made before the area builder read those tags (src/generator/buildCentre.js) have them as homes, shops or offices;
 src/world/rightBuildings.ts puts them right as a place opens. A new place needs none of this. The tags are read from the
-OpenStreetMap API, by building id, for every named or tall building; ADD and TOWERS are set by hand.
+OpenStreetMap API, by building id, for every named or tall building; ADD, WORSHIP_TOO and TOWERS are set by hand.
 """
 import argparse, collections, glob, gzip, json, math, os, re, subprocess, time
 
@@ -21,7 +21,13 @@ KIND = {'chimney': 'chimney', 'cooling_tower': 'chimney', 'storage_tank': 'tank'
 LIVED_IN = re.compile(r'\b(hall|cottage|mill|house|hotel|control)\b', re.I)
 # By hand: what the map calls only 'yes' (or nothing), seen on the street; and one the map calls a castle that is a house.
 ADD = {'ov-b405d37f283245': ['masonry'], 'osm-129705807': ['masonry'], 'osm-334670455': ['masonry'], 'osm-27215391': ['masonry'],
-       'osm-824785630': ['column', 27], 'osm-175941041': ['chimney', 71]}
+       'osm-824785630': ['column', 27], 'osm-175941041': ['chimney', 71],
+       # The Saltoun Mausoleum; Rothesay Castle's gatehouse; and Kisimul Castle, out in its bay.
+       'osm-1489254088': ['masonry', 11], 'osm-606822665': ['masonry', 11],
+       'osm-888484354': ['masonry', 8], 'osm-888484355': ['masonry', 7], 'osm-888484356': ['masonry', 9], 'osm-888484357': ['masonry', 10],
+       'osm-888484358': ['masonry', 7], 'osm-888484359': ['masonry', 17], 'osm-888484360': ['masonry', 7], 'osm-888484361': ['masonry', 8]}
+# Churches the map has only as a building with that name.
+WORSHIP_TOO = ['osm-146225005', 'ov-f6b4077e4e164c', 'osm-449885436', 'osm-789763912', 'osm-333894629']
 LEAVE_OUT = {'osm-42003475', 'osm-774711944', 'osm-201387233'}
 # Towers and spires taller than the measured roofs can say (metres).
 TOWERS = {'osm-89408633': 83, 'osm-28021345': 72, 'osm-149498084': 123, 'osm-4099626': 44, 'osm-41766672': 46, 'osm-27065040': 44, 'osm-90510664': 36, 'osm-243715841': 46}
@@ -65,10 +71,10 @@ if __name__ == '__main__':
     have = json.load(open(a.tags)) if a.tags and os.path.exists(a.tags) else {}
     fetch(sorted(ask, key=int), have)
     if a.tags: json.dump(have, open(a.tags, 'w'))
-    churches, structures = [], dict(ADD)
+    churches, structures = list(WORSHIP_TOO), dict(ADD)
     for i in ask:
         t = have.get(i) or {}; k = 'osm-' + i; b = t.get('building')
-        if k in structures or k in LEAVE_OUT: continue
+        if k in structures or k in LEAVE_OUT or k in WORSHIP_TOO: continue
         use, name, height, guessed, area = B[k][0]
         if (t.get('amenity') == 'place_of_worship' and (b not in OTHER_SORT or b in ('house', 'detached') and re.search(r'\b(church|chapel)\b', name or '', re.I))) or b in WORSHIP:
             if any(u != 'church' for u, *_ in B[k]): churches.append(k)
@@ -81,7 +87,8 @@ if __name__ == '__main__':
         if not tall and guessed and (t.get('man_made') == 'tower' or b == 'tower' or t.get('historic') == 'monument'): tall = max(8, min(20, round(2.8 * math.sqrt(area))))
         structures[k] = [kind, *([round(tall, 1)] if tall else [])]
     lines = lambda d: ',\n'.join('  ' + json.dumps(k) + ': ' + json.dumps(v) for k, v in sorted(d.items()))
-    churches = [c[4:] for c in sorted(churches, key=lambda c: int(c[4:]))]
+    # (An id of the map is written as its number alone; the others, from Overture, whole.)
+    churches = [c[4:] if c.startswith('osm-') else c for c in sorted(churches, key=lambda c: (not c.startswith('osm-'), len(c), c))]
     rows = ',\n'.join('  ' + json.dumps(' '.join(churches[n:n + 10])) for n in range(0, len(churches), 10))
     with open(ROOT + '/content/landmarks.json', 'w') as f:
         f.write('{\n "source": "OpenStreetMap contributors, ODbL 1.0 (tools/centres/real/landmarks.py)",\n "churches": [\n' + rows + '\n ],\n "structures": {\n' + lines(structures) + '\n },\n "towers": {\n' + lines(TOWERS) + '\n }\n}\n')

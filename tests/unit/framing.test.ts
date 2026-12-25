@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {frameQuestion,onScreen,shotEye,type Frame,type Free,type Lens,type Tall} from '../../src/decision/framing';
+import {frameQuestion,inTheWay,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
 
 /** The screens the Simulator is used on: a phone on its side with the panel at the left, one held upright with the panel
  * underneath, and a computer. */
@@ -26,14 +26,14 @@ describe('the picture at a question',()=>{
     expect(shot).not.toBeNull();
     const eye=shotEye(shot!);
     for(const p of [...CAR,{x:at.x,y:.1,z:at.z},{x:at.x,y:1.6,z:at.z}]){
-      const q=onScreen(eye,shot!.look,p,l)!;
+      const q=onScreen(eye,shot!.look,p,lensOf(shot!,l))!;
       expect(q).not.toBeNull();
       expect(q.x).toBeGreaterThan(free.left);expect(q.x).toBeLessThan(free.right);
       expect(q.y).toBeGreaterThan(free.bottom);expect(q.y).toBeLessThan(free.top);
     }
     // The sky line is in the picture: the street is seen, not only the road.
     const f=shot!.look,down=Math.atan2(eye.y-f.y,Math.hypot(f.x-eye.x,f.z-eye.z));
-    expect(Math.tan(down)/Math.tan(l.halfUp)).toBeLessThan(1);
+    expect(Math.tan(down)/Math.tan(lensOf(shot!,l).halfUp)).toBeLessThan(1);
   });
 
   it('goes to the side a building does not hide the road user from',()=>{
@@ -51,5 +51,49 @@ describe('the picture at a question',()=>{
     const across=(e:{x:number;z:number})=>{const d=Math.hypot(e.x,e.z);return Math.abs((post.x*e.z-post.z*e.x)/d)<.3&&(post.x*e.x+post.z*e.z)/d>0};
     expect(across(eye)).toBe(true);
     expect(across(shotEye(frameQuestion(frame,{at},free,l,[post])!))).toBe(false);
+  });
+
+  const sees=(shot:Shot,p:{x:number;y:number;z:number},free:Free,l:Lens)=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top?q:null};
+  const high=(shot:Shot,at:{x:number;z:number},l:Lens,h:number,foot=0,top=1.7)=>{const u=lensOf(shot,l),e=shotEye(shot),q=(y:number)=>onScreen(e,shot.look,{...at,y},u)!.y;return (q(top)-q(foot))*h/2};
+
+  it('keeps a lamp post right at the camera out of the picture, though it covers nobody (Tilbury 1, the mini-roundabout: a bar from top to bottom)',()=>{
+    const [,free,l]=SCREENS[1]!,at={x:6,z:-14},frame={yaw:0,pitch:26},bare=frameQuestion(frame,{at},free,l)!,eye=shotEye(bare);
+    const post:Tall={x:eye.x-1.6,z:eye.z-3.5,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true};
+    const bar=(s:Shot)=>[.3,1.5,3,4.5,6].some(y=>{const q=onScreen(shotEye(s),s.look,{x:post.x,y,z:post.z},lensOf(s,l));return !!q&&Math.abs(q.x)<1&&q.y>free.bottom&&q.y<free.top});
+    expect(bar(bare)).toBe(true);
+    expect(bar(frameQuestion(frame,{at},free,l,[post])!)).toBe(false);
+  });
+
+  it('draws what is far off closer: someone 45 m away on an upright phone is big enough to make out, the car still whole',()=>{
+    const [,free,l]=SCREENS[1]!,at={x:-4,z:-45},shot=frameQuestion({yaw:0,pitch:28},{at},free,l)!;
+    expect(high(shot,at,l,844)).toBeGreaterThan(15);
+    for(const p of CAR)expect(sees(shot,p,free,l)).not.toBeNull();
+  });
+
+  for(const [screen,free,l] of SCREENS)it(`with nobody in the question, shows the lights it is about, large enough for their colour, and the sky line in the upper part (${screen})`,()=>{
+    const at={x:-2.6,z:-24},shot=frameQuestion({yaw:0,pitch:17},{at,up:[2.1,3.05]},free,l,lightsInTheWay([at]))!,h=screen==='phone upright'?844:screen==='computer'?720:390;
+    for(const y of [2.1,3.05])expect(sees(shot,{...at,y},free,l)).not.toBeNull();
+    expect(high(shot,at,l,h,2.1,3.05)).toBeGreaterThan(12);
+    const e=shotEye(shot),down=Math.atan2(e.y-shot.look.y,Math.hypot(shot.look.x-e.x,shot.look.z-e.z)),line=Math.tan(down)/Math.tan(lensOf(shot,l).halfUp);
+    expect((free.top-line)/(free.top-free.bottom)).toBeLessThan(.34);
+  });
+
+  it('keeps a name plate, a person and a parked van from in front of the car and whoever is asked about',()=>{
+    const [,free,l]=SCREENS[1]!,at={x:22,z:-5},frame={yaw:-60,pitch:32},bare=shotEye(frameQuestion(frame,{at},free,l)!);
+    const between=(p:{x:number;z:number},k:number)=>({x:bare.x+(p.x-bare.x)*k,z:bare.z+(p.z-bare.z)*k});
+    const plate:Tall={...between({x:0,z:0},.6),halfWidth:.8,halfDepth:.08,heading:Math.atan2(bare.x,-bare.z),height:2.2,from:.4,small:true};
+    const [person,van]=inTheWay([{...between(at,.35),heading:0,halfWidth:.4,halfLength:.4,height:2.6},{...between(at,.75),heading:1,halfWidth:1,halfLength:2.4,height:2.2}]);
+    for(const thing of [plate,person!,van!]){
+      const shot=frameQuestion(frame,{at},free,l,[thing])!,e=shotEye(shot);
+      expect(standsBetween(e,{x:at.x,y:1.2,z:at.z},[thing])).toBe(false);
+      expect([-1,1].flatMap(x=>[-2,0,2].map(z=>({x:x*.7,y:.9,z}))).filter(p=>standsBetween(e,p,[thing])).length).toBeLessThan(2);
+    }
+  });
+
+  it('shows the road turned into, also when whoever was waited for has gone by',()=>{
+    for(const [,free,l] of SCREENS)for(const gone of [false,true]){
+      const into={x:16,z:-20},shot=frameQuestion({yaw:0,pitch:32},{at:{x:3,z:-34},into,gone},free,l)!;
+      expect(sees(shot,{...into,y:.3},free,l)).not.toBeNull();
+    }
   });
 });

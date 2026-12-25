@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,DAEDALUS_WAY_ROUNDABOUT_CAR,GOSPORT_CROSSING_PEDESTRIAN,STUBBINGTON_ROUNDABOUT_CAR} from './leeOnTheSolentRoute1Paths';
 
 /**
- * Lee-on-the-Solent, Stubbington Lane and Broom Way: eight challenges on a loop from the test centre: right at the Stubbington Lane lights, pulling up and moving off, the third exit at the Stubbington roundabout, a signal crossing and the second exit at the Daedalus Way roundabout on Gosport Road, the lights and the third exit at Peel Common Roundabout, and right at the lights back into Daedalus Drive. Chosen from the map and the published evidence (content/packs/lee-on-the-solent/ROUTES.md). Scene lee-on-the-solent-route-1
+ * Lee-on-the-Solent, Stubbington Lane and Broom Way: eight challenges on a loop from the test centre: right at the Stubbington Lane lights, pulling up and moving off, right at the Stubbington roundabout, a signal crossing and the second exit at the Daedalus Way roundabout on Gosport Road, the lights and the third exit at Peel Common Roundabout, and right at the lights back into Daedalus Drive. Chosen from the map and the published evidence (content/packs/lee-on-the-solent/ROUTES.md). Scene lee-on-the-solent-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Daedalus Drive. They are red.'}},
   'stubbington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-799.5,-796.3)},when:{actor:'stubbington-roundabout-car',at:p(-773.9,-793.9)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'gosport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-301.1,-454.1)},lights:'red',when:{actor:'gosport-crossing-pedestrian',at:p(-252.1,-450.3)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
+  'gosport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-297,-453.6)},lights:'red',when:{actor:'gosport-crossing-pedestrian',at:p(-252.9,-445.8)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Gosport Road, the crossing just ahead.'}},
   'daedalus-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(122.8,-471.1)},when:{actor:'daedalus-way-roundabout-car',at:p(146.4,-469.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
@@ -49,7 +49,7 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Lee-on-the-Solent: Stubbington Lane and Broom Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-80,z:730,headingDeg:270},
   through:pts([[-298,800],[-540,814],[-716,747],[-856,756],[-882,631],[-824,237],[-770,-201],[-873,-656],[-802,-776],[-753,-785],[-540,-546],[-137,-429],[378,-462],[655,-304],[836,-90],[770,232],[656,588],[544,650],[279,683],[144,729],[-40,729]]),
-  shifts:[{from:p(-830.8,254.6),to:p(-824.8,230.3),left:0.5}],
+  shifts:[{from:p(-830.8,254.6),to:p(-824.8,230.3),left:0.5},{from:p(589.4,684.5),to:p(582.5,673.8),left:-0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'stubbington-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(STUBBINGTON_ROUNDABOUT_CAR)},
@@ -227,9 +227,9 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {
       id:'stubbington-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (third exit)',
+      title:'Roundabout, turn right',
       where:'Stubbington Lane at the Stubbington roundabout, right on to Gosport Road',
-      instruction:'At the roundabout, take the third exit, please.',
+      instruction:'At the roundabout, turn right, please.',
       instructAt:p(-836.2,-727.4),
       starts:[{actor:'stubbington-roundabout-car',at:p(-836.2,-727.4),delay:0}],
       endAt:p(-753.4,-785.7),
@@ -247,7 +247,7 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the third exit.'}},
+              message:'Signal right on the approach: you are turning right.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],

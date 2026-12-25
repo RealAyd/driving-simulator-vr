@@ -34,9 +34,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Ffordd Caerdydd, at the edge of Yr Ala.'}},
   'bro-llwyn-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-160.4,-716.1)},when:{actor:'bro-llwyn-right-car',at:p(-123.7,-728.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Bro Llwyn.'}},
-  'yr-ala-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(251.6,-815.9)},lights:'red',when:{actor:'yr-ala-crossing-pedestrian',at:p(294.7,-818.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'yr-ala-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(257.5,-814.9)},lights:'red',when:{actor:'yr-ala-crossing-pedestrian',at:p(294.9,-815.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Yr Ala, the crossing just ahead.'}},
-  'ffordd-y-cob-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(594.2,-344.6)},when:{actor:'ffordd-y-cob-zebra-pedestrian',at:p(618.5,-300.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'ffordd-y-cob-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(594.2,-344.6)},when:{actor:'ffordd-y-cob-zebra-pedestrian',at:p(615.2,-298.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Ffordd y Cob, the crossing just ahead.'}}
 };
 
@@ -367,7 +367,7 @@ export const PWLLHELI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(314.6,-825.0),
       quiet:[{x:295,z:-813,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(251.6,-815.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Yr Ala, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(257.5,-814.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Yr Ala, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(287.5,-814.2)},lights:'red',when:{actor:'yr-ala-crossing-pedestrian',at:p(295.0,-813.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(287.5,-814.2)},lights:'red',when:{actor:'yr-ala-crossing-pedestrian',at:p(295.4,-806.2)},frame:{yaw:0,pitch:30},

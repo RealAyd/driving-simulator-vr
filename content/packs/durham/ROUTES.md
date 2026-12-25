@@ -226,9 +226,11 @@ end).
 | 3 | Pedestrian crossing at the traffic lights: Neville's Cross, ahead | Neville's Cross Bank at the Neville's Cross lights, into Crossgate Peth (54.771852, -1.594823) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, check the crossing, go | s4: A690 to Nevilles Cross Junction; s3: Neville's Cross Bank 19 of 30 |
 | 4 | Pulling up on the left | Quarry Heads Lane, past Pimlico (54.769930, -1.580855) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Map only (Quarry Heads Lane is named by no source) |
 | 5 | Moving off | Quarry Heads Lane, from the kerb (54.769930, -1.580855) | A silver car coming along from behind | Mirror and blind spot, wait; again, go | Map only |
-| 6 | Emerging, right turn | Quarryheads Lane, right on to South Road (54.768731, -1.574264) | A blue car coming up South Road from the right | Mirrors, signal right; look right, give way; look right and left, go | s4: A690 to A177 (our reading: the A177 reached this way); s5 |
+| 6 | Crossroads, right turn across oncoming traffic | Quarryheads Lane, right on to South Road (54.768731, -1.574264) | A blue car coming from the road ahead | Mirrors, signal right; wait; look right and left, go | s4: A690 to A177 (our reading: the A177 reached this way); s5 |
 | 7 | Roundabout, first exit | South Road at the Cock o' the North roundabout, on to the A167 south (54.752965, -1.590296) | A red car coming down the A167 and round, on the right | Mirrors, signal left; look right, give way; look right again, go | s1, s3 (15 of 30), s5: confirmed |
 | 8 | Right turn across oncoming traffic | Browney Lane, right into St. John's Road (54.743571, -1.614657) | A grey car coming along Browney Lane towards the car | Mirrors, signal right; wait; look into St. John's Road, go | s3: Browney Lane and St. John's Road on 29 of 30 tests |
+
+**Who has priority there** is not on the map (no give way line on either road), so the question is one that is right whoever has it: turning right, wait for the car coming the other way (6).
 
 **The mix** (rule 4): traffic lights with a pedestrian crossing (3), large roundabouts (2, 7), emerging right (1, 6), a
 right turn across oncoming traffic (8) and the pull-up and move-off pair (4, 5). Not on this route: emerging left (route

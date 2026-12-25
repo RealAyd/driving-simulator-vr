@@ -153,7 +153,7 @@ export class PhoneViewer{
     const eye=(name:string,x:number)=>{
       const c=new FreeCamera(name,Vector3.Zero(),scene);
       c.inputs.clear();
-      c.minZ=.05;
+      c.minZ=.15;
       c.maxZ=3000;
       c.viewport=new Viewport(x,0,.5,1);
       c.rotationQuaternion=new Quaternion();
