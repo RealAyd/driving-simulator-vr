@@ -1,0 +1,88 @@
+import {describe,expect,it} from 'vitest';
+import {parseLocation,type Location,type Vec2} from '../../src/contracts';
+import {buildArea} from '../../src/generator/area';
+import {groundPieces} from '../../src/world/groundAreas';
+import {areaOf,insidePolygon,roadHalfWidth} from '../../src/world/roadGeometry';
+import {Sea,clearOfSea,layoutClearOfSea,type SeaPack} from '../../src/world/sea';
+import {layoutTownscape} from '../../src/world/townscape';
+import coast from '../fixtures/coast.json';
+
+const node=(m:string):Promise<any>=>import(/* @vite-ignore */ m);
+const {readFileSync,readdirSync}=await node('node:fs'),{gunzipSync}=await node('node:zlib');
+const unzip=(file:string)=>JSON.parse(gunzipSync(readFileSync(file)).toString());
+const files:string[]=readdirSync('public/sea').map((f:string)=>f.replace('.json.gz',''));
+const seaOf=(name:string)=>new Sea(unzip(`public/sea/${name}.json.gz`) as SeaPack);
+const placeFile=(name:string)=>/-routes?(-\d+)?$/.test(name)?`public/scenes/${name}.json.gz`:`public/centres/${name}.json.gz`;
+const rawPlace=(name:string)=>unzip(placeFile(name)).location;
+const placeOf=(name:string):Location=>parseLocation(rawPlace(name));
+
+describe('the sea (public/sea, tools/centres/real/sea.py)',()=>{
+  it('is water or sand where OpenStreetMap\'s coastline has sea',()=>{
+    const hectare=coast.step**2/1e4;
+    for(const [name,runs] of Object.entries(coast.places)){
+      const sea=files.includes(name)?seaOf(name):null,sand=placeOf(name).areas.filter(a=>a.kind==='water'||a.kind==='sand');
+      let all=0,bare=0;
+      for(const [row,from,to] of runs as [number,number,number][])for(let i=from;i<=to;i++){
+        const p={x:i*coast.step,z:row*coast.step};
+        all++;
+        // (On a pier or a bridge the sea is under it.)
+        if(sea?sea.land(p):!sand.some(a=>insidePolygon(p,a.polygon)))bare++;
+      }
+      expect(bare*hectare<1||bare/all<.1,`${name}: ${(bare*hectare).toFixed(1)} of ${(all*hectare).toFixed(1)} ha of sea is land`).toBe(true);
+    }
+  });
+
+  it('leaves every road, its pavements and its junctions dry, and all the ground is drawn',()=>{
+    const faults:string[]=[];
+    for(const name of files){
+      const sea=seaOf(name),place=rawPlace(name) as Location,wet:string[]=[];
+      for(const road of place.roads){
+        const off=roadHalfWidth(road)+(road.pavementWidth??0);
+        road.centreline.slice(1).forEach((b,i)=>{
+          const a=road.centreline[i]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1,n=Math.max(1,Math.ceil(l/8));
+          for(let k=0;k<=n;k++)for(const side of [-off,0,off]){
+            const p={x:a.x+(b.x-a.x)*k/n-(b.z-a.z)/l*side,z:a.z+(b.z-a.z)*k/n+(b.x-a.x)/l*side};
+            if(sea.ground(p.x,p.z)===null)wet.push(`${road.id} (${p.x.toFixed(2)},${p.z.toFixed(2)})`);
+          }
+        });
+      }
+      for(const j of place.junctions??[])if(sea.ground(j.position.x,j.position.z)===null)wet.push(j.id);
+      if(wet.length)faults.push(`${name}: under water: ${wet.slice(0,3).join(', ')} (${wet.length})`);
+      let missing=0;
+      for(const [,rings] of sea.rings())for(const {ring,tris:t} of rings){
+        let drawn=0;
+        for(let i=0;i<t.length;i+=3)drawn+=areaOf([ring[t[i]!]!,ring[t[i+1]!]!,ring[t[i+2]!]!]);
+        missing=Math.max(missing,Math.abs(areaOf(ring)-drawn));
+      }
+      if(missing>.5)faults.push(`${name}: a hole of ${missing.toFixed(1)} square metres in the ground`);
+    }
+    expect(faults).toEqual([]);
+  },120_000);
+
+  it('has nothing made up standing in it',()=>{
+    for(const name of ['barra-route-1','penzance-route-1','peterhead-route-1']){
+      const sea=seaOf(name),place=placeOf(name);
+      clearOfSea(place,sea);
+      const layout=layoutTownscape(place)!;
+      layoutClearOfSea(layout,sea);
+      const inSea=(list:readonly Vec2[])=>list.filter(p=>sea.ground(p.x,p.z)===null);
+      expect(inSea([...layout.trees,...layout.cars,...layout.items,...layout.lamps,...place.woods]),name).toEqual([]);
+      expect(place.buildings.filter(b=>b.source==='approximate'&&b.footprint.some(p=>!sea.land(p))),name).toEqual([]);
+      const pieces=[...groundPieces(place.areas,-.02,.001,200,sea).values()].flatMap(s=>[...s.values()].flat());
+      const middles=pieces.filter(p=>areaOf(p.ring)>4).map(p=>({x:p.ring.reduce((s,q)=>s+q.x,0)/p.ring.length,z:p.ring.reduce((s,q)=>s+q.z,0)/p.ring.length}));
+      expect(inSea(middles),name).toEqual([]);
+    }
+  },60_000);
+
+  it('comes with its place, which opens without it when it cannot be fetched',async()=>{
+    const fetcher=(broken:boolean)=>(async(url:string)=>{
+      const file=`public/${String(url).split('?')[0]}`;
+      return broken&&file.includes('/sea/')?new Response('',{status:404}):new Response(readFileSync(file));
+    }) as unknown as typeof fetch;
+    const ask={label:'',lat:0,lon:0,scene:'barra-route-1'};
+    expect((await buildArea(ask,undefined,fetcher(false))).sea?.ground(-200,600)).toBeNull();
+    const without=await buildArea(ask,undefined,fetcher(true));
+    expect(without.sea).toBeNull();
+    expect(without.location.roads.length).toBeGreaterThan(5);
+  });
+});

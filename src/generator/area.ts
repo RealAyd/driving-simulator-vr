@@ -1,6 +1,7 @@
 import {parseLocation,parseScenario,type Block,type Location,type Scenario} from '../contracts';
 import {buildCentre,centreBbox} from './buildCentre.js';
-import {versioned} from '../assets/versioned';
+import {hasFile,versioned} from '../assets/versioned';
+import {Sea,type SeaPack} from '../world/sea';
 
 /**
  * Areas built on the phone: the OpenStreetMap data round a point (a test centre from the list, a postcode, a
@@ -35,7 +36,9 @@ export interface AreaRequest{
 }
 export interface BuiltArea{location:Location;scenario:Scenario;mockTest:Scenario;lesson:Scenario;summary:string;
   /** Where the place's scene origin is on the Earth (null: not known, as for a scene without one). */
-  origin:{lat:number;lon:number}|null}
+  origin:{lat:number;lon:number}|null;
+  /** The sea there (public/sea), where there is any and it could be fetched. */
+  sea:Sea|null}
 
 const OSM_API='https://api.openstreetmap.org/api/0.6/map';
 /** A staged drive's time limit (seconds): a decision test route runs to five kilometres, with the stops on it. */
@@ -57,6 +60,20 @@ export function packCentre(centre:string,half:number,date:string,summary:string,
 
 /** A test centre's pack, if it was built in advance and this browser can unpack it (null: build it here). */
 async function loadPack(centre:string|null,fetcher:typeof fetch,file=`centres/${centreFile(centre??'')}`):Promise<CentrePack|null>{
+  const pack=await loadZipped(file,fetcher) as CentrePack|null;
+  return pack?.version===1&&(centre===null||pack.centre===centre)?pack:null;
+}
+
+/** The sea at a scene or centre (`file`, as under scenes/ or centres/), if it has any; null also when it cannot be had:
+ * the place opens without it. */
+async function loadSea(file:string,fetcher:typeof fetch):Promise<Sea|null>{
+  if(!hasFile(`sea/${file}`))return null;
+  const pack=await loadZipped(`sea/${file}`,fetcher) as SeaPack|null;
+  try{return pack?.version===1?new Sea(pack):null}catch{return null}
+}
+
+/** A gzipped JSON file served beside the app (null: not there, or this browser cannot unpack it). */
+async function loadZipped(file:string,fetcher:typeof fetch):Promise<unknown>{
   const Stream=(globalThis as {DecompressionStream?:typeof DecompressionStream}).DecompressionStream;
   if(!Stream)return null;
   try{
@@ -66,8 +83,7 @@ async function loadPack(centre:string|null,fetcher:typeof fetch,file=`centres/${
     const bytes=new Uint8Array(await r.arrayBuffer());
     const zipped=bytes[0]===0x1f&&bytes[1]===0x8b;
     const text=zipped?await new Response(new Blob([bytes]).stream().pipeThrough(new Stream('gzip'))).text():new TextDecoder().decode(bytes);
-    const pack=JSON.parse(text) as CentrePack;
-    return pack.version===1&&(centre===null||pack.centre===centre)?pack:null;
+    return JSON.parse(text);
   }catch{return null}
 }
 
@@ -101,7 +117,9 @@ export function locationFromMap(request:AreaRequest,xml:string,half:number,start
 /** `progress` gets each step with the percent done (0–100). */
 export async function buildArea(asked:AreaRequest,progress:(step:string,percent:number)=>void=()=>{},fetcher:typeof fetch=fetch.bind(globalThis)):Promise<BuiltArea>{
   progress('Getting the streets…',5);
-  const pack=asked.scene?await loadPack(asked.label||null,fetcher,`scenes/${asked.scene}.json.gz`):asked.centre?await loadPack(asked.centre,fetcher):null;
+  const file=asked.scene?`${asked.scene}.json.gz`:asked.centre?centreFile(asked.centre):null;
+  // (At the same time: the sea is a few kB beside the place's own file.)
+  const [pack,water]=file?await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${file}`):loadPack(asked.centre!,fetcher),loadSea(file,fetcher)]):[null,null];
   if(asked.scene&&!pack)throw new Error(`Scene ${asked.scene} not found`);
   const request=asked.scene&&!asked.label?{...asked,label:pack!.centre}:asked;
   const id=`area-${slug(request.label)}`;
@@ -148,7 +166,8 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   });
   progress('Streets built',100);
   const origin=pack?.origin??(request.lat||request.lon?{lat:request.lat,lon:request.lon}:null);
-  return {location,scenario,mockTest,lesson,summary,origin};
+  // (Measured from the pack's own middle: no use to streets built here instead.)
+  return {location,scenario,mockTest,lesson,summary,origin,sea:pack?water:null};
 }
 
 /** A UK postcode (full), e.g. "IG3 9QJ". */

@@ -11,3 +11,6 @@ export function versioned(url:string):string{
   const v=versions[key]??(key.startsWith('centres/')?versions['centres/']:undefined);
   return v?`${url}${url.includes('?')?'&':'?'}v=${v}`:url;
 }
+
+/** Whether the app was built with this file (true where that is not known, as in tests). For files only some places have. */
+export function hasFile(url:string):boolean{return typeof __ASSET_VERSIONS__==='undefined'||url in versions}

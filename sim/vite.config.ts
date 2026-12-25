@@ -15,13 +15,13 @@ const commit=(git('rev-parse --short HEAD')||'unknown')+(git('status --porcelain
 const ref=git('rev-parse --abbrev-ref HEAD');
 const branch=ref&&ref!=='HEAD'?ref:process.env.PREVIEW_SOURCE_BRANCH??process.env.GITHUB_HEAD_REF??'unknown';
 
-// Content fingerprints for files the app loads by a fixed name (models, surface textures, music, the built test centres): added to their
+// Content fingerprints for files the app loads by a fixed name (models, surface textures, music, the sea, the built test centres): added to their
 // addresses (src/assets/versioned.ts) so a changed file is fetched afresh however long a host lets browsers keep it.
 const hash=(buffers:Buffer[])=>{const h=createHash('sha1');for(const b of buffers)h.update(b);return h.digest('hex').slice(0,8)};
 const files=(dir:string):string[]=>fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)]):[];
 const publicDir=`${repoRoot}public`;
 const assetVersions:Record<string,string>=Object.fromEntries(
-  [...files(`${publicDir}/assets/models`),...files(`${publicDir}/assets/licensed`),...files(`${publicDir}/assets/music`),...files(`${publicDir}/assets/textures`).filter(f=>f.endsWith('.webp'))].map(f=>[path.relative(publicDir,f).split(path.sep).join('/'),hash([fs.readFileSync(f)])]));
+  [...files(`${publicDir}/assets/models`),...files(`${publicDir}/assets/licensed`),...files(`${publicDir}/assets/music`),...files(`${publicDir}/assets/textures`).filter(f=>f.endsWith('.webp')),...files(`${publicDir}/sea`)].map(f=>[path.relative(publicDir,f).split(path.sep).join('/'),hash([fs.readFileSync(f)])]));
 // (The 351 test centres share one fingerprint: one entry instead of hundreds.)
 assetVersions['centres/']=hash(files(`${publicDir}/centres`).sort().map(f=>fs.readFileSync(f)));
 
