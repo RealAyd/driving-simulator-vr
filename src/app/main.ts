@@ -2603,13 +2603,13 @@ export async function boot():Promise<void>{
   /** The built scene each lesson with one was opened on (the exercise it became). */
   const lessonScenes=new Map<string,string>();
   /** Opens a lesson (its own streets, or Goodmayes) or a drill, ready to start; Back returns to where it was opened. */
-  const openItem=async(i:ChapterItem,from:string)=>{
+  const openItem=async(i:ChapterItem,from:string,on='goodmayes')=>{
     driveMode='lesson';
     byId('home-main').hidden=true;byId('place-list').hidden=true;
     if(i.kind==='drill')showExercise(i.exercise);
     else if(i.kind==='manoeuvre'){
       // (The road manoeuvres at Goodmayes; the bay parks in the car park.)
-      showExercise(isBayPark(i.manoeuvre)?'car-park':'goodmayes');
+      showExercise(isBayPark(i.manoeuvre)?'car-park':on);
       showLesson(LESSONS.find(x=>x.id==='manoeuvres')!);
       chosenManoeuvre=i.manoeuvre;
       lessonBack.hidden=true;
@@ -3614,7 +3614,7 @@ export async function boot():Promise<void>{
     }
   }
   /** Diagnostics: a top-down camera (or one looking at `target`) for layout review screenshots. */
-  let overhead:{x:number;z:number;height:number;target?:{x:number;y:number;z:number}}|null=null;
+  let overhead:{x:number;z:number;height:number;target?:{x:number;y:number;z:number};lens?:number}|null=null;
   /** Diagnostics (vehicle review screenshots): every vehicle model in use, side by side on the ground ahead. */
   let showcase:{root:TransformNode;stop:()=>void}|null=null;
   const vehicleShowcase=(on:boolean,spacing=7)=>{
@@ -3696,7 +3696,7 @@ export async function boot():Promise<void>{
       head.animate(dt*rate);
       if(behind)behindSeconds+=dt;
       const wantFov=behind||heldView?.endsWith('shoulder')||!heldView?HORIZONTAL_FOV:heldView==='interior'?MIRROR_FOCUS_FOV.interior:MIRROR_FOCUS_FOV.door;
-      camera.fov+=Math.max(-3*dt,Math.min(3*dt,wantFov-camera.fov));
+      if(overhead?.lens)camera.fov=degToRad(overhead.lens);else camera.fov+=Math.max(-3*dt,Math.min(3*dt,wantFov-camera.fov));
       observation.source=observationSource();
       clock.advance(dt*rate,step);
       if(watchOver)handOver();
@@ -3928,6 +3928,8 @@ export async function boot():Promise<void>{
       step:decisionPanel.step,
       records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,
     openScene:(id:string,label:string,stage?:{actors:unknown[]})=>/^[a-z0-9-]+$/.test(id)?openArea({label,lat:0,lon:0,scene:id,...(stage?{stage}:{})}):Promise.resolve(),
+    /** Diagnostics (films, tools/video): one of the road manoeuvres on its own, on the streets of a place already opened (its id). */
+    openManoeuvre:(kind:ManoeuvreKind,on:string)=>{const i=CHAPTERS.flatMap(c=>c.items).find(x=>x.kind==='manoeuvre'&&x.manoeuvre===kind);return i&&EXERCISES[on]?openItem(i,'',on):Promise.resolve()},
     /** Diagnostics (scenario captures): an action as the driver's controls give it, e.g. 'indicator-left'. */
     act:(action:InputAction)=>onAction(action),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
@@ -4083,11 +4085,13 @@ export async function boot():Promise<void>{
     /** Diagnostics (vehicle review screenshots): the learner's car, the road users' cars, the buses and every parked
      * model in a row ahead of the car (moving models in its lane, parked ones beside them); returns where each stands. */
     vehicleShowcase,
-    overhead:(view:{x:number;z:number;height:number;target?:{x:number;y:number;z:number}}|null)=>{
+    /** (`lens`: degrees across, instead of the driving view's.) */
+    overhead:(view:{x:number;z:number;height:number;target?:{x:number;y:number;z:number};lens?:number}|null)=>{
       const label=byId('hud-view-label');
       // Screenshots from this camera must not be mistaken for a driver's view.
       if(view&&!overhead)label.dataset.driverView=label.textContent??'';
       label.textContent=view?'Diagnostic camera (not a driver view)':label.dataset.driverView??label.textContent;
+      if(overhead?.lens&&!view?.lens)camera.fov=HORIZONTAL_FOV;
       overhead=view;
     },
     variant:()=>runtime?.variant?.id??null,
