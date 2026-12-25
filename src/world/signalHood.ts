@@ -7,8 +7,8 @@ export const LAMP_OUT=.155;
 const RADIUS=.135,TOP=.2,FOOT=.07,STEPS=8;
 
 /** Hoods for the lamps of a set of heads: one shape, drawn once for all of them. `add` puts one round the lamp at a height on
- * `parent`, whose lamps face its local −Z; `z` is the middle of the head. */
-export function signalHoods(scene:Scene,material:StandardMaterial,root:TransformNode):{add(name:string,parent:TransformNode,y:number,z:number):void}{
+ * `parent`, whose lamps face its local −Z; `z` is the middle of the head. `copy` gives one as a mesh of its own, to be made one with others. */
+export function signalHoods(scene:Scene,material:StandardMaterial,root:TransformNode):{add(name:string,parent:TransformNode,y:number,z:number):void;copy(name:string,parent:TransformNode,y:number,z:number):Mesh}{
   const shape=new Mesh('signal-hood',scene),positions:number[]=[],indices:number[]=[],normals:number[]=[];
   for(let i=0;i<=STEPS;i++){
     // (From one side, a little below the middle of the lamp, over the top to the other.)
@@ -18,7 +18,8 @@ export function signalHoods(scene:Scene,material:StandardMaterial,root:Transform
     // (Both faces: its inside is seen from below.)
     if(i<STEPS){const k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2,k,k+2,k+1,k+1,k+2,k+3)}
   }
-  const data=new VertexData();data.positions=positions;data.indices=indices;data.normals=normals;data.applyToMesh(shape);
+  const data=new VertexData();data.positions=positions;data.indices=indices;data.normals=normals;data.uvs=positions.flatMap((_,i)=>i%3?[]:[0,0]);data.applyToMesh(shape);
   shape.material=material;shape.parent=root;shape.isVisible=false;shape.isPickable=false;
-  return {add(name,parent,y,z){const h=shape.createInstance(name);h.position.set(0,y,z);h.parent=parent;h.isPickable=false}};
+  return {add(name,parent,y,z){const h=shape.createInstance(name);h.position.set(0,y,z);h.parent=parent;h.isPickable=false},
+    copy(name,parent,y,z){const h=shape.clone(name);h.isVisible=true;h.position.set(0,y,z);h.parent=parent;return h}};
 }

@@ -314,7 +314,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-387.6,-278.9),
       // (Set going as the direction is given, so it comes round whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(-387.6,-278.9),delay:0}],
+      starts:[{actor:'ring-car',at:p(-384.8,-290.6),delay:0}],
       endAt:p(-384.1,-182.1),
       // The entry, the roundabout, the road by the shops, where the blue car comes from, and Bradford Road south, where
       // it and the car go.
