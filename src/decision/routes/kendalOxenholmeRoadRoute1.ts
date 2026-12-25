@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {BURTON_ZEBRA_PEDESTRIAN,CRESCENT_EMERGE_CAR,CYCLIST,HAYCLOSE_EMERGE_CAR,HAYCLOSE_RIGHT_CAR,WHINLATTER_MINI_CAR} from './kendalOxenholmeRoadRoute1Paths';
 
 /**
- * Kendal, Burton Road and Oxenholme Road: eight challenges on a loop from the test centre on Oxenholme Road: right at the lights on to Burton Road, a zebra crossing, pulling up and moving off on Burton Road, the mini-roundabout on Oxenholme Road, right into Hayclose Crescent across oncoming traffic, left back on to Hayclose Road, and right on to Oxenholme Road. Chosen from the map and the published evidence (content/packs/kendal-oxenholme-road/ROUTES.md). Scene kendal-oxenholme-road-route-1
+ * Kendal, Burton Road and Oxenholme Road: eight challenges on a loop from the test centre on Oxenholme Road: ahead at the lights on to Burton Road, a zebra crossing, pulling up and moving off on Burton Road, the mini-roundabout on Oxenholme Road, right into Hayclose Crescent across oncoming traffic, left back on to Hayclose Road, and right on to Oxenholme Road. Chosen from the map and the published evidence (content/packs/kendal-oxenholme-road/ROUTES.md). Scene kendal-oxenholme-road-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Burton Road, the crossing just ahead.'}},
   'whinlatter-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(168.7,214.9)},when:{actor:'whinlatter-mini-car',at:p(164.0,239.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'hayclose-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(449.4,415.6)},when:{actor:'hayclose-right-car',at:p(421.8,359.5)},frame:{yaw:-10,pitch:40,shift:-4},
+  'hayclose-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(437.0,393.7)},when:{actor:'hayclose-right-car',at:p(421.8,359.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Hayclose Crescent.'}},
   'crescent-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(413.5,187.5)},when:{actor:'crescent-emerge-car',at:p(406.5,159.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Hayclose Crescent, at the edge of Hayclose Road.'}},
@@ -61,10 +61,9 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
   challenges:[
     {
       id:'burton-lights',
-      turn:'right',
-      title:'Traffic lights, right turn',
-      where:'Oxenholme Road, right at the lights on to Burton Road',
-      instruction:'At the lights, turn right, please.',
+      title:'Traffic lights, ahead',
+      where:'Oxenholme Road, ahead at the lights on to Burton Road',
+      instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(-171.6,-69.5),
       starts:[],
       lights:p(-220.9,-103.7),
@@ -78,17 +77,20 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time: you are turning right at the lights.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
+              message:'The lights were red. Slow down in good time to stop at the line.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
+              message:'The lights were red. Slow down to stop at the line.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior mirror, then slow down: the lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -359,16 +361,16 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       title:'Right turn across oncoming traffic',
       where:'Hayclose Road, right into Hayclose Crescent',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(483.4,478.5),
+      instructAt:p(466.1,446.4),
       starts:[{actor:'hayclose-right-car',at:p(483.4,478.5),delay:0}],
       endAt:p(460.8,373.6),
       quietUntil:p(485.3,358.1),
-      quiet:[{x:449,z:416,radius:14},{x:422,z:360,radius:22},{x:483,z:479,radius:16},{x:446,z:383,radius:34}],
+      quiet:[{x:437,z:394,radius:14},{x:422,z:360,radius:22},{x:483,z:479,radius:16},{x:446,z:383,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(460.8,436.7)},frame:{yaw:0,pitch:20},state:'On Hayclose Road.'},
-        centre:{pause:{kind:'stop',at:p(449.4,415.6)},when:{actor:'hayclose-right-car',at:p(421.8,359.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(437.0,393.7)},when:{actor:'hayclose-right-car',at:p(421.8,359.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Hayclose Crescent.'},
-        clear:{pause:{kind:'stop',at:p(449.4,415.6)},when:{actor:'hayclose-right-car',at:p(462.5,432.4)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(437.0,393.7)},when:{actor:'hayclose-right-car',at:p(448.0,405.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'burn-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-341.3,122.2)},when:{actor:'ring-car',at:p(-353.2,98.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'york-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-637.7,199.6)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-55,pitch:26,shift:0},
+  'york-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-637.2,200.9)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-55,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'oxford-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-610.5,465.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Stockton Road. They are red.'}},
@@ -47,7 +47,7 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Hartlepool, Burn Road and Stockton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:312,z:333.3,headingDeg:270},
   through:pts([[289.0,215.0],[0.0,176.0],[-548.0,141.0],[-634.0,360.0],[-444.0,457.0],[0.0,176.0],[289.0,215.0],[321.0,332.0]]),
-  shifts:[{from:p(-396.9,107.7),to:p(-401.3,104.8),left:-0.5},{from:p(-637.9,199.7),to:p(-645.1,201.9),left:1.5},{from:p(293.3,96.5),to:p(291.9,108.4),left:-0.6},{from:p(143.8,138.8),to:p(167.3,130.0),left:.5},{from:p(289.6,321.4),to:p(293.6,330.8),left:-0.5}],
+  shifts:[{from:p(-396.3,108.1),to:p(-400.1,103.5),left:-0.5},{from:p(-637.9,199.7),to:p(-645.1,201.9),left:1.5},{from:p(293.3,96.5),to:p(291.9,108.4),left:-0.6},{from:p(143.8,138.8),to:p(167.3,130.0),left:.5},{from:p(289.6,321.4),to:p(293.6,330.8),left:-0.5}],
   actors:[
     {id:'burn-road-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BURN_ROAD_CROSSING_PEDESTRIAN)},
     {id:'mainsforth-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MAINSFORTH_PEDESTRIAN)},
@@ -182,8 +182,8 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-669,z:206,radius:16},{x:-634,z:198,radius:10}],
       place:{
         approach:{pause:{kind:'moving',at:p(-609.2,185.2)},frame:{yaw:0,pitch:22},state:'On Stockton Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-637.7,199.6)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-637.7,199.6)},when:{actor:'york-ring-car',at:p(-676.4,226.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-637.2,200.9)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-637.2,200.9)},when:{actor:'york-ring-car',at:p(-658.9,224.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

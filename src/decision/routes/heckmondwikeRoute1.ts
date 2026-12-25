@@ -124,7 +124,7 @@ export const HECKMONDWIKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pedestrian stepping out',
       where:'Birkhead Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(372.8,-1.4),
+      instructAt:p(369.9,-0.9),
       starts:[{actor:'birkhead-pedestrian',at:p(372.8,-1.4),delay:0}],
       endAt:p(253.9,25.5),
       quiet:[{x:296,z:12,radius:26}],
