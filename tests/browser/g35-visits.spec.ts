@@ -15,7 +15,10 @@ test('G35: a visit from a campaign link is recorded (screens, presses) and shown
   page.on('request',r=>{if(r.url().endsWith('/api/visits'))posts++});
   await page.goto('./?utm_source=flyer&utm_campaign=autumn');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
-  await expect(async()=>{await page.click('[data-drive-mode=test]');await expect(page.locator('#place-list')).toBeVisible({timeout:1000})}).toPass({timeout:20_000});
+  // (Pressed again only while the card is there: on a slow machine the list opened after the look for it, and the press waited for
+  // a card that had gone.)
+  const list=page.locator('#place-list');
+  await expect(async()=>{if(await list.isHidden())await page.click('[data-drive-mode=test]',{timeout:2000});await expect(list).toBeVisible({timeout:1000})}).toPass({timeout:20_000});
   await page.waitForTimeout(1500);
   // Leaving sends what is left (a beacon as the page goes).
   await page.goto('about:blank');
