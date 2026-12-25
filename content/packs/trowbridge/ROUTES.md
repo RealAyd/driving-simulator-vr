@@ -13,7 +13,7 @@ Along Weavers Drive, up Haden Road, left into Orchard Road and right up Brown St
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Emerging left: Haden Road on to Orchard Road | A red car from the right | Mirrors, signal left; look right, give way; look right and left, go |
-| 2 | Traffic lights, ahead: Longfield Road, on the one-way system | (lights red) | Mirrors; stop at the line; look, go on green |
+| 2 | Traffic lights, right: Longfield Road, round the one-way system | (lights red) | Mirrors, signal right; stop at the line; look, go on green |
 | 3 | Pedestrian crossing: County Way, the signal crossing | A pedestrian crossing, lights red | Interior mirror, stop; go on green |
 | 4 | Roundabout, second exit: County Way into The Halve | A black car from Hilperton Road, on the right | Mirrors; look right, give way; look right, go |
 | 5 | Traffic lights, right turn: Union Street into Church Street | (lights red) | Mirrors, signal right; stop at the line; look, go on green |

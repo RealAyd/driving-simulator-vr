@@ -84,14 +84,12 @@ function reviewChecks(route,place,path,typesOf){
   const ends=place.roads.flatMap(rd=>[[rd.centreline[0],rd.centreline[1]],...(rd.oneway?[]:[[rd.centreline.at(-1),rd.centreline.at(-2)]])]
     .filter(([e,n])=>n&&place.roads.some(o=>o!==rd&&o.name!==rd.name&&o.centreline.some((q,i)=>i>0&&segDist(e,o.centreline[i-1],q)<3)))
     .map(([e,n])=>({road:rd,e,n})));
-  // The car's way on from where it waits, to the challenge's end (at least 35 m, as src/decision/passing.ts looks).
-  const wayOn=(at,end)=>{const s=placed.get(at),to=Math.max(s+35,placed.get(end));return path.filter((q,i)=>cum[i]>=s&&cum[i]<=to)};
   const stopLines=route.challenges.some(c=>c.lights)?new TrafficSignals(place).stops.map(q=>q.lane):[];
-  let sAt=0;
+  const placed=placeRoutePoints(route,path);
   for(const c of route.challenges){
     if(c.lights&&!stopLines.some(q=>dist(q,c.lights)<HOLD_WITHIN))out.push(`${c.id}: no stop line within ${HOLD_WITHIN} m of its lights point, so the lights are not held for the car`);
-    // (Each challenge from where the last one was: a route can pass a place twice.)
-    const i0=onPath(cum,path,c.instructAt,Math.max(0,sAt-50)),iE=onPath(cum,path,c.endAt,i0.s);sAt=i0.s;
+    // (As the app places them, on the pass its challenge comes to: the first pass within reach can be the other lane's.)
+    const i0={s:placed.get(c.instructAt)},iE={s:placed.get(c.endAt)};
     const m=/next (?:road|turning|street) on the (left|right)/i.exec(c.instruction??'');
     if(m){
       const side=m[1].toLowerCase(),here=roadAt(place.roads,c.instructAt),hereName=here?.name??here?.id;
