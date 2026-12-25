@@ -145,6 +145,8 @@ const crossing=(speed=0)=>{const on=Math.max(0,speed*BEFORE_CROSSING-CROSS_FROM)
 /** Nowhere for a manoeuvre: this near a junction, on a crossing or its zig-zags, or at a bus stop (metres). */
 /** The road turns by no more than this in the stretch for a manoeuvre (the cosine; about 17°). */
 const STRAIGHT=.955;
+/** The car goes along a road when it points no further from its way than this (radians). */
+const ALONG=.25;
 /** And this near another road's edge. */
 const OFF_ROAD=4;
 const OFF_JUNCTION=12,OFF_CROSSING=20,OFF_STOP=14;
@@ -432,9 +434,10 @@ export class Manoeuvre{
    */
   static canAsk(kind:ManoeuvreKind,location:Location,parked:readonly Vec2[],l:{x:number;z:number;heading:number;speed?:number}):boolean{
     if(isBayPark(kind))return true;
-    if(kind==='parallel-park')return !!Manoeuvre.parkingTarget(location,parked,l);
     const k=kerbPosition(location,l.x,l.z,l.heading);
-    if(!k)return false;
+    // (Going along the road, not over it or round a corner: the nearest road there can be another one.)
+    if(!k||k.angle>ALONG)return false;
+    if(kind==='parallel-park')return !!Manoeuvre.parkingTarget(location,parked,l);
     if(kind==='emergency-stop'){const spot=Manoeuvre.kerbGapAhead(location,parked,k);return !!spot&&clearOf(location,k.road,spot.start,spot.end)}
     const x=crossing(l.speed),from=k.along+k.dir*x.from,to=k.along+k.dir*(x.end+3),half=roadHalfWidth(k.road);
     // (On its own side: out past parked cars in a narrow street, it is over the middle before it is asked.)

@@ -88,7 +88,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
   let holdUntil=0,lastMirror=0,stoppedAt:number|null=null,lookedRound=false,nextSignal:{at:number;side:'left'|'right'}|null=null,seenEvents=0;
   let step=-1,stepSignalled=false,own:SteeringAssist|null=null,spot:{x:number;z:number}|null=null,lastSearch=-9,phaseWas='',phaseFrom=0,stoodSince=time,stoodSaid=false,offFor=0,why='',pullUpAt:number|null=null;
   /** Nose to nose in a narrow street: backs a little way, as one of the two must, and waits there. */
-  let backing:{from:number}|null=null,backed=-99;
+  let backing:{from:number}|null=null,backed=-99,outFrom=-99;
   const stopDone=new Set<string>(),stopFor=new Map<string,number>(),hits=new Set<string>(),marked=new Set<string>();
   const leaves=(ring:Vec2,radius:number,a:SteeringAssist,s:number)=>{let on=false;for(let d=0;d<130;d+=1.5){const p=a.pointAt(s+d),r=Math.hypot(p.x-ring.x,p.z-ring.z);if(r<radius)on=true;else if(on)return d}return null};
   /** The first place along the way ahead where pulling up is no fault and nothing is in the way, with the way in to it. */
@@ -119,6 +119,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       if(e.type==='examiner.manoeuvre')out.manoeuvres.push(`${String(e.payload['kind'])} ${e.payload['done']?`done, ${String(e.payload['faults'])} faults`:'asked'} ${time.toFixed(0)} s ${where()}`);
       if(e.type==='examiner.direction'&&e.payload['turn']==='pull-up'){pullUpAt=out.metres;look(['interior','left-door']);nextSignal={at:time+1.2,side:'left'}}
     }
+    if(examiner.phase==='driving')pullUpAt=null;
     const phase=m?`${m.kind} ${m.phase}`:examiner.phase;
     if(phase!==phaseWas){
       phaseWas=phase;phaseFrom=time;own=null;spot=null;
@@ -126,7 +127,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       if(m?.phase==='pull-in'){look(['interior','left-door']);nextSignal={at:time+1.2,side:'left'}}
       if(m?.phase==='reverse'){holdUntil=time+2.6;look(ALL);indicator='off'}
       if(m&&['brief','rejoin','after'].includes(m.phase)){holdUntil=time+2.8;look([...ALL,'right-door']);nextSignal=null;indicator='off'}
-      if(!m&&examiner.phase==='driving'){indicator='off';step=-1}
+      if(!m&&examiner.phase==='driving'){indicator='off';step=-1;outFrom=out.metres>1?out.metres:-99}
     }
     for(let i=looks.length-1;i>=0;i--)if(looks[i]!.at<=time){const t=looks.splice(i,1)[0]!.target;if(t.startsWith('control:'))events.emit('vehicle.control',{control:t.slice(8)});else{events.emit('observation.dwell',{target:t});if(t==='interior')lastMirror=time}}
     
@@ -155,6 +156,8 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       if(ring)cap(toEdge<1?7.5:Math.sqrt(7.3*7.3+2*1.6*Math.max(0,toEdge-10)),'roundabout');
       else if(s.turn!=='ahead'||s.kind==='roundabout')cap(Math.sqrt(5*5+2*1.6*Math.max(0,toStep-14)),'turn');
     }
+    // (Out from the kerb after a manoeuvre: at a crawl until it is clear of what is parked in front.)
+    if(!m&&out.metres-outFrom<10)cap(2.2,'moving out');
     const from=own??a,at=own?own.progress(x,z):along;
     // Whoever is in the way ahead.
     const reach=v*v/3+14;
