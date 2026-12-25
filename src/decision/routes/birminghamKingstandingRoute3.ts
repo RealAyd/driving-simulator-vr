@@ -79,7 +79,8 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       instruction:'When you\'re ready, drive out of the test centre, and at the end of the road turn right, please.',
       instructAt:p(-294.7,4.6),
       // (Set going as the car moves off, so it comes up Birdbrook Road as the car reaches the line.)
-      starts:[{actor:'left-car',at:p(-294.7,4.6),delay:1}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'left-car',at:p(-298.4,-19.7),delay:1}],
       endAt:p(-332.8,-43.8),
       // The end of Rodlington Avenue, Birdbrook Road to the left, where the white car comes from, and to the right, where
       // it goes.

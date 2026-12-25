@@ -13,7 +13,7 @@ const only=args.find(a=>!a.startsWith('--')&&a!==arg('--part')&&a!==out)?.split(
 const {createServer}=await import('vite'),vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',logLevel:'error'}),L=f=>vite.ssrLoadModule(f);
 const {parseLocation}=await L('/src/contracts/index.ts'),{prepareRoundabouts}=await L('/src/world/roundabouts.ts'),{centralReservations}=await L('/src/world/dualCarriageway.ts'),{oneStopLine}=await L('/src/world/signalLines.ts'),{closeRoadEnds}=await L('/src/world/roadEnds.ts'),
   {junctionMouths,mouthLine,mouthLinePoint,mouthLane}=await L('/src/world/junctionControls.ts'),{RoadPaint}=await L('/src/world/roadPaint.ts'),{layoutSignage}=await L('/src/world/signage.ts'),{layoutTownscape}=await L('/src/world/townscape.ts'),{TrafficSignals}=await L('/src/world/trafficSignals.ts'),
-  {planSignalPoles}=await L('/src/world/signalLights.ts'),{pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt,roadsNear}=await L('/src/world/roadGeometry.ts');
+  {polesOf}=await L('/src/world/lightView.ts'),{pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt,roadsNear}=await L('/src/world/roadGeometry.ts');
 const count={},found=[],add=(k,n=1)=>{count[k]=(count[k]??0)+n};
 /** The car at its line: its front this far behind it, and its length (metres). */
 const BEHIND=.5,LONG=4.1;
@@ -22,7 +22,7 @@ for(const id of fs.readdirSync('public/centres').filter(f=>f.endsWith('.json.gz'
   prepareRoundabouts(l);centralReservations(l);oneStopLine(l);closeRoadEnds(l);
   const say=(k,at,what)=>{add(`! ${k}`);found.push({id,k,what,x:+at.x.toFixed(1),z:+at.z.toFixed(1)});if(LIST)console.log(`${id} | ${k} | ${what} p(${at.x.toFixed(1)},${at.z.toFixed(1)})`)};
   const mouths=junctionMouths(l),paint=new Map(new RoadPaint(l).markings.map(m=>[m.id,m])),signs=layoutSignage(l,layoutTownscape(l)).panels,signals=new TrafficSignals(l),roads=new Map(l.roads.map(r=>[r.id,r]));
-  const poles=planSignalPoles(signals.stops,(x,z)=>surfaceAt(l,x,z)?.kind==='carriageway');
+  const poles=polesOf(l);
   add('places');
   // Every line across a lane: where, which way its traffic goes, how wide, and what is painted.
   const lines=[];
