@@ -146,6 +146,12 @@ function boundsOf(road:Road){
   }
   return b;
 }
+/** A place's roads, or what stands by them, are not what they were: what was worked out from them (kept by the list of them, or by
+ * each) is let go, and worked out again when next asked for. */
+export function roadsChanged(location:Location):void{
+  for(const r of location.roads)bounds.delete(r);
+  location.roads=[...location.roads];
+}
 /** Whether (x, z) could be within `reach` of the road (its box, widened): false rules it out without sampling. */
 export const nearRoad=(road:Road,x:number,z:number,reach:number)=>{
   const b=boundsOf(road);

@@ -22,8 +22,8 @@ if(has('--table')){
 
 const {engine}=await import('./draft/lib.mjs'),{vite,L}=await engine(),W=f=>L(`/src/world/${f}.ts`);
 const {parseLocation}=await L('/src/contracts/index.ts'),{useVehicleSet}=await L('/src/assets/carSpecs.ts'),{ALL_ROUTES}=await L('/src/decision/routes/index.ts');
-const {gatherRound,waysOf}=await L('/src/decision/gather.ts'),{kerbClear}=await L('/src/decision/kerbClear.ts'),{giveWayWhereWaited}=await L('/src/decision/giveWay.ts');
-const [G,Rounds,Dual,Lines,Ends,Right,Bridges,Settle,Street,Town,Signs,Crowd,Mouths,Ground,Paint,Layout,Kerbs,SeaOf,Areas]=await Promise.all(['roadGeometry','roundabouts','dualCarriageway','signalLines','roadEnds','rightBuildings','roadBridges','settleSpawn',
+const {finishPlace}=await L('/src/decision/finishPlace.ts');
+const [G,Ends,Right,Settle,Street,Town,Signs,Crowd,Mouths,Ground,Paint,Layout,Kerbs,SeaOf,Areas]=await Promise.all(['roadGeometry','roadEnds','rightBuildings','settleSpawn',
   'streetscape','townscape','signage','crowd','junctionControls','roadGround','roadPaint','roundaboutLayout','kerbCorners','sea','groundAreas'].map(W));
 useVehicleSet('traffic');
 const landmarks=JSON.parse(readFileSync('content/landmarks.json','utf8'));
@@ -34,17 +34,9 @@ function layOut(place){
   const read=f=>JSON.parse(gunzipSync(readFileSync(f)).toString()),scene=dir==='scenes';
   const l=step('reading',()=>parseLocation(read(`public/${place}.json.gz`).location));
   step('buildings put right',()=>Right.rightBuildings(l,landmarks));
-  if(!scene)step('bridges chosen',()=>Bridges.choosePassing(l));
-  step('roundabouts',()=>Rounds.prepareRoundabouts(l));
-  const routes=scene?ALL_ROUTES.filter(r=>r.scene===name):[];
-  step('give way lines',()=>giveWayWhereWaited(l,routes));
-  step('dual carriageways',()=>Dual.centralReservations(l));
-  step('stop lines',()=>Lines.oneStopLine(l));
-  if(scene){l.kerbClear=kerbClear(name);const g=gatherRound(routes);if(g)l.gather=g}
-  const sea=existsSync(`public/sea/${place}.json.gz`)?new SeaOf.Sea(read(`public/sea/${place}.json.gz`)):null;
-  step('road ends',()=>Ends.closeRoadEnds(l,waysOf(routes),sea?.land));
-  if(scene)Ends.openRoadsOut(l);
-  if(sea)step('sea',()=>SeaOf.clearOfSea(l,sea));
+  const sea=existsSync(`public/sea/${name}.json.gz`)?new SeaOf.Sea(read(`public/sea/${name}.json.gz`)):null;
+  let since=performance.now();
+  finishPlace(l,{scene:scene?name:undefined,routes:scene?ALL_ROUTES.filter(r=>r.scene===name):[],sea,after:what=>{const t=performance.now();ms[what]=t-since;since=t}});
   step('start',()=>Settle.settleSpawn(l));
   step('kerb corners',()=>Kerbs.kerbCorners(l));
   const made={location:l};
