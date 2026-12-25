@@ -39,7 +39,7 @@ export const IPSWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Ipswich: Central Avenue and Ransomes Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:214,z:-13.8,headingDeg:293},
   through:pts([[99.9,0.3],[-174.7,-41.5],[-377.6,-127.5],[-629.7,-234.5],[-833.7,-194.0],[-576.4,-15.5],[-235.4,126.5],[40.5,111.4],[139.1,-29.3],[190.0,-27.6]]),
-  shifts:[{from:p(-298.0,-93.9),to:p(-321.0,-103.7),left:.5},{from:p(46.2,26.6),to:p(63.5,22.8),left:-.45}],
+  shifts:[{from:p(-298.0,-93.9),to:p(-321.0,-103.7),left:.5}],
   actors:[
     {id:'central-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CENTRAL_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

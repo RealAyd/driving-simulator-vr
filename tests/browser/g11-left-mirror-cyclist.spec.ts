@@ -38,19 +38,23 @@ test('G11: left mirror coverage of the cyclist: measured along its whole approac
     const t=await read(page,'simTime()');
     let c=(await read(page,'passersDetail()')).find((p:any)=>p.id==='cyclist');
     if(c?.started){
-      // Hold simulated time and let two frames render, so the pose and the mirror images are from the same moment
+      // Simulated time is held (below): let two frames render, so the pose and the mirror images are from the same moment
       // (rendering can be about 1 fps in CI).
-      await read(page,'freezeTime(true)');
       await read(page,'resetPerf()');
       await expect.poll(async()=>(await read(page,'perf()')).frames,{timeout:30_000}).toBeGreaterThanOrEqual(2);
       c=(await read(page,'passersDetail()')).find((p:any)=>p.id==='cyclist');
       const [interior,left,right]=await Promise.all(['interior','left-door','right-door'].map(id=>read(page,`mirrorPixels('${id}','yellow')`)));
       rows.push({t:+t.toFixed(1),behind:+(c.pose.position.z-2.15).toFixed(1),lateral:+(c.pose.position.x+2.15).toFixed(2),interior:interior.n,left:left.n,leftX:left.x===null?null:+left.x.toFixed(2),right:right.n});
-      await read(page,'freezeTime(false)');
       if(c.pose.position.z<-6)break;
     }
-    // Next sample after about 0.4 s of simulated time (a wall-clock wait would give fewer samples on slow machines).
-    await expect.poll(async()=>(await read(page,'simTime()'))-t,{timeout:60_000,intervals:[100]}).toBeGreaterThanOrEqual(.4);
+    // Next sample 0.4 s of simulated time on, 0.1 s where the cyclist leaves the mirror. The frame that gets there holds the
+    // time itself: asked from here, a slow machine would be metres further on by the answer.
+    const behind=c?.started?c.pose.position.z-2.15:Infinity;
+    await page.evaluate(([t,step])=>new Promise<void>(done=>{
+      const D=(window as any).__drivingPractice,frames=D.stillScene().scene.onAfterRenderObservable;
+      const seen=frames.add(()=>{if(D.simTime()-t!<step!)return;D.freezeTime(true);frames.remove(seen);done()});
+      D.freezeTime(false);
+    }),[t,behind>3&&behind<15?.1:.4]);
   }
   if(record)await cdp.send('Page.stopScreencast');
   writeFileSync(testInfo.outputPath('coverage.json'),JSON.stringify(rows,null,1));
@@ -64,12 +68,15 @@ test('G11: left mirror coverage of the cyclist: measured along its whole approac
   // It grows in the mirror as it closes (more pixels from 25–40 m than from 50–80 m).
   const mean=(list:Row[])=>list.reduce((n,r)=>n+r.left,0)/Math.max(1,list.length);
   expect(mean(at(25,40))).toBeGreaterThan(mean(at(50,80)));
-  // Close behind and in line with the car (3–10 m behind, within the car's width) it is hidden from the left mirror by
+  // Close behind and in line with the car (3–9 m behind, within the car's width) it is hidden from the left mirror by
   // the car itself, and in the interior mirror. (Step 14: the rider is now a human figure leaning forward to the bars,
   // its head and shoulders about 0.3 m further forward than the old cylinder, so it leaves the left mirror's inner
   // edge about 10.5 m behind instead of 12 m. The window was 3–12 m with the cyclist left of the car's centre line;
   // the cyclist starts to move out at 10 m, so in-line samples are now those within the car's width.)
-  const close=at(3,10).filter(r=>r.lateral<.5);
+  // (Measured over fourteen approaches: 19 px at 10.1 m behind, its last sliver of 10 px at 9.6 m, none at 9.3 m. Samples fall
+  // anywhere, so 9–10 m is asked for neither way; up to there it is seen.)
+  expect(at(10,14).every(r=>r.left>0)).toBe(true);
+  const close=at(3,9).filter(r=>r.lateral<.5);
   expect(close.length).toBeGreaterThan(0);
   // Hidden: at most a stray pixel or two at the edge of the car's body (the right mirror also reads a constant 1 px).
   expect(close.every(r=>r.left<=2)).toBe(true);

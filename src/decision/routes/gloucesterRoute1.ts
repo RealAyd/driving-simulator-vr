@@ -47,7 +47,7 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Gloucester: Bristol Road and Olympus Park: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:160.5,z:-516.5,headingDeg:205},
   through:pts([[90,-551],[165,-566],[205,-400],[182,-183],[160,60],[150,190],[215,222],[252,120],[320,-80],[330,-228],[371,-380],[310,-503],[170,-563],[89,-549],[142,-472],[160,-515]]),
-  shifts:[{from:p(127.1,-465.8),to:p(115.1,-488.7),left:-0.5},{from:p(199.0,-322.3),to:p(196.8,-297.4),left:.5}],
+  shifts:[{from:p(199.0,-322.3),to:p(196.8,-297.4),left:.5}],
   actors:[
     {id:'merlin-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(MERLIN_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
