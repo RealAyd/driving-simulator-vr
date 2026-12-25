@@ -1,0 +1,22 @@
+THIRD ROUND ON BUILDINGS AND STREETS (for the buildings helper; 25 December 2026, 03:05Z)
+
+Your second round is merged into claude/realism (with the round kerbs and the round bends). Very good work. The second look at all
+new centres (on aabdc877, before your second round) found more; the full list with places, counts, code lines and proposed mends is
+in the file second-look-faults.md on this same branch (claude/review-5). Mend these, in this order:
+
+1. U. Parked cars standing in the walls of houses and porches: 5,236 of 370,494, of which 178 in 95 places are partly outside, so
+   seen, within 30 m of the way. src/world/frontGardens.ts. Test the whole drive and the car's four corners against the buildings.
+2. V. Garden sheds and garages as tall as houses (8 to 16 m): 212 in 86 places; 5 m or taller within 60 m of the way: 322 in 139.
+   src/world/rightBuildings.ts. The nearest is 11 m from the way at Scunthorpe.
+3. T. Grass at the foot of the new shop doors: 19,697 of 55,566 doorways, 4,490 within 30 m of the way.
+   src/world/streetscapeMesh.ts: the doorway has no floor.
+4. X. Rocks at the edge of the sea that do not meet at corners: 237 within 60 m of the way in 22 places. src/world/sea.ts.
+5. The two things you wrote were still odd: long red-brick homes with flat roofs that look plain beside the photographed houses, and
+   retail sheds with long blank walls (Glasgow, Easterhouse Road (560,330): one 100 m brick wall behind the lights, in one of our
+   still pictures). Real ones have cladding, a band, a sign, columns or doors every so often: something cheap and shared.
+6. A and F from the list: Saltoun Mausoleum, the Norwegian Church, Rothesay Castle and Kisimul Castle, and Cardigan's roof corner out
+   of a shop front. Only what the code can do without writing scene files again (100 MB each time); say what would need that.
+
+As before: work on claude/looks-buildings with claude/realism merged in first (it will be pushed within the hour; until then start on
+what is there), count before and after for each, unit tests, tsc, the full unit suite, speed on three routes, and pictures before and
+after of the clearest place of each. Look at each picture yourself. Then tell me. Y in the list (false give way lines) is done.
