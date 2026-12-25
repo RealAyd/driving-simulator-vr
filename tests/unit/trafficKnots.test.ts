@@ -91,3 +91,23 @@ describe('a side road off a road that goes straight on',()=>{
     }
   },120_000);
 });
+
+/**
+ * Fort William, the small roundabout on North Road: nine cars stood for good, each waiting for the next all round it and in the
+ * roads off it; and two that were let by each other at once drove off, or stood, one inside the other.
+ */
+describe('a small roundabout with traffic from every side',()=>{
+  it('comes undone by itself (Fort William, North Road)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/fort-william-route-1.json.gz')).toString()).location);
+    prepareRoundabouts(loc);
+    const learner={pose:{position:{x:624,y:0,z:-27},heading:0},speed:0},still=new Map<string,number>();
+    const traffic=new Traffic(loc,{count:30,buses:2,cycles:2,parked:kerbFootprints(layoutTownscape(loc)!),learner:()=>learner,seed:1});
+    let worst=0;
+    for(let t=0;t<200;t+=1/30){
+      traffic.fixedUpdate(1/30);
+      for(const c of traffic.cars){const v=c.visible&&!c.parked&&c.speed<.2?(still.get(c.id)??0)+1/30:0;still.set(c.id,v);worst=Math.max(worst,v)}
+    }
+    expect(worst,'the longest any of them stood (s)').toBeLessThan(75);
+  },120_000);
+});

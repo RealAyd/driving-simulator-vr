@@ -146,4 +146,38 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     expect(turns).toBeGreaterThan(900);
     expect(bad.length,bad.join(', ')).toBeLessThan(4);
   },120_000);
+
+  // Before: Queen Street, drawn 6 m on past its junction, had a second one there with the same road: cars turned round through
+  // the two, on the spot. And cars drove over the pavement into Gasworks Lane, which ends 5 m from the road they were on.
+  it('a road is come on to only where it meets the one a car is on (Crewe, Ashford)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    type Leg={exit?:{road:{id:string}}};
+    const load=(scene:string)=>{
+      const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location);
+      prepareRoundabouts(loc);
+      const traffic=new Traffic(loc,{count:0,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {probe(road:object,dir:1|-1):Leg;waysOn(leg:Leg,kind:string):Array<{road:{id:string}}>;legOf(road:object,dir:1|-1):Leg};
+      return {traffic,road:(id:string)=>loc.roads.find(r=>r.id===id)!};
+    };
+    const crewe=load('crewe-route-1'),queen=crewe.traffic.probe(crewe.road('queen-street-126945131'),-1);
+    expect(crewe.traffic.waysOn(queen,'car').map(w=>w.road.id)).not.toContain('hall-o-shaw-street-563656077');
+    const ashford=load('ashford-kent-route-1'),into=new Set<string>();
+    for(let i=0;i<200;i++){const exit=ashford.traffic.legOf(ashford.road('elwick-road-29322180'),1).exit;if(exit)into.add(exit.road.id)}
+    expect([...into]).not.toContain('gasworks-lane-4522343');
+  },60_000);
+
+  // Before: cars went on to the single-track part of Wilton Hill from both ends, met in the middle, and stood there for good.
+  it('nobody goes on to a short single-track stretch with someone coming along it (Hawick, Wilton Hill)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/scenes/hawick-route-1.json.gz')).toString()).location);
+    prepareRoundabouts(loc);
+    type Driver={car:{visible:boolean;parked?:boolean;pose:{position:{x:number;y:number;z:number};heading:number}};leg:object;s:number;lat:number};
+    const traffic=new Traffic(loc,{count:2,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {drivers:Driver[];probe(road:object,dir:1|-1):object;place(d:Driver):void;throughSingle(d:Driver,road:object):Driver|undefined};
+    const road=(id:string)=>loc.roads.find(r=>r.id===id)!,[me,them]=traffic.drivers as [Driver,Driver],narrow=road('wilton-hill-297088722');
+    me.leg=traffic.probe(road('wilton-hill-782866883'),-1);me.s=1;
+    // (On the far piece of it, coming this way; then going away.)
+    for(const [dir,who] of [[1,them],[-1,undefined]] as const){
+      them.leg=traffic.probe(road('wilton-hill-130469427'),dir);them.s=10;them.lat=0;them.car.visible=true;them.car.parked=false;traffic.place(them);
+      expect(traffic.throughSingle(me,narrow)).toBe(who);
+    }
+  },60_000);
 });
