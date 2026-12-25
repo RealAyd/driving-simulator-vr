@@ -1,4 +1,5 @@
 import type {Vec2} from '../contracts';
+import {insidePolygon} from './roadGeometry';
 
 /** Plain geometry of outlines in the ground plane. */
 
@@ -73,4 +74,22 @@ export function distanceToOutline(p:Vec2,ring:readonly Vec2[]):number{
     best=Math.min(best,Math.hypot(p.x-a.x-dx*t,p.z-a.z-dz*t));
   }
   return best;
+}
+
+/** An outline drawn in on itself, `d` metres from each side, corner for corner; none where a side would be used up or two would cross. */
+export function drawnIn(ring:readonly Vec2[],d:number):Vec2[]|null{
+  const n=ring.length,turn=signedArea(ring)<0?-1:1;
+  const sides=ring.map((a,i)=>{const b=ring[(i+1)%n]!,l=Math.hypot(b.x-a.x,b.z-a.z);return {x:(b.x-a.x)/l,z:(b.z-a.z)/l}});
+  const out:Vec2[]=[];
+  for(let i=0;i<n;i++){
+    // (Inwards from the side before a corner, and from the one after it.)
+    const e=sides[(i+n-1)%n]!,f=sides[i]!,p={x:-e.z*turn,z:e.x*turn},q={x:-f.z*turn,z:f.x*turn},k=1+p.x*q.x+p.z*q.z;
+    if(!(k>.25))return null;
+    out.push({x:ring[i]!.x+(p.x+q.x)*d/k,z:ring[i]!.z+(p.z+q.z)*d/k});
+  }
+  const sound=out.every((a,i)=>{
+    const b=out[(i+1)%n]!,f=sides[i]!,m={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
+    return (b.x-a.x)*f.x+(b.z-a.z)*f.z>.02&&[a,m].every(p=>insidePolygon(p,ring)&&distanceToOutline(p,ring)>d-.05);
+  });
+  return sound?out:null;
 }
