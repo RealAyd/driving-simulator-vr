@@ -45,7 +45,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
   briefing:'Portree: Woodpark Road and Home Farm Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-384,z:-398.9,headingDeg:230},
   through:pts([[-440.2,-332.6],[-481.3,-273.9],[-440.5,-159.8],[-253.3,-113.6],[-95.6,-242],[17.1,-181.8],[175.1,-153.4],[387,174.7],[490.1,329.8],[477,391.5],[269.5,352.2],[-154.2,227.8],[-341.7,33.9],[-440.5,-159.8]]),
-  shifts:[{from:p(46.8,-250.3),to:p(36.2,-236.5),left:-0.4},{from:p(-312.1,73.4),to:p(-328.8,54.8),left:0.5},{from:p(-82.4,-284.0),to:p(-77.2,-297.9),left:1.0}],
+  shifts:[{from:p(46.8,-250.3),to:p(36.2,-236.5),left:-0.4},{from:p(-312.1,73.4),to:p(-330.8,52.6),left:0.64},{from:p(-82.4,-284.0),to:p(-77.2,-297.9),left:1.0}],
   actors:[
     {id:'liseagaraidh-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LISEAGARAIDH_LEFT_CAR)},
     {id:'woodpark-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WOODPARK_PEDESTRIAN)},

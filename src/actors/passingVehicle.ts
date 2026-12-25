@@ -165,8 +165,11 @@ export class PassingVehicle implements SimModule{
   /** Metres walked along it. */
   private on=0;
   get walkingOn():boolean{return this.started&&this.s>=this.length&&this.on<this.onward.length-1}
+  /** On foot, standing where they set off from, off the road: drawn, and nobody's to give way to yet. Set by the app and the runner. */
+  offRoad=false;
+  standing=false;
   /** Drawn now: someone who has crossed is still there, on the pavement. */
-  get seen():boolean{return this.present||this.started&&this.def.body==='pedestrian'}
+  get seen():boolean{return this.present||this.def.body==='pedestrian'&&(this.started||this.offRoad&&this.standing)}
 
   /** On the road and solid now: on its way (or at its path's end, unless gone), or waiting where it is shown waiting. */
   get present():boolean{return this.started?!(this.goneAtEnd&&!this.def.repeat&&this.s>=this.length):this.shownWaiting}

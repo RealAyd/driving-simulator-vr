@@ -195,10 +195,10 @@ export const BuildingSchema=z.object({
  * a playing field, farmland, a wood, water (map data; the rest is grass); a garden
  * around houses and an access route (footway, service road) are drawn from
  * map data and our estimate (see the location's description). A street is
- * the carriageway of a mapped road not driven in the exercise (surface only).
+ * the carriageway of a mapped road not driven in the exercise (surface only). 'verge': grass laid over a yard along its road (yards.ts).
  */
 export const AreaSchema=z.object({
-  kind:z.enum(['grass','parking','garden','green','access','street','paved','yard','pitch','field','meadow','wood','sand','water']),
+  kind:z.enum(['grass','parking','garden','green','access','street','paved','yard','pitch','field','meadow','wood','sand','water','verge']),
   polygon:z.array(point).min(3)
 }).strict();
 
@@ -333,6 +333,9 @@ export const LocationSchema=z.object({
   /** Where a route's scenarios are (`at`): people gather round them, clear of the ways its own people walk (crowd.ts);
    * and nothing solid stands on those, nor where its cars go (`driven`: routeWays.ts). */
   gather:z.object({at:z.array(point),clear:z.array(z.array(point)),driven:z.array(z.array(point))}).optional(),
+  /** Road ends whose give way line a route's scenarios settle where the map does not (decision/giveWay.ts): the roads it gives
+   * way to (`to`; none: it is the main road, and has no line). */
+  giveWay:z.array(z.object({road:z.string(),atEnd:z.boolean(),to:z.array(z.string())})).optional(),
   models:z.array(PlacedModelSchema).default([]),
   bays:z.array(BaySchema).default([]),
   streetscape:StreetscapeSchema.optional(),
