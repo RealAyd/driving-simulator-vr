@@ -12,7 +12,7 @@ import {drive,gapBetween,loadScene} from './decisionDrive';
  *   PASSES=/tmp/passes.jsonl DRIVES=swindon-2:4,haddington-1:4 npx vitest run tests/unit/passes.test.ts
  *
  * `me`, `it`: how far each is over the middle of the road, side to side (metres; below 0: on its own side of it). `half`: half the
- * road's width.
+ * road's width. `off`: how far right of its planned line the learner's car is.
  */
 const env=(k:string)=>(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env[k];
 const out=env('PASSES'),wanted=(out?env('DRIVES')??'':'').split(',').filter(Boolean).map(d=>d.split(':') as [string,string|undefined]);
@@ -30,6 +30,17 @@ function across(place:Location,b:{x:number;z:number;heading:number},halfWidth:nu
     best={over:road.oneway?-9:r2(Math.sign(same)*s.lateral+halfWidth),half:r2(roadHalfWidth(road)),off:s.distance,road:road.id};
   }
   return best;
+}
+/** How far right of its planned line the car is (metres; below 0: left). */
+function beside(path:readonly Vec2[],me:Vec2&{heading:number}):number{
+  let best=9,side=1;
+  for(let i=1;i<path.length;i++){
+    const a=path[i-1]!,b=path[i]!,dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz);
+    if(!l||(dx*Math.sin(me.heading)-dz*Math.cos(me.heading))/l<.3)continue;
+    const t=Math.max(0,Math.min(1,((me.x-a.x)*dx+(me.z-a.z)*dz)/l/l)),d=Math.hypot(a.x+dx*t-me.x,a.z+dz*t-me.z);
+    if(d<best){best=d;side=Math.sign((me.z-a.z)*dx-(me.x-a.x)*dz)}
+  }
+  return best*side;
 }
 (wanted.length?it:it.skip)('passes',async()=>{
   const {appendFileSync}=await import(/* @vite-ignore */ 'node:fs' as string) as {appendFileSync:(p:string,d:string)=>void};
@@ -50,7 +61,7 @@ function across(place:Location,b:{x:number;z:number;heading:number},halfWidth:nu
         const gap=gapBetween(me,o),was=by.get(c.id);
         if(was&&gap>=was.gap)continue;
         const parked=keepClear.filter(p=>(p.halfLength??2)>=1.2).map(p=>({p,mine:gapBetween(me,{x:p.x,z:p.z,heading:p.heading??0,halfWidth:p.halfWidth??.9,halfLength:p.halfLength??2.2}),its:gapBetween(o,{x:p.x,z:p.z,heading:p.heading??0,halfWidth:p.halfWidth??.9,halfLength:p.halfLength??2.2})}));
-        const a=across(place,me,.9),b=across(place,o,o.halfWidth),off=path.reduce((m,p)=>Math.min(m,Math.hypot(p.x-me.x,p.z-me.z)),9);
+        const a=across(place,me,.9),b=across(place,o,o.halfWidth),off=beside(path,me);
         by.set(c.id,{gap,seen:s.t,note:{t:r2(s.t),gap:r2(gap),id:c.id,kind:c.kind,oncoming:Math.cos(o.heading-me.heading)<-.7,at:[r2(o.x),r2(o.z)],car:[r2(me.x),r2(me.z)],turn:Math.round((o.heading-me.heading)*180/Math.PI),mySpeed:r2(s.car.speed),itsSpeed:r2(o.speed),
           me:a?.over??null,it:b?.over??null,half:a?.half??b?.half??null,same:a?.road===b?.road,off:r2(off),myParked:r2(Math.min(9,...parked.map(q=>q.mine))),itsParked:r2(Math.min(9,...parked.map(q=>q.its))),why:s.traffic.find(q=>q.id===c.id)?.why,held:s.heldBy,state:s.state}});
       }
