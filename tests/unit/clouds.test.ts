@@ -27,4 +27,11 @@ describe('the painted skies',()=>{
     expect(day).toBeGreaterThan(.2);expect(day).toBeLessThan(.85);
     expect(blue(skyPixels(SKIES.rain,W,H))).toBe(0);
   });
+  it('have soft clouds, not shapes cut out: from the blue to full white takes some way',()=>{
+    // (As painted, 1024 dots round: how much of the way from blue to white one dot to the next is, at the steepest places.)
+    const w=1024,h=256,p=skyPixels(SKIES.day,w,h),steps:number[]=[];
+    for(let y=0;y<h*.7;y++)for(let x=1;x<w;x++)steps.push(Math.abs(p[(y*w+x)*4]!-p[(y*w+x-1)*4]!));
+    steps.sort((a,b)=>a-b);
+    expect(steps[Math.floor(steps.length*.99)]!).toBeLessThan(13);
+  });
 });

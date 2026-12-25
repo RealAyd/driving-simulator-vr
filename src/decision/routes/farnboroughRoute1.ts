@@ -66,12 +66,8 @@ export const FARNBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Alexandra Road (no side road on the left along this stretch, and room for the cyclist to pass).
   // Eased away from the car parked at the left kerb before the Aerospace Boulevard roundabout (back in before the way
   // in), and off the pavement's corner on its way out; pulled in to the kerb on Alexandra Road (no side road on the left
-  // along this stretch, and room for the cyclist to pass); and kept to the A3011's own carriageway where it splits
-  // before Queen's Roundabout (the planned line cut across the island).
+  // along this stretch, and room for the cyclist to pass).
   shifts:[{from:p(-540,628.6),to:p(-526,627.5),left:-.6},{from:p(-506,625.8),to:p(-503.7,625.1),left:.3},{from:p(-483.9,607.8),to:p(-470,610.5),left:-1.5},{from:p(717.3,71),to:p(723,142.1),left:.6},
-    // (Clear of the nose of Guildford Road East's island where it joins Alexandra Road at the Albert Road roundabout.)
-    {from:p(702,-150),to:p(706,-128),left:.8},
-    {from:p(408,605.5),to:p(372,621.5),left:3},
     // (Coming back, kept between the island's corner and the splitter's bollard on the way out of the Aerospace Boulevard
     // roundabout, west.)
     {from:p(-498.2,635.6),to:p(-500.3,632.6),left:-1.3},{from:p(-505,628.3),to:p(-515.5,629.4),left:.6}],

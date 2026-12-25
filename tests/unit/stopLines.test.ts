@@ -11,6 +11,8 @@ import {junctionMouths} from '../../src/world/junctionControls';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {oneStopLine} from '../../src/world/signalLines';
+import {giveLanes} from '../../src/world/roadLanes';
+import roadLanes from '../../content/roadLanes.json';
 import {settleSpawn} from '../../src/world/settleSpawn';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 
@@ -210,7 +212,7 @@ describe('on the routes',()=>{
   it.each(ROUTES.map(r=>r.id))('%s: every question at a line stands within a metre of it, and none past it',async id=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs'),written=AUTHORED_ROUTES.find(r=>r.id===id)!;
     const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${written.scene}.json.gz`)).toString()).location);
-    place.blocks.push(...routeBlocks(written));prepareRoundabouts(place);giveWayWhereWaited(place,ALL_ROUTES.filter(r=>r.scene===written.scene));centralReservations(place);oneStopLine(place);settleSpawn(place);
+    giveLanes(place,roadLanes);place.blocks.push(...routeBlocks(written));prepareRoundabouts(place);giveWayWhereWaited(place,ALL_ROUTES.filter(r=>r.scene===written.scene));centralReservations(place);oneStopLine(place);settleSpawn(place);
     const path=decisionPath(place,written)!,way=new Way(path),lines=linesOn(place,way),was=placeRoutePoints(written,path),app=withStops(place,written,path),now=placeRoutePoints(app,path),wrong:string[]=[];
     expect(junctionMouths(place).length).toBeGreaterThan(0);
     written.challenges.forEach((c,n)=>{
