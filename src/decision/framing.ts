@@ -4,7 +4,7 @@ import {insidePolygon} from '../world/roadGeometry';
 import {itemId,lampId,treeId} from '../world/leaveOut';
 import type {SignPlan} from '../world/signage';
 import type {StreetLayout} from '../world/streetscape';
-import {kindOf} from '../world/trees';
+import {kindOf,woodOf} from '../world/trees';
 
 /**
  * The picture at a question, from outside the learner's car: the car, the road user the question is about and the
@@ -74,6 +74,9 @@ export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<S
     }),
     // (A conifer is widest near the ground, its lowest branches a tenth of the way up.)
     ...(layout?.trees??[]).map((t,i)=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35),leaves:true,out:treeId(i)}}),
+    // (A wood: leaves from the ground up, and too many together for any to be left out.)
+    ...woodOf(place.woods??[]).map(t=>({x:t.x,z:t.z,halfWidth:t.radius*.8,halfDepth:t.radius*.8,heading:0,height:t.height,from:0,leaves:true})),
+    ...(layout?.items??[]).filter(m=>m.kind==='container').map(m=>({x:m.x,z:m.z,halfWidth:1.22,halfDepth:3.03,heading:m.heading,height:2.59,from:0})),
     ...(layout?.strips??[]).map(b=>({x:(b.a.x+b.b.x)/2,z:(b.a.z+b.b.z)/2,halfWidth:Math.hypot(b.b.x-b.a.x,b.b.z-b.a.z)/2,halfDepth:b.thickness/2,heading:Math.atan2(b.b.z-b.a.z,b.b.x-b.a.x),height:b.height,from:0,low:true,...(b.rail?{thin:true}:{})})),
     // (Under the crown its trunk; and telegraph poles.)
     ...(layout?.trees??[]).map((t,i)=>({out:treeId(i),x:t.x,z:t.z,halfWidth:.25,halfDepth:.25,heading:0,height:t.height*(kindOf(t)==='conifer'?.1:.35),from:0,thin:true})),
@@ -98,7 +101,7 @@ export function fromCar(car:Pose,s:Subject,tall:readonly Tall[]):{subject:Subjec
   const local=(p:Vec2)=>{const x=p.x-c.x,z=p.z-c.z;return {x:x*cos+z*sin,z:-x*sin+z*cos}};
   return {subject:{at:local(s.at),meets:s.meets?local(s.meets):null,way:(s.way??[]).map(local),...(s.up?{up:s.up}:{}),into:s.into?local(s.into):null,...(s.gone?{gone:true}:{}),
       ...(s.also?.length?{also:s.also.map(p=>({...local(p),y:p.y}))}:{})},
-    tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin||t.small||t.low?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading}))};
+    tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin||t.small||t.low||t.leaves&&!t.out?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading}))};
 }
 /** A place's own framing as a camera: on its circle round the car, looking at the car, and on past it when behind it. */
 export function ownShot(f:Frame):Shot{
