@@ -62,7 +62,7 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       id:'northumberland-crossing',
       title:'Pedestrian crossing',
       where:'Northumberland Road, the signal crossing',
-      instruction:'At the roundabout, follow the road ahead, please.',
+      instruction:'Follow the road ahead, please.',
       instructAt:p(54.1,-47.7),
       starts:[{actor:'northumberland-crossing-pedestrian',at:p(47.6,-76.9),delay:0}],
       lights:p(40.37,-142.36),

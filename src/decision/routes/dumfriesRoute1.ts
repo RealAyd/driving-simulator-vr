@@ -291,7 +291,7 @@ export const DUMFRIES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'lockerbie-pedestrian',
       title:'Pedestrian stepping out',
       where:'Lockerbie Road, someone stepping out',
-      instruction:'At the mini-roundabout, take the second exit, please.',
+      instruction:'Follow the road ahead, please.',
       instructAt:p(-289.8,-347.4),
       starts:[{actor:'lockerbie-pedestrian',at:p(-222.8,-370.4),delay:0}],
       endAt:p(-104.2,-393.8),
