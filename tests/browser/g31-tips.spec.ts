@@ -15,14 +15,14 @@ test('G31: a control tip at the start of each drive',async({page},testInfo)=>{
   await pick(page,'goodmayes','free');
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
+  // (Closed at once: it goes by itself after 12 s, and on a slow machine the checks below take longer.)
   await expect(page.locator('#hud-tip')).toBeVisible({timeout:10_000});
+  await page.click('#hud-tip-close');
+  await expect(page.locator('#hud-tip')).toBeHidden();
   const first=(await read(page,'tip()')).text as string;
   // Touch screen, assisted steering: the first tip is about the mirror and shoulder buttons.
   expect(first).toContain('mirror or shoulder button');
   await expect(page.locator('#hud-tip-text')).toHaveText(first);
-  await page.screenshot({path:testInfo.outputPath('g31-tip.png')});
-  await page.click('#hud-tip-close');
-  await expect(page.locator('#hud-tip')).toBeHidden();
   // Pause and resume: no tip again.
   await page.click('#hud-pause');
   // Help from the pause menu opens beside the drive (the drive is kept).
@@ -34,6 +34,7 @@ test('G31: a control tip at the start of each drive',async({page},testInfo)=>{
   await page.click('#hud-pause');
   await page.click('#restart-button');
   await expect(page.locator('#hud-tip')).toBeVisible({timeout:10_000});
+  await page.screenshot({path:testInfo.outputPath('g31-tip.png')});
   const second=(await read(page,'tip()')).text as string;
   expect(second).not.toBe(first);
   expect(second).toContain('Signal left or Signal right');
