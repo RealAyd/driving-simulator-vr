@@ -97,7 +97,7 @@ interface Driver{
   /** Buses: seconds left at the current stop, and the stops already served on this leg. */
   dwell:number;served:Set<number>;stop?:number;
   /** Buses: the legs it has just come along, the last first, and the turn it came out of: where its back wheels still are. */
-  past?:readonly Leg[];outOf?:Driver['bend'];
+  past?:readonly Leg[];outOf?:Driver['bend'];before?:Driver['bend'];after?:Driver['bend'];
   /** Seconds stood still (not at a bus stop): after a while, a car stuck behind another that is also waiting creeps on. */
   waited:number;
   /** Seconds stopped nose to nose with the stopped learner, in each other's way. */
@@ -1518,7 +1518,10 @@ export class Traffic implements SimModule{
   /** The point of a car's way at `s` along its leg, on into the next ones past its end, back into the last ones before its start. */
   private onWay(d:Driver,s:number,beside:number):Vec2{
     // (Turning by way of a short piece of road, the curve is one from the road it comes from to the one it goes to.)
-    const by=[this.bendOf(d)?d.bend:undefined,d.leg===d.outOf?.to?d.outOf:undefined].find(b=>b?.turn&&b.via);
+    // (The last one only as far as it goes: past it the next turn counts. Taken on into that one, a bus's front axle was behind it,
+    // and it jumped 2 to 4 m as it came on to the next road.)
+    const now=this.bendOf(d)?d.bend:undefined,soon=this.soon(d);
+    const by=[now,d.leg===d.outOf?.to?d.outOf:undefined,soon].find(b=>b?.turn&&b.via&&(d.leg===b.to?s<=b.turn.after:d.leg!==b.from||s>=b.from.lengths.at(-1)!-b.turn.before));
     if(by){
       const b=by.turn!,on=Math.max(0,Math.min(d.leg.lengths.at(-1)!,s)),into=intoTurn(by,d.leg,on,d.next===by.to)+s-on,all=b.before+b.middle+b.after;
       const leg=into<0?by.from:by.to,l=leg.lengths.at(-1)!,want=into<0?l-b.before+into:into-b.before-b.middle,k=Math.max(0,Math.min(l,want));
@@ -1535,11 +1538,17 @@ export class Traffic implements SimModule{
       if(!on)break;
       at-=leg.lengths.at(-1)!;from=leg;leg=on;
     }
-    const most=leg.lengths.at(-1)!,k=Math.max(0,Math.min(most,at)),turn=[this.bendOf(d)?d.bend:undefined,d.outOf].find(b=>b?.turn&&(leg===b.from||leg===b.to||!leg.road&&from===b.from)&&intoTurn(b,leg,k)>=0&&intoTurn(b,leg,k)<=b.turn.before+b.turn.middle+b.turn.after);
+    const most=leg.lengths.at(-1)!,k=Math.max(0,Math.min(most,at)),turn=[now,soon,d.outOf,d.before].find(b=>b?.turn&&(leg===b.from||leg===b.to||!leg.road&&from===b.from)&&intoTurn(b,leg,k)>=0&&intoTurn(b,leg,k)<=b.turn.before+b.turn.middle+b.turn.after);
     const p=turn?this.onTurn(turn.turn!,intoTurn(turn,leg,k),leg.lane):this.at(leg,k),lat=turn?leg.lane+beside:laneOn(leg,k)+beside;
     return {x:p.x+p.dir.z*lat+p.dir.x*(at-k),z:p.z-p.dir.x*lat+p.dir.z*(at-k)};
   }
 
+  /** The turn after the one it is still coming out of, on a short piece of road between the two: a long one's front is on it already. */
+  private soon(d:Driver):Driver['bend']{
+    if(!d.leg.road||!d.upcoming||d.bend?.to!==d.leg)return undefined;
+    if(d.after?.from!==d.leg||d.after.via!==d.upcoming&&d.after.to!==d.upcoming)d.after=this.turnTo(d,d.upcoming);
+    return d.after;
+  }
   /** Where a car's way runs at `s` along its leg (the car is `lat` to the left of it), round the curve of a turn as it is driven. */
   private wayAt(d:Driver,s:number):{x:number;z:number;dir:Vec2}{
     const b=this.bendOf(d),into=b?this.into(d,b,s):-1;
@@ -1600,9 +1609,11 @@ export class Traffic implements SimModule{
     if(b&&(d.leg===b.to?!!b.turn&&d.s<b.turn.after:d.leg===b.from?!d.upcoming||d.upcoming===(b.via??b.to):d.leg===b.via?!d.upcoming||d.upcoming===b.to:!!d.next&&(d.next===b.via||d.next===b.to)))return b.turn;
     d.bend=undefined;
     if(!d.leg.road||!d.upcoming)return null;
-    const via=d.upcoming,through=this.through(d.leg,via,d.car);
-    d.bend=through?{from:d.leg,via,to:via.then!,turn:through}:{from:d.leg,to:via,turn:this.bend(d.leg,via,d.car)};
-    return d.bend.turn;
+    return (d.bend=this.turnTo(d,d.upcoming)).turn;
+  }
+  private turnTo(d:Driver,via:Leg):NonNullable<Driver['bend']>{
+    const through=this.through(d.leg,via,d.car);
+    return through?{from:d.leg,via,to:via.then!,turn:through}:{from:d.leg,to:via,turn:this.bend(d.leg,via,d.car)};
   }
   /** The turn by way of a short piece of road: a corner at one end of it, the road carrying on at the other, or a corner at
    * each (the map draws a road in pieces, some 3 m long). Within the piece alone there is no room for it: cars swung round on the spot. */
@@ -2734,7 +2745,7 @@ export class Traffic implements SimModule{
           if(d.leg.ring||d.leg.inLane)d.lat+=laneAt(d.next,0);
           if(this.bending(d))d.lat+=laneAt(d.next,0)-d.leg.lane;
           // (Off the junction: a roundabout's signal is kept until the car has left it.)
-          if(car.kind==='bus'){d.past=[d.leg,...d.past??[]].slice(0,3);if(d.bend?.turn)d.outOf=d.bend}
+          if(car.kind==='bus'){d.past=[d.leg,...d.past??[]].slice(0,6);if(d.bend?.turn&&d.bend!==d.outOf){d.before=d.outOf;d.outOf=d.bend}}
           d.leg=d.next;d.next=null;d.s=over;d.deadEnd=undefined;d.atLine=undefined;d.ringEdge=undefined;d.signal=undefined;
           if(d.leg.then){d.upcoming=d.leg.then;d.signal=this.signalFor(d.leg,d.upcoming)}
           continue;
@@ -2746,7 +2757,7 @@ export class Traffic implements SimModule{
         // No way on (the edge of the area): it waits there while the learner can see it, and goes once it cannot.
         if(!next){if(this.seen(car.pose.position,learner)){d.s=d.leg.lengths.at(-1)!;car.speed=0;break}car.visible=false;break}
         const laneIn=laneAt(d.leg,d.leg.lengths.at(-1)!),turning=this.bending(d);
-        if(car.kind==='bus')d.past=[d.leg,...d.past??[]].slice(0,3);
+        if(car.kind==='bus')d.past=[d.leg,...d.past??[]].slice(0,6);
         d.next=next;d.leg=d.via?.to===next?d.via.leg:this.connector(d.leg,next);d.via=undefined;d.s=over;d.deadEnd=undefined;d.atLine=undefined;d.ringEdge=undefined;
         // (Round a roundabout: signalling right while going past the exits before its own, as on the way to it.)
         if(!d.leg.ring)d.signal=undefined;
