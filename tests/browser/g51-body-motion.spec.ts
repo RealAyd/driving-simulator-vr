@@ -19,8 +19,18 @@ async function brakeFrom30(page:Page){
   await page.waitForTimeout(1500);
   const steady=await view(page);
   await page.keyboard.down('KeyS');
-  await page.waitForFunction(()=>(window as any).__drivingPractice.vehicle().speed<7,null,{timeout:60_000});
-  const braking=await view(page),body=await read(page,'body()');
+  // The furthest the view and the body tip while the brake is held, picture by picture: a slow machine draws few of them.
+  const {braking,body}=await page.evaluate(level=>new Promise<{braking:{down:number;roll:number};body:{pitch:number}}>(done=>{
+    const app=(window as any).__drivingPractice;
+    let braking={down:level,roll:0},body={pitch:0};
+    const look=()=>{
+      const {forward:f,up:u}=app.camera() as {forward:number[];up:number[]},down=-Math.asin(f[1]!)*180/Math.PI,b=app.body();
+      if(Math.abs(down-level)>=Math.abs(braking.down-level))braking={down,roll:Math.asin((f[2]!*u[0]!-f[0]!*u[2]!)/Math.hypot(f[0]!,f[2]!))*180/Math.PI};
+      if(b.pitch>body.pitch)body={pitch:b.pitch};
+      if(app.vehicle().speed>1)requestAnimationFrame(look);else done({braking,body});
+    };
+    look();
+  }),steady.down);
   await page.keyboard.up('KeyS');
   return {steady,braking,body};
 }

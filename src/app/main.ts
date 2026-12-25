@@ -3829,6 +3829,7 @@ export async function boot():Promise<void>{
       if(overhead?.lens)camera.fov=degToRad(overhead.lens);else camera.fov+=Math.max(-3*dt,Math.min(3*dt,wantFov-camera.fov));
       observation.source=observationSource();
       clock.advance(dt*rate,step);
+      for(let more=pace-1;more>0&&!clock.isPaused&&session.state==='running';more--)clock.advance(dt*rate,step);
       if(watchOver)handOver();
       showGap();
       showSpots();
@@ -4046,6 +4047,8 @@ export async function boot():Promise<void>{
   // picture is resized whenever the canvas itself changes size, so it is never drawn small and stretched.
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>{engine.resize();viewer.layout()}).observe(canvas);
 
+  /** Diagnostics (long browser tests): how many times over the drive goes on, in the same steps, between two pictures. */
+  let pace=1;
   let instrumentation:import('@babylonjs/core/Instrumentation/sceneInstrumentation').SceneInstrumentation|null=null;
   // Read-only handle for automated browser tests and manual diagnostics.
   Object.defineProperty(window,'__drivingPractice',{value:Object.freeze({
@@ -4123,6 +4126,8 @@ export async function boot():Promise<void>{
     body:()=>({pitch:body.pitch,roll:body.roll}),
     events:()=>events.events.map(e=>({...e})),
     simTime:()=>clock.time,
+    /** Diagnostics (long browser tests): the drive goes on `times` as far between two pictures, in the same steps. */
+    pace:(times:number)=>{pace=Math.max(1,Math.round(times))},
     sound:()=>sound.stats,
     /** The menus' music: whether it plays, how loud, and whether it has been downloaded. */
     music:()=>music.stats,
