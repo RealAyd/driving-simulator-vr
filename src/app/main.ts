@@ -25,7 +25,7 @@ import {busVisual,cyclistVisual,deliveryCyclistVisual,motorbikeVisual,pedestrian
 import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
 import {preloadPhotos} from '../world/photoTextures';
 import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
-import {Bus,BUS_SIZE} from '../actors/bus';
+import {Bus,BUS_SIZE,BUS_TALL} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
@@ -3316,7 +3316,8 @@ export async function boot():Promise<void>{
     else free.right=2*panel.left/w-1;
     // (And who and what stands about: people, the cars parked and passing, the route's own.)
     const standing=[...crowd.map(p=>({...personPose(p,clock.time),halfWidth:.25,halfLength:.25,height:1.75})),...kerbCars.map(c=>({...c,height:1.5})),
-      ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:c.kind==='bus'?3.1:1.6})),
+      ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:c.kind==='bus'?BUS_TALL:1.6})),
+      ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL})),
       ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:1.65}))];
     const seen=fromCar(vehicle.state,s,[...tall,...lightsInTheWay(lightPoles),...inTheWay(standing)]);
     return frameQuestion(frame,seen.subject,free,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},seen.tall);

@@ -1,4 +1,6 @@
 import {describe,expect,it} from 'vitest';
+import {BUS_SIZE,BUS_TALL} from '../../src/actors/bus';
+import {BUS_MODELS} from '../../src/assets/carSpecs';
 import {frameQuestion,inTheWay,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
 
 /** The screens the Simulator is used on: a phone on its side with the panel at the left, one held upright with the panel
@@ -80,6 +82,19 @@ describe('the picture at a question',()=>{
       expect(standsBetween(e,{x:at.x,y:1.2,z:at.z},[thing])).toBe(false);
       expect([-1,1].flatMap(x=>[-2,0,2].map(z=>({x:x*.7,y:.9,z}))).filter(p=>standsBetween(e,p,[thing])).length).toBeLessThan(2);
     }
+  });
+
+  it('keeps the camera out of a bus standing behind the car',()=>{
+    // (Ludlow 1, the Sheet Road roundabout: the picture was taken from inside one.)
+    const heading=.1,c=Math.cos(heading),s=Math.sin(heading);
+    for(const [screen,free,l] of SCREENS)for(const at of [{x:12,z:-1},{x:-9,z:-6},{x:3,z:-22}])for(const yaw of [-60,0])for(const [x,z] of [[0,7.5],[-3.4,13],[0,13]] as const){
+      const bus=inTheWay([{x,z,heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL}]),shot=frameQuestion({yaw,pitch:40,shift:-4},{at,meets:{x:0,z:-6}},free,l,bus);
+      if(!shot)continue;
+      const e=shotEye(shot),dx=e.x-x,dz=e.z-z;
+      expect(Math.abs(dx*c+dz*s)<BUS_SIZE.halfWidth+.4&&Math.abs(-dx*s+dz*c)<BUS_SIZE.halfLength+.4&&e.y<BUS_TALL+.4,`${screen}, the bus at ${x}, ${z}, yaw ${yaw}`).toBe(false);
+    }
+    // (As tall as the taller one is drawn.)
+    expect(BUS_TALL).toBeGreaterThanOrEqual(BUS_MODELS.double.height*BUS_SIZE.halfLength*2/BUS_MODELS.double.length-.01);
   });
 
   it('shows the road turned into, also when whoever was waited for has gone by',()=>{
