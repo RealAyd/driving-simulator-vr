@@ -191,7 +191,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, ahead',
       where:'Newlands Road, the lights at Central Avenue',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(633.0,534.3),
+      instructAt:p(589.7,564.6),
       starts:[],
       lights:p(667.6,509.8),
       endAt:p(696.5,490.0),

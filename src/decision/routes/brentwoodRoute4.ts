@@ -9,7 +9,7 @@ import {CYCLIST,EAGLE_CAR,MINI_CAR,WARLEY_CAR,WARLEY_ROAD_CAR} from './brentwood
  * Brentwood, Eagle Way and Warley Gap: eight challenges from the kerb on Junction Road, where the recorded tests set off
  * and finish: right at the end of Junction Road on to Warley Hill, ahead at The Drive mini-roundabout, left into Eagle
  * Way at the crossroads with someone crossing its mouth, right into Clive Road across oncoming traffic, pulling up and
- * moving off on Warley Gap, right at the end of Warley Gap on to Warley Road, and left off Warley Hill back into Junction
+ * moving off on Clive Road, right at the end of Warley Gap on to Warley Road, and left off Warley Hill back into Junction
  * Road with someone crossing its mouth. Chosen from the map and the recorded test routes (content/packs/brentwood/
  * ROUTES.md). Scene brentwood-route-4 (OpenStreetMap). A practice route, not a confirmed test route.
  */
@@ -56,15 +56,15 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Junction Road south-east, Warley Hill south through The Drive mini-roundabout to the crossroads, Eagle Way east,
   // Clive Road south, Warley Gap west, Warley Road north-east, Warley Hill north, and Junction Road to the finish.
   through:pts([[210,-420],[26,37],[-100,490],[165,571],[210,650],[0,712],[-270,568],[-111,312],[206,-378],[180,-500],[145,-509]]),
-  // Pulled in to the kerb on Warley Gap (room for the cyclist to pass); and 0.9 m left past the island in the one-way piece of the small Warley Hill / Pastoral Way ring going north (as planned, the car's right side crossed its kerb).
-  shifts:[{from:p(86.1,728.6),to:p(58.2,726),left:.5},{from:p(108.4,-139.6),to:p(111.2,-150.2),left:0.9}],
+  // Pulled in to the kerb on Clive Road, at 30 mph (Warley Gap is a 60 mph road; room for the cyclist to pass); and 0.9 m left past the island in the one-way piece of the small Warley Hill / Pastoral Way ring going north (as planned, the car's right side crossed its kerb).
+  shifts:[{from:p(208.6,675.8),to:p(208.1,693.8),left:0.5},{from:p(108.4,-139.6),to:p(111.2,-150.2),left:0.9}],
   actors:[
     {id:'warley-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WARLEY_CAR)},
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:7,path:pts(MINI_CAR)},
     // Walking down the footway of Warley Hill, across the mouth of Eagle Way as the car comes to turn in.
     {id:'eagle-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-190.6,447],[-195,457]])},
     {id:'eagle-car',name:'silver car',colour:'#9ca3af',speed:10,path:pts(EAGLE_CAR)},
-    // Along Warley Gap from behind the car at the kerb, past it, and on west.
+    // Along Clive Road from behind the car at the kerb, past it, and on into Warley Gap.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'warley-road-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(WARLEY_ROAD_CAR)},
     // Walking up the footway of Warley Hill, across the mouth of Junction Road as the car comes to turn in.
@@ -336,18 +336,18 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'warley-gap-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Warley Gap, west of Clive Road',
+      where:'Clive Road, before Warley Gap',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(117.8,732.8),
+      instructAt:p(211.1,637.9),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(58.2,726),
+      endAt:p(208.6,693.8),
       selfCancel:false,
-      // The pull-up, and the stretch of Warley Gap behind it.
-      quiet:[{x:58.2,z:726,radius:34},{x:98,z:730.3,radius:30}],
+      // The pull-up, and the stretch of Clive Road behind it.
+      quiet:[{x:208.6,z:693.8,radius:34},{x:209.9,z:651.8,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(82.1,728.2)},frame:{yaw:-15,pitch:28},state:'On Warley Gap.'},
-        stopped:{pause:{kind:'stop',at:p(58.2,726)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(209.1,667.8)},frame:{yaw:-15,pitch:28},state:'On Clive Road.'},
+        stopped:{pause:{kind:'stop',at:p(208.6,693.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -394,16 +394,16 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'warley-gap-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Warley Gap, from the kerb',
-      instruction:'Move off when you\'re ready, please.',
-      instructAt:p(58.2,726),
+      where:'Clive Road, from the kerb',
+      instruction:'Move off when you\'re ready, please. Take the next road on the right, please.',
+      instructAt:p(208.6,693.8),
       // (Set going as the car stops at the kerb, 70 m behind it.)
-      starts:[{actor:'cyclist',at:p(58.2,726),delay:0}],
-      endAt:p(34.6,722.5),
-      quiet:[{x:58.2,z:726,radius:40},{x:98,z:730.3,radius:30}],
+      starts:[{actor:'cyclist',at:p(208.6,693.8),delay:0}],
+      endAt:p(207.3,717.8),
+      quiet:[{x:208.6,z:693.8,radius:40},{x:209.9,z:651.8,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(58.2,726)},when:{actor:'cyclist',at:p(76.2,726.1)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(58.2,726)},when:{actor:'cyclist',at:p(40.6,723)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(208.6,693.8)},when:{actor:'cyclist',at:p(207,676.3)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(208.6,693.8)},when:{actor:'cyclist',at:p(206.8,712.8)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {

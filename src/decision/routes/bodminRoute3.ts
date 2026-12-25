@@ -193,8 +193,8 @@ export const BODMIN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Emerging, left turn',
       where:'Respryn Road, left at its end on to Lostwithiel Road',
-      instruction:'At the end of the road, turn left, please.',
-      instructAt:p(252.8,421.2),
+      instruction:'Take the next road on the left. Then at the end of the road, turn left.',
+      instructAt:p(231,403.6),
       // (Set going as the car comes along Respryn Road, so it comes down Lostwithiel Road as the car gets to the line.)
       starts:[{actor:'lost-car',at:p(252.8,421.2),delay:0}],
       endAt:p(186.8,412),

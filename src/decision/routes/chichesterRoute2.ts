@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the St James\' Road mini-roundabout.'}},
   'oving-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1673.7,952.4)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Oving Road mini-roundabout.'}},
-  'oving-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1228.6,861.6)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1201.4,851.0)},frame:{yaw:0,pitch:52,shift:-6},
+  'oving-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1228.6,861.6)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1203.2,855.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Oving Road, the A27 lights just ahead, at red.'}},
   'meadow-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1788.7,-1098.3)},when:{actor:'ring-car',at:p(1803.4,-1075.8)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Meadow Way roundabout.'}},
@@ -66,7 +66,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'portfield-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(PORTFIELD_CAR)},
     {id:'james-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(JAMES_CAR)},
     {id:'oving-car',name:'black car',colour:'#1f2328',speed:7,path:pts(OVING_CAR)},
-    {id:'oving-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1203.1,850.3],[-1201.4,851.0],[-1200.3,851.5],[-1197.5,852.6],[-1196.4,853.0],[-1194.7,853.7]])},
+    {id:'oving-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1204.5,854.4],[-1200.3,857.6],[-1199.5,859.2]])},
     {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(RING_CAR)},
     {id:'fields-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(FIELDS_CAR)}
   ],
@@ -403,7 +403,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-1238.6,861.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the A27 lights on Oving Road at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1200.3,851.5)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1194.7,853.7)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        clear:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1199.6,859)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {
@@ -526,8 +526,8 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Right turn into the test centre',
       where:'City Fields Way, right into the test centre',
-      instruction:'Turn right into the test centre, please.',
-      instructAt:p(1845.1,-874.8),
+      instruction:'Take the next road on the left, please. Turn right into the test centre, please.',
+      instructAt:p(1835.3,-955.4),
       // (Set going as the car turns into City Fields Way, so it is there whatever held the car up.)
       starts:[{actor:'fields-car',at:p(1840.5,-876.8),delay:0}],
       endAt:p(1881.1,-841.2),

@@ -529,7 +529,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Manton Lane at the Brickhill Drive lights, left towards the test centre',
       instruction:'At the end of the road, turn right, then at the traffic lights, turn left, please.',
-      instructAt:p(-311.6,371.6),
+      instructAt:p(-293.9,443.7),
       starts:[],
       lights:p(-270.9,331.8),lightsAll:true,
       endAt:p(-268.4,315.8),

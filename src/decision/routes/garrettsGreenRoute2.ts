@@ -68,7 +68,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
   // clear of the splitter island's bollard, and off the kerb on the way out on to Garretts Green Lane. And kept off the
   // inside corner turning from Granby Avenue into the test centre.
   shifts:[{from:p(333.8,-599.9),to:p(321,-612.4),left:.8},{from:p(47.3,-503.1),to:p(23.8,-497.3),left:.8},{from:p(11.7,-488.8),to:p(-10,-493.7),left:.8},
-    {from:p(-402,309.9),to:p(-401.8,339.7),left:.5},{from:p(144.3,308.1),to:p(167.8,297),left:.8},{from:p(206,273.7),to:p(222.5,280.6),left:-.6},
+    {from:p(-402.3,307.7),to:p(-402.5,327.7),left:0.5},{from:p(144.3,308.1),to:p(167.8,297),left:.8},{from:p(206,273.7),to:p(222.5,280.6),left:-.6},
     {from:p(956.1,38.5),to:p(962.4,37.9),left:-.8}],
   actors:[
     {id:'ggl-s-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GGL_S_CAR)},
@@ -365,15 +365,15 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Pulling up on the left',
       where:'Cockshut Hill',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-398.9,256),
-      starts:[{actor:'cyclist',at:p(-398.9,256),delay:0}],
-      endAt:p(-401.8,339.7),
+      instructAt:p(-399.2,247.8),
+      starts:[{actor:'cyclist',at:p(-399.2,247.8),delay:0}],
+      endAt:p(-402,327.7),
       selfCancel:false,
       // The pull-up, and Cockshut Hill behind it.
-      quiet:[{x:-402,z:340,radius:34},{x:-401,z:280,radius:22}],
+      quiet:[{x:-402,z:327.7,radius:34},{x:-400.6,z:285.8,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-402,306.9)},frame:{yaw:-15,pitch:28},state:'On Cockshut Hill at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(-401.8,339.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-402,299.7)},frame:{yaw:-15,pitch:28},state:'On Cockshut Hill at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(-402,327.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -422,15 +422,15 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Moving off',
       where:'Cockshut Hill, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-401.8,339.7),
+      instructAt:p(-402,327.7),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(-398.9,256),delay:0}],
-      endAt:p(-370.4,428.2),
-      quiet:[{x:-402,z:340,radius:50},{x:-385,z:410,radius:22}],
+      starts:[{actor:'cyclist',at:p(-399.2,247.8),delay:0}],
+      endAt:p(-377.2,418.1),
+      quiet:[{x:-402,z:327.7,radius:40},{x:-400.6,z:285.8,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-401.8,339.7)},when:{actor:'cyclist',at:p(-404.4,321.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-402,327.7)},when:{actor:'cyclist',at:p(-403.9,310.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-401.8,339.7)},when:{actor:'cyclist',at:p(-397.8,375.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-402,327.7)},when:{actor:'cyclist',at:p(-403,349.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -470,10 +470,9 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
     },
     {
       id:'sheldon-roundabout',
-      turn:'right',
-      title:'Roundabout, turn right',
-      where:'Garretts Green Lane at the Sheldon Heath Road roundabout, right (fourth exit) on to Garretts Green Lane',
-      instruction:'At the roundabout, take the fourth exit, that\'s to the right.',
+      title:'Roundabout, ahead',
+      where:'Garretts Green Lane at the Sheldon Heath Road roundabout, fourth exit, ahead on Garretts Green Lane',
+      instruction:'At the roundabout, take the fourth exit, please.',
       instructAt:p(36.2,356.3),
       // (Set going as the direction is given, from Sheldon Heath Road: paced to come round as the car stops at the line.)
       starts:[{actor:'ring-car',at:p(36.2,356.3),delay:0}],
@@ -489,19 +488,21 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Turning right at a roundabout, signal right on the approach, so the traffic round it knows you are not leaving at Hengham Road or Sheldon Heath Road.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too early',
+              message:'A left signal on the approach says you are leaving at Hengham Road, the first exit. Signal left only once you pass Hollyfaste Road, the exit before yours.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'Garretts Green Lane goes on straight ahead: a right signal says you are going on round past it.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right for the fourth exit.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead, the fourth exit.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -521,8 +522,8 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go'],
-          neutral:['look-left','mirror-right'],
+          buttons:['look-right','look-left','mirror-interior','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-interior','mirror-right'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the black car went by. Look right again just before you go.'}},
@@ -531,7 +532,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
           ],
           accepted:[['look-right','go'],['look-left','look-right','go'],['look-right','mirror-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the black car had gone on round towards Sheldon Heath Road.'
+          explain:'Look right again, then go: the black car had gone on round towards Sheldon Heath Road. Signal left once you pass Hollyfaste Road, the exit before yours.'
         }
       ]
     },
