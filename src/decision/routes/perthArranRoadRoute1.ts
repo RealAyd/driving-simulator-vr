@@ -19,7 +19,7 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
   briefing:'Perth (Arran Road), Dunkeld Road, Bute Drive and Arran Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-284.68,z:-301.22,headingDeg:161.76},
   through:[p(-230,-130),p(-350,-130),p(50,360),p(310,520),p(390,350),p(535,20),p(150,-360),p(15,-180),p(-260,-210),p(-220,-587)],
-  shifts:[{from:p(-349.2,-127.6),to:p(-352,-130.4),left:0.9},{from:p(227.8,563.9),to:p(231.8,564.1),left:-0.6},{from:p(333,-214.7),to:p(312.8,-229.5),left:0.5}],
+  shifts:[{from:p(227.8,563.9),to:p(231.8,564.1),left:-0.6},{from:p(333,-214.7),to:p(312.8,-229.5),left:0.5}],
   actors:[
     {id:'gowans-roundabout-car',name:'grey car',colour:'#555b63',speed:8,path:pts(GOWANS_ROUNDABOUT_CAR)},
     {id:'bute-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(BUTE_CROSSING_PEDESTRIAN)},

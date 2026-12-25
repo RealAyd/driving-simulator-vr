@@ -1,4 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {leftLane} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
@@ -695,10 +696,8 @@ export class RoadNetwork{
     const here=this.locate(x,z,heading);
     // Room to move off and get going before the first junction (its direction is given in good time).
     const room=(road:Road,dir:1|-1,along:number)=>{const d=this.decisions({road,dir,along})[0];return d?Math.abs(d.along-along):Infinity};
-    // The left lane's middle (half of half the width of a narrow two-way road with one lane mapped).
-    const laneOf=(road:Road)=>road.oneway?0:road.lanes.count>=2?road.lanes.width/2:road.lanes.width*road.lanes.count/4;
     const place=(road:Road,dir:1|-1,along:number)=>{
-      const p=pointAtAlong(road,along),d={x:p.direction.x*dir,z:p.direction.z*dir},lane=laneOf(road);
+      const p=pointAtAlong(road,along),d={x:p.direction.x*dir,z:p.direction.z*dir},lane=leftLane(road,dir);
       // Left of travel (UK) is (dz, −dx).
       return {x:p.x+d.z*lane,z:p.z-d.x*lane,heading:Math.atan2(d.x,-d.z)};
     };

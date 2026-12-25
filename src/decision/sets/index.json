@@ -320,4 +320,5 @@
 {"key":"ullapool","centre":"Ullapool","place":298,"sets":[[1,"Ullapool: Riverside Terrace and Shore Street",14]]},
 {"key":"aberfeldy","centre":"Aberfeldy","sets":[[1,"Aberfeldy: Kenmore Street and Dunkeld Street",0,"held"]]},
 {"key":"isles-of-scilly","centre":"Isles of Scilly","sets":[[1,"Isles of Scilly: Telegraph Road and Old Town Lane",0,"held"]]},
-{"key":"barra","centre":"Barra","place":286,"sets":[[1,"Barra: Castlebay and Rathad na Horgh",6]]}]}
+{"key":"barra","centre":"Barra","place":286,"sets":[[1,"Barra: Castlebay and Rathad na Horgh",6]]},
+{"key":"barry","centre":"Barry","sets":[[1,"Barry: Ffordd y Mileniwm and Broad Street",0,"held"]]}]}

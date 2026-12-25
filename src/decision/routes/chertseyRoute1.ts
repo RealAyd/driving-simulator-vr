@@ -63,10 +63,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // centre's way in.
   through:pts([[-380,448],[-440,336],[-390,50],[-240,-46],[-150,-110],[75,-215],[300,-385],[426,-190],[340,75],[175,214],[127,254],
     [50,268],[-138,129],[-320,147],[-405,188],[-436,339],[-380,448],[-345,434]]),
-  // Kept right past the signal post on the kerb at the Pyrcroft Road lights. And pulled in to the kerb on Free Prae Road
-  // (no cars parked along it: room for the cyclist to pass). (Back by Queen Street, not round the Eastworth Road
-  // roundabout into Victory Road: its tight exit put the car on the footway, a post on the splitter island beside it.)
-  shifts:[{from:p(-248.4,-57.1),to:p(-235.1,-53.1),left:-.4},
+  shifts:[
     {from:p(376.7,-31.3),to:p(371.7,-11.9),left:.6}],
   actors:[
     {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},

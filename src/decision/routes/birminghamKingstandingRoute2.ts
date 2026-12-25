@@ -60,10 +60,11 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
   // between the entry's bollard and the kerb, and 0.4 m right off the exit (the car's body crossed the pavement's edge
   // on the outside of it). Then pulled in to the kerb on Dyas Road (no cars parked along it there: room for the car
   // behind to pass).
-  shifts:[{from:p(112.4,-266.8),to:p(113.8,-248.9),left:-1.5},{from:p(114.8,-236.9),to:p(115.1,-228.9),left:.8},{from:p(117.8,-202.2),to:p(115.4,-194.9),left:-.4},
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(112.4,-266.8),to:p(113.8,-248.9),left:-1.5},
     {from:p(-162.3,-215.1),to:p(-137.6,-218.5),left:.5},
     // (Left of the hatched island into the bend, then out from the inside of it: the car cuts it, and its middle went over the pavement.)
-    {from:p(90,-218.4),to:p(99,-217.6),left:.6},{from:p(104.9,-220.6),to:p(107.1,-223.2),left:-1.1}],
+    {from:p(90,-218.4),to:p(99,-217.6),left:.6}],
   actors:[
     {id:'left-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEFT_CAR)},
     // Across the mouth of Old Oscott Lane, a few metres in, from the far kerb.

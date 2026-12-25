@@ -49,7 +49,7 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   briefing:'Bury St Edmunds, Tayfen Road and Parkway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-22,z:30.9,headingDeg:91.1},
   through:pts([[23,-80],[160,-370],[280,-430],[200,-296],[-70,-115],[-200,-25],[-249,390],[-267,340],[-140,190],[24,80],[24,-110],[-90,-105],[-205,-15],[-200,52]]),
-  shifts:[{from:p(135.6,-264.9),to:p(132.0,-262.5),left:1.3},{from:p(-241.4,58.1),to:p(-249.2,78.6),left:.9}],
+  shifts:[{from:p(-241.4,58.1),to:p(-249.2,78.6),left:.9}],
   actors:[
     {id:'tayfen-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TAYFEN_CAR)},
     {id:'northgate-car',name:'grey car',colour:'#555b63',speed:9,path:pts(NORTHGATE_CAR)},

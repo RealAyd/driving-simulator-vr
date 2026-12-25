@@ -41,7 +41,7 @@ function differences(a:unknown,b:unknown,at='',out:string[]=[]):string[]{
 describe('scenario sets as data',()=>{
   it('every TypeScript route comes back from the files the app fetches just as it was written, positions within 0.05 m',async()=>{
     const {loader,asked}=server();
-    expect(RULED_ROUTES.length).toBe(411);
+    expect(RULED_ROUTES.length).toBe(412);
     for(const r of RULED_ROUTES){
       const entry=ALL_SETS.find(s=>s.id===r.id)!;
       expect(differences(r,await loader.route(entry)),r.id).toEqual([]);
