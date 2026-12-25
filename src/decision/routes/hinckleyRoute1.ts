@@ -188,7 +188,7 @@ export const HINCKLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Rugby Road at the Sketchley Road mini-roundabout, left on to Sketchley Road',
       instruction:'At the mini-roundabout, turn left, please.',
       instructAt:p(106.6,342.2),
-      starts:[{actor:'sketchley-mini-car',at:p(106.6,342.2),delay:0}],
+      starts:[{actor:'sketchley-mini-car',at:p(84.1,287.3),delay:0}],
       endAt:p(174.4,394.9),
       quiet:[{x:138,z:410,radius:16},{x:125,z:382,radius:14}],
       place:{

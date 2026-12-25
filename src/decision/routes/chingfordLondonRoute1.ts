@@ -185,7 +185,7 @@ export const CHINGFORD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       where:'King\'s Road at the Four Wents mini-roundabout, ahead on to Whitehall Road',
       instruction:'At the mini-roundabout, follow the road ahead, please.',
       instructAt:p(-179.0,389.7),
-      starts:[{actor:'mini-car',at:p(-179.0,389.7),delay:0}],
+      starts:[{actor:'mini-car',at:p(-232,356.4),delay:0}],
       endAt:p(-74.0,396.9),
       quiet:[{x:-112,z:409,radius:16},{x:-140,z:398,radius:14}],
       place:{

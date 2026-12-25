@@ -534,7 +534,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       instruction:'Take the next road on the right, please.',
       instructAt:p(-42.4,-481),
       // (Set going late, so it comes down Middlewood Road as the car stops in position, not before.)
-      starts:[{actor:'home-car',at:p(-77.1,-530),delay:0}],
+      starts:[{actor:'home-car',at:p(-48.7,-490),delay:0}],
       endAt:p(-80.7,-564.6),
       // The junction, Middlewood Road ahead, where the black car comes from, and the mouth of Winn Gardens.
       quiet:[{x:-90,z:-550,radius:26},{x:-120,z:-590,radius:36},{x:-75,z:-566,radius:20}],

@@ -172,7 +172,7 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Anderson Way at the Bronze Age Way roundabout, right, the third exit, on to Picardy Manorway',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-277.3,697.7),
-      starts:[{actor:'bronze-age-roundabout-car',at:p(-277.3,697.7),delay:0}],
+      starts:[{actor:'bronze-age-roundabout-car',at:p(-224.9,713.5),delay:0}],
       endAt:p(-375.4,685.5),
       quiet:[{x:-343,z:725,radius:29},{x:-301,z:705,radius:14}],
       place:{

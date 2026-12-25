@@ -91,7 +91,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       ahead:()=>a.def.body==='pedestrian'||!a.started?[]:a.pathAhead(Math.max(10,a.speed*5))}))}):null;
   const others=()=>(background?.cars??[]).filter(c=>c.visible);
   for(const a of actors.values()){
-    a.followsLearner=a.def.yieldsToLearner;a.goneAtEnd=!route.actors.find(x=>x.id===a.id)?.parks;
+    a.offRoad=surfaceAt(place,a.path[0]!.x,a.path[0]!.z)?.kind!=='carriageway';a.followsLearner=a.def.yieldsToLearner;a.goneAtEnd=!route.actors.find(x=>x.id===a.id)?.parks;
     a.signals=()=>lights.stops;
     a.traffic=()=>others().map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed}));
   }
@@ -226,7 +226,8 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     // (A step-by-step trace for diagnosis: set globalThis.__driveTrace to a function.)
     (globalThis as {__driveTrace?:(x:object)=>void}).__driveTrace?.({t,car,heldBy:runner.heldBy,state:runner.state,everywhere:others,
       traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,why:background!.reasons().find(x=>x.id===c.id)?.why})),
-      actors:[...actors.values()].filter(a=>a.started).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,pace:a.pace,travelled:a.travelled}))});
+      actors:[...actors.values()].filter(a=>a.started).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,pace:a.pace,travelled:a.travelled})),
+      shown:[...actors.values()].filter(a=>a.seen).map(a=>a.id)});
     runner.update();
   }
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)

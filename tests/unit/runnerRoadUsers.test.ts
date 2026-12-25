@@ -292,6 +292,25 @@ describe('road users a question is about',()=>{
     expect(shown(false).seen,'one whose way begins in the road').toBeNaN();
   });
 
+  it('someone of a scenario still to come stands there once the car is near, however far it has still to drive: the road bends round to them (Chelmsford 4, Van Diemans Road; Canterbury 1, the last one, two scenarios on)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!;
+    // Up one road, across, and back down another, 300 m off or `wide`: the person is by the end of it.
+    const seenAt=(wide:number)=>{
+      const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:wide+6,z:-106},{x:wide-6,z:-106}];
+      const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'walker',name:'person',colour:'#15803d',speed:1.4,kind:'pedestrian',path}],
+        challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:{x:wide,z:-112}},when:{actor:'walker',at:{x:wide-5,z:-106}}}},instructAt:{x:wide,z:-250},endAt:{x:wide,z:-60},quiet:[],starts:[{actor:'walker',at:{x:wide,z:-200},delay:0}]}]};
+      // (Two others come first.)
+      const last=route.challenges[0]!,before=(id:string,z:number)=>({...last,id,place:{[go.id]:{...place,pause:{kind:'stop' as const,at:{x:0,z:z-40}}}},instructAt:{x:0,z},endAt:{x:0,z:z-60},starts:[]});
+      (route as {challenges:unknown}).challenges=[before('first',-300),before('second',-450),last];
+      const walker=new PassingVehicle({...actorDefs(route).find(d=>d.id==='walker') as PassingVehicleActorDef,delaySeconds:1e9});walker.offRoad=true;
+      let seen=NaN;
+      drive(route,[...line({x:0,z:0},{x:0,z:-600},60),...line({x:10,z:-600},{x:wide,z:-600},12),...line({x:wide,z:-590},{x:wide,z:0},59)],{walker},go.id,20,undefined,z=>{if(walker.seen&&Number.isNaN(seen))seen=z});
+      return seen;
+    };
+    expect(seenAt(90),'90 m off across the way').toBeGreaterThan(-5);
+    expect(seenAt(300),'too far off to be seen yet').toBeNaN();
+  });
+
   it('someone held at their point, and the car stopped a little short of its line for them: neither waits for the other for good (Chichester 2, the Oving Road lights)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='chichester-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='oving-lights')!,at=(z:number)=>({x:0,z});
     const clear=first.stages.at(-1)!,{lights:__,...place}=first.place[clear.id]!,def=from.actors.find(a=>a.id==='oving-pedestrian')!;
