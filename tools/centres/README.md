@@ -61,6 +61,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `node tools/centres/word_facts.mjs all --out <dir> --part n/3` drives every route and writes who is where at each question (an hour);
    `node tools/centres/word_reads.mjs <dir>` lists the words that do not fit it.
    `node tools/centres/word_things.mjs all` lists every text (feedback and results too) that names a line, light, crossing, lane, roundabout or road that is not there (no drives: minutes).
+   `node tools/centres/lights_seen.mjs all --list` lists the questions about red or green in which no light of the car's own set can be
+   seen in that colour, from the driver's seat or in the question's picture (40 minutes).
    `node tools/centres/paint.mjs` counts the metres of one road marking lying on another in every scene (`--list`: where); the
    markings are all in `src/world/roadPaint.ts`.
 8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the
