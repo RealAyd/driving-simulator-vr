@@ -82,7 +82,7 @@ export interface RunnerScene{
   junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
   /** Traffic lights (each stop line's lane, the heading it stops and its aspect): the car stops at red, and at amber
    * when it can. */
-  signals?():ReadonlyArray<{id:string;group:string;lane:{x:number;z:number};heading:number;state:string}>;
+  signals?():ReadonlyArray<{id:string;group:string;lane:{x:number;z:number};reach?:number;heading:number;state:string}>;
   /** Holds the lights at a stop line (near `at`) green for the car (or red: people crossing), or releases the hold
    * (null). `others`: stop lines on the ways of road users about to be met, green for them. */
   holdLights?(at:Vec2|null,aspect?:'green'|'red'|'all-green',others?:readonly Vec2[]):void;
@@ -354,6 +354,28 @@ const along=(path:readonly Vec2[],p:Vec2)=>{
   }
   return at;
 };
+
+/** How far on the line of a light is, on a way it stands across (`ahead(d)`: the way `d` metres on); null where it is not that way's
+ * light within 60 m. (tools/centres/reds_seen.mjs asks it of every line on every route.) */
+export function lightLine(ahead:(d:number)=>{x:number;z:number},st:{lane:{x:number;z:number};reach?:number;heading:number}):number|null{
+  for(let d=0;d<=60;d+=1.5){
+    const p=ahead(d);
+    if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)>(st.reach??2.5))continue;
+    // (The line itself, not the first point near it: the car stood up to 2.5 m further back than it needed to, and short of
+    // where a question at the line is asked. And the way's direction there: judged a little before it, on a bend, the lights
+    // were not taken for the car's until too late to stop gently.)
+    const over=(k:number)=>{const g=ahead(k);return (g.x-st.lane.x)*Math.sin(st.heading)-(g.z-st.lane.z)*Math.cos(st.heading)>=0};
+    let line=d;while(line<d+(st.reach??2.5)+1&&!over(line))line+=.1;
+    const e=ahead(line-1),f=ahead(line),l=Math.hypot(f.x-e.x,f.z-e.z)||1;
+    // (Or as its front goes over: turning away right at the line, its middle is round by then. West Wickham 4, Wickham Road.)
+    const g=ahead(line-HALF_LENGTH-1),h=ahead(line-HALF_LENGTH),m=Math.hypot(h.x-g.x,h.z-g.z)||1,facing=(x:number,z:number)=>x*Math.sin(st.heading)-z*Math.cos(st.heading);
+    if(Math.max(facing(f.x-e.x,f.z-e.z)/l,facing(h.x-g.x,h.z-g.z)/m)<.8)continue;
+    // (Come to at a slant, one front corner is there before its middle.)
+    const slant=Math.abs((f.x-e.x)*Math.cos(st.heading)+(f.z-e.z)*Math.sin(st.heading))/l;
+    return line-slant*HALF_WIDTH;
+  }
+  return null;
+}
 
 export class DecisionRunner{
   readonly assist:SteeringAssist;
@@ -627,26 +649,13 @@ export class DecisionRunner{
     for(const st of this.scene.signals?.()??[]){
       if(st.state!=='amber')this.amberGo.delete(st.id);
       if(st.state==='green'||!within(st.lane.x,st.lane.z,63))continue;
-      for(let d=0;d<=60;d+=1.5){
-        const p=ahead(d);
-        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)>2.5)continue;
-        // (The line itself, not the first point near it: the car stood up to 2.5 m further back than it needed to, and short of
-        // where a question at the line is asked. And the way's direction there: judged a little before it, on a bend, the lights
-        // were not taken for the car's until too late to stop gently.)
-        const over=(k:number)=>{const g=ahead(k);return (g.x-st.lane.x)*Math.sin(st.heading)-(g.z-st.lane.z)*Math.cos(st.heading)>=0};
-        let line=d;while(line<d+3.5&&!over(line))line+=.1;
-        const e=ahead(line-1),f=ahead(line),l=Math.hypot(f.x-e.x,f.z-e.z)||1;
-        if(((f.x-e.x)*Math.sin(st.heading)-(f.z-e.z)*Math.cos(st.heading))/l<.8)continue;
-        // (Come to at a slant, one front corner is there before its middle.)
-        const slant=Math.abs((f.x-e.x)*Math.cos(st.heading)+(f.z-e.z)*Math.sin(st.heading))/l;
-        line-=slant*HALF_WIDTH;
-        const room=line-HALF_LENGTH-RED_BEHIND;
-        // (At amber, decided once as it changes: on through if too close to stop then, otherwise stopped for, braking
-        // gently; not stopping for it first, then too close to stop later, on into the red.)
-        if(st.state==='amber'&&!this.amberGo.has(st.id))this.amberGo.set(st.id,room<car.speed*car.speed/6+1);
-        if(!(st.state==='amber'&&this.amberGo.get(st.id)))v=lim(v,Math.max(Math.sqrt(2*BRAKING*Math.max(0,room-BRAKING_LATE)),Math.min(room,BRAKING_LATE)),'lights');
-        break;
-      }
+      const line=lightLine(ahead,st);
+      if(line===null)continue;
+      const room=line-HALF_LENGTH-RED_BEHIND;
+      // (At amber, decided once as it changes: on through if too close to stop then, otherwise stopped for, braking
+      // gently; not stopping for it first, then too close to stop later, on into the red.)
+      if(st.state==='amber'&&!this.amberGo.has(st.id))this.amberGo.set(st.id,room<car.speed*car.speed/6+1);
+      if(!(st.state==='amber'&&this.amberGo.get(st.id)))v=lim(v,Math.max(Math.sqrt(2*BRAKING*Math.max(0,room-BRAKING_LATE)),Math.min(room,BRAKING_LATE)),'lights');
     }
     const want=(v-car.speed)*2.5;
     if(v<.05&&car.speed<.6)return {throttle:0,brake:1,steer};
@@ -1443,7 +1452,7 @@ export class DecisionRunner{
     if(!list){
       list=(this.scene.signals?.()??[]).flatMap(st=>{
         const s=along(path,st.lane),p=pointAt(path,s),a=pointAt(path,Math.max(0,s-1)),b=pointAt(path,s+1);
-        return Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=2.5&&Math.cos(st.heading-Math.atan2(b.x-a.x,-(b.z-a.z)))>=.8?[{s,at:{x:st.lane.x,z:st.lane.z}}]:[];
+        return Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=(st.reach??2.5)&&Math.cos(st.heading-Math.atan2(b.x-a.x,-(b.z-a.z)))>=.8?[{s,at:{x:st.lane.x,z:st.lane.z}}]:[];
       });
       this.otherLights.set(id,list);
     }
@@ -1481,7 +1490,7 @@ export class DecisionRunner{
     for(let d=0;d<=reach;d+=1.5){
       const p=this.assist.pointAt(s+d),q=this.assist.pointAt(s+d+1);
       for(const st of this.scene.signals?.()??[])
-        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=2.5&&Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))>=.8)return {x:st.lane.x,z:st.lane.z,group:st.group,state:st.state};
+        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=(st.reach??2.5)&&Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))>=.8)return {x:st.lane.x,z:st.lane.z,group:st.group,state:st.state};
     }
     return null;
   }

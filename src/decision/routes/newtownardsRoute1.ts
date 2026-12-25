@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Jubilee Road. They are red.'}},
   'circular-crossing-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-341.9,-78.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Circular Road. They are red.'}},
-  'nursery-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-599.6,-508.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'nursery-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-598.9,-506.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Nursery Road. They are red.'}},
   'comber-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-57.8,57.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Circular Road. They are red.'}}
@@ -340,9 +340,9 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-633.7,-472.1),
       quiet:[{x:-649,z:-497,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-599.6,-508.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Nursery Road.'},
-        line:{pause:{kind:'stop',at:p(-619.6,-502.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-619.6,-502.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-598.9,-506.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Nursery Road.'},
+        line:{pause:{kind:'stop',at:p(-619.2,-500.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-619.2,-500.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

@@ -277,8 +277,8 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:100,z:95,radius:26},{x:80,z:72,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(116.9,136.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the station lights.'},
-        line:{pause:{kind:'stop',at:p(108.1,118.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(108.1,118.6)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(106.6,119.4)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:redLights({road:'Station Road',into:'Beckenham Road',danger:'Red Lodge Road and Ravenswood Crescent'})
     },
