@@ -47,7 +47,7 @@ export const LICHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'lichfield-route-1',
   briefing:'Lichfield, The Friary and St John Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-124.6,z:-615.5,headingDeg:261},
-  through:pts([[-275.0,-442.0],[-260.0,-400.0],[-120.0,-345.0],[-90.0,-180.0],[100.0,-30.0],[233.0,-277.0],[300.0,-450.0],[240.0,-550.0],[140.0,-582.0],[0.0,-450.0],[-70.0,-360.0],[-150.0,-216.0],[-222.0,-300.0],[-230.0,-370.0],[-277.0,-439.0],[-215.0,-570.0],[-110.0,-619.0]]),
+  through:pts([[-275.0,-442.0],[-260.0,-400.0],[-90.0,-180.0],[100.0,-30.0],[233.0,-277.0],[300.0,-450.0],[240.0,-550.0],[140.0,-582.0],[0.0,-450.0],[-70.0,-360.0],[-230.0,-370.0],[-277.0,-439.0],[-215.0,-570.0],[-110.0,-619.0]]),
   shifts:[{from:p(95.0,-6.2),to:p(107.4,-31.2),left:.5},{from:p(-165.7,-353.9),to:p(-151.6,-355.4),left:.9}],
   actors:[
     {id:'walsall-car',name:'grey car',colour:'#6b7280',speed:9,path:pts(WALSALL_CAR)},
@@ -126,15 +126,15 @@ export const LICHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'friary-crossing',
       title:'Pedestrian crossing',
-      where:'The Friary, the signal crossing',
+      where:'The Friary, the signal crossing past the roundabout',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-94.4,-268.9),
-      starts:[{actor:'crossing-pedestrian',at:p(-94.4,-268.9),delay:0}],
+      instructAt:p(-96.0,-241.5),
+      starts:[{actor:'crossing-pedestrian',at:p(-96.0,-241.5),delay:0}],
       lights:p(-90.72,-182.44),
       endAt:p(-82.2,-145.4),
       quiet:[{x:-90,z:-181,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-95.6,-229.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On The Friary, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-94.6,-214.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On The Friary, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-92.1,-192.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-89.0,-179.9)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-92.1,-192.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-94.6,-179.2)},frame:{yaw:0,pitch:30},
@@ -424,15 +424,15 @@ export const LICHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'friary-pedestrian',
       title:'Pedestrian stepping out',
-      where:'The Friary, someone stepping out',
-      instruction:'Follow the road ahead, please.',
+      where:'The Friary, someone stepping out before the roundabout',
+      instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-63.4,-371.3),
       starts:[{actor:'friary-pedestrian',at:p(-63.4,-371.3),delay:0}],
       endAt:p(-91.0,-308.2),
       quiet:[{x:-79,z:-334,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-66.7,-363)},when:{actor:'friary-pedestrian',at:p(-79.2,-333.5)},frame:{yaw:0,pitch:28},
-          state:'On The Friary.'},
+          state:'On The Friary, the roundabout ahead.'},
         held:{pause:{kind:'stop',at:p(-73.6,-347.4)},when:{actor:'friary-pedestrian',at:p(-76.0,-332.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },

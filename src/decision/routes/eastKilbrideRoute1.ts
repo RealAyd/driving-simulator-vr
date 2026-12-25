@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'old-coach-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(273.9,-152.9)},when:{actor:'exit-car',at:p(255.1,-127.1)},frame:{yaw:-70,pitch:36,shift:-4},
     state:'At the end of Bosfield Place.'}},
   // (At the line: the island and the bend of the entry hide the traffic coming round until there.)
-  'west-mains-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-356.4,245.7)},when:{actor:'wmr-car',at:p(-375.8,256.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'west-mains-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-355,245.8)},when:{actor:'wmr-car',at:p(-375.8,256.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the West Mains Road roundabout.'}},
   // (At the line: the buildings on the corner hide Main Street to the right until there.)
   'main-street-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(96.0,388.8)},when:{actor:'main-car',at:p(115.0,414.7)},frame:{yaw:-70,pitch:36,shift:-4},
@@ -245,7 +245,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The pull-up, and East Mains Road behind it.
       quiet:[{x:-335.8,z:-89.1,radius:34},{x:-306.7,z:-157.9,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-328.0,-112.8)},frame:{yaw:-15,pitch:28},state:'On East Mains Road at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-328.0,-112.8)},frame:{yaw:-15,pitch:28},state:'On East Mains Road.'},
         stopped:{pause:{kind:'stop',at:p(-335.8,-89.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -355,8 +355,8 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-356.4,z:245.7,radius:14},{x:-354.6,z:249.7,radius:20},{x:-378.7,z:256.5,radius:18},{x:-323.4,z:269.0,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-357.1,220.2)},frame:{yaw:0,pitch:22},state:'On East Mains Road, the roundabout with West Mains Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-356.4,245.7)},when:{actor:'wmr-car',at:p(-375.8,256.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-356.4,245.7)},when:{actor:'wmr-car',at:p(-334.0,266.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-355,245.8)},when:{actor:'wmr-car',at:p(-375.8,256.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-355,245.8)},when:{actor:'wmr-car',at:p(-334.0,266.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -486,7 +486,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // Old Coach Road up to Bosfield Place, its mouth, the footway across it, and Old Coach Road on past it.
       quiet:[{x:247.6,z:-119.2,radius:18},{x:278,z:-148,radius:14},{x:259.1,z:-167.8,radius:12},{x:265.5,z:-160.1,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(247.6,-119.2)},frame:{yaw:0,pitch:20},state:'On Old Coach Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(247.6,-119.2)},frame:{yaw:0,pitch:20},state:'On Old Coach Road.'},
         give:{pause:{kind:'stop',at:p(270.1,-142.0)},when:{actor:'walker',at:p(274.8,-152.7)},frame:{yaw:-30,pitch:32},state:'Turning left into Bosfield Place.'},
         clear:{pause:{kind:'stop',at:p(270.1,-142.0)},when:{actor:'walker',at:p(269.1,-147.1)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn left.'}
       },

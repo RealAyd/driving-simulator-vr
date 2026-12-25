@@ -142,7 +142,7 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-337.7,-260.7),
       quiet:[{x:-310,z:-257,radius:16},{x:-306,z:-210,radius:18},{x:-338,z:-261,radius:18},{x:-305,z:-250,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-305.6,-209.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Parkfield Road lights on Manor Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-305.6,-209.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Parkfield Road lights on Manor Road.'},
         line:{pause:{kind:'stop',at:p(-302.9,-237.4)},lights:'red',when:{actor:'parkfield-pedestrian',at:p(-309.8,-258.4)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-302.9,-237.4)},lights:'red',when:{actor:'parkfield-pedestrian',at:p(-309.3,-262.3)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },
@@ -323,7 +323,7 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
         {x:-1268,z:-185,radius:18}],
       quietUntil:p(-1264.5,-168),
       place:{
-        approach:{pause:{kind:'moving',at:p(-1218.9,-310.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Birmingham New Road lights on Parkfield Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1218.9,-310.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Birmingham New Road lights on Parkfield Road.'},
         line:{pause:{kind:'stop',at:p(-1246.9,-311.7)},lights:'red',when:{actor:'bnr-pedestrian',at:p(-1267.7,-290.3)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-1246.9,-311.7)},lights:'red',when:{actor:'bnr-pedestrian',at:p(-1271.3,-290.4)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },
@@ -393,7 +393,7 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-1060.5,227.6),
       quiet:[{x:-1084,z:189,radius:16},{x:-1103,z:159,radius:18},{x:-1061,z:228,radius:18},{x:-1075,z:200,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1102.6,158.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Walton Road lights on Birmingham New Road at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1102.6,158.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Walton Road lights on Birmingham New Road.'},
         line:{pause:{kind:'stop',at:p(-1088.1,182.6)},lights:'red',when:{actor:'walton-pedestrian',at:p(-1083.4,188.8)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-1088.1,182.6)},lights:'red',when:{actor:'walton-pedestrian',at:p(-1080.3,186.9)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },
@@ -459,7 +459,7 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-413.7,923.6),
       quiet:[{x:-439,z:911,radius:16},{x:-469,z:893,radius:18},{x:-414,z:924,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-469.3,892.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the signal crossing on Birmingham New Road at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-469.3,892.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the signal crossing on Birmingham New Road.'},
         line:{pause:{kind:'stop',at:p(-445.3,906.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-439.0,911.6)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-445.3,906.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-440.8,914.7)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -526,7 +526,7 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-269.0,960.9),
       quiet:[{x:-265,z:989,radius:16},{x:-300,z:982,radius:18},{x:-269,z:961,radius:18},{x:-266,z:1001,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-299.9,982.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Manor Road lights on Birmingham New Road at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-299.9,982.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Manor Road lights on Birmingham New Road.'},
         line:{pause:{kind:'stop',at:p(-275.6,995.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-266.7,978.1)},frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-275.6,995.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-262.2,977.5)},frame:{yaw:0,pitch:30},state:'Still at the stop line.'}
       },

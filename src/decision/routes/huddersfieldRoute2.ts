@@ -213,7 +213,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // beside the car, where the grey car goes.
       quiet:[{x:356,z:-101,radius:16},{x:322,z:-57,radius:26},{x:336,z:-114,radius:14},{x:386,z:-128,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(372.3,-120)},frame:{yaw:0,pitch:20},state:'On Bradley Boulevard at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(372.3,-120)},frame:{yaw:0,pitch:20},state:'On Bradley Boulevard.'},
         centre:{pause:{kind:'stop',at:p(363.3,-107.9)},when:{actor:'oncoming-car',at:p(329.6,-68.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Long Hill Road.'},
         clear:{pause:{kind:'stop',at:p(363.3,-107.9)},when:{actor:'oncoming-car',at:p(385.4,-130.9)},frame:{yaw:40,pitch:32},
@@ -389,7 +389,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and Ashbrow Road behind it.
       quiet:[{x:-232,z:349,radius:34},{x:-275,z:364,radius:18},{x:-410,z:344,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-253.5,358.1)},frame:{yaw:-15,pitch:28},state:'On Ashbrow Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-253.5,358.1)},frame:{yaw:-15,pitch:28},state:'On Ashbrow Road.'},
         stopped:{pause:{kind:'stop',at:p(-232.5,348.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -498,7 +498,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The junction, Chestnut Street, and Sheepridge Road both ways.
       quiet:[{x:262,z:324,radius:16},{x:285,z:328,radius:14},{x:290,z:290,radius:24},{x:236,z:352,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(231.2,356.2)},frame:{yaw:0,pitch:20},state:'On Sheepridge Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(231.2,356.2)},frame:{yaw:0,pitch:20},state:'On Sheepridge Road.'},
         centre:{pause:{kind:'stop',at:p(252.7,330)},when:{actor:'chestnut-pedestrian',at:p(269.7,324.5)},frame:{yaw:-20,pitch:32},
           state:'Waiting to turn right into Chestnut Street. Someone is crossing its mouth.'},
         clear:{pause:{kind:'stop',at:p(252.7,330)},when:{actor:'chestnut-pedestrian',at:p(272,332)},frame:{yaw:-20,pitch:32},

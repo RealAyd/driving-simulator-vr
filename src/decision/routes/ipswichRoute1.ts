@@ -326,9 +326,9 @@ export const IPSWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-469.6,29.5),
       quiet:[{x:-507,z:15,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-560.5,-6.9)},when:{actor:'bluestem-pedestrian',at:p(-506.5,13.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-559.8,-8.6)},when:{actor:'bluestem-pedestrian',at:p(-506.5,13.9)},frame:{yaw:0,pitch:28},
           state:'On Bluestem Road.'},
-        held:{pause:{kind:'stop',at:p(-521.8,9.4)},when:{actor:'bluestem-pedestrian',at:p(-508.8,20.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-521.1,7.7)},when:{actor:'bluestem-pedestrian',at:p(-508.8,20.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'talbot-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-478,372)},when:{actor:'talbot-car',at:p(-483.4,382.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Talbot Roundabout.'}},
   'mealhouse-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(237,306.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(318.4,292.6)},panel:'right',frame:{yaw:0,pitch:48,shift:4},
-    state:'On Mealhouse Lane at 20 mph. The crossing\'s lights are red.'}},
+    state:'On Mealhouse Lane. The crossing\'s lights are red.'}},
   'flapper-fold-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(524.6,271)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Flapper Fold Lane lights on Mealhouse Lane. They are red.'}},
   // (At the line: the houses on the corner hide Gloucester Street to the right until there.)
@@ -154,7 +154,7 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Gibfield Park Way behind it.
       quiet:[{x:-573,z:-88,radius:34},{x:-575,z:-150,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-573.4,-113.5)},frame:{yaw:-15,pitch:28},state:'On Gibfield Park Way at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-573.4,-113.5)},frame:{yaw:-15,pitch:28},state:'On Gibfield Park Way.'},
         stopped:{pause:{kind:'stop',at:p(-573.3,-88.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -331,7 +331,7 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, Mealhouse Lane before it, and on past it.
       quiet:[{x:318,z:298,radius:22},{x:290,z:301,radius:16},{x:345,z:294,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(237,306.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Mealhouse Lane at 20 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(237,306.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Mealhouse Lane, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(311.6,298.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(318,298)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(311.6,298.5)},when:{actor:'crossing-pedestrian',at:p(317.4,305.6)},frame:{yaw:0,pitch:30},
@@ -473,7 +473,7 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // the car go.
       quiet:[{x:561,z:27,radius:14},{x:595,z:25,radius:18},{x:530,z:33,radius:14},{x:558,z:5,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(565.5,80)},frame:{yaw:0,pitch:22},state:'On Flapper Fold Lane at 20 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(565.5,80)},frame:{yaw:0,pitch:22},state:'On Flapper Fold Lane, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(562.2,44.1)},when:{actor:'mini-car',at:p(590.6,26.7)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(562.2,44.1)},when:{actor:'mini-car',at:p(530.1,32.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -540,7 +540,7 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Gibfield Park Avenue on past it.
       quiet:[{x:-166,z:-345,radius:20},{x:-190,z:-398,radius:20},{x:-414,z:-318,radius:14},{x:-408,z:-300,radius:12},{x:-445,z:-307,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-330.1,-347.9)},frame:{yaw:0,pitch:20},state:'On Gibfield Park Avenue at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-330.1,-347.9)},frame:{yaw:0,pitch:20},state:'On Gibfield Park Avenue.'},
         give:{pause:{kind:'stop',at:p(-403.7,-321.9)},when:{actor:'walker',at:p(-409.5,-316.3)},frame:{yaw:-30,pitch:32},
           state:'Turning left into the test centre.'},
         clear:{pause:{kind:'stop',at:p(-403.7,-321.9)},when:{actor:'walker',at:p(-420.5,-312.3)},frame:{yaw:-40,pitch:32},

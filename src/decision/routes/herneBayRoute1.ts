@@ -148,7 +148,7 @@ export const HERNE_BAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:233,z:87,radius:14},{x:214,z:80,radius:16},{x:192,z:62,radius:18},{x:240,z:110,radius:16},{x:209,z:122,radius:14},
         {x:346,z:-33.5,radius:10},{x:291,z:-56,radius:8}],
       place:{
-        approach:{pause:{kind:'moving',at:p(256,68.7)},frame:{yaw:0,pitch:22},state:'Coming down off the flyover at 30 mph, the roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(256,68.7)},frame:{yaw:0,pitch:22},state:'Coming down off the flyover, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(234.1,85.9)},when:{actor:'south-ring-car',at:p(219,79.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(234.1,85.9)},when:{actor:'south-ring-car',at:p(243.2,113)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -222,7 +222,7 @@ export const HERNE_BAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-64,z:289,radius:20},{x:-95,z:281,radius:24},{x:-63,z:264,radius:26},{x:-53,z:220,radius:26},{x:-46,z:176,radius:26},{x:-79,z:155,radius:26},
         {x:-123,z:147,radius:26},{x:-168,z:139,radius:26},{x:-212,z:132,radius:26},{x:-256,z:124,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-27.8,298.2)},frame:{yaw:0,pitch:20},state:'On Hunters Forstal Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-27.8,298.2)},frame:{yaw:0,pitch:20},state:'On Hunters Forstal Road.'},
         centre:{pause:{kind:'stop',at:p(-58.3,292.3)},when:{actor:'oncoming-car',at:p(-81.6,283.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Kingsfield Road.'},
         clear:{pause:{kind:'stop',at:p(-58.3,292.3)},when:{actor:'oncoming-car',at:p(-42.5,292.3)},frame:{yaw:40,pitch:32},
@@ -294,7 +294,7 @@ export const HERNE_BAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // of Hunters Forstal Road.
       quiet:[{x:-278,z:121,radius:20},{x:-262,z:92,radius:26},{x:-300,z:150,radius:22},{x:-362,z:233,radius:24},{x:-336,z:240,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-246.5,125.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kingsfield Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-246.5,125.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Kingsfield Road.'},
         line:{pause:{kind:'stop',at:p(-271.1,121.4)},when:{actor:'mill-car',at:p(-270.8,108.6)},frame:{yaw:-70,pitch:26},state:'At the end of Kingsfield Road.'},
         clear:{pause:{kind:'stop',at:p(-271.1,121.4)},when:{actor:'mill-car',at:p(-299.2,147.3)},frame:{yaw:-30,pitch:26},state:'Still at the end of Kingsfield Road.'}
       },
@@ -359,7 +359,7 @@ export const HERNE_BAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of Hawe Farm Way ahead.
       quiet:[{x:-217,z:256,radius:34},{x:-176,z:264,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-252.5,250.9)},frame:{yaw:-15,pitch:28},state:'On Hunters Forstal Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-252.5,250.9)},frame:{yaw:-15,pitch:28},state:'On Hunters Forstal Road.'},
         stopped:{pause:{kind:'stop',at:p(-216.8,255.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -469,7 +469,7 @@ export const HERNE_BAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // where it goes.
       quiet:[{x:252,z:198,radius:20},{x:285,z:195,radius:26},{x:232,z:186,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(223.2,223.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(223.2,223.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(246.6,206.2)},when:{actor:'mini-car',at:p(262.1,197)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(246.6,206.2)},when:{actor:'mini-car',at:p(229.2,183.1)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -539,7 +539,7 @@ export const HERNE_BAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:128,z:-150,radius:14},{x:110,z:-151,radius:20},{x:110,z:-182,radius:18},{x:82,z:-152,radius:16},{x:160,z:-164,radius:26},
         {x:346,z:-33.5,radius:10},{x:291,z:-56,radius:8}],
       place:{
-        approach:{pause:{kind:'moving',at:p(155.2,-162.6)},frame:{yaw:0,pitch:22},state:'Coming down off the flyover at 30 mph, the roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(155.2,-162.6)},frame:{yaw:0,pitch:22},state:'Coming down off the flyover, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(129.7,-151.2)},when:{actor:'north-ring-car',at:p(116.2,-162)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(129.7,-151.2)},when:{actor:'north-ring-car',at:p(96.7,-146)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },

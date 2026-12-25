@@ -1,3 +1,4 @@
+import {islandAt} from './roundaboutIslands';
 import type {Location,Road,Vec2} from '../contracts';
 import {atCorner} from './kerbCorners';
 
@@ -94,7 +95,11 @@ export function pointAtAlong(road:Road,along:number):{x:number;z:number;directio
   throw new Error(`Road ${road.id} has no segments`);
 }
 
-export type SurfaceKind='carriageway'|'pavement';
+/** ('island': the raised island in the middle of a roundabout.) */
+export type SurfaceKind='carriageway'|'pavement'|'island';
+
+/** How high a roundabout's island stands above the road (metres). */
+export const ISLAND_KERB=.12;
 
 /** Each road's bounding box and the furthest its pavement reaches from the centreline (computed once per road). */
 const bounds=new WeakMap<Road,{x0:number;x1:number;z0:number;z1:number;reach:number}>();
@@ -158,6 +163,13 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
   for(const junction of location.junctions)
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius)
       return {height:0,kind:'carriageway',roadId:junction.id};
+  // (A road that only comes to the roundabout stops at the island's kerb, however wide its square end; one through its
+  // middle is road there.)
+  const island=islandAt(location,x,z);
+  if(island){
+    const over=[...island.through].find(r=>nearRoad(r,x,z,roadHalfWidth(r))&&sampleRoad(r,x,z).distance<=roadHalfWidth(r)),road=over??[...island.ring.roads][0]!;
+    return {height:road.surfaceHeight+(over?0:ISLAND_KERB),kind:over?'carriageway':'island',roadId:road.id};
+  }
   for(const road of roadsNear(location.roads,x,z)){
     if(!nearRoad(road,x,z,boundsOf(road).reach))continue;
     const s=sampleRoad(road,x,z),offset=s.distance;
@@ -180,6 +192,10 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
     }
   return result;
 }
+
+/** Whether there is no carriageway within `room` metres (looked for all round, corners' curves too). */
+export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'
+  &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>surfaceAt(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room)?.kind!=='carriageway');
 
 /** True when (x, z) is on any carriageway or junction other than `exceptRoadId`. */
 export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoadId:string,margin=0):boolean{

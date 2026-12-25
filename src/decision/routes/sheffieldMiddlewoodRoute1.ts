@@ -44,7 +44,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (Stopped in position: Middlewood Road's traffic can hold the car short of the turn, and the black car is then
   // still to be waited for.)
   'winn-gardens-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-89.3,-547.1)},when:{actor:'home-car',at:p(-111,-581.4)},frame:{yaw:0,pitch:44,shift:-4},
-    state:'In position to turn right into Winn Gardens.'}}
+    state:'Waiting to turn right into Winn Gardens.'}}
 };
 
 export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -164,7 +164,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       quiet:[{x:52,z:-345,radius:28},{x:85,z:-295,radius:40},{x:7,z:-329,radius:40},{x:-72,z:-314,radius:45},{x:-148,z:-292,radius:45},
         {x:-220,z:-258,radius:45},{x:-289,z:-218,radius:45},{x:-357,z:-176,radius:45},{x:-420,z:-128,radius:45}],
       place:{
-        approach:{pause:{kind:'moving',at:p(32,-378)},frame:{yaw:0,pitch:20},state:'On Middlewood Road at 30 mph, Langsett Avenue ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(32,-378)},frame:{yaw:0,pitch:20},state:'On Middlewood Road, Langsett Avenue ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(52.8,-348.6)},when:{actor:'langsett-car',at:p(75.2,-309.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Langsett Avenue.'},
         clear:{pause:{kind:'stop',at:p(52.8,-348.6)},when:{actor:'langsett-car',at:p(29.8,-375.1)},frame:{yaw:25,pitch:32},
@@ -231,7 +231,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       // The junction, Worrall Road to the right, where the orange car comes from, and Prescott Road, where it turns off.
       quiet:[{x:-565,z:-22,radius:26},{x:-600,z:-65,radius:40},{x:-545,z:20,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-546,-32.3)},frame:{yaw:0,pitch:22},state:'Approaching the top of Langsett Avenue at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(-546,-32.3)},frame:{yaw:0,pitch:22},state:'Approaching the top of Langsett Avenue.'},
         line:{pause:{kind:'stop',at:p(-562.8,-23.5)},when:{actor:'worrall-car',at:p(-580.8,-38.3)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-562.8,-23.5)},when:{actor:'worrall-car',at:p(-555.8,1.3)},frame:{yaw:-55,pitch:26},state:'Still at the give way line.'}
       },
@@ -295,7 +295,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       selfCancel:false,
       quiet:[{x:0,z:271,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-41.3,265.5)},frame:{yaw:-15,pitch:28},state:'On Wadsley Lane at 30 mph, Braemore Road just behind on the right.'},
+        approach:{pause:{kind:'moving',at:p(-41.3,265.5)},frame:{yaw:-15,pitch:28},state:'On Wadsley Lane, Braemore Road just behind on the right.'},
         stopped:{pause:{kind:'stop',at:p(8.3,271.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -407,7 +407,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       // out at the lights (narrow: one turning in there would meet it face to face).
       quiet:[{x:502,z:492,radius:30},{x:501,z:448,radius:32},{x:470,z:482,radius:24},{x:500,z:530,radius:22},{x:472,z:688,radius:28}],
       place:{
-        approach:{pause:{kind:'moving',at:p(497.8,538)},lights:'red',frame:{yaw:0,pitch:24},state:'On Middlewood Road at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(497.8,538)},lights:'red',frame:{yaw:0,pitch:24},state:'On Middlewood Road, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(500.3,498.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(500.6,490.8)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(500.3,498.4)},when:{actor:'crossing-pedestrian',at:p(506.3,491.2)},frame:{yaw:0,pitch:30},
@@ -474,7 +474,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       // The junction, and the mouth of Leppings Lane just beyond it on the right.
       quiet:[{x:484,z:310,radius:36},{x:478,z:282,radius:22},{x:490,z:362,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(491.2,368.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(491.2,368.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(485.7,338.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(485.7,338.1)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -539,7 +539,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       // The junction, Middlewood Road ahead, where the black car comes from, and the mouth of Winn Gardens.
       quiet:[{x:-90,z:-550,radius:26},{x:-120,z:-590,radius:36},{x:-75,z:-566,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-62.6,-509.6)},frame:{yaw:0,pitch:20},state:'On Middlewood Road at 30 mph, Winn Gardens ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-62.6,-509.6)},frame:{yaw:0,pitch:20},state:'On Middlewood Road, Winn Gardens ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-89.3,-547.1)},when:{actor:'home-car',at:p(-111,-581.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Winn Gardens.'},
         clear:{pause:{kind:'stop',at:p(-89.3,-547.1)},when:{actor:'home-car',at:p(-66.5,-521.1)},frame:{yaw:25,pitch:32},
