@@ -63,6 +63,9 @@ export interface RunnerScene{
     why?:string;
     /** Going by: its way never comes near the car's, or its road users'. Not given way to, or waited for. */
     goingBy?:boolean}>;
+  /** Where the car is to wait for traffic coming through a narrow place ahead (past parked cars, room for one): its
+   * front, in metres along its way, and who for; null: on it goes. */
+  narrowStop?():{at:number;who:string}|null;
   /** Waves on a background road user the car has stood waiting for a while (each waiting for the other). */
   waveOn?(id:string):void;
   /** Takes a background road user off the road (it comes back elsewhere): the last resort when it and the car are
@@ -293,6 +296,8 @@ export class DecisionRunner{
   private s(p:Vec2):number{let v=this.at.get(p);if(v===undefined){v=along(this.path,p);this.at.set(p,v)}return v}
 
   get state(){return this.phase}
+  /** The car's way and how far along it the car is (metres): what everyday traffic takes turns with at narrow places. */
+  way():{path:readonly Vec2[];s:number}|null{return this.phase==='finished'?null:{path:this.path,s:this.carS()}}
   /** Diagnostics: what last held the car to its speed (a bend, a stop, a road user, traffic, a junction, lights). */
   heldBy='';
   /** Each cyclist's speed at the last step (to tell one slowing). */
@@ -438,7 +443,10 @@ export class DecisionRunner{
         if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');break}
       }
     }
-    const cycleSpeeds=new Map<string,number>();
+    // A narrow place ahead with someone coming through: waited for short of it, where they can come by.
+    const narrow=this.scene.narrowStop?.();
+    if(narrow)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,narrow.at-s-HALF_LENGTH-.2)),`narrow (${narrow.who})`);
+    const cycleSpeeds=new Map<string,number>(),narrowRoom=!!this.scene.narrowStop;
     for(const q of this.scene.traffic?.()??[]){
       // (A cyclist, by its size: its speed now, to tell next step whether it is slowing.)
       const cycle=(q.halfWidth??.9)<.5&&(q.halfLength??2.2)<1.3,was=this.cycleSpeeds.get(q.id);
@@ -460,7 +468,7 @@ export class DecisionRunner{
         const off=Math.abs(Math.atan2(Math.sin(q.heading-me.heading),Math.cos(q.heading-me.heading))),across=q.speed>.3&&off>TURNING_ACROSS&&off<Math.PI-TURNING_ACROSS;
         // (One coming the other way slowly or standing, waiting for the car on a narrow road: passed with more room, or
         // waited for, as the car eases out round parked cars.)
-        const oncoming=off>Math.PI-TURNING_ACROSS&&q.speed<1.5;
+        const oncoming=off>Math.PI-TURNING_ACROSS&&q.speed<1.5&&!(narrowRoom&&q.why==='waiting for learner');
         const margin=TRAFFIC_MARGIN+(across?ACROSS_ROOM:0)+(oncoming?ONCOMING_ROOM:0)+(cycleStopping?CYCLE_STOPPING_ROOM:0);
         if(Math.min(boxGap(me,other),boxGap(me,soon))<margin){
           // (Stopped a car's length short of where it would touch; at once, where it already nearly does.)
@@ -1009,10 +1017,12 @@ export class DecisionRunner{
     }
     if(this.greenAt&&car.speed>1){const ahead=this.stopAhead(RETURN_LIGHTS);if(!ahead||ahead.x!==this.greenAt.x||ahead.z!==this.greenAt.z){this.greenAt=null;this.redWait=0}}
     const own=pastOwn&&this.greenAt?null:c;
-    const at=own?.lights??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
-    const red=!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&!this.trafficBefore(c.lights!);
+    // (One the car waits for at a narrow place, itself at red lights: green for it until it is out, whatever else.)
+    this.letOut=this.heldBy.startsWith('narrow ')&&this.phase==='drive'?this.waitsFor()??this.letOut:null;
+    const at=this.letOut??own?.lights??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
+    const red=!this.letOut&&!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&!this.trafficBefore(c.lights!);
     const others=this.phase==='finished'?[]:this.lightsForOthers();
-    const aspect=red?'red':own?.lightsAll?'all-green':'green',key=(at?`${at.x},${at.z},${aspect}`:'')+others.map(p=>`;${p.x},${p.z}`).join('');
+    const aspect=red?'red':own?.lightsAll&&!this.letOut?'all-green':'green',key=(at?`${at.x},${at.z},${aspect}`:'')+others.map(p=>`;${p.x},${p.z}`).join('');
     if(key===this.heldKey)return;
     this.heldKey=key;
     this.scene.holdLights?.(at,aspect,others);
@@ -1035,6 +1045,25 @@ export class DecisionRunner{
       }
     }
     return out;
+  }
+  /** The red lights that hold the one the car waits for at a narrow place, or null. */
+  private letOut:Vec2|null=null;
+  private waitsFor():Vec2|null{
+    let id=/^narrow \((\S+)\)$/.exec(this.heldBy)?.[1];
+    if(!id)return null;
+    const all=this.scene.traffic?.()??[];
+    for(let k=0;k<6&&id;k++){
+      const q=all.find(x=>x.id===id);
+      if(!q)return null;
+      if(q.why!=='lights'&&q.why!=='waiting for queue'){id=/^behind (\S+)$/.exec(q.why??'')?.[1];continue}
+      let best:Vec2|null=null,least=60;
+      for(const st of this.scene.signals?.()??[]){
+        const dx=st.lane.x-q.x,dz=st.lane.z-q.z,d=Math.hypot(dx,dz);
+        if(st.state==='red'&&d<least&&Math.cos(st.heading-q.heading)>.8&&dx*Math.sin(q.heading)-dz*Math.cos(q.heading)>0){least=d;best={x:st.lane.x,z:st.lane.z}}
+      }
+      return best;
+    }
+    return null;
   }
   /** The stop lines a road user's way crosses, going its way, by how far along it they are. */
   private lightsOn(id:string,path:readonly Vec2[]):ReadonlyArray<{s:number;at:Vec2}>{
