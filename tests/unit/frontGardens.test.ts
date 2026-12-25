@@ -2,6 +2,8 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
 import {CAR_MODELS,parkedSize} from '../../src/assets/carSpecs';
+import {frontGardens} from '../../src/world/frontGardens';
+import type {StreetLayout} from '../../src/world/streetscape';
 import {homeUnits} from '../../src/world/houseModels';
 import {surfaceAt} from '../../src/world/roadGeometry';
 
@@ -36,6 +38,15 @@ describe('front gardens of mapped homes',()=>{
       expect(box.size.depth).toBeCloseTo(s.length,2);
     }
     expect(kerbFootprints(out).some(k=>k.z<-5)).toBe(false);
+  });
+
+  it('lays no path or drive over a side road (Chadderton 1, Mainway East: slabs across the give way triangle)',()=>{
+    const l=place(12),town=layoutTownscape(l)!.town!,out={pads:[],strips:[],colliders:[],cars:[]} as unknown as StreetLayout;
+    const fronts=town.buildings.flatMap(b=>b.walls.filter(w=>w.out.z>.9).map(wall=>({building:b,wall,road:l.roads[0]!})));
+    l.roads.push({...l.roads[0]!,id:'side',name:'Side Road',centreline:[{x:-100,z:-12},{x:0,z:-12}],pavementWidth:0} as (typeof l.roads)[number]);
+    frontGardens(l,fronts,out,()=>false,()=>false);
+    const over=out.pads.filter(({corners:[a,b,c,d]})=>[[a,d],[b,c]].some(([p,q])=>[.1,.3,.5,.7,.9].some(t=>surfaceAt(l,p!.x+(q!.x-p!.x)*t,p!.z+(q!.z-p!.z)*t)?.kind==='carriageway')));
+    expect(out.pads.length).toBeGreaterThan(0);expect(over).toEqual([]);
   });
 
   it('leaves out a garden with no room for one, and one too deep to be one',()=>{

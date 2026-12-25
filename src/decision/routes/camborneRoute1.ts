@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Carn Brea Lane, at the edge of Wilson Way.'}},
   'agar-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-271.1,-172.7)},when:{actor:'agar-car',at:p(-237.1,-188.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Wilson Way, at the edge of Agar Road.'}},
-  'agar-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-57.5,-214.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-18.6,-216.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'agar-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-57.5,-214.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-18.6,-215.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Agar Road, the crossing just ahead.'}},
   'druids-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(319.3,-256.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Agar Road. They are red.'}},

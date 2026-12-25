@@ -300,7 +300,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-62.4,-62.2),
       quiet:[{x:-96,z:-77,radius:26},{x:-214,z:14,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-142.9,-95.1)},when:{actor:'depot-pedestrian',at:p(-95.5,-78.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-133.0,-92.9)},when:{actor:'depot-pedestrian',at:p(-95.8,-77.9)},frame:{yaw:0,pitch:28},
           state:'On Depot Road.'},
         held:{pause:{kind:'stop',at:p(-110.9,-83.5)},when:{actor:'depot-pedestrian',at:p(-98.7,-72.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -476,7 +476,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(106.5,-19.7),
       quiet:[{x:123,z:-54,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(144.9,-98.9)},when:{actor:'king-pedestrian',at:p(123.6,-53.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(141.4,-90.6)},when:{actor:'king-pedestrian',at:p(123.6,-53.7)},frame:{yaw:0,pitch:28},
           state:'On King Street.'},
         held:{pause:{kind:'stop',at:p(129.4,-69.7)},when:{actor:'king-pedestrian',at:p(119.5,-55.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

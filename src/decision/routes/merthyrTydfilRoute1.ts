@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'merthyr-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(524.5,665.9)},when:{actor:'merthyr-left-car',at:p(547.2,683.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre, at the edge of Merthyr Road.'}},
-  'merthyr-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-105.0,104.6)},lights:'red',when:{actor:'merthyr-crossing-pedestrian',at:p(-137.6,71.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'merthyr-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-112.9,95.6)},lights:'red',when:{actor:'merthyr-crossing-pedestrian',at:p(-134.4,69.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Merthyr Road, the crossing just ahead.'}},
   'pentrebach-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-596.8,-774.4)},when:{actor:'pentrebach-roundabout-car',at:p(-585.0,-796.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -366,7 +366,7 @@ export const MERTHYR_TYDFIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(-253.1,-432.3),
       quiet:[{x:-267,z:-466,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-287.6,-512.1)},when:{actor:'retail-pedestrian',at:p(-265.7,-467.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-283.3,-503.1)},when:{actor:'retail-pedestrian',at:p(-266.3,-466.8)},frame:{yaw:0,pitch:28},
           state:'On the retail park road.'},
         held:{pause:{kind:'stop',at:p(-273.7,-481.1)},when:{actor:'retail-pedestrian',at:p(-272.1,-464.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Tanyard. They are red.'}},
   'car-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-144.6,-72.3)},when:{actor:'car-right-car',at:p(-111.2,-87.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Car Road.'}},
-  'auchinleck-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-236.7,-380.5)},lights:'red',when:{actor:'auchinleck-crossing-pedestrian',at:p(-281.6,-385.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'auchinleck-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-236.7,-380.5)},lights:'red',when:{actor:'auchinleck-crossing-pedestrian',at:p(-281.1,-388.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Auchinleck Road, the crossing just ahead.'}},
   'terringzean-view-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-682.6,-600.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Auchinleck Road. They are red.'}},

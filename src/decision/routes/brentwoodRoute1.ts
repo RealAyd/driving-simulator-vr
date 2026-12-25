@@ -29,7 +29,7 @@ const flash:Fault={level:'minor',heading:'Response to signals - other road users
  * each way shows what it is for: Wilson's Corner's was 20 m back, between the buildings, the red car hidden and a look
  * either way a wall 5 m off; now 6 m short of the line, past them. The roundabouts' about 9 m short.) */
 const BEFORE:Record<string,BeforeMerge>={
-  'station-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(572.6,-494.4)},lights:'red',when:{actor:'station-pedestrian',at:p(583.7,-519.7)},frame:{yaw:0,pitch:52,shift:-6},
+  'station-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(572.6,-494.4)},lights:'red',when:{actor:'station-pedestrian',at:p(580.3,-520.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing. The lights are red.'}},
   'queens-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(586.6,-586.5)},when:{actor:'ring-car',at:p(603.1,-604.4)},frame:{yaw:-35,pitch:50,shift:-5},
     state:'Approaching the roundabout.'}},
@@ -190,7 +190,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the crossing was at red, with someone waiting to cross.'
+          explain:'Interior mirror, then slow down: the crossing was at red, with someone crossing.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -696,7 +696,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Not as far as the give way line of the road opposite: a car waiting there is not in the way.)
       quiet:[{x:770,z:-650,radius:28}],
       place:{
-        approach:{pause:{kind:'moving',at:p(757,-693.8)},frame:{yaw:20,pitch:28},state:'On Rose Valley at 20 mph, The Close just ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(757,-693.8)},frame:{yaw:20,pitch:28},state:'On Rose Valley, The Close just ahead on the left.'},
         stopped:{pause:{kind:'stop',at:p(777.9,-616.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

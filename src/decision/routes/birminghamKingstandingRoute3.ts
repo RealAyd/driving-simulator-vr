@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the trees on the central reservation hide the northbound carriageway until there.)
   'kingstanding-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(115.3,-589.6)},when:{actor:'king-car',at:p(122.6,-570.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Old Oscott Hill.'}},
-  'kingstanding-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(77,-868.6)},lights:'red',when:{actor:'king-pedestrian',at:p(89.6,-916.4)},frame:{yaw:0,pitch:52,shift:-6},
+  'kingstanding-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(81.1,-885.9)},lights:'red',when:{actor:'king-pedestrian',at:p(89.6,-916.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Kingstanding Road. The lights are red.'}},
   'shady-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-298.97,-1110.75)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Shady Lane lights on Kings Road. They are red.'}}

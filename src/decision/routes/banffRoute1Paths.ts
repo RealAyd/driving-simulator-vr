@@ -2,7 +2,7 @@
  * Banff route 1's road users' paths (scene banff-route-1, metres: x east, z south): lane paths planned on the scene's roads, pedestrians' straight across, and the cyclist's the car's own lane eased out round it pulled up at the kerb. Regenerate with the scene's too.
  */
 /** Across High Street on the signal crossing. */
-export const HIGH_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-7.1,105.2],[-10.6,105.7],[-14.1,106.2],[-17.5,106.7],[-21,107.2]];
+export const HIGH_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-9.9,105.6],[-10.6,105.7],[-14.1,106.2],[-17.5,106.7],[-21,107.2]];
 /** Round the mini-roundabout from the right, across the car's way. */
 export const BELLEVUE_MINI_CAR:readonly (readonly number[])[]=[[-189.7,512],[-184.8,513.3],[-180,514.6],[-175.2,515.8],[-170.4,517.1],[-165.6,518.5],[-160.8,520.1],[-156.1,521.7],[-151.3,523.2],[-146.6,524.8],[-141.8,526.4],[-137.1,528],[-132.5,529.9],[-128.2,532.4],[-123.6,530.9],[-119.9,534],[-120.6,538.7],[-125,540.6],[-127.3,544.2],[-129.9,548.4],[-132.8,552.6],[-135.7,556.6],[-138.7,560.6],[-141.8,564.6],[-144.8,568.5],[-148.2,572.2],[-152.1,575.2],[-156.1,578.3],[-160,581.4],[-163.9,584.5],[-167.9,587.6],[-171.8,590.7],[-174.8,593]];
 /** Across Bellevue Road from the near footway. */

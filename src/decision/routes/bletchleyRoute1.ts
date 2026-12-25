@@ -142,7 +142,7 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // where it goes, and the car's own approach.
       quiet:[{x:-244,z:244,radius:14},{x:-268,z:218,radius:20},{x:-258,z:262,radius:14},{x:-222,z:252,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-219.1,251.8)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-219.1,251.8)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-234.9,247.9)},when:{actor:'mini-car',at:p(-251.2,237.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-234.9,247.9)},when:{actor:'mini-car',at:p(-252,258.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -210,7 +210,7 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of the side road just behind.
       quiet:[{x:-150,z:-366,radius:34},{x:-168,z:-323,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-158.6,-347.6)},frame:{yaw:-15,pitch:28},state:'On Whalley Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-158.6,-347.6)},frame:{yaw:-15,pitch:28},state:'On Whalley Drive.'},
         stopped:{pause:{kind:'stop',at:p(-150.4,-365.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -321,7 +321,7 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // car, where the grey car goes.
       quiet:[{x:44,z:-686,radius:20},{x:58,z:-735,radius:24},{x:72,z:-674,radius:18},{x:20,z:-652,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(21.3,-651.2)},frame:{yaw:0,pitch:20},state:'On Whalley Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(21.3,-651.2)},frame:{yaw:0,pitch:20},state:'On Whalley Drive.'},
         centre:{pause:{kind:'stop',at:p(37.3,-677.7)},when:{actor:'oncoming-car',at:p(48,-694.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Sherwood Drive.'},
         clear:{pause:{kind:'stop',at:p(37.3,-677.7)},when:{actor:'oncoming-car',at:p(33.9,-665.1)},frame:{yaw:40,pitch:32},
@@ -389,7 +389,7 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it with the mouth of Jemima Way, and Sherwood Drive just past it.
       quiet:[{x:299,z:20,radius:22},{x:293,z:-8,radius:16},{x:303,z:42,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(294.8,-6.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(294.8,-6.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(299.7,15.6)},lights:'red',when:{actor:'jemima-pedestrian',at:p(296.6,20.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(299.7,15.6)},lights:'red',when:{actor:'jemima-pedestrian',at:p(303.7,19.1)},frame:{yaw:0,pitch:30},
@@ -465,7 +465,7 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-81,z:730,radius:40},{x:-16,z:737,radius:40},{x:49,z:737,radius:40},{x:110,z:738,radius:40},{x:159,z:700,radius:40},
         {x:123,z:646,radius:40},{x:86,z:592,radius:40},{x:52,z:537,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(266.4,359)},frame:{yaw:0,pitch:22},state:'Approaching the Sherwood Drive roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(266.4,359)},frame:{yaw:0,pitch:22},state:'Approaching the Sherwood Drive roundabout.'},
         line:{pause:{kind:'stop',at:p(274.6,380.8)},when:{actor:'ring-car',at:p(264.6,397.2)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(274.6,380.8)},when:{actor:'ring-car',at:p(289,386.5)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
@@ -532,7 +532,7 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // and to the left, where it goes.
       quiet:[{x:38,z:480,radius:16},{x:76,z:467,radius:20},{x:120,z:453,radius:20},{x:5,z:487,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(43.6,508.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cottingham Grove at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(43.6,508.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cottingham Grove.'},
         line:{pause:{kind:'stop',at:p(37.8,484)},when:{actor:'emerge-car',at:p(57.6,474.2)},frame:{yaw:-60,pitch:28},state:'At the end of Cottingham Grove.'},
         clear:{pause:{kind:'stop',at:p(37.8,484)},when:{actor:'emerge-car',at:p(16.3,484)},frame:{yaw:-20,pitch:28},state:'Still at the end of Cottingham Grove.'}
       },
