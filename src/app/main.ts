@@ -1,5 +1,6 @@
 import {reviewAsk,markReviewed} from './reviewPrompt';
 import {withPassedTraffic} from '../decision/passing';
+import {oneStopLine} from '../world/signalLines';
 import {withStops} from '../decision/stopLines';
 import {Viewport} from '@babylonjs/core/Maths/math.viewport';
 import locationJson from '../../content/locations/representative-residential-straight.json';
@@ -410,7 +411,7 @@ export async function boot():Promise<void>{
   };
   /** Other road users drive with their lights on after dark and in rain. */
   const roadLightsOn=()=>conditions.time!=='day'||conditions.rain;
-  const locations=new Map([locationJson,brentwoodJson,kingsRoadJson,goodmayesJson,movingOffLocationJson,carParkJson].map(raw=>{const l=parseLocation(raw);prepareRoundabouts(l);centralReservations(l);return [l.id,l] as const}));
+  const locations=new Map([locationJson,brentwoodJson,kingsRoadJson,goodmayesJson,movingOffLocationJson,carParkJson].map(raw=>{const l=parseLocation(raw);prepareRoundabouts(l);centralReservations(l);oneStopLine(l);return [l.id,l] as const}));
   const scenarios=new Map([crossingJson,movingOffJson,movingOffIntroJson,brentwoodGuidedJson,kingsRoadZebraJson,goodmayesFreeDriveJson,goodmayesMockTestJson,goodmayesLessonJson,carParkLessonJson].map(raw=>{
     const s=parseScenario(raw);
     if(!locations.has(s.locationId))throw new Error(`Scenario ${s.id} is for unknown location ${s.locationId}`);
@@ -2856,7 +2857,7 @@ export async function boot():Promise<void>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         if(!request.scene)choosePassing(l);
-        prepareRoundabouts(l);centralReservations(l);
+        prepareRoundabouts(l);centralReservations(l);oneStopLine(l);
         // A road that just ends is closed off, but where a route of the scene goes on.
         const routes=onScene?await onScene:[];
         if(request.scene){l.kerbClear=kerbClear(request.scene);const g=gatherRound(routes);if(g)l.gather=g}

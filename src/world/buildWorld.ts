@@ -350,7 +350,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
         place(stud,lateral,edge*crossing.width/2,y);
         add(kerb,stud);
       }
-      for(const side of [-1,1]){
+      for(const side of crossing.line===false?[]:[-1,1]){
         // Traffic towards the crossing from this side drives on its left: side −1 (behind) uses the left half.
         const from=side<0?-half:0,to=side<0?0:half;
         const line=CreateGround(`${crossing.id}-stop-${side}`,{width:to-from-.2,height:.3},scene);
