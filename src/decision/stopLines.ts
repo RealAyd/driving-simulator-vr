@@ -21,7 +21,7 @@ export const STOP_BEHIND=.5;
 /** A written stop is meant for a line this far ahead of the car's front at most, or this far behind it (metres; past a give way
  * line more: on to a big roundabout some were written at the edge of the ring). */
 const AHEAD=12,PAST=6.5,PAST_GIVE_WAY=9;
-/** A line the way has turned from by more than this (its cosine) before coming to it is another road's. */
+/** A line the way has turned from by more than this (its cosine) as the car's front comes to it is another road's. */
 const SAME_WAY=.6;
 /** Lines this close together (metres) are for one crossing: the first is the one to stop at. */
 const TOGETHER=6;
@@ -141,11 +141,14 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
     if(!len)continue;
     const cx=Math.floor(a.x/C),cz=Math.floor(a.z/C),reach=1+Math.ceil(len/C);
     for(let x=cx-reach;x<=cx+reach;x++)for(let z=cz-reach;z<=cz+reach;z++)for(const l of cells.get(`${x},${z}`)??[]){
-      if((dx*l.dir.x+dz*l.dir.z)/len<SAME_WAY)continue;
       const p=short(l,a),q=short(l,b);
       if(p.short<=0||q.short>0)continue;
       const t=p.short/(p.short-q.short),left=p.left+(q.left-p.left)*t;
-      if(left<l.from-BESIDE||left>l.to+BESIDE)continue;
+      // (Painted on round the corner to the kerb: a sharp turn left crosses it there.)
+      if(left<l.from-BESIDE||left>Math.max(l.to,l.along?.at(-1)!.left??0)+BESIDE)continue;
+      // (Which way it faces as its front comes to the line: turning sharply, its middle crosses it half round.)
+      const facing=way.dir(s+t*len-FRONT);
+      if(facing.x*l.dir.x+facing.z*l.dir.z<SAME_WAY)continue;
       out.push({line:l,s:s+t*len});
     }
     s+=len;
