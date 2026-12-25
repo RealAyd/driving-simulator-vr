@@ -359,14 +359,14 @@ export const DUNOON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Ferry Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(538.7,-102.3),
-      starts:[{actor:'ferry-pedestrian',at:p(538.7,-102.3),delay:0}],
-      endAt:p(543.9,-3.5),
-      quiet:[{x:542,z:-40,radius:26},{x:536,z:-147,radius:42}],
+      instructAt:p(532.9,-189.1),
+      starts:[{actor:'ferry-pedestrian',at:p(532.9,-189.1),delay:0}],
+      endAt:p(539.3,-90.4),
+      quiet:[{x:537.4,z:-126.9,radius:26},{x:536,z:-147,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(539.9,-85.2)},when:{actor:'ferry-pedestrian',at:p(542,-40.4)},frame:{yaw:0,pitch:28},
-          state:'On Ferry Road.'},
-        held:{pause:{kind:'stop',at:p(541.3,-56.4)},when:{actor:'ferry-pedestrian',at:p(536.7,-40.4)},frame:{yaw:0,pitch:26},
+        approach:{pause:{kind:'moving',at:p(534.6,-172)},when:{actor:'ferry-pedestrian',at:p(537.4,-127.3)},frame:{yaw:0,pitch:28},
+          state:'Approaching Ferry Road.'},
+        held:{pause:{kind:'stop',at:p(536.7,-143.3)},when:{actor:'ferry-pedestrian',at:p(532.1,-127.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
