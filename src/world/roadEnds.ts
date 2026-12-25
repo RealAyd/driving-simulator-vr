@@ -7,6 +7,8 @@ import {passingRoads} from './passingRoads';
 /** The blocks that close a road's end inside the area start with this (an edge barrier: drawn as a hedge, a fence or a wall, and
  * touching one does not end a drive). */
 export const ROAD_END_ID='edge-barrier-end-';
+/** The generator's hedge across each road at the edge of the area. */
+const EDGE=/^edge-barrier-(?!hedge|end-)/;
 /** Another road this near a road's end (metres from its centreline) joins it: a junction, not an end. */
 const JOINED=7;
 /** An edge barrier this near the end already closes it; the drive's start is kept this clear; a route's own ways are
@@ -83,7 +85,7 @@ export function closeRoadEnds(location:Location,ways:ReadonlyArray<readonly Vec2
   if(closed.has(location))return;
   const ends:ClosedEnd[]=[],open:ClosedEnd[]=[],strips:Strip[]=[],added:Block[]=[];
   closed.set(location,{ends,open,strips});
-  const barriers=location.blocks.filter(b=>b.id.startsWith('edge-barrier-')&&!b.id.startsWith('edge-barrier-hedge'));
+  const barriers=location.blocks.filter(b=>EDGE.test(b.id));
   const start=location.spawn.position,passing=passingRoads(location);
   // (Buildings by where they are: only those round an end are looked at.)
   const CELL=40,built=new Map<number,Location['buildings']>(),cell=(x:number,z:number)=>Math.floor(x/CELL)*65537+Math.floor(z/CELL);
@@ -131,3 +133,10 @@ export function roadEndAhead(location:Location,at:Vec2,heading:number,room:numbe
     return d<room&&dx*Math.sin(heading)-dz*Math.cos(heading)>d*.7&&sampleRoad(road,at.x,at.z).distance<=roadHalfWidth(road);
   });
 }
+
+/**
+ * No hedge across a road that leaves the map, in a scene a route is driven in: the car keeps to its way, and the route's
+ * own road users and the traffic come in and go out by those roads. (In free drive the hedge is where the learner turns
+ * round.) After closeRoadEnds, which knows by the hedges which ends are the map's.
+ */
+export function openRoadsOut(location:Location):void{location.blocks=location.blocks.filter(b=>!EDGE.test(b.id))}

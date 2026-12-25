@@ -1,4 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {convexPieces} from './polygons';
+import {layoutRoundabouts,type Island} from './roundaboutLayout';
 import {closedEnds,openMouths} from './roadEnds';
 import {filledSlivers,kerbCorners,type KerbCorner} from './kerbCorners';
 import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth,roundMini} from './roadGeometry';
@@ -34,7 +36,7 @@ const CELL=16;
 const ONWARD=1;
 
 /** A piece of carriageway: no inside corners, corners in order (x to z). */
-interface Tarmac{ring:Vec2[];x0:number;x1:number;z0:number;z1:number;asked:number}
+interface Tarmac{ring:Vec2[];x0:number;x1:number;z0:number;z1:number;asked:number;road?:Road|undefined}
 /** A straight piece of a road's centreline. */
 interface Piece{road:Road;a:Vec2;b:Vec2;ux:number;uz:number;length:number;along:number;half:number}
 /** A road leaving a point: which way (unit), along or against its own direction, and how far straight on. */
@@ -42,8 +44,17 @@ interface Arm{road:Road;ux:number;uz:number;dir:1|-1;along:number;straight:numbe
 /** A bend's outside, or a corner's curve: at a point where pieces of road meet. */
 interface Joint{at:Vec2;tarmac:Vec2[];parts:GroundPatch[];kerbs:KerbFace[]}
 
+/** An island whose edge doubles back, seen from its middle, over more than this share of it is not fanned out from there. */
+const ISLAND_FOLD=.02;
 const cross=(a:Vec2,b:Vec2,p:Vec2)=>(b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x);
 const area=(ring:readonly Vec2[])=>{let s=0;for(let i=0;i<ring.length;i++){const a=ring[i]!,b=ring[(i+1)%ring.length]!;s+=a.x*b.z-b.x*a.z}return s/2};
+/** An island in pieces with no inside corners: from its middle, where the middle sees all of its edge; a long, bent one in
+ * triangles. */
+function islandPieces(outline:readonly Vec2[],centre:Vec2):Vec2[][]{
+  const turn=Math.sign(area(outline))||1,next=(i:number)=>outline[(i+1)%outline.length]!;
+  const wedges=outline.map((p,i)=>cross(centre,p,next(i))*turn/2),back=wedges.reduce((n,a)=>n+Math.max(0,-a),0);
+  return back<ISLAND_FOLD*Math.abs(area(outline))?outline.map((p,i)=>(wedges[i]!>0)===turn>0?[centre,p,next(i)]:[centre,next(i),p]):convexPieces(outline);
+}
 /** The part of `ring` on one side of the line a→b (`inside`: the side a piece lies on whose edge it is). */
 function cut(ring:readonly Vec2[],a:Vec2,b:Vec2,inside:boolean):Vec2[]{
   const out:Vec2[]=[],k=inside?1:-1;
@@ -53,6 +64,26 @@ function cut(ring:readonly Vec2[],a:Vec2,b:Vec2,inside:boolean):Vec2[]{
     if(dp>0&&dq<0||dp<0&&dq>0){const t=dp/(dp-dq);out.push({x:p.x+(q.x-p.x)*t,z:p.z+(q.z-p.z)*t})}
   }
   return out;
+}
+const NONE:Array<Tarmac&{through:ReadonlySet<Road>}>=[];
+/** A piece (no inside corners) without what the others cover. */
+function without(ring:Vec2[],covers:readonly Tarmac[]):Vec2[][]{
+  let left=[ring];
+  for(const t of covers){
+    const next:Vec2[][]=[];
+    for(const r of left){
+      if(apart(t.ring,r)||apart(r,t.ring)){next.push(r);continue}
+      let rest=r;
+      for(let i=0;i<t.ring.length&&rest.length>2;i++){
+        const a=t.ring[i]!,b=t.ring[(i+1)%t.ring.length]!,off=cut(rest,a,b,false);
+        if(off.length>2&&area(off)>.002)next.push(off);
+        rest=cut(rest,a,b,true);
+      }
+    }
+    left=next;
+    if(!left.length)break;
+  }
+  return left;
 }
 /** Whether two pieces only touch: an edge of `a` has all of `b` beyond it. */
 function apart(a:readonly Vec2[],b:readonly Vec2[]):boolean{
@@ -70,8 +101,13 @@ export class RoadGround{
   /** Each joint is laid with one of the roads that meet there. */
   private readonly joints=new Map<Road,Joint[]>();
   private asked=0;
+  /** The roundabouts' islands, in pieces: a road that comes to one, and its pavement, stop at its kerb. */
+  private readonly islands:Array<{x0:number;x1:number;z0:number;z1:number;through:ReadonlySet<Road>;pieces:Array<Tarmac&{through:ReadonlySet<Road>}>}>=[];
 
   constructor(private readonly location:Location){
+    const box=(ring:readonly Vec2[])=>{const xs=ring.map(p=>p.x),zs=ring.map(p=>p.z);return {x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)}};
+    for(const {outline,centre,through} of layoutRoundabouts(location).islands)
+      this.islands.push({...box(outline),through,pieces:islandPieces(outline,centre).filter(ring=>area(ring)>1e-4).map(ring=>({ring,...box(ring),asked:0,through}))});
     const nodes=new Map<string,{at:Vec2;arms:Arm[]}>();
     const node=(p:Vec2)=>{const k=`${Math.round(p.x*50)}|${Math.round(p.z*50)}`;return nodes.get(k)??nodes.set(k,{at:p,arms:[]}).get(k)!};
     for(const road of location.roads){
@@ -82,7 +118,7 @@ export class RoadGround{
         if(length<.01)continue;
         const ux=(b.x-a.x)/length,uz=(b.z-a.z)/length;
         list.push({road,a,b,ux,uz,length,along,half});
-        this.lay([{x:a.x+uz*half,z:a.z-ux*half},{x:b.x+uz*half,z:b.z-ux*half},{x:b.x-uz*half,z:b.z+ux*half},{x:a.x-uz*half,z:a.z+ux*half}]);
+        this.lay([{x:a.x+uz*half,z:a.z-ux*half},{x:b.x+uz*half,z:b.z-ux*half},{x:b.x-uz*half,z:b.z+ux*half},{x:a.x-uz*half,z:a.z+ux*half}],road);
         along+=length;
       }
       this.pieces.set(road,list);
@@ -124,15 +160,17 @@ export class RoadGround{
     }
   }
 
-  /** A roundabout's island, without what any road through it covers: its top and its kerb. */
-  island(outline:readonly Vec2[],centre:Vec2,y:number,high:number):GroundPieces{
-    const patches:GroundPatch[]=[],kerbs:KerbFace[]=[];
+  /** A roundabout's island, without what a road through its middle covers: its top (`high` above the road) and its kerb. */
+  island({outline,centre,y,through}:Island,high:number):GroundPieces{
+    const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],turn=Math.sign(area(outline))||1,next=(i:number)=>outline[(i+1)%outline.length]!;
+    for(const ring of islandPieces(outline,centre))
+      if(area(ring)>1e-4)for(const r of this.clear(ring,{only:through}))patches.push({part:'grass',ring:r,y:y+high});
     outline.forEach((p,i)=>{
-      const q=outline[(i+1)%outline.length]!,ring=cross(centre,p,q)>0?[centre,p,q]:[centre,q,p];
-      if(area(ring)>1e-4)for(const r of this.clear(ring))patches.push({part:'grass',ring:r,y:y+high});
+      const q=next(i);
       if(Math.hypot(q.x-p.x,q.z-p.z)<1e-3)return;
-      const k=face(p,q,centre,y,y+high),out={x:-k.out.x,z:-k.out.z};
-      for(const [a,b] of this.kerb(p,q,out))kerbs.push({...k,out,a,b});
+      // (Its middle side: left of the way round, seen from above with z down, where the outline turns that way.)
+      const k=face(p,q,{x:p.x-(q.z-p.z)*turn,z:p.z+(q.x-p.x)*turn},y,y+high),out={x:-k.out.x,z:-k.out.z};
+      for(const [a,b] of this.kerb(p,q,out,through))kerbs.push({...k,out,a,b});
     });
     return {patches,kerbs};
   }
@@ -153,10 +191,10 @@ export class RoadGround{
   private near(j:Location['junctions'][number],p:Vec2):boolean{return Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius}
   private inJunction(p:Vec2):boolean{return this.location.junctions.some(j=>this.near(j,p))}
 
-  private lay(ring:Vec2[]):void{
+  private lay(ring:Vec2[],road?:Road):void{
     let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
     for(const p of ring){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}
-    const t:Tarmac={ring,x0,x1,z0,z1,asked:0};
+    const t:Tarmac={ring,x0,x1,z0,z1,asked:0,road};
     for(let i=Math.floor(x0/CELL);i<=Math.floor(x1/CELL);i++)for(let j=Math.floor(z0/CELL);j<=Math.floor(z1/CELL);j++){
       const k=i*65537+j,list=this.cells.get(k);
       if(list)list.push(t);else this.cells.set(k,[t]);
@@ -172,33 +210,36 @@ export class RoadGround{
     return out;
   }
 
-  /** A piece of pavement without what any carriageway covers. */
-  private clear(ring:Vec2[]):Vec2[][]{
+  /** A piece of pavement without what any carriageway covers (`only` these roads'), nor, with `islands`, a roundabout's island. */
+  private clear(ring:Vec2[],{only,islands}:{only?:ReadonlySet<Road>;islands?:boolean}={}):Vec2[][]{
     let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
     for(const p of ring){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}
-    let left=[ring];
-    for(const t of this.over(x0,x1,z0,z1)){
-      const next:Vec2[][]=[];
-      for(const r of left){
-        if(apart(t.ring,r)||apart(r,t.ring)){next.push(r);continue}
-        let rest=r;
-        for(let i=0;i<t.ring.length&&rest.length>2;i++){
-          const a=t.ring[i]!,b=t.ring[(i+1)%t.ring.length]!,off=cut(rest,a,b,false);
-          if(off.length>2&&area(off)>.002)next.push(off);
-          rest=cut(rest,a,b,true);
-        }
-      }
-      left=next;
-      if(!left.length)break;
-    }
-    return left;
+    const over=this.over(x0,x1,z0,z1);
+    return without(ring,[...only?over.filter(t=>t.road&&only.has(t.road)):over,...islands?this.islandsBy(ring):[]]);
+  }
+  /** The pieces of island that may lie under a piece of ground. */
+  private islandsBy(ring:readonly Vec2[]):Array<Tarmac&{through:ReadonlySet<Road>}>{
+    if(!this.islands.length)return NONE;
+    let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
+    for(const p of ring){if(p.x<x0)x0=p.x;if(p.x>x1)x1=p.x;if(p.z<z0)z0=p.z;if(p.z>z1)z1=p.z}
+    const by=(t:{x0:number;x1:number;z0:number;z1:number})=>x1>t.x0+TOUCH&&x0<t.x1-TOUCH&&z1>t.z0+TOUCH&&z0<t.z1-TOUCH;
+    let out=NONE;
+    for(const i of this.islands)if(by(i)){const near=i.pieces.filter(by);if(near.length)out=out.length?[...out,...near]:near}
+    return out;
+  }
+  /** A road's tarmac as far as the kerb of the island it comes to (all of it, where it goes through). `joint`: laid where
+   * roads meet, any of them. */
+  private toKerb(ring:Vec2[],road:Road,joint=false):Vec2[][]{
+    const by=this.islandsBy(ring).filter(t=>joint?!t.through.size:!t.through.has(road));
+    return by.length?without(ring,by):[ring];
   }
 
   /** The parts of the edge a→b (pavement on the side away from `out`) with no carriageway behind them. */
-  private kerb(a:Vec2,b:Vec2,out:Vec2):Array<[Vec2,Vec2]>{
+  private kerb(a:Vec2,b:Vec2,out:Vec2,only?:ReadonlySet<Road>):Array<[Vec2,Vec2]>{
     const p={x:a.x-out.x*BEHIND,z:a.z-out.z*BEHIND},q={x:b.x-out.x*BEHIND,z:b.z-out.z*BEHIND},l=Math.hypot(b.x-a.x,b.z-a.z);
     let runs:Array<[number,number]>=[[0,1]];
     for(const t of this.over(Math.min(p.x,q.x)-TOUCH*2,Math.max(p.x,q.x)+TOUCH*2,Math.min(p.z,q.z)-TOUCH*2,Math.max(p.z,q.z)+TOUCH*2)){
+      if(only&&!(t.road&&only.has(t.road)))continue;
       let from=0,to=1;
       for(let i=0;i<t.ring.length&&from<to;i++){
         const c=t.ring[i]!,d=t.ring[(i+1)%t.ring.length]!,dp=cross(c,d,p),dq=cross(c,d,q);
@@ -231,7 +272,7 @@ export class RoadGround{
     const point=(k:number,off:(t:number)=>number)=>{const t=k/n,g=from+turn*t,r=a.half+(b.half-a.half)*t+off(t);return {x:at.x+Math.cos(g)*r,z:at.z+Math.sin(g)*r}};
     const edge=Array.from({length:n+1},(_,k)=>point(k,()=>0));
     joint.tarmac=[at,...edge];
-    this.lay(joint.tarmac);
+    this.lay(joint.tarmac,a.road);
     for(let k=0;k<n;k++){
       // (From one road's pavement to the other's; where only one has it, or a central reservation meets it, each has
       // its own as far as half way, or all the way where the other has nothing.)
@@ -273,7 +314,7 @@ export class RoadGround{
       const k=cross(a,b,c);
       if(Math.abs(k)<1e-3)return;
       const ring=k>0?[a,b,c]:[a,c,b];
-      this.lay(ring);joint.parts.push({part:'tarmac',y,ring});
+      this.lay(ring,road);joint.parts.push({part:'tarmac',y,ring});
     };
     // (A strip between the curve and the middles, whichever is behind going next.)
     for(let i=0,j=0;i<arc.length-1||j<middle.length-1;){
@@ -316,7 +357,7 @@ export class RoadGround{
 
   of(road:Road,here:((x:number,z:number)=>boolean)|null=null,longest=Infinity):GroundPieces{
     const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],y=road.surfaceHeight,top=y+road.kerbHeight;
-    const lay=(part:GroundPart,ring:Vec2[])=>{for(const r of this.clear(ring))patches.push({part,ring:r,y:top})};
+    const lay=(part:GroundPart,ring:Vec2[])=>{for(const r of this.clear(ring,{islands:true}))patches.push({part,ring:r,y:top})};
     const most=Math.min(longest,road.pavementProfile?.length?PIECE_VARYING:PIECE);
     for(const s of this.pieces.get(road)??[]){
       const n=Math.ceil(s.length/most);
@@ -325,7 +366,7 @@ export class RoadGround{
         const t0=s.length*k/n,t1=s.length*(k+1)/n,mid=at((t0+t1)/2,0);
         if(here&&!here(mid.x,mid.z))continue;
         if(!this.location.junctions.some(j=>[t0,t1].every(t=>{const p=at(t,0);return Math.hypot(p.x-j.position.x,p.z-j.position.z)<j.radius-.5-s.half*.5})))
-          patches.push({part:'tarmac',y,ring:[at(t0,-s.half),at(t1,-s.half),at(t1,s.half),at(t0,s.half)]});
+          for(const ring of this.toKerb([at(t0,-s.half),at(t1,-s.half),at(t1,s.half),at(t0,s.half)],road))patches.push({part:'tarmac',y,ring});
         for(const side of [-1,1]){
           const b0=this.beside(road,s.along+t0,side),b1=this.beside(road,s.along+t1,side);
           // (Where it begins or ends within the piece: drawn in to nothing.)
@@ -344,8 +385,8 @@ export class RoadGround{
     }
     for(const j of this.joints.get(road)??[]){
       if(here&&!here(j.at.x,j.at.z))continue;
-      if(j.tarmac.length)patches.push({part:'tarmac',ring:j.tarmac,y});
-      for(const p of j.parts)if(p.part==='tarmac')patches.push(p);else for(const ring of this.clear(p.ring))patches.push({...p,ring});
+      if(j.tarmac.length)for(const ring of this.toKerb(j.tarmac,road,true))patches.push({part:'tarmac',ring,y});
+      for(const p of j.parts)if(p.part==='tarmac')for(const ring of this.toKerb(p.ring,road,true))patches.push({...p,ring});else for(const ring of this.clear(p.ring,{islands:true}))patches.push({...p,ring});
       for(const k of j.kerbs)for(const [a,b] of this.kerb(k.a,k.b,k.out))kerbs.push({...k,a,b});
     }
     return {patches,kerbs};

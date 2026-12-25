@@ -211,7 +211,7 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The entry, the roundabout, Monarchs Way into it, where the black car comes from, and High Street north.
       quiet:[{x:-489,z:6,radius:10},{x:-477,z:-10,radius:14},{x:-456,z:-3,radius:18},{x:-481,z:-40,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-494,37.7)},frame:{yaw:0,pitch:22},state:'Approaching the Monarchs Way roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-494,37.7)},frame:{yaw:0,pitch:22},state:'Approaching the Monarchs Way roundabout.'},
         line:{pause:{kind:'stop',at:p(-488.7,4.5)},when:{actor:'ring-car',at:p(-474.52,-1.89)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-488.7,4.5)},when:{actor:'ring-car',at:p(-482.88,-35.57)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -277,7 +277,7 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, and the approach to it.
       quiet:[{x:126,z:-237,radius:22},{x:150,z:-237,radius:22},{x:95,z:-239,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(80.3,-240.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(80.3,-240.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(114.5,-239.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(126.5,-236)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(114.5,-239.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(126.5,-242.2)},frame:{yaw:0,pitch:30},
@@ -345,7 +345,7 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Longcroft Drive ahead.
       quiet:[{x:368,z:12,radius:34},{x:410,z:11,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(315.7,-15)},frame:{yaw:-15,pitch:28},state:'On Longcroft Drive at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(315.7,-15)},frame:{yaw:-15,pitch:28},state:'On Longcroft Drive.'},
         stopped:{pause:{kind:'stop',at:p(367.7,11.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -509,7 +509,7 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-523.3,216.9),
       quiet:[{x:-516,z:187,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-514.1,156.7)},frame:{yaw:0,pitch:22},state:'On Hertford Road at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-514.1,156.7)},frame:{yaw:0,pitch:22},state:'On Hertford Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-515.5,180.4)},when:{actor:'zebra-pedestrian',at:p(-514.4,187.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-515.5,180.4)},when:{actor:'zebra-pedestrian',at:p(-521.8,187.2)},frame:{yaw:0,pitch:30},

@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'bicester-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(364.2,-196.0)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Bicester Road, the crossing ahead, at red.'}},
   // (At the line: the planting on the island hides the traffic coming round from Gatehouse Road until there.)
-  'haydon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(670.0,-95.3)},when:{actor:'haydon-car',at:p(670.4,-71.1)},frame:{yaw:-50,pitch:40,shift:-4},
+  'haydon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(669.6,-91.7)},when:{actor:'haydon-car',at:p(670.4,-71.1)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Haydon Road roundabout, in the right-hand lane.'}},
   // (At the line: the planting on the island hides the traffic coming round from Arncott Way until there.)
   'brunel-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-398.2,225.5)},when:{actor:'arncott-car',at:p(-414.4,202)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -149,7 +149,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // where the cyclist goes.
       quiet:[{x:-689,z:-47,radius:14},{x:-664,z:-70,radius:22},{x:-716,z:-31,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-670.2,-23.6)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-670.2,-23.6)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-684.2,-39.2)},when:{actor:'rabans-cyclist',at:p(-677.4,-59.6)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-684.2,-39.2)},when:{actor:'rabans-cyclist',at:p(-722.7,-28)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
       },
@@ -214,7 +214,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // where the red car goes.
       quiet:[{x:-241,z:-413,radius:14},{x:-204,z:-401,radius:24},{x:-278,z:-430,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-257.8,-388.8)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-257.8,-388.8)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-246.7,-405.7)},when:{actor:'bicester-van',at:p(-215.2,-406)},frame:{yaw:-50,pitch:34},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-246.7,-405.7)},when:{actor:'bicester-van',at:p(-275.6,-429.5)},frame:{yaw:-10,pitch:36},state:'Still at the give way line.'}
       },
@@ -280,7 +280,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Bicester Road past it.
       quiet:[{x:395,z:-183,radius:18},{x:368,z:-194,radius:18},{x:420,z:-175,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(364.2,-196.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(364.2,-196.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(388.3,-187.5)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(388.3,-187.5)},lights:'red',when:{actor:'bicester-pedestrian',at:p(393.8,-176.8)},frame:{yaw:0,pitch:30},
@@ -350,8 +350,8 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:684,z:-78,radius:24},{x:662,z:-40,radius:20},{x:695,z:-112,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(647.2,-100.2)},frame:{yaw:0,pitch:22},state:'On Bicester Road, the roundabout ahead, in the right-hand lane.'},
-        line:{pause:{kind:'stop',at:p(670.0,-95.3)},when:{actor:'haydon-car',at:p(670.4,-71.1)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(670.0,-95.3)},when:{actor:'haydon-car',at:p(694.4,-109.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(669.6,-91.7)},when:{actor:'haydon-car',at:p(670.4,-71.1)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(669.6,-91.7)},when:{actor:'haydon-car',at:p(694.4,-109.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -32,9 +32,9 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the left, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
   'colindale-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-78.1,305)},lights:'red',when:{actor:'colindale-pedestrian',at:p(-109.4,331.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Colindale Avenue at 30 mph. The crossing\'s lights are red.'}},
+    state:'On Colindale Avenue. The crossing\'s lights are red.'}},
   'hyde-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-600.5,645.9)},lights:'red',when:{actor:'hyde-pedestrian',at:p(-641.2,676.9)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
-    state:'On Colindale Avenue at 30 mph, the lights at The Hyde ahead. They are red.'}},
+    state:'On Colindale Avenue, the lights at The Hyde ahead. They are red.'}},
   // (Waiting in the mouth of the junction: traffic on the way, not the map, sets when the car gets there.)
   'montrose-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1090.1,84.9)},when:{actor:'oncoming-car',at:p(-1110.9,52.9)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting to turn right into Montrose Avenue.'}},
@@ -159,7 +159,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, Colindale Avenue before it and beyond.
       quiet:[{x:-111,z:329,radius:24},{x:-85,z:309,radius:14},{x:-135,z:347,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-78.1,305)},lights:'red',frame:{yaw:0,pitch:24},state:'On Colindale Avenue at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-78.1,305)},lights:'red',frame:{yaw:0,pitch:24},state:'On Colindale Avenue, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-102.7,324.1)},lights:'red',when:{actor:'colindale-pedestrian',at:p(-109.4,331.3)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-102.7,324.1)},when:{actor:'colindale-pedestrian',at:p(-113.7,325.8)},frame:{yaw:0,pitch:30},
@@ -229,7 +229,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Colindale Avenue at the stop line, the junction, and The Hyde both ways.
       quiet:[{x:-645,z:674,radius:18},{x:-690,z:622,radius:22},{x:-625,z:712,radius:24},{x:-615,z:656,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-600.5,645.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Colindale Avenue at 30 mph, the lights at The Hyde ahead.'},
+        approach:{pause:{kind:'moving',at:p(-600.5,645.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Colindale Avenue, the lights at The Hyde ahead.'},
         line:{pause:{kind:'stop',at:p(-626.6,664.6)},lights:'red',when:{actor:'hyde-pedestrian',at:p(-641.2,676.9)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-626.6,664.6)},when:{actor:'hyde-pedestrian',at:p(-645.3,671.2)},frame:{yaw:10,pitch:30},
@@ -301,7 +301,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Burnt Oak Broadway ahead, where the oncoming car comes from, and the mouth of Montrose Avenue.
       quiet:[{x:-1090,z:80,radius:20},{x:-1115,z:48,radius:28},{x:-1075,z:62,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1054,127.5)},frame:{yaw:0,pitch:20},state:'On Burnt Oak Broadway at 30 mph, Montrose Avenue ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-1054,127.5)},frame:{yaw:0,pitch:20},state:'On Burnt Oak Broadway, Montrose Avenue ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-1090.1,84.9)},when:{actor:'oncoming-car',at:p(-1110.9,52.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Montrose Avenue.'},
         clear:{pause:{kind:'stop',at:p(-1090.1,84.9)},when:{actor:'oncoming-car',at:p(-1072.2,100.6)},frame:{yaw:30,pitch:32},
@@ -369,7 +369,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Montrose Avenue behind it, by The Greenway.
       quiet:[{x:-793,z:-127,radius:34},{x:-850,z:-88,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-817.4,-109.9)},frame:{yaw:-15,pitch:28},state:'On Montrose Avenue at 30 mph, past The Greenway.'},
+        approach:{pause:{kind:'moving',at:p(-817.4,-109.9)},frame:{yaw:-15,pitch:28},state:'On Montrose Avenue, past The Greenway.'},
         stopped:{pause:{kind:'stop',at:p(-792.9,-127.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -557,7 +557,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:105,z:194,radius:12},{x:79,z:182,radius:14},{x:57,z:199,radius:12},{x:98,z:224,radius:14},
         {x:557,z:443,radius:20},{x:562,z:400,radius:30},{x:563,z:345,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(119.3,184.8)},frame:{yaw:0,pitch:22},state:'Approaching the Grahame Park Way roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(119.3,184.8)},frame:{yaw:0,pitch:22},state:'Approaching the Grahame Park Way roundabout.'},
         line:{pause:{kind:'stop',at:p(102.7,196)},when:{actor:'ring-car',at:p(80.9,181.2)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(102.7,196)},when:{actor:'ring-car',at:p(96.7,218.3)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },

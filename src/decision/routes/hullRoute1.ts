@@ -336,7 +336,7 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Sutton Road both ways from it, and Leads Road beyond it.
       quiet:[{x:566,z:-360,radius:22},{x:544,z:-369,radius:20},{x:590,z:-370,radius:20},{x:585,z:-378,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(522.6,-316.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Sutton Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(522.6,-316.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Sutton Road lights.'},
         line:{pause:{kind:'stop',at:p(561,-352.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(561,-352.5)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -401,7 +401,7 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Sutton Road past it.
       quiet:[{x:177,z:-482,radius:18},{x:200,z:-474,radius:18},{x:158,z:-488,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(218.8,-467.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(218.8,-467.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(190,-476.3)},lights:'red',when:{actor:'sutton-pedestrian',at:p(176.2,-482.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(190,-476.3)},lights:'red',when:{actor:'sutton-pedestrian',at:p(177.9,-487.9)},frame:{yaw:0,pitch:30},

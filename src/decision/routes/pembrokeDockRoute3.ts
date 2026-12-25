@@ -90,7 +90,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-349,z:-441,radius:22},{x:-380,z:-460,radius:20},{x:-320,z:-433,radius:20},{x:-380,z:-320,radius:24},{x:-410,z:-330,radius:22},{x:-345,z:-311,radius:22},
         {x:-405,z:-184,radius:20},{x:-445,z:-188,radius:30},{x:-360,z:-175,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-399.8,-222.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Melville Terrace at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-399.8,-222.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Melville Terrace.'},
         line:{pause:{kind:'stop',at:p(-405.9,-190.5)},when:{actor:'victoria-car',at:p(-430.9,-187.6)},frame:{yaw:-70,pitch:26},state:'At the end of Melville Terrace.'},
         clear:{pause:{kind:'stop',at:p(-405.9,-190.5)},when:{actor:'victoria-car',at:p(-362.3,-174.6)},frame:{yaw:-20,pitch:26},state:'Still at the end of Melville Terrace.'}
       },
@@ -155,7 +155,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
       // The junction, Ferry Road opposite, where the oncoming car comes from, and Military Road.
       quiet:[{x:-94,z:517,radius:22},{x:-110,z:560,radius:30},{x:-135,z:514,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-92,457.3)},frame:{yaw:0,pitch:20},state:'On Treowen Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-92,457.3)},frame:{yaw:0,pitch:20},state:'On Treowen Road.'},
         centre:{pause:{kind:'stop',at:p(-89.3,509.2)},when:{actor:'oncoming-car',at:p(-110.8,542.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Military Road.'},
         clear:{pause:{kind:'stop',at:p(-89.3,509.2)},when:{actor:'oncoming-car',at:p(-93,481.1)},frame:{yaw:30,pitch:32},
@@ -223,7 +223,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:-445,z:456,radius:34},{x:-395,z:462,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-405.3,463.5)},frame:{yaw:-15,pitch:28},state:'On Military Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-405.3,463.5)},frame:{yaw:-15,pitch:28},state:'On Military Road.'},
         stopped:{pause:{kind:'stop',at:p(-444.6,456.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -335,7 +335,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
       // on the far side.
       quiet:[{x:-573,z:437,radius:22},{x:-580,z:470,radius:28},{x:-590,z:405,radius:26},{x:-540,z:441,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-618.3,424.7)},frame:{yaw:0,pitch:22},state:'On Military Road, approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-618.3,424.7)},frame:{yaw:0,pitch:22},state:'On Military Road, approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-584.2,432.6)},when:{actor:'stranraer-car',at:p(-579.5,461.4)},frame:{yaw:-60,pitch:30},
           state:'At the give way line of the mini-roundabout.'},
         clear:{pause:{kind:'stop',at:p(-584.2,432.6)},when:{actor:'stranraer-car',at:p(-570.4,400.6)},frame:{yaw:-15,pitch:30},
@@ -403,7 +403,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(-93,480.2),
       quiet:[{x:-96,z:517,radius:22},{x:-110,z:560,radius:30},{x:-93,z:480,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-129.2,512.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Military Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-129.2,512.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Military Road.'},
         mouth:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'military-emerge-pedestrian',at:p(-93.0,506.8)},frame:{yaw:10,pitch:30},state:'Waiting to turn left into Treowen Road.'},
         clear:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'military-emerge-pedestrian',at:p(-85.0,505.9)},frame:{yaw:10,pitch:30},state:'Still waiting to turn left into Treowen Road.'}
       },
@@ -473,7 +473,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-106,z:-99,radius:24},{x:-140,z:-110,radius:22},{x:-60,z:-80,radius:20},{x:-73,z:-240,radius:22},{x:-65,z:-280,radius:26},{x:-110,z:-248,radius:22},{x:-144,z:-257,radius:22},{x:-210,z:-273,radius:40},
         {x:-300,z:-297,radius:45},{x:-380,z:-320,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-88,-187.1)},frame:{yaw:0,pitch:22},state:'On Pembroke Street, approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-88,-187.1)},frame:{yaw:0,pitch:22},state:'On Pembroke Street, approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-77.4,-228.6)},when:{actor:'pembroke-car',at:p(-71.1,-257.2)},frame:{yaw:-20,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-77.4,-228.6)},when:{actor:'pembroke-car',at:p(-124.4,-251.1)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
@@ -538,7 +538,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
       // Way.
       quiet:[{x:-349,z:-441,radius:22},{x:-310,z:-430,radius:30},{x:-385,z:-450,radius:24},{x:-340,z:-475,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-359.7,-401.8)},frame:{yaw:0,pitch:22},state:'On Melville Terrace, approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-359.7,-401.8)},frame:{yaw:0,pitch:22},state:'On Melville Terrace, approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-352.8,-430.9)},when:{actor:'meyrick-car',at:p(-325.4,-434.2)},frame:{yaw:-60,pitch:30},
           state:'At the give way line of the mini-roundabout.'},
         clear:{pause:{kind:'stop',at:p(-352.8,-430.9)},when:{actor:'meyrick-car',at:p(-382.8,-448)},frame:{yaw:-15,pitch:30},
