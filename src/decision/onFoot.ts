@@ -75,6 +75,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'folkestone-1/cheriton-crossing/approach',
   'gillingham-1/sovereign-lights/approach',
   'gillingham-2/london-road-lights/approach',
+  'gillingham-3/bowaters-back/approach',
   'glasgow-baillieston-2/parkway-court-right/approach',
   'glasgow-shieldhall-1/langlands-zebra/approach',
   'grantham-somerby-2/bridge-end-zebra/approach',
@@ -90,6 +91,7 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
   'hastings-ore-1/ridge-zebra/approach',
   'heckmondwike-1/westgate-crossing/approach',
   'heysham-1/trumacar-roundabout/approach',
+  'hinckley-1/rugby-crossing/approach',
   'huddersfield-1/fartown-lights/approach',
   'huddersfield-2/wiggan-turn/approach',
   'hull-2/reservoir-left/approach',
@@ -202,7 +204,6 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
 export const NOT_YET_IN_ROAD:ReadonlySet<string>=new Set([
   'atherton-manchester-2/test-centre-turn/approach',
   'brentwood-1/leave-test-centre/footway',
-  'brentwood-2/test-centre-entry/approach',
   'chadderton-2/eaves-crossing/approach',
   'colchester-2/leave-test-centre/line',
   'wood-green-london-2/lordship-lights/approach'
