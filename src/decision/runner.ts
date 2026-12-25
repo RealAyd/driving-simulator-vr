@@ -323,6 +323,9 @@ const OWN_LINE=/^(lights|giving way|junction busy)$/;
 const SAYS_NOBODY=/\b(?:no one|nobody|no-one)(?: else)? (?:was |is )?(?:waiting|there|about|using|in\b|on\b|to give way)|nothing else was in it|road (?:was|is) (?:clear|empty)|\b(?:empty|deserted)\b/i;
 /** Off a way: this far to the side of it (metres, middle to line). */
 const LINE_BESIDE=2.8;
+/** In the next lane at the car's own lights: no further ahead or behind than this, nor to the side (metres, middle to middle), facing its
+ * way within this (cosine), and stood or only just moving off (m/s). */
+const ABREAST=5,NEXT_LANE=5,SAME_FACING=.9,MOVING_OFF=1;
 /** Longest wait at a line for those about to come across the car's way (seconds): kept back until now, they come one behind another
  * (Aylesbury 2, Thame Road: for 9 s), and after CLEARING the next was at the car's nose. */
 const ACROSS_WAIT=25;
@@ -1006,17 +1009,23 @@ export class DecisionRunner{
   /**
    * Everyday traffic standing at its own red light or give way line, or in a queue behind one that does, as the learner sees at any
    * junction: it is not coming, and no question waits for it. Only off the way of the car and of whoever the question is about, and
-   * not where the question's words say that nobody is there.
+   * not where the question's words say that nobody is there. (One in the next lane at the car's own lights waits as the car does:
+   * "no one else was waiting" is not said of it, and it moves off with them. Hinckley 1, the Rugby Road crossing.)
    */
   atOwnLine(id:string):boolean{
     const all=this.scene.traffic?.()??[],q=all.find(x=>x.id===id),c=this.route.challenges[this.challenge],stage=c?.stages.find(x=>x.id===this.stage),place=c?.place[this.stage];
-    if(!q||!c||!stage||!place||Math.abs(q.speed)>=.3)return false;
-    const queue=this.queueOf(id).map(x=>all.find(y=>y.id===x)!);
-    if(!OWN_LINE.test(queue.at(-1)!.why??'')||queue.some(x=>Math.abs(x.speed)>=.3))return false;
-    if(SAYS_NOBODY.test([stage.explain,place.state,...stage.rules.map(r=>r.fault?.message??'')].join(' ')))return false;
+    if(!q||!c||!stage||!place)return false;
+    const queue=this.queueOf(id).map(x=>all.find(y=>y.id===x)!),beside=!!c.lights&&this.besideAtLights(q);
+    if(!beside&&(!OWN_LINE.test(queue.at(-1)!.why??'')||queue.some(x=>Math.abs(x.speed)>=.3)))return false;
+    if(!beside&&SAYS_NOBODY.test([stage.explain,place.state,...stage.rules.map(r=>r.fault?.message??'')].join(' ')))return false;
     const s=this.carS(),near=(way:readonly Vec2[])=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LINE_BESIDE+Math.max(0,(q.halfLength??HALF_LENGTH)-HALF_LENGTH));
     if(near(samples(this.path,s,s+SUBJECT_AHEAD)))return false;
     return !c.stages.some(x=>{const w=c.place[x.id]?.when,a=w&&this.scene.actor(w.actor);return !!w&&!!a&&a.present!==false&&near(samples(a.path,a.travelled,this.actorAt(w.actor,w.at)+GONE_PAST))});
+  }
+  /** Whether one stands in the next lane to the car, stopped itself, facing its way. */
+  private besideAtLights(q:{x:number;z:number;heading:number;speed:number}):boolean{
+    const car=this.scene.car(),dx=q.x-car.x,dz=q.z-car.z,fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
+    return car.speed<.05&&Math.abs(q.speed)<MOVING_OFF&&Math.cos(q.heading-car.heading)>SAME_FACING&&Math.abs(dx*fx+dz*fz)<ABREAST&&Math.abs(dx*fz-dz*fx)<NEXT_LANE;
   }
   /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it), that will clear: not
    * one waiting on one of the route's own road users (queued behind one standing where the moment shows it, it goes
