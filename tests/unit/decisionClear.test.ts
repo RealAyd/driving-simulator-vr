@@ -48,7 +48,13 @@ const GONE_OFF=/\bhad (?:gone (?!by\b|across\b|ahead\b|on ahead\b|\.|and\b|clear
         for(const q of st.safe==='go'?p.traffic:[]){
           const dx=q.x-p.car.position.x,dz=q.z-p.car.position.z,qx=Math.sin(q.heading),qz=-Math.cos(q.heading);
           if(q.speed<1||dx*fx+dz*fz<-2||qx*fx+qz*fz>.7)continue;
-          for(let t=0;t<=COMING;t+=.25)if(ahead.some(a=>Math.hypot(a.x-q.x-qx*q.speed*t,a.z-q.z-qz*q.speed*t)<1.8)){coming.push(`${q.id} ${t.toFixed(1)} s`);break}
+          for(let t=0;t<=COMING;t+=.25){
+            const at={x:q.x+qx*q.speed*t,z:q.z+qz*q.speed*t},k=ahead.findIndex(a=>Math.hypot(a.x-at.x,a.z-at.z)<1.8),b=ahead[Math.min(k+1,ahead.length-1)],a=ahead[Math.max(0,Math.min(k,ahead.length-2))];
+            // (Not one in the car's way already and going along it.)
+            if(k<0||!a||!b)continue;
+            if((b.x-a.x)*qx+(b.z-a.z)*qz<.8*Math.hypot(b.x-a.x,b.z-a.z))coming.push(`${q.id} ${t.toFixed(1)} s, ${k} m on`);
+            break;
+          }
         }
       }
       const early=st.safe==='go'&&w&&who&&GONE_OFF.test(st.explain)&&p.user?+p.user.left.toFixed(1):0;
