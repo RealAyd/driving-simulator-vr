@@ -99,13 +99,13 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The white car was coming along B9001 towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The white car was coming along the B9001 towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the white car coming along B9001 towards you has priority over you turning right.'
+          explain:'Wait: the white car coming along the B9001 towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -319,7 +319,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Blackhall Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-180.4,1084.3),
+      instructAt:p(-213.8,1078.1),
       starts:[{actor:'cyclist',at:p(-180.4,1084.3),delay:0}],
       endAt:p(-135.0,1091.9),
       selfCancel:false,

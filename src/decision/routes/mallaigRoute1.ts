@@ -45,7 +45,7 @@ export const MALLAIG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Mallaig: East Bay and the harbour: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:206.4,z:-182.1,headingDeg:25},
   through:pts([[213.8,-193],[164.3,-60.1],[141.2,291.3],[-118.7,325.5],[-262.3,142.2],[-292.8,84.9],[-274.9,55.1],[-245.7,88.7],[-262.3,142.2],[-118.7,325.5],[141.2,291.3],[164.3,-60.1],[207.8,-181],[292.6,-60.8]]),
-  shifts:[{from:p(163.9,-9.2),to:p(165.2,15.7),left:0.5}],
+  shifts:[{from:p(163.9,-9.2),to:p(165.2,15.7),left:0.5},{from:p(-262.6,97.3),to:p(-275.2,103.9),left:1.3}],
   actors:[
     {id:'east-bay-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(EAST_BAY_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'stubbington-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-806.5,748.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Daedalus Drive. They are red.'}},
-  'stubbington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-799.0,-798.5)},when:{actor:'stubbington-roundabout-car',at:p(-773.9,-793.9)},frame:{yaw:-60,pitch:40,shift:2},
+  'stubbington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-799.5,-796.3)},when:{actor:'stubbington-roundabout-car',at:p(-773.9,-793.9)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
   'gosport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-301.1,-454.1)},lights:'red',when:{actor:'gosport-crossing-pedestrian',at:p(-252.1,-450.3)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Gosport Road, the crossing just ahead.'}},
@@ -236,8 +236,8 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-784,z:-808,radius:16},{x:-802,z:-781,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-806.2,-771.7)},frame:{yaw:0,pitch:22},state:'On Stubbington Lane, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-799.0,-798.5)},when:{actor:'stubbington-roundabout-car',at:p(-773.9,-793.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-799.0,-798.5)},when:{actor:'stubbington-roundabout-car',at:p(-788.2,-820.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-799.5,-796.3)},when:{actor:'stubbington-roundabout-car',at:p(-773.9,-793.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-799.5,-796.3)},when:{actor:'stubbington-roundabout-car',at:p(-788.2,-820.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

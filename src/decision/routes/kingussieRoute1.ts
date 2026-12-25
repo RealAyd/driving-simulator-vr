@@ -254,7 +254,7 @@ export const KINGUSSIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'High Street, left at the lights on to Ardbroilach Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-51.9,-59.9),
+      instructAt:p(-70.2,-51.8),
       starts:[],
       lights:p(-8.3,-78.9),
       endAt:p(-3.3,-109.7),

@@ -183,7 +183,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Loose Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(234.9,49.5),
+      instructAt:p(243.2,80.5),
       starts:[{actor:'cyclist',at:p(234.9,49.5),delay:0}],
       endAt:p(224.7,10.9),
       selfCancel:false,
@@ -292,7 +292,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(-30.6,-76.0),
       starts:[{actor:'sheals-pedestrian',at:p(-30.6,-76.0),delay:0}],
-      endAt:p(-81.0,-183.7),
+      endAt:p(-81.0,-168.7),
       quiet:[{x:-81,z:-147,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-69.0,-111.5)},when:{actor:'sheals-pedestrian',at:p(-82.8,-146.7)},frame:{yaw:0,pitch:28},
@@ -340,7 +340,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(72.7,-261.8),
       starts:[{actor:'tovil-pedestrian',at:p(72.7,-261.8),delay:0}],
-      endAt:p(145.4,-260.9),
+      endAt:p(132.1,-277.8),
       quiet:[{x:120,z:-276,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(83.4,-267.2)},when:{actor:'tovil-pedestrian',at:p(120.6,-271.2)},frame:{yaw:0,pitch:28},

@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Rathad na Seann Sgoile, at the edge of the A87.'}},
   'main-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-324.1,-137.7)},lights:'red',when:{actor:'main-crossing-pedestrian',at:p(-359.2,-166.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On the A87, the crossing just ahead.'}},
-  'elgol-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-241.1,-65.3)},when:{actor:'elgol-right-car',at:p(-193.1,-31.9)},frame:{yaw:-10,pitch:40,shift:-4},
+  'elgol-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-226.7,-54.6)},when:{actor:'elgol-right-car',at:p(-193.1,-31.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into the B8083.'}},
   'main-return-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-135.2,1.9)},when:{actor:'main-return-right-car',at:p(-102.2,5.3)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of Rathad a\' Ghlinne, at the edge of the A87.'}},
@@ -47,7 +47,7 @@ export const ISLE_OF_SKYE_BROADFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBe
   briefing:'Broadford: Main Road and Ford Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:782,z:290,headingDeg:185},
   through:pts([[700,345],[413,144],[0,22],[-330,-150],[-425,-222],[-442,-201],[-408,-185],[-360,-160],[-260,-77],[-330,42],[-230,101],[-141,60],[0,22],[413,144],[700,345],[782,290]]),
-  shifts:[{from:p(-336.8,0.0),to:p(-340.6,5.3),left:-0.4},{from:p(233.3,74.7),to:p(208.9,69.5),left:0.5}],
+  shifts:[{from:p(-336.8,0.0),to:p(-340.6,5.3),left:-0.4},{from:p(233.3,74.7),to:p(208.9,69.5),left:0.5},{from:p(-230.2,-56.6),to:p(-227.9,-54.7),left:0.6}],
   actors:[
     {id:'main-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MAIN_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -307,9 +307,9 @@ export const ISLE_OF_SKYE_BROADFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       quiet:[{x:-241,z:-65,radius:14},{x:-193,z:-32,radius:22},{x:-285,z:-102,radius:16},{x:-240,z:-32,radius:50},{x:-310,z:-8,radius:50},{x:-328,z:-144,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-260.2,-79.7)},frame:{yaw:0,pitch:20},state:'On the A87.'},
-        centre:{pause:{kind:'stop',at:p(-241.1,-65.3)},when:{actor:'elgol-right-car',at:p(-193.1,-31.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-226.7,-54.6)},when:{actor:'elgol-right-car',at:p(-193.1,-31.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the B8083.'},
-        clear:{pause:{kind:'stop',at:p(-241.1,-65.3)},when:{actor:'elgol-right-car',at:p(-260.0,-74.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-226.7,-54.6)},when:{actor:'elgol-right-car',at:p(-241.5,-61.3)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -392,15 +392,15 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Queen Street from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Wigtown Road from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Queen Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The red car coming along Wigtown Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Queen Street from the right was close.'
+          explain:'Give way: the red car coming along Wigtown Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -428,7 +428,7 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       instructAt:p(-52.0,-550.2),
       starts:[{actor:'victoria-crossing-pedestrian',at:p(-52.0,-550.2),delay:0}],
       lights:p(-59.11,-620.17),
-      endAt:p(-56.8,-642.8),
+      endAt:p(-61.0,-628.6),
       quiet:[{x:-59,z:-620,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-54.4,-575.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On Victoria Street, the crossing ahead.'},
@@ -520,15 +520,15 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Albert Street from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Victoria Street from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
-              message:'The black car coming along Albert Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The black car coming along Victoria Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the black car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the black car coming along Albert Street from the right was close.'
+          explain:'Give way: the black car coming along Victoria Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

@@ -47,7 +47,7 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Heysham route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-175,z:367,headingDeg:288},
   through:pts([[-300,330],[-352,317],[-395,350],[-398,405],[-420,455],[-380,533],[-294,520],[-57,514],[60,521],[202,535],[255,499],[279,350],[292,37],[320,-205],[300,-280],[213,-168],[190,-73],[72,-53],[-116,-34],[-189,-61],[-274,-24],[-370,40],[-374,95],[-366,178],[-312,266],[-315,298],[-260,338]]),
-  shifts:[{from:p(327.6,-280.7),to:p(322.5,-285.8),left:-0.5},{from:p(-207.9,-48.9),to:p(-229.6,-36.5),left:0.5}],
+  shifts:[{from:p(327.6,-280.7),to:p(322.5,-285.8),left:-0.5},{from:p(-207.9,-48.9),to:p(-229.6,-36.5),left:0.5},{from:p(-390.5,520.3),to:p(-379.9,537.2),left:1.3}],
   actors:[
     {id:'rothesay-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROTHESAY_PEDESTRIAN)},
     {id:'trumacar-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(TRUMACAR_ROUNDABOUT_CAR)},

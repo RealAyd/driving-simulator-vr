@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Rugby Road, the crossing just ahead.'}},
   'sketchley-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(133.3,398.4)},when:{actor:'sketchley-mini-car',at:p(120.0,416.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'pyeharps-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(586.6,346.5)},when:{actor:'pyeharps-right-car',at:p(641.2,362.9)},frame:{yaw:-10,pitch:40,shift:-4},
+  'pyeharps-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(605.1,351.4)},when:{actor:'pyeharps-right-car',at:p(641.2,362.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Pyeharps Road.'}},
   'pyeharps-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(681.2,617.9)},when:{actor:'pyeharps-emerge-car',at:p(660.1,642.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Pyeharps Road, at the edge of Coventry Road.'}},
@@ -252,12 +252,12 @@ export const HINCKLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(516.6,332.1),
       starts:[{actor:'pyeharps-right-car',at:p(516.6,332.1),delay:0}],
       endAt:p(607.0,383.8),
-      quiet:[{x:587,z:347,radius:14},{x:641,z:363,radius:22},{x:517,z:332,radius:16}],
+      quiet:[{x:605,z:351,radius:14},{x:641,z:363,radius:22},{x:517,z:332,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(563.2,341.3)},frame:{yaw:0,pitch:20},state:'On Sketchley Road.'},
-        centre:{pause:{kind:'stop',at:p(586.6,346.5)},when:{actor:'pyeharps-right-car',at:p(641.2,362.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(605.1,351.4)},when:{actor:'pyeharps-right-car',at:p(641.2,362.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Pyeharps Road.'},
-        clear:{pause:{kind:'stop',at:p(586.6,346.5)},when:{actor:'pyeharps-right-car',at:p(565.4,344.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(605.1,351.4)},when:{actor:'pyeharps-right-car',at:p(588.8,350.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -483,7 +483,7 @@ export const HINCKLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Rugby Road, right at the lights on to Brookside',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-158.2,-269.3),
+      instructAt:p(-147.1,-231.9),
       starts:[],
       lights:p(-175.7,-329.0),
       endAt:p(-146.4,-349.8),

@@ -44,7 +44,7 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   through:pts([[-120,315],[-212,255],[-172,50],[-250,-150],[-345,-212],[-200,-198],[-12,-273],[50,-286],[150,-203],[150,0],[33,246]]),
   // (At the lights the way down Brunel Road narrows to one lane past a lamp column on its left: kept to the middle of
   // that lane, clear of the island on its right. And pulled in to the kerb to stop.)
-  shifts:[{from:p(2.8,311.6),to:p(-3.3,328.4),left:0.8},{from:p(111.9,80.4),to:p(101.5,103.2),left:.5}],
+  shifts:[{from:p(2.8,311.6),to:p(-3.3,328.4),left:0.8},{from:p(111.9,80.4),to:p(101.5,103.2),left:.5},{from:p(170.8,-200.4),to:p(185.3,-199.9),left:1.3}],
   actors:[
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ZEBRA_PEDESTRIAN)},
     {id:'queen-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(QUEEN_CAR)},
@@ -224,13 +224,13 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming red car',
-              message:'The red car was coming along Queen Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The red car was coming towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the red car coming along Queen Street towards you has priority over you turning right.'
+          explain:'Wait: the red car coming towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

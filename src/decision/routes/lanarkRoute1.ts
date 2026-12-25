@@ -49,7 +49,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Lanark: Hyndford Road and St Leonard Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:1091.7,z:651.8,headingDeg:133},
   through:pts([[912,561],[332,201],[-265,-107],[-796,-285],[-1100,-442],[-1007,-530],[-813,-597],[-681,-706],[-660,-660],[-746,-552],[-790,-515],[-656,-342],[-441,-183],[200,128],[912,561],[1172,688],[1042,773]]),
-  shifts:[{from:p(1093.1,653.2),to:p(1108.4,669.0),left:0.3},{from:p(1141.5,710.3),to:p(1146.5,713.4),left:-0.35},{from:p(-1166.7,-513.3),to:p(-1163.4,-522.5),left:0.9},{from:p(249.1,156.6),to:p(227.0,144.9),left:0.5}],
+  shifts:[{from:p(1093.1,653.2),to:p(1108.4,669.0),left:0.3},{from:p(1141.5,710.3),to:p(1146.5,713.4),left:-0.35},{from:p(-1166.7,-513.3),to:p(-1163.4,-522.5),left:0.9},{from:p(238.4,151.2),to:p(216.7,138.8),left:0.5},{from:p(1170.0,691.4),to:p(1174.9,672.2),left:1.1},{from:p(1150.2,647.5),to:p(1161.6,651.1),left:1.3},{from:p(-582.9,-216.7),to:p(-596.0,-224.2),left:0.9}],
   actors:[
     {id:'acorn-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ACORN_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -130,12 +130,12 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(288.4,178.4),
       starts:[{actor:'cyclist',at:p(288.4,178.4),delay:0}],
-      endAt:p(227.0,144.9),
+      endAt:p(216.7,138.8),
       selfCancel:false,
-      quiet:[{x:227,z:145,radius:36}],
+      quiet:[{x:217,z:139,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(249.1,156.6)},frame:{yaw:-15,pitch:28},state:'On Hyndford Road.'},
-        stopped:{pause:{kind:'stop',at:p(227.0,144.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(238.4,151.2)},frame:{yaw:-15,pitch:28},state:'On Hyndford Road.'},
+        stopped:{pause:{kind:'stop',at:p(216.7,138.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -184,15 +184,15 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Hyndford Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(227.0,144.9),
+      instructAt:p(216.7,138.8),
       starts:[{actor:'cyclist',at:p(288.4,178.4),delay:0}],
-      endAt:p(196.6,127.6),
+      endAt:p(186.0,122.0),
       quietUntil:p(161.2,108.9),
-      quiet:[{x:227,z:145,radius:42}],
+      quiet:[{x:217,z:139,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(227.0,144.9)},when:{actor:'cyclist',at:p(246.1,153.6)},frame:{yaw:-155,pitch:28},
+        check:{pause:{kind:'stop',at:p(216.7,138.8)},when:{actor:'cyclist',at:p(236.0,147.2)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(227.0,144.9)},when:{actor:'cyclist',at:p(196.7,127.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(216.7,138.8)},when:{actor:'cyclist',at:p(186.1,122.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -232,8 +232,9 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'ladyacre-roundabout',
-      title:'Roundabout, ahead (first exit)',
-      where:'Hyndford Road at the Ladyacre Road roundabout, ahead on to Hyndford Road',
+      turn:'left',
+      title:'Roundabout, turn left (first exit)',
+      where:'Hyndford Road at the Ladyacre Road roundabout, left on to Hyndford Road',
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(-509.2,-198.0),
       starts:[{actor:'ladyacre-roundabout-car',at:p(-509.2,-198.0),delay:0}],
@@ -247,20 +248,17 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left on the approach: you are taking the first exit.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -308,7 +306,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-1129.4,-523.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On High Street, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-1093.4,-522.7)},lights:'red',when:{actor:'high-street-crossing-pedestrian',at:p(-1084.2,-524.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-1093.4,-522.7)},lights:'red',when:{actor:'high-street-crossing-pedestrian',at:p(-1083.7,-516.9)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-1093.4,-522.7)},lights:'red',when:{actor:'high-street-crossing-pedestrian',at:p(-1083.4,-513.6)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -362,7 +360,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'woodstock-zebra',
       title:'Zebra crossing',
       where:'Woodstock Road, the zebra crossing',
-      instruction:'Follow the road ahead, please.',
+      instruction:'At the end of the road, turn left, please.',
       instructAt:p(-734.5,-570.4),
       starts:[{actor:'woodstock-zebra-pedestrian',at:p(-734.5,-570.4),delay:0}],
       endAt:p(-788.8,-501.1),

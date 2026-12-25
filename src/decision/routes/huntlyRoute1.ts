@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,DEPOT_PEDESTRIAN,KING_LEFT_CAR,KING_PEDESTRIAN,MARKET_RIGHT_CAR,SCOTT_RIGHT_CAR,STEVEN_RIGHT_CAR} from './huntlyRoute1Paths';
+import {CYCLIST,DEPOT_PEDESTRIAN,KING_LEFT_PEDESTRIAN,KING_PEDESTRIAN,MARKET_RIGHT_CAR,SCOTT_RIGHT_CAR,STEVEN_RIGHT_CAR} from './huntlyRoute1Paths';
 
 /**
  * Huntly, George V Avenue and King Street: eight challenges on a loop from the test centre at the fire station on Depot Road: right on to George V Avenue, right into Steven Road across oncoming traffic, pulling up and moving off, a pedestrian stepping out on Depot Road, left on to Deveron Road, right on to King Street, and a second pedestrian. Chosen from the map and the published evidence (content/packs/huntly/ROUTES.md). Scene huntly-route-1
@@ -32,8 +32,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Market Street, at the edge of George V Avenue.'}},
   'steven-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(52.0,283.4)},when:{actor:'steven-right-car',at:p(24.0,310.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Steven Road.'}},
-  'king-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(285.6,-398.4)},when:{actor:'king-left-car',at:p(313.5,-391.3)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of King Street, at the edge of Deveron Road.'}},
+  'king-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(285.6,-398.4)},when:{actor:'king-left-pedestrian',at:p(277.5,-413.4)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+    state:'Waiting to turn left into Deveron Road.'}},
   'scott-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(231.3,-301.7)},when:{actor:'scott-right-car',at:p(222.3,-268.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Scott Drive, at the edge of King Street.'}}
 };
@@ -51,7 +51,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'steven-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(STEVEN_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'depot-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(DEPOT_PEDESTRIAN)},
-    {id:'king-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(KING_LEFT_CAR)},
+    {id:'king-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(KING_LEFT_PEDESTRIAN)},
     {id:'scott-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(SCOTT_RIGHT_CAR)},
     {id:'king-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(KING_PEDESTRIAN)}
   ],
@@ -61,7 +61,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Emerging, right turn',
       where:'Leaving the test centre: the end of Market Street, right on to George V Avenue',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(119.4,30.6),
       starts:[{actor:'market-right-car',at:p(119.4,30.6),delay:0}],
       endAt:p(198.1,119.5),
@@ -341,18 +341,20 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'king-left',
       turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of King Street, left on to Deveron Road',
-      instruction:'At the end of the road, turn left, please.',
+      title:'Left turn, someone crossing the side road',
+      where:'King Street, left into Deveron Road',
+      instruction:'Take the next road on the left, please.',
       instructAt:p(238.0,-300.9),
-      starts:[{actor:'king-left-car',at:p(238.0,-300.9),delay:0}],
+      starts:[{actor:'king-left-pedestrian',at:p(238.0,-300.9),delay:0}],
       endAt:p(244.1,-428.3),
       quietUntil:p(38.9,-478.8),
-      quiet:[{x:286,z:-398,radius:18},{x:314,z:-391,radius:14},{x:57,z:-519,radius:42}],
+      quiet:[{x:286,z:-398,radius:18},{x:277,z:-413,radius:20},{x:314,z:-391,radius:14},{x:57,z:-519,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(277.3,-382.4)},frame:{yaw:0,pitch:22},state:'On King Street, Deveron Road ahead.'},
-        line:{pause:{kind:'stop',at:p(285.6,-398.4)},when:{actor:'king-left-car',at:p(313.5,-391.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(285.6,-398.4)},when:{actor:'king-left-car',at:p(263.1,-418.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(277.3,-382.4)},frame:{yaw:0,pitch:22},state:'On King Street, Deveron Road ahead on the left.'},
+        mouth:{pause:{kind:'stop',at:p(285.6,-398.4)},when:{actor:'king-left-pedestrian',at:p(277.5,-413.4)},frame:{yaw:10,pitch:30},
+          state:'Waiting to turn left into Deveron Road.'},
+        clear:{pause:{kind:'stop',at:p(285.6,-398.4)},when:{actor:'king-left-pedestrian',at:p(274.8,-408.3)},frame:{yaw:10,pitch:30},
+          state:'Still waiting to turn left.'}
       },
       stages:[
         {
@@ -362,44 +364,41 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Deveron Road know where you are going.'}},
+              message:'Signal left in good time for Deveron Road.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Deveron Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Deveron Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing the end of Deveron Road. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Deveron Road from the right was close.'
+          explain:'Wait: the pedestrian was crossing the end of Deveron Road, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior','look-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and Deveron Road was clear: this was the time to go.'}}
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Deveron Road',
+              message:'Before you turn, look into Deveron Road again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Deveron Road was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-left','mirror-left','go'],['mirror-left','look-left','go'],['look-right','look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by.'
+          explain:'Look into Deveron Road again and check the left mirror, then go: the pedestrian was across.'
         }
       ]
     },
@@ -408,8 +407,8 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Emerging, right turn',
       where:'The end of Scott Drive, right on to King Street',
-      instruction:'At the end of the road, turn right, please.',
-      instructAt:p(140.0,-353.2),
+      instruction:'At the crossroads, turn right, please.',
+      instructAt:p(152.8,-341.0),
       starts:[{actor:'scott-right-car',at:p(140.0,-353.2),delay:0}],
       endAt:p(217.0,-252.8),
       quiet:[{x:231,z:-302,radius:18},{x:222,z:-268,radius:14},{x:62,z:-392,radius:42},{x:141,z:-346,radius:42}],

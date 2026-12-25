@@ -188,7 +188,7 @@ export const NEWPORT_GWENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Pulling up on the left',
       where:'Corporation Road, past Oxwich Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(135.3,-116.5),
+      instructAt:p(134.2,-100.5),
       starts:[{actor:'cyclist',at:p(135.3,-116.5),delay:0}],
       endAt:p(139.2,-166.3),
       selfCancel:false,
