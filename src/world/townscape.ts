@@ -2,6 +2,7 @@ import {headingFromDirection,type Block,type Building,type Location,type Vec2} f
 import type {Palette,StreetLayout,Tree} from './streetscape';
 import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
+import {boxesMeet,standsOn} from './parkedCars';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
 import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
@@ -588,6 +589,7 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
   }
   spaces.sort((a,b)=>a.turn-b.turn);
   const models=kerbCarModels(),count=new Map<string,number>();
+  const standing:KerbFootprint[]=out.cars.map(standsOn);
   for(const [i,s] of spaces.entries()){
     const key=`${Math.floor(s.x/SQUARE)},${Math.floor(s.z/SQUARE)}`,here=count.get(key)??0;
     if(here>=CARS_A_SQUARE)continue;
@@ -596,6 +598,10 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
     // (Its corners too: a space mapped up to a wall is no place for a long car.)
     const f={x:Math.sin(heading)*size.length/2,z:-Math.cos(heading)*size.length/2},r={x:-f.z*size.width/size.length,z:f.x*size.width/size.length};
     if([-1,0,1].some(i=>[-1,1].some(j=>inBuilding({x:s.x+f.x*j+r.x*i,z:s.z+f.z*j+r.z*i},0))))continue;
+    // (Nor where another stands: two car parks mapped over one another, a row of spaces across a yard's. Northallerton 1.)
+    const box={x:s.x,z:s.z,heading,halfWidth:size.width/2,halfLength:size.length/2};
+    if(standing.some(o=>Math.hypot(o.x-box.x,o.z-box.z)<7&&boxesMeet(o,box)))continue;
+    standing.push(box);
     out.cars.push({id:`park-car-${i}`,model,colour:PARKED_CAR_COLOURS[(h>>>5)%PARKED_CAR_COLOURS.length]!,x:s.x,z:s.z,heading,y:-.004});
     out.colliders.push({id:`park-car-${i}`,kind:'parked-vehicle',position:{x:s.x,z:s.z},headingDeg:heading*180/Math.PI,size:{width:size.width*.9,depth:size.length,height:size.height},occludes:true,shape:'box'});
   }

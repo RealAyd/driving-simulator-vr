@@ -7,6 +7,7 @@ import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import type {Subject} from './framing';
+import {colourOf,type ColourName} from '../actors/colourNames';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
 import type {RingLanes} from '../world/roundaboutLanes';
@@ -999,6 +1000,13 @@ export class DecisionRunner{
     // stream of it crossing in front of the car standing at the line.)
     if(this.ending)return [...this.nextJunctions(),...this.streamClear(),...this.wayAhead()];
     return [...this.inHand().flatMap(c=>c.quiet),...this.nextJunctions(),...this.wayOut()];
+  }
+
+  /** The colours the car's next decisions name a road user by: of the challenges in hand and the one to come. */
+  named():readonly ColourName[]{
+    if(this.phase==='finished'||this.ending)return [];
+    const next=this.route.challenges[this.challenge],asked=new Set([...(next?[next]:[]),...this.inHand()].flatMap(c=>c.starts.map(st=>st.actor)));
+    return this.route.actors.filter(a=>asked.has(a.id)&&(a.kind??'car')==='car').map(a=>colourOf(a.name)).filter(n=>n!==null);
   }
 
   /**

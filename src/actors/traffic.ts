@@ -9,6 +9,7 @@ import {junctionMouths} from '../world/junctionControls';
 import {drivingView} from '../world/roundabouts';
 import {passingRoads} from '../world/passingRoads';
 import {roadHalfWidth} from '../world/roadGeometry';
+import type {ColourName} from './colourNames';
 import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
 import {zebraLines,type ZebraLine} from './zebras';
 import {headingFromDirection,type Location,type Pose,type Road,type Seconds,type SimModule,type Vec2} from '../contracts';
@@ -203,7 +204,10 @@ const singleTrack=(road:Road)=>!road.oneway&&road.lanes.count===1;
 /** Cyclists' jerseys (bright, as most are). */
 const JERSEYS=['#f97316','#0ea5e9','#facc15','#22c55e','#e11d48','#a855f7'];
 // (No white, silver or pale grey: under the daylight they read as unpainted.)
-const COLOURS=['#1f2a44','#6b4226','#7a1e1e','#2e3a2f','#4d5f73','#3f444b','#24476b','#1f4a47','#cc5a14','#14161a'];
+const COLOURS=['#1f2a44','#6b4226','#7a1e1e','#2e3a2f','#4d5f73','#3f444b','#24476b','#1f4a47','#cc5a14','#14161a'] as const;
+/** What each could be taken for, called by its colour from a car's seat. */
+const TAKEN_FOR:Record<typeof COLOURS[number],readonly ColourName[]>={'#1f2a44':['blue','black'],'#6b4226':['brown'],'#7a1e1e':['red'],'#2e3a2f':['green','black'],
+  '#4d5f73':['grey','silver','blue'],'#3f444b':['grey','black'],'#24476b':['blue'],'#1f4a47':['green'],'#cc5a14':['orange','red'],'#14161a':['black']};
 const mph=(v:number)=>v/2.237;
 /** How far each way from where the lane in and the lane out meet a turn is begun and ended (metres): the widest its wheels
  * have room for. */
@@ -351,6 +355,8 @@ export interface TrafficOptions{
   /** Coming out of a side road, slowing in good time for the give way or STOP line and waiting with the nose short of
    * the main road's edge (a decision test, where every junction is looked at closely). */
   careful?:boolean;
+  /** The colours a decision names a car by now ("the red car"): everyday cars take others, so that there is one such car. */
+  named?:()=>readonly ColourName[];
   /** Roads kept to the learner (ids): a decision test's start road, the test centre's own. */
   offLimits?:ReadonlySet<string>;
   /** Other road users on the roads (a scenario's own): followed, or waited for when across the way, as traffic is. */
@@ -1113,6 +1119,7 @@ export class Traffic implements SimModule{
     this.learnerOnAge+=dt;
     if(this.learnerOnAge<.5)return;
     this.learnerOnAge=0;
+    this.repaint(learner);
     const lp=learner.pose.position,fx=Math.sin(learner.pose.heading),fz=-Math.cos(learner.pose.heading);
     let best:{road:Road;dir:1|-1;distance:number}|null=null;
     for(const road of this.location.roads){
@@ -1134,6 +1141,18 @@ export class Traffic implements SimModule{
     if(!r.id.startsWith('service-'))return false;
     const ends=[r.centreline[0]!,r.centreline.at(-1)!];
     return !this.minis.some(m=>ends.some(e=>joinsJunction(m,e,3)));
+  }
+
+  /** Everyday cars the learner cannot see take a colour that no decision in hand names a car by. */
+  private repaint(learner:{pose:Pose}):void{
+    const named=this.options.named?.()??[];
+    if(!named.length)return;
+    for(const [i,{car}] of this.drivers.entries()){
+      if(car.kind!=='car'||car.visible&&this.seen(car.pose.position,learner))continue;
+      if(!TAKEN_FOR[car.colour as typeof COLOURS[number]]?.some(n=>named.includes(n)))continue;
+      const free=COLOURS.filter(c=>!TAKEN_FOR[c].some(n=>named.includes(n)));
+      if(free.length)car.colour=free[i%free.length]!;
+    }
   }
 
   private spawn(d:Driver|null,i:number):Driver{
