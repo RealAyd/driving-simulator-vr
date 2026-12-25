@@ -77,7 +77,7 @@ export interface RunnerScene{
   waveOn?(id:string):void;
   /** Takes a background road user off the road (it comes back elsewhere): the last resort when it and the car are
    * stuck face to face with no way past. */
-  retire?(id:string,inView?:boolean):void;
+  retire?(id:string,inView?:boolean,by?:string):void;
   /** The junctions on the place's roads (mini-roundabouts and roundabouts, as discs; a roundabout with its lanes). */
   junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
   /** Traffic lights (each stop line's lane, the heading it stops and its aspect): the car stops at red, and at amber
@@ -954,7 +954,7 @@ export class DecisionRunner{
     // comes.
     for(const q of this.scene.traffic?.()??[]){
       const m=q.why?.match(/^(?:blocked by|facing|crossing) (\S+)/);
-      if(m&&this.route.actors.some(a=>a.id===m[1])&&(this.standing.get(q.id)??0)>ACTOR_KNOT){this.scene.retire?.(q.id);this.standing.set(q.id,0)}
+      if(m&&this.route.actors.some(a=>a.id===m[1])&&(this.standing.get(q.id)??0)>ACTOR_KNOT){this.scene.retire?.(q.id,true,m[1]);this.standing.set(q.id,0)}
     }
     // And the other way about: one of the route's own stood a while behind a background road user standing just ahead
     // on its way (that one waiting for the car, the car for it): the background one turns off, so the moment comes
@@ -973,7 +973,7 @@ export class DecisionRunner{
       const ahead=(this.scene.traffic?.()??[]).filter(q=>q.speed<.5&&Math.hypot(q.x-p.x,q.z-p.z)<12&&(q.x-p.x)*dx+(q.z-p.z)*dz+Math.abs(Math.sin(q.heading)*dx-Math.cos(q.heading)*dz)*(q.halfLength??0)>0);
       // (The one at the head of the queue, which holds the others; at red lights, the one just ahead.)
       const all=this.scene.traffic?.()??[],heads=ahead.map(q=>{const head=this.queueOf(q.id).at(-1)!;return all.find(o=>o.id===head)?.why==='lights'?q.id:head});
-      for(const id of new Set(heads))this.scene.retire?.(id);
+      for(const id of new Set(heads))this.scene.retire?.(id,true,a.id);
       if(ahead.length)this.actorStand.set(a.id,0);
     }
     const car=this.scene.car(),s=this.carS();
@@ -1084,7 +1084,9 @@ export class DecisionRunner{
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
     if(pause.kind==='stop'&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when))){this.clearing+=1/60;return}
-    if(pause.kind==='stop'&&go&&this.clearing<CLEARING_LONG&&this.longAcross(c,!!place.when)){this.clearing+=1/60;return}
+    // (Not once whoever it is about has gone by: they were 15 to 54 m on by the time a bus only passing was off the junction. Brentwood 1
+    // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
+    if(pause.kind==='stop'&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
     this.clearing=0;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
@@ -1133,12 +1135,12 @@ export class DecisionRunner{
   }
   private clearing=0;
   /** A bus on the move in front of the car with any of its length still in the junction (Hornchurch 1, Abbs Cross Lane: "the lights
-   * have turned green", and a bus across the road the car turns into). `gone`: not one driving off, as above. */
-  private longAcross(c:ChallengeDef,gone:boolean):boolean{
+   * have turned green", and a bus across the road the car turns into). */
+  private longAcross(c:ChallengeDef):boolean{
     const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
     return (this.scene.traffic?.()??[]).some(q=>{
       const half=q.halfLength??0;
-      if(half<LONG_VEHICLE||q.speed<CLEARING_SPEED||gone&&this.drivingOff(q))return false;
+      if(half<LONG_VEHICLE||q.speed<CLEARING_SPEED)return false;
       return [-half,0,half].map(k=>({x:q.x+Math.sin(q.heading)*k,z:q.z-Math.cos(q.heading)*k})).some(p=>(p.x-car.x)*fx+(p.z-car.z)*fz>3&&c.quiet.some(z=>Math.hypot(p.x-z.x,p.z-z.z)<z.radius));
     });
   }

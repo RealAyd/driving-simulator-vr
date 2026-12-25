@@ -3638,7 +3638,7 @@ export async function boot():Promise<void>{
     narrowStop:()=>runtime?.traffic?.learnerStop()??null,
     trafficWay:id=>runtime?.traffic?.way(id)??[],
     waveOn:id=>runtime?.traffic?.waveOn(id),
-    retire:(id,inView)=>runtime?.traffic?.retire(id,inView),
+    retire:(id,inView,by)=>runtime?.traffic?.retire(id,inView,by),
     signals:()=>runtime?.trafficSignals?.stops??[],
     lightHead:at=>{
       const near=<T extends {x:number;z:number}>(list:readonly T[],p:{x:number;z:number},far:number)=>list.reduce<{t:T;d:number}|null>((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
