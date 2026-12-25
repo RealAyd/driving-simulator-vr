@@ -130,7 +130,7 @@ export const BARNSLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(218.9,-265.3),
       quiet:[{x:184,z:-247,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(132.3,-226.9)},when:{actor:'pogmoor-pedestrian',at:p(182.4,-249.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(145.4,-231.8)},when:{actor:'pogmoor-pedestrian',at:p(183.1,-247.6)},frame:{yaw:0,pitch:28},
           state:'On Pogmoor Road.'},
         held:{pause:{kind:'stop',at:p(168.2,-239.4)},when:{actor:'pogmoor-pedestrian',at:p(184.8,-244.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -415,7 +415,7 @@ export const BARNSLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-411.8,-416.6),
       quiet:[{x:-428,z:-453,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-445.7,-504.8)},when:{actor:'intake-pedestrian',at:p(-425.8,-454.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-441.5,-491.7)},when:{actor:'intake-pedestrian',at:p(-425.8,-454.1)},frame:{yaw:0,pitch:28},
           state:'On Intake Lane.'},
         held:{pause:{kind:'stop',at:p(-435.1,-468.6)},when:{actor:'intake-pedestrian',at:p(-430.8,-451.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

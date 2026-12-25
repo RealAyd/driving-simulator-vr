@@ -442,16 +442,16 @@ export const ABERGAVENNY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -156.3,
-       "z": -48.9
+       "x": -163.8,
+       "z": -65.1
       }
      },
      "lights": "red",
      "when": {
       "actor": "cross-street-crossing-pedestrian",
       "at": {
-       "x": -183.3,
-       "z": -90.7
+       "x": -180.2,
+       "z": -92.7
       }
      },
      "panel": "right",
@@ -989,15 +989,15 @@ export const ABERGAVENNY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -174.4,
-       "z": -338.9
+       "x": -169.0,
+       "z": -336.3
       }
      },
      "when": {
       "actor": "lion-street-pedestrian",
       "at": {
-       "x": -131.8,
-       "z": -325
+       "x": -133.5,
+       "z": -320.3
       }
      },
      "frame": {
