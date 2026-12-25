@@ -62,9 +62,11 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
   shifts:[
     // Round the small Wellington Park roundabout to the third exit: kept in from the kerb on the way off (as route 1).
     {from:p(394.0,-255.2),to:p(386.6,-263.7),left:-1.4},
-    {from:p(383.9,-277.0),to:p(377.6,-282.0),left:.6},
+    {from:p(388.2,-272.4),to:p(384.6,-275.9),left:-.6},
     // Back in to the roundabout from Wellington Park: out from the bollard on its splitter (as route 1).
     {from:p(380.7,-282.6),to:p(386.1,-278.2),left:.35},
+    // And wide on the ring before the way off to the test centre, off its corner's kerb.
+    {from:p(396.4,-274.2),to:p(401,-273.7),left:-1.2},
     // Right into Wellington Park at the lights: round the corner of the middle island, not across it (as route 1).
     {from:p(241.2,-402.4),to:p(250.4,-404.7),left:1.1},
     // Left at the Eighth Avenue mini-roundabout: into Eighth Avenue's own lane, clear of the bollard on its splitter.
@@ -74,7 +76,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
   actors:[
     {id:'park-cyclist',name:'cyclist',colour:'#15803d',speed:5.5,kind:'cyclist',path:pts(PARK_CYCLIST)},
     {id:'yard-car',name:'grey car',colour:'#6b7280',speed:6,path:pts(YARD_CAR)},
-    {id:'mini-cyclist',name:'cyclist',colour:'#f59e0b',speed:5,kind:'cyclist',path:pts(MINI_CYCLIST)},
+    {id:'mini-cyclist',name:'cyclist',colour:'#f59e0b',speed:5,kind:'cyclist',waits:true,path:pts(MINI_CYCLIST)},
     {id:'pass-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PASS_CAR)},
     {id:'main-car',name:'red car',colour:'#dc2626',speed:9,path:pts(MAIN_CAR)},
     // On the signal crossing over Wellington Road's northbound carriageway at First Avenue, from the middle to the far side.
@@ -194,7 +196,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
       where:'The way down from the Wellington Road roundabout at the Eighth Avenue mini-roundabout, left on to Eighth Avenue',
       instruction:'At the mini-roundabout, turn left, please.',
       instructAt:p(-144.9,-377.3),
-      starts:[{actor:'mini-cyclist',at:p(-93.3,-407.9),delay:0}],
+      starts:[{actor:'mini-cyclist',at:p(-144.9,-377.3),delay:0}],
       endAt:p(-110.0,-320.5),
       quiet:[{x:-146,z:-313,radius:22},{x:-120,z:-320,radius:18},{x:-145,z:-355,radius:18}],
       place:{

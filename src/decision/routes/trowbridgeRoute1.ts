@@ -1026,14 +1026,14 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       title:'Pedestrian crossing',
       where:'Bythesea Road, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-331.4,-164.7),
-      starts:[{actor:'bythesea-crossing-pedestrian',at:p(-331.4,-164.7),delay:0}],
+      instructAt:p(-326.1,-153.4),
+      starts:[{actor:'bythesea-crossing-pedestrian',at:p(-326.1,-153.4),delay:0}],
       lights:p(-293.9,-103.4),
       endAt:p(-278.1,-80.3),
       quiet:[{x:-292,z:-101,radius:18}],
       place:{
         approach:{
-          pause:{kind:'moving',at:p(-319.5,-142.9)},
+          pause:{kind:'moving',at:p(-313.3,-133.3)},
           lights:'red',
           when:{actor:'bythesea-crossing-pedestrian',at:p(-288.7,-103.3)},
           panel:'right',

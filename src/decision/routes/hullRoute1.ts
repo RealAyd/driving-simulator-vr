@@ -43,10 +43,10 @@ const BEFORE:Record<string,BeforeMerge>={
   'sutton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(218.8,-467.6)},lights:'red',when:{actor:'sutton-pedestrian',at:p(175.6,-480.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Sutton Road. The lights are red.'}},
   // (At the line: the roundabout is wide, and the traffic coming round from Holwell Road is in view only there.)
-  'sutton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-189.9,-592.4)},when:{actor:'sutton-ring-car',at:p(-193.3,-610.6)},frame:{yaw:-50,pitch:40,shift:-4},
+  'sutton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-189.9,-592.4)},when:{actor:'sutton-ring-car',at:p(-192.5,-610.7)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Sutton Road roundabout.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'reservoir-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-516.6,597)},when:{actor:'oncoming-car',at:p(-560.4,589.3)},frame:{yaw:0,pitch:32,shift:-4},
+  'reservoir-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-560.4,589.3)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Clough Road to turn right into Reservoir Road.'}}
 };
 
@@ -472,7 +472,7 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-193,z:-592,radius:14},{x:-195,z:-612,radius:18},{x:-205,z:-650,radius:22},{x:-225,z:-577,radius:20},{x:-252,z:-550,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-172.8,-589.1)},frame:{yaw:0,pitch:22},state:'On Sutton Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-189.9,-592.4)},when:{actor:'sutton-ring-car',at:p(-193.3,-610.6)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-189.9,-592.4)},when:{actor:'sutton-ring-car',at:p(-192.5,-610.7)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-189.9,-592.4)},when:{actor:'sutton-ring-car',at:p(-224.9,-577.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -539,9 +539,9 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-529,z:592,radius:14},{x:-562,z:589,radius:24},{x:-534,z:570,radius:16},{x:-503,z:593,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-488.9,600.4)},frame:{yaw:0,pitch:20},state:'On Clough Road, Reservoir Road ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(-516.6,597)},when:{actor:'oncoming-car',at:p(-560.4,589.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-560.4,589.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Reservoir Road.'},
-        clear:{pause:{kind:'stop',at:p(-516.6,597)},when:{actor:'oncoming-car',at:p(-500.7,592.6)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-520.6,596.2)},when:{actor:'oncoming-car',at:p(-500.7,592.6)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

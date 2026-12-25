@@ -47,7 +47,7 @@ export const WATFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Watford: Hartspring Lane and Aldenham Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:330,z:-684,headingDeg:135},
   through:pts([[313,-523],[103,-532],[-46,-449],[-35,-282],[166,-158],[248,36],[26,378],[-134,550],[-317,691],[-317,691],[-80,504],[162,157],[395,-232],[405,-385],[448,-606],[340,-720],[285,-733],[320,-694]]),
-  shifts:[{from:p(108.5,242.3),to:p(95.9,263.9),left:0.5}],
+  shifts:[{from:p(108.5,242.3),to:p(95.9,263.9),left:0.5},{from:p(-99.4,-410.3),to:p(-104.3,-403.4),left:-0.6}],
   actors:[
     {id:'park-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PARK_RIGHT_CAR)},
     {id:'park-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PARK_ROUNDABOUT_CAR)},

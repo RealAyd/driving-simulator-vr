@@ -54,7 +54,8 @@ export function pullUpPlace(place,c,path){
     if(r===host||(r.level??0)!==(host.level??0))continue;
     const cl=r.centreline;
     cl.forEach((p,i)=>{
-      const q=place2(p);if(Math.abs(q.along)>45)return;
+      // (Near along the road, and beside it: not a junction of the same street round the corner, 150 m off to one side.)
+      const q=place2(p);if(Math.abs(q.along)>45||Math.abs(q.left)>45)return;
       // (On the road the car is on, or the piece of it that carries on from it.)
       const on=place.roads.some(o=>o!==r&&(o===host||(o.name&&o.name===host.name))&&nearest(o,p).d<3);
       if(!on)return;

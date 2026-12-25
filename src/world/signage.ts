@@ -419,8 +419,10 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
           twoSided:false,round:false,posts:[],placement:'petrol station canopy fascia'});
       }
       // The price board by the road, end on to the traffic.
-      const totem={x:c.x+toRoad.x*(W/2+2)+axis.x*(L/2),z:c.z+toRoad.z*(W/2+2)+axis.z*(L/2)};
-      if(surfaceAt(location,totem.x,totem.z)?.kind!=='carriageway'){
+      // (All of it off the road, with half a metre to spare: nearer the canopy where the road is close.)
+      const totem=[2,1.5,1,.5].map(out=>({x:c.x+toRoad.x*(W/2+out)+axis.x*(L/2),z:c.z+toRoad.z*(W/2+out)+axis.z*(L/2)}))
+        .find(p=>[-1.2,0,1.2].every(u=>[-1,0,1].every(v=>surfaceAt(location,p.x+toRoad.x*u+axis.x*v,p.z+toRoad.z*u+axis.z*v)?.kind!=='carriageway')));
+      if(totem){
         plan.panels.push({id:`fuel-${i}-totem`,face:{kind:'name-board',text:style.text,background:style.background,colour:style.colour,weight:style.weight},
           x:totem.x,y:height(totem)+3.2,z:totem.z,normal:axis,width:1.4,height:1.2,twoSided:true,round:false,
           posts:[post({x:totem.x-toRoad.x*.4,z:totem.z-toRoad.z*.4},2.6,.07),post({x:totem.x+toRoad.x*.4,z:totem.z+toRoad.z*.4},2.6,.07)],

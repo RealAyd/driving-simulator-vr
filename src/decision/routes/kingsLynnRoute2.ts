@@ -58,7 +58,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-1673.8,377.4),to:p(-1695.2,356.4),left:1.8},{from:p(-1686.1,338.4),to:p(-1674.2,334.5),left:-1.2},{from:p(-1233.1,-146.7),to:p(-1231.4,-166.6),left:0.5}],
   actors:[
     {id:'hansa-car',name:'silver car',colour:'#cbd5e1',speed:8,path:pts(HANSA_CAR)},
-    {id:'hansa-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1049.8,846.5],[-1051.4,845.6],[-1053.0,844.7],[-1055.6,843.2],[-1057.3,842.2],[-1058.8,841.3]])},
+    {id:'hansa-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1049.8,846.5],[-1051.4,845.6],[-1053.0,844.7],[-1055.6,843.2],[-1057.3,842.2],[-1058.8,841.3],[-1060.4,840.4]])},
     {id:'goodwins-car',name:'orange car',colour:'#ea580c',speed:6,path:pts(GOODWINS_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'elvington-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(ELVINGTON_CAR)},
@@ -195,7 +195,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across Hansa Road.'
+          explain:'Check the crossing both ways, then go, giving way to anyone coming towards you: the lights were green and the pedestrian was across Hansa Road.'
         }
       ]
     },
