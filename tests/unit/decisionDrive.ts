@@ -1,3 +1,4 @@
+import {withPassedTraffic} from '../../src/decision/passing';
 /** The decision route driven headless as the app drives it (tests/unit/decisionDrive.test.ts). */
 import {useVehicleSet} from '../../src/assets/carSpecs';
 import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
@@ -64,6 +65,12 @@ export function gapBetween(a:Box,b:Box):number{
   const inside=(p:{x:number;z:number},c:Box)=>{const dx=p.x-c.x,dz=p.z-c.z,fx=Math.sin(c.heading),fz=-Math.cos(c.heading);
     return Math.hypot(Math.max(0,Math.abs(dx*fx+dz*fz)-c.halfLength),Math.max(0,Math.abs(dx*fz-dz*fx)-c.halfWidth))};
   return Math.min(...pts(a).map(p=>inside(p,b)),...pts(b).map(p=>inside(p,a)));
+}
+
+/** A route as the app drives it: standing at its lines, traffic waited for closer in, along the car's planned way. */
+export async function asDriven(route:DecisionRoute):Promise<DecisionRoute>{
+  const {place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear);
+  return withPassedTraffic(withStops(place,route,path),()=>1,path);
 }
 
 /**
