@@ -67,12 +67,24 @@ export interface RunnerScene{
   junctions?():ReadonlyArray<{x:number;z:number;radius:number}>;
   /** Traffic lights (each stop line's lane, the heading it stops and its aspect): the car stops at red, and at amber
    * when it can. */
-  signals?():ReadonlyArray<{id:string;lane:{x:number;z:number};heading:number;state:string}>;
+  signals?():ReadonlyArray<Light>;
   /** Holds the lights at a stop line (near `at`) green for the car (or red: people crossing), or releases the hold
    * (null). */
   holdLights?(at:Vec2|null,aspect?:'green'|'red'|'all-green'):void;
   /** Whether the car can be put here without touching anything fixed (a bollard, a parked car, a wall). */
   canStand?(at:{x:number;z:number;heading:number}):boolean;
+}
+
+/** A traffic light as the car sees it: `lanes`, where its road has several that way (world/trafficSignals.ts). */
+export interface Light{id:string;lane:{x:number;z:number};lanes?:{from:number;to:number}|undefined;heading:number;state:string}
+/** Whether the car's way is at a light's line here: near the middle of the lane it is placed by, or in any of the lanes that way.
+ * (By that lane alone, the car in another lane of a wide road never saw its light, and drove on at red.) */
+export function atLight(p:Vec2,st:Light):boolean{
+  const dx=p.x-st.lane.x,dz=p.z-st.lane.z;
+  if(Math.hypot(dx,dz)<=2.5)return true;
+  if(!st.lanes)return false;
+  const fx=Math.sin(st.heading),fz=-Math.cos(st.heading),left=dx*fz-dz*fx;
+  return Math.abs(dx*fx+dz*fz)<=2.5&&left>=st.lanes.from-.3&&left<=st.lanes.to+.3;
 }
 
 export interface PausedAt{challenge:ChallengeDef;stage:Stage;place:StagePlace;index:number;of:number}
@@ -459,7 +471,7 @@ export class DecisionRunner{
       if(st.state==='green')continue;
       for(let d=0;d<=60;d+=1.5){
         const p=this.assist.pointAt(s+d);
-        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)>2.5)continue;
+        if(!atLight(p,st))continue;
         const q=this.assist.pointAt(s+d+1);
         if(Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))<.8)continue;
         const room=d-HALF_LENGTH-1;
@@ -881,7 +893,7 @@ export class DecisionRunner{
     for(let d=0;d<=reach;d+=1.5){
       const p=this.assist.pointAt(s+d),q=this.assist.pointAt(s+d+1);
       for(const st of this.scene.signals?.()??[])
-        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=2.5&&Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))>=.8)return {x:st.lane.x,z:st.lane.z};
+        if(atLight(p,st)&&Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))>=.8)return {x:st.lane.x,z:st.lane.z};
     }
     return null;
   }

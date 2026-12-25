@@ -1,0 +1,32 @@
+import {describe,expect,it} from 'vitest';
+import {loadScene} from './decisionDrive';
+import {DECISION_ROUTES} from '../../src/decision/routes/index';
+import {decisionPath} from '../../src/decision/plan';
+import {atLight} from '../../src/decision/runner';
+import {roadHalfWidth} from '../../src/world/roadGeometry';
+import {TrafficSignals} from '../../src/world/trafficSignals';
+
+/** Every light whose line the car's way goes over, and from how far before it the car sees it (metres; none: never). */
+async function seen(id:string){
+  const route=DECISION_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!,out:Array<{id:string;from:number|null}>=[];
+  const s=[0];for(let i=1;i<path.length;i++)s.push(s[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
+  for(const st of new TrafficSignals(place).stops){
+    const fx=Math.sin(st.heading),fz=-Math.cos(st.heading),half=roadHalfWidth(st.road);
+    for(let i=1;i<path.length;i++){
+      const a=path[i-1]!,b=path[i]!,on=(p:{x:number;z:number})=>(p.x-st.x)*fx+(p.z-st.z)*fz,left=(b.x-st.x)*fz-(b.z-st.z)*fx,l=s[i]!-s[i-1]!||1;
+      if(on(a)>=0||on(b)<0||on(b)>3||((b.x-a.x)*fx+(b.z-a.z)*fz)/l<.9||left>half||left<(st.road.oneway?-half:0))continue;
+      const k=path.findIndex((p,j)=>s[j]!>s[i]!-30&&s[j]!<=s[i]!&&atLight(p,st));
+      out.push({id:st.id,from:k<0?null:s[i]!-s[k]!});
+    }
+  }
+  return out;
+}
+
+describe('red lights on roads of several lanes',()=>{
+  // (Great Cambridge Road, the Green Man roundabout and the Bowater roundabout: the car's lane is not the one the light is placed by.)
+  it.each(['tottenham-1','wanstead-london-1','gillingham-4'])('%s: the car sees the light at every line it goes over',async id=>{
+    const lines=await seen(id);
+    expect(lines.length).toBeGreaterThan(4);
+    expect(lines.filter(l=>l.from===null).map(l=>l.id)).toEqual([]);
+  },30_000);
+});
