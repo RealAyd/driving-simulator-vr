@@ -111,6 +111,14 @@ export function wrongLines(location:Location,waits:readonly Wait[]):Array<Wait&{
   });
 }
 
+/** Whether the map bears out the road the car waits for as the main one. At a crossroads it must: that road is wider, or goes on by one
+ * name, or this one has a sign. Where it does not, no line is made up; give_way.mjs says so, and the words have to do. */
+function shown(location:Location,w:Wait):boolean{
+  if(!w.across)return true;
+  const road=(a:RoadEnd)=>location.roads.find(r=>r.id===a.road)!,own=road(w.own),[a,b]=w.main.map(road) as [Road,Road];
+  return Math.min(roadHalfWidth(a),roadHalfWidth(b))>roadHalfWidth(own)+.05||!!a.name&&a.name===b.name&&a.name!==own.name||!!own.ends?.[w.own.atEnd?'end':'start'];
+}
+
 /** The roads on to a roundabout that a scenario waits at the give way line of, where none is drawn: the road's last piece is a few
  * metres long, or the map ends it short of a mini-roundabout it does not say it joins. */
 export function unlinedEntries(location:Location,routes:readonly DecisionRoute[]):Array<{road:string;atEnd:boolean}&({to:string}|{mini:Location['junctions'][number]})>{
@@ -145,7 +153,7 @@ export function unlinedEntries(location:Location,routes:readonly DecisionRoute[]
 export function giveWayWhereWaited(location:Location,routes:readonly DecisionRoute[]):void{
   // (A road that goes past the junction is cut there: its two sides are then ends like the others.)
   for(let n=0;n<20;n++){
-    const w=wrongLines(location,waitsOf(location,routes)).find(w=>w.missing&&w.own.through),road=w&&location.roads.find(r=>r.id===w.own.road);
+    const w=wrongLines(location,waitsOf(location,routes)).find(w=>w.missing&&w.own.through&&shown(location,w)),road=w&&location.roads.find(r=>r.id===w.own.road);
     if(!w||!road)break;
     const s=sampleRoad(road,w.at.x,w.at.z).along,parts=cutRoad(location,road,[[0,s],[s,lengthOf(road)]]);
     parts[0]!.centreline=[...parts[0]!.centreline.slice(0,-1),{...w.at}];parts[1]!.centreline=[{...w.at},...parts[1]!.centreline.slice(1)];
@@ -153,7 +161,7 @@ export function giveWayWhereWaited(location:Location,routes:readonly DecisionRou
   const lines=new Map<string,NonNullable<Location['giveWay']>[number]>(),put=(a:RoadEnd,to:string[])=>{const k=`${a.road}|${a.atEnd}`;if(!lines.has(k))lines.set(k,{road:a.road,atEnd:a.atEnd,to})};
   for(const w of wrongLines(location,waitsOf(location,routes))){
     // (And the road that goes on across: a crossroads. `to` counts only where the map settles nothing, as for the first.)
-    if(w.missing)for(const e of [w.own,...w.across?[w.across]:[]])put(e,[...new Set(w.main.map(m=>m.road))]);
+    if(w.missing&&shown(location,w))for(const e of [w.own,...w.across?[w.across]:[]])put(e,[...new Set(w.main.map(m=>m.road))]);
     for(const m of w.main)if(!m.through&&w.onMain.includes(mouthId(m)))put(m,[]);
   }
   for(const e of unlinedEntries(location,routes))if('mini' in e)e.mini.entries=[...e.mini.entries,e.road];else put(e,[e.to]);

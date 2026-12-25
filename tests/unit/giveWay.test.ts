@@ -43,6 +43,15 @@ describe('give way lines where scenarios wait (every route: tools/centres/give_w
       expect(near()).toBe(before+1);
       expect(unlinedEntries(l,routes)).toEqual([]);
     });
+  it('no line is made up at a crossroads where the map does not say which is the main road',async()=>{
+    const l=await place('lochgilphead-route-1'),routes=ALL_ROUTES.filter(r=>r.id==='lochgilphead-1');
+    const w=wrongLines(l,waitsOf(l,routes)).find(w=>w.across)!,own=l.roads.find(r=>r.id===w.own.road)!;
+    // (The two halves of the main road have two names there: made no wider than the side road, nothing tells them apart.)
+    for(const m of w.main)l.roads.find(r=>r.id===m.road)!.lanes=structuredClone(own.lanes);
+    giveWayWhereWaited(l,routes);
+    expect(l.giveWay?.some(g=>g.road===own.id)??false).toBe(false);
+    expect(wrongLines(l,waitsOf(l,routes)).map(x=>x.challenge)).toEqual([w.challenge]);
+  });
   it('a crossroads has the line on both sides, and a scene with nothing to settle is left alone',async()=>{
     const l=await place('lochgilphead-route-1');giveWayWhereWaited(l,ALL_ROUTES.filter(r=>r.id==='lochgilphead-1'));
     expect(l.giveWay!.filter(g=>g.to.length)).toHaveLength(2);
