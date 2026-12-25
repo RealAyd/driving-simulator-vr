@@ -264,6 +264,13 @@ describe('attempt storage',()=>{
     expect(await store.list('s')).toHaveLength(1);
     expect(await store.list('other')).toHaveLength(0);
   });
+  it('says so when the device gives a save up part-way (no room left), rather than never answering',async()=>{
+    const tx:Record<string,unknown>={error:null,objectStore:()=>({add(){setTimeout(()=>(tx['onabort'] as (()=>void)|undefined)?.())}})};
+    const factory={open(){const r:Record<string,unknown>={result:{transaction:()=>tx}};setTimeout(()=>(r['onsuccess'] as ()=>void)());return r}};
+    const store=await openAttemptStore(factory as unknown as IDBFactory);
+    const saved=store.save({scenarioId:'s',rubricVersion:'v',outcome:'completed',findings:[],notes:[],durationSeconds:1,finishedAt:'x'});
+    expect(await Promise.race([saved.then(()=>'saved',()=>'refused'),new Promise(r=>setTimeout(()=>r('no answer'),200))])).toBe('refused');
+  });
 });
 
 function mphToMps(mph:number){return mph*.44704}

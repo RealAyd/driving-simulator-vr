@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   'bell-bridge-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',when:{actor:'bell-pedestrian',at:p(-42.6,403.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Bell Bridge Road. The crossing\'s lights are red.'}},
+    state:'On Guildford Road. The crossing\'s lights are red.'}},
   // (At the line: the slip's end, where the traffic leaving the roundabout is in view.)
   'pyrcroft-slip':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-44.5,103.9)},when:{actor:'pyrcroft-car',at:p(-29.6,111.2)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the slip, by Pyrcroft Road.'}},
@@ -40,9 +40,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Staines Road roundabout.'}},
   'guildford-street-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(444.6,-241.1)},when:{actor:'london-car',at:p(468.9,-225.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting to turn right into Guildford Street.'}},
-  'abbots-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(117.7,149.2)},lights:'red',when:{actor:'abbots-pedestrian',at:p(107.8,180.2)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
+  'abbots-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(119,149.9)},lights:'red',when:{actor:'abbots-pedestrian',at:p(107.8,180.2)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
     state:'On Abbots Way, the Pyrcroft Road lights ahead. They are red.'}},
-  'knoll-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-62.9,448.8)},when:{actor:'knoll-car',at:p(-81.3,449.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'knoll-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-61.8,449.2)},when:{actor:'knoll-car',at:p(-81.3,449.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of The Knoll roundabout.'}}
 };
 
@@ -66,7 +66,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(-124.4,-691),to:p(-109,-688.2),left:1.4},{from:p(328,-496.3),to:p(338.3,-480),left:.5}],
   actors:[
     // Across Bell Bridge Road at its crossing lights, from the car's left, on the red.
-    {id:'bell-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-44.3,402.9],[-34.7,408.4]])},
+    {id:'bell-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-44.3,402.9],[-34.7,408.4],[-28.4,412]])},
     {id:'pyrcroft-car',name:'green car',colour:'#15803d',speed:9,path:pts(PYRCROFT_CAR)},
     // Behind the car along Chilsey Green Road, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',yields:true,path:pts(CYCLIST)},
@@ -94,7 +94,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-40,z:406,radius:22},{x:-52,z:426,radius:12},{x:-39,z:385,radius:14},
         {x:-20,z:705,radius:25},{x:-50,z:688,radius:30},{x:-68,z:640,radius:30},{x:-78,z:580,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Bell Bridge Road, the crossing lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Guildford Road, the crossing lights ahead.'},
         line:{pause:{kind:'stop',at:p(-44.7,416.7)},lights:'red',when:{actor:'bell-pedestrian',at:p(-42.6,403.9)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-44.7,416.7)},when:{actor:'bell-pedestrian',at:p(-36.5,407.4)},frame:{yaw:0,pitch:30},
@@ -476,7 +476,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:105,z:178,radius:14},{x:115,z:200,radius:16},{x:145,z:207,radius:16},{x:120,z:155,radius:12},
         {x:147,z:256,radius:35},{x:125,z:302,radius:35},{x:99,z:344,radius:35},{x:63,z:377,radius:35},{x:20,z:404,radius:35},{x:-8,z:415,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(117.7,149.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Abbots Way, the Pyrcroft Road lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(119,149.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Abbots Way, the Pyrcroft Road lights ahead.'},
         line:{pause:{kind:'stop',at:p(108.5,170.7)},lights:'red',when:{actor:'abbots-pedestrian',at:p(107.8,180.2)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(108.5,170.7)},when:{actor:'abbots-pedestrian',at:p(100.9,177.3)},frame:{yaw:-10,pitch:30},
@@ -553,8 +553,8 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-72,z:520,radius:30},{x:-78,z:570,radius:30},{x:-70,z:620,radius:30},{x:-56,z:670,radius:25}],
       place:{
         approach:{pause:{kind:'moving',at:p(-43.7,426.4)},frame:{yaw:0,pitch:22},state:'Approaching The Knoll roundabout.'},
-        line:{pause:{kind:'stop',at:p(-62.9,448.8)},when:{actor:'knoll-car',at:p(-81.3,449.3)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-62.9,448.8)},when:{actor:'knoll-car',at:p(-69.6,469.4)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-61.8,449.2)},when:{actor:'knoll-car',at:p(-81.3,449.3)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-61.8,449.2)},when:{actor:'knoll-car',at:p(-69.6,469.4)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

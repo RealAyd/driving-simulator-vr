@@ -85,7 +85,6 @@ export class Hud{
 
   private taskTimer=0;
 
-  /** Shows the task briefly, then folds it away so it does not cover the mirrors. The Task button recalls it. */
   /** Something to act on at once, big in the middle of the screen for a moment (the emergency stop's STOP). */
   flash(text:string):void{
     const el=this.flashEl;
@@ -97,6 +96,7 @@ export class Hud{
   private readonly flashEl=$('hud-flash');
   private flashTimer=0;
 
+  /** Shows the task briefly, then folds it away so it does not cover the mirrors. The Task button recalls it. */
   setTask(text:string,show=true):void{
     $('hud-task').textContent=text;
     this.showTask(show);

@@ -324,7 +324,7 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:-327,z:-35,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-317.2,-58.3)},frame:{yaw:-15,pitch:28},state:'On Riverside Way.'},
+        approach:{pause:{kind:'moving',at:p(-316,-57.7)},frame:{yaw:-15,pitch:28},state:'On Riverside Way.'},
         stopped:{pause:{kind:'stop',at:p(-326.8,-35.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
