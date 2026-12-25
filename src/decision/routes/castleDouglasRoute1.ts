@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {B736_PEDESTRIAN,B736_RIGHT_CAR,CYCLIST,KING_LEFT_CAR,QUEEN_LEFT_PEDESTRIAN,KING_RIGHT_CAR,ST_ANDREW_PEDESTRIAN} from './castleDouglasRoute1Paths';
 
 /**
- * Castle Douglas: King Street and Queen Street: eight challenges on a loop from the test centre: turning right on to B736, pulling up and moving off on B736, right into St Andrew Street with someone crossing, turning right on to King Street, left into Queen Street with someone crossing, turning left on to King Street and a pedestrian stepping out on B736. Chosen from the map and the published evidence (content/packs/castle-douglas/ROUTES.md). Scene castle-douglas-route-1
+ * Castle Douglas: King Street and Queen Street: eight challenges on a loop from the test centre: turning right on to the B736, pulling up and moving off on the B736, right into St Andrew Street with someone crossing, turning right on to King Street, left into Queen Street with someone crossing, turning left on to King Street and a pedestrian stepping out on the B736. Chosen from the map and the published evidence (content/packs/castle-douglas/ROUTES.md). Scene castle-douglas-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -70,7 +70,7 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quietUntil:p(277.4,-830.7),
       quiet:[{x:-139,z:215,radius:18},{x:-108,z:205,radius:14},{x:257,z:-845,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-138.7,232.5)},frame:{yaw:0,pitch:22},state:'On C3s, B736 ahead.'},
+        approach:{pause:{kind:'moving',at:p(-138.7,232.5)},frame:{yaw:0,pitch:22},state:'On C3s, the B736 ahead.'},
         line:{pause:{kind:'stop',at:p(-139.1,214.6)},when:{actor:'b736-right-car',at:p(-107.6,204.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-139.1,214.6)},when:{actor:'b736-right-car',at:p(-162.0,208.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
@@ -82,7 +82,7 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on B736 know where you are going.'}},
+              message:'Signal right as you come to the end, so the drivers on the B736 know where you are going.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
@@ -95,15 +95,15 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along B736 from the right.'}},
+              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along the B736 from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along B736 from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+              message:'The white car coming along the B736 from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along B736 from the right was close.'
+          explain:'Give way: the white car coming along the B736 from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -115,7 +115,7 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and B736 was clear: this was the time to go.'}}
+              message:'The white car had gone by and the B736 was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
@@ -135,7 +135,7 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       selfCancel:false,
       quiet:[{x:186,z:-318,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(177.3,-295.1)},frame:{yaw:-15,pitch:28},state:'On B736.'},
+        approach:{pause:{kind:'moving',at:p(177.3,-295.1)},frame:{yaw:-15,pitch:28},state:'On the B736.'},
         stopped:{pause:{kind:'stop',at:p(186.2,-318.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -501,7 +501,7 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:173,z:-274,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(191.1,-320.5)},when:{actor:'b736-pedestrian',at:p(174.2,-273.4)},frame:{yaw:0,pitch:28},
-          state:'On B736.'},
+          state:'On the B736.'},
         held:{pause:{kind:'stop',at:p(178.3,-289.0)},when:{actor:'b736-pedestrian',at:p(167.7,-275.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },

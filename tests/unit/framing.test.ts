@@ -108,4 +108,11 @@ describe('what can stand before a road user',()=>{
     // (From a camera above the eaves, over the roof, to the street beyond; and over the stacks.)
     expect(standsBetween({x:6,y:9,z:12},{x:6,y:1,z:-14},[r!])).toBe(true);expect(standsBetween({x:6,y:20,z:12},{x:6,y:14,z:-4},[r!])).toBe(false);
   });
+  it('a lamp post close to the camera is not left as a bar across the picture',()=>{
+    const frame={yaw:0,pitch:26},at={x:-3,z:-24},[,free,l]=SCREENS[0]!,subject={at,up:[2.2,3] as const,way:[{x:0,z:-4}]},bare=frameQuestion(frame,subject,free,l)!,e=shotEye(bare);
+    const post:Tall={x:e.x*.6+1,z:e.z*.6,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},shot=frameQuestion(frame,subject,free,l,[post])!,eye=shotEye(shot);
+    expect(Math.hypot(post.x-e.x,post.z-e.z)).toBeLessThan(6);
+    const across=(s:Shot)=>{const c=shotEye(s);return Math.hypot(post.x-c.x,post.z-c.z)<6&&[1.5,3,4.5].some(y=>{const q=onScreen(c,s.look,{x:post.x,y,z:post.z},lensOf(s,l));return !!q&&Math.abs(q.x)<1&&Math.abs(q.y)<1})};
+    expect(across(bare)).toBe(true);expect(across(shot)).toBe(false);expect(eye).toBeTruthy();
+  });
 });

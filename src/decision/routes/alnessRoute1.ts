@@ -62,7 +62,7 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'b817-roundabout',
       turn:'right',
       title:'Roundabout, turn right (third exit)',
-      where:'Teaninich Avenue at the roundabout, right on to B817',
+      where:'Teaninich Avenue at the roundabout, right on to the B817',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-33.9,-78.4),
       starts:[{actor:'b817-roundabout-car',at:p(-33.9,-78.4),delay:0}],
