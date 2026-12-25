@@ -49,7 +49,7 @@ export const NORTHWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Northwich, Moss Road and Winnington Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-16,z:-6,headingDeg:200},
   through:pts([[-62,250],[39,401],[300,265],[545,10],[440,-310],[-68,-386],[-220,-239],[-60,24],[-20,-2]]),
-  shifts:[{from:p(164.5,-316.4),to:p(140.5,-323.3),left:0.5},{from:p(-41.7,26.6),to:p(-30.0,22.3),left:-0.5}],
+  shifts:[{from:p(211.3,-305.9),to:p(186.8,-310.6),left:0.5},{from:p(-41.7,26.6),to:p(-30.0,22.3),left:-0.5}],
   actors:[
     {id:'moss-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MOSS_CAR)},
     {id:'castle-street-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(CASTLE_STREET_CROSSING_PEDESTRIAN)},
@@ -127,7 +127,7 @@ export const NORTHWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Moss Road, left at the lights on to Chester Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-75.9,385.8),
+      instructAt:p(-67.2,336.5),
       starts:[],
       lights:p(-76.32,452.81),lightsAll:true,
       endAt:p(-34.8,437.9),
@@ -311,14 +311,14 @@ export const NORTHWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Winnington Lane, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(238.1,-302.9),
-      starts:[{actor:'cyclist',at:p(238.1,-302.9),delay:0}],
-      endAt:p(140.5,-323.3),
+      instructAt:p(286.1,-303.8),
+      starts:[{actor:'cyclist',at:p(286.1,-303.8),delay:0}],
+      endAt:p(186.8,-310.6),
       selfCancel:false,
-      quiet:[{x:158,z:-318,radius:40}],
+      quiet:[{x:205,z:-307,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(164.5,-316.4)},frame:{yaw:-15,pitch:28},state:'On Winnington Lane.'},
-        stopped:{pause:{kind:'stop',at:p(140.5,-323.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(211.3,-305.9)},frame:{yaw:-15,pitch:28},state:'On Winnington Lane.'},
+        stopped:{pause:{kind:'stop',at:p(186.8,-310.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -367,14 +367,14 @@ export const NORTHWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Winnington Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(140.5,-323.3),
-      starts:[{actor:'cyclist',at:p(238.1,-302.9),delay:0}],
-      endAt:p(106.8,-332.9),
-      quiet:[{x:158,z:-318,radius:46}],
+      instructAt:p(186.8,-310.6),
+      starts:[{actor:'cyclist',at:p(286.1,-303.8),delay:0}],
+      endAt:p(152.9,-319.7),
+      quiet:[{x:205,z:-307,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(140.5,-323.3)},when:{actor:'cyclist',at:p(158.1,-319.2)},frame:{yaw:-155,pitch:21},
+        check:{pause:{kind:'stop',at:p(186.8,-310.6)},when:{actor:'cyclist',at:p(205.5,-309.4)},frame:{yaw:-155,pitch:21},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(140.5,-323.3)},when:{actor:'cyclist',at:p(109.8,-332.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(186.8,-310.6)},when:{actor:'cyclist',at:p(156.0,-319.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -418,7 +418,7 @@ export const NORTHWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Winnington Lane, left at the lights into Moss Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-149.2,-409.4),
+      instructAt:p(-101.2,-395.2),
       starts:[],
       lights:p(-218.29,-428.91),lightsAll:true,
       endAt:p(-221.6,-377.8),
