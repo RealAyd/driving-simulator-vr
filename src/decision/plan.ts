@@ -7,6 +7,7 @@ import {leaveSignal,onRing,pointAt,project,ringLanes,stretchAt,type RingLanes} f
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
 import {inLane,VEHICLE} from './inLane';
+import {squareTurns} from './squareTurn';
 import type {DecisionRoute} from './route';
 
 /** The lane the car drives on a decision route: planned through the route's points on the place's roads (its
@@ -20,7 +21,8 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)
   const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
   const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
-  return inLane(place,shifted(lane,route.shifts??[]),[...parked,...routeParking(route)]);
+  const all=[...parked,...routeParking(route)];
+  return squareTurns(place,inLane(place,shifted(lane,route.shifts??[]),all),route,all);
 }
 
 /** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it crosses on to the
