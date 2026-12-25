@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(143.6,-437.5)},when:{actor:'tolcarne-car',at:p(113.8,-449.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(138.6,-432.9)},when:{actor:'tolcarne-car',at:p(113.8,-449.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre\'s arm, at the edge of Tolcarne Drive.'}},
   'cuckoo-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(394.0,-315.2)},when:{actor:'cuckoo-car',at:p(411.3,-297.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Chamberlain Way, at the edge of Cuckoo Hill.'}},
@@ -70,8 +70,8 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:136,z:-432,radius:10},{x:118,z:-450,radius:14},{x:152,z:-395,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(160.7,-432.7)},frame:{yaw:0,pitch:22},state:'Driving out of the test centre\'s arm.'},
-        line:{pause:{kind:'stop',at:p(143.6,-437.5)},when:{actor:'tolcarne-car',at:p(113.8,-449.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(143.6,-437.5)},when:{actor:'tolcarne-car',at:p(148.7,-385.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(138.6,-432.9)},when:{actor:'tolcarne-car',at:p(113.8,-449.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(138.6,-432.9)},when:{actor:'tolcarne-car',at:p(148.7,-385.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

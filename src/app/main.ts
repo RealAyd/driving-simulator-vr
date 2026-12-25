@@ -125,6 +125,7 @@ import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
 import {kerbClear} from '../decision/kerbClear';
 import {gatherRound,waysOf} from '../decision/gather';
+import {giveWayWhereWaited} from '../decision/giveWay';
 import {settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
@@ -2847,9 +2848,9 @@ export async function boot():Promise<void>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         if(!request.scene)choosePassing(l);
-        prepareRoundabouts(l);centralReservations(l);
-        // A road that just ends is closed off, but where a route of the scene goes on.
         const routes=onScene?await onScene:[];
+        prepareRoundabouts(l);giveWayWhereWaited(l,routes);centralReservations(l);
+        // (A road that just ends is closed off, but where a route of the scene goes on.)
         if(request.scene){l.kerbClear=kerbClear(request.scene);const g=gatherRound(routes);if(g)l.gather=g}
         closeRoadEnds(l,waysOf(routes),b.sea?.land);
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);

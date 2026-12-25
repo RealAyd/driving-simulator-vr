@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'links-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-584.2,432.6)},when:{actor:'stranraer-car',at:p(-579.5,461.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Links Drive mini-roundabout.'}},
   // (At the line: the houses on the corner hide Ferry Road to the right until there.)
-  'military-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'treowen-car',at:p(-112.5,552.7)},frame:{yaw:-70,pitch:40,shift:-4},
+  'military-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-110.8,516.7)},when:{actor:'treowen-car',at:p(-112.5,552.7)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Military Road.'}},
   'pembroke-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-77.4,-228.6)},when:{actor:'pembroke-car',at:p(-71.1,-257.2)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'At the give way line of the Pembroke Street mini-roundabout.'}},
@@ -405,8 +405,8 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-96,z:517,radius:22},{x:-110,z:560,radius:30},{x:-93,z:480,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-129.2,512.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Military Road at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'treowen-car',at:p(-112.5,552.7)},frame:{yaw:-70,pitch:26},state:'At the end of Military Road.'},
-        clear:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'treowen-car',at:p(-93,481.1)},frame:{yaw:-30,pitch:26},state:'Still at the end of Military Road.'}
+        line:{pause:{kind:'stop',at:p(-110.8,516.7)},when:{actor:'treowen-car',at:p(-112.5,552.7)},frame:{yaw:-70,pitch:26},state:'At the end of Military Road.'},
+        clear:{pause:{kind:'stop',at:p(-110.8,516.7)},when:{actor:'treowen-car',at:p(-93,481.1)},frame:{yaw:-30,pitch:26},state:'Still at the end of Military Road.'}
       },
       stages:[
         {

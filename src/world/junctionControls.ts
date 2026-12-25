@@ -190,6 +190,9 @@ export function junctionMouths(location:Location):JunctionMouth[]{
     for(const atEnd of [false,true]){
       // One-way roads are only marked where traffic leaves them.
       if(piece.oneway&&!atEnd)continue;
+      // (A scenario has it as the main road, or has a car wait at it: decision/giveWay.ts.)
+      const told=location.giveWay?.find(g=>g.road===piece.id&&g.atEnd===atEnd);
+      if(told&&!told.to.length)continue;
       // (A road's last few metres, mapped as a piece of its own: looked at with the piece it goes on from.)
       const whole=own<12?withRest(piece,atEnd,joined):null;
       if(own<5&&!whole)continue;
@@ -218,9 +221,13 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         const arms=armsOf(piece,atEnd),arm=arms.find(a=>a.road===piece&&a.atEnd===atEnd);
         const through=arm&&splitMain(arms,arm,!!mapped);
         if(through){[main,main2]=through;mainHalf=roadHalfWidth(main)}
+        else if(told){
+          [main,main2]=told.to.map(id=>location.roads.find(r=>r.id===id)!) as [Road,Road?];
+          mainHalf=roadHalfWidth(main);
+        }
       }
       if(!main)continue;
-      if(own<12&&!whole)continue;
+      if(own<12&&!whole&&!told)continue;
       let back=mainHalf+.5,skew=0;
       if(ring&&ring.roads.has(main)){
         // The line where each side of the way in leaves the ring's carriageway (its outer edge, wherever the road meets

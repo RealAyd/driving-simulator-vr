@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'nevilles-cross-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-79.1,-1827.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Neville\'s Cross Bank, the crossing at the lights just ahead, at red.'}},
   // (At the line: the wall on the corner hides South Road to the right until there.)
-  'quarryheads-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1224,-1432.9)},frame:{yaw:-70,pitch:40,shift:-4},
+  'quarryheads-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1234.6,-1472.6)},when:{actor:'emerge-car',at:p(1224,-1432.9)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Quarryheads Lane.'}},
   // (At the line: the traffic coming down the A167 is in view only from the entry.)
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(181,264.2)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -391,8 +391,8 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:1240,z:-1470,radius:16},{x:1222,z:-1428,radius:24},{x:1253,z:-1496,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(1204.4,-1462.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Quarryheads Lane.'},
-        line:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1224,-1432.9)},frame:{yaw:-70,pitch:26},state:'At the end of Quarryheads Lane.'},
-        clear:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1247.1,-1485.4)},frame:{yaw:-30,pitch:26},state:'Still at the end of Quarryheads Lane.'}
+        line:{pause:{kind:'stop',at:p(1234.6,-1472.6)},when:{actor:'emerge-car',at:p(1224,-1432.9)},frame:{yaw:-70,pitch:26},state:'At the end of Quarryheads Lane.'},
+        clear:{pause:{kind:'stop',at:p(1234.6,-1472.6)},when:{actor:'emerge-car',at:p(1247.1,-1485.4)},frame:{yaw:-30,pitch:26},state:'Still at the end of Quarryheads Lane.'}
       },
       stages:[
         {

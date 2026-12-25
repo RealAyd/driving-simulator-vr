@@ -328,6 +328,9 @@ export const LocationSchema=z.object({
   /** Where a route's scenarios are (`at`): people gather round them, clear of the ways its own people walk (crowd.ts);
    * and nothing solid stands on those, nor where its cars go (`driven`: routeWays.ts). */
   gather:z.object({at:z.array(point),clear:z.array(z.array(point)),driven:z.array(z.array(point))}).optional(),
+  /** Road ends whose give way line a route's scenarios settle where the map does not (decision/giveWay.ts): the roads it gives
+   * way to (`to`; none: it is the main road, and has no line). */
+  giveWay:z.array(z.object({road:z.string(),atEnd:z.boolean(),to:z.array(z.string())})).optional(),
   models:z.array(PlacedModelSchema).default([]),
   bays:z.array(BaySchema).default([]),
   streetscape:StreetscapeSchema.optional(),
