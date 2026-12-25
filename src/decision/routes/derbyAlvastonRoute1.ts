@@ -161,7 +161,7 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // Raynesway to the north, where it goes.
       quiet:[{x:180,z:-551,radius:14},{x:196,z:-532,radius:16},{x:210,z:-512,radius:14},{x:183,z:-574,radius:20},{x:205,z:-566,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(158.44,-546.03)},frame:{yaw:0,pitch:22},state:'Approaching the Raynesway Park roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(158.44,-546.03)},frame:{yaw:0,pitch:22},state:'Approaching the Raynesway Park roundabout.'},
         line:{pause:{kind:'stop',at:p(177.8,-550.3)},when:{actor:'ring-car',at:p(190.5,-536.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(177.8,-550.3)},when:{actor:'ring-car',at:p(182.4,-577.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -230,7 +230,7 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // Elvaston Lane opposite.
       quiet:[{x:226,z:58,radius:20},{x:244,z:96,radius:26},{x:212,z:80,radius:18},{x:238,z:40,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(205.4,19.39)},frame:{yaw:0,pitch:20},state:'On Shardlow Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(205.4,19.39)},frame:{yaw:0,pitch:20},state:'On Shardlow Road.'},
         centre:{pause:{kind:'stop',at:p(222.4,49.5)},when:{actor:'oncoming-car',at:p(239.3,87)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Nunsfield Drive.'},
         clear:{pause:{kind:'stop',at:p(222.4,49.5)},when:{actor:'oncoming-car',at:p(206.4,27.4)},frame:{yaw:40,pitch:32},
@@ -303,7 +303,7 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // the side roads on the way to the mini-roundabout.
       quiet:[{x:20,z:160,radius:20},{x:36,z:120,radius:26},{x:4,z:196,radius:22},...BOULTON_SIDE_ROADS],
       place:{
-        approach:{pause:{kind:'moving',at:p(51.06,173.04)},frame:{yaw:0,pitch:22},state:'Approaching the end of Nunsfield Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(51.06,173.04)},frame:{yaw:0,pitch:22},state:'Approaching the end of Nunsfield Drive.'},
         line:{pause:{kind:'stop',at:p(26,163.7)},when:{actor:'emerge-car',at:p(30,135.2)},frame:{yaw:-70,pitch:26},state:'At the end of Nunsfield Drive.'},
         clear:{pause:{kind:'stop',at:p(26,163.7)},when:{actor:'emerge-car',at:p(-2.8,208.3)},frame:{yaw:-30,pitch:26},state:'Still at the end of Nunsfield Drive.'}
       },
@@ -553,7 +553,7 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // traffic goes on round it).
       quiet:[{x:167,z:-29,radius:22},{x:184,z:-10,radius:18},{x:157,z:-39,radius:9}],
       place:{
-        approach:{pause:{kind:'moving',at:p(186.83,-6.18)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(186.83,-6.18)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(173.6,-22.2)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(167.2,-30.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(173.6,-22.2)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(163.3,-26.3)},frame:{yaw:0,pitch:30},

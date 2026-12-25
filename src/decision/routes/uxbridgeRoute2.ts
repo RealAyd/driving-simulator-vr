@@ -151,7 +151,7 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Cowley Mill Road behind it.
       quiet:[{x:-188,z:309,radius:34},{x:-140,z:313,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-170.8,312)},frame:{yaw:-15,pitch:28},state:'On Cowley Mill Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-170.8,312)},frame:{yaw:-15,pitch:28},state:'On Cowley Mill Road.'},
         stopped:{pause:{kind:'stop',at:p(-188.4,309.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -261,7 +261,7 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // red car goes.
       quiet:[{x:-410,z:31,radius:14},{x:-382,z:26,radius:18},{x:-440,z:25,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-405.7,57.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-405.7,57.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-410.3,44.6)},when:{actor:'mini-car',at:p(-397.7,29.6)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-410.3,44.6)},when:{actor:'mini-car',at:p(-440.7,24.7)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
       },

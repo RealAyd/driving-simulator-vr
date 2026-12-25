@@ -200,7 +200,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       endAt:p(339.7,-356.5),
       quiet:[{x:340,z:-356,radius:40},{x:373,z:-349,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(368.8,-349.9)},frame:{yaw:-15,pitch:28},state:'On Westerhouse Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(368.8,-349.9)},frame:{yaw:-15,pitch:28},state:'On Westerhouse Road.'},
         stopped:{pause:{kind:'stop',at:p(339.7,-356.5)},frame:{yaw:20,pitch:30},state:'Stopped at the side of the road.'}
       },
       stages:[

@@ -37,12 +37,12 @@ const BEFORE:Record<string,BeforeMerge>={
   'a10-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-342.3,-263.5)},when:{actor:'a10-pedestrian',at:p(-366.8,-259.7)},frame:{yaw:25,pitch:44,shift:4},
     state:'Approaching the A10 lights on green.'}},
   'roundway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(63.6,347.5)},lights:'red',when:{actor:'roundway-pedestrian',at:p(93.4,358.3)},frame:{yaw:0,pitch:52,shift:-6},
-    state:'Approaching the crossing at 20 mph. The lights are red.'}},
+    state:'Approaching the crossing. The lights are red.'}},
   // (At the line: the houses on the corner hide the High Road until there.)
   'brereton-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(859.3,-49.5)},when:{actor:'high-road-car',at:p(868.7,-25.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Brereton Road.'}},
   'creighton-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(489.4,-238.2)},when:{actor:'zebra-pedestrian',at:p(466.3,-241.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Creighton Road at 20 mph, the zebra crossing ahead.'}},
+    state:'On Creighton Road, the zebra crossing ahead.'}},
   // (At the line: the corner hides White Hart Lane to the north until there.)
   'return-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(161.5,-248)},when:{actor:'mini-car',at:p(152.5,-271.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Creighton Road mini-roundabout.'}}
@@ -87,7 +87,7 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, White Hart Lane to the right, where the orange car comes from, and Creighton Road.
       quiet:[{x:150,z:-248,radius:22},{x:100,z:-235,radius:30},{x:40,z:-228,radius:30},{x:200,z:-251,radius:25}],
       place:{
-        approach:{pause:{kind:'moving',at:p(152.9,-288)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(152.9,-288)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(151.8,-259)},when:{actor:'whl-car',at:p(127.4,-240.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(151.8,-259)},when:{actor:'whl-car',at:p(185.4,-252.6)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -222,7 +222,7 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of Fryatt Road ahead.
       quiet:[{x:-330,z:40,radius:34},{x:-289,z:67,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-351.4,29.9)},frame:{yaw:-15,pitch:28},state:'On The Roundway at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-351.4,29.9)},frame:{yaw:-15,pitch:28},state:'On The Roundway.'},
         stopped:{pause:{kind:'stop',at:p(-330,39.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -334,7 +334,7 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and The Roundway just past it; the mouth of Brereton Road.
       quiet:[{x:92,z:360,radius:22},{x:60,z:346,radius:16},{x:130,z:363,radius:16},{x:745,z:76,radius:18},{x:741,z:45,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(63.6,347.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(63.6,347.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(84.8,355.3)},lights:'red',when:{actor:'roundway-pedestrian',at:p(93.4,358.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(84.8,355.3)},lights:'red',when:{actor:'roundway-pedestrian',at:p(91.4,363.6)},frame:{yaw:0,pitch:30},
@@ -405,7 +405,7 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, the High Road to the right, where the grey car comes from, and to the left.
       quiet:[{x:862,z:-48,radius:20},{x:870,z:-10,radius:30},{x:864,z:-80,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(829.1,-44.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Brereton Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(829.1,-44.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Brereton Road.'},
         line:{pause:{kind:'stop',at:p(859.3,-49.5)},when:{actor:'high-road-car',at:p(868.7,-25.8)},frame:{yaw:-70,pitch:26},state:'At the end of Brereton Road.'},
         clear:{pause:{kind:'stop',at:p(859.3,-49.5)},when:{actor:'high-road-car',at:p(864.2,-73)},frame:{yaw:-30,pitch:26},state:'Still at the end of Brereton Road.'}
       },
@@ -469,7 +469,7 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // ahead, a car was found waiting in its north arm as the next challenge came.)
       quiet:[{x:466,z:-243,radius:24},{x:500,z:-237,radius:14},{x:150,z:-248,radius:22},{x:153,z:-290,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(492.4,-237.7)},frame:{yaw:0,pitch:22},state:'On Creighton Road at 20 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(492.4,-237.7)},frame:{yaw:0,pitch:22},state:'On Creighton Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(475.3,-240.4)},when:{actor:'zebra-pedestrian',at:p(466.3,-241.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(475.3,-240.4)},when:{actor:'zebra-pedestrian',at:p(467.2,-247.8)},frame:{yaw:0,pitch:30},
@@ -535,7 +535,7 @@ export const TOTTENHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, White Hart Lane to the north, where the green car comes from, and to the west.
       quiet:[{x:150,z:-248,radius:22},{x:153,z:-290,radius:30},{x:156,z:-330,radius:16},{x:100,z:-235,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(190,-249.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(190,-249.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(161.5,-248)},when:{actor:'mini-car',at:p(152.5,-271.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(161.5,-248)},when:{actor:'mini-car',at:p(125.3,-237.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },

@@ -81,7 +81,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quietUntil:p(259,-63),
       quiet:[{x:254,z:-72,radius:14},{x:229,z:-199,radius:14},{x:262,z:-206,radius:22},{x:233,z:-180,radius:14},{x:196,z:-191,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(196.4,-191.9)},frame:{yaw:0,pitch:20},state:'On Helensburgh Drive at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(196.4,-191.9)},frame:{yaw:0,pitch:20},state:'On Helensburgh Drive.'},
         centre:{pause:{kind:'stop',at:p(221.6,-198.2)},when:{actor:'seggielea-car',at:p(261.6,-204.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Seggielea Road.'},
         clear:{pause:{kind:'stop',at:p(221.6,-198.2)},when:{actor:'seggielea-car',at:p(197.3,-190.6)},frame:{yaw:40,pitch:32},
@@ -274,7 +274,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       // The pull-up, and First Avenue behind it.
       quiet:[{x:9.7,z:422.6,radius:34},{x:51.1,z:429.8,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(35.3,427.4)},frame:{yaw:-15,pitch:28},state:'On Southbrae Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(35.3,427.4)},frame:{yaw:-15,pitch:28},state:'On Southbrae Drive.'},
         stopped:{pause:{kind:'stop',at:p(9.7,422.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -449,7 +449,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-212,z:-168,radius:26},{x:-143,z:-221,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-232.3,-152.3)},when:{actor:'step-pedestrian',at:p(-209.5,-171.9)},frame:{yaw:0,pitch:28},
-          state:'On Anniesland Road at 30 mph.'},
+          state:'On Anniesland Road.'},
         held:{pause:{kind:'stop',at:p(-218,-163.3)},when:{actor:'step-pedestrian',at:p(-205.0,-166.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
@@ -499,7 +499,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       // The junction, Second Avenue ahead, where the grey car comes from, and the arm to the test centre.
       quiet:[{x:89,z:-320,radius:14},{x:125,z:-322,radius:22},{x:96,z:-295,radius:14},{x:60,z:-312,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(59.6,-318)},frame:{yaw:0,pitch:20},state:'On Anniesland Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(59.6,-318)},frame:{yaw:0,pitch:20},state:'On Anniesland Road.'},
         centre:{pause:{kind:'stop',at:p(83.1,-322.8)},when:{actor:'oncoming-car',at:p(124.3,-320.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Ryvra Road.'},
         clear:{pause:{kind:'stop',at:p(83.1,-322.8)},when:{actor:'oncoming-car',at:p(60,-307.7)},frame:{yaw:40,pitch:32},

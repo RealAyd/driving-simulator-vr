@@ -269,7 +269,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:350,z:-489,radius:22},{x:312,z:-508,radius:22},{x:277,z:-524,radius:22},{x:240,z:-524,radius:22},
         {x:203,z:-503,radius:22},{x:169,z:-485,radius:22},{x:142,z:-458,radius:22},{x:134,z:-417,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(365.8,-217.1)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(365.8,-217.1)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(383.8,-218.5)},when:{actor:'mini-car',at:p(410.5,-214.6)},frame:{yaw:-40,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(383.8,-218.5)},when:{actor:'mini-car',at:p(393.8,-261.5)},frame:{yaw:10,pitch:36},
@@ -401,7 +401,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of Gainsborough Rise, and Brickhill Drive up to it.
       quiet:[{x:-64,z:164,radius:16},{x:-45,z:140,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-28.3,122.5)},frame:{yaw:0,pitch:22},state:'On Brickhill Drive at 30 mph, Gainsborough Rise ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(-28.3,122.5)},frame:{yaw:0,pitch:22},state:'On Brickhill Drive, Gainsborough Rise ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(-56.7,147.6)},when:{actor:'mouth-pedestrian',at:p(-61.1,166.6)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Gainsborough Rise.'},
         clear:{pause:{kind:'stop',at:p(-56.7,147.6)},when:{actor:'mouth-pedestrian',at:p(-70.9,175.2)},frame:{yaw:10,pitch:30},
@@ -536,7 +536,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Brickhill Drive ahead, and Manton Lane to the left, where the car goes, and behind.
       quiet:[{x:-268,z:320,radius:22},{x:-245,z:310,radius:20},{x:-290,z:340,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-287.2,346.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Brickhill Drive lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-287.2,346.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Brickhill Drive lights.'},
         line:{pause:{kind:'stop',at:p(-274.9,334.8)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-274.9,334.8)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
