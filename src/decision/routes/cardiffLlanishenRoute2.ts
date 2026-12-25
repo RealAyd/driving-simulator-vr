@@ -63,8 +63,8 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   // And, coming back, kept off the kerb build-out before the Fidlas Road mini-roundabout (the line ran along its edge)
   // and off the splitter island leaving it. Kept 1.2 m right going into the Heath Halt Road roundabout on Heathwood
   // Road, clear of the bollard on its splitter's nose.
-  shifts:[{from:p(450.9,-281.4),to:p(441,-320.1),left:.35},{from:p(541,113),to:p(546,105),left:.7},{from:p(321.55,-760.87),to:p(295.81,-762.24),left:1.6},
-    {from:p(316.89,-762.5),to:p(307.62,-762.49),left:1},
+  shifts:[{from:p(450.9,-281.4),to:p(441,-320.1),left:.35},{from:p(541,113),to:p(546,105),left:.7},{from:p(321.55,-760.87),to:p(295.81,-762.24),left:1.3},
+    {from:p(316.89,-762.5),to:p(307.62,-762.49),left:.8},
     {from:p(403.18,254.7),to:p(398.19,261.12),left:-1.2},
     // (Between the lamp on the left and the grass on the right.)
     {from:p(284.2,-761),to:p(281.4,-756.5),left:1.4}],

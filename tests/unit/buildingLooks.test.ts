@@ -513,6 +513,12 @@ describe('petrol stations',()=>{
     }
     expect(s.panels.some(p=>p.id.endsWith('totem'))).toBe(true);
   });
+  it('leaves nothing solid where its price board is taken out of the way of the route\'s people',()=>{
+    const at=station({x:0,z:-15}),board=canopies([],at).s.colliders.find(c=>c.id.endsWith('totem'))!;
+    const {x,z}=board.position,s=canopies([],{...at,gather:{at:[],clear:[[{x:x-8,z},{x:x+8,z}]],driven:[]}}).s;
+    expect(s.panels.some(p=>p.id.endsWith('totem'))).toBe(false);
+    expect(s.colliders.some(c=>c.id.endsWith('totem'))).toBe(false);
+  });
   it('keeps off a lawn where there is hard ground too',()=>{
     const kiosk:Rough={id:'kiosk',use:'shop',footprint:box(-10,9,-40,-6)};
     const {s}=canopies([kiosk],{...station({x:0,z:-15}),areas:[{kind:'paved',polygon:box(-40,-9,-34,-5)}]});
