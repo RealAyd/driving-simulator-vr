@@ -10,6 +10,7 @@ import {drivingView} from '../world/roundabouts';
 import {passingRoads} from '../world/passingRoads';
 import {roadHalfWidth} from '../world/roadGeometry';
 import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
+import {zebraLines,type ZebraLine} from './zebras';
 import {headingFromDirection,type Location,type Pose,type Road,type Seconds,type SimModule,type Vec2} from '../contracts';
 /** A slip road (or a way across the middle of a junction), by its class: the road it joins goes first. */
 const slip=(road:Road)=>/^(motorway|trunk|primary|secondary|tertiary)-link-/.test(road.id);
@@ -388,10 +389,13 @@ export class Traffic implements SimModule{
   private readonly location:Location;
   /** Main roads that end at a bridge (passingRoads.ts): closed to it. */
   private readonly passing:ReadonlySet<string>;
+  /** Where traffic stops for people on a zebra. */
+  private readonly zebraLines:readonly ZebraLine[];
   constructor(place:Location,private readonly options:TrafficOptions){
     // The place as driven: a roundabout's ring is one junction, gone round clockwise.
     const location=this.location=drivingView(place);
     this.passing=passingRoads(place);
+    this.zebraLines=zebraLines(place);
     this.seed=options.seed??20261021;
     // Nodes: junctions, then road ends (merged where they meet, within 3 m).
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([]);this.comes.push([]);this.minis.push(j)}
@@ -465,12 +469,14 @@ export class Traffic implements SimModule{
   /** What there is about in this step (the options' own answers, each asked for once a step: they are worked out afresh every
    * time, and are wanted dozens of times). */
   private readonly now:{others?:ReturnType<NonNullable<TrafficOptions['others']>>;zones?:ReturnType<NonNullable<TrafficOptions['keepClear']>>;
-    lights?:readonly LiveStop[];ways?:ReadonlyArray<TimedPoint>}={};
+    lights?:readonly LiveStop[];ways?:ReadonlyArray<TimedPoint>;zebras?:readonly ZebraLine[]}={};
   private get others(){return this.now.others??=this.options.others?.()??[]}
   private get zones(){return this.now.zones??=this.options.keepClear?.()??[]}
   private get lights(){return this.now.lights??=this.options.signals?.()??[]}
   private get ways(){return this.now.ways??=this.options.ways?.()??[]}
-  private afresh():void{delete this.now.others;delete this.now.zones;delete this.now.lights;delete this.now.ways}
+  /** The zebras' lines with someone on the crossing now. */
+  private get zebras(){return this.now.zebras??=this.zebraLines.filter(z=>this.others.some(o=>o.halfLength<.5&&z.taken(o.pose.position)))}
+  private afresh():void{delete this.now.others;delete this.now.zones;delete this.now.lights;delete this.now.ways;delete this.now.zebras}
   /** The parked cars near a car (within PARKED_NEAR of where it was when they were last picked out). */
   private parkedBy(d:Driver):TrafficOptions['parked']{
     const p=d.car.pose.position,n=d.parked;
@@ -1729,6 +1735,12 @@ export class Traffic implements SimModule{
         if(front-1.5+GAP<gap){gap=front-1.5+GAP;why='lights';leadSpeed=0;following=false}
         lightStop=Math.min(lightStop,front-1.5);
       }
+      // A zebra with someone on it: stopped at its line until they are off it, not on over it once they are past this car's side.
+      for(const z of this.zebras){
+        const dx=z.lane.x-pos.x,dz=z.lane.z-pos.z,front=dx*fwd.x+dz*fwd.z-car.halfLength;
+        if(front<-.5||front>50||Math.cos(z.heading-car.pose.heading)<.8||Math.abs(dx*fwd.z-dz*fwd.x)>2.5+Math.abs(d.lat-d.leg.lane))continue;
+        if(front-.5+GAP<gap){gap=Math.max(0,front-.5+GAP);why='zebra';leadSpeed=0;following=false}
+      }
       d.red=lightStop<Infinity;
       let target=Math.min(d.leg.cruise,passCap);
       // (At a walking pace only where it is close by the learner; one in the next lane, or across the junction, is gone by at
@@ -2175,7 +2187,7 @@ export class Traffic implements SimModule{
       // than that, as drivers squeeze by, but never into touch.
       if((car.speed>0||d.lat!==lat0)&&this.keepOff(d,lat0,learner,dt,why.includes('creeping past')))why=`kept off${why?` (${why})`:''}`;
       // (Waiting at a red light is not being stuck.)
-      d.waited=car.speed<.2&&d.dwell<=0&&why!=='lights'?d.waited+dt:0;
+      d.waited=car.speed<.2&&d.dwell<=0&&why!=='lights'&&why!=='zebra'?d.waited+dt:0;
       d.why=why;
       // (As it was before this step, to take it back below.)
       const was={...d,lat:lat0},wasPose=car.pose,edging=why.includes('creeping past');
