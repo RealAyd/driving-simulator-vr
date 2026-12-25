@@ -36,7 +36,7 @@ describe('the words and the picture',()=>{
 
   it('someone crossing sets off from the pavement or a refuge, not from the road (every route: node tools/centres/crossing_way.mjs all)',async()=>{
     const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
-    for(const [id,who] of [['brentwood-2','tc-pedestrian'],['belfast-1','stockmans-pedestrian'],['cardigan-1','north-crossing-pedestrian'],['tottenham-2','a10-pedestrian']] as const){
+    for(const [id,who] of [['brentwood-2','tc-pedestrian'],['maidstone-1','sheals-pedestrian'],['cardigan-1','north-crossing-pedestrian'],['tottenham-2','a10-pedestrian']] as const){
       const r=ALL_ROUTES.find(x=>x.id===id)!,place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${r.scene}.json.gz`)).toString()).location);
       prepareRoundabouts(place);
       const from=withStepsOff(place,r).actors.find(a=>a.id===who)!.path[0]!;

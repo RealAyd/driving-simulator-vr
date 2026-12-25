@@ -63,14 +63,14 @@ export const GRIMSBY_COLDWATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pedestrian stepping out',
       where:'Estate Road No 1, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-296.0,-474.5),
-      starts:[{actor:'estate-road-pedestrian',at:p(-296.0,-474.5),delay:0}],
-      endAt:p(-417.0,-506.0),
-      quiet:[{x:-373,z:-495,radius:26}],
+      instructAt:p(-252.5,-463),
+      starts:[{actor:'estate-road-pedestrian',at:p(-252.5,-463),delay:0}],
+      endAt:p(-373.4,-494.8),
+      quiet:[{x:-329.4,z:-483.7,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-330,-483.4)},when:{actor:'estate-road-pedestrian',at:p(-373.4,-494.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-286.5,-471.9)},when:{actor:'estate-road-pedestrian',at:p(-329.8,-483.6)},frame:{yaw:0,pitch:28},
           state:'On Estate Road No 1.'},
-        held:{pause:{kind:'stop',at:p(-354.0,-489.7)},when:{actor:'estate-road-pedestrian',at:p(-372.2,-499.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-310.5,-478.3)},when:{actor:'estate-road-pedestrian',at:p(-328.6,-488.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
