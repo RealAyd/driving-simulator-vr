@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'wainfleet-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(2.6,473.3)},lights:'red',when:{actor:'wainfleet-crossing-pedestrian',at:p(49.7,477.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Wainfleet Road, the crossing just ahead.'}},
   'roman-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(308.6,435.0)},when:{actor:'roman-zebra-pedestrian',at:p(355.8,439.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Roman Bank, the crossing just ahead.'}},
+    state:'On Lincoln Road, the end of the road just ahead.'}},
   'burgh-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(558.8,-69.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Roman Bank. They are red.'}},
   'lyndhurst-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-435.3,-124.4)},when:{actor:'lyndhurst-emerge-car',at:p(-464.0,-128.5)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -189,15 +189,16 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'roman-zebra',
-      title:'Zebra crossing',
-      where:'Roman Bank, the zebra crossing',
-      instruction:'Follow the road ahead, please.',
+      turn:'left',
+      title:'Zebra crossing, left turn',
+      where:'Lincoln Road, left on to Roman Bank, the zebra crossing',
+      instruction:'At the end of the road, turn left, please.',
       instructAt:p(284.1,430.4),
       starts:[{actor:'roman-zebra-pedestrian',at:p(284.1,430.4),delay:0}],
       endAt:p(373.6,426.8),
       quiet:[{x:358,z:445,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(308.6,435.0)},frame:{yaw:0,pitch:24},state:'On Roman Bank, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(308.6,435.0)},frame:{yaw:0,pitch:24},state:'On Lincoln Road, the end of the road ahead.'},
         zebra:{pause:{kind:'stop',at:p(349.0,446.0)},when:{actor:'roman-zebra-pedestrian',at:p(357.3,443.9)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(349.0,446.0)},when:{actor:'roman-zebra-pedestrian',at:p(359.4,451.1)},frame:{yaw:0,pitch:30},
@@ -206,20 +207,17 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Pedestrian crossings',title:'Did not slow for the crossing',
-              message:'Someone was stepping on to the zebra crossing. Slow down in good time to stop for them.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
-              message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left in good time for Roman Bank.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'zebra'},
-          explain:'Interior mirror, then slow down: the pedestrian was stepping on to the zebra crossing.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'zebra',safe:'wait',go:'go',wait:'give-way',
@@ -227,12 +225,12 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left'],
           rules:[
             {kind:'unsafe',id:'zebra',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
-              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
+              message:'The pedestrian was on the zebra crossing just round the corner, on Roman Bank. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the pedestrian was on the crossing in front of you.'
+          explain:'Wait: the pedestrian was on the zebra crossing just round the corner.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -256,7 +254,7 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Roman Bank, left at the lights on to Burgh Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(548.4,-41.8),
+      instructAt:p(540.0,-19.1),
       starts:[],
       lights:p(568.4,-95.5),
       endAt:p(549.9,-124.4),
