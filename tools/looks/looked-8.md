@@ -34,3 +34,14 @@ Every question of 49 routes as a picture. "Left" is a cause in the code or the m
 | birmingham-cocks-moors-woods-1 | 16 | Mended: cars over the middle (9, 11). Left: a lamp post before the blue car (9), mended by helper 4 |
 | callander-1 | 16 | Right |
 | cheltenham-1 | 16 | Mended: "had gone by" of a car that turned in ahead (6). Left: the car small and far off, someone before it (2); a wall fills a quarter (16) |
+| crewe-1 | 16 | Mended in the code: the person back from the crossing (7). Left: the camera far off (2), an awning across a corner (3, 4) |
+| dundee-1 | 16 | Mended: the grey car on the wrong side of the road (15, 16) |
+| elgin-1 | 16 | Mended in the code: garden paths across the road under the car (15, 16); the person 4 m back from the kerb (11). Mended: a car over the middle (15). Left: a step in the kerb (3) |
+| golspie-1 | 16 | Mended in the code: the person back from the crossing (11). Left: half the blue car behind the corner house (15) |
+| hamilton-1 | 16 | Mended: a car over the middle (1) |
+| high-wycombe-1 | 16 | Right. Left: a step in the kerb (15) |
+| kendal-oxenholme-road-1 | 16 | Mended in the code: the person back from the zebra (3) |
+| lochgilphead-1 | 16 | Right |
+| montrose-1 | 16 | Mended: "into Driving Test Centre" (15, 16); two cars over the middle (7, 9). Left: a right turn from the left of two lanes (9, 10) |
+| newtown-1 | 16 | Mended in the code: the person back from the zebra (5). Left: half of it grass (1, 2) |
+| omagh-1 | 16 | Right |
