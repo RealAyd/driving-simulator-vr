@@ -49,7 +49,7 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   briefing:'Nottingham (Colwick): Colwick Loop Road and Victoria Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:310.5,z:520,headingDeg:355},
   through:pts([[322.0,440.0],[152.0,354.0],[-6.0,198.0],[169.0,155.0],[300.0,78.0],[390.0,-30.0],[334.0,-89.0],[101.0,-180.0],[-149.0,-265.0],[-276.0,-263.0],[-363.0,-116.0],[-404.0,57.0],[-333.0,281.0],[-149.0,431.0],[87.0,367.0],[321.0,467.0]]),
-  shifts:[{from:p(-348.9,-83.4),to:p(-348.2,-58.4),left:.5},{from:p(284.0,331.4),to:p(309.4,331.6),left:.55}],
+  shifts:[{from:p(-348.7,-81.5),to:p(-348.3,-56.4),left:.5},{from:p(284.0,331.4),to:p(309.4,331.6),left:.55}],
   actors:[
     {id:'pr3-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PR3_CAR)},
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ZEBRA_PEDESTRIAN)},
@@ -65,7 +65,7 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       where:'Leaving the test centre: the end of Private Road No. 5, left on to Private Road No. 3',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(323.3,407.7),
-      starts:[{actor:'pr3-car',at:p(323.3,407.7),delay:0}],
+      starts:[{actor:'pr3-car',at:p(321,468.5),delay:0}],
       endAt:p(269.3,335.6),
       quiet:[{x:326,z:338,radius:18},{x:351,z:336,radius:14}],
       place:{
@@ -315,14 +315,14 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Pulling up on the left',
       where:'Chaworth Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-364.8,-125.4),
-      starts:[{actor:'cyclist',at:p(-364.8,-125.4),delay:0}],
-      endAt:p(-348.2,-58.4),
+      instructAt:p(-364,-123.5),
+      starts:[{actor:'cyclist',at:p(-364,-123.5),delay:0}],
+      endAt:p(-348.3,-56.4),
       selfCancel:false,
-      quiet:[{x:-348,z:-58,radius:36}],
+      quiet:[{x:-348,z:-56,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-348.9,-83.4)},frame:{yaw:-15,pitch:28},state:'On Chaworth Road.'},
-        stopped:{pause:{kind:'stop',at:p(-348.2,-58.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-348.7,-81.5)},frame:{yaw:-15,pitch:28},state:'On Chaworth Road.'},
+        stopped:{pause:{kind:'stop',at:p(-348.3,-56.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -371,15 +371,15 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Moving off',
       where:'Chaworth Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-348.2,-58.4),
+      instructAt:p(-348.3,-56.4),
       starts:[{actor:'cyclist',at:p(-364.8,-125.4),delay:0}],
-      endAt:p(-350.5,-23.5),
-      quietUntil:p(-367.1,12.0),
-      quiet:[{x:-348,z:-58,radius:42}],
+      endAt:p(-350.7,-21.5),
+      quietUntil:p(-368.3,13.6),
+      quiet:[{x:-348,z:-56,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-348.2,-58.4)},when:{actor:'cyclist',at:p(-349.1,-80.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-348.3,-56.4)},when:{actor:'cyclist',at:p(-349.3,-78.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-348.2,-58.4)},when:{actor:'cyclist',at:p(-350.5,-23.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-348.3,-56.4)},when:{actor:'cyclist',at:p(-350.7,-21.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

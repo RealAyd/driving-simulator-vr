@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Crankhall Lane.'}},
   'woden-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(403.7,161.9)},when:{actor:'mini-car',at:p(431,156.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'wood-green-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(195.5,-405.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'wood-green-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(194.5,-404.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'On Woden Road East, the Wood Green Road lights just ahead, at red.'}},
   'wood-green-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-199.7,166.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-216.8,194.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Wood Green Road, the crossing just ahead.'}}
@@ -370,9 +370,9 @@ export const WEDNESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(133.1,-418.9),
       quiet:[{x:140,z:-453,radius:28},{x:116,z:-392,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(195.5,-405.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Woden Road East, the Wood Green Road lights ahead.'},
-        line:{pause:{kind:'stop',at:p(165.2,-431.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(165.2,-431.5)},lights:'red',frame:{yaw:20,pitch:28},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(194.5,-404.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Woden Road East, the Wood Green Road lights ahead.'},
+        line:{pause:{kind:'stop',at:p(164.2,-430.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(164.2,-430.3)},lights:'red',frame:{yaw:20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

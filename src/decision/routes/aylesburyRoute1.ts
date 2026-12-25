@@ -36,14 +36,14 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the trees on the corner hide Bicester Road to the right until there.)
   'bicester-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-246.7,-405.7)},when:{actor:'bicester-van',at:p(-215.2,-406)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'bicester-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(364.2,-196.0)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:52,shift:-6},
+  'bicester-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(364.7,-197.2)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Bicester Road, the crossing ahead, at red.'}},
   // (At the line: the planting on the island hides the traffic coming round from Gatehouse Road until there.)
   'haydon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(669.6,-91.7)},when:{actor:'haydon-car',at:p(670.4,-71.1)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Haydon Road roundabout, in the right-hand lane.'}},
   // (At the line: the planting on the island hides the traffic coming round from Arncott Way until there.)
   'brunel-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-398.2,225.5)},when:{actor:'arncott-car',at:p(-414.4,202)},frame:{yaw:-50,pitch:40,shift:-4},
-    state:'At the give way line of the Brunel Road roundabout, in the right-hand lane.'}}
+    state:'At the give way line of the Brunel Road roundabout.'}}
 };
 
 export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -143,7 +143,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-624.3,17.7),
       // (Set going as the car comes along Brunel Road, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'rabans-cyclist',at:p(-624.3,17.7),delay:0}],
+      starts:[{actor:'rabans-cyclist',at:p(-575.1,51.4),delay:0}],
       endAt:p(-677.9,-63.2),
       // The mini-roundabout, Rabans Lane north-east, where the cyclist comes from and the car goes, and Rabans Lane west,
       // where the cyclist goes.
@@ -280,7 +280,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Bicester Road past it.
       quiet:[{x:395,z:-183,radius:18},{x:368,z:-194,radius:18},{x:420,z:-175,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(364.2,-196.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
+        approach:{pause:{kind:'moving',at:p(364.7,-197.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(388.3,-187.5)},lights:'red',when:{actor:'bicester-pedestrian',at:p(396.3,-184.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(388.3,-187.5)},lights:'red',when:{actor:'bicester-pedestrian',at:p(393.8,-176.8)},frame:{yaw:0,pitch:30},
@@ -343,7 +343,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the fourth exit, that\'s to the right.',
       instructAt:p(606.1,-112.6),
       // (Set going as the car comes along Bicester Road, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'haydon-car',at:p(606.1,-112.6),delay:0}],
+      starts:[{actor:'haydon-car',at:p(578.8,-121),delay:0}],
       endAt:p(655.2,-88.0),
       // The entry, the roundabout's south and west sides, where the green car comes round from Gatehouse Road,
       // Gatehouse Road's way in, and Haydon Road, where it goes.

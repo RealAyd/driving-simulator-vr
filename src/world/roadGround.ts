@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {clipToSquare,convexPieces} from './polygons';
 import {layoutRoundabouts,type Island} from './roundaboutLayout';
-import {closedEnds,openMouths} from './roadEnds';
+import {closedEnds,stubEnds,openMouths} from './roadEnds';
 import {filledSlivers,kerbCorners,taperedKerbs,type KerbCorner} from './kerbCorners';
 import type {KerbTaper} from './kerbTapers';
 import {levelStrips,trafficIslands,type TrafficIsland} from './trafficIslands';
@@ -37,6 +37,9 @@ const BEHIND=.05;
 const RESERVATION={kerb:.15,grass:.6,overlap:.12} as const;
 /** The kerb round a traffic island's grass lies this far above it (metres), and an island is laid in squares this big. */
 const ABOVE=.004,SQUARE=8;
+/** A scrap no bigger than this (square metres) with road all round, looked for this far out from its edges, is road (its ends, narrower than
+ * NARROW, may touch the next scrap); and a kerb with road again THIN behind it is none (metres). */
+const LOOSE=.3,AROUND=.05,THIN=.12,NARROW=.25;
 const CELL=16;
 /** A road runs on as others, all of them this near straight ahead (radians). */
 const ONWARD=1;
@@ -164,7 +167,7 @@ export class RoadGround{
     }
     // Mini-roundabouts are drawn as discs (buildWorld.ts): pavements stop at them.
     for(const j of location.junctions)this.lay(Array.from({length:48},(_,k)=>({x:j.position.x+Math.cos(k*Math.PI/24)*j.radius,z:j.position.z+Math.sin(k*Math.PI/24)*j.radius})));
-    const closed=new Map(closedEnds(location).map(e=>[e.end,e.road])),mouths=new Map(openMouths(location).map(e=>[e.end,e.road]));
+    const closed=new Map([...closedEnds(location),...stubEnds(location)].map(e=>[e.end,e.road])),mouths=new Map(openMouths(location).map(e=>[e.end,e.road]));
     for(const {at,arms:all} of nodes.values()){
       // A street closed off at its end: the tarmac, its kerb and the pavement go round in half a circle.
       const only=all.length===1?all[0]!:null;
@@ -288,15 +291,17 @@ export class RoadGround{
   /** A road's tarmac as far as the kerb of the island it comes to (all of it, where it goes through). `joint`: laid where
    * roads meet, any of them. */
   private toKerb(ring:Vec2[],road:Road,joint=false):Vec2[][]{
-    const by=this.islandsBy(ring).filter(t=>joint?!t.through.size:!t.through.has(road));
+    const by=this.notThrough(ring,road,joint);
     return by.length?without(ring,by):[ring];
   }
+  /** The pieces of the islands there that a road (or, `joint`, any road) does not go through. */
+  private notThrough(ring:readonly Vec2[],road:Road,joint=false):readonly Tarmac[]{return this.islandsBy(ring).filter(t=>joint?!t.through.size:!t.through.has(road))}
 
-  /** The parts of the edge a→b (pavement on the side away from `out`) with no carriageway behind them. */
-  private kerb(a:Vec2,b:Vec2,out:Vec2,only?:ReadonlySet<Road>):Array<[Vec2,Vec2]>{
+  /** The parts of the edge a→b (pavement on the side away from `out`) with no carriageway behind them, nor any of `islands`. */
+  private kerb(a:Vec2,b:Vec2,out:Vec2,only?:ReadonlySet<Road>,islands:readonly Tarmac[]=NONE):Array<[Vec2,Vec2]>{
     const p={x:a.x-out.x*BEHIND,z:a.z-out.z*BEHIND},q={x:b.x-out.x*BEHIND,z:b.z-out.z*BEHIND},l=Math.hypot(b.x-a.x,b.z-a.z);
     let runs:Array<[number,number]>=[[0,1]];
-    for(const t of this.over(Math.min(p.x,q.x)-TOUCH*2,Math.max(p.x,q.x)+TOUCH*2,Math.min(p.z,q.z)-TOUCH*2,Math.max(p.z,q.z)+TOUCH*2)){
+    for(const t of [...this.over(Math.min(p.x,q.x)-TOUCH*2,Math.max(p.x,q.x)+TOUCH*2,Math.min(p.z,q.z)-TOUCH*2,Math.max(p.z,q.z)+TOUCH*2),...islands]){
       if(only&&!(t.road&&only.has(t.road)))continue;
       let from=0,to=1;
       for(let i=0;i<t.ring.length&&from<to;i++){
@@ -414,9 +419,28 @@ export class RoadGround{
     return false;
   }
 
+  /** Whether a place is on a carriageway. */
+  private bare(x:number,z:number):boolean{return this.over(x-.001-TOUCH,x+.001+TOUCH,z-.001-TOUCH,z+.001+TOUCH).some(t=>t.ring.every((a,i)=>cross(a,t.ring[(i+1)%t.ring.length]!,{x,z})>=0))}
+  /** Whether a scrap cut off a pavement (or a verge) has road on every side: it is no island, and lies in the road. */
+  private loose(ring:readonly Vec2[]):boolean{
+    if(area(ring)>LOOSE)return false;
+    const edges=ring.map((a,i)=>{const b=ring[(i+1)%ring.length]!;return {a,b,l:Math.hypot(b.x-a.x,b.z-a.z)}}).filter(e=>e.l>.01),long=edges.filter(e=>e.l>=NARROW);
+    // (Not its narrow ends: a thin strip in pieces, or the tip of a pavement drawn out along a road.)
+    return (long.length?long:edges).every(({a,b,l})=>{
+      const o={x:(b.z-a.z)/l*AROUND,z:-(b.x-a.x)/l*AROUND};
+      return [.02,.25,.5,.75,.98].every(t=>this.bare(a.x+(b.x-a.x)*t+o.x,a.z+(b.z-a.z)*t+o.z));
+    });
+  }
+  /** Whether what a kerb stands before is thinner than THIN all along, with road behind it again; or is only the tip of such a strip,
+   * with road on both sides of it. */
+  private thin({a,b,out}:KerbFace):boolean{
+    const x=b.x-a.x,z=b.z-a.z,l=Math.hypot(x,z)||1,road=(t:number,back:number)=>this.bare(a.x+x*t-out.x*back,a.z+z*t-out.z*back);
+    return [.1,.5,.9].every(t=>road(t,THIN))||l<NARROW&&road(-AROUND/l,AROUND)&&road(1+AROUND/l,AROUND);
+  }
+
   of(road:Road,here:((x:number,z:number)=>boolean)|null=null,longest=Infinity):GroundPieces{
     const patches:GroundPatch[]=[],kerbs:KerbFace[]=[],y=road.surfaceHeight,top=y+road.kerbHeight;
-    const lay=(part:GroundPart,ring:Vec2[])=>{for(const r of this.clear(ring,{islands:true,between:true}))patches.push({part,ring:r,y:top})};
+    const lay=(part:GroundPart,ring:Vec2[])=>{for(const r of this.clear(ring,{islands:true,between:true}))patches.push(this.loose(r)?{part:'tarmac',ring:r,y}:{part,ring:r,y:top})};
     const most=Math.min(longest,road.pavementProfile?.length?PIECE_VARYING:PIECE);
     for(const s of this.pieces.get(road)??[]){
       const n=Math.ceil(s.length/most);
@@ -438,15 +462,16 @@ export class RoadGround{
             i0=o0;i1=o1;
           });
           const out={x:s.uz*side,z:-s.ux*side};
-          for(const [a,b] of this.kerb(at(t0,side*s.half),at(t1,side*s.half),out))kerbs.push({a,b,out,y0:y,y1:top});
+          const e0=at(t0,side*s.half),e1=at(t1,side*s.half);
+          for(const [a,b] of this.kerb(e0,e1,out,undefined,this.notThrough([e0,e1],road))){const k={a,b,out,y0:y,y1:top};if(!this.thin(k))kerbs.push(k)}
         }
       }
     }
     for(const j of this.joints.get(road)??[]){
       if(here&&!here(j.at.x,j.at.z))continue;
       if(j.tarmac.length)for(const ring of this.toKerb(j.tarmac,road,true))patches.push({part:'tarmac',ring,y});
-      for(const p of j.parts)if(p.part==='tarmac')for(const ring of this.toKerb(p.ring,road,true))patches.push({...p,ring});else for(const ring of this.clear(p.ring,{islands:true,between:!j.island}))patches.push({...p,ring});
-      for(const k of j.kerbs)for(const [a,b] of this.kerb(k.a,k.b,k.out))kerbs.push({...k,a,b});
+      for(const p of j.parts)if(p.part==='tarmac')for(const ring of this.toKerb(p.ring,road,true))patches.push({...p,ring});else for(const ring of this.clear(p.ring,{islands:true,between:!j.island}))patches.push(this.loose(ring)?{part:'tarmac',ring,y}:{...p,ring});
+      for(const k of j.kerbs)for(const [a,b] of this.kerb(k.a,k.b,k.out,undefined,this.notThrough([k.a,k.b],road,true)))if(!this.thin({...k,a,b}))kerbs.push({...k,a,b});
     }
     for(const k of kerbs)patches.push(...this.edging(k));
     return {patches,kerbs};

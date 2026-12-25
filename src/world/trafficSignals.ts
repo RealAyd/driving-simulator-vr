@@ -1,5 +1,6 @@
 import type {Location,Road,Seconds,SignalGroup,SimModule} from '../contracts';
-import {pointAtAlong} from './roadGeometry';
+import {pointAtAlong,roadHalfWidth} from './roadGeometry';
+import {dividerOf} from './roadLanes';
 
 /**
  * Traffic lights that run: each set (a junction, or a crossing) cycles through its stages in the UK sequence,
@@ -12,6 +13,13 @@ import {pointAtAlong} from './roadGeometry';
 
 export type Aspect='green'|'amber'|'red'|'red-amber';
 
+/** Whether a light is for those on another road than this one, going the way of `dir`: this one has a light of its own beside it (a
+ * lane that turns off by itself just at the line). Both were obeyed, and with no green in common a car stood there for good. */
+export function forAnotherRoad(stop:LiveStop,stops:readonly LiveStop[],road:Road,dir:1|-1):boolean{
+  return stop.road!==road&&stops.some(o=>o.road===road&&o.dir===dir&&o.group===stop.group&&Math.hypot(o.x-stop.x,o.z-stop.z)<BESIDE_IT);
+}
+const BESIDE_IT=8;
+
 export interface LiveStop{
   id:string;
   group:string;
@@ -22,11 +30,14 @@ export interface LiveStop{
   line:boolean;
   /** On the centreline at the stop line, and the heading of the traffic it stops. */
   x:number;z:number;heading:number;
-  /** Middle of the lane at the line (where traffic stops). */
-  lane:{x:number;z:number};
+  /** Middle of the lane at the line (where traffic stops), or of all the lanes that way; and how far to a side of it a way
+   * that comes to the line may be (metres). */
+  lane:{x:number;z:number};reach:number;
   state:Aspect;
 }
 
+/** The least a way may be from the middle of a stop line and still come to it (metres). */
+const AT_LINE=2.5;
 const GREEN={junction:14,crossing:22},AMBER=3,ALL_RED=2,RED_AMBER=2,PEOPLE={junction:7,crossing:9};
 /** A junction with more than two stages shares out the time of a two-stage one (with people crossing: 49 s), each
  * green no shorter than MIN_GREEN: a red there lasts no longer than at any other lights, not a minute and more. */
@@ -59,10 +70,10 @@ export class TrafficSignals implements SimModule{
         const road=location.roads.find(r=>r.id===s.roadId);
         if(!road)return;
         const p=pointAtAlong(road,s.along),hx=p.direction.x*s.dir,hz=p.direction.z*s.dir;
-        // The left lane's middle: left of travel is (hz, −hx); one-way roads use their middle.
-        const off=road.oneway?0:road.lanes.width/2;
+        // The middle of the lanes this way: left of travel is (hz, −hx).
+        const half=roadHalfWidth(road),from=road.oneway?-half:dividerOf(road)*s.dir,off=(half+from)/2;
         live.push({id:`${group.id}-${i}`,group:group.id,road,along:s.along,dir:s.dir,line:s.line,x:p.x,z:p.z,heading:Math.atan2(hx,-hz),
-          lane:{x:p.x+hz*off,z:p.z-hx*off},state:'red'});
+          lane:{x:p.x+hz*off,z:p.z-hx*off},reach:Math.max(AT_LINE,(half-from)/2+.3),state:'red'});
       });
       // Stages: approaches along one line together (headings within about 30° of every other in the stage, either
       // way along the line).

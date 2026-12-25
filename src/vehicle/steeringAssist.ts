@@ -29,8 +29,12 @@ export class SteeringAssist{
     this.setPath(path);
   }
 
-  /** Follow a different path from here on (a mock test route planned again after a wrong turn). */
-  setPath(path:Vec2[]):void{
+  /**
+   * Follow a different path from here on (a mock test route planned again after a wrong turn). `from`: where the car is, joining
+   * the path where it goes the car's way. Found by nearness alone, a car at the right-hand kerb after a manoeuvre was on a
+   * later part that comes back along the street the other way, and turned round over the pavement to follow it.
+   */
+  setPath(path:Vec2[],from?:Pose):void{
     this.path=path;
     this.last=null;
     this.cutUntil=-Infinity;
@@ -39,6 +43,11 @@ export class SteeringAssist{
       if(i>0)s+=Math.hypot(p.x-path[i-1]!.x,p.z-path[i-1]!.z);
       return s;
     });
+    if(from){
+      // (A way planned from here begins here: out past the car parked in front, its beginning can be further off than a later lap.)
+      const begins=this.nearest(from.position.x,from.position.z,-Infinity,20,0,from.heading);
+      this.last=(begins.d<8?begins:this.nearest(from.position.x,from.position.z,-Infinity,Infinity,1.5,from.heading)).at;
+    }
   }
 
   /** Diagnostics: the path's points within `r` metres of (x, z). */
@@ -56,10 +65,13 @@ export class SteeringAssist{
   /**
    * Distance along the path of the point closest to (x, z): searched a little behind and ahead of where the car
    * was last, so a route that comes back along the same street (the other way) is not mistaken for the part being
-   * driven. Anywhere further (a reset, or well off the path) searches the whole path.
+   * driven; close by first, as round a small green a path is back where it was within 40 m (Castle Douglas 1: the car
+   * took the way out for the way in, and left the road). Anywhere further (a reset, or well off the path) searches the whole path.
    */
   progress(x:number,z:number):number{
-    const near=this.last===null?null:this.nearest(x,z,this.last-15,this.last+40);
+    const about=(ahead:number)=>this.last===null?null:this.nearest(x,z,this.last-15,this.last+ahead);
+    let near=about(12);
+    if(near&&near.d>2)near=about(40);
     const found=near&&near.d<8?near:this.nearest(x,z,-Infinity,Infinity,1.5);
     this.last=found.at;
     return found.at;
@@ -67,7 +79,7 @@ export class SteeringAssist{
 
   /** Nearest point between `from` and `to` along the path; with `earliest`, the first part of the path that comes
    * within that many metres of the nearest (where a route comes back the same way, the part driven first). */
-  private nearest(x:number,z:number,from:number,to:number,earliest=0){
+  private nearest(x:number,z:number,from:number,to:number,earliest=0,heading?:number){
     let best=Infinity,at=0;
     // (The first piece that reaches `from`, by halving: a route is a thousand points, and this is asked many times a step.)
     let lo=0,hi=this.path.length-1;
@@ -77,6 +89,7 @@ export class SteeringAssist{
       if(this.lengths[i+1]!<from)continue;
       const a=this.path[i]!,b=this.path[i+1]!;
       const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)||1;
+      if(heading!==undefined&&dx*Math.sin(heading)-dz*Math.cos(heading)<=0)continue;
       // The last segment runs on past its end, so progress keeps growing there.
       const last=i===this.path.length-2;
       const t=Math.max(0,Math.min(last?Infinity:len,((x-a.x)*dx+(z-a.z)*dz)/len));

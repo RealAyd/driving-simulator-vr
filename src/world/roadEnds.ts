@@ -1,8 +1,10 @@
 import type {Block,Location,Road,Vec2} from '../contracts';
-import {insidePolygon,nearRoad,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {insidePolygon,nearRoad,pavementWidthAt,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from './roadGeometry';
 import type {Strip} from './streetscape';
 import {distanceToOutline} from './polygons';
 import {passingRoads} from './passingRoads';
+import {Boxes} from './spots';
+import {all,type Steps} from './steps';
 
 /** The blocks that close a road's end inside the area start with this (an edge barrier: drawn as a hedge, a fence or a wall, and
  * touching one does not end a drive). */
@@ -25,10 +27,13 @@ const GOES_ON=new Set(['yard','parking','street','access']);
 
 /** A closed end: the kerb and the pavement go round it (roadGround.ts). */
 export interface ClosedEnd{road:Road;end:Vec2;back:Vec2}
-const closed=new WeakMap<Location,{ends:ClosedEnd[];open:ClosedEnd[];strips:Strip[]}>();
+const closed=new WeakMap<Location,{ends:ClosedEnd[];open:ClosedEnd[];stubs:ClosedEnd[];strips:Strip[]}>();
 export const closedEnds=(location:Location):readonly ClosedEnd[]=>closed.get(location)?.ends??[];
 /** Ends left open on to a yard or a car park: the pavements stop there in a rounded corner (roadGround.ts). */
 export const openMouths=(location:Location):readonly ClosedEnd[]=>closed.get(location)?.open??[];
+/** Short ends that stop in the grass a few metres past the road they join: the kerb and the pavement go round them too, with nothing
+ * behind (roadGround.ts). */
+export const stubEnds=(location:Location):readonly ClosedEnd[]=>closed.get(location)?.stubs??[];
 /** The hedges, walls and fences that close roads' ends, and the hedge along the edge of the area: drawn with the streets. */
 export function edgeStrips(location:Location):Strip[]{
   const out=[...closed.get(location)?.strips??[]];
@@ -42,8 +47,14 @@ export function edgeStrips(location:Location):Strip[]{
 }
 
 /** A road's ends that nothing joins: the end and the direction back along the road from it. */
-export function openRoadEnds(location:Location):Array<{road:Road;end:Vec2;back:Vec2}>{
-  const out:Array<{road:Road;end:Vec2;back:Vec2}>=[];
+export const openRoadEnds=(location:Location):ClosedEnd[]=>looseEnds(location).filter(e=>!e.joined);
+/** Every end no road carries on from, `joined` where another is so near that it joins it. */
+function looseEnds(location:Location):Array<ClosedEnd&{joined:boolean}>{
+  const out:Array<ClosedEnd&{joined:boolean}>=[];
+  const roads=new Boxes(location.roads.filter(o=>o.centreline.length>=2).map(o=>{
+    const xs=o.centreline.map(p=>p.x),zs=o.centreline.map(p=>p.z),m=Math.max(JOINED,roadHalfWidth(o)+o.pavementWidth+1.5);
+    return {o,joined:m,x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
+  }));
   for(const road of location.roads){
     const line=road.centreline;
     if(line.length<2)continue;
@@ -53,13 +64,22 @@ export function openRoadEnds(location:Location):Array<{road:Road;end:Vec2;back:V
       if(location.junctions.some(j=>Math.hypot(j.position.x-end.x,j.position.z-end.z)<j.radius+1.5))continue;
       // (Joined, or its tarmac running into another road's: no hedge across what looks like a junction.)
       // (Roads at different levels, a bridge and the road under it, meet only end to end.)
-      if(location.roads.some(o=>o!==road&&o.centreline.length>=2&&nearRoad(o,end.x,end.z,Math.max(JOINED,roadHalfWidth(o)+o.pavementWidth+1.5))&&(o.level===road.level?sampleRoad(o,end.x,end.z).distance<Math.max(JOINED,roadHalfWidth(o)+o.pavementWidth+1.5)
-        :[o.centreline[0]!,o.centreline.at(-1)!].some(e=>Math.hypot(e.x-end.x,e.z-end.z)<3))))continue;
+      let joined=false;
+      for(const {o,joined:near} of roads.at(end)){
+        if(o===road)continue;
+        if(o.level===road.level?sampleRoad(o,end.x,end.z).distance<near:[o.centreline[0]!,o.centreline.at(-1)!].some(e=>Math.hypot(e.x-end.x,e.z-end.z)<3)){joined=true;break}
+      }
       const dx=next.x-end.x,dz=next.z-end.z,l=Math.hypot(dx,dz)||1;
-      out.push({road,end,back:{x:dx/l,z:dz/l}});
+      out.push({road,end,back:{x:dx/l,z:dz/l},joined});
     }
   }
   return out;
+}
+
+/** Whether a point is on a block's ground, or within `room` of it. (Its width goes along its right: `edgeStrips`.) */
+function onBlock({position,size,headingDeg}:Block,p:Vec2,room:number):boolean{
+  const h=headingDeg*Math.PI/180,dx=p.x-position.x,dz=p.z-position.z;
+  return Math.abs(dx*Math.cos(h)+dz*Math.sin(h))<size.width/2+room&&Math.abs(dx*Math.sin(h)-dz*Math.cos(h))<size.depth/2+room;
 }
 
 /** How far a point is from a way. */
@@ -81,10 +101,11 @@ function toWay(p:Vec2,way:readonly Vec2[]):number{
  * learner's, a road user's), nor where a yard or a car park goes on; nothing stands in the water (`land` says what is not).
  * Call once per location, before it is built.
  */
-export function closeRoadEnds(location:Location,ways:ReadonlyArray<readonly Vec2[]>=[],land:(p:Vec2)=>boolean=()=>true):void{
+export const closeRoadEnds=(...of:Parameters<typeof closeSteps>):void=>all(closeSteps(...of));
+export function* closeSteps(location:Location,ways:ReadonlyArray<readonly Vec2[]>=[],land:(p:Vec2)=>boolean=()=>true):Steps{
   if(closed.has(location))return;
-  const ends:ClosedEnd[]=[],open:ClosedEnd[]=[],strips:Strip[]=[],added:Block[]=[];
-  closed.set(location,{ends,open,strips});
+  const ends:ClosedEnd[]=[],open:ClosedEnd[]=[],stubs:ClosedEnd[]=[],strips:Strip[]=[],added:Block[]=[];
+  closed.set(location,{ends,open,stubs,strips});
   const barriers=location.blocks.filter(b=>EDGE.test(b.id));
   const start=location.spawn.position,passing=passingRoads(location);
   // (Buildings by where they are: only those round an end are looked at.)
@@ -94,13 +115,29 @@ export function closeRoadEnds(location:Location,ways:ReadonlyArray<readonly Vec2
   const areas=location.areas.map(a=>{const xs=a.polygon.map(p=>p.x),zs=a.polygon.map(p=>p.z);return {...a,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)}});
   const boxes=ways.map(way=>{const xs=way.map(p=>p.x),zs=way.map(p=>p.z);return {way,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)}});
   const r2=(v:number)=>Math.round(v*100)/100;
-  for(const {road,end,back} of openRoadEnds(location)){
+  yield;
+  for(const {road,end,back,joined} of looseEnds(location)){
+    yield;
     if(road.level!==0||passing.has(road.id))continue;
     if(barriers.some(b=>Math.hypot(b.position.x-end.x,b.position.z-end.z)<BARRIER_NEAR))continue;
     if(Math.hypot(start.x-end.x,start.z-end.z)<START_CLEAR)continue;
     const atEnd=end===road.centreline.at(-1),length=road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
     const half=roadHalfWidth(road),pave=Math.max(...[-1,1].map(s=>pavementWidthAt(road,atEnd?length:0,s)));
     const from=Math.atan2(-back.z,-back.x),at=(turn:number,r:number):Vec2=>({x:end.x+Math.cos(from+turn)*r,z:end.z+Math.sin(from+turn)*r});
+    if(joined){
+      // (Not one that stops at another road's pavement, nor on ground that goes on, nor where somebody's way goes over it, nor where
+      // anything stands. Its pavement is as wide as the car's ground has it.)
+      const taken=(p:Vec2)=>roadsNear(location.roads,p.x,p.z).some(o=>o!==road&&sampleRoad(o,p.x,p.z).distance<roadHalfWidth(o)),fan=(...rs:number[])=>[-1.5,-1,-.5,0,.5,1,1.5].flatMap(t=>rs.map(r=>at(t,r)));
+      if(taken(end)||fan(half*.5,half).some(taken))continue;
+      // (Nor one that faces another road's pavement, or lies side by side with one: they pinched each other.)
+      if([-1,-.5,0,.5,1].map(t=>at(t,half+pave)).some(p=>roadsNear(location.roads,p.x,p.z).some(o=>o!==road&&sampleRoad(o,p.x,p.z).distance<roadHalfWidth(o)+o.pavementWidth)))continue;
+      const ground=fan(half*.5,half,half+pave*.5,half+pave),round=beside(end);
+      const stands=(p:Vec2)=>round.some(b=>insidePolygon(p,b.footprint))||location.blocks.some(b=>onBlock(b,p,.2))||[...location.items,...location.trees].some(i=>Math.hypot(i.x-p.x,i.z-p.z)<.7);
+      const on=(p:Vec2)=>areas.some(a=>(GOES_ON.has(a.kind)||a.kind==='paved')&&p.x>=a.x0&&p.x<=a.x1&&p.z>=a.z0&&p.z<=a.z1&&insidePolygon(p,a.polygon));
+      const walked=(p:Vec2)=>boxes.some(b=>p.x>b.x0-1&&p.x<b.x1+1&&p.z>b.z0-1&&p.z<b.z1+1&&toWay(p,b.way)<.6);
+      if(!ground.some(p=>!land(p)||on(p)||walked(p)||stands(p)))stubs.push({road,end,back});
+      continue;
+    }
     const reach=half+pave+.35,near=boxes.filter(b=>end.x>b.x0-20&&end.x<b.x1+20&&end.z>b.z0-20&&end.z<b.z1+20).map(b=>b.way);
     if(near.some(w=>toWay(end,w)<WAY_CLEAR))continue;
     const beyond=[-.6,0,.6].map(t=>at(t,reach+1.2)),on=beyond.map(p=>areas.filter(a=>p.x>=a.x0&&p.x<=a.x1&&p.z>=a.z0&&p.z<=a.z1&&insidePolygon(p,a.polygon)).map(a=>a.kind as string));

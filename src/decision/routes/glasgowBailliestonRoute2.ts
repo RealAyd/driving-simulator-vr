@@ -60,7 +60,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
     {from:p(257.8,481.2),to:p(266.0,481.9),left:.5},
     // Off the roundabout on the way back, a tight left between the pavement's corner and the bollard on Springhill
     // Parkway's splitter: wide round the ring (toward the island), then to the left of the way off.
-    {from:p(276.0,496.9),to:p(271.0,490.0),left:-1.4},{from:p(264.0,483.7),to:p(257.6,483.4),left:1.2},
+    {from:p(264.0,483.7),to:p(257.6,483.4),left:1.2},
     // Pulled in to the kerb on Westerhouse Road, past the bus stop.
     {from:p(346,-355.1),to:p(339.7,-356.5),left:.35}
   ],
@@ -342,7 +342,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       where:'The end of Baldinnie Road, right on to Aberdalgie Road',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(197.1,0.3),
-      starts:[{actor:'aberdalgie-car',at:p(197.1,0.3),delay:0}],
+      starts:[{actor:'aberdalgie-car',at:p(149.9,30),delay:0}],
       endAt:p(248.7,-13.1),
       // (And Aberdalgie Road on to Easterhouse Road, kept clear until the car is out on it: with traffic, cars pulling
       // out of the side roads came within touching distance, and a bus held the car at the end for over a minute.)

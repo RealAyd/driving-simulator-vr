@@ -49,7 +49,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Lanark: Hyndford Road and St Leonard Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:1091.7,z:651.8,headingDeg:133},
   through:pts([[912,561],[332,201],[-265,-107],[-796,-285],[-1100,-442],[-1007,-530],[-813,-597],[-681,-706],[-660,-660],[-746,-552],[-790,-515],[-656,-342],[-441,-183],[200,128],[912,561],[1172,688],[1042,773]]),
-  shifts:[{from:p(1093.1,653.2),to:p(1108.4,669.0),left:0.3},{from:p(1141.5,710.3),to:p(1146.5,713.4),left:-0.35},{from:p(-1166.7,-513.3),to:p(-1163.4,-522.5),left:0.9},{from:p(238.4,151.2),to:p(216.7,138.8),left:0.5},{from:p(1170.0,691.4),to:p(1174.9,672.2),left:1.1},{from:p(1150.2,647.5),to:p(1161.6,651.1),left:1.3},{from:p(-582.9,-216.7),to:p(-596.0,-224.2),left:0.9}],
+  shifts:[{from:p(1093.1,653.2),to:p(1108.4,669.0),left:0.3},{from:p(-1166.7,-513.3),to:p(-1163.4,-522.5),left:0.9},{from:p(238.4,151.2),to:p(216.7,138.8),left:0.5},{from:p(1170.0,691.4),to:p(1174.9,672.2),left:1.1},{from:p(1150.2,647.5),to:p(1161.6,651.1),left:1.3},{from:p(-582.9,-216.7),to:p(-596.0,-224.2),left:0.9}],
   actors:[
     {id:'acorn-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ACORN_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -488,7 +488,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Hyndford Road at the Acorn Road roundabout, right on to Acorn Road',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(1080.9,619.1),
-      starts:[{actor:'acorn-return-roundabout-car',at:p(1080.9,619.1),delay:0}],
+      starts:[{actor:'acorn-return-roundabout-car',at:p(833.2,533.2),delay:0}],
       endAt:p(1169.8,693.8),
       quiet:[{x:1177,z:656,radius:14},{x:1144,z:645,radius:14}],
       place:{

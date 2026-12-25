@@ -31,15 +31,28 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 
 6. **Ways.** Each prints what is wrong; `PART=1/4` splits it, `OUT=<file>` writes it down, `all` takes every route:
    `node tools/centres/car_line.mjs <ids>` (the learner's whole car in its lane; the planner sees to it, `src/decision/inLane.ts`),
+   `node tools/centres/lanes.mjs <ids>` (the lane it is in at each line, of two or more: `src/world/roadLanes.ts`; the map's lanes and arrows
+   are in `content/roadLanes.json`: run `lane_tags.py` after making a scene),
+   the same as it is really driven: `DRIVEN=<ids> OUT=<folder> … drivenLine.test.ts`, then `car_line.mjs <ids> --driven <folder>`
+   (the car cuts inside a corner planned too tight for it: `src/test/drivable.ts`),
+   `node tools/centres/reds_seen.mjs <ids|all>` (lights it would go through at red: none),
+   `node tools/centres/needless_shifts.mjs <ids|all>` (a route's `shifts` its lane has made needless; `--mend` takes them out),
    `node tools/centres/over_at_line.mjs <ids|all>` (where it waits over the middle, or astride two lanes),
    `WAYS=<ids> npx vitest run tests/unit/vehicleWays.test.ts` (no wheel off the road), `KERB=<ids> … kerbClear.test.ts`
    (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),
    `BRIDGES=<ids> … roadBridges.test.ts`, and `ARRIVALS=<ids> OUT=<file> … arrivals.test.ts` with
    `python3 -I tools/centres/arrivals.py <file>` (road users come on time, and are in the picture).
+   `node tools/centres/appear.mjs <ids>`: road users who come into being in plain view; `finish/further_back.mjs` works out where each has to begin.
+   `node tools/centres/bollard_signs.mjs`: keep-left bollards at the nose, further back or none (one moved back has to be driven past:
+   name it in `src/decision/kerbClear.json` if the car touches it), and `node tools/centres/paved_gaps.mjs`: wedges of grass in paving;
    `node tools/centres/torn_ground.mjs [scene ids] --list`: torn ground on traffic islands and steps in the kerb, seen from above.
    `node tools/centres/stops.mjs <ids>`: where the car stands for each question, and how far behind its line. A route only says
    roughly where: `src/decision/stopLines.ts` puts the front of the car half a metre behind the line, or level with the side
    road it waits to turn right into. `STOPS=all PART=1/4 … stopLines.test.ts` checks every route.
+   `node tools/centres/buses.mjs [ids] [--places 54] [--seconds 600] [--part 1/3] [--where]`: how long the traffic's buses are
+   over a kerb, or in something solid, at a question of each route.
+   `node tools/centres/step_out.mjs [ids] [--patterns 4,14] [--every 10] [--part 1/3] [--where]`: whether people look before
+   they step into the road: what was coming that could not stop for them, lights not red, and standing about in the road.
    `node tools/centres/standing.mjs <scenes|all> --list`: odd things standing about (garden fence on paving, water up to a
    pavement or a wall, paths over paving, thin towers of flats).
 
@@ -58,6 +71,9 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    (`src/decision/sayEarlier.ts`). `node tools/centres/passed_names.mjs <ids|all>` lists words that name what is behind the car.
    `node tools/centres/word_facts.mjs all --out <dir> --part n/3` drives every route and writes who is where at each question (an hour);
    `node tools/centres/word_reads.mjs <dir>` lists the words that do not fit it.
+   `node tools/centres/word_things.mjs all` lists every text (feedback and results too) that names a line, light, crossing, lane, roundabout or road that is not there (no drives: minutes).
+   `node tools/centres/lights_seen.mjs all --list` lists the questions about red or green in which no light of the car's own set can be
+   seen in that colour, from the driver's seat or in the question's picture (40 minutes).
    `node tools/centres/paint.mjs` counts the metres of one road marking lying on another in every scene (`--list`: where); the
    markings are all in `src/world/roadPaint.ts`.
 8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the

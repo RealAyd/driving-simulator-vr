@@ -97,6 +97,9 @@ export const CORRECTIONS:Record<string,(severity:string,limit:number)=>{say:stri
   'junctions-observation':()=>({say:'Give way to traffic from the right at the roundabout.',lesson:'give way to the right at roundabouts'})
 };
 
+/** Looks from this long before a direction still count for its junction (seconds). */
+const LOOKS_BEFORE=16;
+
 export class Instructor implements SimModule,ExaminerListener{
   readonly id='instructor';
   private watch:Watch|null=null;
@@ -291,7 +294,9 @@ export class Instructor implements SimModule,ExaminerListener{
       }
     }
     if(evs.length)this.lastEvent=Math.max(this.lastEvent,Number(evs.at(-1)!.id.slice(3)));
-    this.looks=this.looks.filter(k=>now-k.time<30);
+    // (And those since the junction coming up was asked for, however long the wait at its lights: as mockTest.ts.)
+    const since=Math.min(now-30,(this.watch?.directionAt??now)-LOOKS_BEFORE);
+    this.looks=this.looks.filter(k=>k.time>since);
     const fwd={x:Math.sin(l.heading),z:-Math.cos(l.heading)};
     if(l.speed>.5)this.moved=true;
 
@@ -394,6 +399,11 @@ export class Instructor implements SimModule,ExaminerListener{
       if(s.distance>5)continue;
       const ahead=(c.along-s.along)*(s.direction.x*fwd.x+s.direction.z*fwd.z>=0?1:-1);
       if(ahead>15&&ahead<50){
+        // (On the way out of a junction, people cross there but no lights face the learner.)
+        if(c.kind!=='zebra'&&!this.input.signals().some(st=>{
+          const dx=st.lane.x-l.x,dz=st.lane.z-l.z,a=dx*fwd.x+dz*fwd.z;
+          return Math.cos(st.heading-l.heading)>.8&&a>ahead-30&&a<ahead+4&&Math.abs(dx*fwd.z-dz*fwd.x)<8;
+        }))continue;
         this.crossingsWarned.add(c.id);
         this.input.say(c.kind==='zebra'?'Zebra crossing ahead: look for people waiting, and be ready to stop.':'Crossing with lights ahead: be ready to stop.');
       }

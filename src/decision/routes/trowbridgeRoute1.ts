@@ -202,8 +202,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       endAt:p(1.7,97.3),
       quiet:[{x:-61,z:101,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-63.2,133.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on Longfield Road. They are red.'},
-        clear:{pause:{kind:'stop',at:p(-61.9,101.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-61.2,132.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the lights on Longfield Road. They are red.'},
+        clear:{pause:{kind:'stop',at:p(-59,103.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -314,8 +314,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
     },
     {
       id:'county-way-crossing',
-      title:'Pedestrian crossing',
-      where:'County Way, the signal crossing',
+      title:'Traffic lights, someone crossing',
+      where:'County Way, the traffic lights',
       instruction:'Follow the road ahead, please.',
       instructAt:p(193.4,93.4),
       starts:[{actor:'county-way-crossing-pedestrian',at:p(193.4,93.4),delay:0}],
@@ -329,14 +329,14 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
           when:{actor:'county-way-crossing-pedestrian',at:p(238.9,62.2)},
           panel:'right',
           frame:{yaw:0,pitch:28,shift:4},
-          state:'On County Way, the crossing just ahead.'
+          state:'On County Way, the lights just ahead, at red.'
         },
         clear:{
           pause:{kind:'stop',at:p(227,75.1)},
           lights:'red',
           when:{actor:'county-way-crossing-pedestrian',at:p(246,72.5)},
           frame:{yaw:0,pitch:30},
-          state:'Still at the crossing.'
+          state:'Still at the lights.'
         }
       },
       stages:[
@@ -367,7 +367,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
                 level:'serious',
                 heading:'Response to signals - traffic lights',
                 title:'Did not slow for the red light',
-                message:'The crossing lights were red. Slow down in good time to stop at the line.'
+                message:'The lights were red. Slow down in good time to stop at the line.'
               }
             },
             {
@@ -377,7 +377,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
               fault:{
                 level:'dangerous',
                 heading:'Pedestrian crossings',
-                title:'Sped up at a crossing',
+                title:'Sped up at a red light',
                 message:'Someone was crossing. Speeding up to get through first puts them at risk.'
               }
             },
@@ -400,7 +400,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
                 level:'dangerous',
                 heading:'Pedestrian crossings',
                 title:'Drove on with someone crossing',
-                message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'
+                message:'The pedestrian was crossing in front of you. The examiner had to stop the car.'
               }
             }
           ],
@@ -414,7 +414,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
             ['mirror-interior','mirror-left','slow-down','look-right','give-way']
           ],
           next:{wait:'clear',go:'clear'},
-          explain:'Interior mirror, then slow down: the crossing lights were red. Wait: the pedestrian was on the crossing in front of you.'
+          explain:'Interior mirror, then slow down: the lights were red. Wait: the pedestrian was crossing in front of you.'
         },
         {
           id:'clear',
@@ -433,7 +433,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
                 level:'minor',
                 heading:'Pedestrian crossings',
                 title:'No check before going',
-                message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'
+                message:'Before you drive on, look both ways for anyone else about to step out.'
               }
             },
             {
@@ -442,14 +442,14 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
               fault:{
                 level:'minor',
                 heading:'Progress - undue hesitation',
-                title:'Waited at a clear crossing',
+                title:'Waited at a green light',
                 message:'The pedestrian was across and no one else was waiting: this was the time to go.'
               }
             }
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
+          explain:'Look both ways, then go: the pedestrian was across.'
         }
       ]
     },

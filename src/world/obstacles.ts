@@ -29,6 +29,12 @@ export function boxesOverlap(a:Box,b:Box):boolean{
     ||apart(Math.sin(b.heading),-Math.cos(b.heading))||apart(Math.cos(b.heading),Math.sin(b.heading)));
 }
 
+/** How deep two rectangles are in one another: the least way (metres) that parts them; 0 or less, clear of each other. */
+export function overlapDepth(a:Box,b:Box):number{
+  const dx=b.cx-a.cx,dz=b.cz-a.cz,far=(q:Box,x:number,z:number)=>q.halfD*Math.abs(x*Math.sin(q.heading)-z*Math.cos(q.heading))+q.halfW*Math.abs(x*Math.cos(q.heading)+z*Math.sin(q.heading));
+  return Math.min(...[a.heading,a.heading+Math.PI/2,b.heading,b.heading+Math.PI/2].map(h=>{const x=Math.sin(h),z=-Math.cos(h);return far(a,x,z)+far(b,x,z)-Math.abs(dx*x+dz*z)}));
+}
+
 /** Grid cell size for finding the boxes near a vehicle (metres). */
 const CELL=20;
 
@@ -45,12 +51,12 @@ export class StaticObstacles implements CollisionQuery{
     this.boxes.forEach((b,k)=>{
       const r=Math.hypot(b.halfW,b.halfD);
       for(let i=Math.floor((b.cx-r)/CELL);i<=Math.floor((b.cx+r)/CELL);i++)
-        for(let j=Math.floor((b.cz-r)/CELL);j<=Math.floor((b.cz+r)/CELL);j++){const key=`${i},${j}`;(this.cells.get(key)??this.cells.set(key,[]).get(key)!).push(k)}
+        for(let j=Math.floor((b.cz-r)/CELL);j<=Math.floor((b.cz+r)/CELL);j++){const key=i*65537+j;(this.cells.get(key)??this.cells.set(key,[]).get(key)!).push(k)}
     });
   }
 
   /** Box indices by 20 m cell: each box in every cell its reach (half diagonal) touches. */
-  private readonly cells=new Map<string,number[]>();
+  private readonly cells=new Map<number,number[]>();
 
   firstCollision(pose:Pose,halfWidth:number,halfLength:number):string|null{
     const vehicle:Box={id:'vehicle',cx:pose.position.x,cz:pose.position.z,heading:pose.heading,halfW:halfWidth,halfD:halfLength};
@@ -59,7 +65,7 @@ export class StaticObstacles implements CollisionQuery{
     const r=Math.hypot(halfWidth,halfLength),near=new Set<number>();
     for(let i=Math.floor((vehicle.cx-r)/CELL);i<=Math.floor((vehicle.cx+r)/CELL);i++)
       for(let j=Math.floor((vehicle.cz-r)/CELL);j<=Math.floor((vehicle.cz+r)/CELL);j++)
-        for(const k of this.cells.get(`${i},${j}`)??[])near.add(k);
+        for(const k of this.cells.get(i*65537+j)??[])near.add(k);
     for(const k of [...near].sort((a,b)=>a-b)){
       const box=this.boxes[k]!;
       // Cheap distance reject before the exact test.

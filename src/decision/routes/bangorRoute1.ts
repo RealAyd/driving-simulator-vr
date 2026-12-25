@@ -47,7 +47,7 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Bangor: Ffordd Llandegai and Lôn Glan Môr: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:174.2,z:801.6,headingDeg:114},
   through:pts([[268,838],[462,752],[392,463],[233,161],[161,-171],[98,-509],[-141,-727],[-320,-843],[-392,-782],[-491,-754],[-497,-872],[-375,-888],[-295,-736],[-209,-679],[-49,-717],[98,-509],[161,-171],[233,161],[392,463],[462,752],[268,838],[157,809]]),
-  shifts:[{from:p(499.8,615.7),to:p(494.2,615.5),left:-0.5},{from:p(-167.8,-734.5),to:p(-190.3,-745.6),left:0.5}],
+  shifts:[{from:p(-167.8,-734.5),to:p(-190.3,-745.6),left:0.5}],
   actors:[
     {id:'estate-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ESTATE_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

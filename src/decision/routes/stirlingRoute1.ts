@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on St Ninians Road. They are red.'}},
   'wellgreen-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(101.8,-480.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on St Ninians Road. They are red.'}},
-  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(154.4,-506.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(154,-505.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Wellgreen Road. They are red.'}}
 };
 
@@ -204,7 +204,7 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Main Street know where you are going.'}},
+              message:'Signal left as you come to the end, so the drivers on Randolph Terrace know where you are going.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -217,15 +217,15 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Main Street from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
-              message:'The black car coming along Main Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The black car coming from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the black car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the black car coming along Main Street from the right was close.'
+          explain:'Give way: the black car coming from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -482,9 +482,9 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(106.2,-484.8),
       quiet:[{x:118,z:-518,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(154.4,-506.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wellgreen Road.'},
-        line:{pause:{kind:'stop',at:p(130.3,-513.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(130.3,-513.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(154,-505.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wellgreen Road.'},
+        line:{pause:{kind:'stop',at:p(129.9,-511.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(129.9,-511.7)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

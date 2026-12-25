@@ -40,11 +40,14 @@ export interface House{
 }
 /** A straight wall, hedge or fence between two ground points. */
 /** `rail`: a fence that is the steel guard rail beside a road, not a garden's. */
-export interface Strip{kind:BoundaryKind;a:Vec2;b:Vec2;height:number;thickness:number;y:number;rail?:true}
+export interface Strip{kind:BoundaryKind;a:Vec2;b:Vec2;height:number;thickness:number;y:number;
+  /** Seen through: a road's guard rail, a works' steel fence, a field's posts and rails. */
+  rail?:'guard'|'steel'|'timber'}
 /** A flat surface (path or drive) as a quadrilateral, corners in order. */
 /** Flat on the ground: a garden's path or drive, or what a yard has (yards.ts). */
 export interface Pad{kind:'path'|'drive'|'concrete'|'joint'|'patch'|'line'|'kerb';corners:[Vec2,Vec2,Vec2,Vec2];y:number}
-export interface Lamp{x:number;z:number;heading:number;y:number}
+/** `first`: where its spacing put it, if it was moved from there (something else stood there); a street's name plates keep to that. */
+export interface Lamp{x:number;z:number;heading:number;y:number;first?:Vec2}
 /** `street`: it stands beside a road. */
 export interface Tree{x:number;z:number;height:number;radius:number;y:number;street?:boolean}
 export interface Bin{x:number;z:number;heading:number;colour:string;y:number}

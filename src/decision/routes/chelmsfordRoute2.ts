@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts); Primrose Hill keeps a third:
  * someone crossing the end of it, then a car coming along Rainsford Road, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-90.6,981.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-91.2,982.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights at the end of Cromar Way. They are red.'}},
   'primrose-emerge':{first:'approach',second:'pedestrian',place:{pause:{kind:'moving',at:p(191.7,-26.8)},when:{actor:'primrose-pedestrian',at:p(174,-33.3)},panel:'right',frame:{yaw:0,pitch:30},
     state:'Approaching the end of Primrose Hill. Someone is crossing it.'}},
@@ -83,7 +83,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-112.5,916.5),
       quiet:[{x:-125,z:950,radius:32}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-90.6,981.9)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the lights at the end of Cromar Way.'},
+        approach:{pause:{kind:'moving',at:p(-91.2,982.7)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the lights at the end of Cromar Way.'},
         line:{pause:{kind:'stop',at:p(-107.1,967.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-107.1,967.5)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -135,7 +135,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'primrose-emerge',
       turn:'left',
-      title:'Emerging, left turn, pedestrian crossing',
+      title:'Emerging, left turn, someone crossing',
       where:'Primrose Hill, left on to Rainsford Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(276.5,25.9),

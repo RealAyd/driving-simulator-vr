@@ -47,7 +47,7 @@ export const GRIMSBY_COLDWATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Grimsby Coldwater, Moody Lane and Gilbey Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-177.13,z:-482.59,headingDeg:192.95},
   through:pts([[-577.0,-549.0],[-608.0,-727.0],[-129.0,-752.0],[381.0,-625.0],[524.0,-398.0],[227.0,-259.0],[-95.0,-424.0],[-180.0,-475.0]]),
-  shifts:[{from:p(-252.4,-787.7),to:p(-228.3,-781.0),left:.5},{from:p(652.5,-533.4),to:p(643.6,-527.2),left:-0.6}],
+  shifts:[{from:p(-252.4,-787.7),to:p(-228.3,-781.0),left:.5}],
   actors:[
     {id:'estate-road-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ESTATE_ROAD_PEDESTRIAN)},
     {id:'woad-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(WOAD_CAR)},
@@ -63,14 +63,14 @@ export const GRIMSBY_COLDWATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pedestrian stepping out',
       where:'Estate Road No 1, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-296.0,-474.5),
-      starts:[{actor:'estate-road-pedestrian',at:p(-296.0,-474.5),delay:0}],
-      endAt:p(-417.0,-506.0),
-      quiet:[{x:-373,z:-495,radius:26}],
+      instructAt:p(-252.5,-463),
+      starts:[{actor:'estate-road-pedestrian',at:p(-252.5,-463),delay:0}],
+      endAt:p(-373.4,-494.8),
+      quiet:[{x:-329.4,z:-483.7,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-330,-483.4)},when:{actor:'estate-road-pedestrian',at:p(-373.4,-494.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-286.5,-471.9)},when:{actor:'estate-road-pedestrian',at:p(-329.8,-483.6)},frame:{yaw:0,pitch:28},
           state:'On Estate Road No 1.'},
-        held:{pause:{kind:'stop',at:p(-354.0,-489.7)},when:{actor:'estate-road-pedestrian',at:p(-372.2,-499.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-310.5,-478.3)},when:{actor:'estate-road-pedestrian',at:p(-328.6,-488.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -348,7 +348,7 @@ export const GRIMSBY_COLDWATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       where:'Moody Lane at the Moody Lane roundabout, right on to Gilbey Road',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(556.0,-577.8),
-      starts:[{actor:'ring-car',at:p(556.0,-577.8),delay:0}],
+      starts:[{actor:'ring-car',at:p(510,-590.7),delay:0}],
       endAt:p(625.4,-506.9),
       quiet:[{x:651,z:-547,radius:8},{x:625,z:-559,radius:10}],
       place:{

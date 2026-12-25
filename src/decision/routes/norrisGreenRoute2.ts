@@ -65,7 +65,8 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   // cyclist to pass).
   // (And wide of the kerb's corner turning out of the test centre, of the island where Strawberry Road joins Townsend
   // Avenue, and of the kerb on the Lorenzo Drive loop's way out.)
-  shifts:[{from:p(-202.5,-345.2),to:p(-195.1,-321.3),left:.5},{from:p(-1.4,-149.2),to:p(13.5,-149.7),left:-1.2},{from:p(-120.4,-128.4),to:p(-107.1,-121.8),left:1.5},{from:p(372.3,237),to:p(371.5,225.1),left:1.2}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-202.5,-345.2),to:p(-195.1,-321.3),left:.5},{from:p(-1.4,-149.2),to:p(13.5,-149.7),left:-1.2},{from:p(372.3,237),to:p(371.5,225.1),left:1.2}],
   actors:[
     {id:'townsend-car',name:'red car',colour:'#dc2626',speed:10,path:pts(TOWNSEND_CAR)},
     {id:'strawberry-emerge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PARTHENON_PEDESTRIAN)},
@@ -393,7 +394,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     {
       id:'broad-lane-left',
       turn:'left',
-      title:'Turning left, pedestrian crossing the side road',
+      title:'Turning left, someone crossing the side road',
       where:'Utting Avenue, left into Broad Lane',
       instruction:'Take the next road on the left, please.',
       instructAt:p(-288.9,130.1),
@@ -523,7 +524,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'lorenzo-lights',
-      title:'Pedestrian crossing at the traffic lights',
+      title:'Someone crossing at the traffic lights',
       where:'Lorenzo Drive at the Utting Avenue East lights, straight across into Parthenon Drive',
       instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(264.3,90.8),
@@ -577,13 +578,13 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
+              message:'Green means go only if the way is clear. Look both ways for anyone late across before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+              message:'The lights were green and the way was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across.'
+          explain:'Look both ways, then go: the lights were green and the pedestrian was across.'
         }
       ]
     }

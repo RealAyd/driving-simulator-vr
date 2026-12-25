@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line; leaving the test centre keeps a third: a van from the right, then a car from
  * the left, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
-  'bowater-roundabout':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(402.8,513.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'bowater-roundabout':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(402.2,513.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Bowaters roundabout from Courteney Road. The lights are red.'}},
   'sovereign-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(205.8,350.7)},lights:'red',when:{actor:'sovereign-pedestrian',at:p(171.9,344.6)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On Sovereign Boulevard, the pedestrian lights ahead. They are red.'}},
@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'featherby-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(100.1,-826.4)},when:{actor:'beechings-car',at:p(134.1,-803.6)},frame:{yaw:0,pitch:44,shift:-4},
     state:'Waiting in the gap to turn right into Featherby Road.'}},
   // (At the line: the bushes on the corner hide Sovereign Boulevard to the right until there.)
-  'featherby-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-118.2,243)},when:{actor:'sovereign-car',at:p(-137.9,244.3)},frame:{yaw:-65,pitch:40,shift:-4},
+  'featherby-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-117.8,243)},when:{actor:'sovereign-car',at:p(-137.9,244.3)},frame:{yaw:-65,pitch:40,shift:-4},
     state:'At the end of Featherby Road.'}}
 };
 
@@ -133,7 +133,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the blue car came by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look left',
-              message:'Look left again too: more traffic may be coming up from Hoath Lane.'}},
+              message:'Look left again too: more traffic may be coming up from Hoath Way.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'Courteney Road was clear both ways: this was the time to go.'}}
           ],
@@ -156,8 +156,8 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:404,z:486,radius:18},{x:392,z:464,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(395.9,527.1)},lights:'red',frame:{yaw:0,pitch:22},state:'On Courteney Road, the Bowaters roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(406.4,487.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(406.4,487.9)},lights:'red',frame:{yaw:-40,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(403.7,489)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(403.7,489)},lights:'red',frame:{yaw:-40,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -281,7 +281,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, turn right, the third exit, please.',
       instructAt:p(-324.1,204.5),
       // (Set going once the car is at the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ito-car',at:p(-371.5,185.9),delay:0}],
+      starts:[{actor:'ito-car',at:p(-292.7,213.9),delay:0}],
       endAt:p(-409,144),
       // The entry, the circulating carriageway to the right, where the black car comes round, and Ito Way's way on.
       quiet:[{x:-383,z:187,radius:16},{x:-387,z:170,radius:16},{x:-393,z:140,radius:22}],
@@ -534,8 +534,8 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-120,z:248,radius:16},{x:-150,z:240,radius:30},{x:-103,z:78,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-113.3,219.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Featherby Road.'},
-        line:{pause:{kind:'stop',at:p(-118.2,243)},when:{actor:'sovereign-car',at:p(-137.9,244.3)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-118.2,243)},when:{actor:'sovereign-car',at:p(-94.4,256.9)},frame:{yaw:-30,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-117.8,243)},when:{actor:'sovereign-car',at:p(-137.9,244.3)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-117.8,243)},when:{actor:'sovereign-car',at:p(-94.4,256.9)},frame:{yaw:-30,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

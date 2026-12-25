@@ -32,9 +32,9 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'bridge-end-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-538.5,-33.1)},when:{actor:'springfield-car',at:p(-576.3,-24.5)},frame:{yaw:0,pitch:40,shift:-4},
+  'bridge-end-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-538.5,-34.9)},when:{actor:'springfield-car',at:p(-576.3,-24.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right on to London Road. The lights are green.'}},
-  'wharf-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-774.4,-592.2)},when:{actor:'wharf-pedestrian',at:p(-811.2,-617.5)},frame:{yaw:-10,pitch:44,shift:-4},
+  'wharf-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-775.8,-591.2)},when:{actor:'wharf-pedestrian',at:p(-811.2,-617.5)},frame:{yaw:-10,pitch:44,shift:-4},
     state:'Approaching the Wharf Road lights on green.'}},
   // (At the line: the mini-roundabout's corner hides Station Road East until there.)
   'station-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-923.8,-235.6)},frame:{yaw:-20,pitch:40,shift:-4},
@@ -98,7 +98,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-right'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
-              message:'Look left as well as right: turning right, you join the far lane of Somerby Hill, and its traffic comes from the left, down from the Somerby Hill roundabout at 50 mph.'}},
+              message:'Look left as well as right: turning right, you join the far lane of Somerby Hill, and its traffic comes from the left, down the hill at 50 mph.'}},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right so the drivers on Somerby Hill know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
@@ -147,9 +147,9 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-540,z:-33,radius:12},{x:-590,z:-15,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-482.6,-20.1)},frame:{yaw:0,pitch:20},state:'Approaching the London Road lights on green.'},
-        centre:{pause:{kind:'stop',at:p(-538.5,-33.1)},when:{actor:'springfield-car',at:p(-576.3,-24.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-538.5,-34.9)},when:{actor:'springfield-car',at:p(-576.3,-24.5)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(-538.5,-33.1)},when:{actor:'springfield-car',at:p(-498.5,-29.6)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-538.5,-34.9)},when:{actor:'springfield-car',at:p(-498.5,-29.6)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction.'}
       },
       stages:[
@@ -211,10 +211,10 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and the crossing just round the corner in Wharf Road.
       quiet:[{x:-790,z:-612,radius:26},{x:-812,z:-619,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-774.4,-592.2)},frame:{yaw:0,pitch:20},state:'Approaching the Wharf Road lights on green.'},
-        turn:{pause:{kind:'stop',at:p(-805.7,-623.9)},when:{actor:'wharf-pedestrian',at:p(-811.2,-617.5)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-775.8,-591.2)},frame:{yaw:0,pitch:20},state:'Approaching the Wharf Road lights on green.'},
+        turn:{pause:{kind:'stop',at:p(-804.4,-622.6)},when:{actor:'wharf-pedestrian',at:p(-811.2,-617.5)},frame:{yaw:0,pitch:32},
           state:'Turning left into Wharf Road. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(-805.7,-623.9)},when:{actor:'wharf-pedestrian',at:p(-817,-623.3)},frame:{yaw:0,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-804.4,-622.6)},when:{actor:'wharf-pedestrian',at:p(-817,-623.3)},frame:{yaw:0,pitch:32},
           state:'Waiting short of the crossing on Wharf Road.'}
       },
       stages:[

@@ -1,5 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {junctionMouths,zigzagsAt,zigzagsOf} from '../world/junctionControls';
 import {roadHalfWidth,sampleRoad} from '../world/roadGeometry';
+import type {LiveStop} from '../world/trafficSignals';
 
 /**
  * Pulling up on the left at the end of a mock test: where the car stopped, measured for the examiner (has it
@@ -32,6 +34,14 @@ export function stopPlace(location:Location,x:number,z:number,heading:number):St
   return {road:best.road,kerbGap:half+right-HALF_WIDTH,rightSide:!best.road.oneway&&right>.5};
 }
 
+/** Whether a car stands at lights that hold it: a line just ahead on its side of the road, not at green. */
+export function atRedLight(stops:readonly LiveStop[],x:number,z:number,heading:number):boolean{
+  return stops.some(s=>{
+    const fx=Math.sin(s.heading),fz=-Math.cos(s.heading),dx=s.x-x,dz=s.z-z,on=dx*fx+dz*fz,right=dx*fz-dz*fx,half=roadHalfWidth(s.road);
+    return s.state!=='green'&&Math.cos(s.heading-heading)>.8&&on>0&&on<30&&Math.abs(right)<half+1;
+  });
+}
+
 /** Places where two roads meet: road ends that join another road, and mini-roundabouts. */
 export function junctionPoints(location:Location):Vec2[]{
   const out:Vec2[]=location.junctions.map(j=>({x:j.position.x,z:j.position.z}));
@@ -56,17 +66,15 @@ export function judgePullUp(location:Location,junctions:Vec2[],parked:Vec2[],x:n
   else if(place.kerbGap>1)out.push({key:'kerb',severity:'minor',text:`Normal stops: stopped ${place.kerbGap.toFixed(1)} m from the kerb (draft: within 1 m, parallel to it, so others can pass).`});
   const near=junctions.reduce((d,p)=>Math.min(d,Math.hypot(p.x-x,p.z-z)),Infinity);
   if(near<10)out.push({key:'junction',severity:'minor',text:`Normal stops: stopped ${near.toFixed(0)} m from a junction (Highway Code rule 243: not within 10 m of a junction).`});
+  // (Its zig-zags as they are painted, over the map's pieces of the road; where it has none, at a junction's lights, the crossing alone.)
+  const mouths=junctionMouths(location);
   for(const c of location.crossings){
-    const road=location.roads.find(r=>r.id===c.roadId);
-    if(!road)continue;
-    const s=sampleRoad(road,x,z);
-    if(s.distance>roadHalfWidth(road)+1)continue;
-    // The zig-zag area: the marks either side (2 m each), or 15 m where they are not recorded (signal crossings).
-    const reach=c.width/2+(c.zigzagMarks>0?c.zigzagMarks*2:15);
-    if(Math.abs(s.along-c.along)<reach){
-      out.push({key:'zig-zags',severity:'serious',text:`Normal stops: stopped on the zig-zag lines of the ${c.kind==='zebra'?'zebra':'signal'} crossing on ${name} (an offence; it hides people crossing).`});
-      break;
-    }
+    const marks=zigzagsOf(location,c),ground=marks?([-1,1] as const).flatMap(side=>zigzagsAt(location,c,side,mouths).over(marks)):[{road:c.roadId,from:c.along-c.width/2-1,to:c.along+c.width/2+1}];
+    const on=ground.some(g=>{const road=location.roads.find(r=>r.id===g.road);if(!road)return false;const s=sampleRoad(road,x,z);return s.distance<=roadHalfWidth(road)+1&&s.along>g.from&&s.along<g.to});
+    if(!on)continue;
+    out.push(marks?{key:'zig-zags',severity:'serious',text:`Normal stops: stopped on the zig-zag lines of the ${c.kind==='zebra'?'zebra':'signal'} crossing on ${name} (an offence; it hides people crossing).`}
+      :{key:'crossing',severity:'serious',text:`Normal stops: stopped on the crossing on ${name}, where people have to cross.`});
+    break;
   }
   const fwd={x:Math.sin(heading),z:-Math.cos(heading)};
   for(const f of location.furniture){

@@ -33,9 +33,9 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the left, are two hazards at one place. */
 const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'twickenham-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(705.2,-527.6)},when:{actor:'vangogh-car',at:p(750.5,-534.5)},frame:{yaw:0,pitch:40,shift:-4},
+  'twickenham-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(705.4,-526)},when:{actor:'vangogh-car',at:p(750.5,-534.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Twickenham Road. The lights are green.'}},
-  'mogden-crossing':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(568.9,236)},when:{actor:'mogden-pedestrian',at:p(559.1,278.9)},frame:{yaw:-10,pitch:44,shift:-4},
+  'mogden-crossing':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(567.5,236.2)},when:{actor:'mogden-pedestrian',at:p(559.1,278.9)},frame:{yaw:-10,pitch:44,shift:-4},
     state:'Approaching the Mogden Lane lights on green.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
   'mogden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.5,402)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -61,7 +61,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // And kept left into the Mogden Lane roundabout, clear of the bollard on the splitter island's nose.
   shifts:[{from:p(25.6,390.6),to:p(7.3,402.6),left:.9},{from:p(-339.5,498.5),to:p(-369.5,500.1),left:.35},
     // Off the pavement at the exit corner.
-    {from:p(-37.5,419.7),to:p(-47.1,411.4),left:-.6}],
+    ],
   actors:[
     {id:'worton-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WORTON_CAR)},
     {id:'blue-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BLUE_CAR)},
@@ -157,16 +157,16 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(635.1,-512),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'vangogh-car',at:p(698.3,-526.4),delay:0}],
+      starts:[{actor:'vangogh-car',at:p(655.5,-515.1),delay:0}],
       lights:p(701.6,-527.2),lightsAll:true,
       endAt:p(720.9,-495.6),
       // The junction, Van Gogh Close opposite, where the oncoming car comes from, and the mouth of Twickenham Road.
       quiet:[{x:716,z:-527,radius:26},{x:750,z:-540,radius:22},{x:721,z:-505,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(674.1,-520.1)},frame:{yaw:0,pitch:20},state:'Approaching the Twickenham Road lights on green.'},
-        centre:{pause:{kind:'stop',at:p(705.2,-527.6)},when:{actor:'vangogh-car',at:p(750.5,-534.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(705.4,-526)},when:{actor:'vangogh-car',at:p(750.5,-534.5)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(705.2,-527.6)},when:{actor:'vangogh-car',at:p(690.8,-521.1)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(705.4,-526)},when:{actor:'vangogh-car',at:p(690.8,-521.1)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction.'}
       },
       stages:[

@@ -52,7 +52,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Nunsfield Drive.'}},
   'brackens-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-450.15,705.56)},when:{actor:'mini-car',at:p(-468.7,706.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Brackens Lane mini-roundabout.'}},
-  'shardlow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(186.83,-6.18)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(167.2,-30.2)},frame:{yaw:0,pitch:52,shift:-6},
+  'shardlow-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(188.3,-6.9)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(167.2,-30.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Shardlow Road. The lights are red.'}}
 };
 
@@ -155,7 +155,7 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(132.97,-548.57),
       // (Set going as the car comes up to the line: it joins the roundabout from Raynesway, just past its stop line.)
-      starts:[{actor:'ring-car',at:p(149.92,-545.98),delay:0}],
+      starts:[{actor:'ring-car',at:p(82.4,-582.7),delay:0}],
       endAt:p(237.55,-538),
       // The entry, the roundabout's west and south sides, where the black car comes round from Raynesway, and
       // Raynesway to the north, where it goes.
@@ -553,10 +553,10 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // traffic goes on round it).
       quiet:[{x:167,z:-29,radius:22},{x:184,z:-10,radius:18},{x:157,z:-39,radius:9}],
       place:{
-        approach:{pause:{kind:'moving',at:p(186.83,-6.18)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(173.6,-22.2)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(167.2,-30.2)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(188.3,-6.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
+        line:{pause:{kind:'stop',at:p(174.8,-23.3)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(167.2,-30.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(173.6,-22.2)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(163.3,-26.3)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(174.8,-23.3)},lights:'red',when:{actor:'shardlow-pedestrian',at:p(163.3,-26.3)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

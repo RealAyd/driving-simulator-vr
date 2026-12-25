@@ -1,5 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {junctionMouths,mouthLane,mouthLine,mouthPoint} from '../world/junctionControls';
+import {junctionMouths,mouthLane,mouthLine,mouthPoint,zigzagsOf} from '../world/junctionControls';
+import {dividerOf} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
 import {withStepsOff} from './onFootAt';
 import {ringWays} from './plan';
@@ -53,15 +54,15 @@ const TWO_ROWS=.65,STOP_LINE=.3,SOLID=.15,ONE_ROW=.1;
 
 /** The line of its lights is this far before a crossing at most (metres). */
 const LINE_BEFORE=13;
-const known=new WeakMap<Location,RoadLine[]>();
+const known=new WeakMap<Location['roads'],RoadLine[]>();
 /** Every line painted across a lane of the place's roads. */
 export function roadLines(place:Location):RoadLine[]{
-  const had=known.get(place);
+  const had=known.get(place.roads);
   if(had)return had;
   const out:RoadLine[]=[],roads=new Map(place.roads.map(r=>[r.id,r]));
   const put=(id:string,kind:LineKind,road:Road,along:number,way:1|-1,edge:number,more:Pick<RoadLine,'walk'|'mapped'>={})=>{
     const p=pointAtAlong(road,along-way*edge),dir={x:p.direction.x*way,z:p.direction.z*way},half=roadHalfWidth(road);
-    out.push({id,kind,at:{x:p.x,z:p.z},dir,from:road.oneway?-half:0,to:half,...more});
+    out.push({id,kind,at:{x:p.x,z:p.z},dir,from:road.oneway?-half:dividerOf(road)*way,to:half,...more});
   };
   for(const m of junctionMouths(place)){
     // (Joined alongside, or carried on round a roundabout: no line is painted.)
@@ -80,14 +81,14 @@ export function roadLines(place:Location):RoadLine[]{
       const at=c.along-way*(c.width/2+c.giveWayOffset),p=pointAtAlong(road,at);
       // (The line of its lights comes first: that is the one.)
       if(c.line===false&&lights.some(l=>{const q=short(l,p);return (l.dir.x*p.direction.x+l.dir.z*p.direction.z)*way>.8&&q.short<=1&&q.short>-LINE_BEFORE&&Math.abs(q.left)<3}))continue;
-      put(`${c.id}-${way}`,c.kind==='signal'?'crossing':'zebra',road,at,way,edge,{walk:{from,to:from+c.width,zigzag:c.kind==='signal'?0:c.zigzagMarks*2+.3}});
+      put(`${c.id}-${way}`,c.kind==='signal'?'crossing':'zebra',road,at,way,edge,{walk:{from,to:from+c.width,zigzag:zigzagsOf(place,c)*2+.3}});
     }
   }
   for(const j of place.junctions)for(const w of waysIn(place,j)){
     const half=roadHalfWidth(w.road),d=w.direction;
     out.push({id:`${j.id}-${w.road.id}`,kind:'mini',at:{x:w.x-d.x*TWO_ROWS,z:w.z-d.z*TWO_ROWS},dir:d,from:w.road.oneway?-half:0,to:half});
   }
-  known.set(place,out);
+  known.set(place.roads,out);
   return out;
 }
 
@@ -221,7 +222,7 @@ const RUNS_ON=6;
 export interface Opening{
   /** Level with the middle of the side road, on the road the car is on; and that road's direction. */
   at:Vec2;dir:Vec2;
-  /** The car's own side of the road ends this far to the right of there: at its middle, or a one-way road's far kerb (metres). */
+  /** The car's own side of the road ends this far to the right of there: at the line between the two ways, or a one-way road's far kerb (metres). */
   side:number;
   /** The side road, and the middle of the turn (path metres). */
   road:Road;s:number;
@@ -246,7 +247,8 @@ export function openingAfter(place:Location,way:Way,s:number):Opening|null{
   const from=way.at(mid-ROUND),to=way.at(mid+ROUND),side=roadUnder(place,to,into);
   if(!side)return null;
   // (Where the side road's middle, carried on, meets the middle of the car's road.)
-  const main=roadUnder(place,from,dir),right={x:-dir.z,z:dir.x},off=main&&!main.road.oneway?main.off:0;
+  const main=roadUnder(place,from,dir),right={x:-dir.z,z:dir.x},k=main&&main.s.direction.x*dir.x+main.s.direction.z*dir.z<0?-1:1;
+  const across=main?main.s.lateral*k:0,off=main&&!main.road.oneway?-across:0;
   const a={x:from.x+right.x*off,z:from.z+right.z*off},c=pointAtAlong(side.road,side.s.along),g=side.s.direction;
   const den=dir.x*g.z-dir.z*g.x;
   if(Math.abs(den)<.3)return null;
@@ -255,8 +257,7 @@ export function openingAfter(place:Location,way:Way,s:number):Opening|null{
   // (The car's own road ends there: it is coming out of a side road, not turning into one.)
   const past=roadHalfWidth(side.road)+RUNS_ON;
   if(![0,-2,2].some(v=>surfaceAt(place,at.x+dir.x*past+right.x*(v-1),at.z+dir.z*past+right.z*(v-1))?.kind==='carriageway'))return null;
-  const across=main?main.s.lateral*(main.s.direction.x*dir.x+main.s.direction.z*dir.z>0?1:-1):0;
-  return {at,dir,side:main?.road.oneway?roadHalfWidth(main.road)-across:0,road:side.road,s:mid};
+  return {at,dir,side:!main?0:main.road.oneway?roadHalfWidth(main.road)-across:-dividerOf(main.road)*k,road:side.road,s:mid};
 }
 /** How far short of level with an opening the front of the car is, standing at `s` (metres; negative: past it). */
 export const shortOf=(way:Way,s:number,o:Opening):number=>Math.min(...way.front(s).map(p=>(o.at.x-p.x)*o.dir.x+(o.at.z-p.z)*o.dir.z));
@@ -283,7 +284,7 @@ const MOVE_OFF=/-move-off$/;
 /** Said of a stop at the end of the car's own road, or at a line: where none is painted there, it is still not a turn off a road. */
 export const AT_END=/\b(end|edge) of\b|\bline\b/;
 
-/** Said of a stop at a line, which is this far ahead of the car's front at most (metres). */
+/** Said of a stop at a line, which is this far on along the way from the car's front at most (metres). */
 const A_LINE=/\bline\b/,NEXT_LINE=36;
 /** Every stage of a challenge asked at the same place. */
 const standing=(c:ChallengeDef,here:ChallengeDef['place'][string])=>Object.values(c.place).filter(p=>Math.hypot(p.pause.at.x-here.pause.at.x,p.pause.at.z-here.pause.at.z)<.5);
@@ -294,7 +295,7 @@ export function standFor(place:Location,way:Way,lines:readonly LineOnWay[],c:Cha
   if(MOVE_OFF.test(c.id))return {s};
   // (Said to be at a line, with none by it: it is the next one on its way. On to a big roundabout some were written where its
   // lanes begin.)
-  const here=c.place[stage]!,line=lineFor(way,lines,s)??(standing(c,here).some(p=>A_LINE.test(p.state))?lines.find(l=>l.s>s&&behind(way,s,l.line)<NEXT_LINE):undefined)??null;
+  const here=c.place[stage]!,line=lineFor(way,lines,s)??(standing(c,here).some(p=>A_LINE.test(p.state))?lines.find(l=>l.s>s&&l.s-s<NEXT_LINE+FRONT):undefined)??null;
   // (Stopped for the lights alone, it is at them, not in the junction.)
   const opening=c.turn==='right'&&!(c.lights&&!here.when)?openingAfter(place,way,s):null;
   // (Between the car and its turn a line comes first; past the line, in the junction, it is the turn that it waits for.)
@@ -305,22 +306,32 @@ export function standFor(place:Location,way:Way,lines:readonly LineOnWay[],c:Cha
     if(at!==null)return {s:at<s&&shortOf(way,s,opening)>=0?s:at,opening};
   }
   // (At the challenge's lights, their line moved back since to before a crossing: written for where the map had it.)
-  const lights=lightsFor(way,lines,c),was=lights&&movedBack(way,lights);
+  const lights=lightsFor(way,lines,c,s),was=lights&&movedBack(way,lights);
   if(lights&&!opening&&was&&Math.abs(s+FRONT-lights.s-was)<AHEAD)return {s:standAt(way,lights),line:lights};
   return line?{s:standAt(way,line),line}:{s};
 }
 
+/** Lights the car stops at are the ones a challenge is about, no further than this from its point for them (metres). */
+const SAME_SET=60;
 /** The lights held for a challenge are at the nearest line on the car's way within this of its point for them (metres). Further than
  * trafficSignals.ts `hold` looks: the point may be the middle of a wide junction (Northwich 1, Winnington Lane: held by nothing, they
  * showed red where the words had them green). */
-const HOLD_WITHIN=30;
-/** The stop line on the way of the lights a challenge is about: the nearest its point for them, where the line is or where the map had it. */
-export function lightsFor(way:Way,lines:readonly LineOnWay[],c:ChallengeDef):LineOnWay|null{
+const HOLD_WITHIN=35;
+/** And on the pass of the road it is asked on: from this far before a stand of the challenge to this far past it (metres of its way). */
+const SAME_PASS=[60,200] as const;
+/** The stop line on the way of the lights a challenge is about: the nearest its point for them, where the line is or where the map had it.
+ * `by`: where the car is asked about them (path metres): coming back along the road, the other way's line was nearer (Southampton
+ * Maybush 1, the Romsey Road crossing). */
+export function lightsFor(way:Way,lines:readonly LineOnWay[],c:ChallengeDef,by:number):LineOnWay|null{
   const p=c.lights;
   if(!p)return null;
-  let best:LineOnWay|null=null,least=HOLD_WITHIN;
-  for(const l of lines)if(l.line.kind==='lights')for(const q of l.line.mapped?.length?l.line.mapped:[way.at(l.s)]){const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<least){least=d;best=l}}
-  return best;
+  const nearest=(of:readonly LineOnWay[])=>{
+    let best:LineOnWay|null=null,least=HOLD_WITHIN;
+    for(const l of of)for(const q of [...l.line.mapped??[],way.at(l.s)]){const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<least){least=d;best=l}}
+    return best;
+  },all=lines.filter(l=>l.line.kind==='lights');
+  // (Lights of a road the car waits to come out on to are on another part of its way, or none of it.)
+  return nearest(all.filter(l=>l.s>by-SAME_PASS[0]&&l.s<by+SAME_PASS[1]))??nearest(all);
 }
 /** How far back the line was moved from where the map had it, along the way (metres). */
 const movedBack=(way:Way,l:LineOnWay):number=>{
@@ -355,6 +366,8 @@ function roomToPass(way:Way,from:number,to:number,users:readonly RouteActor[]):n
 const SAID=8;
 /** The car stops for a line from this far off with ease, seeing its question on the way (metres). */
 const ROOM_TO_STOP=24;
+/** Lights a question on the way says are red are this near at most (metres). */
+const MADE_OUT=45;
 /** The car counts as stopped up to 1.2 m short of its place (runner.ts): what it sets going is set going before that (metres). */
 const START_SHORT=1.5;
 
@@ -364,10 +377,13 @@ export function withStops(place:Location,written:DecisionRoute,path:readonly Vec
   if(!path||path.length<2)return route;
   const way=new Way(path),lines=linesOn(place,way),points=placeRoutePoints(route,path);
   return {...route,challenges:route.challenges.map((c):ChallengeDef=>{
-    const lights=lightsFor(way,lines,c),back=lights?movedBack(way,lights):0;
     const stops=c.stages.filter(st=>c.place[st.id]?.pause.kind==='stop').map(st=>({id:st.id,s:points.get(c.place[st.id]!.pause.at)!}));
     const users=route.actors.filter(a=>!a.yields&&c.starts.some(q=>q.actor===a.id));
     const at=stops.map(x=>{const to=standFor(place,way,lines,c,x.id,x.s);return {...to,s:roomToPass(way,x.s,to.s,users)}});
+    // (The car's own lights are the ones it stops at: of a wide junction's, the point for them may be nearer those inside it.
+    // Kingstanding 4, Hawthorn Road: asked past the line the car waits at, the question never came.)
+    const stood=c.lights&&at.find(x=>x.line?.line.kind==='lights'&&Math.hypot(way.at(x.line.s).x-c.lights!.x,way.at(x.line.s).z-c.lights!.z)<SAME_SET)?.line;
+    const lights=stood??lightsFor(way,lines,c,points.get(Object.values(c.place)[0]!.pause.at)!),back=lights?movedBack(way,lights):0;
     const moved=stops.flatMap((x,i)=>{
       // (Asked further back on purpose, before a later question at the same line: a footway to be crossed first.)
       const later=stops.slice(i+1).some((y,k)=>y.s>x.s+1&&at[i+1+k]!.line&&at[i+1+k]!.line===at[i]!.line);
@@ -380,6 +396,13 @@ export function withStops(place:Location,written:DecisionRoute,path:readonly Vec
       const p=c.place[st.id]!.pause;if(p.kind!=='moving')continue;
       const s=points.get(p.at)!,gap=lights!.s+back-s,need=lights!.s-Math.min(gap,ROOM_TO_STOP);
       if(gap>0&&s>need){const by=Math.max(Math.min(s,points.get(c.instructAt)!+SAID),need);to.set(st.id,way.at(by));stands.set(st.id,by)}
+    }
+    // (Said to be red, they are near enough to be made out: from 80 m the lamp was a dot in the picture. Grantham 2, Barrowby Road.)
+    if(lights)for(const st of c.stages){
+      const p=c.place[st.id]!;if(p.pause.kind!=='moving'||p.lights!=='red')continue;
+      const s=stands.get(st.id)??points.get(p.pause.at)!;
+      const near=lights.s-MADE_OUT;
+      if(s<near&&lights.s-s<SAME_PASS[1]){to.set(st.id,way.at(near));stands.set(st.id,near)}
     }
     // (Written at the old stop, a road user's start may now lie past where the car stands: it would never set off, and the car
     // would wait for it for good. Gillingham 1, the Will Adams Roundabout.)

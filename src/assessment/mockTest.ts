@@ -1,19 +1,20 @@
 import {INFO,IMPROVE,type AttemptResult,type Location,type Pose,type Seconds,type SimEvent,type SimModule,type Severity} from '../contracts';
 import {FindingLog} from './findingLog';
 import {verdict} from '../examiner/rules';
-import {pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
-import {junctionMouths,type JunctionMouth} from '../world/junctionControls';
+import {pointAtAlong,sampleRoad} from '../world/roadGeometry';
+import {giveWayLines,goesInFront,type GiveWayLine} from './giveWayLines';
 import type {EventLog} from '../app/eventLog';
 import type {ExaminerListener} from '../test/examiner';
 import type {RouteStep} from '../test/route';
+import {SMALL_RING} from '../test/routePath';
 import {judgePullUp,junctionPoints} from '../test/pullUp';
 import {judgeMoveOff,judgeTurn,MOVE_OFF_FRESH} from './routine';
 import type {ManoeuvreFault,ManoeuvreKind} from '../test/manoeuvres';
 import {DVSA_SOURCE,type ShowMeQuestion,type TellMeQuestion} from '../test/vehicleChecks';
-import type {Aspect,LiveStop} from '../world/trafficSignals';
+import {forAnotherRoad,type Aspect,type LiveStop} from '../world/trafficSignals';
 import type {Vec2} from '../contracts';
 import {drivingView} from '../world/roundabouts';
-import {approachLanesFor,laneAt,laneOnRoad,lanesFor,onRing,project,ringLanes,type RingLanes} from '../world/roundaboutLanes';
+import {ahead as ringAhead,approachLanesFor,laneAt,laneOnRoad,lanesFor,onRing,project,ringLanes,turnOf,type RingLanes} from '../world/roundaboutLanes';
 
 /**
  * Mock driving test marking, in the shape of the DVSA marking sheet (DL25): driving faults (recorded as "minor"),
@@ -27,6 +28,16 @@ export const MOCK_TEST_RUBRIC='mock-test-0.1';
 const mph=(v:number)=>v*2.237;
 /** Turns this close together on the route (metres) are one junction for the mirror checks. */
 const SAME_JUNCTION=20;
+/** On to a roundabout, a car is in the lane it means to take this far on (metres): it turns in over the first ten. */
+const INTO_LANE=12;
+/** A signal, its mirrors first, is in good time where there are this many seconds between the direction and the turn. */
+const TIME_TO_SIGNAL=5;
+/** And in less than this from the turn before there is no time for either (seconds). */
+const AT_ONCE=2;
+/** Looks from this long before a direction still count for its junction (seconds). */
+const LOOKS_BEFORE=16;
+/** The front this far past a line is over it (metres): on it, the car has stopped at it. */
+const LINE_OVER=.5;
 
 export interface MockTestInput{
   location:Location;
@@ -45,6 +56,8 @@ export interface MockTestInput{
 interface Watch{step:RouteStep;signalled:boolean;wrongSignal:boolean;maxSpeed:number;directionEvent:string|null;
   /** When the direction was given, the signal for this turn first went on, and the car reached the junction. */
   directionAt:number;signalAt:number|null;turnAt:number|null;
+  /** When it was said, or came to be next (`directionAt` may be earlier). */
+  givenAt:number;
   /** The signal for this turn was already on from the turn before (see `direction`). */
   carried?:boolean;
   /** The other way's signal still on from the turn just made (see `direction`). */
@@ -56,7 +69,7 @@ interface Watch{step:RouteStep;signalled:boolean;wrongSignal:boolean;maxSpeed:nu
     lanes?:RingLanes;allowed?:number[];
     /** The lane on the way in (where it has two or more), judged once; the lane on the ring now, since when, and before
      * leaving it; seconds on the ring. */
-    approachJudged?:boolean;exitJudged?:boolean;lane?:number;laneFrom?:number|undefined;laneSince?:number;lastRingLane?:number;onFor?:number}}
+    approachJudged?:boolean;exitJudged?:boolean;lane?:number;laneFrom?:number|undefined;laneSince?:number;lastRingLane?:number;onMetres?:number;onFor?:number}}
 
 export class MockTestAssessor implements SimModule,ExaminerListener{
   readonly id='mock-test';
@@ -75,14 +88,15 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
   private pavement=0;
   private cancelBy:{time:number;turn:'left'|'right';incident:string}|null=null;
   private redirects=0;
-  private inRoundabout=-1;
   private directions=0;
   /** After the request to pull up: what was done before stopping. */
   private pulling:{mirror:boolean;signalled:boolean;others:boolean;event:string|null}|null=null;
   private readonly junctions:Vec2[];
-  /** STOP lines (mapped STOP signs), and the approach to each: how far past the line, the slowest speed on it. */
-  private readonly stopLines:JunctionMouth[];
-  private stopApproach=new Map<string,{past:number;slowest:number}>();
+  /** The lines where the car gives way or stops, and the approach to each: how far past it the front is, the slowest speed on the way. */
+  private readonly lines:GiveWayLine[];
+  private approach=new Map<string,{past:number;slowest:number}>();
+  /** When the car last went in front of someone. */
+  private wentInFront=-Infinity;
   /** Each stop line being approached: where the car's front was, the light then, and the amber judgement. */
   private lights=new Map<string,{front:number;last:Aspect;couldStop:boolean;waitingGreen:number}>();
   /** Points on the routine that are not faults on the marking sheet (the report's "to improve"). */
@@ -101,14 +115,14 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
   constructor(private readonly input:MockTestInput){
     this.junctions=junctionPoints(input.location);
     this.rings=drivingView(input.location).junctions.filter(j=>j.id.startsWith('ring-')&&j.radius>=12);
-    this.stopLines=junctionMouths(input.location).filter(m=>m.kind==='stop');
+    this.lines=giveWayLines(input.location);
     this.reset();
   }
 
   reset():void{
     this.log=new FindingLog(MOCK_TEST_RUBRIC,this.input.events,this.input.now);
     this.watch=null;this.lastTurn=null;this.looks=[];this.movedOff=false;this.speeding=null;this.speedIncidents=0;this.following=0;this.followingIncidents=0;
-    this.wrongSide=0;this.wrongSideIncident=0;this.pavement=0;this.cancelBy=null;this.redirects=0;this.inRoundabout=-1;this.directions=0;this.pulling=null;this.checks=[];this.advice=[];this.manoeuvring=null;this.showing=null;this.showMeFrom=null;this.lights.clear();
+    this.wrongSide=0;this.wrongSideIncident=0;this.pavement=0;this.cancelBy=null;this.redirects=0;this.directions=0;this.pulling=null;this.checks=[];this.advice=[];this.manoeuvring=null;this.showing=null;this.showMeFrom=null;this.lights.clear();
     const last=this.input.events.events.at(-1);
     this.lastEvent=last?Number(last.id.slice(3)):0;
   }
@@ -131,7 +145,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     // for that one count for this one too.
     const directionAt=this.lastTurn&&step.distance-this.lastTurn.distance<SAME_JUNCTION?Math.min(this.input.now(),this.lastTurn.at):this.input.now();
     this.lastTurn={distance:step.distance,at:directionAt};
-    this.watch={step,signalled:false,wrongSignal:false,maxSpeed:0,directionEvent:ev?.id??null,directionAt,signalAt:null,turnAt:null};
+    this.watch={step,signalled:false,wrongSignal:false,maxSpeed:0,directionEvent:ev?.id??null,directionAt,signalAt:null,turnAt:null,givenAt:this.input.now()};
     // A roundabout bigger than a mini: judged by its ring, not by its middle (it is tens of metres across).
     const ring=step.kind==='roundabout'?this.rings.find(j=>Math.hypot(j.position.x-step.at.x,j.position.z-step.at.z)<2):undefined;
     if(ring){
@@ -140,7 +154,15 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       const rl=ringLanes(ring);
       if(rl&&rl.lanes>=2){
         const turn=step.turn==='ahead'?'ahead':step.turn,exit=step.exit??1;
-        this.watch.ring.lanes=rl;this.watch.ring.allowed=lanesFor(rl.lanes,exit,step.exits??Math.max(exit,rl.exits.length),turn);
+        const exits=step.exits??Math.max(exit,rl.exits.length),allowed=lanesFor(rl.lanes,exit,exits,turn);
+        // (Exits close together: one that points left or ahead can be most of the way round, to the right. Either lane is right.
+        // And a small ring is gone round straight on in the left lane, as the steering help does: the right is too tight.)
+        const end=(r:RouteStep['from'],x:'on'|'off')=>{const d=pointAtAlong(r.road,x==='on'===r.dir>0?1e9:0).direction;return {x:d.x*r.dir,z:d.z*r.dir}};
+        const points=turnOf(end(step.from,'on'),end(step.to,'off'));
+        // (And the way out of its own road, just past the way in: an exit to some, none to others. The steering help counts it.)
+        const line=step.from.road.centreline,on=project(rl,step.from.dir>0?line.at(-1)!:line[0]!).along,own=rl.exits.some(e=>{const d=ringAhead(rl,on,e);return d>2&&d<7});
+        for(const l of [...lanesFor(rl.lanes,exit,exits,points),...(own?lanesFor(rl.lanes,exit+1,exits+1,turn):[]),...(exit===2&&points==='ahead'&&rl.length<SMALL_RING?[1]:[])])if(!allowed.includes(l))allowed.push(l);
+        this.watch.ring.lanes=rl;this.watch.ring.allowed=allowed;
       }
     }
     // Still signalling this way from the turn just before (two turns the same way close together): the signal is
@@ -162,8 +184,10 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     const turning=step.turn!=='ahead';
     const id=`turn-${this.directions}`;
     if(w.ring){this.doneRoundabout(w,step,id,ev);return}
+    // (Two turns a car's length apart: the second begins as the first ends, with no time for mirrors or a signal between them.)
+    const atOnce=(w.turnAt??this.input.now())-w.givenAt<AT_ONCE;
     // The routine, in order: interior mirror, the mirror on the side of the turn, signal, turn (routine.ts).
-    if(turning){
+    if(turning&&!atOnce){
       const turn=step.turn as 'left'|'right';
       // A mirror check just before the direction counts too (planning ahead).
       const j=judgeTurn(turn,this.looks,w.directionAt-4,w.signalAt,w.turnAt??this.input.now());
@@ -176,10 +200,11 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
         `Use of mirrors – change direction: no check of the ${turn} mirror before ${w.signalled?'signalling and ':''}turning ${turn} into ${into} (the interior mirror alone does not show what is beside you).`,ev);
       else if(!j.interior)this.advice.push(`${IMPROVE}Turning ${turn} into ${into}: check the interior mirror first, then the ${turn} mirror, then signal.`);
       else if(!j.inOrder)this.advice.push(`${IMPROVE}Turning ${turn} into ${into}: the interior mirror comes first, then the ${turn} mirror.`);
-      if(w.signalled&&j.signalLate)this.fault('signals-timed',`${id}-late-signal`,'minor',
+      // (Not where the junction came up as soon as the last one was behind: there was no signalling sooner.)
+      if(w.signalled&&j.signalLate&&(w.turnAt??Infinity)-w.givenAt>=TIME_TO_SIGNAL)this.fault('signals-timed',`${id}-late-signal`,'minor',
         `Signals – timed: the ${turn} signal for ${into} came only as you turned; signal in good time, after the mirrors.`,ev);
     }
-    if(turning&&!w.signalled)this.fault('signals-necessary',`${id}-signal`,'minor',
+    if(turning&&!w.signalled&&!atOnce)this.fault('signals-necessary',`${id}-signal`,'minor',
       `Signals – necessary: no ${step.turn} signal before turning ${step.turn} into ${into}.`,ev);
     if(w.wrongSignal)this.fault('signals-correctly',`${id}-wrong-signal`,w.signalled?'minor':'serious',
       w.signalled?`Signals – correctly: a signal the wrong way before turning ${step.turn} into ${into}.`
@@ -262,18 +287,20 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       }
     }
     if(!onIt||r.exited)return;
-    r.onFor=(r.onFor??0)+dt;
+    const wasOn=(r.onFor??0)>=1&&(r.onMetres??0)>=INTO_LANE;
+    r.onFor=(r.onFor??0)+dt;r.onMetres=(r.onMetres??0)+Math.abs(speed)*dt;
+    const settled=r.onFor>=1&&r.onMetres>=INTO_LANE;
     const lane=laneAt(rl,p);
     if(!lane)return;
-    // Coming on from one lane: the lane taken on to the ring, a second on.
-    if(!r.approachJudged&&r.onFor>=1&&r.onFor-dt<1){
+    // Coming on from one lane: the lane taken on to the ring, once it has had the room to be in it.
+    if(!r.approachJudged&&settled&&!wasOn){
       r.approachJudged=true;
       if(!allowed.includes(lane))this.fault('positioning-lane-discipline',`${id}-ring-lane`,'minor',
         `Positioning – lane discipline: on to the roundabout in the ${name(lane,rl.lanes)}-hand lane, taking ${exit}: ${want(rl.lanes,allowed)} is for that. In the wrong lane, go round again rather than cut across.`);
     }
-    // Across a lane: held for half a second (not a wobble on the line); from a second on (coming on into the lane for the
+    // Across a lane: held for half a second (not a wobble on the line); from there on (coming on into the lane for the
     // exit is not moving across).
-    if(r.onFor<1)return;
+    if(!settled)return;
     if(r.lane===undefined){r.lane=lane;r.lastRingLane=lane}
     if(lane!==r.lane){
       if(r.laneFrom!==lane){r.laneFrom=lane;r.laneSince=now}
@@ -367,7 +394,9 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       if(e.type==='vehicle.collision'&&!e.payload['struck'])this.fault('control-collision',`collision-${String(e.payload['obstacleId'])}`,'dangerous',`Control: collision with ${String(e.payload['obstacleId']).replace(/-\d+$/,'').replace(/-/g,' ')} at ${mph(Number(e.payload['speed'])||0).toFixed(0)} mph.`,[e.id]);
     }
     if(evs.length)this.lastEvent=Math.max(this.lastEvent,Number(evs.at(-1)!.id.slice(3)));
-    this.looks=this.looks.filter(lk=>now-lk.time<30);
+    // (And those since the junction coming up was asked for, however long the wait at its lights.)
+    const since=Math.min(now-30,(this.watch?.directionAt??now)-LOOKS_BEFORE);
+    this.looks=this.looks.filter(lk=>lk.time>since);
 
     // Moving off: a look all round, and a current look to the right just before going (routine.ts).
     if(!this.movedOff&&speed>.5){
@@ -409,16 +438,6 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
         if(d<r.radius+12)r.entrySpeed=Math.max(r.entrySpeed,speed);
         if(d<r.radius){
           r.entered=true;w.turnAt=now;
-          // Coming on in front of traffic going round from the right (it would be there within 2 s).
-          const c=w.step.at,a=Math.atan2(z-c.z,x-c.x);
-          const cut=this.input.traffic().some(t=>{
-            const rt=Math.hypot(t.x-c.x,t.z-c.z);
-            if(rt>r.radius+1||t.speed<1)return false;
-            const arc=(((a-Math.atan2(t.z-c.z,t.x-c.x))%(2*Math.PI))+2*Math.PI)%(2*Math.PI)*rt;
-            return arc>2&&(arc-4.5)/t.speed<2;
-          });
-          if(cut)this.fault('junctions-observation',`roundabout-${Math.round(now)}`,'serious',
-            'Junctions – observation: came on to the roundabout in front of traffic already going round from the right (give way to traffic from the right, rule 185).');
         }
       }else if(!r.exited){
         if(l.indicator==='left')r.left=true;
@@ -435,6 +454,8 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       }
       if(Math.hypot(x-w.step.at.x,z-w.step.at.z)<12)w.maxSpeed=Math.max(w.maxSpeed,speed);
     }
+    // (Off since the turn, or on for pulling up or a manoeuvre just asked for: cancelled.)
+    if(this.cancelBy&&(l.indicator!==this.cancelBy.turn||this.pulling||this.manoeuvring))this.cancelBy=null;
     if(this.cancelBy&&now>this.cancelBy.time){
       // (Not when the next turn is the same way and already asked for: that signal is for it.)
       if(l.indicator===this.cancelBy.turn&&this.watch?.step.turn!==this.cancelBy.turn)this.fault('signals-timed',this.cancelBy.incident,'minor','Signals – timed: the signal was left on after the turn (not cancelled within 8 s).');
@@ -491,7 +512,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       const dx=front.x-st.x,dz=front.z-st.z,along=dx*hx+dz*hz,left=dx*hz-dz*hx;
       const half=st.road.lanes.count*st.road.lanes.width/2;
       const mine=Math.cos(st.heading-heading)>.8&&along>-60&&along<15&&left<half+1&&left>(st.road.oneway?-half-1:-1);
-      if(!mine){this.lights.delete(st.id);continue}
+      if(!mine||near&&forAnotherRoad(st,this.input.signals?.()??[],near.r,near.s.direction.x*fwd.x+near.s.direction.z*fwd.z>=0?1:-1)){this.lights.delete(st.id);continue}
       let m=this.lights.get(st.id);
       if(!m){m={front:along,last:st.state,couldStop:false,waitingGreen:0};this.lights.set(st.id,m)}
       // When the amber comes on: could the car stop before the line (0.7 s to react, then 4 m/s²)?
@@ -512,16 +533,29 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       m.front=along;m.last=st.state;
     }
 
-    // STOP signs: the car must come to a stop at the line, even when the way is clear.
-    for(const m of this.stopLines){
-      const s=sampleRoad(m.road,front.x,front.z),p=pointAtAlong(m.road,s.along);
-      const past=(s.along-m.lineAlong)*m.dir,towards=(p.direction.x*fwd.x+p.direction.z*fwd.z)*m.dir;
-      if(s.distance>roadHalfWidth(m.road)+1||towards<.6||past<-25||past>6){this.stopApproach.delete(m.id);continue}
-      let a=this.stopApproach.get(m.id);
-      if(!a){a={past,slowest:speed};this.stopApproach.set(m.id,a)}
-      if(past<.5)a.slowest=Math.min(a.slowest,speed);
-      if(a.past<.5&&past>=.5&&a.slowest>.3)this.fault('traffic-signs',`stop-${m.id}-${Math.round(now)}`,'serious',
-        `Response to signs – traffic signs: did not stop at the STOP line coming out of ${m.road.name??'the road'} (slowest ${mph(a.slowest).toFixed(0)} mph). At a STOP sign you must stop, even when the road is clear.`);
+    // Give way and STOP lines: judged once, as the car's front goes over what is painted. At a STOP it must have stopped, even
+    // when the way is clear; at any of them, not in front of someone who goes first.
+    for(const m of this.lines){
+      if(Math.abs(m.at.x-front.x)>30||Math.abs(m.at.z-front.z)>30)continue;
+      const past=m.dir.x*fwd.x+m.dir.z*fwd.z<.6?null:m.past(front);
+      if(past===null||past<-25||past>6){this.approach.delete(m.id);continue}
+      let a=this.approach.get(m.id);
+      if(!a){a={past,slowest:speed};this.approach.set(m.id,a)}
+      if(past<LINE_OVER)a.slowest=Math.min(a.slowest,speed);
+      if(a.past<LINE_OVER&&past>=LINE_OVER){
+        if(m.stop&&a.slowest>.3)this.fault('traffic-signs',`stop-${m.id}-${Math.round(now)}`,'serious',
+          `Response to signs – traffic signs: did not stop at the STOP line coming out of ${m.road.name??'the road'} (slowest ${mph(a.slowest).toFixed(0)} mph). At a STOP sign you must stop, even when the road is clear.`);
+        const turn=this.watch?.step.turn??(l.indicator==='off'?null:l.indicator);
+        // (Two lines close together, on one way out, are one mistake.)
+        if(speed>.3&&now-this.wentInFront>3&&goesInFront(m,{x,z,heading,speed},this.input.traffic(),turn)){
+          this.wentInFront=now;
+          if(m.kind==='side-road')this.fault('junctions-give-way',`give-way-${m.id}-${Math.round(now)}`,'serious',
+            `Junctions – observation: came out of ${m.road.name??'the side road'} over the ${m.stop?'STOP':'give way'} line in front of a vehicle on the main road. Wait behind the line until nobody has to slow down for you.`);
+          else this.fault('junctions-observation',`roundabout-${Math.round(now)}`,'serious',m.kind==='mini'
+            ?'Junctions – observation: went over the line on to the mini-roundabout while another vehicle was on it or about to arrive (give way to traffic from the right).'
+            :'Junctions – observation: came on to the roundabout in front of traffic already going round from the right (give way to traffic from the right, rule 185).');
+        }
+      }
       a.past=past;
     }
 
@@ -533,20 +567,6 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
         l.surface==='pavement'?'Control – steering: the car mounted the pavement.':'Control – steering: the car left the road.');
     }else this.pavement=0;
 
-    // Mini-roundabouts: entering while another vehicle is on it, or coming on from close by.
-    const rb=this.input.location.junctions.findIndex(j=>j.kind==='mini-roundabout'&&Math.hypot(j.position.x-x,j.position.z-z)<j.radius);
-    if(rb>=0&&rb!==this.inRoundabout){
-      const j=this.input.location.junctions[rb]!;
-      const conflict=this.input.traffic().some(t=>{
-        const d=Math.hypot(t.x-j.position.x,t.z-j.position.z);
-        if(d<j.radius+1)return true;
-        // Approaching it (heading towards the middle) within 12 m.
-        const to={x:j.position.x-t.x,z:j.position.z-t.z};
-        return d<j.radius+12&&t.speed>1&&(to.x*Math.sin(t.heading)-to.z*Math.cos(t.heading))/d>.7;
-      });
-      if(conflict)this.fault('junctions-observation',`roundabout-${Math.round(now)}`,'serious','Junctions – observation: entered the mini-roundabout while another vehicle was on it or about to arrive (give way to traffic from the right).');
-    }
-    this.inRoundabout=rb;
   }
 
   /** The result: pass or fail, with every fault. */

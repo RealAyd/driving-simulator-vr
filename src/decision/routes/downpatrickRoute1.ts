@@ -63,7 +63,7 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Cloonagh Road, left on to Flying Horse Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-24.0,423.7),
-      starts:[{actor:'cloonagh-left-car',at:p(-24.0,423.7),delay:0}],
+      starts:[{actor:'cloonagh-left-car',at:p(-12.4,458.6),delay:0}],
       endAt:p(-92.1,419.5),
       quiet:[{x:-51,z:387,radius:18},{x:-36,z:363,radius:14}],
       place:{
@@ -409,14 +409,14 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Ardglass Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(199.6,-426.4),
-      starts:[{actor:'ardglass-pedestrian',at:p(199.6,-426.4),delay:0}],
-      endAt:p(283.7,-376.2),
-      quiet:[{x:251,z:-394,radius:26}],
+      instructAt:p(132.3,-465.6),
+      starts:[{actor:'ardglass-pedestrian',at:p(132.3,-465.6),delay:0}],
+      endAt:p(217.1,-416.8),
+      quiet:[{x:183.3,z:-432.3,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(210.2,-420.7)},when:{actor:'ardglass-pedestrian',at:p(253.2,-397.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(142.3,-458.9)},when:{actor:'ardglass-pedestrian',at:p(185.2,-435.8)},frame:{yaw:0,pitch:28},
           state:'On Ardglass Road.'},
-        held:{pause:{kind:'stop',at:p(238.7,-404.1)},when:{actor:'ardglass-pedestrian',at:p(249.6,-391.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(170.2,-441.4)},when:{actor:'ardglass-pedestrian',at:p(182.1,-429.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

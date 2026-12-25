@@ -110,7 +110,7 @@ export const CHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'The end of Chester Gates, left at the lights on to Dunkirk Way',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-38.5,-12.4),
+      instructAt:p(-6.5,19.2),
       starts:[],
       lights:p(-77.43,-50.91),lightsAll:true,
       endAt:p(-103.8,-30.1),
@@ -347,7 +347,7 @@ export const CHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Powey Lane, left on to Dunkirk Way',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-1153.7,627.8),
-      starts:[{actor:'dunkirk-car',at:p(-1153.7,627.8),delay:0}],
+      starts:[{actor:'dunkirk-car',at:p(-1141,577.8),delay:0}],
       endAt:p(-1111.8,656.9),
       quiet:[{x:-1144,z:669,radius:18},{x:-1175,z:679,radius:16}],
       place:{

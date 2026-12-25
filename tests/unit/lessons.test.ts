@@ -161,7 +161,7 @@ describe('the instructor at traffic lights',()=>{
     let time=0;
     const events=new EventLog(()=>time);
     const learner={x:0,z:0,heading:0,speed:6,indicator:'off' as const};
-    const stop:LiveStop={id:'s1',group:'g1',road:goodmayes.roads[0]!,along:0,dir:1,line:true,x:0,z:-30,heading:0,lane:{x:0,z:-30},state:'red'};
+    const stop:LiveStop={id:'s1',group:'g1',road:goodmayes.roads[0]!,along:0,dir:1,line:true,x:0,z:-30,heading:0,lane:{x:0,z:-30},reach:2.5,state:'red'};
     const said:string[]=[],unsaid:string[]=[];
     const instructor=new Instructor({location:goodmayes,lesson:lesson('traffic-lights'),events,now:()=>time,learner:()=>learner,traffic:()=>[],
       signals:()=>[stop],parked:[],say:t=>said.push(t),unsay:t=>unsaid.push(t)});
@@ -212,5 +212,19 @@ describe('a manoeuvre on its own (Learn › Manoeuvres)',()=>{
     const said=untilFirstJunction('parallel-park');
     expect(said.some(t=>/end of your test/.test(t))).toBe(false);
     expect(said.at(-1)).toMatch(/^At the end of the road|^Take the|^At the|turn/);
+  });
+});
+
+describe('a crossing with lights ahead',()=>{
+  it('is spoken of where its lights face the learner, not on the way out of a junction, where none do',()=>{
+    const l=structuredClone(goodmayes),road=l.roads.find(r=>!r.oneway&&r.centreline.length>1&&net.length(r)>150)!;
+    l.crossings=[{id:'c',roadId:road.id,along:90,kind:'signal',width:3,giveWayOffset:1.5,zigzagMarks:0}];
+    const p=pointAtAlong(road,55),on=pointAtAlong(road,86),heading=Math.atan2(p.direction.x,-p.direction.z),said=(facing:boolean)=>{
+      const out:string[]=[],stop:LiveStop={id:'s',group:'g',road,along:86,dir:facing?1:-1,line:true,x:on.x,z:on.z,heading:facing?heading:heading+Math.PI,lane:{x:on.x,z:on.z},reach:2.5,state:'green'};
+      const i=new Instructor({location:l,lesson:lesson('crossings'),events:new EventLog(()=>0),now:()=>0,learner:()=>({x:p.x,z:p.z,heading,speed:8,indicator:'off'}),traffic:()=>[],signals:()=>[stop],parked:[],say:t=>out.push(t)});
+      i.reset();i.fixedUpdate(1/60);return out;
+    };
+    expect(said(true)).toEqual(['Crossing with lights ahead: be ready to stop.']);
+    expect(said(false)).toEqual([]);
   });
 });

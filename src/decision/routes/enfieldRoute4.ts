@@ -71,11 +71,11 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Innova Way westbound, before the left turn: out round the car parked at the left-hand kerb.
     {from:p(1280.1,-1401),to:p(1259.5,-1402.9),left:-.7},
     // Innova Way at Solar Way: clear of the splitter island's bollard on Innova Way.
-    {from:p(1248,-1403),to:p(1240,-1404),left:.4},
+    
     // Off the roundabout into Solar Way, between the corner's kerb and the bollard on Solar Way's splitter island, then kept to the
     // left of its lane past the bollard.
-    {from:p(1216.7,-1416),to:p(1221.6,-1418),left:-1.1},
-    {from:p(1225.6,-1421.1),to:p(1225.7,-1432),left:.8}],
+    
+    ],
   actors:[
     {id:'leave-car',name:'white van',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
@@ -156,7 +156,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:651,z:682,radius:13},{x:628,z:688,radius:10},{x:612,z:692,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(651.2,624.3)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Green Street lights.'},
-        line:{pause:{kind:'stop',at:p(652.8,654.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        line:{pause:{kind:'stop',at:p(652.8,654.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(652.8,654.1)},lights:'red',frame:{yaw:-20,pitch:30},state:'Waiting at the lights. They have turned green.'}
       },
       stages:[
@@ -170,7 +170,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'Signal right on the approach to the lights, so the traffic behind knows where you are going.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red. Slow down to stop at the line.'}}
+              message:'The lights were red. Slow down to stop.'}}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
@@ -186,7 +186,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red.'
+          explain:'Wait: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

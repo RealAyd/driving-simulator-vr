@@ -66,8 +66,8 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // cut the exit's inside kerb corner.
   shifts:[{from:p(-23.6,-182.2),to:p(-2.7,-172.5),left:.35},{from:p(89.3,537.1),to:p(84.4,539.3),left:-1},
     {from:p(72.8,140.2),to:p(72.3,150.2),left:1},
-    {from:p(65.5,174.9),to:p(61.05,171.89),left:-2},{from:p(56.77,166.44),to:p(48,166.4),left:.9},
-    {from:p(-57.5,166.6),to:p(-67.5,166.7),left:.7},{from:p(-95.1,172.4),to:p(-104.2,173.1),left:.5}],
+    {from:p(56.77,166.44),to:p(48,166.4),left:.9},
+    {from:p(-95.1,172.4),to:p(-104.2,173.1),left:.5}],
   actors:[
     {id:'selby-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SELBY_CAR)},
     {id:'whl-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WHL_EAST_CAR)},
@@ -406,7 +406,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, turn right, the third exit, please.',
       instructAt:p(74.1,74.3),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ring-car',at:p(73.3,124.2),delay:0}],
+      starts:[{actor:'ring-car',at:p(75.4,65),delay:0}],
       endAt:p(54.4,166.4),
       // (And Weir Hall Avenue on to the next roundabout and through it, narrow beside the splitter islands, kept quiet
       // until the car is past it: in traffic, a car coming the other way met the car face to face at its entry.)

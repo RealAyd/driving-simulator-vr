@@ -67,7 +67,8 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_1:DecisionRoute=withTurnButtons(withBe
   // post) on the left at the Foundry Approach roundabout's entry from Oak Tree Drive; pulled in to the kerb on Foundry
   // Approach, past Oak Tree Crescent (no cars parked along this stretch; the street lights on the kerb stay 0.6 m or
   // more clear of the car).
-  shifts:[{from:p(59.6,651.2),to:p(64.3,652.7),left:1.5},{from:p(431.1,330.6),to:p(435.2,326.2),left:.9},{from:p(-438.8,-252.1),to:p(-441.1,-248.9),left:-.9},{from:p(-138.8,-192.7),to:p(-122.1,-189.6),left:.4}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(59.6,651.2),to:p(64.3,652.7),left:1.5},{from:p(431.1,330.6),to:p(435.2,326.2),left:.9},{from:p(-138.8,-192.7),to:p(-122.1,-189.6),left:.4}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)},
@@ -88,7 +89,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       instruction:'When you\'re ready, drive out of the test centre and turn left, please.',
       instructAt:p(36.4,620.1),
       // (Set going as the car comes down the car park, so it is there whatever the start.)
-      starts:[{actor:'leave-car',at:p(39.6,629),delay:0}],
+      starts:[{actor:'leave-car',at:p(36.4,620.1),delay:0}],
       endAt:p(91.5,631.5),
       // The way out, Gipton Approach to the right, where the orange car comes from, and ahead, where it goes.
       quiet:[{x:66,z:651,radius:14},{x:50,z:668,radius:18},{x:30,z:686,radius:18},{x:88,z:634,radius:18}],
@@ -468,7 +469,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(234.8,-185.5),
       // (Set going as the car comes along Coldcotes Drive, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'emerge-car',at:p(254,-191.3),delay:0}],
+      starts:[{actor:'emerge-car',at:p(214,-179.1),delay:0}],
       endAt:p(331.1,-183.9),
       // (And the mini-roundabout at Wykebeck Valley Road 60 m on, kept quiet until the car is through it.)
       quietUntil:p(362.1,-138.2),

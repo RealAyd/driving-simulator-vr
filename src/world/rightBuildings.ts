@@ -1,7 +1,9 @@
 import type {Building,Location,Vec2} from '../contracts';
+import {lookedOver} from './kerbCorners';
 import {areaOf,insidePolygon,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {convexPieces,cutToSide,distanceToOutline,sharedArea} from './polygons';
+import {all,type Steps} from './steps';
 
 /**
  * The map's buildings put right as a place opens, before anything is laid out from them: what the map marks as a church,
@@ -24,16 +26,21 @@ export const loadLandmarks=():Promise<Landmarks|null>=>import('../../content/lan
 /** A building's id in the map: its parts and units have a letter or a number after it. */
 const baseId=(id:string)=>id.split('-',2).join('-');
 
-export function rightBuildings(location:Location,landmarks:Landmarks|null):void{
+export const rightBuildings=(location:Location,landmarks:Landmarks|null):void=>all(rightSteps(location,landmarks));
+export function* rightSteps(location:Location,landmarks:Landmarks|null):Steps{
   layForecourts(location);
+  yield;
   if(!location.buildings.length)return;
   if(landmarks)addCastles(location.buildings,landmarks);
   if(landmarks)nameLandmarks(location.buildings,landmarks);
   lowerHouses(location.buildings);
   lowerSheds(location.buildings);
   lowerSchools(location.buildings);
+  yield;
   thinTowers(location.buildings);
+  yield;
   location.buildings=partOverlaps(location.buildings);
+  yield;
   layMovedForecourts(location);
 }
 
@@ -59,7 +66,7 @@ function layForecourts(location:Location):void{
   if(!stations.length)return;
   const hard=location.areas.filter(a=>HARD.has(a.kind)).map(a=>a.polygon);
   const early=beforeFinished(location);
-  for(const f of stations){
+  lookedOver(early,()=>{for(const f of stations){
     const t=f.facingDeg*Math.PI/180,road={x:Math.sin(t),z:-Math.cos(t)},side={x:-road.z,z:road.x};
     const at=(along:number,out:number):Vec2=>({x:f.position.x+side.x*along+road.x*out,z:f.position.z+side.z*along+road.z*out});
     let under=0;
@@ -71,14 +78,14 @@ function layForecourts(location:Location):void{
     if(edge>=FORECOURT.reach)edge=CANOPY.width;
     const w=FORECOURT.wide/2;
     location.areas.push({kind:'access',polygon:[at(-w,edge+.5),at(w,edge+.5),at(w,-FORECOURT.behind),at(-w,-FORECOURT.behind)]});
-  }
+  }});
 }
 
 /** The same under a canopy that stands away from its mapped point (fuelStations.ts), on a lawn. */
 function layMovedForecourts(location:Location):void{
   if(!location.furniture.some(f=>f.kind==='fuel-station'))return;
-  const early=beforeFinished(location),place=canopyPlaces(early,location.buildings);
-  for(const f of location.furniture){
+  const early=beforeFinished(location);
+  lookedOver(early,()=>{const place=canopyPlaces(early,location.buildings);for(const f of location.furniture){
     if(f.kind!=='fuel-station')continue;
     const c=place(f);
     if(!c?.moved||c.hard)continue;
@@ -87,7 +94,7 @@ function layMovedForecourts(location:Location):void{
     while(edge<FORECOURT.reach&&!surfaceAt(early,at(0,edge).x,at(0,edge).z))edge+=.5;
     if(edge>=FORECOURT.reach)edge=c.width/2+2;
     location.areas.push({kind:'access',polygon:[at(-w,edge+.5),at(w,edge+.5),at(w,-c.width/2-3),at(-w,-c.width/2-3)]});
-  }
+  }});
 }
 
 function addCastles(buildings:Building[],{added={}}:Landmarks):void{

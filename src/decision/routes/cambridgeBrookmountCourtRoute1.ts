@@ -47,7 +47,7 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
   briefing:'Cambridge (Brookmount Court), Kings Hedges Road and Milton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-520,z:-55,headingDeg:41},
   through:pts([[-167.0,217.0],[137.0,550.0],[263.0,402.0],[420.0,211.0],[400.0,75.0],[219.0,136.0],[-40.0,-9.0],[-305.0,-211.0],[-410.0,-300.0],[-468.0,-366.0],[-560.0,-215.0],[-512.0,-135.0],[-500.0,-78.0]]),
-  shifts:[{from:p(362.2,59.4),to:p(356.6,58.1),left:-1.2},{from:p(-31.9,360.0),to:p(-15.2,378.6),left:.5},{from:p(132.7,542.8),to:p(141.0,543.2),left:-.45}],
+  shifts:[{from:p(-31.9,360.0),to:p(-15.2,378.6),left:.5},{from:p(132.7,542.8),to:p(141.0,543.2),left:-.45}],
   actors:[
     {id:'hedges-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HEDGES_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
@@ -305,8 +305,8 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       quiet:[{x:436,z:112,radius:36},{x:404,z:210,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(423.3,172.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Milton Road.'},
-        line:{pause:{kind:'stop',at:p(437.4,141.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(437.4,141.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(436.2,140.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(436.2,140.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -356,14 +356,14 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       title:'Pedestrian stepping out',
       where:'Cambridge Science Park, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(250.3,140.3),
-      starts:[{actor:'park-pedestrian',at:p(250.3,140.3),delay:0}],
-      endAt:p(138.5,101.8),
-      quiet:[{x:180,z:124,radius:26}],
+      instructAt:p(279.8,136.1),
+      starts:[{actor:'park-pedestrian',at:p(279.8,136.1),delay:0}],
+      endAt:p(164.3,117.1),
+      quiet:[{x:208.1,z:133.4,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(212.5,137.1)},when:{actor:'park-pedestrian',at:p(172.3,123.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(242.3,141)},when:{actor:'park-pedestrian',at:p(200.5,134.4)},frame:{yaw:0,pitch:28},
           state:'On the Science Park road.'},
-        held:{pause:{kind:'stop',at:p(191.4,129.5)},when:{actor:'park-pedestrian',at:p(175.6,115.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(220.7,135.7)},when:{actor:'park-pedestrian',at:p(202.5,125.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -169,14 +169,14 @@ export const RUGBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Addison Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(344.3,14.1),
-      starts:[{actor:'addison-pedestrian',at:p(344.3,14.1),delay:0}],
-      endAt:p(317.2,120.5),
-      quiet:[{x:328,z:81,radius:26}],
+      instructAt:p(348.8,-12.5),
+      starts:[{actor:'addison-pedestrian',at:p(348.8,-12.5),delay:0}],
+      endAt:p(325.2,94.7),
+      quiet:[{x:334.8,z:54.9,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(342.1,25.8)},when:{actor:'addison-pedestrian',at:p(330.1,81.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(346.9,-0.8)},when:{actor:'addison-pedestrian',at:p(336.9,55.5)},frame:{yaw:0,pitch:28},
           state:'On Addison Road.'},
-        held:{pause:{kind:'stop',at:p(332.8,65.8)},when:{actor:'addison-pedestrian',at:p(324.4,80.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(339.6,39.7)},when:{actor:'addison-pedestrian',at:p(331.2,54)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

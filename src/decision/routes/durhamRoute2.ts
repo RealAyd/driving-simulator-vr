@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(703.7,-103.4)},when:{actor:'cock-car',at:p(726.8,-116)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Cock o\' the North roundabout.'}},
   // (On the move, at the stop line on green: the crossing in Lowes Barn Bank is in view to the left.)
-  'lowes-barn-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(612.2,-1664.2)},when:{actor:'lowes-pedestrian',at:p(596.6,-1677.5)},frame:{yaw:30,pitch:44,shift:4},
+  'lowes-barn-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(608.6,-1663.9)},when:{actor:'lowes-pedestrian',at:p(596.6,-1677.5)},frame:{yaw:30,pitch:44,shift:4},
     state:'At the Lowes Barn Bank lights on green, turning left. Someone is on the crossing in Lowes Barn Bank.'}},
   'stone-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(119.6,-1717.2)},when:{actor:'stone-car',at:p(101.3,-1713.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stone Bridge roundabout.'}},
@@ -57,11 +57,11 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // kept left of the bollards on the Stone Bridge roundabout's splitter islands, on the way on to it from Lowes Barn
   // Bank and the way off down the A690 (each came within reach of the car's side on the planned line).
   // Wide on the ring before that sharp way off, as the car cuts its corner.
-  shifts:[{from:p(-86.9,-1470.5),to:p(-107.8,-1455),left:.6},
-    {from:p(121.9,-1718.8),to:p(116.2,-1713.6),left:.6},{from:p(113.2,-1694.8),to:p(106.7,-1692.2),left:-1.3},{from:p(103.5,-1691.7),to:p(101,-1686.5),left:.35}],
+  shifts:[{from:p(-86.9,-1470.5),to:p(-107.8,-1455),left:.6}
+    ],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
-    {id:'browney-car',name:'black car',colour:'#1f2328',speed:9,path:pts(BROWNEY_CAR)},
+    {id:'browney-car',name:'black car',colour:'#1f2328',speed:6.5,path:pts(BROWNEY_CAR)},
     {id:'cock-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(COCK_CAR)},
     // On the crossing over Lowes Barn Bank, from the kerb on the car's left as it turns, across its way.
     {id:'lowes-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[596.6,-1676],[596.6,-1685.2]])},
@@ -136,7 +136,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(636.3,1845.4),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'browney-car',at:p(814.6,1784),delay:0}],
+      starts:[{actor:'browney-car',at:p(735.7,1816.7),delay:0}],
       endAt:p(885.2,1726.7),
       // The entry, the ring to the right, where the black car comes round from the A167 south, and the A167 north.
       quiet:[{x:866,z:1770,radius:14},{x:878,z:1800,radius:16},{x:880,z:1830,radius:16},{x:880,z:1740,radius:14}],
@@ -202,7 +202,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(710.8,147.1),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'cock-car',at:p(707,-52.8),delay:0}],
+      starts:[{actor:'cock-car',at:p(708,-9.8),delay:0}],
       endAt:p(693.6,-150.4),
       // The entry, the ring to the right, where the red car comes round from South Road, and the A167 north.
       quiet:[{x:703,z:-113,radius:12},{x:722,z:-120,radius:16},{x:753,z:-147,radius:10},{x:697,z:-138,radius:12}],
@@ -334,7 +334,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(155.3,-1748.9),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'stone-car',at:p(144.2,-1737.4),delay:0}],
+      starts:[{actor:'stone-car',at:p(195.4,-1729.3),delay:0}],
       endAt:p(95.9,-1671.4),
       // The entry, the ring to the right, where the blue car comes round from Broom Lane, and the A690 south; and the
       // A690 and Neville's Cross Bank junction just before it.

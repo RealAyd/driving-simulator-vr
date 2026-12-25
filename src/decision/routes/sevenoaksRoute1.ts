@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'argyle-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-97.8,210.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Argyle Road. They are red.'}},
-  'london-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(73.3,456.1)},when:{actor:'london-road-zebra-pedestrian',at:p(105.4,495.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'london-road-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(74.8,455.2)},when:{actor:'london-road-zebra-pedestrian',at:p(105.4,495.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On London Road, the crossing just ahead.'}},
   'high-street-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(146.5,442.7)},lights:'red',when:{actor:'high-street-crossing-pedestrian',at:p(144.6,397.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On High Street, the crossing just ahead.'}},
@@ -127,10 +127,10 @@ export const SEVENOAKS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(114.6,519.3),
       quiet:[{x:100,z:499,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(73.3,456.1)},frame:{yaw:0,pitch:24},state:'On London Road, the crossing ahead.'},
-        zebra:{pause:{kind:'stop',at:p(96.9,490.8)},when:{actor:'london-road-zebra-pedestrian',at:p(101.3,498.2)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(74.8,455.2)},frame:{yaw:0,pitch:24},state:'On London Road, the crossing ahead.'},
+        zebra:{pause:{kind:'stop',at:p(98.3,489.8)},when:{actor:'london-road-zebra-pedestrian',at:p(101.3,498.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(96.9,490.8)},when:{actor:'london-road-zebra-pedestrian',at:p(95.2,502.5)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(98.3,489.8)},when:{actor:'london-road-zebra-pedestrian',at:p(95.2,502.5)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -437,7 +437,7 @@ export const SEVENOAKS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Tubs Hill know where you are going.'}},
+              message:'Signal left as you come to the end, so the drivers on London Road know where you are going.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -450,15 +450,15 @@ export const SEVENOAKS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Tubs Hill from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along Tubs Hill from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The grey car coming from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along Tubs Hill from the right was close.'
+          explain:'Give way: the grey car coming from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -491,8 +491,8 @@ export const SEVENOAKS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-69,z:184,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-97.6,149.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on London Road.'},
-        line:{pause:{kind:'stop',at:p(-83.2,164.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-83.2,164.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-84.5,165.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-84.5,165.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

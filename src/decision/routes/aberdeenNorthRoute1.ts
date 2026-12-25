@@ -34,14 +34,14 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the units on the corner hide Broadfold Road to the right until there.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(74.5,13.5)},when:{actor:'broadfold-car',at:p(112.3,18.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Cloverhill Road, at the edge of Broadfold Road.'}},
-  'ellon-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(373.1,-9.7)},lights:'red',when:{actor:'ellon-pedestrian',at:p(384,-40.8)},frame:{yaw:0,pitch:52,shift:-6},
+  'ellon-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(373.1,-9.7)},lights:'red',when:{actor:'ellon-pedestrian',at:p(386.5,-40.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Ellon Road. The lights are red.'}},
   // (At the line: the roundabout's north side, where the blue car comes round, is in view only close in.)
   'scotstown-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-522.8,-390.2)},when:{actor:'ring-car',at:p(-549.2,-402.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Scotstown roundabout.'}},
   'scotstown-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-234.2,400.7)},lights:'red',when:{actor:'scotstown-pedestrian',at:p(-205.2,436)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Scotstown Road. The lights are red.'}},
-  'ellon-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(233.1,386.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'ellon-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(232.6,385)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Ellon Road lights on North Donside Road. They are red.'}},
   'cloverhill-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(95.5,10.5)},when:{actor:'mouth-pedestrian',at:p(80.9,9.4)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Cloverhill Road.'}}
@@ -465,7 +465,7 @@ export const ABERDEEN_NORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // The junction, its crossing, and Ellon Road north, where the car goes.
       quiet:[{x:285,z:370,radius:24},{x:292,z:340,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(233.1,386.4)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Ellon Road lights on North Donside Road.'},
+        approach:{pause:{kind:'moving',at:p(232.6,385)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Ellon Road lights on North Donside Road.'},
         line:{pause:{kind:'stop',at:p(263.2,375.7)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(263.2,375.7)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

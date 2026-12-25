@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the test centre\'s way out, at the edge of Rollesby Road.'}},
   'jubilee-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(50.1,709.6)},when:{actor:'jubilee-car',at:p(45.6,726.5)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Jubilee Roundabout.'}},
-  'gayton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1465.7,-663.6)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:40,shift:-4},
+  'gayton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1464.7,-663.2)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Gayton Road roundabout.'}},
   'elvington-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(977.4,-832.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Elvington mini-roundabout.'}},
@@ -215,8 +215,8 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:1465,z:-667,radius:12},{x:1500,z:-668,radius:18},{x:1540,z:-672,radius:20},{x:1450,z:-685,radius:16},{x:1425,z:-703,radius:24},{x:1470,z:-678,radius:30},{x:1459,z:-623,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(1463.5,-637.1)},frame:{yaw:0,pitch:22},state:'On Queen Elizabeth Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(1465.7,-663.6)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(1465.7,-663.6)},when:{actor:'gayton-car',at:p(1454.0,-682.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(1464.7,-663.2)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(1464.7,-663.2)},when:{actor:'gayton-car',at:p(1454.0,-682.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -399,7 +399,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'tennyson-lights',
       turn:'left',
-      title:'Pedestrian crossing at the lights, left turn',
+      title:'Someone crossing at the lights, left turn',
       where:'Gaywood Road at the Tennyson Avenue lights, left into Tennyson Avenue',
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-853.4,-1041.9),
@@ -410,8 +410,8 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1031,z:-991,radius:16},{x:-989,z:-1013,radius:18},{x:-1030,z:-1012,radius:18},{x:-923,z:-1036,radius:22},{x:-956,z:-1024,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-985.0,-1013.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Tennyson Avenue lights on Gaywood Road.'},
-        line:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.0,-990.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1036.5,-991.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.0,-990.7)},frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
+        clear:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1036.5,-991.3)},frame:{yaw:0,pitch:30},state:'Still at the lights. They have turned green.'}
       },
       stages:[
         {
@@ -428,7 +428,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'The lights at Tennyson Avenue were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red with someone stepping on to the crossing. Speeding up to get through would put them at risk.'}},
+              message:'The lights were red with someone stepping out to cross. Speeding up to get through would put them at risk.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
@@ -454,13 +454,13 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior','mirror-left'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
+              message:'Green means go only if the way is clear. Look both ways for anyone late across before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+              message:'The lights were green and the way was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across Tennyson Avenue.'
+          explain:'Look both ways, then go: the lights were green and the pedestrian was across Tennyson Avenue.'
         }
       ]
     },

@@ -13,12 +13,12 @@ import {engine,cumOf,at,dist,r1} from './draft/lib.mjs';
 const HALF=.875,OVER=.1,AT_LINE=6,BACK=45;
 
 export async function overKit(E){
-  const [points,stops,plan,G]=await Promise.all(['/src/decision/routePoints.ts','/src/decision/stopLines.ts','/src/decision/plan.ts','/src/world/roadGeometry.ts'].map(p=>E.L(p)));
-  return {placeRoutePoints:points.placeRoutePoints,withStops:stops.withStops,linesOn:stops.linesOn,Way:stops.Way,routeParking:plan.routeParking,G};
+  const [points,stops,plan,G,L]=await Promise.all(['/src/decision/routePoints.ts','/src/decision/stopLines.ts','/src/decision/plan.ts','/src/world/roadGeometry.ts','/src/world/roadLanes.ts'].map(p=>E.L(p)));
+  return {placeRoutePoints:points.placeRoutePoints,withStops:stops.withStops,linesOn:stops.linesOn,Way:stops.Way,routeParking:plan.routeParking,G,L};
 }
 
 /** Each place a route's car waits over the middle, or astride two lanes: how far, and where. */
-export function overAtLine({placeRoutePoints,withStops,linesOn,Way,routeParking,G},r,{place,keepClear},path){
+export function overAtLine({placeRoutePoints,withStops,linesOn,Way,routeParking,G,L},r,{place,keepClear},path){
   const finds=[],cum=cumOf(path),way=new Way(path),lines=linesOn(place,way),app=withStops(place,r,path),points=placeRoutePoints(app,path),seen=new Set();
   const parked=[...keepClear,...routeParking(r)].filter(c=>(c.halfLength??2)>=1.2);
   for(const c of app.challenges)for(const st of c.stages){
@@ -27,9 +27,10 @@ export function overAtLine({placeRoutePoints,withStops,linesOn,Way,routeParking,
     const m=at(path,cum,s),f=way.dir(s);let on=null;
     for(const road of G.roadsNear(place.roads,m.x,m.z)){const k=G.sampleRoad(road,m.x,m.z),same=k.direction.x*f.x+k.direction.z*f.z;if(k.distance<=G.roadHalfWidth(road)&&Math.abs(same)>=.9&&(!on||k.distance<on.k.distance))on={road,k,same}}
     if(!on)continue;
-    const across=Math.sign(on.same)*on.k.lateral,{count,width}=on.road.lanes;let over=0,what='';
-    if(!on.road.oneway&&count===2){over=across+HALF;what='middle'}
-    else if(count>1){for(let i=1;i<count;i++){const edge=-count*width/2+i*width,cut=Math.min(across+HALF-edge,edge-(across-HALF));if(cut>over){over=cut;what='lane line'}}}
+    // (The lines there are: between the two ways, and between lanes that go the car's way.)
+    const dir=on.same>0?1:-1,across=dir*on.k.lateral,{width}=on.road.lanes,half=G.roadHalfWidth(on.road);let over=0,what='';
+    if(!on.road.oneway){over=across+HALF+L.dividerOf(on.road)*dir;what='middle'}
+    for(let i=1;i<L.lanesOn(on.road,dir);i++){const edge=-half+i*width,cut=Math.min(across+HALF-edge,edge-(across-HALF));if(cut>over){over=cut;what='lane line'}}
     if(over<OVER)continue;
     let back=null;for(const v of parked)for(let d=0;d<=BACK;d+=1){const p=at(path,cum,Math.max(0,s-d)),g=way.dir(Math.max(1,s-d)),x=v.x-p.x,z=v.z-p.z,side=-x*g.z+z*g.x;if(Math.abs(x*g.x+z*g.z)<=.6&&side<0&&side>-4.5&&(back===null||d<back))back=d}
     const line=lines.some(l=>l.s-s>0&&l.s-s<AT_LINE);

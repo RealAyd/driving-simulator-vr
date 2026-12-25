@@ -39,7 +39,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   briefing:'Bradford (Heaton): Toller Lane and Heaton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:25,z:-12,headingDeg:331},
   through:pts([[-200,-95],[-478,-20],[-330,210],[-20,278],[300,160],[400,-50],[100,-200],[0,-60]]),
-  shifts:[{from:p(-133.6,282.2),to:p(-126.5,284.1),left:-0.4},{from:p(274.8,163.7),to:p(297.6,149.3),left:.5}],
+  shifts:[{from:p(274.8,163.7),to:p(297.6,149.3),left:.5}],
   actors:[
     {id:'scotchman-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SCOTCHMAN_CAR)},
     {id:'toller-car',name:'grey car',colour:'#555b63',speed:8,path:pts(TOLLER_CAR)},
@@ -190,7 +190,7 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       place:{
         approach:{pause:{kind:'moving',at:p(-382.9,194.6)},when:{actor:'toller-lane-pedestrian',at:p(-330.8,216.8)},frame:{yaw:0,pitch:28},
           state:'On Toller Lane.'},
-        held:{pause:{kind:'stop',at:p(-346.6,213.2)},when:{actor:'toller-lane-pedestrian',at:p(-333.4,223.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-346.2,211.9)},when:{actor:'toller-lane-pedestrian',at:p(-333.4,223.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -435,14 +435,14 @@ export const BRADFORD_HEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Pedestrian stepping out',
       where:'Scotchman Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(159.2,-235.1),
-      starts:[{actor:'scotchman-pedestrian',at:p(159.2,-235.1),delay:0}],
-      endAt:p(67.7,-174.1),
-      quiet:[{x:101,z:-198,radius:26}],
+      instructAt:p(116.6,-207),
+      starts:[{actor:'scotchman-pedestrian',at:p(116.6,-207),delay:0}],
+      endAt:p(22.4,-151.2),
+      quiet:[{x:58.8,z:-169.4,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(149.3,-228.5)},when:{actor:'scotchman-pedestrian',at:p(102,-196.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(106.7,-200.5)},when:{actor:'scotchman-pedestrian',at:p(59.8,-168)},frame:{yaw:0,pitch:28},
           state:'On Scotchman Road.'},
-        held:{pause:{kind:'stop',at:p(115.0,-205.9)},when:{actor:'scotchman-pedestrian',at:p(99.1,-200.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(72.7,-177.4)},when:{actor:'scotchman-pedestrian',at:p(56.9,-172.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

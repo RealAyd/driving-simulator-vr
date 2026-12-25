@@ -47,7 +47,7 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Hartlepool, Burn Road and Stockton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:312,z:333.3,headingDeg:270},
   through:pts([[289.0,215.0],[0.0,176.0],[-548.0,141.0],[-634.0,360.0],[-444.0,457.0],[0.0,176.0],[289.0,215.0],[321.0,332.0]]),
-  shifts:[{from:p(-396.3,108.1),to:p(-400.1,103.5),left:-0.5},{from:p(-637.9,199.7),to:p(-645.1,201.9),left:1.5},{from:p(293.3,96.5),to:p(291.9,108.4),left:-0.6},{from:p(143.8,138.8),to:p(167.3,130.0),left:.5},{from:p(289.6,321.4),to:p(293.6,330.8),left:-0.5}],
+  shifts:[{from:p(-637.9,199.7),to:p(-645.1,201.9),left:1.5},{from:p(293.3,96.5),to:p(291.9,108.4),left:-0.6},{from:p(143.8,138.8),to:p(167.3,130.0),left:.5},{from:p(289.6,321.4),to:p(293.6,330.8),left:-0.5}],
   actors:[
     {id:'burn-road-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BURN_ROAD_CROSSING_PEDESTRIAN)},
     {id:'mainsforth-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MAINSFORTH_PEDESTRIAN)},
@@ -62,14 +62,14 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Mainsforth Terrace, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(286.6,309.9),
-      starts:[{actor:'mainsforth-pedestrian',at:p(286.6,309.9),delay:0}],
-      endAt:p(287.7,184.9),
-      quiet:[{x:287,z:230,radius:26}],
+      instructAt:p(286.1,279.9),
+      starts:[{actor:'mainsforth-pedestrian',at:p(286.1,279.9),delay:0}],
+      endAt:p(288.2,154.9),
+      quiet:[{x:287.5,z:200,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(286.3,289.9)},when:{actor:'mainsforth-pedestrian',at:p(282.0,229.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(286.4,259.9)},when:{actor:'mainsforth-pedestrian',at:p(282.5,199.8)},frame:{yaw:0,pitch:28},
           state:'On Mainsforth Terrace.'},
-        held:{pause:{kind:'stop',at:p(286.6,249.9)},when:{actor:'mainsforth-pedestrian',at:p(292.0,229.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(287.1,219.9)},when:{actor:'mainsforth-pedestrian',at:p(292.5,199.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -65,9 +65,11 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(550.2,24.4),to:p(549,36.3),left:.5},{from:p(-299.7,283.9),to:p(-295.9,283.4),left:-.6},{from:p(-489.8,273.5),to:p(-459.8,275),left:.35},
     // And clear of the kerbs on the inside of the right turns at the Hertford Road lights (the planned line runs along
     // the left kerb into Hertford Road) and the Bullsmoor Lane lights (along the right kerb into Mollison Avenue).
-    {from:p(-737.8,366.2),to:p(-735.4,363),left:-1},{from:p(-338.5,-502.5),to:p(-334.5,-505.1),left:1.2},
+    {from:p(-737.8,366.2),to:p(-735.4,363),left:-1},
     // And wide of the corner coming back off Solar Way into the test centre's way in (a sharp left turn).
-    {from:p(581.8,-274),to:p(586,-271.3),left:-.8}],
+    {from:p(581.8,-274),to:p(586,-271.3),left:-.8},
+    // Clear of the island's bollard on to the Innova roundabout.
+    ],
   actors:[
     {id:'solar-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(SOLAR_CAR)},
     {id:'innova-car',name:'orange car',colour:'#cc5a14',speed:7,path:pts(INNOVA_CAR)},
@@ -153,7 +155,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(560.4,-28.5),
       // (Set going as the car comes up to the line, so it is there whatever held the car up.)
-      starts:[{actor:'innova-car',at:p(555.1,6),delay:0}],
+      starts:[{actor:'innova-car',at:p(567,-84.2),delay:0}],
       endAt:p(592.2,57.2),
       // (And the Innova Way end at Mollison Avenue, where the car turns right across the northbound carriageway, kept
       // quiet until the car is on its way south: in traffic, a car coming north met it there.)
@@ -223,7 +225,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(695.4,398.9),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(677.3,498.8),delay:0}],
+      starts:[{actor:'oncoming-car',at:p(684.5,449.4),delay:0}],
       lights:p(677.6,497),lightsAll:true,
       endAt:p(638.9,524.9),
       // The junction, Mollison Avenue to the south, where the oncoming car comes from, the mouth of Ordnance Road and

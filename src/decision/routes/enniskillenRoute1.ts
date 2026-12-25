@@ -45,7 +45,7 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Enniskillen: Irvinestown Road and Lower Chanterhill Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:702.6,z:-384.6,headingDeg:214},
   through:pts([[704,-389],[657,-340],[516,-247],[290,-140],[188,-214],[97,-277],[24,-216],[1,-147],[-38,-149],[-124,-314],[-313,-455],[-413,-537],[-507,-663],[-603,-795],[-603,-795],[-507,-663],[-413,-537],[-313,-455],[-124,-314],[-38,-149],[1,-147],[24,-216],[97,-277],[188,-214],[290,-140],[516,-247],[657,-340]]),
-  shifts:[{from:p(383.2,-127.4),to:p(368.3,-127.3),left:-0.35},{from:p(-285.9,-438.1),to:p(-310.5,-451.3),left:0.64},{from:p(-3.8,-135.0),to:p(-24.4,-105.6),left:1.6}],
+  shifts:[{from:p(-285.9,-438.1),to:p(-310.5,-451.3),left:0.64},{from:p(-3.8,-135.0),to:p(-24.4,-105.6),left:1.6}],
   actors:[
     {id:'coa-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(COA_ROUNDABOUT_CAR)},
     {id:'chanterhill-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHANTERHILL_PEDESTRIAN)},
@@ -347,7 +347,7 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Irvinestown Road at the Cherrymount Roundabout, right on to Irvinestown Road',
       instruction:'At the roundabout, take the fourth exit, please.',
       instructAt:p(-599.3,-787.8),
-      starts:[{actor:'cherrymount-roundabout-car',at:p(-599.3,-787.8),delay:0}],
+      starts:[{actor:'cherrymount-roundabout-car',at:p(-568.3,-745.9),delay:0}],
       endAt:p(-626.4,-824.8),
       quiet:[{x:-653,z:-858,radius:20},{x:-629,z:-828,radius:14}],
       place:{
@@ -407,14 +407,14 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Irvinestown Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-326.7,-466.2),
-      starts:[{actor:'irvinestown-pedestrian',at:p(-326.7,-466.2),delay:0}],
-      endAt:p(-240.7,-417.3),
-      quiet:[{x:-273,z:-435,radius:26}],
+      instructAt:p(-295.8,-447.8),
+      starts:[{actor:'irvinestown-pedestrian',at:p(-295.8,-447.8),delay:0}],
+      endAt:p(-209.2,-399.9),
+      quiet:[{x:-241.4,z:-417.7,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-316.7,-459.6)},when:{actor:'irvinestown-pedestrian',at:p(-272.3,-436.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-285.3,-441.9)},when:{actor:'irvinestown-pedestrian',at:p(-240.7,-419.2)},frame:{yaw:0,pitch:28},
           state:'On Irvinestown Road.'},
-        held:{pause:{kind:'stop',at:p(-287.1,-442.9)},when:{actor:'irvinestown-pedestrian',at:p(-275.7,-430.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-255.6,-425.4)},when:{actor:'irvinestown-pedestrian',at:p(-244,-413.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

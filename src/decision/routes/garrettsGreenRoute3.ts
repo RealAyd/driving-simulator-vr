@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'east-meadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(31.5,-331.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(79.4,-343.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On East Meadway. The crossing\'s lights are red.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'cooks-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(706.9,-497.6)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:40,shift:-4},
+  'cooks-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(707,-497.5)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Tile Cross Road. The lights are green.'}},
   // (At the line: the houses on the corner hide St Giles Road to the right until there.)
   'shirestone-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(267,-13.4)},when:{actor:'st-giles-car',at:p(232.7,-25.4)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -67,13 +67,13 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
   // along it here: room for the cyclist to pass). And kept off the inside corner turning from Granby Avenue into the
   // test centre (as route 2).
   shifts:[{from:p(-692.5,-25.9),to:p(-705.3,-38.4),left:.8},{from:p(-777.2,-248.9),to:p(-799.9,-259.3),left:.8},
-    {from:p(-819.5,-287.9),to:p(-812.6,-287),left:-.6},{from:p(-797.4,-289.8),to:p(-789.4,-295.8),left:.5},{from:p(-568.1,-474.2),to:p(-551.8,-493.1),left:.8},
+    {from:p(-797.4,-289.8),to:p(-789.4,-295.8),left:.5},{from:p(-568.1,-474.2),to:p(-551.8,-493.1),left:.8},
     {from:p(30.9,-148),to:p(1.5,-167),left:.5},{from:p(-70.2,612.5),to:p(-63.9,611.9),left:-.8}],
   actors:[
     // (Each paced to reach its point as the car reaches the line, as a driver easing up to it would.)
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // Across Kitts Green Road at the East Meadway lights, from the kerb on the car's left, on the red.
-    {id:'lights-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-163.7,-278.9],[-168.6,-270.7],[-170.1,-268.2]])},
+    {id:'lights-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-162.8,-280.4],[-163.7,-278.9],[-168.6,-270.7],[-170.1,-268.2]])},
     // On the crossing on East Meadway, from the kerb on the car's left, across in front of it.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[79,-345.4],[81,-334.6]])},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
@@ -165,9 +165,9 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:-168,z:-276,radius:16},{x:-148,z:-264,radius:14},{x:-125,z:-280,radius:16},{x:-190,z:-288,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-207.4,-300.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Kitts Green Road, the East Meadway lights ahead.'},
-        line:{pause:{kind:'stop',at:p(-172,-279.6)},lights:'red',when:{actor:'lights-pedestrian',at:p(-164.7,-277.2)},panel:'right',frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-170.3,-282.4)},lights:'red',when:{actor:'lights-pedestrian',at:p(-164.7,-277.2)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(-172,-279.6)},when:{actor:'lights-pedestrian',at:p(-167.8,-272)},frame:{yaw:-10,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-170.3,-282.4)},when:{actor:'lights-pedestrian',at:p(-167.8,-272)},frame:{yaw:-10,pitch:30},
           state:'Still at the lights. They have turned green.'}
       },
       stages:[
@@ -210,7 +210,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
           neutral:['look-right'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before turning',
-              message:'Green means go only if the way is clear. Look left along the crossing and into East Meadway before you turn: someone may be late across.'}},
+              message:'Green means go only if the way is clear. Look left and into East Meadway before you turn: someone may be late across.'}},
             {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror',
               message:'Check the left mirror before you turn left: a cyclist can come up on your left while you wait at the lights.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
@@ -218,7 +218,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
           ],
           accepted:[['mirror-left','look-left','go'],['look-left','mirror-left','go'],['look-right','mirror-left','look-left','go']],
           next:{go:'done'},
-          explain:'Left mirror and a look left along the crossing, then go: the lights were green and the pedestrian was across.'
+          explain:'Left mirror and a look left, then go: the lights were green and the pedestrian was across.'
         }
       ]
     },
@@ -305,9 +305,9 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:712,z:-497,radius:24},{x:750,z:-530,radius:24},{x:718,z:-465,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(649.4,-485.4)},frame:{yaw:0,pitch:20},state:'Approaching the Cooks Lane lights on green.'},
-        centre:{pause:{kind:'stop',at:p(706.9,-497.6)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(707,-497.5)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(706.9,-497.6)},when:{actor:'oncoming-car',at:p(694,-489.8)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(707,-497.5)},when:{actor:'oncoming-car',at:p(694,-489.8)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction.'}
       },
       stages:[

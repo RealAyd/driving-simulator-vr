@@ -63,7 +63,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Steeton Grove, right on to Station Road',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(330.5,-270.1),
-      starts:[{actor:'station-right-car',at:p(367.9,-250.5),delay:0}],
+      starts:[{actor:'station-right-car',at:p(307.8,-281.4),delay:0}],
       endAt:p(394.7,-184.5),
       quiet:[{x:398,z:-237,radius:32},{x:396,z:-204,radius:14}],
       place:{
@@ -468,7 +468,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Skipton Road, left at the lights on to Station Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(151.2,203.1),
+      instructAt:p(112.6,197.6),
       starts:[],
       lights:p(211.2,211.8),lightsAll:true,
       endAt:p(231.1,180.9),

@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the oncoming car, not the map, sets when the car gets there.)
   'cowley-mill-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(286.3,329.6)},when:{actor:'oncoming-car',at:p(272.4,370.3)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction at the Cowley Mill Road lights to turn right. They are green.'}},
-  'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.6,310.3)},lights:'red',when:{actor:'centre-pedestrian',at:p(-25,316)},frame:{yaw:0,pitch:52,shift:-6},
+  'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.6,310.3)},lights:'red',when:{actor:'centre-pedestrian',at:p(-27.2,316)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights at the test centre on Cowley Mill Road. They are red.'}}
 };
 
@@ -58,9 +58,9 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Cowley Mill Road and back into the test centre.
   through:pts([[-25,358],[-130,312],[-330,148],[-160,-222],[20,-388],[226,-362],[290,-285],[320,-42],[302,258],[170,318],[-27,372]]),
   // Pulled in to the kerb on Cowley Mill Road, between Wallingford Road and Ashley Road (room for the cyclist to pass).
-  shifts:[{from:p(-170.8,312),to:p(-188.4,309.2),left:.5},
+  shifts:[{from:p(-166.8,312.2),to:p(-184.5,310.1),left:.5},
     // Into the test centre's little roundabout: kept left of the splitter island's bollard (the route ends before it on the way back).
-    {from:p(1,377.5),to:p(-18.1,395.4),left:1.6},
+    
     // The sharp left turn from How's Road into Wellington Road, kept off the inside corner's pavement.
     {from:p(239.3,-291.3),to:p(248.8,-277.1),left:-1}],
   actors:[
@@ -144,15 +144,15 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Cowley Mill Road, between Wallingford Road and Ashley Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-158.7,312.7),
-      starts:[{actor:'cyclist',at:p(-158.7,312.7),delay:0}],
-      endAt:p(-188.4,309.2),
+      instructAt:p(-154.7,312.8),
+      starts:[{actor:'cyclist',at:p(-154.7,312.8),delay:0}],
+      endAt:p(-184.5,310.1),
       selfCancel:false,
       // The pull-up, and Cowley Mill Road behind it.
-      quiet:[{x:-188,z:309,radius:34},{x:-140,z:313,radius:18}],
+      quiet:[{x:-184,z:310,radius:34},{x:-136,z:313,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-170.8,312)},frame:{yaw:-15,pitch:28},state:'On Cowley Mill Road.'},
-        stopped:{pause:{kind:'stop',at:p(-188.4,309.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-166.8,312.2)},frame:{yaw:-15,pitch:28},state:'On Cowley Mill Road.'},
+        stopped:{pause:{kind:'stop',at:p(-184.5,310.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -201,15 +201,15 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Cowley Mill Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-188.4,309.2),
+      instructAt:p(-184.5,310.1),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(-158.7,312.7),delay:0}],
-      endAt:p(-218,298.4),
-      quiet:[{x:-188,z:309,radius:40},{x:-140,z:313,radius:18}],
+      endAt:p(-214.3,300),
+      quiet:[{x:-184,z:310,radius:40},{x:-136,z:313,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(-188.4,309.2)},when:{actor:'cyclist',at:p(-172.5,310)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-184.5,310.1)},when:{actor:'cyclist',at:p(-168.6,310.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-188.4,309.2)},when:{actor:'cyclist',at:p(-223.2,295.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-184.5,310.1)},when:{actor:'cyclist',at:p(-219.8,297.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
