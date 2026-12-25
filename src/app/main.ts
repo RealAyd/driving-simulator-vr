@@ -699,6 +699,9 @@ export async function boot():Promise<void>{
   /** The junctions of the place a decision test drives (the car gives way at each it drives through). */
   let decisionJunctions:Array<{x:number;z:number;radius:number}>=[];
   let decision:{route:DecisionRoute;scenarioId:string;runner:DecisionRunner;practice:number|null;frozen:boolean;result:DecisionRunResult|null}|null=null;
+  // The learner's own signal is in the lit half of its flash: it goes on flashing at a question too (standing still in the dark half,
+  // the car looked as if it were not signalling).
+  const signalLit=()=>vehicle.indicators.isLit(clock.time+(decision?.frozen?flashTime():0));
   let steeringMode:SteeringMode=quality.id==='phone'?'assist':'buttons';
   const tilt=new TiltSteering();
   let tiltSteer=0;
@@ -2096,7 +2099,7 @@ export async function boot():Promise<void>{
 
     const settled=performance.now()-viewerEnteredAt>=VIEWER_SETTLE*1000;
     const c=controllerState;
-    const signal=vehicle.indicators.state,lit=vehicle.indicators.isLit(clock.time);
+    const signal=vehicle.indicators.state,lit=signalLit();
     const signalText=signal==='off'?'':`${signal==='left'?(lit?'◀':'◁'):(lit?'▶':'▷')} signal ${signal}`;
     let items:GazeItem[]=[];
     let wrapMenu=false;
@@ -3925,7 +3928,7 @@ export async function boot():Promise<void>{
       if(show&&carModel){learnerTravelled+=vehicle.state.speed*dt;carModel.roll(learnerBody,learnerTravelled)}
       if(show){
         const lit=carControls.isOn('dipped')||carControls.isOn('main-beam');
-        learnerLights?.set({tail:lit,head:lit,dark:roadLightsOn(),brake:lastControls.brake>.05,indicator:vehicle.indicators.state,flash:vehicle.indicators.isLit(clock.time),reverse:input.reverse});
+        learnerLights?.set({tail:lit,head:lit,dark:roadLightsOn(),brake:lastControls.brake>.05,indicator:vehicle.indicators.state,flash:signalLit(),reverse:input.reverse});
       }
     }
     // Reversing in or out of a bay: the reversing camera (on the screen only, not in a headset).
@@ -3954,7 +3957,7 @@ export async function boot():Promise<void>{
     drawnWheel=easeWheel(drawnWheel.turn,vehicle.state.steerAngle*STEERING_RATIO,dt,drawnWheel.movingBy);
     cockpit.setWheel(drawnWheel.turn);
     if(driverBody&&!behind)driverBody.update(cockpit.grips());
-    cockpit.setInstruments(Math.round(Math.abs(vehicle.state.speed)*2.237),vehicle.indicators.state,vehicle.indicators.isLit(clock.time));
+    cockpit.setInstruments(Math.round(Math.abs(vehicle.state.speed)*2.237),vehicle.indicators.state,signalLit());
     // Wipers: a sweep up and back every 1.2 s while wiping, finishing the sweep to park.
     if(carControls.wiping.front||wiperPhase>0){wiperPhase+=dt/1.2;if(!carControls.wiping.front&&wiperPhase%1<dt/1.2)wiperPhase=0}
     cockpit.setWipers(1.75*(.5-.5*Math.cos(2*Math.PI*wiperPhase)));
@@ -3980,7 +3983,7 @@ export async function boot():Promise<void>{
       sound.update({speed:vehicle.state.speed,throttle:lastControls.throttle,brake:lastControls.brake},users,
         {x:pose.position.x,z:pose.position.z,heading:pose.heading},vehicle.indicators.isLit(clock.time));
     }
-    hud.update(vehicle.state.speed,input.reverse,vehicle.indicators.state,vehicle.indicators.isLit(clock.time),fps());
+    hud.update(vehicle.state.speed,input.reverse,vehicle.indicators.state,signalLit(),fps());
     // Phones: as sharp a picture as the phone can draw at a steady frame rate (renderScale.ts).
     if(sharpness&&session.state==='running'&&!viewer.active&&!xr.active){const level=sharpness.update(dt,fps());if(level!==null)setSharpness(level)}
     if(viewerSharpness&&viewer.active){const level=viewerSharpness.update(dt,fps());if(level!==null){setSharpness(level);viewer.layout()}}
