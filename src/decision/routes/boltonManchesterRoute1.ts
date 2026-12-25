@@ -298,7 +298,7 @@ export const BOLTON_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pulling up on the left',
       where:'Orlando Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(43.7,-450.5),
+      instructAt:p(19.0,-467.3),
       starts:[{actor:'cyclist',at:p(43.7,-450.5),delay:0}],
       endAt:p(-42.3,-440.6),
       selfCancel:false,

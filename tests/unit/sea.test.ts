@@ -1,6 +1,5 @@
-import {describe,expect,it} from 'vitest';
+import {describe,expect,it,vi} from 'vitest';
 import {headingFromDirection,parseLocation,type Location,type Vec2} from '../../src/contracts';
-import {buildArea} from '../../src/generator/area';
 import {groundPieces} from '../../src/world/groundAreas';
 import {areaOf,insidePolygon,roadHalfWidth} from '../../src/world/roadGeometry';
 import {Sea,clearOfSea,layoutClearOfSea,seaColliders,type SeaPack} from '../../src/world/sea';
@@ -97,8 +96,14 @@ describe('the sea (public/sea, tools/centres/real/sea.py)',()=>{
   },60_000);
 
   it('comes with its place, which opens without it when it cannot be fetched',async()=>{
+    // (As in a build: the app knows which places have a sea file.)
+    vi.stubGlobal('__ASSET_VERSIONS__',{'sea/barra-route-1.json.gz':'0123abcd'});
+    vi.resetModules();
+    const {buildArea}=await import('../../src/generator/area');
+    vi.unstubAllGlobals();
+    const asked:string[]=[];
     const fetcher=(broken:boolean)=>(async(url:string)=>{
-      const file=`public/${String(url).split('?')[0]}`;
+      const file=`public/${String(url).split('?')[0]}`;asked.push(file);
       return broken&&file.includes('/sea/')?new Response('',{status:404}):new Response(readFileSync(file));
     }) as unknown as typeof fetch;
     const ask={label:'',lat:0,lon:0,scene:'barra-route-1'};
@@ -106,5 +111,9 @@ describe('the sea (public/sea, tools/centres/real/sea.py)',()=>{
     const without=await buildArea(ask,undefined,fetcher(true));
     expect(without.sea).toBeNull();
     expect(without.location.roads.length).toBeGreaterThan(5);
+    // An inland place asks for none.
+    asked.length=0;
+    expect((await buildArea({...ask,scene:'york-route-1'},undefined,fetcher(false))).sea).toBeNull();
+    expect(asked).toEqual(['public/scenes/york-route-1.json.gz']);
   });
 });

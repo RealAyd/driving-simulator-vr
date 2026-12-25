@@ -14,7 +14,6 @@ import type {FigurePose} from './crowd';
  */
 
 export const PERSON_MODELS=[
-  'assets/models/people/person-man-jacket.glb',
   'assets/models/people/person-woman-jacket.glb',
   'assets/models/people/person-older-man-coat.glb',
   // Microsoft Rocketbox adults (MIT), from the Theory app: tools/assets/rocketbox-people.mjs.
@@ -49,13 +48,18 @@ export const CHILD_MODELS=[
 const CHILDREN_AT_ONCE=2;
 /** Used if a model's height cannot be measured (they stand 1.72 to 1.83 m). */
 const FALLBACK_HEIGHT=1.78;
-/** Walking speed the Walk clip was made for (one 1.1 s stride cycle): the clip advances with distance walked. */
-const CLIP_WALK_SPEED=1.3;
+/**
+ * How fast each Walk clip goes over the ground (metres a second, at the model's own height; tests/unit/walks.test.ts measures
+ * them): the clip advances with distance walked, so feet stay where they are put down. (The boys' own .82 would have them
+ * scurry beside a grown-up: they slide a little instead.)
+ */
+const WALK_SPEED:ReadonlyArray<readonly [RegExp,number]>=[[/rb-(man|rider-[12])/,1.03],[/rb-(woman|rider-3)/,1.23],[/rb-boy/,.9],[/rb-girl/,1.02],[/person-woman/,1.31],[/person-/,1.18]];
+export const walkSpeed=(url:string)=>WALK_SPEED.find(([like])=>like.test(url))![1];
 /** People drawn animated at once, about (shared between the looks: at least one copy of each). */
 const ANIMATED_AT_ONCE=13;
 
 type Clip='Walk'|'Idle'|'LookLeft'|'LookRight';
-interface Slot{model:number;child:boolean;height:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null}
+interface Slot{model:number;child:boolean;height:number;walk:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null}
 
 export interface AnimatedFigure{id:string;height:number;pose:FigurePose;priority:boolean;child:boolean}
 
@@ -98,7 +102,7 @@ export class AnimatedPeople{
         const clips=new Map(copy.animationGroups.map(g=>{g.stop();return [g.name.startsWith(prefix)?g.name.slice(prefix.length):g.name,g] as const}));
         if(k===0)this.modelHeights[model]=measureHeight(inner,clips.get('Idle'));
         node.setEnabled(false);
-        this.slots.push({model,child:model>=containers.length-children,height:this.modelHeights[model]!,node,inner,clips,playing:null,owner:null});
+        this.slots.push({model,child:model>=containers.length-children,height:this.modelHeights[model]!,walk:walkSpeed(urls[model]!),node,inner,clips,playing:null,owner:null});
       }
     });
   }
@@ -149,14 +153,15 @@ export class AnimatedPeople{
     s.node.setEnabled(true);
     applyPose(s.node,{position:{x:f.pose.x,y:f.pose.y,z:f.pose.z},heading:f.pose.heading});
     // (A child keeps a child's height.)
-    s.inner.scaling.setAll(s.child?1:f.height/s.height);
+    const scale=s.child?1:f.height/s.height;
+    s.inner.scaling.setAll(scale);
     // Clip and the time within it: walking follows distance walked; standing idles, looking along the road now and then.
     const clip:Clip=f.pose.walking?'Walk':f.pose.look==='right'?'LookRight':f.pose.look==='left'?'LookLeft':'Idle';
     const g=s.clips.get(clip)??s.clips.get('Idle');
     if(!g)return;
     if(s.playing!==g){s.playing?.stop();g.start(false,1);g.pause();s.playing=g}
     const length=(g.to-g.from)/(g.targetedAnimations[0]?.animation.framePerSecond??30);
-    const at=f.pose.walking?f.pose.stride/CLIP_WALK_SPEED:t+(hash(f.id)%97)/10;
+    const at=f.pose.walking?f.pose.stride/(s.walk*scale):t+(hash(f.id)%97)/10;
     const loop=((at%length)+length)%length;
     g.goToFrame(g.from+(g.to-g.from)*loop/length);
   }

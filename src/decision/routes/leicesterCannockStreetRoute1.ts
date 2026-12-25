@@ -299,7 +299,7 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       title:'Traffic lights, left turn',
       where:'Thurmaston Lane, the lights at the Victoria Road East roundabout, left on to Waterside Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-35.4,524.3),
+      instructAt:p(-73.2,485.8),
       starts:[],
       lights:p(-.8,553.2),lightsAll:true,
       endAt:p(34.7,537.4),

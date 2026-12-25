@@ -490,7 +490,7 @@ export const TILBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Zebra crossing',
       where:'Dock Road, the zebra crossing by Broadway',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(71.9,1073.1),
+      instructAt:p(-92.6,1038.4),
       // (Set going from close in, as the car comes to the crossing: on foot, someone set going early walks on past the
       // moment depicted if traffic holds the car up.)
       starts:[{actor:'zebra-pedestrian',at:p(-149.1,1023.7),delay:0}],

@@ -185,7 +185,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       title:'Emerging, right turn',
       where:'Gipton Approach, right on to Wykebeck Valley Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-130.2,84.5),
+      instructAt:p(-175.5,124.0),
       // (Set going as the car comes up Gipton Approach, so it is there whatever held the car up on the way.)
       starts:[{actor:'valley-car',at:p(-143.9,96),delay:0}],
       endAt:p(-103.9,107.7),

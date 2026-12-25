@@ -151,7 +151,7 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Margate Road, past Talmead Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(29.7,320.6),
+      instructAt:p(96.7,336.2),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
       endAt:p(-33.3,296.8),
@@ -381,7 +381,7 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'Grange Road, right on to Reculver Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(308.3,-306.5),
+      instructAt:p(269.8,-323.1),
       // (Set going as the car comes along Grange Road, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'reculver-car',at:p(308.3,-306.5),delay:0}],
       endAt:p(326.8,-262.1),

@@ -467,7 +467,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Traffic lights, left turn',
       where:'Parthenon Drive at the Utting Avenue East lights, left on to Utting Avenue East',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(161.9,370.7),
+      instructAt:p(135.5,338.0),
       // (Set going as the car comes along Parthenon Drive, so they are crossing as the car arrives, whatever held it up.)
       starts:[{actor:'utting-pedestrian',at:p(161.9,370.7),delay:0}],
       lights:p(219.8,439.5),lightsAll:true,
