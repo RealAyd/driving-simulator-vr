@@ -4251,7 +4251,9 @@ export async function boot():Promise<void>{
     })
   })});
 
-  window.addEventListener('pagehide',()=>{
+  window.addEventListener('pagehide',event=>{
+    // (Kept by the browser for Back, as an iPhone keeps it: it comes back as it was, so nothing is taken down.)
+    if(event.persisted)return;
     input.dispose();xr.dispose();for(const mirror of mirrors)mirror.dispose();
     runtime?.dispose();observation.dispose();
     cockpit.dispose();world.dispose();scene.dispose();engine.dispose();
