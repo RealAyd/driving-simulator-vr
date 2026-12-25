@@ -103,6 +103,15 @@ export function toKerb(place:Location,route:DecisionRoute,lane:Vec2[],beside:Rea
 export function standsAt(place:Location,path:readonly Vec2[],c:DecisionRoute['challenges'][number]):{back:number|null;middle:number|null;front:number|null}|null{
   const at=c.place.stopped?.pause.at,i=at?besideStop(path,at,c.instructAt):-1;
   if(i<0)return null;
-  const from=(by:1|-1)=>{let k=i,left=ALONG_KERB;for(;path[k+by]&&left>0;k+=by)left-=Math.hypot(path[k+by]!.x-path[k]!.x,path[k+by]!.z-path[k]!.z);return kerbGap(place,path,k)};
+  // (At that distance exactly, not at the way's next point after it: how close together those are is not how the car stands.)
+  const from=(by:1|-1)=>{
+    let k=i,left=ALONG_KERB;
+    for(;path[k+by];k+=by){
+      const p=path[k]!,q=path[k+by]!,l=Math.hypot(q.x-p.x,q.z-p.z);
+      if(l>=left){const at={x:p.x+(q.x-p.x)*left/l,z:p.z+(q.z-p.z)*left/l};return kerbGap(place,by>0?[p,at,q]:[q,at,p],1)}
+      left-=l;
+    }
+    return kerbGap(place,path,k);
+  };
   return {back:from(-1),middle:kerbGap(place,path,i),front:from(1)};
 }
