@@ -134,6 +134,36 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     }
   },60_000);
 
+  // Before, each of these jumped .8 to 3.5 m: moving over at the end of a one-way road for a two-way one it was not going to take
+  // (Swansea, Rothesay); its way on chosen too late for a wide curve, and so by none (Scarborough); a bus with one turn hard on
+  // another, its front axle still going by the last (Newton Abbot, Tolworth).
+  for(const [centre,seconds] of [['Swansea',50],['Rothesay',47],['Scarborough',22],['Newton Abbot',76],['Tolworth (London)',26]] as const)it(`nobody jumps from one road to the next (${centre})`,async()=>{
+    const {faults}=auditTraffic(await openFreeDrive(centre),1,seconds);
+    expect(faults.filter(f=>f.what==='a car jumps').map(f=>f.where)).toEqual([]);
+  },60_000);
+
+  // Before: the road it was turning into closed for a question, a car half round the corner chose another, and jumped to it
+  // (15 times in one drive of Macclesfield 1).
+  it('a car already in a turn goes on round it when that road is closed for a question',()=>{
+    const loc=parseLocation(goodmayesJson),sp=loc.spawn.position;
+    prepareRoundabouts(loc);
+    const learner={pose:{position:{x:sp.x,y:0,z:sp.z},heading:0},speed:0};
+    let closed:Array<{x:number;z:number;radius:number}>=[],turns=0;
+    const traffic=new Traffic(loc,{count:20,buses:0,cycles:0,parked:[],learner:()=>learner,seed:1,keepClear:()=>closed});
+    const inside=traffic as unknown as {drivers:Array<{car:{id:string;visible:boolean;speed:number;pose:{position:{x:number;z:number}}};leg:object;upcoming?:{points:Array<{x:number;z:number}>;road:object|null}|null}>;bending(d:object):object|null};
+    const jumps:string[]=[],seen=new Set<object>();
+    for(let t=0;t<120;t+=1/30){
+      const d=inside.drivers.find(d=>d.car.visible&&d.upcoming?.road&&inside.bending(d));
+      closed=d?[{...d.upcoming!.points.at(-1)!,radius:5}]:[];
+      if(d&&!seen.has(d.leg)){seen.add(d.leg);turns++}
+      const was=new Map(inside.drivers.filter(d=>d.car.visible).map(d=>[d,{...d.car.pose.position}]));
+      traffic.fixedUpdate(1/30);
+      for(const [d,p] of was){const q=d.car.pose.position,far=Math.hypot(q.x-p.x,q.z-p.z);if(d.car.visible&&far<20&&far>d.car.speed/30+.5)jumps.push(`${d.car.id} ${far.toFixed(1)} m at ${t.toFixed(1)} s`)}
+    }
+    expect(turns).toBeGreaterThan(10);
+    expect(jumps).toEqual([]);
+  },60_000);
+
   // Before: a car turned off into the 4 m of Ingles Mews on the map and parked there, its back across Christchurch Road, with
   // the learner behind it for the rest of the drive.
   it('no car turns off into a dead end too short to stand in (Folkestone, Ingles Mews)',async()=>{
