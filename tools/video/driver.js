@@ -168,7 +168,10 @@
   /** Lines the car up with the road (placed on it, it can be a hair off). */
   const settle=()=>{const c=car(),r=app().roadAt(c.x,c.z),h=Math.atan2(r.dx,-r.dz),along=Math.abs(turned(h,c.h))<Math.PI/2?h:h+Math.PI;app().placeCar(c.x,c.z,along*180/Math.PI)};
   /** The road clear for `ahead` metres the other way and `behind` metres our way (nobody about to come by; a car crossing at a junction further on is not in the way). */
-  const clear=(ahead=45,behind=35)=>{const c=car();return !app().traffic().some(t=>{if(!t.visible||Math.abs(Math.cos(t.pose.heading-c.h))<.5)return false;const q=from(c,c.h,t.pose.position);return Math.abs(q.right)<6&&q.ahead>-behind&&q.ahead<ahead&&t.speed>.5})};
+  const clear=(ahead=45,behind=35)=>{const c=car();return !app().traffic().some(t=>{if(!t.visible||Math.abs(Math.cos(t.pose.heading-c.h))<.5)return false;const q=from(c,c.h,t.pose.position);
+    // (Ahead and going our way: it has been and gone.)
+    if(q.ahead>8&&Math.cos(t.pose.heading-c.h)>0)return false;
+    return Math.abs(q.right)<6&&q.ahead>-behind&&q.ahead<ahead&&t.speed>.5})};
 
   const acts={
     /** Alongside the parked car, a look round, back round it to the kerb. */
@@ -339,7 +342,7 @@ driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:9.6,side:up?2.2:3.4,up:up?8
       drive(at,wheel(first,held),len,-1,space.see);
       say('reverse bay',{first,held,len,room:space.least});
       // (Seen from beyond the bay, the back of the car coming towards the camera.)
-      yield* allRound({along:h-side*Math.PI/2,at:bay,back:up?10.5:9,side:up?1.4:3.4,up:up?8.4:5.6,lens:up?48:62,look:{ahead:up?2.6:2.6,right:up?1.6:1.4,up:0}});
+      yield* allRound({along:h-side*Math.PI/2,at:bay,back:up?10.5:9,side:up?1.4:1.6,up:up?8.4:5.8,lens:up?48:62,look:{ahead:up?2.6:2.6,right:up?1.6:1.4,up:0}});
       gear(true);yield* wait(.2);
       mark('back');
       yield* go(len,wheel(first,held),{speed:creep,back:true,slow:.4});
@@ -359,7 +362,7 @@ driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:9.6,side:up?2.2:3.4,up:up?8
       const reach=from(c0,h,drive(c0,wheel(0,held),full(held)+.1,1)),first=b.ahead-reach.ahead,len=first+full(held)+.1+side*b.right-side*reach.right+bay.depth/2-HALF_LENGTH-back,space=room(neighbours);
       drive(c0,wheel(first,held),len,1,space.see);
       say('forward bay',{first,held,len,room:space.least});
-      const over={along:h,at:bay,back:up?12.5:9.5,side:up?-side*5.4:-side*7.5,up:up?10.5:7,lens:up?41:54,look:{ahead:-1.4,right:-side*2.7,up:0},over:2.6};
+      const over={along:h,at:bay,back:up?12.5:9.5,side:up?-side*5.4:-side*7.5,up:up?10.5:7,lens:up?41:60,look:{ahead:up?-1.4:-.4,right:-side*2.7,up:0},over:2.6};
       // (The door mirror on the bay's side once more, just before turning in.)
       const drives=wheel(first,held),turnAt=first;
       yield* go(turnAt-run,straight,{speed,on:true});
