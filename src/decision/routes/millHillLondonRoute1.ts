@@ -175,9 +175,9 @@ export const MILL_HILL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:-115,z:-429,radius:22},{x:-137,z:-415,radius:16},{x:-88,z:-445,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-159.3,-403.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On The Broadway, the signal crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-118.3,-428.2)},lights:'red',when:{actor:'broadway-crossing-pedestrian',at:p(-114.7,-428.5)},panel:'right',frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-124.1,-424.3)},lights:'red',when:{actor:'broadway-crossing-pedestrian',at:p(-114.7,-428.5)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-118.3,-428.2)},when:{actor:'broadway-crossing-pedestrian',at:p(-112.9,-425.3)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-124.1,-424.3)},when:{actor:'broadway-crossing-pedestrian',at:p(-112.9,-425.3)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing. The lights have turned green.'}
       },
       stages:[

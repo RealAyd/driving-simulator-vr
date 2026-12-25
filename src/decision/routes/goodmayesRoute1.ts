@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'high-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(207.9,-66.5)},lights:'red',when:{actor:'high-road-pedestrian',at:p(178.55,-54.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the pedestrian crossing on High Road. The lights are red.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
-  'test-centre-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(410.5,133.7)},when:{actor:'home-car',at:p(454.3,130.5)},frame:{yaw:0,pitch:40,shift:-4},
+  'test-centre-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(418.1,132.5)},when:{actor:'home-car',at:p(454.3,130.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Kildowan Road to turn right into the test centre.'}}
 };
 
@@ -481,9 +481,9 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:430,z:135,radius:14},{x:455,z:130,radius:18},{x:398,z:139,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(383.8,137.5)},frame:{yaw:0,pitch:20},state:'On Kildowan Road at 20 mph.'},
-        centre:{pause:{kind:'stop',at:p(410.5,133.7)},when:{actor:'home-car',at:p(454.3,130.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(418.1,132.5)},when:{actor:'home-car',at:p(454.3,130.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
-        clear:{pause:{kind:'stop',at:p(410.5,133.7)},when:{actor:'home-car',at:p(390,139.6)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(418.1,132.5)},when:{actor:'home-car',at:p(390,139.6)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

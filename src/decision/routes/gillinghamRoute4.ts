@@ -481,9 +481,9 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-864.2,481.0),
       quiet:[{x:-861.3,z:580.4,radius:50},{x:-866.6,z:500.9,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(-861.3,580.4)},when:{actor:'cyclist',at:p(-856.7,597.0)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-861.3,580.4)},when:{actor:'cyclist',at:p(-857.3,597.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-861.3,580.4)},when:{actor:'cyclist',at:p(-862.4,549.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-861.3,580.4)},when:{actor:'cyclist',at:p(-864.8,551.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

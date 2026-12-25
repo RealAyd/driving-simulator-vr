@@ -60,7 +60,7 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Wide of the corner from Fairview Road into Kelsey Road; clear of the island nose in the entry to St Mark's
   // Roundabout, and of the corner leaving it for St Mark's Avenue; pulled in to the kerb on Denison Rise, past Linkway
   // (the cars parked there are on the far side).
-  shifts:[{from:p(-166.2,714.7),to:p(-162.3,717.9),left:-.6},{from:p(-157.8,353.5),to:p(-161.6,354.8),left:.8},{from:p(-209,306),to:p(-205.2,304),left:-1.2},{from:p(-80.7,-511),to:p(-67.1,-513.6),left:.35},
+  shifts:[{from:p(-166.2,714.7),to:p(-162.3,717.9),left:-.6},{from:p(-157.8,353.5),to:p(-161.6,354.8),left:.8},{from:p(-209,306),to:p(-205.2,304),left:-1.2},{from:p(-80.5,-510.9),to:p(-36.8,-529.2),left:0.35},
     // Wide of the island turning right out of Barrington Road on to London Road, of the lamp column in the narrow
     // one-way piece of Kelsey Road by Bourne Avenue, and of the corner from Manor Road into Rougemont Close.
     {from:p(205.1,-375.2),to:p(207.2,-367.7),left:.6},{from:p(15.1,729.1),to:p(11.2,730),left:-.35},{from:p(-231.8,620.6),to:p(-233.6,618.2),left:-.5}],
@@ -282,13 +282,13 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Denison Rise, past Linkway',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-135.3,-552.6),
-      starts:[{actor:'follow-car',at:p(-151.6,-605.1),delay:0}],
-      endAt:p(-67.1,-513.6),
+      starts:[{actor:'follow-car',at:p(-141.2,-572.4),delay:0}],
+      endAt:p(-36.8,-529.6),
       selfCancel:false,
-      quiet:[{x:-70,z:-514,radius:34}],
+      quiet:[{x:-40,z:-529,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-112.9,-520.6)},frame:{yaw:15,pitch:28},state:'On Denison Rise at 20 mph, Linkway on the right.'},
-        stopped:{pause:{kind:'stop',at:p(-67.1,-513.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(-36.8,-529.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -337,18 +337,18 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Denison Rise, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-67.1,-513.6),
+      instructAt:p(-36.8,-529.6),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'follow-car',at:p(-151.6,-605.1),delay:0}],
-      endAt:p(-1.8,-543.3),
+      starts:[{actor:'follow-car',at:p(-141.2,-572.4),delay:0}],
+      endAt:p(31.7,-550.4),
       // (Kept quiet on to Barrington Road, while the grey car drives on ahead along Denison Rise: with cars parked along
       // one kerb there is no room for it to meet traffic.)
       quietUntil:p(129.2,-538),
-      quiet:[{x:-67,z:-514,radius:50},{x:30,z:-548,radius:45},{x:100,z:-548,radius:35}],
+      quiet:[{x:-37,z:-530,radius:50},{x:30,z:-548,radius:45},{x:100,z:-548,radius:35}],
       place:{
-        check:{pause:{kind:'stop',at:p(-67.1,-513.6)},when:{actor:'follow-car',at:p(-91.1,-510.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-36.8,-529.6)},when:{actor:'follow-car',at:p(-57.6,-517.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-67.1,-513.6)},when:{actor:'follow-car',at:p(-40.2,-527.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-36.8,-529.6)},when:{actor:'follow-car',at:p(-9.0,-541.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

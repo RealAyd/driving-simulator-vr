@@ -140,7 +140,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       place:{
         approach:{pause:{kind:'moving',at:p(343,-177.8)},frame:{yaw:0,pitch:22},state:'Approaching the Sheffield Road roundabout.'},
         line:{pause:{kind:'stop',at:p(333.6,-203.8)},when:{actor:'ring-car',at:p(351.1,-216.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(333.6,-203.8)},when:{actor:'ring-car',at:p(333.8,-247.5)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(333.6,-203.8)},when:{actor:'ring-car',at:p(333.4,-242)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -56,7 +56,7 @@ St Isan Road 0.43, Heathway 0.40, Cefn Carnau Road). Not named: the way out and 
 ## Route 2: Fidlas Road and Heath (scene `cardiff-llanishen-route-2`, 7.7 km)
 
 Up Parc Tŷ Glas, right at the Tŷ Glas Avenue lights, Tŷ Glas Avenue over the signal crossing by Kimberley Terrace,
-ahead at the Fidlas Road mini-roundabout, Fidlas Road south, right (third exit) at the Rhydypenau roundabout on to
+right at the Fidlas Road mini-roundabout, Fidlas Road south, right (third exit) at the Rhydypenau roundabout on to
 Heathwood Road, through the small Heath Halt Road roundabout, right into Heathway, St Isan Road, right out on to
 Maes-y-coed Road, Heathwood Road back through both roundabouts, Fidlas Road north (pulling up and moving off), the
 mini-roundabout, Tŷ Glas Avenue, Parc Tŷ Glas and Lambourne Crescent.
@@ -65,7 +65,7 @@ mini-roundabout, Tŷ Glas Avenue, Parc Tŷ Glas and Lambourne Crescent.
 |---|---|---|---|
 | 1 | Leaving the test centre: Parc Tŷ Glas at the Tŷ Glas Avenue lights, right | Lights red, then green | Mirrors, signal right; wait at the red; right mirror on green, go |
 | 2 | Tŷ Glas Avenue, the signal crossing by Kimberley Terrace | Red, a pedestrian crossing from the left; then green, the pedestrian across | Interior mirror, slow down; wait at the line; look both ways, go |
-| 3 | Fidlas Road mini-roundabout, ahead | A red car coming along Fidlas Road from the right, round in front | Interior mirror, no signal; give way; look right again, go |
+| 3 | Fidlas Road mini-roundabout, right | A red car coming along Fidlas Road from the right, round in front | Mirrors, signal right; give way; look right again, go |
 | 4 | Rhydypenau roundabout, right (third exit) on to Heathwood Road | A black car coming round from Heathwood Road, off to Llandennis Road | Mirrors, signal right; give way; look right again, go |
 | 5 | Heathwood Road, right into Heathway | A grey car coming along Heathwood Road towards the car | Mirrors, signal right, position; wait; check Heathway, go |
 | 6 | Emerging right out of St Isan Road on to Maes-y-coed Road | A blue car coming along Maes-y-coed Road from the right | Mirrors, signal right; give way; look right and left, go |
@@ -178,7 +178,7 @@ Avenue, west over the signal crossings, left into Parc Tŷ Glas and left into La
 | 1 | Leaving the test centre: emerging, right turn | The end of Lambourne Crescent, right on to Parc Tŷ Glas (51.522912, -3.192647) | A white car coming down Parc Tŷ Glas from the right | Mirrors, signal right; look right, give way; look right and left, go | 12 of 17 traces |
 | 2 | Emerging, left turn | The end of Parc Tŷ Glas (east side), left on to Tŷ Glas Avenue (51.526793, -3.191661) | A blue car coming along Tŷ Glas Avenue from the right | Mirrors, signal left; look right, give way; look right and left, go | 14 of 17 |
 | 3 | Roundabout, ahead (second exit) | Tŷ Glas Road at the Heol Hir roundabout, on to Station Road (51.529199, -3.189735) | A black car from Station Road round to Heol Hir | Interior mirror, no signal; look right, give way; look right again, go | 5 of 17 |
-| 4 | Pulling up on the left | Fidlas Road, south of Station Road (51.529438, -3.185790) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Fidlas Road 9 of 17; 7 pass the Station Road junction behind |
+| 4 | Pulling up on the left | Fidlas Road, past The Close, clear of the bus stop | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Fidlas Road 9 of 17; 7 pass the Station Road junction behind |
 | 5 | Moving off | Fidlas Road, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 4 |
 | 6 | Pedestrian crossing at the traffic lights | Tŷ Glas Avenue, the signal crossing by Fishguard Road, westbound (51.527402, -3.184541) | Red; a pedestrian crossing from the left | Interior mirror, stop; on green, interior mirror, go | 11 of 17 |
 | 7 | Turning left into a side road | Tŷ Glas Avenue, left into Parc Tŷ Glas (51.526866, -3.191567) | Someone walking across the mouth of Parc Tŷ Glas | Mirrors, signal left; look into Parc Tŷ Glas, give way; look again, go | 14 of 17 |

@@ -8,7 +8,7 @@ import {CYCLIST,MAES_CAR,MINI_CAR,ONCOMING_CAR,RING_CAR} from './cardiffLlanishe
 /**
  * Cardiff (Llanishen) route 2, Fidlas Road and Heath: eight challenges from the test centre on Lambourne Crescent in
  * Cardiff Business Park, right at the Parc Tŷ Glas lights on to Tŷ Glas Avenue, over its signal crossing by Kimberley
- * Terrace, ahead at the Fidlas Road mini-roundabout, down Fidlas Road to the Rhydypenau roundabout and right on to
+ * Terrace, right at the Fidlas Road mini-roundabout, down Fidlas Road to the Rhydypenau roundabout and right on to
  * Heathwood Road, right into Heathway, St Isan Road and right out on to Maes-y-coed Road; back by Heathwood Road and Fidlas
  * Road (pulling up and moving off), Tŷ Glas Avenue and Parc Tŷ Glas. Chosen from the map and the published evidence
  * (content/packs/cardiff-llanishen/ROUTES.md). Scene cardiff-llanishen-route-2 (OpenStreetMap). A practice route, not a
@@ -64,8 +64,10 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   // and off the splitter island leaving it. Kept 1.2 m right going into the Heath Halt Road roundabout on Heathwood
   // Road, clear of the bollard on its splitter's nose.
   shifts:[{from:p(450.9,-281.4),to:p(441,-320.1),left:.35},{from:p(541,113),to:p(546,105),left:.7},{from:p(321.55,-760.87),to:p(295.81,-762.24),left:1.6},
-    {from:p(316.89,-762.5),to:p(307.62,-762.49),left:1},{from:p(283.1,-759.8),to:p(277.7,-753.1),left:1.3},
-    {from:p(403.18,254.7),to:p(398.19,261.12),left:-1.2}],
+    {from:p(316.89,-762.5),to:p(307.62,-762.49),left:1},
+    {from:p(403.18,254.7),to:p(398.19,261.12),left:-1.2},
+    // (Between the lamp on the left and the grass on the right.)
+    {from:p(284.2,-761),to:p(281.4,-756.5),left:1.4}],
   actors:[
     // On the crossing over Tŷ Glas Avenue by Kimberley Terrace, from the left-hand kerb across the car's lane, on the red.
     {id:'tyglas-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-91.7,-701.2],[-91.7,-691.6],[-88.5,-691.6]])},
@@ -209,9 +211,10 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
     },
     {
       id:'fidlas-mini',
-      title:'Mini-roundabout, ahead',
-      where:'Tŷ Glas Avenue at the Fidlas Road mini-roundabout, ahead on to Fidlas Road',
-      instruction:'At the mini-roundabout, follow the road ahead, please.',
+      turn:'right',
+      title:'Mini-roundabout, right turn',
+      where:'Tŷ Glas Avenue at the Fidlas Road mini-roundabout, right on to Fidlas Road',
+      instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(217.4,-739.3),
       // (Set going as the car comes along Tŷ Glas Avenue, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'mini-car',at:p(217.4,-739.3),delay:0}],
@@ -227,21 +230,20 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going ahead on to Fidlas Road: a left signal says you are taking Fidlas Road off to the left, towards Llanishen.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going ahead on to Fidlas Road: a right signal says you are going all the way round.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach, so the drivers on Fidlas Road know you are going round to the right.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'You are turning right: a left signal says you are taking Fidlas Road off to the left, towards Llanishen.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
               message:'Slow down for a mini-roundabout: the red car was coming along Fidlas Road to it from the right.'}}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -271,7 +273,7 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
           ],
           accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go ahead: the red car had gone.'
+          explain:'Look right again, then go: the red car had gone.'
         }
       ]
     },

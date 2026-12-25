@@ -63,7 +63,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on West Stewart Street (no side roads along it here: room for the cyclist to pass); and kept
   // wide of the kerbs at the tight corners from Jamaica Street, West Blackhall Street and Laird Street. and wide
   // of the kerb at the corner from Jamaica Street into West Blackhall Street.
-  shifts:[{from:p(101.6,12.4),to:p(90.5,-10),left:.5},{from:p(168.4,-1.3),to:p(170.8,-15.8),left:-.8},{from:p(141.2,-81.4),to:p(137.8,-94.8),left:.6},{from:p(245.5,101.8),to:p(233.6,106.8),left:.45}],
+  shifts:[{from:p(165.8,120.6),to:p(160.4,122.8),left:.5},{from:p(167.8,-1),to:p(173.9,-5.6),left:.9},{from:p(243.8,102.5),to:p(235.7,106),left:.5},{from:p(101.6,12.4),to:p(90.5,-10),left:.5},{from:p(168.4,-1.3),to:p(170.8,-15.8),left:-.8},{from:p(141.2,-81.4),to:p(137.8,-94.8),left:.6},{from:p(245.5,101.8),to:p(233.6,106.8),left:.45}],
   actors:[
     // Along the footway on the car's side of Union Street, across the mouth of Patrick Street.
     {id:'patrick-walker',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-103.8,-35.1],[-105.2,-36.6],[-106.6,-38.0],[-108.0,-39.5],[-109.4,-40.9],[-110.8,-42.3],[-112.2,-43.8],[-113.6,-45.2]])},

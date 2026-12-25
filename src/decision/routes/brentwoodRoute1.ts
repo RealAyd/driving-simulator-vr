@@ -64,7 +64,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(772.2,-635.8),to:p(778.5,-614.8),left:.35},{from:p(581,-459.9),to:p(575.1,-460.5),left:-.6}],
   actors:[
     // Along the footway past the test centre's way out, from the left.
-    {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[514.6,2],[514.6,40]])},
+    {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts([[514.6,2],[512.2,39.8]])},
     {id:'tc-car',name:'brown car',colour:'#6b4226',speed:11,path:pts(TC_CAR)},
     // Waiting at the station crossing, east kerb, then across in front of the car.
     {id:'station-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[585.7,-519.4],[570.7,-521.6],[570.4,-532]])},
@@ -163,7 +163,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(560.5,-408.6),
       starts:[{actor:'station-pedestrian',at:p(560.5,-408.6),delay:0}],
       lights:p(576.1,-518),
-      endAt:p(581.4,-552.5),
+      endAt:p(578.9,-536.2),
       quiet:[{x:578,z:-520,radius:30},{x:572,z:-470,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(570.7,-482.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 25 mph.'},
@@ -230,7 +230,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Kings Road is two-way up to 30 m before the roundabout, then one-way in, two lanes: OpenStreetMap way 225718673.)
       lanes:2,
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(580.5,-546.6),
+      instructAt:p(579.2,-538.2),
       // (Set going once the car has moved off from the station crossing: the timing does not depend on how long it waited there.)
       starts:[{actor:'ring-car',at:p(576,-517.1),delay:0}],
       endAt:p(585.1,-626.7),

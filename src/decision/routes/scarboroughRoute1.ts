@@ -468,7 +468,7 @@ export const SCARBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-89.6,-86.2),
       quiet:[{x:-95,z:-131,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-112.5,-188.2)},when:{actor:'hinderwell-pedestrian',at:p(-89.7,-132.3)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-112.5,-188.2)},when:{actor:'hinderwell-pedestrian',at:p(-93.1,-131.3)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Hinderwell Road.'},
         held:{pause:{kind:'stop',at:p(-101.3,-149.8)},when:{actor:'hinderwell-pedestrian',at:p(-101.3,-129.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

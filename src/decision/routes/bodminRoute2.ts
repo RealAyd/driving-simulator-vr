@@ -59,7 +59,7 @@ export const BODMIN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Castle Canyke Road, on the stretch with no cars parked (room for the cyclist to pass). And
   // kept left of the bollards on the splitters' noses, into and out of the Gilbert Road roundabout; and wide of the
   // corner turning left from Beatrice Road into Normandy Way.
-  shifts:[{from:p(-574.8,-130.1),to:p(-545.6,-110.9),left:.35},{from:p(-207.94,-472.57),to:p(-220.91,-479.71),left:1},
+  shifts:[{from:p(158.4,382.7),to:p(160,383.6),left:1},{from:p(-574.8,-130.1),to:p(-545.6,-110.9),left:.35},{from:p(-207.94,-472.57),to:p(-220.91,-479.71),left:1},
     {from:p(-241.06,-481.48),to:p(-252.34,-488.47),left:1},{from:p(7.8,505.5),to:p(6,511.9),left:-.9}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},

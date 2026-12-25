@@ -48,7 +48,7 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
     {id:'anchor-pedestrian',name:'pedestrian',colour:'#15803d',speed:1.3,kind:'pedestrian',path:pts(ANCHOR_PEDESTRIAN)},
     {id:'blackburn-road-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BLACKBURN_ROAD_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'commercial-return-pedestrian',name:'pedestrian',colour:'#be185d',speed:1.3,kind:'pedestrian',path:pts(COMMERCIAL_RETURN_PEDESTRIAN)}
+    {id:'commercial-return-pedestrian',name:'pedestrian',colour:'#be185d',speed:1.3,kind:'pedestrian',path:pts([[35.2,-85.9],[26.4,-85.3]])}
   ],
   challenges:[
     {
@@ -435,13 +435,13 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       where:'Commercial Road, someone stepping out',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-36.2,-150.9),
-      starts:[{actor:'commercial-return-pedestrian',at:p(8.1,-155.6),delay:0}],
-      endAt:p(31.5,-71.5),
+      starts:[{actor:'commercial-return-pedestrian',at:p(39.8,-148.5),delay:0}],
+      endAt:p(32.4,-56.7),
       quiet:[{x:29,z:-116,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(26.1,-164.1)},when:{actor:'commercial-return-pedestrian',at:p(31.6,-116.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(29.9,-128.5)},when:{actor:'commercial-return-pedestrian',at:p(33.3,-85.8)},frame:{yaw:0,pitch:28},
           state:'On Commercial Road.'},
-        held:{pause:{kind:'stop',at:p(31.8,-136.1)},when:{actor:'commercial-return-pedestrian',at:p(26.0,-115.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(29.6,-103.8)},when:{actor:'commercial-return-pedestrian',at:p(27.6,-85.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

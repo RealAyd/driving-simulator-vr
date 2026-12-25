@@ -57,7 +57,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-950,282],[-1112,177],[-818,36],[-379,-38],[344,-62],[600,-45],[851,40],[745,41],[566,-28],[316,97],[122,99],[-56,115],
     [-215,38],[-503,142],[-616,200]]),
   // Pulled in to the kerb on Mariners Way (no cars parked along it: room for the cyclist to pass).
-  shifts:[{from:p(280.7,99.9),to:p(249.7,101.4),left:.35}],
+  shifts:[{from:p(-141.1,32.3),to:p(-143.7,27),left:-.6},{from:p(280.7,99.9),to:p(249.7,101.4),left:.35}],
   actors:[
     {id:'leave-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
@@ -319,7 +319,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-right','go'],['look-right','mirror-right','go']],
           next:{go:'done'},
-          explain:'Right mirror, then go: the lights were green and the way was clear.'
+          explain:'Right mirror, then go, giving way to anyone coming towards you: the lights were green and the way was clear.'
         }
       ]
     },
