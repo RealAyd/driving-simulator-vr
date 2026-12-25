@@ -49,7 +49,7 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Lee-on-the-Solent: Stubbington Lane and Broom Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-80,z:730,headingDeg:270},
   through:pts([[-298,800],[-540,814],[-716,747],[-856,756],[-882,631],[-824,237],[-770,-201],[-873,-656],[-802,-776],[-753,-785],[-540,-546],[-137,-429],[378,-462],[655,-304],[836,-90],[770,232],[656,588],[544,650],[279,683],[144,729],[-40,729]]),
-  shifts:[{from:p(-830.8,254.6),to:p(-824.8,230.3),left:0.5}],
+  shifts:[{from:p(-830.8,254.6),to:p(-824.8,230.3),left:0.5},{from:p(589.4,684.5),to:p(582.5,673.8),left:-0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'stubbington-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(STUBBINGTON_ROUNDABOUT_CAR)},
