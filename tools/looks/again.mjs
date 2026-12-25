@@ -22,14 +22,16 @@ export const FAULTS={
   'the one asked about under 12 px high':r=>r.about==='user'&&r.px<12?1:0,
   'where the next would come from hidden or out':r=>r.about==='gone'&&(r.user>=.45||r.out>.4)?1:0,
   'a quarter or more walls, roofs, fences near':r=>r.built>=.25?r.built:0,
+  'four tenths or more houses within 25 m':r=>r.house>=.4?r.house:0,
   'a third or more bare grass near':r=>r.grass>=.33?r.grass:0,
   'half or more of the two':r=>r.built+r.grass>=.5?r.built+r.grass:0,
   'a vehicle or sign over a tenth of the picture':r=>r.thing>=.1?r.thing:0,
   'a post over 4% of the picture':r=>r.post>=.04?r.post:0,
+  'the road turned into not in it':r=>r.into===0?1:0,
   'no sky line':r=>r.sky<=0?1:0
 };
 /** One number for a picture's faults, for telling a better from a worse one. */
-export const badness=r=>4*r.carBy+3*Math.max(0,r.car-r.carBy)+(r.about==='gone'?1.5:5)*Math.min(1,Math.max(r.user,r.out))+3*Math.max(0,r.built-.12)+2*Math.max(0,r.grass-.2)+4*Math.max(0,r.thing-.04)+6*Math.max(0,r.post-.02)+(r.about==='user'?1.2*Math.max(0,1-r.px/16):0);
+export const badness=r=>4*r.carBy+3*Math.max(0,r.car-r.carBy)+(r.about==='gone'?1.5:5)*Math.min(1,Math.max(r.user,r.out))+3*Math.max(0,r.built-.12)+2.5*Math.max(0,r.house-.25)+2*Math.max(0,r.grass-.2)+4*Math.max(0,r.thing-.04)+6*Math.max(0,r.post-.02)+(r.about==='user'?1.2*Math.max(0,1-r.px/16):0);
 
 if(arg('--table')){
   const i=process.argv.indexOf('--table'),key=r=>`${r.route} ${r.scenario}/${r.stage} [${r.screen}]`,a=read(process.argv[i+1]),b=new Map(read(process.argv[i+2]).map(r=>[key(r),r]));
@@ -49,7 +51,7 @@ if(arg('--table')){
   line('better (by more than .15)',...['upright','side'].flatMap(s=>['',of(s).filter(([x,y])=>badness(y)<badness(x)-.15).length]));
   line('worse (by more than .15)',...['upright','side'].flatMap(s=>['',of(s).filter(([x,y])=>badness(y)>badness(x)+.15).length]));
   line('worse, or with a fault it had not',...['upright','side'].flatMap(s=>['',worse.filter(p=>p[0].screen===s).length]));
-  if(arg('--worse'))fs.writeFileSync(arg('--worse'),worse.map(([x,y])=>`${key(x)} ${badness(x).toFixed(2)} -> ${badness(y).toFixed(2)}: ${Object.entries(FAULTS).filter(([,f])=>f(y)>0&&!(f(x)>0)).map(([n])=>n).join('; ')} (${['car','user','out','built','grass','thing','post','px','yaw','back','lens'].map(k=>`${k} ${x[k]}>${y[k]}`).join(', ')})`).join('\n')+'\n');
+  if(arg('--worse'))fs.writeFileSync(arg('--worse'),worse.map(([x,y])=>`${key(x)} ${badness(x).toFixed(2)} -> ${badness(y).toFixed(2)}: ${Object.entries(FAULTS).filter(([,f])=>f(y)>0&&!(f(x)>0)).map(([n])=>n).join('; ')} (${['car','user','out','built','house','grass','thing','post','px','yaw','back','lens'].map(k=>`${k} ${x[k]}>${y[k]}`).join(', ')})`).join('\n')+'\n');
   process.exit(0);
 }
 const folder=process.argv[2],files=fs.readdirSync(folder).filter(f=>f.endsWith('.json.gz')).sort(),out=arg('--json');

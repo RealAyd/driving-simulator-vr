@@ -123,8 +123,8 @@ const SKY=.08,SKY_COST=7;
 const AGAINST=.5;
 /** What stands this near the camera fills the picture (metres). */
 const NEAR_LENS=5.5;
-/** A post this near the camera (metres) is a bar across the picture; what it costs from half that near, and the heights it is looked for at. */
-const AT_LENS=2.5,NEAR_POST=9,NEAR_POST_COST=1.6,POST_AT=[.3,1.5,3,4.5,6];
+/** A post this near the camera (metres) is a bar across the picture; what it costs from 5 m, and the heights it is looked for at. */
+const AT_LENS=2.5,NEAR_POST=11,NEAR_POST_COST=1.6,POST_AT=[.3,1.5,3,4.5,6];
 /** The camera turned aside of the middle of what it shows (shares of the room there is, radians), and what that costs. */
 const PANS=[0,.6,-.6],PAN_ROOM=.05,PAN_COST=.3;
 /** The height looked for: the street and the sky line in the picture, the road markings still clear (degrees). */
@@ -139,15 +139,15 @@ const CAR_WIDE=.46,CAR_WIDE_COST=9;
 const BESIDE=.03;
 /** What covers the learner's car (a share of it): a name plate, a person, a van; a post covers less than it spoils. The least price is
  * for any of it at all. */
-const COVERED={any:1.5,each:12,most:8},POST_OVER={each:7,most:3};
+const COVERED={any:2,each:14,most:9},POST_OVER={each:7,most:3};
 /** The same of whoever is asked about: by a house, a garden wall, a plate or someone, a post (besides what their middle hidden costs). */
 const USER_OVER={house:4,wall:5,plate:7,post:5};
 const CAR_AT:Vec2={x:0,z:0};
 /** What this near the camera (metres) is wall, roof, hedge or bare grass is not street: the share of the free part it may take, and
- * what more costs; and a bus, a van or a plate the same. */
-const NEAR_FILL=15,FILL={built:.1,builtCost:7,bare:.2,bareCost:4,thing:.05,thingCost:8},FILL_RAYS=[12,8] as const;
+ * what more costs; and a bus, a van or a plate the same. A house counts for less the further off it is, to nothing at `FAR_FILL`. */
+const NEAR_FILL=15,FAR_FILL=28,FILL={built:.12,builtCost:7,bare:.2,bareCost:4,thing:.05,thingCost:8},FILL_RAYS=[12,8] as const;
 /** Whoever is asked about is this far in from the edge of the free part (as `ROOM`), and what nearer costs. */
-const EDGE=.16,EDGE_COST=9;
+const EDGE=.1,EDGE_COST=12;
 const RAD=Math.PI/180;
 
 interface Eye{x:number;y:number;z:number}
@@ -169,6 +169,8 @@ export const standsBetween=(a:Vec3,b:Vec3,tall:readonly Tall[]):boolean=>hidden(
 export const shotEye=(s:Shot):Vec3=>eyeAt(s.yaw,s.pitch,s.back);
 const inside=(q:{x:number;y:number}|null,f:Free,room=0)=>!!q&&q.x>=f.left+room&&q.x<=f.right-room&&q.y>=f.bottom+room&&q.y<=f.top-room;
 
+/** What fills the picture a shot takes (for the tests). */
+export const filled=(shot:Shot,free:Free,usual:Lens,tall:readonly Tall[],bare:Bare)=>fills(shotEye(shot),shot.look,lensOf(shot,usual),free,tall.map(boxOf),bare);
 /** Something tall with its heading worked out once, and how far it reaches from its middle: it is asked about thousands of times. */
 interface Box extends Tall{c:number;s:number;reach:number}
 const boxOf=(t:Tall):Box=>({...t,c:Math.cos(t.heading),s:Math.sin(t.heading),reach:Math.hypot(t.halfWidth,t.halfDepth)});
@@ -205,16 +207,16 @@ function along(e:Vec3,dx:number,dy:number,dz:number,t:Box):number{
 }
 /** What fills the free part of the picture near the camera: the shares that are walls, roofs, hedges and crowns, bare ground, and
  * signs, people and vehicles (`tall` without the learner's car). */
-function fills(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[],bare:Bare){
-  const near=tall.filter(t=>Math.hypot(t.x-e.x,t.z-e.z)-t.reach<NEAR_FILL),[across,up]=FILL_RAYS;
+function fills(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[],bare:Bare):{built:number;bare:number;thing:number}{
+  const near=tall.filter(t=>!t.thin&&Math.hypot(t.x-e.x,t.z-e.z)-t.reach<(t.small?NEAR_FILL:FAR_FILL)),[across,up]=FILL_RAYS;
   const f={x:look.x-e.x,y:look.y-e.y,z:look.z-e.z},n=Math.hypot(f.x,f.y,f.z),flat=Math.hypot(f.x,f.z)||1e-9,sin=f.y/n,cos=flat/n,tx=Math.tan(lens.halfAcross),ty=Math.tan(lens.halfUp);
   let built=0,ground=0,thing=0;
   for(let i=0;i<across;i++)for(let j=0;j<up;j++){
     const X=(free.left+(free.right-free.left)*(i+.5)/across)*tx,Y=(free.bottom+(free.top-free.bottom)*(j+.5)/up)*ty,m=Math.sqrt(1+X*X+Y*Y);
     const dx=(f.x/n-f.z/flat*X-f.x/flat*sin*Y)/m,dy=(f.y/n+cos*Y)/m,dz=(f.z/n+f.x/flat*X-f.z/flat*sin*Y)/m;
-    let far=Math.min(NEAR_FILL,dy<0?-e.y/dy:Infinity),what:Box|null=null;
+    let far=Math.min(FAR_FILL,dy<0?-e.y/dy:Infinity),what:Box|null=null;
     for(const t of near){const d=along(e,dx,dy,dz,t);if(d<far){far=d;what=t}}
-    if(what){if(what.small)thing++;else if(!what.thin)built+=what.leaves?.6:1}
+    if(what){if(what.small){if(far<NEAR_FILL)thing++}else built+=(what.leaves?.6:1)*Math.min(1,(FAR_FILL-far)/(FAR_FILL-NEAR_FILL))}
     else if(far<NEAR_FILL&&bare(e.x+dx*far,e.z+dz*far))ground++;
   }
   return {built:built/across/up,bare:ground/across/up,thing:thing/across/up};
@@ -318,7 +320,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if([mid,low].some(q=>q&&q.x>left-BESIDE&&q.x<right+BESIDE&&q.y>bottom&&q.y<roof+BESIDE))c+=6;
     if(mid&&inside(mid,free))c+=Math.max(0,EDGE-Math.min(mid.x-free.left,free.right-mid.x))*EDGE_COST;
     if(c>=most)return Infinity;
-    if(thin.length)c+=thin.reduce((s,t)=>{if(t.low)return s;const d=Math.hypot(t.x-e.x,t.z-e.z);if(d<AT_LENS&&e.y<t.height+1)return s+4;return d<NEAR_POST&&POST_AT.some(y=>y<=t.height&&inside(on({x:t.x,y,z:t.z}),free))?s+NEAR_POST_COST*Math.min(1,(NEAR_POST-d)/4):s},0);
+    if(thin.length)c+=thin.reduce((s,t)=>{if(t.low)return s;const d=Math.hypot(t.x-e.x,t.z-e.z);if(d<AT_LENS&&e.y<t.height+1)return s+4;return d<NEAR_POST&&POST_AT.some(y=>y<=t.height&&inside(on({x:t.x,y,z:t.z}),free))?s+NEAR_POST_COST*Math.min(1,(NEAR_POST-d)/6):s},0);
     if(small.length)c+=small.filter(t=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>NEAR_LENS+Math.max(t.halfWidth,t.halfDepth))return false;const q=on({x:t.x,y:(t.from+t.height)/2,z:t.z});return !!q&&Math.abs(q.x)<1.25&&q.y<free.top&&q.y>free.bottom-.6}).length*1.5;
     if(c>=most)return Infinity;
     const {built,bare:grass,thing}=fills(e,look,lens,free,round,bare);
