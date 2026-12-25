@@ -409,7 +409,7 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing',
       where:'Brighton Way, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-276.1,70.2),
+      instructAt:p(-220.4,14.5),
       starts:[{actor:'brighton-way-crossing-pedestrian',at:p(-276.1,70.2),delay:0}],
       lights:p(-171.83,-34.99),
       endAt:p(-147.1,-62.2),

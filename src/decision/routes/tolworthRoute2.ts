@@ -282,7 +282,7 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Thornhill Road, past Malvern Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-245.1,312.7),
+      instructAt:p(-306.3,297.6),
       // (The cyclist is set going by the move-off, once the car is stopped: set going here, it would catch the car up
       // and pass it before it stopped, whenever traffic held the car up on Thornhill Road.)
       starts:[],

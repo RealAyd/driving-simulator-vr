@@ -168,7 +168,7 @@ export const BARNET_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Emerging, right turn',
       where:'The end of Warwick Road, right on to Potters Lane',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(341.7,-340.0),
+      instructAt:p(367.7,-299.7),
       starts:[{actor:'potters-car',at:p(341.7,-340.0),delay:0}],
       endAt:p(334.1,-400.6),
       // (Kept to until the car is past King Edward Road: with traffic, a car turning from Meadway into Potters Lane met the car turning out of it, and one coming out of King Edward Road stood in its way.)

@@ -391,7 +391,7 @@ export const TILBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, left turn',
       where:'St Chad\'s Road at the Chadwell Hill roundabout, first exit, on to Marshfoot Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(637.8,-428.4),
+      instructAt:p(659.1,-438.5),
       // (Set going as the examiner speaks, so it comes whatever held the car up.)
       starts:[{actor:'chadwell-car',at:p(637.8,-428.4),delay:0}],
       endAt:p(653.7,-582.4),

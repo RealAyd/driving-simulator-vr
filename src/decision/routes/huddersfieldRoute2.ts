@@ -133,7 +133,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Left turn, someone crossing the side road',
       where:'Sheepridge Road, left into Wiggan Lane',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(456.8,163.1),
+      instructAt:p(411.0,185.6),
       // (Set going as the direction is given, so they are crossing as the car comes up to the corner.)
       starts:[{actor:'wiggan-pedestrian',at:p(456.8,163.1),delay:0}],
       endAt:p(502.4,122.3),
@@ -205,7 +205,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Bradley Boulevard, right into Long Hill Road',
       // (Given on New House Road: its end, a T 26 m on, comes first, left on to Bradley Boulevard.)
       instruction:'At the end of the road, turn left, then take the next road on the right, please.',
-      instructAt:p(402.1,-117.5),
+      instructAt:p(376.8,-125.6),
       // (Set going as the direction is given, so it comes up Bradley Boulevard as the car comes up to wait.)
       starts:[{actor:'oncoming-car',at:p(402.1,-117.5),delay:0}],
       endAt:p(346,-106.4),
@@ -273,7 +273,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Mini-roundabout, ahead',
       where:'Long Hill Road at the Robin Hood Road mini-roundabout, second exit, ahead on Long Hill Road',
       instruction:'At the mini-roundabout, take the second exit, please.',
-      instructAt:p(131.3,-264.8),
+      instructAt:p(172.3,-240.0),
       // (Seen waiting at Robin Hood Road's line from the approach; set going once the car is round.)
       starts:[{actor:'robin-car',at:p(80.5,-290.7),delay:1}],
       endAt:p(80.5,-290.7),

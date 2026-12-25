@@ -379,7 +379,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Traffic lights, left turn',
       where:'Coleman Street at the Harvey Road lights, left on to Harvey Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-600.9,476.4),
+      instructAt:p(-605.4,428.6),
       starts:[],
       lights:p(-593.5,532.2),lightsAll:true,
       endAt:p(-546.8,534.5),

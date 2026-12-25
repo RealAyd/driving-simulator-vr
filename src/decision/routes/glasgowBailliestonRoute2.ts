@@ -303,7 +303,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       title:'Left turn, a car waiting opposite',
       where:'Westerhouse Road, left into Bogbain Road',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(-153.7,-467.5),
+      instructAt:p(-112.7,-458.3),
       starts:[{actor:'bogbain-car',at:p(-214.4,-461.5),delay:1.5}],
       endAt:p(-218.1,-447.2),
       quiet:[{x:-211,z:-482,radius:20},{x:-240,z:-488,radius:22},{x:-215,z:-455,radius:18}],

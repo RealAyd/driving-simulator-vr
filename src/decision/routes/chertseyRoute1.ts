@@ -151,7 +151,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, right turn',
       where:'Bell Bridge Road at the Pyrcroft Road roundabout, third exit on to Pyrcroft Road',
       instruction:'At the roundabout, turn right, the third exit, please.',
-      instructAt:p(-368,-76),
+      instructAt:p(-373.2,-37.6),
       // (Set going as the direction is given: paced to come round as the car stops at the line.)
       starts:[{actor:'ring-car',at:p(-368,-76),delay:0}],
       endAt:p(-330.6,-114.6),
