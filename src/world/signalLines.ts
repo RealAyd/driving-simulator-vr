@@ -81,8 +81,8 @@ export function oneStopLine(location:Location):void{
 
 /** Two stops at one place are for the two ways along a road (metres); a junction is looked for this far from a stop, or this far where
  * people cross at it; and of two junctions the stop is for the one nearer by this much. Two ways' stops
- * this close are one set of lights. */
-const ONE_PLACE=1.5,JUNCTION=30,OUT=20,NEARER=3,BESIDE=12;
+ * this close are one set of lights; a junction of the set is looked for this far ahead. */
+const ONE_PLACE=1.5,JUNCTION=30,OUT=20,NEARER=3,BESIDE=12,AHEAD=35;
 /** Where the map has no crossing at the lights, people cross between the two lines, this far apart (metres). */
 const BETWEEN=7;
 /** The ends of roads where another road meets them, or three or more ends come together. */
@@ -122,6 +122,8 @@ function eachWay(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Ro
   const leaving=(s:SignalStop)=>{
     if(!two(s)||!group.stops.some(o=>o.roadId===s.roadId&&o.dir!==s.dir&&Math.abs(o.along-s.along)<BESIDE))return false;
     const {at,dir}=place({road:roads.get(s.roadId)!,along:s.along,dir:s.dir}),join=joins.reduce<Vec2|null>((a,b)=>a&&off(a,at)<=off(b,at)?a:b,null),near=join?off(join,at):Infinity;
+    // (Not where another of the set's junctions is ahead: a slip road can end just behind the line of the main one. Llanelli, Goodmayes.)
+    if(joins.some(j=>{const d=off(j,at);return d<AHEAD&&(j.x-at.x)*dir.x+(j.z-at.z)*dir.z>.3*d}))return false;
     return near<(crossed(s)?OUT:JUNCTION)&&(join!.x-at.x)*dir.x+(join!.z-at.z)*dir.z<-.3*near;
   };
   if(group.kind==='junction')return group.stops.filter(s=>{

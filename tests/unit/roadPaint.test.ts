@@ -85,6 +85,11 @@ describe('at lights',()=>{
     expect(ways('manor-road-638579038','signals-8')).toEqual([1]);
     expect(ways('millfields-road-148450676','signals-9')).toEqual([-1]);
   });
+  it('nor where people cross just out of the junction, the map with a stop each side of them; a slip road\'s end just behind the line is not the junction (Goodmayes, High Road; Llanelli, Gelli Onn)',async()=>{
+    const near=(l:Location,x:number,z:number)=>l.signals.flatMap(g=>g.stops).filter(s=>{const p=pointAtAlong(l.roads.find(r=>r.id===s.roadId)!,s.along);return Math.hypot(p.x-x,p.z-z)<4}).length;
+    expect(near(await place('goodmayes-london-route-1'),476.9,-157.2)).toBe(0);
+    expect(near(await place('llanelli-route-1'),24.5,392.5)).toBeGreaterThan(0);
+  });
   it('one stop line where the road bends at the lights (Stoke, Newcastle Road)',async()=>{
     const l=await place('stoke-on-trent-newcastle-under-lyme-route-1');
     expect(l.signals.find(g=>g.id==='signals-2')!.stops.filter(s=>s.roadId==='newcastle-road-165955485')).toHaveLength(1);
