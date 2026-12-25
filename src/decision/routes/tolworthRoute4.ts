@@ -134,7 +134,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Thornhill Road to the right, where the red car comes from, and to the left, where it goes.
       quiet:[{x:-130,z:630,radius:20},{x:-150,z:625,radius:22},{x:-110,z:633,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-122.7,592)},frame:{yaw:0,pitch:22},state:'Approaching the end of Douglas Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-122.7,592)},frame:{yaw:0,pitch:22},state:'Approaching the end of Douglas Road.'},
         line:{pause:{kind:'stop',at:p(-129,623.4)},when:{actor:'thorn-car',at:p(-148.1,624.7)},frame:{yaw:-70,pitch:26},state:'At the end of Douglas Road.'},
         clear:{pause:{kind:'stop',at:p(-129,623.4)},when:{actor:'thorn-car',at:p(-111.7,632.5)},frame:{yaw:-20,pitch:26},state:'Still at the end of Douglas Road.'}
       },
@@ -199,7 +199,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Red Lion Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:-28,z:767,radius:20},{x:-50,z:785,radius:22},{x:0,z:740,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-51.1,739.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Fullers Avenue at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-51.1,739.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Fullers Avenue.'},
         line:{pause:{kind:'stop',at:p(-31.3,761.7)},when:{actor:'red-car',at:p(-42.6,777.7)},frame:{yaw:-70,pitch:26},state:'At the end of Fullers Avenue.'},
         clear:{pause:{kind:'stop',at:p(-31.3,761.7)},when:{actor:'red-car',at:p(-4.9,744.3)},frame:{yaw:-30,pitch:26},state:'Still at the end of Fullers Avenue.'}
       },
@@ -264,7 +264,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:275,z:925,radius:34},{x:245,z:900,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(244.9,900)},frame:{yaw:-15,pitch:28},state:'On Ravenswood Avenue at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(244.9,900)},frame:{yaw:-15,pitch:28},state:'On Ravenswood Avenue.'},
         stopped:{pause:{kind:'stop',at:p(274.7,925.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -373,7 +373,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and one-way Princes Avenue to the left, where the white car comes from, and to the right, where it goes.
       quiet:[{x:622,z:749,radius:20},{x:636,z:762,radius:22},{x:605,z:735,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(608.1,768.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cranborne Avenue at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(608.1,768.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cranborne Avenue.'},
         line:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(608.1,736)},frame:{yaw:70,pitch:26},state:'At the end of Cranborne Avenue.'},
         clear:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(641.7,763.6)},frame:{yaw:20,pitch:26},state:'Still at the end of Cranborne Avenue.'}
       },
@@ -438,7 +438,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, and the approach to it.
       quiet:[{x:804,z:436,radius:20},{x:820,z:470,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(824,477)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(824,477)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(805.6,448.3)},lights:'red',when:{actor:'broadway-pedestrian',at:p(803.2,440)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(805.6,448.3)},lights:'red',when:{actor:'broadway-pedestrian',at:p(798,443.2)},frame:{yaw:0,pitch:30},
@@ -505,7 +505,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Ewell Road past it.
       quiet:[{x:527,z:179,radius:30},{x:500,z:170,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(584,203)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Ewell Road lights at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(584,203)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Ewell Road lights.'},
         line:{pause:{kind:'stop',at:p(553.7,192.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(553.7,192.5)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

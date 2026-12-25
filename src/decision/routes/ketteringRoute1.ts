@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'sussex-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(696.2,-160.6)},when:{actor:'sussex-car',at:p(675.1,-165.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Northumberland Road.'}},
   // (At the line: the hedges on the corner hide Pytchley Road until there.)
-  'patrick-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(483.9,-448.9)},when:{actor:'emerge-car',at:p(482.6,-466.8)},frame:{yaw:-70,pitch:40,shift:-4},
+  'patrick-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(483.5,-447.7)},when:{actor:'emerge-car',at:p(482.6,-466.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Patrick Road.'}}
 };
 
@@ -416,8 +416,8 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:476,z:-450,radius:20},{x:484,z:-480,radius:26},{x:466,z:-415,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(505.4,-440.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Patrick Road.'},
-        line:{pause:{kind:'stop',at:p(483.9,-448.9)},when:{actor:'emerge-car',at:p(482.6,-466.8)},frame:{yaw:-70,pitch:26},state:'At the end of Patrick Road.'},
-        clear:{pause:{kind:'stop',at:p(483.9,-448.9)},when:{actor:'emerge-car',at:p(469.1,-420.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Patrick Road.'}
+        line:{pause:{kind:'stop',at:p(483.5,-447.7)},when:{actor:'emerge-car',at:p(482.6,-466.8)},frame:{yaw:-70,pitch:26},state:'At the end of Patrick Road.'},
+        clear:{pause:{kind:'stop',at:p(483.5,-447.7)},when:{actor:'emerge-car',at:p(469.1,-420.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Patrick Road.'}
       },
       stages:[
         {

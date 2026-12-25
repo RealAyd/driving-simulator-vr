@@ -34,7 +34,7 @@ import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
 import {choosePassing} from '../world/roadBridges';
 import {centralReservations} from '../world/dualCarriageway';
-import {closeRoadEnds,edgeStrips,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
+import {closeRoadEnds,edgeStrips,openRoadsOut,roadEndAhead,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
@@ -451,7 +451,8 @@ export async function boot():Promise<void>{
     if(place.id===id&&builtFor===wanted){locations.set(id,place);return}
     builtFor='';
     yield [3,'Clearing away the last place'];
-    scenery=[];streets=null;placedAt=null;
+    // (The houses' and shops' own materials go with them: those on no mesh now, their section freed, too.)
+    streets?.dispose();scenery=[];streets=null;placedAt=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
     shadows?.dispose();shadows=null;
     backdrop?.dispose();backdrop=null;
@@ -646,7 +647,10 @@ export async function boot():Promise<void>{
   let runtime:ExerciseRuntime|null=null;
   // ---- Decision mock test: the car drives itself and the learner decides at each challenge (src/decision) ----
   /** The route chosen (its scene being built or built), and the place that scene became. */
-  let decisionAsked:DecisionRoute|null=null,decisionLocation:string|null=null;
+  /** The decision route opened last, and the place it was opened on: the place itself, not its id (every set of a test
+   * centre, and a lesson on one of their scenes, has the same id). */
+  let decisionAsked:DecisionRoute|null=null,decisionPlace:typeof place|null=null;
+  const onDecisionPlace=(sc:{locationId:string})=>!!decisionAsked&&!!decisionPlace&&locations.get(sc.locationId)===decisionPlace;
   let reviewHref='',reviewIsReview=false;
   const reviewMemory={get:(k:string)=>{try{return localStorage.getItem(k)}catch{return null}},set:(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{/* this visit only */}}};
   /** The decision test being driven: its runner, a challenge being practised (null: the whole test), whether the
@@ -783,7 +787,8 @@ export async function boot():Promise<void>{
   vehicle=new VehicleController(spawn,controls,{
     surfaceHeightAt:(x,z)=>surfaceAt(place,x,z)?.height??null,
     groundHeight:0,
-    surfaceKindAt:(x,z)=>surfaceAt(place,x,z)?.kind??'none'
+    // (Up on a roundabout's island is off the road.)
+    surfaceKindAt:(x,z)=>{const kind=surfaceAt(place,x,z)?.kind;return kind&&kind!=='island'?kind:'none'}
   },new CompositeCollisions({firstCollision:(pose,w,l)=>staticObstacles.firstCollision(pose,w,l)},dynamicFootprints),events);
 
   // ---- Cockpit, mirrors, camera ----
@@ -996,7 +1001,7 @@ export async function boot():Promise<void>{
     for(const pole of lightPoles)dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     // Background traffic on generated areas' roads: solid, never assessed.
     // (A decision test's streets are busier: the car drives itself, and the traffic is what is to be read.)
-    const decisionStreets=!!decisionAsked&&scenario.locationId===decisionLocation;
+    const decisionStreets=onDecisionPlace(scenario);
     const level=decisionStreets?{...DIFFICULTIES[difficulty],traffic:DECISION_TRAFFIC}:DIFFICULTIES[difficulty];
     const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
     const traffic=place.streetParking>0?new Traffic(place,{count:level.traffic.cars+level.traffic.buses+level.traffic.cycles,buses:level.traffic.buses,cycles:level.traffic.cycles,busStops,
@@ -1050,7 +1055,7 @@ export async function boot():Promise<void>{
     const mock=(scenario.rubricId==='mock-test'||!!lesson)&&!familiarisation;
     // The examiner speaks on a mock test, the instructor in a lesson.
     // (And on a decision test: it is a mock test, the examiner's directions.)
-    const decisionDrive=!!decisionAsked&&scenario.locationId===decisionLocation;
+    const decisionDrive=onDecisionPlace(scenario);
     examinerVoice.use(mock&&!lesson||decisionDrive?EXAMINER_CLIPS:INSTRUCTOR_CLIPS);
     const mockAssessor=mock?new MockTestAssessor({location:place,events,now:()=>clock.time,
       learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed,indicator:vehicle.indicators.state,surface:vehicle.surfaceKind}),
@@ -2518,7 +2523,7 @@ export async function boot():Promise<void>{
         const k=sceneScale(origin.lat),centre={x:(at.lon-origin.lon)*111320*Math.cos(origin.lat*Math.PI/180),z:(origin.lat-at.lat)*111320};
         const rel=(p:{x:number;z:number})=>({x:(p.x-centre.x)/k.x,z:(p.z-centre.z)/k.z});
         const begin=sc.start?.position??spawnOf(place).position;
-        const route=decisionAsked&&sc.locationId===decisionLocation?decisionPath(place,decisionAsked,[...kerbCars,...furniture]):null;
+        const route=decisionAsked&&onDecisionPlace(sc)?decisionPath(place,decisionAsked,[...kerbCars,...furniture]):null;
         marks={start:rel(begin),...(route?{path:route.map(rel)}:{})};
       }
       placeView.show(at,marks);
@@ -2626,7 +2631,7 @@ export async function boot():Promise<void>{
     return {title:LESSONS.find(x=>x.id===i.id)!.title,sub:''};
   };
   /** The built scene each lesson with one was opened on (the exercise it became). */
-  const lessonScenes=new Map<string,string>();
+  const lessonScenes=new Map<string,typeof place>();
   /** Opens a lesson (its own streets, or Goodmayes) or a drill, ready to start; Back returns to where it was opened. */
   const openItem=async(i:ChapterItem,from:string,on='goodmayes')=>{
     driveMode='lesson';
@@ -2644,12 +2649,14 @@ export async function boot():Promise<void>{
       byId('start-watch').hidden=!isBayPark(i.manoeuvre);
     }else{
       const l=LESSONS.find(x=>x.id===i.id)!;
-      let at=l.scene?lessonScenes.get(l.scene):'goodmayes';
+      // (Built again if something else with its id has been opened since.)
+      const built=l.scene?lessonScenes.get(l.scene):null;
+      let at=l.scene?(built&&locations.get(built.id)===built?built.id:undefined):'goodmayes';
       if(at)showExercise(at);
       else{
         // (Streets with plenty of what the lesson is about. Not reached, offline say: Goodmayes.)
         at=await openArea({label:'',lat:0,lon:0,scene:l.scene!,testCentre:true});
-        if(at)lessonScenes.set(l.scene!,at);else showExercise('goodmayes');
+        if(at)lessonScenes.set(l.scene!,locations.get(at)!);else showExercise('goodmayes');
       }
       showLesson(l);
       // (One lesson, opened from Learn: no list of the others.)
@@ -2874,6 +2881,8 @@ export async function boot():Promise<void>{
         const routes=onScene?await onScene:[];
         if(request.scene){l.kerbClear=kerbClear(request.scene);const g=gatherRound(routes);if(g)l.gather=g}
         closeRoadEnds(l,waysOf(routes),b.sea?.land);
+        // (Where a route is driven, the roads off the map stand open.)
+        if(request.scene)openRoadsOut(l);
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
@@ -2917,7 +2926,7 @@ export async function boot():Promise<void>{
     useLocation(scenario.locationId);
     // A decision test on this place: the way it drives is planned first (the steering assistance and the off-route
     // check follow it).
-    const written=decisionAsked&&scenario.locationId===decisionLocation?decisionAsked:null,asked=written&&withStepsOff(place,written);
+    const written=decisionAsked&&onDecisionPlace(scenario)?decisionAsked:null,asked=written&&withStepsOff(place,written);
     const path=written?(stagedPath?.route===written&&stagedPath.location===place?stagedPath.path:decisionPath(place,written,[...kerbCars,...furniture])):null;
     stagedPath=null;
     if(asked)decisionJunctions=junctionDiscs(place);
@@ -3594,7 +3603,7 @@ export async function boot():Promise<void>{
     const route=id?await fetched:null;
     // (The start button as the Driving Practice app words it.)
     if(id&&id===place.id){lastPreview.set(set.centre,set.id);renderDashboard()}
-    if(route&&id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
+    if(route&&id){decisionAsked=route;decisionPlace=locations.get(id)??null;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
     if(route&&id===place.id)void illustrations.show(route.title,()=>{
       const path=decisionPath(place,route,[...kerbCars,...furniture]);
       if(path)stagedPath={route,location:place,path};

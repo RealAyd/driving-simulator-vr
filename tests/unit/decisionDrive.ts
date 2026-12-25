@@ -22,7 +22,7 @@ import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
 import {Traffic} from '../../src/actors/traffic';
-import {closeRoadEnds} from '../../src/world/roadEnds';
+import {closeRoadEnds,openRoadsOut} from '../../src/world/roadEnds';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
 import {TrafficSignals} from '../../src/world/trafficSignals';
@@ -45,7 +45,7 @@ export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true
   if(clear)place.kerbClear=kerbClear(route.scene);
   // (Where the route's people walk is kept clear, and people gather round its scenarios: as the app does.)
   const round=gatherRound(ALL_ROUTES.filter(r=>r.scene===route.scene));if(round)place.gather=round;
-  closeRoadEnds(place,waysOf(ALL_ROUTES.filter(r=>r.scene===route.scene)));
+  closeRoadEnds(place,waysOf(ALL_ROUTES.filter(r=>r.scene===route.scene)));openRoadsOut(place);
   // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)
   settleSpawn(place);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)

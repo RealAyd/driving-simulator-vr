@@ -204,7 +204,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The crossing, the approach to it, and the short branch of Highfield Lane just past it.
       quiet:[{x:-257,z:-325,radius:26},{x:-230,z:-336,radius:20},{x:-271,z:-321,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-211.4,-344)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-211.4,-344)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-250.4,-327.1)},lights:'red',when:{actor:'highfield-pedestrian',at:p(-259.86,-328.19)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-250.4,-327.1)},lights:'red',when:{actor:'highfield-pedestrian',at:p(-257,-320.2)},frame:{yaw:0,pitch:30},
@@ -276,7 +276,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // where it goes; the mouth of Tapton View Road.
       quiet:[{x:-858,z:-275,radius:22},{x:-885,z:-305,radius:28},{x:-850,z:-240,radius:22},{x:-428,z:418,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-813.2,-277.7)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-813.2,-277.7)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-844.6,-278.1)},when:{actor:'newbold-car',at:p(-867.6,-287)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-844.6,-278.1)},when:{actor:'newbold-car',at:p(-851.1,-241.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -342,7 +342,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and Gloucester Avenue on the way to it.
       quiet:[{x:-69,z:131,radius:34},{x:-164,z:149,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-108.4,138.2)},frame:{yaw:-15,pitch:28},state:'On Tapton View Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-108.4,138.2)},frame:{yaw:-15,pitch:28},state:'On Tapton View Road.'},
         stopped:{pause:{kind:'stop',at:p(-69,131.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -452,7 +452,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // on its way, and Sheffield Road to the left.
       quiet:[{x:446,z:46,radius:22},{x:462,z:100,radius:30},{x:471,z:140,radius:12},{x:478,z:169,radius:12},{x:432,z:10,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(406,53.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Tapton View Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(406,53.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Tapton View Road.'},
         line:{pause:{kind:'stop',at:p(436.8,45.3)},when:{actor:'emerge-car',at:p(449.9,65.7)},frame:{yaw:-70,pitch:26},state:'At the end of Tapton View Road.'},
         clear:{pause:{kind:'stop',at:p(436.8,45.3)},when:{actor:'emerge-car',at:p(432.6,9.2)},frame:{yaw:-10,pitch:26},state:'Still at the end of Tapton View Road.'}
       },
@@ -518,7 +518,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // opposite.
       quiet:[{x:497,z:458,radius:22},{x:478,z:520,radius:34},{x:505,z:431,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(511.1,412.1)},frame:{yaw:0,pitch:20},state:'On Sheffield Road at 30 mph, nearing Approach Road.'},
+        approach:{pause:{kind:'moving',at:p(511.1,412.1)},frame:{yaw:0,pitch:20},state:'On Sheffield Road, nearing Approach Road.'},
         centre:{pause:{kind:'stop',at:p(501.1,453.9)},when:{actor:'oncoming-car',at:p(486.5,492.9)},frame:{yaw:0,pitch:32},
           state:'Waiting in the road to turn right.'},
         clear:{pause:{kind:'stop',at:p(501.1,453.9)},when:{actor:'oncoming-car',at:p(502.7,435.7)},frame:{yaw:30,pitch:32},

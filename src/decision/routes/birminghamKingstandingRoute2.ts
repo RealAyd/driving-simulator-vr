@@ -34,10 +34,10 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(382.7,-224.5)},when:{actor:'left-car',at:p(374.3,-205)},frame:{yaw:60,pitch:40,shift:4},
     state:'At the end of Rodlington Avenue, at the edge of Birdbrook Road.'}},
   // (Stopped at the mouth: the person crossing is in view as the car comes to turn.)
-  'old-oscott-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(216.8,-495.7)},when:{actor:'side-pedestrian',at:p(201.4,-502.4)},frame:{yaw:-30,pitch:40,shift:-2},
+  'old-oscott-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(215.7,-494.9)},when:{actor:'side-pedestrian',at:p(201.4,-502.4)},frame:{yaw:-30,pitch:40,shift:-2},
     state:'Turning left into Old Oscott Lane. Someone is crossing it.'}},
   // (At the line: the island hides the traffic coming round from Dyas Road until there.)
-  'old-oscott-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(114.9,-231.9)},when:{actor:'ring-car',at:p(103.7,-218)},frame:{yaw:-60,pitch:40,shift:-4},
+  'old-oscott-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(116.1,-232)},when:{actor:'ring-car',at:p(103.7,-218)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Old Oscott Lane roundabout.'}},
   'aldridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-79.5,228.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Aldridge Road lights. They are red.'}},
@@ -154,9 +154,9 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
       // The junction, and Old Oscott Lane just in.
       quiet:[{x:209,z:-505,radius:16},{x:195,z:-490,radius:16},{x:230,z:-478,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(231.8,-475.8)},frame:{yaw:0,pitch:22},state:'On Birdbrook Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(216.8,-495.7)},when:{actor:'side-pedestrian',at:p(201.4,-502.4)},frame:{yaw:-30,pitch:28},state:'At the end of Birdbrook Road, turning left on to Old Oscott Lane.'},
-        clear:{pause:{kind:'stop',at:p(216.8,-495.7)},when:{actor:'side-pedestrian',at:p(205,-498)},frame:{yaw:-30,pitch:28},state:'Still waiting to turn.'}
+        approach:{pause:{kind:'moving',at:p(231.8,-475.8)},frame:{yaw:0,pitch:22},state:'On Birdbrook Road.'},
+        line:{pause:{kind:'stop',at:p(215.7,-494.9)},when:{actor:'side-pedestrian',at:p(201.4,-502.4)},frame:{yaw:-30,pitch:28},state:'At the end of Birdbrook Road, turning left on to Old Oscott Lane.'},
+        clear:{pause:{kind:'stop',at:p(215.7,-494.9)},when:{actor:'side-pedestrian',at:p(205,-498)},frame:{yaw:-30,pitch:28},state:'Still waiting to turn.'}
       },
       stages:[
         {
@@ -218,9 +218,9 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
       // Old Oscott Lane south, the way off.
       quiet:[{x:115,z:-215,radius:20},{x:113,z:-245,radius:12},{x:80,z:-221,radius:18},{x:145,z:-210,radius:16},{x:115,z:-188,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(113.4,-252.9)},frame:{yaw:0,pitch:22},state:'Approaching the Old Oscott Lane roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(114.9,-231.9)},when:{actor:'ring-car',at:p(103.7,-218)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(114.9,-231.9)},when:{actor:'ring-car',at:p(127.8,-216.6)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(113.4,-252.9)},frame:{yaw:0,pitch:22},state:'Approaching the Old Oscott Lane roundabout.'},
+        line:{pause:{kind:'stop',at:p(116.1,-232)},when:{actor:'ring-car',at:p(103.7,-218)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(116.1,-232)},when:{actor:'ring-car',at:p(127.8,-216.6)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -348,7 +348,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
       // The junction, Aldridge Road to the north, where the grey car comes from, and the mouth of Dyas Road, where it goes.
       quiet:[{x:-417,z:-120,radius:18},{x:-432,z:-160,radius:26},{x:-395,z:-128,radius:16},{x:-410,z:-95,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-407.4,-92.5)},frame:{yaw:0,pitch:20},state:'On Aldridge Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-407.4,-92.5)},frame:{yaw:0,pitch:20},state:'On Aldridge Road.'},
         centre:{pause:{kind:'stop',at:p(-414.5,-109)},when:{actor:'oncoming-car',at:p(-425.1,-139.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Dyas Road.'},
         clear:{pause:{kind:'stop',at:p(-414.5,-109)},when:{actor:'oncoming-car',at:p(-389.2,-131.7)},frame:{yaw:40,pitch:32},
@@ -414,7 +414,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
       // The pull-up, and Dyas Road behind it.
       quiet:[{x:-138,z:-218,radius:34},{x:-185,z:-208,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-152.5,-216.4)},frame:{yaw:-15,pitch:28},state:'On Dyas Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-152.5,-216.4)},frame:{yaw:-15,pitch:28},state:'On Dyas Road.'},
         stopped:{pause:{kind:'stop',at:p(-137.6,-218.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

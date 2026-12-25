@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CLIFFORD_MINI_CAR,LENNOX_RIGHT_CAR,NEWHOUSE_CYCLIST,RANDOLPH_LEFT_CAR,WELLGREEN_RIGHT_CAR} from './stirlingRoute1Paths';
+import {CLIFFORD_MINI_CAR,LENNOX_RIGHT_CAR,NEWHOUSE_CYCLIST,RANDOLPH_LEFT_CAR} from './stirlingRoute1Paths';
 
 /**
- * Stirling, Newhouse, Randolph Terrace and Wellgreen Road: eight challenges on a loop from the test centre on St Ninians Road: ahead at the Clifford Road mini-roundabout, right into Lennox Avenue across oncoming traffic, left out of Williamfield Avenue, pulling up and moving off on Newhouse, the Snowdon Place and Wellgreen Road lights on St Ninians Road, and right out of Upper Craigs. Chosen from the map and the published evidence (content/packs/stirling/ROUTES.md).
+ * Stirling, Newhouse, Randolph Terrace and Wellgreen Road: eight challenges on a loop from the test centre on St Ninians Road: ahead at the Clifford Road mini-roundabout, right into Lennox Avenue across oncoming traffic, left out of Williamfield Avenue, pulling up and moving off on Newhouse, ahead at the Snowdon Place lights, right at the lights into Wellgreen Road, and round the Wellgreen roundabout and left at the same lights. (Not by Upper Craigs: no right turn on to Wellgreen there, OpenStreetMap relation 17976797, and no right turn from Wellgreen into Goosecroft Road, 4800415.) Chosen from the map and the published evidence (content/packs/stirling/ROUTES.md).
  * Scene stirling-route-1 (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -38,8 +38,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on St Ninians Road. They are red.'}},
   'wellgreen-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(101.8,-480.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on St Ninians Road. They are red.'}},
-  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(317.5,-535.3)},frame:{yaw:-90,pitch:26,shift:0},
-    state:'At the end of Upper Craigs, at the edge of Wellgreen.'}}
+  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(154.4,-506.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the lights on Wellgreen Road. They are red.'}}
 };
 
 export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -48,14 +48,13 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'stirling-route-1',
   briefing:'Stirling, Newhouse, Randolph Terrace and Wellgreen Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:45.4,z:17.2,headingDeg:200},
-  through:pts([[23.9,77.9],[-1,156.2],[-31.7,253.2],[-66.9,417.8],[-62.5,560.4],[-112.3,640],[-166.5,698.4],[-89,712],[-52.4,596.4],[-66.9,417.8],[-31.7,253.2],[-1,156.2],[26,70.8],[59.9,-68.8],[59.8,-208.7],[61.1,-339],[97.2,-458.9],[123.3,-547.8],[148.6,-620.1],[247,-605],[349,-582.5],[358.6,-599.6]]),
-  shifts:[{from:p(160.5,-653.8),to:p(162.0,-657.4),left:0.6},{from:p(176.1,-655.5),to:p(181.1,-652.2),left:-0.6},{from:p(-62.9,349.9),to:p(-57.8,325.5),left:0.5}],
+  through:pts([[23.9,77.9],[-1,156.2],[-31.7,253.2],[-66.9,417.8],[-62.5,560.4],[-112.3,640],[-166.5,698.4],[-89,712],[-52.4,596.4],[-66.9,417.8],[-31.7,253.2],[-1,156.2],[26,70.8],[59.9,-68.8],[59.8,-208.7],[61.1,-339],[97.2,-458.9],[166.7,-505.1],[257,-478],[240,-466.1],[166.7,-505.1],[97.2,-458.9],[61.1,-339],[60,-200],[58,-75]]),
+  shifts:[{from:p(-62.9,349.9),to:p(-57.8,325.5),left:0.5}],
   actors:[
     {id:'clifford-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CLIFFORD_MINI_CAR)},
     {id:'lennox-right-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(LENNOX_RIGHT_CAR)},
     {id:'randolph-left-car',name:'black car',colour:'#1f2328',speed:10,path:pts(RANDOLPH_LEFT_CAR)},
-    {id:'newhouse-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(NEWHOUSE_CYCLIST)},
-    {id:'wellgreen-right-car',name:'green car',colour:'#15803d',speed:10,path:pts(WELLGREEN_RIGHT_CAR)}
+    {id:'newhouse-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(NEWHOUSE_CYCLIST)}
   ],
   challenges:[
     {
@@ -414,13 +413,14 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'wellgreen-lights',
-      title:'Traffic lights, ahead',
-      where:'St Ninians Road, ahead at the Wellgreen Road lights',
-      instruction:'At the traffic lights, follow the road ahead, please.',
-      instructAt:p(94.9,-456.7),
+      turn:'right',
+      title:'Traffic lights, right turn',
+      where:'St Ninians Road, right at the lights on to Wellgreen Road',
+      instruction:'At the traffic lights, turn right, please.',
+      instructAt:p(88.6,-436.5),
       starts:[],
       lights:p(110.1,-510.0),lightsAll:true,
-      endAt:p(122.6,-550.1),
+      endAt:p(138.2,-514.4),
       quiet:[{x:118,z:-518,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(101.8,-480.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on St Ninians Road.'},
@@ -430,20 +430,17 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red. Slow down to stop at the line.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right in good time: you are turning right at the lights.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the lights were red.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -476,17 +473,18 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'wellgreen-right',
       turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of Upper Craigs, left on to Wellgreen',
-      instruction:'At the end of the road, turn left, please.',
-      instructAt:p(267.7,-588.6),
-      starts:[{actor:'wellgreen-right-car',at:p(267.7,-588.6),delay:0}],
-      endAt:p(349.8,-585.2),
-      quiet:[{x:338,z:-557,radius:20},{x:291,z:-500,radius:14},{x:166,z:-664,radius:16}],
+      title:'Traffic lights, left turn',
+      where:'Wellgreen Road, left at the lights on to St Ninians Road',
+      instruction:'At the traffic lights, turn left, please.',
+      instructAt:p(198.6,-489.3),
+      starts:[],
+      lights:p(124.9,-514.7),lightsAll:true,
+      endAt:p(106.2,-484.8),
+      quiet:[{x:118,z:-518,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(294.7,-571.6)},frame:{yaw:0,pitch:22},state:'On Upper Craigs, Wellgreen ahead.'},
-        line:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(317.5,-535.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(348.3,-582.6)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(154.4,-506.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wellgreen Road.'},
+        line:{pause:{kind:'stop',at:p(130.3,-513.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(130.3,-513.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -496,7 +494,7 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Wellgreen know where you are going.'}},
+              message:'Signal left in good time: you are turning left at the lights.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -505,35 +503,29 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-right','look-left','mirror-interior'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Wellgreen from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the green car',
-              message:'The green car coming along Wellgreen from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the green car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the green car\'s way.'}}
+            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
+              message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the green car coming along Wellgreen from the right was close.'
+          explain:'Wait at the line: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the green car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The green car had gone by and Wellgreen was clear: this was the time to go.'}}
+            {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
+              message:'Green means go only if the way is clear. Check the junction for anyone late through before you move off.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
+              message:'The lights were green and the junction was clear: this was the time to go.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the green car had gone by.'
+          explain:'Look right and left, then go: the lights were green and the way was clear.'
         }
       ]
     }

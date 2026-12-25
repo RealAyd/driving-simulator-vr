@@ -36,9 +36,9 @@ const BEFORE:Record<string,BeforeMerge>={
   'lea-village-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-798.1,-258.4)},when:{actor:'ring-car',at:p(-801.5,-283.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Lea Village roundabout.'}},
   'kitts-green-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-207.4,-300.2)},lights:'red',when:{actor:'lights-pedestrian',at:p(-164.7,-277.2)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
-    state:'On Kitts Green Road at 30 mph, the East Meadway lights ahead. They are red.'}},
+    state:'On Kitts Green Road, the East Meadway lights ahead. They are red.'}},
   'east-meadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(31.5,-331.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(79.4,-343.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On East Meadway at 30 mph. The crossing\'s lights are red.'}},
+    state:'On East Meadway. The crossing\'s lights are red.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
   'cooks-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(706.9,-497.6)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Tile Cross Road. The lights are green.'}},
@@ -95,7 +95,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The entry, the roundabout to the right, where the black car comes round from Lea Village, and the way out.
       quiet:[{x:-800,z:-259,radius:12},{x:-806,z:-280,radius:12},{x:-760,z:-318,radius:30},{x:-830,z:-260,radius:10}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-766.8,-243)},frame:{yaw:0,pitch:22},state:'Approaching the Lea Village roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-766.8,-243)},frame:{yaw:0,pitch:22},state:'Approaching the Lea Village roundabout.'},
         line:{pause:{kind:'stop',at:p(-798.1,-258.4)},when:{actor:'ring-car',at:p(-801.5,-283.5)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-798.1,-258.4)},when:{actor:'ring-car',at:p(-819.7,-252.5)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
@@ -164,7 +164,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // Kitts Green Road at the stop line, the junction and the mouth of East Meadway the car turns into.
       quiet:[{x:-168,z:-276,radius:16},{x:-148,z:-264,radius:14},{x:-125,z:-280,radius:16},{x:-190,z:-288,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-207.4,-300.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Kitts Green Road at 30 mph, the East Meadway lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(-207.4,-300.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Kitts Green Road, the East Meadway lights ahead.'},
         line:{pause:{kind:'stop',at:p(-172,-279.6)},lights:'red',when:{actor:'lights-pedestrian',at:p(-164.7,-277.2)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-172,-279.6)},when:{actor:'lights-pedestrian',at:p(-167.8,-272)},frame:{yaw:-10,pitch:30},
@@ -235,7 +235,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing, East Meadway before it and beyond.
       quiet:[{x:80,z:-340,radius:24},{x:55,z:-336,radius:14},{x:105,z:-345,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(31.5,-331.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On East Meadway at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(31.5,-331.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On East Meadway, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(72.5,-340.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(79.4,-343.4)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(72.5,-340.2)},when:{actor:'crossing-pedestrian',at:p(80.7,-336.2)},frame:{yaw:0,pitch:30},
@@ -372,7 +372,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The junction, St Giles Road to the right (north-west), where the blue car comes from, and to the left.
       quiet:[{x:262,z:-8,radius:18},{x:222,z:-32,radius:26},{x:300,z:20,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(286.2,-45)},frame:{yaw:0,pitch:22},state:'Approaching the end of Shirestone Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(286.2,-45)},frame:{yaw:0,pitch:22},state:'Approaching the end of Shirestone Road.'},
         line:{pause:{kind:'stop',at:p(264.7,-14.9)},when:{actor:'st-giles-car',at:p(232.7,-25.4)},frame:{yaw:-80,pitch:26},state:'At the end of Shirestone Road.'},
         clear:{pause:{kind:'stop',at:p(264.7,-14.9)},when:{actor:'st-giles-car',at:p(280.8,5.3)},frame:{yaw:-40,pitch:26},state:'Still at the end of Shirestone Road.'}
       },
@@ -436,7 +436,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The pull-up, and Mackadown Lane behind it.
       quiet:[{x:2,z:-167,radius:34},{x:48,z:-139,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(30.9,-148)},frame:{yaw:-15,pitch:28},state:'On Mackadown Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(30.9,-148)},frame:{yaw:-15,pitch:28},state:'On Mackadown Lane.'},
         stopped:{pause:{kind:'stop',at:p(1.5,-167)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -550,7 +550,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:-700,z:-75,radius:12},{x:-725,z:-76,radius:12},{x:-706,z:-50,radius:10},{x:-690,z:-30,radius:16},
         {x:-200,z:507,radius:40},{x:-147,z:551,radius:40},{x:-101,z:589,radius:40},{x:-70,z:613,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-671.2,-99.9)},frame:{yaw:0,pitch:22},state:'Approaching the Meadway roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-671.2,-99.9)},frame:{yaw:0,pitch:22},state:'Approaching the Meadway roundabout.'},
         line:{pause:{kind:'stop',at:p(-700,-75.2)},when:{actor:'ring-car-2',at:p(-727,-73.5)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-700,-75.2)},when:{actor:'ring-car-2',at:p(-702.2,-39.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },

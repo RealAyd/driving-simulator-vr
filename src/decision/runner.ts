@@ -272,6 +272,8 @@ const CLEARING_SPEED=1;
 /** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
  * long as it drives now (seconds), its middle this near the way (metres), at more than this angle to it (radians). */
 const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=Math.PI/5;
+/** At a roundabout's line the car's middle is no further than this from the edge of the ring (metres). */
+const AT_RING=12;
 
 /** The left signal stays on this far past where the car leaves a roundabout (metres). */
 const LEAVE_OFF=8;
@@ -855,9 +857,12 @@ export class DecisionRunner{
   /** Any traffic about to come across the car's way just ahead, one going by a junction kept clear too: "go: the blue car had gone
    * off", said with the next one at the car's nose (Aberdeen South 1, the Wellington Road roundabout). */
   private comesAcross():boolean{
-    const s=this.carS(),way:{x:number;z:number;heading:number}[]=[];
+    const s=this.carS(),car=this.scene.car(),way:{x:number;z:number;heading:number}[]=[];
+    // (Coming round a roundabout from the right, whichever way out it takes: nobody at the line can tell.)
+    const all=(this.scene.traffic?.()??[]).map(({goingBy:_,...q})=>q);
+    if((this.scene.junctions?.()??[]).some(j=>j.ring&&Math.hypot(car.x-j.x,car.z-j.z)<j.radius+AT_RING&&ringGiveWay(j.ring,d=>this.assist.pointAt(s+d),{x:car.x,z:car.z,halfLength:HALF_LENGTH},all,id=>(this.standing.get(id)??0)>=STANDING_WAITS)))return true;
     for(let d=ACROSS_FROM;d<=ACROSS_TO&&s+d<this.assist.length;d+=1){const p=this.assist.pointAt(s+d),q=this.assist.pointAt(s+d+1);way.push({x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,p.z-q.z)})}
-    return (this.scene.traffic?.()??[]).some(q=>{
+    return all.some(q=>{
       if(q.speed<CLEARING_SPEED)return false;
       const vx=Math.sin(q.heading)*q.speed,vz=-Math.cos(q.heading)*q.speed;
       return way.some(p=>{

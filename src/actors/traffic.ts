@@ -4,7 +4,7 @@ import type {LiveStop} from '../world/trafficSignals';
 import type {KerbFootprint} from '../world/townscape';
 import {boxesOverlap,type Box} from '../world/obstacles';
 import {joinsJunction,throughMini,type MiniRoundabout} from '../world/miniRoundabout';
-import {aroundRing,onRing,ringLanes,type RingLanes} from '../world/roundaboutLanes';
+import {ahead as round,aroundRing,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {junctionMouths} from '../world/junctionControls';
 import {drivingView} from '../world/roundabouts';
 import {passingRoads} from '../world/passingRoads';
@@ -153,6 +153,8 @@ const NARROW=5.8;
 const BACK_SPEED=1.6,BACK_MAX=45;
 /** Parked cars this far ahead (metres) are passed: the car eases out this fast (m/s sideways) to clear them. */
 const PASS_AHEAD=24,SIDEWAYS=1.3;
+/** Behind its lane where the lane moves over, a car gains on it by this much (m/s). */
+const LANE_CATCH=.3;
 const ACCEL=1.6,BRAKE=4.5,GAP=7;
 /** The Intelligent Driver Model: acceleration and comfortable braking (m/s²), time headway (s), and the gap kept
  * standing behind another car (m). Other things ahead (the learner, a line) keep the wider GAP. */
@@ -186,6 +188,8 @@ function laneAt(leg:Leg,s:number):number{
 }
 /** From a two-way road into a one-way street with no other carriageway beside it, over this far (metres). */
 const STREET_EASE=7;
+/** Buses keep to roads with a centre line and lanes this wide (metres): not a test centre's or a shop's own road. */
+const busRoad=(road:Road)=>road.markings.centre!=='none'&&road.lanes.width>=3;
 /** Room between the middles of two cars passing each other where a road splits (metres). */
 const SPLIT_ROOM=2.7;
 /** Where a car drives on a two-way road (left of its centre, metres): the middle of its lane; on a road one lane wide,
@@ -414,7 +418,7 @@ export class Traffic implements SimModule{
         for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
           if(dir<0&&other.oneway)continue;
           const at=sampleRoad(road,end.x,end.z);
-          if(at.distance<7&&at.along>8&&at.along<len-8&&!this.beyond(road,other,end)){list.push({along:at.along,road:other,dir});this.joins.add(this.roadNodes.get(other)![dir>0?0:1])}
+          if(at.distance<7&&at.along>8&&at.along<len-8&&!this.beyond(road,other,end)&&!this.goesBy(road,other,dir,end)){list.push({along:at.along,road:other,dir});this.joins.add(this.roadNodes.get(other)![dir>0?0:1])}
         }
       }
       this.sideRoads.set(road,list);
@@ -665,7 +669,7 @@ export class Traffic implements SimModule{
     let a1=dir>0?len:0,exit:Leg['exit'];
     const back=this.comesBack(road);
     for(const e of (this.sideRoads.get(road)??[]).filter(e=>dir>0?e.along>a0+10:e.along<a0-10).sort((p,q)=>dir*(p.along-q.along))){
-      if(bus&&e.road.markings.centre==='none'||this.closedTo(e.road,e.dir)||this.privateWay(e.road))continue;
+      if(bus&&!busRoad(e.road)||this.closedTo(e.road,e.dir)||this.privateWay(e.road))continue;
       // (Nor into a cul-de-sac behind another: it would stand in the mouth of it, behind the one parked at its end.)
       if((this.rand()<.3||back)&&(this.keepsGoing(e.road,e.dir)||!this.drivers.some(o=>o.car.visible&&o.leg.road===e.road))){a1=e.along;exit={road:e.road,dir:e.dir};break}
     }
@@ -974,6 +978,19 @@ export class Traffic implements SimModule{
     return sampleRoad(road,other.x,other.z).distance<sampleRoad(road,end.x,end.z).distance-.5;
   }
 
+  /** Whether a road's end beside another road is only where the map divides it: clear of that road's carriageway, and it
+   * carries straight on from there as another piece. (The two sides of a dual carriageway: cars turned round over the
+   * grass between them.) `dir`: 1 for its start, -1 for its end. */
+  private goesBy(road:Road,other:Road,dir:1|-1,end:Vec2):boolean{
+    if(sampleRoad(road,end.x,end.z).distance<roadHalfWidth(road)+.5)return false;
+    const out=(r:Road,start:boolean)=>{const t=pointAtAlong(r,start?0:roadLength(r)).direction;return start?t:{x:-t.x,z:-t.z}},a=out(other,dir>0);
+    return this.location.roads.some(r=>r!==road&&r!==other&&r.level===other.level&&r.centreline.length>=2&&([[r.centreline[0]!,true],[r.centreline.at(-1)!,false]] as const).some(([e,start])=>{
+      if(Math.hypot(e.x-end.x,e.z-end.z)>1)return false;
+      const b=out(r,start);
+      return a.x*b.x+a.z*b.z<-.8;
+    }));
+  }
+
   /** The ways on at the end of a leg (none: a dead end, such as a road leaving the area, or only a U-turn). */
   private waysOn(leg:Leg,kind:TrafficCar['kind']):Array<{road:Road;dir:1|-1;at?:number;make:()=>Leg}>{
     const bus=kind==='bus';
@@ -990,7 +1007,7 @@ export class Traffic implements SimModule{
       if(road===leg.road||(leg.road&&road.level!==leg.road.level)||!this.nearBox(road,end,7))continue;
       if(junction>=0&&this.roadNodes.get(road)?.includes(junction))continue;
       const at=sampleRoad(road,end.x,end.z);
-      if(at.distance>7||at.along<3||at.along>roadLength(road)-3||leg.road&&this.beyond(road,leg.road,end))continue;
+      if(at.distance>7||at.along<3||at.along>roadLength(road)-3||leg.road&&(this.beyond(road,leg.road,end)||this.goesBy(road,leg.road,leg.dir>0?-1:1,end)))continue;
       options.push({road,dir:1,at:at.along,make:()=>this.legOf(road,1,at.along,kind)});
       if(!road.oneway)options.push({road,dir:-1,at:at.along,make:()=>this.legOf(road,-1,at.along,kind)});
     }
@@ -1007,7 +1024,7 @@ export class Traffic implements SimModule{
     // Nor along a road one lane wide for both ways, where there is another way on (two meeting there are stuck).
     if(options.some(o=>!singleTrack(o.road)))options=options.filter(o=>!singleTrack(o.road));
     // Buses keep to the through roads where they can.
-    if(bus&&options.some(o=>o.road.markings.centre!=='none'))options=options.filter(o=>o.road.markings.centre!=='none');
+    if(bus&&options.some(o=>busRoad(o.road)))options=options.filter(o=>busRoad(o.road));
     // Never back the way it came (a U-turn): the other carriageway of a split road, or a road leaving almost straight
     // back. Where that is the only way on, it is a dead end.
     const prev=leg.points.at(-2);
@@ -1130,7 +1147,7 @@ export class Traffic implements SimModule{
    * to roads of 30 mph or less. */
   private roadsFor(kind:TrafficCar['kind'],from:readonly Road[]):readonly Road[]{
     const open=from.filter(r=>roadLength(r)>30&&!this.privateWay(r)),wide=open.filter(r=>!singleTrack(r)),all=wide.length?wide:open;
-    const own=kind==='bus'?all.filter(r=>r.markings.centre!=='none'):kind==='cycle'?all.filter(r=>(r.speedLimitMph??30)<=30):all;
+    const own=kind==='bus'?all.filter(busRoad):kind==='cycle'?all.filter(r=>(r.speedLimitMph??30)<=30):all;
     return own.length?own:all;
   }
 
@@ -1790,16 +1807,17 @@ export class Traffic implements SimModule{
         // A roundabout bigger than a mini (a mapped ring: roundabouts.ts): give way only to traffic already going round
         // it that comes from the right and would reach this car's way in within a few seconds, or is across it now
         // (Highway Code rule 185); not to cars waiting at the other ways in, nor to those going away round the far side.
-        const ring=node?.junction&&node.radius>=12?node:null;
-        // (Round to a point, clockwise (seen from above: the angle atan2(z, x) growing), as traffic goes round.)
-        const round=(p:Vec2,q:Vec2,r:number)=>{const c=ring!;return (((Math.atan2(q.z-c.z,q.x-c.x)-Math.atan2(p.z-c.z,p.x-c.x))%(2*Math.PI))+2*Math.PI)%(2*Math.PI)*r};
+        const lanes=node?.junction&&node.radius>=12?this.ringAt(d.leg.endNode):undefined,ring=lanes?node:null;
+        const enter=lanes?project(lanes,d.leg.points.at(-1)!).along:0;
         // (Its way off: a car leaving before it gets to this car's way in (signalling left, turning off) is no matter.)
+        // (Round by the ring's own line, not by the angle about its middle: many are long, not round.)
         const fromRight=(p:Vec2,speed:number,halfLength:number,off?:Vec2)=>{
-          const c=ring!,entry=d.leg.points.at(-1)!,r=Math.hypot(p.x-c.x,p.z-c.z);
-          if(r>c.radius+1.5)return false;
-          const arc=round(p,entry,r),across=halfLength+car.halfLength+1;
-          if(off&&arc>across+8&&round(p,off,r)<arc-across)return false;
-          return arc<across||arc>2*Math.PI*r-across||arc-across<Math.max(6,speed*3);
+          if(Math.hypot(p.x-ring!.x,p.z-ring!.z)>ring!.radius+1.5)return false;
+          const at=project(lanes!,p),{count,width}=stretchAt(lanes!,at.along);
+          if(at.left>count*width/2)return false;
+          const arc=round(lanes!,at.along,enter),across=halfLength+car.halfLength+1;
+          if(off&&arc>across+8&&round(lanes!,at.along,project(lanes!,off).along)<arc-across)return false;
+          return arc<across||arc>lanes!.length-across||arc-across<Math.max(6,speed*3);
         };
         const busy=ring?this.drivers.some(o=>o!==d&&o.car.visible&&!o.leg.road&&fromRight(o.car.pose.position,o.car.speed,o.car.halfLength,o.leg.points.at(-1)))
           ||fromRight(learner.pose.position,Math.abs(learner.speed),2.15)||this.others.some(o=>(o.speed>.3||!!o.ahead?.().length)&&fromRight(o.pose.position,o.speed,o.halfLength)):this.drivers.some(o=>{
@@ -2075,7 +2093,10 @@ export class Traffic implements SimModule{
       // (On a turn, for a car parked just round it: over only as far as its wheels stay on the road.)
       const lane=d.leg.road?laneAt(d.leg,d.s):d.leg.lane;
       if(Math.abs(want-lane)>.05&&this.bending(d))want=lane+(want-lane)*([1,.75,.5,.25].find(k=>this.onRoad(d,lane+(want-lane)*k))??0);
-      d.lat+=Math.max(-SIDEWAYS*dt,Math.min(SIDEWAYS*dt,want-d.lat));
+      // (As fast as its lane itself moves over, where a two-way road becomes a one-way street: behind it, its wheels were
+      // over the kerb.)
+      const over=d.leg.road&&dt>0&&d.leg.splitStart!==undefined&&d.s<(d.leg.easeStart??0)+2?Math.max(SIDEWAYS,Math.abs(laneAt(d.leg,d.s+car.speed*dt)-lane)/dt+LANE_CATCH):SIDEWAYS;
+      d.lat+=Math.max(-over*dt,Math.min(over*dt,want-d.lat));
       // Its whole body a little further on against every other vehicle's (a bus's corner sweeping round a turn, a car
       // waiting at a give way line beside the way in): hold where moving on would run into one it is not touching yet.
       if(d.slip)d.slip=Math.max(0,d.slip-dt);
