@@ -14,7 +14,7 @@ const {LEARNER_CAR}=await L('/src/vehicle/kinematics.ts'),{PassingVehicle}=await
 const {TrafficSignals}=E,{polesOf}=await L('/src/world/lightView.ts');
 /** The lamps' heights (signalLights.ts), the driver's eye in the car (right of its middle, behind it, up), how far round and up a driver
  * sees without turning the head, and how far off a lamp is still read (metres). */
-const LAMP={red:2.85,amber:2.55,green:2.25},SEAT={x:.35,y:1.2,z:.2},ROUND=Math.tan(50*Math.PI/180),UP=Math.tan(28*Math.PI/180),FAR=70;
+const LAMP={red:2.85,amber:2.55,green:2.25},SEAT={x:.35,y:1.2,z:.2},ROUND=Math.tan(50*Math.PI/180),UP=Math.tan(28*Math.PI/180),FAR=90;
 /** A lamp in the picture is this many pixels across at least (of its 22 cm). */
 const PIXELS=1.2;
 const rows=[],near=(list,p,far)=>list.reduce((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
@@ -29,7 +29,7 @@ for(const written of ALL_ROUTES.filter(r=>(ids.includes('all')||ids.includes(r.i
   const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>car,actor:id=>actors.get(id),setSignal(){},say(){},freeze(){},paused(){},finished(){},signals:()=>stops,lightHead:at=>near(poles,near(stops.map(s=>s.lane),at,12)??at,14)},ringWays(P,path));
   const fixed=[...F.tallThings(P,S.layout,S.signs),...F.lightsInTheWay(poles),...F.inTheWay([...S.kerb,...routeParking(r)].map(c=>({...c,height:1.5})))];
   r.challenges.forEach((c,ci)=>{if(!c.lights)return;for(const st of c.stages){
-    const pl=c.place[st.id],said=`${pl.state} ${st.question??''}`,words=/\b(?:lights?|they)\b[^.]*\b(red|green)\b/i.exec(pl.state)?.[1]?.toLowerCase()??null;
+    const pl=c.place[st.id],words=/\b(?:are|is|at|on|turned|gone|stay) (red|green)\b(?! [A-Z])/.exec(pl.state)?.[1]??null;
     runner.begin(ci);runner.stage=st.id;runner.only=null;
     const s=runner.s(pl.pause.at);car={...runner.poseAt(s),speed:pl.pause.kind==='moving'?6:0,steerAngle:0};runner.assist.placedAt(s);
     for(const a of actors.values()){a.setTiming(1e9);a.reset();a.shownWaiting=false}
@@ -43,24 +43,24 @@ for(const written of ALL_ROUTES.filter(r=>(ids.includes('all')||ids.includes(r.i
     // (The one there for the way the car comes: the nearest may be the other way's, the two green together.)
     const own=at&&Math.cos(at.heading-car.heading)<.5?near(stops.filter(q=>q.group===at.group&&Math.cos(q.heading-car.heading)>.5).map(q=>({x:q.lane.x,z:q.lane.z,q})),c.lights,30)?.q??at:at;
     const past=(c.lights.x-car.x)*fx+(c.lights.z-car.z)*fz<-1;
-    const subject=runner.subject(),row={route:r.id,scenario:c.id,stage:st.id,kind:pl.pause.kind,past,words,colour,x:+car.x.toFixed(1),z:+car.z.toFixed(1),own:own?.id??null,turned:own?+(Math.cos(own.heading-car.heading)).toFixed(2):null,state:pl.state};
+    const subject=runner.subject(),row={route:r.id,scenario:c.id,stage:st.id,kind:pl.pause.kind,past,words,colour,x:+car.x.toFixed(1),z:+car.z.toFixed(1),own:own?.id??null,turned:own?+(Math.cos(own.heading-car.heading)).toFixed(2):null,state:pl.state,far:+Math.hypot(c.lights.x-car.x,c.lights.z-car.z).toFixed(0)};
     rows.push(row);if(!own||!subject){row.why='no lights there';continue}
     const seen=F.fromCar(pose,subject,[...fixed,...F.inTheWay([...actors.values()].filter(a=>a.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:p.size.height??1.6})))]);
     // The heads of the set that face the car, or the way it came to them.
     const mine=heads.filter(h=>h.stop.group===own.group&&Math.cos(h.stop.heading-own.heading)>.7).map(h=>({...h,at:local(h),lit:h.stop.state,back:local({x:h.x-Math.sin(h.stop.heading),z:h.z+Math.cos(h.stop.heading)})}));
     const see=(eye,shows)=>mine.map(h=>{
       const p={x:h.at.x,y:LAMP[h.lit]??2.55,z:h.at.z},to={x:p.x-eye.x,z:p.z-eye.z},d=Math.hypot(to.x,to.z),n={x:h.back.x-h.at.x,z:h.back.z-h.at.z};
-      const why=d>FAR?'far':-(to.x*n.x+to.z*n.z)/d<.25?'its side or back':shows(p,d)??(F.standsBetween(eye,p,seen.tall.filter(t=>Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x-eye.x,t.z-eye.z)>.6))?'behind something':null);
+      const why=-(to.x*n.x+to.z*n.z)/d<.25?'its side or back':shows(p,d)??(F.standsBetween(eye,p,seen.tall.filter(t=>Math.hypot(t.x-p.x,t.z-p.z)>.6&&Math.hypot(t.x-eye.x,t.z-eye.z)>.6))?'behind something':null);
       return {near:h.near,d:+d.toFixed(0),lit:h.lit,why};
     });
     const judge=list=>{const ok=list.find(h=>!h.why);return !list.length?'none faces the car':!ok?[...new Set(list.map(h=>h.why))].join(', '):words&&!list.some(h=>!h.why&&h.lit===words)?`shows ${ok.lit}, said ${words}`:null};
-    row.driver=judge(see(SEAT,(p,d)=>{const f=-(p.z-SEAT.z),x=Math.abs(p.x-SEAT.x);return f<=0||x>f*ROUND?'to the side':(p.y-SEAT.y)>f*UP?'over the roof':null}));
+    row.driver=judge(see(SEAT,(p,d)=>{const f=-(p.z-SEAT.z),x=Math.abs(p.x-SEAT.x);return f<=0||x>f*ROUND?'to the side':(p.y-SEAT.y)>f*UP?'over the roof':d>FAR?'far':null}));
     const bare=F.bareRound(P,pose);
     for(const [name,{w,h,free}] of Object.entries(screens(pl.panel))){
       const usual=lens(w,h),shot=F.frameQuestion(pl.frame,seen.subject,free,usual,seen.tall,bare)??F.ownShot(pl.frame),l=F.lensOf(shot,usual),e=F.shotEye(shot);
       row[name]=judge(see(e,(p,d)=>{const q=F.onScreen(e,shot.look,p,l);return !q||q.x<free.left||q.x>free.right||q.y<free.bottom||q.y>free.top?'out of the picture':.22/Math.hypot(d,p.y-e.y)/Math.tan(l.halfAcross)*w/2<PIXELS?'too small':null}));
     }
-    if(LIST&&(row.driver||row.upright||row.side))console.log(`${r.id} ${c.id}/${st.id} p(${row.x},${row.z})${past?' past them':''} [${words??'-'}] seat: ${row.driver??'seen'} | upright: ${row.upright??'seen'} | side: ${row.side??'seen'} | ${pl.state}`);
+    if(LIST&&(row.driver||row.upright||row.side))console.log(`${r.id} ${c.id}/${st.id} p(${row.x},${row.z})${past?' past them':''} [${words??'-'}] seat: ${row.driver??'seen'} | upright: ${row.upright??'seen'} | side: ${row.side??'seen'} | ${row.far} m ${pl.state}`);
   }});
 }
 if(out)fs.writeFileSync(out,JSON.stringify(rows));
