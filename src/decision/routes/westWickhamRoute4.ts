@@ -115,7 +115,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
   start:{x:345.89,z:692.55,headingDeg:30.56},
   // Rose Walk, Glebe Way, Station Road, Beckenham Road, South Eden Park Road, the roundabout, Monks Orchard Road, Wickham
   // Road, High Street, Glebe Way and back into Rose Walk.
-  through:pts([[300,585],[150,549],[102,444],[134,280],[-34,-59],[-307,-361],[-469,-542],[-722,-266],[-827,208],[-700,369],[-286,407],[150,549],[311,584],[360,660],[323,733]]),
+  through:pts([[346,585],[150,549],[102,444],[134,280],[-34,-59],[-307,-361],[-469,-542],[-722,-266],[-827,208],[-700,369],[-286,407],[150,549],[311,584],[360,660],[323,733]]),
   // Pulled in to the kerb on South Eden Park Road (no cars parked along it in the scene: room for the cyclist to pass).
   // And kept left of the splitter island's bollard leaving the Wickham Road roundabout on to High Street (the line
   // passed 1.6 m from it, and the car touched it).
@@ -139,13 +139,13 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(345.89,692.55),
       // (Set going as the car moves off, so it comes along Glebe Way as the car stops at the line.)
       starts:[{actor:'glebe-car',at:p(360.9,666.7),delay:0}],
-      endAt:p(346.2,612.1),
+      endAt:p(345.4,599.5),
       // The end of Rose Walk, Glebe Way to the right, where the orange car comes from, and to the left.
       quiet:[{x:380,z:630,radius:18},{x:420,z:645,radius:28},{x:345,z:612,radius:22}],
       place:{
-        line:{pause:{kind:'stop',at:p(376.3,638.6)},when:{actor:'glebe-car',at:p(421.5,644.6)},frame:{yaw:60,pitch:32},
+        line:{pause:{kind:'stop',at:p(386.3,622.6)},when:{actor:'glebe-car',at:p(421.5,644.6)},frame:{yaw:60,pitch:32},
           state:'At the end of Rose Walk, at the edge of Glebe Way.'},
-        clear:{pause:{kind:'stop',at:p(376.3,638.6)},when:{actor:'glebe-car',at:p(374.8,613.1)},frame:{yaw:20,pitch:32},
+        clear:{pause:{kind:'stop',at:p(386.3,622.6)},when:{actor:'glebe-car',at:p(374.8,613.1)},frame:{yaw:20,pitch:32},
           state:'Still at the end of Rose Walk.'}
       },
       stages:[

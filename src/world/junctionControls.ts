@@ -234,7 +234,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         // it), and straight between.
         const dir=atEnd?1:-1,ringHalf=mainHalf;
         const backAt=(left:number)=>{
-          for(let b=0;b<Math.min(len-6,ring.reach+20);b+=.25){
+          for(let b=0;b<Math.min(len-(told?1:6),ring.reach+20);b+=.25){
             const p=pointAtAlong(road,atEnd?len-b:b),t={x:p.direction.x*dir,z:p.direction.z*dir},q={x:p.x+t.z*left,z:p.z-t.x*left};
             if([...ring.roads].every(r=>sampleRoad(r,q.x,q.z).distance>ringHalf+.3))return b;
           }
@@ -247,7 +247,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
       }
       // (On the last piece, where it is long enough for the line; otherwise on the one before.)
       const short=own<12&&back<own-1;
-      if(back>len-(short?1:6)||whole&&!short&&whole.on.oneway!==piece.oneway)continue;
+      if(back>len-(short||told?1:6)||whole&&!short&&whole.on.oneway!==piece.oneway)continue;
       const onRing=!!ring&&ring.roads.has(main),{edge,span}=piece.oneway&&!onRing&&goesRound(piece,location)?{edge:[],span:mouthLane({road})}
         :edgeOf(location,road,atEnd,len,back,skew,onRing?[...ring.roads]:[main,...main2?[main2]:[]].filter(m=>m!==piece&&m!==whole?.on),onRing?.3:.5,onRing?ring.line:null);
       const on=whole&&!short?whole:null,end2=on?on.onEnd:atEnd;
