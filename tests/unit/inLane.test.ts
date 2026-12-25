@@ -1,7 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Vec2} from '../../src/contracts';
 import {inLane} from '../../src/decision/inLane';
-import {decisionPath,shifted,streetFurniture} from '../../src/decision/plan';
+import {decisionPath,streetFurniture} from '../../src/decision/plan';
+import {shifted} from '../../src/decision/shifts';
 import type {DecisionRoute} from '../../src/decision/route';
 import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
 import {prepareRoundabouts} from '../../src/world/roundabouts';

@@ -112,7 +112,7 @@ const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
 const FULL_LOCK=3;
 /** The second road user waited for at a line comes this long after the first (seconds): time for that one to have gone by. */
 const AFTER_FIRST=5;
-/** A road user started nearer (startNearer): due at its point this long after the car's estimated arrival (pacing
+/** A road user started nearer (setDownAt): due at its point this long after the car's estimated arrival (pacing
  * holds it back if early), and never started nearer than START_LEAD_S of its travel, at most START_LEAD_M metres; the
  * car, more than START_FAR metres off, taken to come at about its cruising speed; no background traffic within
  * NEARER_CLEAR metres of where it is set down. */
