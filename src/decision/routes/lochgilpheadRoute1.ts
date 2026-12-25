@@ -307,7 +307,7 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       place:{
         approach:{pause:{kind:'moving',at:p(-439.4,196.2)},frame:{yaw:0,pitch:22},state:'On the A83, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-467.3,194.4)},when:{actor:'a816-mini-car',at:p(-482.8,158.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-467.3,194.4)},when:{actor:'a816-mini-car',at:p(-481.6,196.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-467.3,194.4)},when:{actor:'a816-mini-car',at:p(-487.7,204.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

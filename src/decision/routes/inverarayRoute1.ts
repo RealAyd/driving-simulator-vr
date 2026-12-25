@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'brae-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(46.4,202.7)},when:{actor:'brae-right-car',at:p(39.6,250.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'brae-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(45.3,211.0)},when:{actor:'brae-right-car',at:p(39.6,250.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Barn Brae.'}},
   'park-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-46.5,210.8)},when:{actor:'park-right-car',at:p(-28.7,162.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Barn Brae, at the edge of Barn Park.'}},
@@ -66,12 +66,12 @@ export const INVERARAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'brae-right-car',at:p(59.8,112.0),delay:0}],
       endAt:p(13.7,217.6),
       quietUntil:p(-43.9,211.4),
-      quiet:[{x:46,z:203,radius:14},{x:40,z:250,radius:22},{x:60,z:112,radius:16},{x:36,z:220,radius:42},{x:0,z:216,radius:42}],
+      quiet:[{x:45,z:211,radius:14},{x:40,z:250,radius:22},{x:60,z:112,radius:16},{x:36,z:220,radius:42},{x:0,z:216,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(49.9,179.0)},frame:{yaw:0,pitch:20},state:'On Main Street South.'},
-        centre:{pause:{kind:'stop',at:p(46.4,202.7)},when:{actor:'brae-right-car',at:p(39.6,250.2)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(45.3,211.0)},when:{actor:'brae-right-car',at:p(39.6,250.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Barn Brae.'},
-        clear:{pause:{kind:'stop',at:p(46.4,202.7)},when:{actor:'brae-right-car',at:p(45.9,181.4)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(45.3,211.0)},when:{actor:'brae-right-car',at:p(44.0,194.7)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

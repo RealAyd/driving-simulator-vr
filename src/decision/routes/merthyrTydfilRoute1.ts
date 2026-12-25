@@ -361,7 +361,7 @@ export const MERTHYR_TYDFIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Pedestrian stepping out',
       where:'the retail park road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-293.6,-522.4),
+      instructAt:p(-312.0,-548.4),
       starts:[{actor:'retail-pedestrian',at:p(-293.6,-522.4),delay:0}],
       endAt:p(-253.1,-432.3),
       quiet:[{x:-267,z:-466,radius:26}],

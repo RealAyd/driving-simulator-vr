@@ -59,7 +59,7 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Ballyboley Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-500.3,140.3),
+      instructAt:p(-519.4,125.1),
       starts:[{actor:'ballyboley-pedestrian',at:p(-500.3,140.3),delay:0}],
       endAt:p(-455.6,222.5),
       quiet:[{x:-459,z:187,radius:26}],

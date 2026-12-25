@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,DEPOT_PEDESTRIAN,KING_LEFT_PEDESTRIAN,KING_PEDESTRIAN,MARKET_RIGHT_CAR,SCOTT_RIGHT_CAR,STEVEN_RIGHT_CAR} from './huntlyRoute1Paths';
 
 /**
- * Huntly, George V Avenue and King Street: eight challenges on a loop from the test centre at the fire station on Depot Road: right on to George V Avenue, right into Steven Road across oncoming traffic, pulling up and moving off, a pedestrian stepping out on Depot Road, left on to Deveron Road, right on to King Street, and a second pedestrian. Chosen from the map and the published evidence (content/packs/huntly/ROUTES.md). Scene huntly-route-1
+ * Huntly, George V Avenue and King Street: eight challenges on a loop from the test centre at the fire station on Depot Road: right on to George V Avenue, right into Steven Road across oncoming traffic, pulling up and moving off, a pedestrian stepping out on Depot Road, left into Deveron Road past someone crossing, right on to King Street, and a second pedestrian. Chosen from the map and the published evidence (content/packs/huntly/ROUTES.md). Scene huntly-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -471,14 +471,14 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'King Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(157.8,-125.9),
-      starts:[{actor:'king-pedestrian',at:p(157.8,-125.9),delay:0}],
-      endAt:p(114.5,-36.9),
-      quiet:[{x:130,z:-70,radius:26}],
+      instructAt:p(150.7,-110.8),
+      starts:[{actor:'king-pedestrian',at:p(150.7,-110.8),delay:0}],
+      endAt:p(106.5,-19.7),
+      quiet:[{x:123,z:-54,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(152.0,-115.4)},when:{actor:'king-pedestrian',at:p(131.8,-69.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(144.9,-98.9)},when:{actor:'king-pedestrian',at:p(123.6,-53.7)},frame:{yaw:0,pitch:28},
           state:'On King Street.'},
-        held:{pause:{kind:'stop',at:p(136.9,-85.0)},when:{actor:'king-pedestrian',at:p(125.4,-72.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(129.4,-69.7)},when:{actor:'king-pedestrian',at:p(119.5,-55.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

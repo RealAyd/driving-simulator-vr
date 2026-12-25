@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,LAUNDRY_PEDESTRIAN,LAUNDRY_RIGHT_CAR,MAIN_RIGHT_CAR,MANSE_RIGHT_CAR,SAVAL_PEDESTRIAN,SAVEL_PEDESTRIAN} from './lairgRoute1Paths';
 
 /**
- * Lairg, Main Street and Saval Road: eight challenges on a loop from the test centre: pulling up and moving off, right into Manse Road across oncoming traffic, two pedestrians on Saval Road, right on to Laundry Road, a pedestrian on Laundry Road, and right on to Main Street. Chosen from the map and the published evidence (content/packs/lairg/ROUTES.md). Scene lairg-route-1
+ * Lairg, Main Street and Saval Road: eight challenges on a loop from the test centre: pulling up and moving off, right into Manse Road across oncoming traffic, two pedestrians on Saval Road, right into Laundry Road across oncoming traffic, a pedestrian on Laundry Road, and right on to Main Street. Chosen from the map and the published evidence (content/packs/lairg/ROUTES.md). Scene lairg-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));

@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'station-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-40.4,-127.0)},when:{actor:'station-left-car',at:p(-25.3,-103.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Station Road, at the edge of Queen Street.'}},
-  'victoria-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-54.4,-575.1)},lights:'red',when:{actor:'victoria-crossing-pedestrian',at:p(-65.1,-619.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'victoria-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-54.4,-575.1)},lights:'red',when:{actor:'victoria-crossing-pedestrian',at:p(-62.6,-619.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Victoria Street, the crossing just ahead.'}},
   'goods-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-44.8,-527.8)},when:{actor:'goods-left-car',at:p(-49.0,-556.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Goods Lane, at the edge of Albert Street.'}}

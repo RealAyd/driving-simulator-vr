@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,DIXTON_PEDESTRIAN,DIXTON_RIGHT_CAR,DIXTON_ROUNDABOUT_CAR,MONNOW_CROSSING_PEDESTRIAN,OSBASTON_RIGHT_CAR,ROCKFIELD_ZEBRA_PEDESTRIAN} from './monmouthRoute1Paths';
 
 /**
- * Monmouth: Dixton Road and Monnow Street: eight challenges on a loop from the test centre: right into Dixton Road across oncoming traffic, pulling up and moving off on Dixton Road, a roundabout on Dixton Road, a mini-roundabout on Dixton Road, a signal crossing on Monnow Street, a zebra crossing on Rockfield Road and turning right on to Osbaston Road. Chosen from the map and the published evidence (content/packs/monmouth/ROUTES.md). Scene monmouth-route-1
+ * Monmouth: Dixton Road and Monnow Street: eight challenges on a loop from the test centre: right into Dixton Road across oncoming traffic, pulling up and moving off on Dixton Road, a roundabout on Dixton Road, someone stepping out on Dixton Road, a signal crossing on Monnow Street, a zebra crossing on Rockfield Road and turning right on to Osbaston Road. Chosen from the map and the published evidence (content/packs/monmouth/ROUTES.md). Scene monmouth-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));

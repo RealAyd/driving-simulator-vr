@@ -257,7 +257,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn left (first exit)',
       where:'Boroughmuir Drive at the roundabout, left on to Blackhall Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-342.1,931.1),
+      instructAt:p(-337.5,901.3),
       starts:[{actor:'blackhall-roundabout-car',at:p(-342.1,931.1),delay:0}],
       endAt:p(-339.5,1055.7),
       quiet:[{x:-385,z:1045,radius:23},{x:-360,z:1012,radius:14}],

@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CARN_RIGHT_CAR,CHURCH_PEDESTRIAN,CYCLIST,OLD_TOWN_PEDESTRIAN,OLD_TOWN_RIGHT_CAR,THOMAS_RIGHT_CAR,WELL_RIGHT_CAR} from './islesOfScillyRoute1Paths';
 
 /**
- * St Mary's, Telegraph Road and Old Town Lane: eight challenges on a loop from the test centre in Hugh Town: right on to Carn Thomas, pulling up and moving off on Telegraph Road, right on to Parting Carn Lane, right into Old Town Lane across oncoming traffic, two pedestrians stepping out, and right into Well Cross across oncoming traffic. Chosen from the map and the published evidence (content/packs/isles-of-scilly/ROUTES.md). Scene isles-of-scilly-route-1
+ * St Mary's, Telegraph Road and Old Town Lane: eight challenges on a loop from the test centre in Hugh Town: right on to Carn Thomas, pulling up and moving off on Telegraph Road, right into Parting Carn Lane across oncoming traffic, right into Old Town Lane across oncoming traffic, two pedestrians stepping out, and right into Well Cross across oncoming traffic. Chosen from the map and the published evidence (content/packs/isles-of-scilly/ROUTES.md). Scene isles-of-scilly-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
