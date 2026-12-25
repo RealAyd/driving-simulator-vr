@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   'bell-bridge-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',when:{actor:'bell-pedestrian',at:p(-42.6,403.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Bell Bridge Road. The crossing\'s lights are red.'}},
+    state:'On Guildford Road. The crossing\'s lights are red.'}},
   // (At the line: the slip's end, where the traffic leaving the roundabout is in view.)
   'pyrcroft-slip':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-44.5,103.9)},when:{actor:'pyrcroft-car',at:p(-29.6,111.2)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the slip, by Pyrcroft Road.'}},
@@ -94,7 +94,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-40,z:406,radius:22},{x:-52,z:426,radius:12},{x:-39,z:385,radius:14},
         {x:-20,z:705,radius:25},{x:-50,z:688,radius:30},{x:-68,z:640,radius:30},{x:-78,z:580,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Bell Bridge Road, the crossing lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Guildford Road, the crossing lights ahead.'},
         line:{pause:{kind:'stop',at:p(-44.7,416.7)},lights:'red',when:{actor:'bell-pedestrian',at:p(-42.6,403.9)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-44.7,416.7)},when:{actor:'bell-pedestrian',at:p(-36.5,407.4)},frame:{yaw:0,pitch:30},
