@@ -56,6 +56,13 @@ describe('road users a question is about',()=>{
       expect(one.t-none.t).toBeGreaterThan(11);
       expect(asked(()=>[car(12,-106,-Math.PI/2,6)]).asked,'nor for ever').toBe(true);
     });
+    it('not with one facing the car out on its half of the road, though it stands (Brentwood 1, Warley Hill: "was clear", with a car out round a cyclist)',()=>{
+      const one=asked(t=>t<none.t+9?[car(1.5,-118,Math.PI,.2)]:[]);
+      expect(one.asked).toBe(true);
+      expect(one.t-none.t).toBeGreaterThan(8.5);
+      // On its own side it holds nothing up.
+      expect(asked(()=>[car(2.9,-118,Math.PI,.2)]).t).toBeLessThan(none.t+.1);
+    });
   });
 
   it('nobody stands in the way of the one the question waits for (Bradford Heaton 1, Scotchman Road: held up all the way, and the car 81 s at its line)',()=>{

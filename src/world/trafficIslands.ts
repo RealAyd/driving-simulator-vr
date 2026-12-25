@@ -5,6 +5,7 @@ import {ringIslands} from './roundaboutIslands';
 import {roundaboutRings} from './roundabouts';
 import {rounds,type Way} from './slivers';
 import {triangulate} from './polygons';
+import {Boxes,type Box} from './spots';
 
 /**
  * Traffic islands: ground with roads close on every side (before a roundabout, between a slip road and the road it leaves, down
@@ -118,6 +119,7 @@ function grounds(location:Location):readonly Ground[]{
   const all:Ground[]=[];
   known.set(location.roads,{count:location.roads.length,all});
   const round=new Set(roundaboutRings(location).flatMap(g=>[...g.roads]));
+  let built:Boxes<Box&{footprint:readonly Vec2[]}>|null=null;
   for(const {line,ways,length,ring,middle} of rounds([...location.roads,...edges(location.roads)],ROUND,PIECES)){
     // (The middle of a crossroads of two dual carriageways is road: slivers.ts.)
     if(middle&&!ways.some(w=>round.has(w.road)))continue;
@@ -128,11 +130,17 @@ function grounds(location:Location):readonly Ground[]{
     const oneway=ways.reduce((n,w)=>n+(w.road.oneway?w.length:0),0)>=length*ONEWAY,within=(p:Vec2)=>p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1&&insidePolygon(p,line);
     // (No lanes of a car park.)
     const island=!ways.some(w=>service(w.road)||!(w.road.pavementWidth>0))&&(oneway||free<=LARGEST_ANY)&&widest(ways)<=(oneway?WIDEST:WIDEST_ANY)
-      &&!location.buildings.some(b=>b.footprint.some(within))&&!location.areas.some(a=>OTHER.has(a.kind)&&a.polygon.filter(within).length>=a.polygon.length/2);
+      &&!(built??=new Boxes(location.buildings.map(b=>({footprint:b.footprint,...boxOf(b.footprint)})))).over({x0,x1,z0,z1}).some(b=>b.footprint.some(within))&&!location.areas.some(a=>OTHER.has(a.kind)&&a.polygon.filter(within).length>=a.polygon.length/2);
     all.push({line,ways,ring,island,part:free<PAVED.under||free/(length/2)<PAVED.narrow?'pavement':'grass'});
   }
   return all;
 }
+
+const boxOf=(ring:readonly Vec2[]):Box=>{
+  let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
+  for(const p of ring){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}
+  return {x0,x1,z0,z1};
+};
 
 /** A dual carriageway goes on past the edge of the area: its halves joined there by a line, to go round what lies between. */
 function edges(roads:readonly Road[]):Road[]{

@@ -342,7 +342,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       where:'The end of Baldinnie Road, right on to Aberdalgie Road',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(197.1,0.3),
-      starts:[{actor:'aberdalgie-car',at:p(197.1,0.3),delay:0}],
+      starts:[{actor:'aberdalgie-car',at:p(149.9,30),delay:0}],
       endAt:p(248.7,-13.1),
       // (And Aberdalgie Road on to Easterhouse Road, kept clear until the car is out on it: with traffic, cars pulling
       // out of the side roads came within touching distance, and a bus held the car at the end for over a minute.)
