@@ -97,6 +97,8 @@ export interface DecisionRunResult extends DecisionResult{
 
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
+/** The fastest it goes with the wheel right over (m/s). */
+const FULL_LOCK=3;
 /** A road user started nearer (startNearer): due at its point this long after the car's estimated arrival (pacing
  * holds it back if early), and never started nearer than START_LEAD_S of its travel, at most START_LEAD_M metres; the
  * car, more than START_FAR metres off, taken to come at about its cruising speed; no background traffic within
@@ -279,7 +281,7 @@ export class DecisionRunner{
   /** `rings`: the car's way round each roundabout on the path (path metres; plan.ts ringWays). */
   constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene,
     rings:ReadonlyArray<{on:number;off:number;left?:number}>=[]){
-    this.assist=new SteeringAssist(path,params);
+    this.assist=new SteeringAssist(path,params,BRAKING);
     for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
     this.leaves=rings.flatMap(r=>r.left===undefined?[]:[{from:r.left,to:r.off}]);
     // A stop at a roundabout's give way line: with the car's nose short of the ring's carriageway in whichever lane
@@ -421,6 +423,8 @@ export class DecisionRunner{
       const k=Math.abs(this.assist.turnBetween(s+d,s+d+6))/6;
       if(k>1e-3)v=lim(v,Math.sqrt(LATERAL/k+2*BRAKING*d),'bend');
     }
+    // (At full lock: no faster until it is round. Faster, the wheels turn it less and it runs wide.)
+    if(Math.abs(steer)>.95)v=lim(v,FULL_LOCK,'bend');
     const stop=this.stopAt();
     if(stop!==null)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,stop-s-.2)),'stop');
     // (Already stopped there, within the 1.2 m a stop counts from: it stays put for the moment. Held a little short by
