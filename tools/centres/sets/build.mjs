@@ -1,9 +1,10 @@
 // Makes a centre's scenario sets by itself: ways round its streets, the scenarios each has room for, a varied eight (or
 // seven), checked against the map and driven; what fails is taken out and another put in, or the set is thrown away.
 //
-//   node tools/centres/sets/build.mjs <centre> [--to 10] [--only 5,7] [--ways 90] [--seed 1] [--out <dir>] [--ban <file>]
+//   node tools/centres/sets/build.mjs <centre> [--to 10] [--only 5,7] [--ways 90] [--seed 1] [--out <dir>] [--ban <file>] [--traffic]
 //
-// Writes <dir>/<centre>-<n>.json (the form of content/sets) and <dir>/<centre>.log.json (what was tried, and why each
+// --traffic: driven with everyday traffic too (three drives, some minutes a try): for a set the full checks found fault with
+// there. Writes <dir>/<centre>-<n>.json (the form of content/sets) and <dir>/<centre>.log.json (what was tried, and why each
 // try failed). The full checks come after (check.mjs). See README.md here.
 import fs from 'node:fs';
 import {dist} from '../draft/lib.mjs';
@@ -15,7 +16,7 @@ import {judgeKit,onTheMap,lines,driven} from './judge.mjs';
 import {num} from './centre.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
 
-const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]};
+const TRAFFIC=process.argv.includes('--traffic'),args=process.argv.slice(2).filter(a=>a!=='--traffic'),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]};
 const TO=+opt('to',10),ONLY=opt('only',null)?.split(',').map(Number),WAYS=+opt('ways',90),SEED=+opt('seed',1),OUT=opt('out','content/sets'),BAN=opt('ban',null),key=args[0];
 const t0=Date.now(),mins=()=>((Date.now()-t0)/60000).toFixed(1),say=(...a)=>console.log(`[${mins()}]`,...a);
 const E=await setEngine(),K=await judgeKit(E);let C=await ready(E,key);
@@ -86,6 +87,7 @@ for(const n of wanted){
       if(!faults.length)faults=lines(K,route,m);
       if(!faults.length)faults=await driven(K,route,'plain');
       if(!faults.length)faults=await driven(K,route,'alone');
+      if(TRAFFIC)for(const how of ['14','skip','4'])if(!faults.length)faults=await driven(K,route,how);
     }catch(e){faults=[{challenge:null,check:'made',text:String(e.message).slice(0,200)}]}
     if(!faults.length){good={set,chosen,W,v,size:best.size,title};break}
     fs.mkdirSync(`${OUT}/failed`,{recursive:true});fs.writeFileSync(`${OUT}/failed/${id}-try${t+1}.json`,pretty(set));

@@ -37,6 +37,8 @@ for(const id of ids){
     // (Who each question is about is in the picture the app shows of it, clear of the panel, on a phone and a computer.)
     const seen=fs.existsSync(tmp('arrivals'))?fs.readFileSync(tmp('arrivals'),'utf8').trim().split('\n').map(x=>JSON.parse(x)):[],lost=seen.flatMap(q=>Object.entries(q.picture??{}).filter(([,v])=>!v.now).map(([screen])=>`${q.challenge}/${q.stage}: not in the picture on a ${screen}`));note('in_picture',seen.length>0&&!lost.length,lost)}
   {const r=node('tools/centres/car_line.mjs',id),l=r.text.split('\n').filter(x=>x.startsWith(`${id} `)).map(x=>x.slice(id.length+1));note('car_line',r.ok&&!l.length&&/1 routes, 0 with something/.test(r.text),l)}
+  // Where the car stands: its front behind the line it is at, or, turning right off a road, level with the side road; never on a crossing.
+  {const r=node('tools/centres/stops.mjs',id,'--list'),l=r.text.split('\n').filter(x=>x.startsWith(id));note('stops',r.ok&&!l.length,l)}
   // Driven.
   {const r=test('decisionDrive.alone',{ALONE:id});note('alone',r.ok,wrong(r.text))}
   {const r=test('decisionDrive.centre',{ROUTES:id});note('drives',r.ok&&/6 passed/.test(r.text),wrong(r.text));fs.writeFileSync(tmp('drives.txt'),r.text)}
