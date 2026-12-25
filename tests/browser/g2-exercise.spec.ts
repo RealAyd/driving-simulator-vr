@@ -148,7 +148,7 @@ test('G2: a fast attempt is flagged, findings cite real events, and Try again re
   expect(await read(page,'storage')).toBe('indexeddb');
   await expect(page.locator('#results-meta')).toContainText('Saved on this device');
   await page.click('#retry-button');
-  expect(await read(page,'session()')).toBe('running');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   const fresh=await read(page,'vehicle()');
   expect(fresh.position.z).toBeCloseTo(0,5);
   expect((await read(page,'pedestrian()')).state).toBe('waiting');

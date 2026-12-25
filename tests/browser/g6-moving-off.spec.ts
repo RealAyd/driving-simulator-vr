@@ -113,6 +113,7 @@ test('G6: pause freezes road users and timing during their approach; restart res
   await page.click('#menu-button');
   await pick(page,'zebra');
   await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   expect(await read(page,'scenario()')).toBe('crossing-restricted-view');
   expect(await read(page,'passers()')).toEqual([]);
   expect(await read(page,'variant()')).toBeNull();
@@ -125,6 +126,7 @@ test('G6: the guided introduction keeps the car parked (Go does nothing) and off
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'moving-off');
   await page.click('#start-intro');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await go(page,true);
   await page.waitForTimeout(1500);
   expect((await read(page,'vehicle()')).speed).toBe(0);
