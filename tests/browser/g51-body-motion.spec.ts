@@ -6,8 +6,8 @@ import {pick} from './home';
 test.setTimeout(300_000);
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 /** The view's angle below level and its roll (degrees), from the camera's forward and up. */
-const view=async(page:Page)=>{
-  const {forward:f,up:u}=await read(page,'camera()') as {forward:number[];up:number[]};
+const view=async(page:Page)=>angles(await read(page,'camera()'));
+const angles=({forward:f,up:u}:{forward:number[];up:number[]})=>{
   return {down:-Math.asin(f[1]!)*180/Math.PI,roll:Math.asin((f[2]!*u[0]!-f[0]!*u[2]!)/Math.hypot(f[0]!,f[2]!))*180/Math.PI};
 };
 
@@ -19,18 +19,9 @@ async function brakeFrom30(page:Page){
   await page.waitForTimeout(1500);
   const steady=await view(page);
   await page.keyboard.down('KeyS');
-  // The furthest the view and the body tip while the brake is held, picture by picture: a slow machine draws few of them.
-  const {braking,body}=await page.evaluate(level=>new Promise<{braking:{down:number;roll:number};body:{pitch:number}}>(done=>{
-    const app=(window as any).__drivingPractice;
-    let braking={down:level,roll:0},body={pitch:0};
-    const look=()=>{
-      const {forward:f,up:u}=app.camera() as {forward:number[];up:number[]},down=-Math.asin(f[1]!)*180/Math.PI,b=app.body();
-      if(Math.abs(down-level)>=Math.abs(braking.down-level))braking={down,roll:Math.asin((f[2]!*u[0]!-f[0]!*u[2]!)/Math.hypot(f[0]!,f[2]!))*180/Math.PI};
-      if(b.pitch>body.pitch)body={pitch:b.pitch};
-      if(app.vehicle().speed>1)requestAnimationFrame(look);else done({braking,body});
-    };
-    look();
-  }),steady.down);
+  // (Taken in the page in the one frame: asked for afterwards, the car may have stopped.)
+  const seen=await (await page.waitForFunction(()=>{const D=(window as any).__drivingPractice;return D.vehicle().speed<7&&{camera:D.camera(),body:D.body()}},null,{timeout:60_000})).jsonValue() as {camera:{forward:number[];up:number[]};body:{pitch:number;roll:number}};
+  const braking=angles(seen.camera),body=seen.body;
   await page.keyboard.up('KeyS');
   return {steady,braking,body};
 }

@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick} from './home';
+import {driving,pick} from './home';
 
 // Phone-sized landscape viewport with touch, like an iPhone 14 Pro Max.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
@@ -65,7 +65,7 @@ test('G5: Brentwood guided route: start at S0, left at mini-roundabout 1, ahead 
   await page.click('#menu-button');
   await pick(page,'zebra');
   await page.click('#start-practice');
-  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
+  await driving(page);
   expect(await read(page,'location()')).toBe('representative-residential-straight');
   expect(await read(page,'passers()')).toEqual([]);
   // Not a mapped street: only the models' credits (CC BY: the learner's car, a Peugeot 208, and the cyclists' bicycle and

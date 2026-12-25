@@ -1,5 +1,6 @@
 import {inViewTogether} from '../actors/inView';
 import {TransformNode,Vector3,type Scene} from '../engine/babylon';
+import {Space} from '@babylonjs/core/Maths/math.axis';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
 import {applyPose} from '../engine/babylonAdapter';
@@ -62,12 +63,16 @@ const ANIMATED_AT_ONCE=13;
 const YIELD=2;
 
 type Clip='Walk'|'Idle'|'LookLeft'|'LookRight';
-interface Slot{model:number;child:boolean;height:number;walk:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null}
+interface Slot{model:number;child:boolean;height:number;walk:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null;
+  /** The bones their head turns by, for a model with no clip of its own for looking; how far it is turned now (radians, to their right), and when that was. */
+  head:TransformNode[];turned:number;at:number}
 
 export interface AnimatedFigure{id:string;height:number;pose:FigurePose;priority:boolean;child:boolean}
 
 /** A walker and all their reach, arms and stride: a ball of this many metres. */
 const FIGURE=1.7;
+/** Looking along the road, the head is turned this far (radians), this fast (radians a second), the neck's share of it and its own. */
+const LOOK=.9,HEAD_TURNS=3.5,HEAD_SHARE=[.35,.65],UP=new Vector3(0,1,0);
 /**
  * Height of a skinned model as drawn: the skeleton's own scale (the armature carries the character's size) is only
  * applied through the skin, so the mesh's unskinned bounds cannot be used.
@@ -108,7 +113,8 @@ export class AnimatedPeople{
         const clips=new Map(copy.animationGroups.map(g=>{g.stop();return [g.name.startsWith(prefix)?g.name.slice(prefix.length):g.name,g] as const}));
         if(k===0)this.modelHeights[model]=measureHeight(inner,clips.get('Idle'));
         node.setEnabled(false);
-        this.slots.push({model,child:model>=containers.length-children,height:this.modelHeights[model]!,walk:walkSpeed(urls[model]!),node,inner,clips,playing:null,owner:null});
+        this.slots.push({model,child:model>=containers.length-children,height:this.modelHeights[model]!,walk:walkSpeed(urls[model]!),node,inner,clips,playing:null,owner:null,
+          head:clips.has('LookLeft')?[]:['Neck','Head'].flatMap(n=>inner.getChildTransformNodes().filter(q=>q.name.endsWith(`-${n}`)).slice(0,1)),turned:0,at:0});
       }
     });
   }
@@ -174,6 +180,10 @@ export class AnimatedPeople{
     const at=f.pose.walking?f.pose.stride/(s.walk*scale):t+(hash(f.id)%97)/10;
     const loop=((at%length)+length)%length;
     g.goToFrame(g.from+(g.to-g.from)*loop/length);
+    // (Most models have no clip for looking along the road, and stood staring ahead: their head is turned, over a moment.)
+    const want=f.pose.look==='right'?LOOK:f.pose.look==='left'?-LOOK:0,dt=Math.max(0,Math.min(.1,t-s.at)),step=want-s.turned;
+    s.at=t;s.turned+=Math.sign(step)*Math.min(Math.abs(step),HEAD_TURNS*dt);
+    if(s.turned)for(const [i,bone] of s.head.entries()){bone.parent?.computeWorldMatrix(true);bone.rotate(UP,-s.turned*HEAD_SHARE[i]!,Space.WORLD);bone.computeWorldMatrix(true)}
   }
 
   /**

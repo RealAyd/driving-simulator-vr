@@ -64,7 +64,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(689.13,230.94),to:p(718.44,236.95),left:.5}],
   actors:[
     // Along the Grange Way footway across the mouth of the way out, from the left.
-    {id:'leave-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',path:pts([[554.6,-861.7],[554.9,-828]])},
+    {id:'leave-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.4,kind:'pedestrian',path:pts([[554.6,-861.7],[554.9,-828]])},
     {id:'heath-car',name:'green car',colour:'#15803d',speed:9,path:pts(HEATH_CAR)},
     // Behind the car along Fingringhoe Road, to its pull-up, out round it and on.
     {id:'pass-car',name:'grey car',colour:'#555b63',speed:11,yields:true,path:pts(PASS_CAR)},

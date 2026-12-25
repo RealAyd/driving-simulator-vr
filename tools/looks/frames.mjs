@@ -17,12 +17,12 @@ if(!ids.length){console.log('node tools/looks/frames.mjs <route ids|all> [--part
 const E=await engine(),L=E.L;
 const {ALL_ROUTES}=await L('/src/decision/routes/index.ts'),F=await L('/src/decision/framing.ts'),{DecisionRunner}=await L('/src/decision/runner.ts'),{ringWays,routeParking}=await L('/src/decision/plan.ts');
 const {LEARNER_CAR}=await L('/src/vehicle/kinematics.ts'),{PassingVehicle}=await L('/src/actors/passingVehicle.ts'),{ownWays}=await L('/src/actors/ownWays.ts'),{withStops}=await L('/src/decision/stopLines.ts'),{actorDefs}=await L('/src/decision/actors.ts');
-const {TrafficSignals}=E,{planSignalPoles}=await L('/src/world/signalLights.ts'),{surfaceAt,insidePolygon}=await L('/src/world/roadGeometry.ts'),{layoutCrowd,personPose}=await L('/src/world/crowd.ts');
+const {TrafficSignals}=E,{polesOf}=await L('/src/world/lightView.ts'),{surfaceAt,insidePolygon}=await L('/src/world/roadGeometry.ts'),{layoutCrowd,personPose}=await L('/src/world/crowd.ts');
 const rows=[],kept=[],near=(list,p,far)=>list.reduce((b,t)=>{const d=Math.hypot(t.x-p.x,t.z-p.z);return d<far&&(!b||d<b.d)?{t,d}:b},null)?.t??null;
 for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1)){
   const S=await E.loadScene(written),P=S.place,path=E.decisionPath(P,written,S.keepClear);if(!path)continue;
   const r=withStops(P,written,path); // (Stood at its lines, as the app has it.)
-  const stops=new TrafficSignals(P).stops,plan=planSignalPoles(stops,(x,z)=>surfaceAt(P,x,z)?.kind==='carriageway'),poles=[...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>{const front=s=>({x:-Math.sin(s.heading),z:Math.cos(s.heading)});return {id:`signal-${p.on===undefined?'light':'secondary'}-${p.stop.id}`,x:p.x,z:p.z,faces:[front(p.stop),...plan.secondaries.filter(q=>q.on&&q.on===p.stop&&p.on===undefined).map(q=>front(q.stop))]}});
+  const stops=new TrafficSignals(P).stops,plan=polesOf(P),poles=[...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>{const front=s=>({x:-Math.sin(s.heading),z:Math.cos(s.heading)});return {id:`signal-${p.on===undefined?'light':'secondary'}-${p.stop.id}`,x:p.x,z:p.z,faces:[front(p.stop),...plan.secondaries.filter(q=>q.on&&q.on===p.stop&&p.on===undefined).map(q=>front(q.stop))]}});
   const learner=()=>({pose:{position:{x:0,y:0,z:0},heading:0},halfWidth:.9,halfLength:2.15,speed:0}),actors=new Map(ownWays(P,actorDefs(r)).map(d=>[d.id,new PassingVehicle(d,learner)]));
   for(const a of actors.values())a.goneAtEnd=!r.actors.find(x=>x.id===a.id)?.parks;
   let car={x:0,z:0,heading:0,speed:0,steerAngle:0};

@@ -408,7 +408,8 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Highroad Well Lane at the Stretchgate Lane mini-roundabout, the second exit, right on to Stretchgate Lane',
       instruction:'At the mini-roundabout, take the second exit, please.',
       instructAt:p(-325.0,173.3),
-      starts:[{actor:'stretchgate-mini-car',at:p(-325.0,173.3),delay:0}],
+      // (Not sooner: it came to its place long before the car, and stood there in the road.)
+      starts:[{actor:'stretchgate-mini-car',at:p(-283,121),delay:0}],
       endAt:p(-220.8,92.6),
       quiet:[{x:-256,z:89,radius:16},{x:-275,z:109,radius:14}],
       place:{
