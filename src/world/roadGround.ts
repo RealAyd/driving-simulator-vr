@@ -1,6 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {kerbCorners,type KerbCorner} from './kerbCorners';
 import {closedEnds,openMouths} from './roadEnds';
+import {kerbCorners,type KerbCorner} from './kerbCorners';
 import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth,roundMini} from './roadGeometry';
 
 /**
