@@ -595,9 +595,9 @@ export class DecisionRunner{
   private readonly standAt=new Map<string,{x:number;z:number}>();
 
   /** How long the car has stood held by everyday traffic (seconds), whoever holds it and backing up and rolling on and all,
-   * until it is STOOD_BY metres from where it first stood; and what has been done about it since. */
+   * until it is STOOD_BY metres on from where it first stood (path metres); and what has been done about it since. */
   private standFor=0;
-  private stoodAt:Vec2|null=null;
+  private stoodAt:number|null=null;
   private backs=0;
   /** Seconds held by one standing for the car, whichever, just now. */
   private faceToFace=0;
@@ -610,8 +610,9 @@ export class DecisionRunner{
    * a while, began the count again and the car stood there for minutes: Oban 1, Lynn Road).
    */
   private lastResorts():void{
-    const car=this.scene.car(),at=this.stoodAt,traffic=this.scene.traffic?.()??[],find=(id:string|undefined)=>traffic.find(q=>q.id===id);
-    if(!at||Math.hypot(car.x-at.x,car.z-at.z)>STOOD_BY){this.stoodAt={x:car.x,z:car.z};this.moved()}
+    const car=this.scene.car(),s=this.carS(),traffic=this.scene.traffic?.()??[],find=(id:string|undefined)=>traffic.find(q=>q.id===id);
+    // (On its way: having backed to make room, it is no further on.)
+    if(this.stoodAt===null||s>this.stoodAt+STOOD_BY){this.stoodAt=s;this.moved()}
     const held=/^(?:traffic|narrow|junction busy) \(?([^\s)]+)\)?$/.exec(this.heldBy)?.[1]??'';
     if(!held&&this.backTo===null||car.speed>1)return;
     // (Queued at red lights: they change in time.)

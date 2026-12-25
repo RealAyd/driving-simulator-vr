@@ -1884,7 +1884,7 @@ export class Traffic implements SimModule{
         // (That one waits its turn at a narrow place for those coming this way: this one goes. And one ahead in the same
         // queue, backed for as it backed itself, and done with that: it is followed again.)
         const theirs=this.drivers.find(o=>o.car.id===y.for),along0=Math.cos((them??car).pose.heading-car.pose.heading);
-        if(theirs&&(along0<-.5&&theirs.car.speed<.3&&/^waiting for (?!learner|queue)/.test(theirs.why??'')||along0>.7&&!theirs.backing&&!theirs.yieldTo))d.yieldTo=undefined;
+        if(theirs&&(along0<-.5&&theirs.car.speed<.3&&(theirs.turn?.room??Infinity)<4&&!['learner','queue'].includes(theirs.turn!.who)||along0>.7&&!theirs.backing&&!theirs.yieldTo))d.yieldTo=undefined;
         else if(y.from&&them&&y.waited<TANGLE_WAIT&&Math.hypot(them.pose.position.x-y.from.x,them.pose.position.z-y.from.z)<TANGLE_OUT){target=0;why=`letting ${y.for} by`}
         else if(y.from||!them||!this.inWay(d,them.pose.position,40)||y.waited>40||learnerWaiting||heldUp||onAgain)d.yieldTo=undefined;
         // Still in its way (it stands close, not getting by): back up further, for more room.
@@ -2135,7 +2135,8 @@ export class Traffic implements SimModule{
    * one with nobody close behind it; of two such, the one further from the learner. */
   private untangle(d:Driver,learner:{pose:Pose}):void{
     const o=this.drivers.find(x=>x.car.id===d.why!.split(' ').at(-1));
-    if(!o||!o.car.visible||o.car.speed>.3||o.backing||o.yieldTo||d.yieldTo||o.dwell>0)return;
+    // (Not one waiting its turn at a narrow place: it stands for that, not for the other.)
+    if((d.turn?.room??Infinity)<4||!o||!o.car.visible||o.car.speed>.3||o.backing||o.yieldTo||d.yieldTo||o.dwell>0)return;
     const far=(x:Driver)=>Math.hypot(x.car.pose.position.x-learner.pose.position.x,x.car.pose.position.z-learner.pose.position.z);
     const free=(x:Driver)=>{
       // (2: nothing behind it; 1: others, which back too; 0: the learner, who does not.)
