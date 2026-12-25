@@ -12,6 +12,7 @@ import {underDeck} from './roadBridges';
 import {dressYards} from './yards';
 import {linesAlong} from './junctionControls';
 import {distanceToOutline} from './polygons';
+import {paintOf} from './roadPaint';
 import {Spots} from './spots';
 import {knownDisplay,shopWindows,type ShopWindow} from '../assets/ukShopfronts';
 import {planChurch,type ChurchPlan} from './churches';
@@ -681,6 +682,8 @@ function parkAtKerbs(location:Location,out:StreetLayout):void{
     return {road,box:{x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m}};
   });
   const lines=linesAlong(location),lamps=new Spots(4,out.lamps);
+  // (No car stands on the zigzags at a crossing or outside a school.)
+  const zigzags=new Spots(4,paintOf(location).markings.flatMap(m=>m.kind==='zigzag'||m.kind==='school'?m.strokes.flatMap(({a,b})=>[a,b]):[]));
   for(const road of location.roads){
     if(road.oneway||road.lanes.count<2||road.markings.centre!=='none'||road.pavementWidth<=0)continue;
     const half=roadHalfWidth(road);
@@ -724,7 +727,7 @@ function parkAtKerbs(location:Location,out:StreetLayout):void{
         // (Nor at traffic lights: their line, and where people cross beyond it, are not always a crossing of the place's own.)
         if(location.signals.some(g=>g.stops.some(q=>q.roadId===road.id&&Math.abs(q.along-along)<14)))continue;
         if(out.town?.busStops.some(b=>Math.hypot(b.x-c.x,b.z-c.z)<22))continue;
-        if(lamps.near(c,size.length/2+.3))continue;
+        if(lamps.near(c,size.length/2+.3)||zigzags.near(c,size.length/2+.5))continue;
         if(Math.hypot(c.x-sp.x,c.z-sp.z)<30)continue;
         if(location.blocks.some(b=>Math.hypot(b.position.x-c.x,b.position.z-c.z)<12))continue;
         // Not overlapping another parked car (one on a crossing street's kerb, at a corner).

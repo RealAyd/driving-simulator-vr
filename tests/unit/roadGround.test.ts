@@ -250,7 +250,7 @@ describe('markings at junctions',()=>{
   it('a zebra\'s zigzags end before the line where its road gives way (Rhydypenau)',async()=>{
     const l=await place('cardiff-llanishen-route-2'),mouths=junctionMouths(l),zebra=l.crossings.find(c=>c.id==='zebra-8810214244')!;
     const mouth=mouths.find(m=>m.road.id===zebra.roadId&&!m.atEnd)!;
-    const marks=[-1,1].flatMap(side=>zigzagMarks(l,zebra,side,mouths));
+    const marks=([-1,1] as const).flatMap(side=>zigzagMarks(l,zebra,side,mouths));
     expect(marks.length).toBeGreaterThan(9);
     for(const p of marks.flatMap(m=>[m.a,m.b]))expect((mouth.lineAlong-sampleRoad(mouth.road,p.x,p.z).along)*mouth.dir).toBeGreaterThan(.9);
   });

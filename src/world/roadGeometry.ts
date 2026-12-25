@@ -253,11 +253,11 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
 export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'
   &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>surfaceAt(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room)?.kind!=='carriageway');
 
-/** True when (x, z) is on any carriageway or junction other than `exceptRoadId`. */
-export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoadId:string,margin=0):boolean{
+/** True when (x, z) is on any junction, or the carriageway of any road but `except` (its id, or several). */
+export function onOtherCarriageway(location:Location,x:number,z:number,except:string|readonly string[],margin=0):boolean{
   for(const junction of location.junctions)
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+margin)return true;
-  return (margin<=2?roadsAt(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
+  return (margin<=2?roadsAt(location.roads,x,z):location.roads).some(road=>(typeof except==='string'?road.id!==except:!except.includes(road.id))&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
 }
 
 /**

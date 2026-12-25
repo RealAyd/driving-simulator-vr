@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {junctionMouths,mouthLane,mouthLine,mouthPoint} from '../world/junctionControls';
+import {junctionMouths,mouthLane,mouthLine,mouthPoint,zigzagsOf} from '../world/junctionControls';
 import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
 import {withStepsOff} from './onFootAt';
 import {ringWays} from './plan';
@@ -80,7 +80,7 @@ export function roadLines(place:Location):RoadLine[]{
       const at=c.along-way*(c.width/2+c.giveWayOffset),p=pointAtAlong(road,at);
       // (The line of its lights comes first: that is the one.)
       if(c.line===false&&lights.some(l=>{const q=short(l,p);return (l.dir.x*p.direction.x+l.dir.z*p.direction.z)*way>.8&&q.short<=1&&q.short>-LINE_BEFORE&&Math.abs(q.left)<3}))continue;
-      put(`${c.id}-${way}`,c.kind==='signal'?'crossing':'zebra',road,at,way,edge,{walk:{from,to:from+c.width,zigzag:c.kind==='signal'?0:c.zigzagMarks*2+.3}});
+      put(`${c.id}-${way}`,c.kind==='signal'?'crossing':'zebra',road,at,way,edge,{walk:{from,to:from+c.width,zigzag:zigzagsOf(place,c)*2+.3}});
     }
   }
   for(const j of place.junctions)for(const w of waysIn(place,j)){
