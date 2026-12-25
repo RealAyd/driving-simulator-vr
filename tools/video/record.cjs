@@ -235,7 +235,7 @@ function cut(c,folder,seconds,from,moving=seconds){
   const file=join(out,`${c.name}-${seconds}s.mp4`),wav=join(folder,'sound.wav'),sound=existsSync(wav)&&c.sound!==false;
   const r=spawnSync(process.env.FFMPEG??'ffmpeg',['-y','-loglevel','error','-framerate',String(FPS),'-start_number',String(Math.round(from*FPS)),'-t',String(moving),'-i',join(folder,'%05d.jpg'),
     ...(sound?['-ss',String(from),'-i',wav]:[]),'-t',String(seconds),
-    '-vf',`${moving<seconds?'tpad=stop=-1:stop_mode=clone,':''}scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p`,'-c:v','libx264','-preset','slow','-crf','18','-maxrate','9M','-bufsize','9M',
+    '-vf',`${moving<seconds?'tpad=stop=-1:stop_mode=clone,':''}scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p`,'-c:v','libx264','-preset','slow','-crf','22','-maxrate','6M','-bufsize','6M',
     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',
     ...(sound?['-c:a','aac','-b:a','192k','-af',`afade=t=in:d=0.15,afade=t=out:st=${seconds-.3}:d=0.3`]:[]),'-movflags','+faststart',file],{encoding:'utf8'});
   if(r.status!==0)throw new Error(`ffmpeg: ${String(r.stderr??r.error).slice(0,400)}`);
