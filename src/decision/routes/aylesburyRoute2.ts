@@ -403,7 +403,7 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(72.8,737.8),
       // (Set going as the car comes down Oxford Road, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'oxford-car',at:p(72.8,737.8),delay:0}],
+      starts:[{actor:'oxford-car',at:p(131.6,699.3),delay:0}],
       endAt:p(-12.5,783.1),
       // The entry, the roundabout's north and east sides, where the black car comes round from Coldharbour Way, that way
       // in, and Oxford Road south-west, where it goes.
