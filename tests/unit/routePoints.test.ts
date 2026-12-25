@@ -40,4 +40,9 @@ describe('placeRoutePoints',()=>{
     const at=placeRoutePoints({challenges:[c]} as never,path);
     expect(at.get(c.endAt)).toBeCloseTo(203.6+50,0);
   });
+  // (Bromley 1, Burnt Ash Lane: the car drove on from the kerb, and was asked about moving off at the end of the route.)
+  it('ends where the car pulls up, not the next time it comes by, where the end is written a metre short of the stop',()=>{
+    const c=challenge({x:20,z:0},{x:101,z:0},{x:100,z:1.7});
+    expect(placeRoutePoints({challenges:[c]} as never,path).get(c.endAt)).toBeCloseTo(100,0);
+  });
 });
