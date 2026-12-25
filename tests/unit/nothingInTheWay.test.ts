@@ -31,6 +31,18 @@ describe('nothing solid stands in the road or across a pavement',()=>{
     expect(near.length).toBeGreaterThan(0);
     expect(near.flatMap(s=>along(s.a,s.b)).filter(p=>surfaceAt(l,p.x,p.z)?.kind==='carriageway')).toEqual([]);
   },60_000);
+
+  it('no part of a container is on a road (Hinckley, by the mini-roundabout)',async()=>{
+    const {l,layout}=await laidOut('hinckley'),boxes=layout.colliders.filter(c=>c.id.startsWith('container-'));
+    expect(boxes.length).toBeGreaterThan(0);
+    for(const {position:c,headingDeg,size} of boxes){
+      const h=headingDeg*Math.PI/180;
+      for(const a of [-1,-.5,0,.5,1])for(const b of [-1,0,1]){
+        const f=a*size.depth/2,r=b*size.width/2;
+        expect(surfaceAt(l,c.x+Math.sin(h)*f+Math.cos(h)*r,c.z-Math.cos(h)*f+Math.sin(h)*r)?.kind).not.toBe('carriageway');
+      }
+    }
+  },60_000);
 });
 
 it('a road whose last point the map has twice still has a way on past its end (Hereford, Grandstand Road)',async()=>{

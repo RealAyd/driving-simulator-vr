@@ -540,6 +540,11 @@ export function rollerDoors(length:number,height:number):{at:number[];wide:numbe
  * nose in to a works building between its doors, and a container in a large yard. At most CARS_A_SQUARE in each square
  * of SQUARE metres, none further from a road than SEEN; so many of a hundred spaces are taken. */
 const SQUARE=100,CARS_A_SQUARE=22,SEEN=60,TAKEN={parking:55,yard:34},EDGE=3.4,LARGE_YARD=1200,CONTAINER={length:6.06,width:2.44,back:14};
+/** Whether any of a container there (its middle, and the way it lies) is on a carriageway: all over it, not its middle line only. */
+const onCarriageway=(location:Location,c:Vec2,u:Vec2):boolean=>[-1,-.5,0,.5,1].some(a=>[-1,0,1].some(b=>{
+  const along=a*CONTAINER.length/2,across=b*CONTAINER.width/2;
+  return surfaceAt(location,c.x+u.x*along-u.z*across,c.z+u.z*along+u.x*across)?.kind==='carriageway';
+}));
 function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,kept:(p:Vec2)=>boolean):void{
   const roads=location.roads.map(road=>{
     const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),m=SEEN+roadHalfWidth(road);
@@ -565,7 +570,7 @@ function fillCarParks(location:Location,out:StreetLayout,inBuilding:(p:Vec2,marg
         // A container lies along three spaces in a row.
         // (Well back from the road: beside it, one fills the view from behind the car.)
         const at=bays.findIndex((b,i)=>b.next&&bays[i+1]?.next&&hash(`box-${b.x.toFixed(1)},${b.z.toFixed(1)}`)%5===0&&seen(bays[i+1]!,CONTAINER.back)),mid=bays[at+1];
-        if(at>=0&&mid&&!near(mid,location.items,4)&&![-2.8,0,2.8].some(k=>surfaceAt(location,mid.x+mid.row.x*k,mid.z+mid.row.z*k)?.kind==='carriageway')){
+        if(at>=0&&mid&&!near(mid,location.items,4)&&!onCarriageway(location,mid,mid.row)){
           const heading=headingFromDirection(mid.row);
           out.items.push({kind:'container',x:mid.x,z:mid.z,y:-.02,heading});
           out.colliders.push({id:`container-${out.items.length}`,kind:'building',position:{x:mid.x,z:mid.z},headingDeg:heading*180/Math.PI,size:{width:CONTAINER.width,depth:CONTAINER.length,height:2.6},occludes:true,shape:'box'});
