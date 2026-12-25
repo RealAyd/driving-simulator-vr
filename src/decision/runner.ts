@@ -173,6 +173,9 @@ const NOT_ASKED=15;
 const PAST_OWN_LIGHTS=15;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
+/** Everyday traffic this near the way of the road user a question waits for (metres) is on it, up to this far past its point
+ * (metres); looked for once in this many steps. */
+const WAY_BESIDE=2.6,WAY_PAST=6,WAY_EVERY=15;
 /** The longest the car is to stand held by background traffic (seconds): near it, the one just ahead turns off. */
 export const JAM_AFTER=45;
 /** Driving back to the centre: lights this far ahead (metres) are held green for the car. */
@@ -699,6 +702,31 @@ export class DecisionRunner{
     }
   }
 
+  /**
+   * The way of the road user the next question waits for, from where it is to its point, is its own: everyday traffic on it ahead of
+   * it is taken off where the learner does not see it, and goes on out of it where they do. Behind one that stood, or crept, it
+   * came late or never, the learner's car standing at its line for it (Bradford Heaton 1: 81 s; Rotherham 1: 108 s).
+   */
+  private clearWay():void{
+    if(this.wayAge++%WAY_EVERY)return;
+    const c=this.ending||this.released?undefined:this.route.challenges[this.challenge],next=this.route.challenges[this.challenge+(c?1:0)];
+    const places=[c?.place[this.stage],...(c?c.stages.slice(c.stages.findIndex(x=>x.id===this.stage)+1).map(x=>c.place[x.id]):[]),next&&this.inHand().includes(next)?next.place[next.stages[0]!.id]:undefined];
+    for(const place of places){
+      const id=place?.when?.actor,x=id?this.scene.actor(id):undefined,def=this.route.actors.find(a=>a.id===id);
+      if(!place||!x?.started||x.present===false||!def||def.kind==='pedestrian')continue;
+      const to=this.mark(place)+WAY_PAST;
+      if(x.travelled>=to)continue;
+      for(const q of this.scene.traffic?.()??[]){
+        if(this.sentOff.has(q.id))continue;
+        if(!samples(x.path,x.travelled+3,to).some(p=>Math.hypot(p.x-q.x,p.z-q.z)<WAY_BESIDE))continue;
+        this.sentOff.add(q.id);this.scene.retire?.(q.id);
+      }
+    }
+  }
+  private wayAge=0;
+  /** Everyday traffic sent off the way of a road user already: once each, so that none goes in view. */
+  private readonly sentOff=new Set<string>();
+
   /** Whoever holds the one that holds this one, and so on: the head of a jam. (Two or more in a ring: the last of them.) */
   private headOf(id:string):string{
     const traffic=this.scene.traffic?.()??[],met=new Set([id]);
@@ -727,6 +755,7 @@ export class DecisionRunner{
       else this.standing.set(q.id,(this.standing.get(q.id)??0)+1/60);
     }
     this.lastResorts();
+    this.clearWay();
     // A background road user stood a while blocked by, face to face with, or waiting to cross one of the route's own
     // (each waiting for the other, as on a narrow road or across a junction): it turns off, so the moment depicted still
     // comes.
