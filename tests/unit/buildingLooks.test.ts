@@ -549,6 +549,16 @@ describe('petrol stations',()=>{
     const corner=drawn(place([{id:'shop',use:'shop',levels:1,height:4,footprint:box(10,24,-20,-8)}]))[0]!;
     expect(corner.walls.filter(w=>w.shopfront).map(w=>Math.round(w.out.z))).toEqual([1]);
   });
+  it('its shop looks at the pumps when a house is joined to it, and when the station is mapped inside the shop',()=>{
+    const outs=(l:ReturnType<typeof place>)=>drawn(l).find(t=>t.id==='shop')!.walls.filter(w=>w.shopfront).map(w=>[Math.round(w.out.x),Math.round(w.out.z)]);
+    const shop:Rough={id:'shop',use:'shop',footprint:box(10,24,-20,-8)},house:Rough={id:'house',footprint:box(24,34,-20,-8)};
+    expect(outs(place([shop,house],station({x:17,z:-30})))).toEqual([[0,-1]]);
+    // (Not through the house.)
+    expect(outs(place([shop,house],station({x:44,z:-14})))).toEqual([[0,1]]);
+    // (In the shop: its canopy is drawn beside it, and there it looks.)
+    const l=place([shop],station({x:17,z:-14})),c=layoutSignage(l,layoutTownscape(l)!).canopies[0]!,[[x,z]]=outs(l) as [[number,number]];
+    expect((c.x-17)*x+(c.z+14)*z).toBeGreaterThan(5);
+  });
   it('its shop is low though a small part of it is mapped by itself',()=>{
     const l=place([{id:'shop',use:'shop',levels:2,height:6.6,footprint:box(10,24,-28,-16)},{id:'part',use:'shop',levels:2,height:6.6,footprint:box(24,29,-26,-18)}],station({x:0,z:-15}));
     expect(drawn(l).map(t=>[t.levels,t.height])).toEqual([[1,4.2],[1,4.2]]);

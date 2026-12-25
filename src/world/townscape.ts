@@ -8,6 +8,7 @@ import {areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidth
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
 import {THICKNESS,gardenSteps,type HomeFront} from './frontGardens';
+import {canopyPlaces} from './fuelStations';
 import {underDeck} from './roadBridges';
 import {yardSteps} from './yards';
 import {linesAlong} from './junctionControls';
@@ -112,7 +113,7 @@ const SHOP_GAP=30,STORE_GAP=100,STORE_AREA=450,STORE_HEIGHT=7.2,STORE_TALLEST=10
  * map gives no height, some streets are two storeys and some three, with an odd one out here and there. */
 const SHOP_HOUSE=260;
 /** The shop at a petrol station: one with this much room round it, this near the pumps (metres), and how high it is. */
-const FORECOURT={room:1,near:25,height:4.2};
+const FORECOURT={room:1,near:25,height:4.2,shop:1000};
 /** A bell tower stands beside its church when it is this near (metres): the church has none of its own. */
 const BESIDE=14;
 /** A tree's trunk is at least this far from where a route's own people walk (metres). */
@@ -207,7 +208,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     const p=r.centreline[i]!,m=roadHalfWidth(r)+CORNER;
     return {x0:Math.min(p.x,q.x)-m,x1:Math.max(p.x,q.x)+m,z0:Math.min(p.z,q.z)-m,z1:Math.max(p.z,q.z)+m};
   })),...location.junctions.map(({position:p,radius:r})=>({x0:p.x-r,x1:p.x+r,z0:p.z-r,z1:p.z+r}))],25);
-  const fronts:HomeFront[]=[],forecourt=forecourtShops(location);
+  const fronts:HomeFront[]=[],forecourt=forecourtShops(location),byPumps=shopsByPumps(location),walled=byPumps.size?nearBuildings(location.buildings):null;
   const besideTower=(ring:readonly Vec2[])=>location.buildings.some(o=>o.use==='structure'&&areaOf(o.footprint)<130&&Math.abs(o.footprint[0]!.x-ring[0]!.x)<120&&Math.abs(o.footprint[0]!.z-ring[0]!.z)<120&&o.footprint.some(p=>distanceToOutline(p,ring)<BESIDE));
   for(const b of location.buildings){
     yield;
@@ -262,11 +263,15 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       if(walls.length&&worth(k)>-Infinity){if(large){walls[k]!.front=true;if(isBlock(b))entrance=true;else store=true}else walls[k]!.shopfront=true}
     }
     // A petrol station's shop looks at its pumps: that is where its customers come from, whichever way the road is.
-    const pumps=forecourt.get(b);
-    if(pumps&&!store&&!entrance){
-      const toPumps=(w:TownWall)=>{const m={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2},d=Math.hypot(pumps.x-m.x,pumps.z-m.z)||1;return wallLength(w)<2.5?-1:((pumps.x-m.x)*w.out.x+(pumps.z-m.z)*w.out.z)/d};
+    const pumps=byPumps.get(b);
+    if(pumps&&walled&&!entrance){
+      const toPumps=(w:TownWall)=>{
+        const m={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2},d=Math.hypot(pumps.x-m.x,pumps.z-m.z)||1;
+        // (Not a side another building stands against.)
+        return wallLength(w)<2.5||walled({x:m.x+w.out.x*.8,z:m.z+w.out.z*.8},0)?-1:((pumps.x-m.x)*w.out.x+(pumps.z-m.z)*w.out.z)/d;
+      };
       const at=walls.reduce((a,w)=>toPumps(w)>toPumps(a)?w:a,walls[0]!);
-      if(at&&toPumps(at)>.35){for(const w of walls)w.shopfront=false;at.shopfront=true}
+      if(at&&toPumps(at)>.35)for(const w of walls)if(store)w.front=w===at;else w.shopfront=w===at;
     }
     // Offices, a school, a hall (the test centre itself is one): the way in is on the widest wall near a road, else the widest.
     if(hasWayIn(b)&&walls.length){
@@ -565,10 +570,9 @@ function dressWindows(buildings:readonly TownBuilding[],mapped:ReadonlyMap<strin
   }
 }
 
-/** Each petrol station's own shop: the nearest to its pumps, standing by itself, unless the map says how many storeys it has; and where
- * those pumps are. */
-function forecourtShops({furniture,buildings}:Location):Map<Building,Vec2>{
-  const out=new Map<Building,Vec2>();
+/** Each petrol station's own shop: the nearest to its pumps, standing by itself, unless the map says how many storeys it has. */
+function forecourtShops({furniture,buildings}:Location):Set<Building>{
+  const out=new Set<Building>();
   for(const f of furniture){
     if(f.kind!=='fuel-station')continue;
     const reach=(b:Building)=>insidePolygon(f.position,b.footprint)?0:distanceToOutline(f.position,b.footprint);
@@ -581,7 +585,26 @@ function forecourtShops({furniture,buildings}:Location):Map<Building,Vec2>{
     const part=(b:Building)=>b.use==='shop'&&!b.name&&b.heightSource!=='map-levels'&&areaOf(b.footprint)<areaOf(s.footprint)*.35;
     const joined=round.filter(b=>b!==s&&(b.footprint.some(p=>insidePolygon(p,s.footprint)||distanceToOutline(p,s.footprint)<FORECOURT.room)||s.footprint.some(p=>insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<FORECOURT.room)));
     if(!joined.every(part))continue;
-    for(const b of [s,...joined])out.set(b,f.position);
+    for(const b of [s,...joined])out.add(b);
+  }
+  return out;
+}
+
+/** The shop nearest each petrol station's pumps, whatever it is joined to, and where those pumps are (under the canopy as it is drawn: some
+ * stations are mapped in the middle of the shop). */
+function shopsByPumps(location:Location):Map<Building,Vec2>{
+  const out=new Map<Building,Vec2>();
+  if(!location.furniture.some(f=>f.kind==='fuel-station'))return out;
+  const canopy=canopyPlaces(location,location.buildings);
+  for(const f of location.furniture){
+    if(f.kind!=='fuel-station')continue;
+    let shop:Building|null=null,near:number=FORECOURT.near;
+    for(const b of location.buildings){
+      if(b.use!=='shop'||!b.footprint.some(p=>Math.abs(p.x-f.position.x)<130&&Math.abs(p.z-f.position.z)<130)||areaOf(b.footprint)>FORECOURT.shop)continue;
+      const d=insidePolygon(f.position,b.footprint)?0:distanceToOutline(f.position,b.footprint);
+      if(d<=near){near=d;shop=b}
+    }
+    if(shop){const at=canopy(f);out.set(shop,at?{x:at.x,z:at.z}:f.position)}
   }
   return out;
 }
