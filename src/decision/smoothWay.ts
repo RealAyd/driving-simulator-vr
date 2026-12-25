@@ -1,5 +1,6 @@
 import {forwardFromHeading,rightFromHeading,type Location,type Vec2} from '../contracts';
 import {Line,bend,fitting,withBollards,type Standing} from '../test/drivable';
+import {surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {placeRoutePoints} from './routePoints';
 import type {DecisionRoute} from './route';
@@ -23,6 +24,9 @@ const ENDS=[5,7,9,12,15,18];
 const LESS=.3;
 /** Kept from something parked, from a bollard and from a post (metres; or as much as the way kept, where that is less). */
 const PARKED=.5,BOLLARD=.46,POST=.34;
+/** Turning more than this over 4 m (radians, 30 degrees) the car cuts the corner by up to a metre: this much road on the inside of
+ * the way there, or as much as it had (metres). */
+const SHARP=.524,INSIDE=1.1;
 /** Half the car across, and half its length (metres). */
 const HALF=.875,LONG=2.05;
 const EVERY=.5;
@@ -41,6 +45,18 @@ function gap(way:Line,from:number,to:number,c:Standing[number]):number{
     const f=way.dir(s),r={x:-f.z,z:f.x},h=c.heading===undefined?f:forwardFromHeading(c.heading),e=c.heading===undefined?r:rightFromHeading(c.heading);
     const wide=hl*Math.abs(h.x*r.x+h.z*r.z)+hw*Math.abs(e.x*r.x+e.z*r.z),long=hl*Math.abs(h.x*f.x+h.z*f.z)+hw*Math.abs(e.x*f.x+e.z*f.z);
     least=Math.min(least,Math.hypot(Math.max(0,Math.abs(dx*f.x+dz*f.z)-long-LONG),Math.max(0,Math.abs(dx*r.x+dz*r.z)-wide-HALF)));
+  }
+  return least;
+}
+
+/** The road there is on the inside of the way where it turns sharply from `from` to `to`, looked at no further than INSIDE (metres). */
+export function insideRoom(place:Location,way:Line,from:number,to:number):number{
+  let least=INSIDE;
+  for(let s=from;s<=to;s+=EVERY){
+    const by=turned(way.dir(s-2),way.dir(s+2));
+    if(Math.abs(by)<=SHARP)continue;
+    const p=way.at(s),f=way.dir(s),k=Math.sign(by);
+    for(let v=0;v<least;v+=.1)if(surfaceAt(place,p.x-f.z*k*v,p.z+f.x*k*v)?.kind!=='carriageway'){least=v;break}
   }
   return least;
 }
@@ -80,7 +96,7 @@ export function withoutSwings(place:Location,path:Vec2[],standing:Standing=[],ke
       const next=new Line([...[-7,-6,-5,-4,-3,-2,-1].map(k=>way.at(from+k)),...curve,...[1,2,3,4,5,6,7].map(k=>way.at(to+k))]);
       const turns=turning(next,4,next.length-4);
       if(turns>=least||turns>turning(way,from-3,to+3)-LESS||sharpest(next,3,next.length-3)>sharpest(way,from-4,to+4)+.01)continue;
-      if(room(curve)<0||near.some(c=>{
+      if(room(curve)<0||insideRoom(place,next,3,next.length-3)<insideRoom(place,way,from-4,to+4)-.01||near.some(c=>{
         const keep=(c.halfLength??2.2)>=1.2?PARKED:c.halfLength===.17?BOLLARD:POST,has=gap(next,7,next.length-7,c);
         return has<keep&&has<gap(way,from,to,c)-.01;
       }))continue;
