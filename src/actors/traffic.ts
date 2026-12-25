@@ -97,6 +97,8 @@ interface Driver{car:TrafficCar;leg:Leg;s:number;lat:number;next:Leg|null;
   ringEdge?:number|undefined;
   /** At the end of a side road (give way or STOP lines) or turning right: stopped at the line (STOP), or going. */
   atLine?:'stopped'|'going'|undefined;
+  /** The road along which, leading the learner, it has chosen again to go straight on (below). */
+  led?:Leg|undefined;
   /** Backing up to make room for the learner (or another car) it met face to face where neither could pass: who it
    * makes room for, and how far it has backed. */
   backing?:{for:string;moved:number;stuck?:number;
@@ -250,6 +252,12 @@ const ON_IT=7.5,COMES_BY=3;
 const MAKE_ROOM=4;
 /** A road out of a junction shorter than this (metres) is looked past for where it leads. */
 const SHORT_WAY_OUT=60;
+/** Traffic let on ahead of the learner is out of each circle kept clear this long (seconds) before anyone comes into it: the
+ * queue it joins may slow it. */
+const OUT_BY=3;
+/** Going by the learner standing beside its way, facing it: at a walking pace with less room between than this (metres), and,
+ * careful, with no less than CREEP_ROOM. */
+const CREEP_BESIDE=.7,CREEP_ROOM=.3;
 /** The least of a road left to drive between the edges of the junctions at its ends (metres). */
 const STUB=1;
 /** A road narrower than this (half its width, metres) is single track: two cars cannot pass on it. */
@@ -504,22 +512,33 @@ export class Traffic implements SimModule{
   }
   /** Whether a way ever comes near the learner's or a scenario road user's, for a car this size, now going this fast. */
   private meeting(way:readonly WayPoint[],car:{halfWidth:number;halfLength:number},now:number,cruise:number):'never'|'before'|'meets'{
-    const apart=WAY_APART-HALF_WIDTH+car.halfWidth,others=this.options.ways?.()??[];
-    let near:'never'|'before'='never',v=now,t=0,d=0;
+    const apart=WAY_APART-HALF_WIDTH+car.halfWidth,others=this.options.ways?.()??[],zones=this.zonesDue(others);
+    // (`late`: still in a circle when somebody comes into it. Past the learner's way in good time, one was still going
+    // round the roundabout in the picture when the question came: Stafford 2, Broad Eye.)
+    let near:'never'|'before'='never',v=now,t=0,d=0,late=false;
     for(const p of way){
       // (When it is there, as it drives: getting up to speed, and slowly to the junction and round the corner. At its
       // cruising speed all the way, one let through to be gone in good time was still there, waiting at the lights or
       // stopped in the middle, when the question came: Sheffield 2, Herries Road.)
       const far=Math.max(0,p.d-d);d=p.d;v=Math.min(p.v,cruise,Math.sqrt(v*v+2*ACCEL*far));t+=far/Math.max(v,.5);
       const off=t+2*car.halfLength/Math.max(v,1)+WELL_BEFORE;
+      if(!late)late=zones.some(z=>off+OUT_BY>z.t&&Math.hypot(z.x-p.x,z.z-p.z)<z.radius);
       for(const q of others){
         if(Math.abs(q.x-p.x)>apart||Math.abs(q.z-p.z)>apart||Math.hypot(q.x-p.x,q.z-p.z)>apart)continue;
         if(off>q.t)return 'meets';
+        if(late)return 'meets';
         near='before';
       }
+      if(late&&near==='before')return 'meets';
     }
     return near;
   }
+  /** The circles kept clear, each with when anyone first comes into it (seconds from now; worked out again as the ways are). */
+  private zonesDue(others:ReadonlyArray<TimedPoint>):ReadonlyArray<{x:number;z:number;radius:number;t:number}>{
+    if(this.due?.of!==others)this.due={of:others,zones:(this.options.keepClear?.()??[]).map(c=>({...c,t:others.reduce((t,q)=>q.t<t&&Math.hypot(q.x-c.x,q.z-c.z)<c.radius?q.t:t,Infinity)}))};
+    return this.due.zones;
+  }
+  private due:{of:ReadonlyArray<TimedPoint>;zones:ReadonlyArray<{x:number;z:number;radius:number;t:number}>}|null=null;
   /** Whether a car may go on through the circles kept clear, as its way is now (worked out a few times a second). */
   private goesOn(d:Driver,learner:{pose:Pose}):boolean{
     if(!this.options.ways)return false;
@@ -1397,7 +1416,7 @@ export class Traffic implements SimModule{
       // The learner standing (or edging to and fro, getting nowhere) beside its way on the right, facing it, with room
       // to get by on this side (as `roomBy` reckons it when letting the learner by): crept past at a walking pace, not
       // stopped short of (each waiting for the other).
-      const spareBy=this.learnerIdle>12?0:.03;
+      const spareBy=this.learnerIdle>12?0:this.options.careful?CREEP_ROOM:.03;
       const byOnLeft=d.leg.road!==null&&(Math.abs(learner.speed)<.5||this.learnerIdle>5)&&Math.cos(learner.pose.heading-car.pose.heading)<-.8&&
         learnerAlong>0&&learnerAlong<30&&learnerLeft<0&&d.lat-learnerAcross>=car.halfWidth+.9+spareBy;
       if(d.creep){/* edging by: the learner is not in its way */}
@@ -1460,7 +1479,9 @@ export class Traffic implements SimModule{
       }
       d.red=lightStop<Infinity;
       let target=Math.min(d.leg.cruise,passCap);
-      if(byOnLeft&&learnerAlong<car.halfLength+12){target=Math.min(target,1.5);why='learner (creeping past)'}
+      // (At a walking pace only where it is close by the learner; one in the next lane, or across the junction, is gone by at
+      // its own speed. Creeping past from 20 m to the side, one was still in the junction when the question came: Portsmouth.)
+      if(byOnLeft&&learnerAlong<car.halfLength+12&&d.lat-learnerAcross<car.halfWidth+.9+CREEP_BESIDE){target=Math.min(target,1.5);why='learner (creeping past)'}
       // Round a bigger roundabout, about to move out a lane: not across a vehicle already in it, beside or just behind
       // (it goes by first; the move out begins once it has).
       const shift=d.leg.ring?d.leg.shifts?.find(x=>x>d.s+.3&&x<d.s+10):undefined;
@@ -1912,6 +1933,12 @@ export class Traffic implements SimModule{
         else if(d.leg.road&&d.upcoming?.road&&remaining<SIGNAL_AHEAD&&this.learnerIdle>1&&!this.bending(d)&&this.justRound(d.leg,startOf(d.upcoming),learner.pose.position)){
           const other=this.choose(d.leg,car.kind,learner,car.pose);
           if(other?.road&&!this.justRound(d.leg,startOf(other),learner.pose.position)){d.upcoming=other;d.signal=this.signalFor(d.leg,other)}
+        }
+        // (Leading the learner to a junction since kept clear, about to turn there: straight on through it after all, where it
+        // can (choose). Asked once.)
+        else if(d.leg.road&&d.upcoming?.road&&d.led!==d.leg&&this.options.keepClear&&!this.bending(d)&&this.inQuiet(d.leg.points.at(-1)!)&&this.leadsLearner(car.pose,learner)){
+          d.led=d.leg;
+          if(Math.abs(turnBetween(endDir(d.leg),startDir(d.upcoming)))>SIGNAL_TURN){d.upcoming=this.choose(d.leg,car.kind,learner,car.pose);d.signal=this.signalFor(d.leg,d.upcoming)}
         }
         // (Until it is nearly round.)
         const b=this.bending(d);
