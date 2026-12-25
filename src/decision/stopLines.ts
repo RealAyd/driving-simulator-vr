@@ -302,6 +302,9 @@ function roomToPass(way:Way,from:number,to:number,users:readonly RouteActor[]):n
   return s;
 }
 
+/** The car counts as stopped up to 1.2 m short of its place (runner.ts): what it sets going is set going before that (metres). */
+const START_SHORT=1.5;
+
 /** The route with the car standing where it should at each stop, and people stepping off the kerb as it is asked about them. Everything told by the car's place there follows from it. */
 export function withStops(place:Location,written:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
   const route=withStepsOff(place,written);
@@ -318,6 +321,11 @@ export function withStops(place:Location,written:DecisionRoute,path:readonly Vec
     });
     if(!moved.length)return c;
     const to=new Map(moved);
-    return {...c,place:Object.fromEntries(Object.entries(c.place).map(([id,p])=>[id,to.has(id)?{...p,pause:{kind:'stop' as const,at:to.get(id)!}}:p]))};
+    // (Someone set going by the car as it came to where it stood before is set going as it comes to where it stands now.)
+    const starts=c.starts.map(q=>{
+      const i=stops.findIndex(x=>to.has(x.id)&&c.place[x.id]!.when?.actor===q.actor),s=points.get(q.at);
+      return i<0||s===undefined||s>stops[i]!.s+1||s<=at[i]!.s-START_SHORT?q:{...q,at:way.at(at[i]!.s-START_SHORT)};
+    });
+    return {...c,starts,place:Object.fromEntries(Object.entries(c.place).map(([id,p])=>[id,to.has(id)?{...p,pause:{kind:'stop' as const,at:to.get(id)!}}:p]))};
   })};
 }

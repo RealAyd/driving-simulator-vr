@@ -138,6 +138,17 @@ describe('what stays as it is written',()=>{
   });
 });
 
+describe('who the car sets going as it comes to its line',()=>{
+  const place=streets(false,false),car={id:'c1',name:'',colour:'',speed:9,path:[{x:60,z:-LANE},{x:-60,z:-LANE}]} as RouteActor;
+  const app=(at:Vec2)=>{const r=route({line:{at:{x:-LANE,z:5},when:{actor:'c1',at:{x:20,z:-LANE}}}},{actors:[car]});return withStops(place,{...r,challenges:[{...r.challenges[0]!,starts:[{actor:'c1',at,delay:0}]}]},OUT)};
+  it('is set going though the car now stands short of the point written (Sheffield 1, out of the test centre)',()=>{
+    const {starts,place:p}=app({x:-LANE,z:5}).challenges[0]!;
+    expect(p['line']!.pause.at.z).toBeGreaterThan(5.4);
+    expect(starts[0]!.at.z).toBeGreaterThan(p['line']!.pause.at.z+1.2);
+  });
+  it('and where it was written well before the line, as it is',()=>{expect(app({x:-LANE,z:40}).challenges[0]!.starts[0]!.at.z).toBe(40)});
+});
+
 describe('someone stepping off the kerb is at it as the question comes',()=>{
   const place=streets(false,false),half=roadHalfWidth(place.roads[0]!),walker=(from:number):RouteActor=>({id:'p',name:'',colour:'',speed:1.3,kind:'pedestrian',path:[{x:30,z:-half-from},{x:30,z:-half},{x:30,z:half+3}]});
   const asked=(from:number,at:number,safe:'wait'|'go'='wait')=>{
