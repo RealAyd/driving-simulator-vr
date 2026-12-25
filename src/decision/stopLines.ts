@@ -281,17 +281,23 @@ const MOVE_OFF=/-move-off$/;
 /** Said of a stop at the end of the car's own road, or at a line: where none is painted there, it is still not a turn off a road. */
 export const AT_END=/\b(end|edge) of\b|\bline\b/;
 
+/** Said of a stop at a line, which is this far ahead of the car's front at most (metres). */
+const A_LINE=/\bline\b/,NEXT_LINE=36;
+/** Every stage of a challenge asked at the same place. */
+const standing=(c:ChallengeDef,here:ChallengeDef['place'][string])=>Object.values(c.place).filter(p=>Math.hypot(p.pause.at.x-here.pause.at.x,p.pause.at.z-here.pause.at.z)<.5);
+
 /** What a stop written at `s` (path metres) is for: a line, a right turn off the road, or neither (it stands as written). */
 export function standFor(place:Location,way:Way,lines:readonly LineOnWay[],c:ChallengeDef,stage:string,s:number):Stand{
   // (Moving off, the car is at the kerb.)
   if(MOVE_OFF.test(c.id))return {s};
-  const here=c.place[stage]!,line=lineFor(way,lines,s);
+  // (Said to be at a line, with none by it: it is the next one on its way. On to a big roundabout some were written where its
+  // lanes begin.)
+  const here=c.place[stage]!,line=lineFor(way,lines,s)??(standing(c,here).some(p=>A_LINE.test(p.state))?lines.find(l=>l.s>s&&behind(way,s,l.line)<NEXT_LINE):undefined)??null;
   // (Stopped for the lights alone, it is at them, not in the junction.)
   const opening=c.turn==='right'&&!(c.lights&&!here.when)?openingAfter(place,way,s):null;
   // (Between the car and its turn a line comes first; past the line, in the junction, it is the turn that it waits for.)
   if(line&&!(opening&&(line.s>opening.s||ONWARD.has(line.line.kind)&&behind(way,s,line.line)<-IN_JUNCTION)))return {s:standAt(way,line),line};
-  const same=Object.values(c.place).filter(p=>Math.hypot(p.pause.at.x-here.pause.at.x,p.pause.at.z-here.pause.at.z)<.5);
-  if(opening&&s<opening.s&&!same.some(p=>AT_END.test(p.state))){
+  if(opening&&s<opening.s&&!standing(c,here).some(p=>AT_END.test(p.state))){
     const at=waitAt(way,lines,opening);
     // (Nearer already than it would come straight, and not past: as it is.)
     if(at!==null)return {s:at<s&&shortOf(way,s,opening)>=0?s:at,opening};
