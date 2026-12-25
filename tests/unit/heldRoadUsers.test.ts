@@ -26,10 +26,15 @@ function drive(route:DecisionRoute,stage:string,o:{traffic?:(t:number,car:Vehicl
   const runner=new DecisionRunner(route,Array.from({length:61},(_,i)=>at(-10*i)),LEARNER_CAR,scene);
   runner.begin(null);
   for(;t<120&&!asked;t+=1/60){
-    if(go){const s=route.challenges[0]!.stages.find(q=>q.id===go)!;go=null;runner.submit(s.accepted[0]!);runner.continue()}
+    if(go){const s=route.challenges.flatMap(q=>q.stages).find(q=>q.id===go)!;go=null;runner.submit(s.accepted[0]!);runner.continue()}
     car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();o.who?.step(t);
   }
   return {asked,t,z:car.position.z,speed:car.speed};
+}
+/** One of the everyday traffic ahead at z = -165 until the car has stood at its line this long (s). */
+function standing(long:number){
+  let since=Infinity;
+  return (t:number,car:VehicleState)=>{if(since===Infinity&&car.speed<.05&&car.position.z<-138)since=t;return t<since+long?[{id:'traffic-1',x:8,z:-165}]:[]};
 }
 
 it('one of the everyday traffic queued for the lane beside, its tail in the car\'s way, is let go by that lane\'s lights (Kettering 2, Windmill Avenue: the car stood half a minute, then was asked about \u201cthe lights ahead\u201d)',()=>{
@@ -55,12 +60,29 @@ it('a road user the car is to give way to waits short of its point while the car
   expect(ring.travelled-60).toBeLessThan(2);
 });
 
-it('and while an earlier question of the same stop is still to come (Enfield Innova 2, moving off: the cyclist was 10 m past)',()=>{
+it('and while an earlier question of the same stop is still to come',()=>{
   const cyclist=user([{x:4,z:-60},{x:4,z:-300}],7,1),mark={x:4,z:-130};
   const route=straight({[first.id]:{pause:{kind:'stop',at:at(-140)}},[last.id]:{pause:{kind:'stop',at:at(-140)},when:{actor:'rider',at:mark}}},{quiet:[{x:0,z:-165,radius:12}]},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'rider',speed:7,path:cyclist.path,waits:undefined}]);
-  let stood=0;
-  const r=drive(route,last.id,{who:cyclist,traffic:(_t,car)=>{if(car.speed<.05&&car.position.z<-138)stood+=1/60;return stood<4?[{id:'traffic-1',x:8,z:-165}]:[]}});
+  const r=drive(route,last.id,{who:cyclist,traffic:standing(5.5)});
   expect(r.asked).toBe(true);
-  expect(stood).toBeGreaterThan(3);
   expect(cyclist.travelled-70).toBeLessThan(2);
+});
+
+it.each([['starts it itself (Stafford 2, Mahogany Drive)',true],['finds it on its way (Enfield Innova 2, Longcroft Drive)',false]])('nor does the cyclist of the next scenario go by before the question at the kerb has been asked: that one %s',(_what,next)=>{
+  // (Pulled up, then moving off. The question at the kerb waited for traffic ahead to clear, and the cyclist was 10 m past.)
+  const cyclist=user([{x:4,z:-120},{x:4,z:-300}],7,1e9),step=cyclist.step.bind(cyclist),stop={kind:'stop',at:at(-140)};let due=1e9,clock=0;
+  const rider=Object.assign(cyclist,{setTiming:(d:number)=>{due=d},reset:()=>{clock=0},step:()=>{if((clock+=1/60)>due)step(1e9)}}),starts=[{actor:'rider',at:at(-139),delay:0}];
+  const before=straight({[last.id]:{pause:stop}},{id:'pull-up',stages:[{...last,id:'only'}],endAt:at(-139),quiet:[{x:0,z:-165,radius:12}],starts:next?[]:starts},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'rider',speed:7,path:rider.path,waits:undefined}]);
+  const after=straight({[last.id]:{pause:stop,when:{actor:'rider',at:{x:4,z:-130}}}},{instructAt:at(-138),starts:next?starts:[]}).challenges[0]!,pullUp=before.challenges[0]!;
+  const r=drive({...before,challenges:[{...pullUp,place:{only:pullUp.place[last.id]!}},after]},last.id,{who:rider,traffic:standing(5.5)});
+  expect(r.asked).toBe(true);
+  expect(Math.abs(rider.travelled-10)).toBeLessThan(2);
+});
+
+it('at a roundabout still busy the car waits at its own line, not a step short of it, where nothing is asked until the roundabout is clear (Grantham 1, Somerby Hill: the car to give way to was 12 m past)',()=>{
+  const route=straight({[last.id]:{pause:{kind:'stop',at:at(-140)}}}),round={x:0,z:-156.5,radius:15};
+  const r=drive(route,last.id,{traffic:t=>[{id:'traffic-1',x:9+3*Math.sin(t),z:-160,speed:3}],extra:{junctions:()=>[round]}});
+  expect(r.asked).toBe(true);
+  expect(r.t).toBeLessThan(30);
+  expect(Math.abs(r.z+140)).toBeLessThan(1.2);
 });
