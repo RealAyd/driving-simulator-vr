@@ -3,7 +3,8 @@ import {parseLocation,type Location,type Vec2} from '../../src/contracts';
 import {buildArea} from '../../src/generator/area';
 import {groundPieces} from '../../src/world/groundAreas';
 import {areaOf,insidePolygon,roadHalfWidth} from '../../src/world/roadGeometry';
-import {Sea,clearOfSea,layoutClearOfSea,type SeaPack} from '../../src/world/sea';
+import {Sea,clearOfSea,layoutClearOfSea,seaColliders,type SeaPack} from '../../src/world/sea';
+import {StaticObstacles} from '../../src/world/obstacles';
 import {layoutTownscape} from '../../src/world/townscape';
 import coast from '../fixtures/coast.json';
 
@@ -73,6 +74,16 @@ describe('the sea (public/sea, tools/centres/real/sea.py)',()=>{
       expect(inSea(middles),name).toEqual([]);
     }
   },60_000);
+
+  it('stops a car at the edge, and nowhere on a road',()=>{
+    const sea=seaOf('barra-route-1'),edge=new StaticObstacles(seaColliders(sea));
+    const across=(x:number,z:number)=>edge.firstCollision({position:{x,y:0,z},heading:0},.9,2);
+    for(const road of rawPlace('barra-route-1').roads)for(const p of road.centreline)expect(across(p.x,p.z),road.id).toBeNull();
+    // From the harbour road out to the water: something is hit before the car is over it.
+    let hit=false;
+    for(let k=0;k<20&&!hit;k++)hit=across(-528-k*.7,-318+k*.7)!==null;
+    expect(hit).toBe(true);
+  });
 
   it('comes with its place, which opens without it when it cannot be fetched',async()=>{
     const fetcher=(broken:boolean)=>(async(url:string)=>{

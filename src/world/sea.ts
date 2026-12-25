@@ -1,5 +1,5 @@
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
-import type {Location,Vec2} from '../contracts';
+import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
 import {insidePolygon} from './roadGeometry';
 import {GROUND_BEHIND,clipToSquare} from './groundAreas';
 import type {StreetLayout} from './streetscape';
@@ -130,6 +130,20 @@ export function layoutClearOfSea(layout:StreetLayout,sea:Sea):void{
   layout.strips=layout.strips.filter(s=>land(s.a)&&land(s.b)||(gone.add(spot({x:(s.a.x+s.b.x)/2,z:(s.a.z+s.b.z)/2})),false));
   layout.pads=layout.pads.filter(p=>p.corners.every(on));
   if(gone.size)layout.colliders=layout.colliders.filter(c=>c.kind==='building'||!gone.has(spot(c.position)));
+}
+
+/** Something solid along the water's edge: a car stops there, as at any wall. */
+export function seaColliders(sea:Sea):Block[]{
+  const out:Block[]=[];
+  for(const [k,list] of sea.rings())for(const {edges,ring} of list)ring.forEach((a,i)=>{
+    const b=ring[(i+1)%ring.length]!,l=Math.hypot(b.x-a.x,b.z-a.z);
+    if(edges[i]==='0'||l<.02)return;
+    const d={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
+    // (Just beyond the edge, so that it takes nothing from the ground. Not a 'wall': a short one of those is street furniture.)
+    out.push({id:`sea-edge-${k}-${out.length}`,kind:'building',position:{x:(a.x+b.x)/2+d.z*.2,z:(a.z+b.z)/2-d.x*.2},headingDeg:headingFromDirection(d)*180/Math.PI,
+      size:{width:.4,depth:l,height:.3},occludes:false,shape:'box'});
+  });
+  return out;
 }
 
 type V3=readonly [number,number,number];

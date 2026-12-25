@@ -139,7 +139,7 @@ import {buildSignalLights} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {plantTrees} from '../world/trees';
 import {layAreas} from '../world/groundAreas';
-import {clearOfSea,layoutClearOfSea,type Sea} from '../world/sea';
+import {clearOfSea,layoutClearOfSea,seaColliders,type Sea} from '../world/sea';
 import {HouseModels} from '../world/houseModels';
 import {StreetKit} from '../world/streetKit';
 import {SunShadows,rendererName,shadowsWanted} from '../world/shadows';
@@ -558,7 +558,7 @@ export async function boot():Promise<void>{
     people.animated=animatedPeople;
     for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       ...(p.kind==='stander'?{visible:()=>boarding?.visible(p.id)??true}:{})});
-    const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders];
+    const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(sea?seaColliders(sea):[])];
     staticObstacles=new StaticObstacles(colliders);
     furniture=streetFurniture(colliders);
     sceneryStats={houses:(layout?.houses.length??0)+(layout?.town?.buildings.length??0),parkedCars:parked.length,colliders:colliders.length};
