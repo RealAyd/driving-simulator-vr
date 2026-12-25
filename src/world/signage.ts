@@ -11,6 +11,8 @@ import {junctionMouths,schoolFrontages} from './junctionControls';
 import {hides,lightViews,polesOf,type LightView} from './lightView';
 import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
 import {roadLength,toLine} from './roadParts';
+import {planSignalPoles} from './signalLights';
+import {TrafficSignals} from './trafficSignals';
 import {meeting,onAlong,straightOn} from './roadRun';
 import {hiddenFrom,READ,type Reading,type Thing} from './signView';
 import {KERB_ROOM,onCrossing,roadWithin} from './zebraBeacons';
@@ -176,16 +178,16 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   const buildings=location.buildings;
   // (`margin`: 1.2 m at most.)
   const lit=new Spots(4,lamps),trunks=new Spots(4,trees);
-  const clearOfFurniture=(p:Vec2,margin:number)=>
-    !lit.near(p,margin)&&!trunks.near(p,margin+.3)&&
-    !stops.some(s=>Math.hypot(s.x-p.x,s.z-p.z)<margin+.5)&&
+  const clearOfFurniture=(p:Vec2,margin:number,lampsAt:Spots=lit,stopsAt:readonly Vec2[]=stops)=>
+    !lampsAt.near(p,margin)&&!trunks.near(p,margin+.3)&&
+    !stopsAt.some(s=>Math.hypot(s.x-p.x,s.z-p.z)<margin+.5)&&
     !plan.panels.some(s=>s.posts.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<margin+.3));
   const onPavement=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind==='pavement';
   /** No road within `room` of it on any side: at a bend or a corner the kerb is nearer than the road's width says. */
   const offRoad=(p:Vec2,room:number)=>!roadWithin(location,p,room);
   // Not between the drivers coming to lights and the near one, nor right beside it as they see it (lightView.ts).
   const views:LightView[]=location.signals.length?lightViews(location):[];
-  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number)=>views.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>0);
+  const hidesLight=(p:Vec2,normal:Vec2,width:number,from:number,to:number,of=views)=>of.some(v=>Math.hypot(v.light.x-p.x,v.light.z-p.z)<45&&hides(v,{x:p.x,z:p.z,half:width/2+BESIDE_LIGHT,from,to,normal})>0);
   // What a sign may stand behind, and the signs already placed that it may stand before: of the places with room for it, the first where
   // it is seen all the way by those who come to it and hides none of those (else where the least is hidden).
   const things:Thing[]=[...lamps.map(l=>({x:l.x,z:l.z,half:.09,from:0,to:6})),
@@ -243,6 +245,10 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
       if(main)ends.push({road,at:end,into,key:`${main.id}:${road.name}`,clearFrom:roadHalfWidth(main)+pavementWidthAt(main,sampleRoad(main,end.x,end.z).along,1)+.8});
     }
   }
+  // (They stay where they are, whatever is moved about them: a lamp, a bus stop or a light that made way for something else counts
+  // where it was.)
+  const wasLit=new Spots<Vec2>(4,lamps.map(l=>l.first??l)),wereStops=stops.map(s=>s.first??s);
+  const wereViews=location.signals.length?lightViews(location,planSignalPoles(new TrafficSignals(location).stops,(x,z)=>surfaceAt(location,x,z)?.kind==='carriageway')):[];
   const placed=new Set<string>();
   for(const e of ends){
     yield;
@@ -261,7 +267,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
       const p=pointAtAlong(e.road,s.along);
       const c={x:p.x-p.direction.z*side*lateral,z:p.z+p.direction.x*side*lateral};
       const ends2=[-1,1].map(k=>({x:c.x+e.into.x*k*(width/2-.08),z:c.z+e.into.z*k*(width/2-.08)}));
-      if(![c,...ends2].every(p=>onPavement(p)&&offRoad(p,.4)&&clearOfBuildings(p,room)&&clearOfFurniture(p,1))||hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT))continue;
+      if(![c,...ends2].every(p=>onPavement(p)&&offRoad(p,.4)&&clearOfBuildings(p,room)&&clearOfFurniture(p,1,wasLit,wereStops))||hidesLight(c,left(e.into),width,PLATE_BOTTOM,PLATE_BOTTOM+PLATE_HEIGHT,wereViews))continue;
       const y=height(c);
       plan.panels.push({id:`street-name-${plan.panels.length}`,face:{kind:'street-name',text},x:c.x,y:y+PLATE_BOTTOM+PLATE_HEIGHT/2,z:c.z,
         normal:left(e.into),width,height:PLATE_HEIGHT,twoSided:true,round:false,
@@ -283,7 +289,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
       const atEnd=Math.hypot(road.centreline.at(-1)!.x-j.position.x,road.centreline.at(-1)!.z-j.position.z)<=j.radius+2;
       const half=roadHalfWidth(road);
       const places=function*():Generator<Place>{
-        for(let back=j.radius+2;back<=j.radius+14;back+=1)for(const off of [half+.55,half+.8]){
+        for(let back=j.radius+2;back<=j.radius+14;back+=1)for(const off of [half+.55,half+.8,half+1.2]){
           const along=atEnd?length-back:back,p=pointAtAlong(road,along);
           const travel=atEnd?p.direction:{x:-p.direction.x,z:-p.direction.z};
           const l=left(travel),c={x:p.x+l.x*off,z:p.z+l.z*off};
@@ -305,16 +311,17 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
   // where the map cuts it short.)
   const standing=(id:string,face:SignFace,road:Road,along:number,dir:1|-1,
     backs:number[],size:number,shape:'octagon'|'triangle-up'|'triangle-down'|'round',why:string,side:1|-1=1)=>{
-    const places=function*():Generator<Place>{
+    // (Where there is no such place: on a traffic island, or nearer a corner.)
+    const places=function*(corner:number,island:boolean):Generator<Place>{
       for(const back of backs){
         const p=onAlong(location,road,along,dir,-back);
         if(!p||face.kind==='speed-limit'&&p.road.speedLimitMph!==face.mph)continue;
         const half=roadHalfWidth(p.road),l0=left(p.dir),l={x:l0.x*side,z:l0.z*side},street=new Set([road,p.road]);
-        for(const off of [half+.55,half+.9]){
+        for(const off of [half+.55,half+.9,half+1.25]){
           const c={x:p.x+l.x*off,z:p.z+l.z*off};
-          if(!onPavement(c)||!offRoad(c,KERB_ROOM)||crossed(c.x,c.z)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1)||hidesLight(c,p.dir,size,SIGN_BOTTOM,SIGN_BOTTOM+size))continue;
+          if(!onPavement(c)&&!(island&&surfaceAt(location,c.x,c.z)?.kind==='island')||!offRoad(c,KERB_ROOM)||crossed(c.x,c.z)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1)||hidesLight(c,p.dir,size,SIGN_BOTTOM,SIGN_BOTTOM+size))continue;
           // Not on a corner: well back from every other road's kerb, where a turning car could clip the post.
-          if(location.roads.some(o=>!street.has(o)&&nearRoad(o,c.x,c.z,roadHalfWidth(o)+2.5)&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+2.5))continue;
+          if(location.roads.some(o=>!street.has(o)&&nearRoad(o,c.x,c.z,roadHalfWidth(o)+corner)&&sampleRoad(o,c.x,c.z).distance<roadHalfWidth(o)+corner))continue;
           yield {c,dir:p.dir,eyes:comingTo(p.road,p.along,p.way,p.dir),put(){
             plan.panels.push({id,face,x:c.x,y:height(c)+SIGN_BOTTOM+size/2,z:c.z,normal:{x:-p.dir.x,z:-p.dir.z},width:size,height:size,
               twoSided:false,round:shape==='round',...(shape==='round'?{}:{shape}),
@@ -324,7 +331,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
         }
       }
     };
-    return bestOf(places(),size,SIGN_BOTTOM);
+    return bestOf(places(2.5,false),size,SIGN_BOTTOM)||bestOf(places(1.2,true),size,SIGN_BOTTOM);
   };
   // STOP and GIVE WAY signs, beside the line, where the map has one (unsigned give way lines have none).
   yield;

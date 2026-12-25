@@ -27,12 +27,13 @@ export function zebraBeacons(location:Location):Beacon[]{
     const road=location.roads.find(r=>r.id===crossing.roadId);
     if(!road)return [];
     const half=roadHalfWidth(road),at=pointAtAlong(road,crossing.along),d=at.direction,by=crossing.width/2+.3;
-    return ([-1,1] as const).map(side=>{
+    return ([-1,1] as const).flatMap(side=>{
       const place=(along:number,back:number)=>({x:at.x-d.z*side*(half+back)+d.x*along,z:at.z+d.x*side*(half+back)+d.z*along});
       const tries=[0,.5,1,1.6,2.4,3.4].flatMap(k=>[-by-k,by+k]).flatMap(along=>[.5,.8,1.2].map(back=>({p:place(along,back),far:Math.abs(along)-by+(back-.5)+(along>0?.2:0)}))).sort((a,b)=>a.far-b.far).map(t=>t.p);
       const off=(p:Vec2)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway';
-      const p=tries.find(q=>off(q)&&!roadWithin(location,q,KERB_ROOM)&&!crossed(q.x,q.z))??tries.find(q=>off(q)&&!crossed(q.x,q.z))??tries.find(off)??tries[0]!;
-      return {crossing,side,id:`${crossing.id}-beacon-${side}`,x:p.x,z:p.z};
+      const p=tries.find(q=>off(q)&&!roadWithin(location,q,KERB_ROOM)&&!crossed(q.x,q.z))??tries.find(q=>off(q)&&!crossed(q.x,q.z))??tries.find(off);
+      // (Between two halves of a road with nothing between them there is nowhere: none, not one in the road.)
+      return p?[{crossing,side,id:`${crossing.id}-beacon-${side}`,x:p.x,z:p.z}]:[];
     });
   });
 }

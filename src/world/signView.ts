@@ -8,7 +8,7 @@ export interface Thing extends Vec2{half:number;from:number;to:number}
 export interface Reading extends Vec2{y:number;half:number;eyes:readonly Vec2[]}
 const EYE=1.2,PARTS=[-.8,-.4,0,.4,.8];
 /** From this many metres before it to this many, this often. */
-export const READ={from:10,to:40,every:5};
+export const READ={from:10,to:40,every:2.5};
 
 /** From how many of the places half the sign or more is hidden by these. */
 export function hiddenFrom(sign:Reading,things:readonly Thing[]):number{

@@ -23,11 +23,13 @@ const SEAT={back:2.7,right:.35},IN_VIEW=.84;
  * opposing light's pole where that is in view, else on a pole of its own past the line, far right or left, wherever it
  * is off the road; with none of these in view, the one nearest to it.
  */
-export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean,crossed:(x:number,z:number)=>boolean=()=>false):SignalPolePlan{
+export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean,crossed?:(x:number,z:number)=>boolean):SignalPolePlan{
   // (A pole is 11 cm across: clear of the road by a little more.)
   const clear=(x:number,z:number)=>![[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]].some(([dx,dz])=>onRoad(x+dx!,z+dz!));
-  // (Best as far back from the kerb all round as on a straight road, and not where people walk on to a crossing.)
-  const best=(x:number,z:number)=>clear(x,z)&&!crossed(x,z)&&![0,1,2,3,4,5,6,7].some(k=>onRoad(x+Math.cos(k*Math.PI/4)*KERB_ROOM,z+Math.sin(k*Math.PI/4)*KERB_ROOM));
+  // (Best as far back from the kerb all round as on a straight road, and not where people walk on to a crossing: looked for where
+  // `crossed` is given. Name plates are placed as if it were not.)
+  const best=(x:number,z:number)=>clear(x,z)&&!crossed?.(x,z)&&![0,1,2,3,4,5,6,7].some(k=>onRoad(x+Math.cos(k*Math.PI/4)*KERB_ROOM,z+Math.sin(k*Math.PI/4)*KERB_ROOM));
+  const rules=crossed?[best,clear]:[clear];
   const primaries:SignalPolePlan['primaries']=[];
   for(const stop of stops){
     const half=roadHalfWidth(stop.road);
@@ -38,7 +40,7 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
     // On its own kerb by the line or further out, or just past it; failing that, by the line on the far kerb; only then back along
     // either. (Where a side road comes in at the line it went 12 m back along its own kerb, behind the car waiting for it.)
     const near=[side,side+.6,side+1.2],far=[-side,-side-.6];
-    search:for(const [across,ahead] of [[near,[.8,-1,-3]],[near,[2.5,4,6]],[far,[.8,-1,-3,2.5,4]],[near,[-5,-8,-12,-16]],[far,[-5,-8,-12,-16]]] as const)for(const stands of [best,clear])for(const v of across)for(const u of ahead){
+    search:for(const [across,ahead] of [[near,[.8,-1,-3]],[near,[2.5,4,6]],[far,[.8,-1,-3,2.5,4]],[near,[-5,-8,-12,-16]],[far,[-5,-8,-12,-16]]] as const)for(const stands of rules)for(const v of across)for(const u of ahead){
       const x=stop.x+lx*v+fx*u,z=stop.z+lz*v+fz*u;
       if(stands(x,z)){at={x,z};break search}
     }
@@ -63,7 +65,7 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
     if(back){secondaries.push({stop,x:back.p.x-fx*.26,z:back.p.z-fz*.26,on:back.p.stop});continue}
     // Or on a pole of its own across the junction, on the far right or the far left: the first in view, or the most nearly so.
     let own:{x:number;z:number;aside:number}|null=null;
-    search:for(const stands of [best,clear])for(const out of [0,.6,1.2,2.2,3.5])for(const side of [1,-1])for(const ahead of [12,8,16,20,25,30,6,4,.8]){
+    search:for(const stands of rules)for(const out of [0,.6,1.2,2.2,3.5])for(const side of [1,-1])for(const ahead of [12,8,16,20,25,30,6,4,.8]){
       const across=side*(half+.45+out),p={x:stop.x+fx*ahead-fz*across,z:stop.z+fz*ahead+fx*across},a=aside(p);
       if(own&&a>=own.aside||!stands(p.x,p.z))continue;
       own={...p,aside:a};

@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import {engine,cumOf,at,dist} from './draft/lib.mjs';
 const args=process.argv.slice(2),ids=args.filter(a=>!a.startsWith('--')),[k,n]=(args.find(a=>a.startsWith('--part='))?.slice(7)??'1/1').split('/').map(Number),LIST=args.includes('--list'),JSONF=args.find(a=>a.startsWith('--json='))?.slice(7);
 const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),F=await E.L('/src/decision/framing.ts'),{surfaceAt,sampleRoad,pointAtAlong,roadHalfWidth,insidePolygon}=await E.L('/src/world/roadGeometry.ts');
-const {zebraBeacons}=await E.L('/src/world/zebraBeacons.ts'),{junctionMouths}=await E.L('/src/world/junctionControls.ts'),{limitChangeInto}=await E.L('/src/world/signage.ts'),{polesOf}=await E.L('/src/world/lightView.ts'),{CAR_MODELS,parkedSize}=await E.L('/src/assets/carSpecs.ts');
+const {segDistance}=await E.L('/tests/unit/decisionDrive.ts'),{zebraBeacons}=await E.L('/src/world/zebraBeacons.ts'),{junctionMouths}=await E.L('/src/world/junctionControls.ts'),{limitChangeInto}=await E.L('/src/world/signage.ts'),{polesOf}=await E.L('/src/world/lightView.ts'),{CAR_MODELS,parkedSize}=await E.L('/src/assets/carSpecs.ts');
 const EYE=1.2,NEAR=10,FAR=40,STEP=2.5,ACROSS=Math.cos(45*Math.PI/180),GRID=[-.8,-.4,0,.4,.8].flatMap(u=>[-.6,0,.6].map(v=>[u,v])),NEEDED=new Set(['give-way','stop','speed-limit','roundabout-ahead','keep-left','mini-roundabout','school','beacon']);
 const rows=[],sum={scenes:0,passed:{},whole:{},short:{},causes:{},posts:{},missing:{}},add=(o,key)=>{o[key]=(o[key]??0)+1};
 const note=(scene,what,kind,p,more='')=>{rows.push({scene,what,kind,x:+p.x.toFixed(1),z:+p.z.toFixed(1),more});if(LIST)console.log(scene,what,kind,`${p.x.toFixed(1)},${p.z.toFixed(1)}`,more)};
@@ -83,6 +83,7 @@ for(const id of (ids.length?ids:[...new Set(ALL_ROUTES.map(r=>r.scene))]).filter
       if(p.kind==='beacon'&&!here)say('on open ground');
       if(place.crossings.some(c=>{const r=roadOf.get(c.roadId);if(!r)return false;const q=sampleRoad(r,p.x,p.z);return Math.abs(q.along-c.along)<c.width/2&&q.distance<roadHalfWidth(r)+2.5}))say('on a crossing\'s dropped kerb');
     }
+    if(p.pole!==false&&ways.some(({w})=>w.some((q,i)=>i&&Math.abs(q.x-p.x)<30&&Math.abs(q.z-p.z)<30&&segDistance(w[i-1],q,p)<1.2)))say('under 1.2 m from the learner\'s line');
     if(inPad(p,'drive'))say('in a drive');if(inPad(p,'path'))say('on the path to a door');
     if(place.buildings.some(b=>b.outline&&insidePolygon(p,b.outline)))say('in a building');
     const o=all.find(q=>q.id!==p.id&&(q.id>p.id||!mine.includes(q))&&Math.hypot(q.x-p.x,q.z-p.z)<(q.kind==='tree'?.45:.4));if(o)say(`with a ${o.kind}`,o.id);
