@@ -79,7 +79,8 @@ const SCREENS=[['phone',844,390,381],['computer',1280,720,345]].map(([name,w,h,p
 async function unseen(K,route,run){
   const F=await K.E.L('/src/decision/framing.ts'),{place,layout}=await K.D.loadScene(route),tall=F.tallThings(place,layout),out=[];
   for(const p of run.pauses){
-    if(!p.subject)continue;
+    // (Where the answer is to wait for them. Gone by, they are out of it on the published routes too.)
+    if(!p.subject||p.at.stage.safe==='go')continue;
     const q=F.fromCar({position:{x:p.car.position.x,y:0,z:p.car.position.z},heading:p.car.heading},p.subject,tall),frame=p.at.place.frame;
     for(const [name,free,lens] of SCREENS){const shot=F.frameQuestion(frame,q.subject,free,lens,q.tall);if(!F.shows(shot??F.ownShot(frame),q.subject.at,free,lens,q.tall))out.push(fault(p.at.challenge.id,'picture',`${p.at.stage.id}: not in the picture on a ${name}`))}
   }

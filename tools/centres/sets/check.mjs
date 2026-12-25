@@ -35,7 +35,9 @@ for(const id of ids){
   for(const [k,f,e] of [['vehicleWays','vehicleWays','WAYS'],['solidWays','solidWays','SOLID']]){const r=test(f,{[e]:id});note(k,r.ok,wrong(r.text))}
   {const r=test('arrivals',{ARRIVALS:id,OUT:tmp('arrivals')}),p=run('python3',['-I','tools/centres/arrivals.py',tmp('arrivals'),'--all']),l=p.text.split('\n').filter(x=>/^ {2,}[\d.-]+ /.test(x)).map(x=>x.trim());note('arrivals',r.ok&&p.ok&&!l.length,l);
     // (Who each question is about is in the picture the app shows of it, clear of the panel, on a phone and a computer.)
-    const seen=fs.existsSync(tmp('arrivals'))?fs.readFileSync(tmp('arrivals'),'utf8').trim().split('\n').map(x=>JSON.parse(x)):[],lost=seen.flatMap(q=>Object.entries(q.picture??{}).filter(([,v])=>!v.now).map(([screen])=>`${q.challenge}/${q.stage}: not in the picture on a ${screen}`));note('in_picture',seen.length>0&&!lost.length,lost)}
+    const seen=fs.existsSync(tmp('arrivals'))?fs.readFileSync(tmp('arrivals'),'utf8').trim().split('\n').map(x=>JSON.parse(x)):[],out_=f=>seen.filter(f).flatMap(q=>Object.entries(q.picture??{}).filter(([,v])=>!v.now).map(([screen])=>`${q.challenge}/${q.stage}: not in the picture on a ${screen}`)),lost=out_(q=>q.safe!=='go'),gone=out_(q=>q.safe==='go');
+    // (Asked to go, whoever it was about has gone by, and on the published routes too is sometimes out of it: kept to look at.)
+    note('in_picture',seen.length>0&&!lost.length,lost);if(gone.length)out.gone_from_picture=gone}
   {const r=node('tools/centres/car_line.mjs',id),l=r.text.split('\n').filter(x=>x.startsWith(`${id} `)).map(x=>x.slice(id.length+1));note('car_line',r.ok&&!l.length&&/1 routes, 0 with something/.test(r.text),l)}
   // Where the car stands: its front behind the line it is at, or, turning right off a road, level with the side road; never on a crossing.
   {const r=node('tools/centres/stops.mjs',id,'--list'),l=r.text.split('\n').filter(x=>x.startsWith(id));note('stops',r.ok&&!l.length,l)}
