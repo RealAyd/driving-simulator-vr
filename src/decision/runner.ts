@@ -155,6 +155,8 @@ const WAVE_AFTER=8;
 const ACTOR_KNOT=8;
 /** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
 const LEAD_CLEAR=60;
+/** One of the route's own road users this far beyond the car's front at its stopping place does not hold it back (metres). */
+const BEYOND_LINE=1;
 /** Held up too long (HELD_MOST), the traffic within this of the way ahead (metres; and that far along it) gives up its place. */
 const GIVE_WAY_BESIDE=3.2,GIVE_WAY_AHEAD=22;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
@@ -445,6 +447,9 @@ export class DecisionRunner{
       const q=x.pose.position;
       if(!within(q.x,q.z,48))continue;
       for(let d=HALF_LENGTH;d<=45;d+=1.5){
+        // (Beyond where the car stops for the question: it draws up to its line. Someone held at the kerb until it was there kept
+        // it from getting there: Chelmsford 1, the lights at Cromar Way.)
+        if(stop!==null&&s+d>stop+HALF_LENGTH+BEYOND_LINE)break;
         const p=ahead(d);
         if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){const was=v;v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');if(v<was)this.heldUser=a.id;break}
       }
@@ -670,7 +675,7 @@ export class DecisionRunner{
       // RED_WAIT.)
       const traffic=this.scene.traffic?.()??[],backing=this.heldBy==='backing to make room';
       // (Or behind one of the route's own, standing: held up itself.)
-      const user=this.heldBy==='road user'?this.scene.actor(this.heldUser):undefined,behind=!!user&&user.pace!==0&&(user.speed??1)<.3;
+      const user=this.heldBy==='road user'?this.scene.actor(this.heldUser):undefined,behind=!!user&&(user.speed??1)<.3;
       const both=waitsForLearner(traffic.find(q=>q.id===held))?EACH_WAITS:1;
       if(this.heldUp.step(both/60,backing||behind||!!held&&!atLights(held,traffic),backing?0:car0.speed)){
         const from=this.carS();
