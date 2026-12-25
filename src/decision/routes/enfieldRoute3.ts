@@ -90,7 +90,7 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(1472,-1117.6),
       // (Set going as the car moves off, so it comes down Solar Way as the car reaches the line.)
       starts:[{actor:'leave-van',at:p(1472,-1117.6),delay:0}],
-      endAt:p(1365.7,-1145),
+      endAt:p(1363.1,-1144.8),
       // The end of the way out, Solar Way to the right, where the van comes from, and to the left, where it goes.
       quiet:[{x:1366,z:-1119,radius:16},{x:1372,z:-1165,radius:24},{x:1360,z:-1080,radius:24}],
       place:{
