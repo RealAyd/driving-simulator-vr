@@ -58,7 +58,6 @@ export const STILL_IN_ROAD:ReadonlySet<string>=new Set([
   'gateshead-1/wellington-pedestrian/held',
   'gillingham-1/sovereign-lights/clear',
   'gillingham-2/london-road-lights/clear',
-  'glasgow-anniesland-1/anniesland-pedestrian/held',
   'golspie-1/main-pedestrian/held',
   'goodmayes-london-1/goodmayes-lights/clear',
   'goodmayes-london-1/high-road-crossing/clear',
