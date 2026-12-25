@@ -23,8 +23,10 @@ const GOES_ON=new Set(['yard','parking','street','access']);
 
 /** A closed end: the kerb and the pavement go round it (roadGround.ts). */
 export interface ClosedEnd{road:Road;end:Vec2;back:Vec2}
-const closed=new WeakMap<Location,{ends:ClosedEnd[];strips:Strip[]}>();
+const closed=new WeakMap<Location,{ends:ClosedEnd[];open:ClosedEnd[];strips:Strip[]}>();
 export const closedEnds=(location:Location):readonly ClosedEnd[]=>closed.get(location)?.ends??[];
+/** Ends left open on to a yard or a car park: the pavements stop there in a rounded corner (roadGround.ts). */
+export const openMouths=(location:Location):readonly ClosedEnd[]=>closed.get(location)?.open??[];
 /** The hedges, walls and fences that close roads' ends, and the hedge along the edge of the area: drawn with the streets. */
 export function edgeStrips(location:Location):Strip[]{
   const out=[...closed.get(location)?.strips??[]];
@@ -79,8 +81,8 @@ function toWay(p:Vec2,way:readonly Vec2[]):number{
  */
 export function closeRoadEnds(location:Location,ways:ReadonlyArray<readonly Vec2[]>=[],land:(p:Vec2)=>boolean=()=>true):void{
   if(closed.has(location))return;
-  const ends:ClosedEnd[]=[],strips:Strip[]=[],added:Block[]=[];
-  closed.set(location,{ends,strips});
+  const ends:ClosedEnd[]=[],open:ClosedEnd[]=[],strips:Strip[]=[],added:Block[]=[];
+  closed.set(location,{ends,open,strips});
   const barriers=location.blocks.filter(b=>b.id.startsWith('edge-barrier-')&&!b.id.startsWith('edge-barrier-hedge'));
   const start=location.spawn.position,passing=passingRoads(location);
   // (Buildings by where they are: only those round an end are looked at.)
@@ -100,7 +102,7 @@ export function closeRoadEnds(location:Location,ways:ReadonlyArray<readonly Vec2
     const reach=half+pave+.35,near=boxes.filter(b=>end.x>b.x0-20&&end.x<b.x1+20&&end.z>b.z0-20&&end.z<b.z1+20).map(b=>b.way);
     if(near.some(w=>toWay(end,w)<WAY_CLEAR))continue;
     const beyond=[-.6,0,.6].map(t=>at(t,reach+1.2)),on=beyond.map(p=>areas.filter(a=>p.x>=a.x0&&p.x<=a.x1&&p.z>=a.z0&&p.z<=a.z1&&insidePolygon(p,a.polygon)).map(a=>a.kind as string));
-    if(on.filter(k=>k.some(v=>GOES_ON.has(v))).length>=2)continue;
+    if(on.filter(k=>k.some(v=>GOES_ON.has(v))).length>=2){open.push({road,end,back});continue}
     ends.push({road,end,back});
     const round=beside(end),within=(p:Vec2,m:number)=>round.some(b=>insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<m);
     if(on.filter(k=>k.includes('paved')).length>=2||location.ground==='paved'){

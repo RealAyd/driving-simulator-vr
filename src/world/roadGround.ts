@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {closedEnds} from './roadEnds';
+import {closedEnds,openMouths} from './roadEnds';
 import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth} from './roadGeometry';
 
 /**
@@ -95,12 +95,12 @@ export class RoadGround{
     }
     // Mini-roundabouts are drawn as discs (buildWorld.ts): pavements stop at them.
     for(const j of location.junctions)this.lay(Array.from({length:48},(_,k)=>({x:j.position.x+Math.cos(k*Math.PI/24)*j.radius,z:j.position.z+Math.sin(k*Math.PI/24)*j.radius})));
-    const closed=new Map(closedEnds(location).map(e=>[e.end,e.road]));
+    const closed=new Map(closedEnds(location).map(e=>[e.end,e.road])),mouths=new Map(openMouths(location).map(e=>[e.end,e.road]));
     for(const {at,arms:all} of nodes.values()){
       // A street closed off at its end: the tarmac, its kerb and the pavement go round in half a circle.
       const only=all.length===1?all[0]!:null;
-      if(only&&closed.get(at)===only.road){
-        const joint=this.bend(at,only,only,Math.PI),list=this.joints.get(only.road);
+      if(only&&(closed.get(at)===only.road||mouths.get(at)===only.road)){
+        const joint=closed.has(at)?this.bend(at,only,only,Math.PI):this.mouth(at,only),list=this.joints.get(only.road);
         if(list)list.push(joint);else this.joints.set(only.road,[joint]);
       }
       if(all.length<2||this.inJunction(at))continue;
@@ -240,6 +240,27 @@ export class RoadGround{
         joint.parts.push({part:band.part,y:top,ring:[point(k,inner),point(k,outer),point(k+1,outer),point(k+1,inner)]});
       });
       if(from.length)joint.kerbs.push(face(edge[k]!,edge[k+1]!,at,y,top));
+    }
+    return joint;
+  }
+
+  /** Where a road opens on to a yard: each pavement ends in a rounded corner, its kerb round it. */
+  private mouth(at:Vec2,a:Arm):Joint{
+    const y=a.road.surfaceHeight,top=y+a.road.kerbHeight,joint:Joint={at,tarmac:[],parts:[],kerbs:[]};
+    for(const side of [-1,1] as const){
+      const w=pavementWidthAt(a.road,a.along,side*a.dir);
+      if(w<.3)continue;
+      // (`side` of the way back along the road; out past the end is -u.)
+      const p=(across:number,on:number):Vec2=>({x:at.x-a.uz*side*across-a.ux*on,z:at.z+a.ux*side*across-a.uz*on}),centre=p(a.half+w,0),n=4;
+      const arc=Array.from({length:n+1},(_,k)=>{const g=k/n*Math.PI/2;return p(a.half+w-Math.cos(g)*w,Math.sin(g)*w)});
+      for(let k=0;k<n;k++){
+        const ring=[centre,arc[k]!,arc[k+1]!];
+        joint.parts.push({part:'pavement',y:top,ring:area(ring)<0?ring.reverse():ring});
+        const f=face(arc[k]!,arc[k+1]!,centre,y,top);
+        joint.kerbs.push({...f,out:{x:-f.out.x,z:-f.out.z}});
+      }
+      // (And along its back, where the yard comes up beside it.)
+      const back=face(centre,arc[n]!,p(a.half,w/2),y,top);joint.kerbs.push({...back,out:{x:-back.out.x,z:-back.out.z}});
     }
     return joint;
   }

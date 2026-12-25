@@ -31,7 +31,10 @@ describe('a street that ends',()=>{
   });
   it('is left open where a route goes on past it, or a yard or a car park does',()=>{
     const l=place();closeRoadEnds(l,[[{x:0,z:30},{x:0,z:80}]]);expect(at(l)).toEqual([]);
-    for(const kind of ['yard','parking']){const y=place({areas:[{kind,polygon:box(-20,20,55,90)}]});closeRoadEnds(y);expect(at(y),kind).toEqual([]);expect(edgeStrips(y).some(s=>Math.abs(s.a.x)<9)).toBe(false)}
+    for(const kind of ['yard','parking']){const y=place({areas:[{kind,polygon:box(-20,20,55,90)}]});closeRoadEnds(y);expect(at(y),kind).toEqual([]);expect(edgeStrips(y).some(s=>Math.abs(s.a.x)<9)).toBe(false);
+      // (Each pavement ends in a rounded corner with a kerb, not a cut-off slab.)
+      const {patches,kerbs}=new RoadGround(y).of(y.roads[1]!),past=(z:number)=>z>60.3;
+      for(const side of [-1,1]){expect(patches.some(p=>p.part==='pavement'&&p.ring.some(q=>past(q.z)&&Math.sign(q.x)===side)),kind).toBe(true);expect(kerbs.some(k=>past(k.b.z)||past(k.a.z)&&Math.sign(k.a.x)===side)).toBe(true)}}
   });
   it('has bollards where paving goes on, and no hedge through a house',()=>{
     const l=place({areas:[{kind:'paved',polygon:box(-20,20,55,90)}]});closeRoadEnds(l);
