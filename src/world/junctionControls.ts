@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,nearRoad,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import {insidePolygon,nearRoad,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {meetsRing,roundaboutRings} from './roundabouts';
 
@@ -392,4 +392,14 @@ export function schoolFrontages(location:Location):SchoolFrontage[]{
     out.push({id:`school-${b.id}`,road,along,side:best.s.lateral>=0?1:-1,length,...(b.name?{name:b.name}:{}),...(bare?{bare}:{})});
   }
   return out;
+}
+
+/** Where traffic going each way along a road stops: at the end it gives way at, at lights, crossings and mini-roundabouts. By road id. */
+export function linesAlong(location:Location):Map<string,Array<{along:number;dir:1|-1}>>{
+  const lines=new Map<string,Array<{along:number;dir:1|-1}>>(),line=(road:string,along:number,dir:1|-1)=>{(lines.get(road)??lines.set(road,[]).get(road)!).push({along,dir})};
+  for(const m of junctionMouths(location))line(m.road.id,m.lineAlong,m.dir);
+  for(const g of location.signals)for(const q of g.stops)line(q.roadId,q.along,q.dir);
+  for(const x of location.crossings)for(const dir of [1,-1] as const)line(x.roadId,x.along-dir*x.width/2,dir);
+  for(const j of location.junctions)for(const w of waysIn(location,j)){const at=sampleRoad(w.road,w.x,w.z);line(w.road.id,at.along,at.direction.x*w.direction.x+at.direction.z*w.direction.z>0?1:-1)}
+  return lines;
 }
