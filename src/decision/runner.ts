@@ -708,7 +708,9 @@ export class DecisionRunner{
   /** Seconds held by one standing for the car, whichever, just now. */
   private faceToFace=0;
   private wavedOn=new Set<string>();
-  private moved():void{this.standFor=0;this.backs=0;this.asked=0;this.atRed=0;this.wavedOn.clear()}
+  /** Whoever was last asked to make way in this stand. */
+  private lastAsked='';
+  private moved():void{this.standFor=0;this.lastAsked='';this.backs=0;this.asked=0;this.atRed=0;this.wavedOn.clear()}
 
   /**
    * Held by everyday traffic a long while: ever stronger ways out, so the test never stands still for good. Counted from
@@ -739,9 +741,11 @@ export class DecisionRunner{
     // way or turns off (the one just ahead gone, the next is as stuck); and, near JAM_AFTER, the one just ahead after all.
     if(this.standFor>RETIRE_AFTER+this.asked*RETIRE_AGAIN){
       this.asked++;
-      // (The one just ahead in time to be asked twice before then: in the learner's sight it first makes way, and is only gone the
-      // second time. Asked once by then, the car stood 49 s.)
-      this.scene.retire?.(this.standFor>JAM_AFTER-2*RETIRE_AGAIN?held:this.headOf(held));
+      // (Sooner, in time to be asked twice before then, with the head asked already and still there: in the learner's sight one
+      // first makes way, and is only gone the second time. Asked once by then, the car stood 49 s.)
+      const head=this.headOf(held),who=this.standFor>JAM_AFTER-(head===this.lastAsked?2:1)*RETIRE_AGAIN?held:head;
+      this.lastAsked=who;
+      this.scene.retire?.(who);
     }
   }
 
