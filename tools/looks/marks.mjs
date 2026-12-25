@@ -42,7 +42,7 @@ export async function marker(){
     /** The lines painted across a lane, as buildWorld.ts draws them: the middle of each, the way traffic goes over it, half its width. */
     const lines=[
       ...junctionMouths(P).map(m=>{const [a,b]=mouthLane(m),q=mouthLinePoint(m,0,(a+b)/2);return {x:q.x,z:q.z,f:q.dir,half:(b-a)/2,what:m.kind==='stop'?'STOP line':'give way line'}}),
-      ...P.junctions.flatMap(j=>j.entries.map(id=>{const r=roads.get(id),end=r.centreline.at(-1),q=G.pointAtAlong(r,G.sampleRoad(r,end.x,end.z).along-j.radius),h=G.roadHalfWidth(r),v=r.oneway?0:-h/2,d=q.direction;return {x:q.x-d.z*v,z:q.z+d.x*v,f:d,half:r.oneway?h:h/2,what:'give way line'}})),
+      ...P.junctions.flatMap(j=>G.waysIn(P,j).map(({road:r,x,z,direction:d})=>{const h=G.roadHalfWidth(r),v=r.oneway?0:-h/2;return {x:x-d.z*v,z:z+d.x*v,f:d,half:r.oneway?h:h/2,what:'give way line'}})),
       ...crossings.flatMap(c=>[-1,1].map(side=>{const q=G.pointAtAlong(c.road,c.along+side*(c.half+c.giveWayOffset)),d={x:-side*q.direction.x,z:-side*q.direction.z},h=G.roadHalfWidth(c.road);return {x:q.x+d.z*h/2,z:q.z-d.x*h/2,f:d,half:h/2,what:c.kind==='zebra'?'zebra\'s line':'stop line'}})),
       ...new TrafficSignals(P).stops.map(q=>({x:q.lane.x,z:q.lane.z,f:axes(q.heading).f,half:1.6,what:'stop line'}))
     ];

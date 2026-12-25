@@ -125,6 +125,8 @@ const GONE_REACH=30;
 const GONE_AHEAD=20;
 /** A road user the car is to wait for is at least this long (seconds) from the car's way when the question comes. */
 const TIME_TO_JUDGE=1.2;
+/** A road user this far (metres) on along the car's own way, going its way, has gone by. */
+const OFF_AHEAD=5;
 /** Lights on the way of a road user a question waits for are green for it, up to this far past its last moment,
  * until it is this far over them (m). */
 const LIGHTS_PAST=15,LIGHTS_OVER=6;
@@ -1196,7 +1198,7 @@ export class DecisionRunner{
       if(!a||!def)continue;
       const on=(m:number)=>samples(a.path,m,m)[0]??a.path.at(-1)!,to=metresToMeet(ahead,a.path,a.travelled);
       // (On the car's way and going on along it: past the car, or off ahead of it. It has gone by.)
-      const at=on(a.travelled),next=on(a.travelled+3),k=to===0?ahead.findIndex(p=>Math.hypot(p.x-at.x,p.z-at.z)<3):-1,p=ahead[k],q=ahead[Math.min(ahead.length-1,k+3)];
+      const at=on(a.travelled),next=on(a.travelled+3),near=ahead.findIndex(p=>Math.hypot(p.x-at.x,p.z-at.z)<3),k=to===0||near>0&&Math.hypot(ahead[near]!.x-ahead[0]!.x,ahead[near]!.z-ahead[0]!.z)>OFF_AHEAD?near:-1,p=ahead[k],q=ahead[Math.min(ahead.length-1,k+3)];
       const leading=!!p&&!!q&&(q.x-p.x)*(next.x-at.x)+(q.z-p.z)*(next.z-at.z)>.7*Math.hypot(q.x-p.x,q.z-p.z)*Math.hypot(next.x-at.x,next.z-at.z);
       if(to!==null&&a.present!==false&&!leading)return {at,meets:on(a.travelled+to),...seen};
       const met=metresToMeet(ahead.slice(0,GONE_REACH),a.path,0)??metresToMeet(ahead,a.path,0);

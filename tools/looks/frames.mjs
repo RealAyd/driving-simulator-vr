@@ -48,6 +48,10 @@ for(const r of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).fil
       const marks=[...!shot?['no camera']:[],...!inside(on(mid))?['out']:[],...by(mid,'solid')?['behind a building']:[],...by(mid,'small')?['behind a sign, person or vehicle']:[],...by({x:0,y:1.2,z:0},'solid')?['car hidden']:[],...body.filter(p=>by(p,'small')).length>1?['something before the car']:[],...body.filter(p=>by(p,'thin')).length>1?['a post before the car']:[],...seen.subject.into&&!inside(on({x:seen.subject.into.x,y:.3,z:seen.subject.into.z}))?['road turned into not in it']:[]];
       const px=a&&b?Math.round((b.y-a.y)*h/2):0,down=Math.atan2(e.y-use.look.y,Math.hypot(use.look.x-e.x,use.look.z-e.z)),sky=(free.top-Math.tan(down)/Math.tan(l.halfUp))/(free.top-free.bottom);
       if(user&&px<12)marks.push('small');
+      // (A car that waits, which the words speak of: "the black car on Hawthorn Road was held at red".)
+      for(const id of new Set(c.starts.map(x=>x.actor))){const d=r.actors.find(x=>x.id===id),v=actors.get(id);if(!d?.waits||!v||user&&pl.when?.actor===id||!`${pl.state} ${st.explain??''}`.includes(d.name))continue;
+        const o=v.pose.position,p={...F.fromCar({position:{x:car.x,y:0,z:car.z},heading:car.heading},{at:{x:o.x,z:o.z},meets:{x:o.x,z:o.z},way:[]},[]).subject.at,y:.9};
+        if(!inside(on(p)))marks.push('a waiting car spoken of is not in it');else if(by(p,'solid'))marks.push('a waiting car spoken of is behind a building')}
       const own=[-.95,.95].flatMap(x=>[-2.25,2.25].flatMap(z=>[0,1.8].map(y=>on({x,y,z})))).filter(Boolean),X=own.map(q=>q.x),Y=own.map(q=>q.y),carPx=Math.round((Math.max(...X)-Math.min(...X))*w/2),q=on({x:at.x,y:lo+.2,z:at.z});
       if(user&&!gone&&q&&q.x>Math.min(...X)&&q.x<Math.max(...X)&&q.y>Math.min(...Y)&&q.y<Math.max(...Y))marks.push('behind the learner\'s car');
       if(process.argv.includes('--later')&&name==='upright'&&user&&!gone&&marks.includes('behind a building')){

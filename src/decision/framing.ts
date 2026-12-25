@@ -160,6 +160,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const thin=close.filter(t=>t.thin&&!(subject.up&&Math.hypot(t.x-at.x,t.z-at.z)<.6)),solid=close.filter(t=>!t.thin&&!t.small),middle:Vec3={x:at.x,y:subject.up?mean:1.2,z:at.z};
   // (Nor the car itself, nor whoever is asked about, among what stands in the way.)
   const small=close.filter(t=>t.small&&Math.hypot(t.x,t.z)>1&&Math.hypot(t.x-at.x,t.z-at.z)>(subject.up?.6:1));
+  // (Its sides and its foot: a name plate over half a car leaves little of it.)
+  const covered:Vec3[]=[{...middle,y:foot+.2},...[-1,1].map(k=>({x:at.x-at.z/far*wide*.6*k,y:middle.y,z:at.z+at.x/far*wide*.6*k}))];
   const body:Vec3[]=[-1,1].flatMap(x=>[-2,0,2].map(z=>({x:x*.7,y:.9,z})));
   // (Gone by, with a road to turn into: either may be left out where no picture holds both, at a price.)
   const loose=!!subject.gone&&!!into,must=loose?car:[...car,...user],extra:Vec3[]=[...(subject.meets?[subject.meets]:[]),...(subject.way??[])].map(p=>({x:p.x,y:0,z:p.z}));
@@ -194,7 +196,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(c>=most)return Infinity;
     if(thin.length)c+=body.filter(p=>hidden(e,p,thin)).length*.4+(hidden(e,middle,thin)?1:0);
     // Signs, people and vehicles: not before the car or the one asked about, nor right in front of the camera.
-    if(small.length)c+=body.filter(p=>hidden(e,p,small)).length*.6+(hidden(e,middle,small)?3.5:hidden(e,{...middle,y:foot+.2},small)?1.2:0)
+    if(small.length)c+=body.filter(p=>hidden(e,p,small)).length*.6+(hidden(e,middle,small)?4.5:0)+covered.filter(p=>hidden(e,p,small)).length*1.2
       +small.filter(t=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>NEAR_LENS+Math.max(t.halfWidth,t.halfDepth))return false;const q=onScreen(e,look,{x:t.x,y:(t.from+t.height)/2,z:t.z},lens);return !!q&&Math.abs(q.x)<1.25&&q.y<free.top&&q.y>free.bottom-.6}).length*1.5;
     return c;
   };
