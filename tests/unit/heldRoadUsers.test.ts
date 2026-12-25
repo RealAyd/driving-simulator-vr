@@ -17,6 +17,11 @@ function straight(places:Record<string,object>,more:object={},actors:object[]=[]
 const user=(path:P[],speed:number,setsOff:number)=>({started:false,present:true,travelled:0,speed:0,pace:null as number|null,path,pose:{position:path[0]!,heading:0},setTiming:still,reset:still,
   step(t:number){if(t<setsOff)return;this.started=true;const v=Math.min(speed,this.pace??speed);this.speed+=Math.max(-1.5/60,Math.min(1.5/60,v-this.speed));this.travelled+=this.speed/60}});
 type User=ReturnType<typeof user>;
+/** One that sets off only once the runner starts it, after its delay. */
+function startable(u:User):User{
+  const step=u.step.bind(u);let due=Infinity,clock=0;
+  return Object.assign(u,{setTiming:(delay:number)=>{due=delay},reset:()=>{clock=0},step:()=>{if((clock+=1/60)>due)step(1e9)}});
+}
 /** Drives it until the question of `stage` is asked (any before it answered as is right). */
 function drive(route:DecisionRoute,stage:string,o:{traffic?:(t:number,car:VehicleState)=>object[];who?:User;extra?:object}){
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},asked=false,go:string|null=null,t=0;
@@ -26,10 +31,15 @@ function drive(route:DecisionRoute,stage:string,o:{traffic?:(t:number,car:Vehicl
   const runner=new DecisionRunner(route,Array.from({length:61},(_,i)=>at(-10*i)),LEARNER_CAR,scene);
   runner.begin(null);
   for(;t<120&&!asked;t+=1/60){
-    if(go){const s=route.challenges[0]!.stages.find(q=>q.id===go)!;go=null;runner.submit(s.accepted[0]!);runner.continue()}
+    if(go){const s=route.challenges.flatMap(q=>q.stages).find(q=>q.id===go)!;go=null;runner.submit(s.accepted[0]!);runner.continue()}
     car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();o.who?.step(t);
   }
   return {asked,t,z:car.position.z,speed:car.speed};
+}
+/** One of the everyday traffic ahead at z = -165 until the car has stood at its line this long (s). */
+function standing(long:number){
+  let since=Infinity;
+  return (t:number,car:VehicleState)=>{if(since===Infinity&&car.speed<.05&&car.position.z<-138)since=t;return t<since+long?[{id:'traffic-1',x:8,z:-165}]:[]};
 }
 
 it('one of the everyday traffic queued for the lane beside, its tail in the car\'s way, is let go by that lane\'s lights (Kettering 2, Windmill Avenue: the car stood half a minute, then was asked about \u201cthe lights ahead\u201d)',()=>{
@@ -55,12 +65,31 @@ it('a road user the car is to give way to waits short of its point while the car
   expect(ring.travelled-60).toBeLessThan(2);
 });
 
-it('and while an earlier question of the same stop is still to come (Enfield Innova 2, moving off: the cyclist was 10 m past)',()=>{
+it('and while an earlier question of the same stop is still to come',()=>{
   const cyclist=user([{x:4,z:-60},{x:4,z:-300}],7,1),mark={x:4,z:-130};
   const route=straight({[first.id]:{pause:{kind:'stop',at:at(-140)}},[last.id]:{pause:{kind:'stop',at:at(-140)},when:{actor:'rider',at:mark}}},{quiet:[{x:0,z:-165,radius:12}]},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'rider',speed:7,path:cyclist.path,waits:undefined}]);
-  let stood=0;
-  const r=drive(route,last.id,{who:cyclist,traffic:(_t,car)=>{if(car.speed<.05&&car.position.z<-138)stood+=1/60;return stood<4?[{id:'traffic-1',x:8,z:-165}]:[]}});
+  const r=drive(route,last.id,{who:cyclist,traffic:standing(5.5)});
   expect(r.asked).toBe(true);
-  expect(stood).toBeGreaterThan(3);
   expect(cyclist.travelled-70).toBeLessThan(2);
+});
+
+it.each([['starts it itself (Stafford 2, Mahogany Drive)',true],['finds it on its way (Enfield Innova 2, Longcroft Drive)',false]])('nor does the cyclist of the next scenario go by before the question at the kerb has been asked: that one %s',(_what,next)=>{
+  // (Pulled up, then moving off. The question at the kerb waited for traffic ahead to clear, and the cyclist was 10 m past.)
+  const rider=startable(user([{x:4,z:-120},{x:4,z:-300}],7,0)),stop={kind:'stop',at:at(-140)},starts=[{actor:'rider',at:at(-139),delay:0}];
+  const before=straight({[last.id]:{pause:stop}},{id:'pull-up',stages:[{...last,id:'only'}],endAt:at(-139),quiet:[{x:0,z:-165,radius:12}],starts:next?[]:starts},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'rider',speed:7,path:rider.path,waits:undefined}]);
+  const after=straight({[last.id]:{pause:stop,when:{actor:'rider',at:{x:4,z:-130}}}},{instructAt:at(-138),starts:next?starts:[]}).challenges[0]!,pullUp=before.challenges[0]!;
+  const r=drive({...before,challenges:[{...pullUp,place:{only:pullUp.place[last.id]!}},after]},last.id,{who:rider,traffic:standing(5.5)});
+  expect(r.asked).toBe(true);
+  expect(Math.abs(rider.travelled-10)).toBeLessThan(2);
+});
+
+it('nor at a roundabout still busy, where the car waits at its own line, not a step short of it (Grantham 1, Somerby Hill: it was 12 m past)',()=>{
+  // (Set going as the car comes up to its line, 28 m from its point; one of the everyday traffic goes round until the car has stood 8 s.)
+  const ring=startable(Object.assign(user([{x:38,z:-145},{x:-70,z:-145}],10,0),{speed:10}));let since=Infinity;
+  const route=straight({[last.id]:{pause:{kind:'stop',at:at(-140)},when:{actor:'ring-car',at:{x:10,z:-145}}}},{starts:[{actor:'ring-car',at:at(-137),delay:0}]},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'ring-car',speed:10,path:ring.path,waits:undefined}]);
+  const traffic=(t:number,car:VehicleState)=>{if(since===Infinity&&car.speed<.05&&car.position.z<-130)since=t;return t<since+8?[{id:'traffic-1',x:9+3*Math.sin(t),z:-160,speed:3}]:[]};
+  const r=drive(route,last.id,{who:ring,traffic,extra:{junctions:()=>[{x:0,z:-156.5,radius:15}]}});
+  expect(r.asked).toBe(true);
+  expect(Math.abs(r.z+140)).toBeLessThan(1.2);
+  expect(Math.abs(ring.travelled-28)).toBeLessThan(2);
 });
