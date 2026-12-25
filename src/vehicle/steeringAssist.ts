@@ -1,5 +1,5 @@
 import {headingDelta,type Pose,type Vec2} from '../contracts';
-import {steerLimit,type VehicleParams} from './kinematics';
+import {stepVehicle,steerLimit,type VehicleParams,type VehicleState} from './kinematics';
 
 /**
  * Optional steering assistance: pure-pursuit path following along a lane
@@ -22,6 +22,8 @@ const PREDICT_SECONDS=.7,PREDICT_METRES=3,PREDICT_HEADING=2,PREDICT_WITHIN=.6;
 
 /** Up to where it waits, the car's way is taken as straight on from its last metres before; so far on past it; from so far off (metres). */
 const WAIT_ALONG=1.5,WAIT_ON=24,WAIT_FROM=20;
+/** From there it is to keep this near its way (metres) over the next TRY_ON metres; tried for so long at most, in steps of so much (seconds). */
+const WIDE=.35,TRY_ON=14,TRY_FOR=9,TRY_STEP=1/30;
 
 export class SteeringAssist{
   private lengths:number[]=[];
@@ -244,7 +246,7 @@ export class SteeringAssist{
   private atLock=false;
 
   /** Where the car is to stand and wait (path metres), and the way there carried straight on past it. */
-  private wait:{at:number;way:SteeringAssist}|null=null;
+  private wait:{at:number;way:SteeringAssist|null}|null=null;
   /**
    * The car is to stop at `at` (path metres; null: nowhere) and wait there: up to there it is steered as if its way went straight on.
    * Looking past it, it began its turn a metre before it stood, and waited turned towards the oncoming traffic.
@@ -255,12 +257,26 @@ export class SteeringAssist{
     const to=this.pointAt(at),before=this.pointAt(Math.max(0,at-WAIT_ALONG)),l=Math.hypot(to.x-before.x,to.z-before.z)||1,dx=(to.x-before.x)/l,dz=(to.z-before.z)/l;
     const way=[...this.path.filter((_,i)=>this.lengths[i]!<at-.3),to];
     for(let d=2;d<=WAIT_ON;d+=2)way.push({x:to.x+dx*d,z:to.z+dz*d});
-    this.wait={at,way:new SteeringAssist(way,this.params,this.braking)};
+    // (Not where the turn begins right there and is too tight to begin straight: out of a side road to the left it swung a metre wide.
+    // Bristol Avonmouth 1, back into Merebank Road, on to a post.)
+    this.wait={at,way:this.turnsFrom({position:{x:to.x,y:0,z:to.z},heading:Math.atan2(dx,-dz)},at)?new SteeringAssist(way,this.params,this.braking):null};
+  }
+  /** Whether the car, set off from there with its wheels straight, keeps near its way: tried by driving it. */
+  private turnsFrom(from:Pose,at:number):boolean{
+    const way=new SteeringAssist(this.path,this.params,this.braking);way.placedAt(at);
+    let car:VehicleState={position:{...from.position},heading:from.heading,speed:0,steerAngle:0};
+    for(let t=0;t<TRY_FOR;t+=TRY_STEP){
+      const s=way.progress(car.position.x,car.position.z),on=way.pointAt(s);
+      if(s>at+TRY_ON)break;
+      if(Math.hypot(on.x-car.position.x,on.z-car.position.z)>WIDE)return false;
+      car=stepVehicle(car,{throttle:car.speed<BEND_SLOW?.4:0,brake:0,steer:way.steer(car,car.speed)},this.params,TRY_STEP);
+    }
+    return true;
   }
 
   /** Normalised steering input (-1 left … +1 right) for the current pose and speed. */
   steer(pose:Pose&{steerAngle?:number},speed:number):number{
-    if(this.wait&&speed>=0){
+    if(this.wait?.way&&speed>=0){
       const at=this.progress(pose.position.x,pose.position.z);
       if(at<this.wait.at&&at>this.wait.at-WAIT_FROM){this.wait.way.placedAt(at);const input=this.wait.way.steer(pose,speed);this.atLock=Math.abs(input)>.95;return input}
     }

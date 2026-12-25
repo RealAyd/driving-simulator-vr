@@ -15,3 +15,8 @@ it.each(PLACES)('waits straight to turn right: %s, %s',async(id,challenge)=>{
   const off=Math.min(...roadsNear(place.roads,x,z).filter(o=>sampleRoad(o,x,z).distance<roadHalfWidth(o)).map(o=>{const d=pointAtAlong(o,sampleRoad(o,x,z).along).direction;return Math.acos(Math.min(1,Math.abs(d.x*f.x+d.z*f.z)))*180/Math.PI}));
   expect(off).toBeLessThan(4);
 },120_000);
+it('begins its turn where it waits, where that is too tight to begin straight (Bristol Avonmouth 1, back into Merebank Road)',async()=>{
+  // (It swung nearly a metre wide, on to the post of a sign.)
+  const route=routesWanted('bristol-avonmouth-1',undefined)[0]!,r=await drive({},route.challenges.findIndex(c=>c.id==='merebank-right'),0,undefined,route);
+  expect(r.fixedHits).toEqual([]);expect(r.worstOff,r.worstOffAt).toBeLessThan(.6);
+},120_000);
