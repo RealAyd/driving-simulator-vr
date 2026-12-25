@@ -14,7 +14,10 @@ export async function loadCentre(E,key,quick=false){
   const {ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{RoadNetwork}=await E.L('/src/test/route.ts');
   const own=ALL_ROUTES.filter(r=>r.id.replace(/-\d+$/,'')===key).sort((a,b)=>num(a.id)-num(b.id)),first=own[0];
   if(!first)throw new Error(`${key}: no set yet, so no map`);
-  const pack=JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${first.scene}.json.gz`)).toString()),origin=pack.origin;
+  const pack=JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${first.scene}.json.gz`)).toString());
+  // (Older scenes keep their origin only in the place's description: as check_route.mjs.)
+  const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(pack.location.description??''),origin=pack.origin??(written?{lat:+written[1],lon:+written[2]}:null);
+  if(!origin)throw new Error(`${key}: its map does not say where it is`);
   const evFile=`content/sources/pass2/${key}-evidence.json`,ev=fs.existsSync(evFile)?JSON.parse(fs.readFileSync(evFile,'utf8')):null;
   const bare={...first,actors:[],challenges:[],shifts:[],parked:[]};
   const S=quick?{place:E.loadRoads(bare),kerb:[],keepClear:[]}:await E.loadScene(bare),place=S.place,net=new RoadNetwork(place);
