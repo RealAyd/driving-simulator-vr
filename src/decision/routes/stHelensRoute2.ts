@@ -318,7 +318,7 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing',
       where:'Linkway East, the signal crossing south of Peasley Cross',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(142.9,157),
+      instructAt:p(131.8,168.1),
       // (Set going close in, as the car comes to the crossing.)
       starts:[{actor:'crossing-pedestrian',at:p(118.4,187),delay:0}],
       lights:p(105.8,214.3),

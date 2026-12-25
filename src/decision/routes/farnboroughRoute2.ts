@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'hercules-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-630.8,917.5)},when:{actor:'aerospace-car',at:p(-652.1,927.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Hercules Way, at the edge of Aerospace Boulevard.'}},
   // (At the line: the island's planting hides the traffic coming round from Farnborough Road north until there.)
-  'pinehurst-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(628.5,-810)},frame:{yaw:-50,pitch:40,shift:-4},
+  'pinehurst-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(628.8,-810.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of Pinehurst Roundabout.'}},
   // (At the line: the island's trees hide the traffic coming round from Westmead until there.)
   'sulzers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(253.7,-793.4)},when:{actor:'sulzers-car',at:p(244.7,-813)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -76,7 +76,9 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // (Clear of the bollard at the start of the roundabout's splitter island, out and back, as on route 1.)
     {from:p(-381,900.8),to:p(-378.7,900.1),left:.3},{from:p(-358.9,882.8),to:p(-345,885.5),left:-1.5},
     // (Off the kerb on the right where Elles Road narrows to one lane south-west of Sulzers Roundabout.)
-    {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-373.2,910.7),to:p(-375.3,907.7),left:-1.3},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6}],
+    {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-373.2,910.7),to:p(-375.3,907.7),left:-1.3},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6},
+    // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
+    {from:p(-376.5,894.5),to:p(-376,892.3),left:-1.2}],
   actors:[
     {id:'aerospace-car',name:'silver car',colour:'#9ca3af',speed:7,waits:true,path:pts(AEROSPACE_CAR)},
     {id:'pinehurst-car',name:'red car',colour:'#dc2626',speed:9,path:pts(PINEHURST_CAR)},
@@ -178,8 +180,8 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:611,z:-800,radius:12},{x:630,z:-812,radius:14},{x:640,z:-850,radius:18},{x:580,z:-808,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(641.3,-749.9)},frame:{yaw:0,pitch:22},state:'On Farnborough Road, Pinehurst Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(628.5,-810)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(597.1,-804.7)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(628.8,-810.5)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(614.1,-793)},when:{actor:'pinehurst-car',at:p(573.2,-805.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

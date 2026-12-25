@@ -41,7 +41,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   briefing:'Middlesbrough, South Bank Road and Sotherby Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-17.61,z:-49.28,headingDeg:312.5},
   through:pts([[-90,-105],[-150,-80],[-176,-170],[-200,-310],[-400,-255],[-700,-232],[-845,-245],[-823,-141],[-700,110],[-640,186],[-467,82],[-305,3],[-90,-105],[-50,-85]]),
-  shifts:[{from:p(-775.7,-15.5),to:p(-763.1,6.1),left:.7},{from:p(-139.3,-81.0),to:p(-151.4,-83.4),left:.45}],
+  shifts:[{from:p(-211.3,-310),to:p(-212.2,-312.7),left:-.5},{from:p(-775.7,-15.5),to:p(-763.1,6.1),left:.7},{from:p(-139.3,-81.0),to:p(-151.4,-83.4),left:.45}],
   actors:[
     {id:'sotherby-car',name:'black car',colour:'#1f2328',speed:9,path:pts(SOTHERBY_CAR)},
     {id:'telford-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(TELFORD_PEDESTRIAN)},
@@ -119,7 +119,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       id:'telford-pedestrian',
       title:'Pedestrian stepping out',
       where:'Telford Road, someone stepping out',
-      instruction:'Follow the road ahead, please.',
+      instruction:'At the end of the road, turn left, please.',
       instructAt:p(-174.8,-201.8),
       starts:[{actor:'telford-pedestrian',at:p(-174.8,-201.8),delay:0}],
       endAt:p(-218.8,-312.6),
@@ -159,7 +159,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           ],
           accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
+          explain:'Go on: the pedestrian was across. Then left at the end of the road into South Bank Road.'
         }
       ]
     },

@@ -344,7 +344,7 @@ export const GOLSPIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Main Street, the signal crossing',
       instruction:'Follow the road ahead, please.',
       instructAt:p(116.9,-8.3),
-      starts:[{actor:'main-crossing-pedestrian',at:p(116.9,-8.3),delay:0}],
+      starts:[{actor:'main-crossing-pedestrian',at:p(116.9,-8.3),delay:2.2}],
       lights:p(57.72,29.70),
       endAt:p(37.7,44.7),
       quiet:[{x:58,z:30,radius:18}],

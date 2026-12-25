@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Station Road, the crossing just ahead.'}},
   'kings-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-512.2,-13.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Station Road. They are red.'}},
-  'four-wents-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-110.2,429.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'four-wents-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-111.1,424)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'whitehall-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(201.6,352.1)},when:{actor:'whitehall-zebra-pedestrian',at:p(238.7,344.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Whitehall Road, the crossing just ahead.'}},
@@ -190,8 +190,8 @@ export const CHINGFORD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:-112,z:409,radius:16},{x:-140,z:398,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-151.1,400.5)},frame:{yaw:0,pitch:22},state:'On King\'s Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-110.2,429.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-152.8,403.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-111.1,424)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-91.7,399.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

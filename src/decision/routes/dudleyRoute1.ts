@@ -204,7 +204,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'First Avenue, on the straight past Dandy Bank Road',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(213.7,154.4),
-      starts:[{actor:'cyclist',at:p(213.7,154.4),delay:0}],
+      starts:[{actor:'cyclist',at:p(213.3,130),delay:0}],
       endAt:p(212.2,14.5),
       selfCancel:false,
       // The pull-up, and First Avenue behind it.
@@ -262,7 +262,7 @@ export const DUDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(212.2,14.5),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(213.7,154.4),delay:0}],
+      starts:[{actor:'cyclist',at:p(213.3,130),delay:0}],
       endAt:p(211.9,-13.5),
       quiet:[{x:212,z:15,radius:40},{x:213,z:90,radius:18}],
       place:{

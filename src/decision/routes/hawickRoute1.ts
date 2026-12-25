@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'hamilton-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(790.5,-547.9)},when:{actor:'hamilton-left-car',at:p(815.0,-567.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Hamilton Road, at the edge of Burnfoot Road.'}},
-  'queens-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(462.4,-341.3)},when:{actor:'queens-right-car',at:p(414.8,-312.6)},frame:{yaw:-10,pitch:40,shift:-4},
+  'queens-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(450.7,-333.6)},when:{actor:'queens-right-car',at:p(414.8,-312.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Queen\'s Drive.'}}
 };
 
@@ -47,7 +47,7 @@ export const HAWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Hawick: Burnfoot Road and Wilton Hill: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:329.9,z:-344.5,headingDeg:107},
   through:pts([[470.9,-409.5],[300.2,-255.1],[1.1,-164.4],[-188.7,4.4],[-647.8,217.5],[-827.3,479.8],[-599,518.6],[-189.1,407.8],[111.9,228.7],[280.5,5.3],[667.4,-203.8],[697.9,-513.2],[410.9,-360.8],[335.9,-341]]),
-  shifts:[{from:p(-88.9,-116.3),to:p(-106.8,-98.9),left:0.5}],
+  shifts:[{from:p(-88.9,-116.3),to:p(-106.8,-98.9),left:0.5},{from:p(453.7,-335.6),to:p(451.2,-334.0),left:0.6}],
   actors:[
     {id:'burns-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BURNS_RIGHT_CAR)},
     {id:'burnfoot-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BURNFOOT_CROSSING_PEDESTRIAN)},
@@ -481,9 +481,9 @@ export const HAWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:462,z:-341,radius:14},{x:415,z:-313,radius:22},{x:547,z:-403,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(481.7,-355.6)},frame:{yaw:0,pitch:20},state:'On Burnfoot Road.'},
-        centre:{pause:{kind:'stop',at:p(462.4,-341.3)},when:{actor:'queens-right-car',at:p(414.8,-312.6)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(450.7,-333.6)},when:{actor:'queens-right-car',at:p(414.8,-312.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Queen\'s Drive.'},
-        clear:{pause:{kind:'stop',at:p(462.4,-341.3)},when:{actor:'queens-right-car',at:p(477.2,-356.6)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(450.7,-333.6)},when:{actor:'queens-right-car',at:p(462.0,-345.3)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

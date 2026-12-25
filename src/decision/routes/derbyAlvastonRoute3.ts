@@ -60,7 +60,9 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
   through:pts([[-808.5,-879.9],[-718.5,-728.8],[-658.6,-683.8],[-770.6,-493.8],[-745,-262],[-600,-10],[-300,291],[300,693],
     [730,933],[809,905],[651,474],[219,-265],[-272,-724.6],[-527.3,-790.7],[-811.6,-859.8],[-828.5,-959.9]]),
   // Pulled in to the kerb on Shardlow Road, past Petersham Drive (no side roads within 40 m, no cars parked along it).
-  shifts:[{from:p(-300.7,294.2),to:p(-274.1,318.3),left:.6}],
+  shifts:[{from:p(-300.7,294.2),to:p(-274.1,318.3),left:.6},
+    // (Clear of the car parked on the left.)
+    {from:p(-819.5,-805),to:p(-819.5,-798),left:-.3}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6,kind:'cyclist',path:pts(CYCLIST)},
     // Behind the car along Shardlow Road, past it at the kerb, and on.

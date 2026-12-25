@@ -35,3 +35,7 @@ Up Eldon Road, left at the lights along Nottingham Road, right at the lights up 
 ### Drives
 
 `ROUTES=nottingham-chilwell-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` and `ALONE=nottingham-chilwell-1 npx vitest run tests/unit/decisionDrive.alone.test.ts`: all four drives (the right answers, traffic patterns 4 and 14, Skip ahead) and the drive alone pass, run after the last change (23 December 2026).
+
+### After the review, 25 December 2026
+
+Challenges 6 and 7 are 240 m apart, not 300: the place to pull up moved 70 m on, off the bend and past the bus stop, and the crossing after it is where it is.

@@ -245,8 +245,8 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-367,z:-520,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(-348.0,-487.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Union Street.'},
-        line:{pause:{kind:'stop',at:p(-359.3,-504.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-359.3,-504.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-355.6,-499.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-355.6,-499.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
