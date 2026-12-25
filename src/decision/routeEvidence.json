@@ -1853,5 +1853,13 @@
    "clayton-roundabout",
    "seabridge-lights"
   ]
+ },
+ "paisley-1": {
+  "share": 0.09,
+  "known": 2,
+  "challenges": [
+   "linwood-burnbrae-roundabout",
+   "burnbrae-saturn-roundabout"
+  ]
  }
 }
