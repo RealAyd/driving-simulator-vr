@@ -305,9 +305,13 @@ export async function boot():Promise<void>{
   const tutorial=new Tutorial();
   /** The driving tour with the drive held still (the clock stops until it is finished). */
   const driveTour=(once:boolean)=>{
-    if(session.state!=='running'||tutorial.active)return;
-    const resume=()=>{if(session.state==='running')clock.resume()};
-    if(once?tutorial.startOnce('drive',DRIVE_TOUR,resume):(tutorial.start(DRIVE_TOUR,resume),true))clock.pause();
+    // (Not in a headset: the tour is on the page, which cannot be seen there.)
+    if(session.state!=='running'||tutorial.active||viewer.active||xr.wanted)return;
+    // (Behind the loading screen, nothing it points at can be seen yet.)
+    if(once&&!busyBox.hidden){setTimeout(()=>driveTour(true),200);return}
+    clock.hold('tour');
+    const done=()=>clock.hold('tour',false);
+    if(!once)tutorial.start(DRIVE_TOUR,done);else if(!tutorial.startOnce('drive',DRIVE_TOUR,done))done();
   };
   session.onChange(state=>{
     if(state==='ready')setTimeout(()=>{if(session.state==='ready'&&!byId('home-main').hidden&&!byId('exercise-list').hidden)tutorial.startOnce('home',HOME_TOUR)},400);
@@ -1330,7 +1334,7 @@ export async function boot():Promise<void>{
     heldView=null;
     showView('forward');
     camera.fov=HORIZONTAL_FOV;
-    clock.reset();
+    clock.reset();clock.hold('question',false);
     events.clear();
     driveTrack.length=0;
     stoppedEarlyFor=0;
@@ -1665,7 +1669,7 @@ export async function boot():Promise<void>{
     viewerHud.showTargets(false);
     document.body.classList.remove('viewer');
     viewerMode=null;
-    viewerStarting=false;
+    viewerStarting=false;clock.hold('headset',false);
     void wakeLock?.release().catch(()=>{});
     wakeLock=null;
     head.recentre();
@@ -1873,7 +1877,7 @@ export async function boot():Promise<void>{
         if(session.state!=='running'){viewerMode=null;return}
         // Nothing moves until the driver has the headset on, looks straight ahead and starts.
         viewerStarting=true;
-        clock.pause();
+        clock.hold('headset');
       }
       viewerEnteredAt=performance.now();
       accelArmed=false;
@@ -1942,7 +1946,7 @@ export async function boot():Promise<void>{
     if(id.startsWith('control-')){pressControl(id.slice(8) as CarControlId);viewerShowMe=null;return}
     if(id==='start'){
       if(performance.now()-viewerEnteredAt<VIEWER_SETTLE*1000)return;
-      viewerStarting=false;headTracker.recentre();clock.resume();return;
+      viewerStarting=false;headTracker.recentre();clock.hold('headset',false);return;
     }
     if(id==='menu'){viewerPause('Menu');return}
     if(id==='resume'){viewerResume();return}
@@ -2008,7 +2012,7 @@ export async function boot():Promise<void>{
       if(ready&&pressed.has('signal-left'))stepViewerSteering(-1);
       if(ready&&pressed.has('signal-right'))stepViewerSteering(1);
       if(ready&&c.pressed.some(a=>a!=='signal-left'&&a!=='signal-right')){
-        viewerStarting=false;headTracker.recentre();clock.resume();
+        viewerStarting=false;headTracker.recentre();clock.hold('headset',false);
       }
       return;
     }
@@ -2842,12 +2846,10 @@ export async function boot():Promise<void>{
     }
   }
   // ---- Upright phone during a drive: ask for landscape, and hold the drive still until then ----
-  let heldForRotate=false,heldUpright=()=>{};
-  const checkRotate=heldUpright=()=>{
+  const checkRotate=()=>{
     const ask=portraitTouch()&&!viewer.active&&(session.state==='running'||session.state==='paused');
     byId('rotate-hint').hidden=!ask;
-    if(ask&&session.state==='running'&&!heldForRotate&&!clock.isPaused){heldForRotate=true;clock.pause()}
-    else if(!ask&&heldForRotate){heldForRotate=false;if(session.state==='running')clock.resume()}
+    clock.hold('upright',ask);
   };
   matchMedia('(orientation: portrait)').addEventListener('change',checkRotate);
   addEventListener('resize',checkRotate);
@@ -2991,12 +2993,12 @@ export async function boot():Promise<void>{
   };
   // Real streets (traffic, people, lights to set up) take a moment: the loading screen first. The small practice
   // streets start at once.
-  // (Its clock held until the picture has settled; a phone still upright then holds it on.)
+  // (Its clock held until the picture has settled.)
   const startSettled=async(id:string)=>{
     start(id);
     if(!sharpness||session.state!=='running')return;
-    clock.pause();
-    try{await settleSharpness()}finally{if(session.state==='running')clock.resume();heldUpright()}
+    clock.hold('settling');
+    try{await settleSharpness()}finally{clock.hold('settling',false)}
   };
   const startShowing=async(id:string):Promise<void>=>{
     // (The moving cars, buses and the learner's car: usually loaded long before, while the home screen was up.)
@@ -3074,8 +3076,8 @@ export async function boot():Promise<void>{
     if(!session.to('running'))return;
     input.clear();
     clock.resume();
-    // (Paused for a decision: still until it is made.)
-    if(decision?.frozen)clock.pause();
+    // (Paused during a look at a question: back to the question's picture.)
+    if(decision?.frozen&&decisionFrame){clearTimeout(lookTimer);showFrame(decisionPanel.asked?COMMIT_FRAME:decisionFrame)}
     events.emit('session.resumed');
     canvas.focus();
   };
@@ -3511,7 +3513,7 @@ export async function boot():Promise<void>{
     freeze:on=>{
       if(!decision)return;
       decision.frozen=on;document.body.classList.toggle('deciding',on);
-      if(on)clock.pause();else if(session.state==='running')clock.resume();
+      clock.hold('question',on);
     },
     paused:at=>{
       clearTimeout(lookTimer);
@@ -4058,7 +4060,7 @@ export async function boot():Promise<void>{
     bayPin:()=>bayHighlight.pinPlace,
     holdView:(view:ViewTarget|null)=>holdView(view,'touch'),
     /** Diagnostics: stop simulation time while views can still be turned, to compare views at one instant. */
-    freezeTime:(frozen:boolean)=>{if(session.state==='running')frozen?clock.pause():clock.resume()},
+    freezeTime:(frozen:boolean)=>{clock.hold('test',frozen)},
     camera:()=>({position:camera.position.asArray(),forward:camera.getForwardRay(1).direction.asArray(),up:camera.upVector.asArray()}),
     /** The car body on its springs now (radians: pitch positive nose down, roll positive leaning right). */
     body:()=>({pitch:body.pitch,roll:body.roll}),
