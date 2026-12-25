@@ -68,8 +68,8 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       quiet:[{x:-385,z:-89,radius:18},{x:-338,z:-103,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-397.3,-75.5)},frame:{yaw:0,pitch:22},state:'On Church Road, Carn Thomas ahead.'},
-        line:{pause:{kind:'stop',at:p(-379.6,-93.3)},when:{actor:'thomas-right-car',at:p(-338.3,-103.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-379.6,-93.3)},when:{actor:'thomas-right-car',at:p(-391.8,-93.6)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-379.6,-93.3)},when:{actor:'thomas-right-car',at:p(-338.3,-103.3)},frame:{yaw:-60,pitch:26},state:'At the end of Church Road, at the edge of Carn Thomas.'},
+        clear:{pause:{kind:'stop',at:p(-379.6,-93.3)},when:{actor:'thomas-right-car',at:p(-391.8,-93.6)},frame:{yaw:-10,pitch:26},state:'Still at the end of Church Road.'}
       },
       stages:[
         {
@@ -100,7 +100,7 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Carn Thomas from the right was close.'
+          explain:'Wait: the white car coming along Carn Thomas from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

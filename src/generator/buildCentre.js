@@ -125,6 +125,11 @@ const alongOf=(line,p)=>{let best={d:Infinity,along:0},acc=0;
     const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l))),q={x:a.x+dx*t,z:a.z+dz*t},d=Math.hypot(p.x-q.x,p.z-q.z);
     if(d<best.d)best={d,along:acc+l*t,point:q,dir:{x:dx/l,z:dz/l}};acc+=l}
   return {...best,length:acc};};
+/** Whether a road's end only meets its own next piece: one other road there, of the same name, ending there too. */
+const carriesOn=(road,end)=>{
+  const there=roads.filter(r=>r!==road&&roadNodes.get(r.id)?.includes(end));
+  return there.length===1&&!!road.name&&there[0].name===road.name&&[roadNodes.get(there[0].id)[0],roadNodes.get(there[0].id).at(-1)].includes(end);
+};
 const crossings=[];
 for(const [roadId,ids] of roadNodes){
   const road=roads.find(r=>r.id===roadId);
@@ -135,10 +140,12 @@ for(const [roadId,ids] of roadNodes){
       :t.crossing==='traffic_signals'||['pelican','puffin','toucan','pegasus'].includes(t.crossing_ref)?'signal':null;
     if(!kind)continue;
     const a=alongOf(road.centreline,P(n));
-    if(a.along<8||a.along>a.length-8||crossings.some(c=>c.roadId===roadId&&Math.abs(c.along-a.along)<12))continue;
+    // (Near the end of a road is in the junction there, unless the road only carries on: a way split in two.)
+    const ends=[a.along<8&&ids[0],a.along>a.length-8&&ids.at(-1)].filter(Boolean);
+    if(!ends.every(end=>carriesOn(road,end))||crossings.some(c=>ends.length&&c.id===`${kind}-${ref}`||c.roadId===roadId&&Math.abs(c.along-a.along)<12))continue;
     crossings.push({id:`${kind}-${ref}`,roadId,kind,along:r2(a.along),width:kind==='zebra'?3.5:3,giveWayOffset:1,
       // Zig-zag length is rarely mapped: 8 marks (16 m) each side is the usual minimum-plus, an estimate.
-      zigzagMarks:kind==='zebra'?Math.min(8,Math.floor((Math.min(a.along,a.length-a.along)-6)/2)):0});
+      zigzagMarks:kind==='zebra'?Math.max(0,Math.min(8,Math.floor((Math.min(a.along,a.length-a.along)-6)/2))):0});
   }
 }
 

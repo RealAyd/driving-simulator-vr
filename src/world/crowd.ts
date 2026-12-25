@@ -20,7 +20,9 @@ export interface Appearance{top:RGB;legs:RGB;skin:RGB;hair:RGB;height:number;bui
 export interface FigurePose{x:number;y:number;z:number;heading:number;stride:number;walking:boolean;
   /** Standing and looking along the road (for example before crossing, or for the bus). */
   look?:'left'|'right'}
-export interface Walker{kind:'walker';id:string;a:Vec2;b:Vec2;y:number;speed:number;offset:number;look:Appearance;child?:boolean}
+export interface Walker{kind:'walker';id:string;a:Vec2;b:Vec2;y:number;speed:number;offset:number;look:Appearance;child?:boolean;
+  /** Away from the road (unit vector): the way they turn round by, never by way of the carriageway. */
+  out:Vec2}
 export interface Stander{kind:'stander';id:string;x:number;z:number;y:number;heading:number;look:Appearance;child?:boolean;
   /** With someone, not waiting: no looking along the road. */
   talking?:boolean}
@@ -47,7 +49,8 @@ export function appearance(seed:number):Appearance{
 /** Seconds a walker spends at each end of their stretch, turning round: brief, and not looking up and down the road
  * (standing at the kerb looking about reads as waiting to cross, and leaves a driver unsure). */
 const pauseOf=(p:Walker)=>TURN+.3+(p.offset*7.1%1.2);
-/** Seconds to turn round at the end of a stretch. */
+/** Seconds to turn round at the end of a stretch: by way of the wall side, so nobody is ever seen facing a road they are not
+ * about to cross (a question stops them wherever they are in the turn). */
 const TURN=1.2;
 
 /**
@@ -71,7 +74,9 @@ export function personPose(p:Person,t:number):FigurePose{
   let heading=back?reverse:forward;
   if(!walking&&inLeg>leg-TURN){
     const f=(inLeg-(leg-TURN))/TURN,e=f*f*(3-2*f);
-    heading=(back?reverse:forward)+Math.PI*e;
+    // (Clockwise goes by way of their right hand: (−uz, ux) walking there, the other way coming back.)
+    const right=(-uz*p.out.x+ux*p.out.z)*(back?-1:1);
+    heading=(back?reverse:forward)+(right>=0?Math.PI:-Math.PI)*e;
   }
   const stride=(laps*2+(back?1:0))*L+k;
   return {x:p.a.x+ux*along,y:p.y,z:p.a.z+uz*along,heading,stride,walking};
@@ -168,7 +173,7 @@ export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:Sig
 
   // Walkers: candidate stretches of pavement along every road, each side, one person per stretch. (On a scenario route
   // they gather along its way instead.)
-  const candidates:Array<{a:Vec2;b:Vec2;y:number}>=[];
+  const candidates:Array<{a:Vec2;b:Vec2;y:number;out:Vec2}>=[];
   for(const road of location.roads){
     if(road.pavementWidth<1.5||location.gather)continue;
     const length=road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
@@ -199,13 +204,13 @@ export function layoutCrowd(location:Location,layout:StreetLayout|null,signs:Sig
         straight=clear(p)&&[[.35,0],[-.35,0],[0,.35],[0,-.35]].every(([dx,dz])=>surfaceAt(location,p.x+dx!,p.z+dz!)?.kind==='pavement');
       }
       if(!straight)continue;
-      candidates.push({a,b,y:road.surfaceHeight+road.kerbHeight});
+      candidates.push({a,b,y:road.surfaceHeight+road.kerbHeight,out:{x:-uz*side,z:ux*side}});
     }
   }
   for(let i=candidates.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[candidates[i],candidates[j]]=[candidates[j]!,candidates[i]!]}
   for(const c of candidates.slice(0,options.walkers)){
     const n=people.length;
-    people.push({kind:'walker',id:`walker-${n}`,a:c.a,b:c.b,y:c.y,speed:1.15+rand()*.4,offset:rand()*60,...person(n*13+5,options.walkers>50&&n%8===3)});
+    people.push({kind:'walker',id:`walker-${n}`,a:c.a,b:c.b,y:c.y,out:c.out,speed:1.15+rand()*.4,offset:rand()*60,...person(n*13+5,options.walkers>50&&n%8===3)});
   }
   if(location.gather)gather(location,location.gather,people,(p,margin=.45)=>onPavement(p,margin)&&!blocked(p,margin)&&!inShelter(p,.45)&&!nearBuilding(p,.4));
   return people;
@@ -295,13 +300,13 @@ function gather(location:Location,{at:places,clear}:NonNullable<Location['gather
             add({kind:'stander',id:`talking-${n}`,...c,y:s.y,heading:h,talking:true,...person(n*13+5,false)});
             add({kind:'stander',id:`talking-${n+1}`,x:d.x,z:d.z,y:s.y,heading:h+Math.PI,talking:true,...person(n*13+18,false)});
           }else{
-            add({kind:'walker',id:`walker-${n}`,a:beside(s.a),b:beside(s.b),y:s.y,speed,offset,...person(n*13+5,kind>.32)});
-            add({kind:'walker',id:`walker-${n+1}`,a:s.a,b:s.b,y:s.y,speed,offset,...person(n*13+18,false)});
+            add({kind:'walker',id:`walker-${n}`,a:beside(s.a),b:beside(s.b),y:s.y,out:s.out,speed,offset,...person(n*13+5,kind>.32)});
+            add({kind:'walker',id:`walker-${n+1}`,a:s.a,b:s.b,y:s.y,out:s.out,speed,offset,...person(n*13+18,false)});
           }
           left-=2;continue;
         }
       }
-      add({kind:'walker',id:`walker-${n}`,a:s.a,b:s.b,y:s.y,speed,offset,...person(n*13+5,false)});left--;
+      add({kind:'walker',id:`walker-${n}`,a:s.a,b:s.b,y:s.y,out:s.out,speed,offset,...person(n*13+5,false)});left--;
     }
   }
 }

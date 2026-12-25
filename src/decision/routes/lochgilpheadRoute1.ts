@@ -178,8 +178,8 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:253,z:445,radius:18},{x:224,z:429,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(264.3,430.6)},frame:{yaw:0,pitch:22},state:'On Manse Brae, Lochnell Street ahead.'},
-        line:{pause:{kind:'stop',at:p(253.2,444.8)},when:{actor:'manse-right-car',at:p(223.8,428.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(253.2,444.8)},when:{actor:'manse-right-car',at:p(266.1,463.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(253.2,444.8)},when:{actor:'manse-right-car',at:p(223.8,428.8)},frame:{yaw:-60,pitch:26},state:'At the end of Manse Brae, at the edge of Lochnell Street.'},
+        clear:{pause:{kind:'stop',at:p(253.2,444.8)},when:{actor:'manse-right-car',at:p(266.1,463.2)},frame:{yaw:-10,pitch:26},state:'Still at the end of Manse Brae.'}
       },
       stages:[
         {
@@ -210,7 +210,7 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Lochnell Street from the right was close.'
+          explain:'Wait: the white car coming along Lochnell Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

@@ -47,7 +47,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Steeton route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:20,z:-245,headingDeg:5},
   through:pts([[60,-328],[300,-285],[395,-238],[370,-90],[300,60],[230,195],[100,197],[-160,190],[-355,196],[-366,100],[-300,22],[-90,9],[-75,100],[-65,175],[90,197],[215,212],[250,140],[350,-50],[402,-225],[350,-255],[200,-300],[60,-328],[30,-300]]),
-  shifts:[{from:p(10.2,186.7),to:p(-14.7,185.0),left:0.5}],
+  shifts:[{from:p(23.2,188.0),to:p(-1.7,186.0),left:0.5}],
   actors:[
     {id:'station-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(STATION_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -185,14 +185,14 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Skipton Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(39.9,191.0),
-      starts:[{actor:'cyclist',at:p(39.9,191.0),delay:0}],
-      endAt:p(-14.7,185.0),
+      instructAt:p(52.8,192.8),
+      starts:[{actor:'cyclist',at:p(52.8,192.8),delay:0}],
+      endAt:p(-1.7,186.0),
       selfCancel:false,
-      quiet:[{x:-15,z:185,radius:36}],
+      quiet:[{x:-2,z:186,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(10.2,186.7)},frame:{yaw:-15,pitch:28},state:'On Skipton Road.'},
-        stopped:{pause:{kind:'stop',at:p(-14.7,185.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(23.2,188.0)},frame:{yaw:-15,pitch:28},state:'On Skipton Road.'},
+        stopped:{pause:{kind:'stop',at:p(-1.7,186.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -241,15 +241,15 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Skipton Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-14.7,185.0),
-      starts:[{actor:'cyclist',at:p(39.9,191.0),delay:0}],
-      endAt:p(-49.6,183.4),
+      instructAt:p(-1.7,186.0),
+      starts:[{actor:'cyclist',at:p(52.8,192.8),delay:0}],
+      endAt:p(-36.6,183.4),
       quietUntil:p(-89.6,185.0),
-      quiet:[{x:-15,z:185,radius:42}],
+      quiet:[{x:-2,z:186,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-14.7,185.0)},when:{actor:'cyclist',at:p(6.2,185.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-1.7,186.0)},when:{actor:'cyclist',at:p(19.1,186.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-14.7,185.0)},when:{actor:'cyclist',at:p(-49.4,183.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-1.7,186.0)},when:{actor:'cyclist',at:p(-36.4,183.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -293,7 +293,7 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Skipton Road, right into Thornhill Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-317.2,202.7),
+      instructAt:p(-302.2,202.7),
       starts:[{actor:'thornhill-turn-car',at:p(-315.8,202.7),delay:0}],
       endAt:p(-365.0,169.7),
       quiet:[{x:-358,z:200,radius:14},{x:-396,z:189,radius:22},{x:-316,z:203,radius:16}],

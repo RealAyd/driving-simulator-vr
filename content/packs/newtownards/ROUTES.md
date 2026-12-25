@@ -36,3 +36,7 @@ Roads: Circular Road 1667 m, Jubilee Road 824 m, Comber Road 405 m, Nursery Road
 ### Drives
 
 Right answers, traffic patterns 4 and 14, Skip ahead, and the drive alone: **all pass** (23 December 2026), after the last change. **Listed.**
+
+### After the review, 25 December 2026
+
+The signal crossing of challenge 5 was missing from the scene: it is mapped 1 m from the end of a piece of Circular Road, and the area builder left out crossings that near an end. It is in the scene now, and the builder keeps a crossing where the road only carries on.
