@@ -13,7 +13,7 @@ const ROOT=resolve(__dirname,'../..'),VIDEO=join(ROOT,'tools/video'),out=resolve
 const W=432,H=768,SCALE=1.25,ACROSS=3,ROWS=2,CUT=.75;
 /** The drive between questions: this much time at a step (ms), and no longer than this for one scenario (s; tried twice, the
  * traffic different the second time). */
-const STEP=200,LONGEST=100;
+const STEP=200,LONGEST=150;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),say=(id,...a)=>console.log(new Date().toISOString().slice(11,19),id,...a);
 const HIDE=`#hud,body>*:not(#sim-canvas):not(:has(#sim-canvas)){visibility:hidden!important}#hud *{visibility:hidden!important}`;
 

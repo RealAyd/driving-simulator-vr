@@ -21,9 +21,9 @@ Other settings: `--only=scenario,scenario` (some scenarios of a route), `--seed=
 
 ## How it works
 
-`tools/video`'s clock is moved on by hand and nothing is drawn between questions; its autopilot gives the model answer. Each scenario is practised on its own from a little before it, as from the results, so the long ways between are not driven. A route taken again is the same drive, picture for picture. A scenario whose questions do not come in 100 s is tried once more with other traffic (`stood-still`, then `never-asked`). `marks.mjs` builds the same place outside the browser, and measures.
+`tools/video`'s clock is moved on by hand and nothing is drawn between questions; its autopilot gives the model answer. Each scenario is practised on its own from a little before it, as from the results, so the long ways between are not driven. A route taken again is the same drive, picture for picture. A scenario whose questions do not come in 150 s is tried once more with other traffic (`stood-still`, then `never-asked`). `marks.mjs` builds the same place outside the browser, and measures.
 
-The wide lens leans people and houses outwards at the edges, and makes a car's nose hide the ground just ahead of it: a give way line level with the car's roof in the picture is just ahead of it, one level with its wheels is under it. `toLine` tells.
+The wide lens leans people and houses outwards at the edges, and makes a car's nose hide the ground just ahead of it: a give way line level with the car's roof in the picture is just ahead of it, one level with its back wheels is under it. `toLine` tells.
 
 ## How to look
 
