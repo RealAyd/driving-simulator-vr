@@ -107,6 +107,11 @@ describe('steering help and marking',()=>{
     const pose:Pose={position:{x:-73.7,y:0,z:116.3},heading:rad(92)},assist=new SteeringAssist(path,LEARNER_CAR);
     assist.setPath(path,pose);
     expect(assist.progress(pose.position.x,pose.position.z)).toBeLessThan(20);
+    // Nor a lap later, where the beginning goes out past a car parked in front and the next time round does not.
+    const f={x:Math.sin(pose.heading),z:-Math.cos(pose.heading)},at=(on:number,right:number):Vec2=>({x:-73.7+f.x*on-f.z*right,z:116.3+f.z*on+f.x*right});
+    const lap=[at(0,3),at(30,3),at(60,3),at(60,-60),at(-60,-60),at(-60,0),at(0,0),at(60,0)];
+    assist.setPath(lap,pose);
+    expect(assist.progress(pose.position.x,pose.position.z)).toBeLessThan(20);
   },60_000);
   it('looks before a long wait still count for the turn it was asked for with; and the signal for pulling up is not one left on',async()=>{
     const fd=await open('Alnwick');

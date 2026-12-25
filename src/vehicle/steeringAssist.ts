@@ -43,7 +43,11 @@ export class SteeringAssist{
       if(i>0)s+=Math.hypot(p.x-path[i-1]!.x,p.z-path[i-1]!.z);
       return s;
     });
-    if(from)this.last=this.nearest(from.position.x,from.position.z,-Infinity,Infinity,1.5,from.heading)?.at??null;
+    if(from){
+      // (A way planned from here begins here: out past the car parked in front, its beginning can be further off than a later lap.)
+      const begins=this.nearest(from.position.x,from.position.z,-Infinity,20,0,from.heading);
+      this.last=(begins.d<8?begins:this.nearest(from.position.x,from.position.z,-Infinity,Infinity,1.5,from.heading)).at;
+    }
   }
 
   /** Diagnostics: the path's points within `r` metres of (x, z). */
