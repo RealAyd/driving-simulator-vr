@@ -110,6 +110,8 @@ class Place:
 
     def rows(self, con, table, cols):
         x0, y0, x1, y1 = self.bbox
+        # (Water by its box alone: the sea's pieces are so large that their middles are filed far away.)
+        if table == 'w': return con.execute(f'SELECT {cols} FROM w WHERE x0<{x1} AND x1>{x0} AND y0<{y1} AND y1>{y0}').fetchall()
         # (Filed by the middle of each shape: large ones can be filed a cell or two away.)
         m = 1 if table == 'b' else 3
         i0, i1, j0, j1 = math.floor(x0 / .02) - m, math.floor(x1 / .02) + m, math.floor(y0 / .01) - m, math.floor(y1 / .01) + m

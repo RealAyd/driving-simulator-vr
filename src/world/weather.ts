@@ -8,6 +8,7 @@ import {groundAt} from '../engine/babylonAdapter';
 import {setVehicleSky,type SkyLook} from '../assets/vehicleFinish';
 import {SKIES,beforeTone,setSky,type SkyKind} from './surfaces';
 import {LampMap} from './nightLight';
+import {setWaterSky} from './water';
 
 /**
  * Driving conditions: day or night, dry or rain (driving tests run in both). Cheap enough for any phone: the light
@@ -133,6 +134,9 @@ export class Weather{
     if(hemi){hemi.intensity=look.hemi;hemi.diffuse=look.hemiColour;hemi.groundColor=look.ground}
     if(sun){sun.intensity=look.sun;sun.diffuse=look.sunColour}
     scene.imageProcessingConfiguration.exposure=look.exposure;
+    // (Rain flattens the water and takes the glitter off it.)
+    setWaterSky({horizon:beforeTone(sky.horizon,look.exposure),zenith:beforeTone(sky.zenith,look.exposure),light:Math.min(1,look.hemi+look.sun*.6)**1.3,
+      sun:look.sunColour.scale(look.sun*1.6),waves:wet?.75:1},sun?.direction);
     // What the vehicles' paint and glass reflect: this sky over the street (overcast and darker in rain).
     const reflected=VEHICLE_SKY[conditions.time];
     setVehicleSky(scene,wet?{...reflected,zenith:grey(reflected.zenith,.85).scale(conditions.time==='day'?1.1:1),horizon:grey(reflected.horizon,.7).scale(.9)}:reflected);

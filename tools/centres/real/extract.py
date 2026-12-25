@@ -9,6 +9,8 @@ DuckDB file that buildings.py (and the other tools here) read. Only the 2 km by 
 <work> is a folder outside the repository (the file is about 700 MB). Without files: every scene and centre in public/.
 Tables, by cell (i = floor(longitude / 0.02), j = floor(latitude / 0.01), of the thing's middle):
   b buildings   p places (businesses still open)   u land use   f street items   l land (trees, woods)   w water
+Water, beaches and piers are kept wherever their middle is, if any of them is within ROUND of an area: the sea is drawn as
+very large pieces whose middles are far out (sea.py; Place.rows finds them by their box).
 """
 import argparse, glob, gzip, json, os, re, time, urllib.parse, urllib.request
 from concurrent.futures import ProcessPoolExecutor
@@ -29,18 +31,30 @@ TYPES = {
     'land': ('base', f'subtype,class,{SHAPE}', 'l', 'subtype,class,g', '', 1),
     'water': ('base', f'subtype,class,{SHAPE}', 'w', 'subtype,class,g', '', 1),
 }
+# Of these, whatever has any part near an area (degrees: a little over 1 km), not only what has its middle in a cell.
+ROUND = (.018, .0105)
+WHOLE = {'water': 'true', 'land': "class IN ('beach','sand','shingle')", 'infrastructure': "class IN ('pier','breakwater','quay','groyne','bridge')"}
 
 
-def cells(files):
-    """The cells the areas touch (each area's box is in its file's sources)."""
+def cells(files, round=(.002, .001)):
+    """The cells the areas touch (each area's box is in its file's sources), and `round` them."""
     out = set()
     for f in files:
         d = json.loads(gzip.open(f).read())
         at = [m for s in d.get('location', d).get('sources', []) for m in re.findall(r'bbox ([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+)', s.get('notes') or '')]
         if not at: print('no box, left out:', os.path.basename(f)); continue
         a, b, c, e = map(float, at[-1])
-        out |= {(i, j) for i in range(int((a - .002) // .02), int((c + .002) // .02) + 1) for j in range(int((b - .001) // .01), int((e + .001) // .01) + 1)}
+        out |= {(i, j) for i in range(int((a - round[0]) // .02), int((c + round[0]) // .02) + 1) for j in range(int((b - round[1]) // .01), int((e + round[1]) // .01) + 1)}
     return sorted(out)
+
+
+def strips(where):
+    """Cells side by side as one box: west, east, south, north."""
+    out = []
+    for i, j in sorted(where, key=lambda c: (c[1], c[0])):
+        if out and out[-1][2] == j and out[-1][1] == i: out[-1][1] = i + 1
+        else: out.append([i, i + 1, j])
+    return [(a * .02, b * .02, j * .01, (j + 1) * .01) for a, b, j in out]
 
 
 def connect(path=':memory:'):
@@ -73,14 +87,18 @@ def in_uk(keys):
 
 
 def fetch(job):
-    kind, columns, keys, where, out = job
+    kind, columns, keys, where, wide, out = job
     c, t = connect(), time.time()
     c.execute("SET memory_limit='1500MB'")
     c.execute('CREATE TABLE cells(i INTEGER, j INTEGER)')
     c.execute('INSERT INTO cells SELECT unnest(?), unnest(?)', [[a for a, _ in where], [b for _, b in where]])
+    # (Whole shapes: against the cells joined into strips along each row, so there are few boxes to try.)
+    c.execute('CREATE TABLE strips(x0 DOUBLE, x1 DOUBLE, y0 DOUBLE, y1 DOUBLE)')
+    if kind in WHOLE: c.executemany('INSERT INTO strips VALUES (?,?,?,?)', strips(wide))
+    whole = f""" OR ({WHOLE[kind]} AND EXISTS (SELECT 1 FROM strips s WHERE p.bbox.xmin<s.x1 AND p.bbox.xmax>s.x0 AND p.bbox.ymin<s.y1 AND p.bbox.ymax>s.y0))""" if kind in WHOLE else ''
     c.execute(f"""COPY (SELECT {columns},bbox.xmin x0,bbox.ymin y0,bbox.xmax x1,bbox.ymax y1 FROM read_parquet([{','.join(f"'{BUCKET}{k}'" for k in keys)}]) p
-      WHERE bbox.xmin<{UK[2]} AND bbox.xmax>{UK[0]} AND bbox.ymin<{UK[3]} AND bbox.ymax>{UK[1]} AND EXISTS (SELECT 1 FROM cells
-        WHERE cells.i=CAST(floor((p.bbox.xmin+p.bbox.xmax)/2/0.02) AS INT) AND cells.j=CAST(floor((p.bbox.ymin+p.bbox.ymax)/2/0.01) AS INT)))
+      WHERE bbox.xmin<{UK[2]} AND bbox.xmax>{UK[0]} AND bbox.ymin<{UK[3]} AND bbox.ymax>{UK[1]} AND (EXISTS (SELECT 1 FROM cells
+        WHERE cells.i=CAST(floor((p.bbox.xmin+p.bbox.xmax)/2/0.02) AS INT) AND cells.j=CAST(floor((p.bbox.ymin+p.bbox.ymax)/2/0.01) AS INT)){whole}))
       TO '{out}' (FORMAT parquet, COMPRESSION zstd)""")
     print(f"{kind}: {c.execute(f'SELECT count(*) FROM {chr(39)}{out}{chr(39)}').fetchone()[0]} from {len(keys)} files, {time.time() - t:.0f} s", flush=True)
     return kind, out
@@ -91,7 +109,8 @@ def main():
     a.add_argument('work'); a.add_argument('files', nargs='*'); a.add_argument('--release', default='2026-12-16.0'); a.add_argument('--types', default=','.join(TYPES))
     o = a.parse_args()
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
-    where = cells(o.files or sorted(glob.glob(f'{root}/public/scenes/*.json.gz') + glob.glob(f'{root}/public/centres/*.json.gz')))
+    files = o.files or sorted(glob.glob(f'{root}/public/scenes/*.json.gz') + glob.glob(f'{root}/public/centres/*.json.gz'))
+    where, wide = cells(files), cells(files, ROUND)
     kinds = o.types.split(',')
     print(len(where), 'cells;', ', '.join(kinds))
     with ProcessPoolExecutor(4) as pool:
@@ -100,7 +119,7 @@ def main():
             theme, columns, _, _, _, at_once = TYPES[kind]
             keys = listing(f'release/{o.release}/theme={theme}/type={kind}/')
             keys = [k for ks in pool.map(in_uk, [keys[n::8] for n in range(8)]) for k in ks]
-            jobs += [(kind, columns, keys[n::at_once], where, f'{o.work}/{kind}-{n}.parquet') for n in range(at_once) if keys[n::at_once]]
+            jobs += [(kind, columns, keys[n::at_once], where, wide, f'{o.work}/{kind}-{n}.parquet') for n in range(at_once) if keys[n::at_once]]
         done = list(pool.map(fetch, jobs))
     path = f'{o.work}/uk.duckdb'
     c = connect(path)

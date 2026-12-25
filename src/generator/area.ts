@@ -1,6 +1,8 @@
 import {parseLocation,parseScenario,type Block,type Location,type Scenario} from '../contracts';
 import {buildCentre,centreBbox} from './buildCentre.js';
 import {fetchPacked} from '../assets/packed';
+import {hasFile} from '../assets/versioned';
+import {Sea,type SeaPack} from '../world/sea';
 
 /**
  * Areas built on the phone: the OpenStreetMap data round a point (a test centre from the list, a postcode, a
@@ -39,7 +41,9 @@ export interface Stage{actors:unknown[];
 }
 export interface BuiltArea{location:Location;scenario:Scenario;mockTest:Scenario;lesson:Scenario;summary:string;
   /** Where the place's scene origin is on the Earth (null: not known, as for a scene without one). */
-  origin:{lat:number;lon:number}|null}
+  origin:{lat:number;lon:number}|null;
+  /** The sea there (public/sea), where there is any and it could be fetched. */
+  sea:Sea|null}
 
 const OSM_API='https://api.openstreetmap.org/api/0.6/map';
 /** A staged drive's time limit (seconds): a decision test route runs to five kilometres, with the stops on it. */
@@ -63,6 +67,14 @@ export function packCentre(centre:string,half:number,date:string,summary:string,
 async function loadPack(centre:string|null,fetcher:typeof fetch,file=`centres/${centreFile(centre??'')}`):Promise<CentrePack|null>{
   const pack=await fetchPacked<CentrePack>(file,fetcher);
   return pack?.version===1&&(centre===null||pack.centre===centre)?pack:null;
+}
+
+/** The sea at a scene or centre (`file`, as under scenes/ or centres/), if it has any; null also when it cannot be had:
+ * the place opens without it. */
+async function loadSea(file:string,fetcher:typeof fetch):Promise<Sea|null>{
+  if(!hasFile(`sea/${file}`))return null;
+  const pack=await fetchPacked<SeaPack>(`sea/${file}`,fetcher);
+  try{return pack?.version===1?new Sea(pack):null}catch{return null}
 }
 
 /** Downloads the map data (smaller squares where the map is too dense for one call). */
@@ -95,7 +107,9 @@ export function locationFromMap(request:AreaRequest,xml:string,half:number,start
 /** `progress` gets each step with the percent done (0–100). */
 export async function buildArea(asked:AreaRequest,progress:(step:string,percent:number)=>void=()=>{},fetcher:typeof fetch=fetch.bind(globalThis)):Promise<BuiltArea>{
   progress('Getting the streets…',5);
-  const [pack,stage]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${asked.scene}.json.gz`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage]);
+  const file=asked.scene?`${asked.scene}.json.gz`:asked.centre?centreFile(asked.centre):null;
+  // (At the same time: the sea is a few kB beside the place's own file.)
+  const [pack,stage,water]=await Promise.all([asked.scene?loadPack(asked.label||null,fetcher,`scenes/${file}`):asked.centre?loadPack(asked.centre,fetcher):null,asked.stage,file?loadSea(file,fetcher):null]);
   if(asked.scene&&!pack)throw new Error(`Scene ${asked.scene} not found`);
   const request=asked.scene&&!asked.label?{...asked,label:pack!.centre}:asked;
   const id=`area-${slug(request.label)}`;
@@ -142,7 +156,8 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   });
   progress('Streets built',100);
   const origin=pack?.origin??(request.lat||request.lon?{lat:request.lat,lon:request.lon}:null);
-  return {location,scenario,mockTest,lesson,summary,origin};
+  // (Measured from the pack's own middle: no use to streets built here instead.)
+  return {location,scenario,mockTest,lesson,summary,origin,sea:pack?water:null};
 }
 
 /** A UK postcode (full), e.g. "IG3 9QJ". */

@@ -11,6 +11,7 @@ import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type Surface
 import {junctionMouths,mouthLane,mouthLinePoint,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
+import {buildSea,seaGround,type Sea} from './sea';
 import type {Terrain} from './terrain';
 import {CellStream,type StreamRange} from './cellStream';
 import {carParkMarkings} from './carParkMesh';
@@ -125,7 +126,7 @@ function strips(scene:Scene,name:string,samples:Sample[],fromOffset:number|((s:S
 }
 
 /** With `stream` (a large area), the roads are built only near the car, in cells (BuiltWorld.roads). */
-export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,terrain:Terrain|null=null,stream:StreamRange|null=null):BuiltWorld{
+export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,terrain:Terrain|null=null,stream:StreamRange|null=null,sea:Sea|null=null):BuiltWorld{
   scene.clearColor.set(SKY.r,SKY.g,SKY.b,1);
   // Light haze: distant houses fade into the sky rather than ending against it (mirrors included).
   scene.fogMode=Scene.FOGMODE_LINEAR;
@@ -173,13 +174,17 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // 2 km square round the middle ended in sky a hundred metres from some of its roads). Squares about 50 m across.
   const xs=location.roads.flatMap(r=>r.centreline.map(p=>p.x)),zs=location.roads.flatMap(r=>r.centreline.map(p=>p.z));
   const [gx0,gx1,gz0,gz1]=xs.length?[Math.min(...xs)-GROUND_MARGIN,Math.max(...xs)+GROUND_MARGIN,Math.min(...zs)-GROUND_MARGIN,Math.max(...zs)+GROUND_MARGIN]:[-1000,1000,-1000,1000];
-  const ground=CreateGround('verge',{width:gx1-gx0,height:gz1-gz0,subdivisionsX:Math.ceil((gx1-gx0)/50),subdivisionsY:Math.ceil((gz1-gz0)/50)},scene);
-  ground.position.x=(gx0+gx1)/2;ground.position.z=(gz0+gz1)/2;
+  const groundY=location.ground==='paved'?-.06:-.02;
+  // (By the sea, cut away where the water is: sea.ts.)
+  const ground=sea?seaGround(scene,sea,groundY,grass,surfaceOf.get(grass)==='paving'?'paving':'grass'):CreateGround('verge',{width:gx1-gx0,height:gz1-gz0,subdivisionsX:Math.ceil((gx1-gx0)/50),subdivisionsY:Math.ceil((gz1-gz0)/50)},scene);
   // A paved town ground sits a little lower, so the areas drawn on it (gardens, car parks, paths) stay clearly above it.
-  ground.position.y=location.ground==='paved'?-.06:-.02;
-  ground.material=grass;
+  if(!sea){
+    ground.position.set((gx0+gx1)/2,groundY,(gz0+gz1)/2);
+    ground.material=grass;
+    mapWorldUVs(ground,surfaceOf.get(grass)!);
+  }
   ground.parent=root;
-  mapWorldUVs(ground,surfaceOf.get(grass)!);
+  if(sea)buildSea(scene,sea,root,groundY);
   if(terrain){
     // On real ground: a grid over the terrain (one square per terrain cell) that is laid on it with everything else,
     // a little lower again so it never shows through the road between the road's edges; the flat plane beyond, below it.
