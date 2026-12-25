@@ -17,8 +17,8 @@
 | east-kilbride-1 | 16 | Mended: 1 and 13, the words of the answer; 4 and 6, traffic on the roundabout where nothing was said to be coming. Left: 4 and 6 (cause 2) |
 | greenford-horsenden-lane-1 | 16 | Mended: 9, back from the kerb |
 | kings-lynn-1 | 16 | Mended: 7 and 13, "a left signal is right"; 9, back from the kerb; 11, "with someone crossing", round the corner behind a hedge |
-| kings-lynn-2 | 16 | Mended: 6, the orange car was said to be on the mini-roundabout and was before it, and on the wrong side; 4, back from the kerb |
-| kirkcaldy-1 | 16 | Mended: 1 and 15, cars on the wrong side; 7 and 9, back from the kerb |
+| kings-lynn-2 | 16 | Mended: 6, the learner was told to give way to a car on the left, said to be on the mini-roundabout already, which it never was: it now comes from ahead, turning right across; 4, back from the kerb. 1 stood still once in two in both runs (a knot of cars, known) |
+| kirkcaldy-1 | 16 | Mended: 1 and 15, cars on the wrong side; 7, the pedestrian 60 m off behind two parked cars; 9, back from the kerb |
 | northwich-1 | 16 | Mended: 5, back from the kerb. Left: 7-8 (cause 3) |
 | preston-1 | 16 | Mended: 11, back from the kerb. Left: 11-12 (cause 3) |
 | preston-2 | 16 | Mended: 15, back from the kerb. Left: 6 (cause 1), 8 (cause 4) |
@@ -51,11 +51,13 @@
 | tunbridge-wells-1 | 16 | Mended: 1 and 5, back from the kerb |
 | wellingborough-1 | 16 | Mended: 9, back from the kerb |
 | bristol-avonmouth-2 | 16 | Mended: 1, the white car on the wrong side, and far off when said to be close |
+| hawick-1 | 16 | Mended: 3, back from the kerb. Left: 15-16, 0.2 m over (cause 1). Held back, so looked at in a build of its own |
+| stranraer-1 | 16 | Mended: 15, back from the kerb. Held back, looked at likewise |
 | west-wickham-london-4 | 16 | Mended: 11-12, the car waited 21 m short of the roundabout's line |
 
 ## Causes in the code, left
 
-1. **The learner's car up to 0.8 m over the middle, or astride a lane line, before a line.** Preston 2, 6 `pedders-crossing/clear` p(-12.9,-41.6), 0.8 m over the lane line of a one-way road of two lanes: the worst. Hinckley 1, 7-8 `pyeharps-right` p(607.5,352.3), 0.2 m; Bristol Avonmouth 1, 15-16 `merebank-right` p(-1057.8,-1232.4), 0.3 m. `src/decision/inLane.ts` keeps the car to its half of a two-way road only (`road.oneway` is left out), and close to a turn it is let off (`turning`).
+1. **The learner's car up to 0.8 m over the middle, or astride a lane line, before a line.** Preston 2, 6 `pedders-crossing/clear` p(-12.9,-41.6), 0.8 m over the lane line of a one-way road of two lanes: the worst. Hinckley 1, 7-8 `pyeharps-right` p(607.5,352.3), 0.2 m; Bristol Avonmouth 1, 15-16 `merebank-right` p(-1057.8,-1232.4), 0.3 m; Hawick 1, 15-16 `queens-right` p(446.4,-330.5), 0.2 m. `src/decision/inLane.ts` keeps the car to its half of a two-way road only (`road.oneway` is left out), and close to a turn it is let off (`turning`).
 2. **With nobody in the question, the picture at a roundabout's line shows the way out, not the right, where the learner is to look.** East Kilbride 1, 4 `mavor-roundabout/line` and 6 `markethill-roundabout/line`. `focus` in `src/decision/runner.ts` takes the car's own way as the place it is about.
 3. **Guard rails drawn as garden fences.** A `barrier=fence` on a central reservation or a green island is a short run of close-boarded wood standing alone. Northwich 1, 7-8 `castle-street-lights` p(505.9,96.7); Preston 1, 11-12 `blackpool-crossing` p(-293.4,-502.1). `boundary` in `src/world/streetscapeMesh.ts` draws every fence as boards.
 4. **A give way line or triangle across a lane that has the lights, or goes ahead.** Preston 2, 8 `port-way-lights/clear` p(827.3,-29.4); Ballymena 1, 7 `bridge-street-lights/approach` p(-598.1,-655.6). `junctionMouths` in `src/world/junctionControls.ts`.
