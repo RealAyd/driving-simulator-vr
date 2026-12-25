@@ -1,8 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Vec2} from '../../src/contracts';
-import {closeRoadEnds,closedEnds,edgeStrips,openRoadEnds,openRoadsOut,roadEndAhead,ROAD_END_ID} from '../../src/world/roadEnds';
+import {closeRoadEnds,closedEnds,edgeStrips,openRoadEnds,openRoadsOut,roadEndAhead,stubEnds,ROAD_END_ID} from '../../src/world/roadEnds';
 import {RoadGround} from '../../src/world/roadGround';
-import {surfaceAt} from '../../src/world/roadGeometry';
+import {insidePolygon,surfaceAt} from '../../src/world/roadGeometry';
 
 /** A cul-de-sac off a through road: it ends at (0, 60) with whatever `more` puts round it. */
 const place=(more:Record<string,unknown>={})=>parseLocation({schemaVersion:1,id:'ends',name:'Ends',description:'',fidelity:'representative',drivingSide:'left',sources:[],reviewStatus:'unreviewed',
@@ -51,6 +51,20 @@ describe('a street that ends',()=>{
     expect(l.items.filter(i=>i.kind==='bollard').length).toBeGreaterThan(2);expect(edgeStrips(l).filter(s=>Math.abs(s.a.x)<9)).toEqual([]);
     const h=place({buildings:[{id:'h',use:'residential',height:6,levels:2,footprint:box(-1,12,64,74)}]});closeRoadEnds(h);
     for(const s of edgeStrips(h))for(const p of [s.a,s.b])expect(p.x>-1&&p.x<12&&p.z>64&&p.z<74).toBe(false);
+  });
+  it('a short end just past the road it joins goes round with its pavement, nothing behind it; one that stops at another road\'s pavement stays square, and one where something stands',()=>{
+    const main={id:'main',name:'Mill Lane',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},end=(z:number,more:Record<string,unknown>={})=>{
+      const l=place({roads:[main,{id:'stub',name:'The Close',centreline:[{x:0,z:0},{x:0,z}],lanes:{count:2,width:3},pavementWidth:2},...(more['roads'] as unknown[]??[])],...Object.fromEntries(Object.entries(more).filter(([k])=>k!=='roads'))});
+      closeRoadEnds(l);return {l,round:stubEnds(l).some(e=>e.road.id==='stub')};
+    };
+    const {l,round}=end(6.5);
+    expect(round).toBe(true);expect(closedEnds(l).some(e=>e.road.id==='stub')).toBe(false);
+    expect(edgeStrips(l).filter(s=>Math.hypot(s.a.x,s.a.z-6.5)<12)).toEqual([]);
+    const ground=new RoadGround(l),patches=l.roads.flatMap(r=>ground.of(r).patches),on=(p:Vec2)=>patches.filter(q=>insidePolygon(p,q.ring)).sort((a,b)=>b.y-a.y)[0]?.part;
+    for(const [p,part] of [[{x:.1,z:8.6},'tarmac'],[{x:.1,z:10.5},'pavement'],[{x:2.5,z:10},'pavement']] as const){expect(on(p),JSON.stringify(p)).toBe(part);expect(surfaceAt(l,p.x,p.z)?.kind).toBe(part==='tarmac'?'carriageway':'pavement')}
+    expect(end(6.5,{roads:[{...main,id:'other',centreline:[{x:-200,z:15},{x:200,z:15}]}]}).round).toBe(false);
+    expect(end(6.5,{trees:[{x:0,z:10.5}]}).round).toBe(false);
+    expect(end(6.5,{buildings:[{id:'h',use:'residential',height:6,levels:2,footprint:box(-4,4,10,18)}]}).round).toBe(false);
   });
   it('the join of a roundabout\'s ring is no end',()=>{
     const ring=Array.from({length:17},(_,i)=>({x:100+15*Math.cos(i*Math.PI/8),z:-80+15*Math.sin(i*Math.PI/8)}));
