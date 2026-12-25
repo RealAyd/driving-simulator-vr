@@ -89,8 +89,9 @@ function measure(dir,id){
           const ring=d.leg.ring&&rings.find(r=>onRing(r,p)&&onRing(r,l));let s=0;
           if(ring){const a=project(ring,l).along,b=project(ring,p).along;s=((b-a+ring.length*1.5)%ring.length)-ring.length/2}
           else if(d.leg.road?.oneway)s=(p.x-l.x)*l.dx+(p.z-l.z)*l.dz;
-          const w=s<-.01?(back.get(id)??0)-s:s>.01?0:back.get(id)??0;back.set(id,w);
-          if(w>3&&!d.backing){n.wrong++;note('wrong',p,`at ${xz(p)}: ${who(d)}`);back.set(id,0)}
+          // (Backing to make room is not driving the wrong way.)
+          const w=d.backing||/^backing/.test(d.why??'')?0:s<-.01?(back.get(id)??0)-s:s>.01?0:back.get(id)??0;back.set(id,w);
+          if(w>3){n.wrong++;note('wrong',p,`at ${xz(p)}: ${who(d)}`);back.set(id,0)}
         }
       }
       // (The way of its one-way street here, for the next step.)
