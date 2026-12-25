@@ -139,6 +139,8 @@ const SETTING_OFF=2.5;
 const GONE_NEAR=2.4,GONE_PAST=8;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
 const FOLLOW=7;
+/** Someone on foot this far past the front of the stopped car (metres) is clear of it. */
+const PAST_FRONT=1;
 /** The car's front is this far ahead of its middle (metres). */
 const HALF_LENGTH=2.15;
 /** Background traffic keeps out of a challenge's quiet circles from this far (path metres) before its direction is
@@ -443,7 +445,12 @@ export class DecisionRunner{
       if(!within(q.x,q.z,48))continue;
       for(let d=HALF_LENGTH;d<=45;d+=1.5){
         const p=ahead(d);
-        if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');break}
+        if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){
+          // (Someone walking across beyond where the car stops: it stops there, not a car's length short of them. Kept short of its
+          // line, the car waited for them and they for the car: Derby 2, the crossing at Blue Peter Island, and its question never came.)
+          if(a.kind==='pedestrian'&&stop!==null&&s<=stop&&s+d>=stop+HALF_LENGTH+PAST_FRONT)break;
+          v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');break;
+        }
       }
     }
     const cycleSpeeds=new Map<string,number>();
