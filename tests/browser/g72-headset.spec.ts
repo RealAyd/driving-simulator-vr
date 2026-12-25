@@ -30,7 +30,7 @@ test('G72: in a headset the first drive is not held by a tour on the page, every
   // (A phone's picture, as a headset that is a computer of its own has: a phone's screen is held to 30 frames a second.)
   await enter(page,'./?tiles=0&quality=phone');
   await page.waitForTimeout(1500);
-  await expect(page.locator('#tour')).toBeHidden();
+  await expect.soft(page.locator('#tour')).toBeHidden();
   // (Nothing to draw, so frames come as fast as they are asked for.)
   const seen=await page.evaluate(async()=>{
     const D=(window as any).__drivingPractice,{scene}=D.stillScene(),car=scene.getTransformNodeByName('learner-car'),out={drawn:0,asked:0,tip:0,speed:0};
@@ -41,8 +41,8 @@ test('G72: in a headset the first drive is not held by a tour on the page, every
     key('keydown','KeyW');await new Promise(r=>setTimeout(r,3000));key('keyup','KeyW');key('keydown','KeyS');await new Promise(r=>setTimeout(r,1000));
     return out;
   });
-  expect(seen.speed).toBeGreaterThan(2);
-  expect(seen.tip).toBe(0);
-  expect(seen.asked).toBeGreaterThan(120);
-  expect(seen.drawn).toBeGreaterThan(seen.asked*.9);
+  expect.soft(seen.speed).toBeGreaterThan(2);
+  expect.soft(seen.tip).toBe(0);
+  expect.soft(seen.asked).toBeGreaterThan(120);
+  expect.soft(seen.drawn).toBeGreaterThan(seen.asked*.9);
 });

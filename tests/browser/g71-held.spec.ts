@@ -22,7 +22,7 @@ const answer=(page:Page,until:string)=>page.waitForFunction(until=>{
   const D=(window as any).__drivingPractice,d=D.decision(),press=(q:string)=>(document.querySelector(q) as HTMLElement|null)?.click();
   if(new Function('D','d',`return ${until}`)(D,d))return true;
   if(D.session()!=='running'||!d)return false;
-  if(d.commit){press(`#decision-commit [data-signal=${d.commit.right.signal}]`);if(d.commit.right.lane)press(`#decision-commit [data-lane=${d.commit.right.lane}]`);press('#decision-commit-go')}
+  if(d.commit){press(`#decision-commit [data-signal=${d.commit.right.signal}]`);if(d.commit.right.lane)press(`#decision-commit [data-lane=${d.commit.right.lane}]`);press('#decision-commit-go');(window as any).planned=d.at.challenge}
   else if(d.step)press(`#decision-buttons [data-action="${d.step.target}"]`);
   else press('#skip-ahead:not([hidden])');
   return false;
@@ -46,7 +46,8 @@ test.describe('on a phone',()=>{
 
 test('G71: a question stays still, and stays in the picture, through the tour, a pause and an Undo',async({page})=>{
   await open(page);
-  await read(page,"openDecision('salisbury-1')");
+  // (Its first question is a turn, with the lane and signal asked.)
+  await read(page,"openDecision('brentwood-2')");
   await start(page);
   await answer(page,'d?.step');
   await page.click('#hud-tutorial');
@@ -60,7 +61,7 @@ test('G71: a question stays still, and stays in the picture, through the tour, a
   await expect.configure({soft:true}).poll(()=>read(page,'behind().on')).toBe(true);
   expect.soft(await moves(page)).toBe(false);
   // The signal given with the lane, taken back: asked again.
-  await answer(page,"d?.step&&/^signal-/.test([...document.querySelectorAll('#decision-sequence li')].at(-1)?.textContent?.replace(/^Signal /,'signal-')??'')&&document.getElementById('decision-commit').hidden");
+  await answer(page,"d?.step&&window.planned===d.at.challenge&&/^Signal (left|right)$/.test([...document.querySelectorAll('#decision-sequence li')].at(-1)?.textContent??'')");
   const said=await page.locator('#decision-sequence li').allTextContents();
   await page.click('#decision-undo');
   expect.soft(await read(page,'decision().step.target')).toBe(said.at(-1)!.toLowerCase().replace(' ','-'));
