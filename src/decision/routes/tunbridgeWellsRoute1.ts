@@ -71,7 +71,7 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
    "z": 256
   }
  ],
- "shifts": [{"from": {"x": 159.2, "z": 180.4}, "to": {"x": 160.3, "z": 175.5}, "left": 1.72}],
+ "shifts": [{"from": {"x": 173.1, "z": 143.5}, "to": {"x": 165, "z": 167.2}, "left": 1.72}],
  "actors": [
     {"id":"upper-grosvenor-pedestrian","name":"pedestrian","colour":"#7c3aed","speed":1.3,"kind":"pedestrian","path":pts(UPPER_GROSVENOR_PEDESTRIAN)},
     {"id":"quarry-zebra-pedestrian","name":"pedestrian","colour":"#b45309","speed":1.3,"kind":"pedestrian","waits":true,"path":pts(QUARRY_ZEBRA_PEDESTRIAN)},
@@ -810,33 +810,33 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
    "where": "Norman Road, on the straight",
    "instruction": "Pull up on the left at a convenient place, please.",
    "instructAt": {
-    "x": 202.2,
-    "z": 57.1
+    "x": 206.9,
+    "z": 46
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": 188.4,
-      "z": 92.5
+      "x": 192.3,
+      "z": 81.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 161.1,
-    "z": 178.5
+    "x": 165,
+    "z": 167.2
    },
    "selfCancel": false,
    "quiet": [
     {
-     "x": 200,
-     "z": 62,
+     "x": 204,
+     "z": 51,
      "radius": 16
     },
     {
-     "x": 161,
-     "z": 178,
+     "x": 165,
+     "z": 167,
      "radius": 16
     }
    ],
@@ -845,8 +845,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 168.3,
-       "z": 152.9
+       "x": 171.4,
+       "z": 141.3
       }
      },
      "frame": {
@@ -859,8 +859,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 161.1,
-       "z": 178.5
+       "x": 165,
+       "z": 167.2
       }
      },
      "frame": {
@@ -1088,27 +1088,27 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
    "where": "Norman Road, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": 161.1,
-    "z": 178.5
+    "x": 165,
+    "z": 167.2
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": 188.4,
-      "z": 92.5
+      "x": 192.3,
+      "z": 81.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 155.4,
-    "z": 191.2
+    "x": 160.1,
+    "z": 180.1
    },
    "quiet": [
     {
-     "x": 161,
-     "z": 178,
+     "x": 165,
+     "z": 167,
      "radius": 16
     }
    ],
@@ -1117,15 +1117,15 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 161.1,
-       "z": 178.5
+       "x": 165,
+       "z": 167.2
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 163.5,
-       "z": 161.8
+       "x": 168.4,
+       "z": 150.9
       }
      },
      "frame": {
@@ -1138,15 +1138,15 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 161.1,
-       "z": 178.5
+       "x": 165,
+       "z": 167.2
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 154.7,
-       "z": 189.3
+       "x": 158.5,
+       "z": 177.9
       }
      },
      "frame": {

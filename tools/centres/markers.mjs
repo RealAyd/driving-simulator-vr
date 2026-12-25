@@ -15,6 +15,7 @@ const none=given.filter(id=>id!=='all'&&!ALL_ROUTES.some(r=>r.id===id));
 if(none.length){console.error(`no such route: ${none.join(', ')}`);process.exit(1)}
 const routes=ALL_ROUTES.filter(r=>given.includes('all')||given.includes(r.id)).filter((_,i)=>i%of===part-1);
 const files=fs.readdirSync('src/decision/routes').filter(f=>f.endsWith('.ts')&&!f.endsWith('Paths.ts')).map(f=>`src/decision/routes/${f}`);
+// (All that is written at the same spot goes with it: a challenge's end, the next one's direction, where a road user is set going.)
 const near=(a,b)=>Math.abs(+a-b)<.051;
 let asked=0,off=0;const on=new Set();
 for(const r of routes){
@@ -33,7 +34,7 @@ for(const r of routes){
   const to=(x,z)=>moves.find(m=>near(x,m.p.x)&&near(z,m.p.z))?.q;
   text=file===set
     ?text.replace(/("pause":\s*\["\w+",\s*)(-?[\d.]+),\s*(-?[\d.]+)(\])/g,(all,a,x,z,b)=>{const q=to(x,z);if(!q)return all;n++;return `${a}${q.x}, ${q.z}${b}`})
-    :text.replace(/(pause:\{kind:'\w+',at:p\()(-?[\d.]+),\s*(-?[\d.]+)(\))/g,(all,a,x,z,b)=>{const q=to(x,z);if(!q)return all;n++;return `${a}${q.x},${q.z}${b}`});
+    :text.replace(/(\bp\()(-?[\d.]+),\s*(-?[\d.]+)(\))/g,(all,a,x,z,b)=>{const q=to(x,z);if(!q)return all;n++;return `${a}${q.x},${q.z}${b}`});
   fs.writeFileSync(file,text);console.log(`  ${file}: ${n} written`);
 }
 console.log(`${routes.length} routes, ${asked} questions: ${off} markers more than ${MOST} m off the way, on ${on.size} routes`);
