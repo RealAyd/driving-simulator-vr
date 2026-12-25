@@ -31,6 +31,8 @@ function overlap(a,b){
 export const waitsForOwner=c=>!!c.lights&&!c.starts.length&&c.stages.map(s=>s.safe).join()==='wait,go'&&!Object.values(c.place).some(p=>p.when)&&c.place[c.stages[0].id].lights==='red';
 /** The colour a question's words say the lights are. */
 export const saidColour=t=>/\b(?:are|is|at|on|turned|gone|stay) (red|green)\b(?! [A-Z])/.exec(t??'')?.[1]??null;
+/** The colour a question goes by: what its words say, or its answer ("the lights were red"; none where that names both), or that they are held at red for it. */
+export const colourOf=(set,explain)=>{const told=new Set([...(explain??'').matchAll(/\blights? (?:was|were|had turned|turned|at|on) (red|green)\b/g)].map(m=>m[1]));return saidColour(set?.state)??(told.size===1?[...told][0]:set?.pause.kind==='moving'&&set.lights==='red'?'red':null)};
 /** Everyday vehicles on the car's way between its front and `to` (both path metres). `on`: a vehicle's place on the way, {s, d: metres aside}. */
 export const inBetween=(traffic,front,to,on)=>traffic.filter(t=>{const q=on(t);return !!q&&q.d<t.halfWidth+.9&&q.s+t.halfLength>front&&q.s-t.halfLength<to});
 /** A lit lamp's height by its colour (signalLights.ts), and the fewest pixels across it is read at. */
@@ -168,8 +170,8 @@ export async function marker(){
       // (All that is on the road, however far: a bus 50 m off hides the lights as well as a near one.)
       const abroad=[...users.filter(u=>u.route||u.kind==='person'),...s.traffic.map(t=>({...t,...SIZE[t.kind]??SIZE.car,away:far(t,car)}))];
       // The lights: the colour the words say, and one of them to be read in the picture (not once the car is past them).
-      const own_=challenge?.lights?ownLights(challenge,s):null,colour=saidColour(set?.state),ahead=own_&&(own_.stop.lane.x-car.x)*Math.sin(car.heading)-(own_.stop.lane.z-car.z)*Math.cos(car.heading)>-1;
-      if(colour&&own_?.state&&own_.state!==colour)mark('light-colour',own_.stop.id,`the words say ${colour}, the lights are ${own_.state}`);
+      const own_=challenge?.lights?ownLights(challenge,s):null,colour=colourOf(set,stage?.explain),ahead=own_&&(own_.stop.lane.x-car.x)*Math.sin(car.heading)-(own_.stop.lane.z-car.z)*Math.cos(car.heading)>-1;
+      if(colour&&own_?.state&&own_.state!==colour)mark('light-colour',own_.stop.id,`the question is about ${colour} lights, and they are ${own_.state}`);
       if(colour&&ahead&&s.view&&s.about){const why=lampSeen(s,own_,abroad);if(why)mark('light-unseen',own_.stop.id,`no ${colour} light to be seen: ${why}`)}
       // Everyday traffic on the car's way, before what the question is about: the crossing or line, or where the two ways meet.
       const asked=points.get(app.challenges.find(c=>c.id===s.challenge)?.place[s.stage]?.pause.at),to=ahead?own_.stop.lane:s.about?.meets??s.about?.at;

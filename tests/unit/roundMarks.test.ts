@@ -2,8 +2,8 @@ import {describe,expect,it} from 'vitest';
 
 /** What a round doubts by itself (tools/looks/marks.mjs). */
 interface Vehicle{id:string;halfWidth:number;halfLength:number}
-const {inBetween,saidColour,waitsForOwner}=await import(/* @vite-ignore */ '../../tools/looks/marks.mjs' as string) as {
-  inBetween:(traffic:Vehicle[],front:number,to:number,on:(t:Vehicle)=>{s:number;d:number}|null)=>Vehicle[];saidColour:(t?:string)=>string|null;waitsForOwner:(c:unknown)=>boolean};
+const {colourOf,inBetween,saidColour,waitsForOwner}=await import(/* @vite-ignore */ '../../tools/looks/marks.mjs' as string) as {
+  inBetween:(traffic:Vehicle[],front:number,to:number,on:(t:Vehicle)=>{s:number;d:number}|null)=>Vehicle[];saidColour:(t?:string)=>string|null;colourOf:(set:unknown,explain?:string)=>string|null;waitsForOwner:(c:unknown)=>boolean};
 
 describe('what a round doubts',()=>{
   it('everyday traffic between the car and what is asked about: not behind the car, beyond it, or in the other lane',()=>{
@@ -16,6 +16,13 @@ describe('what a round doubts',()=>{
     expect(saidColour('At the stop line. The lights have turned green.')).toBe('green');
     expect(saidColour('On High Street, the crossing ahead.')).toBeNull();
     expect(saidColour('Waiting at Green Lane.')).toBeNull();
+  });
+  it('where only the answer names it, or they are held at red for the question, that colour',()=>{
+    const ahead={state:'On High Street, the crossing ahead.',pause:{kind:'moving'}};
+    expect(colourOf(ahead,'Wait at the line: the lights were red.')).toBe('red');
+    expect(colourOf({...ahead,lights:'red'},'Mirrors, then slow down.')).toBe('red');
+    expect(colourOf(ahead,'The lights were red, then the lights turned green.')).toBeNull();
+    expect(colourOf(ahead,'Mirrors, then slow down.')).toBeNull();
   });
   it('lights alone, red then green, wait for the owner; not with somebody crossing',()=>{
     const c={lights:{x:0,z:0},starts:[] as unknown[],stages:[{id:'a',safe:'wait'},{id:'b',safe:'go'}],place:{a:{lights:'red'},b:{lights:'red'}}};
