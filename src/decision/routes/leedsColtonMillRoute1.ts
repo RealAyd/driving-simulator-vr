@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'cracked-egg-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(345.1,72.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Stile Hill Way. They are red.'}},
-  'skyliner-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-244.9,-417.4)},when:{actor:'skyliner-roundabout-car',at:p(-243.0,-440.8)},frame:{yaw:-60,pitch:40,shift:6},
+  'skyliner-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-243.1,-418.2)},when:{actor:'skyliner-roundabout-car',at:p(-243.0,-440.8)},frame:{yaw:-60,pitch:40,shift:6},
     state:'At the give way line of the roundabout.'}},
   'school-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-116.2,339.5)},when:{actor:'school-lane-mini-car',at:p(-84.6,339.1)},frame:{yaw:-55,pitch:40,shift:2},
     state:'At the give way line of the mini-roundabout.'}},
@@ -59,8 +59,9 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   challenges:[
     {
       id:'stile-hill-roundabout',
-      title:'Roundabout, ahead (second exit)',
-      where:'Bullerthorpe Lane at the Stile Hill Way roundabout, ahead on to Stile Hill Way',
+      turn:'right',
+      title:'Roundabout, turn right (second exit)',
+      where:'Bullerthorpe Lane at the Stile Hill Way roundabout, right on to Stile Hill Way',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(458.5,358.7),
       starts:[{actor:'stile-hill-roundabout-car',at:p(458.5,358.7),delay:0}],
@@ -74,20 +75,17 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are taking the second exit.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -186,14 +184,14 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Roundabout, turn left (first exit)',
       where:'Selby Road at Skyliner Roundabout, left on to Colton Lane',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-200.8,-402.2),
+      instructAt:p(-179.6,-388.6),
       starts:[{actor:'skyliner-roundabout-car',at:p(-200.8,-402.2),delay:0}],
       endAt:p(-275.8,-377.5),
       quiet:[{x:-275,z:-437,radius:37},{x:-227,z:-417,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-218.2,-413.3)},frame:{yaw:0,pitch:22},state:'On Selby Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-244.9,-417.4)},when:{actor:'skyliner-roundabout-car',at:p(-243.0,-440.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-244.9,-417.4)},when:{actor:'skyliner-roundabout-car',at:p(-264.8,-407.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-243.1,-418.2)},when:{actor:'skyliner-roundabout-car',at:p(-243.0,-440.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-243.1,-418.2)},when:{actor:'skyliner-roundabout-car',at:p(-264.8,-407.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -439,13 +437,13 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The blue car was coming towards you and turning right at the mini-roundabout, across your way. Give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming round from your right was close.'
+          explain:'Give way: the blue car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -469,7 +467,7 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Emerging, right turn',
       where:'The end of Colton Road East, right on to Stile Hill Way',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(241.4,297.2),
+      instructAt:p(255.8,299.7),
       starts:[{actor:'stile-hill-right-car',at:p(241.4,297.2),delay:0}],
       endAt:p(350.3,342.1),
       quiet:[{x:322,z:296,radius:18},{x:339,z:327,radius:14}],

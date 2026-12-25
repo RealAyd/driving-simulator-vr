@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Lydgait, at the edge of Hope Park.'}},
   'hospital-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-682.1,82.8)},when:{actor:'hospital-zebra-pedestrian',at:p(-646.8,119.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Hospital Road, the crossing just ahead.'}},
-  'beechwood-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-131.0,207.8)},when:{actor:'beechwood-right-car',at:p(-79.4,176.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'beechwood-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-109.6,197.7)},when:{actor:'beechwood-right-car',at:p(-79.4,176.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Beechwood Road.'}},
   'court-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(286.4,346.1)},lights:'red',when:{actor:'court-crossing-pedestrian',at:p(330.5,333.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Court Street, the crossing just ahead.'}},
@@ -49,7 +49,7 @@ export const HADDINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Haddington: Court Street and Dunbar Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:102.8,z:-159.1,headingDeg:325},
   through:pts([[294,-92],[190,60],[18,115],[-108,-59],[-485,-117],[-659,114],[-382,235],[-164,218],[-64,260],[20,347],[239,356],[513,315],[622,88],[659,-237],[649,-356],[529,-303],[379,-250],[235,-205],[220,-172]]),
-  shifts:[{from:p(392.1,331.0),to:p(399.0,325.3),left:0.5},{from:p(526.6,-320.6),to:p(529.2,-308.9),left:0.5},{from:p(-175.7,-148.8),to:p(-193.1,-166.8),left:1.2}],
+  shifts:[{from:p(392.1,331.0),to:p(399.0,325.3),left:0.5},{from:p(526.6,-320.6),to:p(529.2,-308.9),left:0.5},{from:p(-142.2,-108.0),to:p(-156.3,-127.1),left:0.5}],
   actors:[
     {id:'lydgait-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LYDGAIT_EMERGE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -129,14 +129,14 @@ export const HADDINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Aberlady Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-148.5,-116.8),
-      starts:[{actor:'cyclist',at:p(-148.5,-116.8),delay:0}],
-      endAt:p(-193.1,-166.8),
+      instructAt:p(-122.5,-77.7),
+      starts:[{actor:'cyclist',at:p(-122.5,-77.7),delay:0}],
+      endAt:p(-156.4,-127.2),
       selfCancel:false,
-      quiet:[{x:-193,z:-167,radius:36}],
+      quiet:[{x:-156,z:-127,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-175.7,-148.8)},frame:{yaw:-15,pitch:28},state:'On Aberlady Road.'},
-        stopped:{pause:{kind:'stop',at:p(-193.1,-166.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-141.6,-107.1)},frame:{yaw:-15,pitch:28},state:'On Aberlady Road.'},
+        stopped:{pause:{kind:'stop',at:p(-156.4,-127.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -185,15 +185,15 @@ export const HADDINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Aberlady Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-193.1,-166.8),
-      starts:[{actor:'cyclist',at:p(-148.5,-116.8),delay:0}],
-      endAt:p(-219.3,-188.9),
+      instructAt:p(-156.4,-127.2),
+      starts:[{actor:'cyclist',at:p(-122.5,-77.7),delay:0}],
+      endAt:p(-179.9,-153.1),
       quietUntil:p(-320.5,-180.3),
-      quiet:[{x:-193,z:-167,radius:42},{x:-222,z:-192,radius:38}],
+      quiet:[{x:-156,z:-127,radius:42},{x:-222,z:-192,radius:38}],
       place:{
-        check:{pause:{kind:'stop',at:p(-193.1,-166.8)},when:{actor:'cyclist',at:p(-177.6,-152.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-156.4,-127.2)},when:{actor:'cyclist',at:p(-143.7,-110.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-193.1,-166.8)},when:{actor:'cyclist',at:p(-218.7,-188.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-156.4,-127.2)},when:{actor:'cyclist',at:p(-179.9,-153.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -303,12 +303,12 @@ export const HADDINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-186.6,222.4),
       starts:[{actor:'beechwood-right-car',at:p(-186.6,222.4),delay:0}],
       endAt:p(-84.9,218.7),
-      quiet:[{x:-131,z:208,radius:14},{x:-79,z:176,radius:22},{x:-187,z:222,radius:16}],
+      quiet:[{x:-110,z:198,radius:14},{x:-79,z:176,radius:22},{x:-187,z:222,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-154.2,214.1)},frame:{yaw:0,pitch:20},state:'On Hopetoun Drive.'},
-        centre:{pause:{kind:'stop',at:p(-131.0,207.8)},when:{actor:'beechwood-right-car',at:p(-79.4,176.2)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-109.6,197.7)},when:{actor:'beechwood-right-car',at:p(-79.4,176.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Beechwood Road.'},
-        clear:{pause:{kind:'stop',at:p(-131.0,207.8)},when:{actor:'beechwood-right-car',at:p(-150.2,216.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-109.6,197.7)},when:{actor:'beechwood-right-car',at:p(-122.1,208.0)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

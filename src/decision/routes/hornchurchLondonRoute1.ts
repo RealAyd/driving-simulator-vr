@@ -405,7 +405,7 @@ export const HORNCHURCH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Traffic lights, ahead',
       where:'High Street, the North Street lights',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(80.4,-190.4),
+      instructAt:p(82.7,-189.8),
       starts:[],
       lights:p(189.1,-156.4),
       endAt:p(221.4,-126.0),

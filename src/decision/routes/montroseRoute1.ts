@@ -363,7 +363,7 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, turn left',
       where:'Western Road at the mini-roundabout, left on to Hume Street',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(-554.7,-679.2),
+      instructAt:p(-555.6,-669.4),
       starts:[{actor:'hume-mini-car',at:p(-554.7,-679.2),delay:0}],
       endAt:p(-496.2,-585.7),
       quietUntil:p(-425.9,-406.9),
@@ -396,13 +396,13 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The red car was coming towards you and turning right at the mini-roundabout, into the road you are turning into. Give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
               message:'Edging out put the car in the red car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming round from your right was close.'
+          explain:'Give way: the red car coming towards you was turning right, into the road you are turning into.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
