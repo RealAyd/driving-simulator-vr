@@ -24,3 +24,25 @@ test('G72: the drive goes on in a headset, and asks for nothing from another sit
   expect(away.filter(u=>/hand/i.test(u))).toEqual([]);
   expect(await read(page,'session()')).toBe('running');
 });
+
+test('G72: in a headset the first drive is not held by a tour on the page, every frame is drawn, and the view does not tip with the car',async({page})=>{
+  await page.route(/babylonjs\.com/,r=>r.abort());
+  // (A phone's picture, as a headset that is a computer of its own has: a phone's screen is held to 30 frames a second.)
+  await enter(page,'./?tiles=0&quality=phone');
+  await page.waitForTimeout(1500);
+  await expect(page.locator('#tour')).toBeHidden();
+  // (Nothing to draw, so frames come as fast as they are asked for.)
+  const seen=await page.evaluate(async()=>{
+    const D=(window as any).__drivingPractice,{scene}=D.stillScene(),car=scene.getTransformNodeByName('learner-car'),out={drawn:0,asked:0,tip:0,speed:0};
+    for(const m of scene.meshes)m.setEnabled(false);
+    scene.onAfterRenderObservable.add(()=>{out.drawn++;out.tip=Math.max(out.tip,Math.abs(car.rotation.x),Math.abs(car.rotation.z));out.speed=Math.max(out.speed,D.vehicle().speed)});
+    const session=(window as any).headset.activeSession,next=()=>{out.asked++;session.requestAnimationFrame(next)};session.requestAnimationFrame(next);
+    const key=(type:string,code:string)=>window.dispatchEvent(new KeyboardEvent(type,{code,key:code==='KeyW'?'w':'s',bubbles:true}));
+    key('keydown','KeyW');await new Promise(r=>setTimeout(r,3000));key('keyup','KeyW');key('keydown','KeyS');await new Promise(r=>setTimeout(r,1000));
+    return out;
+  });
+  expect(seen.speed).toBeGreaterThan(2);
+  expect(seen.tip).toBe(0);
+  expect(seen.asked).toBeGreaterThan(120);
+  expect(seen.drawn).toBeGreaterThan(seen.asked*.9);
+});

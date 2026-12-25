@@ -3757,16 +3757,16 @@ export async function boot():Promise<void>{
   const hudProgress=byId('hud-progress');
   let placeTimer=0,lastPlace:PlaceLabel|null=null,frameNo=0,shownWheelTurn='';
   let drawnWheel={turn:0,movingBy:0};
-  // Phones draw at most FRAME_CAP frames a second (not in a headset viewer): steadier than swinging between 60 and
+  // Phones draw at most FRAME_CAP frames a second (not in a headset): steadier than swinging between 60 and
   // a stall, and cooler, so slower to throttle (a reviewer's Galaxy S21 Ultra went from 50 to 8 fps). ?fps=60 lifts it.
   const frameCap=quality.id==='phone'&&new URLSearchParams(location.search).get('fps')!=='60'?FRAME_CAP:0;
   /** Milliseconds since the last frame drawn, and the frames drawn a second (smoothed). */
   let frameMs=16.7,drawnFps=60,lastDrawn=0;
-  const fps=()=>frameCap&&!viewer.active?drawnFps:engine.getFps();
+  const fps=()=>frameCap&&!viewer.active&&!xr.active?drawnFps:engine.getFps();
   engine.runRenderLoop(()=>{
     const now=performance.now();
     // (A few milliseconds' grace: the display's own ticks are not exact.)
-    if(frameCap&&!frameCost&&!viewer.active&&now-lastDrawn<1000/frameCap-4)return;
+    if(frameCap&&!frameCost&&!viewer.active&&!xr.active&&now-lastDrawn<1000/frameCap-4)return;
     frameMs=lastDrawn?Math.min(1000,now-lastDrawn):engine.getDeltaTime();lastDrawn=now;
     drawnFps+=(1000/Math.max(1,frameMs)-drawnFps)*Math.min(1,frameMs/500);
     perfOverlay?.begin();
@@ -3801,7 +3801,7 @@ export async function boot():Promise<void>{
     const flat=vehicle.interpolatedPose(alpha);
     applyPose(vehicleNode,flat);
     if(session.state==='running')body.update(dt,vehicle.state.speed,flat.heading);else if(session.state!=='paused')body.reset();
-    const tilted=bodyToggle.checked&&!viewer.active&&!overhead;
+    const tilted=bodyToggle.checked&&!viewer.active&&!xr.active&&!overhead;
     vehicleNode.rotation.x=tilted?-body.pitch:0;vehicleNode.rotation.z=tilted?-body.roll:0;
     // The cameras and mirrors go where the car is drawn: on the ground.
     const pose=onGround(flat);
@@ -3924,7 +3924,7 @@ export async function boot():Promise<void>{
     }
     hud.update(vehicle.state.speed,input.reverse,vehicle.indicators.state,vehicle.indicators.isLit(clock.time),fps());
     // Phones: as sharp a picture as the phone can draw at a steady frame rate (renderScale.ts).
-    if(sharpness&&session.state==='running'&&!viewer.active){const level=sharpness.update(dt,fps());if(level!==null)setSharpness(level)}
+    if(sharpness&&session.state==='running'&&!viewer.active&&!xr.active){const level=sharpness.update(dt,fps());if(level!==null)setSharpness(level)}
     if(viewerSharpness&&viewer.active){const level=viewerSharpness.update(dt,fps());if(level!==null){setSharpness(level);viewer.layout()}}
     // Approaching the edge of a generated area: say so, once per approach.
     if((edgeTimer-=dt)<=0){
