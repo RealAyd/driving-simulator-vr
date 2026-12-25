@@ -246,8 +246,8 @@ const BUS_BENDS=[14,11,...BENDS] as const,BUS_WIDE=[0,1,2] as const;
 const BUS_ON=[[2.8,1.1],[-2.8,1.1],[5.6,.7],[-5.6,.7],[0,1]] as const;
 /** How far over from where it means to be a bus moves to keep all of itself over the road (metres; to its left). */
 const BUS_OVER=[0,-.3,.3,-.6,.6,-.9,-1.2,-1.5] as const;
-/** A bus moving over looks at others this near (metres); one in its way there counts for this many parts of it over the kerb. */
-const BUS_LOOKS=20,BUS_IN_WAY=6;
+/** A bus moving over looks at others this near (metres), and does not move over at one. */
+const BUS_LOOKS=20;
 /** Room between a bus and a bollard's middle (metres). */
 const BOLLARD_BY=.3;
 /** A touch that a bus is out of again this much further on (metres) is a graze. */
@@ -1422,13 +1422,16 @@ export class Traffic implements SimModule{
     // (Nor over at anyone standing or coming there: moved over from the kerb where the road splits, it stood nose to nose with the
     // queue on the other side, and the learner behind it for 50 s. Ipswich 1, Central Avenue.)
     const p=d.car.pose.position,near=this.drivers.filter(o=>o!==d&&o.car.visible&&Math.hypot(o.car.pose.position.x-p.x,o.car.pose.position.z-p.z)<BUS_LOOKS).map(o=>({id:o.car.id,cx:o.car.pose.position.x,cz:o.car.pose.position.z,heading:o.car.pose.heading,halfW:o.car.halfWidth,halfD:o.car.halfLength}));
-    let best=want,least=Infinity;
+    const at=(s:number,by:number)=>this.bodyAt(d,s,want+by+laneOn(d.leg,s)-here);
+    const meets=(by:number)=>near.length>0&&ons.some(s=>{const {x,z,dir}=at(s,by),box={id:d.car.id,cx:x,cz:z,heading:headingFromDirection(dir),halfW:BUS.halfWidth+.3,halfD:BUS.halfLength+.5};return near.some(o=>boxesOverlap(box,o))});
+    let best=want,least=Infinity,met:boolean|undefined;
     for(const by of BUS_OVER){
       // (Round a roundabout its way is drawn in its lane: a little to one side at most, not over the island's edge.)
       if(!d.leg.road&&(by<-.3||by>.6))continue;
-      const off=ons.reduce((n,s)=>{const {x,z,dir}=this.bodyAt(d,s,want+by+laneOn(d.leg,s)-here);return n+this.busOffAt(x,z,dir)+(near.length&&near.some(o=>boxesOverlap({id:d.car.id,cx:x,cz:z,heading:headingFromDirection(dir),halfW:BUS.halfWidth+.3,halfD:BUS.halfLength+.5},o))?BUS_IN_WAY:0)},0);
-      if(off<least){least=off;best=want+by}
-      if(!off)break;
+      const off=ons.reduce((n,s)=>{const {x,z,dir}=at(s,by);return n+this.busOffAt(x,z,dir)},0);
+      // (One in its way keeps it from moving over that way; it does not send it over the kerb.)
+      if(off<least&&(!by||!meets(by)||(met??=meets(0)))){least=off;best=want+by}
+      if(!least)break;
     }
     return best;
   }
