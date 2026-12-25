@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting on Milldale Road to turn right into Mill Green.'}},
   'springfield-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-617.1,66.4)},when:{actor:'springfield-car',at:p(-589.6,39.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Fontwell Road, at the edge of Springfield Lane.'}},
-  'kittens-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(107.3,-82.7)},when:{actor:'northycote-car',at:p(129.6,-67.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'kittens-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(107.1,-84.3)},when:{actor:'northycote-car',at:p(129.6,-67.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Greenfield Lane, at the edge of Cat and Kittens Lane.'}}
 };
 
@@ -475,8 +475,8 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:118,z:-88,radius:22},{x:85,z:-83,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(76.3,-83.0)},frame:{yaw:0,pitch:22},state:'On Greenfield Lane, Cat and Kittens Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(107.3,-82.7)},when:{actor:'northycote-car',at:p(129.6,-67.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(107.3,-82.7)},when:{actor:'northycote-car',at:p(94.5,-122.5)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(107.1,-84.3)},when:{actor:'northycote-car',at:p(129.6,-67.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(107.1,-84.3)},when:{actor:'northycote-car',at:p(94.5,-122.5)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -350,8 +350,8 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:362,z:92,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(311.3,77.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wessington Way.'},
-        line:{pause:{kind:'stop',at:p(332.3,75.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(332.3,75.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(332.2,74)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(332.2,74)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

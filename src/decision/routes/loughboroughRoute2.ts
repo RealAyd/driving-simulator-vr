@@ -92,9 +92,9 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // the North Road square.
       quiet:[{x:1150,z:-84,radius:22},{x:1175,z:-62,radius:32},{x:1115,z:-98,radius:22},{x:1036,z:-85,radius:28},{x:1030,z:-45,radius:25}],
       place:{
-        line:{pause:{kind:'stop',at:p(1143.6,-73)},when:{actor:'leave-car',at:p(1161.9,-74.4)},frame:{yaw:-70,pitch:32},
+        line:{pause:{kind:'stop',at:p(1142.5,-73.7)},when:{actor:'leave-car',at:p(1161.9,-74.4)},frame:{yaw:-70,pitch:32},
           state:'At the end of Gordon Road, at the edge of Station Boulevard.'},
-        clear:{pause:{kind:'stop',at:p(1143.6,-73)},when:{actor:'leave-car',at:p(1125.4,-93.2)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(1142.5,-73.7)},when:{actor:'leave-car',at:p(1125.4,-93.2)},frame:{yaw:-40,pitch:32},
           state:'Still at the end of Gordon Road.'}
       },
       stages:[

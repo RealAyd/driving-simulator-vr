@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'liseagaraidh-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-490.1,-325.3)},when:{actor:'liseagaraidh-left-car',at:p(-505.1,-350.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Ionad na Liseagaraidh, at the edge of the A87.'}},
-  'woodpark-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-77.3,-297.7)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'woodpark-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-78.9,-298.4)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'bridge-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(470.2,406.8)},when:{actor:'bridge-right-car',at:p(434.9,405.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Somerled Square, at the edge of Bridge Road.'}},
@@ -179,8 +179,8 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       quiet:[{x:-70,z:-313,radius:15},{x:-84,z:-281,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-87.1,-271.5)},frame:{yaw:0,pitch:22},state:'On Woodpark Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-77.3,-297.7)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-77.3,-297.7)},when:{actor:'woodpark-roundabout-car',at:p(-74.4,-322.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-78.9,-298.4)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-78.9,-298.4)},when:{actor:'woodpark-roundabout-car',at:p(-74.4,-322.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -239,9 +239,9 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(297.3,33.5),
       quiet:[{x:281,z:0,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(265.8,-36.6)},when:{actor:'home-farm-pedestrian',at:p(282.8,-0.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(264.5,-36.2)},when:{actor:'home-farm-pedestrian',at:p(282.8,-0.6)},frame:{yaw:0,pitch:28},
           state:'On Home Farm Road.'},
-        held:{pause:{kind:'stop',at:p(273.9,-13.9)},when:{actor:'home-farm-pedestrian',at:p(276.7,2.7)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(275.3,-14.6)},when:{actor:'home-farm-pedestrian',at:p(276.7,2.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

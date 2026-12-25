@@ -29,15 +29,15 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Ewell Road to the right until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(287,-215.7)},when:{actor:'leave-car',at:p(307.5,-212.4)},frame:{yaw:-70,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(286,-216)},when:{actor:'leave-car',at:p(307.5,-212.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Douglas Road, at the edge of Ewell Road.'}},
   // (At the line: the roundabout's island hides the traffic coming round until there.)
-  'kingsdowne-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-271.5,-479.6)},when:{actor:'ring-car',at:p(-293.3,-491.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'kingsdowne-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-272,-478.1)},when:{actor:'ring-car',at:p(-293.3,-491.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Upper Brighton Road roundabout.'}},
   'brighton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-246.3,-140.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-245.8,-110.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Upper Brighton Road. The lights are red.'}},
   // (At the line: the fences on the corner hide Red Lion Road to the right until there.)
-  'red-lion-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(297,484.8)},when:{actor:'mini-car',at:p(296.1,501.8)},frame:{yaw:-45,pitch:40,shift:-4},
+  'red-lion-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(297.3,483.5)},when:{actor:'mini-car',at:p(296.1,501.8)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'red-lion-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(485.3,61.8)},when:{actor:'zebra-pedestrian',at:p(487.5,38.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Red Lion Road, the zebra crossing just ahead.'}},
@@ -87,8 +87,8 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:288,z:-220,radius:16},{x:318,z:-206,radius:22},{x:360,z:-187,radius:26},{x:250,z:-238,radius:24},{x:286,z:-232,radius:10}],
       place:{
         approach:{pause:{kind:'moving',at:p(278.7,-190.3)},frame:{yaw:0,pitch:22},state:'Driving up Douglas Road from the test centre.'},
-        line:{pause:{kind:'stop',at:p(287,-215.7)},when:{actor:'leave-car',at:p(307.5,-212.4)},frame:{yaw:-70,pitch:26},state:'At the edge of Ewell Road.'},
-        clear:{pause:{kind:'stop',at:p(287,-215.7)},when:{actor:'leave-car',at:p(262.4,-234.1)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Ewell Road.'}
+        line:{pause:{kind:'stop',at:p(286,-216)},when:{actor:'leave-car',at:p(307.5,-212.4)},frame:{yaw:-70,pitch:26},state:'At the edge of Ewell Road.'},
+        clear:{pause:{kind:'stop',at:p(286,-216)},when:{actor:'leave-car',at:p(262.4,-234.1)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Ewell Road.'}
       },
       stages:[
         {
@@ -153,8 +153,8 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-275,z:-480,radius:12},{x:-290,z:-495,radius:14},{x:-325,z:-530,radius:24},{x:-270,z:-505,radius:16},{x:-280,z:-462,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-250.6,-471.8)},frame:{yaw:0,pitch:22},state:'Approaching the Upper Brighton Road roundabout.'},
-        line:{pause:{kind:'stop',at:p(-271.5,-479.6)},when:{actor:'ring-car',at:p(-293.3,-491.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-271.5,-479.6)},when:{actor:'ring-car',at:p(-275.4,-449.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-272,-478.1)},when:{actor:'ring-car',at:p(-293.3,-491.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-272,-478.1)},when:{actor:'ring-car',at:p(-275.4,-449.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -403,8 +403,8 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:306,z:492,radius:14},{x:275,z:522,radius:26},{x:328,z:474,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(274.6,478.8)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout on Thornhill Road.'},
-        line:{pause:{kind:'stop',at:p(297,484.8)},when:{actor:'mini-car',at:p(296.1,501.8)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(297,484.8)},when:{actor:'mini-car',at:p(349.5,454.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(297.3,483.5)},when:{actor:'mini-car',at:p(296.1,501.8)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(297.3,483.5)},when:{actor:'mini-car',at:p(349.5,454.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

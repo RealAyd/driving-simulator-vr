@@ -27,11 +27,15 @@ export const FAULTS={
   'half or more of the two':r=>r.built+r.grass>=.5?r.built+r.grass:0,
   'a vehicle or sign over a tenth of the picture':r=>r.thing>=.1?r.thing:0,
   'a post over 4% of the picture':r=>r.post>=.04?r.post:0,
+  'things before the car over an eighth of the picture':r=>r.front>=.125?r.front:0,
+  'the same over a quarter':r=>r.front>=.25?r.front:0,
+  'a tree over an eighth':r=>r.crown>=.125?r.crown:0,
+  'the road the next comes along half hidden or more':r=>r.next>=.5?r.next:0,
   'the road turned into not in it':r=>r.into===0?1:0,
   'no sky line':r=>r.sky<=0?1:0
 };
 /** One number for a picture's faults, for telling a better from a worse one. */
-export const badness=r=>4*r.carBy+3*Math.max(0,r.car-r.carBy)+(r.about==='gone'?1.5:5)*Math.min(1,Math.max(r.user,r.out))+3*Math.max(0,r.built-.12)+2.5*Math.max(0,r.house-.25)+2*Math.max(0,r.grass-.2)+4*Math.max(0,r.thing-.04)+6*Math.max(0,r.post-.02)+(r.about==='user'?1.2*Math.max(0,1-r.px/16):0);
+export const badness=r=>4*r.carBy+3*Math.max(0,r.car-r.carBy)+(r.about==='gone'?1.5:5)*Math.min(1,Math.max(r.user,r.out))+3*Math.max(0,r.built-.12)+2.5*Math.max(0,r.house-.25)+2*Math.max(0,r.grass-.2)+4*Math.max(0,r.thing-.04)+6*Math.max(0,r.post-.02)+3*Math.max(0,r.front-.08)+2*r.next+(r.about==='user'?1.2*Math.max(0,1-r.px/16):0);
 
 if(arg('--table')){
   const i=process.argv.indexOf('--table'),key=r=>`${r.route} ${r.scenario}/${r.stage} [${r.screen}]`,a=read(process.argv[i+1]),b=new Map(read(process.argv[i+2]).map(r=>[key(r),r]));
@@ -41,6 +45,8 @@ if(arg('--table')){
   for(const [n,f] of Object.entries(FAULTS))line(n,...['upright','side'].flatMap(s=>[0,1].map(k=>of(s).filter(p=>f(p[k])>0).length)));
   const mean=(s,k,f)=>of(s).reduce((t,p)=>t+f(p[k]),0)/of(s).length;
   line('road in the picture, mean',...['upright','side'].flatMap(s=>[0,1].map(k=>`${(mean(s,k,r=>r.road)*100).toFixed(1)}%`)));
+  line('things before the car, mean',...['upright','side'].flatMap(s=>[0,1].map(k=>`${(mean(s,k,r=>r.front)*100).toFixed(1)}%`)));
+  line('pictures with something left out',...['upright','side'].flatMap(s=>[0,1].map(k=>of(s).filter(p=>p[k].without>0).length)));
   line('height of the one asked about, median px',...['upright','side'].flatMap(s=>[0,1].map(k=>{const v=of(s).filter(p=>p[k].about==='user').map(p=>p[k].px).sort((x,y)=>x-y);return v[v.length>>1]})));
   line('working out, mean and 99th of 100 (ms)',...['upright','side'].flatMap(s=>[0,1].map(k=>{const v=of(s).map(p=>p[k].ms).sort((x,y)=>x-y);return `${(v.reduce((x,y)=>x+y,0)/v.length).toFixed(1)}, ${v[Math.floor(v.length*.99)].toFixed(0)}`})));
   const turned=([x,y])=>Math.abs(((y.yaw-x.yaw+540)%360)-180),same=([x,y])=>x.yaw===y.yaw&&x.pitch===y.pitch&&x.back===y.back&&x.lens===y.lens;
@@ -70,8 +76,8 @@ if(!process.send){
       // (An older framing.ts knows no garden walls.)
       const tall=knows?q.tall:q.tall.filter(t=>!t.low);
       for(const [name,{w,h,free}] of Object.entries(screens(q.panel))){
-        const usual=lens(w,h),t0=performance.now(),shot=F.frameQuestion(q.frame,q.subject,free,usual,tall,knows?(x,z)=>q.ground(x,z)==='grass':undefined),ms=+(performance.now()-t0).toFixed(2),use=shot??F.ownShot(q.frame),m=measure(F,q,use,free,usual);
-        rows.push({route:q.route,scenario:q.scenario,stage:q.stage,screen:name,about:q.subject.up?q.subject.up[0]>1?'lights':'place':q.gone?'gone':'user',...(shot?{}:{none:true}),px:Math.round(m.high*h),lens:Math.round(F.lensOf(use,usual).halfAcross*360/Math.PI),yaw:Math.round(use.yaw),pitch:use.pitch,back:use.back,ms,...m});
+        const usual=lens(w,h),t0=performance.now(),shot=F.frameQuestion(q.frame,q.subject,free,usual,tall,knows?(x,z)=>q.ground(x,z)==='grass':undefined),ms=+(performance.now()-t0).toFixed(2),use=shot??F.ownShot(q.frame),out=shot&&F.leaveOut?F.leaveOut(shot,q.subject,free,usual,tall):new Set(),m=measure(F,{...q,tall:q.tall.filter(t=>!out.has(t.out))},use,free,usual);
+        rows.push({route:q.route,scenario:q.scenario,stage:q.stage,screen:name,about:q.subject.up?q.subject.up[0]>1?'lights':'place':q.gone?'gone':'user',...(shot?{}:{none:true}),px:Math.round(m.high*h),lens:Math.round(F.lensOf(use,usual).halfAcross*360/Math.PI),yaw:Math.round(use.yaw),pitch:use.pitch,back:use.back,ms,without:out.size,...m});
       }
     }
     process.send(rows.map(r=>JSON.stringify(r)+'\n').join(''));

@@ -112,7 +112,7 @@ const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
 const FULL_LOCK=3;
 /** The second road user waited for at a line comes this long after the first (seconds): time for that one to have gone by. */
 const AFTER_FIRST=5;
-/** A road user started nearer (startNearer): due at its point this long after the car's estimated arrival (pacing
+/** A road user started nearer (setDownAt): due at its point this long after the car's estimated arrival (pacing
  * holds it back if early), and never started nearer than START_LEAD_S of its travel, at most START_LEAD_M metres; the
  * car, more than START_FAR metres off, taken to come at about its cruising speed; no background traffic within
  * NEARER_CLEAR metres of where it is set down. */
@@ -447,6 +447,8 @@ export class DecisionRunner{
     return s;
   }
   /** Path metres where practising challenge `only` starts. */
+  /** Where the examiner gives a challenge's direction (path metres). */
+  private sayS(c:ChallengeDef):number{return this.s(c.instructAt)-(c.sayEarlier??0)}
   private startS(only:number):number{return this.standAtS(Math.max(0,this.s(this.route.challenges[only]!.instructAt)-30))}
 
   /** From the start (the whole test), or practising one challenge, or (staging, for the admins) the whole test from
@@ -897,7 +899,7 @@ export class DecisionRunner{
     }
     const c=this.route.challenges[this.challenge];
     if(!c){this.ending=true;return}
-    if(this.said<this.challenge&&s>=this.s(c.instructAt)){this.said=this.challenge;this.scene.say(c.instruction)}
+    if(this.said<this.challenge&&s>=this.sayS(c)){this.said=this.challenge;this.scene.say(c.instruction)}
     // Road users set going: the challenge's, and those of the next one in hand (already on their way while this one
     // finishes, where junctions come close together).
     for(const ch of new Set([c,...this.inHand()]))for(const st of ch.starts){
@@ -933,7 +935,7 @@ export class DecisionRunner{
         }
         this.challenge++;this.released=false;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
         // (A long way to the next one: said so, rather than the drive just carrying on.)
-        if(this.s(this.route.challenges[this.challenge]!.instructAt)-s>ANNOUNCE_AFTER)this.scene.say(TO_NEXT);
+        if(this.sayS(this.route.challenges[this.challenge]!)-s>ANNOUNCE_AFTER)this.scene.say(TO_NEXT);
       }
       return;
     }
