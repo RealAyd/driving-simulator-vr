@@ -11,7 +11,8 @@ test.afterAll(()=>stopServer(api));
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 
 test('G74: ten drives in a visit: each its own, and nothing adds up',async({page})=>{
-  test.setTimeout(1_200_000);
+  // (Sixteen minutes on one core without a graphics card; GitHub's machines can be slower.)
+  test.setTimeout(1_800_000);
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{
     for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'])localStorage.setItem(k,'1');
