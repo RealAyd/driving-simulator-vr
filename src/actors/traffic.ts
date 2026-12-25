@@ -120,6 +120,8 @@ interface Driver{
   /** Whether the current leg ends with no way on: false, or how far short of its end to stop (metres; worked out near
    * its end, cleared with each new leg). */
   deadEnd?:false|number|undefined;
+  /** Moving over, away from the learner standing askew beside it, until it is by. */
+  leans?:true|undefined;
   /** Along the current leg, where it reaches a mapped ring's outer edge (worked out at the ring; cleared with each leg). */
   ringEdge?:number|undefined;
   /** At the end of a side road (give way or STOP lines) or turning right: stopped at the line (STOP), or going. */
@@ -218,6 +220,9 @@ const KEEP_OFF={learner:[.3,.24,.18,.13,.08,.04,0],/** (Edging by the learner.) 
   way:[.3]} as const;
 /** A way on turning more than this far back (about 150°, as cosine) is a U-turn: traffic never takes one. */
 const UTURN_COS=.87;
+/** A turning head (its arm, or the loop at the end of a close) shorter than this has no room to come round in: back out of it on to the same road is a
+ * U-turn, and it is a dead end (metres). (Cars swung round over the grass; from 15 m up every one is driven on the road.) */
+const TURNING_HEAD=12;
 /** The lane offset a car keeps at distance `s` along a leg (left of the road's centre, metres). */
 function laneAt(leg:Leg,s:number):number{
   const end=leg.lengths.at(-1)!-s,e0=leg.easeStart??SPLIT_EASE,e1=leg.easeEnd??SPLIT_EASE;
@@ -1250,6 +1255,13 @@ export class Traffic implements SimModule{
     }));
   }
 
+  /** Whether a road has only just met the road it is about to go on to: whoever wanted that one took it there. */
+  private justMet(road:Road,dir:1|-1,to:{road:Road;dir:1|-1;at?:number}):boolean{
+    const L=roadLength(road),c=road.centreline,start=dir>0?c[0]!:c.at(-1)!,first=this.roadNodes.get(road)![dir>0?0:1];
+    if(L<TURNING_HEAD&&(sampleRoad(to.road,start.x,start.z).distance<1||to.at===undefined&&this.ends[first]!.some(e=>e.road===to.road&&e.dir===to.dir)))return true;
+    return to.at!==undefined&&[to.road.centreline[0]!,to.road.centreline.at(-1)!].some(p=>{const at=sampleRoad(road,p.x,p.z);return at.distance<1&&(dir>0?L-at.along:at.along)<TURNING_HEAD});
+  }
+
   /** The ways on at the end of a leg (none: a dead end, such as a road leaving the area, or only a U-turn). */
   private waysOn(leg:Leg,kind:TrafficCar['kind']):Array<{road:Road;dir:1|-1;at?:number;make:()=>Leg}>{
     const bus=kind==='bus';
@@ -1295,6 +1307,8 @@ export class Traffic implements SimModule{
     if(options.some(o=>!singleTrack(o.road)))options=options.filter(o=>!singleTrack(o.road));
     // Buses keep to the through roads where they can.
     if(bus&&options.some(o=>busRoad(o.road)))options=options.filter(o=>busRoad(o.road));
+    // Nor back on to a road it met just before (the arm of a turning head, or a loop at the end of a close, too short to come round in).
+    options=options.filter(o=>!this.justMet(leg.road!,leg.dir,o));
     // Never back the way it came (a U-turn): the other carriageway of a split road, or a road leaving almost straight
     // back. Where that is the only way on, it is a dead end.
     const prev=leg.points.at(-2);
@@ -2678,7 +2692,7 @@ export class Traffic implements SimModule{
           if(boxesOverlap(next,ob)&&!boxesOverlap(now,ob)){target=0;car.speed=Math.min(car.speed,1);why=`blocked by ${o.car.id}`;held=o;break}
         }
         this.makeRoom(d,held,dt);
-        if(car.speed>2)d.tries=0;
+        if(car.speed>2){d.tries=0;d.leans=undefined}
         // (And a scenario's own road users, standing (a car waiting at a junction's mouth) or on the move: a bus's
         // body sweeping round a mini-roundabout is held short of one going by it.)
         for(const o of this.others){
@@ -2887,6 +2901,13 @@ export class Traffic implements SimModule{
     if(over&&!nearer(lat0))return false;
     // (Or over, away from it, without going on: then past it with more room.)
     if(over&&!nearer(lat,d.s))d.lat=lat;
+    // (Held there a while by the learner standing askew beside it: over, away from the learner, where there is room, until it is by. Its
+    // middle already past the learner's, it had nothing to back off from, and stood for good: Folkestone, Jointon Road.)
+    else if(!this.options.careful&&(d.waited>3||d.leans)&&this.learnerIdle>3&&d.leg.road){
+      const {x,z,dir}=this.bodyAt(d,d.s,lat0),l=learner.pose.position,away=lat0+((l.x-x)*dir.z-(l.z-z)*dir.x>0?-1:1)*SIDEWAYS*dt;
+      const parked=this.parkedBy(d).some(q=>boxesOverlap(body(d.s,away,.1),{id:'parked',cx:q.x,cz:q.z,heading:q.heading??0,halfW:q.halfWidth??.9,halfD:q.halfLength??2.2}));
+      if(!nearer(away,d.s)&&!parked&&this.onRoad(d,away)){d.lat=away;d.leans=true}
+    }
     car.speed=0;return true;
   }
 
