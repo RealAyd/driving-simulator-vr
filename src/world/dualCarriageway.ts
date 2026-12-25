@@ -1,5 +1,5 @@
-import type {Location} from '../contracts';
-import {pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import type {Location,Vec2} from '../contracts';
+import {insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {roundaboutRings} from './roundabouts';
 
 /** How far apart (centreline to centreline, metres) the two halves of a dual carriageway can be. */
@@ -41,4 +41,18 @@ export function centralReservations(location:Location):void{
     }
     if(any)road.pavementProfile=profile;
   }
+}
+
+/** Whether a point is on a roundabout's island, or between the two halves of a dual carriageway (once `centralReservations` has
+ * found those): no garden is there, nor a garden's fence. */
+export function inTheMiddle(location:Location):(p:Vec2)=>boolean{
+  const boxed=(line:readonly Vec2[],m:number)=>({x0:Math.min(...line.map(p=>p.x))-m,x1:Math.max(...line.map(p=>p.x))+m,z0:Math.min(...line.map(p=>p.z))-m,z1:Math.max(...line.map(p=>p.z))+m});
+  const rings=roundaboutRings(location).map(({line})=>({line,...boxed(line,0)})),halves=location.roads.filter(r=>r.pavementProfile?.some(f=>f.reservation)).map(road=>({road,half:roadHalfWidth(road),...boxed(road.centreline,MEDIAN_REACH)}));
+  const near=(p:Vec2,b:ReturnType<typeof boxed>)=>p.x>b.x0&&p.x<b.x1&&p.z>b.z0&&p.z<b.z1;
+  return p=>rings.some(r=>near(p,r)&&insidePolygon(p,r.line))||halves.some(h=>{
+    if(!near(p,h))return false;
+    const s=sampleRoad(h.road,p.x,p.z),f=h.road.pavementProfile!.reduce((a,b)=>Math.abs(b.along-s.along)<Math.abs(a.along-s.along)?b:a);
+    // (Beside it, not beyond its end.)
+    return !!f.reservation&&s.lateral>h.half&&s.lateral<h.half+f.reservation+.1&&s.distance<=Math.abs(s.lateral)+.05;
+  });
 }

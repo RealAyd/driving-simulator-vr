@@ -181,7 +181,20 @@ function withRest(piece:Road,atEnd:boolean,armsOf:(road:Road,atEnd:boolean)=>Arm
   return {road:{...piece,centreline:atEnd?line:line.reverse()},on:other.road,onEnd:other.atEnd,rest:roadLength(other.road)};
 }
 
-export function junctionMouths(location:Location):JunctionMouth[]{
+/** Each place's, kept while its roads, lights, junctions and crossings are the same lists. */
+const known=new WeakMap<Location,{of:readonly unknown[];mouths:readonly JunctionMouth[]}>();
+
+/** Where every side road of a place meets another. (Kept: the paint, the signs, the traffic, the parked cars and the way a set is
+ * driven all ask, and it takes a moment to work out.) */
+export function junctionMouths(location:Location):readonly JunctionMouth[]{
+  const of=[location.roads,location.signals,location.junctions,location.crossings],was=known.get(location);
+  if(was?.of.every((list,i)=>list===of[i]))return was.mouths;
+  const mouths=findMouths(location);
+  known.set(location,{of,mouths});
+  return mouths;
+}
+
+function findMouths(location:Location):JunctionMouth[]{
   const out:JunctionMouth[]=[];
   const rings=roundaboutRings(location),armsOf=armsAt(location),joined=armsAt(location,true);
   for(const piece of location.roads){
