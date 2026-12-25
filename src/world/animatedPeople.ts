@@ -1,3 +1,4 @@
+import {inViewTogether} from '../actors/inView';
 import {TransformNode,Vector3,type Scene} from '../engine/babylon';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
@@ -63,6 +64,8 @@ interface Slot{model:number;child:boolean;height:number;walk:number;node:Transfo
 
 export interface AnimatedFigure{id:string;height:number;pose:FigurePose;priority:boolean;child:boolean}
 
+/** A walker and all their reach, arms and stride: a ball of this many metres. */
+const FIGURE=1.7;
 /**
  * Height of a skinned model as drawn: the skeleton's own scale (the armature carries the character's size) is only
  * applied through the skin, so the mesh's unskinned bounds cannot be used.
@@ -102,7 +105,8 @@ export class AnimatedPeople{
         inner.rotation.y=Math.PI;
         const copy=c.instantiateModelsToScene(n=>`person-${model}-${k}-${n}`,false,{doNotInstantiate:true});
         for(const r of copy.rootNodes)r.parent=inner;
-        for(const m of inner.getChildMeshes()){m.isPickable=false;m.alwaysSelectAsActiveMesh=true}
+        for(const m of inner.getChildMeshes())m.isPickable=false;
+        inViewTogether(inner.getChildMeshes(),node,FIGURE);
         // Copies' clips are renamed with the copy's prefix: keyed by the clip's own name.
         const prefix=`person-${model}-${k}-`;
         const clips=new Map(copy.animationGroups.map(g=>{g.stop();return [g.name.startsWith(prefix)?g.name.slice(prefix.length):g.name,g] as const}));

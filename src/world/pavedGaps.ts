@@ -1,5 +1,6 @@
 import type {Location,Vec2} from '../contracts';
-import {insidePolygon,pavementWidthAt,roadHalfWidth,surfaceAt} from './roadGeometry';
+import {insidePolygon,nearRoad,pavementWidthAt,roadHalfWidth,surfaceAt} from './roadGeometry';
+import {all,type Steps} from './steps';
 
 /**
  * Bare corners between a pavement and the paved ground behind it. The map draws a forecourt or a yard by its own outline, often with
@@ -20,7 +21,9 @@ const CELL=8;
 const cell=(i:number,j:number)=>i*65537+j,cellAt=(x:number,z:number)=>cell(Math.floor(x/CELL),Math.floor(z/CELL));
 
 /** The pieces that close them, each of the kind of the area it carries on. */
-export function pavedGaps(location:Location):Area[]{
+export const pavedGaps=(location:Location):Area[]=>all(findGaps(location));
+/** `by`: only along the roads that come near one of these places. */
+function* findGaps(location:Location,by?:readonly Vec2[]):Steps<Area[]>{
   if(location.ground==='paved')return [];
   const areas=location.areas.filter(a=>PAVED.has(a.kind));
   if(!areas.length)return [];
@@ -55,7 +58,9 @@ export function pavedGaps(location:Location):Area[]{
   };
   const out:Area[]=[];
   for(const road of location.roads){
-    const half=roadHalfWidth(road);
+    const half=roadHalfWidth(road),wide=Math.max(road.pavementWidth,...(road.pavementProfile??[]).map(p=>Math.max(p.left,p.right)));
+    if(by&&!by.some(p=>nearRoad(road,p.x,p.z,half+wide+WIDE+1)))continue;
+    yield;
     for(const side of [-1,1] as const){
       let run:Array<{at:Vec2;out:Vec2;d:number;area:Area}>=[],long=0,along=0,shut=()=>false;
       /** The gap ends here; `now`: whether it is shut in, not open to what is beyond (asked only when there is a gap to close). */
@@ -100,11 +105,13 @@ export function pavedGaps(location:Location):Area[]{
  * Strips that carry paved areas on under the pavements they meet: a pavement is a kerb higher and has no back, so where the paving
  * ended at its edge a rim of bare grass was seen under it from a car.
  */
-export function underPavements(location:Location):Area[]{
+export const underPavements=(location:Location):Area[]=>all(underSteps(location));
+function* underSteps(location:Location):Steps<Area[]>{
   if(location.ground==='paved')return [];
   const out:Area[]=[];
   for(const area of location.areas){
     if(!PAVED.has(area.kind))continue;
+    yield;
     const ring=area.polygon,turn=Math.sign(ring.reduce((n,p,i)=>{const q=ring[(i+1)%ring.length]!;return n+p.x*q.z-q.x*p.z},0))||1;
     ring.forEach((a,i)=>{
       const b=ring[(i+1)%ring.length]!,l=Math.hypot(b.x-a.x,b.z-a.z);
@@ -136,10 +143,15 @@ export function underPavements(location:Location):Area[]{
   return out;
 }
 
-/** Closes them: the pieces join the place's areas (looked for again: closing one can shut another in), and all of it goes on
- * under the pavements. */
-export function closePavedGaps(location:Location):void{
-  // (A new list each time: what goes by the areas is kept by it, ground.ts.)
-  for(let n=0;n<3;n++){const gaps=pavedGaps(location);if(!gaps.length)break;location.areas=[...location.areas,...gaps]}
-  location.areas=[...location.areas,...underPavements(location)];
+/** Closes them: the pieces join the place's areas (looked for again beside them: closing one can shut another in), and all of it
+ * goes on under the pavements. A new list of areas each time: what goes by them is kept by it (ground.ts). */
+export const closePavedGaps=(location:Location):void=>all(pavedGapSteps(location));
+export function* pavedGapSteps(location:Location):Steps{
+  let by:Vec2[]|undefined;
+  for(let n=0;n<3;n++){
+    const gaps=yield* findGaps(location,by);
+    if(!gaps.length)break;
+    location.areas=[...location.areas,...gaps];by=gaps.flatMap(g=>g.polygon);
+  }
+  location.areas=[...location.areas,...yield* underSteps(location)];
 }

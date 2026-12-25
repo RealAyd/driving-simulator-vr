@@ -1,8 +1,8 @@
-import {Color3,CreateBox,CreateCylinder,CreateDisc,StandardMaterial,TransformNode,type Mesh,type Scene} from '../engine/babylon';
+import {Color3,CreateBox,CreateCylinder,CreateDisc,Matrix,Mesh,StandardMaterial,TransformNode,type Scene} from '../engine/babylon';
 import {groundAt,rotationYFromHeading} from '../engine/babylonAdapter';
 import {roadHalfWidth} from './roadGeometry';
 import {LAMP_OUT,signalHoods} from './signalHood';
-import {lightId,type LeftOut} from './leaveOut';
+import {lightId,NONE,rewrite,type LeftOut} from './leaveOut';
 import type {Aspect,LiveStop} from './trafficSignals';
 
 /** Where the poles stand: a primary on each stop line's nearside; a secondary across the junction, on the opposing
@@ -92,28 +92,20 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
   const housing=mat('signal-light-housing',new Color3(.07,.07,.07),false);
   const white=mat('stop-line',new Color3(.92,.92,.9),false);
   const hoods=signalHoods(scene,housing,root);
-  const lamps={
-    red:{on:mat('lamp-red-on',new Color3(1,.12,.08),true),off:mat('lamp-red-off',new Color3(.2,.05,.05),false)},
-    amber:{on:mat('lamp-amber-on',new Color3(1,.6,.05),true),off:mat('lamp-amber-off',new Color3(.2,.14,.03),false)},
-    green:{on:mat('lamp-green-on',new Color3(.15,1,.5),true),off:mat('lamp-green-off',new Color3(.04,.16,.08),false)}
-  };
-  const lit:Record<Aspect,Array<'red'|'amber'|'green'>>={red:['red'],'red-amber':['red','amber'],amber:['amber'],green:['green']};
-  const heads:Array<{stop:LiveStop;lenses:Record<'red'|'amber'|'green',Mesh>;shown:Aspect|null}>=[];
-  const poles:Array<LightPole&{faces:Array<{x:number;z:number}>}>=[],on=new Map<string,TransformNode[]>();
-  /** A three-aspect head at height on `parent`, its lamps facing local −Z, for `stop`. */
-  const addHead=(parent:TransformNode,stop:LiveStop,name:string,z=0)=>{
+  // (Lit: glowing by itself; not lit: dark glass in the day's light. The colour is each lamp's own.)
+  const glowing=mat('signal-lamps-on',new Color3(1,1,1),true),dark=mat('signal-lamps-off',new Color3(1,1,1),false);
+  const heads:Head[]=[];
+  /** What never changes, by the square it stands in: drawn as one mesh there. `pole`: the pole it is on, by its id. */
+  const fixed=new Map<string,Array<{mesh:Mesh;pole:string}>>(),square=(p:{x:number;z:number})=>`${Math.floor(p.x/SQUARE)},${Math.floor(p.z/SQUARE)}`;
+  const fix=(at:{x:number;z:number},mesh:Mesh,pole='')=>{const k=`${mesh.material===white?'stop-lines':'signal-posts'}-${square(at)}`;(fixed.get(k)??fixed.set(k,[]).get(k)!).push({mesh,pole})};
+  const poles:Array<LightPole&{faces:Array<{x:number;z:number}>}>=[];
+  /** A three-aspect head at height on `parent`, its lamps facing local −Z, for `stop`; `pole`: the one it is on, by its id. */
+  const addHead=(parent:TransformNode,stop:LiveStop,name:string,pole:string)=>{
     const head=CreateBox(`${name}-head`,{width:.34,height:.96,depth:.24},scene);
-    head.position.set(0,2.55,z);head.material=housing;head.parent=parent;
-    const lenses={} as Record<'red'|'amber'|'green',Mesh>;
-    (['red','amber','green'] as const).forEach((aspect,i)=>{
-      const lens=CreateDisc(`${name}-${aspect}`,{radius:.11,tessellation:16,sideOrientation:2},scene);
-      lens.position.set(0,2.85-i*.3,z-LAMP_OUT);
-      hoods.add(`${name}-hood-${aspect}`,parent,2.85-i*.3,z);
-      lens.material=lamps[aspect].off;
-      lens.parent=parent;
-      lenses[aspect]=lens;
-    });
-    heads.push({stop,lenses,shown:null});
+    head.position.set(0,2.55,0);head.material=housing;head.parent=parent;fix(parent.position,head,pole);
+    ASPECTS.forEach((aspect,i)=>fix(parent.position,hoods.copy(`${name}-hood-${aspect}`,parent,2.85-i*.3,0),pole));
+    const world=parent.computeWorldMatrix(true);
+    heads.push({stop,pole,square:square(parent.position),lamps:ASPECTS.map((_,i)=>Matrix.Translation(0,2.85-i*.3,-LAMP_OUT).multiply(world)),shown:null});
   };
   const plan=planSignalPoles(stops,onRoad);
   const primaries=new Map<LiveStop,{x:number;z:number;node:TransformNode}>();
@@ -127,11 +119,11 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     // Local −Z faces the oncoming traffic.
     node.rotation.y=rotationYFromHeading(stop.heading+Math.PI);
     if(standing){
-      poles.push({id:node.name,x,z,faces:[{x:-fx,z:-fz}]});on.set(node.name,[node]);
+      poles.push({id:node.name,x,z,faces:[{x:-fx,z:-fz}]});
       const pole=CreateCylinder(`${node.name}-pole`,{height:2.9,diameter:.11,tessellation:8},scene);
-      pole.position.y=1.45;pole.material=housing;pole.parent=node;
+      pole.position.y=1.45;pole.material=housing;pole.parent=node;fix(node.position,pole,node.name);
     }
-    addHead(node,stop,node.name);
+    addHead(node,stop,node.name,standing?node.name:'');
     primaries.set(stop,{x,z,node});
     if(stop.line){
       // Across the lane(s) this way, from the centreline to the kerb (the whole road if one-way).
@@ -140,7 +132,7 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
       const cx=stop.x+lx*mid,cz=stop.z+lz*mid;
       line.position.set(cx,groundAt(cx,cz)+stop.road.surfaceHeight+.018,cz);
       line.rotation.y=rotationYFromHeading(stop.heading);
-      line.material=white;line.parent=root;line.isPickable=false;
+      line.material=white;line.parent=root;fix(line.position,line);
     }
   }
   // Secondary signals: a learner stopped at the line cannot see the primary beside them, so each approach also has
@@ -149,35 +141,77 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
   for(const {stop,x,z,on:shared} of plan.secondaries){
     const front={x:-Math.sin(stop.heading),z:Math.cos(stop.heading)};
     const node=new TransformNode(`signal-secondary-${stop.id}`,scene);
+    let on=node.name;
     node.parent=root;
     node.rotation.y=rotationYFromHeading(stop.heading+Math.PI);
     if(shared){
       // On the opposing pole, just behind its head.
       const with_=primaries.get(shared)!.node;
       node.position.set(x,with_.position.y,z);
-      poles.find(p=>p.id===with_.name)?.faces.push(front);on.get(with_.name)?.push(node);
+      const pole=poles.find(p=>p.id===with_.name);
+      pole?.faces.push(front);on=pole?.id??'';
     }else{
       node.position.set(x,groundAt(x,z)+stop.road.surfaceHeight+stop.road.kerbHeight,z);
       const pole=CreateCylinder(`${node.name}-pole`,{height:2.9,diameter:.11,tessellation:8},scene);
-      pole.position.y=1.45;pole.material=housing;pole.parent=node;
-      poles.push({id:node.name,x,z,faces:[front]});on.set(node.name,[node]);
+      pole.position.y=1.45;pole.material=housing;pole.parent=node;fix(node.position,pole,node.name);
+      poles.push({id:node.name,x,z,faces:[front]});
     }
-    addHead(node,stop,node.name);
+    addHead(node,stop,node.name,on);
   }
+  /** Which of a square's numbers place each pole and what is on it. */
+  const drawn=new Map<string,Array<{mesh:Mesh;at:number;count:number}>>();
+  for(const [name,list] of fixed){
+    const sizes=list.map(({mesh})=>mesh.getTotalVertices()*3),one=Mesh.MergeMeshes(list.map(({mesh})=>mesh),true,true)!;
+    one.name=name;one.parent=root;one.isPickable=false;
+    let at=0;
+    list.forEach(({pole},i)=>{const count=sizes[i]!;if(pole)(drawn.get(pole)??drawn.set(pole,[]).get(pole)!).push({mesh:one,at,count});at+=count});
+  }
+  // The lamps of a square: copies of one disc, those lit and those not. Each lamp is in both, and small as a point in one.
+  const squares=[...new Set(heads.map(h=>h.square))].map(key=>{
+    const here=heads.filter(h=>h.square===key),places=here.flatMap(h=>h.lamps),sets=[glowing,dark].map(material=>{
+      const mesh=CreateDisc(`${material.name}-${key}`,{radius:.11,tessellation:16,sideOrientation:2},scene),at=new Float32Array(places.length*16);
+      places.forEach((m,i)=>m.copyToArray(at,i*16));
+      mesh.material=material;mesh.parent=root;mesh.isPickable=false;
+      mesh.thinInstanceSetBuffer('matrix',at,16,false);
+      mesh.thinInstanceSetBuffer('color',new Float32Array(places.flatMap((_,i)=>[...COLOURS[ASPECTS[i%3]!][material===glowing?0:1]!,1])),4,true);
+      mesh.thinInstanceRefreshBoundingInfo(true);
+      return {mesh,at};
+    });
+    return {here,places,sets};
+  });
+  let away:LeftOut=NONE;
   const update=()=>{
-    for(const h of heads){
-      if(h.shown===h.stop.state)continue;
-      h.shown=h.stop.state;
-      const now=lit[h.stop.state];
-      for(const aspect of ['red','amber','green'] as const)h.lenses[aspect].material=now.includes(aspect)?lamps[aspect].on:lamps[aspect].off;
+    for(const {here,places,sets} of squares){
+      let changed=false;
+      here.forEach((h,n)=>{
+        const now=away.has(lightId(h.pole))?'away':h.stop.state;
+        if(h.shown===now)return;
+        h.shown=now;changed=true;
+        ASPECTS.forEach((aspect,i)=>sets.forEach(({at},s)=>{
+          const k=(n*3+i)*16,shown=now!=='away'&&LIT[now].includes(aspect)===(s===0);
+          places[n*3+i]!.copyToArray(at,k);
+          if(!shown)for(let c=0;c<12;c++)at[k+c]=0;
+        }));
+      });
+      if(changed)for(const {mesh} of sets)mesh.thinInstanceBufferUpdated('matrix');
     }
   };
   update();
-  // (The lamps not lit just now too: no mesh has them.)
-  let away:LeftOut=new Set();
   const leaveOut=(out:LeftOut)=>{
-    for(const [id,nodes] of on){const go=out.has(lightId(id));if(go!==away.has(lightId(id)))for(const n of nodes)n.setEnabled(!go)}
-    away=out;
+    for(const [id,parts] of drawn){
+      const go=out.has(lightId(id));
+      if(go!==away.has(lightId(id)))for(const {mesh,at,count} of parts)rewrite(mesh,'position',at,go?new Float32Array(count).fill(-50):Float32Array.from(mesh.getVerticesData('position')!.slice(at,at+count)));
+    }
+    away=out;update();
   };
-  return {update,poles,leaveOut,dispose(){root.dispose(false,true);for(const m of [housing,white,...Object.values(lamps).flatMap(l=>[l.on,l.off])])m.dispose()}};
+  return {update,poles,leaveOut,dispose(){root.dispose(false,true);for(const m of [housing,white,glowing,dark])m.dispose()}};
 }
+type Lamp='red'|'amber'|'green';
+const ASPECTS:readonly Lamp[]=['red','amber','green'];
+/** Each lamp's colour, lit and not. */
+const COLOURS:Record<Lamp,readonly [readonly number[],readonly number[]]>={red:[[1,.12,.08],[.2,.05,.05]],amber:[[1,.6,.05],[.2,.14,.03]],green:[[.15,1,.5],[.04,.16,.08]]};
+const LIT:Record<Aspect,readonly Lamp[]>={red:['red'],'red-amber':['red','amber'],amber:['amber'],green:['green']};
+/** The squares the lights are gathered in (metres): wide, for there are few triangles in them all. */
+const SQUARE=300;
+/** A head: the pole it is on, its lamps' places, red first, and the state they show. */
+interface Head{stop:LiveStop;pole:string;square:string;lamps:Matrix[];shown:Aspect|'away'|null}
