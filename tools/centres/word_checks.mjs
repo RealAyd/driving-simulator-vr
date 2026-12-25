@@ -127,7 +127,9 @@ export function wordChecks(E,route,place,path,mouths,app){
       const last=where[n-1].end??0,gap=first-w.said;
       const between=[...through(w.said+3,first-3).filter(r=>r.to<line-3).map(r=>({s:r.to,what:r.g.mini?'a mini-roundabout':'a roundabout'}))];
       for(let s=w.said+8;s<Math.min(first,line-14);s+=3){const t=turned(s);if(Math.abs(t)>50&&!between.some(b=>Math.abs(b.s-s)<30)&&mouths.some(m=>dist(m.at,at(path,cum,s))<14))between.push({s:s+9,what:`a ${r0(Math.abs(t))}° turn ${t>0?'right':'left'}`})}
-      for(const b of between)flag('before',`"${said}" is said ${r0(b.s-w.said)} m before ${b.what} that is not the one meant`,b.s+6<first-20?spot(b.s+4):undefined);
+      // (A combined direction, "turn left, then ...", tells of the junctions on the way too: one for each part before the last.)
+      const told=(said.match(/\b(?:turn (?:left|right)|take the)\b/gi)?.length??1)-1;
+      for(const b of between.sort((a,b)=>a.s-b.s).slice(Math.max(0,told)))flag('before',`"${said}" is said ${r0(b.s-w.said)} m before ${b.what} that is not the one meant`,b.s+6<first-20?spot(b.s+4):undefined);
       if(gap<(pull||/follow the road ahead/i.test(said)?PLAIN:HEARD*limit)&&!walk&&!between.length){
         const early=Math.max(last+2,first-EARLIER);let to=null;
         // (No earlier than the last junction on the way there.)
@@ -141,7 +143,7 @@ export function wordChecks(E,route,place,path,mouths,app){
       const q=at(path,cum,line),mine=mouths.some(m=>dist(m.at,q)<11&&Math.abs(wrap(m.heading-head(line)))<55);
       if(!mine){const theirs=mouths.filter(m=>dist(m.at,q)<30).map(m=>named(m.road)).filter(Boolean);flag('line',`waits at a give way line, but its road has none there${theirs.length?` (${[...new Set(theirs)].join(', ')} has)`:''}`)}
     }
-    if(signal==='right'&&!round&&stops.length&&goes>30&&!/emerg|leaving|lights/i.test(c.title)){
+    if(signal==='right'&&!round&&!moving&&stops.length&&goes>30&&!/emerg|leaving|lights/i.test(c.title)){
       let s=line;while(s<line+45&&Math.abs(wrap(head(s,2)-head(line,2)))<12)s+=1;
       if(s-line>TURN_SHORT)flag('short',`waits to turn right ${r0(s-line)} m short of where it turns`,spot(s-7));
     }

@@ -72,7 +72,7 @@ export const WOOD_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Up Park Avenue from behind the car at the kerb, past it, and on towards Bounds Green Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the signal crossing at the start of High Road, crossing as the car comes to turn into it.
-    {id:'high-road-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[27.3,-36],[34.7,-37.5],[35.8,-35]])},
+    {id:'high-road-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[28.8,-36.3],[34.7,-37.5],[35.8,-35]])},
     // Waiting at the Lordship Lane zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[338.6,76],[341.4,81.9]])}
   ],

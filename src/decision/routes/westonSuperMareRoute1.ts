@@ -216,7 +216,7 @@ export const WESTON_SUPER_MARE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       id:'hildesheim-crossing',
       title:'Pedestrian crossing',
       where:'Hildesheim Bridge, the signal crossing',
-      instruction:'Follow the road ahead, please.',
+      instruction:'Follow the road ahead, please. Then at the roundabout, take the third exit, that\'s to the right.',
       instructAt:p(138.5,-462.6),
       starts:[{actor:'hildesheim-crossing-pedestrian',at:p(138.5,-462.6),delay:0}],
       lights:p(72.7,-480.5),

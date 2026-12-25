@@ -481,7 +481,7 @@ export const TILBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across.'
+          explain:'Check the crossing both ways, then go, giving way to anyone coming towards you: the lights were green and the pedestrian was across.'
         }
       ]
     },

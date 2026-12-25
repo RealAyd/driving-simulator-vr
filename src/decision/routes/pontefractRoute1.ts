@@ -146,7 +146,7 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(283.6,163.2)},frame:{yaw:0,pitch:22},state:'Approaching the Colorado Way roundabout at 30 mph.'},
         line:{pause:{kind:'stop',at:p(288.3,135.9)},when:{actor:'ring-car',at:p(309.6,128.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(288.3,135.9)},when:{actor:'ring-car',at:p(271.2,119)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(288.3,135.9)},when:{actor:'ring-car',at:p(270.8,119.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
