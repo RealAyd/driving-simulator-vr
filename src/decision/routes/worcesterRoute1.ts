@@ -437,14 +437,14 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Brindley Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(123.0,-212.3),
-      starts:[{actor:'brindley-pedestrian',at:p(123.0,-212.3),delay:0}],
-      endAt:p(78.7,-120.1),
-      quiet:[{x:89,z:-159,radius:26},{x:151,z:-227,radius:22}],
+      instructAt:p(98.1,-188.9),
+      starts:[{actor:'brindley-pedestrian',at:p(98.1,-188.9),delay:0}],
+      endAt:p(75.8,-108.3),
+      quiet:[{x:79,z:-120,radius:26},{x:89,z:-159,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(111.4,-210.1)},when:{actor:'brindley-pedestrian',at:p(90.0,-158.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(94.4,-177.8)},when:{actor:'brindley-pedestrian',at:p(80.2,-119.8)},frame:{yaw:0,pitch:28},
           state:'On Brindley Road.'},
-        held:{pause:{kind:'stop',at:p(93.5,-174.0)},when:{actor:'brindley-pedestrian',at:p(83.4,-160.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(82.1,-135.7)},when:{actor:'brindley-pedestrian',at:p(73.4,-121.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

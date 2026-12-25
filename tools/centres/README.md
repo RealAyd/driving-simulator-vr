@@ -17,8 +17,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    The scene records the point it is built round, for step 4.
 
 3. **Routes.** `src/decision/routes/<camel>RouteN.ts` and `…Paths.ts`, as `chelmsfordRoute1.ts`; listed in
-   `src/decision/routes/index.ts`, with a button in `sim/index.html` and the directions recorded
-   (`node tools/voice/make_voice.mjs`).
+   `src/decision/routes/index.ts`, its centre in `content/sets/list.json` (its button), then `npm run sets`, and the directions recorded
+   (`node tools/voice/make_voice.mjs`). Or a set written as data: `tools/routes/README.md`.
 
 4. **Rules.** `node tools/centres/check_route.mjs <slug>-1`: length, the share on confirmed and likely roads,
    each challenge's kind and the known junction it is at, spacing, and the mix, against
@@ -30,6 +30,7 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    (the cyclist close behind as the car moves off) can be checked in a test file of the centre's own.
 
 6. **Ways.** Each prints what is wrong; `PART=1/4` splits it, `OUT=<file>` writes it down, `all` takes every route:
+   `node tools/centres/car_line.mjs <ids>` (the learner's whole car in its lane; the planner sees to it, `src/decision/inLane.ts`),
    `WAYS=<ids> npx vitest run tests/unit/vehicleWays.test.ts` (no wheel off the road), `KERB=<ids> … kerbClear.test.ts`
    (parked cars clear of everyone), `SOLID=<ids> … solidWays.test.ts` (no wall, tree or post in anyone's way),
    `BRIDGES=<ids> … roadBridges.test.ts`, and `ARRIVALS=<ids> OUT=<file> … arrivals.test.ts` with

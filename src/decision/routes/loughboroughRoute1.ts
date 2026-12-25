@@ -410,7 +410,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Roundabout, turn right',
       where:'Park Road at the Park Road roundabout, right (third exit) on to Epinal Way',
       instruction:'At the roundabout, turn right, the third exit, please.',
-      instructAt:p(96.9,1161.8),
+      instructAt:p(118.2,1129.1),
       // (Set going well before: it has 160 m to come along Epinal Way and round to the car's entry.)
       starts:[{actor:'park-rbt-car',at:p(122.1,1042.8),delay:0}],
       endAt:p(30.1,1191),

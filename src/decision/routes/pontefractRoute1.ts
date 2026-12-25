@@ -344,7 +344,7 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Colorado Way, past the Thunderhead Ridge roundabout',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-205.6,-2.9),
+      instructAt:p(-228.7,-40.7),
       starts:[{actor:'cyclist',at:p(-205.6,-2.9),delay:0}],
       endAt:p(-180.2,21.1),
       selfCancel:false,

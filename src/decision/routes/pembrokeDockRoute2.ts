@@ -256,7 +256,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Roundabout, turn right',
       where:'Pembroke Ferry at the roundabout, right (third exit) on to Waterloo Road',
       instruction:'At the roundabout, turn right, the third exit, please.',
-      instructAt:p(626.82,-469.09),
+      instructAt:p(657.7,-501.8),
       starts:[{actor:'ferry-car',at:p(626.82,-469.09),delay:0}],
       endAt:p(713.85,-439.01),
       // The entry, the roundabout's south and west sides, where the black car comes round from Waterloo Road, and Waterloo

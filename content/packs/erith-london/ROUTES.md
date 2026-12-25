@@ -17,7 +17,7 @@ South down Crabtree Manorway North, right at the small roundabout on to Anderson
 |---|---|---|---|
 | 1 | Pedestrian stepping out: Crabtree Manorway North | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 2 | Roundabout, right: Crabtree Manorway North at the Mulberry Way roundabout | A white car from the right | Mirrors, signal right; look right, give way; look right, go |
-| 3 | Roundabout, ahead: Anderson Way at the Bronze Age Way roundabout | A grey car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 3 | Roundabout, right (third exit): Anderson Way at the Bronze Age Way roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 4 | Traffic lights, ahead: Picardy Manorway at Norman Road | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
 | 5 | Pedestrian crossing (lights): Picardy Manorway | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 6 | Pedestrian stepping out: Anderson Way | A pedestrian crossing | Interior mirror, slow and stop; go once across |

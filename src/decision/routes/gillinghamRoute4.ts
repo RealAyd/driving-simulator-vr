@@ -288,7 +288,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, right turn',
       where:'Maidstone Road, right at the mini-roundabout into Woodside',
       instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(-59.7,816.3),
+      instructAt:p(-69.5,829.3),
       starts:[{actor:'mini-car',at:p(-59.7,816.3),delay:0}],
       endAt:p(-130.6,894.7),
       // The mini-roundabout, Woodside to the right, where the green car comes from, and Maidstone Road south, where it goes.
@@ -527,7 +527,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right',
       where:'Hoath Lane at the Hoath Way roundabout, right (third exit) on to Hoath Way north',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(-829.8,160.3),
+      instructAt:p(-836.7,158.9),
       starts:[{actor:'ring-car',at:p(-829.8,160.3),delay:0}],
       endAt:p(-916.7,36.8),
       // The entry, the roundabout to the right, where the black car comes round from Hoath Way (north), and the way round.

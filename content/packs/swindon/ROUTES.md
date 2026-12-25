@@ -91,7 +91,7 @@ Way west and right into Fenn Close.
 
 **The mix** (rule 4): traffic lights with a pedestrian crossing (2), large roundabouts (3, 4, 7), emerging right (1), a
 right turn across oncoming traffic (8) and the pull-up and move-off pair (5, 6). Not on route 1: a mini-roundabout and
-emerging left, both route 2's (the Pepperbox Hill mini-roundabout; Fenn Close and The Buffer).
+emerging left, both route 2's (the Pepperbox Hill mini-roundabout; Fenn Close).
 
 **Known junctions** (rule 3): 4 of 8: the way in and out of the test centre (1, 8), Tewkesbury Cross (4) and the Hillmead
 roundabout (7). Met.
@@ -139,7 +139,7 @@ answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 North, where route 1 goes south-west: out of the car park, down Fenn Close and left on to Peatmoor Way, the Wild Duck
 Mead roundabout (first exit), Mead Way north to the Pepperbox roundabout (first exit), Pepperbox Hill to the
 mini-roundabout (right into Tower Road), Tower Road, Horcott Road, Ratcoombe Road, Letterage Road, Swinley Drive and The
-Buffer to Cowleaze (left), Cowleaze east through its signal crossing to the Sparcells roundabout (first exit), Purton
+Buffer to Cowleaze (right), Cowleaze east through its signal crossing to the Sparcells roundabout (first exit), Purton
 Road north-east, right into Mustang Way, round Mustang Way (pulling up and moving off), left back on to Purton Road,
 south-west to the Sparcells roundabout (second exit), Mead Way south through the Pepperbox (second exit), Wild Duck
 Mead (first exit) and Hillmead (third exit) roundabouts, Hillmead Drive round to the Century Road roundabout (third
@@ -149,10 +149,10 @@ exit), Peatmoor Way east and left into Fenn Close.
 |---|---|---|---|---|---|
 | 1 | Leaving the test centre: emerging, left turn | The end of Fenn Close, left on to Peatmoor Way (51.574344, -1.832509) | A white car coming along Peatmoor Way from the right, in the lane the car joins | Mirrors, signal left; look right, give way; look right and left, go | s0; s1: every recorded test leaves here |
 | 2 | Mini-roundabout, right turn | Pepperbox Hill at the mini-roundabout, right into Tower Road (51.577797, -1.833600) | A yellow car coming down Tower Road, on the right, off along Pepperbox Hill west | Mirrors, signal right; look right, give way; look right again, go | The only mini-roundabout near the centre (the map); Mead Way before it (s1) |
-| 3 | Emerging, left turn | The end of The Buffer, left on to Cowleaze (51.582189, -1.837804) | A blue car coming along Cowleaze from the right | Mirrors, signal left; look right, give way; look right and left, go | Named by no source: the way through the estate to Cowleaze |
+| 3 | Emerging, right turn | The end of The Buffer, right on to Cowleaze (51.582189, -1.837804) | A blue car coming along Cowleaze from the left | Mirrors, signal right; look both ways, give way; look right and left, go | Named by no source: the way through the estate to Cowleaze |
 | 4 | Roundabout, left turn (first exit) | Cowleaze at the Sparcells roundabout, on to Purton Road (51.580585, -1.832200) | A green car coming round from Mead Way, on the right, off up Purton Road | Mirrors, signal left; look right, give way; look right again, go | s3: "2:40 Sparcells roundabout"; Purton Road 7 of 15 (s1) |
 | 5 | Right turn across oncoming traffic | Purton Road, right into Mustang Way (51.583097, -1.827625) | A silver car coming down Purton Road towards the car | Mirrors, signal right; wait; look into Mustang Way, go | Purton Road (s1) |
-| 6 | Pulling up on the left | Mustang Way, between Bashkir Close and Oldenburg Close (51.581387, -1.827578) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Named by no source: a 20 mph estate road with room to pass |
+| 6 | Pulling up on the left | Mustang Way, on the straight past Eriskay Place | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Named by no source: a 20 mph estate road with room to pass |
 | 7 | Moving off | Mustang Way, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, signal, go | As 6 |
 | 8 | Roundabout, right turn (third exit) | Hillmead Drive at the Century Road roundabout, on to Peatmoor Way east (51.574122, -1.835452) | A black car coming round from Peatmoor Way east, on the right, off along Peatmoor Way west | Mirrors, signal right; look right, give way; look right again, go | s5: the Hillmead Drive and Century Road roundabout; s3's "test centre roundabouts" (our reading); Peatmoor Way 15 of 15 |
 

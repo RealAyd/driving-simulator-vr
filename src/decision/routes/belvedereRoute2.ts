@@ -322,7 +322,7 @@ export const BELVEDERE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'Parsonage Manorway, left on to Brook Street',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(765.8,419.1),
+      instructAt:p(725.6,431.2),
       // (Set going as the car comes along Parsonage Manorway, so it is there whatever held the car up on the way.)
       starts:[{actor:'brook-car',at:p(765.8,419.1),delay:0}],
       endAt:p(793,380.5),
@@ -386,7 +386,7 @@ export const BELVEDERE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'Brook Street, left on to Erith Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(645.2,-171),
+      instructAt:p(651.0,-129.4),
       // (Set going as the car comes along Brook Street, so it is there whatever held the car up on the way.)
       starts:[{actor:'erith-car',at:p(645.2,-171),delay:0}],
       endAt:p(607.7,-206.8),
@@ -450,7 +450,7 @@ export const BELVEDERE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, left turn',
       where:'Erith Road at the Picardy Road mini-roundabout, left into Nuxley Road',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(380.1,-190.3),
+      instructAt:p(430.5,-182.7),
       // (Set going as the car comes along Erith Road, so it is there whatever held the car up at the zebra.)
       starts:[{actor:'mini-car',at:p(380.1,-190.3),delay:0}],
       endAt:p(329.7,-163),

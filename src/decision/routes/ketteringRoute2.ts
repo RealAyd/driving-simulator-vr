@@ -264,7 +264,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Barton Road at the Windmill Avenue lights, left on to Windmill Avenue',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(486.4,-315.6),
+      instructAt:p(449.2,-327.2),
       starts:[],
       lights:p(548.3,-293.8),
       endAt:p(573.1,-333),

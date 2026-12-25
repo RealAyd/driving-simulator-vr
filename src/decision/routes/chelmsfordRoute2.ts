@@ -524,7 +524,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'North Avenue, right on to Kings Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(242.4,-787),
+      instructAt:p(256.5,-758.6),
       starts:[{actor:'kings-car',at:p(294.3,-691),delay:0}],
       endAt:p(263.7,-632.3),
       // The junction, and Kings Road to the right, where the black car comes from.

@@ -514,7 +514,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
       title:'Left turn, a car waiting to turn across',
       where:'Birdbrook Road, left into Rodlington Avenue',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(369.8,-270.1),
+      instructAt:p(348.7,-312.7),
       // (Seen waiting in the road from the approach; set going once the car is in Rodlington Avenue.)
       starts:[{actor:'turning-car',at:p(396.8,-227.9),delay:2}],
       endAt:p(396.8,-227.9),
