@@ -18,6 +18,8 @@ const UP={w:432,h:768,cut:.75};
 /** The drive between questions: this much time at a step (ms), and no longer than this for one scenario (s; tried twice, the
  * traffic different the second time). */
 const STEP=200,LONGEST=+(o.longest??150);
+/** A picture of fewer bytes than this has nothing on it. */
+const BLANK=12000;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),say=(id,...a)=>console.log(new Date().toISOString().slice(11,19),id,...a);
 const HIDE=`#hud,body>*:not(#sim-canvas):not(:has(#sim-canvas)){visibility:hidden!important}#hud *{visibility:hidden!important}`;
 
@@ -69,7 +71,16 @@ async function shoot(browser,id,place,folder){
   const picture=async()=>{
     const t=Date.now();
     await settle();
-    const n=String(rows.length+1).padStart(2,'0'),take=async(file,w,h)=>{const s=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,clip:{x:0,y:0,width:w,height:h,scale:1}});const b=Buffer.from(s.data,'base64');if(b.length<9000)say(id,`${file} is blank`);writeFileSync(join(folder,file),b);return file};
+    const n=String(rows.length+1).padStart(2,'0'),take=async(file,w,h)=>{
+      let b;
+      // (The browser may show the canvas cleared, not drawn, just after a turn: drawn again until there is something on it.)
+      for(let i=0;i<8;i++){
+        if(i)await run(async()=>{const c=window.__clock;c.drawing=true;await c.step(1);await c.step(1);c.drawing=false});
+        b=Buffer.from((await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:92,clip:{x:0,y:0,width:w,height:h,scale:1}})).data,'base64');
+        if(b.length>BLANK)break;
+        if(i===7)say(id,`${file} is blank`);
+      }
+      writeFileSync(join(folder,file),b);return file};
     const row=place.line({...await run(instant),screen:LYING?'side':'upright',file:await take(`${id}-${n}.jpg`,W,H)});
     if(BOTH){
       // (Turned: the app frames the question anew for the other shape.)
