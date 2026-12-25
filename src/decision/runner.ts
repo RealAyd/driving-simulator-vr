@@ -1029,7 +1029,10 @@ export class DecisionRunner{
     }
     const own=pastOwn&&this.greenAt?null:c;
     const at=own?.lights??(!c&&!this.ending&&this.phase!=='finished'?this.lightsNotAsked():null)??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
-    const red=!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&!this.trafficBefore(c.lights!);
+    // (Asked about on the way to them, they are as the words say, red, whoever is still before the line: let through again once
+    // answered. Cardiff 1 and 2, Parc Ty Glas: "They are red", and green in the picture for the cars ahead.)
+    const asked=this.phase==='paused'||this.phase==='submitted';
+    const red=!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&(asked||!this.trafficBefore(c.lights!));
     const others=this.phase==='finished'?[]:this.lightsForOthers();
     const aspect=red?'red':own?.lightsAll?'all-green':'green',key=(at?`${at.x},${at.z},${aspect}`:'')+others.map(p=>`;${p.x},${p.z}`).join('');
     if(key===this.heldKey)return;

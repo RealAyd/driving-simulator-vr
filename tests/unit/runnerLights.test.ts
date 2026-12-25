@@ -38,3 +38,28 @@ describe('red lights the car has stood at a while, that change for it',()=>{
     expect(r.z).toBeLessThan(-250);
   });
 });
+
+/** Drives up to red lights a scenario is about, a car standing at their line: what they show when the question on the way to them is asked. */
+function asked(ahead:boolean){
+  const from=ALL_ROUTES.find(r=>r.id==='cardiff-llanishen-1')!,first=from.challenges[0]!,at=(z:number)=>({x:0,z});
+  const place={...first.place,approach:{...first.place['approach']!,pause:{kind:'moving' as const,at:at(-100)},lights:'red' as const},line:{...first.place['line']!,pause:{kind:'stop' as const,at:at(-126)}}};
+  const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...first,place,lights:at(-130),instructAt:at(-20),endAt:at(-180),quiet:[],starts:[]}]};
+  let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},shown='',question:string|null=null;
+  const still=()=>{};
+  const scene={car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),actor:()=>undefined,setSignal:still,say:still,freeze:still,finished:still,
+    signals:()=>[{id:'a-0',group:'a',lane:at(-130),heading:0,state:shown||'red'}],
+    traffic:()=>ahead?[{id:'traffic-1',x:0,z:-127,heading:0,speed:2}]:[],
+    holdLights:(_:unknown,aspect:string)=>{shown=aspect},
+    paused:(q:{stage:{id:string}}|null)=>{if(q)question??=`${q.stage.id}: ${shown}`}} as unknown as RunnerScene;
+  const runner=new DecisionRunner(route,Array.from({length:71},(_,i)=>({x:0,z:-i*10})),LEARNER_CAR,scene);
+  runner.begin(null);
+  for(let t=0;t<60&&!question;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update()}
+  return question;
+}
+
+describe('red lights a question is about, on the way to them',()=>{
+  it('are red when it is asked, with a car still before the line (Cardiff 1, Parc Ty Glas: green, and the words said red)',()=>{
+    expect(asked(true)).toBe('approach: red');
+    expect(asked(false)).toBe('approach: red');
+  });
+});
