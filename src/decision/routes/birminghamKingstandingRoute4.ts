@@ -377,7 +377,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(647.6,320.5),
       starts:[],
-      lights:p(731.1,256.5),lightsAll:true,
+      lights:p(707.3,272.2),lightsAll:true,
       endAt:p(698.9,235.5),
       // The junction, and Hawthorn Road north-west of it.
       quiet:[{x:731,z:256,radius:28},{x:700,z:236,radius:20}],

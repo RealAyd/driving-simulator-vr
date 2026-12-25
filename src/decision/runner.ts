@@ -145,6 +145,8 @@ const FIRST_STANDS=3;
 const FIRST_SPARE=1;
 /** A road user held short of its point while the car stands short of its line slows no harder than this for it (m/s²). */
 const EASE=1.2;
+/** The car this near its line (metres), waiting for a busy junction: no road user is set going to meet it there yet. */
+const START_AT_LINE=8;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
 /** Two stop lines this close together on the car's way are the same lights' (metres). */
@@ -540,8 +542,9 @@ export class DecisionRunner{
     // slower towards its point and never reach it; held, it would stand for good.)
     // (As the pause has it (`there`): stopped within 1.2 m of the line. Stopped a little further back, in a queue, it
     // creeps up the last of it first.)
-    // (And not while an earlier question of the same stop is still to come: Enfield Innova 2, Longcroft Avenue, the cyclist gone by.)
-    const arrived=place===c.place[stage]&&place.pause.kind==='stop'&&d<=1.2&&speed<.05;
+    // (And not while an earlier question of the same stop is still to come, of this challenge or the one before.)
+    const now=place===c.place[stage]&&(this.released||c===this.route.challenges[this.challenge]);
+    const arrived=now&&place.pause.kind==='stop'&&d<=1.2&&speed<.05;
     // (A car nearly at its point with the learner's not yet there, held up behind traffic: it stands and waits, rather than passing
     // the moment depicted before the car arrives. At a line, until the car has stopped there: braking its last metres to
     // the line, it is not yet there, and a road user let on would be past its point by the time it is.)
@@ -733,6 +736,9 @@ export class DecisionRunner{
       if(!this.started.has(key)&&s>=this.s(st.at)){
         // (One already set going by another challenge, as a road user that two challenges share, goes on as it is.)
         if([...this.started].some(k=>k.endsWith(`/${st.actor}`))){this.started.add(key);continue}
+        // (Not while the junction is busy and the car waits for that, a step short of its line: it came on all the same, and had gone by as
+        // the car stood at its line and was asked about it. Grantham 1, the Somerby Hill roundabout: 12 m past.)
+        if(ch===c&&this.heldBy.startsWith('junction busy')&&(this.stopAt()??Infinity)-s<START_AT_LINE)continue;
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
         const onStart=from&&!this.route.actors.find(a=>a.id===st.actor)?.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)):[];
@@ -799,8 +805,10 @@ export class DecisionRunner{
       }
     }
     // Stopped at a line: background traffic ahead in the junction (a car the learner followed in, going on through)
-    // is let clear first, for a few seconds at most. (Not where the moment is set by a road user's position.)
-    if(pause.kind==='stop'&&!place.when&&this.clearing<CLEARING&&this.trafficAhead(c)){this.clearing+=1/60;return}
+    // is let clear first, for a few seconds at most. (Not where the moment is set by a road user's position, nor as the one the next
+    // question here is about comes up: pulled up at the kerb with a car ahead, it was asked once the cyclist it was then to give way to
+    // had gone by. Enfield Innova 2, Longcroft Drive; Stafford 2, Mahogany Drive.)
+    if(pause.kind==='stop'&&!place.when&&this.clearing<CLEARING&&!this.nextComing(c)&&this.trafficAhead(c)){this.clearing+=1/60;return}
     this.clearing=0;
     if(plainGreen(c,this.stage)){this.released=true;return}
     this.phase='paused';
@@ -848,6 +856,13 @@ export class DecisionRunner{
   }
   /** Whether a question on the move can come a little later: it names nobody, or somebody on foot (who waits at the kerb). */
   private canWait(place:StagePlace):boolean{return !place.when||this.route.actors.find(a=>a.id===place.when!.actor)?.kind==='pedestrian'}
+
+  /** Whether one that a later question asked where the car stands now is about is coming up to its point already. */
+  private nextComing(c:ChallengeDef):boolean{
+    const here=this.s(c.place[this.stage]!.pause.at),next=this.only===null?this.route.challenges[this.challenge+1]:undefined;
+    const later=[...c.stages.slice(c.stages.findIndex(q=>q.id===this.stage)+1).map(q=>c.place[q.id]),...next?.stages.map(q=>next.place[q.id])??[]];
+    return later.some(p=>p?.when&&p.pause.kind==='stop'&&Math.abs(this.s(p.pause.at)-here)<1.2&&(this.scene.actor(p.when.actor)?.speed??0)>.5);
+  }
 
   /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it), that will clear: not
    * one waiting on one of the route's own road users (queued behind one standing where the moment shows it, it goes
