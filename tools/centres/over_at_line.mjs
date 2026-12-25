@@ -13,7 +13,7 @@ if(!ids.length){console.log('node tools/centres/over_at_line.mjs <route ids|all>
 /** Half the learner's car across; how far over is worth a word; how near a painted line is the one it waits at, and how far back
  * something parked is looked for (metres). */
 const HALF=.875,OVER=.1,AT_LINE=6,BACK=45;
-const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{withStops,linesOn,Way}=await E.L('/src/decision/stopLines.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),G=await E.L('/src/world/roadGeometry.ts');
+const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{withStops,linesOn,Way}=await E.L('/src/decision/stopLines.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),G=await E.L('/src/world/roadGeometry.ts'),L=await E.L('/src/world/roadLanes.ts');
 const routes=ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1),finds=[];
 if(out)fs.writeFileSync(out,'');
 for(const r of routes){
@@ -27,9 +27,10 @@ for(const r of routes){
     const m=at(path,cum,s),f=way.dir(s);let on=null;
     for(const road of G.roadsNear(place.roads,m.x,m.z)){const k=G.sampleRoad(road,m.x,m.z),same=k.direction.x*f.x+k.direction.z*f.z;if(k.distance<=G.roadHalfWidth(road)&&Math.abs(same)>=.9&&(!on||k.distance<on.k.distance))on={road,k,same}}
     if(!on)continue;
-    const across=Math.sign(on.same)*on.k.lateral,{count,width}=on.road.lanes;let over=0,what='';
-    if(!on.road.oneway&&count===2){over=across+HALF;what='middle'}
-    else if(count>1){for(let i=1;i<count;i++){const edge=-count*width/2+i*width,cut=Math.min(across+HALF-edge,edge-(across-HALF));if(cut>over){over=cut;what='lane line'}}}
+    // (The lines there are: between the two ways, and between lanes that go the car's way.)
+    const dir=on.same>0?1:-1,across=dir*on.k.lateral,{width}=on.road.lanes,half=G.roadHalfWidth(on.road);let over=0,what='';
+    if(!on.road.oneway){over=across+HALF+L.dividerOf(on.road)*dir;what='middle'}
+    for(let i=1;i<L.lanesOn(on.road,dir);i++){const edge=-half+i*width,cut=Math.min(across+HALF-edge,edge-(across-HALF));if(cut>over){over=cut;what='lane line'}}
     if(over<OVER)continue;
     let back=null;for(const v of parked)for(let d=0;d<=BACK;d+=1){const p=at(path,cum,Math.max(0,s-d)),g=way.dir(Math.max(1,s-d)),x=v.x-p.x,z=v.z-p.z,side=-x*g.z+z*g.x;if(Math.abs(x*g.x+z*g.z)<=.6&&side<0&&side>-4.5&&(back===null||d<back))back=d}
     const line=lines.some(l=>l.s-s>0&&l.s-s<AT_LINE);

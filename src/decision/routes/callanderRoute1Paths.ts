@@ -6,7 +6,7 @@ export const CYCLIST:readonly (readonly number[])[]=[[-294.8,-53.9],[-290.3,-51.
 /** Across Stirling Road from the near footway. */
 export const STIRLING_PEDESTRIAN:readonly (readonly number[])[]=[[325.7,203.2],[324,206.2],[322.3,209.3],[320.6,212.3],[318.9,215.4]];
 /** Across the end of Livingstone Avenue. */
-export const GLEN_PEDESTRIAN:readonly (readonly number[])[]=[[566.5,179.5],[564.7,182.6],[563.7,184.2],[562.7,185.8],[561.7,187.5]];
+export const GLEN_PEDESTRIAN:readonly (readonly number[])[]=[[566.4,179.8],[565.7,180.9],[564.7,182.6],[563.7,184.2],[562.7,185.8],[561.7,187.5]];
 /** Across Murdiston Avenue from the near footway. */
 export const MURDISTON_PEDESTRIAN:readonly (readonly number[])[]=[[329.7,151.9],[330.3,148.4],[330.8,145],[331.4,141.5],[331.9,138]];
 /** Along Main Street from the right, past the end of Bracklinn Road. */

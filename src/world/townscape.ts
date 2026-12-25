@@ -8,11 +8,12 @@ import {areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidth
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
 import {THICKNESS,gardenSteps,type HomeFront} from './frontGardens';
+import {canopyPlaces} from './fuelStations';
 import {underDeck} from './roadBridges';
 import {yardSteps} from './yards';
 import {linesAlong} from './junctionControls';
 import {distanceToOutline} from './polygons';
-import {offTheRoad} from './offTheRoad';
+import {cornerOff,offTheRoad} from './offTheRoad';
 import {paintSteps} from './roadPaint';
 import {Boxes,Spots} from './spots';
 import {all,type Steps} from './steps';
@@ -93,6 +94,8 @@ export interface Obelisk{id:string;x:number;z:number;width:number;height:number;
 export interface TownLayout{buildings:TownBuilding[];areas:TownArea[];busStops:BusStop[];obelisks:Obelisk[]}
 
 const STOREY=3.2;
+/** A building the map has over the kerb is shown (offTheRoad) where it is this far from the line to what a question is about (metres). */
+const ASIDE=2;
 const roadLength=(road:Location['roads'][number])=>road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
 const WALL=.3;
 const wallLength=(w:TownWall)=>Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z);
@@ -112,7 +115,7 @@ const SHOP_GAP=30,STORE_GAP=100,STORE_AREA=450,STORE_HEIGHT=7.2,STORE_TALLEST=10
  * map gives no height, some streets are two storeys and some three, with an odd one out here and there. */
 const SHOP_HOUSE=260;
 /** The shop at a petrol station: one with this much room round it, this near the pumps (metres), and how high it is. */
-const FORECOURT={room:1,near:25,height:4.2};
+const FORECOURT={room:1,near:25,height:4.2,shop:1000};
 /** A bell tower stands beside its church when it is this near (metres): the church has none of its own. */
 const BESIDE=14;
 /** A tree's trunk is at least this far from where a route's own people walk (metres). */
@@ -207,16 +210,32 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     const p=r.centreline[i]!,m=roadHalfWidth(r)+CORNER;
     return {x0:Math.min(p.x,q.x)-m,x1:Math.max(p.x,q.x)+m,z0:Math.min(p.z,q.z)-m,z1:Math.max(p.z,q.z)+m};
   })),...location.junctions.map(({position:p,radius:r})=>({x0:p.x-r,x1:p.x+r,z0:p.z-r,z1:p.z+r}))],25);
-  const fronts:HomeFront[]=[],forecourt=forecourtShops(location);
+  const seen=new Boxes((location.gather?.seen??[]).map(([a,b])=>({a,b,x0:Math.min(a.x,b.x)-ASIDE,x1:Math.max(a.x,b.x)+ASIDE,z0:Math.min(a.z,b.z)-ASIDE,z1:Math.max(a.z,b.z)+ASIDE})));
+  const hides=(ring:readonly Vec2[])=>seen.over(boxAround(ring)).some(({a,b})=>{
+    const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)));
+    for(let k=0;k<=n;k++){const p={x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n};if(insidePolygon(p,ring)||distanceToOutline(p,ring)<ASIDE)return true}
+    return false;
+  });
+  const inWay=inTheWay(location),blocks=(ring:readonly Vec2[])=>ring.some((a,i)=>{
+    const c=ring[(i+1)%ring.length]!,n=Math.max(1,Math.ceil(Math.hypot(c.x-a.x,c.z-a.z)/.5));
+    for(let k=0;k<n;k++)if(inWay({x:a.x+(c.x-a.x)*k/n,z:a.z+(c.z-a.z)*k/n},.8,1.5))return true;
+    return false;
+  });
+  const fronts:HomeFront[]=[],forecourt=forecourtShops(location),byPumps=shopsByPumps(location),walled=byPumps.size?nearBuildings(location.buildings):null;
   const besideTower=(ring:readonly Vec2[])=>location.buildings.some(o=>o.use==='structure'&&areaOf(o.footprint)<130&&Math.abs(o.footprint[0]!.x-ring[0]!.x)<120&&Math.abs(o.footprint[0]!.z-ring[0]!.z)<120&&o.footprint.some(p=>distanceToOutline(p,ring)<BESIDE));
   for(const b of location.buildings){
     yield;
     const beside=pieces.any(boxAround(b.footprint));
-    if(beside&&(acrossRoad(b.footprint)||intoRoad(b.footprint)))continue;
+    if(beside&&acrossRoad(b.footprint))continue;
     let ring=[...b.footprint];
     const first=ring[0]!,last=ring.at(-1)!;
     if(first.x===last.x&&first.z===last.z)ring.pop();
-    if(beside)ring=[...offTheRoad(location,ring)];
+    if(beside){
+      const over=intoRoad(b.footprint),clear=over?offTheRoad(location,ring):cornerOff(location,ring);
+      // (One the map has well over the kerb is no surer than that: it does not hide what a question is about, nor stand in anyone's way.)
+      if(!clear||over&&(hides(clear)||blocks(clear)))continue;
+      ring=[...clear];
+    }
     const large=b.use==='shop'&&areaOf(b.footprint)>=STORE_AREA;
     const walls:TownWall[]=[],gaps:number[]=[],nearest:Array<Location['roads'][number]|undefined>=[],furthest=b.use==='residential'?HOME_GAP:hasWayIn(b)||large?STORE_GAP:b.use==='utility'?SHED_GAP:b.use==='shop'?SHOP_GAP:FACING_GAP,beyond=Math.max(0,furthest-HOME_GAP);
     const own=boxAround(ring),near=roadsBy.over({x0:own.x0-beyond,x1:own.x1+beyond,z0:own.z0-beyond,z1:own.z1+beyond});
@@ -261,6 +280,17 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
       const k=walls.reduce((best,_,i)=>worth(i)>worth(best)?i:best,0);
       if(walls.length&&worth(k)>-Infinity){if(large){walls[k]!.front=true;if(isBlock(b))entrance=true;else store=true}else walls[k]!.shopfront=true}
     }
+    // A petrol station's shop looks at its pumps: that is where its customers come from, whichever way the road is.
+    const pumps=byPumps.get(b);
+    if(pumps&&walled&&!entrance){
+      const toPumps=(w:TownWall)=>{
+        const m={x:(w.a.x+w.b.x)/2,z:(w.a.z+w.b.z)/2},d=Math.hypot(pumps.x-m.x,pumps.z-m.z)||1;
+        // (Not a side another building stands against.)
+        return wallLength(w)<2.5||walled({x:m.x+w.out.x*.8,z:m.z+w.out.z*.8},0)?-1:((pumps.x-m.x)*w.out.x+(pumps.z-m.z)*w.out.z)/d;
+      };
+      const at=walls.reduce((a,w)=>toPumps(w)>toPumps(a)?w:a,walls[0]!);
+      if(at&&toPumps(at)>.35)for(const w of walls)if(store)w.front=w===at;else w.shopfront=w===at;
+    }
     // Offices, a school, a hall (the test centre itself is one): the way in is on the widest wall near a road, else the widest.
     if(hasWayIn(b)&&walls.length){
       const worth=(i:number)=>wallLength(walls[i]!)*(gaps[i]===Infinity?.3:1/(1+gaps[i]!/20)),k=walls.reduce((best,_,i)=>worth(i)>worth(best)?i:best,0);
@@ -281,7 +311,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
   }
   yield;
   dressWindows(town.buildings,new Map(location.buildings.map(b=>[b.id,b])));
-  const inBuilding=nearBuildings(location.buildings),inWay=inTheWay(location),middle=inTheMiddle(location);
+  const inBuilding=nearBuildings(location.buildings),middle=inTheMiddle(location);
   for(const [i,t] of town.buildings.entries())if(t.use==='residential'&&t.detail==='low')for(const w of t.walls){
     if(i%50===0)yield;
     if(w.facesRoad||w.front||wallLength(w)<4)continue;
@@ -319,7 +349,7 @@ export function* townscapeSteps(location:Location):Steps<StreetLayout|null>{
     // (Nor does one stand across the pavement; a guard rail runs along it. On an island or a reservation it is as mapped.)
     const across=(p:Vec2,q:Vec2):Array<[Vec2,Vec2]>=>island||middle({x:(p.x+q.x)/2,z:(p.z+q.z)/2})?[[p,q]]:offFootway(location,p,q);
     offRoad(location,start,end,thickness/2).flatMap(([p,q])=>across(p,q)).flatMap(([p,q])=>withGateways(p,q,inWay)).forEach(([p,q],n)=>{
-      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},guard=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m)),own=guard||b.kind!=='fence'?null:fences(m),rail=guard?'guard' as const:own,height=guard?GUARD_RAIL.height:own==='steel'?Math.max(b.height,FENCE.tall):own?Math.min(b.height,FENCE.low):b.height;
+      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},guard=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m)),own=guard||b.kind!=='fence'?null:fences(p,q),rail=guard?'guard' as const:own,height=guard?GUARD_RAIL.height:own==='steel'?Math.max(b.height,FENCE.tall):own?Math.min(b.height,FENCE.low):b.height;
       out.strips.push({kind:b.kind,a:p,b:q,height,thickness,y:-.02,...(rail?{rail}:{})});
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
         size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height},occludes:false,shape:'box'});
@@ -453,13 +483,20 @@ const boxAround=(ring:readonly Vec2[]):Box=>({x0:Math.min(...ring.map(p=>p.x)),x
 const inRing=(p:Vec2,{ring,x0,x1,z0,z1}:Box&{ring:readonly Vec2[]})=>p.x>=x0&&p.x<=x1&&p.z>=z0&&p.z<=z1&&insidePolygon(p,ring);
 
 /** Boards are a garden's. A fence with no home within `home` metres, on or within `by` of a yard or a car park of at least `yard`
- * square metres, is a works' steel one, `tall`; beside a field, a meadow, a wood or a green it is posts and rails, `low`. */
-const FENCE={yard:600,by:1.5,home:22,tall:1.8,low:1.2};
-function fenceAt(areas:Location['areas'],buildings:readonly TownBuilding[]):(p:Vec2)=>'steel'|'timber'|null{
+ * square metres, is a works' steel one, `tall`; beside a field, a meadow, a wood or a green it is posts and rails, `low`. (A long one is
+ * a garden's when homes are by half of it, looked at every `step` metres: not when its middle happens to pass one.) */
+const FENCE={yard:600,by:1.5,home:22,step:10,tall:1.8,low:1.2};
+function fenceAt(areas:Location['areas'],buildings:readonly TownBuilding[]):(a:Vec2,b:Vec2)=>'steel'|'timber'|null{
   const boxed=(rings:ReadonlyArray<readonly Vec2[]>)=>rings.map(ring=>({ring,...boxAround(ring)})),of=(...kinds:string[])=>areas.filter(a=>kinds.includes(a.kind)).map(a=>a.polygon);
   const works=boxed(of('yard','parking').filter(ring=>areaOf(ring)>=FENCE.yard)),open=boxed(of('field','meadow','wood','green')),homes=boxed(buildings.filter(t=>t.use==='residential').map(t=>t.ring));
   const by=(p:Vec2,list:ReadonlyArray<{ring:readonly Vec2[]}&Box>,d:number)=>list.some(b=>p.x>b.x0-d&&p.x<b.x1+d&&p.z>b.z0-d&&p.z<b.z1+d&&(insidePolygon(p,b.ring)||distanceToOutline(p,b.ring)<d));
-  return p=>{const steel=by(p,works,FENCE.by);return (steel||by(p,open,FENCE.by))&&!by(p,homes,FENCE.home)?steel?'steel':'timber':null};
+  return (a,b)=>{
+    const m={x:(a.x+b.x)/2,z:(a.z+b.z)/2},steel=by(m,works,FENCE.by);
+    if(!steel&&!by(m,open,FENCE.by))return null;
+    const n=Math.max(1,Math.round(Math.hypot(b.x-a.x,b.z-a.z)/FENCE.step));let garden=0;
+    for(let i=0;i<n;i++){const t=(i+.5)/n;if(by({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t},homes,FENCE.home))garden++}
+    return garden*2>=n?null:steel?'steel':'timber';
+  };
 }
 
 /** The map has a road's guard rails as fences too: a stretch as near a kerb as `kerb`, or on a pavement or a paved square; and a
@@ -574,6 +611,25 @@ function forecourtShops({furniture,buildings}:Location):Set<Building>{
     const joined=round.filter(b=>b!==s&&(b.footprint.some(p=>insidePolygon(p,s.footprint)||distanceToOutline(p,s.footprint)<FORECOURT.room)||s.footprint.some(p=>insidePolygon(p,b.footprint)||distanceToOutline(p,b.footprint)<FORECOURT.room)));
     if(!joined.every(part))continue;
     for(const b of [s,...joined])out.add(b);
+  }
+  return out;
+}
+
+/** The shop nearest each petrol station's pumps, whatever it is joined to, and where those pumps are (under the canopy as it is drawn: some
+ * stations are mapped in the middle of the shop). */
+function shopsByPumps(location:Location):Map<Building,Vec2>{
+  const out=new Map<Building,Vec2>();
+  if(!location.furniture.some(f=>f.kind==='fuel-station'))return out;
+  const canopy=canopyPlaces(location,location.buildings);
+  for(const f of location.furniture){
+    if(f.kind!=='fuel-station')continue;
+    let shop:Building|null=null,near:number=FORECOURT.near;
+    for(const b of location.buildings){
+      if(b.use!=='shop'||!b.footprint.some(p=>Math.abs(p.x-f.position.x)<130&&Math.abs(p.z-f.position.z)<130)||areaOf(b.footprint)>FORECOURT.shop)continue;
+      const d=insidePolygon(f.position,b.footprint)?0:distanceToOutline(f.position,b.footprint);
+      if(d<=near){near=d;shop=b}
+    }
+    if(shop){const at=canopy(f);out.set(shop,at?{x:at.x,z:at.z}:f.position)}
   }
   return out;
 }
