@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'dodnor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-48.2,-402.5)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'dodnor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-48.4,-401.3)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Monks Brook, at the edge of Dodnor Lane.'}},
   'medina-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-219.1,11.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Parkhurst Road. They are red.'}},
@@ -69,8 +69,8 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       quiet:[{x:-48,z:-403,radius:18},{x:-48,z:-430,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-30.5,-399.7)},frame:{yaw:0,pitch:22},state:'On Monks Brook, Dodnor Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(-48.2,-402.5)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-48.2,-402.5)},when:{actor:'dodnor-left-car',at:p(-71.5,-379.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-48.4,-401.3)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-48.4,-401.3)},when:{actor:'dodnor-left-car',at:p(-71.5,-379.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

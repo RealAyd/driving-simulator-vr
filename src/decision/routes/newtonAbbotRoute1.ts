@@ -31,7 +31,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting on Queen Street to turn right into Chapel Road.'}},
   'forde-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(51.6,-353.2)},when:{actor:'forde-car',at:p(53.8,-322.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Quay Road, at the edge of Forde Road.'}},
-  'brunel-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(184.2,-200.0)},when:{actor:'mini-car',at:p(193.5,-178.3)},frame:{yaw:-40,pitch:40,shift:-4},
+  'brunel-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(184.4,-201.4)},when:{actor:'mini-car',at:p(193.5,-178.3)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}}
 };
 
@@ -259,7 +259,7 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-30.6,-336.6),
       quiet:[{x:-164,z:-214,radius:16},{x:-20,z:-307,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-11.8,-255.6)},when:{actor:'quay-pedestrian',at:p(-25.4,-305.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-10.5,-255.4)},when:{actor:'quay-pedestrian',at:p(-25.4,-305.3)},frame:{yaw:0,pitch:28},
           state:'On Quay Road.'},
         held:{pause:{kind:'stop',at:p(-15.4,-286.9)},when:{actor:'quay-pedestrian',at:p(-15.7,-308.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -375,8 +375,8 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:196,z:-196,radius:16},{x:192,z:-168,radius:16},{x:226,z:-195,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(163.6,-202.0)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
-        line:{pause:{kind:'stop',at:p(184.2,-200.0)},when:{actor:'mini-car',at:p(193.5,-178.3)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(184.2,-200.0)},when:{actor:'mini-car',at:p(229.0,-194.7)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(184.4,-201.4)},when:{actor:'mini-car',at:p(193.5,-178.3)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(184.4,-201.4)},when:{actor:'mini-car',at:p(229.0,-194.7)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
       },
       stages:[
         {

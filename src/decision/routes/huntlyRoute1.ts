@@ -300,7 +300,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-62.4,-62.2),
       quiet:[{x:-96,z:-77,radius:26},{x:-214,z:14,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-142.3,-96.6)},when:{actor:'depot-pedestrian',at:p(-95.5,-78.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-142.9,-95.1)},when:{actor:'depot-pedestrian',at:p(-95.5,-78.5)},frame:{yaw:0,pitch:28},
           state:'On Depot Road.'},
         held:{pause:{kind:'stop',at:p(-110.9,-83.5)},when:{actor:'depot-pedestrian',at:p(-98.7,-72.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

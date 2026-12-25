@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'burn-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-341.3,122.2)},when:{actor:'ring-car',at:p(-353.2,98.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'york-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-637.7,199.6)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-55,pitch:26,shift:0},
+  'york-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-637.2,200.9)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-55,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'oxford-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-610.5,465.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Stockton Road. They are red.'}},
@@ -182,8 +182,8 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-669,z:206,radius:16},{x:-634,z:198,radius:10}],
       place:{
         approach:{pause:{kind:'moving',at:p(-609.2,185.2)},frame:{yaw:0,pitch:22},state:'On Stockton Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-637.7,199.6)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-637.7,199.6)},when:{actor:'york-ring-car',at:p(-658.9,224.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-637.2,200.9)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-637.2,200.9)},when:{actor:'york-ring-car',at:p(-658.9,224.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

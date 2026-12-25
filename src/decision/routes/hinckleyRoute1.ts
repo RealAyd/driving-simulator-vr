@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'brookside-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-140.6,-348.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'brookside-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-141.2,-350.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Brookside. They are red.'}},
   'rugby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-292.9,-479.6)},lights:'red',when:{actor:'rugby-crossing-pedestrian',at:p(-247.4,-474.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Rugby Road, the crossing just ahead.'}},
@@ -70,7 +70,7 @@ export const HINCKLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-186.9,-369.2),
       quiet:[{x:-177,z:-339,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-140.6,-348.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Brookside.'},
+        approach:{pause:{kind:'moving',at:p(-141.2,-350.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Brookside.'},
         line:{pause:{kind:'stop',at:p(-160.5,-342.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-160.5,-342.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of King Harald Street, at the edge of Scalloway Road.'}},
   'south-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.4,12.5)},lights:'red',when:{actor:'south-crossing-pedestrian',at:p(-368.0,45.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On South Road, the crossing just ahead.'}},
-  'south-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-704.5,243.7)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'south-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-703.5,244.8)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'lochside-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-730.4,-210.7)},lights:'red',when:{actor:'lochside-crossing-pedestrian',at:p(-728.4,-256.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On North Lochside, the crossing just ahead.'}},
@@ -200,8 +200,8 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-721,z:257,radius:20},{x:-691,z:232,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-681.8,228.3)},frame:{yaw:0,pitch:22},state:'On South Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-704.5,243.7)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-704.5,243.7)},when:{actor:'south-roundabout-car',at:p(-707.1,266.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-703.5,244.8)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-703.5,244.8)},when:{actor:'south-roundabout-car',at:p(-707.1,266.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

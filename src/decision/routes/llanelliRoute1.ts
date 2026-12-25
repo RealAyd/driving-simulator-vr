@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Gelli Onn. They are red.'}},
   'pembrey-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-439.5,373.4)},lights:'red',when:{actor:'pembrey-crossing-pedestrian',at:p(-484.2,381.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Pembrey Road, the crossing just ahead.'}},
-  'thomas-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-0.4,401.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'thomas-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1.7,398.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Gelli Onn. They are red.'}}
 };
 
@@ -490,7 +490,7 @@ export const LLANELLI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(45.8,363.0),
       quiet:[{x:42,z:387,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-0.4,401.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Gelli Onn.'},
+        approach:{pause:{kind:'moving',at:p(-1.7,398.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Gelli Onn.'},
         line:{pause:{kind:'stop',at:p(18.6,392.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(18.6,392.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

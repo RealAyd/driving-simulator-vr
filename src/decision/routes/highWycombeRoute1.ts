@@ -374,7 +374,7 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       selfCancel:false,
       quiet:[{x:229,z:-381,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(224.0,-373.4)},frame:{yaw:-15,pitch:28},state:'On Marlow Road.'},
+        approach:{pause:{kind:'moving',at:p(222.7,-374.2)},frame:{yaw:-15,pitch:28},state:'On Marlow Road.'},
         stopped:{pause:{kind:'stop',at:p(238.4,-394.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

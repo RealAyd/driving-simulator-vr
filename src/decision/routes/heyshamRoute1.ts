@@ -70,8 +70,8 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-368,z:559,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-391.1,519.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Port Way.'},
-        line:{pause:{kind:'stop',at:p(-379.9,537.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-379.9,537.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-378.8,536.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-378.8,536.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Market Lane, at the edge of Ruthven Road.'}},
   'taits-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-298.4,69.0)},when:{actor:'taits-right-car',at:p(-335.5,79.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Tait\'s Brae.'}},
-  'gynack-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-254.6,-348.5)},when:{actor:'gynack-right-car',at:p(-219.5,-340.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'gynack-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-255.6,-349.4)},when:{actor:'gynack-right-car',at:p(-219.5,-340.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Middle Terrace, at the edge of Gynack Road.'}},
   'high-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-33.6,-68.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on High Street. They are red.'}},
@@ -196,8 +196,8 @@ export const KINGUSSIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-255,z:-348,radius:18},{x:-219,z:-340,radius:14},{x:-248,z:-353,radius:42},{x:-369,z:-207,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-266.7,-335.2)},frame:{yaw:0,pitch:22},state:'On Middle Terrace, Gynack Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-254.6,-348.5)},when:{actor:'gynack-right-car',at:p(-219.5,-340.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-254.6,-348.5)},when:{actor:'gynack-right-car',at:p(-258.4,-373.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-255.6,-349.4)},when:{actor:'gynack-right-car',at:p(-219.5,-340.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-255.6,-349.4)},when:{actor:'gynack-right-car',at:p(-258.4,-373.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

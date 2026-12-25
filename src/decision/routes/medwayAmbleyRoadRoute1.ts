@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'sovereign-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-180.3,-627.5)},lights:'red',when:{actor:'sovereign-crossing-pedestrian',at:p(-133.7,-622.3)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
     state:'On Sovereign Boulevard, the crossing just ahead.'}},
-  'campus-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(6.8,133.8)},when:{actor:'campus-left-pedestrian',at:p(-5.1,147.1)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+  'campus-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(7.2,135.3)},when:{actor:'campus-left-pedestrian',at:p(-5.1,147.1)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Campus Way.'}}
 };
 
@@ -495,9 +495,9 @@ export const MEDWAY_AMBLEY_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-4,z:147,radius:20},{x:-2,z:137,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(29.7,126.9)},frame:{yaw:0,pitch:22},state:'On Bailey Drive, Campus Way ahead on the left.'},
-        mouth:{pause:{kind:'stop',at:p(6.8,133.8)},when:{actor:'campus-left-pedestrian',at:p(-5.1,147.1)},frame:{yaw:10,pitch:30},
+        mouth:{pause:{kind:'stop',at:p(7.2,135.3)},when:{actor:'campus-left-pedestrian',at:p(-5.1,147.1)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Campus Way.'},
-        clear:{pause:{kind:'stop',at:p(6.8,133.8)},when:{actor:'campus-left-pedestrian',at:p(0.3,146.4)},frame:{yaw:10,pitch:30},
+        clear:{pause:{kind:'stop',at:p(7.2,135.3)},when:{actor:'campus-left-pedestrian',at:p(0.3,146.4)},frame:{yaw:10,pitch:30},
           state:'Still waiting to turn left.'}
       },
       stages:[

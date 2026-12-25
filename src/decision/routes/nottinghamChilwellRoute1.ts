@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'nottingham-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(532.5,212.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'nottingham-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(530.7,212.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Eldon Road. They are red.'}},
   'barton-lane-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(221.4,296.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Nottingham Road. They are red.'}},
@@ -68,7 +68,7 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       endAt:p(467.9,192.0),
       quiet:[{x:523,z:166,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(532.5,212.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Eldon Road.'},
+        approach:{pause:{kind:'moving',at:p(530.7,212.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Eldon Road.'},
         line:{pause:{kind:'stop',at:p(526.1,192.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(526.1,192.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

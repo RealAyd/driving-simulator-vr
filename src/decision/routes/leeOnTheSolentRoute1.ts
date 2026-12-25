@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Gosport Road, the crossing just ahead.'}},
   'daedalus-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(122.8,-471.1)},when:{actor:'daedalus-way-roundabout-car',at:p(146.4,-469.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'peel-common-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(883.9,-371.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+  'peel-common-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(884.0,-367.8)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Peel Common Roundabout. They are red.'}},
   'daedalus-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(620.8,641.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Broom Way. They are red.'}}
@@ -427,9 +427,9 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quietUntil:p(861.1,-192.0),
       quiet:[{x:900,z:-357,radius:16},{x:866,z:-236,radius:28}],
       place:{
-        approach:{pause:{kind:'moving',at:p(883.9,-371.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Peel Common Roundabout.'},
-        line:{pause:{kind:'stop',at:p(903.8,-365.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(903.8,-365.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(884.0,-367.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Peel Common Roundabout.'},
+        line:{pause:{kind:'stop',at:p(902.6,-362.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(902.6,-362.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

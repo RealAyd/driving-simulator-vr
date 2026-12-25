@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Woodstock Road, the crossing just ahead.'}},
   'ladyacre-return-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-622.1,-254.6)},when:{actor:'ladyacre-return-roundabout-car',at:p(-630.2,-232.4)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'acorn-return-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1161.4,651.0)},when:{actor:'acorn-return-roundabout-car',at:p(1174.5,674.4)},frame:{yaw:-80,pitch:44,shift:4},
+  'acorn-return-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1161.8,649.8)},when:{actor:'acorn-return-roundabout-car',at:p(1174.5,674.4)},frame:{yaw:-80,pitch:44,shift:4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -493,8 +493,8 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:1177,z:656,radius:14},{x:1144,z:645,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(1135.2,641.2)},frame:{yaw:0,pitch:22},state:'On Hyndford Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(1161.4,651.0)},when:{actor:'acorn-return-roundabout-car',at:p(1174.5,674.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(1161.4,651.0)},when:{actor:'acorn-return-roundabout-car',at:p(1184.1,646.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(1161.8,649.8)},when:{actor:'acorn-return-roundabout-car',at:p(1174.5,674.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(1161.8,649.8)},when:{actor:'acorn-return-roundabout-car',at:p(1184.1,646.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
