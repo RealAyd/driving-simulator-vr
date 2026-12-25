@@ -62,7 +62,6 @@ export const STILL_IN_ROAD:ReadonlySet<string>=new Set([
   'golspie-1/main-pedestrian/held',
   'goodmayes-london-1/goodmayes-lights/clear',
   'goodmayes-london-1/high-road-crossing/clear',
-  'grantham-somerby-2/wharf-road-lights/clear',
   'guildford-1/moorfield-lights/clear',
   'halifax-1/pellon-new-pedestrian/held',
   'heysham-1/rothesay-pedestrian/held',
