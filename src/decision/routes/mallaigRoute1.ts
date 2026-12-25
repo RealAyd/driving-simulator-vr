@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'east-bay-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(252.5,-268.3)},when:{actor:'east-bay-left-car',at:p(275.5,-288.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Loch Nevis Terrace, at the edge of East Bay.'}},
-  'east-bay-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-206.6,255.5)},when:{actor:'east-bay-zebra-pedestrian',at:p(-226.5,211.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'east-bay-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-207,251.5)},when:{actor:'east-bay-zebra-pedestrian',at:p(-226.5,211.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On East Bay, the crossing just ahead.'}},
   'harbour-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-274.2,104.9)},when:{actor:'harbour-roundabout-car',at:p(-295.7,115.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -286,7 +286,7 @@ export const MALLAIG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-234.4,186.9),
       quiet:[{x:-222,z:208,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-206.6,255.5)},frame:{yaw:0,pitch:24},state:'On East Bay, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-207,251.5)},frame:{yaw:0,pitch:24},state:'On East Bay, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-217.6,215.8)},when:{actor:'east-bay-zebra-pedestrian',at:p(-222.5,208.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-217.6,215.8)},when:{actor:'east-bay-zebra-pedestrian',at:p(-216.5,204.3)},frame:{yaw:0,pitch:30},

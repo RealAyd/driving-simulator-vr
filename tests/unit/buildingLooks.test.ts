@@ -224,6 +224,20 @@ describe('the area builder (buildCentre.js)',()=>{
     expect(use({building:'yes',historic:'castle'})).toMatchObject({use:'structure',structure:'masonry'});
     expect(use({building:'yes',historic:'memorial',name:'Memorial Hall'}).use).toBe('other');
   });
+
+  it('keeps a crossing near the end of a road that only carries on there, and drops one in a junction',()=>{
+    const at=(x:number,z:number)=>`lat="${51.5-z/111320}" lon="${x/(111320*Math.cos(51.5*Math.PI/180))}"`;
+    const crossings=(where:number,side:boolean)=>{
+      const nodes=[[-100,0],[0,0],[100,0],[0,80]].map(([x,z],i)=>`<node id="${i+1}" ${at(x!,z!)}/>`).join('');
+      const way=(id:number,refs:number[],name:string)=>`<way id="${id}">${refs.map(n=>`<nd ref="${n}"/>`).join('')}<tag k="highway" v="tertiary"/><tag k="name" v="${name}"/></way>`;
+      const xml=`<osm>${nodes}<node id="9" ${at(where,0)}><tag k="highway" v="crossing"/><tag k="crossing" v="traffic_signals"/></node>
+        ${way(1,[1,2],'Mill Lane')}${way(2,[2,9,3],'Mill Lane')}${side?way(3,[2,4],'Hill Road'):''}</osm>`;
+      return (locationFromMap({label:'Test',lat:51.5,lon:0},xml,180).location as {crossings:{id:string;roadId:string;along:number}[]}).crossings;
+    };
+    expect(crossings(1,false)).toMatchObject([{id:'signal-9',roadId:'mill-lane-2',along:1}]);
+    expect(crossings(1,true)).toEqual([]);
+    expect(crossings(40,true)).toHaveLength(1);
+  });
 });
 
 const windowsOn=(t:TownBuilding,i:number)=>{

@@ -17,8 +17,8 @@ const wanted=env['WAYS']?.split(',').map(s=>s.trim()),[part,of]=(env['PART']??'0
 const routes=wanted?ALL_ROUTES.filter(r=>wanted.includes('all')||wanted.includes(r.id)).filter((_,i)=>i%of===part):ALL_ROUTES.filter(r=>r.id==='newtown-1');
 /** From the middle to the wheels each side: a car's; a cyclist's are in line. */
 const WHEELS={car:.8,cyclist:.1},SPARE=.15,STEP=1.3;
-/** Known, and left: Atherton's car comes out of a yard; Lichfield's and Newport's cross a gap in the map's road, at a crossroads and under a bridge. */
-const LEFT=['atherton-manchester-1@mini-car','lichfield-1@walsall-car','newport-isle-of-wight-1@river-mini-car'];
+/** Known, and left: Atherton's car comes out of a yard; Lichfield's crosses a gap in the map's road at a crossroads. */
+const LEFT=['atherton-manchester-1@mini-car','lichfield-1@walsall-car'];
 
 function everyStep(path:readonly P[]):P[]{
   const out=[path[0]!];let left=STEP;

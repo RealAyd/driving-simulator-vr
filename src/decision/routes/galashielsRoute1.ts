@@ -1,9 +1,9 @@
 import type {Vec2} from '../../contracts';
 import type {DecisionRoute} from '../route';
-import {ABBOTSFORD_RIGHT_CAR,CURRIE_PEDESTRIAN,CYCLIST,GALA_WATER_ROUNDABOUT_CAR,GLENFIELD_RIGHT_CAR,PATON_ROUNDABOUT_CAR,STATION_BRAE_ROUNDABOUT_CAR} from './galashielsRoute1Paths';
+import {ABBOTSFORD_RIGHT_CAR,CURRIE_PEDESTRIAN,CYCLIST,GALA_WATER_ROUNDABOUT_CAR,GLENFIELD_RIGHT_PEDESTRIAN,PATON_ROUNDABOUT_CAR,STATION_BRAE_ROUNDABOUT_CAR} from './galashielsRoute1Paths';
 
 /**
- * Galashiels, Abbotsford Road, Melrose Road and Currie Road: eight challenges on a loop from the test centre on Croft Street: right out of Thornbank Street on to Abbotsford Road, ahead at the Paton Street Roundabout, right at the Station Brae Roundabout, pulling up and moving off on Melrose Road, right out of Glenfield Crescent, someone stepping out on Currie Road, and left at the Gala Water Roundabout. Chosen from the map and the published evidence
+ * Galashiels, Abbotsford Road, Melrose Road and Currie Road: eight challenges on a loop from the test centre on Croft Street: right out of Thornbank Street on to Abbotsford Road, ahead at the Paton Street Roundabout, right at the Station Brae Roundabout, pulling up and moving off on Melrose Road, right into Glenfield Road West with someone crossing, someone stepping out on Currie Road, and left at the Gala Water Roundabout. Chosen from the map and the published evidence
  * (content/packs/galashiels/ROUTES.md). Scene galashiels-route-1 (OpenStreetMap). A practice route, not a confirmed test route.
  *
  * Each challenge is the finished form of one already in use (its stages as withTurnButtons and withBeforeAfter leave
@@ -31,7 +31,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
     {id:'paton-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(PATON_ROUNDABOUT_CAR)},
     {id:'station-brae-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(STATION_BRAE_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'glenfield-right-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(GLENFIELD_RIGHT_CAR)},
+    {id:'glenfield-right-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLENFIELD_RIGHT_PEDESTRIAN)},
     {id:'currie-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CURRIE_PEDESTRIAN)},
     {id:'gala-water-roundabout-car',name:'grey car',colour:'#555b63',speed:8,path:pts(GALA_WATER_ROUNDABOUT_CAR)}
   ],
@@ -810,26 +810,27 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
     {
       id:'glenfield-right',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Glenfield Crescent, right on to Glenfield Road West',
+      title:'Right turn, someone crossing the side road',
+      where:'Glenfield Crescent, right into Glenfield Road West',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(354.3,75.5),
-      starts:[{actor:'glenfield-right-car',at:p(354.3,75.5),delay:0}],
+      starts:[{actor:'glenfield-right-pedestrian',at:p(354.3,75.5),delay:0}],
       endAt:p(303.7,141.1),
-      quiet:[{x:357,z:154,radius:20},{x:316,z:143,radius:16}],
+      quiet:[{x:352,z:155,radius:20},{x:363,z:146,radius:16}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(361.2,146.9)},
-          when:{actor:'glenfield-right-car',at:p(316,143.3)},
-          frame:{yaw:-85,pitch:40,shift:4},
-          state:'At the end of Glenfield Crescent, at the edge of Glenfield Road West.'
+          pause:{kind:'stop',at:p(362.7,146.2)},
+          when:{actor:'glenfield-right-pedestrian',at:p(352.4,154.9)},
+          panel:'right',
+          frame:{yaw:-10,pitch:40,shift:-4},
+          state:'Waiting to turn right into Glenfield Road West.'
         },
-        clear:{pause:{kind:'stop',at:p(361.2,146.9)},when:{actor:'glenfield-right-car',at:p(373.3,164.3)},frame:{yaw:10,pitch:26},state:'Still at the end of Glenfield Crescent.'}
+        clear:{pause:{kind:'stop',at:p(362.7,146.2)},when:{actor:'glenfield-right-pedestrian',at:p(353.3,160.7)},frame:{yaw:-10,pitch:30},state:'Still waiting to turn right.'}
       },
       stages:[
         {
           id:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','look-right','look-left','creep','give-way','go'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','position-right','look-right','look-left','give-way','go','horn'],
           go:'go',
           wait:'give-way',
           safe:'wait',
@@ -839,12 +840,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
               id:'mirrors-before-signal',
               action:'signal-right',
               needs:['mirror-interior','mirror-right'],
-              fault:{
-                level:'minor',
-                heading:'Use of mirrors - signalling',
-                title:'Signalled before the mirrors',
-                message:'Mirrors first, then signal: you need to know who your signal is for.'
-              }
+              fault:{level:'minor',heading:'Use of mirrors - signalling',title:'Signalled before the mirrors',message:'Mirrors first, then signal: you need to know who your signal is for.'}
             },
             {
               kind:'required',
@@ -854,9 +850,27 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
                 level:'minor',
                 heading:'Signals - necessary',
                 title:'No signal for the right turn',
-                message:'Signal right as you come to the end, so the drivers on Glenfield Road West know where you are going.'
+                message:'Signal right in good time so the drivers behind and coming the other way know you are turning.'
               },
               scope:'challenge'
+            },
+            {
+              kind:'required',
+              id:'no-position',
+              anyOf:['position-right'],
+              fault:{
+                level:'minor',
+                heading:'Positioning - normal driving',
+                title:'Not positioned for the right turn',
+                message:'Move to just left of the middle of the road to turn right: anyone behind can pass on your left.'
+              }
+            },
+            {
+              kind:'before',
+              id:'signal-before-position',
+              action:'position-right',
+              needs:['signal-right'],
+              fault:{level:'minor',heading:'Signals - timed',title:'Moved over before signalling',message:'Mirrors, signal, then position: signal before you move over.'}
             },
             {
               kind:'distractor',
@@ -870,79 +884,51 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
               }
             },
             {
-              kind:'before',
-              id:'look-before-waiting',
-              action:'give-way',
-              needs:['look-right'],
-              fault:{
-                level:'minor',
-                heading:'Junctions - observation',
-                title:'Waited without looking right',
-                message:'Look right first: the traffic coming along Glenfield Road West from the right is the nearest, and you cross its lane.'
-              }
-            },
-            {
               kind:'unsafe',
-              id:'pulled-out',
+              id:'turned-into-pedestrian',
               action:'go',
               fault:{
                 level:'dangerous',
                 heading:'Junctions - observation',
-                title:'Pulled out in front of the silver car',
-                message:'The silver car coming along Glenfield Road West from the right was close. The examiner had to stop the car.'
+                title:'Turned into the person crossing',
+                message:'Someone crossing the road you are turning into has priority over you. They were in the mouth of Glenfield Road West, in your way. The examiner had to stop the car.'
               }
             },
             {
               kind:'distractor',
-              id:'creep',
-              action:'creep',
+              id:'horn',
+              action:'horn',
               fault:{
                 level:'serious',
-                heading:'Junctions - observation',
-                title:'Crept out into the silver car\'s way',
-                message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the silver car\'s way.'
+                heading:'Use of horn',
+                title:'Horn at a pedestrian',
+                message:'Sounding the horn at someone crossing can startle them into a fall. Wait for them to cross.'
               }
             }
           ],
-          neutral:['mirror-left','look-left'],
-          accepted:[
-            ['mirror-interior','mirror-right','signal-right','look-right','give-way'],
-            ['mirror-interior','mirror-right','signal-right','look-right','look-left','give-way'],
-            ['mirror-interior','mirror-right','signal-right','look-left','look-right','give-way']
-          ],
+          neutral:['mirror-left','look-right','look-left'],
+          accepted:[['mirror-interior','mirror-right','signal-right','position-right','give-way'],['mirror-interior','mirror-right','signal-right','position-right','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Interior and right mirrors, then signal right. Give way: the silver car coming along Glenfield Road West from the right was close.'
+          explain:'Interior and right mirrors, then signal right. Wait: someone crossing the road you are turning into has priority over you turning right.'
         },
         {
           id:'clear',
           safe:'go',
           go:'go',
           wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','mirror-left','mirror-right','signal-left','signal-right','give-way','go'],
-          neutral:['mirror-interior','signal-right','mirror-left','mirror-right'],
+          buttons:['look-left','look-right','mirror-right','mirror-interior','mirror-left','signal-left','signal-right','give-way','go'],
+          neutral:['look-left','mirror-right','signal-right','mirror-interior','mirror-left'],
           rules:[
             {
               kind:'required',
-              id:'fresh-look-right',
+              id:'check-turn',
               anyOf:['look-right'],
               when:'go',
               fault:{
                 level:'minor',
                 heading:'Junctions - observation',
-                title:'Out-of-date look right',
-                message:'Your last look right was before the silver car went by. Look right again just before you go.'
-              }
-            },
-            {
-              kind:'required',
-              id:'look-left',
-              anyOf:['look-left'],
-              when:'go',
-              fault:{
-                level:'minor',
-                heading:'Junctions - observation',
-                title:'No look left',
-                message:'Look left too before you go: for the traffic coming from the left, whose lane you join.'
+                title:'No check into Glenfield Road West',
+                message:'Before you turn, look into Glenfield Road West again: someone else may be stepping off the kerb.'
               }
             },
             {
@@ -952,7 +938,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
                 level:'minor',
                 heading:'Progress - undue hesitation',
                 title:'Missed a safe gap',
-                message:'The silver car had gone by and Glenfield Road West was clear: this was the time to go.'
+                message:'The pedestrian was across and nothing was coming along Glenfield Crescent: this was the time to turn.'
               }
             },
             {
@@ -962,9 +948,9 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
               fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',message:'You are going right: a left signal misleads everyone round you.'}
             }
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the silver car had gone by.'
+          explain:'Look into Glenfield Road West again, then turn: the pedestrian was across and nothing was coming.'
         }
       ]
     },
