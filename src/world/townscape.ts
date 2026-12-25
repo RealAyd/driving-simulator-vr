@@ -3,11 +3,11 @@ import type {Palette,StreetLayout,Tree} from './streetscape';
 import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
-import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt,waysIn} from './roadGeometry';
+import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
 import {underDeck} from './roadBridges';
-import {junctionMouths} from './junctionControls';
+import {linesAlong} from './junctionControls';
 import {distanceToOutline} from './polygons';
 import {knownDisplay,shopWindows,type ShopWindow} from '../assets/ukShopfronts';
 import {planChurch,type ChurchPlan} from './churches';
@@ -564,7 +564,7 @@ export function kerbFootprints(layout:StreetLayout|null):KerbFootprint[]{
 const JUNCTION_CLEAR=10;
 /** Nor with its front this close before a line on its own side of the road (metres): a car that has gone out past it is back on its
  * own side by the line only from here on (Bury 1, Kenyon Street: it waited .9 m over the middle). */
-const BEFORE_LINE=16;
+const BEFORE_LINE=18;
 
 function parkAtKerbs(location:Location,out:StreetLayout):void{
   const sp=location.spawn.position;
@@ -578,12 +578,7 @@ function parkAtKerbs(location:Location,out:StreetLayout):void{
     const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),m=JUNCTION_CLEAR+roadHalfWidth(road);
     return {road,box:{x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m}};
   });
-  // Where traffic going each way along a road stops: at the end it gives way at, at lights and at crossings.
-  const lines=new Map<string,Array<{along:number;dir:1|-1}>>(),line=(road:string,along:number,dir:1|-1)=>{(lines.get(road)??lines.set(road,[]).get(road)!).push({along,dir})};
-  for(const m of junctionMouths(location))line(m.road.id,m.lineAlong,m.dir);
-  for(const g of location.signals)for(const q of g.stops)line(q.roadId,q.along,q.dir);
-  for(const x of location.crossings)for(const dir of [1,-1] as const)line(x.roadId,x.along-dir*x.width/2,dir);
-  for(const j of location.junctions)for(const w of waysIn(location,j)){const at=sampleRoad(w.road,w.x,w.z);line(w.road.id,at.along,at.direction.x*w.direction.x+at.direction.z*w.direction.z>0?1:-1)}
+  const lines=linesAlong(location);
   for(const road of location.roads){
     if(road.oneway||road.lanes.count<2||road.markings.centre!=='none'||road.pavementWidth<=0)continue;
     const half=roadHalfWidth(road);

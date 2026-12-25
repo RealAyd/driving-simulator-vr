@@ -1,5 +1,6 @@
 import {forwardFromHeading,rightFromHeading,type Location,type Road,type Vec2} from '../contracts';
 import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {linesAlong} from '../world/junctionControls';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
 import type {KerbFootprint} from '../world/townscape';
 
@@ -19,11 +20,14 @@ export const VEHICLE=1.2;
 /** Into another road at more than this (radians) within TURN metres, the car crosses lines and lanes as it must; the ground
  * between the two is at most ACROSS wide. */
 const TURNING=.5,TURN=6,ACROSS=30;
+/** Up to where it stands at a line it is still on its own side, though it turns from there: this far back from the line to this far
+ * (metres, to its middle). */
+const STANDS=1.5,STRAIGHT=14;
 /** The furthest over a corner is looked for room (metres). */
 const OVER=2;
 
 /** The road driven along at a point: how far right of its middle the car is, and its direction, as driven. */
-interface On{road:Road;off:number;across:number;along:number;dir:Vec2}
+interface On{road:Road;way:1|-1;off:number;across:number;along:number;dir:Vec2}
 
 /**
  * The way with the whole car in its lane: off the kerb, the middle line, a hatched island and its bollard, wherever a route's
@@ -42,10 +46,11 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     for(const road of roadsNear(place.roads,p.x,p.z)){
       const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z,k=same>0?1:-1;
       if(s.distance>roadHalfWidth(road)+.6||Math.abs(same)<.94||(on&&on.off<=s.distance))continue;
-      on={road,off:s.distance,across:k*s.lateral,along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k}};
+      on={road,way:k,off:s.distance,across:k*s.lateral,along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k}};
     }
     return on;
   });
+  const lines=linesAlong(place),beforeLine=(on:On)=>!!lines.get(on.road.id)?.some(l=>l.dir===on.way&&(l.along-on.along)*l.dir>STANDS&&(l.along-on.along)*l.dir<STRAIGHT);
   // (Whether the way leaves this road, or came into it, within TURN: between two roads it is on neither, and round a sharp bend
   // for a moment on none, then on the same one again.)
   const turning=(i:number)=>{
@@ -92,7 +97,7 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     if(road.oneway||road.lanes.count%2)return;
     const island=splitters.find(s=>s.road===road&&(on.along-s.noseAlong)*(on.along-s.tailAlong)<=0);
     hatched[i]=!!island;
-    if(island||!turning(i))line[i]=-across-(island?island.width/2*(1-(on.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0)-HALF-LINE;
+    if(island||beforeLine(on)||!turning(i))line[i]=-across-(island?island.width/2*(1-(on.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0)-HALF-LINE;
   });
   const wanted=path.map((_,i)=>least[i]!>1e-3||most[i]!<-1e-3||line[i]!<-1e-3);
   if(!wanted.some(Boolean))return path;
