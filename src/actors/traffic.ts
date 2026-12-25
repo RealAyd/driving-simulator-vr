@@ -1667,8 +1667,9 @@ export class Traffic implements SimModule{
           if(o===d||!o.car.visible||d.through===o)return false;
           // (Not one waiting at its give way or STOP line out of a side road: it is waiting for this one. Nor one standing
           // for the learner: until the learner moves it goes nowhere, and this car may be what the learner waits for.)
+          // (Nor one waiting out there to turn right across this one's way: it waits for this car.)
           // (Nor one stood at a dead end: it goes nowhere until out of the learner's sight.)
-          if(o.car.speed<.3&&(o.why==='giving way'||o.why==='stop line'||o.why==='learner'||o.why==='dead end'||o.why?.endsWith('for learner')))return false;
+          if(o.car.speed<.3&&(o.why==='giving way'||o.why==='stop line'||o.why==='learner'||o.why==='dead end'||o.why==='turning right'&&!node?.junction||o.why?.endsWith('for learner')))return false;
           // (Nor one standing facing this car, waiting for it: coming off a one-way carriageway where it bends into a
           // two-way road, the straight line ahead of it points at this car waiting in the other lane.)
           if(o.car.speed<.3&&o.why===`facing ${car.id}`)return false;
@@ -1880,7 +1881,11 @@ export class Traffic implements SimModule{
         // (One ahead going the same way, which this car backed up for, is on its way again: followed, not waited for.)
         const onAgain=!!them&&y.for!=='learner'&&them.speed>.3&&Math.cos(them.pose.heading-car.pose.heading)>.7;
         // (Backed out of a tangle: until the other is out of it.)
-        if(y.from&&them&&y.waited<TANGLE_WAIT&&Math.hypot(them.pose.position.x-y.from.x,them.pose.position.z-y.from.z)<TANGLE_OUT){target=0;why=`letting ${y.for} by`}
+        // (That one waits its turn at a narrow place for those coming this way: this one goes. And one ahead in the same
+        // queue, backed for as it backed itself, and done with that: it is followed again.)
+        const theirs=this.drivers.find(o=>o.car.id===y.for),along0=Math.cos((them??car).pose.heading-car.pose.heading);
+        if(theirs&&(along0<-.5&&theirs.car.speed<.3&&/^waiting for (?!learner|queue)/.test(theirs.why??'')||along0>.7&&!theirs.backing&&!theirs.yieldTo))d.yieldTo=undefined;
+        else if(y.from&&them&&y.waited<TANGLE_WAIT&&Math.hypot(them.pose.position.x-y.from.x,them.pose.position.z-y.from.z)<TANGLE_OUT){target=0;why=`letting ${y.for} by`}
         else if(y.from||!them||!this.inWay(d,them.pose.position,40)||y.waited>40||learnerWaiting||heldUp||onAgain)d.yieldTo=undefined;
         // Still in its way (it stands close, not getting by): back up further, for more room.
         // (Not the learner standing a while with room to get by it: that one is waiting for this car, which goes.)
@@ -2006,7 +2011,7 @@ export class Traffic implements SimModule{
       }
       if(into)why=`blocked by ${into}`;
       if(into||this.intoTouch(car,wasPose,car.pose,learner,edging)){Object.assign(d,was);car.pose=wasPose;car.speed=0;d.why=into?why:`kept off${why?` (${why})`:''}`}
-      if(d.why?.startsWith('blocked by ')&&d.waited>TANGLED)this.untangle(d,learner);
+      if((d.why?.startsWith('blocked by ')||turnWay&&d.why?.startsWith('crossing ')&&d.bend?.turn&&this.into(d,d.bend.turn)>1)&&d.waited>TANGLED)this.untangle(d,learner);
       // Signalling: for the turn coming up, in good time (the way on chosen now), round a roundabout and off it.
       {
         const remaining=d.leg.lengths.at(-1)!-d.s;
@@ -2092,12 +2097,14 @@ export class Traffic implements SimModule{
     const near=this.bodiesNear(car,learner,edging,car.speed*dt),box=(o:typeof near[number])=>({id:o.id,cx:o.pose.position.x,cz:o.pose.position.z,heading:o.pose.heading,halfW:o.halfWidth,halfD:o.halfLength});
     // (Already in a road user's way: let on out of it, as below.)
     const inWay=new Set(near.filter(o=>o.way&&o.pads.some(pad=>boxesOverlap(body(d.s,lat0,pad),box(o)))).map(o=>o.id));
-    const nearer=(lat:number)=>near.some(o=>!(o.way&&inWay.has(o.id))&&o.pads.some(pad=>boxesOverlap(body(s1,lat,pad),box(o))&&!boxesOverlap(body(d.s,lat0,pad),box(o))));
+    const nearer=(lat:number,s=s1)=>near.some(o=>!(o.way&&inWay.has(o.id))&&o.pads.some(pad=>boxesOverlap(body(s,lat,pad),box(o))&&!boxesOverlap(body(d.s,lat0,pad),box(o))));
     if(!nearer(d.lat))return false;
     // (On along its way without moving over yet, where that keeps it clear: past it first, then back to its lane.)
-    const over=d.lat!==lat0;
+    const over=d.lat!==lat0,lat=d.lat;
     d.lat=lat0;
     if(over&&!nearer(lat0))return false;
+    // (Or over, away from it, without going on: then past it with more room.)
+    if(over&&!nearer(lat,d.s))d.lat=lat;
     car.speed=0;return true;
   }
 
@@ -2127,16 +2134,17 @@ export class Traffic implements SimModule{
   /** Two standing one against the other, at a junction or in a narrow street: one of them backs to let the other out. The
    * one with nobody close behind it; of two such, the one further from the learner. */
   private untangle(d:Driver,learner:{pose:Pose}):void{
-    const o=this.drivers.find(x=>x.car.id===d.why!.slice(11));
+    const o=this.drivers.find(x=>x.car.id===d.why!.split(' ').at(-1));
     if(!o||!o.car.visible||o.car.speed>.3||o.backing||o.yieldTo||d.yieldTo||o.dwell>0)return;
     const far=(x:Driver)=>Math.hypot(x.car.pose.position.x-learner.pose.position.x,x.car.pose.position.z-learner.pose.position.z);
     const free=(x:Driver)=>{
+      // (2: nothing behind it; 1: others, which back too; 0: the learner, who does not.)
       const p=x.car.pose.position,fx=Math.sin(x.car.pose.heading),fz=-Math.cos(x.car.pose.heading);
       const behind=(q:Vec2,half:number)=>{const dx=q.x-p.x,dz=q.z-p.z,a=dx*fx+dz*fz;return a<0&&-a<x.car.halfLength+half+4&&Math.abs(dx*fz-dz*fx)<2.4};
-      return !behind(learner.pose.position,2.15)&&!this.drivers.some(y=>y!==x&&y.car.visible&&behind(y.car.pose.position,y.car.halfLength));
+      return behind(learner.pose.position,2.15)?0:this.drivers.some(y=>y!==x&&y.car.visible&&behind(y.car.pose.position,y.car.halfLength))?1:2;
     };
     const able=[d,o].filter(x=>(!!x.leg.road&&x.s>4||this.canBackOut(x))&&this.inWay(x,(x===d?o:d).car.pose.position,40));
-    const backer=able.sort((a,b)=>Number(free(b))-Number(free(a))||far(b)-far(a))[0];
+    const backer=able.sort((a,b)=>free(b)-free(a)||far(b)-far(a))[0];
     if(backer)backer.backing={for:(backer===d?o:d).car.id,moved:0,...(Math.cos(d.car.pose.heading-o.car.pose.heading)<-.7?{}:{tangle:true})};
   }
 

@@ -28,6 +28,8 @@ const LOOK=9,LOOK_LEARNER=18,SLOW=2.2,SLOW_LEARNER=1.6;
 const TURN=6;
 /** The learner this far (metres) or further from a narrow place of its own is not coming to it yet. */
 const COMING=150;
+/** Waiting just past a junction, its back is this clear of the middle of it (metres). */
+const BACK_CLEAR=5;
 /** Shorter than this along the learner's way (metres) is not a narrow place. */
 const LEAST=3;
 /** Let in, but standing short of it this long (seconds) for something else: the turn passes. */
@@ -302,8 +304,8 @@ export class NarrowPlaces{
       // (The learner's own: only those coming the other way.)
       if(part.place.learner&&dir>0)continue;
       let line=start-(w.dir>0?part.before:part.after)-m.halfLength;
-      // (Its wait is off this road, before it: at the end of the one before.)
-      if(w.mouth!==undefined&&line<w.off)line=Math.min(line+m.halfLength,w.mouth)-m.halfLength;
+      // (Its wait is off this road, before it, or with its back still in the junction: at the end of the one before.)
+      if(w.mouth!==undefined&&w.mouth>=0&&line<w.off+m.halfLength+BACK_CLEAR||w.mouth!==undefined&&line<w.off)line=Math.min(line+m.halfLength,w.mouth)-m.halfLength;
       // (One that runs on from this road into the next is one place still.)
       const same=ahead?.find(a=>a.part.place===part.place&&a.dir===dir);
       if(same){same.line=Math.min(same.line,line);same.start=Math.min(same.start,start);same.end=Math.max(same.end,end)}
