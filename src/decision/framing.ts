@@ -88,7 +88,7 @@ const SKY=.08,SKY_COST=7;
 /** What stands this near the camera fills the picture (metres). */
 const NEAR_LENS=5.5;
 /** A post this near the camera (metres) is a bar across the picture; what it costs from half that near, and the heights it is looked for at. */
-const AT_LENS=2.5,NEAR_POST=9,NEAR_POST_COST=1.6,POST_AT=[.3,1.5,3,4.5,6];
+const AT_LENS=3.8,NEAR_POST=9,NEAR_POST_COST=1.6,POST_AT=[.3,1.5,3,4.5,6];
 /** The height looked for: the street and the sky line in the picture, the road markings still clear (degrees). */
 const LOW=22;
 /** Room kept round the car and the road user inside the free part (fractions of half the picture). */
