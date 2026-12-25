@@ -120,6 +120,8 @@ const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=3
 /** Nor nearer the learner's car than this (metres): one coming up behind appeared in the mirror a car's length or two off, or
  * on top of the car (Llantrisant 1, Ashford Middlesex 1). */
 const NEARER_CAR=40,DRIVING_ON=1;
+/** Everyday traffic this near the learner's way (metres) is on it. */
+const LEARNER_BESIDE=1.5;
 /** One set going for the challenge after (a cyclist, as the car pulls up, for when it moves off again): due this much
  * later (seconds), for the direction to be heard and the mirrors looked in. */
 const NEXT_SLACK=2.5;
@@ -662,6 +664,9 @@ export class DecisionRunner{
     // (Someone on foot stops in a step: held at the point itself, and only for a car stopping at a line. For one on
     // the move they are paced, not held: let go a moment before the car is there, from standing they would not cover
     // the last of it in time, and the moment would come only once the car had reached the line.)
+    // (Nor off the kerb with an everyday car still between the learner's and them: it stood for them, the learner's behind it, and they
+    // for the learner's, for good. Chesterfield 1, Highfield Road; South Yardley 1, Pierce Avenue.)
+    if(def.kind==='pedestrian'&&place.pause.kind==='stop'&&!arrived&&x.travelled<KERB_WAIT&&this.oneBetween(s,this.s(place.when.at))){x.pace=0;return}
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
@@ -678,6 +683,12 @@ export class DecisionRunner{
     // least would slide past its point, and the moment would be lost.)
     // (On the move, there as the car is: the car does not wait.)
     x.pace=Math.max(Math.min(def.speed*least,PACE_HOLDABLE),Math.min(def.speed,left/(eta+(place.pause.kind==='moving'?0:PACE_MARGIN)+1e-3)));
+  }
+
+  /** Whether everyday traffic is on the car's way between it and somewhere further on (path metres). */
+  private oneBetween(s:number,to:number):boolean{
+    const way=samples(this.path,s+HALF_LENGTH,to);
+    return (this.scene.traffic?.()??[]).some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE));
   }
 
   /** At each stop line now at amber: whether the car was too close to stop when it changed (on through). */
