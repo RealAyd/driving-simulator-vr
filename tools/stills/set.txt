@@ -197,14 +197,14 @@ Right turn from a side road at Warley Hill
   car: tc-city #2e3a2f 229.29 -497.62 190.8
   car: tc-coupe #7a1e1e 228.22 -492.02 190.8
   car: cyclist #facc15 227.81 -487.21 190.8
-  person: walk 217.06 -497.4 280.8 0.3 rb-man-1
-  person: walk 216.74 -489.32 280.8 0.62 person-woman-jacket
-  person: walk 231.28 -494.19 190 0.85 rb-rider-3
-  person: childwalk 229.97 -483.97 11.2 0.12 rb-girl-2
-  person: walk 229.35 -483.99 11.2 0.47 rb-man-3
-  person: walk 230.04 -487.52 191.2 0.95 rb-woman-6
-  person: walk 220.55 -486.95 191.2 0.3 rb-man-4
-  person: walk 229.47 -481.52 11.2 0.62 rb-woman-3
+  person: walk 216.53 -497.5 280.8 0.3 rb-man-1
+  person: walk 230.04 -487.51 11.2 0.62 rb-man-3
+  person: walk 220.55 -486.94 191.2 0.85 person-woman-jacket
+  person: walk 231.87 -494.06 10 0.12 rb-woman-6
+  person: childwalk 229.97 -483.96 11.2 0.47 rb-girl-2
+  person: walk 229.34 -483.98 11.2 0.95 rb-woman-3
+  person: walk 228.42 -479.27 11.2 0.3 rb-woman-7
+  person: walk 229.47 -481.51 11.2 0.62 rb-man-work
   eye: -1 4 10.5
   look: 0.8 0.4 -8
   fov: 60
@@ -243,11 +243,11 @@ Traffic lights ahead at London Road
   car: bus-double #c8102e -45.46 410.88 311.9
   car: tc-hatchback-2 #24476b -67.93 386.61 129.1
   car: tc-smart #cc5a14 -63.37 394.84 309.1
-  person: walk -87.67 363.61 312 0.3 rb-woman-5
-  person: walk -83.21 367.62 131.9 0.62 person-older-man-coat
+  person: walk -93.69 357.58 312 0.3 rb-woman-5
+  person: walk -79.33 370.92 131.9 0.62 rb-woman-6
   person: walk -74.46 389.49 129.1 0.62 rb-man-work
   person: walk -69.97 381.28 129.1 0.85 rb-woman-3
-  person: walk -90.95 377.2 311.9 0.3 rb-woman-6
+  person: walk -90.95 377.2 311.9 0.3 person-older-man-coat
   person: walk -72.15 396.91 129.1 0.62 rb-rider-2
   person: walk -65.04 398.95 131.8 0.85 rb-man-5
   person: walk -73.68 393.09 309.1 0.12 rb-woman-7
@@ -516,7 +516,7 @@ Leaving the test centre at Capesthorne Road
   person: walk -530.93 -241.94 329.3 0.62 rb-rider-1
   person: walk -536.42 -236.16 332.9 0.85 rb-woman-5
   person: walk -530.84 -225.52 60.2 0.12 rb-man-3
-  person: walk -523.85 -229.58 239.7 0.47 person-older-man-coat
+  person: walk -525.75 -228.47 239.7 0.47 person-older-man-coat
   person: walk -534.37 -223.5 59.3 0.95 rb-woman-3
   person: walk -517.34 -217.29 329.9 0.3 rb-woman-7
   person: walk -513.96 -226.19 149.9 0.62 rb-man-work
