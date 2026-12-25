@@ -1188,7 +1188,10 @@ export class DecisionRunner{
     if(!c||!place)return null;
     const s=this.carS(),ahead=samples(this.path,s,s+SUBJECT_AHEAD),way=samples(this.path,s+3,s+12),into=this.turnsInto(c,s),light=this.lightAhead(c,s);
     const seen={way,into,...(light?{also:[{...light,y:LIGHT_UP[0]}]}:{})};
-    if(!place.spots)for(const id of new Set([place.when?.actor,this.judged()?.id])){
+    // (Where there is nothing to wait for, whoever is on their way for the next question is not what this one is about: the
+    // cyclist still far behind as the car pulls up.)
+    const decides=['wait','go'].includes(c.stages.find(x=>x.id===this.stage)?.safe??'');
+    if(!place.spots)for(const id of new Set([place.when?.actor,decides?this.judged()?.id:undefined])){
       const a=id===undefined?undefined:this.scene.actor(id),def=this.route.actors.find(x=>x.id===id);
       if(!a||!def)continue;
       const on=(m:number)=>samples(a.path,m,m)[0]??a.path.at(-1)!,to=metresToMeet(ahead,a.path,a.travelled);
@@ -1208,7 +1211,8 @@ export class DecisionRunner{
   private focus(c:ChallengeDef,s:number,way:Vec2[],into:Vec2|null,light:Vec2|null):Subject{
     const spots=c.place[this.stage]!.spots;
     if(spots?.length)return {at:spots[Math.floor(spots.length/2)]!,up:[0,1.5],way,also:spots.map(p=>({x:p.x,z:p.z,y:.2}))};
-    const near=(p:Vec2)=>{const q=this.assist.pointAt(s);return Math.hypot(p.x-q.x,p.z-q.z)<SUBJECT_AHEAD*.75};
+    const here=this.assist.pointAt(s),on=this.assist.pointAt(s+2);
+    const near=(p:Vec2)=>(p.x-here.x)*(on.x-here.x)+(p.z-here.z)*(on.z-here.z)>0&&Math.hypot(p.x-here.x,p.z-here.z)<SUBJECT_AHEAD*.75;
     const also=c.starts.flatMap(st=>{const a=this.scene.actor(st.actor);return a&&(a.present||a.started)&&near(a.pose.position)?[{x:a.pose.position.x,z:a.pose.position.z,y:1}]:[]});
     if(light)return {at:light,up:LIGHT_UP,way,into,also};
     const i=c.stages.findIndex(x=>x.id===this.stage),stops=c.stages.slice(i+1).map(st=>this.s(c.place[st.id]!.pause.at)).find(v=>v>s+6);

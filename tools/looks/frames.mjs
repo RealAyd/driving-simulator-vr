@@ -48,6 +48,8 @@ for(const r of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).fil
       const marks=[...!shot?['no camera']:[],...!inside(on(mid))?['out']:[],...by(mid,'solid')?['behind a building']:[],...by(mid,'small')?['behind a sign, person or vehicle']:[],...by({x:0,y:1.2,z:0},'solid')?['car hidden']:[],...body.filter(p=>by(p,'small')).length>1?['something before the car']:[],...body.filter(p=>by(p,'thin')).length>1?['a post before the car']:[],...seen.subject.into&&!inside(on({x:seen.subject.into.x,y:.3,z:seen.subject.into.z}))?['road turned into not in it']:[]];
       const px=a&&b?Math.round((b.y-a.y)*h/2):0,down=Math.atan2(e.y-use.look.y,Math.hypot(use.look.x-e.x,use.look.z-e.z)),sky=(free.top-Math.tan(down)/Math.tan(l.halfUp))/(free.top-free.bottom);
       if(user&&px<12)marks.push('small');
+      const own=[-.95,.95].flatMap(x=>[-2.25,2.25].flatMap(z=>[0,1.8].map(y=>on({x,y,z})))).filter(Boolean),X=own.map(q=>q.x),Y=own.map(q=>q.y),carPx=Math.round((Math.max(...X)-Math.min(...X))*w/2),q=on({x:at.x,y:lo+.2,z:at.z});
+      if(user&&!gone&&q&&q.x>Math.min(...X)&&q.x<Math.max(...X)&&q.y>Math.min(...Y)&&q.y<Math.max(...Y))marks.push('behind the learner\'s car');
       if(process.argv.includes('--later')&&name==='upright'&&user&&!gone&&marks.includes('behind a building')){
         const a=actors.get(pl.when.actor),m0=runner.mark(pl);let said='nowhere further on';
         for(let m=m0+1;m<m0+40;m++){a.reset();a.startFrom(m);const left=runner.judged()?.seconds;if(left===undefined)break;if(seenFrom()){const q=a.pose.position;said=`seen from p(${q.x.toFixed(1)},${q.z.toFixed(1)}), ${left.toFixed(1)} s before the car's way`;break}}
@@ -58,7 +60,7 @@ for(const r of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).fil
         for(let d=2;d<40;d+=2){car={...runner.poseAt(s+d),speed:6,steerAngle:0};runner.assist.placedAt(s+d);if(seenFrom()){said=`seen by the car from p(${car.x.toFixed(1)},${car.z.toFixed(1)}), ${d} m on`;break}}
         console.log(`${r.id} ${c.id}/${st.id}: ${said}`);car=was;runner.assist.placedAt(s);
       }
-      rows.push({route:r.id,scenario:c.id,stage:st.id,screen:name,about:user?gone?'gone':'user':subject.up[0]>1?'lights':'place',px,far:Math.round(Math.hypot(at.x,at.z)),sky:+sky.toFixed(2),lens:Math.round(l.halfAcross*360/Math.PI),yaw:use.yaw,pitch:use.pitch,back:use.back,ms,marks});
+      rows.push({route:r.id,scenario:c.id,stage:st.id,screen:name,about:user?gone?'gone':'user':subject.up[0]>1?'lights':'place',px,carPx,far:Math.round(Math.hypot(at.x,at.z)),sky:+sky.toFixed(2),lens:Math.round(l.halfAcross*360/Math.PI),yaw:use.yaw,pitch:use.pitch,back:use.back,ms,marks});
     }
   }});
 }

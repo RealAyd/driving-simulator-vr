@@ -27,7 +27,7 @@ const instant=()=>{
     traffic:d.traffic().filter(t=>t.visible&&near(t.pose.position)).map(t=>({id:t.id,kind:kinds.get(t.id)??'car',x:t.pose.position.x,z:t.pose.position.z,heading:t.pose.heading,speed:t.speed,why:t.why})),
     crowd:d.people().crowd.filter(near).map(p=>({id:p.id,kind:p.id.startsWith('talking')?'talking':p.kind,x:p.x,z:p.z,heading:p.heading,walking:!!p.walking,speed:p.walking?1.3:0})),
     lights:d.signals().length,
-    camera:{...c,halfAcross:Math.tan(95/2*Math.PI/180),wide:canvas.clientWidth,high:canvas.clientHeight},panelTop:panel.width>canvas.clientWidth*.6?panel.top:canvas.clientHeight};
+    camera:{...c,halfAcross:Math.tan(q.shot?.halfAcross??95/2*Math.PI/180),wide:canvas.clientWidth,high:canvas.clientHeight},panelTop:panel.width>canvas.clientWidth*.6?panel.top:canvas.clientHeight};
 };
 
 async function shoot(browser,id,place,folder){

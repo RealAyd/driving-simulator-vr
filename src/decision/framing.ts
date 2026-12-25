@@ -77,12 +77,12 @@ export function shows(shot:Shot,at:Vec2,free:Free,lens:Lens,tall:readonly Tall[]
 }
 
 /** How far round from the place's own framing, how high, and how far back the camera may go. */
-const TURNS=[0,10,-10,20,-20,30,-30,40,-40,50,-50,60,-60,70,-70,80,-80,90,-90],PITCHES=[13,17,20,23,26,30,35,40],BACKS=[8.15,9.5,11,13,16,20];
+const TURNS=[0,10,-10,20,-20,30,-30,40,-40,50,-50,60,-60,70,-70,80,-80,90,-90],PITCHES=[17,20,23,26,30,35,40],BACKS=[8.15,9.5,11,13,16,20];
 /** How much of the usual lens's width the picture takes in: drawn closer, what is far off is large enough to make out. */
-const CLOSER=[1,.7,.5,.36],CLOSER_COST=[0,.3,.6,1];
+const CLOSER=[1,.7,.5],CLOSER_COST=[0,.3,.6];
 /** How high whoever or whatever the question is about is to be in the picture (a share of half its width; a wide
  * picture is about twice as many pixels across), and how much a picture where it is half that costs. */
-const SEEN=.13,SEEN_WIDE=.07,SEEN_COST=1.3;
+const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3;
 /** The sky line this far down the free part of the picture at least (a share of its height), and what a picture without costs. */
 const SKY=.08,SKY_COST=7;
 /** What stands this near the camera fills the picture (metres). */
@@ -91,8 +91,12 @@ const NEAR_LENS=5.5;
 const LOW=22;
 /** Room kept round the car and the road user inside the free part (fractions of half the picture). */
 const ROOM=.05;
-/** The learner's car: half its width and length, its height (metres). */
-const CAR={halfWidth:.95,halfLength:2.25,height:1.55};
+/** The learner's car: half its width and length, its height with the box on its roof (metres). */
+const CAR={halfWidth:.95,halfLength:2.25,height:1.8};
+/** The car is no wider in the picture than this (of its whole width, 2) without cost: the picture is of the road ahead of it. */
+const CAR_WIDE=.46,CAR_WIDE_COST=9;
+/** Room round the car that whoever is asked about is clear of (as `ROOM`). */
+const BESIDE=.03;
 const RAD=Math.PI/180;
 
 interface Eye{x:number;y:number;z:number}
@@ -163,11 +167,12 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   const large=usual.halfUp<usual.halfAcross?SEEN_WIDE:SEEN;
   const lenses=CLOSER.map(k=>closer(usual,k));
   // (Drawn closer, further back is no smaller: it costs less.)
-  const move=(yaw:number,pitch:number,back:number,k:number)=>Math.abs(((yaw-frame.yaw+540)%360)-180)/(k?55:45)+Math.abs(pitch-LOW)/(k?20:14)+(back-BACKS[0]!)/(k?7:3.5);
+  const move=(yaw:number,pitch:number,back:number,k:number)=>Math.abs(((yaw-frame.yaw+540)%360)-180)/(subject.up?22:45)+Math.abs(pitch-LOW)/14+(back-BACKS[0]!)/(k?7:3.5);
   const cost=(base:number,e:Eye,look:Vec3,lens:Lens,most:number):number=>{
     const seen=must.map(p=>onScreen(e,look,p,lens));
     if(!seen.every(q=>inside(q,free,ROOM)))return Infinity;
-    let c=base;
+    const own=seen.slice(0,car.length) as Array<{x:number;y:number}>,left=Math.min(...own.map(q=>q.x)),right=Math.max(...own.map(q=>q.x)),bottom=Math.min(...own.map(q=>q.y)),over=Math.max(...own.map(q=>q.y));
+    let c=base+Math.max(0,Math.min(right-left,1.6*(over-bottom)*Math.tan(lens.halfUp)/Math.tan(lens.halfAcross))-CAR_WIDE)*CAR_WIDE_COST;
     // (The sky line in the picture, under the buttons along the top.)
     const line=(look.y-e.y)/(Math.hypot(look.x-e.x,look.z-e.z)||1),sky=(free.top+line/Math.tan(lens.halfUp))/(free.top-free.bottom);
     if(sky<SKY)c+=(SKY-sky)*SKY_COST;
@@ -180,10 +185,10 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(extra.length)c+=extra.filter(p=>!inside(onScreen(e,look,p,lens),free)).length/extra.length*1.5;
     if(c>=most)return Infinity;
     if(solid.some(t=>{const u=Math.cos(t.heading),s=Math.sin(t.heading),dx=e.x-t.x,dz=e.z-t.z;return Math.abs(dx*u+dz*s)<t.halfWidth+.6&&Math.abs(-dx*s+dz*u)<t.halfDepth+.6&&e.y<t.height&&e.y>t.from-.5}))return Infinity;
-    if(hidden(e,{x:0,y:1.2,z:0},solid))return Infinity;
+    if(car.filter((p,i)=>i%2===0&&hidden(e,{...p,y:.5},solid)).length>1||hidden(e,{x:0,y:1.2,z:0},solid))return Infinity;
     // Behind the learner's own car, or behind a building: not seen.
-    const own=seen.slice(0,car.length) as Array<{x:number;y:number}>,mid=onScreen(e,look,middle,lens);
-    if(mid&&mid.x>Math.min(...own.map(q=>q.x))&&mid.x<Math.max(...own.map(q=>q.x))&&mid.y>Math.min(...own.map(q=>q.y))&&mid.y<Math.max(...own.map(q=>q.y)))c+=6;
+    const mid=onScreen(e,look,middle,lens),low=onScreen(e,look,{x:at.x,y:foot,z:at.z},lens);
+    if([mid,low].some(q=>q&&q.x>left-BESIDE&&q.x<right+BESIDE&&q.y>bottom&&q.y<over+BESIDE))c+=6;
     if(hidden(e,middle,solid))c+=4;
     if(turned&&hidden(e,{...turned,y:1},solid))c+=1.5;
     if(c>=most)return Infinity;
