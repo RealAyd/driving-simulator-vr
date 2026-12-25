@@ -21,9 +21,9 @@ const box=(id:string,p:Pose,halfW:number,halfD:number):Box=>({id,cx:p.position.x
 const at=(p:Pose,a:number,s:number):Vec2=>{const f=fwd(p.heading);return {x:p.position.x+f.x*a-f.z*s,z:p.position.z+f.z*a+f.x*s}};
 const corners=(p:Pose,w:number,l:number)=>[[l,-w],[l,w],[-l,-w],[-l,w],[0,-w],[0,w]].map(([a,s])=>at(p,a!,s!));
 
-/** The road the car is on: the nearest whose carriageway it is on, along its own heading. */
 /** Where the line between the two ways is: metres left of the road's middle, as it is driven. */
 const middleOf=(on:{road:Road;dot:number})=>dividerOf(on.road)*(on.dot<0?-1:1);
+/** The road the car is on: the nearest whose carriageway it is on, along its own heading. */
 export function roadOf(place:Location,p:Pose):{road:Road;dot:number;right:number;along:number;distance:number}|null{
   let best:ReturnType<typeof roadOf>=null,score=Infinity;
   const f=fwd(p.heading);
