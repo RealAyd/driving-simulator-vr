@@ -80,20 +80,52 @@ export function sampleRoad(road:Road,x:number,z:number):RoadSample{
   return {roadId:road.id,along:bestAlong,lateral:bestLateral,direction:{x:bestUx,z:bestUz},distance:bestDistance};
 }
 
-/** Point and travel direction at a distance along a road centreline. */
+/** Point and travel direction at a distance along a road centreline (before its start or past its end: straight on from there). */
 export function pointAtAlong(road:Road,along:number):{x:number;z:number;direction:Vec2;/** Which piece of the road. */piece:number}{
   let remaining=along;
-  for(let i=0;i<road.centreline.length-1;i++){
-    const a=road.centreline[i]!,b=road.centreline[i+1]!;
+  const line=road.centreline;
+  // (The last piece with a length: the map has a few points twice, and a piece between them points nowhere.)
+  let last=line.length-2;
+  while(last>0&&line[last]!.x===line[last+1]!.x&&line[last]!.z===line[last+1]!.z)last--;
+  for(let i=0;i<=last;i++){
+    const a=line[i]!,b=line[i+1]!;
     const length=Math.hypot(b.x-a.x,b.z-a.z);
-    const last=i===road.centreline.length-2;
-    if(remaining<=length||last){
+    if(length>0&&remaining<=length||i===last){
       const ux=(b.x-a.x)/length,uz=(b.z-a.z)/length;
       return {x:a.x+ux*remaining,z:a.z+uz*remaining,direction:{x:ux,z:uz},piece:i};
     }
     remaining-=length;
   }
   throw new Error(`Road ${road.id} has no segments`);
+}
+
+/** The parts of a line where `ok` holds, looked at every half metre; none shorter than that. */
+export function partsOf(a:Vec2,b:Vec2,ok:(p:Vec2)=>boolean):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(1,Math.ceil(l/.5)),at=(k:number):Vec2=>({x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n}),clear=Array.from({length:n+1},(_,k)=>ok(at(k)));
+  if(clear.every(Boolean))return [[a,b]];
+  const out:Array<[Vec2,Vec2]>=[];
+  let from=-1;
+  for(let k=0;k<=n+1;k++){
+    if(clear[k]){if(from<0)from=k;continue}
+    if(from>=0&&(k-1-from)*l/n>=.5)out.push([at(from),at(k-1)]);
+    from=-1;
+  }
+  return out;
+}
+/** The parts of a wall that stand clear of the carriageways, `half` its thickness. */
+export function offRoad(location:Location,a:Vec2,b:Vec2,half:number):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
+  return partsOf(a,b,p=>[-half,half].every(d=>surfaceAt(location,p.x-u.z*d,p.z+u.x*d)?.kind!=='carriageway'));
+}
+/** The parts of a wall that do not cut across a pavement (one along it, at its edge, is let be). */
+export function offFootway(location:Location,a:Vec2,b:Vec2):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
+  return partsOf(a,b,p=>{
+    const on=surfaceAt(location,p.x,p.z),road=on?.kind==='pavement'&&location.roads.find(r=>r.id===on.roadId);
+    if(!road)return true;
+    const {direction:d}=sampleRoad(road,p.x,p.z);
+    return Math.abs(d.x*u.x+d.z*u.z)>Math.SQRT1_2;
+  });
 }
 
 /** ('island': the raised grass in the middle of a roundabout, or on a traffic island.) */
@@ -113,6 +145,12 @@ function boundsOf(road:Road){
     bounds.set(road,b);
   }
   return b;
+}
+/** A place's roads, or what stands by them, are not what they were: what was worked out from them (kept by the list of them, or by
+ * each) is let go, and worked out again when next asked for. */
+export function roadsChanged(location:Location):void{
+  for(const r of location.roads)bounds.delete(r);
+  location.roads=[...location.roads];
 }
 /** Whether (x, z) could be within `reach` of the road (its box, widened): false rules it out without sampling. */
 export const nearRoad=(road:Road,x:number,z:number,reach:number)=>{

@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'joel-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-491.8,-675.5)},when:{actor:'zebra-pedestrian',at:p(-492.5,-709.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Joel Street, the crossing just ahead.'}},
-  'test-centre-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(121.6,-446.4)},when:{actor:'arm-pedestrian',at:p(135,-439.5)},panel:'right',frame:{yaw:15,pitch:40,shift:-2},
+  'test-centre-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(121.6,-446.4)},when:{actor:'arm-pedestrian',at:p(135.7,-442.2)},panel:'right',frame:{yaw:15,pitch:40,shift:-2},
     state:'Waiting to turn left into the test centre\'s arm.'}}
 };
 
@@ -480,9 +480,9 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:133,z:-441,radius:10},{x:112,z:-451,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(76.6,-466.3)},frame:{yaw:0,pitch:22},state:'On Tolcarne Drive, the test centre\'s arm ahead on the left.'},
-        mouth:{pause:{kind:'stop',at:p(121.6,-446.4)},when:{actor:'arm-pedestrian',at:p(135,-439.5)},frame:{yaw:15,pitch:30},
+        mouth:{pause:{kind:'stop',at:p(121.6,-446.4)},when:{actor:'arm-pedestrian',at:p(135.7,-442.2)},frame:{yaw:15,pitch:30},
           state:'Waiting to turn left into the test centre\'s arm.'},
-        clear:{pause:{kind:'stop',at:p(121.6,-446.4)},when:{actor:'arm-pedestrian',at:p(133.2,-433.3)},frame:{yaw:15,pitch:30},
+        clear:{pause:{kind:'stop',at:p(121.6,-446.4)},when:{actor:'arm-pedestrian',at:p(132.8,-438.3)},frame:{yaw:15,pitch:30},
           state:'Still waiting to turn left.'}
       },
       stages:[

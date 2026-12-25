@@ -26,7 +26,7 @@ for(const written of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id
   let car={x:0,z:0,heading:0,speed:0,steerAngle:0};
   const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>car,actor:id=>actors.get(id),setSignal(){},say(){},freeze(){},paused(){},finished(){},signals:()=>stops,
     lightHead:at=>near(poles,near(stops.map(s=>s.lane),at,12)??at,14)},ringWays(P,path));
-  const fixed=[...F.tallThings(P,S.layout,S.signs),...F.lightsInTheWay(poles),...F.inTheWay([...S.kerb,...routeParking(r)].map(c=>({...c,height:1.5}))),...F.inTheWay(layoutCrowd(P,S.layout,S.signs).map(p=>({...personPose(p,20),halfWidth:.25,halfLength:.25,height:1.75})))];
+  const fixed=[...F.tallThings(P,S.layout,S.signs),...F.lightsInTheWay(poles),...F.inTheWay([...S.kerb,...routeParking(r)].map(c=>({...c,height:1.5}))),...F.inTheWay(layoutCrowd(P,S.layout,S.signs).map(p=>({...personPose(p,20),out:`person-${p.id}`,halfWidth:.25,halfLength:.25,height:1.75})))];
   r.challenges.forEach((c,ci)=>{for(const st of c.stages){
     const pl=c.place[st.id];runner.begin(ci);runner.stage=st.id;runner.only=null;
     const s=runner.s(pl.pause.at);car={...runner.poseAt(s),speed:pl.pause.kind==='moving'?6:0,steerAngle:0};runner.assist.placedAt(s);

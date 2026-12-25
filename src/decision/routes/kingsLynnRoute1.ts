@@ -67,7 +67,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'gayton-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(GAYTON_CAR)},
     {id:'elvington-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(ELVINGTON_CAR)},
     {id:'gayton-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-366.2,-1017.9],[-366,-1019.1],[-365.6,-1022],[-365.1,-1025.7],[-364.9,-1027.5]])},
-    {id:'tennyson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1029.2,-990.6],[-1030,-990.7],[-1033,-991],[-1034.7,-991.1],[-1036.5,-991.3]])},
+    {id:'tennyson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1029.2,-990.6],[-1030,-990.7],[-1033,-991],[-1034.7,-991.1],[-1036.5,-991.3],[-1037.4,-991.4]])},
     {id:'vancouver-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(VANCOUVER_CAR)},
     {id:'south-gates-car',name:'green car',colour:'#16a34a',speed:8,path:pts(SOUTH_GATES_CAR)}
   ],
@@ -399,7 +399,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'tennyson-lights',
       turn:'left',
-      title:'Pedestrian crossing at the lights, left turn',
+      title:'Someone crossing at the lights, left turn',
       where:'Gaywood Road at the Tennyson Avenue lights, left into Tennyson Avenue',
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-853.4,-1041.9),
@@ -410,8 +410,8 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1031,z:-991,radius:16},{x:-989,z:-1013,radius:18},{x:-1030,z:-1012,radius:18},{x:-923,z:-1036,radius:22},{x:-956,z:-1024,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-985.0,-1013.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Tennyson Avenue lights on Gaywood Road.'},
-        line:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.0,-990.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1036.5,-991.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.0,-990.7)},frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
+        clear:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1036.5,-991.3)},frame:{yaw:0,pitch:30},state:'Still at the lights. They have turned green.'}
       },
       stages:[
         {
@@ -428,7 +428,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'The lights at Tennyson Avenue were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red with someone stepping on to the crossing. Speeding up to get through would put them at risk.'}},
+              message:'The lights were red with someone stepping out to cross. Speeding up to get through would put them at risk.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
@@ -454,13 +454,13 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior','mirror-left'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
+              message:'Green means go only if the way is clear. Look both ways for anyone late across before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+              message:'The lights were green and the way was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across Tennyson Avenue.'
+          explain:'Look both ways, then go: the lights were green and the pedestrian was across Tennyson Avenue.'
         }
       ]
     },

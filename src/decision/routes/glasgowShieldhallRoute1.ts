@@ -31,7 +31,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'renfrew-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-406.0,-454.0)},when:{actor:'renfrew-car',at:p(-394.6,-480.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Bogmoor Road, at the edge of Renfrew Road.'}},
   'langlands-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(372.7,-494.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
-    state:'Approaching the lights on Renfrew Road. They are red.'}},
+    state:'Approaching the Langlands Drive lights. They are red.'}},
   'langlands-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(155.2,39.6)},when:{actor:'langlands-zebra-pedestrian',at:p(113.4,24)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Langlands Drive, the crossing just ahead.'}},
   'shieldhall-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-222.0,98.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
