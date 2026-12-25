@@ -7,6 +7,9 @@ import type {Vec2} from '../contracts';
 
 /** A road user's way counts as meeting the car's within this (metres, middle to middle). */
 const MEET=2;
+/** And within this, where the two never come within MEET of each other: side by side round a roundabout, or a bicycle going by
+ * the car at the kerb. Not one passing the other way on its own side of the road. */
+const MEET_WIDE=4;
 const STEP=1;
 
 /** Points every STEP metres along a path, from `from` metres to `to` metres. */
@@ -33,7 +36,16 @@ const going=(way:readonly Vec2[],i:number):Vec2=>{const k=Math.max(1,Math.min(i+
 export function metresToMeet(ahead:readonly Vec2[],path:readonly Vec2[],travelled:number):number|null{
   const own=samples(path,travelled,Infinity),near=(p:Vec2,q:Vec2)=>Math.hypot(q.x-p.x,q.z-p.z)<MEET;
   const first=own.findIndex(p=>ahead.some(q=>near(p,q)));
-  if(first<0)return null;
+  if(first<0){
+    // (One that has been within MEET is past.)
+    if(samples(path,0,travelled).some(p=>ahead.some(q=>near(p,q))))return null;
+    const beside=own.findIndex((p,i)=>ahead.some((q,k)=>{
+      if(Math.hypot(q.x-p.x,q.z-p.z)>=MEET_WIDE)return false;
+      const a=going(own,i),b=going(ahead,k);
+      return a.x*b.x+a.z*b.z>-.5*Math.hypot(a.x,a.z)*Math.hypot(b.x,b.z);
+    }));
+    return beside<0?null:beside*STEP;
+  }
   if(first===0){
     const a=going(own,0),b=going(ahead,ahead.findIndex(q=>near(own[0]!,q)));
     if(a.x*b.x+a.z*b.z<0){const at=ahead.find(q=>own.some(p=>near(p,q)))!;return own.findIndex(p=>near(p,at))*STEP}

@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {clipToSquare,convexPieces} from './polygons';
 import {layoutRoundabouts,type Island} from './roundaboutLayout';
-import {closedEnds,openMouths} from './roadEnds';
+import {closedEnds,stubEnds,openMouths} from './roadEnds';
 import {filledSlivers,kerbCorners,taperedKerbs,type KerbCorner} from './kerbCorners';
 import type {KerbTaper} from './kerbTapers';
 import {levelStrips,trafficIslands,type TrafficIsland} from './trafficIslands';
@@ -167,7 +167,7 @@ export class RoadGround{
     }
     // Mini-roundabouts are drawn as discs (buildWorld.ts): pavements stop at them.
     for(const j of location.junctions)this.lay(Array.from({length:48},(_,k)=>({x:j.position.x+Math.cos(k*Math.PI/24)*j.radius,z:j.position.z+Math.sin(k*Math.PI/24)*j.radius})));
-    const closed=new Map(closedEnds(location).map(e=>[e.end,e.road])),mouths=new Map(openMouths(location).map(e=>[e.end,e.road]));
+    const closed=new Map([...closedEnds(location),...stubEnds(location)].map(e=>[e.end,e.road])),mouths=new Map(openMouths(location).map(e=>[e.end,e.road]));
     for(const {at,arms:all} of nodes.values()){
       // A street closed off at its end: the tarmac, its kerb and the pavement go round in half a circle.
       const only=all.length===1?all[0]!:null;

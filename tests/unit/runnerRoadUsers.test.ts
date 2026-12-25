@@ -437,11 +437,13 @@ describe('road users a question is about',()=>{
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[at(150),at(-300)];
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
       challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'cyclist',at:at(-90)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(-60),delay:0}]}]};
-    let put=NaN;
-    const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{put=150-on}};
-    drive(route,line(at(0),at(-400),40),{cyclist},go.id,30);
-    expect(put,'metres north of the car, at -60 as it is set down').toBeGreaterThan(-60+39);
-    expect(put).toBeLessThan(-60+45);
+    let put=NaN,car=0,back=NaN;
+    const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{put=150-on;back=put-car}};
+    drive(route,line(at(0),at(-400),40),{cyclist},go.id,30,undefined,z=>{car=z});
+    expect(back,'metres behind the car as it is set down').toBeGreaterThan(39);
+    expect(back).toBeLessThan(45);
+    // (Nor as the car is still well short of the kerb: it drove off from the cyclist, and stood there 8 to 13 s for them on 85 routes.)
+    expect(put+90,'metres it has to come').toBeLessThan(55);
   });
 
   it('one whose way begins beside the car sets off once the car has driven on (Upton 2, Ford Road: 7 m from it)',()=>{
@@ -453,7 +455,7 @@ describe('road users a question is about',()=>{
     const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:()=>{off=car},startFrom:still};
     drive(route,line(at(0),at(-400),40),{cyclist},go.id,30,undefined,z=>{car=z});
     expect(off,'where the car is as it sets off').toBeLessThan(-53-39);
-    expect(off).toBeGreaterThan(-53-50);
+    expect(off,'before the car is at its stop').toBeGreaterThan(-190);
   });
 
   it('someone on foot stands on the pavement long before they set off, in nobody\'s way (they came from nowhere, 75 m ahead of the car)',()=>{
