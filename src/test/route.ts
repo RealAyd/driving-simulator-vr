@@ -74,7 +74,7 @@ const MIN_ONWARD=200;
 const RECENT=3;
 /** A junction this near the last one is one with it to the car (metres); and the two together may turn it no more than this
  * (radians, 150 degrees). */
-const ONE_AFTER=25,HAIRPIN=2.6;
+const ONE_AFTER=9,HAIRPIN=2.6;
 /** Driving a start leaves before the first junction (metres). */
 const START_ROOM=60;
 /** The line of a junction's lights is this far before it at most (metres). */

@@ -45,12 +45,12 @@ describe('the way of a mock test',()=>{
     }
   },60_000);
 });
-/** Legs under 25 m between two turns the same way that together are over 150 degrees. */
+/** Legs under 9 m between two turns the same way that together are over 150 degrees. */
 function hairpins(r:Route):string[]{
   const out:string[]=[],dir=(l:Route['legs'][number],at:number)=>{const d=pointAtAlong(l.road,at).direction;return Math.atan2(d.x*l.dir,-d.z*l.dir)},by=(a:number,b:number)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
   for(let i=1;i+1<r.legs.length;i++){
     const [a,b,c]=[r.legs[i-1]!,r.legs[i]!,r.legs[i+1]!];
-    if(Math.abs(b.to-b.from)>=25||r.steps.some(s=>s.kind==='roundabout'&&Math.hypot(s.at.x-pointAtAlong(b.road,b.from).x,s.at.z-pointAtAlong(b.road,b.from).z)<40))continue;
+    if(Math.abs(b.to-b.from)>=9||r.steps.some(s=>s.kind==='roundabout'&&Math.hypot(s.at.x-pointAtAlong(b.road,b.from).x,s.at.z-pointAtAlong(b.road,b.from).z)<40))continue;
     const t=by(dir(a,a.to),dir(b,b.from+b.dir*.1)),u=by(dir(b,b.to-b.dir*.1),dir(c,c.from+c.dir*.1));
     if(Math.sign(t)===Math.sign(u)&&Math.abs(t+u)>2.7)out.push(`${b.road.id} ${(t+u).toFixed(2)}`);
   }
