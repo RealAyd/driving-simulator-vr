@@ -45,6 +45,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `node tools/centres/stops.mjs <ids>`: where the car stands for each question, and how far behind its line. A route only says
    roughly where: `src/decision/stopLines.ts` puts the front of the car half a metre behind the line, or level with the side
    road it waits to turn right into. `STOPS=all PART=1/4 … stopLines.test.ts` checks every route.
+   `node tools/centres/buses.mjs [ids] [--places 54] [--seconds 600] [--part 1/3] [--where]`: how long the traffic's buses are
+   over a kerb, or in something solid, at a question of each route.
    `node tools/centres/standing.mjs <scenes|all> --list`: odd things standing about (garden fence on paving, water up to a
    pavement or a wall, paths over paving, thin towers of flats).
 
