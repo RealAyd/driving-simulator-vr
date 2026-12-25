@@ -48,6 +48,7 @@ All 411 routes, 6,577 questions, each on a phone held upright and on its side, w
 
 - **A lamp post, pole, tree or arm within 2.4 m of the camera** is left out, whatever it hides (Swindon 2, question 8). The posts still counted as cut open are sign posts and traffic lights, which are kept; most are below the picture.
 - **The back of a traffic light** within 6 m of the camera, or over 2% of the picture, is left out with its pole (`signalLights.ts` `leaveOut`): only where the lamps of no head on the pole can be read from there (from behind, or from nearly above: Brentwood 1, question 11), never the one asked about.
+- **The same light wherever it stands over the car** or the one asked about, however far from the camera; and what covers the car is looked for every quarter of a metre round it (Knaresborough 2, `york-road-lights`: a light's back over the boot, between two places looked at a metre apart). 17 more pictures have something left out for it; every camera is the same.
 - **The GIVE WAY or STOP sign the car waits at** is to be seen past other signs (Swindon 2, question 5).
 - **What covers the learner's car** is looked for to its very corners: a name plate over the back bumper went unnoticed (Morden 2 `hillcross-emerge`).
 - **On the way to a question's picture and back** the camera stays this side of a wall (`roomBehind.ts` `way`). Worked out for 1,660 such moves on every eighth route: 453 frames with a wall between before, 114 now, about two at a time in the 49 moves that still have any.
