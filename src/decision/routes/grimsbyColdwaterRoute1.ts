@@ -47,7 +47,7 @@ export const GRIMSBY_COLDWATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Grimsby Coldwater, Moody Lane and Gilbey Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-177.13,z:-482.59,headingDeg:192.95},
   through:pts([[-577.0,-549.0],[-608.0,-727.0],[-129.0,-752.0],[381.0,-625.0],[524.0,-398.0],[227.0,-259.0],[-95.0,-424.0],[-180.0,-475.0]]),
-  shifts:[{from:p(-252.4,-787.7),to:p(-228.3,-781.0),left:.5},{from:p(652.5,-533.4),to:p(643.6,-527.2),left:-0.6}],
+  shifts:[{from:p(-252.4,-787.7),to:p(-228.3,-781.0),left:.5},{from:p(652.5,-533.4),to:p(643.6,-527.2),left:-1.1}],
   actors:[
     {id:'estate-road-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ESTATE_ROAD_PEDESTRIAN)},
     {id:'woad-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(WOAD_CAR)},
