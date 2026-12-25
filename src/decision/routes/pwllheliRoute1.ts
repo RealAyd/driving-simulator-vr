@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'yr-ala-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(256.5,-804.6)},when:{actor:'yr-ala-left-car',at:p(286.4,-810.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Ffordd Caerdydd, at the edge of Yr Ala.'}},
-  'bro-llwyn-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-160.4,-716.1)},when:{actor:'bro-llwyn-right-car',at:p(-123.7,-728.9)},frame:{yaw:-10,pitch:40,shift:-4},
+  'bro-llwyn-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-160.8,-717.1)},when:{actor:'bro-llwyn-right-car',at:p(-123.7,-728.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Bro Llwyn.'}},
   'yr-ala-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(257.5,-814.9)},lights:'red',when:{actor:'yr-ala-crossing-pedestrian',at:p(294.9,-815.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Yr Ala, the crossing just ahead.'}},
@@ -306,9 +306,9 @@ export const PWLLHELI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-160,z:-716,radius:14},{x:-124,z:-729,radius:22},{x:-240,z:-683,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-198.2,-701.4)},frame:{yaw:0,pitch:20},state:'On Yr Ala.'},
-        centre:{pause:{kind:'stop',at:p(-160.4,-716.1)},when:{actor:'bro-llwyn-right-car',at:p(-123.7,-728.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-160.8,-717.1)},when:{actor:'bro-llwyn-right-car',at:p(-123.7,-728.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Bro Llwyn.'},
-        clear:{pause:{kind:'stop',at:p(-160.4,-716.1)},when:{actor:'bro-llwyn-right-car',at:p(-194.0,-699.3)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-160.8,-717.1)},when:{actor:'bro-llwyn-right-car',at:p(-194.0,-699.3)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

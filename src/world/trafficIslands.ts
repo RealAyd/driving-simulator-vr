@@ -2,6 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,pavementWidthAt,pointAtAlong,reservationAt,roadHalfWidth} from './roadGeometry';
 import {placeOf} from './kerbCorners';
 import {ringIslands} from './roundaboutIslands';
+import {roundaboutRings} from './roundabouts';
 import {rounds,type Way} from './slivers';
 import {triangulate} from './polygons';
 
@@ -116,7 +117,10 @@ function grounds(location:Location):readonly Ground[]{
   if(k?.count===location.roads.length)return k.all;
   const all:Ground[]=[];
   known.set(location.roads,{count:location.roads.length,all});
-  for(const {line,ways,length,ring} of rounds([...location.roads,...edges(location.roads)],ROUND,PIECES)){
+  const round=new Set(roundaboutRings(location).flatMap(g=>[...g.roads]));
+  for(const {line,ways,length,ring,middle} of rounds([...location.roads,...edges(location.roads)],ROUND,PIECES)){
+    // (The middle of a crossroads of two dual carriageways is road: slivers.ts.)
+    if(middle&&!ways.some(w=>round.has(w.road)))continue;
     // (No side road that only goes in and comes out.)
     if(new Set(ways.map(w=>w.start)).size<ways.length)continue;
     const x0=Math.min(...line.map(p=>p.x)),x1=Math.max(...line.map(p=>p.x)),z0=Math.min(...line.map(p=>p.z)),z1=Math.max(...line.map(p=>p.z));

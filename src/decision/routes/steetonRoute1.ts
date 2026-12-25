@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Station Road. They are red.'}},
   'thornhill-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-357.6,199.5)},when:{actor:'thornhill-turn-car',at:p(-395.9,189.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Thornhill Road.'}},
-  'clough-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-65.4,173.4)},when:{actor:'clough-left-car',at:p(-92.4,181.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'clough-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-62.5,173)},when:{actor:'clough-left-car',at:p(-92.4,181.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Clough Avenue, at the edge of Skipton Road.'}},
   'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(183.9,208.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Skipton Road. They are red.'}}
@@ -410,8 +410,8 @@ export const STEETON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-65,z:173,radius:18},{x:-92,z:182,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-66.4,155.4)},frame:{yaw:0,pitch:22},state:'On Clough Avenue, Skipton Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-65.4,173.4)},when:{actor:'clough-left-car',at:p(-92.4,181.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-65.4,173.4)},when:{actor:'clough-left-car',at:p(-35.3,180.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-62.5,173)},when:{actor:'clough-left-car',at:p(-92.4,181.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-62.5,173)},when:{actor:'clough-left-car',at:p(-35.3,180.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

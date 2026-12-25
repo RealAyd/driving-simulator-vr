@@ -478,7 +478,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(141.4,-90.6)},when:{actor:'king-pedestrian',at:p(123.6,-53.7)},frame:{yaw:0,pitch:28},
           state:'On King Street.'},
-        held:{pause:{kind:'stop',at:p(129.4,-69.7)},when:{actor:'king-pedestrian',at:p(119.5,-55.7)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(130.9,-69)},when:{actor:'king-pedestrian',at:p(119.5,-55.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

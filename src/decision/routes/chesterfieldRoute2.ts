@@ -30,7 +30,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'holywell-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(467.4,379.2)},frame:{yaw:-30,pitch:44,shift:-4},
+  'holywell-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(467.4,379.2)},frame:{yaw:-30,pitch:44,shift:-4},
     state:'At the give way line of the Holywell Cross mini-roundabout.'}},
   'saltergate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,567.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Saltergate. The lights are red.'}},
@@ -143,8 +143,8 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:481,z:385,radius:28},{x:455,z:370,radius:26},{x:498,z:408,radius:20},{x:515,z:428,radius:18},{x:530,z:455,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(484.5,346.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
-        line:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(473.48,381.11)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(485.8,368.3)},when:{actor:'newbold-car',at:p(494.9,401.4)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(473.48,381.11)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(486.8,368.2)},when:{actor:'newbold-car',at:p(494.9,401.4)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

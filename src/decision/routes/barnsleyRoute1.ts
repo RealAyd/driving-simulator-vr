@@ -415,9 +415,9 @@ export const BARNSLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-411.8,-416.6),
       quiet:[{x:-428,z:-453,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-441.5,-491.7)},when:{actor:'intake-pedestrian',at:p(-425.8,-454.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-443.1,-491.2)},when:{actor:'intake-pedestrian',at:p(-425.8,-454.1)},frame:{yaw:0,pitch:28},
           state:'On Intake Lane.'},
-        held:{pause:{kind:'stop',at:p(-435.1,-468.6)},when:{actor:'intake-pedestrian',at:p(-430.8,-451.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-434,-469.1)},when:{actor:'intake-pedestrian',at:p(-430.8,-451.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

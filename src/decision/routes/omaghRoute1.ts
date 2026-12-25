@@ -130,7 +130,7 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(30.3,167.1)},when:{actor:'gortrush-pedestrian',at:p(59.0,207.3)},frame:{yaw:0,pitch:28},
           state:'On Gortrush Industrial Estate.'},
-        held:{pause:{kind:'stop',at:p(48.9,195.2)},when:{actor:'gortrush-pedestrian',at:p(52.9,210.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(50.3,194.2)},when:{actor:'gortrush-pedestrian',at:p(52.9,210.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
