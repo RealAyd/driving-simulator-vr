@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'east-meadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(31.5,-331.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(79.4,-343.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On East Meadway. The crossing\'s lights are red.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
-  'cooks-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(707.5,-496.2)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:40,shift:-4},
+  'cooks-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(707,-497.5)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Tile Cross Road. The lights are green.'}},
   // (At the line: the houses on the corner hide St Giles Road to the right until there.)
   'shirestone-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(264.7,-14.9)},when:{actor:'st-giles-car',at:p(232.7,-25.4)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -305,9 +305,9 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:712,z:-497,radius:24},{x:750,z:-530,radius:24},{x:718,z:-465,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(649.4,-485.4)},frame:{yaw:0,pitch:20},state:'Approaching the Cooks Lane lights on green.'},
-        centre:{pause:{kind:'stop',at:p(707.5,-496.2)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(707,-497.5)},when:{actor:'oncoming-car',at:p(737.9,-519.4)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(707.5,-496.2)},when:{actor:'oncoming-car',at:p(694,-489.8)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(707,-497.5)},when:{actor:'oncoming-car',at:p(694,-489.8)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction.'}
       },
       stages:[
