@@ -90,7 +90,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   let runner!:DecisionRunner;
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
   const background=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
-    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],learnerWay:()=>runner?.way()??null,oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),
+    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],named:()=>runner?.named()??[],learnerWay:()=>runner?.way()??null,oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),
     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>a.def.body==='pedestrian'||!a.started?[]:a.pathAhead(Math.max(10,a.speed*5))}))}):null;
@@ -112,7 +112,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     const at=samples(x.path,0,Infinity).reduce((best,q,i)=>{const d=far(q);return d<best.d?{d,i}:best},{d:Infinity,i:0}).i;
     return {off:Math.min(far(x.pose.position),Math.abs(at-x.travelled)),left:at-x.travelled,meets:metresToMeet(samples(path,s,s+20),x.path,x.travelled),speed:x.def.speed};
   };
-  const pauses:Array<{user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[]}>=[];
+  const pauses:Array<{user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
+    /** Everyone on the move or about then: the route's own that have set off, and the traffic within 130 m. */
+    own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number}>}>=[];
   const said:string[]=[],signals:string[]=[];
   let pending:PausedAt|null=null;
   runner=new DecisionRunner(route,path,LEARNER_CAR,{
@@ -143,7 +145,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         // (Within 45 m: what is in the picture; one far up the road is not.)
         return dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&p.challenge.quiet.some(q=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius);
       });
-      pauses.push({user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
+      pauses.push({own:[...actors.values()].filter(a=>a.started&&a.present).map(a=>({id:a.id,x:a.pose.position.x,z:a.pose.position.z,speed:a.speed,travelled:a.travelled})),
+        traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
+        user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
         quiet:inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`)});
     },

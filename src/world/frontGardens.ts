@@ -5,6 +5,7 @@ import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,parkedSize} from '../assets
 import type {BoundaryKind,StreetLayout} from './streetscape';
 import type {TownBuilding,TownWall} from './townscape';
 import {withGateways,type InTheWay} from './routeWays';
+import {boxesMeet,standsOn} from './parkedCars';
 
 /**
  * What stands between a mapped home and the pavement: a path to each front door, a drive where there is room (most
@@ -17,7 +18,7 @@ export const THICKNESS={wall:.22,hedge:.6,fence:.06} as const;
 const SHALLOW=1.1,DEEP=16;
 const DRIVE_WIDTH=2.7,DRIVE_DEPTH=4.9,PATH=.5;
 /** From here on a drive is looked at for what is built on it: nearer, there is the house's own wall (metres). */
-const AT_WALL=.3;
+const AT_WALL=.3,AT_PAVEMENT=.7;
 /** Drives with a car on them (of 100), and the room left behind it, short of the pavement (metres). */
 const CARS=62,CAR_ROOM=.3;
 
@@ -39,6 +40,9 @@ function parkOn(id:string,s:number,deep:number,at:(s:number,off:number)=>Vec2,ou
   const model=models[roll('model')%models.length]!,size=parkedSize(CAR_MODELS[model]),spare=deep-CAR_ROOM*2-size.length;
   const c=at(s,CAR_ROOM+size.length/2+Math.min(spare,3)*(roll('where')%100)/100),heading=headingFromDirection(roll('way')%5?{x:-out.x,z:-out.z}:out);
   if([-.5,0,.5].some(k=>inWay({x:c.x+out.x*k*size.length,z:c.z+out.z*k*size.length},1.3,1.9)))return;
+  // (Nor on the car of the drive next to it, where two homes stand at an angle. Wallasey 1.)
+  const box=standsOn({model,x:c.x,z:c.z,heading});
+  if(layout.cars.some(o=>Math.hypot(o.x-c.x,o.z-c.z)<7&&boxesMeet(standsOn(o),box)))return;
   layout.cars.push({id:`drive-car-${id}`,model,colour:PARKED_CAR_COLOURS[roll('colour')%PARKED_CAR_COLOURS.length]!,x:c.x,z:c.z,heading,y});
   layout.colliders.push({id:`drive-car-${id}`,kind:'parked-vehicle',position:c,headingDeg:heading*180/Math.PI,size:{width:size.width,depth:size.length,height:size.height},occludes:true,shape:'box'});
 }
@@ -102,10 +106,11 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
       for(let d=AT_WALL;d<end;d++)if(inBuilding(at(s,d),0))return true;
       return false;
     });
-    // (A home on a corner, looking across the side road at the road it fronts: no path or drive of its is laid over the side road.)
+    // (A home on a corner, looking across the side road at the road it fronts: no path or drive of its is laid over the side road, nor
+    // over its pavement, a square or a yard: a slab of another colour there.)
     const overRoad=(s0:number,s1:number)=>[s0,s1].some(s=>{
       const end=edge(s);
-      for(let d=AT_WALL;d<end;d+=.5){const p=at(s,d);if(surfaceAt(location,p.x,p.z)?.kind==='carriageway')return true}
+      for(let d=AT_WALL;d<end;d+=.5){const p=at(s,d),on=surfaceAt(location,p.x,p.z)?.kind;if(on==='carriageway'||d<end-AT_PAVEMENT&&(on||hard(p)))return true}
       return false;
     });
     const y=t.y+.008,style=styleOf(road,t),units=homeUnits(t,len),gaps:Array<[number,number]>=[];

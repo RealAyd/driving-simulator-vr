@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,HARALD_INTO_CAR,HARALD_RIGHT_CAR,LOCHSIDE_CROSSING_PEDESTRIAN,NORTH_ROUNDABOUT_CAR,SOUTH_CROSSING_PEDESTRIAN,SOUTH_ROUNDABOUT_CAR} from './lerwickRoute1Paths';
 
 /**
- * Lerwick, South Road and Clickimin Loch: eight challenges on a loop from the test centre on King Harald Street: right on to Scalloway Road, a signal crossing on South Road, the third exit at the South Road roundabout, pulling up and moving off on South Lochside, a signal crossing on North Lochside, the second exit at the North Loch Drive roundabout, and right from North Road into King Harald Street across oncoming traffic. Chosen from the map and the published evidence (content/packs/lerwick/ROUTES.md). Scene lerwick-route-1
+ * Lerwick, South Road and Clickimin Loch: eight challenges on a loop from the test centre on King Harald Street: right on to Scalloway Road, a signal crossing on South Road, the third exit at the South Road roundabout, pulling up and moving off on South Lochside, a signal crossing on North Lochside, the third exit at the North Loch Drive roundabout, and right from North Road into King Harald Street across oncoming traffic. Chosen from the map and the published evidence (content/packs/lerwick/ROUTES.md). Scene lerwick-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -424,9 +424,9 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'north-roundabout',
-      title:'Roundabout, ahead (second exit)',
+      title:'Roundabout, ahead (third exit)',
       where:'North Lochside at the North Loch Drive roundabout, ahead on to North Lochside',
-      instruction:'At the roundabout, take the second exit, please.',
+      instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-672.2,-484.4),
       starts:[{actor:'north-roundabout-car',at:p(-672.2,-484.4),delay:0}],
       endAt:p(-637.4,-623.1),
