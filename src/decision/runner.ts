@@ -112,7 +112,7 @@ const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
 const FULL_LOCK=3;
 /** The second road user waited for at a line comes this long after the first (seconds): time for that one to have gone by. */
 const AFTER_FIRST=5;
-/** A road user started nearer (startNearer): due at its point this long after the car's estimated arrival (pacing
+/** A road user started nearer (setDownAt): due at its point this long after the car's estimated arrival (pacing
  * holds it back if early), and never started nearer than START_LEAD_S of its travel, at most START_LEAD_M metres; the
  * car, more than START_FAR metres off, taken to come at about its cruising speed; no background traffic within
  * NEARER_CLEAR metres of where it is set down. */
@@ -185,6 +185,8 @@ const WAIT_GIVE_UP=8;
 /** Everyday traffic this near the way of the road user a question waits for (metres) is on it, up to this far past its point
  * (metres); looked for once in this many steps. */
 const WAY_BESIDE=2.6,WAY_PAST=6,WAY_EVERY=15;
+/** This near a circle kept clear (metres), it waits short of it. */
+const KEPT_SHORT=20;
 /** Behind the learner's car, traffic this near is seen in its mirrors (metres). */
 const IN_MIRROR=60;
 /** Ahead of it, this near (metres). */
@@ -441,6 +443,8 @@ export class DecisionRunner{
     return s;
   }
   /** Path metres where practising challenge `only` starts. */
+  /** Where the examiner gives a challenge's direction (path metres). */
+  private sayS(c:ChallengeDef):number{return this.s(c.instructAt)-(c.sayEarlier??0)}
   private startS(only:number):number{return this.standAtS(Math.max(0,this.s(this.route.challenges[only]!.instructAt)-30))}
 
   /** From the start (the whole test), or practising one challenge, or (staging, for the admins) the whole test from
@@ -757,7 +761,7 @@ export class DecisionRunner{
   private clearWay():void{
     if(this.wayAge++%WAY_EVERY)return;
     const c=this.ending||this.released?undefined:this.route.challenges[this.challenge],next=this.route.challenges[this.challenge+(c?1:0)];
-    const car=this.scene.car(),places=[c?.place[this.stage],...(c?c.stages.slice(c.stages.findIndex(x=>x.id===this.stage)+1).map(x=>c.place[x.id]):[]),next&&this.inHand().includes(next)?next.place[next.stages[0]!.id]:undefined];
+    const zones=this.inHand().flatMap(h=>h.quiet),car=this.scene.car(),places=[c?.place[this.stage],...(c?c.stages.slice(c.stages.findIndex(x=>x.id===this.stage)+1).map(x=>c.place[x.id]):[]),next&&this.inHand().includes(next)?next.place[next.stages[0]!.id]:undefined];
     for(const place of places){
       const id=place?.when?.actor,x=id?this.scene.actor(id):undefined,def=this.route.actors.find(a=>a.id===id);
       if(!place||!x?.started||x.present===false||!def||def.kind==='pedestrian')continue;
@@ -768,6 +772,10 @@ export class DecisionRunner{
         if(!samples(x.path,x.travelled+3,to).some(p=>Math.hypot(p.x-q.x,p.z-q.z)<WAY_BESIDE))continue;
         // (In a mirror, a little way behind the car: later, once it is not. Nobody sees one go.)
         if(this.inMirror(q))continue;
+        // (Nor one in sight coming to a circle kept clear: waved on, it went in, and was there at the question. Chertsey 2, the Knoll
+        // Road roundabout.)
+        const edge=Math.min(...zones.map(z=>Math.hypot(q.x-z.x,q.z-z.z)-z.radius));
+        if(edge>0&&edge<KEPT_SHORT&&Math.hypot(q.x-car.x,q.z-car.z)<this.sight(q))continue;
         this.sentOff.add(q.id);this.scene.retire?.(q.id);
       }
     }
@@ -874,7 +882,7 @@ export class DecisionRunner{
     }
     const c=this.route.challenges[this.challenge];
     if(!c){this.ending=true;return}
-    if(this.said<this.challenge&&s>=this.s(c.instructAt)){this.said=this.challenge;this.scene.say(c.instruction)}
+    if(this.said<this.challenge&&s>=this.sayS(c)){this.said=this.challenge;this.scene.say(c.instruction)}
     // Road users set going: the challenge's, and those of the next one in hand (already on their way while this one
     // finishes, where junctions come close together).
     for(const ch of new Set([c,...this.inHand()]))for(const st of ch.starts){
@@ -910,7 +918,7 @@ export class DecisionRunner{
         }
         this.challenge++;this.released=false;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
         // (A long way to the next one: said so, rather than the drive just carrying on.)
-        if(this.s(this.route.challenges[this.challenge]!.instructAt)-s>ANNOUNCE_AFTER)this.scene.say(TO_NEXT);
+        if(this.sayS(this.route.challenges[this.challenge]!)-s>ANNOUNCE_AFTER)this.scene.say(TO_NEXT);
       }
       return;
     }
@@ -1158,8 +1166,12 @@ export class DecisionRunner{
       if(x?.started&&def)due=Math.max(due,(this.mark(place)-x.travelled)/def.speed);
     }
     const soon=at===null?Infinity:at-s;
-    for(let d=0;d<=Math.max(WAYS_AHEAD,Number.isFinite(soon)?soon+WAYS_PAST:0)&&s+d<=this.assist.length;d+=WAYS_STEP){
+    // (Further on, through the circles of all in hand: one let into a roundabout before the car's way round it was known met it
+    // there after all, stood in the picture. East Kilbride 1, Markethill.)
+    const near=Math.max(WAYS_AHEAD,Number.isFinite(soon)?soon+WAYS_PAST:0),hand=this.ending?[]:this.inHand(),zones=hand.flatMap(h=>h.quiet),to=Math.max(near,...hand.map(h=>this.s(h.endAt)-s));
+    for(let d=0;d<=to&&s+d<=this.assist.length;d+=WAYS_STEP){
       const p=this.assist.pointAt(s+d);
+      if(d>near&&!zones.some(z=>Math.hypot(p.x-z.x,p.z-z.z)<z.radius))continue;
       out.push({x:p.x,z:p.z,t:d<=soon?d/CRUISE:Math.max(due,d/CRUISE)});
     }
     const seen=new Set<string>();

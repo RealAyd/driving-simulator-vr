@@ -63,7 +63,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:-154,z:-490,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(-134.7,-506.2)},frame:{yaw:-15,pitch:28},state:'On Burnt Ash Lane.'},
-        stopped:{pause:{kind:'stop',at:p(-153.4,-489.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(-152.4,-488.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -118,9 +118,9 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quietUntil:p(-181.9,-420.2),
       quiet:[{x:-154,z:-490,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-153.4,-489.6)},when:{actor:'cyclist',at:p(-138.1,-506.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-152.4,-488.6)},when:{actor:'cyclist',at:p(-138.1,-506.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-153.4,-489.6)},when:{actor:'cyclist',at:p(-168.7,-458.8)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-152.4,-488.6)},when:{actor:'cyclist',at:p(-168.7,-458.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

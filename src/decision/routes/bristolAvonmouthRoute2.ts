@@ -294,7 +294,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // The pull-up, and the stretch of Saint Andrews Road behind it.
       quiet:[{x:-607,z:-131,radius:34},{x:-598,z:-175,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-601.1,-160.2)},frame:{yaw:-15,pitch:28},state:'On Saint Andrews Road, south of the Kings Weston Lane lights.'},
+        approach:{pause:{kind:'moving',at:p(-601.1,-160.2)},frame:{yaw:-15,pitch:28},state:'On Saint Andrews Road.'},
         stopped:{pause:{kind:'stop',at:p(-607.4,-130.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
