@@ -20,6 +20,8 @@ if(!existsSync(join(app,'node_modules')))symlinkSync(join(ROOT,'node_modules'),j
 const commit=execFileSync('git',['-C',app,'log','-1','--format=%h %s'],{encoding:'utf8'}).trim();
 if(!existsSync(join(app,'dist-sim/index.html'))){
   say(`building ${commit}`);
+  // (Sets a helper of tools/centres/sets/run.mjs has just made are not in the app's files yet.)
+  if(existsSync(join(app,'content/sets/made'))&&run('node',['tools/centres/sets/gather.mjs','--quick'])){console.error('the new sets could not be put in');process.exit(1)}
   if(run('npx',['vite','build','--config','sim/vite.config.ts','--logLevel','error'],{env:{...process.env,VITE_HELD_SETS:'1'}})){rmSync(join(app,'dist-sim'),{recursive:true,force:true});console.error('the build failed');process.exit(1)}
 }
 

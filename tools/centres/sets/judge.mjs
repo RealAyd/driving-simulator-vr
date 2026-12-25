@@ -1,5 +1,6 @@
 // What is wrong with a set, found the way the checks find it but in one process: first against the map (seconds), then
 // by driving it. Each fault names its scenario where it can, so the builder can take that one out and put in another.
+import {createHash} from 'node:crypto';
 import {cumOf,at,dist,project} from '../draft/lib.mjs';
 import {wordChecks,mouthsOf,appOf} from '../word_checks.mjs';
 import {pullUpProblems} from '../pullUpPlace.mjs';
@@ -33,7 +34,7 @@ export async function onTheMap(K,route){
   for(const f of wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,path)))out.push(fault(f.challenge,`words ${f.kind}`,f.text));
   for(const c of route.challenges){
     for(const p of pullUpProblems(place,c,path))out.push(fault(c.id,'pull-up',p));
-    for(const st of c.stages)if(K.plainGreen(c,st.id))out.push(fault(c.id,'plain green',`${st.id}: nothing is asked at lights that have turned green with nobody there`));
+    for(const [i,st] of c.stages.entries())if(i&&K.plainGreen(c,st.id)&&!c.place[st.id].when)out.push(fault(c.id,'plain green',`${st.id}: nothing is asked at lights that have turned green with nobody there`));
     const history=new Map();
     for(const st of c.stages){for(const seq of st.accepted){const bad=K.assessStage(c,st.id,seq,history).faults;if(bad.length)out.push(fault(c.id,'marking',`${st.id}: ${seq.join(' ')}: ${bad[0].title}`))}history.set(st.id,st.accepted[0])}
   }
@@ -107,9 +108,14 @@ async function unseen(K,route,run){
   return out;
 }
 
+/** What a set asks, whatever its number: its drives stand for it as long as this is the same. */
+export const mark=set=>createHash('sha256').update(JSON.stringify({...set,id:''})).digest('hex').slice(0,16);
+/** The three drives with everyday traffic (tests/unit/decisionDrive.centre.test.ts has the same three, and the same rules). */
+export const TRAFFIC=['14','skip','4'];
+
 /** The set driven: `how`: plain, 4 or 14 (traffic patterns), skip, or alone (each scenario by itself). */
 export async function driven(K,route,how){
-  const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=K.withPassedTraffic(K.withStops(place,route,path),()=>1,path);
+  const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=await D.asDriven(route);
   if(how==='alone'){
     const out=[];
     for(let i=1;i<as.challenges.length;i++){

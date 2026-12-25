@@ -3,8 +3,8 @@
 //
 //   node tools/centres/sets/build.mjs <centre> [--to 10] [--only 5,7] [--ways 90] [--seed 1] [--out <dir>] [--ban <file>] [--traffic]
 //
-// --traffic: driven with everyday traffic too (three drives, some minutes a try): for a set the full checks found fault with
-// there. Writes <dir>/<centre>-<n>.json (the form of content/sets) and <dir>/<centre>.log.json (what was tried, and why each
+// --traffic: driven with everyday traffic too (three drives, about 14 minutes for a set that passes): kept with the set (drives), so
+// that check.mjs --drives need not drive it again. Writes <dir>/<centre>-<n>.json (the form of content/sets) and <dir>/<centre>.log.json (what was tried, and why each
 // try failed). The full checks come after (check.mjs). See README.md here.
 import fs from 'node:fs';
 import {dist} from '../draft/lib.mjs';
@@ -12,7 +12,7 @@ import {setEngine,ready,survey,clearWays} from './engine.mjs';
 import {loops} from './loops.mjs';
 import {choose,family,spots,TWO} from './choose.mjs';
 import {writeSet,titleOf,pretty} from './write.mjs';
-import {judgeKit,onTheMap,lines,driven} from './judge.mjs';
+import {judgeKit,onTheMap,lines,driven,mark,TRAFFIC as DRIVES} from './judge.mjs';
 import {num} from './centre.mjs';
 import {cornerOf,alongShift} from './ways.mjs';
 
@@ -23,7 +23,7 @@ const E=await setEngine(),K=await judgeKit(E);let C=await ready(E,key);
 fs.mkdirSync(OUT,{recursive:true});
 
 // What the centre's sets have already: neither the same scenarios, nor the same mix again.
-const FAMILY=[[/pulling up/i,'pull'],[/moving off/i,null],[/mini-roundabout/i,'mini'],[/roundabout/i,'ring'],[/lights/i,'lights'],[/zebra/i,'zebra'],[/pedestrian crossing/i,'crossing'],[/stepping/i,'walker'],[/meeting/i,'meeting'],[/crossing the side|into a side road/i,'side-walker'],[/right turn|turning right|turn right|right into/i,'right'],[/left/i,'emerge-left']];
+const FAMILY=[[/pulling up/i,'pull'],[/moving off/i,null],[/mini-roundabout/i,'mini'],[/roundabout/i,'ring'],[/lights/i,'lights'],[/zebra/i,'zebra'],[/pedestrian crossing/i,'crossing'],[/stepping/i,'walker'],[/meeting/i,'meeting'],[/stopped bus/i,'bus'],[/crossing the side|into a side road/i,'side-walker'],[/right turn|turning right|turn right|right into/i,'right'],[/left/i,'emerge-left']];
 const familyOf=c=>/emerging|leaving/i.test(c.title)?`emerge-${c.turn}`:FAMILY.find(([re])=>re.test(c.title))?.[1]??null;
 const had={},there=[],taken=new Set(C.sets.map(r=>r.title));
 const count=(f,n=1)=>{if(f)had[f]=(had[f]??0)+n};
@@ -104,7 +104,7 @@ for(const n of wanted){
       if(!faults.length)faults=lines(K,route,m);
       if(!faults.length)faults=await driven(K,route,'plain');
       if(!faults.length)faults=await driven(K,route,'alone');
-      if(TRAFFIC)for(const how of ['14','skip','4'])if(!faults.length)faults=await driven(K,route,how);
+      if(TRAFFIC)for(const how of DRIVES)if(!faults.length)faults=await driven(K,route,how);
     }catch(e){faults=[{challenge:null,check:'made',text:String(e.message).slice(0,200)}]}
     if(!faults.length){good={set,chosen,W,v,size:best.size,title};break}
     fs.mkdirSync(`${OUT}/failed`,{recursive:true});fs.writeFileSync(`${OUT}/failed/${id}-try${t+1}.json`,pretty(set));
@@ -141,7 +141,7 @@ for(const n of wanted){
   const secs=Math.round((Date.now()-start)/1000);
   if(!good){const why=limits(apart);say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s; ways with room ${JSON.stringify(why)}`);log.sets.push({id,made:false,why,tries,secs});continue}
   const {set,chosen,W,title}=good;standsOf(set);taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o));see(spots(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
-  fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,title,keys:chosen.map(o=>o.key),families:chosen.map(family),spots:chosen.flatMap(spots),roads,ids:set.challenges.map(c=>c.id),known:chosen.filter(o=>o.known).length}));
+  fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,...(TRAFFIC?{drives:mark(set)}:{}),title,keys:chosen.map(o=>o.key),families:chosen.map(family),spots:chosen.flatMap(spots),roads,of:Object.fromEntries(set.challenges.map((c,i)=>[c.id,chosen.flatMap(o=>o.also?[o.key,o.key]:[o.key])[i]])),size:good.size,known:chosen.filter(o=>o.known).length}));
   say(`${id} MADE: ${title}, ${good.size} scenarios, ${(W.length/1000).toFixed(1)} km, ${Math.round(W.round.share*100)}% known, ${chosen.filter(o=>o.known).length} at known junctions; ${chosen.map(o=>o.kind).join(', ')}; ${tries.length} failed tries, ${secs} s`);
   log.sets.push({id,made:true,...(apartBy===CLOSER?{closer:CLOSER}:{}),size:good.size,length:Math.round(W.length),share:+W.round.share.toFixed(2),kinds:chosen.map(o=>o.kind),tries,secs});
 }

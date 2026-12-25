@@ -251,14 +251,16 @@ export function offers(E,C,W,X){
       if(mine<2.4||wc.at(-1)-mine<2.6||place.roads.some(r=>r!==own&&[walk[0],walk.at(-1)].some(p=>onRoad(r,p,.2)))){why(tag,'nowhere to cross');continue}
       const spot=d=>{const q=at(walk,wc,d);return {x:q.x,z:q.z}},reach=Math.max(1.9,mine-.6),wait=reach/1.3,from=stop-1.1-Math.min(4,Math.max(0,wait-5))**2;
       if(from<ask+1||wait>9.4){why(tag,'too wide a road to be crossed');continue}
-      const actor=`${id}-pedestrian`,where_=pt(W.at(stop)),kind=`lights-${dir??'ahead'}`;
-      add({id,kind,key:`lights|${Math.round(G.x/12)},${Math.round(G.z/12)}|${Math.round(st.heading/30)}|${dir??'ahead'}`,said,stops:[ask,stop],end,goes:dir,turnAt:m?.s,
-        challenge:{id,...(dir?{turn:dir}:{}),title:`Traffic lights, ${dir?`${dir} turn`:'ahead'}`,where:dir?`${cap(the(A))}, ${dir} at the lights on to ${the(B)}`:`${cap(the(A))}, the lights at ${the(other)}`,
+      const actor=`${id}-pedestrian`,where_=pt(W.at(stop)),across=pt(spot(wc.at(-1)-.4)),shot=dir==='left'?{panel:'right'}:{};
+      // (Turning: to stop at the red, then to wait on green. Going ahead: only that they are still on the way over.)
+      add({id,kind:`lights-${dir??'ahead'}`,key:`lights|${Math.round(G.x/12)},${Math.round(G.z/12)}|${Math.round(st.heading/30)}|${dir??'ahead'}`,said,stops:dir?[ask,stop]:[stop],end,goes:dir,turnAt:m?.s,
+        challenge:{id,...(dir?{turn:dir}:{}),title:dir==='left'?'Traffic lights, turn left':dir?'Traffic lights, right turn':'Pedestrian crossing',where:dir?`${cap(the(A))}, ${dir} at the lights on to ${the(B)}`:`${cap(the(A))}, the lights at ${the(other)}`,
           instruction:dir?`At the traffic lights, turn ${dir}, please.`:'At the traffic lights, follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[[actor,...pt(W.at(from)),0]],lights:L,endAt:pt(W.at(end)),quiet,
-          place:{approach:{pause:['moving',...pt(W.at(ask))],lights:'red',frame:[0,44,dir==='right'?4:-4],state:`Approaching the lights on ${the(A)}. They are red.`},
-            green:{pause:['stop',...where_],lights:'red',when:[actor,...pt(spot(reach))],...(dir==='left'?{panel:'right'}:{}),frame:dir==='left'?[0,30]:[0,36,4],state:'At the stop line. The lights have turned green.'},
-            clear:{pause:['stop',...where_],when:[actor,...pt(spot(wc.at(-1)-.4))],...(dir==='left'?{panel:'right'}:{}),frame:dir==='left'?[20,30]:[0,36,4],state:'Still at the stop line, on green.'}},
-          ...marking(kind,{road:the(A),to:B?the(B):'',opposite:the(other)})},
+          place:dir?{approach:{pause:['moving',...pt(W.at(ask))],lights:'red',frame:[0,44,dir==='right'?4:-4],state:`Approaching the lights on ${the(A)}. They are red.`},
+            green:{pause:['stop',...where_],lights:'red',when:[actor,...pt(spot(reach))],...shot,frame:dir==='left'?[0,30]:[0,36,4],state:'At the stop line. The lights have turned green.'},
+            clear:{pause:['stop',...where_],when:[actor,...across],...shot,frame:dir==='left'?[20,30]:[0,36,4],state:'Still at the stop line, on green.'}}
+            :{green:{pause:['stop',...where_],lights:'green',when:[actor,...pt(spot(reach))],panel:'right',frame:[0,44,4],state:'Stopped at the lights. They have just turned green.'}},
+          ...marking(`lights-${dir??'ahead'}`,{road:the(A),to:B?the(B):''})},
         actors:[{id:actor,name:'pedestrian',colour:PEOPLE[Math.round(s)%4],speed:1.3,kind:'pedestrian',path:walk.map(pt)}]});
     }
   }
@@ -277,9 +279,11 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
     const X0=W.at(s),R={x:-X0.dz,z:X0.dx},c0=project(road.centreline,cumOf(road.centreline),k),w=half(road)+1.7,side=(X.carFrom+Math.round(s/50))%2?1:-1;void c0;
     const walk=[-1,-.5,0,.5,1].map(q=>({x:k.x+R.x*q*w*side,z:k.z+R.z*q*w*side})),wc=cumOf(walk),spot=d=>{const q=at(walk,wc,d);return {x:q.x,z:q.z}},mine=project(walk,wc,X0).s,id=`${slug(A)}-${z?'zebra':'crossing'}`,actor=`${id}-pedestrian`,red=z?{}:{lights:'red'};
     const gone=Math.min(wc.at(-1)-.5,Math.max(mine+3.4,wc.at(-1)*.72));if(gone-mine<2.4){why(tag,'too narrow');continue}
-    add({id,kind:z?'zebra':'crossing',key:`${z?'zebra':'crossing'}|${Math.round(k.x/15)},${Math.round(k.z/15)}|${Math.round(W.head(s)/60)}`,said,stops:[ask,stop],end,
+    // (From the far side, at every second one: green, and they are still on the way over in front of the car. From the near side: at red.)
+    const green=!z&&side<0&&mine>1.7+3.4;
+    add({id,kind:z?'zebra':'crossing',key:`${z?'zebra':'crossing'}|${Math.round(k.x/15)},${Math.round(k.z/15)}|${Math.round(W.head(s)/60)}`,said,stops:green?[stop]:[ask,stop],end,
       challenge:{id,title:z?'Zebra crossing':'Pedestrian crossing',where:`${cap(the(A))}, the ${z?'zebra':'signal'} crossing`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[[actor,...pt(W.at(by)),0]],...(z?{}:{lights:[r1(k.x),r1(k.z)]}),endAt:pt(W.at(end)),quiet:[[Math.round(k.x),Math.round(k.z),18]],
-        place:{approach:{pause:['moving',...pt(W.at(ask))],...red,when:[actor,...pt(spot(Math.max(.9,Math.min(1.4,mine-2))))],panel:'right',frame:[0,44,4],state:`On ${the(A)}, the crossing just ahead.`},clear:{pause:['stop',...pt(W.at(stop))],...red,when:[actor,...pt(spot(gone))],frame:[0,30],state:'Still at the crossing.'}},...marking(z?'zebra':'crossing')},
+        place:green?{green:{pause:['stop',...pt(W.at(stop))],lights:'green',when:[actor,...pt(spot(mine-.4))],panel:'right',frame:[0,44,4],state:'Stopped at the crossing. The lights have just turned green.'}}:{approach:{pause:['moving',...pt(W.at(ask))],...red,when:[actor,...pt(spot(Math.max(.9,Math.min(1.4,mine-2))))],panel:'right',frame:[0,44,4],state:`On ${the(A)}, the crossing just ahead.`},clear:{pause:['stop',...pt(W.at(stop))],...red,when:[actor,...pt(spot(gone))],frame:[0,30],state:'Still at the crossing.'}},...marking(z?'zebra':green?'crossing-green':'crossing')},
       actors:[{id:actor,name:'pedestrian',colour:PEOPLE[Math.round(s)%4],speed:1.3,kind:'pedestrian',path:walk.map(pt)}]});
   }
 
@@ -323,8 +327,9 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
           place:{approach:{pause:['moving',...pt(W.at(ask))],when:[id,...pt(spot(step))],frame:[0,28,2],state:`On ${the(A)}.`},held:{pause:['stop',...pt(W.at(stop))],when:[id,...pt(spot(gone))],frame:[0,26],state:'Stopped short of where the pedestrian crossed.'}},...marking(step-OFF_ROAD>=STEPPED_OFF?'walker-out':'walker')},
         actors:[{id,name:'pedestrian',colour:PEOPLE[Math.round(s)%4],speed:1.3,kind:'pedestrian',path:walk.map(pt)}]});
     }
-    // A van parked on the car's side, and a car coming: it has priority, there is no room for both.
-    if(half(road)>=2.7&&half(road)<4.2&&s>170&&s%27<9&&!feature(24)&&!mouth(-34,24)&&!bus.some(b=>dist(b,P)<30)&&clear(-62,40,11,true)&&straightOn(s-95,s+45)&&[-60,-45,40].every(k=>Math.abs(W.turned(s+k,8))<9)&&W.road(s-85)?.name===A){
+    // A van parked on the car's side, and a car coming: it has priority, there is no room for both. (No side road as far as its clear
+    // stretch goes: one coming out of it, the second question waited for that one until the car it is about was long past.)
+    if(half(road)>=2.7&&half(road)<4.2&&s>170&&s%27<9&&!feature(24)&&!mouth(-34,102)&&!bus.some(b=>dist(b,P)<30)&&clear(-62,40,11,true)&&straightOn(s-95,s+45)&&[-60,-45,40].every(k=>Math.abs(W.turned(s+k,8))<9)&&W.road(s-85)?.name===A){
       const off=half(road)-left-1.12,van={x:P.x+P.dz*off,z:P.z-P.dx*off},ask=s-51,stop=s-25,end=s+38,by=Math.max(4,ask-34),said=follow(ask,by),[who,colour]=nextCar(),id=`${slug(A)}-meeting`,actor=`${id}-car`,path=[];
       // (Down its own lane, the other side of the middle.)
       const lane=[];for(let q=Math.min(W.length-3,s+105);q>Math.max(3,s-120);q-=3){const l=W.left(q);if(l===null)break;const h=half(W.road(q));lane.push({v:W.at(q),o:l+Math.max(h/2,Math.min(h-1.05,2.7-l))})}
@@ -337,7 +342,38 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
         actors:[{id:actor,name:who,colour,speed:8,path:path.map(pt)}]});
     }
   }
+  busStops();
   return out;
+
+  // ---- a bus at its stop in the car's lane, and a car coming: where tools/centres/bus_stops.mjs would have one
+  function busStops(){
+    const VIEW=120,BEYOND=40,BUS={long:11.5,wide:2.55},KERB=.25,CAR=1.8,ROOM=1.1;
+    const on=p=>E.surfaceAt(place,p.x,p.z)?.kind==='carriageway',kerb=(s,side)=>{const q=W.at(s);let d=0;while(d<9&&on({x:q.x-q.dz*side*d,z:q.z+q.dx*side*d}))d+=.1;return d};
+    for(const f of bus)for(const front of passes(W,f,7)){
+      const near=W.near(f,front-8,front+8),M=front-BUS.long/2,road=W.road(M),A=nameOf(road),tag=`${A} bus stop`;if(!near||near.across>0||!A||centre(A))continue;
+      // (Told, the car coming set off, asked, waited, gone by and back in its lane: along the road, from the middle of the bus, as in Cambridge (Brookmount Court) 1.)
+      const ask=M-28.6,stop=M-23.6,end=M+27,sets=M-82,leaves=M+136;if(sets<20||leaves>W.length-30)continue;
+      if(road.oneway||road.lanes.count!==2||(road.speedLimitMph??30)>40){why(tag,'not one lane each way');continue}
+      let wide=Infinity,left=0,bend=0;for(let s=front-BUS.long-4;s<=front+4;s+=2){const l=kerb(s,-1);wide=Math.min(wide,l+kerb(s,1));left=Math.max(left,l)}
+      if(wide<KERB+BUS.wide+ROOM+CAR+.3||left>3.6){why(tag,left>3.6?'a lay-by':'no room beside a bus');continue}
+      const a=W.at(stop);for(let s=stop;s<=stop+VIEW;s+=5){const b=W.at(s);bend=Math.max(bend,Math.abs((b.x-a.x)*-a.dz+(b.z-a.z)*a.dx))}
+      if(bend>4||!straightOn(sets,M+105)||[M-60,M+60,M+100].some(s=>W.road(s)?.name!==A)){why(tag,'not straight for long enough');continue}
+      const free=(list,reach)=>!list.some(q=>{const o=W.near(q,stop-12,front+BEYOND);return o&&o.d<(q.r??0)+reach});
+      if(!free(C.F.cross,8)||!free(C.F.stops,8)||!free(C.F.minis,12)||!free(C.F.rings,12)||W.sides.some(q=>q.s>stop-12&&q.s<front+62)){why(tag,'a junction, crossing or lights too near');continue}
+      if(W.kerb.some(k=>{const o=W.near(k,stop-20,M+105);return o&&o.d<11&&o.s>stop-19&&o.s<M+104})){why(tag,'parked cars by it');continue}
+      const said=follow(ask,Math.min(sets,M-99)),[who,colour]=nextCar(),id=`${slug(A)}-bus`,actor=`${id}-car`,vehicle=`${id}-stopped`;
+      // The bus: by the kerb, then out into the lane and on. The car: down its own side, from well beyond the bus to well behind the learner's.
+      const over=kerb(M,-1)-KERB-BUS.wide/2,own=[];for(let q=M;q<=Math.min(W.length-3,M+170);q+=10){const v=W.at(q),o=q-M<12?over:over*Math.max(0,1-(q-M-12)/20);own.push({x:v.x+v.dz*o,z:v.z-v.dx*o})}
+      const lane=[];for(let q=Math.min(W.length-3,M+104);q>M-128;q-=3){if(q<3)break;const l=W.left(q);if(l===null)break;const h=half(W.road(q));lane.push({v:W.at(q),o:l+Math.max(h/2,Math.min(h-1.05,2.7-l))})}
+      const path=lane.map(({v},i)=>{const o=lane.slice(Math.max(0,i-2),i+3).map(q=>q.o).sort((x,y)=>x-y),k=o[o.length>>1];return {x:v.x-v.dz*k,z:v.z+v.dx*k}});if(path.length<65)continue;
+      const pc=cumOf(path),spot=s=>{const o=project(path,pc,W.at(s)),p=at(path,pc,o.s);return {x:p.x,z:p.z}},ring=(s,r)=>{const q=W.at(s);return [Math.round(q.x),Math.round(q.z),r]};
+      add({id,kind:'bus',key:`bus|${Math.round(f.x/12)},${Math.round(f.z/12)}`,said,stops:[ask,stop],end,
+        challenge:{id,passes:vehicle,title:'Passing a stopped bus',where:`${cap(the(A))}, a bus at its stop`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),
+          starts:[[actor,...pt(W.at(sets)),0],[vehicle,...pt(W.at(leaves)),0]],endAt:pt(W.at(end)),quietUntil:pt(W.at(leaves)),quiet:[ring(M-66,14),ring(M-34,16),ring(M,22),ring(M+30,22),ring(M+61,22),ring(M+91,22)],
+          place:{coming:{pause:['moving',...pt(W.at(ask))],when:[actor,...pt(spot(M+28))],frame:[8,40,3],state:`On ${the(A)}, a bus at its stop ahead.`},clear:{pause:['stop',...pt(W.at(stop))],when:[actor,...pt(spot(M-62))],frame:[8,40,3],state:`Behind the bus on ${the(A)}.`}},...marking('bus',{who})},
+        actors:[{id:actor,name:who,colour,speed:9,path:path.map(pt)},{id:vehicle,name:'bus',colour:'#c8102e',speed:7,kind:'bus',waits:true,path:own.map(pt)}]});
+    }
+  }
 }
 
 /** Every place the way comes within `near` of a point. */

@@ -1,12 +1,14 @@
 // Which scenarios of a way round make its set: eight (or seven) far enough apart, a varied mix, two at junctions known
 // from real tests, none another set of the centre has, and the kinds the centre's sets have had least of first.
-import {KINDS} from './kinds.mjs';
+import {HELD,KINDS} from './kinds.mjs';
 
 /** From one scenario's direction to the next one's, at least (metres): check_route.mjs asks for 300. */
 const APART=304;
-const MOST={pull:1,meeting:1,walker:1,zebra:1,crossing:1,ring:3,mini:2,lights:2,'side-walker':2};
+const MOST={pull:1,meeting:1,walker:1,zebra:1,crossing:1,bus:1,ring:3,mini:2,lights:2,'side-walker':2};
 /** The same, where the streets have too little else: two people stepping out. */
 export const TWO={...MOST,walker:2};
+/** What a scenario loses right after one of its own kind: near what the best is worth, so only where the streets have little else. */
+const ALIKE=4;
 /** Skip ahead needs one stretch this long between scenarios, or after the last (metres). */
 const SKIP=200;
 
@@ -23,7 +25,7 @@ export const spots=o=>[o.key.slice(o.key.indexOf('|')+1),`${family(o)}|${o.stree
  * Null when none fits.
  */
 export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),knownEach=9,width=700,exclude=new Set(),rare={each:9,families:new Set()},sets=0,most:many=MOST,seen=new Map(),atKnown=2}={}){
-  const list=offers.filter(o=>!used.has(o.key)&&!banned.has(o.key)&&!exclude.has(o.key)).sort((a,b)=>a.said-b.said),slots=count-1;
+  const list=offers.filter(o=>!HELD.has(o.kind)&&!used.has(o.key)&&!banned.has(o.key)&&!exclude.has(o.key)).sort((a,b)=>a.said-b.said),slots=count-1;
   const most=Math.max(1,...Object.values(had)),// (In more than half the centre's sets already, there being places for it on any street: the others' turn.)
     often=f=>f!=='pull'&&sets>1&&(had[f]??0)/sets>.5,want=o=>{const f=family(o),h=had[f]??0;return KINDS[o.kind].worth*(1+.55*(1-h/most))*(often(f)?.35:1)};
   // (Somewhere else than the centre's other sets, where there is somewhere else.)
@@ -39,8 +41,9 @@ export function choose(W,offers,{count=8,used=new Set(),had={},banned=new Set(),
       const f=family(o),n=b.n[f]??0;if(n>=(many[f]??2))continue;
       // (Room for those still to come.)
       if(o.said+(slots-k-1)*APART+60>W.length)break;
-      const known=b.known+(o.known?1:0),worth=want(o)*[1,.42,.12][n]+(o.known?known<=2?4.5:knownEach<3?-3:0:0)-(rare.families.has(f)&&b.few>=rare.each?4:0)-1.1*b.at.filter(q=>q===o.street).length-again.get(o);
-      const e={l:[...b.l,o],sc:b.sc+worth,n:{...b.n,[f]:n+1},known,few:b.few+(rare.families.has(f)?1:0),at:[...b.at,o.street],from:o.moveSaid??o.said,end:o.end,gap:b.gap||(b.l.length>0&&o.said-b.end>SKIP)};
+      const known=b.known+(o.known?1:0),worth=want(o)*[1,.42,.12][n]+(o.known?known<=2?4.5:knownEach<3?-3:0:0)-(rare.families.has(f)&&b.few>=rare.each?4:0)-(b.last===f?ALIKE:0)-1.1*b.at.filter(q=>q===o.street).length-again.get(o);
+      const e={l:[...b.l,o],sc:b.sc+worth,n:{...b.n,[f]:n+1},known,few:b.few+(rare.families.has(f)?1:0),at:[...b.at,o.street],last:f,from:o.moveSaid??o.said,end:o.end,gap:b.gap||(b.l.length>0&&o.said-b.end>SKIP)};
+      // (The kind it ends on goes with its key: the next one is weighed against it.)
       const key=`${o.key}|${Object.entries(e.n).sort().map(q=>q.join('')).join()}|${Math.min(2,known)}|${e.gap}|${Math.min(e.few,3)}`,was=next.get(key);
       if(!was||was.sc<e.sc)next.set(key,e);
     }

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {evidenceRoads} from '../routeEvidence.mjs';
 import {dist} from '../draft/lib.mjs';
+import {num} from './number.mjs';
 
 /** A known junction is at a scenario within this (metres), and is put on the map's own roundabout within SNAP: as check_route.mjs. */
 export const KNOWN_NEAR=60;
@@ -33,5 +34,5 @@ export async function loadCentre(E,key,quick=false){
   const name=first.title.split(':')[0].replace(/ route \d+$/,'');
   return {key,name,scene:first.scene,sets:own,first,start:first.start,end:first.through.at(-1),ev,knownRoads,known,net,origin,...S};
 }
-export const num=id=>Number(/\d+$/.exec(id)[0]);
+export {num};
 export const lengthOf=r=>{let l=0;for(let i=1;i<r.centreline.length;i++)l+=dist(r.centreline[i-1],r.centreline[i]);return l};

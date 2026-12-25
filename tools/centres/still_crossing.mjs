@@ -13,6 +13,8 @@ const AT_LINE=14,WALKED=3.2,SHORT=.4;
 const E=await engine(),{atRed}=await E.L('/src/decision/routes/index.ts'),{Way}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{samples}=await E.L('/src/decision/gap.ts'),{surfaceAt}=await E.L('/src/world/roadGeometry.ts');
 const out=[],no=new Map();let all=0,near=0;
 for(const r of atRed()){
+  // (The builder's sets have theirs written as they are to be, and were driven so.)
+  if(fs.existsSync(`content/sets/results/${r.id}.json`))continue;
   const could=r.challenges.filter(c=>c.lights&&!c.turn&&(c.stages.length===2&&c.stages[0].safe==='wait'&&c.place[c.stages[0].id].lights==='red'&&r.actors.find(a=>a.id===c.place[c.stages[0].id].when?.actor)?.kind==='pedestrian'));
   if(!could.length)continue;
   const place=E.loadRoads(r),path=E.decisionPath(place,r);if(!path)continue;

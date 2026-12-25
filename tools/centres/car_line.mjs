@@ -32,7 +32,8 @@ export const sayLine=f=>f.text??`${SAY[f.kind]??SAY[f.kind.replace('stands: ',''
  * [x, z, heading] every so often): one find a stretch. */
 export function carLine({placeRoutePoints,withStops,routeParking,layoutRoundabouts,splitterOutline,G,Line},r,place,clear,path,ALL=false,driven=null){
   const finds=[];
-  const beside=[...clear,...routeParking(r)];
+  // (And the bus at its stop that a scenario has it pass: roundBus.ts.)
+  const beside=[...clear,...routeParking(r),...r.challenges.flatMap(c=>r.actors.filter(a=>a.id===c.passes).map(a=>({...a.path[0],halfLength:5.75})))];
   if(!path)return [{route:r.id,challenge:'',kind:'no way',text:'no way planned'}];
   const cum=cumOf(path),L=cum.at(-1),lay=layoutRoundabouts(place),islands=lay.splitters.map(s=>({o:splitterOutline(s),c:splitterOutline(s)[0]}));
   const roads=new Map(place.roads.map(q=>[q.id,q])),long=new Map();

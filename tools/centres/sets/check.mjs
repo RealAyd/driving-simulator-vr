@@ -1,7 +1,7 @@
 // Every check a set must pass before it is ready, run by themselves on sets already in content/sets, and the result kept
 // with each (content/sets/results/<id>.json).
 //
-//   node tools/centres/sets/check.mjs <set ids> [--part 1/3] [--dir <scratch>] [--no-traffic]
+//   node tools/centres/sets/check.mjs <set ids> [--part 1/3] [--dir <scratch>] [--no-traffic | --drives <build dir>]
 //
 // --no-traffic: all but the three drives with everyday traffic (most of the time a set takes). Nothing is ready by it, and no
 // result is kept: it says what else is wrong first. The checks are the ones every route has (tools/centres/README.md): nothing here is looser. A line the review sheet
@@ -9,8 +9,11 @@
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import path from 'node:path';
+import {mark} from './judge.mjs';
 
-const QUIET=process.argv.includes('--no-traffic'),args=process.argv.slice(2).filter(a=>a!=='--no-traffic'),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),dir=opt('dir','node_modules/.sets');
+const QUIET=process.argv.includes('--no-traffic'),args=process.argv.slice(2).filter(a=>a!=='--no-traffic'),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),dir=opt('dir','node_modules/.sets'),DRIVES=opt('drives',null);
+/** Whether the builder has driven this very set with everyday traffic, by the same rules (build.mjs --traffic). */
+const drove=id=>{try{return JSON.parse(fs.readFileSync(`${DRIVES}/${id}.json.keys`,'utf8')).drives===mark(JSON.parse(fs.readFileSync(`content/sets/${id}.json`,'utf8')))}catch{return false}};
 const ids=args.filter((_,i)=>i%of===part-1);fs.mkdirSync(dir,{recursive:true});fs.mkdirSync('content/sets/results',{recursive:true});
 const run=(cmd,a,env={})=>{const r=spawnSync(cmd,a,{encoding:'utf8',env:{...process.env,...env},maxBuffer:1<<28});return {ok:r.status===0,text:`${r.stdout}\n${r.stderr}`}};
 const test=(file,env)=>run('npx',['vitest','run',`tests/unit/${file}.test.ts`,'--reporter=default'],env),node=(...a)=>run('node',a);
@@ -60,7 +63,8 @@ for(const id of ids){
   {const r=all('tools/centres/said_late.mjs',...ids,'--out',shared('late'),'--again','--under',String(HEARD)),l=lines(r.text,id).filter(x=>!/"(?:Follow the road|Move off|Drive on)/.test(x));note('said_late',r.ok&&!l.length&&fs.existsSync(`${shared('late')}/${id}.json`),l)}
   // Driven.
   {const r=test('decisionDrive.alone',{ALONE:id});note('alone',r.ok,wrong(r.text))}
-  if(QUIET){const r=run('npx',['vitest','run','tests/unit/decisionDrive.centre.test.ts','--reporter=default','-t','as authored|drives the right answers'],{ROUTES:id});note('drive without traffic',r.ok&&/3 passed/.test(r.text),wrong(r.text))}
+  const BUILT=!QUIET&&DRIVES&&drove(id);
+  if(QUIET||BUILT){const r=run('npx',['vitest','run','tests/unit/decisionDrive.centre.test.ts','--reporter=default','-t','as authored|drives the right answers'],{ROUTES:id});note('drive without traffic',r.ok&&/3 passed/.test(r.text),wrong(r.text));if(BUILT)note('drives',true)}
   else{const r=test('decisionDrive.centre',{ROUTES:id});note('drives',r.ok&&/6 passed/.test(r.text),wrong(r.text));fs.writeFileSync(tmp('drives.txt'),r.text)}
   const checks=Object.entries(out).filter(([,v])=>v==='pass'||v?.fail),ready=checks.every(([,v])=>v==='pass');
   if(!QUIET)fs.writeFileSync(`content/sets/results/${id}.json`,JSON.stringify({id,ready,...out,minutes:+((Date.now()-at)/60000).toFixed(1)},null,1)+'\n');
