@@ -17,6 +17,8 @@ const APRON={depths:[10,7,5],joint:4.5,back:14},SPACE={wide:2.7,deep:4.8};
 /** Patches: one in so many metres of road, no further back than `reach`. */
 const PATCH={every:13,reach:26};
 
+/** How finely a stretch of kerb is cut where another strip of grass comes to it. */
+const CORNER=10;
 /** Containers in the middle of a wide yard: groups side by side, one to a square of `every` metres or so, at most `most` in a yard;
  * `back` metres from the middle of any road and `clear` of every building. */
 const STACK={yard:5000,every:30,most:6,back:30,clear:5,long:6.06,wide:2.44,gap:.35};
@@ -42,6 +44,7 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
   const sow=(g:Shape)=>{
     for(let i=square(g.x0);i<=square(g.x1);i++)for(let j=square(g.z0);j<=square(g.z1);j++){const k=`${i},${j}`;(lawns.get(k)??lawns.set(k,[]).get(k)!).push(g)}
   };
+  const kerbs:Array<{a:Vec2;b:Vec2;n:Vec2}>=[];
   const roads=location.roads.map(road=>({road,box:shaped(road.centreline)}));
   for(const {road,box} of roads){
     const reach=PATCH.reach+12,here=yards.filter(y=>meets(y,box,reach));
@@ -58,7 +61,7 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
           ground.push({kind:'verge',polygon:ring});sow(shaped(ring));
           outer.slice(1).forEach((b,i)=>{
             const a=outer[i]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1,n={x:-(b.z-a.z)/l*side*YARD.kerb,z:(b.x-a.x)/l*side*YARD.kerb};
-            pad('kerb',[a,b,{x:b.x+n.x,z:b.z+n.z},{x:a.x+n.x,z:a.z+n.z}],.002);
+            kerbs.push({a,b,n});
           });
           if(++pieces%2)return void (inner=[],outer=[]);
           const m=outer[Math.floor(outer.length/2)]!,q=outer[Math.floor(outer.length/2)-1]!;
@@ -87,6 +90,13 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
         if(ring.every(p=>bare(p)&&!inBuilding(p,.4)&&!onGrass(p)))pad('patch',ring,.001);
       }
     }
+  }
+  // The kerbs once all the grass is known: where two strips meet at a corner each ends there, none runs on across the other's grass.
+  for(const {a,b,n} of kerbs){
+    const at=(t:number):Vec2=>({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}),lay=(s:number,e:number)=>{const p=at(s),q=at(e);pad('kerb',[p,q,{x:q.x+n.x,z:q.z+n.z},{x:p.x+n.x,z:p.z+n.z}],.002)};
+    const open=Array.from({length:CORNER},(_,k)=>{const p=at((k+.5)/CORNER);return !onGrass({x:p.x+n.x*1.5,z:p.z+n.z*1.5})});
+    if(open.every(Boolean)){lay(0,1);continue}
+    for(let k=0;k<CORNER;k++)if(open[k]){let e=k;while(open[e+1])e++;lay(k/CORNER,(e+1)/CORNER);k=e}
   }
   const far=(p:Vec2)=>!roads.some(({road,box:b})=>p.x>b.x0-APRON.back&&p.x<b.x1+APRON.back&&p.z>b.z0-APRON.back&&p.z<b.z1+APRON.back&&sampleRoad(road,p.x,p.z).distance<=APRON.back),bare=bareOf(yards,known);
   for(const t of out.town?.buildings??[]){
