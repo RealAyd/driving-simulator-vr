@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'bend-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-660,-704.7)},when:{actor:'bend-car',at:p(-690.6,-720)},frame:{yaw:-30,pitch:40,shift:-4},
     state:'At the give way line at the bend, Broadgate on the left.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-508.7,346.7)},when:{actor:'oncoming-car',at:p(-478.1,393.4)},frame:{yaw:0,pitch:32,shift:-4},
+  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-499.2,361.3)},when:{actor:'oncoming-car',at:p(-478.1,393.4)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Broadgate to turn right into the test centre.'}}
 };
 
@@ -541,9 +541,9 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-500,z:362,radius:18},{x:-480,z:392,radius:24},{x:-518,z:335,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-516.7,330.6)},frame:{yaw:0,pitch:20},state:'On Broadgate, the way in ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(-508.7,346.7)},when:{actor:'oncoming-car',at:p(-478.1,393.4)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-499.2,361.3)},when:{actor:'oncoming-car',at:p(-478.1,393.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
-        clear:{pause:{kind:'stop',at:p(-508.7,346.7)},when:{actor:'oncoming-car',at:p(-520,331.1)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-499.2,361.3)},when:{actor:'oncoming-car',at:p(-520,331.1)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

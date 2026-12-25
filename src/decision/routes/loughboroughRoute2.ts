@@ -198,7 +198,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['look-left','look-right','go'],['look-right','go']],
           next:{go:'done'},
-          explain:'Look into Belton Road again, then go: the lights were green and the pedestrian was across.'
+          explain:'Look into Belton Road again, then go, giving way to anyone coming towards you: the lights were green and the pedestrian was across.'
         }
       ]
     },

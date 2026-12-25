@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'saltergate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(474.6,570.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(432.7,565.9)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Saltergate. The lights are red.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
-  'st-margarets-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-32,493.2)},when:{actor:'saltergate-car',at:p(-52.24,484.31)},frame:{yaw:0,pitch:40,shift:-4},
+  'st-margarets-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-38.7,490.7)},when:{actor:'saltergate-car',at:p(-74.5,477.1)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Saltergate to turn right into St Margaret\'s Drive.'}},
   // (Slowed to turn: the pedestrian, not the map, sets when the car gets there.)
   'approach-road-turn':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(542,-207.9)},when:{actor:'approach-pedestrian',at:p(540.8,-219.6)},panel:'right',frame:{yaw:-20,pitch:40,shift:-3},
@@ -281,9 +281,9 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-45,z:486,radius:22},{x:-80,z:476,radius:28},{x:-46,z:470,radius:14},{x:-30,z:420,radius:40},{x:0,z:350,radius:40},{x:40,z:300,radius:30},{x:75,z:295,radius:25},{x:95,z:250,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-9.3,500.7)},frame:{yaw:0,pitch:20},state:'On Saltergate at 30 mph.'},
-        centre:{pause:{kind:'stop',at:p(-32,493.2)},when:{actor:'saltergate-car',at:p(-52.24,484.31)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-38.7,490.7)},when:{actor:'saltergate-car',at:p(-74.5,477.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into St Margaret\'s Drive.'},
-        clear:{pause:{kind:'stop',at:p(-32,493.2)},when:{actor:'saltergate-car',at:p(-2.52,499.5)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-38.7,490.7)},when:{actor:'saltergate-car',at:p(-2.52,499.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

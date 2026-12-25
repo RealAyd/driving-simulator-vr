@@ -319,7 +319,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-right','go'],['look-right','mirror-right','go']],
           next:{go:'done'},
-          explain:'Right mirror, then go: the lights were green and the way was clear.'
+          explain:'Right mirror, then go, giving way to anyone coming towards you: the lights were green and the way was clear.'
         }
       ]
     },

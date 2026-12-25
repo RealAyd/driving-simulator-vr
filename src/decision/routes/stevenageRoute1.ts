@@ -59,7 +59,7 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Avenue mini-roundabout and south, Trinity Road west to the Lytton Way roundabout, Lytton Way north, Bridge Road,
   // Fairview Road north to the Julian's Road mini-roundabout, Julian's Road east, the Old Town one-way system, High Street
   // south, Drapers Way, Primett Road south, and the way back in to the car park.
-  through:pts([[113,115],[140,63],[200,115],[260,265],[330,355],[240,420],[115,420],[65,139],[-20,-25],[-270,-35],[-300,-285],[-210,-425],[-40,-380],[0,-400],[60,-440],[95,-335],[150,-85],[140,63],[115,95],[113,115],[111,137]]),
+  through:pts([[113,115],[140,63],[200,115],[260,265],[330,355],[240,420],[115,420],[65,139],[-20,-25],[-270,-35],[-300,-285],[-210,-425],[-40,-380],[0,-400],[60,-440],[95,-335],[150,-85],[140,63],[115,95],[113,115],[110,125],[107,160]]),
   // Pulled in to the kerb on Fairview Road (driven once only, no side roads along this stretch, and room for the cyclist
   // to pass).
   shifts:[{from:p(116.7,71.9),to:p(113.3,73.8),left:-.6},{from:p(-306.2,-326.2),to:p(-311.4,-347.6),left:.5},
@@ -528,17 +528,17 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Right turn across oncoming traffic',
       where:'Primett Road, right into the test centre car park',
-      instruction:'Turn right into the test centre, please.',
-      instructAt:p(115.5,86.7),
+      instruction:'At the end of the road, turn left, then take the next road on the right, please.',
+      instructAt:p(167.6,55.4),
       // (Set going as the car comes along Drapers Way, so it is there whatever held the car up on the way.)
       starts:[{actor:'oncoming-car',at:p(131.2,65.4),delay:0}],
-      endAt:p(124.6,124.6),
+      endAt:p(109.5,117.6),
       // The way in, Primett Road ahead, where the silver car comes from, behind the car, where it goes, and the car park's way in.
       quiet:[{x:120,z:112,radius:14},{x:128,z:145,radius:24},{x:115,z:88,radius:18},{x:110,z:116,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(117.8,95.4)},frame:{yaw:0,pitch:22},state:'On Primett Road, the way in to the test centre car park ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(120.7,109.1)},when:{actor:'oncoming-car',at:p(126.2,140)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into the test centre car park.'},
-        clear:{pause:{kind:'stop',at:p(120.7,109.1)},when:{actor:'oncoming-car',at:p(117.2,99)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn right.'}
+        clear:{pause:{kind:'stop',at:p(120.7,109.1)},when:{actor:'oncoming-car',at:p(116,99.3)},frame:{yaw:-40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {

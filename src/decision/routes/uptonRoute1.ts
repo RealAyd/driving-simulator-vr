@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'ford-road-lights':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-201,-380.4)},when:{actor:'ford-pedestrian',at:p(-178.4,-367.5)},frame:{yaw:-25,pitch:44,shift:-4},
     state:'Approaching the Arrowe Park Road lights on green.'}},
   // (At the line: the Arrowe Park Road entry curves in to the roundabout, which comes into view only there.)
-  'upton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.4,65.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'upton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.5,65.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Upton roundabout.'}},
   // (In the junction: the queue at these lights, not the map, sets when the car gets there.)
   'houghton-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(328.6,38.7)},when:{actor:'oncoming-car',at:p(362,23.3)},frame:{yaw:0,pitch:40,shift:-4},
@@ -278,7 +278,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-152,z:70,radius:20},{x:-188,z:80,radius:18},{x:-132,z:92,radius:16},{x:-120,z:78,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-157.2,37.9)},frame:{yaw:0,pitch:22},state:'Approaching the Upton roundabout.'},
-        line:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.4,65.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-163.5,65.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-146.4,56.6)},when:{actor:'ring-s-car',at:p(-131.9,89.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

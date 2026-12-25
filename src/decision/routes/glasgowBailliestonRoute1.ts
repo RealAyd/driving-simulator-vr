@@ -347,7 +347,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       id:'easterhouse-crossing',
       title:'Pedestrian crossing at the traffic lights',
       where:'Easterhouse Road, the signal crossing south of Rhindmuir Road',
-      instruction:'Follow the road ahead, please.',
+      instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(511.3,176.7),
       // (Set going as the car comes up to the crossing, so they are on it as the car arrives, whatever held it up.)
       starts:[{actor:'crossing-pedestrian',at:p(539.3,127.9),delay:0}],

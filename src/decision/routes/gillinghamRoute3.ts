@@ -247,9 +247,9 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right on the approach: the second exit here, of two, is to the right.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'A left signal says you are taking Hempstead Valley Drive, the first exit: the green car coming along Hempstead Road would be misled.'}},
+              message:'A left signal says you are taking Hempstead Valley Drive, the first exit: the green car coming along Hempstead Valley Drive would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
-              message:'Slow down for a mini-roundabout: the green car coming along Hempstead Road was going round it, across your way.'}}
+              message:'Slow down for a mini-roundabout: the green car coming along Hempstead Valley Drive was going round it, across your way.'}}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
@@ -263,13 +263,13 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the green car',
-              message:'The green car coming along Hempstead Road, on your right, going ahead into Hempstead Valley Drive, was at the mini-roundabout, going round across your way. The examiner had to stop the car.'}},
+              message:'The green car coming along Hempstead Valley Drive, on your right, going straight on, was at the mini-roundabout, going round across your way. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the green car\'s way',
               message:'The view right was already clear: creeping forward only puts the front of the car into the green car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the green car coming along Hempstead Road, on your right, going ahead into Hempstead Valley Drive, was there first, going round in front of you.'
+          explain:'Give way: the green car coming along Hempstead Valley Drive, on your right, going straight on, was there first, going round in front of you.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -464,8 +464,8 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Roundabout, turn left',
       where:'Hempstead Road at the Hoath Way roundabout, left (first exit) on to Hoath Way',
-      instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(13.5,-134.6),
+      instruction:'At the roundabout, take the second exit, that\'s to the right. Then at the roundabout, take the first exit, that\'s to the left.',
+      instructAt:p(-20.4,-44.3),
       // (Set going as the direction is given, from Hoath Way south: paced to come round as the car stops at the line.)
       starts:[{actor:'ring-car-2',at:p(-13.4,-139.9),delay:0}],
       endAt:p(69.3,-153.1),
