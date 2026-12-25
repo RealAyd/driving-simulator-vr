@@ -28,8 +28,6 @@ const LIGHTS_DECEL=2.5;
 
 /** Someone on foot waits this far short of the kerb (metres), and stops for it from this near (a step or two). */
 const AT_KERB=.3,TO_KERB=.7;
-/** This far from the kerb they are well out in the road (metres). */
-const WELL_OUT=1;
 /** Turning to face the road (radians a second). */
 const TURNS=3;
 
@@ -178,10 +176,10 @@ export class PassingVehicle implements SimModule{
   waitAtKerb=false;
   /** The next place they step out, while they are still on the pavement before it. */
   private get step():StepOut|undefined{return this.stepsOut.find(q=>q.at>this.s)}
-  /** How far along their way that is (metres), or null. */
-  get kerb():number|null{return this.step?.at??null}
-  /** Whether they are to step out at lights, or have only just: the lights stay red until they are well out. */
-  get crossesAtLights():boolean{return this.stepsOut.some(q=>q.lights&&this.s<q.at+WELL_OUT)}
+  /** How far along their way that is (metres), or null once they have; undefined where they step into no road. */
+  get kerb():number|null|undefined{return this.stepsOut.length?this.step?.at??null:undefined}
+  /** Whether they are to step out at lights. */
+  get crossesAtLights():boolean{return !!this.step?.lights}
   /** Standing at the kerb: facing the road, looking both ways. */
   get atKerb():boolean{return this.started&&this.speed<.05&&!!this.step&&this.step.at-this.s<TO_KERB}
   /** Seconds at the kerb, wanting to cross. */

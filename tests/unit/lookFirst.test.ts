@@ -6,6 +6,7 @@ import {lookFirst,stepsOut} from '../../src/actors/stepOut';
 import {Traffic} from '../../src/actors/traffic';
 import type {PassingVehicleActorDef,Vec2} from '../../src/contracts';
 import {actorDefs} from '../../src/decision/actors';
+import {withStepsOff} from '../../src/decision/onFootAt';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import {TrafficSignals} from '../../src/world/trafficSignals';
@@ -89,6 +90,10 @@ describe('people look before they step into the road',()=>{
     try{const r=await drive({},i,traffic,seed,route);return {slowest,states,asked:r.pauses.length,stages:route.challenges[i]!.stages.length}}
     finally{TrafficSignals.prototype.fixedUpdate=change;delete g.__driveTrace}
   }
+  it('one written to start in the road sets off from the pavement (Tolworth 4, Broadway)',async()=>{
+    const route=ALL_ROUTES.find(r=>r.id==='tolworth-london-4')!,{place}=await loadScene(route),on=(r:typeof route)=>{const p=r.actors.find(a=>a.id==='broadway-pedestrian')!.path[0]!;return surfaceAt(place,p.x,p.z)?.kind};
+    expect([on(route),on(withStepsOff(place,route))]).toEqual(['carriageway','pavement']);
+  },120_000);
   it('they wait at the kerb for the car to come, not out in the road (Salisbury 2, Castle Road)',async()=>{
     const route=ALL_ROUTES.find(r=>r.id==='salisbury-2')!,c=route.challenges.find(q=>q.starts.some(s=>s.actor==='castle-pedestrian'))!;
     const r=await crosses('salisbury-2',c.id);
