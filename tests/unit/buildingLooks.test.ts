@@ -38,7 +38,6 @@ describe('shop doorways',()=>{
       const t={...drawn(place([{id:`shop-${width}`,use:'shop',levels:2,footprint:box(0,width,-15,-5)}]))[0]!,palette};
       const w=t.walls.find(w=>w.shopfront)!,g=buildingGeometry(t),wall=palette==='red-brick'?g.brick:g.detail;
       const units=Math.max(1,Math.round(width/5.5));
-      expect(facesOf(g.detail,'door')).toHaveLength(units*2);
       // (Each door's middle, seen from the street: does any face in the wall's own plane cover it?)
       for(let k=0;k<units;k++){
         const v=shopfrontVariant(t.id,k,width/units),along=v.doorSide==='left'?k*width/units+.85:(k+1)*width/units-.85;
@@ -50,6 +49,7 @@ describe('shop doorways',()=>{
           const s=q.map((a,n)=>{const b=q[(n+1)%3]!;return (b.x-a.x)*(p.y-a.z)-(b.z-a.z)*(p.x-a.x)});
           if(s.every(c=>c>0)||s.every(c=>c<0))covered++;
         }
+        expect(g.detail.positions.some((d,i)=>i%3===2&&d<-5-.05&&d>-5.4&&Math.abs(g.detail.positions[i-2]!-p.x)<.6),'a door behind it').toBe(true);
         expect(covered,`${palette} ${width} m, door ${k}`).toBe(0);
       }
     }

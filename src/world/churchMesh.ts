@@ -49,7 +49,7 @@ export function churchMesh(b:Parts,t:TownBuilding):void{
   walls(t,face,plan.walls,(P,l,out,w)=>{
     if(plan.flat)g.flat([P(0,y0+plan.walls-.2,.05),P(l,y0+plan.walls-.2,.05),P(l,y0+plan.walls+.1,.05),P(0,y0+plan.walls+.1,.05)],TRACERY,out);
     if(low&&!w.facesRoad||l<2.6||plan.walls<2.6)return;
-    const n=Math.max(1,Math.floor(l/3.9)),high=Math.min(plan.walls-1.9,plan.style==='church'?4.6:3),wide=Math.min(1.5,Math.max(.7,high*.38));
+    const n=Math.max(1,Math.floor(l/3.9)),high=Math.min(plan.walls-2.1,plan.style==='church'?Math.max(4.2,plan.walls*.6):3),wide=Math.min(1.7,Math.max(.7,high*.36));
     for(let i=0;i<n;i++){
       const s=(i+.5)*l/n;
       // (None behind the door.)
@@ -84,11 +84,13 @@ export function churchMesh(b:Parts,t:TownBuilding):void{
     for(const [d,e] of [[a,s],[s,a],[{x:-a.x,z:-a.z},s],[{x:-s.x,z:-s.z},a]] as const){
       const out:V3=[d.x,0,d.z],P=(k:number,y:number,off:number):V3=>[c.x+d.x*(h+off)+e.x*k,y,c.z+d.z*(h+off)+e.z*k];
       face([P(-h,y0,0),P(h,y0,0),P(h,y0+height,0),P(-h,y0+height,0)],[[0,0],[h*2,0],[h*2,height],[0,height]],out);
-      for(const y of [height*.62,height-.9])g.flat([P(-h-.1,y0+y,.1),P(h+.1,y0+y,.1),P(h+.1,y0+y+.25,.1),P(-h-.1,y0+y+.25,.1)],TRACERY,out);
+      // (A course of stone at each stage of it, and a small window.)
+      const stages=Math.max(1,Math.round(height*.62/11));
+      for(const y of [...Array.from({length:stages},(_,k)=>height*.62*(k+1)/stages),height-.9])g.flat([P(-h-.1,y0+y,.1),P(h+.1,y0+y,.1),P(h+.1,y0+y+.25,.1),P(-h-.1,y0+y+.25,.1)],TRACERY,out);
       // The belfry's openings, and a small window below them.
       const open=Math.min(height*.22,h*1.9);
       for(const k of h>=2.6?[-.42,.42]:[0])pointed(g,P,k*h,y0+height*.66,h*.42,open,out,LOUVRE,false);
-      pointed(g,P,0,y0+height*.42,h*.3,h*.8,out,GLASS,false);
+      for(let k=0;k<stages;k++)pointed(g,P,0,y0+height*.62*(k+.68)/stages,h*.32,h*.85,out,GLASS,false);
     }
     g.flat([V(-h,-h,height-.3),V(h,-h,height-.3),V(h,h,height-.3),V(-h,h,height-.3)],LEAD,[0,1,0]);
     // Its corners rise in pinnacles; a spire, eight-sided, from inside its parapet.

@@ -417,9 +417,10 @@ function townBuilding(b:Builders,t:TownBuilding):void{
       b.detail.flat(q(.05,len-.05,y0+3.5,y0+3.62,.1),COLOURS.stone,o);
       for(const [k,{variant,from:d0,to:d1}] of doors.entries()){
         const s0=k*uw+.2,s1=(k+1)*uw-.2,doorLeft=variant.doorSide==='left',back=-variant.recess,top=y0+DOORWAY;
-        // The doorway: the door at the back of it, its sides and its ceiling.
+        // The doorway: the glazed door at the back of it, its sides and its ceiling.
         // The mapped building footprint and its collider remain unchanged.
-        b.detail.regionQuad(q(d0,d1,y0,top,back),REGIONS.door,fascia,o);
+        b.detail.flat(q(d0,d1,y0,top,back),fascia,o);
+        b.detail.flat(q(d0+.12,d1-.12,y0+.28,top-.12,back+.012),DOOR_GLASS,o);
         b.detail.flat([P(d0,y0),P(d0,y0,back),P(d0,top,back),P(d0,top)],COLOURS.stone,[dir.x,0,dir.z]);
         b.detail.flat([P(d1,y0,back),P(d1,y0),P(d1,top),P(d1,top,back)],COLOURS.stone,[-dir.x,0,-dir.z]);
         b.detail.flat([P(d0,top),P(d1,top),P(d1,top,back),P(d0,top,back)],COLOURS.stone,[0,-1,0]);

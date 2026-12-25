@@ -58,21 +58,26 @@ const shortSide=(ring:readonly Vec2[])=>{
   return best;
 };
 
+const boxOf=({footprint}:Building)=>{
+  let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
+  for(const p of footprint){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}
+  return {x0,x1,z0,z1};
+};
+
 /** Houses a slip made into towers (a tree or a crane measured over them, a storey count mistyped) are houses again. */
 function lowerHouses(buildings:Building[]):void{
   const doubtful=buildings.filter(b=>b.use==='residential'&&b.source!=='approximate'&&(b.levels??2)>3);
   if(!doubtful.length)return;
-  const box=(b:Building,m:number)=>{const xs=b.footprint.map(p=>p.x),zs=b.footprint.map(p=>p.z);return {x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m}};
-  const near=(b:Building,m:number)=>{const q=box(b,m);return buildings.filter(o=>o!==b&&o.footprint.some(p=>p.x>q.x0&&p.x<q.x1&&p.z>q.z0&&p.z<q.z1))};
-  /** Those whose box comes within half a metre of its own. */
-  const around=(b:Building)=>{const q=box(b,.5);return buildings.filter(o=>{if(o===b||Math.abs(o.footprint[0]!.x-b.footprint[0]!.x)>200)return false;const r=box(o,0);return r.x0<q.x1&&r.x1>q.x0&&r.z0<q.z1&&r.z1>q.z0})};
+  const boxes=buildings.map(boxOf),place=new Map(buildings.map((b,i)=>[b,i]));
+  /** The others whose box comes within `m` metres of its own. */
+  const near=(b:Building,m:number)=>{const q=boxes[place.get(b)!]!;return buildings.filter((o,i)=>{const r=boxes[i]!;return r.x0<q.x1+m&&r.x1>q.x0-m&&r.z0<q.z1+m&&r.z1>q.z0-m&&o!==b})};
   // (All judged by what was there to begin with.)
   const changes:Array<()=>void>=[];
   for(const b of doubtful){
     const area=areaOf(b.footprint),levels=b.levels??2,said=b.heightSource==='map-levels';
     if(area<HOUSE&&(levels>STOREYS||!said&&b.height>SLENDER*shortSide(b.footprint))){
       // Not a piece of a larger block mapped in pieces.
-      const block=around(b).some(o=>o.use==='residential'&&o.height>b.height*.6&&areaOf(o.footprint)>=HOUSE
+      const block=near(b,.5).some(o=>o.use==='residential'&&o.height>b.height*.6&&areaOf(o.footprint)>=HOUSE
         &&(b.footprint.some(p=>distanceToOutline(p,o.footprint)<.4)||o.footprint.some(p=>distanceToOutline(p,b.footprint)<.4)));
       if(!block){changes.push(()=>{b.levels=2;b.height=7.4;b.heightSource='estimated';if(b.footprint.length===4)b.roof='pitched'});continue}
     }
@@ -93,14 +98,13 @@ const INSIDE=.9,COVERED=.6;
 /** The buildings with no two standing in one another: an outline round a whole block goes when the houses or shops in it
  * are mapped too (or they do, when they are only a corner of it), and one that runs into its neighbour stops at its wall. */
 function partOverlaps(buildings:Building[]):Building[]{
-  const CELL=40,cells=new Map<string,number[]>();
+  const CELL=40,cells=new Map<number,number[]>();
   const boxes=buildings.map((b,i)=>{
-    let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
-    for(const p of b.footprint){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}
+    const box=boxOf(b),{x0,x1,z0,z1}=box;
     if(b.source!=='approximate')for(let cx=Math.floor(x0/CELL);cx<=Math.floor(x1/CELL);cx++)for(let cz=Math.floor(z0/CELL);cz<=Math.floor(z1/CELL);cz++){
-      const k=`${cx},${cz}`;(cells.get(k)??cells.set(k,[]).get(k)!).push(i);
+      const k=cx*100003+cz;(cells.get(k)??cells.set(k,[]).get(k)!).push(i);
     }
-    return {x0,x1,z0,z1};
+    return box;
   });
   const pieces:Array<Vec2[][]|undefined>=[],piecesOf=(i:number)=>pieces[i]??=convexPieces(buildings[i]!.footprint);
   const pairs:Array<{small:number;large:number;shared:number;part:number}>=[],seen=new Set<number>();
