@@ -73,11 +73,11 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     // (Not in the junction it turns by, nor beside the parked car.)
     expect(wayAt(parkedAt)-stop.at).toBeGreaterThan(18);
     // (The next one coming stays outside; short of it, not up against the learner.)
-    const next=places.turn(on('b',-1,45));
+    const next=places.turn(on('b',-1,24));
     expect(next.going).toBe(false);
     reset();places.step(learner(s),1/60);
     expect(places.learnerStop()).toBeNull();
-    expect(places.turn(on('b',-1,35,4)).who).toBe('learner');
+    expect(places.turn(on('b',-1,22,4)).who).toBe('learner');
   });
 
   for(const seed of [5,8])it(`driven with everyday traffic (seed ${seed}), the learner's car is through in a few seconds, and no car is inside another`,async()=>{
