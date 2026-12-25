@@ -240,7 +240,7 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
         const l=left(travel);
         const off=half+.55;
         const c={x:p.x+l.x*off,z:p.z+l.z*off};
-        if(!onPavement(c)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1.2)||hidesLight(c,travel,DISC,DISC_BOTTOM,DISC_BOTTOM+DISC))continue;
+        if(!onPavement(c)||!offRoad(c,.4)||!clearOfBuildings(c,.4)||!clearOfFurniture(c,1.2)||hidesLight(c,travel,DISC,DISC_BOTTOM,DISC_BOTTOM+DISC))continue;
         const y=height(c);
         plan.panels.push({id:`mini-roundabout-${j.id}-${road.id}`,face:{kind:'mini-roundabout'},x:c.x,y:y+DISC_BOTTOM+DISC/2,z:c.z,
           normal:{x:-travel.x,z:-travel.z},width:DISC,height:DISC,twoSided:false,round:true,
