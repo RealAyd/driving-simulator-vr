@@ -297,6 +297,8 @@ export function nearer(a:Box,b:Box,than:number):boolean{
 const CLEARING=6;
 /** Slower than this (m/s), traffic in the junction is waiting, not crossing. */
 const CLEARING_SPEED=1;
+/** One waited for that has stood this long (seconds) with a stop line this near ahead of it (metres) is at a red light. */
+const STOOD_AT_RED=1.5,RED_AHEAD=8;
 /** Stopped this near its line (metres) the car is there; or this near, having stood this long (seconds) for a road user. */
 const AT_LINE=1.2,SHORT_FOR=8,SHORT_STAND=3;
 /** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
@@ -1264,12 +1266,32 @@ export class DecisionRunner{
     this.letOut=this.heldBy.startsWith('narrow ')&&this.phase==='drive'?this.waitsFor()??this.letOut:null;
     const at=this.letOut??own?.lights??this.greenAt??(this.phase==='finished'?null:this.ending?this.stopAhead(RETURN_LIGHTS):c?null:this.lightsNotAsked());
     const red=!this.letOut&&!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&(this.phase!=='drive'||!this.trafficBefore(c.lights!));
-    const others=this.phase==='finished'?[]:this.lightsForOthers();
+    const others=this.phase==='finished'?[]:this.lightsForOthers(),through=red&&this.phase==='drive'?this.stoodAtRed(c):null;
+    if(through){
+      const key=`through ${through.x},${through.z}`;
+      if(key!==this.heldKey){this.heldKey=key;this.scene.holdLights?.(through,'green',others)}
+      return;
+    }
     const aspect=red?'red':own?.lightsAll&&!this.letOut?'all-green':'green',key=(at?`${at.x},${at.z},${aspect}`:'')+others.map(p=>`;${p.x},${p.z}`).join('');
     if(key===this.heldKey)return;
     this.heldKey=key;
     this.scene.holdLights?.(at,aspect,others);
   }
+
+  /**
+   * The car's lights held red until the road user it waits for has come through, and that one stopped at a red light of its own in
+   * the same set: once the car is at its line, that one's own, green for it (and so red for the car) until it is over it. All red, both stood there for good
+   * (Knaresborough 1, the Grimbald Bridge lights, everyday traffic having kept the green car back).
+   */
+  private stoodAtRed(c:ChallengeDef):Vec2|null{
+    const id=c.place[this.stage]?.when?.actor,x=id?this.scene.actor(id):undefined;
+    if(!id||!x?.started||this.route.actors.find(a=>a.id===id)?.kind==='pedestrian')return null;
+    if(this.letThrough?.id===id&&x.travelled<this.letThrough.s+LIGHTS_OVER)return this.letThrough.at;
+    const line=this.atLine>STOOD_AT_RED&&(this.actorStand.get(id)??0)>STOOD_AT_RED?this.lightsOn(id,x.path).find(l=>l.s>x.travelled&&l.s<x.travelled+RED_AHEAD):undefined;
+    this.letThrough=line?{id,...line}:null;
+    return line?.at??null;
+  }
+  private letThrough:{id:string;s:number;at:Vec2}|null=null;
 
   /**
    * Lights the car comes to in a challenge that is not about them (Belfast 1, Boucher Road: red at its nose, and the question
