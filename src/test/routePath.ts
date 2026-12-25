@@ -80,6 +80,11 @@ function crossing(a:Vec2,b:Vec2,c:Vec2,d:Vec2):Vec2|null{
 /** How far beyond the end of one lane, or before the start of the next, their crossing is used for a corner (m). */
 const CROSSING_REACH=4;
 
+/** A left turn (more than LEFT_FROM radians, less than LEFT_TO) is an arc from the one lane to the other, its radius (the car's
+ * middle) the widest that fits from LEFT_WIDEST down to TIGHTEST_TURN: the whole car on the road round the kerb, and on its own
+ * half of the road it turns into. Its lanes are taken as straight as far as the arc reaches (within LEFT_STRAIGHT metres). */
+const LEFT_FROM=.6,LEFT_TO=2.3,LEFT_WIDEST=7,LEFT_STRAIGHT=.3,LEFT_WAY=[3,9] as const;
+
 /** Off a mini-roundabout: the way round ends going round the disc, and the road out leaves at an angle to that (as
  * much as a right angle, more where the road is mapped from a point beside the ring), so the last LEAVE_MINI metres
  * of the way round are eased into the road out instead of a kink at the end of it. Through the kink the car ran wide,
@@ -295,12 +300,52 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     }
     return 5;
   });
+  // (Each lane's way a few metres from the join: a road is often mapped with a kink right at it.)
+  const wayOf=(pts:readonly Vec2[],end:boolean)=>{
+    const list=end?[...pts].reverse():pts,p=list.find(m=>Math.hypot(m.x-list[0]!.x,m.z-list[0]!.z)>=LEFT_WAY[0])??list[0]!,q=list.find(m=>Math.hypot(m.x-list[0]!.x,m.z-list[0]!.z)>=LEFT_WAY[1])??list.at(-1)!;
+    const [f,t]=p===q?[list[0]!,q]:[p,q],l=Math.hypot(t.x-f.x,t.z-f.z)*(end?-1:1)||1;
+    return {at:p,x:(t.x-f.x)/l,z:(t.z-f.z)/l};
+  };
+  const turnInto=legs.map((_,leg)=>{
+    const a=byLeg[leg-1],b=byLeg[leg];if(!a||a.length<2||!b||b.length<2)return 0;
+    const u=wayOf(a,true),v=wayOf(b,false);return Math.atan2(u.x*v.z-u.z*v.x,u.x*v.x+u.z*v.z);
+  });
+  const lefts=legs.map((l,leg)=>{
+    const a=byLeg[leg-1],b=byLeg[leg],begin=raw.find(p=>p.leg===leg);
+    if(!onRoad||!a||a.length<2||!b||b.length<2||!begin||roundMini(a.at(-1)!,b[0]!))return null;
+    const u=wayOf(a,true),v=wayOf(b,false),cr=u.x*v.z-u.z*v.x,turn=-Math.atan2(cr,u.x*v.x+u.z*v.z);
+    if(turn<LEFT_FROM||turn>LEFT_TO)return null;
+    // Where the lanes cross.
+    const p=u.at,q=v.at,k=((q.x-p.x)*v.z-(q.z-p.z)*v.x)/cr,c={x:p.x+u.x*k,z:p.z+u.z*k};
+    if([a.at(-1)!,b[0]!].some(m=>Math.hypot(c.x-m.x,c.z-m.z)>CROSSING_REACH+JOINED))return null;
+    const middle=begin.oneway||l.road.lanes.count%2?Infinity:begin.lane;
+    // (Room for it on each road, short of the turns before and after; on the lane, and along it, where it meets each.)
+    const straight=(pts:readonly Vec2[],d:Vec2,reach:number)=>pts.every(m=>{const x=m.x-c.x,z=m.z-c.z;return Math.abs(x*d.x+z*d.z-reach)>2.5||Math.abs(x*d.z-z*d.x)<LEFT_STRAIGHT});
+    const reachOf=(pts:readonly Vec2[],d:Vec2,way:1|-1)=>Math.max(0,...pts.map(m=>way*((m.x-c.x)*d.x+(m.z-c.z)*d.z)));
+    const before=reachOf(a,u,-1),after=reachOf(b,v,1);
+    for(let radius=LEFT_WIDEST;radius>=TIGHTEST_TURN;radius-=.3){
+      const reach=radius*Math.tan(turn/2);
+      if(reach>before-(Math.abs(turnInto[leg-1]??0)>.3?5:0)||reach>after-(Math.abs(turnInto[leg+1]??0)>.3?5:0)||!straight(a,u,-reach)||!straight(b,v,reach))continue;
+      const o={x:c.x-u.x*reach+u.z*radius,z:c.z-u.z*reach-u.x*radius},n=Math.max(4,Math.ceil(turn*radius));
+      const pts=Array.from({length:n+1},(_,i)=>{const g=turn*i/n,s=Math.sin(g),e=Math.cos(g);
+        // (From the middle out to the car, turned to the left as it goes; and its heading there.)
+        return {x:o.x-(u.z*e-u.x*s)*radius,z:o.z+(u.x*e+u.z*s)*radius,fx:u.x*e+u.z*s,fz:u.z*e-u.x*s};
+      });
+      const fits=pts.every(m=>[-HALF_LENGTH,0,HALF_LENGTH].every(f=>[-HALF_WIDTH,HALF_WIDTH].every(w=>{
+        const x=m.x+m.fx*f-m.fz*w,z=m.z+m.fz*f+m.fx*w;
+        return onRoad(x,z)&&!((x-c.x)*v.x+(z-c.z)*v.z>1&&m.fx*v.x+m.fz*v.z>.5&&(z-c.z)*v.x-(x-c.x)*v.z>middle);
+      })));
+      if(fits)return {c,reach,u,v,pts};
+    }
+    return null;
+  });
   const out:Vec2[]=[];
   for(let leg=0;leg<legs.length;leg++){
     const pts=byLeg[leg]!;
     if(pts.length===0)continue;
-    const start=pts[0]!,end=pts.at(-1)!,cutStart=cutAt[leg]!,cutEnd=cutAt[leg+1]??5;
-    const kept=pts.filter(p=>(leg===0||Math.hypot(p.x-start.x,p.z-start.z)>cutStart)&&(leg===legs.length-1||Math.hypot(p.x-end.x,p.z-end.z)>cutEnd));
+    const start=pts[0]!,end=pts.at(-1)!,cutStart=cutAt[leg]!,cutEnd=cutAt[leg+1]??5,into=lefts[leg],off=lefts[leg+1];
+    const kept=pts.filter(p=>(leg===0||(into?(p.x-into.c.x)*into.v.x+(p.z-into.c.z)*into.v.z>into.reach+.5:Math.hypot(p.x-start.x,p.z-start.z)>cutStart))
+      &&(leg===legs.length-1||(off?(off.c.x-p.x)*off.u.x+(off.c.z-p.z)*off.u.z>off.reach+.5:Math.hypot(p.x-end.x,p.z-end.z)>cutEnd)));
     // (A leg shorter than its two corners' cuts keeps its middle point, so both corners are driven: without it the
     // corner into it was skipped, and the next corner's curve, from the leg before, cut inside it over the pavement
     // (Bredbury 1, Stockport Road West into Ashton Road: 9 m of Ashton Road between two joins). Only where it joins the
@@ -311,7 +356,8 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
       kept.push(pts[Math.floor(pts.length/2)]!);
     const prev=leg>0?lanePoints.filter(p=>p.leg===leg-1).at(-1):undefined;
     const from=out.at(-1),to=kept[0];
-    if(prev&&from&&to){
+    if(into)out.push(...into.pts.map(({x,z})=>({x,z})));
+    else if(prev&&from&&to){
       const c={x:(prev.x+start.x)/2,z:(prev.z+start.z)/2};
       // A mini-roundabout: clockwise round its disc (from where the road in meets it to where the road out leaves).
       const mini=roundMini(prev,start),ring=mini?ringLanes(mini):undefined;
