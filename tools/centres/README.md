@@ -44,6 +44,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    road it waits to turn right into. `STOPS=all PART=1/4 … stopLines.test.ts` checks every route.
    `node tools/centres/buses.mjs [ids] [--places 54] [--seconds 600] [--part 1/3] [--where]`: how long the traffic's buses are
    over a kerb, or in something solid, at a question of each route.
+   `node tools/centres/step_out.mjs [ids] [--patterns 4,14] [--every 10] [--part 1/3] [--where]`: whether people look before
+   they step into the road: what was coming that could not stop for them, lights not red, and standing about in the road.
    `node tools/centres/standing.mjs <scenes|all> --list`: odd things standing about (garden fence on paving, water up to a
    pavement or a wall, paths over paving, thin towers of flats).
 
