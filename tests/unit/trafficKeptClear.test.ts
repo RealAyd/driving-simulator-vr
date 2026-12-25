@@ -63,3 +63,19 @@ it('one whose ways on are closed for now does not turn up a dead end instead (Sw
   }
   expect(met).toBeGreaterThan(0);
 },60_000);
+
+it('a circle past the end of the road one is on is seen in time to stop (Stafford 2, Broad Eye: in it at 9 m/s, and there at the question)',async()=>{
+  type P={x:number;z:number};type Leg={points:P[];lengths:number[]};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='stafford-2')!),far={pose:{position:{x:9000,y:0,z:9000},heading:0},speed:0};
+  const zones:Array<P&{radius:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>far,seed:4,keepClear:()=>zones,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:Array<{oneway?:boolean}>};drivers:Array<Record<string,unknown>>;probe(r:unknown,dir:1|-1):Leg;waysOn(l:Leg,kind:string):Array<{make():Leg}>;toQuiet(d:unknown,reach:number):number};
+  const {first,next}=traffic.location.roads.flatMap(r=>(r.oneway?[1] as const:[1,-1] as const).map(dir=>traffic.probe(r,dir))).filter(l=>l.lengths.at(-1)!>50)
+    .flatMap(first=>traffic.waysOn(first,'car').map(o=>({first,next:o.make()}))).find(w=>w.next.lengths.at(-1)!>50)!;
+  const i=next.lengths.findIndex(l=>l>25),d=traffic.drivers[0]!;
+  zones.push({...next.points[i]!,radius:5});
+  Object.assign(d,{leg:first,s:first.lengths.at(-1)!-10,lat:0,upcoming:next,next:null,via:undefined});
+  const off=traffic.toQuiet(d,50);
+  expect(off).toBeGreaterThan(20);
+  expect(off).toBeLessThan(10+next.lengths[i]!+5);
+},60_000);
