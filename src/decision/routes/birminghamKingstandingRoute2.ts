@@ -61,7 +61,9 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
   // on the outside of it). Then pulled in to the kerb on Dyas Road (no cars parked along it there: room for the car
   // behind to pass).
   shifts:[{from:p(112.4,-266.8),to:p(113.8,-248.9),left:-1.5},{from:p(114.8,-236.9),to:p(115.1,-228.9),left:.8},{from:p(117.8,-202.2),to:p(115.4,-194.9),left:-.4},
-    {from:p(-162.3,-215.1),to:p(-137.6,-218.5),left:.5}],
+    {from:p(-162.3,-215.1),to:p(-137.6,-218.5),left:.5},
+    // (Left of the hatched island into the bend, then out from the inside of it: the car cuts it, and its middle went over the pavement.)
+    {from:p(90,-218.4),to:p(99,-217.6),left:.6},{from:p(104.9,-220.6),to:p(107.1,-223.2),left:-1.1}],
   actors:[
     {id:'left-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEFT_CAR)},
     // Across the mouth of Old Oscott Lane, a few metres in, from the far kerb.
@@ -325,11 +327,11 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
             {kind:'required',id:'mirror-right',anyOf:['mirror-right'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No right mirror before turning',
               message:'Check the right mirror just before you turn: a motorcyclist may have come up beside you while you waited.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and Aldridge Road was clear: this was the time to go.'}}
+              message:'The lights were green, Aldridge Road was clear and nothing was coming towards you from Beeches Road: this was the time to go.'}}
           ],
           accepted:[['mirror-right','go'],['look-right','mirror-right','go']],
           next:{go:'done'},
-          explain:'Right mirror, then go: the lights were green and the way was clear.'
+          explain:'Right mirror, then go: the lights were green and nothing was coming towards you from Beeches Road. Turning right, you give way to oncoming traffic.'
         }
       ]
     },
@@ -513,7 +515,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
       turn:'left',
       title:'Left turn, a car waiting to turn across',
       where:'Birdbrook Road, left into Rodlington Avenue',
-      instruction:'Take the next road on the left, please.',
+      instruction:'Take the second road on the left, please.',
       instructAt:p(348.7,-312.7),
       // (Seen waiting in the road from the approach; set going once the car is in Rodlington Avenue.)
       starts:[{actor:'turning-car',at:p(396.8,-227.9),delay:2}],

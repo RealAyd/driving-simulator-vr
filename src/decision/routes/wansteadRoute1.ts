@@ -531,7 +531,7 @@ export const WANSTEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look both ways, then go: the lights were green and the way into High Street was clear.'
+          explain:'Look both ways, then go, giving way to anyone coming towards you: the lights were green and the way into High Street was clear.'
         }
       ]
     }

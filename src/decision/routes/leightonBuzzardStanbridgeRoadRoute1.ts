@@ -169,7 +169,7 @@ export const LEIGHTON_BUZZARD_STANBRIDGE_ROAD_ROUTE_1:DecisionRoute=withTurnButt
       instruction:'Follow the road ahead, please.',
       instructAt:p(-655.7,-113.9),
       starts:[{actor:'stanbridge-west-pedestrian',at:p(-655.7,-113.9),delay:0}],
-      endAt:p(-751.8,-152.0),
+      endAt:p(-733.8,-156.5),
       quiet:[{x:-713,z:-152,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-665.3,-121.1)},when:{actor:'stanbridge-west-pedestrian',at:p(-714.6,-149.0)},frame:{yaw:0,pitch:28},
@@ -329,7 +329,7 @@ export const LEIGHTON_BUZZARD_STANBRIDGE_ROAD_ROUTE_1:DecisionRoute=withTurnButt
       instruction:'Follow the road ahead, please.',
       instructAt:p(-837.5,-158.8),
       starts:[{actor:'stanbridge-pedestrian',at:p(-837.5,-158.8),delay:0}],
-      endAt:p(-731.3,-160.4),
+      endAt:p(-762.9,-163.4),
       quiet:[{x:-769,z:-163,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-825.6,-160.0)},when:{actor:'stanbridge-pedestrian',at:p(-768.6,-166.3)},frame:{yaw:0,pitch:28},

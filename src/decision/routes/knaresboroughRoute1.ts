@@ -40,12 +40,12 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the A59 and A658 roundabout.'}},
   'swallowtail-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(162.6,-484.1)},when:{actor:'swallow-car',at:p(145.5,-491.3)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Swallowtail Way roundabout.'}},
-  'york-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-701.8,-306.5)},lights:'red',when:{actor:'lights-pedestrian',at:p(-759.8,-306.8)},frame:{yaw:0,pitch:52,shift:-6},
+  'york-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-701.8,-306.5)},lights:'red',when:{actor:'lights-pedestrian',at:p(-758.0,-302.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On York Road, the Wetherby Road lights ahead. They are red.'}},
   'grimbald-bridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-437.1,239.4)},lights:'red',when:{actor:'bridge-car',at:p(-383.5,294.5)},frame:{yaw:0,pitch:44,shift:-6},
     state:'On Wetherby Road, the lights at Grimbald Bridge ahead. They are red.'}},
   // (In the road: waiting to turn, with the pedestrian crossing the way in.)
-  'car-park-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-84.1,159.2)},when:{actor:'mouth-pedestrian',at:p(-69.4,149.2)},frame:{yaw:20,pitch:32,shift:-4},
+  'car-park-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-79.5,152.9)},when:{actor:'mouth-pedestrian',at:p(-69.4,149.2)},frame:{yaw:20,pitch:32,shift:-4},
     state:'Waiting on Grimbald Crag Close to turn right into the test centre.'}}
 };
 
@@ -295,8 +295,8 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-743,z:-307,radius:10},{x:-762,z:-304,radius:4},{x:-715,z:-306,radius:20},{x:-785,z:-307,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-686.8,-306.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Wetherby Road lights on York Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-762.7,-303.6)},frame:{yaw:-20,pitch:30},state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-765.5,-300.3)},frame:{yaw:-20,pitch:30},state:'Still at the lights.'}
+        line:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-760.7,-301.0)},frame:{yaw:-20,pitch:30},state:'Stopped at the lights.'},
+        clear:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-763.8,-299.4)},frame:{yaw:-20,pitch:30},state:'Still at the lights.'}
       },
       stages:[
         {
@@ -540,9 +540,9 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-70,z:146,radius:12},{x:-55,z:125,radius:20},{x:-92,z:172,radius:16},{x:-45,z:162,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-109.2,193)},frame:{yaw:0,pitch:20},state:'On Grimbald Crag Close, the test centre ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(-84.1,159.2)},when:{actor:'mouth-pedestrian',at:p(-69.4,149.2)},frame:{yaw:20,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-79.5,152.9)},when:{actor:'mouth-pedestrian',at:p(-69.4,149.2)},frame:{yaw:20,pitch:32},
           state:'Waiting to turn right into the test centre.'},
-        clear:{pause:{kind:'stop',at:p(-84.1,159.2)},when:{actor:'mouth-pedestrian',at:p(-63.7,140.7)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-79.5,152.9)},when:{actor:'mouth-pedestrian',at:p(-63.7,140.7)},frame:{yaw:30,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

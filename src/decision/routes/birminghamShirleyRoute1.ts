@@ -33,7 +33,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1.6,-80.5)},when:{actor:'stratford-car',at:p(-15.9,-88.5)},frame:{yaw:-60,pitch:40,shift:-4},state:'At the end of the service road, at the edge of the Stratford Road.'}},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-3.4,-72)},when:{actor:'stratford-car',at:p(-15.9,-88.5)},frame:{yaw:-60,pitch:40,shift:-4},state:'At the end of the service road, at the edge of the Stratford Road.'}},
   'stratford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(9.7,160.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(16.4,183.1)},frame:{yaw:0,pitch:48,shift:-4},state:'On the Stratford Road, the signal crossing ahead. It is red.'}},
   'stratford-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(222.4,607.6)},when:{actor:'ring-car',at:p(216.0,634.0)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Stratford Road roundabout.'}},
   'foxcote-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(394.1,411.8)},when:{actor:'foxcote-car',at:p(420.5,405.0)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Foxcote Drive roundabout.'}},
@@ -48,7 +48,9 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   briefing:'Birmingham (Shirley), Stratford Road and Marshall Lake Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-46,z:-226,headingDeg:158},
   through:pts([[-29,-185],[-12,-130],[48,265],[57,350],[100,480],[200,595],[290,575],[350,480],[480,315],[530,232],[650,140],[790,10],[700,-80],[600,-140],[100,-245],[-60,-261]]),
-  shifts:[{from:p(283.3,-204.9),to:p(259.1,-211.0),left:0.5},{from:p(499.0,257.0),to:p(499.9,238.4),left:1.0}],
+  shifts:[{from:p(283.3,-204.9),to:p(259.1,-211.0),left:0.5},{from:p(499.0,257.0),to:p(499.9,238.4),left:1.0},
+    // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
+    {from:p(-0.8,-76.5),to:p(-2.3,-72.3),left:0.5}],
   actors:[
     {id:'stratford-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(STRATFORD_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CROSSING_PEDESTRIAN)},
@@ -70,8 +72,8 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-8,z:-74,radius:14},{x:-22,z:-112,radius:16},{x:-8,z:-40,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-6.5,-105.0)},frame:{yaw:0,pitch:22},state:'Driving out along the test centre\'s service road.'},
-        line:{pause:{kind:'stop',at:p(-1.6,-80.5)},when:{actor:'stratford-car',at:p(-15.9,-88.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1.6,-80.5)},when:{actor:'stratford-car',at:p(-8.9,-47.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-3.4,-72)},when:{actor:'stratford-car',at:p(-15.9,-88.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-3.4,-72)},when:{actor:'stratford-car',at:p(-8.9,-47.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

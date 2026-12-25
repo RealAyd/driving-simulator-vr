@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'bessingby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.0,-244.1)},when:{actor:'bessingby-ring-car',at:p(190.0,-252.4)},frame:{yaw:-40,pitch:16},
     state:'At the give way line of the roundabout.'}},
-  'quay-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(622.6,-653.1)},frame:{yaw:-45,pitch:20},
+  'quay-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(622.3,-653.4)},frame:{yaw:-45,pitch:20},
     state:'At the end of Saint John\'s Avenue, at the edge of Quay Road.'}},
   'quay-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(757.4,-525.9)},lights:'red',when:{actor:'quay-road-crossing-pedestrian',at:p(795.9,-506.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Quay Road, the crossing just ahead.'}},
@@ -242,8 +242,8 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:606,z:-681,radius:20},{x:625,z:-649,radius:14},{x:637,z:-628,radius:16},{x:640,z:-605,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(565.5,-670.5)},frame:{yaw:0,pitch:22},state:'On Saint John\'s Avenue, Quay Road ahead.'},
-        line:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(622.6,-653.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(595.2,-697.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(622.3,-653.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(595.9,-695.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

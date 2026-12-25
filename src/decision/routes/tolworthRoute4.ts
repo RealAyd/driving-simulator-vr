@@ -54,7 +54,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Princes Avenue, Tolworth Junction, Tolworth Broadway, Ewell Road and Douglas Road.
   through:pts([[-29,246],[-130,630],[-28,767],[44,703],[87,744],[289,941],[501,927],[622,749],[850,519],[801,437],[647,231],[316,87],[54,-37],[30,60]]),
   // Pulled in to the kerb on Ravenswood Avenue, between the cars parked there.
-  shifts:[{from:p(254.5,908.7),to:p(274.7,925.2),left:.35}],
+  shifts:[{from:p(362.2,1014.7),to:p(364.6,1016.5),left:-.5},{from:p(254.5,908.7),to:p(274.7,925.2),left:.35}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},
     {id:'thorn-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(THORN_CAR)},

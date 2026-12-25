@@ -66,3 +66,9 @@ Route map: `content/sources/pass2/newport-isle-of-wight/newport-isle-of-wight-ro
 ### Release check, 23 December 2026
 
 All four drives, every challenge on its own, the checker and the pull-up check pass. Changed for it: background traffic is kept off Bishops Way's end on Manners View (a car passed 0.16 m from the learner's). Skip ahead, which failed when the route was built, passes. **Listed.**
+
+### After the review, 25 December 2026
+
+Challenges 3 and 4 are said 250 m apart, not 300: the words for the mini-roundabout come after the fork before it, and those for pulling up 80 m before the place. The two places are 290 m apart.
+
+Not put right: at the Parkhurst Road lights (2) the car turns left from a lane marked ahead only. Left turns have their own slip road (OpenStreetMap ways 1066131119 and 888274668, no name, under 40 m, so the planner leaves them out). It needs them named in `osm-patches.json` and the scene built again; the lights point is then p(-241.9,35.8).

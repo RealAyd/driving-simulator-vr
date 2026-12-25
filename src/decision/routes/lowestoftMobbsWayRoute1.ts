@@ -49,7 +49,7 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   briefing:'Lowestoft: Gorleston Road and Millennium Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:25.5,z:55.2,headingDeg:346},
   through:pts([[100,-45],[215,-200],[290,-590],[574,-680],[850,-400],[790,-389],[726,-426],[594,-299],[300,-272],[214,-200],[100,-45],[15,7],[25,45]]),
-  shifts:[{from:p(217.6,-256.4),to:p(218.0,-249.4),left:0.35},{from:p(771.7,-265.4),to:p(772.9,-290.3),left:.5}],
+  shifts:[{from:p(15.6,-18.5),to:p(12.1,-16.6),left:-.6},{from:p(217.6,-256.4),to:p(218.0,-249.4),left:0.35},{from:p(771.7,-265.4),to:p(772.9,-290.3),left:.5}],
   actors:[
     {id:'mobbs-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MOBBS_RIGHT_CAR)},
     {id:'gorleston-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GORLESTON_CROSSING_PEDESTRIAN)},
