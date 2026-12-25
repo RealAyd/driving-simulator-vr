@@ -2,6 +2,64 @@
 
 All 411 routes, 6,577 questions, each on a phone held upright and on its side, worked out by `again.mjs`. The scenes are without the passing traffic, which the app adds. Better and worse are by one number for each picture (`badness`).
 
+## Third Change: The Road Turned Into, and the Camera on the Move
+
+25 December 2026. Before: the second change, on `claude/realism` at `48589847`.
+
+|  | Upright before | after | On its side before | after |
+| --- | ---: | ---: | ---: | ---: |
+| Pictures | 6577 | 6577 | 6577 | 6577 |
+| car covered (sign, post, person, car) | 15 | 13 | 50 | 52 |
+| car covered by a quarter or more | 1 | 1 | 0 | 0 |
+| the one asked about covered (sign, post, person, car) | 1 | 1 | 2 | 2 |
+| the one asked about half hidden or more | 0 | 0 | 1 | 1 |
+| the one asked about cut or out of the picture | 0 | 0 | 0 | 0 |
+| the one asked about at the very edge | 0 | 0 | 0 | 0 |
+| the one asked about under 12 px high | 9 | 8 | 7 | 8 |
+| where the next would come from hidden or out | 4 | 3 | 2 | 3 |
+| a quarter or more walls, roofs, fences near | 1 | 1 | 0 | 0 |
+| four tenths or more houses within 25 m | 1 | 1 | 0 | 0 |
+| a third or more bare grass near | 0 | 0 | 0 | 0 |
+| half or more of the two | 0 | 0 | 0 | 0 |
+| a vehicle or sign over a tenth of the picture | 21 | 21 | 16 | 16 |
+| a post over 4% of the picture | 33 | 33 | 83 | 83 |
+| things before the car over an eighth of the picture | 13 | 9 | 6 | 8 |
+| the same over a quarter | 0 | 1 | 0 | 1 |
+| a tree over an eighth | 4 | 4 | 0 | 2 |
+| the road the next comes along half hidden or more | 4 | 3 | 5 | 5 |
+| the road turned into not in it | 12 | 12 | 217 | 50 |
+| no sky line | 3 | 3 | 3 | 10 |
+| road in the picture, mean | 16.0% | 16.0% | 29.0% | 28.3% |
+| things before the car, mean | 0.6% | 0.6% | 0.3% | 0.3% |
+| pictures with something left out | 1116 | 1113 | 1000 | 1028 |
+| height of the one asked about, median px | 19 | 19 | 19 | 18 |
+| working out, mean and 99th of 100 (ms) | 9.4, 71 | 20.1, 151 | 4.9, 34 | 11.1, 82 |
+| the same camera |  | 6513 |  | 6085 |
+| turned by up to 20 degrees, or only nearer or higher |  | 42 |  | 321 |
+| turned by 21 to 60 |  | 16 |  | 121 |
+| turned by more |  | 6 |  | 50 |
+| better (by more than .15) |  | 14 |  | 69 |
+| worse (by more than .15) |  | 9 |  | 70 |
+| worse, or with a fault it had not |  | 10 |  | 81 |
+
+### What Changed
+
+- **The road turned into, on a phone on its side**: missing from 50 pictures, from 217. No small turn of the camera could hold it with the car and the one asked about (they are 100 degrees apart in half a screen), so the camera may go 30 or 36 m back. The learner's car is smaller in those pictures.
+- **Walls are paid for all the way to the car**, however far back the camera is; and the corner of a house or its roof over the car.
+- **On the move** (`src/decision/roomBehind.ts`: free drive, lessons, the mock test, between questions): the camera draws in and rises where a building, a wall or a bus is behind the car, quickly, and goes out again slowly.
+
+### On the Move, Counted
+
+- `chase.mjs`, straight behind, every metre of all 411 routes (1,703 km), as the camera was: never inside a building or behind one. In a tree's crown 45 m, beside a post or plate about 160 m; those are left as they are.
+- `chase.mjs --turned 90`, the view dragged to the side, 41 routes (170 km): inside or behind a building for 3,180 m as it was, 4 m now.
+- `chase.cjs`, at the wheel at ten places (four mock tests, four free drives, two lessons), two minutes each but Pwllheli (71 s in eight short drives): 0 s inside or behind anything solid. In an earlier run at Brentwood, stood still, a bus waited behind: 89 s inside it as the camera was, 0 s now.
+
+### Left
+
+- **On the way to a question's picture and back** (about a second) the camera is not kept out of buildings.
+- **Bay parking** has its own raised camera, not looked at here.
+- **The car partly covered, on its side**: 52, from 50.
+
 ## Second Change: What Stands in the Picture
 
 25 December 2026. Before: `claude/realism` at `af64549e`. Ten pairs of pictures: branch `claude/looks-framing-pictures-2`.
