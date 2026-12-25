@@ -764,8 +764,9 @@ export class DecisionRunner{
     const short=place.pause.kind==='stop'&&speed<.05&&d<=SHORT_FOR&&left<hold&&this.heldBy==='road user'?(this.shortStand.get(place)??0)+1/60:0;
     this.shortStand.set(place,short);
     if(short>SHORT_STAND)this.shortAt=place;
-    // (And not while an earlier question of the same stop is still to come: Enfield Innova 2, Longcroft Avenue, the cyclist gone by.)
-    const arrived=place===c.place[stage]&&place.pause.kind==='stop'&&speed<.05&&(d<=AT_LINE||this.shortAt===place);
+    // (And not while an earlier question of the same stop is still to come, of this challenge or the one before.)
+    const now=place===c.place[stage]&&(this.released||c===this.route.challenges[this.challenge]);
+    const arrived=now&&place.pause.kind==='stop'&&speed<.05&&(d<=AT_LINE||this.shortAt===place);
     // (A car nearly at its point with the learner's not yet there, held up behind traffic: it stands and waits, rather than passing
     // the moment depicted before the car arrives. At a line, until the car has stopped there: braking its last metres to
     // the line, it is not yet there, and a road user let on would be past its point by the time it is.)
@@ -1227,10 +1228,13 @@ export class DecisionRunner{
     // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
-    if(pause.kind==='stop'&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when||this.nextComing(c)))){this.clearing+=1/60;return}
+    // (Nor as the one the next question here is about comes up: pulled up at the kerb with a car ahead, it was asked once the cyclist it was
+    // then to give way to had gone by. Enfield Innova 2, Longcroft Drive; Stafford 2, Mahogany Drive; Morden 2, Churston Drive.)
+    const next=pause.kind==='stop'&&!place.when&&this.nextComing(c);
+    if(pause.kind==='stop'&&!next&&(go&&this.clearing<ACROSS_WAIT&&this.comesAcross()||(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when))){this.clearing+=1/60;return}
     // (Not once whoever it is about has gone by: they were 15 to 54 m on by the time a bus only passing was off the junction. Brentwood 1
     // and Chesterfield 1, leaving the test centre. One across the car's way is waited for above, tail and all.)
-    if(pause.kind==='stop'&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
+    if(pause.kind==='stop'&&!next&&go&&!place.when&&this.clearing<CLEARING_LONG&&this.longAcross(c)){this.clearing+=1/60;return}
     this.clearing=0;
     if(plainGreen(c,this.stage)){this.released=true;return}
     this.phase='paused';
@@ -1411,11 +1415,11 @@ export class DecisionRunner{
     const here=c.place[this.stage]?.pause,then=this.momentOf(next,id)?.place.pause;
     return here?.kind==='stop'&&then?.kind==='stop'&&Math.abs(this.s(here.at)-this.s(then.at))<AT_LINE;
   }
-  /** Whether one the next question is about, asked where the car stands now, is on its way already: this one is not kept for traffic
-   * that only drives off, or that one has gone by (Morden 2, Churston Drive: 14 m past, the car just behind at the pull-up). */
+  /** Whether one that a later question asked where the car stands now is about is coming up to its point already. */
   private nextComing(c:ChallengeDef):boolean{
-    const next=this.route.challenges[this.route.challenges.indexOf(c)+1];
-    return this.only===null&&!!next&&next.starts.some(st=>this.scene.actor(st.actor)?.started&&this.sameStand(c,next,st.actor));
+    const here=this.s(c.place[this.stage]!.pause.at),next=this.only===null?this.route.challenges[this.challenge+1]:undefined;
+    const later=[...c.stages.slice(c.stages.findIndex(q=>q.id===this.stage)+1).map(q=>c.place[q.id]),...next?.stages.map(q=>next.place[q.id])??[]];
+    return later.some(p=>p?.when&&p.pause.kind==='stop'&&Math.abs(this.s(p.pause.at)-here)<AT_LINE&&(this.scene.actor(p.when.actor)?.speed??0)>.5);
   }
   /** The moment a road user is set going for: the first that waits for it, in the challenge that starts it or the next. */
   private momentOf(c:ChallengeDef,id:string):{place:StagePlace;next:boolean}|null{
