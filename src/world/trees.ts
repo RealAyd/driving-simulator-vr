@@ -105,30 +105,32 @@ export function nearShape(kind:TreeKind):TreeShape{
 }
 
 /** The same further off: a leafy crown with no gaps, about 85 triangles; or a clump of trees in a wood (`clump`), leaves
- * down to the ground, about 120. */
+ * on undergrowth between a few stems, about 120. */
 export function farShape(kind:TreeKind|'clump'):TreeShape{
   const clump=kind==='clump',{height:H,radius:R,base}=clump?CLUMP:MODEL[kind],s=empty(),rand=dice(kind.length*131+7),half=(H-base)/2,midY=base+half,cone=kind==='conifer';
   if(!clump)stem(s,[0,0,0],[0,base+.6,0],.17,.12,3);
-  const rings=5,seg=clump?9:7,lump=Array.from({length:(rings+1)*seg},()=>.88+rand()*.2);
+  const rings=5,seg=clump?8:7,lump=Array.from({length:(rings+1)*seg},()=>.88+rand()*.2);
   const point=(i:number,j:number):V3=>{
     const a=(j+i*.5)/seg*Math.PI*2,w=lump[i*seg+j%seg]!;
     if(cone){const k=i/rings,r=R*.92*(1-k)*w*(i===0?.8:1);return [Math.cos(a)*r,base+(H-base)*k,Math.sin(a)*r]}
     // (A clump: straight sides, and tops of several heights.)
-    if(clump){const k=[1,1,.98,.8,.45,0][i]!;return [Math.cos(a)*R*k*w,H*[0,.3,.62,.85,.97,1][i]!*(i>1?.84+w*.16:1),Math.sin(a)*R*k*w]}
+    // (Low growth at its foot, a dark gap over that where its stems show, the crowns leaning out above.)
+    if(clump){const k=[.86,.84,.6,1,.8,0][i]!,up=lump[(j*3+5)%lump.length]!;return [Math.cos(a)*R*k*w,H*[0,.09,.21,.36,.77,1][i]!*(i>2?.5+up*.5:up),Math.sin(a)*R*k*w]}
     const th=i/rings*Math.PI,r=R*.98*Math.sin(th)*w;
     return [Math.cos(a)*r,midY-Math.cos(th)*half*(.94+.06*w),Math.sin(a)*r];
   };
   for(let i=0;i<rings;i++)for(let j=0;j<seg;j++){
     const p=[point(i,j),point(i,j+1),point(i+1,j+1),point(i+1,j)],u=rand()*.4,v=rand()*.65,w=DENSE.u1-DENSE.u0,h=DENSE.v1-DENSE.v0;
     quad(s,p,p.map((q):V3=>[q[0]/R,(q[1]-midY)/half*(cone?.5:1)+.25,q[2]/R]),{u0:DENSE.u0+w*u,u1:DENSE.u0+w*(u+.6),v0:DENSE.v0+h*v,v1:DENSE.v0+h*(v+.35)},
-      p.map(q=>1.15*(.62+.38*Math.min(1,Math.max(0,(q[1]-base)/(H-base))))));
+      p.map(q=>1.15*(.62+.38*Math.min(1,Math.max(0,(q[1]-base)/(H-base))))*(clump&&q[1]>H*.12&&q[1]<H*.22?.35:1)));
   }
+  if(clump)for(const [a,r] of [[.5,.93],[2.7,.9],[4.6,.95]] as const)stem(s,[Math.cos(a)*R*r,0,Math.sin(a)*R*r],[Math.cos(a+.1)*R*r*.86,H*.4,Math.sin(a+.1)*R*r*.86],.3,.2,3);
   // (Boughs that stand out all round: a leafy edge against the sky.)
   if(!cone){
-    const n=clump?16:6,card=boughs(s,LEAVES.broad,clump?CLUMP:MODEL[kind],rand);
+    const n=clump?14:6,card=boughs(s,LEAVES.broad,clump?CLUMP:MODEL[kind],rand);
     for(let k=0;k<n;k++){
       const a=k*2.39996,y=clump?[.5,.74,.9,1][k%4]!:.45+.5*k/n,out=clump?[.97,.9,.62,.25][k%4]!:.8*Math.sqrt(1-(2*y-1)**2);
-      card([Math.cos(a)*R*out,base+(H-base)*y*.96,Math.sin(a)*R*out],[Math.cos(a)*.5-Math.sin(a),.25,Math.sin(a)*.5+Math.cos(a)],R*(clump?.75:.95)*(.85+rand()*.3),1);
+      card([Math.cos(a)*R*out,base+(H-base)*y*(clump?.92:.96),Math.sin(a)*R*out],[Math.cos(a)*.5-Math.sin(a),.25,Math.sin(a)*.5+Math.cos(a)],R*(clump?.75:.95)*(.85+rand()*.3),1);
     }
   }
   return s;
@@ -144,6 +146,24 @@ function greenOf(t:Tree,alone:boolean):V3{
   const light=.84+hash(t.x,t.z,3)*.32,warm=hash(t.x,t.z,4);
   return [light*(.9+warm*.24),light,light*(1.02-warm*.18)];
 }
+
+/** A wood's clumps: no two beside one another as tall or as wide. At its edge (fewer others than EDGE.others within EDGE.reach
+ * metres) one in four is left out and one in three is only thicket, so that daylight and stems show and it is no wall. */
+const EDGE={reach:15,others:5};
+export function woodOf(woods:Location['woods']):Tree[]{
+  const cells=new Map<string,Array<{x:number;z:number}>>(),cell=(v:number)=>Math.floor(v/EDGE.reach);
+  for(const w of woods){const k=`${cell(w.x)},${cell(w.z)}`;(cells.get(k)??cells.set(k,[]).get(k)!).push(w)}
+  return woods.flatMap((w):Tree[]=>{
+    let others=-1;
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const o of cells.get(`${cell(w.x)+i},${cell(w.z)+j}`)??[])if(Math.hypot(o.x-w.x,o.z-w.z)<EDGE.reach)others++;
+    const roll=hash(w.x,w.z,8),edge=others<EDGE.others,low=edge&&roll>.67;
+    if(roll<(edge?.25:.05))return [];
+    return [{x:w.x,z:w.z,height:low?2.2+hash(w.x,w.z,6)*2.4:w.h*(.74+hash(w.x,w.z,6)*.5),radius:w.r*(low?.62:.8+hash(w.x,w.z,7)*.26),y:-.1}];
+  });
+}
+/** The greens of a wood: beech and oak, ash, holly and ivy. */
+const WOOD:readonly V3[]=[[1.02,1,.82],[.86,1.02,.86],[.74,.86,.76],[1.12,1.08,.78]];
+const woodGreen=(t:Tree):V3=>{const c=WOOD[Math.floor(hash(t.x,t.z,9)*WOOD.length)]!,light=.8+hash(t.x,t.z,3)*.3;return [c[0]*light,c[1]*light,c[2]*light]};
 
 /** Leaves this near the camera (metres) are not drawn: a crown it passes through would fill the picture. */
 const CAMERA_CLEAR=2.6;
@@ -189,7 +209,7 @@ export interface Woodland{
 /** Draws `trees` under `parent` and, further off, the `woods` (clumps); `ground` lifts each to the height of the ground
  * there; `range`: only those near the car. */
 export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woods'],parent:TransformNode,ground:((x:number,z:number)=>number)|null,range:StreamRange|null):Woodland{
-  const squares=bySquare(trees),clumps=bySquare(woods.map((w):Tree=>({x:w.x,z:w.z,height:w.h,radius:w.r,y:-.1})));
+  const squares=bySquare(trees),clumps=bySquare(woodOf(woods));
   const material=treeMaterial(scene),shapes=new Map<string,TreeShape>();
   const drawn=new Map<string,{near:Mesh[];far:Mesh[];full:boolean;x:number;z:number}>();
   /** One mesh with a copy for each tree of `list`. */
@@ -203,7 +223,7 @@ export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woo
     list.forEach((t,i)=>{
       const turn=hash(t.x,t.z,2)*Math.PI*2,r=t.radius/model.radius,c=Math.cos(turn)*r,s=Math.sin(turn)*r;
       at.set([c,0,-s,0, 0,t.height/model.height,0,0, s,0,c,0, t.x,t.y+(ground?.(t.x,t.z)??0),t.z,1],i*16);
-      colour.set([...greenOf(t,kind==='broad'),1],i*4);
+      colour.set([...(kind==='clump'?woodGreen(t):greenOf(t,kind==='broad')),1],i*4);
     });
     mesh.thinInstanceSetBuffer('matrix',at,16,true);
     mesh.thinInstanceSetBuffer('color',colour,4,true);
