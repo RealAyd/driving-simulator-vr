@@ -70,3 +70,4 @@ Every question of 49 routes as a picture. "Left" is a cause in the code or the m
 | **The camera far off to the side, the one asked about at the very edge.** Likely `framing.ts`: every nearer view had someone or a post in it | lairg-1 9 `saval-pedestrian` p(172.5,-217.3) |
 | **The one asked about half behind a house** | golspie-1 15 `seaforth-right` p(-101.8,138.6) |
 | **"The way was clear", and a bus is across the junction.** `src/decision/runner.ts` `comesAcross`: it measures from the middle of the vehicle, so a bus whose back half is still across has gone (`halfLength` is there), and only 16 m ahead (`ACROSS_TO`); the junction is 18 m off | grantham-somerby-4 2 `sandon-lights` p(-1750.1,-461.2) |
+| **On the way, not at a question** (`car_line.mjs`): over the kerb, over the middle | cheltenham-1 p(-180.5,-135.7) 0.3 m over the kerb for 5 m, a bend; loughborough-2 p(1022.3,40.5) 0.4 m over the middle for 7 m |
