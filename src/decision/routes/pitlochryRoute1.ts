@@ -235,7 +235,7 @@ export const PITLOCHRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(65.6,-178.8)},frame:{yaw:0,pitch:22},state:'On West Moulin Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(73.5,-205.6)},when:{actor:'st-colm-mini-car',at:p(86.1,-235.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(73.5,-205.6)},when:{actor:'st-colm-mini-car',at:p(74.1,-194.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(73.5,-205.6)},when:{actor:'st-colm-mini-car',at:p(64.9,-224.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -263,13 +263,13 @@ export const PITLOCHRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The white car coming towards you was turning right at the mini-roundabout, across your way, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
+          explain:'Give way: the white car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

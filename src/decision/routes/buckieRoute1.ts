@@ -483,7 +483,7 @@ export const BUCKIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'High Street, right at the lights on to East Cathcart Street',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(347.3,-368.6),
+      instructAt:p(372.2,-320.7),
       starts:[],
       lights:p(325.8,-411.0),
       endAt:p(339.0,-441.0),

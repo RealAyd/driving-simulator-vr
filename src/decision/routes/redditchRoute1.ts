@@ -127,8 +127,8 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 84.6,
-       "z": -96.6
+       "x": 83,
+       "z": -92.9
       }
      },
      "when": {
@@ -149,8 +149,8 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 84.6,
-       "z": -96.6
+       "x": 83,
+       "z": -92.9
       }
      },
      "when": {
@@ -430,8 +430,8 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -162.5,
-       "z": -342.7
+       "x": -158.1,
+       "z": -341.8
       }
      },
      "when": {
@@ -452,8 +452,8 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -162.5,
-       "z": -342.7
+       "x": -158.1,
+       "z": -341.8
       }
      },
      "when": {
@@ -1246,7 +1246,7 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
    "turn": "right",
    "title": "Emerging, right turn",
    "where": "The end of Windsor Road, right on to Birmingham Road",
-   "instruction": "At the end of the road, turn right, please.",
+   "instruction": "At the crossroads, turn right, please.",
    "instructAt": {
     "x": 353.1,
     "z": -734.5
@@ -2118,15 +2118,15 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
    "where": "Unicorn Hill, the signal crossing",
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
-    "x": 245.3,
-    "z": 187.9
+    "x": 239,
+    "z": 197.5
    },
    "starts": [
     {
      "actor": "unicorn-crossing-pedestrian",
      "at": {
-      "x": 245.3,
-      "z": 187.9
+      "x": 239,
+      "z": 197.5
      },
      "delay": 0
     }

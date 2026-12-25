@@ -28,17 +28,17 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'scotland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-190.4,74.8)},when:{actor:'scotland-mini-car',at:p(-238.4,92.0)},frame:{yaw:-20,pitch:32,shift:-3},
+  'scotland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-190.4,74.8)},when:{actor:'scotland-mini-car',at:p(-216.0,83.5)},frame:{yaw:-20,pitch:32,shift:-3},
     state:'At the give way line of the mini-roundabout.'}},
-  'old-kirk-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-461.0,191.2)},when:{actor:'old-kirk-mini-car',at:p(-505.9,196.8)},frame:{yaw:-20,pitch:32,shift:-3},
+  'old-kirk-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-461.0,191.2)},when:{actor:'old-kirk-mini-car',at:p(-487.1,193.2)},frame:{yaw:-20,pitch:32,shift:-3},
     state:'At the give way line of the mini-roundabout.'}},
-  'appin-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1162.2,220.5)},when:{actor:'appin-mini-car',at:p(-1133.2,190.7)},frame:{yaw:-75,pitch:26,shift:0},
+  'appin-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1162.2,220.5)},when:{actor:'appin-mini-car',at:p(-1147.6,200.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'halbeath-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-577.0,-83.7)},lights:'red',panel:'right',when:{actor:'halbeath-crossing-pedestrian',at:p(-540.3,-104.7)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Halbeath Road, the crossing just ahead.'}},
-  'halbeath-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(194.3,-261.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'halbeath-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(185.1,-261.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Halbeath Road. They are red.'}},
-  'garvock-bank-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(240.2,6.2)},when:{actor:'garvock-bank-right-car',at:p(182.6,20.5)},frame:{yaw:-75,pitch:26,shift:0},
+  'garvock-bank-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(240.2,6.2)},when:{actor:'garvock-bank-right-car',at:p(195.2,18.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Halbeath Drive, at the edge of Garvock Bank.'}}
 };
 
@@ -70,7 +70,7 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:-198,z:80,radius:16},{x:-244,z:94,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-158.8,66.3)},frame:{yaw:0,pitch:22},state:'On Garvock Hill, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-190.4,74.8)},when:{actor:'scotland-mini-car',at:p(-238.4,92.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-190.4,74.8)},when:{actor:'scotland-mini-car',at:p(-216.0,83.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-190.4,74.8)},when:{actor:'scotland-mini-car',at:p(-193.1,92.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -99,13 +99,13 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The white car was coming towards you and turning right at the mini-roundabout, across your way. Give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
+          explain:'Give way: the white car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -134,7 +134,7 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:-470,z:194,radius:16},{x:-518,z:199,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-429.0,183.5)},frame:{yaw:0,pitch:22},state:'On Garvock Hill, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-461.0,191.2)},when:{actor:'old-kirk-mini-car',at:p(-505.9,196.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-461.0,191.2)},when:{actor:'old-kirk-mini-car',at:p(-487.1,193.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-461.0,191.2)},when:{actor:'old-kirk-mini-car',at:p(-466.8,206.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -163,13 +163,13 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The blue car was coming towards you and turning right at the mini-roundabout, across your way. Give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming round from your right was close.'
+          explain:'Give way: the blue car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -304,7 +304,7 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:-1169,z:214,radius:16},{x:-1128,z:187,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1133.2,235.7)},frame:{yaw:0,pitch:22},state:'On Garvock Hill, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-1162.2,220.5)},when:{actor:'appin-mini-car',at:p(-1133.2,190.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-1162.2,220.5)},when:{actor:'appin-mini-car',at:p(-1147.6,200.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-1162.2,220.5)},when:{actor:'appin-mini-car',at:p(-1179.7,220.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -428,9 +428,9 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       endAt:p(236.2,-228.0),
       quiet:[{x:235,z:-262,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(194.3,-261.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Halbeath Road.'},
-        line:{pause:{kind:'stop',at:p(219.3,-263.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(219.3,-263.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(185.1,-261.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Halbeath Road.'},
+        line:{pause:{kind:'stop',at:p(210.6,-262.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(210.6,-262.6)},lights:'red',frame:{yaw:10,pitch:30},state:'Waiting at the lights, before the crossing. The lights have turned green.'}
       },
       stages:[
         {
@@ -487,7 +487,7 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:240,z:14,radius:20},{x:178,z:21,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(239.7,-26.8)},frame:{yaw:0,pitch:22},state:'On Halbeath Drive, Garvock Bank ahead.'},
-        line:{pause:{kind:'stop',at:p(240.2,6.2)},when:{actor:'garvock-bank-right-car',at:p(182.6,20.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(240.2,6.2)},when:{actor:'garvock-bank-right-car',at:p(195.2,18.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(240.2,6.2)},when:{actor:'garvock-bank-right-car',at:p(250.6,10.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

@@ -1,7 +1,7 @@
 import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
 import {inTheWay} from './routeWays';
 import type {StreetLayout} from './streetscape';
-import {nearBuildings,type BusStop} from './townscape';
+import {CLEARED,nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
@@ -338,8 +338,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // ---- Businesses (map data only): each named shop's fascia in its chain's or its trade's colours, a name board
   // on the road side of a store set back behind its car park (and of a named church or school), a chemist's green
   // cross and a pub's hanging sign. ----
+  const byId=new Map(location.buildings.map(b=>[b.id,b]));
   for(const t of layout?.town?.buildings??[]){
-    const b=location.buildings.find(x=>x.id===t.id);
+    const b=byId.get(t.id);
     const name=b?.name;
     if(!b||!name)continue;
     const trade=b.business??(b.use==='shop'?tradeFromName(name)??'shop':null);
@@ -430,7 +431,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     }
   }
   // (None in the way of a route's own people and cars.)
-  const inWay=inTheWay(location),gone=plan.panels.filter(p=>p.posts.some(q=>inWay(q,.35,1.15))).flatMap(p=>p.posts);
+  // (Nor where it would stand in the way of the learner's or a road user's line: kerbClear.)
+  const inWay=inTheWay(location),cleared=(p:Vec2)=>!!location.kerbClear?.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<CLEARED);
+  const gone=plan.panels.filter(p=>p.posts.some(q=>inWay(q,.35,1.15)||cleared(q))).flatMap(p=>p.posts);
   if(gone.length){
     plan.panels=plan.panels.filter(p=>!p.posts.some(q=>gone.includes(q)));
     plan.colliders=plan.colliders.filter(c=>!gone.some(q=>q.x===c.position.x&&q.z===c.position.z));

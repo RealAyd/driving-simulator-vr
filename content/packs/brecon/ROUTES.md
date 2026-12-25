@@ -18,7 +18,7 @@ From the test centre: right into Camden Road, right into Watton, right into Heol
 | 1 | Emerging right: Driving Test Centre on to Camden Road | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 2 | Pull up on Camden Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 4 | Mini-roundabout, left: Heol Gouesnou at the mini-roundabout | A grey car from the right | Mirrors, signal left; look right, give way; look right, go |
+| 4 | Mini-roundabout, ahead: Heol Gouesnou at the mini-roundabout | A grey car from the right | Interior mirror, no signal; look right, give way; look right, go |
 | 5 | Zebra crossing: Heol Gouesnou | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 6 | Right turn across oncoming traffic: St. John's Road into North Road | A blue car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 7 | Traffic lights, left: The Struet on to Heol Gouesnou | (lights red) | Mirrors, signal left; wait at the line; look, go on green |

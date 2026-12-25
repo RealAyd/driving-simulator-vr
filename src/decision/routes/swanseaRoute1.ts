@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'langdon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(675.7,-70.9)},when:{actor:'langdon-right-car',at:p(711.6,-66.8)},frame:{yaw:-45,pitch:32,shift:-4},
     state:'At the end of the test centre\'s road, at the edge of Langdon Road.'}},
-  'langdon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(956.9,-122.1)},when:{actor:'langdon-roundabout-car',at:p(979.9,-118.9)},frame:{yaw:-35,pitch:40,shift:-2},
+  'langdon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(956.0,-120.4)},when:{actor:'langdon-roundabout-car',at:p(979.9,-118.9)},frame:{yaw:-35,pitch:40,shift:-2},
     state:'At the give way line of the roundabout.'}},
   'fabian-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-39.6,-284.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Fabian Way. They are red.'}},
@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Fabian Way. They are red.'}},
   'kings-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-515.8,-168.4)},when:{actor:'kings-road-roundabout-car',at:p(-508.2,-145.5)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(659.2,-97.6)},when:{actor:'centre-right-car',at:p(709.3,-67.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(676.0,-84.4)},when:{actor:'centre-right-car',at:p(709.3,-67.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into the test centre\'s road.'}}
 };
 
@@ -126,16 +126,16 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'langdon-roundabout',
       turn:'left',
       title:'Roundabout, turn left (first exit)',
-      where:'Langdon Road at the Langdon Road roundabout, left on to Fabian Way',
+      where:'Langdon Road at the Langdon Road roundabout, left towards Fabian Way',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(923.6,-104.3),
+      instructAt:p(924.3,-104.6),
       starts:[{actor:'langdon-roundabout-car',at:p(923.6,-104.3),delay:0}],
       endAt:p(959.0,-163.8),
       quiet:[{x:972,z:-129,radius:15},{x:942,z:-112,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(932.9,-108.3)},frame:{yaw:0,pitch:22},state:'On Langdon Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(956.9,-122.1)},when:{actor:'langdon-roundabout-car',at:p(979.9,-118.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(956.9,-122.1)},when:{actor:'langdon-roundabout-car',at:p(939.9,-109.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(956.0,-120.4)},when:{actor:'langdon-roundabout-car',at:p(979.9,-118.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(956.0,-120.4)},when:{actor:'langdon-roundabout-car',at:p(962.0,-154.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -251,7 +251,7 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Fabian Way, left at the lights on to King\'s Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-413.7,-280.1),
+      instructAt:p(-380.2,-278.2),
       starts:[],
       lights:p(-565.0,-296.3),lightsAll:true,
       endAt:p(-593.8,-263.7),
@@ -310,7 +310,7 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn left (first exit)',
       where:'King\'s Road at the King\'s Road roundabout, left on to Langdon Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-547.7,-190.1),
+      instructAt:p(-569.7,-215.5),
       starts:[{actor:'kings-road-roundabout-car',at:p(-547.7,-190.1),delay:0}],
       endAt:p(-417.6,-144.1),
       quiet:[{x:-478,z:-147,radius:44},{x:-533,z:-172,radius:14}],
@@ -483,12 +483,12 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(607.1,-116.1),
       starts:[{actor:'centre-right-car',at:p(607.1,-116.1),delay:0}],
       endAt:p(666.2,-51.0),
-      quiet:[{x:659,z:-98,radius:14},{x:709,z:-67,radius:22},{x:607,z:-116,radius:16}],
+      quiet:[{x:676,z:-84,radius:14},{x:709,z:-67,radius:22},{x:607,z:-116,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(636.9,-106.1)},frame:{yaw:0,pitch:20},state:'On Langdon Road.'},
-        centre:{pause:{kind:'stop',at:p(659.2,-97.6)},when:{actor:'centre-right-car',at:p(709.3,-67.0)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(676.0,-84.4)},when:{actor:'centre-right-car',at:p(709.3,-67.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre\'s road.'},
-        clear:{pause:{kind:'stop',at:p(659.2,-97.6)},when:{actor:'centre-right-car',at:p(637.5,-102.3)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(676.0,-84.4)},when:{actor:'centre-right-car',at:p(637.5,-102.3)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

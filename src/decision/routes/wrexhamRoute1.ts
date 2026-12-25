@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'croesnewydd-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(168.3,-39.4)},when:{actor:'croesnewydd-roundabout-car',at:p(191.0,-22.5)},frame:{yaw:-75,pitch:26,shift:0},
+  'croesnewydd-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.1,-39.1)},when:{actor:'croesnewydd-roundabout-car',at:p(191.0,-22.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'croesnewydd-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(604.9,228.8)},lights:'red',panel:'right',when:{actor:'croesnewydd-crossing-pedestrian',at:p(644.8,242.5)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Croesnewydd Road, the crossing just ahead.'}},
@@ -60,9 +60,8 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   challenges:[
     {
       id:'croesnewydd-roundabout',
-      turn:'right',
-      title:'Roundabout, turn right (second exit)',
-      where:'Croesnewydd Road at the Rhyd Broughton Lane roundabout, right on along Croesnewydd Road',
+      title:'Roundabout, ahead (second exit)',
+      where:'Croesnewydd Road at the Rhyd Broughton Lane roundabout, ahead along Croesnewydd Road',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(94.2,-32.5),
       starts:[{actor:'croesnewydd-roundabout-car',at:p(94.2,-32.5),delay:0}],
@@ -70,23 +69,27 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:187,z:-34,radius:14},{x:220,z:-10,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(135.4,-39.7)},frame:{yaw:0,pitch:22},state:'On Croesnewydd Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(168.3,-39.4)},when:{actor:'croesnewydd-roundabout-car',at:p(191.0,-22.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(168.3,-39.4)},when:{actor:'croesnewydd-roundabout-car',at:p(183.3,-49.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(167.1,-39.1)},when:{actor:'croesnewydd-roundabout-car',at:p(191.0,-22.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(167.1,-39.1)},when:{actor:'croesnewydd-roundabout-car',at:p(183.3,-49.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the second exit.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
+              message:'A left signal on the approach says you are leaving by the first exit. Going ahead, signal left only once you pass it.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
+              message:'A right signal says you are going round past the second exit. Going ahead, give no signal on the approach.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
+              message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -94,11 +97,11 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
+              message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
+              message:'The white car coming round from your right was close and crossing your way in. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
+              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
@@ -107,16 +110,16 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
+          neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
+              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and nothing else was coming round: this was the time to go.'}}
+              message:'The white car had gone by and nothing more was coming round: this was the time to go.'}}
           ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the white car had gone by.'
+          explain:'Look right again, then go ahead: the white car had gone by.'
         }
       ]
     },
@@ -425,7 +428,7 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-170.3,588.1)},frame:{yaw:0,pitch:20},state:'On Ruthin Road.'},
         centre:{pause:{kind:'stop',at:p(-202.5,580.7)},when:{actor:'croesnewydd-right-car',at:p(-243.9,563.4)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Croesnewydd Road.'},
-        clear:{pause:{kind:'stop',at:p(-202.5,580.7)},when:{actor:'croesnewydd-right-car',at:p(-199.4,577.8)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
+        clear:{pause:{kind:'stop',at:p(-202.5,580.7)},when:{actor:'croesnewydd-right-car',at:p(-190.6,579.9)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {

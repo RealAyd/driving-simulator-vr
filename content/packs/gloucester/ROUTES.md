@@ -27,7 +27,7 @@ Exits are counted on the real roads: at the Merlin Drive roundabout from Falcon 
 
 ### Checker
 
-`node tools/centres/check_route.mjs gloucester-1`: 2.5 km; **54%** on likely roads; at known junctions: 2 (2 and 8, both at the Merlin Drive and Bristol Road lights, from two arms); spacing met; the review checks pass. All rules met.
+`node tools/centres/check_route.mjs gloucester-1`: 2.5 km; **54%** on likely roads; at known junctions: 2 (2 and 8, both at the Merlin Drive and Bristol Road lights, from two arms); the review checks pass. One rule not met: 1 and 2 are 142 m apart, not 300. The direction for the Merlin Drive roundabout is said on Falcon Close, after its small roundabout and the right turn at its end, so that it cannot be taken for either.
 
 ### Drive
 

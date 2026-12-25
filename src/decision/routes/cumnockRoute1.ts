@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Car Road.'}},
   'auchinleck-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-236.7,-380.5)},lights:'red',when:{actor:'auchinleck-crossing-pedestrian',at:p(-281.6,-385.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Auchinleck Road, the crossing just ahead.'}},
-  'terringzean-view-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-686.3,-606.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'terringzean-view-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-682.6,-600.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Auchinleck Road. They are red.'}},
   'ayr-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-238.9,-79.4)},when:{actor:'ayr-mini-car',at:p(-256.7,-58.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}}
@@ -128,7 +128,7 @@ export const CUMNOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Tanyard, right at the lights on to Lugar Street',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-221.7,-305.0),
+      instructAt:p(-222.8,-254.3),
       starts:[],
       lights:p(-203.6,-352.0),
       endAt:p(-168.3,-342.6),
@@ -186,7 +186,7 @@ export const CUMNOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Right turn across oncoming traffic',
       where:'Ayr Road, right into Car Road',
-      instruction:'Take the next road on the right, please.',
+      instruction:'Take the second road on the right, please.',
       instructAt:p(-226.8,-64.2),
       starts:[{actor:'car-right-car',at:p(-226.8,-64.2),delay:0}],
       endAt:p(-120.8,-50.1),
@@ -249,7 +249,7 @@ export const CUMNOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Ayr Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-39.4,-177.0),
+      instructAt:p(-29.3,-190.2),
       starts:[{actor:'cyclist',at:p(-39.4,-177.0),delay:0}],
       endAt:p(-67.3,-140.4),
       selfCancel:false,
@@ -426,9 +426,9 @@ export const CUMNOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-728.6,-651.8),
       quiet:[{x:-710,z:-636,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-686.3,-606.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Auchinleck Road.'},
-        line:{pause:{kind:'stop',at:p(-698.4,-623.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-698.4,-623.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-682.6,-600.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Auchinleck Road.'},
+        line:{pause:{kind:'stop',at:p(-694.2,-617.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-694.2,-617.8)},lights:'red',frame:{yaw:10,pitch:30},state:'Waiting at the lights, before the crossing. The lights have turned green.'}
       },
       stages:[
         {
@@ -489,7 +489,7 @@ export const CUMNOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-236.4,-107.2)},frame:{yaw:0,pitch:22},state:'On New Bridge Street, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-238.9,-79.4)},when:{actor:'ayr-mini-car',at:p(-256.7,-58.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-238.9,-79.4)},when:{actor:'ayr-mini-car',at:p(-242.2,-91.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-238.9,-79.4)},when:{actor:'ayr-mini-car',at:p(-205.6,-64.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
