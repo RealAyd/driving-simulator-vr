@@ -1,15 +1,15 @@
 import {beforeAll,describe,expect,it} from 'vitest';
 import {LESSONS} from '../../src/lessons/syllabus';
-import {driveLesson,lessonPlace,type LessonRun,type Mistakes,type Place} from './lessonDrive';
+import {driveLesson,lessonPlace,type LessonRun,type Place} from './lessonDrive';
 
 /**
- * Every lesson driven to its end (lessonDrive.ts), by a careful driver, and some by one who makes the mistake they teach about: it
+ * Every lesson driven to its end (lessonDrive.ts), by a careful driver (one who makes the mistakes: lessonMistakes.test.ts): it
  * ends by itself in its time, meets what it is about, says nothing false or late, ticks what was done, and reports what was done.
  */
 const places=new Map<string,Promise<Place>>();
 const placeOf=(id:string)=>{const at=LESSONS.find(l=>l.id===id)!.scene??'goodmayes';let p=places.get(at);if(!p)places.set(at,p=lessonPlace(at));return p};
 // (Without other traffic: what others do is not the lesson's. tests/stress and the mock test drives have them.)
-const drive=async(id:string,mistakes:Mistakes={},seed=1):Promise<LessonRun>=>driveLesson(await placeOf(id),id,{seed,mistakes,traffic:0});
+const drive=async(id:string):Promise<LessonRun>=>driveLesson(await placeOf(id),id,{seed:1,traffic:0});
 const improve=(r:LessonRun)=>r.notes.filter(n=>n.startsWith('To improve: ')).map(n=>n.slice(12));
 /** The least a lesson meets of what it is about, and how soon (seconds). */
 const TOPIC:Record<string,[least:number,soon:number]>={'left-turns':[5,60],'right-turns':[4,60],emerging:[5,90],crossroads:[5,60],'mini-roundabouts':[4,60],'traffic-lights':[5,90],signals:[3,90]};
@@ -46,19 +46,4 @@ describe('every lesson, a careful driver',()=>{
       expect(Object.keys(s.ticks).filter(k=>k.startsWith('wrong')),`${id}: ${s.say}`).toEqual([]);
     }
   });
-});
-
-describe('a lesson, by one who makes its mistake',()=>{
-  it.each([
-    ['left-turns',{noMirrors:true},/check the interior mirror, then the left mirror/i],
-    ['right-turns',{signal:'wrong'},/you signalled the wrong way/i],
-    ['traffic-lights',{throughRed:true},/stop at the line when the light is red/i],
-    ['mini-roundabouts',{signal:'ahead'},/going ahead, do not signal on the approach/i],
-    ['signals',{signal:'first'},/check your mirrors before you signal, not after/i],
-    ['moving-off-stopping',{noLookRound:true},/before moving off, check/i],
-    ['manoeuvres',{noLookRound:true,slowToStop:3},/brake at once when i say stop/i]
-  ] as Array<[string,Mistakes,RegExp]>)('%s %o: said, and in the report',async(id,mistakes,line)=>{
-    const r=await drive(id,mistakes);
-    expect(r.why).toBe('done');expect(improve(r).join(' | ')).toMatch(line);
-  },120000);
 });
