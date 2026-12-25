@@ -210,9 +210,35 @@ export function seaGround(scene:Scene,sea:Sea,y:number,material:StandardMaterial
   return mesh;
 }
 
+/** Where the foot of a piece of rock lies at one end of it, and whether no other piece goes on from there. */
+export interface RockEnd{foot:Vec2;open:boolean}
+/** The foot of the rock along each edge of the land that has it. Two pieces that meet at a corner share theirs, out along
+ * the line between them, though each square of the map has its own edges. */
+export function rockFeet(sea:Sea):(a:Vec2,b:Vec2)=>{from:RockEnd;to:RockEnd}{
+  const key=(p:Vec2)=>`${Math.round(p.x*10)},${Math.round(p.z*10)}`,out=(a:Vec2,b:Vec2):Vec2=>{const l=Math.hypot(b.x-a.x,b.z-a.z);return {x:(b.z-a.z)/l,z:-(b.x-a.x)/l}};
+  // Which way the water is from the piece that starts at a point, and from the one that ends there.
+  const starts=new Map<string,Vec2>(),ends=new Map<string,Vec2>();
+  for(const [,list] of sea.rings())for(const {edges,ring} of list)ring.forEach((a,i)=>{
+    const b=ring[(i+1)%ring.length]!;
+    if(edges[i]!=='2'||Math.hypot(b.x-a.x,b.z-a.z)<.02)return;
+    starts.set(key(a),out(a,b));ends.set(key(b),out(a,b));
+  });
+  const end=(p:Vec2,o:Vec2,next:Vec2|undefined):RockEnd=>{
+    const square={x:p.x+o.x*ROCK_OUT,z:p.z+o.z*ROCK_OUT};
+    if(!next)return {foot:square,open:true};
+    const m={x:o.x+next.x,z:o.z+next.z},l=Math.hypot(m.x,m.z);
+    // (Rock that doubles back on itself: no line between.)
+    if(l<.2)return {foot:square,open:true};
+    // As far out as either piece's own foot, but no long spike off a sharp point.
+    const r=Math.min(ROCK_OUT*2/l,ROCK_OUT*1.6);
+    return {foot:{x:p.x+m.x/l*r,z:p.z+m.z/l*r},open:false};
+  };
+  return (a,b)=>{const o=out(a,b);return {from:end(a,o,ends.get(key(a))),to:end(b,o,starts.get(key(b)))}};
+}
+
 /** The water, and its edge: walls and rock down from the ground (at height `y`), beaches, decks and piers. */
 export function buildSea(scene:Scene,sea:Sea,parent:TransformNode,y:number):void{
-  const {cell,cols}=sea.pack,water=new Faces(),edge=new Faces(),level=sea.level,foot=level-.35,up:V3=[0,1,0],white:V3=[1,1,1];
+  const {cell,cols}=sea.pack,water=new Faces(),edge=new Faces(),level=sea.level,foot=level-.35,up:V3=[0,1,0],white:V3=[1,1,1],feet=rockFeet(sea);
   for(let k=0;k<sea.squares.length;k++)if(sea.squares[k]!=='L'){
     const c=sea.corner(k);
     water.add([[c.x,level,c.z],[c.x+cell,level,c.z],[c.x+cell,level,c.z+cell],[c.x,level,c.z+cell]],up,white);
@@ -232,7 +258,11 @@ export function buildSea(scene:Scene,sea:Sea,parent:TransformNode,y:number):void
       if(kind==='4'){wall(top,top-.4,DRY,DRY);return}
       if(kind==='2'){
         wall(top,foot,ROCK,WEED);
-        edge.add([side(a,0,top-.12),side(b,0,top-.12),side(b,ROCK_OUT,foot),side(a,ROCK_OUT,foot)],[o.x*(top-foot),ROCK_OUT,o.z*(top-foot)],[ROCK,ROCK,WEED,WEED]);
+        // (Its foot meets the next piece's round a corner; where no rock follows, its end is closed.)
+        const {from,to}=feet(a,b),high=(p:Vec2):V3=>[p.x,top-.12,p.z],low=(p:Vec2):V3=>[p.x,foot,p.z];
+        edge.add([high(a),high(b),low(to.foot),low(from.foot)],[o.x*(top-foot),ROCK_OUT,o.z*(top-foot)],[ROCK,ROCK,WEED,WEED]);
+        if(from.open)edge.add([high(a),low(from.foot),low(a)],[-d.x,0,-d.z],[ROCK,WEED,WEED]);
+        if(to.open)edge.add([high(b),low(to.foot),low(b)],[d.x,0,d.z],[ROCK,WEED,WEED]);
         return;
       }
       if(kind==='3'){

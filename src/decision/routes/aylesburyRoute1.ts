@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BICESTER_VAN,CYCLIST,HAYDON_CAR,RABANS_CYCLIST,SMEATON_CAR,ARNCOTT_CAR} from './aylesburyRoute1Paths';
+import {BICESTER_VAN,CYCLIST,HAYDON_CAR,RABANS_CYCLIST,SMEATON_PEDESTRIAN,ARNCOTT_CAR} from './aylesburyRoute1Paths';
 
 /**
  * Aylesbury, Rabans Lane and Bicester Road: eight challenges from the test centre at Bell Business Park, Smeaton Close:
@@ -28,9 +28,8 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  // (At the line: the offices on the corner hide Smeaton Close to the right until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-502.0,-8.1)},when:{actor:'smeaton-car',at:p(-474.8,-0.9)},frame:{yaw:-70,pitch:40,shift:-4},
-    state:'At the end of the business park\'s service way, at the end of Smeaton Close.'}},
+  'leave-test-centre':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-502.0,-8.1)},when:{actor:'leave-test-centre-pedestrian',at:p(-482.8,-8.8)},frame:{yaw:-20,pitch:40,shift:-2},
+    state:'Waiting to turn right into Smeaton Close.'}},
   // (At the line: the hedge on the corner hides Rabans Lane to the right until there.)
   'rabans-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-684.2,-39.2)},when:{actor:'rabans-cyclist',at:p(-677.4,-59.6)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -63,7 +62,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Griffin Lane (no side roads along this stretch, and room for the cyclist to pass).
   shifts:[{from:p(324.0,80.0),to:p(312.7,98.8),left:.5},{from:p(-486.8,-8.1),to:p(-493.6,-11.9),left:-.5}],
   actors:[
-    {id:'smeaton-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(SMEATON_CAR)},
+    {id:'leave-test-centre-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SMEATON_PEDESTRIAN)},
     {id:'rabans-cyclist',name:'cyclist',colour:'#f97316',speed:5.5,kind:'cyclist',path:pts(RABANS_CYCLIST)},
     {id:'bicester-van',name:'red car',colour:'#dc2626',speed:9,path:pts(BICESTER_VAN)},
     // On the crossing on Bicester Road by Stonehaven Road, from the pavement on the car's left across to the far one.
@@ -77,21 +76,18 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'leave-test-centre',
       turn:'right',
-      title:'Leaving the test centre: emerging, right turn',
+      title:'Leaving the test centre: right turn, someone crossing',
       where:'The way out of the test centre, right on to Smeaton Close',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       // (The start of the car's planned line.)
       instructAt:p(-513.1,1.9),
-      // (Set going as the car moves off, so it comes up Smeaton Close as the car reaches the end.)
-      starts:[{actor:'smeaton-car',at:p(-513.1,1.9),delay:0}],
+      starts:[{actor:'leave-test-centre-pedestrian',at:p(-513.1,1.9),delay:0}],
       endAt:p(-477.4,-4.2),
-      // The end of Smeaton Close, Smeaton Close to the right, where the white car comes from, and the service way behind
-      // the car, where it goes.
       quiet:[{x:-494,z:-14,radius:12},{x:-462,z:11,radius:22},{x:-518,z:10,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-505.6,-4.7)},frame:{yaw:0,pitch:22},state:'Driving out of the test centre.'},
-        line:{pause:{kind:'stop',at:p(-502.0,-8.1)},when:{actor:'smeaton-car',at:p(-474.8,-0.9)},frame:{yaw:-70,pitch:26},state:'At the end of Smeaton Close.'},
-        clear:{pause:{kind:'stop',at:p(-502.0,-8.1)},when:{actor:'smeaton-car',at:p(-515.7,8.2)},frame:{yaw:-20,pitch:26},state:'Still at the end of Smeaton Close.'}
+        mouth:{pause:{kind:'stop',at:p(-502.0,-8.1)},when:{actor:'leave-test-centre-pedestrian',at:p(-482.8,-8.8)},frame:{yaw:-20,pitch:30},state:'Waiting to turn right into Smeaton Close.'},
+        clear:{pause:{kind:'stop',at:p(-502.0,-8.1)},when:{actor:'leave-test-centre-pedestrian',at:p(-487.5,-2.8)},frame:{yaw:-20,pitch:30},state:'Still waiting to turn right into Smeaton Close.'}
       },
       stages:[
         {
@@ -101,44 +97,41 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Smeaton Close know where you are going.'}},
+              message:'Signal right in good time: you are turning right, into Smeaton Close.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic coming up Smeaton Close, which you cross to turn right, comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming up Smeaton Close from the right was close, turning into the service way across your way out. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing Smeaton Close. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming up Smeaton Close from the right was close, turning in past you.'
+          explain:'Wait: the pedestrian was crossing Smeaton Close, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-right','look-left','mirror-right','mirror-interior','give-way','go'],
+          neutral:['mirror-interior','mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again, down Smeaton Close, just before you go.'}},
-            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: the business park\'s other way joins here, and its traffic can come out across you.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had turned in behind you and Smeaton Close was clear: this was the time to go.'}}
+            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Look left too before you go: someone may be coming along from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Before you turn, look into Smeaton Close again: someone else may be about to cross.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Smeaton Close was clear: this was the time to turn.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had turned in and Smeaton Close was clear.'
+          explain:'Look right and left, then go: the pedestrian was across.'
         }
       ]
     },
