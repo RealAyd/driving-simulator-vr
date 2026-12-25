@@ -153,7 +153,7 @@ function laneFor(leg:RouteLeg,next:RouteLeg|undefined,minis:readonly MiniRoundab
  * ends, the road straight for CORNER_ALONE metres either side: two bends close together are gentle enough) is a turn like one into
  * another road: the leg in two there, so that it gets a curve. (Two-way roads: on a one-way road
  * of two lanes the lane would be chosen for a turn.) */
-const CORNER=.7,CORNER_FROM=8,CORNER_ALONE=4;
+const CORNER=.7,CORNER_FROM=12,CORNER_ALONE=4;
 function atCorners(leg:RouteLeg):RouteLeg[]{
   if(leg.road.oneway)return [leg];
   const line=leg.road.centreline,lo=Math.min(leg.from,leg.to)+CORNER_FROM,hi=Math.max(leg.from,leg.to)-CORNER_FROM,cuts:number[]=[];

@@ -137,7 +137,7 @@ export const LESSONS:readonly Lesson[]=[
     ],
     rules:'Highway Code rules 184–190 (roundabouts and mini-roundabouts).',
     coaching:['routine','roundabout','signals'],length:1800,score:s=>s.kind==='roundabout'?6:0,goal:j=>j.kind==='roundabout',needs:'mini-roundabouts'},
-  {id:'traffic-lights',number:7,scene:'uxbridge-london-route-1',title:'Traffic lights',summary:'Red, red and amber, green, amber; stop lines; green only if the way is clear.',
+  {id:'traffic-lights',number:7,scene:'chadderton-route-1',title:'Traffic lights',summary:'Red, red and amber, green, amber; stop lines; green only if the way is clear.',
     objective:'Approach and go through traffic lights correctly, at the right speed, stopping at the line when you should.',
     say:'Let\'s practise traffic lights. Arrive at a speed you can stop from.',
     steps:['Mirrors, then ease off early','Red, or red and amber: stop at the line','Amber: stop if you safely can','Green: go only if the way is clear'],

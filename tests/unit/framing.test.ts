@@ -4,7 +4,7 @@ import {kindOf} from '../../src/world/trees';
 import {describe,expect,it} from 'vitest';
 import {BUS_SIZE,BUS_TALL} from '../../src/actors/bus';
 import {BUS_MODELS} from '../../src/assets/carSpecs';
-import {frameQuestion,fromCar,inTheWay,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
+import {frameQuestion,fromCar,inTheWay,leaveOut,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
 
 /** The screens the Simulator is used on: a phone on its side with the panel at the left, one held upright with the panel
  * underneath, and a computer. */
@@ -67,7 +67,11 @@ describe('the picture at a question',()=>{
     const car={position:{x:0,y:0,z:0},heading:0} as Pose,kept=fromCar(car,{at:who},[trunk]).tall;
     const off=(e:{x:number;z:number})=>{const dx=who.x-e.x,dz=who.z-e.z,n=Math.hypot(dx,dz);return Math.abs(((trunk.x-e.x)*dz-(trunk.z-e.z)*dx)/n)};
     expect(off(eye)).toBeLessThan(.05);
-    expect(off(shotEye(frameQuestion(frame,{at:who},free,l,kept)!))).toBeGreaterThan(.25);
+    // (Seen past it, or the picture taken without it.)
+    const shot=frameQuestion(frame,{at:who},free,l,kept)!;
+    expect(off(shotEye(shot))>.25||leaveOut(shot,{at:who},free,l,kept).has(trunk.out!)).toBe(true);
+    // (One with no name of its own cannot be left out: the camera goes round it.)
+    expect(off(shotEye(frameQuestion(frame,{at:who},free,l,kept.map(({out:_,...t})=>t))!))).toBeGreaterThan(.25);
   });
 
   const sees=(shot:Shot,p:{x:number;y:number;z:number},free:Free,l:Lens)=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top?q:null};
@@ -91,8 +95,10 @@ describe('the picture at a question',()=>{
     const things=tallThings({blocks:[]} as never,{colliders:[],trees:[],lamps:[{x:10,z:0,heading:-Math.PI/2,y:0}]} as never),arm=things.find(t=>t.small)!;
     expect(arm.x).toBeLessThan(9.6);expect(arm.z).toBeCloseTo(0);expect(arm.from).toBeGreaterThan(5);
     const [,free,l]=SCREENS[1]!,at={x:22,z:-5},frame={yaw:-60,pitch:32},bare=frameQuestion(frame,{at},free,l)!,eye=shotEye(bare),f=bare.look,n=Math.hypot(f.x-eye.x,f.z-eye.z);
-    const near={...arm,x:eye.x+(f.x-eye.x)/n*2.5,z:eye.z+(f.z-eye.z)/n*2.5,from:eye.y-1.2,height:eye.y-.9},now=shotEye(frameQuestion(frame,{at},free,l,[near])!);
-    expect(Math.hypot(now.x-near.x,now.z-near.z)).toBeGreaterThan(3);
+    const near={...arm,x:eye.x+(f.x-eye.x)/n*2.5,z:eye.z+(f.z-eye.z)/n*2.5,from:eye.y-1.2,height:eye.y-.9},shot=frameQuestion(frame,{at},free,l,[near])!,now=shotEye(shot);
+    expect(Math.hypot(now.x-near.x,now.z-near.z)>3||leaveOut(shot,{at},free,l,[near]).has(near.out!)).toBe(true);
+    const {out:_,...fixed}=near,past=shotEye(frameQuestion(frame,{at},free,l,[fixed])!);
+    expect(Math.hypot(past.x-near.x,past.z-near.z)).toBeGreaterThan(3);
   });
 
   it('draws what is far off closer: someone 45 m away on an upright phone is big enough to make out, the car still whole',()=>{
@@ -149,12 +155,22 @@ describe('what can stand before a road user',()=>{
     expect(a!.from).toBeLessThan(1.3);expect(a!.halfWidth).toBeCloseTo(2,5);
     expect(b!.from).toBeGreaterThan(3);
   });
-  it('the pitched roof of a building in the town, over its walls; a flat one has none',()=>{
+  it('the pitched roof of a building in the town, over its walls; a flat one its outline at the top of them',()=>{
     const ring=[{x:0,z:0},{x:12,z:0},{x:12,z:8},{x:0,z:8}],of=(roof:string)=>tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{ring,roof,height:6,y:0}]}} as unknown as StreetLayout);
-    expect(of('flat')).toEqual([]);
+    const [lid]=of('flat');expect(of('flat')).toHaveLength(1);
+    // (Seen down on from above it, and through the open side of an L, but not from the pavement.)
+    expect(standsBetween({x:6,y:12,z:14},{x:6,y:0,z:-2},[lid!])).toBe(true);expect(standsBetween({x:6,y:1.6,z:14},{x:6,y:1,z:-14},[lid!])).toBe(false);expect(standsBetween({x:6,y:9,z:12},{x:6,y:7,z:-4},[lid!])).toBe(false);
+    const L=[{x:0,z:0},{x:12,z:0},{x:12,z:4},{x:4,z:4},{x:4,z:8},{x:0,z:8}],[bent]=tallThings({blocks:[]} as unknown as Location,{trees:[],town:{buildings:[{ring:L,roof:'flat',height:6,y:0}]}} as unknown as StreetLayout);
+    expect(standsBetween({x:10,y:12,z:7},{x:10,y:0,z:7.1},[bent!])).toBe(false);expect(standsBetween({x:2,y:12,z:7},{x:2,y:0,z:7.1},[bent!])).toBe(true);
     const [r]=of('pitched');
     expect(r).toMatchObject({x:6,z:4,halfWidth:6,halfDepth:4});expect(r!.from).toBeLessThan(6);
     // (From a camera above the eaves, over the roof, to the street beyond; and over the stacks.)
     expect(standsBetween({x:6,y:9,z:12},{x:6,y:1,z:-14},[r!])).toBe(true);expect(standsBetween({x:6,y:20,z:12},{x:6,y:14,z:-4},[r!])).toBe(false);
+  });
+  it('the learner\'s car is not lost in the picture: about a twelfth of a wide one, where the road turned into is far round from who is coming',()=>{
+    // (A roundabout's line: the next one from the right, the way out to the left. All three fit from 30 m back, the car a speck.)
+    const free:Free={left:2*381/844-1,right:1,bottom:-1,top:1-120/390},subject={at:{x:26,z:-5},meets:{x:0,z:-6},into:{x:-11,z:-19}},shot=frameQuestion({yaw:-30,pitch:23},subject,free,lens(844,390))!,eye=shotEye(shot);
+    const xs=[-.95,.95].flatMap(x=>[-2.25,2.25].flatMap(z=>[0,1.8].map(y=>onScreen(eye,shot.look,{x,y,z},lensOf(shot,lens(844,390)))!.x)));
+    expect((Math.max(...xs)-Math.min(...xs))/2).toBeGreaterThan(1/12*.75);
   });
 });
