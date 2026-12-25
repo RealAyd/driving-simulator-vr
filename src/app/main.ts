@@ -414,7 +414,8 @@ export async function boot():Promise<void>{
   };
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
   function* locationStages(id:string):Generator<[number,string]>{
-    if(place.id===id)return;
+    // (The place itself, not its id: every set of a test centre has the same one, and each opens with its own streets.)
+    if(place===locations.get(id))return;
     yield [3,'Clearing away the last place'];
     scenery=[];streets=null;placedAt=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
