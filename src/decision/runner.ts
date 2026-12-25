@@ -157,6 +157,8 @@ const PAST_OWN_LIGHTS=15;
 const WAIT_GIVE_UP=8;
 /** Held by one standing background road user this long (seconds), whatever it waits for, it turns off. */
 export const JAM_AFTER=45;
+/** That one gone and the car held standing by the next of them this long (seconds): all the traffic round it turns off. */
+const JAM_AGAIN=1.5;
 /** Driving back to the centre: lights this far ahead (metres) are held green for the car. */
 const RETURN_LIGHTS=120;
 /** Driving back to the centre: the road this far ahead (metres) is kept clear of traffic. */
@@ -343,7 +345,7 @@ export class DecisionRunner{
   skipped():void{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
-    this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.backedFrom=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
+    this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.jamTime=0;this.jamWho='';this.jamGone=false;this.backedFrom=null;this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
     this.standing.clear();this.standAt.clear();this.actorStand.clear();
   }
 
@@ -372,7 +374,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.firstWait=0;this.footHeld=null;this.letGo=null;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.backedFrom=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.firstWait=0;this.footHeld=null;this.letGo=null;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.jamTime=0;this.jamWho='';this.jamGone=false;this.backedFrom=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     if(only)this.assist.placedAt(this.startS(only));
@@ -595,6 +597,7 @@ export class DecisionRunner{
   private readonly actorStand=new Map<string,number>();
   private jamTime=0;
   private jamWho='';
+  private jamGone=false;
   /** Seconds the car has stood held by background traffic (STREAM_CLEAR). */
   private streamTime=0;
   /** Seconds stood on the way back, short of the end (BACK_STAND). */
@@ -675,8 +678,13 @@ export class DecisionRunner{
       // the one holding it turns off as a last resort, rather than the test standing still for good. Counted from when
       // the car stopped, whoever holds it: two in a knot, holding it by turns, otherwise restarted the count, and the car
       // stood on past it: Avonmouth 2, pattern 14.)
-      if(held&&car0.speed<.1){this.jamTime+=1/60;this.jamWho=held}else if(on){this.jamTime=0;this.jamWho=''}
-      if(this.jamWho&&this.jamTime>JAM_AFTER){this.scene.retire?.(this.jamWho);this.jamTime=0;this.jamWho=''}
+      if(held&&car0.speed<.1){this.jamTime+=1/60;this.jamWho=held}else if(on){this.jamTime=0;this.jamWho='';this.jamGone=false}
+      // (The next of a stream, or of a knot round the car, in its place already: one at a time, 45 s each, the car stood there
+      // for good: Belvedere 2.)
+      if(this.jamWho&&this.jamTime>(this.jamGone?JAM_AGAIN:JAM_AFTER)){
+        if(this.jamGone)this.clearRound(car0);else this.scene.retire?.(this.jamWho);
+        this.jamGone=true;this.jamTime=0;this.jamWho='';
+      }
       // (Held standing by traffic, whoever holds it from one moment to the next: counted until the car moves on.)
       this.streamTime=held&&car0.speed<.1?this.streamTime+1/60:on?0:this.streamTime;
     }
@@ -718,7 +726,7 @@ export class DecisionRunner{
       // turns off, rather than the car standing there for good. Nothing is being judged.)
       this.backStand=car.speed<.05&&this.endS()-s>END_REACH?this.backStand+1/60:0;
       if(this.backStand>BACK_STAND){
-        for(const q of this.scene.traffic?.()??[])if(Math.hypot(q.x-car.x,q.z-car.z)<BACK_CLEAR)this.scene.retire?.(q.id);
+        this.clearRound(car);
         this.backStand=0;
       }
       this.endWait=car.speed<.05?this.endWait+1/60:0;
@@ -924,6 +932,10 @@ export class DecisionRunner{
     return [{x:p.x,z:p.z,radius:RETURN_AHEAD}];
   }
 
+  /** The everyday traffic round the car turns off. */
+  private clearRound(car:{x:number;z:number}):void{
+    for(const q of this.scene.traffic?.()??[])if(Math.hypot(q.x-car.x,q.z-car.z)<BACK_CLEAR)this.scene.retire?.(q.id);
+  }
   /** Long held standing by a stream of traffic: the spot round the car, kept clear (STREAM_CLEAR). */
   private streamClear():ReadonlyArray<{x:number;z:number;radius:number}>{
     if(this.streamTime<STREAM_CLEAR)return [];
