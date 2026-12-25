@@ -98,7 +98,8 @@ describe('decision challenges as authored',()=>{
     // (The pedestrian is in view from the seat: mirrors, signal, then give way to them; the looks come at the road.)
     expect(c.stages[0]!.accepted[0]).toEqual(['mirror-interior','mirror-left','signal-left','give-way']);
     expect(c.stages[1]!.accepted[0]![0]).toBe('look-right');
-    expect(assessStage(c,'footway',['signal-left','give-way']).faults.map(f=>f.ruleId)).toEqual(['mirrors-before-signal']);
+    // (No interior mirror at all, and a signal without it: two slips. marks.ts)
+    expect(assessStage(c,'footway',['signal-left','give-way']).faults.map(f=>f.ruleId)).toEqual(['mirrors-before-signal','no-interior']);
     const late=new Map([['footway',['look-left','give-way']]]);
     expect(assessStage(c,'line',['look-right','signal-left','give-way'],late).faults).toEqual([]);
     expect(assessStage(c,'line',['look-right','give-way'],late).faults.map(f=>f.ruleId)).toEqual(['no-signal']);
@@ -116,9 +117,12 @@ describe('decision challenges as authored',()=>{
       }
     });
     it(`${route.id} ${c.id}: pressing every button does not pass`,()=>{
-      // Each stage: every button in the order shown (the first decision is the one taken).
-      const worst=c.stages.flatMap(st=>levels(assessStage(c,st.id,st.buttons)));
-      expect(worst.some(l=>l==='serious'||l==='dangerous')).toBe(true);
+      // Each stage: every button in the order shown, and the checks and signals the other way round (the first decision is the one
+      // taken). One order may put a wrong signal right, a minor: not both.
+      const decides=(st:typeof c.stages[number],b:string)=>b===st.go||b===st.wait;
+      const passed=(back:boolean)=>summarise([c.id],c.stages.map(st=>({challengeId:c.id,verdict:assessStage(c,st.id,
+        back?[...st.buttons.filter(b=>!decides(st,b)).reverse(),...st.buttons.filter(b=>decides(st,b))]:st.buttons)}))).passed;
+      expect(passed(false)&&passed(true)).toBe(false);
     });
     it(`${route.id} ${c.id}: every button is one the rules, neutral list or answers know`,()=>{
       for(const st of c.stages)for(const b of st.buttons){
@@ -282,8 +286,8 @@ describe('judging a decision',()=>{
     expect(v.decision).toBe('go');expect(v.faults).toEqual([]);
   });
   it('grades a misleading signal by what the picture shows',()=>{
-    // At a mini-roundabout going ahead, a right signal says the car is going round: serious.
-    expect(assessStage(C2,'approach',['look-right','signal-right','go']).faults.map(f=>f.level)).toEqual(['serious']);
+    // At a mini-roundabout going ahead, a right signal says the car is going round: with no turn to make, a minor (marks.ts).
+    expect(assessStage(C2,'approach',['look-right','signal-right','go']).faults.map(f=>f.level)).toEqual(['minor']);
     // Waiting behind a parked van, it says little more than that the car will pull out: minor.
     expect(assessStage(C3,'approach',['mirror-interior','signal-right','give-way']).faults.map(f=>f.level)).toEqual(['minor']);
   });
@@ -301,7 +305,7 @@ describe('judging a decision',()=>{
     const v=assessStage(c,'s',['horn','look-right','go']);
     expect(v.faults.map(f=>[f.ruleId,f.level])).toEqual([['unnecessary-horn','feedback']]);
   });
-  it('sums the test: no serious or dangerous fault and at most 15 minor ones passes',()=>{
+  it('sums the test: no serious or dangerous fault passes (how many minor ones: marks.test.ts)',()=>{
     const ok=summarise(['a'],[{challengeId:'a',verdict:assessStage(C1,'clear',['look-right','give-way'])}]);
     expect(ok.passed).toBe(true);expect(ok.minor).toBe(1);
     const bad=summarise([C1.id],[{challengeId:C1.id,verdict:assessStage(C1,'approach',['go'])}]);

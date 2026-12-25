@@ -7,6 +7,7 @@ import {ACTION_SIGNAL} from './actions';
 import {amberRoom,isAmber} from './amber';
 import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
+import {counted} from './marks';
 import {plainGreen} from './plainGreen';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import type {Subject} from './framing';
@@ -1941,7 +1942,7 @@ export class DecisionRunner{
     if(this.phase!=='paused')throw new Error('Not paused for a decision');
     // (The lane and signal committed to before the junction are marked on their own: never a stage's checks.)
     const history=new Map(this.records.filter(r=>r.challengeId===c.id&&r.stageId!==COMMIT_STAGE).map(r=>[r.stageId,r.sequence] as const));
-    const verdict=assessStage(c,this.stage,sequence,history,this.gone(c,this.stage));
+    const marked=assessStage(c,this.stage,sequence,history,this.gone(c,this.stage)),verdict={...marked,faults:counted(marked.faults,this.records.flatMap(r=>r.verdict.faults))};
     const st=c.stages.find(x=>x.id===this.stage),gap=st&&sequence.some(x=>x===st.go||x===st.wait)?this.judged():null;
     this.last={challengeId:c.id,stageId:this.stage,sequence:[...sequence],verdict,...gap?{gap}:{}};
     this.records.push(this.last);
@@ -2072,7 +2073,7 @@ export class DecisionRunner{
     const c=this.route.challenges[this.challenge]!;
     const verdict=judgeCommit(commit,answer);
     this.records.push({challengeId:c.id,stageId:COMMIT_STAGE,sequence:commitSequence(answer),explain:commitReason(commit),
-      verdict:{decision:'none',intervened:false,next:this.stage,faults:verdict.faults.map(f=>({...f,challengeId:c.id,stageId:COMMIT_STAGE,ruleId:`commit-${f.heading}`,at:null}))}});
+      verdict:{decision:'none',intervened:false,next:this.stage,faults:counted(verdict.faults.map(f=>({...f,challengeId:c.id,stageId:COMMIT_STAGE,ruleId:`commit-${f.heading}`,at:null})),this.records.flatMap(r=>r.verdict.faults))}});
     return verdict;
   }
 
