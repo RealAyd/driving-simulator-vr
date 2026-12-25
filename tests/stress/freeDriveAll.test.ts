@@ -6,11 +6,12 @@ import {auditDrive,auditStart,auditTraffic} from './freeDriveAudit';
 /**
  * The free drive at every test centre: where it begins, standing there, driving on for the 90 s it lasts, and ten minutes
  * of its everyday traffic. FREE_REPORT (default free-drives.jsonl): a line for each place. FREE_PART=i/n: every n-th
- * place from the i-th, to run several side by side. FREE_ONLY=<part of a name>: only those.
+ * place from the i-th, to run several side by side. FREE_ONLY=<part of a name>, FREE_PLACES=<names;>: only those.
  */
 it('free drives at every centre',async()=>{
   const [part,of]=(process.env.FREE_PART??'0/1').split('/').map(Number),only=process.env.FREE_ONLY,file=process.env.FREE_REPORT??'free-drives.jsonl';
-  const centres=(await freeDriveCentres()).filter((c,i)=>only?c.toLowerCase().includes(only.toLowerCase()):i%(of??1)===part);
+  const some=process.env.FREE_PLACES?.split(';').filter(Boolean);
+  const centres=(await freeDriveCentres()).filter(c=>!some?.length||some.includes(c)).filter((c,i)=>only?c.toLowerCase().includes(only.toLowerCase()):i%(of??1)===part);
   writeFileSync(file,'');
   for(const centre of centres){
     const t0=performance.now();

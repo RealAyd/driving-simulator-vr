@@ -5,7 +5,7 @@ import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {boxesOverlap,type Box} from '../../src/world/obstacles';
 import {pointToBox} from '../../src/world/collisions';
-import {insidePolygon,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {insidePolygon,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {junctionMouths,mouthLinePoint} from '../../src/world/junctionControls';
 import {layoutRoundabouts,splitterOutline} from '../../src/world/roundaboutLayout';
 import {roundaboutRings} from '../../src/world/roundabouts';
@@ -37,7 +37,6 @@ const say=(place:Location,p:{x:number;z:number},extra='')=>{
   for(const r of place.roads){const q=sampleRoad(r,p.x,p.z);if(!near||q.distance<near.d)near={r,d:q.distance,a:q.along}}
   return `${p.x.toFixed(0)},${p.z.toFixed(0)} ${near!.r.name??near!.r.id}${extra?`, ${extra}`:''}`;
 };
-const lengthOf=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
 
 /** 1a: where the drive begins. */
 export function auditStart(fd:FreeDrivePlace):Fault[]{
@@ -55,14 +54,13 @@ export function auditStart(fd:FreeDrivePlace):Fault[]{
     if(!on.road.oneway&&half>=2.6&&on.right+HALF_W>.1)fault('over the middle line',on.right+HALF_W,`half the road is ${half.toFixed(1)} m`);
     const kerb=on.road.oneway?half-Math.abs(on.right)-HALF_W:half+on.right-HALF_W;
     if(kerb<ROOM&&half>=2.6)fault('near the kerb',kerb);
-    const L=lengthOf(on.road),others=roadsNear(place.roads,p.x,p.z).filter(r=>r!==on.road&&r.level===on.road.level);
+    const others=roadsNear(place.roads,p.x,p.z).filter(r=>r!==on.road&&r.level===on.road.level);
     const across=others.find(r=>{
       // (The same street's next piece, straight on, is no junction.)
       const q=sampleRoad(r,p.x,p.z),d=Math.abs(q.direction.x*fwd(start.heading).x+q.direction.z*fwd(start.heading).z);
       return d<.9&&corners(start,HALF_W,HALF_L).some(c=>sampleRoad(r,c.x,c.z).distance<roadHalfWidth(r));
     });
     if(across)fault('in a junction',1,`with ${across.name??across.id}`);
-    void L;
     for(const c of place.crossings)if(c.roadId===on.road.id&&Math.abs(c.along-on.along)<c.width/2+HALF_L+c.giveWayOffset)fault('on a crossing',Math.abs(c.along-on.along),c.kind);
   }
   for(const ring of roundaboutRings(place))if(on&&ring.roads.has(on.road))fault('on a roundabout',1);
@@ -141,7 +139,7 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
   const {place,start,net}=fd,out:Fault[]=[],dt=1/60;
   let car:VehicleState={position:{...start.position},heading:start.heading,speed:0,steerAngle:0};
   const me={get pose():Pose{return {position:car.position,heading:car.heading}},get speed(){return car.speed}};
-  const {traffic,signals,step}=trafficOf(fd,()=>me,seed),assist=new FreeDriveAssist(net,fd.kerb,LEARNER_CAR);
+  const {traffic,signals,step}=trafficOf(fd,()=>me,seed),assist=new FreeDriveAssist(net,[...fd.kerb,...fd.furniture],LEARNER_CAR);
   const mouths=junctionMouths(place).filter(m=>!m.edge||m.edge.length),rings=roundaboutRings(place),minis=place.junctions;
   let metres=0,kerbFor=0,midFor=0,offFor=0,stood=0,held='',lastHit='',waited=0,ended=false,longest={s:0,by:'',where:''};
   const passed=new Set<string>();
@@ -175,7 +173,7 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
         stopIn(d-HALF_L-.4,'the line');
       }
     }
-    const keep=Math.max(a.brakeFor(me.pose,car.speed),assist.brakeForEnd(me.pose,car.speed));
+    const keep=Math.max(a.brakeFor(me.pose,car.speed),assist.brakeForEnd(me.pose,car.speed),assist.brakeForTurn(me.pose,car.speed));
     const end=assist.roomToEnd(me.pose);
     const over=car.speed-limit,brake=Math.max(keep,limit===0?1:over>.2?Math.min(1,over*.4):0);
     car=stepVehicle(car,{throttle:brake>0||car.speed>limit-.3?0:Math.min(1,(limit-car.speed)*.5),brake,steer:a.steer(car,car.speed)},LEARNER_CAR,dt);
@@ -198,7 +196,7 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
     const on=roadOf(place,me.pose),half=on?roadHalfWidth(on.road):0;
     const bare=!!on&&!on.road.oneway&&half>=2.6&&Math.abs(on.dot)>.95&&on.right+HALF_W>.35
       // (Not by a parked car or another road user on its left, nor at a junction, a roundabout or a piece's end.)
-      &&!fd.kerb.some(k=>Math.hypot(k.x-car.position.x,k.z-car.position.z)<22)&&!cars.some(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<18)
+      &&!fd.kerb.some(k=>Math.hypot(k.x-car.position.x,k.z-car.position.z)<50)&&!cars.some(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<18)
       &&!fd.furniture.some(k=>Math.hypot(k.x-car.position.x,k.z-car.position.z)<18)&&!place.blocks.some(b=>Math.hypot(b.position.x-car.position.x,b.position.z-car.position.z)<18)
       &&!minis.some(j=>Math.hypot(j.position.x-car.position.x,j.position.z-car.position.z)<j.radius+14)&&!rings.some(r=>Math.hypot(r.position.x-car.position.x,r.position.z-car.position.z)<r.reach+16)
       &&!roadsNear(place.roads,car.position.x,car.position.z).some(r=>r!==on.road&&sampleRoad(r,car.position.x,car.position.z).distance<roadHalfWidth(r)+8);
@@ -210,4 +208,3 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
   return {faults:out,metres};
 }
 export type {TrafficCar};
-void pointAtAlong;

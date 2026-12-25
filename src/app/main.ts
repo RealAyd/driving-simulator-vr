@@ -130,7 +130,7 @@ import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townsc
 import {kerbClear} from '../decision/kerbClear';
 import {gatherRound,waysOf} from '../decision/gather';
 import {giveWayWhereWaited} from '../decision/giveWay';
-import {settleSpawn} from '../world/settleSpawn';
+import {clearStart,settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
 import {CompositeCollisions,pointToBox,type DynamicFootprint} from '../world/collisions';
@@ -729,9 +729,9 @@ export async function boot():Promise<void>{
     // Assisted steering also eases off for a bend too tight for the speed (only what keeps the car on the road: the
     // speed a test expects is slower, and still the learner's to judge).
     const bendBrake=mode==='assist'&&c.steer===0&&assistNow&&vehicle.state.speed>0&&!keys.reverse?assistNow.brakeFor(vehicle.pose,vehicle.state.speed):0;
-    // And stops before the end of a road that only ends (a cul-de-sac, the edge of the area), with no route to follow.
+    // And stops before the end of a road that only ends (a cul-de-sac, the edge of the area), with no route to follow; and round a sharp turn, until it is round.
     const roadEnd=mode==='assist'?endWatch():null;
-    const endBrake=roadEnd&&c.steer===0&&vehicle.state.speed>=0&&!keys.reverse?roadEnd.brakeForEnd(vehicle.pose,vehicle.state.speed):0;
+    const endBrake=roadEnd&&c.steer===0&&vehicle.state.speed>=0&&!keys.reverse?Math.max(roadEnd.brakeForEnd(vehicle.pose,vehicle.state.speed),roadEnd.brakeForTurn(vehicle.pose,vehicle.state.speed)):0;
     const assistBrake=Math.max(bendBrake,endBrake);
     lastControls=viewerDrive??{throttle:assistBrake>0?0:c.throttle,brake:Math.max(c.brake,assistBrake),steer,reverse:!!keys.reverse,...(assistBrake>0?{driverBrake:c.brake}:{})};
     // The tell me question comes before the drive: the car stays where it is until it is answered. A parked
@@ -1181,9 +1181,9 @@ export async function boot():Promise<void>{
     if(lessonMissing&&lessonWords)lessonWords.briefing+=` ${lessonMissing}`;
     const zones=new ZoneTracker(place,scenario.zones,()=>({x:vehicle.state.position.x,z:vehicle.state.position.z,speed:vehicle.state.speed}),events);
     const assist=scenario.assistPath?new SteeringAssist(scenario.assistPath,vehicle.params):routeAssist;
-    // Free driving (no route): the assistance keeps to the lane, past parked cars, and takes the turning signalled.
-    const freeAssist=assist?null:new FreeDriveAssist(net,kerbCars,vehicle.params);
-    const afterRoute=routeAssist&&assist===routeAssist?new FreeDriveAssist(net,kerbCars,vehicle.params):null;
+    // Free driving (no route): the assistance keeps to the lane, past parked cars and islands' bollards, and takes the turning signalled.
+    const inWay=[...kerbCars,...furniture],freeAssist=assist?null:new FreeDriveAssist(net,inWay,vehicle.params);
+    const afterRoute=routeAssist&&assist===routeAssist?new FreeDriveAssist(net,inWay,vehicle.params):null;
     const road=place.roads[0]!;
     let lastCollision:string|null=null;
     // A mock test lasts as long as the level says (the examiner ends it when the route is done).
@@ -2916,6 +2916,7 @@ export async function boot():Promise<void>{
         // (Where a route is driven, the roads off the map stand open.)
         if(request.scene)openRoadsOut(l);
         if(b.sea){clearOfSea(l,b.sea);seas.set(l.id,b.sea)}else seas.delete(l.id);
+        if(!request.scene)clearStart(l);
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
         openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene,request.lat,request.lon])));
