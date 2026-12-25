@@ -101,12 +101,12 @@ describe('road users signal for their turns',()=>{
     const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/centres/basildon.json.gz')).toString()).location);
     prepareRoundabouts(loc);
     const learner={pose:{position:{x:175,y:0,z:27},heading:Math.PI/2},speed:0};
-    const traffic=new Traffic(loc,{count:14,buses:2,parked:kerbFootprints(layoutTownscape(loc)!),learner:()=>learner,seed:5});
+    const traffic=new Traffic(loc,{count:26,buses:2,parked:kerbFootprints(layoutTownscape(loc)!),learner:()=>learner,seed:5});
     const drivers=(traffic as unknown as {drivers:Array<{car:{id:string};leg:{road:unknown;ring?:unknown;points:Array<{x:number;z:number}>}}>}).drivers;
     // For each turn made (on to a junction's way through that turns), what it signalled just before.
     const before=new Map<string,string[]>(),last=new Map<string,unknown>();
     let turns=0,signalled=0;
-    for(let t=0;t<240;t+=1/30){
+    for(let t=0;t<480;t+=1/30){
       traffic.fixedUpdate(1/30);
       for(const d of drivers){
         const c=traffic.cars.find(x=>x.id===d.car.id)!;
@@ -124,7 +124,7 @@ describe('road users signal for their turns',()=>{
         if(b0.slice(-30).every(s=>s===want))signalled++;
       }
     }
-    expect(turns).toBeGreaterThan(5);
+    expect(turns).toBeGreaterThan(9);
     expect(signalled).toBe(turns);
   },120_000);
 });

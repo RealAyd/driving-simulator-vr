@@ -6,6 +6,7 @@ import {drivingView} from '../world/roundabouts';
 import {leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
+import {inLane} from './inLane';
 import type {DecisionRoute} from './route';
 
 /** The lane the car drives on a decision route: planned through the route's points on the place's roads (its
@@ -17,7 +18,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   const planned=start&&net.planThrough(start,route.through,20,PLAN_REACH);
   if(!planned)return null;
   const lane=routeLanePath(planned.legs,[...parked,...routeParking(route)],drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
-  return shifted(lane,route.shifts??[]);
+  return inLane(place,shifted(lane,route.shifts??[]),[...parked,...routeParking(route)]);
 }
 
 /** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it crosses on to the
@@ -82,14 +83,25 @@ export function routeParking(route:DecisionRoute):KerbFootprint[]{
 
 /** Eased in over this far (metres) at each end of a shift. */
 const SHIFT_EASE=14;
+/** A shift whose points are further than this from the way (metres) is left from another way, and not used. */
+const SHIFT_OFF=8;
 
 /** The way moved to the left by each shift between its points (pulled in to the kerb), easing in before and out
  * after (a smooth step over SHIFT_EASE metres). */
 export function shifted(path:Vec2[],shifts:DecisionRoute['shifts']&{}):Vec2[]{
   if(!shifts.length)return path;
   const cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
-  const sAt=(p:Vec2)=>{let best=Infinity,s=0;path.forEach((q,i)=>{const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<best){best=d;s=cum[i]!}});return s};
-  const spans=shifts.map(h=>({a:sAt(h.from),b:sAt(h.to),left:h.left}));
+  // (Where a road is driven more than once: the pass that goes from the one point to the other. The nearest of all took the two
+  // ends from different passes, and one shift moved the car over for 4.7 km: Cardiff Llanishen 2.)
+  const passes=(p:Vec2)=>{
+    const d=path.map(q=>Math.hypot(q.x-p.x,q.z-p.z)),near=Math.min(...d)+2;
+    return near>SHIFT_OFF+2?[]:d.flatMap((x,i)=>x<=near&&x<=(d[i-1]??Infinity)&&x<=(d[i+1]??Infinity)?[{s:cum[i]!,off:x}]:[]);
+  };
+  const spans=shifts.flatMap(h=>{
+    const far=Math.hypot(h.to.x-h.from.x,h.to.z-h.from.z);let best:{a:number;b:number;off:number}|null=null;
+    for(const a of passes(h.from))for(const b of passes(h.to)){const off=a.off+b.off+Math.abs(b.s-a.s-far);if(!best||off<best.off-1e-6)best={a:a.s,b:b.s,off}}
+    return best?[{a:Math.min(best.a,best.b),b:Math.max(best.a,best.b),left:h.left}]:[];
+  });
   const smooth=(t:number)=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
   return path.map((p,i)=>{
     const s=cum[i]!;let left=0;

@@ -530,7 +530,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn into the test centre',
       where:'Douglas Road, right into the test centre',
       instruction:'Take the next road on the right, then turn right into the test centre, please.',
-      instructAt:p(-282.1,182.7),
+      instructAt:p(-235.4,213.5),
       // (Set going as the car comes along Ewell Road, so it comes up Douglas Road as the car waits to turn.)
       starts:[{actor:'oncoming-car',at:p(-263.2,191.7),delay:0}],
       endAt:p(-266.7,253.2),

@@ -30,7 +30,7 @@ cars parked along Second Avenue's west side, and right into the arm back to the 
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Emerging left: First Avenue on to Stallings Lane | A red car from the right on the near carriageway | Mirrors, signal left; look right, give way; look right and left, go |
 | 6 | Left turn, someone crossing the side road: Stallings Lane into Second Avenue | A pedestrian crossing Second Avenue's mouth | Mirrors, signal left; wait; look in, left mirror, go |
-| 7 | Pedestrian stepping out: Second Avenue, between the cars parked on its west side | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 7 | Pedestrian stepping out: Second Avenue | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 8 | Right turn across oncoming traffic: Second Avenue into its arm to the test centre | A grey car coming up Second Avenue | Mirrors, signal right; wait; check the arm, go |
 
 **The mix** (rule 4): emerging left (1, 5), turns with someone crossing (2, 6), the pull-up and move-off pair (3, 4), a

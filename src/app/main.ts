@@ -163,6 +163,7 @@ import {SetLoader} from '../decision/sets/load';
 import {easeWheel} from '../cockpit/wheelSmoothing';
 import {approachLanes,decisionPath,junctionDiscs,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
+import {FIRST_EXITS} from '../decision/firstExits';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
@@ -386,7 +387,9 @@ export async function boot():Promise<void>{
   let tall:readonly Tall[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{
-    if(conditionsCar)weather.apply(conditions,streetLamps);
+    // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
+    if(!conditionsCar)return;
+    weather.apply(conditions,streetLamps);
     // (Changed to dark part-way through a drive: the headlights come on, as they are at the start of one.)
     if(conditions.time!=='day'&&runtime)carControls.switchOn('dipped');
   };
@@ -3383,7 +3386,7 @@ export async function boot():Promise<void>{
     commitFor:at=>{
       if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
       const first=at.challenge.place[at.challenge.stages[0]!.id]!.pause.at;
-      return commitFor(at.challenge.title,at.challenge.turn,at.challenge.lanes??approachLanes(place,decision.runner.path,first));
+      return commitFor(at.challenge.title,at.challenge.turn,at.challenge.lanes??approachLanes(place,decision.runner.path,first),FIRST_EXITS.has(`${decision.route.id}/${at.challenge.id}`));
     },
     commit:(c,answer)=>{
       // (The plan only: the signal goes on when it is chosen among the stage's actions, after the mirrors.)

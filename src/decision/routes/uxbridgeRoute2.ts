@@ -385,7 +385,7 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Wellington Road, right on to Cowley Road',
       // (Given on How's Road: its end, a T, comes first, right on to Wellington Road.)
       instruction:'At the end of the road, turn right, then at the end of the road, turn right again, please.',
-      instructAt:p(235.8,-303.4),
+      instructAt:p(251.3,-276.7),
       // (Set going as the direction is given, so it comes up Cowley Road as the car reaches the line.)
       starts:[{actor:'cowley-car',at:p(256.4,-278.8),delay:0}],
       // (Instructed before the tight corner from How's Road, so traffic is kept off it.)
