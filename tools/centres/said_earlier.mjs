@@ -21,13 +21,14 @@ const words=t=>long(t,phraseFile,sentences),wrap=d=>((d+540)%360)-180,found=[],s
 for(const r of AUTHORED_ROUTES){
   const file=path.join(folder,`${r.id}.json`);
   if(!fs.existsSync(file)){missing++;continue}
-  const {said,asked}=JSON.parse(fs.readFileSync(file,'utf8')),late=[];let from=0;
+  const {said,asked,earlier={}}=JSON.parse(fs.readFileSync(file,'utf8')),late=[];let from=0;
   r.challenges.forEach((c,n)=>{
     const q=asked.find(a=>a.scenario===c.id),i=said.findIndex((s,i)=>i>=from&&s.text===c.instruction&&(!q||s.t<=q.t));
     if(!q||i<0)return;
-    from=i+1;const left=q.t-said[i].t-words(c.instruction);
+    // (As it would be said at its point: driven with the last list in use, it came sooner.)
+    from=i+1;const v=Math.max(8,said[i].speed),left=q.t-said[i].t-words(c.instruction)-(earlier[c.id]??0)/v;
     // (Moving off and following the road there is nothing to get ready for; the first is said at a stand, before the car sets off.)
-    if(n&&left<ENOUGH&&!/^(?:move off|follow the road|drive on)/i.test(c.instruction))late.push({c,n,left,v:Math.max(8,said[i].speed)});
+    if(n&&left<ENOUGH&&!/^(?:move off|follow the road|drive on)/i.test(c.instruction))late.push({c,n,left,v});
   });
   if(!late.length)continue;
   const place=E.loadRoads(r),way=E.decisionPath(place,r,[]);if(!way)continue;

@@ -12,7 +12,7 @@ import {long as length} from './said_long.mjs';
 
 const args=process.argv.slice(2),opt=k=>{const i=args.indexOf(k);return i<0?undefined:args[i+1]},out=opt('--out');
 if(!out){console.error('--out <folder>');process.exit(2)}
-const [part,parts]=(opt('--part')??'1/1').split('/').map(Number),under=+(opt('--under')??5),ids=args.filter((a,i)=>!a.startsWith('--')&&!['--out','--part','--under'].includes(args[i-1]));
+const [part,parts]=(opt('--part')??'1/1').split('/').map(Number),under=+(opt('--under')??5),ids=args.filter((a,i)=>!a.startsWith('--')&&!['--out','--part','--under'].includes(args[i-1])).flatMap(a=>a.split(','));
 fs.mkdirSync(out,{recursive:true});
 const E=await engine(),{drive}=await E.L('/tests/unit/decisionDrive.ts'),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{phraseFile,sentences}=await E.L('/src/audio/clips.ts');
 const long=text=>length(text,phraseFile,sentences);
@@ -21,7 +21,7 @@ for(const r of ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).fil
   const file=path.join(out,`${r.id}.json`);
   if(!fs.existsSync(file)||args.includes('--again')){
     const run=await drive({},null,0,undefined,r);
-    fs.writeFileSync(file,JSON.stringify({route:r.id,done:!!run.result,said:run.saidAt,asked:run.pauses.map(p=>({scenario:p.at.challenge.id,stage:p.at.stage.id,t:p.t,x:p.car.position.x,z:p.car.position.z,heading:p.car.heading,speed:p.car.speed}))}));
+    fs.writeFileSync(file,JSON.stringify({route:r.id,done:!!run.result,earlier:Object.fromEntries(r.challenges.flatMap(c=>c.sayEarlier?[[c.id,c.sayEarlier]]:[])),said:run.saidAt,asked:run.pauses.map(p=>({scenario:p.at.challenge.id,stage:p.at.stage.id,t:p.t,x:p.car.position.x,z:p.car.position.z,heading:p.car.heading,speed:p.car.speed}))}));
   }
   const {said,asked,done}=JSON.parse(fs.readFileSync(file,'utf8'));let from=0;
   if(!done)console.log(`${r.id} did not finish`);
