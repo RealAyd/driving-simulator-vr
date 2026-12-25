@@ -1,6 +1,7 @@
 import type {Block,Location,Vec2} from '../contracts';
 import {RoadNetwork} from '../test/route';
 import {routeLanePath} from '../test/routePath';
+import {drivable} from '../test/drivable';
 import {sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
@@ -24,7 +25,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
   const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
   const all=[...parked,...routeParking(route)];
-  return squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,all)),all),route,all);
+  return drivable(place,squareTurns(place,inLane(place,shifted(lane,toKerb(place,route,lane,all)),all),route,all),all);
 }
 
 /** The car's way round a roundabout bigger than a mini on its path (path metres). */
