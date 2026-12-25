@@ -1,0 +1,87 @@
+// What is wrong with a set, found the way the checks find it but in one process: first against the map (seconds), then
+// by driving it. Each fault names its scenario where it can, so the builder can take that one out and put in another.
+import {cumOf,at,dist,project} from '../draft/lib.mjs';
+import {wordChecks,mouthsOf,appOf} from '../word_checks.mjs';
+import {pullUpProblems} from '../pullUpPlace.mjs';
+
+const fault=(challenge,check,text)=>({challenge,check,text});
+const segD=(a,b,p)=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));return Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)};
+
+export async function judgeKit(E){
+  const [D,passing,build,routes,assess,actors,obstacles]=await Promise.all(['/tests/unit/decisionDrive.ts','/src/decision/passing.ts','/src/decision/sets/build.ts','/src/decision/routes/index.ts','/src/decision/assess.ts','/src/actors/ownWays.ts','/src/world/obstacles.ts'].map(p=>E.L(p)));
+  const ruled=new Map(routes.RULED_ROUTES.map(r=>[r.id,r]));
+  return {E,D,...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
+}
+const whose=(route,actor)=>route.challenges.find(c=>c.starts.some(s=>s.actor===actor))?.id??null;
+
+/** Against the map: the words and places (word_checks.mjs), pulling up, the marking, and everyone's way clear and on the road. */
+export async function onTheMap(K,route){
+  const {E,D}=K,S=await D.loadScene(route),{place,kerb,keepClear}=S,out=[],path=E.decisionPath(place,route,keepClear);
+  if(!path)return {faults:[fault(null,'plan','the way cannot be planned')],path:null,S};
+  for(const f of wordChecks(E,route,place,path,await mouthsOf(E,place),await appOf(E,route,path)))out.push(fault(f.challenge,`words ${f.kind}`,f.text));
+  for(const c of route.challenges){
+    for(const p of pullUpProblems(place,c,path))out.push(fault(c.id,'pull-up',p));
+    const history=new Map();
+    for(const st of c.stages){for(const seq of st.accepted){const bad=K.assessStage(c,st.id,seq,history).faults;if(bad.length)out.push(fault(c.id,'marking',`${st.id}: ${seq.join(' ')}: ${bad[0].title}`))}history.set(st.id,st.accepted[0])}
+  }
+  const line=(p,k)=>p.some((q,i)=>i&&segD(p[i-1],q,k)<k.halfWidth+1.2),cum=cumOf(path);
+  for(const k of kerb)if(line(path,k)){const s=project(path,cum,k).s;out.push(fault(nearest(route,at(path,cum,s)),'parked',`a car parked in the way, ${Math.round(s)} m on`))}
+  const road=p=>E.surfaceAt(place,p.x,p.z)?.kind==='carriageway',ways=K.ownWays(place,route.actors.map(a=>({id:a.id,body:a.kind??'car',path:a.path.map(p=>({x:p.x,z:p.z}))})));
+  route.actors.forEach((a,i)=>{
+    if(kerb.some(k=>line(a.path,k)))out.push(fault(whose(route,a.id),'parked',`a parked car in ${a.id}'s way`));
+    if(a.kind==='pedestrian')return;
+    const w=ways[i].path,wc=cumOf(w),half=a.kind==='cyclist'?.1:.8;let off=0;
+    for(let s=0;s<wc.at(-1);s+=1.3){const q=at(w,wc,s);if(![-1,1].every(k=>road({x:q.x-q.dz*half*k,z:q.z+q.dx*half*k})||road({x:q.x-q.dz*(half-.25)*k,z:q.z+q.dx*(half-.25)*k})))off++}
+    if(off>1)out.push(fault(whose(route,a.id),'off the road',`${a.id}: off the road for ${Math.round(off*1.3)} m`));
+    const size=a.kind==='cyclist'?[.35,.9]:[.9,2.15];
+    for(let s=1;s<wc.at(-1)-6;s+=.8){const q=at(w,wc,s),h=S.obstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:Math.atan2(q.dx,-q.dz)},...size);if(h&&!h.startsWith('edge-barrier')){out.push(fault(whose(route,a.id),'solid',`${a.id} meets ${h}, ${Math.round(s)} m along`));break}}
+  });
+  for(let s=1;s<cum.at(-1)-6;s+=.8){const q=at(path,cum,s),h=S.obstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:Math.atan2(q.dx,-q.dz)},.95,2.15);if(h&&!h.startsWith('edge-barrier')){out.push({...fault(nearest(route,q),'solid',`the learner meets ${h}, ${Math.round(s)} m on`),at:{x:q.x,z:q.z}});break}}
+  return {faults:out,path,S};
+}
+const nearest=(route,p)=>{const q=route.challenges.map(c=>({id:c.id,d:Math.min(...Object.values(c.place).map(v=>dist(v.pause.at,p)),dist(c.instructAt,p),dist(c.endAt,p))})).sort((a,b)=>a.d-b.d)[0];return q.d<90?q.id:null};
+
+/** A drive as tests/unit/decisionDrive.centre.test.ts judges it, each thing wrong on its own. */
+export function drivenWrong(K,r,route,path,{traffic=false,skip=false}={}){
+  const out=[],f=(c,check,text)=>out.push(fault(c,check,text)),keys=route.challenges.flatMap(c=>c.stages.map(s=>[c.id,s.id]));
+  const got=r.pauses.map(p=>`${p.at.challenge.id}/${p.at.stage.id}`);
+  if(!r.result){const i=keys.findIndex((k,n)=>got[n]!==k.join('/'));f(keys[Math.max(0,i)]?.[0]??null,'drive',`does not finish: ${r.pauses.length} of ${keys.length} questions, held by ${r.heldBy}`);return out}
+  if(!r.result.passed||r.result.faults.length)f(r.result.faults[0]?.challenge??null,'drive',`right answers marked: ${r.result.faults.map(x=>x.title).join(', ')}`);
+  keys.forEach((k,i)=>{if(got[i]!==k.join('/')&&!out.some(x=>x.check==='order'))f(k[0],'order',`question ${i+1} is ${got[i]}, not ${k.join('/')}`)});
+  for(const p of r.pauses){
+    const id=p.at.challenge.id;
+    if(p.at.place.pause.kind==='stop'?p.car.speed>=.06:p.car.speed<=1.5)f(id,'pause',`${p.at.stage.id}: at ${p.car.speed.toFixed(2)} m/s`);
+    const w=K.D.misplaced(p);if(w&&!p.at.challenge.passed)f(id,'pause',w);
+    if(traffic&&p.quiet.length)f(id,'traffic',`${p.at.stage.id}: ${p.quiet.join(', ')} in its junction`);
+  }
+  const spot=t=>{const m=/\((-?[\d.]+), (-?[\d.]+)\)/.exec(t);return m?{x:+m[1],z:+m[2]}:null},where=t=>{const p=spot(t);return p&&nearest(route,p)};
+  if(r.closest<=2.2)f(whose(route,r.closestWho.split(' at ')[0]),'too near',`${r.closest.toFixed(2)} m: ${r.closestWho}`);
+  for(const t of r.offAt.filter((t,i)=>!i||dist(spot(t),spot(r.offAt[i-1]))>15))out.push({...fault(where(t),'off the road',t),at:spot(t)});
+  if(r.redRun)f(where(r.redAt[0]),'red light',r.redAt.join('; '));
+  for(const t of r.fixedHits)out.push({...fault(where(t),'solid',t),at:spot(t)});
+  const cum=cumOf(path),end=at(path,cum,cum.at(-1)-12);if(Math.hypot(r.car.position.x-end.x,r.car.position.z-end.z)>=8)f(null,'end','not at the end of the way');
+  if(traffic){
+    if(r.metWho.length)f(where(r.metWho[0]),'traffic',`touching: ${r.metWho[0]}`);
+    if(r.closestTraffic<=.25)f(where(r.closestTrafficWho.split('the car')[1]??''),'traffic',`${r.closestTraffic.toFixed(2)} m: ${r.closestTrafficWho.slice(0,160)}`);
+    if(r.longestStand>=47)f(where(r.standAt),'traffic',`stands ${Math.round(r.longestStand)} s: ${r.standAt.slice(0,160)}`);
+  }
+  if(skip&&!r.skips)f(null,'skip','nothing to skip');
+  return out;
+}
+
+/** The set driven: `how`: plain, 4 or 14 (traffic patterns), skip, or alone (each scenario by itself). */
+export async function driven(K,route,how){
+  const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=K.withPassedTraffic(route,()=>1,path);
+  if(how==='alone'){
+    const out=[];
+    for(let i=1;i<as.challenges.length;i++){
+      const c=as.challenges[i],r=await D.drive({},i,0,undefined,as);
+      if(!r.result||r.pauses.length!==c.stages.length)out.push(fault(c.id,'alone',`${r.pauses.length} of ${c.stages.length} questions`));
+      for(const h of r.fixedHits)out.push(fault(c.id,'alone',`touches ${h}`));
+      for(const p of r.pauses){const w=p.at.place.when&&!p.at.challenge.passed&&K.D.misplaced(p);if(w)out.push(fault(c.id,'alone',w))}
+    }
+    return out;
+  }
+  const traffic=how==='plain'?0:30,r=await D.drive({},null,traffic,how==='plain'?undefined:how==='14'?14:4,as,how==='skip');
+  return drivenWrong(K,r,as,path,{traffic:traffic>0,skip:how==='skip'});
+}
