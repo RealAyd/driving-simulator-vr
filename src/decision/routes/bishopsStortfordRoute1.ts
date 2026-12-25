@@ -241,7 +241,7 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       place:{
         approach:{pause:{kind:'moving',at:p(422.6,-569.7)},frame:{yaw:0,pitch:22},state:'On Gilbey Avenue, Pine Grove ahead.'},
         line:{pause:{kind:'stop',at:p(443.1,-577.5)},when:{actor:'pine-grove-car',at:p(458.0,-554.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(443.1,-577.5)},when:{actor:'pine-grove-car',at:p(447,-586.5)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(443.1,-577.5)},when:{actor:'pine-grove-car',at:p(444.7,-594.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -298,7 +298,7 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pulling up on the left',
       where:'Hallingbury Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(326.2,-429.1),
+      instructAt:p(283.2,-401.6),
       starts:[{actor:'cyclist',at:p(280.4,-402.8),delay:0}],
       endAt:p(245.3,-423.3),
       selfCancel:false,

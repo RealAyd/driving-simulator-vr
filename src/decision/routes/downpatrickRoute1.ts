@@ -224,13 +224,13 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The blue car was coming towards you and turning right at the mini-roundabout, across your way. Give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming round from your right was close.'
+          explain:'Give way: the blue car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -361,14 +361,14 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Killough Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-527.9,-164.0),
-      starts:[{actor:'killough-pedestrian',at:p(-527.9,-164.0),delay:0}],
-      endAt:p(-477.8,-249.3),
-      quiet:[{x:-495,z:-217,radius:26}],
+      instructAt:p(-536.6,-150.6),
+      starts:[{actor:'killough-pedestrian',at:p(-536.6,-150.6),delay:0}],
+      endAt:p(-485.0,-234.9),
+      quiet:[{x:-502,z:-202,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-521.6,-174.2)},when:{actor:'killough-pedestrian',at:p(-496.7,-217.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-530.2,-160.7)},when:{actor:'killough-pedestrian',at:p(-505.2,-204.0)},frame:{yaw:0,pitch:28},
           state:'On Killough Road.'},
-        held:{pause:{kind:'stop',at:p(-503.7,-203.1)},when:{actor:'killough-pedestrian',at:p(-490.8,-213.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-512.2,-189.5)},when:{actor:'killough-pedestrian',at:p(-499.3,-200.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -409,14 +409,14 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Ardglass Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(36.0,-471.6),
-      starts:[{actor:'ardglass-pedestrian',at:p(36.0,-471.6),delay:0}],
-      endAt:p(119.3,-474.0),
-      quiet:[{x:89,z:-489,radius:26}],
+      instructAt:p(199.6,-426.4),
+      starts:[{actor:'ardglass-pedestrian',at:p(199.6,-426.4),delay:0}],
+      endAt:p(283.7,-376.2),
+      quiet:[{x:251,z:-394,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(47.7,-469.0)},when:{actor:'ardglass-pedestrian',at:p(88.0,-490.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(210.2,-420.7)},when:{actor:'ardglass-pedestrian',at:p(253.2,-397.3)},frame:{yaw:0,pitch:28},
           state:'On Ardglass Road.'},
-        held:{pause:{kind:'stop',at:p(77.6,-478.1)},when:{actor:'ardglass-pedestrian',at:p(92.7,-485.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(238.7,-404.1)},when:{actor:'ardglass-pedestrian',at:p(249.6,-391.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -406,7 +406,7 @@ export const ARBROATH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing',
       where:'Westway, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-48.5,525.1),
+      instructAt:p(-55.5,515.4),
       starts:[{actor:'westway-crossing-pedestrian',at:p(-48.5,525.1),delay:0}],
       lights:p(-87.49,467.20),
       endAt:p(-102.6,447.2),

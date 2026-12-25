@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'ernesettle-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-360.0,-809.6)},when:{actor:'ernesettle-left-car',at:p(-380.7,-829.8)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of the test centre\'s road, at the edge of Ernesettle Lane.'}},
-  'crownhill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(326.0,-305.0)},when:{actor:'crownhill-roundabout-car',at:p(321.8,-278.2)},frame:{yaw:-60,pitch:40,shift:4},
+  'crownhill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(325.5,-306.1)},when:{actor:'crownhill-roundabout-car',at:p(321.8,-278.2)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
   'victoria-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(169.3,-99.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Victoria Road. They are red.'}},
@@ -135,8 +135,8 @@ export const PLYMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:338,z:-285,radius:22},{x:312,z:-316,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(301.9,-317.2)},frame:{yaw:0,pitch:22},state:'On Ernesettle Lane, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(326.0,-305.0)},when:{actor:'crownhill-roundabout-car',at:p(321.8,-278.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(326.0,-305.0)},when:{actor:'crownhill-roundabout-car',at:p(348.9,-304.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(325.5,-306.1)},when:{actor:'crownhill-roundabout-car',at:p(321.8,-278.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(325.5,-306.1)},when:{actor:'crownhill-roundabout-car',at:p(348.9,-304.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -188,7 +188,7 @@ export const PLYMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'victoria-lights',
       title:'Traffic lights, ahead',
-      where:'Victoria Road, the lights at Agaton Road',
+      where:'Victoria Road, the lights at Ernesettle Road',
       instruction:'Follow the road ahead, please.',
       instructAt:p(219.4,-140.1),
       starts:[],

@@ -69,7 +69,7 @@ export const WATFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(408.9,-540.4)},frame:{yaw:0,pitch:22},state:'On Otterspool Way, Park Avenue ahead.'},
         line:{pause:{kind:'stop',at:p(407.6,-522.5)},when:{actor:'park-right-car',at:p(373.9,-518.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(407.6,-522.5)},when:{actor:'park-right-car',at:p(426.3,-507.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(407.6,-522.5)},when:{actor:'park-right-car',at:p(425.9,-518.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

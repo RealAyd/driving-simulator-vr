@@ -473,7 +473,7 @@ export const ELGIN_ROUTE_1:DecisionRoute={
       id:'north-street-crossing',
       title:'Pedestrian crossing',
       where:'North Street, the signal crossing',
-      instruction:'Follow the road ahead, please.',
+      instruction:'Take the second road on the left, please.',
       instructAt:p(-348.1,-60),
       starts:[{actor:'north-street-crossing-pedestrian',at:p(-348.1,-60),delay:0}],
       lights:p(-361.4,-130.7),

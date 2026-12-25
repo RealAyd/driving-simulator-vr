@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'sherwood-way-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(760.9,257.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Hamilton Road. They are red.'}},
-  'hamilton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(982.2,33.4)},when:{actor:'hamilton-roundabout-car',at:p(1000.5,14.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hamilton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(957.9,72.0)},when:{actor:'hamilton-roundabout-car',at:p(980.5,77.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'hamilton-mini-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(367.6,584.3)},when:{actor:'hamilton-mini-right-car',at:p(339.2,577.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}}
@@ -61,7 +61,7 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, turn left',
       where:'Coxmoor Road at Hamilton Road, left on to Hamilton Road',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(268.2,498.0),
+      instructAt:p(250.1,476.7),
       starts:[{actor:'hamilton-mini-left-car',at:p(268.2,498.0),delay:0}],
       endAt:p(383.7,567.8),
       quiet:[{x:354,z:595,radius:16},{x:332,z:571,radius:14}],
@@ -93,13 +93,13 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The white car coming towards you was turning right, into the road you were taking. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
+          explain:'Give way: the white car coming towards you was turning right, into the road you were taking.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -122,7 +122,7 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Hamilton Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(499.4,481.0),
+      instructAt:p(470.2,503.6),
       starts:[{actor:'hamilton-pedestrian',at:p(499.4,481.0),delay:0}],
       endAt:p(578.1,420.9),
       quiet:[{x:549,z:443,radius:26}],
@@ -170,7 +170,7 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, ahead',
       where:'Hamilton Road, the lights at Sherwood Way South',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(749.9,271.8),
+      instructAt:p(708.9,320.3),
       starts:[],
       lights:p(780.4,237.9),
       endAt:p(802.9,210.8),
@@ -232,14 +232,14 @@ export const ASHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (third exit)',
       where:'Hamilton Road at the Hamilton Road roundabout, right on to Hamilton Road',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(962.4,61.8),
-      starts:[{actor:'hamilton-roundabout-car',at:p(962.4,61.8),delay:0}],
+      instructAt:p(919.1,105.5),
+      starts:[{actor:'hamilton-roundabout-car',at:p(904.0,117.0),delay:0}],
       endAt:p(976.3,79.9),
-      quiet:[{x:984,z:55,radius:27},{x:967,z:42,radius:14}],
+      quiet:[{x:984,z:55,radius:27},{x:948,z:84,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(963.0,50.9)},frame:{yaw:0,pitch:22},state:'On Hamilton Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(982.2,33.4)},when:{actor:'hamilton-roundabout-car',at:p(1000.5,14.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(982.2,33.4)},when:{actor:'hamilton-roundabout-car',at:p(1004.8,57.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(941.7,89.2)},frame:{yaw:0,pitch:22},state:'On Hamilton Road, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(957.9,72.0)},when:{actor:'hamilton-roundabout-car',at:p(980.5,77.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(957.9,72.0)},when:{actor:'hamilton-roundabout-car',at:p(961.5,45.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
