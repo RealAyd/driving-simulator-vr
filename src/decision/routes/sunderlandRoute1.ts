@@ -343,7 +343,7 @@ export const SUNDERLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Wessington Way, left at the lights on to Castletown Way',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(258.3,86.6),
+      instructAt:p(237.5,89.6),
       starts:[],
       lights:p(338.8,78.1),
       endAt:p(352.5,46.8),
