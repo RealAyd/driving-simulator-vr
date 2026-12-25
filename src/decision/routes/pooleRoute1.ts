@@ -127,7 +127,7 @@ export const POOLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(148.7,-171.1),
       quiet:[{x:182,z:-156,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(229.9,-141.0)},when:{actor:'hatch-pond-pedestrian',at:p(181.7,-154.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(220.0,-142.7)},when:{actor:'hatch-pond-pedestrian',at:p(181.7,-154.1)},frame:{yaw:0,pitch:28},
           state:'On Hatch Pond Road.'},
         held:{pause:{kind:'stop',at:p(197.2,-149.8)},when:{actor:'hatch-pond-pedestrian',at:p(184.3,-160.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

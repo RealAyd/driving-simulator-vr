@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting on High Street to turn right into Cawley Lane.'}},
   'church-lane-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(38.3,-41.8)},when:{actor:'church-lane-car',at:p(57.0,-58.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Church Lane, at the edge of High Street.'}},
-  'westgate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-480.3,-97.7)},lights:'red',when:{actor:'westgate-crossing-pedestrian',at:p(-519.5,-115.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'westgate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-491.8,-104.4)},lights:'red',when:{actor:'westgate-crossing-pedestrian',at:p(-517.6,-118.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Westgate, the crossing just ahead.'}},
   'union-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-462.7,47.4)},when:{actor:'mini-car',at:p(-445.0,57.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -129,7 +129,7 @@ export const HECKMONDWIKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(253.9,25.5),
       quiet:[{x:296,z:12,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(355.2,2.4)},when:{actor:'birkhead-pedestrian',at:p(297.5,18.0)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(339.7,6.0)},when:{actor:'birkhead-pedestrian',at:p(296.6,14.2)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Birkhead Street.'},
         held:{pause:{kind:'stop',at:p(315.7,8.1)},when:{actor:'birkhead-pedestrian',at:p(294.8,6.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

@@ -46,7 +46,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the corner hides Picardy Road until there.)
   'picardy-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(356.6,-193.6)},when:{actor:'mini-car',at:p(359,-220.9)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'centre-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(27.6,-128.8)},when:{actor:'home-pedestrian',at:p(17.6,-139)},panel:'right',frame:{yaw:30,pitch:40,shift:4},
+  'centre-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(27.6,-128.8)},when:{actor:'home-pedestrian',at:p(17.3,-142.9)},panel:'right',frame:{yaw:30,pitch:40,shift:4},
     state:'At the corner of the test centre\'s road.'}}
 };
 
@@ -523,7 +523,7 @@ export const BELVEDERE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:22,z:-140,radius:16},{x:28,z:-128,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(36.1,-106.6)},frame:{yaw:0,pitch:22},state:'Coming up Albert Road, the test centre\'s road ahead on the left.'},
-        line:{pause:{kind:'stop',at:p(27.6,-128.8)},when:{actor:'home-pedestrian',at:p(17.6,-139)},panel:'right',frame:{yaw:30,pitch:30},state:'At the corner of the test centre\'s road.'},
+        line:{pause:{kind:'stop',at:p(27.6,-128.8)},when:{actor:'home-pedestrian',at:p(17.3,-142.9)},panel:'right',frame:{yaw:30,pitch:30},state:'At the corner of the test centre\'s road.'},
         clear:{pause:{kind:'stop',at:p(27.6,-128.8)},when:{actor:'home-pedestrian',at:p(16.8,-150)},panel:'right',frame:{yaw:20,pitch:30},state:'Still at the corner.'}
       },
       stages:[
