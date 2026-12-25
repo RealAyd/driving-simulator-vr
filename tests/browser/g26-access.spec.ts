@@ -32,7 +32,8 @@ async function signInByEmail(page:Page,email:string){
 }
 
 test('G26: a free try without signing up (one free drive here), used only when completed; then Start asks to sign up to save progress; Continue driving opens the paywall from the Starter Pass; paying starts the drive',async({page})=>{
-  test.setTimeout(300_000);
+  // (Three drives, one of them to its end: over four minutes on one core without a graphics card.)
+  test.setTimeout(600_000);
   await gated(page);
   await expect(page.locator('#account-chip')).toHaveText('Sign in');
   await expect(page.locator('#free-badge')).toHaveText('Your first 3 drives are free');
