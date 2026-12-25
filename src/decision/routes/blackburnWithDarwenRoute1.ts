@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'blackburn-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-349.1,-150.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Blackburn Road lights on Earcroft Way. They are red.'}},
-  'hector-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-335.8,114.5)},when:{actor:'blackburn-road-car',at:p(-358.5,100.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hector-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-349.5,118.3)},when:{actor:'blackburn-road-car',at:p(-358.5,100.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Hector Road, at the edge of Blackburn Road.'}}
 };
 
@@ -269,8 +269,8 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       quiet:[{x:-346,z:117,radius:20},{x:-360,z:88,radius:14},{x:-360,z:114,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-308.1,111.9)},frame:{yaw:0,pitch:22},state:'On Hector Road, Blackburn Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-335.8,114.5)},when:{actor:'blackburn-road-car',at:p(-358.5,100.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-335.8,114.5)},when:{actor:'blackburn-road-car',at:p(-353.7,147.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-349.5,118.3)},when:{actor:'blackburn-road-car',at:p(-358.5,100.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-349.5,118.3)},when:{actor:'blackburn-road-car',at:p(-353.7,147.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
