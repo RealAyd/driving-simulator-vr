@@ -11,9 +11,10 @@ export interface Spot{x:number;y:number;z:number;nx:number;nz:number;w:number;h:
 /** Where a vehicle's lamps are: tail and brake lamps share the rear clusters; the high-level brake lamp is optional. */
 export interface LampLayout{tail:Spot[];head:Spot[];left:Spot[];right:Spot[];high:Spot|null;reverse:Spot[]}
 
-/** What is lit now. `flash`: the indicator's lit half of its flash; `dark`: after dark or in rain (the glow spreads). */
-/** Still pictures (tools/stills/still.cjs): an indicator in use is drawn lit, never caught in the dark half of its flash. */
+/** Still pictures (tools/stills/still.cjs): an indicator in use is drawn lit, never caught in the dark half of its flash; brake lamps are off. */
 export const stillLamps={on:false};
+
+/** What is lit now. `flash`: the indicator's lit half of its flash; `dark`: after dark or in rain (the glow spreads). */
 export interface LampState{tail:boolean;head:boolean;brake:boolean;indicator:Indicating;flash:boolean;dark:boolean;reverse?:boolean}
 
 /**
@@ -264,6 +265,8 @@ export class VehicleLights{
     return this.built.get(key)!;
   }
   set(s:LampState):void{
+    // (Held for a picture, no one is braking: a parked car's lamps stayed as they last were.)
+    if(stillLamps.on)s={...s,brake:false};
     const show=(part:Part,on:boolean)=>{
       const want=on?this.mesh(part,s.dark):null;
       if(want&&!want.isVisible)want.isVisible=true;
