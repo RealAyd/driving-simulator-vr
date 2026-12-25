@@ -108,7 +108,7 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
     ...parked.filter(c=>small(c)&&!itself(c)).map(c=>({x:c.x,z:c.z,radius:Math.max(c.halfWidth??0,c.halfLength??0)}))],vehicles=parked.filter(c=>!small(c));
   // How far to the right the car must move at each point at least, and may at most (metres; negative: to the left).
   // (`line`: for the middle line, which gives way to all the rest.)
-  const least=new Array<number>(n).fill(-Infinity),most=new Array<number>(n).fill(Infinity),line=new Array<number>(n).fill(Infinity),out=new Array<number>(n).fill(-Infinity),hatched=new Array<boolean>(n).fill(false);
+  const least=new Array<number>(n).fill(-Infinity),most=new Array<number>(n).fill(Infinity),line=new Array<number>(n).fill(Infinity),out=new Array<number>(n).fill(-Infinity),beside=new Array<number>(n).fill(-Infinity),hatched=new Array<boolean>(n).fill(false);
   path.forEach((p,i)=>{
     const f=ahead[i]!,r={x:-f.z,z:f.x},on=roads[i]??null;
     if(known[i]){least[i]=known[i].least;most[i]=known[i].most}
@@ -116,9 +116,13 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
       // Over a pavement, as at a corner cut short, or a roundabout's island: as little to one side as has the whole car off it.
       const kind=(u:number,v:number)=>surfaceAt(place,p.x+f.x*u+r.x*v,p.z+f.z*u+r.z*v)?.kind;
       const fits=(v:number)=>kind(0,v)==='carriageway'&&[-LONG*.8,0,LONG*.8].every(u=>[-HALF,0,HALF].every(w=>{const k=kind(u,v+w);return k!=='pavement'&&k!=='island'}));
+      // (As far to either side: towards the middle of its road.)
+      const sides=on&&on.across>0?[-1,1]:[1,-1];
       if(!on?.within&&!fits(0)&&(kind(0,0)||on))for(let k=1;k<=OVER*10;k++){
-        if(fits(k/10)){least[i]=Math.max(least[i]!,k/10+CORNER);break}
-        if(fits(-k/10)){most[i]=Math.min(most[i]!,-k/10-CORNER);break}
+        const side=sides.find(q=>fits(q*k/10));
+        if(!side)continue;
+        if(side>0)least[i]=k/10+CORNER;else most[i]=-k/10-CORNER;
+        break;
       }
       if(on){
         const {road,across}=on,half=roadHalfWidth(road);
@@ -155,14 +159,20 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
     const f=ahead[i]!,r={x:-f.z,z:f.x};let left=Infinity,right=Infinity;
     for(const c of vehicles){
       const dx=c.x-p.x,dz=c.z-p.z,along=dx*f.x+dz*f.z,across=dx*r.x+dz*r.z;
-      if(Math.abs(along)>ALONGSIDE+LONG+4||Math.abs(across)>5)continue;
+      if(Math.abs(along)>LONG+8||Math.abs(across)>5)continue;
       const h=c.heading===undefined?f:forwardFromHeading(c.heading),s=c.heading===undefined?r:rightFromHeading(c.heading),hw=c.halfWidth??.9,hl=c.halfLength??2.2;
       const wide=hl*Math.abs(h.x*r.x+h.z*r.z)+hw*Math.abs(s.x*r.x+s.z*r.z),long=hl*Math.abs(h.x*f.x+h.z*f.z)+hw*Math.abs(s.x*f.x+s.z*f.z),gap=Math.abs(across)-wide-HALF;
-      if(Math.abs(along)<long+LONG){if(across<0)left=Math.min(left,gap);else right=Math.min(right,gap)}
-      if(across<0&&Math.abs(along)<long+LONG+ALONGSIDE)out[i]=Math.max(out[i]!,PASS-gap);
+      if(Math.abs(along)<long+LONG){if(across<0){left=Math.min(left,gap);beside[i]=Math.max(beside[i]!,PASS-gap)}else right=Math.min(right,gap)}
     }
     if(left<Infinity)least[i]=Math.max(least[i]!,Math.min(0,PARKED-left));
     if(right<Infinity)most[i]=Math.min(most[i]!,Math.max(0,right-PARKED));
+  });
+  // (As far over the road as when alongside, from a little before to a little after: not as measured from further off, turned away.)
+  beside.forEach((b,j)=>{
+    if(b===-Infinity)return;
+    for(const way of [-1,1])for(let i=way<0?j:j+1;i>=0&&i<n&&Math.abs(cum[i]!-cum[j]!)<=ALONGSIDE;i+=way){
+      const a=roads[i],o=roads[j];out[i]=Math.max(out[i]!,b-(a&&o&&a.road===o.road?a.across-o.across:0));
+    }
   });
   // As little as fits every point (no room for both sides: the middle of what there is), eased in before and out after. Where
   // the way itself moves across its road it may be held back by as much: the car then stays where it is.
