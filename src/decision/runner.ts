@@ -72,7 +72,7 @@ export interface RunnerScene{
   junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
   /** Traffic lights (each stop line's lane, the heading it stops and its aspect): the car stops at red, and at amber
    * when it can. */
-  signals?():ReadonlyArray<{id:string;group:string;lane:{x:number;z:number};heading:number;state:string}>;
+  signals?():ReadonlyArray<{id:string;group:string;lane:{x:number;z:number};reach?:number;heading:number;state:string}>;
   /** Holds the lights at a stop line (near `at`) green for the car (or red: people crossing), or releases the hold
    * (null). `others`: stop lines on the ways of road users about to be met, green for them. */
   holdLights?(at:Vec2|null,aspect?:'green'|'red'|'all-green',others?:readonly Vec2[]):void;
@@ -522,12 +522,12 @@ export class DecisionRunner{
       if(st.state==='green'||!within(st.lane.x,st.lane.z,63))continue;
       for(let d=0;d<=60;d+=1.5){
         const p=ahead(d);
-        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)>2.5)continue;
+        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)>(st.reach??2.5))continue;
         const q=ahead(d+1);
         if(Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))<.8)continue;
         // (The line itself, not the first point near it: the car stood up to 2.5 m further back than it needed to, and short of
         // where a question at the line is asked.)
-        let line=d;while(line<d+3.5&&Math.hypot(ahead(line+.1).x-st.lane.x,ahead(line+.1).z-st.lane.z)<Math.hypot(ahead(line).x-st.lane.x,ahead(line).z-st.lane.z))line+=.1;
+        let line=d;while(line<d+(st.reach??2.5)+1&&Math.hypot(ahead(line+.1).x-st.lane.x,ahead(line+.1).z-st.lane.z)<Math.hypot(ahead(line).x-st.lane.x,ahead(line).z-st.lane.z))line+=.1;
         const room=line-HALF_LENGTH-RED_BEHIND;
         // (At amber, decided once as it changes: on through if too close to stop then, otherwise stopped for, braking
         // gently; not stopping for it first, then too close to stop later, on into the red.)
@@ -1094,7 +1094,7 @@ export class DecisionRunner{
     if(!list){
       list=(this.scene.signals?.()??[]).flatMap(st=>{
         const s=along(path,st.lane),p=pointAt(path,s),a=pointAt(path,Math.max(0,s-1)),b=pointAt(path,s+1);
-        return Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=2.5&&Math.cos(st.heading-Math.atan2(b.x-a.x,-(b.z-a.z)))>=.8?[{s,at:{x:st.lane.x,z:st.lane.z}}]:[];
+        return Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=(st.reach??2.5)&&Math.cos(st.heading-Math.atan2(b.x-a.x,-(b.z-a.z)))>=.8?[{s,at:{x:st.lane.x,z:st.lane.z}}]:[];
       });
       this.otherLights.set(id,list);
     }
@@ -1112,7 +1112,7 @@ export class DecisionRunner{
     for(let d=0;d<=reach;d+=1.5){
       const p=this.assist.pointAt(s+d),q=this.assist.pointAt(s+d+1);
       for(const st of this.scene.signals?.()??[])
-        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=2.5&&Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))>=.8)return {x:st.lane.x,z:st.lane.z,group:st.group,state:st.state};
+        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=(st.reach??2.5)&&Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))>=.8)return {x:st.lane.x,z:st.lane.z,group:st.group,state:st.state};
     }
     return null;
   }

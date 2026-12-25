@@ -14,7 +14,9 @@ export type RoadLanes=Readonly<Record<string,string>>;
 export const loadRoadLanes=():Promise<RoadLanes|null>=>import('../../content/roadLanes.json').then(m=>m.default as RoadLanes,()=>null);
 
 export interface Each{ahead:number;back:number;arrows?:{ahead:string[];back:string[]}}
-const known=new WeakMap<Road,Each>();
+/** Kept on the road itself (by a symbol: a copy of the road made to run on over the next piece keeps it). */
+const EACH=Symbol('lanes each way');
+type Known=Road&{[EACH]?:Each};
 
 /** Gives the place's roads their lanes each way (once, as it opens). */
 export function giveLanes(location:Location,map:RoadLanes|null):void{
@@ -28,7 +30,7 @@ export function giveLanes(location:Location,map:RoadLanes|null):void{
     let a=f,z=b;while(a+z>n&&a+z>1)if(a>=z)a--;else z--;
     if(a+z<n)continue;
     const list=(s:string,lanes:number)=>s?fitted(s.split('|'),lanes):[];
-    known.set(road,{ahead:a,back:z,arrows:{ahead:list(ahead,a),back:list(back,z)}});
+    (road as Known)[EACH]={ahead:a,back:z,arrows:{ahead:list(ahead,a),back:list(back,z)}};
   }
 }
 /** The arrows of more lanes than are drawn: those in the middle go; of fewer, none are known. */
@@ -42,7 +44,7 @@ function fitted(arrows:string[],lanes:number):string[]{
 /** How many lanes go each way (one between the two ways, where the map does not say whose it is: neither's). */
 export function lanesEach(road:Road):Each{
   const n=road.lanes.count;
-  return known.get(road)??(road.oneway?{ahead:n,back:0}:{ahead:Math.floor(n/2),back:Math.floor(n/2)});
+  return (road as Known)[EACH]??(road.oneway?{ahead:n,back:0}:{ahead:Math.floor(n/2),back:Math.floor(n/2)});
 }
 export const lanesOn=(road:Road,dir:1|-1):number=>dir>0?lanesEach(road).ahead:lanesEach(road).back;
 
@@ -66,8 +68,19 @@ export function arrowLanes(road:Road,dir:1|-1,move:Move):number[]{
   return list.flatMap((a,i)=>a.includes(letter)?[i+1]:[]);
 }
 
-/** The lane for a way on: the map's arrow for it, else the left-hand one for left and ahead and the right-hand one for right
- * (Highway Code rules 179 to 186). Of several with the same arrow the one furthest left. */
-export function laneToTake(road:Road,dir:1|-1,move:Move):number{
-  return arrowLanes(road,dir,move)[0]??(move==='right'?Math.max(1,lanesOn(road,dir)):1);
+/** The lanes right for a way on: those the map's arrows give it, else the left-hand one for left and ahead and the right-hand
+ * one for right (Highway Code rules 179 to 186). `points`: which way it leaves, where that is not what decides (the first exit
+ * of a roundabout is taken from the left, though it may lead straight on: the arrow then points ahead). */
+export function lanesFor(road:Road,dir:1|-1,move:Move,points:Move=move):number[]{
+  const by=arrowLanes(road,dir,points),also=by.length?by:arrowLanes(road,dir,move);
+  return also.length?also:[move==='right'?Math.max(1,lanesOn(road,dir)):1];
 }
+
+/** Which way out of a roundabout leads, by how much of the way round it is (0 to 1): by the way the roads point where they meet
+ * it, splayed as they are, one in five was taken for another (told against the titles of 366 scenarios; by this, one in thirteen). */
+export const roundPoints=(round:number):Move=>round<.26?'left':round<.53?'ahead':'right';
+/** The same for its lane: the first exit is taken from the left whichever way it points. */
+export const roundMove=(exit:number,round:number):Move=>exit<=1?'left':roundPoints(round);
+
+/** Where each road has a line across it (metres along it), by the way driven: at lights, crossings and give way lines. */
+export type LinesOf=(road:Road,dir:1|-1)=>readonly number[];

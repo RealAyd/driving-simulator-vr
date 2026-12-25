@@ -161,7 +161,7 @@ describe('the instructor at traffic lights',()=>{
     let time=0;
     const events=new EventLog(()=>time);
     const learner={x:0,z:0,heading:0,speed:6,indicator:'off' as const};
-    const stop:LiveStop={id:'s1',group:'g1',road:goodmayes.roads[0]!,along:0,dir:1,line:true,x:0,z:-30,heading:0,lane:{x:0,z:-30},state:'red'};
+    const stop:LiveStop={id:'s1',group:'g1',road:goodmayes.roads[0]!,along:0,dir:1,line:true,x:0,z:-30,heading:0,lane:{x:0,z:-30},reach:2.5,state:'red'};
     const said:string[]=[],unsaid:string[]=[];
     const instructor=new Instructor({location:goodmayes,lesson:lesson('traffic-lights'),events,now:()=>time,learner:()=>learner,traffic:()=>[],
       signals:()=>[stop],parked:[],say:t=>said.push(t),unsay:t=>unsaid.push(t)});

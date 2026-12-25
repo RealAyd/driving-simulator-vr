@@ -1,5 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,mouthLane,mouthLine,mouthPoint} from '../world/junctionControls';
+import {dividerOf} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
 import {ringWays} from './plan';
 import {placeRoutePoints} from './routePoints';
@@ -53,7 +54,7 @@ export function roadLines(place:Location):RoadLine[]{
   const out:RoadLine[]=[],roads=new Map(place.roads.map(r=>[r.id,r]));
   const put=(id:string,kind:LineKind,road:Road,along:number,way:1|-1,edge:number,walk?:RoadLine['walk'])=>{
     const p=pointAtAlong(road,along-way*edge),dir={x:p.direction.x*way,z:p.direction.z*way},half=roadHalfWidth(road);
-    out.push({id,kind,at:{x:p.x,z:p.z},dir,from:road.oneway?-half:0,to:half,...walk?{walk}:{}});
+    out.push({id,kind,at:{x:p.x,z:p.z},dir,from:road.oneway?-half:dividerOf(road)*way,to:half,...walk?{walk}:{}});
   };
   for(const m of junctionMouths(place)){
     // (Joined alongside, or carried on round a roundabout: no line is painted.)

@@ -1,6 +1,7 @@
 import {Color3,CreateBox,CreateCylinder,CreateDisc,StandardMaterial,TransformNode,type Mesh,type Scene} from '../engine/babylon';
 import {groundAt,rotationYFromHeading} from '../engine/babylonAdapter';
 import {roadHalfWidth} from './roadGeometry';
+import {dividerOf} from './roadLanes';
 import type {Aspect,LiveStop} from './trafficSignals';
 
 /** Where the poles stand: a primary on each stop line's nearside; a secondary across the junction, on the opposing
@@ -113,7 +114,7 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     primaries.set(stop,{x,z,node});
     if(stop.line){
       // Across the lane(s) this way, from the centreline to the kerb (the whole road if one-way).
-      const width=stop.road.oneway?2*half:half,mid=stop.road.oneway?0:half/2;
+      const from=stop.road.oneway?-half:dividerOf(stop.road)*stop.dir,width=half-from,mid=(half+from)/2;
       const line=CreateBox(`stop-line-${stop.id}`,{width,height:.01,depth:.3},scene);
       const cx=stop.x+lx*mid,cz=stop.z+lz*mid;
       line.position.set(cx,groundAt(cx,cz)+stop.road.surfaceHeight+.018,cz);

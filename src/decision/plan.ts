@@ -1,26 +1,66 @@
 import type {Block,Location,Vec2} from '../contracts';
 import {RoadNetwork} from '../test/route';
-import {routeLanePath} from '../test/routePath';
-import {surfaceAt} from '../world/roadGeometry';
+import {planLanes,routeLanePath,type Told} from '../test/routePath';
+import {pointAtAlong,surfaceAt} from '../world/roadGeometry';
+import {junctionMouths} from '../world/junctionControls';
+import type {LinesOf,Move} from '../world/roadLanes';
 import {drivingView} from '../world/roundabouts';
 import {leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
+import {commitFor} from './commit';
 import {inLane,VEHICLE} from './inLane';
 import type {DecisionRoute} from './route';
+
+/** The roads a route drives, in order: planned through its points, as a mock test route is. */
+function routeLegs(place:Location,route:DecisionRoute){
+  const net=new RoadNetwork(place),start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
+  // (Searched as far as a long route needs: a test route runs to several kilometres.)
+  return start&&net.planThrough(start,route.through,20,PLAN_REACH);
+}
+
+/** Every line and turn on a route: where, which way the car goes on from it, and the lane it should be in (tools/centres/lanes.mjs). */
+export function laneGates(place:Location,route:DecisionRoute){
+  const legs=routeLegs(place,route)?.legs??[];
+  return planLanes(legs,drivingView(place).junctions,linesOf(place),toldAt(route)).gates.map(g=>{
+    const leg=legs[g.leg]!,start=legs.slice(0,g.leg).reduce((n,l)=>n+Math.abs(l.to-l.from),0),p=pointAtAlong(leg.road,leg.from+(g.s-start)*leg.dir);
+    return {...g,road:leg.road,dir:leg.dir,x:p.x,z:p.z};
+  });
+}
 
 /** The lane the car drives on a decision route: planned through the route's points on the place's roads (its
  * roundabouts prepared), as a mock test route is. Null when the points cannot be reached in that order. */
 export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>=[]):Vec2[]|null{
-  const net=new RoadNetwork(place);
-  const start=net.locate(route.start.x,route.start.z,route.start.headingDeg*Math.PI/180);
-  // (Searched as far as a long route needs: a test route runs to several kilometres.)
-  const planned=start&&net.planThrough(start,route.through,20,PLAN_REACH);
+  const planned=routeLegs(place,route);
   if(!planned)return null;
   // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)
   const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
-  const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
+  const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway',linesOf(place),toldAt(route));
   return inLane(place,shifted(lane,route.shifts??[]),[...parked,...routeParking(route)]);
+}
+
+/** Which way the learner is told to go at a line or a roundabout: what its scenario's title says, which is what is marked. */
+function toldAt(route:DecisionRoute):Told{
+  const said=route.challenges.flatMap(c=>{const m=commitFor(c.title,c.turn,2);return m?c.stages.map(st=>({at:c.place[st.id]!.pause.at,past:c.endAt,way:m.direction,ring:m.kind==='roundabout'})):[]});
+  const far=(a:Vec2,b:Vec2)=>Math.hypot(a.x-b.x,a.z-b.z);
+  // (Asked on the way in, and over on the way out: not the same junction from another road.)
+  return (at,out)=>{let near=out?TOLD_NEAR:TOLD_AT_LINE,way:Move|undefined;for(const q of said){const d=far(q.at,at);if(d<near&&(out?q.ring&&d<far(q.at,out)&&far(q.past,out)<far(q.past,at):far(q.past,at)<far(q.past,q.at))){near=d;way=q.way}}return way};
+}
+/** A scenario's question is asked this near the roundabout it is about, and this near its line (metres). */
+const TOLD_NEAR=110,TOLD_AT_LINE=45;
+
+const lined=new WeakMap<Location,LinesOf>();
+/** Where the place's roads have a line across them, by the way driven: lights, crossings, give way and stop lines. */
+function linesOf(place:Location):LinesOf{
+  const had=lined.get(place);
+  if(had)return had;
+  const at=new Map<string,number[]>(),put=(id:string,dir:number,along:number)=>{const k=`${id}|${dir}`;(at.get(k)??at.set(k,[]).get(k)!).push(along)};
+  for(const g of place.signals)for(const s of g.stops)put(s.roadId,s.dir,s.along);
+  for(const c of place.crossings)for(const dir of [1,-1])put(c.roadId,dir,c.along-dir*(c.width/2+c.giveWayOffset));
+  for(const m of junctionMouths(place))if(!m.edge||m.edge.length)put(m.road.id,m.dir,m.lineAlong);
+  const none:number[]=[],of:LinesOf=(road,dir)=>at.get(`${road.id}|${dir}`)??none;
+  lined.set(place,of);
+  return of;
 }
 
 /** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it crosses on to the
