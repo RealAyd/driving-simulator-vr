@@ -57,9 +57,8 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     for(let j=1;j<k;j++)close.push({x:a.x+(b.x-a.x)*j/k,z:a.z+(b.z-a.z)*j/k});
     close.push(b);from.push(close.length-1);
   }
-  // (The town's painted lines take longer to find than all the rest: once.)
-  let way=close;const seen:Seen=new Map(),lines=linesAlong(place);
-  for(let k=0;k<LOOKS;k++){const next=kept(place,way,parked,lines,seen,k>0);if(next===way)break;way=next}
+  let way=close;const seen:Seen=new Map();
+  for(let k=0;k<LOOKS;k++){const next=kept(place,way,parked,seen,k>0);if(next===way)break;way=next}
   if(way===close)return path;
   const out=[way[0]!];
   const between=(a:number,b:number):void=>{
@@ -75,7 +74,7 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
 type Seen=Map<Vec2,{f:Vec2;on:On|null;least:number;most:number}>;
 
 /** The way kept in its lane at each of its points (the same way where it fits as it is). */
-function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,lines:ReturnType<typeof linesAlong>,seen:Seen,again:boolean):Vec2[]{
+function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,seen:Seen,again:boolean):Vec2[]{
   const n=path.length;
   const cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
   const ahead=path.map((_,i)=>{const a=path[Math.max(0,i-1)]!,b=path[Math.min(n-1,i+1)]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;return {x:(b.x-a.x)/l,z:(b.z-a.z)/l}});
@@ -93,7 +92,7 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
     }
     return on;
   });
-  const beforeLine=(on:On)=>!!lines.get(on.road.id)?.some(l=>l.dir===on.way&&(l.along-on.along)*l.dir>STANDS&&(l.along-on.along)*l.dir<STRAIGHT);
+  const lines=linesAlong(place),beforeLine=(on:On)=>!!lines.get(on.road.id)?.some(l=>l.dir===on.way&&(l.along-on.along)*l.dir>STANDS&&(l.along-on.along)*l.dir<STRAIGHT);
   // (Whether the way leaves this road, or came into it, within TURN: between two roads it is on neither, and round a sharp bend
   // for a moment on none, then on the same one again.)
   const turned=(i:number,way:1|-1)=>{
