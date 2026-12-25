@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {FISHER_CAR,LEAVE_CAR,PASS_CAR,RING_CAR,SCHOOL_CAR} from './warringtonRoute2Paths';
+import {FISHER_CAR,LEAVE_CAR,PASS_CAR,RING_CAR,SCHOOL_PEDESTRIAN} from './warringtonRoute2Paths';
 
 /**
  * Warrington route 2, Long Lane and Poplars Avenue: eight challenges from the test centre off Capesthorne Road, right
@@ -29,9 +29,8 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  // (At the line: the houses on the corner hide Long Lane to the right until there.)
-  'school-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(197.93,313.36)},when:{actor:'school-car',at:p(168.2,303.3)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of School Road.'}},
+  'school-emerge':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(197.9,313.4)},when:{actor:'school-emerge-pedestrian',at:p(180.2,311.3)},frame:{yaw:-20,pitch:40,shift:-2},
+    state:'Waiting to turn right on to Long Lane.'}},
   // (In the junction: traffic coming along Long Lane, not the map, sets when the car gets there.)
   'fisher-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-275.71,251.55)},when:{actor:'fisher-car',at:p(-310.8,243)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Long Lane to turn right into Fisher Avenue.'}},
@@ -59,7 +58,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-115.3,-442.8),to:p(-108.2,-451.2),left:.5}],
   actors:[
     {id:'leave-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LEAVE_CAR)},
-    {id:'school-car',name:'orange car',colour:'#cc5a14',speed:10,path:pts(SCHOOL_CAR)},
+    {id:'school-emerge-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SCHOOL_PEDESTRIAN)},
     {id:'fisher-car',name:'white van',colour:'#e5e7eb',speed:10,path:pts(FISHER_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     // Behind the car along Howson Road, to its pull-up, out round it and on.
@@ -126,19 +125,17 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'school-emerge',
       turn:'right',
-      title:'Emerging, right turn',
+      title:'Right turn, someone crossing the road',
       where:'School Road, right on to Long Lane',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(214.28,263.77),
-      // (Set going as the car comes down School Road, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'school-car',at:p(214.28,263.77),delay:0}],
+      starts:[{actor:'school-emerge-pedestrian',at:p(214.28,263.77),delay:0}],
       endAt:p(158.57,305.65),
-      // The junction, Long Lane to the right, where the orange car comes from, and School Road south, where it goes.
       quiet:[{x:190,z:316,radius:18},{x:160,z:304,radius:30},{x:198,z:345,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(209.62,292.96)},frame:{yaw:0,pitch:22},state:'Approaching the end of School Road at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(197.93,313.36)},when:{actor:'school-car',at:p(168.2,303.3)},frame:{yaw:-60,pitch:26},state:'At the end of School Road.'},
-        clear:{pause:{kind:'stop',at:p(197.93,313.36)},when:{actor:'school-car',at:p(200.1,347.4)},frame:{yaw:-20,pitch:26},state:'Still at the end of School Road.'}
+        mouth:{pause:{kind:'stop',at:p(197.9,313.4)},when:{actor:'school-emerge-pedestrian',at:p(180.2,311.3)},frame:{yaw:-20,pitch:30},state:'Waiting to turn right on to Long Lane.'},
+        clear:{pause:{kind:'stop',at:p(197.9,313.4)},when:{actor:'school-emerge-pedestrian',at:p(185.0,304.2)},frame:{yaw:-20,pitch:30},state:'Still waiting to turn right on to Long Lane.'}
       },
       stages:[
         {
@@ -148,43 +145,41 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach, so the traffic on Long Lane knows where you are going.'}},
+              message:'Signal right in good time: you are turning right, into Long Lane.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic in the near lane of Long Lane, which you cross, comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
-              message:'The orange car coming along Long Lane from the right, round the bend towards you, was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing Long Lane. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','look-left','give-way'],['look-left','look-right','give-way'],['look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the orange car coming along Long Lane from the right was close.'
+          explain:'Wait: the pedestrian was crossing Long Lane, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
+          buttons:['look-right','look-left','mirror-right','mirror-interior','give-way','go'],
+          neutral:['mirror-interior','mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: turning right, you join the far lane, and its traffic comes up School Road from the left.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The orange car had gone by and Long Lane was clear both ways: this was the time to go.'}}
+              message:'Look left too before you go: someone may be coming along from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Before you turn, look into Long Lane again: someone else may be about to cross.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Long Lane was clear: this was the time to turn.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the orange car had gone by and Long Lane was clear.'
+          explain:'Look right and left, then go: the pedestrian was across.'
         }
       ]
     },

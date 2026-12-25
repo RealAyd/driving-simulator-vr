@@ -36,9 +36,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Stone Bridge roundabout.'}},
   'nevilles-cross-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-79.1,-1827.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Neville\'s Cross Bank, the crossing at the lights just ahead, at red.'}},
-  // (At the line: the wall on the corner hides South Road to the right until there.)
-  'quarryheads-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1224,-1432.9)},frame:{yaw:-70,pitch:40,shift:-4},
-    state:'At the end of Quarryheads Lane.'}},
+  'quarryheads-emerge':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting at the crossroads to turn right on to South Road.'}},
   // (At the line: the traffic coming down the A167 is in view only from the entry.)
   'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(181,264.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Cock o\' the North roundabout.'}},
@@ -379,66 +378,62 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'quarryheads-emerge',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'Quarryheads Lane, right on to South Road',
-      instruction:'At the end of the road, turn right, please.',
+      title:'Crossroads, right turn across oncoming traffic',
+      where:'The crossroads at the end of Quarryheads Lane, right on to South Road',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(1147.4,-1443.8),
-      // (Set going as the car comes along Quarryheads Lane, so it is there whatever held the car up on the way.)
       starts:[{actor:'emerge-car',at:p(1147.4,-1443.8),delay:0}],
       endAt:p(1228.6,-1435),
-      // The junction, South Road to the right, where the blue car comes from, and Church Street Head to the left, where it
-      // goes.
-      quiet:[{x:1240,z:-1470,radius:16},{x:1222,z:-1428,radius:24},{x:1253,z:-1496,radius:18}],
+      quiet:[{x:1275,z:-1480,radius:14},{x:1240,z:-1470,radius:16},{x:1222,z:-1428,radius:24},{x:1253,z:-1496,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(1204.4,-1462.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Quarryheads Lane.'},
-        line:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1224,-1432.9)},frame:{yaw:-70,pitch:26},state:'At the end of Quarryheads Lane.'},
-        clear:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1247.1,-1485.4)},frame:{yaw:-30,pitch:26},state:'Still at the end of Quarryheads Lane.'}
+        centre:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1274.8,-1480.0)},frame:{yaw:-10,pitch:30},state:'Waiting at the crossroads to turn right on to South Road.'},
+        clear:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1216.9,-1463.2)},frame:{yaw:-10,pitch:30},state:'Still waiting at the crossroads to turn right on to South Road.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
           neutral:['mirror-left'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach, so the traffic on South Road knows where you are going.'}},
+              message:'Signal right in good time, so everyone round you knows you are turning.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'centre'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic coming up South Road from the right is in the near lane, which you cross.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming up South Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the blue car\'s way.'}}
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The blue car was coming along Stockton Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming up South Road from the right was close, in the lane you cross.'
+          explain:'Wait: the blue car coming along Stockton Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: turning right, you join the far lane, and its traffic comes down from Church Street Head on the left.'}},
+              message:'Look left too before you go: someone may be coming along South Road from there.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right, into South Road, before you turn: someone may be coming along it, or walking across it.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and South Road was clear both ways: this was the time to go.'}}
+              message:'The blue car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by and South Road was clear.'
+          explain:'Look right and left, then turn: the blue car had gone by.'
         }
       ]
     },
