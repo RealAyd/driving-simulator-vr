@@ -229,6 +229,9 @@ const CORNER=3.5;
  * else's (metres, middle to middle, for a car), or past it this long before them (seconds); looked at again this often
  * (seconds). */
 const THROUGH_REACH=95,WAY_APART=2.6,WELL_BEFORE=2,THROUGH_EVERY=.2;
+/** Where the two ways lie at an angle, further apart by the end of the one swinging round (metres, middle to end: a car
+ * turning out of a junction reaches over towards the other lane; Brentwood 2, leaving the test centre: passed at 0.14 m). */
+const SWING=2.15;
 /** A road narrower than this (half its width, metres) is single track: two cars cannot pass on it. */
 const SINGLE_TRACK=2.2;
 /** How hard traffic slows for a give way or STOP line ahead (m/s²). */
@@ -498,16 +501,24 @@ export class Traffic implements SimModule{
   }
   /** Whether a way ever comes near the learner's or a scenario road user's, for a car this size, now going this fast. */
   private meeting(way:readonly WayPoint[],car:{halfWidth:number;halfLength:number},now:number,cruise:number):'never'|'before'|'meets'{
-    const apart=WAY_APART-HALF_WIDTH+car.halfWidth,others=this.options.ways?.()??[];
+    const apart=WAY_APART-HALF_WIDTH+car.halfWidth,others=this.options.ways?.()??[],most=apart+SWING;
+    // The way someone goes at one of its points (null: a point by itself, where one road user's way ends and the next begins).
+    const going=(l:readonly Vec2[],i:number):Vec2|null=>{
+      for(const [a,b] of [[l[i],l[i+1]],[l[i-1],l[i]]])if(a&&b){const x=b.x-a.x,z=b.z-a.z,n=Math.hypot(x,z);if(n>.1&&n<4)return {x:x/n,z:z/n}}
+      return null;
+    };
     let near:'never'|'before'='never',v=now,t=0,d=0;
-    for(const p of way){
+    for(const [i,p] of way.entries()){
       // (When it is there, as it drives: getting up to speed, and slowly to the junction and round the corner. At its
       // cruising speed all the way, one let through to be gone in good time was still there, waiting at the lights or
       // stopped in the middle, when the question came: Sheffield 2, Herries Road.)
       const far=Math.max(0,p.d-d);d=p.d;v=Math.min(p.v,cruise,Math.sqrt(v*v+2*ACCEL*far));t+=far/Math.max(v,.5);
       const off=t+2*car.halfLength/Math.max(v,1)+WELL_BEFORE;
-      for(const q of others){
-        if(Math.abs(q.x-p.x)>apart||Math.abs(q.z-p.z)>apart||Math.hypot(q.x-p.x,q.z-p.z)>apart)continue;
+      for(const [k,q] of others.entries()){
+        if(Math.abs(q.x-p.x)>most||Math.abs(q.z-p.z)>most)continue;
+        const gap=Math.hypot(q.x-p.x,q.z-p.z);
+        if(gap>most)continue;
+        if(gap>apart){const a=going(way,i),b=going(others,k);if(!a||!b||gap>apart+SWING*Math.abs(a.x*b.z-a.z*b.x))continue}
         if(off>q.t)return 'meets';
         near='before';
       }
