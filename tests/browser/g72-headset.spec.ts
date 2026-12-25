@@ -38,7 +38,9 @@ test('G72: in a headset the first drive is not held by a tour on the page, every
     scene.onAfterRenderObservable.add(()=>{out.drawn++;out.tip=Math.max(out.tip,Math.abs(car.rotation.x),Math.abs(car.rotation.z));out.speed=Math.max(out.speed,D.vehicle().speed)});
     const session=(window as any).headset.activeSession,next=()=>{out.asked++;session.requestAnimationFrame(next)};session.requestAnimationFrame(next);
     const key=(type:string,code:string)=>window.dispatchEvent(new KeyboardEvent(type,{code,key:code==='KeyW'?'w':'s',bubbles:true}));
-    key('keydown','KeyW');await new Promise(r=>setTimeout(r,3000));key('keyup','KeyW');key('keydown','KeyS');await new Promise(r=>setTimeout(r,1000));
+    // (So many frames, however long they take: under way, then braking.)
+    const until=async(done:()=>boolean,most:number)=>{for(const end=Date.now()+most;!done()&&Date.now()<end;)await new Promise(r=>setTimeout(r,50))};
+    key('keydown','KeyW');await until(()=>out.asked>100&&out.speed>3,60_000);key('keyup','KeyW');key('keydown','KeyS');const n=out.asked;await until(()=>out.asked>n+40,30_000);
     return out;
   });
   expect.soft(seen.speed).toBeGreaterThan(2);
