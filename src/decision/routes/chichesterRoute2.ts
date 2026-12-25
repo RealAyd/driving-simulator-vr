@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Portfield Roundabout.'}},
   'st-james-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1814.3,506.2)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the St James\' Road mini-roundabout.'}},
-  'oving-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1673.7,952.4)},frame:{yaw:-40,pitch:40,shift:-4},
+  'oving-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1667.7,951.8)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Oving Road mini-roundabout.'}},
   'oving-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1228.6,861.6)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1201.4,851.0)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Oving Road, the A27 lights just ahead, at red.'}},
@@ -339,7 +339,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1655,z:952,radius:16},{x:-1690,z:958,radius:22},{x:-1625,z:945,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1665.2,917.2)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1673.7,952.4)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1667.7,951.8)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1646.4,947.0)},frame:{yaw:10,pitch:36},state:'Still at the give way line.'}
       },
       stages:[

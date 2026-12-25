@@ -17,7 +17,7 @@ Run it in the background: it says a line for each route as it is done. About 2 m
 | `<route>.jsonl` | A line a question: the car (place, heading, metres over the middle line, kerb and hatching, `toLine`: metres its nose is short of the painted line), every road user within 40 m, the marks |
 | `marks.txt` | Every mark of every route in the folder |
 
-Other settings: `--only=scenario,scenario` (some scenarios of a route), `--seed=2` (other traffic), `--passed=1` (the traffic waited for has always gone by), `--quality=phone` (drawn as a phone does: less far, and coarser).
+Other settings: `--phone=side` (the phone on its side; the panel's part is darkened), `--only=scenario,scenario` (some scenarios of a route), `--seed=2` (other traffic), `--passed=1` (the traffic waited for has always gone by), `--quality=phone` (drawn as a phone does: less far, and coarser).
 
 ## How it works
 

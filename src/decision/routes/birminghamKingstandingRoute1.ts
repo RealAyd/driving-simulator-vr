@@ -441,7 +441,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quiet:[{x:-63,z:15,radius:16},{x:-48,z:52,radius:18},{x:-80,z:25,radius:14},{x:-118,z:-8,radius:16},{x:-140,z:-19,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-48.6,-8.5)},frame:{yaw:-10,pitch:30,shift:-2},
-          state:'On Warren Farm Road, coming to the lights. They are green; a car waits at red on Hawthorn Road, ahead on your left.'}
+          state:'On Warren Farm Road, coming to the lights. They are green.'}
       },
       stages:[
         {
@@ -456,11 +456,11 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left as you turn: Hawthorn Road\'s traffic comes from your left, and you need to know it has stopped for its red light.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green for you and the black car on Hawthorn Road was stopped at its red: there was no one to give way to.'}}
+              message:'The lights were green for you: there was no one to give way to.'}}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','look-left','go'],['mirror-right','mirror-interior','signal-right','look-left','go'],['mirror-interior','mirror-right','signal-right','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Interior and right mirrors, signal right, look left, then turn without stopping: the lights were green for you and the black car on Hawthorn Road was held at red.'
+          explain:'Interior and right mirrors, signal right, look left, then turn without stopping: the lights were green for you.'
         }
       ]
     },

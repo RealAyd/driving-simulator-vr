@@ -151,7 +151,7 @@ export async function marker(){
       for(const id of about){
         const u=users.find(q=>q.id===id);
         if(!u){if(set?.when?.actor===id&&stage?.safe!=='go')mark('subject-missing',id,`${id} is not there`);continue}
-        const gone=stage?.safe==='go'&&s.gap?.id!==id;
+        const gone=stage?.safe==='go'&&(s.gap?.id!==id||/\b(gone|across|passed your side|turned off)\b/.test(stage.explain??''));
         const top=show({x:u.x,y:u.high,z:u.z}),foot=show({x:u.x,y:0,z:u.z}),mid=show({x:u.x,y:u.high*.6,z:u.z});
         const e={x:eye[0],y:eye[1],z:eye[2]},things=[...solid,...users.filter(q=>q!==u&&q.kind!=='person').map(q=>({x:q.x,z:q.z,heading:q.heading,w:q.halfWidth,l:q.halfLength,top:q.high,from:.2,what:name(q)})),{x:car.x,z:car.z,heading:car.heading,w:CAR.halfWidth,l:CAR.halfLength,top:1.4,from:0,what:'the learner\'s car'}];
         const px=top&&foot?Math.round((top.y-foot.y)*s.camera.high/2):0,out=!mid||Math.abs(mid.x)>1||Math.abs(mid.y)>1,under=!out&&(1-mid.y)/2*s.camera.high>s.panelTop;
@@ -164,7 +164,7 @@ export async function marker(){
         else if(px<12)mark('subject-small',id,`${name(u)} is ${px} pixels high, ${Math.round(u.away)} m off`);
       }
       return {route:id,scenario:s.challenge,title:challenge?.title,stage:s.stage,said:challenge?.instruction,state:set?.state,safe:stage?.safe,answer:stage?.explain,model:s.model,
-        panelTop:Math.round(s.panelTop),file:s.file,simTime:r1(s.time),car:{x:r2(car.x),z:r2(car.z),headingDeg:r1((car.heading/RAD%360+360)%360),mph:r1(s.car.speed*2.237),signal:s.car.indicator,on:surface(car),middle:own.middle??null,kerb:own.kerb??0,hatching:own.hatching??0,toLine:line_?.to??null},
+        panelTop:Math.round(s.panelTop),panel:s.panel,file:s.file,simTime:r1(s.time),car:{x:r2(car.x),z:r2(car.z),headingDeg:r1((car.heading/RAD%360+360)%360),mph:r1(s.car.speed*2.237),signal:s.car.indicator,on:surface(car),middle:own.middle??null,kerb:own.kerb??0,hatching:own.hatching??0,toLine:line_?.to??null},
         lights:s.lights,subject:seen,users:rows,marks};
     };
   }

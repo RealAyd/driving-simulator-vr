@@ -1,16 +1,17 @@
 // A picture of every question of a Scenarios route at the moment it is asked, on sheets to be looked at, and what the app
 // knew at that moment as a line of JSON each. How to run it and what to look for: README.md.
 //   NODE_PATH=$(npm root -g) node tools/looks/questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario,scenario]
-//     [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0]
+//     [--phone=side] [--base=http://localhost:4173] [--quality=desktop] [--takes=2] [--passed=0]
 const {chromium}=require('playwright');const {spawn}=require('child_process');
 const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,readdirSync}=require('fs');const {join,resolve}=require('path');
 const o={},ids=[];
 for(let i=2;i<process.argv.length;i++){const a=process.argv[i];if(!a.startsWith('--')){ids.push(...a.split(',').filter(Boolean));continue}const [k,...v]=a.slice(2).split('=');o[k]=v.length?v.join('='):process.argv[i+1]&&!process.argv[i+1].startsWith('--')?process.argv[++i]:true}
-if(!ids.length||!o.out){console.log('questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario] [--base=url] [--quality=desktop] [--passed=0] [--seed=1]');process.exit(2)}
+if(!ids.length||!o.out){console.log('questions.cjs <route ids> --out <folder> [--side=3] [--only=scenario] [--base=url] [--phone=side] [--quality=desktop] [--passed=0] [--seed=1]');process.exit(2)}
 const ROOT=resolve(__dirname,'../..'),VIDEO=join(ROOT,'tools/video'),out=resolve(o.out);process.chdir(ROOT);
 // The app as on a phone held upright; three pictures across a sheet, two rows, each cut where the question's panel begins
 // at its lowest (CUT of the picture's height; the whole picture is kept beside it).
-const W=432,H=768,SCALE=1.25,ACROSS=3,ROWS=2,CUT=.75;
+// (--phone=side: on its side, whole, the part under the panel darkened.)
+const LYING=o.phone==='side',[W,H,ACROSS,ROWS,CUT]=LYING?[844,390,2,3,1]:[432,768,3,2,.75],SCALE=LYING?1:1.25;
 /** The drive between questions: this much time at a step (ms), and no longer than this for one scenario (s; tried twice, the
  * traffic different the second time). */
 const STEP=200,LONGEST=150;
@@ -27,7 +28,7 @@ const instant=()=>{
     traffic:d.traffic().filter(t=>t.visible&&near(t.pose.position)).map(t=>({id:t.id,kind:kinds.get(t.id)??'car',x:t.pose.position.x,z:t.pose.position.z,heading:t.pose.heading,speed:t.speed,why:t.why})),
     crowd:d.people().crowd.filter(near).map(p=>({id:p.id,kind:p.id.startsWith('talking')?'talking':p.kind,x:p.x,z:p.z,heading:p.heading,walking:!!p.walking,speed:p.walking?1.3:0})),
     lights:d.signals().length,
-    camera:{...c,halfAcross:Math.tan(q.shot?.halfAcross??95/2*Math.PI/180),wide:canvas.clientWidth,high:canvas.clientHeight},panelTop:panel.width>canvas.clientWidth*.6?panel.top:canvas.clientHeight};
+    camera:{...c,halfAcross:Math.tan(q.shot?.halfAcross??95/2*Math.PI/180),wide:canvas.clientWidth,high:canvas.clientHeight},panelTop:panel.width>canvas.clientWidth*.6?panel.top:canvas.clientHeight,panel:[Math.round(panel.left),Math.round(panel.right)]};
 };
 
 async function shoot(browser,id,place,folder){
@@ -106,9 +107,9 @@ async function sheets(browser,id,rows,folder){
   const page=await (await browser.newContext({viewport:{width:W*ACROSS,height:900},deviceScaleFactor:SCALE})).newPage(),each=ACROSS*ROWS,files=[];
   for(let i=0;i*each<rows.length;i++){
     const cell=(r,k)=>`<div class=c><p><b>${i*each+k+1}. ${text(r.scenario)}</b> / ${text(r.stage??r.question)}</p>
-      ${r.file?`<p class=s>“${text(r.said)}” ${text(r.state)}</p><div class=p><img src="data:image/jpeg;base64,${readFileSync(join(folder,r.file)).toString('base64')}">${r.subject.filter(s=>s.at&&!s.gone).map(s=>`<i style="left:${s.at[0]/W*100}%;top:${s.at[1]/H/CUT*100}%"></i>`).join('')}</div><p class=a>${text(r.answer)}</p>`:''}
+      ${r.file?`<p class=s>“${text(r.said)}” ${text(r.state)}</p><div class=p><img src="data:image/jpeg;base64,${readFileSync(join(folder,r.file)).toString('base64')}">${LYING?`<b style="left:${r.panel[0]/W*100}%;width:${(r.panel[1]-r.panel[0])/W*100}%"></b>`:''}${r.subject.filter(s=>s.at&&!s.gone).map(s=>`<i style="left:${s.at[0]/W*100}%;top:${s.at[1]/H/CUT*100}%"></i>`).join('')}</div><p class=a>${text(r.answer)}</p>`:''}
       ${r.marks.map(m=>`<p class=m>${text(m.text)}</p>`).join('')}</div>`;
-    await page.setContent(`<style>body{margin:0;background:#fff;font:15px/1.25 system-ui,sans-serif;color:#111}.g{display:grid;grid-template-columns:repeat(${ACROSS},${W}px)}.c{box-sizing:border-box;padding:4px}p{margin:0 0 3px}.s{color:#444;height:57px;overflow:hidden}.a{color:#065f46}.m{color:#b91c1c;font-weight:600}.p{position:relative;overflow:hidden;height:${Math.round((W-8)/W*H*CUT)}px}.p img{width:100%;display:block}.p i{position:absolute;width:44px;height:44px;margin:-22px;border:1px solid #f0f;border-radius:50%;box-sizing:border-box}</style><h3 style="margin:4px">${text(id)}: sheet ${i+1} of ${Math.ceil(rows.length/each)}</h3><div class=g>${rows.slice(i*each,(i+1)*each).map(cell).join('')}</div>`);
+    await page.setContent(`<style>body{margin:0;background:#fff;font:15px/1.25 system-ui,sans-serif;color:#111}.g{display:grid;grid-template-columns:repeat(${ACROSS},${W}px)}.c{box-sizing:border-box;padding:4px}p{margin:0 0 3px}.s{color:#444;height:57px;overflow:hidden}.a{color:#065f46}.m{color:#b91c1c;font-weight:600}.p{position:relative;overflow:hidden;height:${Math.round((W-8)/W*H*CUT)}px}.p b{position:absolute;top:0;bottom:0;background:#0009}.p img{width:100%;display:block}.p i{position:absolute;width:44px;height:44px;margin:-22px;border:1px solid #f0f;border-radius:50%;box-sizing:border-box}</style><h3 style="margin:4px">${text(id)}: sheet ${i+1} of ${Math.ceil(rows.length/each)}</h3><div class=g>${rows.slice(i*each,(i+1)*each).map(cell).join('')}</div>`);
     const file=join(out,`${id}-sheet-${i+1}.jpg`);
     await page.screenshot({path:file,type:'jpeg',quality:88,fullPage:true});files.push(file);
   }

@@ -4,6 +4,34 @@
 
 "Cause" is read from the code. "Likely" means not proved.
 
+## Since then
+
+The twelve were taken again on 25 December with everything merged, all 187 pictures looked at, and the pictures of all 411 routes worked out (`frames.mjs`). The numbers are those below.
+
+| | Now |
+| --- | --- |
+| 1 | Left: the owner decides |
+| 2, 15 | Mended by others. Where a mini-roundabout's line is now painted where it belongs, some cars stand past it: Brecon 7-8 |
+| 3 | Mended: people turn by way of the wall side (`crowd.ts`). Black clothes are lifted to a real black by the light round; two models are still black from head to foot (`rb-woman-5`, the robe, and `rb-woman-7`, the suit) |
+| 5, 6, 7 | Mended (`framing.ts`, `runner.ts` `subject`): a question with nobody in it shows its lights, stop, turn or place to pull up; the sky line is in the upper third; signs, plates, posts, people and vehicles cost where they cover the car or the one asked about; the road turned into is in the picture |
+| 8, 18 | Mended by one rule: `ownerRules.ts` `whereOnFoot` and the list `onFoot.ts`, which `tools/centres/on_foot.mjs` works out from where the person is |
+| 9 to 13, 20 | With others (stops and the lane rule) |
+| 14 | Mended in all route files, and moving over before signalling is no longer a fault where moving over is not asked |
+| 16 | Rule: lights on the car's own way, in a scenario not about lights, are green until 15 m past its last question (`runner.ts` `lightsNotAsked`). Left, the light of another road beside a give way line: Oban 1 `high-street-left`, Chesterfield 2 `queen-street-emerge`, Bishop's Stortford 1 `crescent-right`, Crewe 1 `nantwich-left`, Reading 1 `hartland-right` |
+| 17 | Mended at Morden 4 and 16 and wherever else the numbers showed it. Left: see the end of this table |
+| 19 | The words were right: Dulwich Road is the main road, Plumstead Road has the give way signs. The line ahead was the far mini-roundabout's, painted at the wrong end (2) |
+| Small | Mended: vans called vans, "grey" is grey, cyclists keep to their side. Left: Swindon 7 (another green car near), Swindon 7-8 (dash through the triangle), Guildford 1 and 15 (cars over the middle) |
+
+All 411 worked out: 13,154 pictures, upright and on the side. What is left of 17 and 6, upright:
+
+- **Behind a building, and nowhere on its way is it seen in time:** Uxbridge London 2 `test-centre-lights` (the lights are red anyway), Weston-super-Mare 1 `sunnyside-pedestrian`.
+- **Lights behind a building on the approach:** Gateshead 1 `dunston-bank-lights`.
+- **"With someone crossing", who cannot be seen yet (the red light can):** Blackpool 1 `squires-gate-lights`, Atherton Manchester 2 `flapper-fold-lights`.
+- **A sign, person or vehicle before the one asked about:** Pembroke Dock 3 `military-right`, Airdrie 1 `deedes-crossing`, Crewe 1 `edleston-crossing`, Ballater 1 `bridge-right`, Farnborough 2 `pinehurst-roundabout`, Scunthorpe 1 `mulgrave-pedestrian`, Kelso 1 `coldstream-roundabout`, Birmingham South Yardley 1 `gilbertstone-lights`, Montrose 1 `basin-view-roundabout-2`.
+- **Under 12 pixels high:** 40, all 46 m off or more, on the move; the smallest Loughborough 2 `derby-road-lights` (7, 108 m off).
+
+On its side only: no camera shows both at Gillingham 4 `hoath-lane-move-off`, Grantham 3 `barrowby-gate-move-off` and 4 `harrowby-lane-move-off`, Newport 1 `corporation-move-off` (all `clear`; the place's own view is used).
+
 ## In the app: one mend, every route
 
 1. **The front L plate and the front of the roof box are mirror-written.** Every moving-off question, on every route. Cause: `src/cockpit/lPlates.ts` makes both ends the same double-sided plane; the front ones are seen from behind. They need turning half round.
