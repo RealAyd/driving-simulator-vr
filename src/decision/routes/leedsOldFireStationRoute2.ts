@@ -57,7 +57,7 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
   // back west, right at the Gipton Approach lights, and Gipton Approach to the car park.
   through:pts([[-496.6,388.9],[-401.6,323.9],[-201.6,143.9],[-40,330],[150,320],[700,10],[300,250],[-150,478],[-501.6,415.9],[-521.6,393.9]]),
   // Out of the car park clear of the kerb tip between its way out and the gap across (as route 1). Kept out from the island tip turning right at the end of Gipton Approach (the car crossed it), and clear of the street-name post turning right off York Road into it. Pulled in to the kerb on York Road.
-  shifts:[{from:p(-492,395.1),to:p(-487.3,396.6),left:1.5},{from:p(-126,80),to:p(-110.8,88.1),left:0.8},{from:p(-543.4,487.7),to:p(-548,480.6),left:1},{from:p(353.3,203.4),to:p(375.5,191.8),left:.5}],
+  shifts:[{from:p(-492,395.1),to:p(-487.3,396.6),left:1.5},{from:p(-126,80),to:p(-110.8,88.1),left:0.8},{from:p(-543.4,487.7),to:p(-548,480.6),left:1},{from:p(244.1,262.1),to:p(265.5,249.0),left:.5}],
   actors:[
     // Behind the car along York Road, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -210,14 +210,14 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       title:'Pulling up on the left',
       where:'York Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(322.6,220.1),
-      starts:[{actor:'cyclist',at:p(322.6,220.1),delay:0}],
-      endAt:p(375.5,191.8),
+      instructAt:p(213.2,278.5),
+      starts:[{actor:'cyclist',at:p(213.2,278.5),delay:0}],
+      endAt:p(265.5,249.0),
       selfCancel:false,
-      quiet:[{x:376,z:192,radius:36}],
+      quiet:[{x:265,z:249,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(353.3,203.4)},frame:{yaw:-15,pitch:28},state:'On York Road.'},
-        stopped:{pause:{kind:'stop',at:p(375.5,191.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(244.1,262.1)},frame:{yaw:-15,pitch:28},state:'On York Road.'},
+        stopped:{pause:{kind:'stop',at:p(265.5,249.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -266,14 +266,14 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_2:DecisionRoute=withTurnButtons(withBe
       title:'Moving off',
       where:'York Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(375.5,191.8),
-      starts:[{actor:'cyclist',at:p(322.6,220.1),delay:0}],
-      endAt:p(407.6,177.9),
-      quietUntil:p(441.3,161.9),
-      quiet:[{x:376,z:192,radius:42}],
+      instructAt:p(265.5,249.0),
+      starts:[{actor:'cyclist',at:p(213.2,278.5),delay:0}],
+      endAt:p(297.1,234.0),
+      quietUntil:p(332.2,214.8),
+      quiet:[{x:265,z:249,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(375.5,191.8)},when:{actor:'cyclist',at:p(357.3,202.6)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(375.5,191.8)},when:{actor:'cyclist',at:p(407.5,177.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(265.5,249.0)},when:{actor:'cyclist',at:p(248.2,261.3)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(265.5,249.0)},when:{actor:'cyclist',at:p(297.0,234.0)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {

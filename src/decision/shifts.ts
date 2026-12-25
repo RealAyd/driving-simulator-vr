@@ -41,6 +41,8 @@ export function shifted(path:Vec2[],shifts:DecisionRoute['shifts']&{}):Vec2[]{
 const PULLS_IN=25,HOLDS=3;
 /** A shift ending this near a pull-up's stop is that pull-up's; the way is looked at this far each side of the stop (metres). */
 const OWN=5,AROUND=70;
+/** Its back and front are this far from its middle (metres). */
+const ALONG_KERB=2;
 
 /** How far to its left the kerb is looked for (metres): two lanes. */
 const REACH=7;
@@ -53,6 +55,16 @@ export function kerbGap(place:Location,path:readonly Vec2[],i:number):number|nul
   return null;
 }
 
+/** The point of a way beside a pull-up's stop, on the pass that comes from where it is asked for (-1: none near it). */
+function besideStop(path:readonly Vec2[],at:Vec2,asked:Vec2):number{
+  const x=at.x-asked.x,z=at.z-asked.z;let best=OWN,k=-1;
+  path.forEach((p,i)=>{
+    const n=path[i+1],d=Math.hypot(p.x-at.x,p.z-at.z);
+    if(n&&d<best&&(n.x-p.x)*x+(n.z-p.z)*z>0){best=d;k=i}
+  });
+  return k;
+}
+
 /**
  * The route's shifts, each pull-up's own taken as far in as leaves KERB between the car and the kerb where it stops: a learner is
  * taught to stop within 30 cm. Measured on the way as it would be driven, and never past what is measured: with its middle well off
@@ -62,13 +74,7 @@ export function toKerb(place:Location,route:DecisionRoute,lane:Vec2[],beside:Rea
   let shifts=[...(route.shifts??[])];
   for(const c of route.challenges){
     const at=c.place.stopped?.pause.at;if(!at||!/pull(ing)? up/i.test(c.title))continue;
-    const from=c.instructAt,l=Math.hypot(at.x-from.x,at.z-from.z)||1,way={x:(at.x-from.x)/l,z:(at.z-from.z)/l};
-    // (The way beside the stop, on the pass that comes from where it is asked for.)
-    const near=(path:readonly Vec2[])=>path.reduce((best,p,i)=>{
-      const n=path[i+1];if(!n||(n.x-p.x)*way.x+(n.z-p.z)*way.z<=0)return best;
-      const d=Math.hypot(p.x-at.x,p.z-at.z);return d<best.d?{d,i}:best;
-    },{d:OWN,i:-1}).i;
-    const stop=near(lane);if(stop<0)continue;
+    const stop=besideStop(lane,at,c.instructAt);if(stop<0)continue;
     const along=(metres:number)=>{
       const by=metres<0?-1:1;let i=stop,left=Math.abs(metres);
       for(;lane[i+by]&&left>0;i+=by)left-=Math.hypot(lane[i+by]!.x-lane[i]!.x,lane[i+by]!.z-lane[i]!.z);
@@ -80,11 +86,20 @@ export function toKerb(place:Location,route:DecisionRoute,lane:Vec2[],beside:Rea
     const pull={from:own[0]?.from??lane[along(-PULLS_IN)]!,to:lane[along(HOLDS)]!,left:0},a=along(-AROUND),b=along(AROUND)+1;
     // (Twice: eased round something parked near by, the first can fall short.)
     for(let k=0;k<2;k++){
-      const piece=inLane(place,shifted(lane,[...shifts,pull]).slice(a,b),beside),i=near(piece),gap=i<0?null:kerbGap(place,piece,i);
+      const piece=inLane(place,shifted(lane,[...shifts,pull]).slice(a,b),beside),i=besideStop(piece,at,c.instructAt),gap=i<0?null:kerbGap(place,piece,i);
       if(gap===null||gap<KERB+.02)break;
       pull.left+=gap-KERB;
     }
     if(pull.left)shifts.push(pull);
   }
   return shifts;
+}
+
+/** How far the car stands from the kerb at a pull-up, beside its back, its middle and its front (metres; null: no kerb there), on
+ * its way as planned. */
+export function standsAt(place:Location,path:readonly Vec2[],c:DecisionRoute['challenges'][number]):{back:number|null;middle:number|null;front:number|null}|null{
+  const at=c.place.stopped?.pause.at,i=at?besideStop(path,at,c.instructAt):-1;
+  if(i<0)return null;
+  const from=(by:1|-1)=>{let k=i,left=ALONG_KERB;for(;path[k+by]&&left>0;k+=by)left-=Math.hypot(path[k+by]!.x-path[k]!.x,path[k+by]!.z-path[k]!.z);return kerbGap(place,path,k)};
+  return {back:from(-1),middle:kerbGap(place,path,i),front:from(1)};
 }
