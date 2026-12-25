@@ -64,8 +64,10 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   // and off the splitter island leaving it. Kept 1.2 m right going into the Heath Halt Road roundabout on Heathwood
   // Road, clear of the bollard on its splitter's nose.
   shifts:[{from:p(450.9,-281.4),to:p(441,-320.1),left:.35},{from:p(541,113),to:p(546,105),left:.7},{from:p(321.55,-760.87),to:p(295.81,-762.24),left:1.6},
-    {from:p(316.89,-762.5),to:p(307.62,-762.49),left:1},{from:p(283.1,-759.8),to:p(277.7,-753.1),left:1.3},
-    {from:p(403.18,254.7),to:p(398.19,261.12),left:-1.2}],
+    {from:p(316.89,-762.5),to:p(307.62,-762.49),left:1},
+    {from:p(403.18,254.7),to:p(398.19,261.12),left:-1.2},
+    // (Between the lamp on the left and the grass on the right.)
+    {from:p(284.2,-761),to:p(281.4,-756.5),left:1.4}],
   actors:[
     // On the crossing over Tŷ Glas Avenue by Kimberley Terrace, from the left-hand kerb across the car's lane, on the red.
     {id:'tyglas-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-91.7,-701.2],[-91.7,-691.6],[-88.5,-691.6]])},

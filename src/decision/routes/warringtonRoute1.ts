@@ -64,7 +64,9 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Wide of the kerb on the corner out of the test centre's way out; pulled in to the kerb on Capesthorne Road, past Barrow Avenue (no cars parked along this stretch: room for the
   // cyclist to pass); and waiting to turn right at the Orford Road lights a little left of the middle of the road, clear
   // of the grey car going straight over.
-  shifts:[{from:p(-527.8,-234.7),to:p(-524.1,-235.5),left:-.8},{from:p(-128.2,-484.5),to:p(-112.5,-496.8),left:.35},{from:p(13.4,849.1),to:p(9.4,853.6),left:.6}],
+  shifts:[{from:p(-527.8,-234.7),to:p(-524.1,-235.5),left:-.8},{from:p(-128.2,-484.5),to:p(-112.5,-496.8),left:.35},{from:p(13.4,849.1),to:p(9.4,853.6),left:.6},
+    // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
+    {from:p(-584.5,-84.7),to:p(-586.5,-86.7),left:-.6}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},
     // Along Capesthorne Road from behind the car at the kerb, past it, and on towards Avery Close.
