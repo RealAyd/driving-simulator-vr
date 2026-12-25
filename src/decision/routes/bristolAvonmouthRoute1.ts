@@ -550,7 +550,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // end of Merebank Road.
       quiet:[{x:-1048,z:-1228,radius:18},{x:-1080,z:-1246,radius:24},{x:-1020,z:-1208,radius:22},{x:-1045,z:-1252,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1009.5,-1194.9)},frame:{yaw:0,pitch:20},state:'On Kings Weston Lane at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1009.5,-1194.9)},frame:{yaw:0,pitch:20},state:'On Kings Weston Lane.'},
         centre:{pause:{kind:'stop',at:p(-1053.4,-1229.5)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Merebank Road.'},
         clear:{pause:{kind:'stop',at:p(-1053.4,-1229.5)},when:{actor:'oncoming-car',at:p(-1012.4,-1202.8)},frame:{yaw:-40,pitch:32},

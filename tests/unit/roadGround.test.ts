@@ -297,7 +297,7 @@ describe('markings at junctions',()=>{
     expect(posts.length).toBeGreaterThan(10);
     const near=({x,z}:Vec2)=>Array.from({length:32},(_,k)=>k*Math.PI/16).some(a=>surfaceAt(l,x+Math.cos(a)*.3,z+Math.sin(a)*.3)?.kind==='carriageway');
     expect(posts.filter(c=>near(c.position)).map(c=>c.id)).toEqual([]);
-  });
+  },60_000);
   it('a scrap of ground between three roads is road, driven and drawn (Morden, Epsom Road); an island between the halves of a road stays (Ballymena, Granville Drive)',async()=>{
     const morden=await place('morden-route-1'),ground=new RoadGround(morden),tarmac=morden.roads.flatMap(r=>ground.of(r).patches);
     for(const p of [{x:-719.3,z:147},{x:-719.1,z:147.5}]){

@@ -139,7 +139,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:-135,z:-479,radius:34},{x:-165,z:-504,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-165.4,-503.8)},frame:{yaw:-15,pitch:28},state:'On Dyas Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-165.4,-503.8)},frame:{yaw:-15,pitch:28},state:'On Dyas Road.'},
         stopped:{pause:{kind:'stop',at:p(-135.3,-479.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -248,7 +248,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
       // The junction, Hawthorn Road to the south-east, where the white car comes from, and Warren Road.
       quiet:[{x:404,z:-35,radius:20},{x:430,z:-10,radius:24},{x:385,z:-10,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(380.6,-57.4)},frame:{yaw:0,pitch:20},state:'On Hawthorn Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(380.6,-57.4)},frame:{yaw:0,pitch:20},state:'On Hawthorn Road.'},
         centre:{pause:{kind:'stop',at:p(396.4,-41.7)},when:{actor:'oncoming-car',at:p(425.7,-14)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Warren Road.'},
         clear:{pause:{kind:'stop',at:p(396.4,-41.7)},when:{actor:'oncoming-car',at:p(379.5,-53.7)},frame:{yaw:40,pitch:32},
@@ -382,7 +382,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
       // The junction, and Hawthorn Road north-west of it.
       quiet:[{x:731,z:256,radius:28},{x:700,z:236,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(677.2,295.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Perry Common Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(677.2,295.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Perry Common Road lights.'},
         line:{pause:{kind:'stop',at:p(702.1,274.2)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(702.1,274.2)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -447,7 +447,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
       // The crossing, the approach to it, and Warren Farm Road past it.
       quiet:[{x:344,z:-94,radius:22},{x:372,z:-62,radius:18},{x:318,z:-118,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(371.7,-61.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(371.7,-61.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(347.7,-88.2)},lights:'red',when:{actor:'hawthorn-pedestrian',at:p(344.1,-97.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(347.7,-88.2)},lights:'red',when:{actor:'hawthorn-pedestrian',at:p(338.9,-91.9)},frame:{yaw:0,pitch:30},
@@ -514,7 +514,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
       // The junction, and Dyas Road past it.
       quiet:[{x:51,z:-394,radius:30},{x:20,z:-415,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(120.8,-325.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Kingstanding Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(120.8,-325.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Kingstanding Road lights.'},
         line:{pause:{kind:'stop',at:p(98.2,-349.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(98.2,-349.3)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

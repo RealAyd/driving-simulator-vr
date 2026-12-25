@@ -15,7 +15,7 @@ test('Scenarios lists every set from the index, a set\'s file comes when it is o
   await expect(buttons.first()).toHaveText('Aylesbury route 1');
   expect(await buttons.count()).toBeGreaterThanOrEqual(383);
   await page.fill('#decision-query','lanark');
-  await expect(page.locator('[data-decision-route]:visible')).toHaveText(['Lanark route 1']);
+  await expect(page.locator('[data-decision-route]:visible')).toHaveText(Array.from({length:10},(_,i)=>`Lanark route ${i+1}`));
   await page.fill('#decision-query','nowhere at all');
   await expect(page.locator('#decision-none')).toBeVisible();
   await page.fill('#decision-query','');
