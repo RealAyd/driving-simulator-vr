@@ -64,7 +64,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[126,-853],[164,-967],[128,-1062],[86,-600],[6,250],[-150,421],[-480,680],[-283,826],[-215,974],[-191,747],[-150,421],[6,250],[86,-600],[128,-1062],[150,-1010]]),
   // Pulled in to the kerb on Hempstead Valley Drive (no cars parked along it here: room for the cyclist to pass).
   // And in at the Hempstead Road mini-roundabout: left past the bollard on its splitter, then wide, off the kerb of the bend.
-  shifts:[{from:p(-195.2,725.6),to:p(-202.9,696.6),left:.5},
+  shifts:[{from:p(-464.7,736.4),to:p(-460.5,739.6),left:-1.8},{from:p(-195.2,725.6),to:p(-202.9,696.6),left:.5},
     {from:p(-467.1,731.4),to:p(-467.1,731.4),left:1.5},{from:p(-463.1,738.6),to:p(-459.6,740.2),left:-.65}],
   actors:[
     // On the crossing over Courteney Road at the Bowaters roundabout's lights, from the kerb on the car's left, on the red.

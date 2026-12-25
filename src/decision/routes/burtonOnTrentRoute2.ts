@@ -62,9 +62,11 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
   shifts:[
     // Round the small Wellington Park roundabout to the third exit: kept in from the kerb on the way off (as route 1).
     {from:p(394.0,-255.2),to:p(386.6,-263.7),left:-1.4},
-    {from:p(383.9,-277.0),to:p(377.6,-282.0),left:.6},
+    {from:p(388.2,-272.4),to:p(384.6,-275.9),left:-.6},
     // Back in to the roundabout from Wellington Park: out from the bollard on its splitter (as route 1).
     {from:p(380.7,-282.6),to:p(386.1,-278.2),left:.35},
+    // And wide on the ring before the way off to the test centre, off its corner's kerb.
+    {from:p(396.4,-274.2),to:p(401,-273.7),left:-1.2},
     // Right into Wellington Park at the lights: round the corner of the middle island, not across it (as route 1).
     {from:p(241.2,-402.4),to:p(250.4,-404.7),left:1.1},
     // Left at the Eighth Avenue mini-roundabout: into Eighth Avenue's own lane, clear of the bollard on its splitter.

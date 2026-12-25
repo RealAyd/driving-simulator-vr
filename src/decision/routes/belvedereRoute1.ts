@@ -64,7 +64,7 @@ export const BELVEDERE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // room for the cyclist to pass); the line taken 1.8 m right before the sharp bend off the Knee Hill roundabout (driven, the
   // car's middle ran over the pavement on its left); and up to 2 m left round the tight corner from Knee Hill into
   // Abbey Wood Road (as planned, it cut over the inside corner's pavement and its street name posts).
-  shifts:[{from:p(-275.4,-459),to:p(-255.6,-461.7),left:.5},
+  shifts:[{from:p(944.2,-255.1),to:p(950.2,-252.8),left:-.6},{from:p(-275.4,-459),to:p(-255.6,-461.7),left:.5},
     {from:p(-991.5,-280),to:p(-985.9,-292.4),left:-1.8},{from:p(-996.5,-376),to:p(-984,-391.5),left:2},{from:p(634.4,533.6),to:p(624.6,540.2),left:.4}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
