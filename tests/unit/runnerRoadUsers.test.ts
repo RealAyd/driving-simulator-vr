@@ -300,6 +300,20 @@ describe('road users a question is about',()=>{
     expect(ways.some(z=>z<-255),'past the last circle').toBe(false);
   });
 
+  it("everyday traffic is told of the car's way as it is now, however long since anyone asked (Glasgow Anniesland 1, Ryvra Road: let into the junction on the way of 100 m before)",()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[],challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-600)}}},instructAt:at(-500),endAt:at(-650),quiet:[{x:0,z:-620,radius:20}],starts:[]}]};
+    let z=0;
+    const scene={car:()=>({x:0,z,heading:0,speed:10,steerAngle:0}),actor:()=>undefined,setSignal:still,say:still,freeze:still,finished:still,paused:still} as unknown as RunnerScene;
+    const runner=new DecisionRunner(route,line(at(0),at(-900),90),LEARNER_CAR,scene);
+    runner.begin(null);runner.update();
+    const from0=()=>Math.max(...runner.waysAhead().map(q=>q.z));
+    expect(from0()).toBeCloseTo(0);
+    for(;z>-400;z-=10/60)runner.update();
+    expect(from0()).toBeLessThan(-390);
+  });
+
   it('nor is anyone let on to the ring to the right of the car as "go" is asked: they are given way to there (Knaresborough 1, the A59 roundabout: asked 5 s late)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!;
@@ -322,6 +336,24 @@ describe('road users a question is about',()=>{
     expect(near(left,all)).toBe(false);
     expect(near(right,ways([]))).toBe(false);
     expect(near(right,ways([{x:0,z:-130,radius:22,ring}],early))).toBe(true);
+  });
+
+  it('the road user of the next question does not set off while one at the same place is still to be asked (Stafford 2, Mahogany Drive: the cyclist 16 m past)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z}),path=[{x:3,z:0},{x:3,z:-200}];
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,stand={...place,pause:{kind:'stop' as const,at:at(-100)}},check={...go,id:'check'};
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],challenges:[
+      {...first,id:'pull-up',stages:[go],place:{[go.id]:stand},instructAt:at(-20),endAt:at(-100),quiet:[{x:0,z:-120,radius:30}],starts:[]},
+      {...first,id:'move-off',stages:[check],place:{check:{...stand,when:{actor:'cyclist',at:{x:3,z:-85}}}},instructAt:at(-99),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(-99),delay:0}]}]};
+    let steps=0,off=0;
+    const cyclist={started:false,present:false,travelled:0,speed:0,path,pose:{position:{x:3,y:0,z:0},heading:0},setTiming:still,reset:()=>{off=steps}};
+    // (One comes towards the car for as long as the first question waits for it.)
+    const r=drive(route,line(at(0),at(-400),40),{cyclist},go.id,60,()=>[{id:'traffic-1',x:3,z:-125,heading:Math.PI,speed:8,halfWidth:.9,halfLength:2.2,why:''}],()=>{steps++});
+    expect(r.asked).toBe(true);
+    expect(r.t,'the first question waits for it').toBeGreaterThan(17);
+    expect(off,'set going').toBe(0);
+    // (On its way already, as the car behind at a pull-up is: the first question does not wait. Morden 2, Churston Drive.)
+    const away=(started:boolean)=>drive(route,line(at(0),at(-400),40),{cyclist:{...cyclist,started,present:started,speed:started?6:0}},go.id,60,()=>[{id:'traffic-1',x:0,z:-122,heading:0,speed:5,halfWidth:.9,halfLength:2.2,why:''}]).t;
+    expect(away(false)-away(true)).toBeGreaterThan(5);
   });
 
   it('one waiting short of a junction kept clear with the car stood behind it is waved on (Gillingham 2, Twydall Lane: each waited for the other, 25 s)',()=>{
@@ -413,6 +445,25 @@ describe('road users a question is about',()=>{
     expect(put+90,'metres it has to come').toBeLessThan(55);
   });
 
+  for(const [where,starts] of [['set going on the way: Hendon 1, The Burroughs, 24 s at the kerb for the cyclist',-60],['set going at the kerb: Farnborough 1, Alexandra Road, 10 s',-99.5]] as const)it(`one coming up behind waits for an everyday car there to go by, rather than start a long way back (${where})`,()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[at(150),at(-300)];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'cyclist',at:at(-90)}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'cyclist',at:at(starts),delay:0}]}]};
+    // An everyday car 60 m behind the learner's, which goes by as that pulls up, or stands there.
+    const set=(goesBy:boolean)=>{
+      let put=NaN,near=NaN,follower=60;
+      const cyclist={started:false,present:true,travelled:0,path,pose:{position:{x:999,y:0,z:999},heading:0},setTiming:still,reset:still,startFrom:(on:number)=>{put=150-on;near=Math.abs(put-follower)}};
+      drive(route,line(at(0),at(-400),40),{cyclist},go.id,40,()=>[{id:'traffic-1',x:0,z:follower,heading:0,speed:goesBy?10:0,halfWidth:.9,halfLength:2.2,why:''}],z=>{follower=z>-80?z+60:goesBy?follower-10/60:follower});
+      return {put,near};
+    };
+    const by=set(true),stands=set(false);
+    expect(by.put+90,'metres it has to come').toBeLessThan(65);
+    expect(by.near,'metres from the everyday car').toBeGreaterThan(30);
+    expect(stands.put,'set down all the same').not.toBeNaN();
+    expect(stands.near).toBeGreaterThan(30);
+  });
+
   it('one whose way begins beside the car sets off once the car has driven on (Upton 2, Ford Road: 7 m from it)',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[at(-53),at(-400)];
@@ -471,6 +522,18 @@ describe('road users a question is about',()=>{
     const walks=(now:number)=>{walker.travelled=Math.min(8,walker.travelled+def.speed*(walker.pace===null?1:walker.pace/def.speed)*(now-was));walker.pose.position.x=4-walker.travelled;was=now;return []};
     const run=drive(route,line(at(0),at(-400),40),{[def.id]:walker},clear.id,60,walks);
     expect(run.z).toBeGreaterThan(-98);
+    expect(run.asked).toBe(true);
+  });
+
+  it('someone the car stands at its line for sets off, whatever queues beyond them (Castle Douglas 1, St Andrew Street: the car stood there for good)',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:14,z:-107},{x:-4,z:-107}];
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'walker',name:'person',colour:'#15803d',speed:1.4,kind:'pedestrian',path}],
+      challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'walker',at:{x:-2,z:-107}}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'walker',at:at(-20),delay:0}]}]};
+    const walker=new PassingVehicle({...actorDefs(route)[0] as PassingVehicleActorDef,delaySeconds:1e9});let was=0;
+    const queue=(now:number)=>{walker.fixedUpdate(now-was);was=now;return [{id:'traffic-1',x:0,z:-107.5,heading:0,speed:0,halfWidth:.9,halfLength:2.2,why:''}]};
+    const run=drive(route,line(at(0),at(-400),40),{walker},go.id,90,queue);
+    expect(walker.started).toBe(true);
     expect(run.asked).toBe(true);
   });
 

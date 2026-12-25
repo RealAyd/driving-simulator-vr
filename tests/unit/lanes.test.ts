@@ -4,6 +4,7 @@ import {decisionPath,laneGates,routeBlocks} from '../../src/decision/plan';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {giveWayWhereWaited} from '../../src/decision/giveWay';
 import {lightLine} from '../../src/decision/runner';
+import {standsAtLine} from '../../src/decision/atLine';
 import {linesOn,Way} from '../../src/decision/stopLines';
 import {junctionMouths,mouthTriangles} from '../../src/world/junctionControls';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../../src/world/roadGeometry';
@@ -98,6 +99,13 @@ describe('the lanes each way',()=>{
     const {place,path}=await roadsOf('west-wickham-london-4'),stop=new TrafficSignals(place).stops.find(q=>Math.hypot(q.x+886.9,q.z-364.2)<2)!;
     const over=path.find((p,i)=>i>0&&Math.hypot(p.x-stop.x,p.z-stop.z)<8&&(p.x-stop.x)*Math.sin(stop.heading)-(p.z-stop.z)*Math.cos(stop.heading)>=0)!;
     expect(Math.hypot(over.x-stop.lane.x,over.z-stop.lane.z)).toBeLessThan(stop.reach);
+  },60000);
+
+  it('are waited at in one lane where the road only just widens to two or three (Bedford 2, Manton Lane; Kings Lynn 2, Lynn Road)',async()=>{
+    for(const [id,line] of [['bedford-2','signals-7-1'],['kings-lynn-2','signals-26-7']] as const){
+      const {place,path}=await roadsOf(id),way=new Way(path),st=standsAtLine(place,way,linesOn(place,way).find(l=>l.line.id===line)!)!;
+      expect(Math.min(...Array.from({length:st.lanes},(_,i)=>Math.abs(st.left-laneMiddle(st.road,st.dir,i+1)))),id).toBeLessThan(.45);
+    }
   },60000);
 
   it('are seen in time from the lane at the side of a wide road, and turning left at the line',async()=>{

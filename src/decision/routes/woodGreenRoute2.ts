@@ -61,7 +61,8 @@ export const WOOD_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Park Avenue past Ranelagh Road (no cars parked along it: room for the cyclist to pass);
   // kept to the middle of Park Avenue's one-lane end at the Bounds Green Road lights; and, as route 1, kept wide of the
   // kerbed corner where the way in turns into the car park aisle.
-  shifts:[{from:p(-333.7,-77.3),to:p(-330.3,-95),left:.5},{from:p(-307.9,-205.1),to:p(-305,-219.8),left:1.4},
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-333.7,-77.3),to:p(-330.3,-95),left:.5},
     {from:p(503.5,-3.4),to:p(495.7,-5.9),left:-1.6}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},

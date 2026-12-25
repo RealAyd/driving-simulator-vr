@@ -69,7 +69,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(-19.6,-330.1),to:p(-9.7,-322.2),left:-.8},
     // And 2.5 m left where Foregate Street runs on into Snow Hill: the scene puts a roundabout's chevron board at the end
     // of Foregate Street, on the car's line (the car touched it).
-    {from:p(347.8,3.7),to:p(371.7,2.6),left:2.5}],
+    ],
   actors:[
     {id:'arm-car-1',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ARM_CAR_1)},
     // On the crossing at the mouth of Greyfriars Place, from the pavement on the car's left across to the far one.

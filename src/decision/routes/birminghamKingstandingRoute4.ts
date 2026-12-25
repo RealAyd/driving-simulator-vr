@@ -59,7 +59,8 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_4:DecisionRoute=withTurnButtons(withB
     [581,125],[449,4],[344,-94],[116,-333],[-28,-434],[-255,-587]]),
   // Round the Dyas Road roundabout as route 1 (clear of the splitter and the kerb). Pulled in to the kerb on Dyas Road. And kept 0.6 m out from the car parked at the kerb on Warren Road before the
   // College Road roundabout.
-  shifts:[{from:p(-338.4,-652.8),to:p(-340.5,-648.4),left:.45},{from:p(-333.7,-638.4),to:p(-332.7,-636.5),left:-1},{from:p(-165.4,-503.8),to:p(-135.3,-479.4),left:.35},{from:p(364.4,396.1),to:p(357.4,441.4),left:-.6}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-338.4,-652.8),to:p(-340.5,-648.4),left:.45},{from:p(-165.4,-503.8),to:p(-135.3,-479.4),left:.35},{from:p(364.4,396.1),to:p(357.4,441.4),left:-.6}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEAVE_CAR)},
     // Behind the car along Dyas Road, past it at the kerb, and on.
