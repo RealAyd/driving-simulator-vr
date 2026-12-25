@@ -3,9 +3,10 @@ import {roundaboutRings} from './roundabouts';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {kerbPoints,type Away} from './kerbPoints';
 import {trafficIslandAt} from './trafficIslands';
-import {slivers,type Sliver} from './slivers';
+import {sliverSteps,type Sliver} from './slivers';
 import {kerbTapers,type KerbTaper} from './kerbTapers';
 import {insidePolygon,pavementWidthAt,roadHalfWidth,roadsNear,roundMini,sampleRoad} from './roadGeometry';
+import {all,type Steps} from './steps';
 
 /**
  * The curve of the kerb at the corners of junctions and on the inside of sharp bends: one source for what is drawn (roadGround.ts) and for what the car
@@ -83,7 +84,7 @@ function upTo(line:readonly Vec2[],p:Vec2):Vec2[]{
   return out;
 }
 
-function corners(location:Location):KerbCorner[]{
+function* corners(location:Location):Steps<KerbCorner[]>{
   const nodes=new Map<string,{at:Vec2;arms:Arm[]}>(),out:KerbCorner[]=[];
   for(const road of location.roads){
     const c=road.centreline;
@@ -226,6 +227,7 @@ function corners(location:Location):KerbCorner[]{
   const edge=(c:Vec2,m:Vec2,r:number)=>{const l=gap(c,m)||1;return {x:c.x+(m.x-c.x)*r/l,z:c.z+(m.z-c.z)*r/l}};
   const bends:Array<{at:Vec2;arms:[Arm,Arm];turn:number}>=[];
   for(const {at,arms} of nodes.values()){
+    yield;
     const mini=location.junctions.find(j=>gap(j.position,at)<j.radius);
     if(mini){
       // Each side of each road in: from its kerb on to the roundabout's, no further round than half way to the next road.
@@ -282,6 +284,7 @@ function corners(location:Location):KerbCorner[]{
     return !!trafficIslandAt(location,at.x+(u.x+v.x)/l,at.z+(u.z+v.z)/l);
   };
   for(const {at,a,b,between} of kerbPoints(location)){
+    yield;
     if(location.junctions.some(j=>gap(j.position,at)<j.radius)||roadsNear(location.roads,at.x,at.z).some(r=>r!==a.road&&r!==b.road&&sampleRoad(r,at.x,at.z).distance<roadHalfWidth(r)-.05))continue;
     if((laid.get(Math.floor(at.x/CELL)*65537+Math.floor(at.z/CELL))??[]).some(o=>insidePolygon(at,[o.centre,...o.middle])))continue;
     const sa=from(a,1),sb=from(b,-1),own=new Set([a.road,b.road]),island=onIsland(at,sa,sb),least=Math.min(sa.pave,sb.pave),pave=island?0:Math.max(least,RADIUS.behind);
@@ -301,6 +304,7 @@ function corners(location:Location):KerbCorner[]{
   bends.sort((p,q)=>q.turn-p.turn);
   const bent:KerbCorner[]=[];
   for(const {at,arms} of bends){
+    yield;
     if(bent.some(c=>c.middle.some(p=>gap(p,at)<.05)))continue;
     const [a,b]=((((arms[1].angle-arms[0].angle)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)<Math.PI?arms:[arms[1],arms[0]]) as [Arm,Arm];
     const sa=follow(a,1),sb=follow(b,-1),pave=Math.min(sa.pave,sb.pave),own=new Set([a.road,b.road]);
@@ -338,47 +342,53 @@ const square=new WeakSet<Location>(),NONE:Known={count:0,all:[],slivers:[],taper
  * line. Without the kerbs round corners, which take longer than all the looking and would be worked out again for the finished
  * roads. The place has a new list of roads after it: nothing worked out this way is kept.
  */
-export function lookedOver<T>(location:Location,work:()=>T):T{
+export const lookedOver=<T>(location:Location,work:()=>T):T=>all(lookedOverSteps(location,function*(){return work()}));
+export function* lookedOverSteps<T>(location:Location,work:()=>Steps<T>):Steps<T>{
   square.add(location);
-  try{return work()}finally{square.delete(location);location.roads=[...location.roads]}
+  try{return yield* work()}finally{square.delete(location);location.roads=[...location.roads]}
 }
 export const kerbsAsIn=(view:Location,location:Location):void=>{views.set(view.roads,location)};
 /** The place a view is of; a place itself. */
 export const placeOf=(location:Location):Location=>views.get(location.roads)??location;
 function of(location:Location):Known{
-  if(square.has(location))return NONE;
-  let k=known.get(location.roads);
-  if(!k||k.count!==location.roads.length){
-    const own=views.get(location.roads);
-    if(own)return of(own);
-    k={count:location.roads.length,all:corners(location),slivers:[],tapers:[],cells:new Map()};
-    const {cells}=k,put=(c:Shape)=>{
-      for(let i=Math.floor(c.x0/CELL);i<=Math.floor(c.x1/CELL);i++)for(let j=Math.floor(c.z0/CELL);j<=Math.floor(c.z1/CELL);j++){
-        const q=i*65537+j,list=cells.get(q);if(list)list.push(c);else cells.set(q,[c]);
-      }
-    };
-    for(const corner of k.all){
-      const ring=[corner.centre,...corner.middle],xs=ring.map(p=>p.x),zs=ring.map(p=>p.z),inner=corner.radius-corner.pave;
-      const from=Math.atan2(corner.arc[0]!.z-corner.centre.z,corner.arc[0]!.x-corner.centre.x),to=Math.atan2(corner.arc[1]!.z-corner.centre.z,corner.arc[1]!.x-corner.centre.x),step=Math.abs(Math.atan2(Math.sin(to-from),Math.cos(to-from))),least=(corner.radius*Math.cos(step/2))**2;
-      put({corner,drawn:{from,step,least},ring,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),outer:corner.radius*corner.radius,inner:Math.min(least,inner*inner)});
+  const k=known.get(location.roads);
+  return square.has(location)?NONE:k?.count===location.roads.length?k:all(worked(location));
+}
+/** Works a place's curves out now, with places to pause, if they are not yet. */
+export function* kerbSteps(location:Location):Steps{if(!square.has(location)&&known.get(location.roads)?.count!==location.roads.length)yield* worked(location)}
+function* worked(location:Location):Steps<Known>{
+  const own=views.get(location.roads);
+  if(own)return of(own);
+  const k:Known={count:location.roads.length,all:yield* corners(location),slivers:[],tapers:[],cells:new Map()};
+  const {cells}=k,put=(c:Shape)=>{
+    for(let i=Math.floor(c.x0/CELL);i<=Math.floor(c.x1/CELL);i++)for(let j=Math.floor(c.z0/CELL);j<=Math.floor(c.z1/CELL);j++){
+      const q=i*65537+j,list=cells.get(q);if(list)list.push(c);else cells.set(q,[c]);
     }
-    // (Road all over, `outer` 0; or pavement all over, no `inner` and an `outer` nothing reaches.)
-    const whole=(ring:Vec2[],at:Vec2,road:Road,kind:'carriageway'|'pavement')=>{
-      const xs=ring.map(p=>p.x),zs=ring.map(p=>p.z);
-      put({corner:{centre:at,road},ring,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),outer:kind==='pavement'?Infinity:0,inner:0});
-    };
-    k.tapers=kerbTapers(location);
-    for(const t of k.tapers){
-      for(const ring of t.pavement)whole(ring,t.at,t.road,'pavement');
-      for(const ring of t.tarmac)whole(ring,t.at,t.road,'carriageway');
-    }
-    known.set(location.roads,k);
-    // Scraps of ground between roads, with the curves in place: road all over.
-    k.slivers=slivers(location.roads,(x,z)=>location.junctions.some(j=>gap(j.position,{x,z})<=j.radius)||roadsNear(location.roads,x,z).some(r=>sampleRoad(r,x,z).distance<=roadHalfWidth(r))||cornerRoad(location,x,z),new Set(roundaboutRings(location).flatMap(g=>[...g.roads])));
-    // (Not where a traffic island's bollard stands.)
-    if(k.slivers.length){const {bollards}=layoutRoundabouts(location);k.slivers=k.slivers.filter(s=>!bollards.some(b=>gap(b.at,s.at)<3))}
-    for(const {at,ring,road} of k.slivers)whole(ring,at,road,'carriageway');
+  };
+  for(const corner of k.all){
+    const ring=[corner.centre,...corner.middle],xs=ring.map(p=>p.x),zs=ring.map(p=>p.z),inner=corner.radius-corner.pave;
+    const from=Math.atan2(corner.arc[0]!.z-corner.centre.z,corner.arc[0]!.x-corner.centre.x),to=Math.atan2(corner.arc[1]!.z-corner.centre.z,corner.arc[1]!.x-corner.centre.x),step=Math.abs(Math.atan2(Math.sin(to-from),Math.cos(to-from))),least=(corner.radius*Math.cos(step/2))**2;
+    put({corner,drawn:{from,step,least},ring,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),outer:corner.radius*corner.radius,inner:Math.min(least,inner*inner)});
   }
+  // (Road all over, `outer` 0; or pavement all over, no `inner` and an `outer` nothing reaches.)
+  const whole=(ring:Vec2[],at:Vec2,road:Road,kind:'carriageway'|'pavement')=>{
+    const xs=ring.map(p=>p.x),zs=ring.map(p=>p.z);
+    put({corner:{centre:at,road},ring,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),outer:kind==='pavement'?Infinity:0,inner:0});
+  };
+  yield;
+  k.tapers=kerbTapers(location);
+  yield;
+  for(const t of k.tapers){
+    for(const ring of t.pavement)whole(ring,t.at,t.road,'pavement');
+    for(const ring of t.tarmac)whole(ring,t.at,t.road,'carriageway');
+  }
+  known.set(location.roads,k);
+  // Scraps of ground between roads, with the curves in place: road all over.
+  k.slivers=yield* sliverSteps(location.roads,(x,z)=>location.junctions.some(j=>gap(j.position,{x,z})<=j.radius)||roadsNear(location.roads,x,z).some(r=>sampleRoad(r,x,z).distance<=roadHalfWidth(r))||cornerRoad(location,x,z),new Set(roundaboutRings(location).flatMap(g=>[...g.roads])));
+  yield;
+  // (Not where a traffic island's bollard stands.)
+  if(k.slivers.length){const {bollards}=layoutRoundabouts(location);k.slivers=k.slivers.filter(s=>!bollards.some(b=>gap(b.at,s.at)<3))}
+  for(const {at,ring,road} of k.slivers)whole(ring,at,road,'carriageway');
   return k;
 }
 /** Every curve at a location, worked out once for its roads. */

@@ -139,7 +139,7 @@ export const HERNE_BAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(283.4,45),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'south-ring-car',at:p(277.4,52.4),delay:0}],
+      starts:[{actor:'south-ring-car',at:p(298.9,19.6),delay:0}],
       endAt:p(207.9,134.1),
       // The entry, the roundabout's north side and Margate Road beyond it, where the black car comes from, Willow Farm
       // Way, where it goes, and the exit on to Margate Road. (And the A299 either side of the flyover, each carriageway

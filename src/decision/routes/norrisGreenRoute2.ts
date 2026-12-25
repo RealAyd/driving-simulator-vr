@@ -393,7 +393,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     {
       id:'broad-lane-left',
       turn:'left',
-      title:'Turning left, pedestrian crossing the side road',
+      title:'Turning left, someone crossing the side road',
       where:'Utting Avenue, left into Broad Lane',
       instruction:'Take the next road on the left, please.',
       instructAt:p(-288.9,130.1),

@@ -1,0 +1,21 @@
+{
+  "victoria-road-1061534465": {"node": 1049872947, "along": 13.0, "long": 16.4},
+  "waterhouse-lane-1025010757": {"node": 416561122, "along": 1.6, "long": 36.7},
+  "van-dieman-s-road-62581685": {"node": 3514978526, "along": 3.9, "long": 165.9},
+  "castle-street-149296120": {"node": 2675261463, "along": 30.2, "long": 36.2},
+  "shardlow-road-512847014": {"node": 13955639418, "along": 6.5, "long": 812.5, "lights": "own"},
+  "tolworth-broadway-1240443394": {"node": 1446537394, "along": 1.6, "long": 140.7},
+  "tolworth-broadway-1415378675": {"node": 1446537392, "along": 1.6, "long": 42.1},
+  "sutton-road-24264771": {"node": 262704902, "along": 1.6, "long": 414.5},
+  "beverley-road-83912501": {"node": 10225940579, "along": 821.2, "long": 1669.0},
+  "york-road-148899326": {"node": 5210926262, "along": 12.4, "long": 383.8},
+  "primary-link-82274803": {"node": 958120427, "along": 27.5, "long": 40.9},
+  "monks-cross-drive-489411975": {"node": 8816433189, "along": 1.6, "long": 58.6},
+  "northern-road-175877487": {"node": 360692072, "along": 19.0, "long": 20.6},
+  "whitton-avenue-east-1152669950": {"node": 35212523, "along": 13.6, "long": 15.2},
+  "driving-test-centre-263647113": {"node": 13321565001, "along": 75.4, "long": 81.6},
+  "mealhouse-lane-41224071": {"node": 9618029779, "along": 113.7, "long": 116.9},
+  "abbots-way-156484278": {"node": 3396193087, "along": 14.3, "long": 38.8},
+  "london-road-1313123203": {"node": 5349675350, "along": 23.8, "long": 31.1, "lights": "junction"},
+  "bell-bridge-road-152977493": {"node": 3393285124, "along": 3.4, "long": 126.6}
+}

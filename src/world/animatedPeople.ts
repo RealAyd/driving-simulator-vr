@@ -1,3 +1,4 @@
+import {inViewTogether} from '../actors/inView';
 import {TransformNode,Vector3,type Scene} from '../engine/babylon';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
@@ -57,12 +58,16 @@ const WALK_SPEED:ReadonlyArray<readonly [RegExp,number]>=[[/rb-(man|rider-[12])/
 export const walkSpeed=(url:string)=>WALK_SPEED.find(([like])=>like.test(url))![1];
 /** People drawn animated at once, about (shared between the looks: at least one copy of each). */
 const ANIMATED_AT_ONCE=13;
+/** How many places further down the list someone must be to give up their copy to a nearer person. */
+const YIELD=2;
 
 type Clip='Walk'|'Idle'|'LookLeft'|'LookRight';
 interface Slot{model:number;child:boolean;height:number;walk:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null}
 
 export interface AnimatedFigure{id:string;height:number;pose:FigurePose;priority:boolean;child:boolean}
 
+/** A walker and all their reach, arms and stride: a ball of this many metres. */
+const FIGURE=1.7;
 /**
  * Height of a skinned model as drawn: the skeleton's own scale (the armature carries the character's size) is only
  * applied through the skin, so the mesh's unskinned bounds cannot be used.
@@ -96,7 +101,8 @@ export class AnimatedPeople{
         inner.rotation.y=Math.PI;
         const copy=c.instantiateModelsToScene(n=>`person-${model}-${k}-${n}`,false,{doNotInstantiate:true});
         for(const r of copy.rootNodes)r.parent=inner;
-        for(const m of inner.getChildMeshes()){m.isPickable=false;m.alwaysSelectAsActiveMesh=true}
+        for(const m of inner.getChildMeshes())m.isPickable=false;
+        inViewTogether(inner.getChildMeshes(),node,FIGURE);
         // Copies' clips are renamed with the copy's prefix: keyed by the clip's own name.
         const prefix=`person-${model}-${k}-`;
         const clips=new Map(copy.animationGroups.map(g=>{g.stop();return [g.name.startsWith(prefix)?g.name.slice(prefix.length):g.name,g] as const}));
@@ -128,7 +134,7 @@ export class AnimatedPeople{
   }
 
   /**
-   * Draws `wanted` (people who are part of an exercise first, then the nearest) with free copies of their model;
+   * Draws `wanted` (people who are part of an exercise first, then in the order given: the nearest to the camera) with free copies of their model;
    * returns the ids drawn, so the instanced renderer leaves them out.
    */
   update(wanted:AnimatedFigure[],t:number):Set<string>{
@@ -137,10 +143,13 @@ export class AnimatedPeople{
     // Copies whose person is no longer wanted are freed; people keep the copy they already have.
     for(const s of this.slots)if(s.owner&&!wantedIds.has(s.owner))s.owner=null;
     const drawn=new Set<string>();
-    for(const f of ordered){
+    const place=new Map(ordered.map((f,i)=>[f.id,i]));
+    for(const [i,f] of ordered.entries()){
       // Their own look if a copy is free, else any free copy (moving, not frozen, matters more than the look).
       const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id,f.child))
-        ??this.slots.find(s=>s.owner===null&&s.child===f.child);
+        ??this.slots.find(s=>s.owner===null&&s.child===f.child)
+        // (None free: that of whoever needs one least, some way further down the list, so that two do not take it in turns.)
+        ??this.slots.filter(s=>s.child===f.child&&place.get(s.owner!)!>i+YIELD).sort((a,b)=>place.get(b.owner!)!-place.get(a.owner!)!)[0];
       if(!slot)continue;
       slot.owner=f.id;
       drawn.add(f.id);

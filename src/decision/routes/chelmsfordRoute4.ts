@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On New London Road, the signal crossing just ahead, at red.'}},
   'odeon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(655.7,-485.8)},when:{actor:'odeon-car',at:p(654.3,-474)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Odeon Roundabout.'}},
-  'van-diemans-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1007.2,-77.4)},frame:{yaw:0,pitch:52,shift:-6},
+  'van-diemans-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1010.8,-84.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Van Dieman\'s Road, the signal crossing just ahead, at red.'}},
   'princes-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(799.2,189.2)},when:{actor:'princes-car',at:p(792.8,188.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Princes Road roundabout.'}},
@@ -64,7 +64,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'southborough-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-194.3,-147.5],[-192.6,-145.4],[-190.8,-143.4],[-189,-141.4],[-187.3,-139.3]])},
     {id:'odeon-car',name:'grey car',colour:'#555b63',speed:8,path:pts(ODEON_CAR)},
     // On the crossing on Van Dieman's Road, from the pavement on the car's left across to the far one.
-    {id:'van-diemans-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[1009.6,-76.2],[1007.2,-77.4],[1004.7,-78.5],[1002.2,-79.6],[999.8,-80.8],[997.6,-81.9]])},
+    {id:'van-diemans-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[1013.2,-83.6],[1010.8,-84.8],[1008.3,-85.9],[1005.8,-87],[1003.4,-88.2]])},
     {id:'princes-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(PRINCES_CAR)},
     // On the crossing on Princes Road by Moulsham Drive, from the pavement on the car's left across to the far one.
     {id:'princes-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[351.3,445.8],[350.3,443.6],[349.2,441.1],[348.2,438.6],[347.1,435.8]])},
@@ -326,8 +326,8 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:1004.7,z:-78.5,radius:16},{x:1020.2,z:-100.9,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(1021.9,-102)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
-        line:{pause:{kind:'stop',at:p(1008.1,-87.9)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1007.2,-77.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(1008.1,-87.9)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(999.8,-80.8)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(1008.1,-87.9)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1010.8,-84.8)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(1008.1,-87.9)},lights:'red',when:{actor:'van-diemans-pedestrian',at:p(1003.4,-88.2)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {

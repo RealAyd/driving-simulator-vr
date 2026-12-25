@@ -1,3 +1,4 @@
+import {packed} from './packed';
 import {Mesh,Color3,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import type {Location,Vec2} from '../contracts';
 import {areaOf,insidePolygon} from './roadGeometry';
@@ -38,7 +39,7 @@ const LOOK:Record<Kind,{on:Surface;tints:readonly RGB[]}>={
 };
 const ORDER=Object.keys(LOOK) as Kind[];
 /** Which of its kind's colours an area has. */
-const tintOf=(a:Location['areas'][number]):RGB=>{const {tints}=LOOK[a.kind],o=a.polygon[0]!;return tints[Math.abs(Math.round(o.x*7.3+o.z*3.1))%tints.length]!};
+const tintOf=(a:Location['areas'][number]):RGB=>{const {tints}=LOOK[a.kind],o=a.like??a.polygon[0]!;return tints[Math.abs(Math.round(o.x*7.3+o.z*3.1))%tints.length]!};
 /** The middle colour of the grass photo (0 to 1), and what a field comes out as: the photo times its colour. */
 const GRASS_PHOTO:RGB=[.42,.46,.29];
 export const fieldPaint=(a:Location['areas'][number]):RGB=>tintOf(a).map((v,i)=>v*GRASS_PHOTO[i]!) as [number,number,number];
@@ -176,7 +177,7 @@ export function layAreas(scene:Scene,areas:Location['areas'],parent:TransformNod
       }
       const data=new VertexData(),mesh=new Mesh(`${NAME(on)}-${key}`,scene);
       data.positions=positions;data.normals=normals;data.colors=colors;data.uvs=uvs;data.indices=indices;
-      data.applyToMesh(mesh,true);
+      packed(data).applyToMesh(mesh,true);
       if(on==='grass'||on==='paving'||on==='verge')mapWorldUVs(mesh,PHOTO[on]);
       mesh.material=materials.get(on)!;mesh.parent=parent;mesh.receiveShadows=on!=='water';mesh.isPickable=false;
       meshes.push(mesh);
