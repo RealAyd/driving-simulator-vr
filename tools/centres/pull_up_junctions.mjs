@@ -2,13 +2,16 @@
 // where the car stops): only there is "Stop past the junction" or "Stop at the junction" a real choice. Writes
 // src/decision/pullUpJunctions.ts; run again after adding or moving a pull-up.
 //
-//   node tools/centres/pull_up_junctions.mjs
+//   node tools/centres/pull_up_junctions.mjs [--only <route ids>]
+//
+// --only: says of those routes' pull-ups whether they pass one, and whether the choice is asked; writes nothing.
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {createServer} from 'vite';
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
-const DECISION_ROUTES=(await vite.ssrLoadModule('/src/decision/routes/index.ts')).asAuthored();
+const only=process.argv.includes('--only')?process.argv[process.argv.indexOf('--only')+1].split(','):null;
+const DECISION_ROUTES=(await vite.ssrLoadModule('/src/decision/routes/index.ts')).asAuthored().filter(r=>!only||only.includes(r.id));
 const {parseLocation}=await vite.ssrLoadModule('/src/contracts/index.ts');
 const {PLACE_ACTIONS}=await vite.ssrLoadModule('/src/decision/pullUpJunctions.ts');
 const segD=(p,a,b)=>{const ex=b.x-a.x,ez=b.z-a.z,l=ex*ex+ez*ez||1e-9,t=Math.max(0,Math.min(1,((p.x-a.x)*ex+(p.z-a.z)*ez)/l));return Math.hypot(a.x+ex*t-p.x,a.z+ez*t-p.z)};
@@ -19,7 +22,7 @@ for(const r of DECISION_ROUTES){
   if(!loc){loc=parseLocation(JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${r.scene}.json.gz`)).toString()).location);scenes.set(r.scene,loc)}
   for(const c of r.challenges){
     // (Its stages as authored: the rule this list feeds has not taken the choice out yet.)
-    const st=c.stages.find(s=>s.buttons.some(b=>PLACE_ACTIONS.includes(b)));
+    const choice=c.stages.find(s=>s.buttons.some(b=>PLACE_ACTIONS.includes(b))),st=choice??(only&&c.stages.some(s=>s.id==='stopped')?c.stages[0]:undefined);
     if(!st||!c.place[st.id])continue;
     asked++;
     const stop=c.endAt,from=c.place[st.id].pause.at,dx=stop.x-from.x,dz=stop.z-from.z,L=Math.hypot(dx,dz)||1,fx=dx/L,fz=dz/L;
@@ -33,10 +36,12 @@ for(const r of DECISION_ROUTES){
       if(Math.abs((nx*fx+nz*fz)/nl)>.85)return false;
       return nx*-fz+nz*fx<0;
     }));
+    if(only)console.log(`${r.id}/${c.id}\t${left?'passes a junction':'no junction'}\t${choice?'choice asked':'no choice'}`);
     if(left)found.push(`${r.id}/${c.id}`);
   }
 }
 found.sort();
+if(only){await vite.close();process.exit(0)}
 fs.writeFileSync('src/decision/pullUpJunctions.ts',`/** The choices of where to stop that name a junction. */
 export const PLACE_ACTIONS:readonly string[]=['stop-at-junction','stop-past-junction'];
 
