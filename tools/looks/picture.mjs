@@ -43,7 +43,7 @@ const kind=(t,top)=>t.low&&t.thin?'rail':t.thin?'post':t.small?'thing':t.leaves?
 export function measure(F,q,shot,free,usual){
   const lens=F.lensOf(shot,usual),e=F.shotEye(shot),f={x:shot.look.x-e.x,y:shot.look.y-e.y,z:shot.look.z-e.z},n=Math.hypot(f.x,f.y,f.z),flat=Math.hypot(f.x,f.z)||1e-9;
   const r={x:-f.z/flat,z:f.x/flat},sin=f.y/n,cos=flat/n,u={x:-f.x/flat*sin,y:cos,z:-f.z/flat*sin},tx=Math.tan(lens.halfAcross),ty=Math.tan(lens.halfUp);
-  const at=q.subject.at,[foot,top]=q.subject.up??[.1,1.6],own=t=>t.small&&(Math.hypot(t.x,t.z)<=1||!q.subject.up&&Math.hypot(t.x-at.x,t.z-at.z)<=1);
+  const at=q.subject.at,[foot,top]=q.subject.up??[.1,1.6],own=t=>t.small&&Math.hypot(t.x,t.z)<=1||(t.small||t.thin&&q.subject.up)&&Math.hypot(t.x-at.x,t.z-at.z)<=(q.subject.up?.6:1);
   const tall=q.tall.map(t=>({...t,c:Math.cos(t.heading),s:Math.sin(t.heading)}));
   // Everything in the free part of the picture, by what it is.
   const near=tall.filter(t=>Math.hypot(t.x-e.x,t.z-e.z)-Math.hypot(t.halfWidth,t.halfDepth)<HOUSE);

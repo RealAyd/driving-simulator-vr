@@ -139,7 +139,7 @@ const CAR_WIDE=.46,CAR_WIDE_COST=9;
 const BESIDE=.03;
 /** What covers the learner's car (a share of it): a name plate, a person, a van; a post covers less than it spoils. The least price is
  * for any of it at all. */
-const COVERED={any:2,each:14,most:9},POST_OVER={each:7,most:3};
+const COVERED={any:2.5,each:14,most:9},POST_OVER={any:1,each:7,most:3.5};
 /** The same of whoever is asked about: by a house, a garden wall, a plate or someone, a post (besides what their middle hidden costs). */
 const USER_OVER={house:4,wall:5,plate:7,post:5};
 const CAR_AT:Vec2={x:0,z:0};
@@ -215,13 +215,14 @@ function fills(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[],bare:Bar
   for(let i=0;i<across;i++){
     if(i&&fillCost(shares())>spare)break;
     for(let j=0;j<up;j++){
-    const X=(free.left+(free.right-free.left)*(i+.5)/across)*tx,Y=(free.bottom+(free.top-free.bottom)*(j+.5)/up)*ty,m=Math.sqrt(1+X*X+Y*Y);
-    const dx=(f.x/n-f.z/flat*X-f.x/flat*sin*Y)/m,dy=(f.y/n+cos*Y)/m,dz=(f.z/n+f.x/flat*X-f.z/flat*sin*Y)/m;
-    let far=Math.min(FAR_FILL,dy<0?-e.y/dy:Infinity),what:Box|null=null;
-    for(const t of near){const d=along(e,dx,dy,dz,t);if(d<far){far=d;what=t}}
-    if(what){if(what.small){if(far<NEAR_FILL)thing++}else built+=(what.leaves?.6:1)*Math.min(1,(FAR_FILL-far)/(FAR_FILL-NEAR_FILL))}
-    else if(far<NEAR_FILL&&bare(e.x+dx*far,e.z+dz*far))ground++;
-  }}
+      const X=(free.left+(free.right-free.left)*(i+.5)/across)*tx,Y=(free.bottom+(free.top-free.bottom)*(j+.5)/up)*ty,m=Math.sqrt(1+X*X+Y*Y);
+      const dx=(f.x/n-f.z/flat*X-f.x/flat*sin*Y)/m,dy=(f.y/n+cos*Y)/m,dz=(f.z/n+f.x/flat*X-f.z/flat*sin*Y)/m;
+      let far=Math.min(FAR_FILL,dy<0?-e.y/dy:Infinity),what:Box|null=null;
+      for(const t of near){const d=along(e,dx,dy,dz,t);if(d<far){far=d;what=t}}
+      if(what){if(what.small){if(far<NEAR_FILL)thing++}else built+=(what.leaves?.6:1)*Math.min(1,(FAR_FILL-far)/(FAR_FILL-NEAR_FILL))}
+      else if(far<NEAR_FILL&&bare(e.x+dx*far,e.z+dz*far))ground++;
+    }
+  }
   return shares();
 }
 const fillCost=(f:{built:number;bare:number;thing:number})=>Math.max(0,f.built-FILL.built)*FILL.builtCost+Math.max(0,f.bare-FILL.bare)*FILL.bareCost+Math.max(0,f.thing-FILL.thing)*FILL.thingCost;
@@ -290,7 +291,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     // Signs, people and vehicles: not before the car or the one asked about, nor right in front of the camera. And posts.
     const plate=share(e,body,plates),post=posts.length?share(e,body,posts):0,whoBy=before(e,at,wide,small),whoPost=before(e,at,wide,thin);
     if(plate)c+=Math.min(COVERED.most,COVERED.any+plate*COVERED.each);
-    c+=Math.min(POST_OVER.most,post*POST_OVER.each);
+    if(post)c+=Math.min(POST_OVER.most,POST_OVER.any+post*POST_OVER.each);
     if(whoBy.length)over+=(hidden(e,middle,whoBy)?2.5:0)+share(e,covered,whoBy)*USER_OVER.plate;
     if(whoPost.length)over+=(hidden(e,middle,whoPost)?1.5:0)+share(e,covered,whoPost)*USER_OVER.post;
     // (Where the next one would come from is a stretch of road: something before a part of it hides less.)
@@ -306,11 +307,11 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     // (The sky line in the picture, under the buttons along the top.)
     const line=(look.y-e.y)/(Math.hypot(look.x-e.x,look.z-e.z)||1),sky=(free.top+line/Math.tan(lens.halfUp))/(free.top-free.bottom);
     if(sky<SKY)c+=(SKY-sky)*SKY_COST;
-    if(loose&&!inside(on(middle),free))c+=9;
+    if(loose&&!inside(on(middle),free))c+=10;
     // How large it is: too small to make out costs.
     const f=Math.hypot(look.x-e.x,look.z-e.z)||1,depth=((at.x-e.x)*(look.x-e.x)+(at.z-e.z)*(look.z-e.z))/f;
     c+=SEEN_COST*Math.min(3.5,Math.max(0,large/((top-foot)/Math.max(1,depth)/Math.tan(lens.halfAcross))-1));
-    if(turned){const q=on(turned);if(!inside(q,free))c+=4}
+    if(turned){const q=on(turned);if(!inside(q,free))c+=5}
     for(const p of others)if(!inside(on(p),free))c+=.8;
     if(extra.length)c+=extra.filter(p=>!inside(on(p),free)).length/extra.length*1.5;
     if(c>=most)return Infinity;
