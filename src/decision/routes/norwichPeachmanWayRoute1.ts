@@ -59,7 +59,7 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(-143.8,111.3),
       quiet:[{x:-183,z:107,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-241.4,106.2)},when:{actor:'cranley-pedestrian',at:p(-183.4,105.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-221.5,106.2)},when:{actor:'cranley-pedestrian',at:p(-183.4,105.1)},frame:{yaw:0,pitch:28},
           state:'On Cranley Road.'},
         held:{pause:{kind:'stop',at:p(-199.5,106.5)},when:{actor:'cranley-pedestrian',at:p(-183.8,112.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -215,7 +215,7 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(199.6,885.3),
       quiet:[{x:166,z:907,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(118.7,940.4)},when:{actor:'maple-pedestrian',at:p(165.3,906.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(134.2,927.9)},when:{actor:'maple-pedestrian',at:p(165.3,906.1)},frame:{yaw:0,pitch:28},
           state:'On Maple Way.'},
         held:{pause:{kind:'stop',at:p(153.2,916.6)},when:{actor:'maple-pedestrian',at:p(169.5,911.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -263,7 +263,7 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(374.8,730.9),
       quiet:[{x:375,z:771,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(378.0,828.8)},when:{actor:'maple-north-pedestrian',at:p(374.0,771.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(377.6,808.9)},when:{actor:'maple-north-pedestrian',at:p(374.0,771.0)},frame:{yaw:0,pitch:28},
           state:'On Maple Way.'},
         held:{pause:{kind:'stop',at:p(376.2,786.9)},when:{actor:'maple-north-pedestrian',at:p(380.9,770.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -311,7 +311,7 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(67.6,584.4),
       quiet:[{x:106,z:572,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(159.9,551.6)},when:{actor:'poppy-pedestrian',at:p(106.1,573.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(141.2,558.8)},when:{actor:'poppy-pedestrian',at:p(106.1,573.5)},frame:{yaw:0,pitch:28},
           state:'On Poppy Way.'},
         held:{pause:{kind:'stop',at:p(120.6,566.5)},when:{actor:'poppy-pedestrian',at:p(103.8,566.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -359,7 +359,7 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(-391.2,568.8),
       quiet:[{x:-368,z:601,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-322.3,636.1)},when:{actor:'peachman-pedestrian',at:p(-369.4,602.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-339.5,626.2)},when:{actor:'peachman-pedestrian',at:p(-369.4,602.4)},frame:{yaw:0,pitch:28},
           state:'On Peachman Way.'},
         held:{pause:{kind:'stop',at:p(-356.5,612.2)},when:{actor:'peachman-pedestrian',at:p(-364.1,597.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -407,7 +407,7 @@ export const NORWICH_PEACHMAN_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       endAt:p(-356.0,181.9),
       quiet:[{x:-366,z:221,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-376.0,277.7)},when:{actor:'peachman-north-pedestrian',at:p(-367.7,220.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-372.9,257.9)},when:{actor:'peachman-north-pedestrian',at:p(-367.7,220.3)},frame:{yaw:0,pitch:28},
           state:'On Peachman Way.'},
         held:{pause:{kind:'stop',at:p(-369.3,236.2)},when:{actor:'peachman-north-pedestrian',at:p(-360.8,221.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
