@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'whitton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-20.9,-174.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-67.3,-181.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Whitton Avenue East, the crossing just ahead. Its lights are red.'}},
-  'greenford-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-398.6,-108.2)},when:{actor:'zebra-pedestrian',at:p(-411.0,-64.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'greenford-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-398.6,-108.2)},when:{actor:'zebra-pedestrian',at:p(-412.6,-64.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Greenford Road, the zebra crossing just ahead.'}},
   'test-centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(169.7,223.2)},when:{actor:'oncoming-car',at:p(173.5,255.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Horsenden Lane North to turn right into the test centre.'}}
@@ -260,7 +260,7 @@ export const GREENFORD_HORSENDEN_LANE_ROUTE_1:DecisionRoute=withTurnButtons(with
       endAt:p(-88.0,-185.1),
       quiet:[{x:-67,z:-183,radius:18},{x:-38,z:-178,radius:18},{x:-92,z:-187,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-20.9,-174.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-20.9,-174.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-56.6,-179.6)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-67.3,-181.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-56.6,-179.6)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-66.1,-188.4)},frame:{yaw:0,pitch:30},
@@ -390,7 +390,7 @@ export const GREENFORD_HORSENDEN_LANE_ROUTE_1:DecisionRoute=withTurnButtons(with
       selfCancel:false,
       quiet:[{x:-202,z:105,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-212.5,106.8)},frame:{yaw:-15,pitch:28},state:'On Horsenden Lane North.'},
+        approach:{pause:{kind:'moving',at:p(-212.8,104.7)},frame:{yaw:-15,pitch:28},state:'On Horsenden Lane North.'},
         stopped:{pause:{kind:'stop',at:p(-187.3,100.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

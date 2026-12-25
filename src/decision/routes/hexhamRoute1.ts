@@ -425,7 +425,7 @@ export const HEXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'station-zebra',
       title:'Zebra crossing',
       where:'Station Road, the zebra crossing',
-      instruction:'Follow the road ahead, please.',
+      instruction:'At the mini-roundabout, follow the road ahead, please.',
       instructAt:p(955.2,271.5),
       starts:[{actor:'station-zebra-pedestrian',at:p(958.4,251.5),delay:0}],
       endAt:p(917.1,163.3),

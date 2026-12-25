@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'parkway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(262.0,135.9)},when:{actor:'ring-car',at:p(263.3,106.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'yeading-fork-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-317.0,158.3)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'yeading-fork-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-316.9,160.2)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Yeading Fork, at the edge of Yeading Lane.'}},
   'yeading-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-337.3,-105.1)},when:{actor:'oncoming-car',at:p(-330.9,-150.0)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Willow Tree Lane. The lights are green.'}},
@@ -48,7 +48,7 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   start:{x:220.91,z:290.33,headingDeg:341.98},
   through:pts([[260,200],[185,100],[-90,-79],[-230,-50],[-305,150],[-330,-28],[-300,-108],[-90,-79],[160,70],[290,137],[350,175],[340,201],[305,171],[260,200],[262,288]]),
   // (Pulled in to the kerb to stop; and kept on the one-lane carriageway where Willow Tree Lane runs into the roundabout's three-lane entry, and round the bend at the end of Yeading Fork.)
-  shifts:[{from:p(296.1,153.3),to:p(288.9,146.3),left:1.2},{from:p(15.5,-19.9),to:p(-4.7,-32.9),left:.5},{from:p(-308.0,152.3),to:p(-314.2,157.3),left:1.5}],
+  shifts:[{from:p(281.7,141.9),to:p(259.0,135.5),left:3},{from:p(296.1,153.3),to:p(288.9,146.3),left:1.2},{from:p(15.5,-19.9),to:p(-4.7,-32.9),left:.5},{from:p(-308.0,152.3),to:p(-314.2,157.3),left:1.5}],
   actors:[
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PARKWAY_RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -243,8 +243,8 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:-227,z:-90,radius:16},{x:-322,z:160,radius:20},{x:-321,z:130,radius:14},{x:-330,z:190,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-291.9,132.0)},frame:{yaw:0,pitch:22},state:'On Yeading Fork, Yeading Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(-317.0,158.3)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-317.0,158.3)},when:{actor:'yeading-lane-car',at:p(-329.3,190.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-316.9,160.2)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-316.9,160.2)},when:{actor:'yeading-lane-car',at:p(-329.3,190.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

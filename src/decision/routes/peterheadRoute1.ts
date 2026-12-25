@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the test centre\'s road, at the edge of South Road.'}},
   'kinmundy-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1066.2,-1607.5)},when:{actor:'kinmundy-roundabout-car',at:p(-1044.1,-1593.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'meethill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-294.2,-1749.2)},when:{actor:'meethill-roundabout-car',at:p(-271.7,-1736.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'meethill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-294.9,-1750.6)},when:{actor:'meethill-roundabout-car',at:p(-271.7,-1736.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'south-right-2':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(269.5,-1101.8)},when:{actor:'south-right-2-car',at:p(259.4,-1069.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Skerry Drive, at the edge of South Road.'}},
@@ -199,8 +199,8 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-278,z:-1757,radius:17},{x:-311,z:-1742,radius:14},{x:-752,z:-1657,radius:24},{x:222,z:-1180,radius:65},{x:-128,z:-1065,radius:70}],
       place:{
         approach:{pause:{kind:'moving',at:p(-320.4,-1739.7)},frame:{yaw:0,pitch:22},state:'On Kinmundy Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-294.2,-1749.2)},when:{actor:'meethill-roundabout-car',at:p(-271.7,-1736.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-294.2,-1749.2)},when:{actor:'meethill-roundabout-car',at:p(-284.7,-1769.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-294.9,-1750.6)},when:{actor:'meethill-roundabout-car',at:p(-271.7,-1736.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-294.9,-1750.6)},when:{actor:'meethill-roundabout-car',at:p(-284.7,-1769.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

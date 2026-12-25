@@ -78,7 +78,9 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // (Off the kerb on the right where Elles Road narrows to one lane south-west of Sulzers Roundabout.)
     {from:p(82,-683),to:p(72,-672),left:.8},{from:p(-673.1,-517.7),to:p(-673.7,-521.8),left:-1.5},{from:p(-373.2,910.7),to:p(-375.3,907.7),left:-1.3},{from:p(-380,903.4),to:p(-390.5,904.5),left:.6},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-376.5,894.5),to:p(-376,892.3),left:-1.2}],
+    {from:p(-376.5,894.5),to:p(-376,892.3),left:-1.2},
+    // In to the kerb for the stop: room for the cyclist to go by.
+    {from:p(-762,-713.4),to:p(-754.9,-714.5),left:.3}],
   actors:[
     {id:'aerospace-car',name:'silver car',colour:'#9ca3af',speed:7,waits:true,path:pts(AEROSPACE_CAR)},
     {id:'pinehurst-car',name:'red car',colour:'#dc2626',speed:9,path:pts(PINEHURST_CAR)},
@@ -381,7 +383,7 @@ export const FARNBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-790.4,-687.5),
       quiet:[{x:-659,z:-424,radius:12},{x:-638,z:-423,radius:20},{x:-682,z:-419,radius:16},{x:-664,z:-455,radius:12},{x:-678,z:-628,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-653.6,-392.5)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-653.6,-392.5)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-658,-412.6)},when:{actor:'eelmoor-car',at:p(-643.1,-423.1)},frame:{yaw:-40,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-658,-412.6)},when:{actor:'eelmoor-car',at:p(-676.1,-419.6)},frame:{yaw:-5,pitch:36},

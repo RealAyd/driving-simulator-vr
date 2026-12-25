@@ -197,7 +197,7 @@ export const WANSTEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-219,343.7),
       quiet:[{x:143,z:626,radius:20},{x:107,z:644,radius:26},{x:173,z:609,radius:22},{x:129,z:606,radius:20},{x:130,z:608,radius:36},{x:96,z:553,radius:40},{x:47,z:471,radius:40},{x:8,z:426,radius:40},{x:-46,z:400,radius:40},{x:-132,z:361,radius:40},{x:-179,z:347,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(188.8,605.3)},frame:{yaw:0,pitch:20},state:'On Cambridge Park at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(188.8,605.3)},frame:{yaw:0,pitch:20},state:'On Cambridge Park.'},
         centre:{pause:{kind:'stop',at:p(152.9,622.8)},when:{actor:'oncoming-car',at:p(113.6,640.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Spratt Hall Road.'},
         clear:{pause:{kind:'stop',at:p(152.9,622.8)},when:{actor:'oncoming-car',at:p(168.9,611.5)},frame:{yaw:-40,pitch:32},

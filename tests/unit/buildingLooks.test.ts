@@ -3,11 +3,11 @@ import {parseLocation,type Building,type Vec2} from '../../src/contracts';
 import {layoutTownscape,type TownBuilding} from '../../src/world/townscape';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import {planChurch} from '../../src/world/churches';
-import {buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../src/world/streetscapeMesh';
+import {boundaryGeometry,buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../src/world/streetscapeMesh';
 import {CAR_MODELS,fewerParked,parkedSize,type CarModelId} from '../../src/assets/carSpecs';
 import {shopfrontVariant} from '../../src/assets/ukShopfronts';
 import {REGIONS,type RegionName} from '../../src/world/sceneryTextures';
-import {areaOf,insidePolygon} from '../../src/world/roadGeometry';
+import {areaOf,insidePolygon,surfaceAt} from '../../src/world/roadGeometry';
 import {convexPieces,sharedArea} from '../../src/world/polygons';
 import {layoutSignage} from '../../src/world/signage';
 import {locationFromMap} from '../../src/generator/area';
@@ -275,12 +275,13 @@ describe('shop windows along a street',()=>{
   it('no two neighbours are alike, and nobody knows their trade: they show different things',()=>{
     const shops=row(()=>({}));
     shops.forEach((t,i)=>{const n=shops[i+1];if(n)expect(t.windows!.some(a=>n.windows!.some(b=>a.display===b.display)),t.id).toBe(false)});
-    expect(new Set(shops.flatMap(t=>t.windows!.map(w=>w.display))).size).toBeGreaterThan(5);
+    // (And none claims a trade: blinds, posters, a plain window.)
+    expect([...new Set(shops.flatMap(t=>t.windows!.map(w=>w.display)))].sort()).toEqual(['blinds','plain','posters']);
     const same=row(()=>({name:'Lush Hair Studio'}));
     same.forEach((t,i)=>{const n=same[i+1];if(n)expect(look(t.windows![0]!)).not.toBe(look(n.windows![0]!))});
   });
   it('show what the business sells',()=>{
-    for(const [name,business,kind] of [['Lush Hair Studio',undefined,'salon'],['Bella',"hairdresser",'salon'],['mydentist',undefined,'office'],['Boots',undefined,'shelves'],['The Flower Shop',undefined,'produce'],['Vodafone',undefined,'screens']] as const)
+    for(const [name,business,kind] of [['Lush Hair Studio',undefined,'salon'],['Bella',"hairdresser",'salon'],['mydentist',undefined,'office'],['Boots',undefined,'shelves'],['The Flower Shop',undefined,'produce'],['Vodafone',undefined,'screens'],['The Old Bank','pub','pub'],['The Garage','cafe','cafe'],['Smith & Sons','bank','bank'],[undefined,'post-office','bank']] as const)
       expect(row(()=>({name,...(business?{business}:{})}))[3]!.windows![0]!.display,name).toBe(kind);
   });
 });
@@ -463,5 +464,94 @@ describe('the parked cars a phone draws',()=>{
     for(const k of new Set(cars.map(square)))expect(drawn.filter(c=>c.id.startsWith('park')&&square(c)===k).length).toBe(Math.floor(cars.filter(c=>c.id.startsWith('park')&&square(c)===k).length/2));
     for(const k of new Set(cars.map(square)))for(const m of ['van','small','saloon']){const of=(l:typeof cars)=>l.filter(c=>c.id.startsWith('park')&&square(c)===k&&c.model===m).length;expect(Math.abs(of(drawn)-of(cars)/2)).toBeLessThanOrEqual(.5)}
     expect(fewerParked(cars.slice(1)).map(c=>c.id)).toEqual(drawn.map(c=>c.id).filter(id=>id!=='drive-car-0'));
+  });
+});
+it('a bus stop mapped on the road where a side road joins stands at the kerb, not in the side road (Colchester 2, Weir Lane)',()=>{
+  const street={id:'street',name:'Mill Lane',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},side={...street,id:'side',name:'Weir Lane',centreline:[{x:0,z:0},{x:0,z:80}]};
+  const l=place([],{roads:[street,side],furniture:[{kind:'bus-stop',position:{x:.9,z:.5},facingDeg:180,shelter:false}]}),{x,z}=layoutTownscape(l)!.town!.busStops[0]!;
+  expect(surfaceAt(l,x,z)?.kind).not.toBe('carriageway');
+  expect(Math.hypot(x,z)).toBeLessThan(12);
+});
+
+describe('things that stand on the road',()=>{
+  it('a wall or hedge the map runs across a road stops at each edge of it',()=>{
+    const l=place([{id:'far',footprint:box(-90,-80,-19,-11)}],{boundaries:[{kind:'wall',height:1.2,line:[{x:40,z:-20},{x:40,z:20}]},{kind:'hedge',height:1.4,line:[{x:60,z:-20},{x:60,z:-4}]},{kind:'wall',height:1,line:[{x:80,z:-2},{x:90,z:-2}]}]});
+    const out=layoutTownscape(l)!,strips=out.strips.map(s=>[s.a,s.b]),length=(x:number)=>strips.filter(([a])=>Math.abs(a!.x-x)<.1).reduce((n,[a,b])=>n+Math.hypot(a!.x-b!.x,a!.z-b!.z),0);
+    for(const [a,b] of strips)for(let k=0;k<=1;k+=.02)expect(surfaceAt(l,a!.x+(b!.x-a!.x)*k,a!.z+(b!.z-a!.z)*k)?.kind).not.toBe('carriageway');
+    // (Both its ends are left, the hedge that never touches the road is whole, and nothing of the wall along it.)
+    expect(length(40)).toBeGreaterThan(32);expect(length(60)).toBeCloseTo(16);expect(strips.filter(([a])=>a!.x>79)).toHaveLength(0);
+    for(const c of out.colliders.filter(c=>c.id.startsWith('boundary')))expect(surfaceAt(l,c.position.x,c.position.z)?.kind).not.toBe('carriageway');
+    expect(new Set(out.colliders.map(c=>c.id)).size).toBe(out.colliders.length);
+  });
+});
+
+describe('a bus stop mapped where two roads meet',()=>{
+  it('has its pole beside them, not on either',()=>{
+    for(const at of [{x:40,z:-1},{x:41,z:-6},{x:38,z:1}]){
+      const l=place([{id:'far',footprint:box(-90,-80,-19,-11)}],{furniture:[{kind:'bus-stop',position:at,facingDeg:0}],roads:[
+        {id:'street',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},{id:'other',centreline:[{x:20,z:-7},{x:60,z:-6}],lanes:{count:2,width:3.5},pavementWidth:0}]});
+      const stop=layoutTownscape(l)!.town!.busStops[0]!;
+      expect(surfaceAt(l,stop.x,stop.z)?.kind,`${at.x},${at.z}`).not.toBe('carriageway');
+      expect(Math.hypot(stop.x-at.x,stop.z-at.z)).toBeLessThan(14);
+    }
+  });
+});
+
+describe('petrol stations',()=>{
+  const station=(at:Vec2)=>({furniture:[{kind:'fuel-station',position:at,facingDeg:180,name:'Shell'}]});
+  const canopies=(buildings:Rough[],more:Record<string,unknown>)=>{const l=place(buildings,more);rightBuildings(l,null);return {l,s:layoutSignage(l,layoutTownscape(l)!)}};
+  it('stands where it is mapped when it fits, and beside the building its point is in when it does not',()=>{
+    expect(canopies([],station({x:0,z:-15})).s.canopies.map(c=>[c.x,c.z,c.length])).toEqual([[0,-15,14]]);
+    // (A shop 24 m wide and 20 deep round the point: none of the near places is free of it.)
+    const {l,s}=canopies([{id:'kiosk',use:'shop',name:'Shell Shop',footprint:box(-13,11,-33,-6)}],station({x:0,z:-15}));
+    expect(s.canopies).toHaveLength(1);
+    const c=s.canopies[0]!,under:Vec2[]=[-1,0,1].flatMap(a=>[-1,0,1].map(k=>({x:c.x+c.axis.x*a*c.length/2+c.away.x*k*c.width/2,z:c.z+c.axis.z*a*c.length/2+c.away.z*k*c.width/2})));
+    for(const p of under){
+      expect(l.buildings.some(b=>insidePolygon(p,b.footprint))).toBe(false);expect(surfaceAt(l,p.x,p.z)).toBeNull();
+      // And it is no lawn there.
+      expect(l.areas.some(a=>a.kind==='access'&&insidePolygon({x:p.x*.99+c.x*.01,z:p.z*.99+c.z*.01},a.polygon))).toBe(true);
+    }
+    expect(s.panels.some(p=>p.id.endsWith('totem'))).toBe(true);
+  });
+  it('keeps off a lawn where there is hard ground too',()=>{
+    const kiosk:Rough={id:'kiosk',use:'shop',footprint:box(-10,9,-40,-6)};
+    const {s}=canopies([kiosk],{...station({x:0,z:-15}),areas:[{kind:'paved',polygon:box(-40,-9,-34,-5)}]});
+    expect(canopies([kiosk],station({x:0,z:-15})).s.canopies[0]!.x).toBeGreaterThan(12);
+    expect(s.canopies[0]!.x).toBeLessThan(-13);
+  });
+  it('its shop is low though a small part of it is mapped by itself',()=>{
+    const l=place([{id:'shop',use:'shop',levels:2,height:6.6,footprint:box(10,24,-28,-16)},{id:'part',use:'shop',levels:2,height:6.6,footprint:box(24,29,-26,-18)}],station({x:0,z:-15}));
+    expect(drawn(l).map(t=>[t.levels,t.height])).toEqual([[1,4.2],[1,4.2]]);
+  });
+});
+
+describe('a school measured as tall as a tower',()=>{
+  const school=(more:Partial<Building>={})=>({id:'school',use:'school' as const,levels:11,height:33.6,heightSource:'reference-estimated' as const,footprint:box(0,34,-60,-35),...more});
+  it('has three storeys, unless the map says so or it stands among towers',()=>{
+    expect(righted([school()])[0]).toMatchObject({levels:3,height:9.6});
+    expect(righted([school({heightSource:'map-levels'})])[0]!.levels).toBe(11);
+    expect(righted([school(),{id:'tower',use:'office',levels:14,height:44,footprint:box(50,80,-60,-35)}])[0]!.levels).toBe(11);
+  });
+});
+
+it('a bank has one cash machine, whichever way round its window is',()=>{
+  const r=REGIONS.bank,machine=r.u0+(r.u1-r.u0)*.9;
+  for(let i=0;i<8;i++){
+    const g=buildingGeometry(drawn(place([{id:`bank-${i}`,use:'shop',business:'bank',footprint:box(0,16.5,-15,-5)}]))[0]!).detail,panes=new Set<number>();
+    for(let k=0;k<g.uvs.length;k+=8){const u=[0,2,4,6].map(n=>g.uvs[k+n]!),v=[1,3,5,7].map(n=>g.uvs[k+n]!);if(Math.min(...v)>=r.v0-1e-6&&Math.max(...v)<=r.v1+1e-6&&Math.max(...u)<=r.u1+1e-6&&Math.max(...u)>machine)panes.add(k)}
+    expect(panes.size).toBe(1);
+  }
+});
+
+describe('a fence the map has beside a road',()=>{
+  // (An island between two halves of a road, and gardens beyond the pavement.)
+  const l=place([{id:'far',footprint:box(-90,-80,-59,-51)}],{roads:[{id:'street',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},{id:'other',centreline:[{x:-200,z:12},{x:200,z:12}],lanes:{count:2,width:3},pavementWidth:0}],
+    boundaries:[{kind:'fence',height:1.4,line:[{x:0,z:6},{x:4,z:6.2}]},{kind:'fence',height:1.4,line:[{x:40,z:-4.4},{x:48,z:-4.4}]},{kind:'fence',height:1.4,line:[{x:60,z:-14},{x:68,z:-14}]},{kind:'wall',height:1,line:[{x:80,z:6},{x:84,z:6}]}]});
+  it('is a steel guard rail on an island or at the kerb, and a wooden one by a garden',()=>{
+    const strips=layoutTownscape(l)!.strips,at=(x:number)=>strips.find(s=>Math.abs(s.a.x-x)<1)!;
+    expect([0,40,60,80].map(x=>!!at(x).rail)).toEqual([true,true,false,false]);
+    const rail=boundaryGeometry(at(0)).detail,wood=boundaryGeometry(at(60)).detail;
+    expect(facesOf(rail,'boards')).toHaveLength(0);expect(facesOf(wood,'boards').length).toBeGreaterThan(0);
+    expect(Math.max(...heights(rail))).toBeLessThan(1.1);expect(rail.indices.length/3).toBeLessThan(200);
   });
 });

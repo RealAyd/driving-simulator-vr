@@ -401,7 +401,7 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // The crossing, the approach to it, and the mini-roundabout past it.
       quiet:[{x:-125,z:-619,radius:16},{x:-95,z:-601,radius:18},{x:-143,z:-626,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-77.9,-592.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-77.9,-592.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-118.5,-613.9)},lights:'red',when:{actor:'stonesby-pedestrian',at:p(-124.7,-619.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-118.5,-613.9)},lights:'red',when:{actor:'stonesby-pedestrian',at:p(-122.43,-623.33)},frame:{yaw:0,pitch:30},
@@ -470,7 +470,7 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // car go.
       quiet:[{x:-419,z:-425,radius:14},{x:-427,z:-455,radius:24},{x:-420,z:-392,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-389.9,-428.3)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-389.9,-428.3)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-405.7,-426)},when:{actor:'trenant-car',at:p(-424.6,-448.3)},frame:{yaw:-40,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-405.7,-426)},when:{actor:'trenant-car',at:p(-419.1,-374.5)},frame:{yaw:10,pitch:36},

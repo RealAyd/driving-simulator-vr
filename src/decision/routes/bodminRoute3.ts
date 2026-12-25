@@ -56,7 +56,7 @@ export const BODMIN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[516.7,556.1],[580.7,680.1],[385.7,558.1],[185.7,412.1],[281.7,795.1],[243.7,586.1],[47.7,167.1],[-19.3,35.1],[-179.3,-115.9],[-394.3,-138.9],[-552.3,-340.9],[-587.3,-560.9],[-479.3,-718.9],[-369.3,-533.9],[-145.3,-186.9],[-27.3,23.1],[162.7,73.1]]),
   // Pulled in to the kerb on Beacon Road. And wide of the corners turning left from Beatrice Road into Normandy Way and
   // from Respryn Road on to Lostwithiel Road.
-  shifts:[{from:p(-556.1,-403.1),to:p(-556.8,-433),left:.35},{from:p(187.2,364.7),to:p(169.9,364.3),left:-1},{from:p(456.4,364.1),to:p(454.6,370.5),left:-.9}],
+  shifts:[{from:p(-556.1,-403.1),to:p(-556.8,-433),left:.35},{from:p(456.4,364.1),to:p(454.6,370.5),left:-.9}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'carminow-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(CARMINOW_CAR)},
@@ -136,7 +136,7 @@ export const BODMIN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Carminow Road to the right, where the red car comes from, and to the left, where it goes.
       quiet:[{x:590,z:684,radius:20},{x:555,z:690,radius:22},{x:625,z:678,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(584.4,646.2)},frame:{yaw:0,pitch:22},state:'Approaching the end of Normandy Way at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(584.4,646.2)},frame:{yaw:0,pitch:22},state:'Approaching the end of Normandy Way.'},
         line:{pause:{kind:'stop',at:p(591.5,678.1)},when:{actor:'carminow-car',at:p(571.6,683.6)},frame:{yaw:-70,pitch:26},state:'At the end of Normandy Way.'},
         clear:{pause:{kind:'stop',at:p(591.5,678.1)},when:{actor:'carminow-car',at:p(619.5,678.6)},frame:{yaw:-20,pitch:26},state:'Still at the end of Normandy Way.'}
       },
@@ -201,7 +201,7 @@ export const BODMIN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Lostwithiel Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:166,z:364,radius:20},{x:150,z:338,radius:22},{x:180,z:395,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(207.5,382.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Respryn Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(207.5,382.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Respryn Road.'},
         line:{pause:{kind:'stop',at:p(171,363.5)},when:{actor:'lost-car',at:p(155.6,346.9)},frame:{yaw:-70,pitch:26},state:'At the end of Respryn Road.'},
         clear:{pause:{kind:'stop',at:p(171,363.5)},when:{actor:'lost-car',at:p(174.6,384.5)},frame:{yaw:-30,pitch:26},state:'Still at the end of Respryn Road.'}
       },
@@ -266,7 +266,7 @@ export const BODMIN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The roundabout, Halgavor Park, where the black car comes from, and Lostwithiel Road south, where it goes.
       quiet:[{x:293,z:795,radius:30},{x:255,z:800,radius:18},{x:300,z:840,radius:24},{x:285,z:745,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(284.2,737.3)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(284.2,737.3)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout.'},
         line:{pause:{kind:'stop',at:p(294.2,781.8)},when:{actor:'ring-car',at:p(285.8,790.5)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(294.2,781.8)},when:{actor:'ring-car',at:p(303.5,805.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -372,7 +372,7 @@ export const BODMIN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:-557,z:-433,radius:34},{x:-556,z:-405,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-556.1,-403.1)},frame:{yaw:-15,pitch:28},state:'On Beacon Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-556.1,-403.1)},frame:{yaw:-15,pitch:28},state:'On Beacon Road.'},
         stopped:{pause:{kind:'stop',at:p(-556.8,-433)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

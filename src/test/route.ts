@@ -376,10 +376,15 @@ export class RoadNetwork{
    */
   planThrough(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Route|null{
     // Points of `through` from index `wp` passed driving `road` one way from `a` to `b` (how many).
+    // (The places looked at along a road, each worked out once: the search comes along the same roads again and again.)
+    const points=new Map<string,Vec2[]>();
     const passes=(road:Road,dir:1|-1,a:number,b:number,wp:number)=>{
       let k=wp;
-      for(let s=a;k<through.length&&(dir>0?s<=b:s>=b);s+=dir*2){
-        const p=pointAtAlong(road,s);
+      const key=`${road.id}|${dir}|${a}`;
+      let on=points.get(key);
+      if(!on)points.set(key,on=[]);
+      for(let s=a,i=0;k<through.length&&(dir>0?s<=b:s>=b);s+=dir*2,i++){
+        const p=on[i]??=pointAtAlong(road,s);
         while(k<through.length&&Math.hypot(p.x-through[k]!.x,p.z-through[k]!.z)<near)k++;
       }
       return k;
@@ -387,8 +392,9 @@ export class RoadNetwork{
     type State={pos:RoadPos;cost:number;wp:number;way:Array<{road:Road;dir:1|-1}>};
     const open:State[]=[{pos:start,cost:0,wp:0,way:[]}];
     const seen=new Map<string,number>();
+    // (Kept in order as each is put in, after those that cost the same: sorting them all again each time took seconds.)
+    const put=(s:State)=>{let a=0,b=open.length;while(a<b){const m=(a+b)>>1;if(open[m]!.cost<=s.cost)a=m+1;else b=m}open.splice(a,0,s)};
     while(open.length){
-      open.sort((a,b)=>a.cost-b.cost);
       const s=open.shift()!;
       if(s.cost>reach)break;
       const L=len(s.pos.road),toEnd=s.pos.dir>0?L:0;
@@ -403,7 +409,7 @@ export class RoadNetwork{
           const k=`${o.road.id}|${o.dir}|${Math.round(o.from)}|${wp}`;
           if((seen.get(k)??Infinity)<=cost)continue;
           seen.set(k,cost);
-          open.push({pos:{road:o.road,dir:o.dir,along:o.from},cost,wp,way:[...s.way,{road:o.road,dir:o.dir}]});
+          put({pos:{road:o.road,dir:o.dir,along:o.from},cost,wp,way:[...s.way,{road:o.road,dir:o.dir}]});
         }
       }
     }

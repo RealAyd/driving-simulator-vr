@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Old Road, the zebra crossing ahead.'}},
   'alton-park-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-462.5,-175.9)},when:{actor:'alton-car',at:p(-482.4,-184.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Alton Park Road mini-roundabout.'}},
-  'rosemary-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-111.1,137.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'rosemary-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-110.2,136.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Rosemary Road lights. They are red.'}},
   'hayes-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(51.3,-235.9)},when:{actor:'carnarvon-car',at:p(65.6,-222.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Hayes Road, at the edge of Carnarvon Road.'}}
@@ -440,7 +440,7 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-79.3,158.4),
       quiet:[{x:-96,z:156,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-111.1,137.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Rosemary Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-110.2,136.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Rosemary Road lights.'},
         line:{pause:{kind:'stop',at:p(-99.6,153.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-99.6,153.1)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

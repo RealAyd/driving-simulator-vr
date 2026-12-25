@@ -292,7 +292,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       // The junction, the Edinburgh Road approach, and Easterhouse Road to the north.
       quiet:[{x:316,z:390,radius:24},{x:290,z:378,radius:16},{x:340,z:370,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(256.1,364)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Easterhouse Road lights at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(256.1,364)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Easterhouse Road lights.'},
         line:{pause:{kind:'stop',at:p(286.4,377.2)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(286.4,377.2)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -356,7 +356,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       // The crossing, and the approach to it.
       quiet:[{x:552,z:95,radius:22},{x:540,z:128,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(539.3,127.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(539.3,127.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(548.6,102.8)},lights:'red',when:{actor:'crossing-pedestrian',at:p(551.4,92.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(548.6,102.8)},lights:'red',when:{actor:'crossing-pedestrian',at:p(542.8,90.1)},frame:{yaw:0,pitch:30},

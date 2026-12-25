@@ -145,7 +145,7 @@ export const UXBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Cowley Mill Road behind it.
       quiet:[{x:-338,z:286,radius:34},{x:-395,z:281,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-355.8,284.3)},frame:{yaw:-15,pitch:28},state:'On Cowley Mill Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-355.8,284.3)},frame:{yaw:-15,pitch:28},state:'On Cowley Mill Road.'},
         stopped:{pause:{kind:'stop',at:p(-338,285.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

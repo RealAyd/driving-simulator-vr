@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'bullsmoor-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(484.9,-1325.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Hertford Road lights at red.'}},
   // (At the line: the blue car is set by where the car waits at the end of Hoe Lane.)
-  'hoe-lane-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-182.5,155.9)},when:{actor:'emerge-car',at:p(-192.2,192.4)},frame:{yaw:70,pitch:40,shift:4},
+  'hoe-lane-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-182,154.9)},when:{actor:'emerge-car',at:p(-192.2,192.4)},frame:{yaw:70,pitch:40,shift:4},
     state:'At the end of Hoe Lane.'}},
   // (At the line: the red car is set by where the car waits at the give way line.)
   'hertford-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-425.6,871.6)},when:{actor:'mini-car',at:p(-444.6,878)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -63,6 +63,8 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     [1405,-1229.6],[1366,-1143.6],[1395,-1120.6]]),
   // Pulled in to the kerb on Hoe Lane, west of Mapleton Crescent (no cars parked along this stretch).
   shifts:[{from:p(-600.6,166.1),to:p(-574.9,158),left:.6},
+    // Out of the test centre: kept to the left of its slanting way out as far as the give way line, not cutting the corner.
+    {from:p(1371.9,-1119.6),to:p(1368.2,-1118.1),left:1},
     // Left from Hertford Road into Green Street: out wide of the inside corner's kerb (the way planned on the scene's
     // roads turns at the corner itself).
     {from:p(-465.2,1206.2),to:p(-458.5,1209.2),left:-1.4},{from:p(-463.6,1207.6),to:p(-463.6,1207.6),left:-1.4},
@@ -92,9 +94,9 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of the way out, Solar Way to the right, where the van comes from, and to the left, where it goes.
       quiet:[{x:1366,z:-1119,radius:16},{x:1372,z:-1165,radius:24},{x:1360,z:-1080,radius:24}],
       place:{
-        line:{pause:{kind:'stop',at:p(1370.4,-1118.3)},when:{actor:'leave-van',at:p(1368.6,-1158.2)},frame:{yaw:-60,pitch:32},
+        line:{pause:{kind:'stop',at:p(1368.9,-1117.4)},when:{actor:'leave-van',at:p(1368.6,-1158.2)},frame:{yaw:-60,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Solar Way.'},
-        clear:{pause:{kind:'stop',at:p(1370.4,-1118.3)},when:{actor:'leave-van',at:p(1361.4,-1087.3)},frame:{yaw:-20,pitch:32},
+        clear:{pause:{kind:'stop',at:p(1368.9,-1117.4)},when:{actor:'leave-van',at:p(1361.4,-1087.3)},frame:{yaw:-20,pitch:32},
           state:'Still at the edge of Solar Way.'}
       },
       stages:[
@@ -146,7 +148,7 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction (Hertford Road both ways), and the start of Bullsmoor Lane beyond it.
       quiet:[{x:448,z:-1342,radius:24},{x:470,z:-1332,radius:14},{x:415,z:-1358,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(484.9,-1325.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(484.9,-1325.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(467,-1334.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(467,-1334.3)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -324,8 +326,8 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-178,z:157,radius:16},{x:-195,z:200,radius:24},{x:-166,z:132,radius:20},{x:-240,z:152,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-208,152.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hoe Lane.'},
-        line:{pause:{kind:'stop',at:p(-182.5,155.9)},when:{actor:'emerge-car',at:p(-192.2,192.4)},frame:{yaw:70,pitch:26},state:'At the end of Hoe Lane.'},
-        clear:{pause:{kind:'stop',at:p(-182.5,155.9)},when:{actor:'emerge-car',at:p(-166.2,137.1)},frame:{yaw:30,pitch:26},state:'Still at the end of Hoe Lane.'}
+        line:{pause:{kind:'stop',at:p(-182,154.9)},when:{actor:'emerge-car',at:p(-192.2,192.4)},frame:{yaw:70,pitch:26},state:'At the end of Hoe Lane.'},
+        clear:{pause:{kind:'stop',at:p(-182,154.9)},when:{actor:'emerge-car',at:p(-166.2,137.1)},frame:{yaw:30,pitch:26},state:'Still at the end of Hoe Lane.'}
       },
       stages:[
         {
@@ -388,7 +390,7 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // it goes, and the car's own approach.
       quiet:[{x:-430,z:881,radius:14},{x:-450,z:878,radius:16},{x:-436,z:912,radius:16},{x:-422,z:860,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-420.4,850.2)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-420.4,850.2)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-425.6,871.6)},when:{actor:'mini-car',at:p(-444.6,878)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-425.6,871.6)},when:{actor:'mini-car',at:p(-431.6,901.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -455,7 +457,7 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, and Mayfield Road just past it.
       quiet:[{x:84,z:1324,radius:22},{x:105,z:1330,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(50.6,1312.5)},frame:{yaw:0,pitch:22},state:'On Green Street at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(50.6,1312.5)},frame:{yaw:0,pitch:22},state:'On Green Street, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(77.3,1320.8)},when:{actor:'zebra-pedestrian',at:p(84,1323.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(77.3,1320.8)},when:{actor:'zebra-pedestrian',at:p(82.3,1329.7)},frame:{yaw:0,pitch:30},

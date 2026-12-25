@@ -36,10 +36,10 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout by Tesco.'}},
   'twydall-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-339.3,-249.6)},when:{actor:'zebra-pedestrian',at:p(-325.6,-274.8)},frame:{yaw:0,pitch:44,shift:-4},
     state:'On Twydall Lane, the zebra crossing just ahead.'}},
-  'goudhurst-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(42.8,-610.1)},when:{actor:'beechings-car',at:p(84.6,-626.3)},frame:{yaw:-45,pitch:44,shift:-4},
+  'goudhurst-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(41.3,-611.2)},when:{actor:'beechings-car',at:p(84.6,-626.3)},frame:{yaw:-45,pitch:44,shift:-4},
     state:'Approaching the mini-roundabout at the end of Goudhurst Road.'}},
-  'pump-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(620.7,-406.7)},when:{actor:'pump-up-car',at:p(642.3,-366)},frame:{yaw:-45,pitch:44,shift:-4},
-    state:'On Beechings Way, approaching the Pump Lane mini-roundabout.'}},
+  'pump-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(639.5,-391.9)},when:{actor:'pump-up-car',at:p(642.3,-366)},frame:{yaw:-45,pitch:44,shift:-4},
+    state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the hedges on the corner hide London Road to the right until there.)
   'london-road-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(262.8,314.5)},when:{actor:'london-car',at:p(238,315.8)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the end of Pump Lane.'}},
@@ -84,7 +84,7 @@ export const GILLINGHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The entry, the ring to the right, where the green car comes round, and the Tesco way in.
       quiet:[{x:-414,z:394,radius:12},{x:-394,z:398,radius:12},{x:-368,z:378,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-426.7,429.7)},frame:{yaw:0,pitch:22},state:'On Courteney Road at 25 mph, the roundabout by Tesco ahead.'},
+        approach:{pause:{kind:'moving',at:p(-426.7,429.7)},frame:{yaw:0,pitch:22},state:'On Courteney Road, the roundabout by Tesco ahead.'},
         line:{pause:{kind:'stop',at:p(-416.9,395.6)},when:{actor:'tesco-car',at:p(-397.2,396.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-416.9,395.6)},when:{actor:'tesco-car',at:p(-402.1,365)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -145,7 +145,7 @@ export const GILLINGHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-316.2,-304.9),
       quiet:[{x:-327,z:-275,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-345.6,-220.3)},frame:{yaw:0,pitch:22},state:'On Twydall Lane at 25 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-345.6,-220.3)},frame:{yaw:0,pitch:22},state:'On Twydall Lane, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-331.2,-268.9)},when:{actor:'zebra-pedestrian',at:p(-328,-275.9)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-331.2,-268.9)},when:{actor:'zebra-pedestrian',at:p(-330.3,-277.1)},frame:{yaw:0,pitch:30},
@@ -212,7 +212,7 @@ export const GILLINGHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, Beechings Way to the right, where the brown car comes from, and to the left, where it goes.
       quiet:[{x:63,z:-638,radius:14},{x:95,z:-622,radius:24},{x:40,z:-655,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(42.8,-610.1)},frame:{yaw:0,pitch:22},state:'On Goudhurst Road at 20 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(41.3,-611.2)},frame:{yaw:0,pitch:22},state:'On Goudhurst Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(55,-629.5)},when:{actor:'beechings-car',at:p(84.6,-626.3)},frame:{yaw:-50,pitch:30},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(55,-629.5)},when:{actor:'beechings-car',at:p(35.2,-662.2)},frame:{yaw:-30,pitch:30},state:'Still at the give way line.'}
       },
@@ -275,7 +275,7 @@ export const GILLINGHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, Pump Lane to the right, where the red car comes from, and Beechings Way beyond, where it goes.
       quiet:[{x:648,z:-384,radius:14},{x:640,z:-352,radius:24},{x:680,z:-376,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(620.7,-406.7)},frame:{yaw:0,pitch:22},state:'On Beechings Way at 25 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(620.7,-406.7)},frame:{yaw:0,pitch:22},state:'On Beechings Way, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(639.5,-391.9)},when:{actor:'pump-up-car',at:p(642.3,-366)},frame:{yaw:-50,pitch:30},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(639.5,-391.9)},when:{actor:'pump-up-car',at:p(690.4,-375.5)},frame:{yaw:-20,pitch:30},state:'Still at the give way line.'}
       },
@@ -338,7 +338,7 @@ export const GILLINGHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:506,z:-101,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(529,-127.1)},frame:{yaw:15,pitch:28},state:'On Pump Lane at 25 mph, Aylward Way behind on the left, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(529,-127.1)},frame:{yaw:15,pitch:28},state:'On Pump Lane, Aylward Way behind on the left, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(505.6,-101)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -450,7 +450,7 @@ export const GILLINGHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, London Road to the right (west), where the blue van comes from, and to the left, where it goes.
       quiet:[{x:258,z:320,radius:14},{x:225,z:312,radius:28},{x:292,z:330,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(277,291.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pump Lane at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(277,291.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pump Lane.'},
         line:{pause:{kind:'stop',at:p(262.8,314.5)},when:{actor:'london-car',at:p(238,315.8)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(262.8,314.5)},when:{actor:'london-car',at:p(291.8,330)},frame:{yaw:-40,pitch:26},state:'Still at the give way line.'}
       },

@@ -34,8 +34,9 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the pedestrian crossing the mouth of Belton Road is in view only from there.)
   'belton-road-lights':{first:'approach',second:'green',place:{pause:{kind:'stop',at:p(1023,62.3)},when:{actor:'belton-pedestrian',at:p(1006.9,77.3)},frame:{yaw:-35,pitch:36,shift:-4},
     state:'At the stop line. The lights are green.'}},
-  'derby-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(32.2,286.9)},when:{actor:'alan-moss-car',at:p(-41.9,365.2)},frame:{yaw:0,pitch:44,shift:-4},
-    state:'On Belton Road, approaching the Derby Road lights on green.'}},
+  // (In the junction: on the way to the lights the silver car is too far off to be made out.)
+  'derby-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-7,330.9)},when:{actor:'alan-moss-car',at:p(-31.5,353.5)},frame:{yaw:0,pitch:40,shift:-4},
+    state:'Waiting in the junction to turn right into Derby Road. The lights are green.'}},
   // (At the line: the houses on the corner hide Belton Road West to the right until there.)
   'bishop-meadow-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-581.3,-426.9)},when:{actor:'brw-car',at:p(-570.6,-435.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -44,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In position at the turn: the car comes there through the North Road lights, held at red for a time no one can
   // know, so the blue car is timed to the car waiting rather than to the car on the move.)
   'gordon-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1136.4,-92.6)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'In position to turn right into Gordon Road.'}}
+    state:'Waiting to turn right into Gordon Road.'}}
 };
 
 export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -214,7 +215,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       selfCancel:false,
       quiet:[{x:746,z:151,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(779.8,140.8)},frame:{yaw:15,pitch:28},state:'On Belton Road at 30 mph, a van behind.'},
+        approach:{pause:{kind:'moving',at:p(779.8,140.8)},frame:{yaw:15,pitch:28},state:'On Belton Road, a van behind.'},
         stopped:{pause:{kind:'stop',at:p(746.5,150.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -455,7 +456,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:851,z:84,radius:26},
         {x:946,z:67,radius:35},{x:1006,z:64,radius:35},{x:1023,z:12,radius:35},{x:1030,z:-49,radius:35},{x:1035,z:-95,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(825.2,104.4)},frame:{yaw:0,pitch:22},state:'On Belton Road at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(825.2,104.4)},frame:{yaw:0,pitch:22},state:'On Belton Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(844.7,87.2)},when:{actor:'zebra-pedestrian',at:p(851.1,82.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(844.7,87.2)},when:{actor:'zebra-pedestrian',at:p(854,85.9)},frame:{yaw:0,pitch:30},
@@ -523,7 +524,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // Gordon Road, and Station Boulevard ahead, where the oncoming blue car comes from.
       quiet:[{x:1150,z:-84,radius:20},{x:1175,z:-62,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1092.4,-105.5)},frame:{yaw:0,pitch:20},state:'On Station Boulevard at 30 mph, Gordon Road ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(1092.4,-105.5)},frame:{yaw:0,pitch:20},state:'On Station Boulevard, Gordon Road ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(1136.4,-92.6)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Gordon Road.'},
         clear:{pause:{kind:'stop',at:p(1136.4,-92.6)},when:{actor:'return-car',at:p(1111.5,-97.6)},frame:{yaw:30,pitch:32},

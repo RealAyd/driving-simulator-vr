@@ -39,7 +39,8 @@ export interface House{
   bays:boolean;
 }
 /** A straight wall, hedge or fence between two ground points. */
-export interface Strip{kind:BoundaryKind;a:Vec2;b:Vec2;height:number;thickness:number;y:number}
+/** `rail`: a fence that is the steel guard rail beside a road, not a garden's. */
+export interface Strip{kind:BoundaryKind;a:Vec2;b:Vec2;height:number;thickness:number;y:number;rail?:true}
 /** A flat surface (path or drive) as a quadrilateral, corners in order. */
 export interface Pad{kind:'path'|'drive';corners:[Vec2,Vec2,Vec2,Vec2];y:number}
 export interface Lamp{x:number;z:number;heading:number;y:number}

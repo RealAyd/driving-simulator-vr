@@ -61,7 +61,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
   // Kept clear of the splitter island's bollard going on to the Wellington Road roundabout and its kerb corner coming off it, and
   // pulled in to the kerb on Charleston Road North, past Charleston Park (room for the cyclist to pass).
   shifts:[{from:p(-342.5,638.7),to:p(-356.7,631.4),left:.8},
-    {from:p(390.2,-560.6),to:p(366.1,-535.3),left:.6}],
+    {from:p(390.2,-560.6),to:p(366.1,-535.3),left:.85}],
   actors:[
     {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RING_CAR)},
     // South down Charleston Road North behind the car, past it at the kerb, and on.
@@ -278,7 +278,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       // The pull-up, and the Charleston Park crossroads behind.
       quiet:[{x:366,z:-535,radius:34},{x:404,z:-578,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(392.1,-562.9)},frame:{yaw:-15,pitch:28},state:'On Charleston Road North at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(392.1,-562.9)},frame:{yaw:-15,pitch:28},state:'On Charleston Road North.'},
         stopped:{pause:{kind:'stop',at:p(366.5,-534.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

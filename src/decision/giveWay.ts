@@ -2,7 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths} from '../world/junctionControls';
 import {nearRoad,pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
 import {cutRoad,roadLength as lengthOf} from '../world/roadParts';
-import {roundaboutRings} from '../world/roundabouts';
+import {meetsRing,roundaboutRings} from '../world/roundabouts';
 import type {DecisionRoute} from './route';
 
 /** One of the roads that meet at a junction: a road's end there, or (`through`) one way along a road that goes past. */
@@ -69,7 +69,7 @@ export function waitsOf(location:Location,routes:readonly DecisionRoute[]):Wait[
     };
     for(const road of location.roads)if(nearRoad(road,at.x,at.z,roadHalfWidth(road)+1)&&sampleRoad(road,at.x,at.z).distance<=roadHalfWidth(road)+1)look(road,at,0,new Set([road]));
     const waitAt=({own,arms,n}:{own:Arm;arms:Arm[];n:Vec2}):Omit<Wait,'route'|'challenge'>|null=>{
-      if(location.junctions.some(j=>far(j.position,n)<=j.radius+4)||rings.some(g=>far(g.position,n)<g.reach+4))return null;
+      if(location.junctions.some(j=>far(j.position,n)<=j.radius+4)||rings.some(g=>meetsRing(g,n)))return null;
       if(location.signals.some(g=>g.kind==='junction'&&far(g.position,n)<25||g.stops.some(s=>s.roadId===own.road.id&&Math.abs(s.along-(own.atEnd?lengthOf(own.road):0))<25)))return null;
       // The road user's way through it: by which road it comes, and by which it goes.
       let near=Infinity,k=0;const way:Vec2[]=[];
@@ -102,8 +102,7 @@ export function waitsOf(location:Location,routes:readonly DecisionRoute[]):Wait[
 
 const mouthId=(a:RoadEnd)=>`mouth-${a.road}-${a.atEnd?'end':'start'}`;
 /** What is wrong with the lines where a scenario waits: none on the road it comes out of, or one on the road it is told has priority. */
-export function wrongLines(location:Location,waits:readonly Wait[]):Array<Wait&{missing:boolean;onMain:string[]}>{
-  const mouths=junctionMouths(location);
+export function wrongLines(location:Location,waits:readonly Wait[],mouths=junctionMouths(location)):Array<Wait&{missing:boolean;onMain:string[]}>{
   return waits.flatMap(w=>{
     const missing=w.out&&(!!w.own.through||!mouths.some(m=>m.id===mouthId(w.own)));
     const onMain=w.main.filter(a=>!a.through).map(mouthId).filter(id=>{const m=mouths.find(m=>m.id===id);return m&&(w.out||m.main.id===w.own.road||m.main2?.id===w.own.road)});
@@ -121,8 +120,8 @@ function shown(location:Location,w:Wait):boolean{
 
 /** The roads on to a roundabout that a scenario waits at the give way line of, where none is drawn: the road's last piece is a few
  * metres long, or the map ends it short of a mini-roundabout it does not say it joins. */
-export function unlinedEntries(location:Location,routes:readonly DecisionRoute[]):Array<{road:string;atEnd:boolean}&({to:string}|{mini:Location['junctions'][number]})>{
-  const rings=roundaboutRings(location),mouths=junctionMouths(location),out:ReturnType<typeof unlinedEntries>=[];
+export function unlinedEntries(location:Location,routes:readonly DecisionRoute[],mouths=junctionMouths(location)):Array<{road:string;atEnd:boolean}&({to:string}|{mini:Location['junctions'][number]})>{
+  const rings=roundaboutRings(location),out:ReturnType<typeof unlinedEntries>=[];
   for(const route of routes)for(const c of route.challenges){
     const stop=Object.values(c.place).find(p=>p.pause.kind==='stop'&&AT_LINE.test(p.state))?.pause.at;
     if(!stop||c.lights)continue;
@@ -131,7 +130,7 @@ export function unlinedEntries(location:Location,routes:readonly DecisionRoute[]
       const c0=road.centreline,n=atEnd?c0.at(-1)!:c0[0]!,back=atEnd?c0[0]!:c0.at(-1)!,way=far(stop,n);
       // (The car is on it, or comes to it.)
       if(way>AHEAD||far(back,stop)>4&&!(nearRoad(road,stop.x,stop.z,roadHalfWidth(road)+1)&&sampleRoad(road,stop.x,stop.z).distance<=roadHalfWidth(road)+1))continue;
-      const mini=location.junctions.find(j=>j.radius&&far(j.position,n)<=j.radius),ring=rings.find(g=>!g.roads.has(road)&&far(g.position,n)<g.reach+4);
+      const mini=location.junctions.find(j=>j.radius&&far(j.position,n)<=j.radius),ring=rings.find(g=>!g.roads.has(road)&&meetsRing(g,n));
       if(!mini&&!ring||best&&best.way<=way)continue;
       const on=ring&&[...ring.roads].sort((a,b)=>sampleRoad(a,n.x,n.z).distance-sampleRoad(b,n.x,n.z).distance)[0]!;
       best={way,entry:{road:road.id,atEnd,...(mini?{mini}:{to:on!.id})}};
@@ -152,18 +151,21 @@ export function unlinedEntries(location:Location,routes:readonly DecisionRoute[]
  */
 export function giveWayWhereWaited(location:Location,routes:readonly DecisionRoute[]):void{
   // (A road that goes past the junction is cut there: its two sides are then ends like the others.)
+  // (The lines are worked out again only after a cut: they take a while on a big map.)
+  let mouths=junctionMouths(location),wrong=wrongLines(location,waitsOf(location,routes),mouths);
   for(let n=0;n<20;n++){
-    const w=wrongLines(location,waitsOf(location,routes)).find(w=>w.missing&&w.own.through&&shown(location,w)),road=w&&location.roads.find(r=>r.id===w.own.road);
+    const w=wrong.find(w=>w.missing&&w.own.through&&shown(location,w)),road=w&&location.roads.find(r=>r.id===w.own.road);
     if(!w||!road)break;
     const s=sampleRoad(road,w.at.x,w.at.z).along,parts=cutRoad(location,road,[[0,s],[s,lengthOf(road)]]);
     parts[0]!.centreline=[...parts[0]!.centreline.slice(0,-1),{...w.at}];parts[1]!.centreline=[{...w.at},...parts[1]!.centreline.slice(1)];
+    mouths=junctionMouths(location);wrong=wrongLines(location,waitsOf(location,routes),mouths);
   }
   const lines=new Map<string,NonNullable<Location['giveWay']>[number]>(),put=(a:RoadEnd,to:string[])=>{const k=`${a.road}|${a.atEnd}`;if(!lines.has(k))lines.set(k,{road:a.road,atEnd:a.atEnd,to})};
-  for(const w of wrongLines(location,waitsOf(location,routes))){
+  for(const w of wrong){
     // (And the road that goes on across: a crossroads. `to` counts only where the map settles nothing, as for the first.)
     if(w.missing&&shown(location,w))for(const e of [w.own,...w.across?[w.across]:[]])put(e,[...new Set(w.main.map(m=>m.road))]);
     for(const m of w.main)if(!m.through&&w.onMain.includes(mouthId(m)))put(m,[]);
   }
-  for(const e of unlinedEntries(location,routes))if('mini' in e)e.mini.entries=[...e.mini.entries,e.road];else put(e,[e.to]);
+  for(const e of unlinedEntries(location,routes,mouths))if('mini' in e)e.mini.entries=[...e.mini.entries,e.road];else put(e,[e.to]);
   if(lines.size)location.giveWay=[...lines.values()];
 }

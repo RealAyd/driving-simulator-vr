@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {ABERYSTWYTH_RIGHT_CAR,CYCLIST,GER_Y_MEINI_PEDESTRIAN,NORTH_CROSSING_2_PEDESTRIAN,NORTH_CROSSING_PEDESTRIAN,PONT_Y_CLEIFION_ROUNDABOUT_CAR} from './cardiganRoute1Paths';
 
 /**
- * Cardigan: Aberystwyth Road and North Road: eight challenges on a loop from the test centre: turning right on to Aberystwyth Road, the lights on Aberystwyth Road, a roundabout on A487, pulling up and moving off on Pont-y-Cleifion, a signal crossing on North Road, left into Ger-y-Meini with someone crossing and a signal crossing on North Road. Chosen from the map and the published evidence (content/packs/cardigan/ROUTES.md). Scene cardigan-route-1
+ * Cardigan: Aberystwyth Road and North Road: eight challenges on a loop from the test centre: turning right on to Aberystwyth Road, the lights on Aberystwyth Road, a roundabout on the A487, pulling up and moving off on Pont-y-Cleifion, a signal crossing on North Road, left into Ger-y-Meini with someone crossing and a signal crossing on North Road. Chosen from the map and the published evidence (content/packs/cardigan/ROUTES.md). Scene cardigan-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -49,7 +49,7 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Cardigan: Aberystwyth Road and North Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:13.4,z:-6.8,headingDeg:148},
   through:pts([[31,20],[140,0],[270,-62],[318,-88],[355,-109],[434,-154],[583,-241],[645,-344],[633,-387],[665,-403],[718,-432],[788,-469],[859,-488],[889,-485],[917,-479],[877,-370],[757,-221],[620,-58],[432,133],[188,257],[5,252],[-91,217],[-157,169],[-123,96],[-78,27],[-29,-13],[134,-106],[338,-215],[509,-318],[633,-387],[665,-403],[684,-427],[665,-403],[633,-387],[509,-318],[338,-215],[134,-106],[10,-12]]),
-  shifts:[{from:p(43.0,38.9),to:p(48.9,45.4),left:-0.7},{from:p(666.5,-306.8),to:p(667.1,-310.1),left:-0.5},{from:p(-162.2,192.3),to:p(-163.3,190.1),left:0.5},{from:p(-146.8,143.0),to:p(-139.9,126.4),left:0.5},{from:p(-1.3,-29.9),to:p(-0.9,-27.5),left:0},{from:p(167.7,259.8),to:p(142.8,262.2),left:0.5}],
+  shifts:[{from:p(905.0,-482.4),to:p(911.0,-481.9),left:-2.9},{from:p(43.0,38.9),to:p(48.9,45.4),left:-0.7},{from:p(666.5,-306.8),to:p(667.1,-310.1),left:-0.5},{from:p(-162.2,192.3),to:p(-163.3,190.1),left:0.5},{from:p(-146.8,143.0),to:p(-139.9,126.4),left:0.5},{from:p(-1.3,-29.9),to:p(-0.9,-27.5),left:0},{from:p(167.7,259.8),to:p(142.8,262.2),left:0.5}],
   actors:[
     {id:'aberystwyth-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ABERYSTWYTH_RIGHT_CAR)},
     {id:'pont-y-cleifion-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PONT_Y_CLEIFION_ROUNDABOUT_CAR)},
@@ -127,7 +127,7 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'a487-lights',
       turn:'right',
       title:'Traffic lights, right turn',
-      where:'Aberystwyth Road, right at the lights on to A487',
+      where:'Aberystwyth Road, right at the lights on to the A487',
       instruction:'At the lights, turn right, please.',
       instructAt:p(817.7,-485.4),
       starts:[],
@@ -193,7 +193,7 @@ export const CARDIGAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(282.1,257.7),
       quiet:[{x:324,z:262,radius:20},{x:342,z:227,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(348.6,219.4)},frame:{yaw:0,pitch:22},state:'On A487, the roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(348.6,219.4)},frame:{yaw:0,pitch:22},state:'On the A487, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(336.3,243.9)},when:{actor:'pont-y-cleifion-roundabout-car',at:p(311.5,252.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(336.3,243.9)},when:{actor:'pont-y-cleifion-roundabout-car',at:p(344.2,264.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },

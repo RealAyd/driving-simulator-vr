@@ -2,8 +2,12 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
 import {CAR_MODELS,parkedSize} from '../../src/assets/carSpecs';
+import {frontGardens} from '../../src/world/frontGardens';
+import type {StreetLayout} from '../../src/world/streetscape';
 import {homeUnits} from '../../src/world/houseModels';
 import {surfaceAt} from '../../src/world/roadGeometry';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import {loadScene} from './decisionDrive';
 
 /** What stands between a mapped home and the pavement (frontGardens.ts). */
 describe('front gardens of mapped homes',()=>{
@@ -38,7 +42,26 @@ describe('front gardens of mapped homes',()=>{
     expect(kerbFootprints(out).some(k=>k.z<-5)).toBe(false);
   });
 
+  it('lays no path or drive over a side road (Chadderton 1, Mainway East: slabs across the give way triangle)',()=>{
+    const l=place(12),town=layoutTownscape(l)!.town!,out={pads:[],strips:[],colliders:[],cars:[]} as unknown as StreetLayout;
+    const fronts=town.buildings.flatMap(b=>b.walls.filter(w=>w.out.z>.9).map(wall=>({building:b,wall,road:l.roads[0]!})));
+    l.roads.push({...l.roads[0]!,id:'side',name:'Side Road',centreline:[{x:-100,z:-12},{x:0,z:-12}],pavementWidth:0} as (typeof l.roads)[number]);
+    frontGardens(l,fronts,out,()=>false,()=>false);
+    const over=out.pads.filter(({corners:[a,b,c,d]})=>[[a,d],[b,c]].some(([p,q])=>[.1,.3,.5,.7,.9].some(t=>surfaceAt(l,p!.x+(q!.x-p!.x)*t,p!.z+(q!.z-p!.z)*t)?.kind==='carriageway')));
+    expect(out.pads.length).toBeGreaterThan(0);expect(over).toEqual([]);
+  });
+
   it('leaves out a garden with no room for one, and one too deep to be one',()=>{
     for(const gap of [.4,40])expect(layoutTownscape(place(gap))!.pads.filter(p=>p.kind==='path')).toEqual([]);
   });
+
+  // Elgin 1, the Haugh Road mini-roundabout: the paths of the houses on the corner ran on across the road under the learner's car.
+  it('ends a path at the first road or pavement it comes to',async()=>{
+    const {place:l}=await loadScene(ALL_ROUTES.find(r=>r.id==='elgin-1')!);
+    const on=layoutTownscape(l)!.pads.filter(p=>p.kind==='path').filter(p=>{
+      const [a,b,c,d]=p.corners,mid=(k:number)=>({x:((a.x+b.x)*(1-k)+(c.x+d.x)*k)/2,z:((a.z+b.z)*(1-k)+(c.z+d.z)*k)/2});
+      return [.1,.3,.5,.7].some(k=>surfaceAt(l,mid(k).x,mid(k).z)?.kind==='carriageway');
+    });
+    expect(on.map(p=>`${p.corners[0].x.toFixed(0)},${p.corners[0].z.toFixed(0)}`)).toEqual([]);
+  },60_000);
 });

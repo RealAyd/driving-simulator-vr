@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   'bell-bridge-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',when:{actor:'bell-pedestrian',at:p(-42.6,403.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Bell Bridge Road at 30 mph. The crossing\'s lights are red.'}},
+    state:'On Bell Bridge Road. The crossing\'s lights are red.'}},
   // (At the line: the slip's end, where the traffic leaving the roundabout is in view.)
   'pyrcroft-slip':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-44.5,103.9)},when:{actor:'pyrcroft-car',at:p(-29.6,111.2)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the slip, by Pyrcroft Road.'}},
@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'guildford-street-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(444.6,-241.1)},when:{actor:'london-car',at:p(468.9,-225.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting to turn right into Guildford Street.'}},
   'abbots-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(117.7,149.2)},lights:'red',when:{actor:'abbots-pedestrian',at:p(107.8,180.2)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
-    state:'On Abbots Way at 20 mph, the Pyrcroft Road lights ahead. They are red.'}},
+    state:'On Abbots Way, the Pyrcroft Road lights ahead. They are red.'}},
   'knoll-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-62.9,448.8)},when:{actor:'knoll-car',at:p(-81.3,449.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of The Knoll roundabout.'}}
 };
@@ -94,7 +94,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-40,z:406,radius:22},{x:-52,z:426,radius:12},{x:-39,z:385,radius:14},
         {x:-20,z:705,radius:25},{x:-50,z:688,radius:30},{x:-68,z:640,radius:30},{x:-78,z:580,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Bell Bridge Road at 30 mph, the crossing lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(-53.3,428.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Bell Bridge Road, the crossing lights ahead.'},
         line:{pause:{kind:'stop',at:p(-44.7,416.7)},lights:'red',when:{actor:'bell-pedestrian',at:p(-42.6,403.9)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-44.7,416.7)},when:{actor:'bell-pedestrian',at:p(-36.5,407.4)},frame:{yaw:0,pitch:30},
@@ -227,7 +227,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Chilsey Green Road behind it.
       quiet:[{x:-224,z:-102,radius:34},{x:-200,z:-62,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-213.7,-84)},frame:{yaw:-15,pitch:28},state:'On Chilsey Green Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-213.7,-84)},frame:{yaw:-15,pitch:28},state:'On Chilsey Green Road.'},
         stopped:{pause:{kind:'stop',at:p(-224.2,-102)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -476,7 +476,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:105,z:178,radius:14},{x:115,z:200,radius:16},{x:145,z:207,radius:16},{x:120,z:155,radius:12},
         {x:147,z:256,radius:35},{x:125,z:302,radius:35},{x:99,z:344,radius:35},{x:63,z:377,radius:35},{x:20,z:404,radius:35},{x:-8,z:415,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(117.7,149.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Abbots Way at 20 mph, the Pyrcroft Road lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(117.7,149.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Abbots Way, the Pyrcroft Road lights ahead.'},
         line:{pause:{kind:'stop',at:p(108.5,170.7)},lights:'red',when:{actor:'abbots-pedestrian',at:p(107.8,180.2)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(108.5,170.7)},when:{actor:'abbots-pedestrian',at:p(100.9,177.3)},frame:{yaw:-10,pitch:30},

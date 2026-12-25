@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'quay-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(622.3,-653.4)},frame:{yaw:-45,pitch:20},
     state:'At the end of Saint John\'s Avenue, at the edge of Quay Road.'}},
-  'quay-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(757.4,-525.9)},lights:'red',when:{actor:'quay-road-crossing-pedestrian',at:p(795.9,-506.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'quay-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(757.4,-525.9)},lights:'red',when:{actor:'quay-road-crossing-pedestrian',at:p(794.1,-503.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Quay Road, the crossing just ahead.'}},
   'hilderthorpe-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(625.5,-232.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Station Road. They are red.'}},
@@ -133,7 +133,7 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(411.5,-650.7),
       quiet:[{x:299,z:-542,radius:40},{x:300,z:-630,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(300.4,-535.0)},frame:{yaw:-15,pitch:28},state:'On Saint John\'s Avenue.'},
+        approach:{pause:{kind:'moving',at:p(298.7,-534.7)},frame:{yaw:-15,pitch:28},state:'On Saint John\'s Avenue.'},
         stopped:{pause:{kind:'stop',at:p(295.3,-559.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -428,7 +428,7 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(154.0,-195.3),
       quiet:[{x:299,z:-220,radius:26},{x:166,z:-228,radius:16},{x:157,z:-205,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(355.2,-198.1)},when:{actor:'bessingby-pedestrian',at:p(297.1,-214.4)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(355.2,-198.1)},when:{actor:'bessingby-pedestrian',at:p(298.8,-218.9)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Bessingby Road.'},
         held:{pause:{kind:'stop',at:p(317.9,-212.7)},when:{actor:'bessingby-pedestrian',at:p(301.5,-225.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

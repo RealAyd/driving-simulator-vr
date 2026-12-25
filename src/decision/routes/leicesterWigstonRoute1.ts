@@ -63,6 +63,7 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     [-800,330],[-4,628],[249,655],[835,548],[960,545],[930,460],[789,78],[615,105],[557,115],[553,84],[607,74]]),
   // (No pull-in to the kerb for the stop on Little Glen Road: the route drives it both ways, and a stop shifted towards the
   // kerb could be placed on the other pass, the known engine limit. The car stops in its lane.)
+  shifts:[{from:p(483.2,518.2),to:p(468.4,525.1),left:.4},{from:p(-907.2,606.6),to:p(-911.4,630.2),left:-3.4}],
   actors:[
     {id:'tigers-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TIGERS_CAR)},
     // On the signal crossing over St Thomas Road, from the pavement on the car's left across to the far one.
@@ -154,7 +155,7 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // The crossing, the approach to it, and St Thomas Road past it.
       quiet:[{x:836,z:545,radius:16},{x:865,z:548,radius:18},{x:810,z:543,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(870.2,548.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(870.2,548.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(843.2,546.6)},lights:'red',when:{actor:'thomas-pedestrian',at:p(835.3,544.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(843.2,546.6)},lights:'red',when:{actor:'thomas-pedestrian',at:p(834.8,539.6)},frame:{yaw:0,pitch:30},
@@ -335,7 +336,7 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // car go; and the end of Little Glen Road on Leicester Road.
       quiet:[{x:-868,z:305,radius:22},{x:-4,z:628,radius:14},{x:10,z:598,radius:24},{x:-38,z:606,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(28.9,652.6)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(28.9,652.6)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(4.7,636.8)},when:{actor:'westminster-car',at:p(2.6,621.6)},frame:{yaw:-40,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(4.7,636.8)},when:{actor:'westminster-car',at:p(-29.6,612.9)},frame:{yaw:-5,pitch:36},
@@ -472,7 +473,7 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // Road.
       quiet:[{x:-870,z:312,radius:16},{x:-862,z:280,radius:24},{x:-878,z:350,radius:20},{x:-850,z:309,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-879.8,355.4)},frame:{yaw:0,pitch:20},state:'On Leicester Road at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-879.8,355.4)},frame:{yaw:0,pitch:20},state:'On Leicester Road.'},
         centre:{pause:{kind:'stop',at:p(-873.4,320.6)},when:{actor:'oncoming-car',at:p(-864.6,289.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Little Glen Road.'},
         clear:{pause:{kind:'stop',at:p(-873.4,320.6)},when:{actor:'oncoming-car',at:p(-877,359.2)},frame:{yaw:-40,pitch:32},

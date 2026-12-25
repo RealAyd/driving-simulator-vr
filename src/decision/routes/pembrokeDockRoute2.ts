@@ -226,7 +226,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       quietUntil:p(159.68,59.08),
       quiet:[{x:-78,z:203,radius:26},{x:-100,z:220,radius:20},{x:115,z:55,radius:24},{x:150,z:69,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-101.46,220.49)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-101.46,220.49)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-87.8,209.2)},lights:'red',when:{actor:'western-pedestrian',at:p(-78.3,203.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-87.8,209.2)},when:{actor:'western-pedestrian',at:p(-74.2,207.6)},frame:{yaw:0,pitch:30},
@@ -246,7 +246,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       // The mini-roundabout, Essex Road to the right, where the green car comes from; it goes round in front of the car and off to its right.
       quiet:[{x:264,z:-133,radius:16},{x:295,z:-150,radius:26},{x:320,z:-190,radius:26},{x:255,z:-105,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(252.82,-102.98)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(252.82,-102.98)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(260.76,-122)},when:{actor:'essex-car',at:p(287.5,-139.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(260.76,-122)},when:{actor:'essex-car',at:p(259.4,-146)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -265,7 +265,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       // Road, where the car leaves.
       quiet:[{x:682,z:-494,radius:14},{x:709,z:-501,radius:32},{x:712,z:-440,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(651.65,-502.15)},frame:{yaw:0,pitch:22},state:'Approaching the Pembroke Ferry roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(651.65,-502.15)},frame:{yaw:0,pitch:22},state:'Approaching the Pembroke Ferry roundabout.'},
         line:{pause:{kind:'stop',at:p(679.48,-494.09)},when:{actor:'ferry-car',at:p(708,-478.2)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(679.48,-494.09)},when:{actor:'ferry-car',at:p(693.6,-523.4)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
@@ -283,7 +283,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       selfCancel:false,
       quiet:[{x:746,z:-313,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(739.6,-338.6)},frame:{yaw:15,pitch:28},state:'On Waterloo Road at 40 mph, a car behind.'},
+        approach:{pause:{kind:'moving',at:p(739.6,-338.6)},frame:{yaw:15,pitch:28},state:'On Waterloo Road, a car behind.'},
         stopped:{pause:{kind:'stop',at:p(746,-313.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -391,7 +391,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(501.03,220.24),
       quiet:[{x:540,z:227,radius:26},{x:570,z:236,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(585.74,240.56)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(585.74,240.56)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(560.2,233.2)},lights:'red',when:{actor:'london-pedestrian',at:p(538,226)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(560.2,233.2)},when:{actor:'london-pedestrian',at:p(539.6,220.2)},frame:{yaw:0,pitch:30},
@@ -411,7 +411,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       // The mini-roundabout, Admiralty Way to the right, where the blue car comes from, and Melville Terrace, where it goes.
       quiet:[{x:-800,z:326,radius:16},{x:-790,z:285,radius:28},{x:-808,z:360,radius:22},{x:-840,z:314,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-759.27,337.55)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-759.27,337.55)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-789.4,329.7)},when:{actor:'admiralty-car',at:p(-794.1,309)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-789.4,329.7)},when:{actor:'admiralty-car',at:p(-807.5,358.5)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },

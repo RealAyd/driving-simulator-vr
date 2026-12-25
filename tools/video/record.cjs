@@ -1,10 +1,10 @@
 // Films the Simulator, smooth however slowly this machine draws it. How it works, and the clips' settings: README.md.
 //   NODE_PATH=$(npm root -g) node tools/video/record.cjs <out folder> [--only=name,name] [--base=http://localhost:4173]
-//     [--clips=clips.json] [--size=1280x720] [--scan=6] [--look] [--keep] [--cut]
+//     [--clips=clips.json] [--size=1280x720] [--scan=6] [--look] [--keep] [--cut] [--sound]
 const {chromium}=require('playwright');const {spawnSync}=require('child_process');
 const {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync}=require('fs');const {join}=require('path');
 const [,,out,...rest]=process.argv,o=Object.fromEntries(rest.map(a=>{const [k,...v]=a.replace(/^--/,'').split('=');return [k,v.join('=')||true]}));
-if(!out){console.log('record.cjs <out folder> [--only=name] [--base=url] [--size=1920x1080] [--scan=6] [--look] [--keep] [--cut]');process.exit(2)}
+if(!out){console.log('record.cjs <out folder> [--only=name] [--base=url] [--size=1920x1080] [--scan=6] [--look] [--keep] [--cut] [--sound]');process.exit(2)}
 const all=JSON.parse(readFileSync(o.clips??join(__dirname,'clips.json'),'utf8'));
 const clips=all.clips.filter(c=>!o.only||String(o.only).split(',').includes(c.name)).map(c=>({...all.every,...c}));
 // (A frame is a hair over 1/30 s, so the app's 1/60 s steps always come out as two of them, never one or three.)
@@ -27,10 +27,12 @@ async function screens(page,cdp,c,{run,until,drawing,view,scale,size}){
   const step=(sound=true,ms=FRAME)=>run(async([ms,sound])=>{await window.__clock.step(ms);if(sound)await window.__filmSound.step(ms)},[ms,sound]);
   /** One frame of the steps; those left out are gone through without drawing or sound until the next that is filmed. */
   const next=async what=>{
-    let skipped=0;
+    let skipped=0,told=Date.now();
     for(let end=Date.now()+150000;;skipped++){
-      const now=await run(()=>window.__hand.frame());
+      // (Gone through quickly, thirty steps to a call.)
+      const now=await run(async()=>{let r=window.__hand.frame();for(let i=0;i<30&&r==='fast'&&!window.__clock.drawing;i++){await window.__clock.step(100);r=window.__hand.frame()}return r});
       if(now!=='skip'&&now!=='fast'){if(skipped){await drawing(true);for(let i=0;i<2;i++)await step(false)}return now}
+      if(Date.now()-told>10000&&(told=Date.now()))say(c,what,JSON.stringify(await run(()=>{const d=window.__drivingPractice,q=d.decision();return [window.__hand.missing?.slice(0,50),d.session(),Math.round(d.simTime()),q?.state,q?.at?.challenge,q?.heldBy,+window.__filmSound.at.toFixed(1)]})));
       if(Date.now()>end)throw new Error(`waited too long for ${await run(()=>window.__hand.missing)} (${what})`);
       if(!skipped)await drawing(false);
       await step(false,now==='fast'?100:FRAME);if(now==='skip')await sleep(4);else end=Date.now()+150000;
@@ -45,6 +47,7 @@ async function screens(page,cdp,c,{run,until,drawing,view,scale,size}){
     if(o.look)await drawing(i%FPS===0||i%FPS>FPS-3);
     await next('filming');await step();
     if(o.look&&i%FPS)continue;
+    if(o.sound){log.push(await run(where));continue}
     const s=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:95,optimizeForSpeed:true,clip:{x:0,y:0,...view,scale}});
     writeFileSync(join(folder,`${String(i).padStart(5,'0')}.jpg`),Buffer.from(s.data,'base64'));
     if(!o.look&&i%60===59)say(c,`frame ${i+1} of ${N}: ${((Date.now()-began)/1000/(i+1)).toFixed(2)} s each`);
@@ -81,7 +84,8 @@ const bays=()=>Object.fromEntries(JSON.parse(readFileSync(join(__dirname,'../../
 const startDrill=async(c,run,step)=>{
   await run(([at,conditions])=>{const d=window.__drivingPractice;if(at)d.placeCar(...at);if(conditions&&d.conditions()!==conditions)d.setConditions(conditions)},[c.place,c.conditions]);
   for(let i=0;i<4;i++)await step();
-  await run(([act,settings,bays])=>{window.__driver.bays=bays;window.__driver.begin(act,settings)},[c.act??c.drill,c.drive??{},bays()]);
+  if(c.without)await run(ids=>{for(const id of ids)window.__drivingPractice.showActor(id,false)},c.without);
+  await run(([act,settings,bays,upright])=>{Object.assign(window.__driver,{bays,upright});window.__driver.begin(act,settings)},[c.act??c.drill,c.drive??{},bays(),(([w,h])=>+h>+w)(String(o.size??c.size).split('x'))]);
 };
 
 /** Where the car is and what is round it (the take's log). */
@@ -111,7 +115,8 @@ async function film(browser,c){
   // (Asked from here, not by the page's own timers: those stand still once time is held.)
   const until=async(what,f,a,seconds=400)=>{const end=Date.now()+seconds*1000;while(!await run(f,a)){if(Date.now()>end)throw new Error(`waited ${seconds} s for ${what}`);await sleep(200)}};
   const TAKE=c.takeSeconds??60,takes=o.scan?Number(o.scan===true?6:o.scan):(c.take??1)-1;
-  const soundFor=c.steps?240:takes*TAKE+(o.scan?15:(o.look?(c.lookFrom??0)+(c.look??c.seconds):(c.from??0)+c.seconds)+15);
+  // (A drill's run-up is as long as its driver takes: 90 s at most.)
+  const soundFor=c.steps?240:takes*TAKE+(c.drill?120:0)+(o.scan?15:(o.look?(c.lookFrom??0)+(c.look??c.seconds):(c.from??0)+c.seconds)+15);
   // (One script: the order of several is not promised. Chance is the same each time, so a clip taken again is the same drive.)
   await page.addInitScript({content:`${['pageClock.js','autopilot.js','filmSound.js','driver.js','hand.js'].map(f=>readFileSync(join(__dirname,f),'utf8')).join('\n')}
     window.__filmSound.seconds=${soundFor};
@@ -165,7 +170,7 @@ async function film(browser,c){
   };
   // (A drill's film starts at one of its driver's own marks, the same place however long it takes to get there.)
   const N=Math.round((o.look?c.look??c.seconds:c.seconds)*FPS),from=c.drill?0:o.look?c.lookFrom??0:c.from??0;
-  const folder=join(out,o.look?'looks':'takes',c.name);rmSync(folder,{recursive:true,force:true});mkdirSync(folder,{recursive:true});
+  const folder=join(out,o.look?'looks':'takes',c.name);if(!o.sound)rmSync(folder,{recursive:true,force:true});mkdirSync(folder,{recursive:true});
   let t=Date.now();
   if(c.drill){
     const reached=()=>run(m=>m in window.__driver.marks,c.from??'start');
@@ -186,6 +191,7 @@ async function film(browser,c){
   }
   const soundFrom=await run(()=>window.__filmSound.at),log=[],began=Date.now();
   let stepping=0;
+  if(o.sound)await drawing(false);
   // (A look: a tenth of a second at a time, and a picture a second. A drill's driver works frame by frame, as it will when
   // filmed: only the frames just before each picture are drawn.)
   const stride=o.look&&!c.drill?3:1;
@@ -193,6 +199,7 @@ async function film(browser,c){
     if(o.look&&c.drill)await drawing(i%FPS===0||i%FPS>FPS-3);
     t=Date.now();await move(stride>1?100:FRAME);stepping+=Date.now()-t;
     if(o.look&&i%FPS)continue;
+    if(o.sound){log.push(await run(where));continue}
     const s=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:95,optimizeForSpeed:true,clip:{x:0,y:0,...view,scale}});
     writeFileSync(join(folder,`${String(i).padStart(5,'0')}.jpg`),Buffer.from(s.data,'base64'));
     const at=await run(where);log.push(at);
@@ -201,7 +208,12 @@ async function film(browser,c){
   }
   const each=(Date.now()-began)/1000/N;
   const wav=o.look?null:await run(([a,b])=>window.__filmSound.wav(a,b),[soundFrom,soundFrom+N/FPS]);
-  if(wav)writeFileSync(join(folder,'sound.wav'),Buffer.from(wav,'base64'));
+  if(wav){
+    // (`--sound`: only if it is the drive the pictures were taken of.)
+    if(o.sound&&JSON.stringify(JSON.parse(readFileSync(join(folder,'take.json'),'utf8')).log)!==JSON.stringify(log))throw new Error('not the drive that was filmed: film it again');
+    writeFileSync(join(folder,'sound.wav'),Buffer.from(wav,'base64'));
+  }
+  if(o.sound){await page.context().close();return {folder,frames:N,each:0}}
   const said=await run(()=>window.__drivingPractice.voiceLog()),answered=await run(()=>window.__pilot.log);
   const drill=c.drill?await run(from=>{const d=window.__driver,at=d.marks[from]+.1;return {marks:Object.fromEntries(Object.entries(d.marks).map(([k,t])=>[k,+(t-at).toFixed(2)])),log:d.log}},c.from??'start'):undefined;
   if(drill)say(c,'driven',JSON.stringify(drill));
@@ -211,18 +223,19 @@ async function film(browser,c){
 }
 
 /** Where a cut starts (seconds into the film): a number, or a mark of the driver's with seconds before or after it ("back-1"). */
-const cutFrom=(from,take,most)=>{
+const cutFrom=(cut,take,most)=>{
+  const [from,moving]=[cut].flat();
   const [,mark,plus]=/^([a-z]+)([+-][\d.]+)?$/.exec(String(from))??[];
   const at=mark?take.drill.marks[mark]+Number(plus??0):+from;
-  return Math.round(Math.max(0,Math.min(most,at))*FPS)/FPS;
+  return [Math.round(Math.max(0,Math.min(most,at))*FPS)/FPS,moving];
 };
 
-/** A cut of a take, `from` seconds in: H.264, with the app's sound. */
-function cut(c,folder,seconds,from){
+/** A cut of a take, `from` seconds in: H.264, with the app's sound. A cut given as [from, seconds] keeps its last picture from there on. */
+function cut(c,folder,seconds,from,moving=seconds){
   const file=join(out,`${c.name}-${seconds}s.mp4`),wav=join(folder,'sound.wav'),sound=existsSync(wav)&&c.sound!==false;
-  const r=spawnSync(process.env.FFMPEG??'ffmpeg',['-y','-loglevel','error','-framerate',String(FPS),'-start_number',String(Math.round(from*FPS)),'-i',join(folder,'%05d.jpg'),
+  const r=spawnSync(process.env.FFMPEG??'ffmpeg',['-y','-loglevel','error','-framerate',String(FPS),'-start_number',String(Math.round(from*FPS)),'-t',String(moving),'-i',join(folder,'%05d.jpg'),
     ...(sound?['-ss',String(from),'-i',wav]:[]),'-t',String(seconds),
-    '-vf','scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','18',
+    '-vf',`${moving<seconds?'tpad=stop=-1:stop_mode=clone,':''}scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p`,'-c:v','libx264','-preset','slow','-crf','22','-maxrate','6M','-bufsize','6M',
     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',
     ...(sound?['-c:a','aac','-b:a','192k','-af',`afade=t=in:d=0.15,afade=t=out:st=${seconds-.3}:d=0.3`]:[]),'-movflags','+faststart',file],{encoding:'utf8'});
   if(r.status!==0)throw new Error(`ffmpeg: ${String(r.stderr??r.error).slice(0,400)}`);
@@ -234,13 +247,13 @@ function cut(c,folder,seconds,from){
   let bad=0;
   for(const c of clips){
     // (Cut again from the frames kept: nothing filmed.)
-    if(o.cut){for(const [seconds,from] of Object.entries(c.cuts)){const folder=join(out,'takes',c.name),take=JSON.parse(readFileSync(join(folder,'take.json'),'utf8'));say(c,'made',cut(c,folder,+seconds,cutFrom(from,take,c.seconds-seconds)))}continue}
+    if(o.cut){for(const [seconds,from] of Object.entries(c.cuts)){const folder=join(out,'takes',c.name),take=JSON.parse(readFileSync(join(folder,'take.json'),'utf8'));say(c,'made',cut(c,folder,+seconds,...cutFrom(from,take,c.seconds-seconds)))}continue}
     // (A browser each: a place's memory is all given back.)
     const browser=await chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--hide-scrollbars','--mute-audio']});
     try{
       const take=await film(browser,c),whole=take.frames/FPS;
-      if(take.folder&&!o.look)for(const [seconds,from] of Object.entries(c.cuts??{[Math.floor(whole)]:0}))if(+seconds<=whole+.01)say(c,'made',cut(c,take.folder,+seconds,cutFrom(from,JSON.parse(readFileSync(join(take.folder,'take.json'),'utf8')),whole-seconds)));
-      if(take.folder&&!o.look&&!o.keep)rmSync(take.folder,{recursive:true,force:true});
+      if(take.folder&&!o.look)for(const [seconds,from] of Object.entries(c.cuts??{[Math.floor(whole)]:0}))if(+seconds<=whole+.01)say(c,'made',cut(c,take.folder,+seconds,...cutFrom(from,JSON.parse(readFileSync(join(take.folder,'take.json'),'utf8')),whole-seconds)));
+      if(take.folder&&!o.look&&!o.keep&&!o.sound)rmSync(take.folder,{recursive:true,force:true});
       say(c,`done: ${take.frames} frames, ${take.each.toFixed(2)} s each`);
     }catch(e){bad=1;say(c,'FAILED',e.message.slice(0,400))}
     await browser.close().catch(()=>{});

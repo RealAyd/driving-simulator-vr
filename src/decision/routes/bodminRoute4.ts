@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'lostwithiel-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(601.8,408.6)},when:{actor:'lost-car',at:p(587.8,393.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Normandy Way.'}},
   // (Slowed for the turn: the pedestrian, not the map, sets the moment.)
-  'fore-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(197.3,-509.1)},when:{actor:'fore-pedestrian',at:p(199.5,-522.2)},frame:{yaw:-20,pitch:40,shift:-4},
+  'fore-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(197.3,-509.1)},when:{actor:'fore-pedestrian',at:p(198.5,-521.2)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'Slowed to turn left into Fore Street.'}},
   'westheath-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-976.2,-394.4)},lights:'red',when:{actor:'westheath-pedestrian',at:p(-1005.8,-373.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Westheath Avenue. The lights are red.'}},
@@ -66,7 +66,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'lost-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(LOST_CAR)},
     // Across the mouth of Fore Street, from the far side towards the car.
-    {id:'fore-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[201.5,-524.5],[197.5,-520],[193.5,-515.5]])},
+    {id:'fore-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[199.3,-522.1],[197.5,-520],[193.5,-515.5]])},
     // Behind the car along Higher Bore Street, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // Across Westheath Avenue on the crossing, from the far kerb into the car's lane.
@@ -144,7 +144,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (And Normandy Way at the end of Omaha Road: in traffic, a car squeezed past the car there.)
       quiet:[{x:596,z:409,radius:20},{x:580,z:380,radius:22},{x:612,z:435,radius:22},{x:765,z:418,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(627,417.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Normandy Way at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(627,417.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Normandy Way.'},
         line:{pause:{kind:'stop',at:p(601.8,408.6)},when:{actor:'lost-car',at:p(587.8,393.5)},frame:{yaw:-70,pitch:26},state:'At the end of Normandy Way.'},
         clear:{pause:{kind:'stop',at:p(601.8,408.6)},when:{actor:'lost-car',at:p(614,437.9)},frame:{yaw:-20,pitch:26},state:'Still at the end of Normandy Way.'}
       },
@@ -210,7 +210,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mouth of Fore Street, and Turf Street at it.
       quiet:[{x:198,z:-518,radius:16},{x:190,z:-498,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(186.5,-492.7)},frame:{yaw:0,pitch:22},state:'On Turf Street at 30 mph, Fore Street ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(186.5,-492.7)},frame:{yaw:0,pitch:22},state:'On Turf Street, Fore Street ahead on the left.'},
         line:{pause:{kind:'stop',at:p(197.3,-509.1)},when:{actor:'fore-pedestrian',at:p(199.5,-522.2)},panel:'right',frame:{yaw:-20,pitch:34,shift:-3},state:'Slowed to turn into Fore Street.'},
         clear:{pause:{kind:'stop',at:p(197.3,-509.1)},when:{actor:'fore-pedestrian',at:p(193.5,-515.5)},panel:'right',frame:{yaw:-30,pitch:34,shift:-3},state:'Still waiting to turn in.'}
       },
@@ -275,7 +275,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:-561,z:-602,radius:34},{x:-531,z:-604,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-531.2,-603.8)},frame:{yaw:-15,pitch:28},state:'On Higher Bore Street at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-531.2,-603.8)},frame:{yaw:-15,pitch:28},state:'On Higher Bore Street.'},
         stopped:{pause:{kind:'stop',at:p(-561.2,-602)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -388,7 +388,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-1125,z:-150,radius:30},{x:-1104,z:-62,radius:30},{x:-1060,z:-20,radius:30},{x:-1010,z:5,radius:26}],
       quietUntil:p(-1008.6,-0.6),
       place:{
-        approach:{pause:{kind:'moving',at:p(-976.2,-394.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-976.2,-394.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-997.6,-375.4)},lights:'red',when:{actor:'westheath-pedestrian',at:p(-1005.8,-373.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-997.6,-375.4)},lights:'red',when:{actor:'westheath-pedestrian',at:p(-1000.8,-368)},frame:{yaw:0,pitch:30},
@@ -461,7 +461,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:357,z:218,radius:26}],
       quietUntil:p(348.3,180.6),
       place:{
-        approach:{pause:{kind:'moving',at:p(-977.1,-112.9)},frame:{yaw:0,pitch:20},state:'On St Mary\'s Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-977.1,-112.9)},frame:{yaw:0,pitch:20},state:'On St Mary\'s Road.'},
         centre:{pause:{kind:'stop',at:p(-971.2,-136)},when:{actor:'oncoming-car',at:p(-958.7,-175.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Rock Lane.'},
         clear:{pause:{kind:'stop',at:p(-971.2,-136)},when:{actor:'oncoming-car',at:p(-973.9,-112.4)},frame:{yaw:40,pitch:32},
