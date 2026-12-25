@@ -163,7 +163,7 @@ export async function marker(){
         else if(hid)mark('subject-hidden',id,`${name(u)}, ${Math.round(u.away)} m off, is behind ${hid}`);
         else if(px<12)mark('subject-small',id,`${name(u)} is ${px} pixels high, ${Math.round(u.away)} m off`);
       }
-      return {route:id,scenario:s.challenge,title:challenge?.title,stage:s.stage,said:challenge?.instruction,state:set?.state,safe:stage?.safe,answer:stage?.explain,model:s.model,
+      return {route:id,scenario:s.challenge,title:challenge?.title,stage:s.stage,said:challenge?.still??challenge?.instruction,state:set?.state,safe:stage?.safe,answer:stage?.explain,model:s.model,
         panelTop:Math.round(s.panelTop),panel:s.panel,file:s.file,simTime:r1(s.time),car:{x:r2(car.x),z:r2(car.z),headingDeg:r1((car.heading/RAD%360+360)%360),mph:r1(s.car.speed*2.237),signal:s.car.indicator,on:surface(car),middle:own.middle??null,kerb:own.kerb??0,hatching:own.hatching??0,toLine:line_?.to??null},
         lights:s.lights,subject:seen,users:rows,marks};
     };

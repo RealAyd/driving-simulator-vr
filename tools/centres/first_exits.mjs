@@ -2,18 +2,22 @@
 // it): there a left signal on the approach misleads nobody, so it is no fault (src/decision/ownerRules.ts). Writes
 // src/decision/firstExits.ts; run again after adding or moving a roundabout.
 //
-//   node tools/centres/first_exits.mjs [--show]
+//   node tools/centres/first_exits.mjs [--show] [--only <route ids>]
+//
+// --only: shows those routes' alone, with FIRST where nothing leaves on the left before the car's way out; writes nothing.
 import fs from 'node:fs';
 import {engine,cumOf,project,dist} from './draft/lib.mjs';
 const E=await engine();
-const {AUTHORED_ROUTES}=await E.L('/src/decision/routes/index.ts'),{joinsJunction}=await E.L('/src/world/miniRoundabout.ts'),{ringLanes}=await E.L('/src/world/roundaboutLanes.ts');
+const only=process.argv.includes('--only')?process.argv[process.argv.indexOf('--only')+1].split(','):null,routes=(await E.L('/src/decision/routes/index.ts')).asAuthored().filter(r=>!only||only.includes(r.id)),{joinsJunction}=await E.L('/src/world/miniRoundabout.ts'),{ringLanes}=await E.L('/src/world/roundaboutLanes.ts');
 const {isLeftFault}=await E.L('/src/decision/ownerRules.ts');
-const SHOW=process.argv.includes('--show'),found=[],odd=[];
+const SHOW=process.argv.includes('--show')||!!only,found=[],odd=[];
 let asked=0;
+/** A set written as data has the marking for a first way out already. */
+const marked=q=>q.id==='signal-left'&&q.fault.level==='feedback';
 const turn=d=>((d%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
-for(const r of AUTHORED_ROUTES){
+for(const r of routes){
   // (The words name a later exit: there is one before it.)
-  const ask=r.challenges.filter(c=>!c.turn&&/roundabout/i.test(c.instruction)&&!/\b(second|third|fourth|fifth|sixth) exit/i.test(c.instruction)&&c.stages.some(s=>s.rules.some(isLeftFault)));
+  const ask=r.challenges.filter(c=>!c.turn&&/roundabout/i.test(c.instruction)&&!/\b(second|third|fourth|fifth|sixth) exit/i.test(c.instruction)&&c.stages.some(s=>s.rules.some(q=>isLeftFault(q)||marked(q))));
   if(!ask.length)continue;
   const place=E.loadRoads(r),view=E.drivingView(place),path=E.decisionPath(place,r,[]);
   if(!path){odd.push(`${r.id}: no way planned`);continue}
@@ -39,7 +43,7 @@ for(const r of AUTHORED_ROUTES){
     // (The car's own way out: the road joined nearest to where it leaves.)
     const own=ways.reduce((b,w)=>!b||Math.abs(w.at-out)<Math.abs(b.at-out)?w:b,null),before=own?ways.filter(w=>w.at<own.at-.1):[];
     if(!before.length)found.push(`${r.id}/${c.id}`);
-    if(SHOW)console.log(`${r.id}/${c.id}\t${before.length?'':'FIRST'}\tout ${Math.round(out*57.3)}\t${ringLanes(j)?'ring':'mini'}\t${ways.map(w=>`${w.name}@${Math.round(w.at*57.3)}`).join(', ')}\t${c.instruction}`);
+    if(SHOW)console.log(`${r.id}/${c.id}\t${before.length?'':'FIRST'}\t${c.stages.some(s=>s.rules.some(marked))?'marked first':''}\tout ${Math.round(out*57.3)}\t${ringLanes(j)?'ring':'mini'}\t${ways.map(w=>`${w.name}@${Math.round(w.at*57.3)}`).join(', ')}\t${c.instruction}`);
   }
 }
 found.sort();

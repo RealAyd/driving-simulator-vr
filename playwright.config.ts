@@ -6,6 +6,8 @@ const executablePath=process.env.PW_CHROMIUM;
 
 export default defineConfig({
   testDir:'tests/browser',
+  // One at a time: the tests share the accounts service's port, and drawing without a graphics card takes every core.
+  workers:1,
   timeout:90_000,
   use:{
     baseURL:'http://localhost:4173/',
