@@ -5,7 +5,8 @@ import {bayLines,baysOf} from './carParks';
 import {CellStream,type StreamRange} from './cellStream';
 import type {Sea} from './sea';
 import {mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {triangulate,type RGB} from './streetscapeMesh';
+import {triangulate} from './polygons';
+import type {RGB} from './streetscapeMesh';
 import {waterMaterial} from './water';
 
 /**

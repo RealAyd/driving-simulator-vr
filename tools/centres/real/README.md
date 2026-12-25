@@ -17,6 +17,11 @@ In this order. Each of 2 to 5 works on the file as the one before it made it, an
 `location.buildings` (and takes out trees that would stand in one); step 4 `areas` and `items`; step 5 `trees`, `woods` and
 `boundaries`. Steps 2, 4 and 5 take 2 to 20 seconds a place: run three parts of the list at once.
 
+What a building is (a church, a chimney, a castle's tower) the area builder reads from the map's tags by itself. For places
+made before it did, `landmarks.py` lists them by id in `content/landmarks.json`, and the app puts them right as a place opens
+(`src/world/rightBuildings.ts`, which also takes out doubles, lowers houses a slip made into towers, and lays a petrol
+station's forecourt). Run it again only after adding old files.
+
 ## Where it comes from
 
 - [Overture Maps](https://overturemaps.org), release 2026-12-16.0. Its buildings join OpenStreetMap (© OpenStreetMap

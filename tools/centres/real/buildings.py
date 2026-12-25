@@ -35,10 +35,12 @@ OFFICE_LAND = {'commercial'}
 PUBLIC_LAND = {'school', 'college', 'university', 'kindergarten', 'education', 'schoolyard', 'hospital', 'doctors', 'clinic', 'religious', 'stadium', 'marina'}
 FARM_LAND = {'farmland', 'farmyard', 'meadow', 'orchard', 'greenhouse_horticulture', 'plant_nursery', 'allotments'}
 HOMES = {'house', 'terrace', 'residential', 'detached', 'semidetached_house', 'semi', 'apartments', 'bungalow', 'dwelling_house', 'dormitory', 'static_caravan', 'cabin', 'houseboat'}
-SHEDS = {'garage', 'garages', 'shed', 'carport', 'hut', 'outbuilding', 'greenhouse', 'barn', 'farm_auxiliary', 'cowshed', 'stable', 'sty', 'silo', 'storage_tank', 'service', 'transformer_tower', 'boathouse', 'bunker'}
+SHEDS = {'garage', 'garages', 'shed', 'carport', 'hut', 'outbuilding', 'greenhouse', 'barn', 'farm_auxiliary', 'cowshed', 'stable', 'sty', 'service', 'transformer_tower', 'boathouse', 'bunker'}
 PUBLIC = {'civic', 'public', 'hospital', 'train_station', 'school', 'college', 'university', 'kindergarten', 'fire_station', 'library', 'government', 'community_centre', 'sports_hall', 'sports_centre', 'transportation', 'museum', 'post_office'}
 CHURCH = {'church', 'chapel', 'mosque', 'temple', 'cathedral', 'synagogue', 'religious', 'shrine', 'monastery', 'presbytery'}
 SHOPS = {'retail', 'supermarket', 'kiosk', 'commercial'}
+# What is no house at all: carried through as it stands, with what the area builder calls it (src/generator/buildCentre.js).
+STRUCTURES = {'silo': 'silo', 'storage_tank': 'tank', 'gasometer': 'tank', 'water_tower': 'tank', 'chimney': 'chimney', 'tower': 'masonry', 'castle': 'masonry', 'ruins': 'masonry', 'monument': 'masonry', 'bell_tower': 'masonry'}
 FACTORY = {'industrial', 'warehouse', 'manufacture', 'factory', 'hangar', 'digester'}
 
 r2 = lambda v: round(float(v), 2)
@@ -130,6 +132,40 @@ def polygon_of(b):
     return g if g.is_valid else (parts(g.buffer(0)) or [None])[0]
 
 
+def no_doubles(items):
+    """The scene's outlines with none standing in another of its height: an outline round a whole block goes when the houses or
+    shops in it are mapped too; else they go, and it takes the largest one's name (src/world/rightBuildings.ts does the same
+    for places made before this did)."""
+    tree = STRtree([i['g'] for i in items]); gone = set()
+    special = lambda i: i['b']['use'] in ('church', 'structure')
+    for k in sorted(range(len(items)), key=lambda k: -items[k]['g'].area):
+        o = items[k]
+        if k in gone or special(o): continue
+        inner = [m for m in tree.query(o['g'], 'intersects') if m != k and m not in gone and items[m]['g'].area < o['g'].area
+                 and abs(items[m]['b']['height'] - o['b']['height']) <= 3 and items[m]['g'].intersection(o['g']).area >= max(20, .9 * items[m]['g'].area)]
+        if not inner: continue
+        if sum(items[m]['g'].area for m in inner) >= .6 * o['g'].area: gone.add(k); continue
+        for m in sorted(inner, key=lambda m: -items[m]['g'].area):
+            if special(items[m]): continue
+            gone.add(m); b = items[m]['b']
+            if b.get('name') and not o['b'].get('name') and o['b']['use'] != 'residential':
+                o['b'].update({q: b[q] for q in ('name', 'business', 'brand') if q in b})
+                if b['use'] == 'shop': o['b']['use'] = 'shop'
+    # Two that run into one another: the smaller stops at the larger's wall.
+    for k in sorted((k for k in range(len(items)) if k not in gone), key=lambda k: items[k]['g'].area):
+        i = items[k]
+        if special(i): continue
+        for m in tree.query(i['g'], 'intersects'):
+            q = items[m]
+            if m == k or m in gone or q['g'].area < i['g'].area or abs(q['b']['height'] - i['b']['height']) > 3: continue
+            both = i['g'].intersection(q['g']).area
+            if both < 20 or both < .35 * i['g'].area: continue
+            rest = parts(i['g'].difference(q['g']).buffer(-.3).buffer(.3, join_style='mitre'))
+            if not rest or rest[0].area < 18: gone.add(k); break
+            i['g'] = rest[0]
+    return [i for k, i in enumerate(items) if k not in gone]
+
+
 def run(path, con, dry=False, complete=False):
     pl = Place(path); loc = pl.loc; half = pl.half
     if any(x['title'] == 'Overture Maps' for x in loc['sources']): raise ValueError('has them already: start from the file as the area builder made it')
@@ -200,7 +236,8 @@ def run(path, con, dry=False, complete=False):
         if b['source'] == 'approximate': continue
         g = polygon_of(b)
         if g is not None and g.area > 3: items.append({'g': g, 'b': b, 'id': b['id'], 'source': b['source'], 'cls': None, 'fl': None, 'h': None, 'title': None})
-    tree = STRtree([i['g'] for i in items]); known = len(items); fresh = []
+    items = no_doubles(items)
+    tree = STRtree([i['g'] for i in items]); fresh = []
     square = box(-half - EDGE, -half - EDGE, half + EDGE, half + EDGE)
     for bid, h, fl, cls, sub, title, ml, osm, wkb in pl.rows(con, 'b', 'id,height,fl,class,subtype,title,ml,osm,g'):
         if cls in ('roof', 'carport', 'bridge_structure') or cls == 'greenhouse': continue
@@ -245,7 +282,7 @@ def run(path, con, dry=False, complete=False):
         else: left.append(b)
 
     # ---- What each one is, how tall, and its outline as drawn ----
-    out = []; kinds = collections.Counter()
+    out = []; kinds = collections.Counter(); placed = STRtree([i['g'] for i in items])
     for i in items:
         g, b = i['g'], i['b']; c = g.centroid; area = g.area
         f = frame(g)
@@ -259,6 +296,7 @@ def run(path, con, dry=False, complete=False):
             homelike = (30 <= area <= 320 and short <= 16) or (fill >= .7 and 4.8 <= short <= 13.5 and long <= 120) or (area <= 2200 and 3 <= thick <= 8.6)
             if shops or cls in SHOPS and lu not in WORK_LAND: use = 'shop'
             elif cls in HOMES: use = 'residential'
+            elif cls in STRUCTURES: use = 'structure'
             elif cls in SHEDS: use = 'utility'
             elif cls in CHURCH: use = 'church'
             elif cls in PUBLIC: use = 'civic'
@@ -272,7 +310,7 @@ def run(path, con, dry=False, complete=False):
             elif lu in FARM_LAND: use = 'residential' if homelike and 45 <= area <= 170 else 'utility'
             elif homelike: use = 'residential'
             else: use = 'other'
-        elif shops and use != 'shop': use = 'shop'
+        elif shops and use not in ('shop', 'church', 'structure'): use = 'shop'
         # Storeys and height.
         h, fl = i['h'], i['fl']; given = b and b.get('heightSource') == 'map-levels'
         if given: levels, height, how = b.get('levels', 2), b['height'], 'map-levels'
@@ -288,6 +326,11 @@ def run(path, con, dry=False, complete=False):
             if not levels: levels = {'utility': 1, 'residential': 2, 'church': 2, 'shop': 1 if area > 700 else 2, 'civic': 2, 'office': 3}.get(use, 2)
             if not height and use == 'utility': height = 2.6 if area < 40 else 4.5 if area < 200 else 7.5
             if not height and use == 'shop' and levels == 1: height = 6.4 if area > 700 else 4.2
+        # A house is no tower: a storey count mistyped, or a tree or a crane measured over it.
+        if use == 'residential' and area < 130 and (levels > 5 or how == 'reference-estimated' and h > 2.5 * short) and not any(
+                items[k] is not i and items[k]['g'].area >= 130 and ((items[k]['h'] or 0) > 9 or (items[k]['b'] or {}).get('levels', 2) > 3) for k in placed.query(g.buffer(.4), 'intersects')):
+            levels, height, how = 2, 0, 'estimated'
+        if use == 'structure' and not given: height = height or max(h or 0, min(20, max(8, 2.8 * math.sqrt(area))))
         if not height: height = levels * 3 + (1.4 if use == 'residential' else .6)
         height = r2(max(2, min(200, height)))
         # Its shape.
@@ -314,6 +357,8 @@ def run(path, con, dry=False, complete=False):
                 units = [(q, who.get(n)) for n, q in enumerate(cells)]
         near = min((roads[k][0].distance(c) for k in ltree.query(c.buffer(75), 'intersects')), default=99)
         base = {'height': height, 'levels': int(levels), 'heightSource': how, 'use': use, 'source': i['source'], 'detail': 'low' if near > 70 else 'full'}
+        if use == 'structure': base['structure'] = (b or {}).get('structure') or STRUCTURES.get(cls, 'masonry')
+        if b and b.get('towerHeight'): base['towerHeight'] = b['towerHeight']
         name = {k: b[k] for k in ('name', 'business', 'brand') if b and k in b} if b else ({'name': i['title']} if i['title'] else {})
         if units:
             for n, (q, s) in enumerate(units):

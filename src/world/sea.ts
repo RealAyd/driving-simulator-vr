@@ -3,7 +3,7 @@ import {headingFromDirection,type Block,type Location,type Vec2} from '../contra
 import {insidePolygon} from './roadGeometry';
 import {GROUND_BEHIND,clipToSquare} from './groundAreas';
 import type {StreetLayout} from './streetscape';
-import {triangulate} from './streetscapeMesh';
+import {triangulate} from './polygons';
 import {macroTexture,mapWorldUVs,texture} from './surfaces';
 import {waterMaterial} from './water';
 
