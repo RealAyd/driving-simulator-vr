@@ -30,13 +30,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'sycamore-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-181.0,59.3)},when:{actor:'sycamore-mini-car',at:p(-154.1,60.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'wood-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-160.1,55.2)},when:{actor:'wood-mini-car',at:p(-150.1,32.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'wood-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-161.1,56.3)},when:{actor:'wood-mini-car',at:p(-150.1,32.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'kenwick-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-677.5,417.2)},when:{actor:'kenwick-left-car',at:p(-699.4,400.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Stewton Lane, at the edge of Kenwick Road.'}},
-  'field-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-130.2,939.2)},when:{actor:'field-right-car',at:p(-82.6,979.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'field-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-110.9,954.0)},when:{actor:'field-right-car',at:p(-82.6,979.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Field Drive.'}},
-  'wood-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-98.3,-37.4)},when:{actor:'wood-right-car',at:p(-67.6,-82.4)},frame:{yaw:-10,pitch:40,shift:-4},
+  'wood-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-88.7,-51.3)},when:{actor:'wood-right-car',at:p(-67.6,-82.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Wood Way.'}}
 };
 
@@ -134,8 +134,8 @@ export const LOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-171,z:46,radius:16},{x:-147,z:68,radius:14},{x:-681,z:424,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-141.4,75.8)},frame:{yaw:0,pitch:22},state:'On Sycamore Drive, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-160.1,55.2)},when:{actor:'wood-mini-car',at:p(-150.1,32.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-160.1,55.2)},when:{actor:'wood-mini-car',at:p(-180.2,63.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-161.1,56.3)},when:{actor:'wood-mini-car',at:p(-150.1,32.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-161.1,56.3)},when:{actor:'wood-mini-car',at:p(-180.2,63.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -221,15 +221,15 @@ export const LOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Kenwick Road from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Newmarket from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Kenwick Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The blue car coming along Newmarket from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Kenwick Road from the right was close.'
+          explain:'Give way: the blue car coming along Newmarket from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -259,12 +259,12 @@ export const LOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'field-right-car',at:p(-173.1,892.5),delay:0}],
       endAt:p(-127.7,977.9),
       quietUntil:p(-129.7,943.6),
-      quiet:[{x:-130,z:939,radius:14},{x:-83,z:979,radius:22},{x:-173,z:893,radius:16},{x:-236,z:1034,radius:30},{x:-198,z:1126,radius:30},{x:-144,z:1108,radius:30},{x:-71,z:1020,radius:30},{x:-110,z:959,radius:30}],
+      quiet:[{x:-111,z:954,radius:14},{x:-83,z:979,radius:22},{x:-173,z:893,radius:16},{x:-236,z:1034,radius:30},{x:-198,z:1126,radius:30},{x:-144,z:1108,radius:30},{x:-71,z:1020,radius:30},{x:-110,z:959,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-147.4,922.5)},frame:{yaw:0,pitch:20},state:'On Legbourne Road.'},
-        centre:{pause:{kind:'stop',at:p(-130.2,939.2)},when:{actor:'field-right-car',at:p(-82.6,979.2)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-110.9,954.0)},when:{actor:'field-right-car',at:p(-82.6,979.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Field Drive.'},
-        clear:{pause:{kind:'stop',at:p(-130.2,939.2)},when:{actor:'field-right-car',at:p(-147.3,927.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-110.9,954.0)},when:{actor:'field-right-car',at:p(-125.6,946.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -318,7 +318,7 @@ export const LOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Legbourne Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-132.9,941.2),
+      instructAt:p(-113.9,955.8),
       starts:[{actor:'cyclist',at:p(-132.9,941.2),delay:0}],
       endAt:p(-165.0,908.3),
       selfCancel:false,
@@ -479,12 +479,12 @@ export const LOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'wood-right-car',at:p(-124.3,-1.0),delay:0}],
       endAt:p(-57.9,-45.4),
       quietUntil:p(-47.6,-154.6),
-      quiet:[{x:-98,z:-37,radius:14},{x:-68,z:-82,radius:22},{x:-124,z:-1,radius:16},{x:18,z:-105,radius:75},{x:-19,z:-30,radius:30},{x:31,z:-176,radius:30},{x:-45,z:-179,radius:30}],
+      quiet:[{x:-89,z:-51,radius:14},{x:-68,z:-82,radius:22},{x:-124,z:-1,radius:16},{x:18,z:-105,radius:75},{x:-19,z:-30,radius:30},{x:31,z:-176,radius:30},{x:-45,z:-179,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-111.9,-17.6)},frame:{yaw:0,pitch:20},state:'On St Bernards Avenue.'},
-        centre:{pause:{kind:'stop',at:p(-98.3,-37.4)},when:{actor:'wood-right-car',at:p(-67.6,-82.4)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-88.7,-51.3)},when:{actor:'wood-right-car',at:p(-67.6,-82.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Wood Way.'},
-        clear:{pause:{kind:'stop',at:p(-98.3,-37.4)},when:{actor:'wood-right-car',at:p(-107.3,-18.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-88.7,-51.3)},when:{actor:'wood-right-car',at:p(-95.0,-36.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
