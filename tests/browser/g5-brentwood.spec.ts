@@ -16,6 +16,7 @@ test('G5: Brentwood guided route: start at S0, left at mini-roundabout 1, ahead 
   await expect(page.locator('#exercise-briefing')).toContainText('not an official test route');
   await expect(page.locator('#exercise-briefing')).toContainText('turn LEFT');
   await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   expect(await read(page,'location()')).toBe('brentwood-paired-mini-roundabouts');
   await expect(page.locator('#hud-credit')).toContainText('© OpenStreetMap contributors');
 
