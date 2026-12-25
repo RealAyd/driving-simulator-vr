@@ -169,14 +169,14 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Pound Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(412.1,74.2),
-      starts:[{actor:'pound-street-pedestrian',at:p(412.1,74.2),delay:0}],
-      endAt:p(489.5,73.3),
-      quiet:[{x:473,z:84,radius:26}],
+      instructAt:p(319.5,79.5),
+      starts:[{actor:'pound-street-pedestrian',at:p(319.5,79.5),delay:0}],
+      endAt:p(401.2,73.3),
+      quiet:[{x:381.4,z:74,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(433.7,77.7)},when:{actor:'pound-street-pedestrian',at:p(472.7,84.0)},frame:{yaw:0,pitch:28},
-          state:'On Pound Street.'},
-        held:{pause:{kind:'stop',at:p(457.0,83.6)},when:{actor:'pound-street-pedestrian',at:p(474.2,88.7)},frame:{yaw:0,pitch:26},
+        approach:{pause:{kind:'moving',at:p(341.5,78.7)},when:{actor:'pound-street-pedestrian',at:p(381.1,73.8)},frame:{yaw:0,pitch:28},
+          state:'Approaching Pound Street.'},
+        held:{pause:{kind:'stop',at:p(365.3,75.9)},when:{actor:'pound-street-pedestrian',at:p(381.4,78.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
