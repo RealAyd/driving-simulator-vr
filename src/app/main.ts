@@ -444,7 +444,8 @@ export async function boot():Promise<void>{
   };
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
   function* locationStages(id:string):Generator<[number,string]>{
-    if(place.id===id)return;
+    // (The place itself, not its id: every set of a test centre has the same one, and each opens with its own streets.)
+    if(place===locations.get(id))return;
     yield [3,'Clearing away the last place'];
     scenery=[];streets=null;placedAt=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
@@ -823,7 +824,9 @@ export async function boot():Promise<void>{
 
   const camera=new FreeCamera('driver-camera',Vector3.Zero(),scene);
   camera.inputs.clear();
-  camera.minZ=.05;
+  // (No nearer than it has to be: from 5 cm, what lies 2 cm in front of a wall, a window, could not be told from the wall
+  // 60 m off, and came and went. Nothing of the car is nearer the eye than this.)
+  camera.minZ=.15;
   camera.maxZ=3000;
   // (Its up is worked out every frame. Otherwise Babylon does so only when the roll changes: after the seat's view, which
   // leans with the car, the view from behind kept the up of that moment, and leaned over once the car had turned a corner.)

@@ -2,6 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {areaOf,insidePolygon} from './roadGeometry';
 import {makeRingLanes,setRingLanes} from './roundaboutLanes';
 import {joinsJunction} from './miniRoundabout';
+import {kerbsAsIn} from './kerbCorners';
 import {cutPassingRoads} from './passingRoads';
 
 /**
@@ -125,6 +126,7 @@ export function drivingView(location:Location):Location{
       setRingLanes(ring,makeRingLanes([...g.roads],outs));
       return ring;
     })]};
+  kerbsAsIn(view,location);
   views.set(location,view);
   return view;
 }
