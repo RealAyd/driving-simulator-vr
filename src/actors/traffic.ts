@@ -226,6 +226,8 @@ const BUS_BENDS=[14,11,...BENDS] as const,BUS_WIDE=[0,1,2] as const;
 const BUS_ON=[[2.8,1.1],[-2.8,1.1],[5.6,.7],[-5.6,.7],[0,1]] as const;
 /** How far over from where it means to be a bus moves to keep all of itself over the road (metres; to its left). */
 const BUS_OVER=[0,-.3,.3,-.6,.6,-.9,-1.2,-1.5] as const;
+/** A bus moving over looks at others this near (metres); one in its way there counts for this many parts of it over the kerb. */
+const BUS_LOOKS=20,BUS_IN_WAY=6;
 /** Room between a bus and a bollard's middle (metres). */
 const BOLLARD_BY=.3;
 /** A touch that a bus is out of again this much further on (metres) is a graze. */
@@ -1376,11 +1378,14 @@ export class Traffic implements SimModule{
   /** How far over a bus is to be, to have the whole of it over the road, here and a moment from now: as wanted, or as near to that as does. */
   private busOver(d:Driver,want:number):number{
     const end=d.leg.lengths.at(-1)!,here=laneOn(d.leg,d.s),ons=[0,.6,1.5].map(t=>Math.min(end,d.s+t*(1+d.car.speed)));
+    // (Nor over at anyone standing or coming there: moved over from the kerb where the road splits, it stood nose to nose with the
+    // queue on the other side, and the learner behind it for 50 s. Ipswich 1, Central Avenue.)
+    const p=d.car.pose.position,near=this.drivers.filter(o=>o!==d&&o.car.visible&&Math.hypot(o.car.pose.position.x-p.x,o.car.pose.position.z-p.z)<BUS_LOOKS).map(o=>({id:o.car.id,cx:o.car.pose.position.x,cz:o.car.pose.position.z,heading:o.car.pose.heading,halfW:o.car.halfWidth,halfD:o.car.halfLength}));
     let best=want,least=Infinity;
     for(const by of BUS_OVER){
       // (Round a roundabout its way is drawn in its lane: a little to one side at most, not over the island's edge.)
       if(!d.leg.road&&(by<-.3||by>.6))continue;
-      const off=ons.reduce((n,s)=>{const {x,z,dir}=this.bodyAt(d,s,want+by+laneOn(d.leg,s)-here);return n+this.busOffAt(x,z,dir)},0);
+      const off=ons.reduce((n,s)=>{const {x,z,dir}=this.bodyAt(d,s,want+by+laneOn(d.leg,s)-here);return n+this.busOffAt(x,z,dir)+(near.length&&near.some(o=>boxesOverlap({id:d.car.id,cx:x,cz:z,heading:headingFromDirection(dir),halfW:BUS.halfWidth+.3,halfD:BUS.halfLength+.5},o))?BUS_IN_WAY:0)},0);
       if(off<least){least=off;best=want+by}
       if(!off)break;
     }
@@ -2587,6 +2592,9 @@ export class Traffic implements SimModule{
       // it would be run into from behind. Unless it is closer than the road user can stop for it (braking at 4 m/s²,
       // 10 m to spare): pulling in that close in front of it, it was run into all the same: Enfield.)
       ...others.flatMap(o=>Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)>60?[]:(o.ahead?.()??[]).filter(q=>Math.cos(q.heading-car.pose.heading)<.7||Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)<o.speed*o.speed/8+10).map(q=>({id:o.id,pose:q,halfWidth:o.halfWidth??(o.halfLength>1?.9:.3),halfLength:o.halfLength,pads:KEEP_OFF.way as readonly number[],way:true})))]
+      // (Nor, for a bus, one's way behind its middle: it drives into a way with its front, and its back only swings over it as it
+      // leaves. Held for that, one stood across Harpers roundabout for half a minute: Chorley 1.)
+      .filter(o=>!(o.way&&car.kind==='bus'&&(o.pose.position.x-pos.x)*Math.sin(car.pose.heading)-(o.pose.position.z-pos.z)*Math.cos(car.pose.heading)<0))
       .filter(o=>Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)<car.halfLength+o.halfLength+reach+2);
   }
 
