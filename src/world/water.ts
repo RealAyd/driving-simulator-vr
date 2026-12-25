@@ -86,7 +86,8 @@ class WaterPlugin extends MaterialPluginBase{
 
 export function waterMaterial(scene:Scene,name:string):StandardMaterial{
   const m=new StandardMaterial(name,scene);
-  m.specularColor=Color3.Black();
+  // (Its colour is all its own: none of the lamps' and shadows' arithmetic is made ready, or done, for it.)
+  m.disableLighting=true;
   new WaterPlugin(m);
   return m;
 }

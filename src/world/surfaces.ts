@@ -116,7 +116,7 @@ const MACRO_SIZE=256;
 /** Metres covered by one repeat of each surface's broad variation (not a multiple of its texture's repeat). */
 export const MACRO_REPEAT:Record<SurfaceKind,number>={asphalt:29.3,paving:21.7,kerb:13.1,grass:26.9};
 const macroCache=new WeakMap<Scene,Map<SurfaceKind,Texture>>();
-function macroTexture(scene:Scene,kind:SurfaceKind):Texture{
+export function macroTexture(scene:Scene,kind:SurfaceKind):Texture{
   let m=macroCache.get(scene);
   if(!m){m=new Map();macroCache.set(scene,m)}
   let t=m.get(kind);

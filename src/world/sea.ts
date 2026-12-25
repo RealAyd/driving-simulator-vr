@@ -4,7 +4,7 @@ import {insidePolygon} from './roadGeometry';
 import {GROUND_BEHIND,clipToSquare} from './groundAreas';
 import type {StreetLayout} from './streetscape';
 import {triangulate} from './streetscapeMesh';
-import {mapWorldUVs,texture} from './surfaces';
+import {macroTexture,mapWorldUVs,texture} from './surfaces';
 import {waterMaterial} from './water';
 
 /**
@@ -268,13 +268,13 @@ export function buildSea(scene:Scene,sea:Sea,parent:TransformNode,y:number):void
   const m=waterMaterial(scene,'ground-sea');
   // (Behind the ground wherever both lie, far off, on the same pixels.)
   m.zOffset=GROUND_BEHIND;m.zOffsetUnits=GROUND_BEHIND*2+2;
-  water.mesh('ground-sea',scene,parent,m);
+  water.mesh('ground-sea',scene,parent,m).receiveShadows=false;
   if(edge.indices.length){
     const s=new StandardMaterial('ground-shore',scene);
     texture(s,'asphalt');
-    // (The grain only: a road's patches and stains do not belong on a beach.)
-    s.ambientTexture=null;
-    s.specularColor=new Color3(.03,.03,.03);
+    // (A road's patches do not belong on a beach: the paving's plain light and shade.)
+    s.ambientTexture=macroTexture(scene,'paving');
+    s.specularColor=new Color3(.05,.05,.05);
     // (Over the ground and under whatever else lies on it: groundAreas.ts BEHIND.)
     s.zOffset=GROUND_BEHIND-.5;s.zOffsetUnits=GROUND_BEHIND*2-1;
     edge.mesh('ground-shore',scene,parent,s);
