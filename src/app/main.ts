@@ -2456,7 +2456,19 @@ export async function boot():Promise<void>{
   });
   // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
   const CENTRE_KEY='dp-centre';
-  const savedCentre=():import('../generator/area').AreaRequest|null=>{try{const v=JSON.parse(localStorage.getItem(CENTRE_KEY)??'null');return v&&typeof v.lat==='number'&&typeof v.lon==='number'?v:null}catch{return null}};
+  /** Taken off the list of test centres (no car tests there): a learner who had saved it chooses again. */
+  const TAKEN_OFF=['Enfield (Brancroft Way)'];
+  let goneTown='';
+  const savedCentre=():import('../generator/area').AreaRequest|null=>{
+    try{
+      const v=JSON.parse(localStorage.getItem(CENTRE_KEY)??'null');
+      if(!v||typeof v.lat!=='number'||typeof v.lon!=='number')return null;
+      const gone=TAKEN_OFF.find(name=>v.centre===name||v.label===`${name} test centre`);
+      if(!gone)return v;
+      goneTown=gone.replace(/ \(.*$/,'');localStorage.removeItem(CENTRE_KEY);
+    }catch{/* none saved */}
+    return null;
+  };
   const centreName=(r:import('../generator/area').AreaRequest)=>r.centre??r.label.replace(/ test centre$/,'');
   {const c=savedCentre();void followWeather(c?{lat:c.lat,lon:c.lon}:weatherAt)}
   const driveTile=(colour:string,svg:string)=>{const t=document.createElement('span');t.className='tile icon';t.style.setProperty('--c',colour);t.innerHTML=svg;return t};
@@ -2523,7 +2535,12 @@ export async function boot():Promise<void>{
       driveRow('Goodmayes','Ready now','#a3e635',DRIVE_ICON.place,()=>{driveMode='free';showExercise('goodmayes');byId('exercise-back').textContent='← Drive'}),
       driveRow('Somewhere else','Any town, postcode or test centre','#94a3b8',DRIVE_ICON.place,()=>{byId('drive-pane').hidden=true;showHome(elsewhereMode)}));
   }
-  const showPicker=()=>{byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'})};
+  const showPicker=()=>{
+    byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'});
+    // (Their centre was taken off the list: its town typed for them.)
+    const query=byId<HTMLInputElement>('drive-query');
+    if(goneTown){query.value=goneTown;goneTown='';query.dispatchEvent(new Event('input'))}
+  };
   const keepCentre=(r:import('../generator/area').AreaRequest)=>{
     try{localStorage.setItem(CENTRE_KEY,JSON.stringify(r))}catch{/* this visit only */}
     renderDrive();renderDashboard();
