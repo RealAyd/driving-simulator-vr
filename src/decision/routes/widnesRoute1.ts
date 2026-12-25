@@ -253,7 +253,7 @@ export const WIDNES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(817.4,416.7),
       quiet:[{x:836,z:458,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(860.5,512.4)},when:{actor:'st-michaels-pedestrian',at:p(831.3,459.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(860.5,512.4)},when:{actor:'st-michaels-pedestrian',at:p(834.7,458.2)},frame:{yaw:0,pitch:28},
           state:'On Saint Michael\'s Road.'},
         held:{pause:{kind:'stop',at:p(844.0,476.0)},when:{actor:'st-michaels-pedestrian',at:p(840.4,455.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

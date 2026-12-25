@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'princes-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(68.1,-292.4)},when:{actor:'ring-car',at:p(89.1,-299.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Princes Way roundabout.'}},
   'princes-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(358.4,-345.9)},lights:'red',when:{actor:'princes-pedestrian',at:p(406.2,-349)},frame:{yaw:0,pitch:52,shift:-6},
-    state:'Approaching the crossing at 30 mph. The lights are red.'}},
+    state:'Approaching the crossing. The lights are red.'}},
   // (At the line: the buildings on the corner hide Elizabeth Square until there.)
   'queensway-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(564.1,-130.8)},when:{actor:'mini-car',at:p(545.2,-108.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Queensway mini-roundabout.'}},
@@ -87,7 +87,7 @@ export const BLETCHLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Buckingham Road to the right, where the blue car comes from, and to the left.
       quiet:[{x:-390,z:166,radius:20},{x:-430,z:178,radius:30},{x:-350,z:156,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-425,124.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Church Green Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-425,124.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Church Green Road.'},
         line:{pause:{kind:'stop',at:p(-392.7,160.6)},when:{actor:'emerge-car',at:p(-424.6,177.5)},frame:{yaw:-70,pitch:26},state:'At the end of Church Green Road.'},
         clear:{pause:{kind:'stop',at:p(-392.7,160.6)},when:{actor:'emerge-car',at:p(-367.6,161.4)},frame:{yaw:-30,pitch:26},state:'Still at the end of Church Green Road.'}
       },
@@ -154,7 +154,7 @@ export const BLETCHLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // where its two carriageways meet, kept quiet until the car is past it (in traffic, a car coming the other way met it there).
       quiet:[{x:68,z:-298,radius:18},{x:85,z:-300,radius:18},{x:110,z:-316,radius:20},{x:60,z:-325,radius:20},{x:80,z:-345,radius:20},{x:200,z:-330,radius:22},{x:262,z:-335,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(70.5,-264.5)},frame:{yaw:0,pitch:22},state:'Approaching the Princes Way roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(70.5,-264.5)},frame:{yaw:0,pitch:22},state:'Approaching the Princes Way roundabout.'},
         line:{pause:{kind:'stop',at:p(68.1,-292.4)},when:{actor:'ring-car',at:p(89.1,-299.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(68.1,-292.4)},when:{actor:'ring-car',at:p(54.3,-317.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -220,7 +220,7 @@ export const BLETCHLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Princes Way just past it.
       quiet:[{x:406,z:-347,radius:22},{x:370,z:-347,radius:16},{x:440,z:-346,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(358.4,-345.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(358.4,-345.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(398.6,-348.4)},lights:'red',when:{actor:'princes-pedestrian',at:p(406.2,-349)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(398.6,-348.4)},lights:'red',when:{actor:'princes-pedestrian',at:p(406.3,-343.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -286,7 +286,7 @@ export const BLETCHLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // round its bend, kept quiet until the car is past it (in traffic, a car coming the other way met it there).
       quiet:[{x:565,z:-120,radius:16},{x:540,z:-107,radius:20},{x:590,z:-128,radius:18},{x:575,z:-95,radius:14},{x:585,z:-55,radius:20},{x:598,z:-21,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(558.6,-154.3)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(558.6,-154.3)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(564.1,-130.8)},when:{actor:'mini-car',at:p(545.2,-108.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(564.1,-130.8)},when:{actor:'mini-car',at:p(585.1,-125.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -354,7 +354,7 @@ export const BLETCHLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Westfield Road behind it.
       quiet:[{x:419.4,z:12,radius:34},{x:492,z:2,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(438.3,9.8)},frame:{yaw:-15,pitch:28},state:'On Findlay Way at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(438.3,9.8)},frame:{yaw:-15,pitch:28},state:'On Findlay Way.'},
         stopped:{pause:{kind:'stop',at:p(419.4,12)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -461,7 +461,7 @@ export const BLETCHLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Duncombe Street to the right, where the grey car comes from, and to the left.
       quiet:[{x:102,z:240,radius:20},{x:85,z:195,radius:30},{x:115,z:270,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(140.6,226.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Osborne Street at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(140.6,226.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Osborne Street.'},
         line:{pause:{kind:'stop',at:p(117.2,236)},when:{actor:'duncombe-car',at:p(98.7,228.1)},frame:{yaw:-60,pitch:28},state:'At the end of Osborne Street.'},
         clear:{pause:{kind:'stop',at:p(117.2,236)},when:{actor:'duncombe-car',at:p(107.3,249.7)},frame:{yaw:-20,pitch:28},state:'Still at the end of Osborne Street.'}
       },

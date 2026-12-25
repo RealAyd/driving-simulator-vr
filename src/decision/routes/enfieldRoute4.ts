@@ -63,6 +63,8 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     [377,-1018],[1185,-953],[1416,-1346],[1300,-1398],[1246,-1563],[1298,-1739]]),
   // Pulled in to the kerb on Carterhatch Road, between The Hatch and The Sunny Road (no cars parked along this stretch).
   shifts:[{from:p(-5.2,264.6),to:p(19.8,264.3),left:.6},
+    // Out of the test centre: kept to the left of its slanting way out as far as the give way line, not cutting the corner.
+    {from:p(1268.5,-1731.9),to:p(1264.7,-1730.7),left:1.2},
     // Mollison Avenue southbound, where the slip lane forks right: on the slip lane (the scene joins its far end to
     // the main carriageway as a side road, and the plan would cut across the island between them).
     {from:p(657.1,650.9),to:p(657.1,650.9),left:-4.6},
@@ -96,9 +98,9 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of the way out, Solar Way to the left, where the van comes from, and to the right, where it goes.
       quiet:[{x:1259,z:-1731,radius:16},{x:1252,z:-1690,radius:24},{x:1262,z:-1770,radius:24}],
       place:{
-        line:{pause:{kind:'stop',at:p(1266.7,-1731)},when:{actor:'leave-car',at:p(1256.1,-1693.5)},frame:{yaw:60,pitch:32},
+        line:{pause:{kind:'stop',at:p(1265.7,-1730)},when:{actor:'leave-car',at:p(1256.1,-1693.5)},frame:{yaw:60,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Solar Way.'},
-        clear:{pause:{kind:'stop',at:p(1266.7,-1731)},when:{actor:'leave-car',at:p(1260.6,-1764.7)},frame:{yaw:-30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(1265.7,-1730)},when:{actor:'leave-car',at:p(1260.6,-1764.7)},frame:{yaw:-30,pitch:32},
           state:'Still at the edge of Solar Way.'}
       },
       stages:[

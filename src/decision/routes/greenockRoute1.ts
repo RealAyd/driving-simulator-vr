@@ -244,7 +244,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the orange car was coming along Union Street from the right was close, in the lane you were turning into.'
+          explain:'Give way: the orange car coming along Union Street from the right was close, in the lane you were turning into.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -369,7 +369,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car was coming along Dalrymple Street from the right was close, in the near lane.'
+          explain:'Give way: the red car coming along Dalrymple Street from the right was close, in the near lane.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -542,7 +542,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car was coming along Union Street from the right was close, in the near lane.'
+          explain:'Give way: the grey car coming along Union Street from the right was close, in the near lane.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

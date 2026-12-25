@@ -30,11 +30,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'boundary-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(377.7,154.2)},when:{actor:'boundary-emerge-car',at:p(345.4,149.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Boundary Road, at the edge of Heathfield Road.'}},
-  'heathfield-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-123.6,-93.3)},lights:'red',when:{actor:'heathfield-crossing-pedestrian',at:p(-163.4,-111.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'heathfield-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-123.6,-93.3)},lights:'red',when:{actor:'heathfield-crossing-pedestrian',at:p(-160.9,-115.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Heathfield Road, the crossing just ahead.'}},
   'woodfield-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-565.3,-134.0)},when:{actor:'woodfield-right-car',at:p(-582.4,-99.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Woodfield Avenue.'}},
-  'marchfield-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-548.5,-284.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'marchfield-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-547.8,-286.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Marchfield Road. They are red.'}},
   'heathfield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(664.5,282.2)},when:{actor:'heathfield-roundabout-car',at:p(668.9,295.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -260,7 +260,7 @@ export const AYR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-489.2,-265.9),
       quiet:[{x:-513,z:-273,radius:24},{x:-605,z:-315,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-548.5,-284.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Marchfield Road.'},
+        approach:{pause:{kind:'moving',at:p(-547.8,-286.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Marchfield Road.'},
         line:{pause:{kind:'stop',at:p(-528.8,-277.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-528.8,-277.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },

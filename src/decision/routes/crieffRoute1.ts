@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into King Street.'}},
   'high-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(112.3,-405.2)},when:{actor:'high-left-car',at:p(141.2,-413.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Church Street, at the edge of High Street.'}},
-  'burrell-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-321.7,-400.0)},lights:'red',when:{actor:'burrell-crossing-pedestrian',at:p(-331.2,-355.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'burrell-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-321.8,-399.6)},lights:'red',when:{actor:'burrell-crossing-pedestrian',at:p(-335.4,-356.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Burrell Street, the crossing just ahead.'}}
 };
 
@@ -177,7 +177,7 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(426.1,456.9),
       quiet:[{x:358,z:476,radius:26},{x:411,z:499,radius:42}],
       place:{
-        approach:{pause:{kind:'moving',at:p(314.5,451.1)},when:{actor:'broich-pedestrian',at:p(358.9,474.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(319,453.7)},when:{actor:'broich-pedestrian',at:p(358,475.8)},frame:{yaw:0,pitch:28},
           state:'On Broich Road.'},
         held:{pause:{kind:'stop',at:p(344.0,468.0)},when:{actor:'broich-pedestrian',at:p(355.6,480.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

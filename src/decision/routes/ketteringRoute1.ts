@@ -140,7 +140,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // the exit on to Pytchley Road.
       quiet:[{x:394,z:127,radius:14},{x:400,z:150,radius:16},{x:425,z:167,radius:16},{x:409,z:108,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(367.8,116.9)},frame:{yaw:0,pitch:22},state:'Approaching the Pytchley Road roundabout at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(367.8,116.9)},frame:{yaw:0,pitch:22},state:'Approaching the Pytchley Road roundabout.'},
         line:{pause:{kind:'stop',at:p(392.4,126.1)},when:{actor:'ring-car',at:p(397.8,149.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(392.4,126.1)},when:{actor:'ring-car',at:p(448.8,125)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -206,7 +206,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the mouth of Pytchley Lane just past it, where its traffic joins.
       quiet:[{x:408,z:-89,radius:22},{x:406,z:-62,radius:18},{x:415,z:-125,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(405.4,-62.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(405.4,-62.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(407.2,-81.8)},lights:'red',when:{actor:'pytchley-pedestrian',at:p(412.6,-89.75)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(407.2,-81.8)},lights:'red',when:{actor:'pytchley-pedestrian',at:p(405.1,-89.4)},frame:{yaw:0,pitch:30},
@@ -277,7 +277,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Pytchley Road to the north, where the grey car comes from, Patrick Road, and its far end.
       quiet:[{x:472,z:-448,radius:20},{x:482,z:-478,radius:24},{x:510,z:-440,radius:24},{x:556,z:-424,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(463.3,-409.5)},frame:{yaw:0,pitch:20},state:'On Pytchley Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(463.3,-409.5)},frame:{yaw:0,pitch:20},state:'On Pytchley Road.'},
         centre:{pause:{kind:'stop',at:p(470.4,-440.7)},when:{actor:'oncoming-car',at:p(479.7,-458.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Patrick Road.'},
         clear:{pause:{kind:'stop',at:p(470.4,-440.7)},when:{actor:'oncoming-car',at:p(469.1,-420.2)},frame:{yaw:40,pitch:32},
@@ -349,7 +349,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:694,z:-156,radius:20},{x:660,z:-174,radius:26},{x:718,z:-141,radius:16},{x:600,z:-212,radius:26},{x:556,z:-262,radius:26},
         {x:546,z:-330,radius:26},{x:550,z:-395,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(707.1,-177.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Northumberland Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(707.1,-177.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Northumberland Road.'},
         line:{pause:{kind:'stop',at:p(696.2,-160.6)},when:{actor:'sussex-car',at:p(675.1,-165.9)},frame:{yaw:-60,pitch:28},state:'At the end of Northumberland Road.'},
         clear:{pause:{kind:'stop',at:p(696.2,-160.6)},when:{actor:'sussex-car',at:p(714.7,-138.5)},frame:{yaw:-20,pitch:28},state:'Still at the end of Northumberland Road.'}
       },
@@ -415,7 +415,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Pytchley Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:476,z:-450,radius:20},{x:484,z:-480,radius:26},{x:466,z:-415,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(505.4,-440.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Patrick Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(505.4,-440.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Patrick Road.'},
         line:{pause:{kind:'stop',at:p(483.9,-448.9)},when:{actor:'emerge-car',at:p(482.6,-466.8)},frame:{yaw:-70,pitch:26},state:'At the end of Patrick Road.'},
         clear:{pause:{kind:'stop',at:p(483.9,-448.9)},when:{actor:'emerge-car',at:p(469.1,-420.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Patrick Road.'}
       },
@@ -480,7 +480,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of Pytchley Lane ahead.
       quiet:[{x:430,z:-197,radius:34},{x:416,z:-135,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(432.8,-216.8)},frame:{yaw:-15,pitch:28},state:'On Pytchley Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(432.8,-216.8)},frame:{yaw:-15,pitch:28},state:'On Pytchley Road.'},
         stopped:{pause:{kind:'stop',at:p(429.9,-197)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

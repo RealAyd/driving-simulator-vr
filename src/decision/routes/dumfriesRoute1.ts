@@ -297,7 +297,7 @@ export const DUMFRIES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-104.2,-393.8),
       quiet:[{x:-148,z:-383,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-206.6,-370.9)},when:{actor:'lockerbie-pedestrian',at:p(-149.4,-389.2)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-206.6,-370.9)},when:{actor:'lockerbie-pedestrian',at:p(-148.2,-384.3)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Lockerbie Road.'},
         held:{pause:{kind:'stop',at:p(-167.4,-378.7)},when:{actor:'lockerbie-pedestrian',at:p(-146.5,-377.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -471,7 +471,7 @@ export const DUMFRIES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(3.4,39.4),
       quiet:[{x:42,z:16,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(90.0,-19.7)},when:{actor:'brooms-pedestrian',at:p(45.2,20.6)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(90.0,-19.7)},when:{actor:'brooms-pedestrian',at:p(42.1,16.5)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Brooms Road.'},
         held:{pause:{kind:'stop',at:p(57.8,4.0)},when:{actor:'brooms-pedestrian',at:p(38.1,10.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

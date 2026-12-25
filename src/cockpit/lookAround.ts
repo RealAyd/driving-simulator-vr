@@ -81,6 +81,16 @@ const NOUN:Record<SweepUser['kind'],string>={car:'A car',van:'A van',bus:'A bus'
 /** What a look shows, in words ("A cyclist in your right blind spot"). */
 export const seenLine=(view:ViewTarget,user:SweepUser)=>`${NOUN[user.kind]} ${WHERE[view]}`;
 
+/** The least the view rests on what it shows before the head goes on (seconds; ObservationTracker counts a look after .25),
+ * and the longest any look may take. */
+const REST=.45,LONGEST=2.5;
+
+/**
+ * Whether the head goes on to the next view: this one held for its time, and rested on. From one shoulder to the other is
+ * two thirds of a second of turning: with the glance alone, the second blind spot was over before it counted.
+ */
+export const lookDone=(held:number,step:SweepStep,rested:number):boolean=>held>=step.seconds&&rested>=REST||held>=LONGEST;
+
 /** The sweep with its timing: a glance at each view, held longer on the nearest road user it shows. */
 export function sweepPlan(views:readonly ViewTarget[],learner:Pose,users:readonly SweepUser[]):SweepStep[]{
   const near=(u:SweepUser)=>Math.hypot(u.pose.position.x-learner.position.x,u.pose.position.z-learner.position.z);

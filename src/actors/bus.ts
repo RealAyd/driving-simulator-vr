@@ -5,6 +5,8 @@ import type {LearnerFootprint} from './passingVehicle';
 
 /** A bus's footprint and the drawn bus's height (metres): the red bus models are scaled to this length. */
 export const BUS_SIZE={halfWidth:1.275,halfLength:5.75,height:3.05};
+/** The taller of the buses drawn, the double-decker (metres; carSpecs.ts, at this length). */
+export const BUS_TALL=4.3;
 /** Gentle acceleration from a stop and planned braking into one (m/s²). */
 const ACCELERATION=.9,PLANNED_DECEL=1.1;
 /** Firmest braking it uses (for the learner's car in its path). */

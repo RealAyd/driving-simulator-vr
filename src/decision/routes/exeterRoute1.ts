@@ -360,7 +360,7 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-135.1,-83.7),
       quiet:[{x:-163,z:-107,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-203.4,-137.5)},when:{actor:'homburg-pedestrian',at:p(-162.4,-108.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-195.4,-131.5)},when:{actor:'homburg-pedestrian',at:p(-162.8,-108.3)},frame:{yaw:0,pitch:28},
           state:'On Bad Homburg Way.'},
         held:{pause:{kind:'stop',at:p(-176.2,-117.1)},when:{actor:'homburg-pedestrian',at:p(-166.6,-103.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
