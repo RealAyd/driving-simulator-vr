@@ -19,12 +19,12 @@ Out along Broich Road, left up Box Road and on across the mini-roundabout, left 
 | 2 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 3 | Pedestrian stepping out: Broich Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 4 | Mini-roundabout, ahead: Box Road at Hebridean Gardens | A white car from the right | Interior mirror, no signal; look right, give way; look right, go |
-| 5 | Emerging left: Box Road on to Broich Terrace | A grey car from the right | Mirrors, signal left; look right, give way; look right and left, go |
-| 6 | Emerging right: Commissioner Street on to King Street | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 5 | Left turn: Box Road into Broich Terrace | Someone crossing the side road | Mirrors, signal left; wait; look left, left mirror, go |
+| 6 | Right turn: Commissioner Street into King Street | Someone crossing the side road | Mirrors, signal right; wait; look right, go |
 | 7 | Emerging left: Church Street on to High Street | A red car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 8 | Pedestrian crossing (lights): Burrell Street | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 
-**The mix**: the pull-up and move-off pair (1, 2), a pedestrian stepping out (3), a mini-roundabout (4), emerging left (5, 7) and right (6), and a signal crossing (8). **Not here:** traffic lights at a junction and a large roundabout (the town has neither) and a right turn across oncoming traffic (none on this loop).
+**The mix**: the pull-up and move-off pair (1, 2), a pedestrian stepping out (3), a mini-roundabout (4), a left turn (5) and a right turn (6) with someone crossing the side road, emerging left (7), and a signal crossing (8). The map does not say who gives way at the crossroads of 5 and 6, so nothing asked there depends on it. **Not here:** traffic lights at a junction and a large roundabout (the town has neither) and a right turn across oncoming traffic (none on this loop).
 
 **Known junctions** (5 of 8): Box Road mini-roundabout (4); Box Road at Broich Terrace (5); Commissioner Street at King Street (6); Church Street at High Street (7); Burrell Street crossing (8) (*our reading*: the sources list roads, not junctions).
 

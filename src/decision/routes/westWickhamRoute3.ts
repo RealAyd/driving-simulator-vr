@@ -49,7 +49,7 @@ function rightTurn(o:{who:string;from:string;into:string}){
       ],
       accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
       next:{then:'centre'},
-      explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+      explain:'Interior and right mirrors, then signal right.'
     },
     {
       id:'centre',safe:'wait' as const,go:'go',wait:'give-way',

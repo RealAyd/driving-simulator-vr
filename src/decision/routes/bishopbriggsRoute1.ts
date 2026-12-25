@@ -47,7 +47,7 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Bishopbriggs: Crosshill Road and Kirkintilloch Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-59.6,z:-18.2,headingDeg:80},
   through:pts([[55,-43],[272,148],[550,48],[272,148],[0,-32],[-230,54],[-510,190],[-650,295],[-500,-125],[-380,-335],[-240,-240],[-150,-85],[-100,-8]]),
-  shifts:[{from:p(243.4,88.0),to:p(232.6,65.5),left:.5},{from:p(-326.3,-406),to:p(-326.3,-401.1),left:-0.4},{from:p(-133.1,-20.8),to:p(-131.3,-16.5),left:-0.4},{from:p(-125.2,-12.5),to:p(-120.3,-8),left:-0.4}],
+  shifts:[{from:p(243.4,88.0),to:p(232.6,65.5),left:.5}],
   actors:[
     {id:'crosshill-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CROSSHILL_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
