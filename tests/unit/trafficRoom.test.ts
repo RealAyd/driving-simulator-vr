@@ -15,9 +15,10 @@ type Inside={drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number]}>
 async function meet(id:string,at:{x:number;z:number},over:number,road:string,far:number,speed:number){
   const route=ALL_ROUTES.find(r=>r.id===id)!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!;
   const off=(p:{x:number;z:number})=>Math.hypot(p.x-at.x,p.z-at.z),near=path.reduce((best,p,i)=>off(p)<off(path[best]!)?i:best,0),a=path[near]!,b=path[near+1]!;
+  const along=path.slice(1,near+1).reduce((l,p,i)=>l+Math.hypot(p.x-path[i]!.x,p.z-path[i]!.z),0);
   const heading=Math.atan2(b.x-a.x,-(b.z-a.z)),me={x:a.x+Math.cos(heading)*over,z:a.z+Math.sin(heading)*over};
   const learner={pose:{position:{x:me.x,y:0,z:me.z},heading},speed:0};
-  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[...kerb,...routeParking(route)],learner:()=>learner,seed:4,ways:()=>[],learnerWay:()=>({path,s:0}),oncoming:true,careful:true,motorbikes:false,range:180}),inside=traffic as unknown as Inside;
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[...kerb,...routeParking(route)],learner:()=>learner,seed:4,ways:()=>[],learnerWay:()=>({path,s:along}),oncoming:true,careful:true,motorbikes:false,range:180}),inside=traffic as unknown as Inside;
   traffic.fixedUpdate(1/60);
   const d=inside.drivers[0]!,on=inside.location.roads.find(r=>r.id===road)!,ahead=()=>{const p=d.car.pose.position;return (p.x-me.x)*Math.sin(heading)-(p.z-me.z)*Math.cos(heading)};
   const put=(leg:Leg,s:number)=>{Object.assign(d,{leg,next:null,upcoming:undefined,s,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d)};
@@ -58,6 +59,13 @@ describe('An everyday car meeting the learner\'s car',()=>{
     const r=await meet('knaresborough-1',{x:421,z:-516.8},0,'york-road-634101674',12,3);
     expect(r.by).toBe(true);
     expect(r.gap).toBeGreaterThan(.32);
+  },120_000);
+  // Two one-way roads drawn to meet a two-way one at a point: both ways pinch in to it.
+  it.each([['tilbury-1','Marshfoot Road',{x:394,z:-674.2},'marshfoot-road-103581677',26,10],['stafford-2','Doxey Road',{x:-336.2,z:224.7},'doxey-road-39358380',24,7.5]] as const)('moves over where the two ways run closer than their lanes (%s, %s: stopped 0.1 m apart)',async(id,_,at,road,far,speed)=>{
+    const r=await meet(id,at,0,road,far,speed);
+    expect(r.by).toBe(true);
+    expect(r.gap).toBeGreaterThan(.3);
+    expect(r.slowest).toBeGreaterThan(1);
   },120_000);
 });
 
