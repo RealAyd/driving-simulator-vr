@@ -52,6 +52,17 @@ describe('people round a scenario',()=>{
     }
   });
 
+  it('turns round by way of the wall side: nobody faces the carriageway beside them, at any moment',()=>{
+    for(const gathered of [true,false]){
+      const {l,people}=crowd('shop',gathered),walkers=people.filter(p=>p.kind==='walker');
+      expect(walkers.length).toBeGreaterThan(5);
+      for(const p of walkers)for(let t=0;t<120;t+=.2){
+        const q=personPose(p,t);
+        for(let d=.5;d<=6;d+=.5)expect(surfaceAt(l,q.x+Math.sin(q.heading)*d,q.z-Math.cos(q.heading)*d)?.kind,`${p.id} at ${t.toFixed(1)} s, ${d} m ahead`).not.toBe('carriageway');
+      }
+    }
+  });
+
   it('has children, each with a grown-up beside them, and people stopped to talk to each other',()=>{
     const {people}=crowd('shop',true,[-160,-80,0,80,160].map(x=>({x,z:0}))),children=people.filter(p=>p.child);
     expect(children.length).toBeGreaterThan(0);

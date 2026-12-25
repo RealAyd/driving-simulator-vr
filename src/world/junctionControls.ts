@@ -76,6 +76,10 @@ function splitMain(arms:readonly Arm[],own:Arm,signed:boolean):[Road,Road]|null{
   }));
   if(!best)return null;
   const {a,b,bend}=best as {a:Arm;b:Arm;bend:number},same=!!a.road.name&&a.road.name===b.road.name,name=own.road.name;
+  // (The two halves of a road round a traffic island, where they come together again: the only traffic that comes here is
+  // out of the road this one runs on into, and it goes off down the other half. There is nobody to give way to.)
+  const comes=others.filter(o=>!o.road.oneway||o.atEnd);
+  if(!signed&&own.road.oneway&&own.atEnd&&comes.length===1&&!comes[0]!.road.oneway&&Math.PI-apart(comes[0]!.out,own.out)<Math.PI/4)return null;
   if(!service(own.road)&&(service(a.road)||service(b.road)))return null;
   if(!signed){
     const over=others.find(o=>o!==a&&o!==b&&Math.PI-apart(o.out,own.out)<STRAIGHT);

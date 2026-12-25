@@ -3,6 +3,7 @@ import {areaOf,insidePolygon} from './roadGeometry';
 import {makeRingLanes,setRingLanes} from './roundaboutLanes';
 import {joinsJunction} from './miniRoundabout';
 import {toLine} from './roadParts';
+import {kerbsAsIn} from './kerbCorners';
 import {cutPassingRoads} from './passingRoads';
 import {ROUNDABOUT_WAYS,STREET_WAYS,isWay} from './mapRoundabouts';
 
@@ -168,6 +169,7 @@ export function drivingView(location:Location):Location{
       setRingLanes(ring,makeRingLanes([...g.roads],outs));
       return ring;
     })]};
+  kerbsAsIn(view,location);
   views.set(location,view);
   return view;
 }
