@@ -35,7 +35,7 @@ void PED_HORN;void HORN;void WRONG_LEFT;void WRONG_RIGHT;
 const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1833.4,-876.3)},when:{actor:'meadow-car',at:p(1835.4,-898.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of City Fields Way, at the edge of Meadow Way.'}},
-  'longacres-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-900.9,595.6)},lights:'red',when:{actor:'longacres-pedestrian',at:p(-916.1,562.9)},frame:{yaw:0,pitch:52,shift:-6},
+  'longacres-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-900.9,595.6)},lights:'red',when:{actor:'longacres-pedestrian',at:p(-912.3,562)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Longacres Way, the crossing just ahead, at red.'}},
   'portfield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1141.5,395.0)},when:{actor:'portfield-car',at:p(-1149.6,375.9)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Portfield Roundabout.'}},
@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the St James\' Road mini-roundabout.'}},
   'oving-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1667.7,951.8)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Oving Road mini-roundabout.'}},
-  'oving-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1228.6,861.6)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1200.4,857.4)},frame:{yaw:0,pitch:52,shift:-6},
+  'oving-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1228.6,861.6)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1201.3,856.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Oving Road, the A27 lights just ahead, at red.'}},
   'meadow-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1788.7,-1098.3)},when:{actor:'ring-car',at:p(1803.4,-1075.8)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Meadow Way roundabout.'}},
