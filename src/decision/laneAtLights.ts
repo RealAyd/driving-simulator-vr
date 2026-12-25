@@ -14,6 +14,9 @@ const SOONER=[.7,.5,.35,.35],LANE_EASE_LEAST=5,LANE_LATE=5;
 const LANE_ROOM=.5,A_POST=1.2;
 /** The car's corners, ahead of its middle and to the side (metres). */
 const CORNERS=[[1.4,.85],[1.4,-.85],[-1.4,.85],[-1.4,-.85]] as const;
+/** Where the way turns by more than this from the point before to the one after (radians) the car cuts the corner: it has this much road on
+ * the inside of its middle there (metres), or as much as the way itself has, to within a little. */
+const SHARP=.5,INSIDE=1.1,LESS=.05;
 /** The turn into a road, or out of it, is taken wider or tighter for it only where the car already points along the road: all of it
  * within the first of these (radians), none from the second. */
 const POINTS_ALONG=.35,POINTS_ACROSS=1.2;
@@ -85,17 +88,21 @@ export function inLaneAtLights(place:Location,path:Vec2[],beside:ReadonlyArray<V
   }),Infinity);
   // (Nor off the road with a corner of the car where the way itself has it on the road: where the road narrows beyond the line.)
   const off=(q:Vec2,d:Vec2)=>CORNERS.filter(([f,r])=>surfaceAt(place,q.x+d.x*f-d.z*r,q.z+d.z*f+d.x*r)?.kind!=='carriageway').length;
+  // (Nor nearer the kerb on the inside of a sharp turn, cut by the car: a hairpin past the line, Tolworth 1.)
+  const inside=(q:Vec2,d:Vec2,side:number)=>{let m=.1;while(m<INSIDE+.01&&surfaceAt(place,q.x-d.z*side*m,q.z+d.x*side*m)?.kind==='carriageway')m+=.1;return m};
   for(let again=true;again;){
     again=false;
-    const out=moved();
+    const out=moved(),pointing=(i:number):Vec2=>{const a=out[Math.max(0,i-1)]!,b=out[Math.min(n,i+1)]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1;return {x:(b.x-a.x)/l,z:(b.z-a.z)/l}};
     for(const l of lines){
       if(l.off)continue;
       const wrong=(from:number,to:number)=>path.some((p,i)=>{
         const at=s[i]!-l.at,q=out[i]!,d=way(i);
         if(at<from||at>to||q===p)return false;
-        // (As it points there on the way as moved: into a sharp turn just beyond the line a corner was off the road by that. Loughborough 1.)
-        const u=out[Math.max(0,i-1)]!,v=out[Math.min(n,i+1)]!,step=Math.hypot(v.x-u.x,v.z-u.z)||1,points={x:(v.x-u.x)/step,z:(v.z-u.z)/step},now=room(q,points);
-        return now<0&&now<room(p,d)-.05||off(q,points)>off(p,d);
+        // (Neither as the way points there nor as it does once moved: by the first alone Loughborough 1's Nottingham Road was given up.)
+        const points=pointing(i),now=Math.max(room(q,d),room(q,points));
+        if(now<0&&now<room(p,d)-.05||Math.min(off(q,d),off(q,points))>off(p,d))return true;
+        const turn=turned(pointing(Math.max(0,i-1)),pointing(Math.min(n,i+1))),side=Math.sign(turn);
+        return Math.abs(turn)>SHARP&&inside(q,points,side)<inside(p,d,side)-LESS;
       });
       const sooner=(by:number,k:number|undefined)=>{l.off||=!k;return Math.max(LANE_EASE_LEAST,over(by)*(k??1))};
       const before=wrong(-l.from-l.into,0),after=wrong(0,LANE_AFTER+l.out);
