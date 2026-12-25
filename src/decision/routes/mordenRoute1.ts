@@ -61,8 +61,8 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Forest Road, past Romany Gardens (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(-66,362.8),to:p(-45.2,345.6),left:.35},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    // (And clear of the island's tip, through the gap off Epsom Road.)
-    {from:p(-714.3,145.2),to:p(-720.3,149.3),left:-1.6,ease:5},
+    // (And clear of the island's tip, through the gap off Epsom Road: from past where the car waits to turn.)
+    {from:p(-719.5,149.7),to:p(-721.8,147.8),left:-1.2,ease:3},
     {from:p(-729,145.7),to:p(-733.3,147.2),left:-.5}],
   actors:[
     // Crossing Sutton Common Road, right to left, on the far side of the junction, still crossing as the lights turn green.
