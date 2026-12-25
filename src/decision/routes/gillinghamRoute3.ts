@@ -63,7 +63,9 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // roundabout by Tesco as routes 1 and 2 do.
   through:pts([[126,-853],[164,-967],[128,-1062],[86,-600],[6,250],[-150,421],[-480,680],[-283,826],[-215,974],[-191,747],[-150,421],[6,250],[86,-600],[128,-1062],[150,-1010]]),
   // Pulled in to the kerb on Hempstead Valley Drive (no cars parked along it here: room for the cyclist to pass).
-  shifts:[{from:p(-195.2,725.6),to:p(-202.9,696.6),left:.5}],
+  // And in at the Hempstead Road mini-roundabout: left past the bollard on its splitter, then wide, off the kerb of the bend.
+  shifts:[{from:p(-464.7,736.4),to:p(-460.5,739.6),left:-1.8},{from:p(-195.2,725.6),to:p(-202.9,696.6),left:.5},
+    {from:p(-467.1,731.4),to:p(-467.1,731.4),left:1.5},{from:p(-463.1,738.6),to:p(-459.6,740.2),left:-.65}],
   actors:[
     // On the crossing over Courteney Road at the Bowaters roundabout's lights, from the kerb on the car's left, on the red.
     {id:'bowaters-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[186.3,-1105.8],[191.7,-1111.8]])},
@@ -245,9 +247,9 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right on the approach: the second exit here, of two, is to the right.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'A left signal says you are taking Hempstead Valley Drive, the first exit: the green car coming along Hempstead Road would be misled.'}},
+              message:'A left signal says you are taking Hempstead Valley Drive, the first exit: the green car coming along Hempstead Valley Drive would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
-              message:'Slow down for a mini-roundabout: the green car coming along Hempstead Road was going round it, across your way.'}}
+              message:'Slow down for a mini-roundabout: the green car coming along Hempstead Valley Drive was going round it, across your way.'}}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
@@ -261,13 +263,13 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the green car',
-              message:'The green car coming along Hempstead Road, on your right, going ahead into Hempstead Valley Drive, was at the mini-roundabout, going round across your way. The examiner had to stop the car.'}},
+              message:'The green car coming along Hempstead Valley Drive, on your right, going straight on, was at the mini-roundabout, going round across your way. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the green car\'s way',
               message:'The view right was already clear: creeping forward only puts the front of the car into the green car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the green car coming along Hempstead Road, on your right, going ahead into Hempstead Valley Drive, was there first, going round in front of you.'
+          explain:'Give way: the green car coming along Hempstead Valley Drive, on your right, going straight on, was there first, going round in front of you.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -462,8 +464,8 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Roundabout, turn left',
       where:'Hempstead Road at the Hoath Way roundabout, left (first exit) on to Hoath Way',
-      instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(13.5,-134.6),
+      instruction:'At the roundabout, take the second exit, that\'s to the right. Then at the roundabout, take the first exit, that\'s to the left.',
+      instructAt:p(-20.4,-44.3),
       // (Set going as the direction is given, from Hoath Way south: paced to come round as the car stops at the line.)
       starts:[{actor:'ring-car-2',at:p(-13.4,-139.9),delay:0}],
       endAt:p(69.3,-153.1),

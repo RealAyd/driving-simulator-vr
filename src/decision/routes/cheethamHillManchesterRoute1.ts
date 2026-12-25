@@ -465,7 +465,7 @@ export const CHEETHAM_HILL_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(with
       id:'alderglen-pedestrian',
       title:'Pedestrian stepping out',
       where:'Alderglen Road, someone stepping out',
-      instruction:'Follow the road ahead, please.',
+      instruction:'Take the next road on the right, please.',
       instructAt:p(-205.3,-142.7),
       starts:[{actor:'alderglen-pedestrian',at:p(-205.3,-142.7),delay:0}],
       endAt:p(-119.4,-97.7),
