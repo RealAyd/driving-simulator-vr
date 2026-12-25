@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'south-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-703.5,244.8)},when:{actor:'south-roundabout-car',at:p(-722.2,232.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'lochside-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-730.4,-210.7)},lights:'red',when:{actor:'lochside-crossing-pedestrian',at:p(-728.4,-256.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On North Lochside, the crossing just ahead.'}},
+    state:'On South Lochside, the crossing just ahead.'}},
   'north-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-668.2,-576.6)},when:{actor:'north-roundabout-car',at:p(-654.4,-596.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'harald-into':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-213.1,-657.5)},when:{actor:'harald-into-car',at:p(-171.1,-663.5)},frame:{yaw:-10,pitch:40,shift:-4},
@@ -369,7 +369,7 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-718.4,-279.8),
       quiet:[{x:-722,z:-255,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-730.4,-210.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On North Lochside, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-730.4,-210.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On South Lochside, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-726.0,-246.4)},lights:'red',when:{actor:'lochside-crossing-pedestrian',at:p(-723.6,-255.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-726.0,-246.4)},lights:'red',when:{actor:'lochside-crossing-pedestrian',at:p(-716.2,-253.9)},frame:{yaw:0,pitch:30},

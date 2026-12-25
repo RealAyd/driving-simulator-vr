@@ -10,19 +10,20 @@
 // - lights: red or green, and they are not.
 // - round: a mini-roundabout called a roundabout, or the other way round; none near.
 // - on: the car on another road than the words say. still: "stopped" or "waiting" on the move, "approaching" at a stand.
+// - beside: a side road said to be on the left, ahead or behind that is not; past one that is still to come.
 // - thing: a parked car, or one ahead or behind, that is not there.
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {engine,cumOf,project,dist} from './draft/lib.mjs';
 
-const RAD=180/Math.PI,wrap=d=>((d+540)%360)-180,r0=Math.round,plain=t=>t.replace(/\bSaint\b/g,'St').replace(/’/g,"'").replace(/^the /i,'').toLowerCase();
+const RAD=180/Math.PI,wrap=d=>((d+540)%360)-180,r0=Math.round,plain=t=>t.normalize('NFD').replace(/\p{M}/gu,'').replace(/\bSaint\b/g,'St').replace(/’/g,"'").replace(/^the /i,'').replace(/(.)\1/g,'$1').toLowerCase();
 const COLOURS='silver|grey|white|black|blue|red|green|yellow|orange|brown|purple|beige|gold|maroon|pink',NAMED=new RegExp(`\\b(${COLOURS}) (car|van|lorry|bus|taxi)\\b`,'g');
 /** Metres to the side of the way the car faces (+ right) and ahead of it, and the bearing (degrees, + right). */
 export function seen(car,q){const dx=q.x-car.x,dz=q.z-car.z,f={x:Math.sin(car.heading),z:-Math.cos(car.heading)};const ahead=dx*f.x+dz*f.z,right=-dx*f.z+dz*f.x;return {ahead,right,bearing:Math.atan2(right,ahead)*RAD,far:Math.hypot(dx,dz)}}
 
 /** What does not fit at one question: `s` its stage, `q` its facts, `who` the road users by id, `road` the car's own and where on foot is. */
-export function misfits({s,q,who,on,foot,roadNames}){
+export function misfits({s,q,who,on,foot,roadNames,loop=false}){
   const out=[],flag=(kind,text)=>out.push({kind,text});
   const state=s.state,told=[state,s.explain,...s.messages.filter(Boolean)].join(' '),car=q.car,here=Object.entries(q.actors).map(([id,a])=>({...a,id,...who.get(id)}));
   // Who is named.
@@ -59,10 +60,10 @@ export function misfits({s,q,who,on,foot,roadNames}){
   // The lights that face the car, the nearest ahead of it.
   const lamps=q.lights.map(l=>({...l,...seen(car,l),turn:Math.abs(wrap((l.heading-car.heading)*RAD)),off:s.lightsAt?dist(l,s.lightsAt):99}));
   // (The scenario's own, by the place it names, round a bend too; or the nearest facing the car.)
-  const facing=lamps.filter(l=>l.off<9&&l.ahead>-4&&l.turn<100).sort((a,b)=>a.off-b.off)[0]
+  const facing=lamps.filter(l=>l.off<9&&l.ahead>-4).sort((a,b)=>a.off-b.off)[0]
     ??lamps.filter(l=>l.turn<50&&l.ahead>-4&&Math.abs(l.right)<Math.max(9,l.ahead*.3)).sort((a,b)=>a.far-b.far)[0];
   // (Waiting in the junction, they are behind the car.)
-  const past=/in the junction|still waiting to turn|waiting at the lights to turn right/i.test(`${state} ${s.explain}`);
+  const past=/in the junction|^turning |still waiting to turn|waiting at the lights to turn right/i.test(`${state} ${s.explain}`);
   const says=/(?:are|is|at|on|turned|were) (red|green)\b/.exec(state);
   if(says&&/light|red|green/.test(state)){
     if(!facing){if(!past)flag('lights',`"${says[0]}": no lights face the car here`)}
@@ -75,12 +76,12 @@ export function misfits({s,q,who,on,foot,roadNames}){
   const said=[...new Set([...`${state} ${s.explain} ${s.instruction??''}`.matchAll(/(mini-)?roundabout/g)].map(m=>!!m[1]))];
   if(said.length){
     const g=q.rounds.map(g=>({...g,...seen(car,g)})).filter(g=>g.ahead>-g.r-3).sort((a,b)=>(a.far-a.r)-(b.far-b.r))[0];
-    if(!g){if(/(?:at|approaching|line of) [^.]*roundabout/i.test(state))flag('round','no roundabout near')}
+    if(!g){if(!loop&&/(?:at|approaching|line of) [^.]*roundabout/i.test(state))flag('round','no roundabout near')}
     else if(!said.includes(g.mini))flag('round',`called a ${said[0]?'mini-roundabout':'roundabout'}: the next, ${r0(g.far)} m on, is a ${g.mini?'mini-roundabout':'roundabout'}`);
   }
   // The car's own road, and whether it moves.
   const own1=/^(?:On|Waiting on|Stopped at the kerb on|At the end of|Still at the end of) (.+?)(?=, | to turn|\.|$| at the| past)/.exec(state)?.[1];
-  if(own1&&/^(?:the )?[A-Z]/.test(own1)&&on.length&&!on.some(n=>n===plain(own1)||n.includes(plain(own1))||plain(own1).includes(n)))flag('on',`"${own1}": the car is on ${on.join(', ')}${roadNames.has(plain(own1))?'':' (no road of that name here)'}`);
+  if(own1&&/^[A-Z]/.test(own1)&&on.length&&!on.some(n=>n===plain(own1)||n.includes(plain(own1))||plain(own1).includes(n)))flag('on',`"${own1}": the car is on ${on.join(', ')}${roadNames.has(plain(own1))?'':' (no road of that name here)'}`);
   if(/^(?:Stopped|Still|Waiting)/.test(state)&&car.speed>.5)flag('still',`"${state.split(' ')[0]}": the car goes at ${car.speed} m/s`);
   if(/^Approaching|^Coming up/.test(state)&&car.speed<.3)flag('still',`"${state.split(' ')[0]}": the car stands still`);
   if(/short of where the pedestrian crossed/.test(state)&&foot&&foot.meets!==null&&(foot.meets<2||foot.meets>40))flag('foot',`"short of where the pedestrian crossed": the car is ${foot.meets<0?`${(-foot.meets).toFixed(0)} m past it`:`${foot.meets.toFixed(0)} m from it`}`);
@@ -106,6 +107,27 @@ function crosses(way,cum,car,walk){
   return best;
 }
 
+/** What the words say of side roads against where they are: `near` gives a named road's points as seen from the car, `pulls` how far on
+ * its end the stop of a pull-up is past the road's mouth (metres; null: it is not on the way). */
+export function besideMisfits(state,explain,near,pulls){
+  const out=[],flag=text=>out.push({kind:'beside',text}),NAME="((?:[A-Z][\\w'’.-]*)(?: [A-Z][\\w'’-]*)*)";
+  for(const m of state.matchAll(new RegExp(`${NAME}(?: just| turning)?(?: (ahead|behind))?(?: just)? on the (left|right)`,'g'))){
+    const at=near(m[1]);if(!at.length)continue;
+    const side=k=>at.filter(v=>(k==='right'?v.right>6:v.right<-6)&&v.far<140).length,first=at.reduce((a,b)=>b.far<a.far?b:a);
+    if(!side(m[3])&&side(m[3]==='right'?'left':'right')>2)flag(`"${m[0]}": it is on the ${m[3]==='right'?'left':'right'}`);
+    if(m[2]&&(first.ahead>0)!==(m[2]==='ahead')&&Math.abs(first.ahead)>5)flag(`"${m[0]}": it is ${r0(Math.abs(first.ahead))} m ${first.ahead>0?'ahead':'behind'}`);
+  }
+  for(const m of state.matchAll(new RegExp(`(?<!crossing )(?:past|passed) (?:the )?${NAME}`,'g'))){
+    const at=near(m[1].replace(/[.]$/,''));if(!at.length)continue;const first=at.reduce((a,b)=>b.far<a.far?b:a);
+    if(first.ahead>8)flag(`"${m[0]}": it is ${r0(first.ahead)} m ahead`);
+  }
+  for(const m of explain.matchAll(new RegExp(`^Choose a place [^;]*?\\b(past|before|short of) (?:the )?${NAME}`,'g'))){
+    const by=pulls(m[2].replace(/[.]$/,''));if(by===null)continue;
+    if(m[1]==='past'?by<0:by>0)flag(`"${m[1]} ${m[2]}": the car stops ${r0(Math.abs(by))} m ${by<0?'before':'past'} it`);
+  }
+  return out;
+}
+
 async function main(){
   const args=process.argv.slice(2),opt=k=>{const i=args.indexOf(k);return i<0?undefined:args[i+1]},[folder,...ids]=args.filter((a,i)=>!a.startsWith('--')&&!args[i-1]?.startsWith('--'));
   const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),G=await E.L('/src/world/roadGeometry.ts'),rows=[];let questions=0,read=0;
@@ -117,9 +139,14 @@ async function main(){
     for(const q of facts.at){
       const c=r.challenges.find(c=>c.id===q.scenario),st=c?.stages.find(s=>s.id===q.stage);if(!st)continue;questions++;
       const pl=c.place[q.stage],s={state:pl.state??'',when:pl.when,safe:st.safe,explain:st.explain,messages:st.rules.map(x=>x.fault?.message),instruction:c.still??c.instruction,lightsAt:c.lights};
-      const on=[...new Set(place.roads.map(o=>({o,d:to(o,q.car)?.d??99})).filter(x=>x.d<G.roadHalfWidth(x.o)+1).flatMap(x=>[x.o.name,/^([ab]\d{1,4})-/.exec(x.o.id)?.[1],...(x.o.ref?[x.o.ref]:[])]).filter(Boolean).map(plain))];
+      const on=[...new Set(place.roads.map(o=>({o,d:to(o,q.car)?.d??99})).filter(x=>x.d<G.roadHalfWidth(x.o)+1).flatMap(x=>[x.o.name]).filter(n=>n&&!/^[AB]\d+$/i.test(n)).map(plain))];
       const p=pl.when&&q.actors[pl.when.actor],foot=p&&who.get(pl.when.actor)?.kind==='pedestrian'?{off:Math.min(...place.roads.map(o=>(to(o,p)?.d??99)-G.roadHalfWidth(o))),way:project(way,cum,p,...(k=>[k,k+30])(project(way,cum,q.car).s))?.d??null,meets:crosses(way,cum,q.car,who.get(pl.when.actor).path)}:null;
-      for(const m of misfits({s,q,who,on,foot,roadNames}))rows.push({route:r.id,scenario:q.scenario,stage:q.stage,...m,state:s.state,explain:st.explain});
+      // (A wide one-way circle, which the app does not know for a roundabout: Blyth 1, Broadway Circle.)
+      const loop=place.roads.filter(o=>o.oneway&&(to(o,q.car)?.d??99)<30).length>=3;
+      const named=n=>place.roads.filter(o=>o.name&&plain(o.name)===plain(n)),near=n=>named(n).flatMap(o=>o.centreline.flatMap((p,i,l)=>i?[0,.25,.5,.75,1].map(u=>seen(q.car,{x:l[i-1].x+(p.x-l[i-1].x)*u,z:l[i-1].z+(p.z-l[i-1].z)*u})):[]));
+      const pulls=n=>{const stop=facts.at.filter(x=>x.scenario===q.scenario).at(-1),here=project(way,cum,q.car).s,end=project(way,cum,stop.car,here-20,here+300)?.s;if(end===undefined)return null;
+        const by=named(n).flatMap(o=>[o.centreline[0],o.centreline.at(-1)]).map(p=>project(way,cum,p,here-150,here+300)).filter(x=>x&&x.d<9).map(x=>end-x.s).sort((a,b)=>Math.abs(a)-Math.abs(b))[0];return by??null};
+      for(const m of [...misfits({s,q,who,on,foot,roadNames,loop}),...besideMisfits(s.state,st.explain,near,pulls)])rows.push({route:r.id,scenario:q.scenario,stage:q.stage,...m,state:s.state,explain:st.explain});
     }
   }
   const kind=opt('--kind'),shown=rows.filter(x=>!kind||x.kind===kind),by={};for(const x of rows)by[x.kind]=(by[x.kind]??0)+1;

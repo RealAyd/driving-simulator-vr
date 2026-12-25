@@ -1,5 +1,9 @@
 import {describe,expect,it} from 'vitest';
 import {ALL_ROUTES} from '../../src/decision/routes';
+import {decisionPath} from '../../src/decision/plan';
+import {withStops} from '../../src/decision/stopLines';
+import {TrafficSignals} from '../../src/world/trafficSignals';
+import {loadScene} from './decisionDrive';
 
 const script='../../tools/centres/word_reads.mjs';
 type At={x:number;z:number;heading:number;speed:number};
@@ -31,6 +35,35 @@ describe('words read against what is there (tools/centres/word_reads.mjs)',()=>{
     expect(await read('',right,{state:'At the give way line of the roundabout.',rounds:[{x:0,z:-15,r:6,mini:true}]})).toEqual(['round']);
   });
 });
+
+it('knows which side a side road is on, and whether it is still to come',async()=>{
+  type Seen={ahead:number;right:number;far:number};
+  const {besideMisfits}=await import(/* @vite-ignore */ script) as {besideMisfits:(state:string,explain:string,near:(n:string)=>Seen[],pulls:(n:string)=>number|null)=>object[]};
+  const right=[10,20,30,40].map(r=>({ahead:50,right:r,far:Math.hypot(50,r)}));
+  const wrong=(state:string,explain='',by:number|null=null)=>besideMisfits(state,explain,()=>right,()=>by).length;
+  expect(wrong('On Melbourne Avenue, Pines Road ahead on the right.')).toBe(0);
+  expect(wrong('On Melbourne Avenue, Pines Road ahead on the left.')).toBe(1);
+  expect(wrong('On Hawes Lane, past The Mead.')).toBe(1);
+  expect(wrong('','Choose a place on the straight, past Talmead Road; mirrors, then signal left.',40)).toBe(0);
+  expect(wrong('','Choose a place on the straight, past Talmead Road; mirrors, then signal left.',-40)).toBe(1);
+});
+
+const stood=async(id:string,scenario:string)=>{
+  const route=ALL_ROUTES.find(r=>r.id===id)!,{place,keepClear}=await loadScene(route);
+  return {place,c:withStops(place,route,decisionPath(place,route,keepClear)).challenges.find(c=>c.id===scenario)!};
+};
+
+it('stops at the line at the end of Heathfield Way, not at the one it has turned away from (Northampton 2)',async()=>{
+  const {c}=await stood('northampton-2','leave-test-centre'),at=c.place.line!.pause.at;
+  // (Gladstone Road runs through (103, -448); the line before is 20 m back.)
+  expect(Math.hypot(at.x-103,at.z+448)).toBeLessThan(8);
+},120000);
+
+it('holds the lights the words are about, where their point is the middle of a wide junction (Northwich 1)',async()=>{
+  const {place,c}=await stood('northwich-1','winnington-lane-lights'),lights=new TrafficSignals(place);
+  const nearest=Math.min(...lights.stops.map(s=>Math.hypot(s.lane.x-c.lights!.x,s.lane.z-c.lights!.z)));
+  expect(nearest).toBeLessThan(5);
+},120000);
 
 it('puts the car on the road it is on (Grantham Somerby 4: Sandon Road, not Harrowby Road)',()=>{
   const c=ALL_ROUTES.find(r=>r.id==='grantham-somerby-4')!.challenges.find(c=>c.id==='sandon-lights')!;

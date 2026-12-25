@@ -294,8 +294,10 @@ export function standFor(place:Location,way:Way,lines:readonly LineOnWay[],c:Cha
   return line?{s:standAt(way,line),line}:{s};
 }
 
-/** The lights held for a challenge are the nearest within this of its point for them (metres; as trafficSignals.ts `hold`). */
-const HOLD_WITHIN=15;
+/** The lights held for a challenge are at the nearest line on the car's way within this of its point for them (metres). Further than
+ * trafficSignals.ts `hold` looks: the point may be the middle of a wide junction (Northwich 1, Winnington Lane: held by nothing, they
+ * showed red where the words had them green). */
+const HOLD_WITHIN=30;
 /** The stop line on the way of the lights a challenge is about: the nearest its point for them, where the line is or where the map had it. */
 export function lightsFor(way:Way,lines:readonly LineOnWay[],c:ChallengeDef):LineOnWay|null{
   const p=c.lights;

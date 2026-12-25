@@ -33,7 +33,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   // (Where the car waits to turn: the person walking, not the map, sets when it gets there.)
   'patrick-street-left':{first:'approach',second:'give',place:{pause:{kind:'stop',at:p(-118.2,-43.5)},when:{actor:'patrick-walker',at:p(-108.0,-39.5)},frame:{yaw:-20,pitch:40,shift:-4},
-    state:'On Union Street, turning left into Patrick Street.'}},
+    state:'On Ardgowan Square, turning left into Patrick Street.'}},
   'brougham-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(9.9,-158.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Brougham Street lights on Patrick Street. They are red.'}},
   // (At the line: the tenements on the corner hide Union Street to the right until there.)
