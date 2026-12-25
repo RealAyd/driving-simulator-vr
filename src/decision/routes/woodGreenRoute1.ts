@@ -131,7 +131,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','give-way'],['look-left','look-right','give-way'],['look-right','look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait again: the footway was clear, but the orange car coming along Lordship Lane from the right was close, in the lane you were joining.'
+          explain:'Wait again: the person walking had passed your side, but the orange car coming along Lordship Lane from the right was close, in the lane you were joining.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -143,11 +143,11 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look left',
               message:'Look left again too: someone else may be walking to or from the bus stop across the way out.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The footway and Lordship Lane were clear: this was the time to go.'}}
+              message:'Your way out and Lordship Lane were clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the orange car had passed and the footway was clear.'
+          explain:'Look right and left again, then go: the orange car had passed and no one was in your way.'
         }
       ]
     },
