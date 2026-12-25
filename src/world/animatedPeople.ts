@@ -79,6 +79,12 @@ function measureHeight(inner:TransformNode,idle:AnimationGroup|undefined):number
 
 const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0};
 
+/** With every copy taken: the one of whoever is last in `ordered` (furthest off), for the `i`th, who comes before them; null: all are nearer.
+ * (Who had a copy kept it to the end of the street, and someone at the car's side was drawn as a plain figure: Kirkcaldy 1, Miller Street.) */
+export function furthestCopy<S extends {owner:string|null;child:boolean}>(slots:readonly S[],ordered:ReadonlyArray<{id:string;child:boolean}>,i:number):S|null{
+  for(let k=ordered.length-1;k>i;k--){const s=ordered[k]!.child===ordered[i]!.child?slots.find(s=>s.owner===ordered[k]!.id&&s.child===ordered[i]!.child):undefined;if(s)return s}
+  return null;
+}
 export class AnimatedPeople{
   private readonly slots:Slot[]=[];
   /** Each model's standing height as drawn (metres, skinned, Idle pose): people are scaled from this to their own height. */
@@ -137,10 +143,10 @@ export class AnimatedPeople{
     // Copies whose person is no longer wanted are freed; people keep the copy they already have.
     for(const s of this.slots)if(s.owner&&!wantedIds.has(s.owner))s.owner=null;
     const drawn=new Set<string>();
-    for(const f of ordered){
+    for(const [i,f] of ordered.entries()){
       // Their own look if a copy is free, else any free copy (moving, not frozen, matters more than the look).
       const slot=this.slots.find(s=>s.owner===f.id)??this.slots.find(s=>s.owner===null&&s.model===this.modelFor(f.id,f.child))
-        ??this.slots.find(s=>s.owner===null&&s.child===f.child);
+        ??this.slots.find(s=>s.owner===null&&s.child===f.child)??furthestCopy(this.slots,ordered,i);
       if(!slot)continue;
       slot.owner=f.id;
       drawn.add(f.id);
