@@ -174,15 +174,18 @@ def pack(s, loc):
     # Where people built up to the water it ends in a wall; elsewhere in rock.
     made = unary_union([s['middle'].buffer(22, quad_segs=2), *[g.buffer(12, quad_segs=1) for g in s['built']],
         *[Polygon([(p['x'], p['z']) for p in a['polygon']]).buffer(10, quad_segs=1) for a in loc.get('areas', []) if a['kind'] in ('paved', 'yard', 'parking') and shapely.dwithin(wet, Point(a['polygon'][0]['x'], a['polygon'][0]['z']), 400)]])
+    road = unary_union([l.buffer(h, cap_style='flat', join_style='mitre', quad_segs=2) for l, h in s['lines'] if shapely.dwithin(wet, l, h + 2)]); shapely.prepare(road)
     shapely.prepare(made); sand = s['sand']; shapely.prepare(sand)
     grid, rings = [], []
     def edges(pts, cx, cz, what):
         out = ''
         for a, b in zip(pts, pts[1:] + pts[:1]):
-            m = Point(cx + (a[0] + b[0]) / 20, cz + (a[1] + b[1]) / 20)
-            if any(a[q] == b[q] and a[q] in (0, CELL * 10) for q in (0, 1)) or wet.distance(m) > .25: out += '0'
+            m = Point(cx + (a[0] + b[0]) / 20, cz + (a[1] + b[1]) / 20); l = math.hypot(b[0] - a[0], b[1] - a[1])
+            # (Half a metre out: the hairline where a deck meets the land is not water, and no wall may stand across the road there.)
+            o = Point(m.x + (b[1] - a[1]) / l * .5, m.y - (b[0] - a[0]) / l * .5)
+            if any(a[q] == b[q] and a[q] in (0, CELL * 10) for q in (0, 1)) or not wet.contains(o) or road.intersects(LineString([(cx + a[0] / 10, cz + a[1] / 10), (cx + b[0] / 10, cz + b[1] / 10)])): out += '0'
             elif what == 'Q': out += '0'
-            elif sand.distance(m) < .25: out += '5' if made.contains(m) else '4'
+            elif sand.contains(o): out += '5' if made.contains(m) else '4'
             else: out += '3' if what in 'DP' else '1' if made.contains(m) else '2'
         return out
     for k in range(cols * rows):

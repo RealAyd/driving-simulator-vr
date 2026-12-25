@@ -79,7 +79,7 @@ class WaterPlugin extends MaterialPluginBase{
   vec3 seaSky=mix(seaHorizon.rgb,seaZenith.rgb,seaUp);
   vec3 seaBody=mix(vec3(.24,.34,.35),vec3(.29,.4,.39),.5+.5*seaW)*seaTime.y;
   color.rgb=mix(seaBody,seaSky,seaF);
-  color.rgb+=seaSun.rgb*(pow(max(dot(seaR,seaTo.xyz),0.),90.)*.8);
+  color.rgb+=seaSun.rgb*(pow(max(dot(seaR,seaTo.xyz),0.),90.)*.45);
 }`};
   }
 }

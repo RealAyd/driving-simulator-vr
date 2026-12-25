@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {parseLocation,type Location,type Vec2} from '../../src/contracts';
+import {headingFromDirection,parseLocation,type Location,type Vec2} from '../../src/contracts';
 import {buildArea} from '../../src/generator/area';
 import {groundPieces} from '../../src/world/groundAreas';
 import {areaOf,insidePolygon,roadHalfWidth} from '../../src/world/roadGeometry';
@@ -76,14 +76,25 @@ describe('the sea (public/sea, tools/centres/real/sea.py)',()=>{
   },60_000);
 
   it('stops a car at the edge, and nowhere on a road',()=>{
-    const sea=seaOf('barra-route-1'),edge=new StaticObstacles(seaColliders(sea));
-    const across=(x:number,z:number)=>edge.firstCollision({position:{x,y:0,z},heading:0},.9,2);
-    for(const road of rawPlace('barra-route-1').roads)for(const p of road.centreline)expect(across(p.x,p.z),road.id).toBeNull();
+    const faults:string[]=[];
+    for(const name of files){
+      const edge=new StaticObstacles(seaColliders(seaOf(name)));
+      for(const road of rawPlace(name).roads as Location['roads'])road.centreline.slice(1).forEach((b,i)=>{
+        const a=road.centreline[i]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1,d={x:(b.x-a.x)/l,z:(b.z-a.z)/l},n=Math.max(1,Math.ceil(l/3)),half=roadHalfWidth(road);
+        // (The whole width of the carriageway, a slice at a time.)
+        for(let k=0;k<=n;k++){
+          const p={x:a.x+d.x*l*k/n,y:0,z:a.z+d.z*l*k/n};
+          if(edge.firstCollision({position:p,heading:headingFromDirection(d)},half,.1))faults.push(`${name}: ${road.id} (${p.x.toFixed(0)},${p.z.toFixed(0)})`);
+        }
+      });
+    }
+    expect(faults).toEqual([]);
+    const barra=new StaticObstacles(seaColliders(seaOf('barra-route-1'))),across=(x:number,z:number)=>barra.firstCollision({position:{x,y:0,z},heading:0},.9,2);
     // From the harbour road out to the water: something is hit before the car is over it.
     let hit=false;
     for(let k=0;k<20&&!hit;k++)hit=across(-528-k*.7,-318+k*.7)!==null;
     expect(hit).toBe(true);
-  });
+  },60_000);
 
   it('comes with its place, which opens without it when it cannot be fetched',async()=>{
     const fetcher=(broken:boolean)=>(async(url:string)=>{
