@@ -6,20 +6,20 @@
 // A line a stop: how far over (metres; 0.1 or more), at a painted line or not, and how far back the middle of the nearest car parked on
 // its left is. All of them: about 15 minutes in three parts.
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {engine,cumOf,at,dist,r1} from './draft/lib.mjs';
-const arg=n=>{const i=process.argv.indexOf(n);return i<0?undefined:process.argv[i+1]},out=arg('--json'),[part,of]=(arg('--part')??'1/1').split('/').map(Number),skip=new Set([arg('--part'),out]);
-const ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&!skip.has(a));
-if(!ids.length){console.log('node tools/centres/over_at_line.mjs <route ids|all> [--part 1/3] [--json file]');process.exit(1)}
 /** Half the learner's car across; how far over is worth a word; how near a painted line is the one it waits at, and how far back
  * something parked is looked for (metres). */
 const HALF=.875,OVER=.1,AT_LINE=6,BACK=45;
-const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts'),{withStops,linesOn,Way}=await E.L('/src/decision/stopLines.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),G=await E.L('/src/world/roadGeometry.ts');
-const routes=ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1),finds=[];
-if(out)fs.writeFileSync(out,'');
-for(const r of routes){
-  const {place,keepClear}=await E.loadScene(r),path=E.decisionPath(place,r,keepClear);
-  if(!path)continue;
-  const cum=cumOf(path),way=new Way(path),lines=linesOn(place,way),app=withStops(place,r,path),points=placeRoutePoints(app,path),seen=new Set();
+
+export async function overKit(E){
+  const [points,stops,plan,G]=await Promise.all(['/src/decision/routePoints.ts','/src/decision/stopLines.ts','/src/decision/plan.ts','/src/world/roadGeometry.ts'].map(p=>E.L(p)));
+  return {placeRoutePoints:points.placeRoutePoints,withStops:stops.withStops,linesOn:stops.linesOn,Way:stops.Way,routeParking:plan.routeParking,G};
+}
+
+/** Each place a route's car waits over the middle, or astride two lanes: how far, and where. */
+export function overAtLine({placeRoutePoints,withStops,linesOn,Way,routeParking,G},r,{place,keepClear},path){
+  const finds=[],cum=cumOf(path),way=new Way(path),lines=linesOn(place,way),app=withStops(place,r,path),points=placeRoutePoints(app,path),seen=new Set();
   const parked=[...keepClear,...routeParking(r)].filter(c=>(c.halfLength??2)>=1.2);
   for(const c of app.challenges)for(const st of c.stages){
     const q=c.place[st.id];if(q.pause.kind!=='stop')continue;
@@ -33,11 +33,28 @@ for(const r of routes){
     if(over<OVER)continue;
     let back=null;for(const v of parked)for(let d=0;d<=BACK;d+=1){const p=at(path,cum,Math.max(0,s-d)),g=way.dir(Math.max(1,s-d)),x=v.x-p.x,z=v.z-p.z,side=-x*g.z+z*g.x;if(Math.abs(x*g.x+z*g.z)<=.6&&side<0&&side>-4.5&&(back===null||d<back))back=d}
     const line=lines.some(l=>l.s-s>0&&l.s-s<AT_LINE);
-    const o={route:r.id,challenge:c.id,stage:st.id,over:+over.toFixed(2),what,line,back,x:r1(m.x),z:r1(m.z)};finds.push(o);
-    console.log(`${o.route} ${o.challenge}/${o.stage} ${o.over} m over the ${what}${line?' at its line':''}${back===null?'':`, a car parked ${back} m back`} p(${o.x},${o.z})`);
+    finds.push({route:r.id,challenge:c.id,stage:st.id,over:+over.toFixed(2),what,line,back,x:r1(m.x),z:r1(m.z)});
+  }
+  return finds;
+}
+export const sayOver=o=>`${o.over} m over the ${o.what}${o.line?' at its line':''}${o.back===null?'':`, a car parked ${o.back} m back`} p(${o.x},${o.z})`;
+
+if(import.meta.url===pathToFileURL(process.argv[1]).href){
+const arg=n=>{const i=process.argv.indexOf(n);return i<0?undefined:process.argv[i+1]},out=arg('--json'),[part,of]=(arg('--part')??'1/1').split('/').map(Number),skip=new Set([arg('--part'),out]);
+const ids=process.argv.slice(2).filter(a=>!a.startsWith('--')&&!skip.has(a));
+if(!ids.length){console.log('node tools/centres/over_at_line.mjs <route ids|all> [--part 1/3] [--json file]');process.exit(1)}
+const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),kit=await overKit(E);
+const routes=ALL_ROUTES.filter(r=>ids.includes('all')||ids.includes(r.id)).filter((_,i)=>i%of===part-1),finds=[];
+if(out)fs.writeFileSync(out,'');
+for(const r of routes){
+  const scene=await E.loadScene(r),path=E.decisionPath(scene.place,r,scene.keepClear);
+  if(!path)continue;
+  for(const o of overAtLine(kit,r,scene,path)){
+    finds.push(o);console.log(`${o.route} ${o.challenge}/${o.stage} ${sayOver(o)}`);
     if(out)fs.appendFileSync(out,JSON.stringify(o)+'\n');
   }
 }
 const n=f=>finds.filter(f).length;
 console.log(`${routes.length} routes; ${n(o=>o.what==='middle'&&o.line)} over the middle at a line (${n(o=>o.what==='middle'&&o.line&&o.back!==null)} with a car parked behind), ${n(o=>o.what==='middle'&&!o.line)} elsewhere, ${n(o=>o.what==='lane line')} astride a lane line`);
 await E.vite.close();process.exit(0);
+}
