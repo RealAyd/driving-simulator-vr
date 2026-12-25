@@ -4,20 +4,21 @@ import {insidePolygon} from './roadGeometry';
 /**
  * Scraps of ground left between roads that meet a few metres apart, road on every side: only the gap between their edges, no
  * island, so road like the rest. Between one-way roads alone the gap is an island on the map (a road in two halves before a
- * roundabout): there only what is too small for one, under SCRAP square metres, is filled; elsewhere all under MOST.
+ * roundabout): there only what is too small for one, under SCRAP square metres, is filled; elsewhere all under MOST. The middle
+ * of a crossroads of two dual carriageways is road all over: at each of its corners the road also goes straight on, away from it.
  */
 export interface Sliver{at:Vec2;ring:Vec2[];road:Road}
 
-/** The largest filled, and between one-way roads (square metres); how it is measured (metres); the longest way round roads that may enclose one, and in
- * how many pieces. */
-const MOST=4,SCRAP=1.5,STEP=.25,ROUND=70,PIECES=24;
+/** The largest filled, between one-way roads, and in the middle of a crossroads (square metres); what is a corner (radians); how it is
+ * measured (metres); the longest way round roads that may enclose one, and in how many pieces. */
+const MOST=4,SCRAP=1.5,MIDDLE=60,CORNER=Math.PI/5,STEP=.25,ROUND=70,PIECES=24;
 
 const gap=(a:Vec2,b:Vec2)=>Math.hypot(a.x-b.x,a.z-b.z);
 const key=(p:Vec2)=>`${Math.round(p.x*50)}|${Math.round(p.z*50)}`;
 interface Way{road:Road;from:Vec2;to:Vec2;start:string;end:string;angle:number;length:number;forward:boolean;seen:boolean}
 
-/** Every sliver between `roads`; `onRoad`: whether a place is on a carriageway as drawn without them. */
-export function slivers(roads:readonly Road[],onRoad:(x:number,z:number)=>boolean):Sliver[]{
+/** Every sliver between `roads`; `onRoad`: whether a place is on a carriageway as drawn without them; `ring`: the roads round roundabouts. */
+export function slivers(roads:readonly Road[],onRoad:(x:number,z:number)=>boolean,ring:ReadonlySet<Road>=new Set()):Sliver[]{
   const out:Sliver[]=[],nodes=new Map<string,Way[]>(),ways:Way[]=[];
   for(const road of roads)for(let i=1;i<road.centreline.length;i++){
     const a=road.centreline[i-1]!,b=road.centreline[i]!,length=gap(a,b);
@@ -37,6 +38,16 @@ export function slivers(roads:readonly Road[],onRoad:(x:number,z:number)=>boolea
     }
     return best;
   };
+  /** Driven clockwise (gone round here the other way), with four corners, and from each a one-way road on, straight ahead of the side
+   * of the loop driven to it. */
+  const middle=(loop:readonly Way[],ring:ReadonlySet<Road>)=>{
+    const turned=(a:number,b:number)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b))),forward=loop[0]!.forward;
+    const corners=loop.filter((l,i)=>turned(l.angle,loop[(i+1)%loop.length]!.angle)>CORNER);
+    return !forward&&corners.length===4&&!loop.some(l=>ring.has(l.road))&&corners.every(l=>{
+      const to=loop[(loop.indexOf(l)+1)%loop.length]!;
+      return nodes.get(to.start)!.some(o=>o.road.oneway&&o.forward&&turned(o.angle,to.angle+Math.PI)<CORNER);
+    });
+  };
   for(const first of ways){
     // (From a junction only: a loop of roads has one.)
     if(first.seen||nodes.get(first.start)!.length<3)continue;
@@ -47,8 +58,9 @@ export function slivers(roads:readonly Road[],onRoad:(x:number,z:number)=>boolea
     if(w!==first||total>ROUND||loop.length<3)continue;
     const line=loop.map(l=>l.from),twice=line.reduce((n,p,i)=>{const q=line[(i+1)%line.length]!;return n+p.x*q.z-q.x*p.z},0);
     // (The outside of a loop runs the other way round. A ring driven one way round has an island in it.)
-    if(twice>=-1||loop.every(l=>l.road.oneway&&l.forward===loop[0]!.forward))continue;
-    const most=loop.every(l=>l.road.oneway)?SCRAP:MOST;
+    const round=loop.every(l=>l.road.oneway&&l.forward===loop[0]!.forward);
+    if(twice>=-1||round&&!middle(loop,ring))continue;
+    const most=round?MIDDLE:loop.every(l=>l.road.oneway)?SCRAP:MOST;
     for(const cells of scraps(line,onRoad)){
       if(cells.length*STEP*STEP>=most)continue;
       const ring=hull(cells.flatMap(c=>[[-STEP,-STEP],[STEP,-STEP],[STEP,STEP],[-STEP,STEP]].map(([x,z])=>({x:c.x+x!,z:c.z+z!}))));

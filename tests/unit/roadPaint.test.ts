@@ -74,3 +74,19 @@ describe('a give way line is only where traffic gives way',()=>{
     expect(lines(l,'larne-road-link-933033821')).toHaveLength(1);
   });
 });
+
+describe('at lights',()=>{
+  it('no give way line or triangle just past the lights that hold the junction (Swansea, Fabian Way); one stays past a crossing\'s, on the way to a roundabout (Gillingham, Sovereign Boulevard)',async()=>{
+    expect(lines(await place('swansea-route-1'),'fabian-way-846740177')).toEqual([]);
+    expect(lines(await place('gillingham-route-2'),'sovereign-boulevard-4373760')).toHaveLength(1);
+  });
+  it('a two-way road\'s lights stop the traffic going in, not the traffic coming out (Wolverhampton, Manor Road, Millfields Road)',async()=>{
+    const l=await place('wolverhampton-route-1'),ways=(road:string,set:string)=>l.signals.find(g=>g.id===set)!.stops.filter(s=>s.roadId===road).map(s=>s.dir);
+    expect(ways('manor-road-638579038','signals-8')).toEqual([1]);
+    expect(ways('millfields-road-148450676','signals-9')).toEqual([-1]);
+  });
+  it('one stop line where the road bends at the lights (Stoke, Newcastle Road)',async()=>{
+    const l=await place('stoke-on-trent-newcastle-under-lyme-route-1');
+    expect(l.signals.find(g=>g.id==='signals-2')!.stops.filter(s=>s.roadId==='newcastle-road-165955485')).toHaveLength(1);
+  });
+});

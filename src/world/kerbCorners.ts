@@ -1,4 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {roundaboutRings} from './roundabouts';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {slivers,type Sliver} from './slivers';
 import {insidePolygon,pavementWidthAt,roadHalfWidth,roadsNear,roundMini,sampleRoad} from './roadGeometry';
@@ -276,7 +277,7 @@ function of(location:Location):Known{
     }
     known.set(location.roads,k);
     // Scraps of ground between roads, with the curves in place: road all over.
-    k.slivers=slivers(location.roads,(x,z)=>location.junctions.some(j=>gap(j.position,{x,z})<=j.radius)||roadsNear(location.roads,x,z).some(r=>sampleRoad(r,x,z).distance<=roadHalfWidth(r))||cornerRoad(location,x,z));
+    k.slivers=slivers(location.roads,(x,z)=>location.junctions.some(j=>gap(j.position,{x,z})<=j.radius)||roadsNear(location.roads,x,z).some(r=>sampleRoad(r,x,z).distance<=roadHalfWidth(r))||cornerRoad(location,x,z),new Set(roundaboutRings(location).flatMap(g=>[...g.roads])));
     // (Not where a traffic island's bollard stands.)
     if(k.slivers.length){const {bollards}=layoutRoundabouts(location);k.slivers=k.slivers.filter(s=>!bollards.some(b=>gap(b.at,s.at)<3))}
     for(const {at,ring,road} of k.slivers){
