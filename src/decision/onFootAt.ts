@@ -23,3 +23,39 @@ function outBy(path:readonly Vec2[],at:Vec2,inRoad:(p:Vec2)=>boolean):number{
   while(i>0&&inRoad(way[i]!)){far+=Math.hypot(way[i]!.x-way[i-1]!.x,way[i]!.z-way[i-1]!.z);i--}
   return far;
 }
+
+/** Seen on the move, someone on foot to be waited for sets off this far back from the road, and is this far out in it when the
+ * question comes (metres; less than STEPPED_OFF, and the question may come MARK_NEAR (runner.ts) before that). */
+const AT_KERB=.6,STEPPING_OFF=1.4;
+const STEP=.1;
+
+/**
+ * The route with whoever the learner sees stepping off the kerb, or on a crossing, doing it: many were written to be a pace or
+ * more back, on the pavement or in a garden, as the question came. They set off from the kerb, so that they are there in time.
+ */
+export function withStepsOff(place:Location,route:DecisionRoute):DecisionRoute{
+  const paths=new Map<string,Vec2[]>();
+  const challenges=route.challenges.map(c=>{
+    const to=new Map<string,Vec2>();
+    for(const st of c.stages){
+      const q=c.place[st.id],who=q?.when&&route.actors.find(a=>a.id===q.when!.actor);
+      if(st.safe!=='wait'||q?.pause.kind!=='moving'||!q.when||who?.kind!=='pedestrian')continue;
+      const way=steps(who.path),kerb=way.findIndex(p=>surfaceAt(place,p.x,p.z)?.kind==='carriageway'),out=way[kerb+Math.round(STEPPING_OFF/STEP)];
+      if(kerb<1||!out||nearest(way,q.when.at)>=kerb+Math.round(STEPPING_OFF/STEP)-1)continue;
+      to.set(st.id,out);
+      const from=kerb-Math.round(AT_KERB/STEP);
+      if(from>1){paths.set(who.id,[way[from]!,...who.path.filter((_,i)=>along(who.path,i)>from*STEP+.05)])}
+    }
+    return to.size?{...c,place:Object.fromEntries(Object.entries(c.place).map(([id,q])=>[id,to.has(id)?{...q,when:{...q.when!,at:to.get(id)!}}:q]))}:c;
+  });
+  return challenges.some((c,i)=>c!==route.challenges[i])?{...route,challenges,actors:route.actors.map(a=>paths.has(a.id)?{...a,path:paths.get(a.id)!}:a)}:route;
+}
+/** How far along a path its point `i` is (metres). */
+const along=(path:readonly Vec2[],i:number)=>path.slice(1,i+1).reduce((s,q,k)=>s+Math.hypot(q.x-path[k]!.x,q.z-path[k]!.z),0);
+/** A path at every STEP along it. */
+function steps(path:readonly Vec2[]):Vec2[]{
+  const out:Vec2[]=[];let s=0,next=0;
+  path.slice(1).forEach((q,i)=>{const p=path[i]!,l=Math.hypot(q.x-p.x,q.z-p.z);for(;next<s+l;next+=STEP)out.push({x:p.x+(q.x-p.x)*(next-s)/l,z:p.z+(q.z-p.z)*(next-s)/l});s+=l});
+  return out;
+}
+const nearest=(way:readonly Vec2[],at:Vec2)=>way.reduce((b,p,k)=>Math.hypot(p.x-at.x,p.z-at.z)<Math.hypot(way[b]!.x-at.x,way[b]!.z-at.z)?k:b,0);

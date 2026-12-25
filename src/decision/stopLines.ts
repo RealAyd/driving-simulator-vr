@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths,mouthLane,mouthLine,mouthPoint} from '../world/junctionControls';
 import {pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt,waysIn} from '../world/roadGeometry';
+import {withStepsOff} from './onFootAt';
 import {ringWays} from './plan';
 import {placeRoutePoints} from './routePoints';
 import type {ChallengeDef,DecisionRoute,RouteActor} from './route';
@@ -301,8 +302,9 @@ function roomToPass(way:Way,from:number,to:number,users:readonly RouteActor[]):n
   return s;
 }
 
-/** The route with the car standing where it should at each stop. Everything told by the car's place there follows from it. */
-export function withStops(place:Location,route:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
+/** The route with the car standing where it should at each stop, and people stepping off the kerb as it is asked about them. Everything told by the car's place there follows from it. */
+export function withStops(place:Location,written:DecisionRoute,path:readonly Vec2[]|null):DecisionRoute{
+  const route=withStepsOff(place,written);
   if(!path||path.length<2)return route;
   const way=new Way(path),lines=linesOn(place,way),points=placeRoutePoints(route,path);
   return {...route,challenges:route.challenges.map((c):ChallengeDef=>{
