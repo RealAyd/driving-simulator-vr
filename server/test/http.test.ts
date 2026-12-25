@@ -119,12 +119,24 @@ describe('the API over HTTP',()=>{
     const c=client();
     await c('/api/auth/email',{email:'link@example.com'});
     const token=/token=([\w-]+)/.exec(outbox.sent.at(-1)!.text)![1]!;
-    const r=await c(`/api/auth/email/verify?token=${token}`);
+    const press=(who:ReturnType<typeof client>)=>who('/api/auth/email/verify',`token=${token}`,{'Content-Type':'application/x-www-form-urlencoded'});
+    // Opened (by a mail scanner first, then by the learner): one button, nothing used, nobody signed in.
+    for(const who of [client(),c]){
+      const page=await who(`/api/auth/email/verify?token=${token}`);
+      expect(page.status).toBe(200);
+      expect(page.headers.get('content-type')).toContain('text/html');
+      expect(page.headers.getSetCookie()).toEqual([]);
+    }
+    expect((await c('/api/me')).json).toMatchObject({signedIn:false});
+    // Not from another site.
+    expect((await client()('/api/auth/email/verify',`token=${token}`,{'Content-Type':'application/x-www-form-urlencoded',Origin:'https://evil.example'})).status).toBe(403);
+    const r=await press(c);
     expect(r.status).toBe(303);
     expect(r.headers.get('location')).toBe('https://staging.example/?signin=done');
     expect((await c('/api/me')).json).toMatchObject({signedIn:true,email:'link@example.com'});
     const again=await client()(`/api/auth/email/verify?token=${token}`);
     expect(again.headers.get('location')).toBe('https://staging.example/?signin=expired');
+    expect((await press(client())).headers.get('location')).toBe('https://staging.example/?signin=expired');
   });
 });
 
