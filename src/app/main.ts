@@ -3288,9 +3288,11 @@ export async function boot():Promise<void>{
     finally{clock.hold('entering',false)}
   };
   xrButton.addEventListener('click',()=>{
+    if(startingPaid)return;
+    startingPaid=true;
     showExercise('zebra');
-    start('crossing-restricted-view');
-    void enterHeadset();
+    // (A drive like any other: the same check as Start, and counted once it is completed.)
+    void startPaid('crossing-restricted-view').then(()=>{if(session.state==='running')return enterHeadset()}).catch(notDriven).finally(()=>{startingPaid=false});
   });
   for(const id of ['resume-button','restart-button','retry-button'])byId(id).addEventListener('click',()=>{if(backToHeadset)void enterHeadset()});
   // (The Pause menu and the results are on the page, which cannot be seen in the headset: out to them.)
