@@ -9,7 +9,7 @@ import type {QualityProfile} from '../engine/quality';
 import {onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {junctionMouths,mouthLane,mouthLanes,mouthLine,mouthLineBack,mouthPoint,schoolFrontages} from './junctionControls';
+import {junctionMouths,mouthLane,mouthLanes,mouthLine,mouthLineBack,mouthPoint,schoolFrontages,zigzagMarks} from './junctionControls';
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
 import type {Terrain} from './terrain';
@@ -35,9 +35,6 @@ const ROAD_CELL=200;
 
 /** The longest piece of road laid on real ground (metres). */
 const ON_TERRAIN=2;
-
-/** A zebra's zigzags end this far before a give way or stop line (metres). */
-const ZIGZAG_CLEAR=1;
 
 /** Where the sun shines (unit vector): from the south-west, about 38 degrees up. */
 export const SUN_DIRECTION=new Vector3(.5,-.62,-.6).normalize();
@@ -384,16 +381,9 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
         place(dash,lateral+.3,offset,y);
       }
       // Zig-zags: from just beyond the give-way line, along both kerbs and the centre line.
-      for(let m=0;m<crossing.zigzagMarks;m++)for(const line of [-half+.25,0,half-.25]){
-        const a0=side*(crossing.width/2+crossing.giveWayOffset+.3+m*2),a1=a0+side*2;
-        const l0=line+(m%2?.25:-.25)*(line===0?.6:1),l1=line+(m%2?-.25:.25)*(line===0?.6:1);
-        // (Along the road, round its bends.)
-        const point=(along:number,lateral:number)=>{const p=pointAtAlong(road,crossing.along+along);return {x:p.x-p.direction.z*lateral,z:p.z+p.direction.x*lateral}};
-        const p=point(a0,l0),q=point(a1,l1),mx=(p.x+q.x)/2,mz=(p.z+q.z)/2;
-        // Interrupted where a side road meets the kerb, and ended before the line where this road gives way.
-        if(onOtherCarriageway(location,mx,mz,road.id,.3)||mouths.some(o=>o.road===road&&Math.max(a0*o.dir,a1*o.dir)>(o.lineAlong-crossing.along)*o.dir-Math.max(0,...o.edge??[])-ZIGZAG_CLEAR))continue;
-        const mark=CreateGround(`${crossing.id}-zigzag-${side}-${m}-${line.toFixed(1)}`,{width:.1,height:Math.hypot(q.x-p.x,q.z-p.z)},scene);
-        mark.position.set(mx,y,mz);
+      for(const {a:p,b:q,name} of zigzagMarks(location,crossing,side,mouths)){
+        const mark=CreateGround(`${crossing.id}-zigzag-${side}-${name}`,{width:.1,height:Math.hypot(q.x-p.x,q.z-p.z)},scene);
+        mark.position.set((p.x+q.x)/2,y,(p.z+q.z)/2);
         mark.rotation.y=rotationYFromHeading(Math.atan2(q.x-p.x,-(q.z-p.z)));
         mark.parent=root;
         add(white,mark);

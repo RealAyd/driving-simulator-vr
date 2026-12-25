@@ -31,8 +31,8 @@ const BEHIND=.05;
 /** The kerb round a central reservation is this wide seen from above, and one narrower than this is all paved (metres). */
 const RESERVATION={kerb:.15,grass:.6,overlap:.12} as const;
 const CELL=16;
-/** A road runs on as another this near straight ahead (radians). */
-const ONWARD=.7;
+/** A road runs on as others, all of them this near straight ahead (radians). */
+const ONWARD=1;
 
 /** A piece of carriageway: no inside corners, corners in order (x to z). */
 interface Tarmac{ring:Vec2[];x0:number;x1:number;z0:number;z1:number;asked:number}
@@ -102,7 +102,7 @@ export class RoadGround{
       // Round the outside of a bend as wide as the second widest road there, or as the widest where it runs on as a
       // narrower one (which it comes in to round a curve; ending at another road's side, it ends square).
       const wide=arms.reduce((p,q)=>q.half>p.half?q:p),next=Math.max(...arms.filter(a=>a!==wide).map(a=>a.half));
-      const on=wide.end&&arms.some(a=>a!==wide&&Math.abs(gap(wide,a)-Math.PI)<ONWARD);
+      const on=wide.end&&arms.every(a=>a===wide||Math.abs(gap(wide,a)-Math.PI)<ONWARD);
       const round=arms.filter(a=>a.half>=(on?wide.half:next)-.01);
       round.forEach((a,i)=>{const b=round[(i+1)%round.length]!,turn=gap(a,b)-Math.PI;if(turn>0)joints.push(this.bend(at,a,b,turn))});
       if(wide.end&&!on&&wide.half>next+.1)joints.push(this.step(at,wide));

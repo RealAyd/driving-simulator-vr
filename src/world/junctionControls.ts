@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import {roundaboutRings} from './roundabouts';
 
 /**
@@ -85,8 +85,19 @@ const EDGE_STEPS=24,EDGE_BACK=25;
 /** Where the main road's edge is, all across a mouth's lane, for a side road that comes in at a slant or on a bend: a
  * line straight across would lie partly out in the main road. Nothing where it is straight across (within `ROUGHLY`). */
 const ROUGHLY=.15;
-function edgeOf(road:Road,atEnd:boolean,len:number,back:number,mains:readonly Road[],clear:number):number[]|undefined{
+function edgeOf(road:Road,atEnd:boolean,len:number,back:number,mains:readonly Road[],clear:number,ring:readonly Vec2[]|null):number[]|undefined{
   const dir=atEnd?1:-1,half=roadHalfWidth(road),[from,to]=road.oneway?[-half,half]:[0,half],far=Math.min(len-1,EDGE_BACK),out:number[]=[];
+  // (How far a place is from a main road, less than nothing across it from the side this road comes in on: a
+  // roundabout's island, or a slanting road's far side.)
+  if(!mains.length)return undefined;
+  const near=pointAtAlong(road,atEnd?Math.max(0,len-back-1):Math.min(len,back+1)),sides=mains.map(m=>sampleRoad(m,near.x,near.z));
+  const wanted=(x:number,z:number)=>{
+    const by=mains.map((m,i)=>{
+      const s=sampleRoad(m,x,z),beyond=!ring&&s.lateral*sides[i]!.lateral<0&&Math.abs(s.lateral)>s.distance-.01&&Math.abs(s.along-sides[i]!.along)<EDGE_BACK;
+      return roadHalfWidth(m)+clear-(beyond?-s.distance:s.distance);
+    });
+    return ring&&insidePolygon({x,z},ring)?2*(roadHalfWidth(mains[0]!)+clear)-Math.max(...by):Math.max(...by);
+  };
   let within=0;
   for(let k=0;k<=EDGE_STEPS;k++){
     // (A little in from the kerbs, as far as the marks go.)
@@ -95,7 +106,7 @@ function edgeOf(road:Road,atEnd:boolean,len:number,back:number,mains:readonly Ro
     while(b<far){
       const p=pointAtAlong(road,atEnd?len-b:b),x=p.x+p.direction.z*dir*left,z=p.z-p.direction.x*dir*left;
       // (Back by as much as is still wanting: never too far, as going back a metre clears a metre at most.)
-      const want=Math.max(...mains.map(m=>roadHalfWidth(m)+clear-sampleRoad(m,x,z).distance));
+      const want=wanted(x,z);
       if(want<=.01)break;
       b+=Math.max(.05,want);
     }
@@ -111,7 +122,7 @@ const roadLength=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.
 
 export function junctionMouths(location:Location):JunctionMouth[]{
   const out:JunctionMouth[]=[];
-  const rings=roundaboutRings(location),armsOf=armsAt(location);
+  const rings=roundaboutRings(location).map(g=>({...g,line:[...g.roads].flatMap(r=>r.centreline)})),armsOf=armsAt(location);
   for(const road of location.roads){
     const len=roadLength(road);
     if(len<5)continue;
@@ -168,7 +179,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         skew=(bc-ba)/(c-a);back=ba-skew*a;
       }
       if(back>len-(short?1:6))continue;
-      const onRing=!!ring&&ring.roads.has(main),edge=edgeOf(road,atEnd,len,back,onRing?[...ring.roads]:main2?[main,main2]:[main],onRing?.3:.5);
+      const onRing=!!ring&&ring.roads.has(main),edge=edgeOf(road,atEnd,len,back,onRing?[...ring.roads]:[main,...main2?[main2]:[]].filter(m=>m!==road),onRing?.3:.5,onRing?ring.line:null);
       out.push({id:`mouth-${road.id}-${atEnd?'end':'start'}`,road,atEnd,dir:atEnd?1:-1,lineAlong:atEnd?len-back:back,main,
         ...(main2?{main2}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{})});
     }
@@ -220,7 +231,7 @@ export function mouthLine(m:JunctionMouth,row:number,mark:number,gap:number):Arr
     if(!gap)out.push([p,q]);
     else for(let k=Math.floor(s/step);k*step<s+l;k++){
       const d0=Math.max(s,k*step),d1=Math.min(s+l,k*step+mark);
-      if(d1-d0>.03)out.push([point(d0),point(d1)]);
+      if(d1-d0>.12)out.push([point(d0),point(d1)]);
     }
     s+=l;
   }
@@ -237,6 +248,26 @@ export function mouthLanes(m:JunctionMouth):number[]{
 export function mouthLane(m:JunctionMouth):[number,number]{
   const half=roadHalfWidth(m.road);
   return m.road.oneway?[-half,half]:[0,half];
+}
+
+/** A zebra's zigzags end this far before a give way or stop line (metres). */
+const ZIGZAG_CLEAR=1;
+/** The zigzags on one side of a zebra (`side`: +1 on along its road), from just beyond its give way line: along both
+ * kerbs and the centre line, round the road's bends. */
+export function zigzagMarks(location:Location,crossing:Location['crossings'][number],side:number,mouths:readonly JunctionMouth[]):Array<{name:string;a:Vec2;b:Vec2}>{
+  const road=location.roads.find(r=>r.id===crossing.roadId)!,half=roadHalfWidth(road),out:Array<{name:string;a:Vec2;b:Vec2}>=[];
+  const point=(along:number,lateral:number):Vec2=>{const p=pointAtAlong(road,crossing.along+along);return {x:p.x-p.direction.z*lateral,z:p.z+p.direction.x*lateral}};
+  for(let m=0;m<crossing.zigzagMarks;m++){
+    const a0=side*(crossing.width/2+crossing.giveWayOffset+.3+m*2),a1=a0+side*2;
+    // (Ended before the line where this road gives way.)
+    if(mouths.some(o=>o.road===road&&Math.max(a0*o.dir,a1*o.dir)>(o.lineAlong-crossing.along)*o.dir-Math.max(0,...o.edge??[])-ZIGZAG_CLEAR))break;
+    for(const line of [-half+.25,0,half-.25]){
+      const w=line===0?.15:.25,a=point(a0,line+(m%2?w:-w)),b=point(a1,line+(m%2?-w:w));
+      // Interrupted where a side road meets the kerb.
+      if(!onOtherCarriageway(location,(a.x+b.x)/2,(a.z+b.z)/2,road.id,.3))out.push({name:`${m}-${line.toFixed(1)}`,a,b});
+    }
+  }
+  return out;
 }
 
 /** Outside a school: its stretch of kerb (yellow zig-zags, SCHOOL KEEP CLEAR) and the road it is on. */
