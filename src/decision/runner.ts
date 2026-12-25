@@ -474,7 +474,11 @@ export class DecisionRunner{
         if(!atLight(p,st))continue;
         const q=this.assist.pointAt(s+d+1);
         if(Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))<.8)continue;
-        const room=d-HALF_LENGTH-1;
+        // (On a road of several lanes, a challenge's own stop before this line is where the car stands. Stopped a step before it by the
+        // light, the car would never be asked about it, and the light, held red until it has been, would never change: Leeds 2, the
+        // Selby Road crossing.)
+        const own=st.lanes?(this.stopAt()??0)-s:-1,line=d-((p.x-st.lane.x)*Math.sin(st.heading)-(p.z-st.lane.z)*Math.cos(st.heading));
+        const room=own+HALF_LENGTH<line?Math.max(own,d-HALF_LENGTH-1):d-HALF_LENGTH-1;
         // (At amber, decided once as it changes: on through if too close to stop then, otherwise stopped for, braking
         // gently; not stopping for it first, then too close to stop later, on into the red.)
         if(st.state==='amber'&&!this.amberGo.has(st.id))this.amberGo.set(st.id,room<car.speed*car.speed/6+1);
