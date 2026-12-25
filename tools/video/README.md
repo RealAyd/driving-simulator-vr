@@ -46,6 +46,7 @@ Needs Playwright with its Chromium (or `PW_CHROMIUM=/path/to/chromium`) and `ffm
 | `act` | What `driver.js` does there, when that has another name (`pull-up-left`) |
 | `scene`, `place` | The place (`public/scenes`; none for the bay parks: their car park) and where the car starts: `[x, z, heading]` |
 | `drive` | The manoeuvre's own settings (`driver.js`, each act's first line) |
+| `without` | Vehicles not drawn (their ids, as a scan gives them): a stand-in model too plain to be seen close |
 | `from`, `cuts` | The film starts at the driver's mark `start`. A cut can start at any of its marks: `{"5": "parked-4"}` is 5 seconds, from 4 before the car is parked. `--look` prints the marks |
 
 ### A screen

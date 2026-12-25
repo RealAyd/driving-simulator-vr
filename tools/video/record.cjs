@@ -83,6 +83,7 @@ const bays=()=>Object.fromEntries(JSON.parse(readFileSync(join(__dirname,'../../
 const startDrill=async(c,run,step)=>{
   await run(([at,conditions])=>{const d=window.__drivingPractice;if(at)d.placeCar(...at);if(conditions&&d.conditions()!==conditions)d.setConditions(conditions)},[c.place,c.conditions]);
   for(let i=0;i<4;i++)await step();
+  if(c.without)await run(ids=>{for(const id of ids)window.__drivingPractice.showActor(id,false)},c.without);
   await run(([act,settings,bays,upright])=>{Object.assign(window.__driver,{bays,upright});window.__driver.begin(act,settings)},[c.act??c.drill,c.drive??{},bays(),(([w,h])=>+h>+w)(String(o.size??c.size).split('x'))]);
 };
 
