@@ -55,7 +55,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
   // left between the entry's bollards, then 1 m right on the way off (the car's body crossed the pavement's edge on
   // the inside of the exit). Then pulled in to the kerb on Chingford Road (no cars parked either side there: room for
   // the cyclist to pass).
-  shifts:[{from:p(-488.1,-255.9),to:p(-490.2,-251.5),left:.45},{from:p(-483.4,-241.5),to:p(-482.4,-239.6),left:-1},{from:p(292.7,260.8),to:p(274.6,243.5),left:.5},
+  shifts:[{from:p(-483.4,-241.5),to:p(-482.4,-239.6),left:-1},{from:p(292.7,260.8),to:p(274.6,243.5),left:.5},
     // The sharp right out of Warren Farm Road at the lights, a one-lane way: kept 0.6 m left round it (the car's body
     // crossed the pavement's edge on the inside of the turn).
     {from:p(-63.7,18),to:p(-67.8,27.6),left:.6},
