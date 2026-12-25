@@ -374,7 +374,7 @@ export class Traffic implements SimModule{
         for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
           if(dir<0&&other.oneway)continue;
           const at=sampleRoad(road,end.x,end.z);
-          if(at.distance<7&&at.along>8&&at.along<len-8&&!this.beyond(road,other,end))list.push({along:at.along,road:other,dir});
+          if(at.distance<7&&at.along>8&&at.along<len-8&&!this.beyond(road,other,end)){list.push({along:at.along,road:other,dir});this.joins.add(this.roadNodes.get(other)![dir>0?0:1])}
         }
       }
       this.sideRoads.set(road,list);
@@ -401,6 +401,8 @@ export class Traffic implements SimModule{
     this.reset();
   }
   private readonly roadNodes=new Map<Road,[number,number]>();
+  /** Nodes where a road ends at the side of another that goes on past it (a T-junction the map does not split). */
+  private readonly joins=new Set<number>();
   /** Side-road ends with give way or STOP lines (as the road markings have them), by road and end. */
   /** The learner held up at lights or behind traffic (fixedUpdate): queued behind, not gone round. */
   private learnerQueued=false;
@@ -1207,8 +1209,8 @@ export class Traffic implements SimModule{
   private unknot(dt:Seconds):void{
     for(const d of this.drivers)if(d.waved)d.waved=Math.max(0,d.waved-dt);
     for(const [k,n] of this.nodes.entries()){
-      // (Junctions, and road ends three or more roads share: a crossroads or T-junction.)
-      if(!n.junction&&new Set(this.ends[k]!.map(e=>e.road)).size<3)continue;
+      // (Junctions, side roads, and road ends three or more roads share: a crossroads or T-junction.)
+      if(!n.junction&&!this.joins.has(k)&&new Set(this.ends[k]!.map(e=>e.road)).size<3)continue;
       // (The queues behind them, following, are not part of the knot.)
       const here=this.drivers.filter(d=>d.car.visible&&!d.why?.startsWith('behind')&&Math.hypot(d.car.pose.position.x-n.x,d.car.pose.position.z-n.z)<n.radius+14);
       if(here.length<2||here.some(d=>d.waved)||Math.max(...here.map(d=>d.waited))<6)continue;
@@ -1668,6 +1670,8 @@ export class Traffic implements SimModule{
           // (Nor one standing facing this car, waiting for it: coming off a one-way carriageway where it bends into a
           // two-way road, the straight line ahead of it points at this car waiting in the other lane.)
           if(o.car.speed<.3&&o.why===`facing ${car.id}`)return false;
+          // (Nor one coming the other way that waits to turn right: it is waiting for this one to go by.)
+          if(o.car.speed<.3&&o.why==='turning right'&&(o.leg.road===d.leg.road?o.leg.dir!==d.leg.dir:this.facing(d.leg).some(e=>e.road===o.leg.road&&e.dir===o.leg.dir)))return false;
           // (Nor one coming up to its give way line here while this car is on the main road.)
           const line=o.leg.road&&!o.leg.exit&&o.atLine!=='going'?this.mouths.get(`${o.leg.road.id}|${o.leg.dir>0?1:0}`):undefined;
           if(line&&line.main.includes(d.leg.road!)&&Math.hypot(line.point.x-point.x,line.point.z-point.z)<3)return false;
@@ -2303,8 +2307,9 @@ export class Traffic implements SimModule{
     };
     for(const o of this.drivers){
       if(o===d||!o.car.visible||d.through===o)continue;
-      // (Not one parked at a dead end beside the mouth, nor one standing there waiting for this car: each waiting for the other is no way out.)
-      if(o.car.speed<.3&&o.why?.split(' ').at(-1)===d.car.id||o.car.parked)continue;
+      // (Not one parked at a dead end beside the mouth, nor one standing there waiting for this car: each waiting for the other
+      // is no way out; nor, waved on out of a knot, one standing.)
+      if(o.car.speed<.3&&(d.waved||o.why?.split(' ').at(-1)===d.car.id)||o.car.parked)continue;
       const op=o.car.pose.position;
       if(o.leg.road&&main.includes(o.leg.road)&&coming(op,o.car.pose.heading,o.car.speed,o.car.halfLength))return true;
       // Turning in the junction now (between roads).
@@ -2336,8 +2341,8 @@ export class Traffic implements SimModule{
     };
     for(const o of this.drivers){
       if(o===d||!o.car.visible||!(o.leg.road===road?o.leg.dir!==d.leg.dir:far.some(e=>e.road===o.leg.road&&e.dir===o.leg.dir)))continue;
-      // (Not one standing there because of this car: as at a give way line.)
-      if(o.car.speed<.3&&o.why?.split(' ').at(-1)===d.car.id)continue;
+      // (Not one standing there because of this car, as at a give way line; nor, waved on out of a knot, one standing.)
+      if(o.car.speed<.3&&(d.waved||o.why?.split(' ').at(-1)===d.car.id))continue;
       if(coming(o.car.pose.position,o.car.pose.heading,o.car.speed,o.car.halfLength))return true;
     }
     for(const o of this.options.others?.()??[]){
