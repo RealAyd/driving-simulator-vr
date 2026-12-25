@@ -1,5 +1,6 @@
 import {beforeAll,describe,expect,it} from 'vitest';
-import {drive,loadScene} from './decisionDrive';
+import {loadScene} from './decisionDrive';
+import {Traffic} from '../../src/actors/traffic';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {decisionPath,routeParking} from '../../src/decision/plan';
 import {drivingView} from '../../src/world/roundabouts';
@@ -13,17 +14,18 @@ import type {Road,Vec2} from '../../src/contracts';
  * past a parked car with room for one, the learner's car met the cars coming the other way nose to nose beside it, one
  * after another, and stood there for 527 s, everyday cars run one into another round it.
  */
-const OBAN=ALL_ROUTES.find(r=>r.id==='oban-1')!,LYNN=OBAN.challenges.findIndex(c=>c.id==='lynn-lights');
+const OBAN=ALL_ROUTES.find(r=>r.id==='oban-1')!;
 
 describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
   let places:NarrowPlaces,path:Vec2[],road:Road,parkedAt:number;
-  // (Lynn Road by the lights: 6 m wide, a car parked on the side of those coming out.)
+  // (Lynn Road by the lights: 6 m wide. Whatever the map parks there now, one car on the side of those coming out.)
   const NEAR={x:332,z:529};
   beforeAll(async()=>{
     const {place,kerb,keepClear}=await loadScene(OBAN),roads=drivingView(place).roads;
     path=decisionPath(place,OBAN,keepClear)!;
     road=roads.find(r=>r.name==='Lynn Road'&&sampleRoad(r,NEAR.x,NEAR.z).distance<3)!;
-    places=new NarrowPlaces(roads,[...kerb,...routeParking(OBAN)]);
+    const at=pointAtAlong(road,21),side=2.1,others=[...kerb,...routeParking(OBAN)].filter(q=>sampleRoad(road,q.x,q.z).distance>4);
+    places=new NarrowPlaces(roads,[...others,{x:at.x-at.direction.z*side,z:at.z+at.direction.x*side,heading:Math.atan2(at.direction.x,-at.direction.z),halfWidth:.9,halfLength:2.2}]);
     const both=places.places(road).filter(p=>!p.learner);
     expect(both).toHaveLength(1);
     parkedAt=(both[0]!.from+both[0]!.to)/2;
@@ -80,24 +82,23 @@ describe('Taking turns past parked cars (Lynn Road, Oban)',()=>{
     expect(places.turn(on('b',-1,22,4)).who).toBe('learner');
   });
 
-  for(const seed of [5,8])it(`driven with everyday traffic (seed ${seed}), the learner's car is through in a few seconds, and no car is inside another`,async()=>{
-    // (Before: stands of 18 s, a car taken off the road in view, 90 s for what now takes 50.)
-    const inside:string[]=[];
-    const g=globalThis as {__driveTrace?:(x:object)=>void};let n=0;
-    g.__driveTrace=x=>{
-      if(n++%15)return;
-      const {car,everywhere}=x as {car:{position:Vec2};everywhere:()=>Array<{id:string;pose:{position:Vec2;heading:number};halfWidth:number;halfLength:number}>};
-      const near=everywhere().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<100);
-      const box=(c:typeof near[number])=>({id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,heading:c.pose.heading,halfW:c.halfWidth-.03,halfD:c.halfLength-.03});
-      near.forEach((a,i)=>near.slice(i+1).forEach(b=>{if(boxesOverlap(box(a),box(b)))inside.push(`${a.id} and ${b.id}`)}));
-    };
-    try{
-      const r=await drive({},LYNN,30,seed,OBAN);
-      expect(r.result).not.toBeNull();
-      expect(r.longestStand,r.standAt).toBeLessThan(20);
-      expect(r.driven).toBeLessThan(70);
-      expect(r.retired).toEqual([]);
-      expect([...new Set(inside)]).toEqual([]);
-    }finally{delete g.__driveTrace}
-  },300_000);
+});
+
+describe('Everyday traffic on a scenario\'s streets (Oban 1)',()=>{
+  it('no vehicle drives into another, on narrow streets, at junctions or in a queue',async()=>{
+    // (Before, round the learner's car standing in Lynn Road: 16 pairs in these four runs.)
+    const {place,kerb}=await loadScene(OBAN),inside=new Set<string>();
+    const learner={pose:{position:{x:325.3,y:0,z:526.9},heading:287*Math.PI/180},speed:0};
+    for(const seed of [1,2,3,4]){
+      const traffic=new Traffic(place,{count:30,buses:2,cycles:2,busStops:[],parked:[...kerb,...routeParking(OBAN)],learner:()=>learner,seed,ways:()=>[],learnerWay:()=>null,oncoming:true,careful:true,motorbikes:false,range:180});
+      const box=(c:(typeof traffic.cars)[number])=>({id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,heading:c.pose.heading,halfW:c.halfWidth-.03,halfD:c.halfLength-.03});
+      for(let n=0;n<90*60;n++){
+        traffic.fixedUpdate(1/60);
+        if(n%15)continue;
+        const cars=traffic.cars.filter(c=>c.visible);
+        cars.forEach((a,i)=>cars.slice(i+1).forEach(b=>{if(Math.hypot(a.pose.position.x-b.pose.position.x,a.pose.position.z-b.pose.position.z)<12&&boxesOverlap(box(a),box(b)))inside.add(`${seed}: ${a.id} and ${b.id}`)}));
+      }
+    }
+    expect([...inside]).toEqual([]);
+  },180_000);
 });

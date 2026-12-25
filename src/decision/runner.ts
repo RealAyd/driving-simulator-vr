@@ -155,7 +155,7 @@ const SAME_LIGHTS=12;
 const PAST_OWN_LIGHTS=15;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
-/** Stood this long (seconds) held by background traffic, whatever it waits for, the one holding the car turns off. */
+/** The longest the car is to stand held by background traffic (seconds): near it, the one just ahead turns off. */
 export const JAM_AFTER=45;
 /** Driving back to the centre: lights this far ahead (metres) are held green for the car. */
 const RETURN_LIGHTS=120;
@@ -181,7 +181,7 @@ const RETIRE_AFTER=25;
 const BACK_AFTER=12,BACK_DISTANCE=3.5,BACKS=2,BACK_FACED=4;
 /** The car has moved on once this far (metres) from where it stood; and still held this long (seconds) after one turned off,
  * the next does. */
-const STOOD_BY=5,RETIRE_AGAIN=10;
+const STOOD_BY=5,RETIRE_AGAIN=8;
 /** On the way back, the junctions within this far ahead (metres) are kept clear. */
 const RETURN_CLEAR=90;
 /** Skip ahead (the learner's choice, on a long way between challenges): offered with more than SKIP_MIN path metres
@@ -601,10 +601,12 @@ export class DecisionRunner{
   private standFor=0;
   private stoodAt:number|null=null;
   private backs=0;
+  /** How often another has been asked to make way or turn off since it stopped. */
+  private asked=0;
   /** Seconds held by one standing for the car, whichever, just now. */
   private faceToFace=0;
   private wavedOn=new Set<string>();
-  private moved():void{this.standFor=0;this.backs=0;this.wavedOn.clear()}
+  private moved():void{this.standFor=0;this.backs=0;this.asked=0;this.wavedOn.clear()}
 
   /**
    * Held by everyday traffic a long while: ever stronger ways out, so the test never stands still for good. Counted from
@@ -630,12 +632,22 @@ export class DecisionRunner{
     if(this.faceToFace>BACK_FACED&&this.standFor>BACK_AFTER*(this.backs+1)&&this.backs<BACKS){
       this.scene.waveOn?.(held);this.backs++;this.backTo=this.carS()-BACK_DISTANCE;
     }
-    // Longer still (no room behind to back into either): it turns off. So does one itself waiting for one of the route's
-    // own road users, or at a junction the car holds busy, or face to face with or blocked by something: each waiting for
-    // the other. (Not one at red lights or in a queue: those go in time.)
-    const stuck=forCar||this.route.actors.some(a=>why.includes(a.id))||/^(junction busy|crossing |facing |blocked by )/.test(why);
-    // And, after JAM_AFTER, whatever it waits for (a jam of traffic at a junction ahead).
-    if(this.standFor>(stuck?RETIRE_AFTER:JAM_AFTER)){this.scene.retire?.(held);this.standFor-=RETIRE_AGAIN}
+    // Longer still (no room behind to back into either): the one at the head of the jam, which holds all the others, makes
+    // way or turns off (the one just ahead gone, the next is as stuck); and, near JAM_AFTER, the one just ahead after all.
+    if(this.standFor>RETIRE_AFTER+this.asked*RETIRE_AGAIN){
+      this.asked++;
+      this.scene.retire?.(this.standFor>JAM_AFTER-RETIRE_AGAIN?held:this.headOf(held));
+    }
+  }
+
+  /** Whoever holds the one that holds this one, and so on: the head of a jam. (Two or more in a ring: the last of them.) */
+  private headOf(id:string):string{
+    const traffic=this.scene.traffic?.()??[],met=new Set([id]);
+    for(;;){
+      const next=/^(?:behind|crossing|blocked by|facing|waiting for|letting|backing for) (\S+)/.exec(traffic.find(q=>q.id===id)?.why??'')?.[1];
+      if(!next||met.has(next)||!traffic.some(q=>q.id===next))return id;
+      met.add(id=next);
+    }
   }
 
   /** Once a simulation step (after the car and the road users have moved). */
