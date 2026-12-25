@@ -259,10 +259,22 @@ interface Known{count:number;all:KerbCorner[];slivers:Sliver[];tapers:KerbTaper[
 const known=new WeakMap<readonly Road[],Known>();
 /** Places seen another way (roundabouts as junctions: roundabouts.ts), whose kerbs are the place's own. */
 const views=new WeakMap<readonly Road[],Location>();
+/** Places being looked over (below): no curve at any corner. */
+const square=new WeakSet<Location>(),NONE:Known={count:0,all:[],slivers:[],tapers:[],cells:new Map()};
+/**
+ * Work that only looks a place over while its roads are not finished: whether a road is there at all, which road's end has a
+ * line. Without the kerbs round corners, which take longer than all the looking and would be worked out again for the finished
+ * roads. The place has a new list of roads after it: nothing worked out this way is kept.
+ */
+export function lookedOver<T>(location:Location,work:()=>T):T{
+  square.add(location);
+  try{return work()}finally{square.delete(location);location.roads=[...location.roads]}
+}
 export const kerbsAsIn=(view:Location,location:Location):void=>{views.set(view.roads,location)};
 /** The place a view is of; a place itself. */
 export const placeOf=(location:Location):Location=>views.get(location.roads)??location;
 function of(location:Location):Known{
+  if(square.has(location))return NONE;
   let k=known.get(location.roads);
   if(!k||k.count!==location.roads.length){
     const own=views.get(location.roads);
