@@ -1,6 +1,7 @@
 import type {Location} from '../contracts';
 import {centralReservations} from '../world/dualCarriageway';
 import {choosePassing} from '../world/roadBridges';
+import {closePavedGaps} from '../world/pavedGaps';
 import {closeRoadEnds,openRoadsOut} from '../world/roadEnds';
 import {prepareRoundabouts} from '../world/roundabouts';
 import {clearOfSea,type Sea} from '../world/sea';
@@ -39,6 +40,8 @@ export function finishPlace(l:Location,{scene,routes=[],sea=null,clear=true,afte
   // (A road that just ends is closed off, but where a route of the scene goes on; where a route is driven, the roads off the map
   // stand open. Only hedges, walls and bollards: nothing kept goes by those.)
   step('road ends',()=>{closeRoadEnds(l,waysOf(routes),sea?.land);if(scene)openRoadsOut(l)});
+  // (Forecourts and yards carried on to the pavement: only the areas change.)
+  step('paved gaps',()=>closePavedGaps(l));
   // (It takes houses that were only made up out of the water, and a kerb's curve keeps clear of houses.)
   if(sea)step('sea',()=>clearOfSea(l,sea));
 }

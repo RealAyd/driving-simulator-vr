@@ -200,7 +200,9 @@ export const BuildingSchema=z.object({
  */
 export const AreaSchema=z.object({
   kind:z.enum(['grass','parking','garden','green','access','street','paved','yard','pitch','field','meadow','wood','sand','water','verge']),
-  polygon:z.array(point).min(3)
+  polygon:z.array(point).min(3),
+  /** The first corner of the area it carries on, so that it is coloured as that one (pavedGaps.ts). */
+  like:point.optional()
 }).strict();
 
 /** Street furniture placed from map data: a bus stop pole where one is mapped, a petrol station's forecourt. */

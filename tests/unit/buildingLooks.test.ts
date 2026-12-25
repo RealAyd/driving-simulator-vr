@@ -670,6 +670,8 @@ describe('yards, woods and long rows, on real places',()=>{
     // On the yard and on nothing else: no road, no pavement, no building; and no car parked on the grass.
     for(const v of verges){const c={x:v.reduce((n,p)=>n+p.x,0)/v.length,z:v.reduce((n,p)=>n+p.z,0)/v.length};
       expect(surfaceAt(l,c.x,c.z)).toBeNull();expect(within(c,['yard'],l)).toBe(true);expect(within(c,['parking','access','street'],l)).toBe(false)}
+    // (On under the pavement, which has no back: no rim of the yard's tarmac is seen below it.)
+    expect(verges.filter(v=>!v.some(p=>surfaceAt(l,p.x,p.z)?.kind==='pavement'))).toEqual([]);
     expect(out.cars.filter(c=>verges.some(v=>insidePolygon(c,v)))).toEqual([]);
     for(const p of out.pads.filter(p=>['concrete','line','patch'].includes(p.kind)))expect(p.corners.some(c=>surfaceAt(l,c.x,c.z)?.kind==='carriageway'),p.kind).toBe(false);
     // What stands up is well back from the road.
