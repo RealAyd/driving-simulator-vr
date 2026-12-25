@@ -474,7 +474,7 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
         approach:{pause:{kind:'moving',at:p(-437.1,239.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Grimbald Bridge lights.'},
         line:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-398.8,280.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-433.6,247.1)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-415.9,259.3)},lights:'red',when:{actor:'bridge-car',at:p(-424.7,255.2)},frame:{yaw:0,pitch:30},
           state:'Still at the lights.'}
       },
       stages:[

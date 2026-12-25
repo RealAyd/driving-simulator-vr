@@ -50,14 +50,27 @@ jobs:
         env:
           TESTS: ${{matrix.tests}}
 
-  # The app in a browser: whatever the unit tests say, and side by side.
+  # The app in a browser: whatever the unit tests say, and side by side, each part within about half an hour.
+  # The long ones (they draw without a graphics card) have a machine of their own, by name; the last six share out all that
+  # those do not name, so a new test is always in one. A name added above is added to their --grep-invert too.
   browser:
     if: github.event_name=='pull_request'||github.ref=='refs/heads/main'||github.ref=='refs/heads/claude/realism'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        shard: [1,2,3,4]
+        part:
+          - {name: scenarios, tests: '-g "G40: a decision test:"'}
+          - {name: scenarios-skipping, tests: '-g "G40: a decision test, skipping"'}
+          - {name: next-set, tests: '-g g61-next'}
+          - {name: visits, tests: '-g "g62-visit|g71-held"'}
+          - {name: ten-drives, tests: '-g g74-ten'}
+          - {name: rest-1, shard: 1/6}
+          - {name: rest-2, shard: 2/6}
+          - {name: rest-3, shard: 3/6}
+          - {name: rest-4, shard: 4/6}
+          - {name: rest-5, shard: 5/6}
+          - {name: rest-6, shard: 6/6}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,12 +80,15 @@ jobs:
       - run: npm ci
       - run: npx vite build --config sim/vite.config.ts
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --shard=${{matrix.shard}}/4
+      - if: matrix.part.tests
+        run: npx playwright test ${{matrix.part.tests}}
+      - if: matrix.part.shard
+        run: npx playwright test --grep-invert "g40-decision-test|g61-next|g62-visit|g71-held|g74-ten" --shard=${{matrix.part.shard}}
       # Kept as artifacts only. This workflow never deploys and never touches the production site.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-results-${{matrix.shard}}
+          name: browser-results-${{matrix.part.name}}
           path: test-results
           retention-days: 14
 

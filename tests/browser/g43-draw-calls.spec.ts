@@ -3,7 +3,8 @@ import {expect,test} from '@playwright/test';
 // What the graphics card is asked at a question among many traffic lights and terraces: Salisbury 1, moving off on Denison
 // Rise, took 990 draw calls when every lamp, hood and house model was drawn by itself. A busy street stays busy: it is not to
 // cost that again.
-test.setTimeout(240_000);
+// (Every road user is worked out before the question comes: with every lamp of the street in the picture, over a minute on GitHub's machines.)
+test.setTimeout(400_000);
 const AT={x:-36.8,z:-529.6,heading:62.5};
 for(const {quality,size,most} of [{quality:'desktop',size:{width:960,height:540},most:520},{quality:'phone',size:{width:390,height:844},most:360}])test(`draw calls at a question, ${quality}`,async({page})=>{
   await page.setViewportSize(size);
@@ -20,7 +21,7 @@ for(const {quality,size,most} of [{quality:'desktop',size:{width:960,height:540}
   await page.locator('#start-practice').click({timeout:120_000});
   await page.waitForFunction(()=>(window as any).__drivingPractice.session()==='running',null,{timeout:60_000});
   await page.evaluate(({x,z,heading})=>{const d=(window as any).__drivingPractice;d.decisionPractise(4);d.placeCar(x,z,heading)},AT);
-  await page.waitForFunction(()=>(window as any).__drivingPractice.decision()?.frozen,null,{timeout:60_000});
+  await page.waitForFunction(()=>(window as any).__drivingPractice.decision()?.frozen,null,{timeout:180_000});
   await page.waitForTimeout(3000);
   const draws=await page.evaluate(async()=>{
     const w=window as any,scene=w.__drivingPractice.stillScene().scene,frame=()=>new Promise<void>(r=>scene.onAfterRenderObservable.addOnce(()=>r()));

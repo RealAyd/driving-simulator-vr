@@ -2,7 +2,7 @@ import {lightsAtEnd} from '../world/signalLines';
 import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import type {LiveStop} from '../world/trafficSignals';
 import type {KerbFootprint} from '../world/townscape';
-import {boxesOverlap,type Box} from '../world/obstacles';
+import {boxesOverlap,overlapDepth,type Box} from '../world/obstacles';
 import {joinsJunction,throughMini,type MiniRoundabout} from '../world/miniRoundabout';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
 import {ahead as round,aroundRing,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
@@ -14,6 +14,7 @@ import {roadHalfWidth} from '../world/roadGeometry';
 import type {ColourName} from './colourNames';
 import {FREE,NarrowPlaces,type Stretch,type Turn} from './narrowPlaces';
 import {zebraLines,type ZebraLine} from './zebras';
+import {SHORT_OF_WAY,wayMeets,type StepOut} from './stepOut';
 import {headingFromDirection,type Location,type Pose,type Road,type Seconds,type SimModule,type Vec2} from '../contracts';
 /** A slip road (or a way across the middle of a junction), by its class: the road it joins goes first. */
 const slip=(road:Road)=>/^(motorway|trunk|primary|secondary|tertiary)-link-/.test(road.id);
@@ -266,12 +267,16 @@ const BUS_ON=[[2.8,1.1],[-2.8,1.1],[5.6,.7],[-5.6,.7],[0,1]] as const;
 const BUS_OVER=[0,-.3,.3,-.6,.6,-.9,-1.2,-1.5] as const;
 /** A bus moving over looks at others this near (metres), and does not move over at one. */
 const BUS_LOOKS=20;
+/** Stopping for someone at the kerb, traffic brakes no harder than this (m/s²); with no crossing there, once they have stood this long (seconds). */
+const LETS_CROSS=2.5,LETS_AFTER=4;
 /** How far a bus moves aside in a step from one its back swings at (metres). */
 const BUS_AWAY=.03;
 /** Room between a bus and a bollard's middle (metres). */
 const BOLLARD_BY=.3;
 /** A touch that a bus is out of again this much further on (metres) is a graze. */
 const GRAZE=.15;
+/** And no deeper than this (metres). */
+const GRAZE_DEPTH=.02;
 /** A turn with more of a bus off the road than this, on the way round, is one it does not take where there is another way. */
 const BUS_TURN_OFF=3;
 /** A learner standing this near a junction (metres along the road) is just round the corner for a car turning in. */
@@ -435,7 +440,9 @@ export interface TrafficOptions{
   /** Other road users on the roads (a scenario's own): followed, or waited for when across the way, as traffic is. */
   others?:()=>ReadonlyArray<{id:string;pose:Pose;speed:number;halfLength:number;halfWidth?:number;
     /** Where it is about to drive (its path ahead): kept out of, as its body is. */
-    ahead?:()=>ReadonlyArray<Pose>}>;
+    ahead?:()=>ReadonlyArray<Pose>;
+    /** On foot, at the kerb and looking for a way over: where, and for how long (seconds). */
+    wants?:{step:StepOut;for:number}|null}>;
 }
 
 export class Traffic implements SimModule{
@@ -558,13 +565,13 @@ export class Traffic implements SimModule{
   /** What there is about in this step (the options' own answers, each asked for once a step: they are worked out afresh every
    * time, and are wanted dozens of times). */
   private readonly now:{others?:ReturnType<NonNullable<TrafficOptions['others']>>;zones?:ReturnType<NonNullable<TrafficOptions['keepClear']>>;
-    lights?:readonly LiveStop[];ways?:ReadonlyArray<TimedPoint>;zebras?:readonly ZebraLine[]}={};
+    lights?:readonly LiveStop[];ways?:ReadonlyArray<TimedPoint>;zebras?:ReadonlyArray<ZebraLine&{waits:boolean}>}={};
   private get others(){return this.now.others??=this.options.others?.()??[]}
   private get zones(){return this.now.zones??=this.options.keepClear?.()??[]}
   private get lights(){return this.now.lights??=this.options.signals?.()??[]}
   private get ways(){return this.now.ways??=this.options.ways?.()??[]}
-  /** The zebras' lines with someone on the crossing now. */
-  private get zebras(){return this.now.zebras??=this.zebraLines.filter(z=>this.others.some(o=>o.halfLength<.5&&z.taken(o.pose.position)))}
+  /** The zebras' lines with someone on the crossing now, or at the kerb wanting to cross (`waits`). */
+  private get zebras(){return this.now.zebras??=this.zebraLines.flatMap(z=>this.others.some(o=>o.halfLength<.5&&z.taken(o.pose.position))?[{...z,waits:false as boolean}]:this.others.some(o=>o.wants?.step.zebra&&o.wants.step.line.some(p=>z.taken(p)))?[{...z,waits:true as boolean}]:[])}
   private afresh():void{delete this.now.others;delete this.now.zones;delete this.now.lights;delete this.now.ways;delete this.now.zebras}
   /** The parked cars near a car (within PARKED_NEAR of where it was when they were last picked out). */
   private parkedBy(d:Driver):TrafficOptions['parked']{
@@ -2126,7 +2133,17 @@ export class Traffic implements SimModule{
       for(const z of this.zebras){
         const dx=z.lane.x-pos.x,dz=z.lane.z-pos.z,front=dx*fwd.x+dz*fwd.z-car.halfLength;
         if(front<-.5||front>50||Math.cos(z.heading-car.pose.heading)<.8||Math.abs(dx*fwd.z-dz*fwd.x)>2.5+Math.abs(d.lat-d.leg.lane))continue;
+        // (Someone still at the kerb is stopped for as the Highway Code asks, unless it is too late to do so gently: they wait.)
+        if(z.waits&&car.speed**2/(2*LETS_CROSS)>front)continue;
         if(front-.5+GAP<gap){gap=Math.max(0,front-.5+GAP);why='zebra';leadSpeed=0;following=false}
+      }
+      // Someone who has stood at the kerb a while, with no crossing there: let over, where it can stop for them gently.
+      for(const o of this.others){
+        const w=o.wants;
+        if(!w||w.step.zebra||w.step.lights||w.step.fast||w.for<LETS_AFTER||Math.hypot(o.pose.position.x-pos.x,o.pose.position.z-pos.z)>50)continue;
+        const s=wayMeets([pos,...this.wayAhead(d,50)],w.step.line,50),front=s===null?-1:s-car.halfLength-SHORT_OF_WAY;
+        if(front<0||car.speed**2/(2*LETS_CROSS)>front)continue;
+        if(front+GAP<gap){gap=front+GAP;why=`letting ${o.id}`;leadSpeed=0;following=false}
       }
       d.red=lightStop<Infinity;
       let target=Math.min(d.leg.cruise,passCap);
@@ -2346,12 +2363,17 @@ export class Traffic implements SimModule{
         if(target<.5&&(!why||why.startsWith('facing ')||why.startsWith('waiting for ')))why=`waiting for ${place.who}`;
       }
       // Buses: pull up at each bus stop on their side, wait, then go on.
+      // (Not in front of the learner's car on a decision test's streets: that car drives itself and does not go round it, and
+      // to stand behind a bus at its stop with the other lane clear is no way to drive. Cambridge 1, the owner's drive.)
       if(car.kind==='bus'){
+        const followed=!!this.options.careful&&this.leadsLearner(car.pose,learner);
+        if(followed)d.dwell=0;
         if(d.dwell>0){d.dwell-=dt;target=0}
         else for(const [k,stop] of (this.options.busStops??[]).entries()){
           if(d.served.has(k))continue;
           const dx=stop.x-pos.x,dz=stop.z-pos.z,along=dx*fwd.x+dz*fwd.z,left=dx*fwd.z-dz*fwd.x;
           if(along<-2||along>40||left<.5||left>7)continue;
+          if(followed){d.served.add(k);continue}
           // The bus's front stops level with the stop.
           const toFront=along-car.halfLength;
           target=Math.min(target,Math.max(0,toFront*.45));
@@ -2857,7 +2879,12 @@ export class Traffic implements SimModule{
       const q=o.car.pose.position,reach=car.halfLength+o.car.halfLength+.6,dx=q.x-p.x,dz=q.z-p.z;
       if(dx*dx+dz*dz>reach*reach)continue;
       const them=box(o.car.pose,o.car);
-      if(boxesOverlap(to??=box(car.pose,car),them)&&!boxesOverlap(was??=box(from,car),them)&&!this.grazes(d,them))return o.car.id;
+      if(!boxesOverlap(to??=box(car.pose,car),them))continue;
+      if(!boxesOverlap(was??=box(from,car),them)&&!this.grazes(d,them))return o.car.id;
+      // (Let graze it, no deeper; nor any two in touch already. Nothing stopped those: a car went 8 s through a bus. Larne 1,
+      // Meetinghouse Street.)
+      const depth=overlapDepth(to,them);
+      if(depth>GRAZE_DEPTH&&depth>overlapDepth(was,them)+1e-6)return o.car.id;
     }
     return null;
   }

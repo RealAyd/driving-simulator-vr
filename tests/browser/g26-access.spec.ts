@@ -32,7 +32,8 @@ async function signInByEmail(page:Page,email:string){
 }
 
 test('G26: a free try without signing up (one free drive here), used only when completed; then Start asks to sign up to save progress; Continue driving opens the paywall from the Starter Pass; paying starts the drive',async({page})=>{
-  test.setTimeout(300_000);
+  // (Three drives, one of them to its end: over four minutes on one core without a graphics card.)
+  test.setTimeout(600_000);
   await gated(page);
   await expect(page.locator('#account-chip')).toHaveText('Sign in');
   await expect(page.locator('#free-badge')).toHaveText('Your first 3 drives are free');
@@ -42,7 +43,8 @@ test('G26: a free try without signing up (one free drive here), used only when c
   await expect(page.locator('[data-try]')).toHaveText(['1 free','1 free','1 free']);
   await pick(page,'moving-off');
   // The device's free try: this practice drive is its first free drive, with no sign-up.
-  await expect(page.locator('#session-note')).toHaveText('Your free drive: no sign-up needed, used if you complete it');
+  // (Written with a frame of the street just built.)
+  await expect(page.locator('#session-note')).toHaveText('Your free drive: no sign-up needed, used if you complete it',{timeout:60_000});
   // Started and left part-way: nothing used.
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
@@ -70,7 +72,7 @@ test('G26: a free try without signing up (one free drive here), used only when c
   await expect(page.locator('#free-badge')).toHaveText('2 free drives left');
   await page.screenshot({path:test.info().outputPath('g26-free-try-used.png')});
   await pick(page,'moving-off');
-  await expect(page.locator('#session-note')).toHaveText('You have used your free drive. Your 1 free lesson and 1 free mock test are still there.');
+  await expect(page.locator('#session-note')).toHaveText('You have used your free drive. Your 1 free lesson and 1 free mock test are still there.',{timeout:60_000});
   // Used: Start asks to sign up, to save progress (a lesson finished on this device goes to the account).
   await page.evaluate(()=>localStorage.setItem('dp-lessons-done',JSON.stringify(['moving-off-and-stopping'])));
   await expect(page.locator('#session-note')).toContainText('You have used your free drive');

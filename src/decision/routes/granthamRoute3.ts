@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Trent Road.'}},
   'barrowby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1541.9,-1229.6)},when:{actor:'ring-car',at:p(-1529.2,-1239.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Barrowby Road roundabout.'}},
-  'barrowby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1256.4,-1210.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-1166.4,-1205.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'barrowby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1215.8,-1206.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-1166.4,-1205.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Barrowby Road. The crossing\'s lights are red.'}},
   'asda-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-470.1,-1055.1)},when:{actor:'asda-car',at:p(-463.2,-1033.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Asda roundabout.'}},
@@ -390,13 +390,13 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(-1326.1,-1215.9),
       // (Set going as the car comes up to the crossing, so they step out as it comes, whatever traffic held it up.)
-      starts:[{actor:'crossing-pedestrian',at:p(-1256.4,-1210.3),delay:0}],
+      starts:[{actor:'crossing-pedestrian',at:p(-1215.8,-1206.9),delay:0}],
       lights:p(-1171,-1201.2),
       endAt:p(-1107,-1197.4),
       // The crossing, Barrowby Road before it and beyond.
       quiet:[{x:-1167,z:-1201,radius:24},{x:-1195,z:-1205,radius:14},{x:-1140,z:-1199,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1256.4,-1210.3)},lights:'red',frame:{yaw:0,pitch:24},state:'On Barrowby Road, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-1215.8,-1206.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Barrowby Road, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-1175.6,-1203.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-1166.4,-1205.9)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-1175.6,-1203.4)},when:{actor:'crossing-pedestrian',at:p(-1167.2,-1196)},frame:{yaw:0,pitch:30},
