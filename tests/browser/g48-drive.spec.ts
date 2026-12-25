@@ -46,9 +46,14 @@ test('G48: Drive: choose a test centre once; its mock test, free drive and Scena
   await expect(page.locator('#drive-query')).toBeVisible();
   await page.click('#drive-picker-back');
   await expect(page.locator('#drive-centre')).toBeVisible();
-  // With a test centre kept, Home's Mock tests card opens Drive at it; Somewhere else opens the mock test places.
+  // With a test centre kept, Home's Mock tests card opens its mock test, ready to start; Back comes to Drive, where Somewhere
+  // else opens the mock test places.
   await page.click('[data-tab=home]');
   await page.click('[data-drive-mode=test]');
+  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:90_000});
+  await expect(page.locator('#exercise-detail h1')).toHaveText('Brentwood (London) test centre (mock test)');
+  await expect(page.locator('#exercise-back')).toHaveText('← Drive');
+  await page.click('#exercise-back');
   await expect(page.locator('[data-tab=drive]')).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('#drive-centre-name')).toHaveText('Brentwood (London)');
   await page.locator('#drive-more .learn-row',{hasText:'Somewhere else'}).click();
