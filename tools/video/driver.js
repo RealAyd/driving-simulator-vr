@@ -167,8 +167,8 @@
   const beside=bay=>[-1,1].map(n=>({x:bay.x+bay.row.x*n*bay.width,z:bay.z+bay.row.z*n*bay.width,h:bay.h,half:[.95,2.35]}));
   /** Lines the car up with the road (placed on it, it can be a hair off). */
   const settle=()=>{const c=car(),r=app().roadAt(c.x,c.z),h=Math.atan2(r.dx,-r.dz),along=Math.abs(turned(h,c.h))<Math.PI/2?h:h+Math.PI;app().placeCar(c.x,c.z,along*180/Math.PI)};
-  /** The road clear for `ahead` metres the other way and `behind` metres our way (nobody about to come by). */
-  const clear=(ahead=45,behind=35)=>{const c=car();return !app().traffic().some(t=>{if(!t.visible)return false;const q=from(c,c.h,t.pose.position);return Math.abs(q.right)<6&&q.ahead>-behind&&q.ahead<ahead&&t.speed>.5})};
+  /** The road clear for `ahead` metres the other way and `behind` metres our way (nobody about to come by; a car crossing at a junction further on is not in the way). */
+  const clear=(ahead=45,behind=35)=>{const c=car();return !app().traffic().some(t=>{if(!t.visible||Math.abs(Math.cos(t.pose.heading-c.h))<.5)return false;const q=from(c,c.h,t.pose.position);return Math.abs(q.right)<6&&q.ahead>-behind&&q.ahead<ahead&&t.speed>.5})};
 
   const acts={
     /** Alongside the parked car, a look round, back round it to the kerb. */
@@ -205,7 +205,7 @@
       }
       if(!best)throw new Error(`no way in: ${JSON.stringify({kerb,target})}`);
       say('parallel park',{kerb:+kerb.toFixed(2),...best,wheel:undefined});
-driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:8.4,side:up?2.2:3.4,up:up?8.6:5,lens:up?50:62,look:{ahead:up?-5.6:-4.2,right:up?-2.4:-1.8,up:0}};
+driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:9.6,side:up?2.2:3.4,up:up?8.6:5.6,lens:up?41:58,look:{ahead:up?-5.6:-5.8,right:up?-2.4:-1.8,up:0}};
       mark('back');
       yield* go(best.length,best.wheel,{speed:creep,back:true,slow:.5});
       mark('parked');
@@ -250,8 +250,10 @@ driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:8.4,side:up?2.2:3.4,up:up?8
     },
 
     /** Mirrors, a signal, in to the left kerb. */
-    *'pull-up-left'({speed=7.5,run=20,length=20,gap=.25,turn=54}={}){
+    *'pull-up-left'({speed=7.5,run=20,length=20,gap=.25,turn=54,hold=0}={}){
       settle();
+      // (The traffic is what it is at that moment: a few seconds later it is another street.)
+      yield* wait(hold);
       const c0=car(),h=c0.h,up=upright(),follow={along:h,back:up?10.5:9,side:up?1.8:3.2,up:up?4.9:3.6,lens:up?48:64,look:{ahead:2,right:-.6,up:.4}};
       const lane=gaps().left;
       driver.shot=follow;
@@ -275,7 +277,7 @@ driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:8.4,side:up?2.2:3.4,up:up?8
       driver.shot={...follow,over:undefined};
       glance(['left-shoulder','left-door','right-shoulder'],.6);
       yield* looked();
-      for(let i=0;i<30/DT&&!clear(60,60);i++)yield* wait(DT);
+      for(let i=0;i<30/DT&&!clear();i++){if(i%30===0)say('waiting for',app().traffic().filter(t=>t.visible&&t.speed>.5).map(t=>[t.id,from(car(),h,t.pose.position)]).filter(([,q])=>Math.abs(q.right)<6&&Math.abs(q.ahead)<60).map(([id,q])=>`${id} ${Math.round(q.ahead)} m`));yield* wait(DT)}
       mark('off');
       yield* go(20,across(lane-gaps().left,20).wheel,{speed,on:true,most:2,at:[[14,()=>lamp(null)]]});
       yield* go(60,straight,{speed,on:true});
@@ -336,7 +338,7 @@ driver.shot={along:h,at:{x:at.x,z:at.z},back:up?10.5:8.4,side:up?2.2:3.4,up:up?8
       const turnedIn=drive(at,wheel(first,held),first+full(held)+.1,-1),len=first+full(held)+.1+side*(t.right-from(at,h,turnedIn).right)+bay.depth/2-HALF_LENGTH-back,space=room(neighbours);
       drive(at,wheel(first,held),len,-1,space.see);
       say('reverse bay',{first,held,len,room:space.least});
-      yield* allRound({along:h,at:bay,back:up?12.5:9.5,side:up?-side*4.6:-side*7,up:up?10.5:7,lens:up?39:52,look:{ahead:up?1.4:1.8,right:-side*2.7,up:0}});
+      yield* allRound({along:h,at:bay,back:up?12.5:9.5,side:up?-side*4.6:-side*7,up:up?10.5:7,lens:up?43:52,look:{ahead:up?1.4:1.8,right:-side*(up?3.7:2.7),up:0}});
       gear(true);yield* wait(.2);
       mark('back');
       yield* go(len,wheel(first,held),{speed:creep,back:true,slow:.4});

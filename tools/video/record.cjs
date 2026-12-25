@@ -27,10 +27,12 @@ async function screens(page,cdp,c,{run,until,drawing,view,scale,size}){
   const step=(sound=true,ms=FRAME)=>run(async([ms,sound])=>{await window.__clock.step(ms);if(sound)await window.__filmSound.step(ms)},[ms,sound]);
   /** One frame of the steps; those left out are gone through without drawing or sound until the next that is filmed. */
   const next=async what=>{
-    let skipped=0;
+    let skipped=0,told=Date.now();
     for(let end=Date.now()+150000;;skipped++){
-      const now=await run(()=>window.__hand.frame());
+      // (Gone through quickly, thirty steps to a call.)
+      const now=await run(async()=>{let r=window.__hand.frame();for(let i=0;i<30&&r==='fast'&&!window.__clock.drawing;i++){await window.__clock.step(100);r=window.__hand.frame()}return r});
       if(now!=='skip'&&now!=='fast'){if(skipped){await drawing(true);for(let i=0;i<2;i++)await step(false)}return now}
+      if(Date.now()-told>10000&&(told=Date.now()))say(c,what,JSON.stringify(await run(()=>{const d=window.__drivingPractice,q=d.decision();return [window.__hand.missing?.slice(0,50),d.session(),Math.round(d.simTime()),q?.state,q?.at?.challenge,q?.heldBy,+window.__filmSound.at.toFixed(1)]})));
       if(Date.now()>end)throw new Error(`waited too long for ${await run(()=>window.__hand.missing)} (${what})`);
       if(!skipped)await drawing(false);
       await step(false,now==='fast'?100:FRAME);if(now==='skip')await sleep(4);else end=Date.now()+150000;

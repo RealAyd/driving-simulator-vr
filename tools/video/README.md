@@ -52,7 +52,7 @@ Needs Playwright with its Chromium (or `PW_CHROMIUM=/path/to/chromium`) and `ffm
 
 | Setting | What it is |
 | --- | --- |
-| `steps` | What is done, in order. `{"tap": "#home-centre"}` (or `"=Mock test"`: the button that starts with those words), `{"type": "Tottenham", "into": "#drive-query"}`, `{"scroll": "#results-sheet", "by": 400, "over": 2}`, `{"drag": "#sim-canvas", "from": [0.7, 0.4], "to": [0.3, 0.4]}`, `{"wait": 1.5}`, `{"mark": "chosen"}`; `{"until": "…"}` waits, not filmed, and `{"watch": "…"}` waits, filmed, until the JavaScript is true |
+| `steps` | What is done, in order. `{"tap": "#home-centre"}` (or `"=Mock test"`: the button that starts with those words), `{"type": "Tottenham", "into": "#drive-query"}`, `{"scroll": "#results-sheet", "by": 400, "over": 2}`, `{"drag": "#sim-canvas", "from": [0.7, 0.4], "to": [0.3, 0.4]}`, `{"wait": 1.5}`, `{"mark": "chosen"}`; `{"until": "…"}` waits, not filmed, and `{"watch": "…"}` waits, filmed, until the JavaScript is true; `"fast": true` goes through a long unfilmed wait in bigger steps (a whole route driven for its marks: about 3 minutes) |
 | `before` | Steps done before the film starts |
 | `hide` | Parts of the screen left out of the picture (a CSS selector) |
 
