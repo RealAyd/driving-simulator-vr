@@ -1,5 +1,5 @@
 import {headingFromDirection,type Location,type Road,type Vec2} from '../contracts';
-import {pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {insidePolygon,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {homeUnits} from './houseModels';
 import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,parkedSize} from '../assets/carSpecs';
 import type {BoundaryKind,StreetLayout} from './streetscape';
@@ -56,8 +56,23 @@ function nearBoundary(boundaries:Location['boundaries']):(p:Vec2)=>boolean{
   };
 }
 
+/** Ground the map says is hard: a home beside it has no garden there, nor a path or a drive across it. */
+const HARD:ReadonlySet<Location['areas'][number]['kind']>=new Set(['paved','yard','parking','street','access']);
+/** Whether a point is on ground the map says is paved, a yard, a car park or a lane. */
+function onHardGround(areas:Location['areas']):(p:Vec2)=>boolean{
+  const CELL=50,cells=new Map<string,Array<{polygon:readonly Vec2[];x0:number;x1:number;z0:number;z1:number}>>();
+  for(const {kind,polygon} of areas){
+    if(!HARD.has(kind))continue;
+    const xs=polygon.map(p=>p.x),zs=polygon.map(p=>p.z),box={polygon,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)};
+    for(let i=Math.floor(box.x0/CELL);i<=Math.floor(box.x1/CELL);i++)for(let j=Math.floor(box.z0/CELL);j<=Math.floor(box.z1/CELL);j++){
+      const k=`${i},${j}`;(cells.get(k)??cells.set(k,[]).get(k)!).push(box);
+    }
+  }
+  return p=>!!cells.get(`${Math.floor(p.x/CELL)},${Math.floor(p.z/CELL)}`)?.some(b=>p.x>=b.x0&&p.x<=b.x1&&p.z>=b.z0&&p.z<=b.z1&&insidePolygon(p,b.polygon));
+}
+
 export function frontGardens(location:Location,fronts:readonly HomeFront[],out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay):void{
-  const mapped=nearBoundary(location.boundaries);
+  const mapped=nearBoundary(location.boundaries),hard=location.ground==='paved'?()=>true:onHardGround(location.areas);
   for(const {building:t,wall:w,road} of fronts){
     const len=Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z),u={x:(w.b.x-w.a.x)/len,z:(w.b.z-w.a.z)/len},n=w.out;
     const at=(s:number,off:number):Vec2=>({x:w.a.x+u.x*s+n.x*off,z:w.a.z+u.z*s+n.z*off});
@@ -76,19 +91,22 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
     if(!(Math.min(left,right,middle)>=SHALLOW)||middle>DEEP||Math.abs(left-right)>Math.max(4,len*.5))continue;
     // The pavement's back edge along this front, as a line from its left to its right end.
     const edge=(s:number)=>left+(right-left)*s/len;
+    // (Half way out, and across: a home beside a yard, over a shop or on a square opens straight onto it.)
+    if([.15,.5,.85].some(k=>hard(at(len*k,edge(len*k)/2))))continue;
     const free=(p:Vec2)=>!surfaceAt(location,p.x,p.z)&&!inBuilding(p,.1);
     const y=t.y+.008,style=styleOf(road,t),units=homeUnits(t,len),gaps:Array<[number,number]>=[];
     for(const h of units){
       const d=h.door;
+      if(hard(at(d,edge(d)/2)))continue;
       out.pads.push({kind:'path',corners:[at(d-PATH,edge(d-PATH)),at(d+PATH,edge(d+PATH)),at(d+PATH,0),at(d-PATH,0)],y});
       gaps.push([d-PATH-.05,d+PATH+.05]);
       // A drive on the side away from the door, where a car fits clear of the pavement.
       const own=hash(`${t.id}-drive-${h.from.toFixed(1)}`)%100;
       if(h.to-h.from<4.6||edge((h.from+h.to)/2)<DRIVE_DEPTH||own>=(h.to-h.from>6?66:42))continue;
       const away=d>(h.from+h.to)/2,s0=away?h.from+.15:h.to-.15-DRIVE_WIDTH,s1=s0+DRIVE_WIDTH;
-      if(!free(at((s0+s1)/2,edge((s0+s1)/2)-1)))continue;
+      if(!free(at((s0+s1)/2,edge((s0+s1)/2)-1))||hard(at((s0+s1)/2,edge((s0+s1)/2)/2)))continue;
       out.pads.push({kind:'drive',corners:[at(s0,edge(s0)),at(s1,edge(s1)),at(s1,0),at(s0,0)],y:y-.002});
-      parkOn(`${t.id}-drive-${h.from.toFixed(1)}`,(s0+s1)/2,edge((s0+s1)/2),at,n,y,out,inWay);
+      parkOn(`${t.id}-drive-${h.from.toFixed(1)}`,(s0+s1)/2,edge((s0+s1)/2),at,n,y,out,(p,a,b)=>hard(p)||inWay(p,a,b));
       gaps.push([s0-.05,s1+.05]);
     }
     if(!style||middle<1.6&&style==='hedge')continue;

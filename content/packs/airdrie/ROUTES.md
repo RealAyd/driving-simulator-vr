@@ -18,7 +18,7 @@ South-west down Aitchison Street to the lights where it joins Alexander Street, 
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Traffic lights, ahead: Aitchison Street, the Alexander Street lights | The lights at red, then green | Interior mirror, slow down; wait at the line; look right and left, go on green |
+| 1 | Traffic lights, right: Aitchison Street on to Alexander Street | The lights at red, then green | Mirrors, signal right; wait at the line; look right and left, go on green |
 | 2 | Pedestrian crossing (signals): Deedes Street | A pedestrian crossing, the lights at red | Interior mirror, slow down; wait; look both ways along the crossing, go |
 | 3 | Pull up on Kippen Street | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |

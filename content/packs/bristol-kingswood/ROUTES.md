@@ -16,7 +16,7 @@ Left out of the test centre to the Station Road roundabout, along Station Road L
 |---|---|---|---|
 | 1 | Emerging left: the test centre's road on to Station Road | A white car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Traffic lights, right: Station Road Link on to Siston Hill Roundabout | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
-| 3 | Roundabout, ahead: Station Road Link at the Station Road roundabout | A grey car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 3 | Roundabout, right: Station Road Link at the Station Road roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 4 | Mini-roundabout, ahead: Station Road at the Bridge Road mini-roundabout | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
 | 5 | Pull up on Station Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |

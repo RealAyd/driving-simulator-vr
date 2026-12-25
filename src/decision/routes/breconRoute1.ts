@@ -29,12 +29,12 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
   'camden-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-13.7,-16.2)},when:{actor:'camden-right-car',at:p(18.3,-5.2)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Driving Test Centre, at the edge of Camden Road.'}},
-  'heol-gouesnou-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-64.7,49.6)},when:{actor:'heol-gouesnou-mini-car',at:p(-41.9,47.5)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the end of the test centre\'s road, at the edge of Camden Road.'}},
+  'heol-gouesnou-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-64.9,50.6)},when:{actor:'heol-gouesnou-mini-car',at:p(-41.9,47.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'heol-gouesnou-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-285.3,-209.0)},when:{actor:'heol-gouesnou-zebra-pedestrian',at:p(-329.3,-234.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Heol Gouesnou, the crossing just ahead.'}},
-  'north-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-655.1,-416.6)},when:{actor:'north-right-car',at:p(-711.8,-442.1)},frame:{yaw:-10,pitch:40,shift:-4},
+  'north-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-676.5,-425.0)},when:{actor:'north-right-car',at:p(-711.8,-442.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into North Road.'}},
   'heol-gouesnou-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-479.5,-340.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on The Struet. They are red.'}},
@@ -62,14 +62,14 @@ export const BRECON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'camden-right',
       turn:'right',
       title:'Emerging, right turn',
-      where:'The end of Driving Test Centre, right on to Camden Road',
+      where:'Leaving the test centre: the end of the test centre\'s road, right on to Camden Road',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(-4.4,24.9),
       starts:[{actor:'camden-right-car',at:p(-4.4,24.9),delay:0}],
       endAt:p(34.2,3.3),
       quiet:[{x:-14,z:-16,radius:18},{x:18,z:-5,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-20.2,0.5)},frame:{yaw:0,pitch:22},state:'On Driving Test Centre, Camden Road ahead.'},
+        approach:{pause:{kind:'moving',at:p(-20.2,0.5)},frame:{yaw:0,pitch:22},state:'On the test centre\'s road, Camden Road ahead.'},
         line:{pause:{kind:'stop',at:p(-13.7,-16.2)},when:{actor:'camden-right-car',at:p(18.3,-5.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-13.7,-16.2)},when:{actor:'camden-right-car',at:p(-30.4,-29.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
@@ -232,33 +232,35 @@ export const BRECON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'heol-gouesnou-mini',
-      turn:'left',
-      title:'Mini-roundabout, turn left',
-      where:'Heol Gouesnou at the mini-roundabout, left on to Heol Gouesnou',
-      instruction:'At the mini-roundabout, turn left, please.',
+      title:'Mini-roundabout, ahead',
+      where:'Heol Gouesnou at the mini-roundabout, ahead',
+      instruction:'At the mini-roundabout, follow the road ahead, please.',
       instructAt:p(-85.8,127.6),
       starts:[{actor:'heol-gouesnou-mini-car',at:p(-85.8,127.6),delay:0}],
       endAt:p(-81.5,5.9),
       quiet:[{x:-62,z:43,radius:16},{x:-68,z:67,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-70.0,77.1)},frame:{yaw:0,pitch:22},state:'On Heol Gouesnou, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-64.7,49.6)},when:{actor:'heol-gouesnou-mini-car',at:p(-41.9,47.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-64.7,49.6)},when:{actor:'heol-gouesnou-mini-car',at:p(-83.9,43.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-64.9,50.6)},when:{actor:'heol-gouesnou-mini-car',at:p(-41.9,47.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-64.9,50.6)},when:{actor:'heol-gouesnou-mini-car',at:p(-83.9,43.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach: you are turning left at the mini-roundabout.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
+              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the mini-roundabout',
+              message:'Slow down for the mini-roundabout: you may have to give way to traffic coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -365,12 +367,12 @@ export const BRECON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'north-right-car',at:p(-594.4,-398.9),delay:0}],
       endAt:p(-673.4,-456.2),
       quietUntil:p(-610.4,-538.9),
-      quiet:[{x:-655,z:-417,radius:14},{x:-712,z:-442,radius:22},{x:-594,z:-399,radius:16},{x:-635,z:-567,radius:45}],
+      quiet:[{x:-676,z:-425,radius:14},{x:-712,z:-442,radius:22},{x:-594,z:-399,radius:16},{x:-635,z:-567,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(-632.6,-408.2)},frame:{yaw:0,pitch:20},state:'On St. John\'s Road.'},
-        centre:{pause:{kind:'stop',at:p(-655.1,-416.6)},when:{actor:'north-right-car',at:p(-711.8,-442.1)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-676.5,-425.0)},when:{actor:'north-right-car',at:p(-711.8,-442.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into North Road.'},
-        clear:{pause:{kind:'stop',at:p(-655.1,-416.6)},when:{actor:'north-right-car',at:p(-634.2,-412.5)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-676.5,-425.0)},when:{actor:'north-right-car',at:p(-655.7,-420.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -486,7 +488,7 @@ export const BRECON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-221.8,-135.0),
       starts:[],
       lights:p(-190.0,-93.6),
-      endAt:p(-163.7,-90.1),
+      endAt:p(-169.5,-79.0),
       quiet:[{x:-174,z:-75,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-206.6,-115.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Heol Gouesnou.'},

@@ -1,4 +1,5 @@
 import {Color3,CreateSphere,DynamicTexture,Mesh,StandardMaterial,Texture,type Scene} from '../engine/babylon';
+import {skyPixels,type SkyLook} from './clouds';
 import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
 import {ImageProcessingConfiguration} from '@babylonjs/core/Materials/imageProcessingConfiguration';
 import {applyPhoto} from './photoTextures';
@@ -116,7 +117,7 @@ const MACRO_SIZE=256;
 /** Metres covered by one repeat of each surface's broad variation (not a multiple of its texture's repeat). */
 export const MACRO_REPEAT:Record<SurfaceKind,number>={asphalt:29.3,paving:21.7,kerb:13.1,grass:26.9};
 const macroCache=new WeakMap<Scene,Map<SurfaceKind,Texture>>();
-function macroTexture(scene:Scene,kind:SurfaceKind):Texture{
+export function macroTexture(scene:Scene,kind:SurfaceKind):Texture{
   let m=macroCache.get(scene);
   if(!m){m=new Map();macroCache.set(scene,m)}
   let t=m.get(kind);
@@ -188,67 +189,24 @@ export function mapWorldUVs(mesh:Mesh,kind:SurfaceKind):void{
   mesh.setVerticesData(VertexBuffer.UVKind,uv,false,2);
 }
 
-/** How a sky looks (colours as they are shown on screen). */
-export interface SkyLook{
-  horizon:Color3;zenith:Color3;
-  /** The clouds' lit and shaded sides. */
-  cloud:Color3;shade:Color3;
-  /** How much of the sky they cover (0 none, 1 all of it) and how far up they reach (0 horizon, 1 overhead). */
-  cover:number;top:number;
-  /** Colour carried a little way up from the horizon (a sunset, a town's lights): how strongly and how far. */
-  band?:{colour:Color3;strength:number;height:number};
-}
 const c3=(r:number,g:number,b:number)=>new Color3(r,g,b);
 export type SkyKind='day'|'rain'|'dusk'|'dusk-rain'|'night'|'night-rain';
 /** A bright day with fair-weather cloud; full grey cloud for rain; the last light in the west; a town's sky at night. */
 export const SKIES:Record<SkyKind,SkyLook>={
-  day:{horizon:c3(.83,.875,.905),zenith:c3(.4,.6,.84),cloud:c3(.965,.965,.97),shade:c3(.8,.82,.85),cover:.52,top:.75},
+  day:{horizon:c3(.83,.875,.905),zenith:c3(.4,.6,.84),cloud:c3(.965,.965,.97),shade:c3(.74,.765,.8),cover:.55,top:1.1},
   rain:{horizon:c3(.755,.775,.795),zenith:c3(.62,.645,.675),cloud:c3(.77,.785,.8),shade:c3(.56,.585,.615),cover:1,top:1.4},
-  dusk:{horizon:c3(.79,.69,.65),zenith:c3(.235,.315,.5),cloud:c3(.62,.53,.56),shade:c3(.36,.38,.5),cover:.5,top:.8,band:{colour:c3(.93,.7,.52),strength:.75,height:.16}},
+  dusk:{horizon:c3(.79,.69,.65),zenith:c3(.235,.315,.5),cloud:c3(.72,.59,.58),shade:c3(.46,.435,.52),cover:.52,top:1.1,band:{colour:c3(.93,.7,.52),strength:.75,height:.16}},
   'dusk-rain':{horizon:c3(.47,.485,.53),zenith:c3(.27,.295,.36),cloud:c3(.44,.455,.505),shade:c3(.26,.28,.345),cover:1,top:1.4},
-  night:{horizon:c3(.155,.145,.15),zenith:c3(.028,.04,.078),cloud:c3(.13,.122,.125),shade:c3(.055,.06,.085),cover:.5,top:.9,band:{colour:c3(.26,.205,.155),strength:.6,height:.1}},
+  night:{horizon:c3(.155,.145,.15),zenith:c3(.028,.04,.078),cloud:c3(.125,.118,.12),shade:c3(.075,.075,.09),cover:.52,top:1.1,band:{colour:c3(.26,.205,.155),strength:.6,height:.1}},
   'night-rain':{horizon:c3(.165,.152,.145),zenith:c3(.075,.075,.085),cloud:c3(.15,.138,.13),shade:c3(.07,.07,.08),cover:1,top:1.4}
 };
 
-/**
- * A sky's picture, top row overhead to bottom row at the horizon (u once round): the gradient from the haze up, with
- * clouds, thickest a little above the horizon and thinning overhead (where the dome's texture pinches) and into the
- * haze. Tiles round (u).
- */
+/** A sky's picture (clouds.ts), as a texture. */
 function skyTexture(scene:Scene,kind:SkyKind):DynamicTexture{
-  const look=SKIES[kind],W=kind==='day'?1024:512,H=kind==='day'?256:128,tex=new DynamicTexture(`sky-${kind}`,{width:W,height:H},scene,true);
-  const ctx=tex.getContext() as unknown as CanvasRenderingContext2D,img=ctx.createImageData(W,H),rand=random(4721);
-  // Tiling value noise on a W x H grid: `cx` cells round, `cy` up.
-  const noise=(cx:number,cy:number)=>{
-    const g=Array.from({length:cx*(cy+1)},()=>rand()),s=(t:number)=>t*t*(3-2*t);
-    return (x:number,y:number)=>{
-      const fx=x/W*cx,fy=y/H*cy,i=Math.floor(fx),j=Math.floor(fy),u=s(fx-i),v=s(fy-j);
-      const at=(a:number,b:number)=>g[Math.min(cy,b)*cx+((a%cx)+cx)%cx]!;
-      return (at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v;
-    };
-  };
-  const o=[noise(9,3),noise(22,6),noise(50,12),noise(110,24)],below=H/42,from=.76-.52*look.cover;
-  const unit=(v:number)=>Math.max(0,Math.min(1,v)),{horizon,zenith,cloud,shade,band}=look;
-  for(let y=0;y<H;y++){
-    // Height up the dome (0 horizon, 1 overhead), as the vertices' v (buildSky).
-    const h=1-y/(H-1),t=Math.pow(h,.55),glow=band?band.strength*Math.exp(-h/band.height):0;
-    const base=[horizon.r+(zenith.r-horizon.r)*t,horizon.g+(zenith.g-horizon.g)*t,horizon.b+(zenith.b-horizon.b)*t] as const;
-    const g=[band?band.colour.r:0,band?band.colour.g:0,band?band.colour.b:0] as const;
-    // (Full cloud has no edge overhead; fair-weather cloud thins out.)
-    const reach=Math.min(1,h/.05)*Math.max(0,1-Math.max(0,h-.35)/Math.max(.1,look.top-.35));
-    for(let x=0;x<W;x++){
-      // Clouds stretched along the horizon (perspective), soft-edged, a little grey underneath.
-      const n=o[0]!(x,y)*.5+o[1]!(x,y)*.28+o[2]!(x,y)*.14+o[3]!(x,y)*.08;
-      const c=unit((n-from)/.17)*reach*(look.cover>=1?.8:1);
-      const k=look.cover>=1?unit((o[1]!(x,y+below)*.6+o[0]!(x,y)*.4-.3)*1.7):unit((o[2]!(x,y+below)-.38)*1.4);
-      const i=(y*W+x)*4,lit=[cloud.r+(shade.r-cloud.r)*k,cloud.g+(shade.g-cloud.g)*k,cloud.b+(shade.b-cloud.b)*k];
-      for(let q=0;q<3;q++){
-        const sky=base[q]!+(g[q]!-base[q]!)*glow,over=lit[q]!+(g[q]!-lit[q]!)*glow*.6;
-        img.data[i+q]=Math.round(unit(sky+(over-sky)*c)*255);
-      }
-      img.data[i+3]=255;
-    }
-  }
+  // (Full cloud is soft all over: a quarter of the dots will do.)
+  const look=SKIES[kind],[W,H]=look.cover>=1?[512,128]:[1024,256],tex=new DynamicTexture(`sky-${kind}`,{width:W,height:H},scene,true);
+  const ctx=tex.getContext() as unknown as CanvasRenderingContext2D,img=ctx.createImageData(W,H);
+  img.data.set(skyPixels(look,W,H));
   ctx.putImageData(img,0,0);
   tex.update(true);
   tex.wrapU=Texture.WRAP_ADDRESSMODE;tex.wrapV=Texture.CLAMP_ADDRESSMODE;

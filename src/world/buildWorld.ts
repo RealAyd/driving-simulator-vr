@@ -6,12 +6,13 @@ import {
 import {degToRad,type Location,type Road,type Vec2} from '../contracts';
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {QualityProfile} from '../engine/quality';
-import {onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
+import {onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
 import {junctionMouths,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,triangleFinder,zigzagMarks} from './junctionControls';
 import {layoutRoundabouts,splitterMarks} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
+import {buildSea,seaGround,type Sea} from './sea';
 import type {Terrain} from './terrain';
 import {CellStream,type StreamRange} from './cellStream';
 import {carParkMarkings} from './carParkMesh';
@@ -109,7 +110,7 @@ class GroundMeshes{
 }
 
 /** With `stream` (a large area), the roads are built only near the car, in cells (BuiltWorld.roads). */
-export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,terrain:Terrain|null=null,stream:StreamRange|null=null):BuiltWorld{
+export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,terrain:Terrain|null=null,stream:StreamRange|null=null,sea:Sea|null=null):BuiltWorld{
   scene.clearColor.set(SKY.r,SKY.g,SKY.b,1);
   // Light haze: distant houses fade into the sky rather than ending against it (mirrors included).
   scene.fogMode=Scene.FOGMODE_LINEAR;
@@ -125,13 +126,13 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // values for the day and changes them with the conditions). The two together just over 1 on level ground: the
   // material clamps the light at 1 before the texture.
   const hemi=new HemisphericLight('sky-light',new Vector3(0,1,0),scene);
-  hemi.intensity=.66;
+  hemi.intensity=.62;
   hemi.diffuse=new Color3(.93,.965,1);
-  hemi.groundColor=new Color3(.74,.72,.68);
+  hemi.groundColor=new Color3(.84,.81,.76);
   // Afternoon sun from the south-west (shining north-east: x east, z south), low enough for shadows to model buildings
   // and cars and to reach across the road.
   const sun=new DirectionalLight('sun',SUN_DIRECTION.clone(),scene);
-  sun.intensity=.56;
+  sun.intensity=.58;
   sun.diffuse=new Color3(1,.96,.88);
 
   const tarmac=material(scene,'tarmac',new Color3(.24,.25,.27));
@@ -157,13 +158,17 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // 2 km square round the middle ended in sky a hundred metres from some of its roads). Squares about 50 m across.
   const xs=location.roads.flatMap(r=>r.centreline.map(p=>p.x)),zs=location.roads.flatMap(r=>r.centreline.map(p=>p.z));
   const [gx0,gx1,gz0,gz1]=xs.length?[Math.min(...xs)-GROUND_MARGIN,Math.max(...xs)+GROUND_MARGIN,Math.min(...zs)-GROUND_MARGIN,Math.max(...zs)+GROUND_MARGIN]:[-1000,1000,-1000,1000];
-  const ground=CreateGround('verge',{width:gx1-gx0,height:gz1-gz0,subdivisionsX:Math.ceil((gx1-gx0)/50),subdivisionsY:Math.ceil((gz1-gz0)/50)},scene);
-  ground.position.x=(gx0+gx1)/2;ground.position.z=(gz0+gz1)/2;
+  const groundY=location.ground==='paved'?-.06:-.02;
+  // (By the sea, cut away where the water is: sea.ts.)
+  const ground=sea?seaGround(scene,sea,groundY,grass,surfaceOf.get(grass)==='paving'?'paving':'grass'):CreateGround('verge',{width:gx1-gx0,height:gz1-gz0,subdivisionsX:Math.ceil((gx1-gx0)/50),subdivisionsY:Math.ceil((gz1-gz0)/50)},scene);
   // A paved town ground sits a little lower, so the areas drawn on it (gardens, car parks, paths) stay clearly above it.
-  ground.position.y=location.ground==='paved'?-.06:-.02;
-  ground.material=grass;
+  if(!sea){
+    ground.position.set((gx0+gx1)/2,groundY,(gz0+gz1)/2);
+    ground.material=grass;
+    mapWorldUVs(ground,surfaceOf.get(grass)!);
+  }
   ground.parent=root;
-  mapWorldUVs(ground,surfaceOf.get(grass)!);
+  if(sea)buildSea(scene,sea,root,groundY);
   if(terrain){
     // On real ground: a grid over the terrain (one square per terrain cell) that is laid on it with everything else,
     // a little lower again so it never shows through the road between the road's edges; the flat plane beyond, below it.
@@ -280,17 +285,14 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     disc.position.set(j.position.x,.012,j.position.z);
     disc.parent=root;
     add(white,disc);
-    for(const roadId of j.entries){
-      const road=location.roads.find(r=>r.id===roadId)!;
-      const half=roadHalfWidth(road);
-      const end=road.centreline.at(-1)!;
-      const stop=pointAtAlong(road,sampleRoad(road,end.x,end.z).along-j.radius);
+    for(const stop of waysIn(location,j)){
+      const {road}=stop,half=roadHalfWidth(road);
       const heading=Math.atan2(stop.direction.x,-stop.direction.z);
       const rx=-stop.direction.z,rz=stop.direction.x;
       // Two-way roads: only the half carrying traffic into the junction (left of travel).
       const to=road.oneway?half:0;
       for(const row of [-.15,-.55])for(let lateral=-half+.1;lateral<to-.3;lateral+=.9){
-        const dash=CreateGround(`${j.id}-${roadId}-giveway-${row}-${lateral.toFixed(1)}`,{width:.6,height:.2},scene);
+        const dash=CreateGround(`${j.id}-${road.id}-giveway-${row}-${lateral.toFixed(1)}`,{width:.6,height:.2},scene);
         dash.position.set(stop.x+rx*(lateral+.3)+stop.direction.x*row,.012,stop.z+rz*(lateral+.3)+stop.direction.z*row);
         dash.rotation.y=rotationYFromHeading(heading);
         dash.parent=root;

@@ -25,8 +25,8 @@ export function sunPosition(x:number,z:number,dir:{x:number;y:number;z:number},t
   const a=Math.round(dot(r)/texel)*texel,b=Math.round(dot(u)/texel)*texel,t=dot(d)-130;
   return {x:r.x*a+u.x*b+d.x*t,y:r.y*a+u.y*b+d.y*t,z:r.z*a+u.z*b+d.z*t};
 }
-/** Never cast: flat ground surfaces and pads, markings, signs, sky, mirror glass (they would add draw calls for no visible shadow). */
-const NO_CAST=/^(sky-dome|verge|ground-|streetscape-detail|streetscape-lights|town-area|signage|merged-(tarmac|pavement|kerb|road-white|grass)|carriageway-|pavement-|kerb-|marking-|mirror-|.*-giveway-|.*-stripe-|.*-zigzag-|.*-stud-|.*-stop-|rb\d-(surface|disc)|exercise-guide|.*-lamps-)/;
+/** Never cast: flat ground surfaces and pads, markings, signs, sky, rain, mirror glass (they would add draw calls for no visible shadow). */
+const NO_CAST=/^(sky-dome|weather-|verge|ground-|streetscape-detail|streetscape-lights|town-area|signage|merged-(tarmac|pavement|kerb|road-white|grass)|carriageway-|pavement-|kerb-|marking-|mirror-|.*-giveway-|.*-stripe-|.*-zigzag-|.*-stud-|.*-stop-|rb\d-(surface|disc)|exercise-guide|.*-lamps-)/;
 
 /** Whether a mesh casts (by its name, which does not change: worked out once per mesh). */
 const casterByMesh=new WeakMap<AbstractMesh,boolean>();
@@ -57,7 +57,7 @@ export class SunShadows{
     this.generator.bias=.0015;
     this.generator.normalBias=.02;
     // Shade keeps some of the sun's light too: soft daylight shadows, not black ones.
-    this.generator.setDarkness(.3);
+    this.generator.setDarkness(.2);
     const map=this.generator.getShadowMap()!;
     // Redrawn when the sun is moved (`follow`, every second frame): half the cost. The sun moves only then, so the
     // map and the sun's position always agree: moved between redraws, the shadows jumped back and forth each frame
