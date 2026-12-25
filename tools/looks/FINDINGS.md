@@ -13,6 +13,7 @@ The twelve were taken again on 25 December with everything merged, all 187 pictu
 | 1 | Left: the owner decides |
 | 2, 15 | Mended by others. Where a mini-roundabout's line is now painted where it belongs, some cars stand past it: Brecon 7-8 |
 | 3 | Mended: people turn by way of the wall side (`crowd.ts`). Black clothes are lifted to a real black by the light round; two models are still black from head to foot (`rb-woman-5`, the robe, and `rb-woman-7`, the suit) |
+| 4 | With the arrivals helper. Goodmayes came both times it was taken; Guildford `old-farm-turn/clear` came once and stood still once in the two runs since |
 | 5, 6, 7 | Mended (`framing.ts`, `runner.ts` `subject`): a question with nobody in it shows its lights, stop, turn or place to pull up; the sky line is in the upper third; signs, plates, posts, people and vehicles cost where they cover the car or the one asked about; the road turned into is in the picture |
 | 8, 18 | Mended by one rule: `ownerRules.ts` `whereOnFoot` and the list `onFoot.ts`, which `tools/centres/on_foot.mjs` works out from where the person is |
 | 9 to 13, 20 | With others (stops and the lane rule) |
