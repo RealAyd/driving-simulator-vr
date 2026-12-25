@@ -80,6 +80,20 @@ describe('the picture at a question',()=>{
     expect(bar(frameQuestion(frame,{at},free,l,[post])!)).toBe(false);
   });
 
+  it('never stands the camera at a lamp post (Maidstone 1, Loose Road: its lamp cut through by the lens)',()=>{
+    const [,free,l]=SCREENS[1]!,at={x:-1.5,z:-30},frame={yaw:-15,pitch:28},eye=shotEye(frameQuestion(frame,{at,up:[0,.5]},free,l)!);
+    const post:Tall={x:eye.x+1.2,z:eye.z+1.2,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},now=shotEye(frameQuestion(frame,{at,up:[0,.5]},free,l,[post])!);
+    expect(Math.hypot(now.x-post.x,now.z-post.z)).toBeGreaterThan(2.5);
+  });
+
+  it('knows the arm of a lamp post, out over the road (Aberfeldy 1, Taybridge Drive)',()=>{
+    const things=tallThings({blocks:[]} as never,{colliders:[],trees:[],lamps:[{x:10,z:0,heading:-Math.PI/2,y:0}]} as never),arm=things.find(t=>t.small)!;
+    expect(arm.x).toBeLessThan(9.6);expect(arm.z).toBeCloseTo(0);expect(arm.from).toBeGreaterThan(5);
+    const [,free,l]=SCREENS[1]!,at={x:22,z:-5},frame={yaw:-60,pitch:32},bare=frameQuestion(frame,{at},free,l)!,eye=shotEye(bare),f=bare.look,n=Math.hypot(f.x-eye.x,f.z-eye.z);
+    const near={...arm,x:eye.x+(f.x-eye.x)/n*2.5,z:eye.z+(f.z-eye.z)/n*2.5,from:eye.y-1.2,height:eye.y-.9},now=shotEye(frameQuestion(frame,{at},free,l,[near])!);
+    expect(Math.hypot(now.x-near.x,now.z-near.z)).toBeGreaterThan(3);
+  });
+
   it('draws what is far off closer: someone 45 m away on an upright phone is big enough to make out, the car still whole',()=>{
     const [,free,l]=SCREENS[1]!,at={x:-4,z:-45},shot=frameQuestion({yaw:0,pitch:28},{at},free,l)!;
     expect(high(shot,at,l,844)).toBeGreaterThan(15);
