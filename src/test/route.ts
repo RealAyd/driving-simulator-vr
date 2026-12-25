@@ -251,8 +251,8 @@ export class RoadNetwork{
         };
         const ds=this.decisions(pos).map(d=>{
           if(!options.canTurn)return d;
-          // (Nor off a roundabout by a way out right beside the way in, on its left, where there is no room for that corner.)
-          const left=d.options.filter(o=>d.roundabout?!this.hardBy(d.at,from,o)||options.canTurn!([{road:from.road,dir:from.dir,from:from.along,to:d.along},{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]):round(d,o));
+          // (Nor off a roundabout by a way out right beside the way in, on its left: the car went on round the ring and off it over the grass, again and again.)
+          const left=d.options.filter(o=>d.roundabout?!this.hardBy(d.at,from,o):round(d,o));
           return left.length===d.options.length?d:{...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null};
         }).filter(d=>d.kind==='end'||d.options.length>0);
         // A road that ends in a dead end (the edge of the area): the last side road off it is the way on.
