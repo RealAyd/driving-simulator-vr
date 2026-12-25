@@ -9,15 +9,15 @@ Roundabout first exit at Wellesley Road
   car: traffic-0 -20.89 -385.34 196.6
   car: traffic-14 -27.3 -376.47 16.6
   person: walk -39 -329.3 193.4 0.3 rb-woman-6
-  person: walk -16.93 -361.49 154.7 0.62 rb-man-1
-  person: walk -18.1 -376.5 196.6 0.85 rb-man-5
-  person: walk -30.3 -375.14 16.6 0.12 rb-man-hivis
-  person: walk -33.07 -364.6 13.3 0.47 rb-man-work
-  person: walk -22.2 -370.65 166.5 0.95 rb-rider-3
-  person: walk -19.37 -360.33 154.7 0.3 rb-rider-2
-  person: walk -19.94 -363.79 166.5 0.62 rb-man-2
-  person: walk -14.37 -356.06 154.7 0.85 rb-rider-1
-  person: walk -19.91 -366.26 166.5 0.12 rb-woman-4
+  person: walk -17.26 -358.68 334.7 0.62 rb-rider-2
+  person: walk -15.21 -354.34 334.7 0.85 rb-rider-1
+  person: walk -20.12 -377.11 196.6 0.12 rb-man-5
+  person: walk -19.02 -368.95 346.5 0.47 rb-woman-4
+  person: walk -16.24 -356.51 154.7 0.95 rb-man-work
+  person: walk -19.48 -371.91 16.6 0.3 rb-rider-3
+  person: walk -29.51 -379.91 196.6 0.62 rb-man-hivis
+  person: walk -18.16 -362.23 154.7 0.85 rb-man-1
+  person: walk -32.21 -368.13 207.7 0.12 rb-man-2
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -32,16 +32,16 @@ Roundabout second exit at Old Oscott Lane
   car: traffic-12 115.05 -178.87 180.4
   car: traffic-0 111.95 -166.62 0.4
   car: traffic-5 115.17 -194.85 180.4
-  person: childwalk 119.21 -231.59 357.1 0.3
-  person: walk 118.6 -231.46 357.1 0.62 rb-rider-1
-  person: walk 118.12 -229.03 357.1 0.85 rb-man-work
-  person: walk 107.97 -181.31 0.4 0.12 rb-man-hivis
-  person: walk 103.58 -182.55 0.4 0.47 rb-rider-3
-  person: walk 117.36 -193.24 180.4 0.95 rb-man-1
-  person: walk 105.16 -180.13 180.4 0.3 rb-man-5
-  person: walk 127.2 -205.54 219.5 0.62 rb-rider-2
-  person: walk 118.5 -186.03 180.4 0.85 rb-woman-4
-  person: walk 101.66 -193.36 180.4 0.12 rb-man-2
+  person: walk 119.32 -229.09 357.1 0.3 rb-man-3
+  person: childwalk 118.62 -231.56 357.1 0.62
+  person: walk 118 -231.43 357.1 0.85 person-older-man-coat
+  person: walk 120.93 -227.5 113.2 0.12 person-woman-jacket
+  person: walk 107.97 -181.31 0.4 0.47 rb-man-hivis
+  person: walk 103.58 -182.55 0.4 0.95 rb-rider-3
+  person: walk 117.36 -193.24 180.4 0.3 rb-woman-4
+  person: walk 105.16 -180.13 180.4 0.62 rb-man-5
+  person: walk 104.87 -205.65 139.9 0.85 rb-man-1
+  person: walk 118.63 -200.07 73.6 0.12 rb-man-2
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -56,15 +56,16 @@ Roundabout third exit at Dyas Road
   car: traffic-5 -522.68 -248.5 295.8
   car: traffic-0 -532.12 -256.61 115.8
   car: traffic-7 -510.07 -242.41 295.8
-  person: childwalk -478.23 -225.78 115.5 0.3
-  person: walk -478.05 -226.39 115.5 0.62 rb-man-work
-  person: walk -482.43 -225.73 231.1 0.85 rb-rider-2
-  person: walk -526.11 -247.6 295.8 0.12 rb-man-5
-  person: walk -495.3 -253.7 23.2 0.47 rb-man-2
-  person: walk -496.25 -251.49 23.2 0.95 rb-man-1
+  person: childwalk -479.57 -225.76 115.5 0.3
+  person: walk -479.39 -226.36 115.5 0.62 rb-man-work
+  person: walk -482.43 -225.73 231.1 0.85 rb-man-suit
+  person: walk -523.12 -245.5 295.8 0.12 rb-rider-3
+  person: walk -526.11 -247.6 295.8 0.47 rb-man-5
+  person: walk -495.3 -253.7 23.2 0.95 rb-man-1
   person: walk -521.63 -254.1 115.8 0.3 rb-man-hivis
-  person: walk -515.71 -252.58 295.8 0.62 rb-rider-3
-  person: walk -501.2 -248.28 62.6 0.85 rb-woman-4
+  person: walk -495.49 -250.7 263.7 0.62 rb-rider-2
+  person: walk -515.71 -252.58 295.8 0.85 rb-woman-4
+  person: walk -515.82 -241.3 115.8 0.12 rb-man-2
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -82,12 +83,12 @@ Roundabout fourth exit at Weir Hall Road
   person: childwalk 76.74 142.95 1.5 0.3
   person: walk 76.11 143.03 1.5 0.62 rb-man-suit
   person: walk 75.39 147.82 1.5 0.85 rb-man-4
-  person: walk 67.64 189.19 179.4 0.12 rb-man-hivis
-  person: walk 66.47 191.6 179.4 0.47 rb-man-5
-  person: walk 66.35 179.6 179.4 0.95 rb-rider-3
-  person: walk 63.79 177.59 300.1 0.3 rb-woman-4
-  person: walk 85.28 170.76 194.5 0.62 rb-man-1
-  person: walk 58.73 173.46 142.9 0.85 rb-man-2
+  person: walk 67.04 189.19 179.4 0.12 rb-man-5
+  person: walk 85.28 170.76 194.5 0.47 rb-man-1
+  person: walk 66.41 185.6 179.4 0.95 rb-man-hivis
+  person: walk 65.87 178.79 300.1 0.3 rb-rider-3
+  person: walk 60.17 175.37 322.9 0.62 rb-woman-4
+  person: walk 59.2 173.1 142.9 0.85 rb-man-2
   eye: -1 3.4 8.5
   look: -0.3 0.6 -8
   fov: 44
@@ -101,16 +102,17 @@ Mini-roundabout left turn at High Street
   car: traffic-5 312.84 -615.6 259.1
   car: traffic-7 300.18 -616.52 79.1
   car: traffic-9 318.81 -634.78 343.1
-  person: childwalk 338.22 -616.64 107.7 0.3
-  person: walk 338.31 -617.26 107.7 0.62 rb-man-3
-  person: walk 334.33 -626.33 91.8 0.85 person-woman-jacket
-  person: walk 327.73 -632.26 350 0.12 rb-rider-2
-  person: walk 314.16 -627.4 350 0.47 rb-man-2
-  person: walk 304.71 -621.01 259.1 0.95 rb-man-hivis
-  person: walk 303.14 -610.12 259.1 0.3 rb-rider-3
-  person: walk 317.6 -624.71 320.9 0.62 rb-man-1
-  person: walk 314.24 -632.39 327.3 0.85 rb-woman-4
-  person: walk 299.74 -608.75 79.1 0.12 rb-man-5
+  person: walk 338.31 -617.26 107.7 0.3 person-older-man-coat
+  person: childwalk 327.44 -614.23 271.8 0.62
+  person: walk 327.56 -614.84 271.8 0.85 rb-rider-2
+  person: walk 334.35 -626.93 91.8 0.12 person-woman-jacket
+  person: walk 336.73 -626.26 91.8 0.47 rb-man-3
+  person: walk 315.4 -624.24 320.5 0.95 rb-man-1
+  person: walk 314.73 -627 327.3 0.3 rb-man-2
+  person: walk 310.6 -633.79 331.9 0.62 rb-woman-4
+  person: walk 310.5 -637.81 331.9 0.85 rb-rider-3
+  person: walk 305.32 -652.12 157.3 0.12 rb-man-5
+  person: walk 299.35 -608.68 79.4 0.47 rb-man-hivis
   eye: -1 4 10.5
   look: 0 0.4 -8
   fov: 52
@@ -125,17 +127,16 @@ Mini-roundabout ahead at Station Road
   car: traffic-0 -131.64 -38.09 124.5
   car: traffic-7 -100.48 -33.4 228.1
   car: traffic-9 -140.1 -43.9 124.5
-  person: walk -106.1 -9.7 313.9 0.3 rb-woman-2
-  person: childwalk -107.77 -11.28 133.9 0.62
-  person: walk -107.41 -11.8 133.9 0.85 rb-rider-1
-  person: walk -103.32 -19.51 133.9 0.12 rb-man-work
-  person: walk -105.84 -23.61 133.9 0.47 rb-rider-2
-  person: walk -127.92 -39.97 124.5 0.95 rb-man-hivis
-  person: walk -110.95 -31.8 48.1 0.3 rb-man-1
-  person: walk -114.91 -31.04 304.5 0.62 rb-man-2
-  person: walk -130.24 -40.83 124.5 0.85 rb-man-5
-  person: walk -120.01 -34.54 304.5 0.12 rb-rider-3
-  person: walk -118.03 -33.18 304.5 0.47 rb-woman-4
+  person: walk -109.56 -13.03 133.9 0.3 rb-woman-1
+  person: walk -106.1 -9.7 133.9 0.62 rb-woman-3
+  person: walk -104.98 -22.78 133.9 0.85 rb-man-6
+  person: walk -119.02 -33.86 304.5 0.12 rb-woman-4
+  person: walk -128.26 -39.47 304.5 0.47 rb-man-5
+  person: walk -111.35 -32.25 48.1 0.95 rb-rider-2
+  person: walk -135.33 -33.41 304.5 0.3 rb-man-hivis
+  person: walk -114.91 -31.04 304.5 0.62 rb-man-1
+  person: walk -117.04 -32.5 304.5 0.85 rb-man-2
+  person: walk -125.94 -38.61 124.5 0.12 rb-rider-3
   eye: -1 4 10.5
   look: 0.8 0.4 -8
   fov: 52
@@ -149,8 +150,8 @@ Mini-roundabout right turn at Leg Street
   car: traffic-7 -394.47 -900.37 159.5
   car: traffic-5 -372.94 -884.7 231.5
   car: traffic-14 -369.05 -887.8 231.5
-  person: childwalk -403.97 -881.71 225.7 0.3
-  person: walk -403.47 -881.33 225.7 0.62 rb-man-suit
+  person: childwalk -404.39 -882.14 225.7 0.3
+  person: walk -403.89 -881.76 225.7 0.62 rb-man-suit
   person: walk -397.45 -876.87 225.7 0.85 rb-man-4
   person: walk -355.47 -895.02 51.5 0.12 rb-man-5
   person: walk -379.23 -886.34 51.5 0.47 rb-rider-2
@@ -172,16 +173,16 @@ Left turn from a side road at High Street
   car: traffic-5 108.53 -415.81 91.9
   car: traffic-7 115.28 -415.7 90.9
   car: traffic-2 108.49 -412.02 272.9
-  person: childwalk 108.84 -403.36 192.9 0.3
-  person: walk 109.47 -403.32 192.9 0.62 person-older-man-coat
-  person: walk 125.43 -419.91 267.7 0.85 rb-man-1
-  person: walk 123.05 -419.21 87.7 0.12 rb-rider-2
-  person: walk 120.02 -418.37 265 0.47 rb-man-work
-  person: walk 127.8 -420.71 267.7 0.95 rb-woman-4
-  person: walk 118.42 -422.95 85 0.3 rb-man-2
-  person: walk 130.22 -420.1 267.7 0.62 rb-rider-3
-  person: walk 125.14 -427 267.7 0.85 rb-man-5
-  person: walk 126.48 -423.45 267.7 0.12 rb-man-hivis
+  person: childwalk 108.31 -401.02 192.9 0.3
+  person: walk 108.93 -400.98 192.9 0.62 person-older-man-coat
+  person: walk 125.33 -422.41 267.7 0.85 rb-man-hivis
+  person: walk 124.28 -418.66 87.7 0.12 rb-man-1
+  person: walk 127.85 -419.41 267.7 0.47 rb-woman-4
+  person: walk 131.42 -420.15 267.7 0.95 rb-rider-3
+  person: walk 121.16 -419.07 85 0.3 rb-rider-2
+  person: walk 112.3 -418.16 92.7 0.62 rb-man-work
+  person: walk 119.7 -422.06 85 0.85 rb-man-2
+  person: walk 119.47 -424.65 85 0.12 rb-man-5
   eye: -1 4 10.5
   look: 0.8 0.4 -8
   fov: 52
@@ -195,14 +196,14 @@ Right turn from a side road at Warley Hill
   car: traffic-5 229.29 -497.62 190.8
   car: traffic-7 228.22 -492.02 190.8
   car: traffic-3 227.81 -487.21 190.8
-  person: walk 217.71 -497.28 280.8 0.3 rb-woman-7
-  person: walk 218.35 -487.79 280.8 0.62 rb-woman-6
-  person: walk 230.04 -487.51 191.2 0.85 rb-rider-3
-  person: walk 231.28 -494.17 10 0.12 rb-woman-4
-  person: childwalk 229.97 -483.96 11.2 0.47
-  person: walk 229.34 -483.98 11.2 0.95 rb-man-hivis
-  person: walk 220.55 -486.94 191.2 0.3 rb-woman-2
-  person: walk 229.47 -481.51 191.2 0.62 rb-man-5
+  person: walk 216.74 -489.32 280.8 0.3 rb-woman-6
+  person: walk 218.24 -497.18 280.8 0.62 rb-woman-7
+  person: childwalk 219.92 -486.97 191.2 0.85
+  person: walk 220.55 -486.95 191.2 0.12 rb-woman-2
+  person: walk 231.87 -494.08 190 0.47 rb-woman-4
+  person: walk 229.35 -483.99 11.2 0.95 rb-man-hivis
+  person: walk 230.04 -487.52 191.2 0.3 rb-rider-3
+  person: walk 229.47 -481.52 191.2 0.62 rb-man-5
   eye: -1 4 10.5
   look: 0.8 0.4 -8
   fov: 57
@@ -210,25 +211,24 @@ Right turn from a side road at Warley Hill
 Right turn across oncoming traffic at Guildford Street
   route: chertsey-london-2
   seed: 24
-  learner: 435.32 -246.94 122.5 right
-  car: traffic-12 445.49 -237.9 298.6
-  car: traffic-7 459.1 -230.62 297.4
-  car: traffic-0 468.82 -225.58 297.4
-  car: traffic-5 464.55 -231.51 117.4
-  car: traffic-8 479.43 -220.07 297.4
-  person: walk 437.87 -249.2 299 0.3 rb-man-3
-  person: childwalk 440.05 -248.02 298.6 0.62
-  person: walk 439.84 -247.42 298.6 0.85 person-woman-jacket
-  person: walk 442.05 -234.94 118.6 0.12 rb-rider-1
-  person: walk 439.31 -236.43 118.6 0.47 rb-woman-2
-  person: walk 444.78 -234.93 298.6 0.95 rb-rider-2
-  person: walk 440.71 -232.48 118.6 0.3 rb-man-work
-  person: walk 471.69 -220.09 117.4 0.62 rb-man-5
-  person: walk 459.95 -236.55 297.4 0.85 rb-man-2
-  person: walk 460.53 -227.24 117.4 0.12 rb-man-hivis
-  person: walk 456.27 -229.45 117.4 0.47 rb-rider-3
-  person: walk 449.95 -222.65 212.1 0.95 rb-woman-4
-  person: walk 447.28 -230.83 207.3 0.3 rb-man-1
+  learner: 440.79 -243.51 121.3 right
+  car: traffic-12 457.83 -231.29 297.4
+  car: traffic-7 464.03 -228.07 297.4
+  car: traffic-0 474.65 -222.55 297.4
+  car: traffic-5 470.27 -228.54 117.4
+  car: traffic-8 485.27 -217.03 297.4
+  person: walk 444.65 -245.48 298.6 0.3 rb-woman-1
+  person: childwalk 448.03 -229.5 207.3 0.62
+  person: walk 448.63 -229.31 207.3 0.85 rb-man-work
+  person: walk 455.99 -238.61 298.6 0.12 rb-rider-2
+  person: walk 444.54 -232.67 298.6 0.47 rb-rider-1
+  person: walk 444.78 -235.61 298.6 0.95 rb-man-6
+  person: walk 469.83 -221.73 117.4 0.3 rb-man-hivis
+  person: walk 484.49 -212.65 117.4 0.62 rb-man-5
+  person: walk 475.74 -230.49 297.4 0.85 rb-rider-3
+  person: walk 478.69 -236.17 297.4 0.12 rb-woman-4
+  person: walk 454.88 -228.78 207.3 0.47 rb-man-1
+  person: walk 471.24 -234.85 297.4 0.95 rb-man-2
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -241,20 +241,19 @@ Traffic lights ahead at London Road
   car: traffic-4 -57.25 395.59 131.8
   car: traffic-0 -45.46 410.88 311.9
   car: traffic-5 -67.93 386.61 129.1
-  car: traffic-8 -88.33 373.91 311.9
+  car: traffic-8 -63.37 394.84 309.1
   person: walk -87.67 363.61 312 0.3
   person: walk -83.21 367.62 131.9 0.62
   person: walk -74.46 389.49 129.1 0.62
   person: walk -69.97 381.28 129.1 0.85
-  person: walk -93.14 376.04 311.9 0.3 rb-man-2
-  person: walk -67.5 401.71 311.8 0.62 rb-man-5
-  person: walk -80.32 370.76 311.9 0.85 rb-woman-4
-  person: walk -74.01 395.4 129.1 0.12 rb-man-hivis
-  person: walk -88.63 381.3 220.8 0.47 rb-rider-3
-  light: -92.24 365.69 red
-  light: -48.47 375.22 green
-  light: -97.54 396.98 green
-  light: -49.63 407.14 red
+  person: walk -92.25 376.84 311.9 0.3 rb-man-2
+  person: walk -67.5 401.71 131.8 0.62 rb-man-5
+  person: walk -68.63 394.49 309.1 0.85 rb-man-hivis
+  person: walk -79.59 390.85 129.1 0.12 rb-woman-4
+  person: walk -76.8 393.12 309.1 0.47 rb-rider-3
+  light: -93.37 366.95 red
+  light: -96.35 398.05 green
+  light: -87.67 387.96 green
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -273,15 +272,15 @@ Traffic lights left turn behind a cyclist at Easterhouse Road
   person: walk 511.07 413.75 351.2 0.3
   person: walk 511.53 414.3 351.2 0.62
   person: walk 512.01 417.67 171.2 0.85
-  person: walk 500.92 402.54 351.3 0.3 rb-rider-3
-  person: walk 503.19 424.42 173.4 0.62 rb-man-hivis
-  person: walk 513.24 432.92 353.4 0.85 rb-man-5
-  light: 496.46 408.46 red
-  light: 506.18 401.19 green
-  light: 505.61 421.43 green
-  eye: -1 3.6 9.5
+  person: walk 493.21 414.81 263.6 0.3 rb-rider-3
+  person: walk 509.18 404.93 351.3 0.62 rb-man-5
+  person: walk 508.63 401.37 171.3 0.85 rb-man-hivis
+  light: 496.55 408.18 red
+  light: 504.63 401.15 green
+  light: 507.3 420.98 green
+  eye: -0.5 3.6 9.5
   look: 0.6 0.6 -8
-  fov: 48
+  fov: 51
 
 Traffic lights right turn at Ford Road
   route: upton-2
@@ -294,16 +293,17 @@ Traffic lights right turn at Ford Road
   car: traffic-7 -354.66 -376.65 348.1
   person: walk -359.84 -332.26 89.7 0.3
   person: walk -356.16 -332.81 269.7 0.62
-  person: walk -361.52 -328.19 356.5 0.85
-  person: walk -361.65 -330.19 176.5 0.12
-  person: childwalk -362.34 -330.05 176.5 0.47
   person: walk -350.59 -356.62 193.3 0.3
   person: walk -349.77 -360.41 11.8 0.62
   person: walk -359.98 -356.89 13 0.85
   person: walk -358.48 -363.71 191.8 0.12
-  light: -358.89 -336.1 red
-  light: -348.6 -341.42 green
-  light: -367.77 -347.86 green
+  person: walk -353.18 -337.04 177.7 0.3 rb-man-hivis
+  person: walk -347.02 -362.32 11.8 0.62 rb-man-5
+  person: walk -361.18 -329.2 176.5 0.85 person-older-man-coat
+  light: -357.05 -329.97 red
+  light: -336.38 -338.71 green
+  light: -375.27 -345.15 green
+  light: -354.46 -360.2 red
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -321,10 +321,10 @@ Zebra crossing at Station Road
   person: walk -200.81 -172.71 61.9 0.85
   person: walk -203.11 -171.7 241.9 0.12
   person: walk -178.08 -174.92 60.3 0.12
-  person: walk -195.67 -178.89 329.7 0.3 rb-woman-4
-  person: walk -176.85 -185.75 60.3 0.62 rb-rider-3
-  person: walk -154.36 -187.58 59.9 0.85 rb-man-5
-  person: walk -166.53 -179.78 240.3 0.12 rb-man-hivis
+  person: walk -196.87 -174.56 242.3 0.3 rb-woman-6
+  person: walk -166.53 -179.78 240.3 0.62 rb-man-hivis
+  person: walk -162.3 -194.07 239.9 0.85 rb-man-5
+  person: walk -192.69 -166.6 242.3 0.12 rb-rider-3
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -348,8 +348,9 @@ Pedestrian crossing with lights at East High Street
   person: walk 410.75 -74.29 84 0.12
   person: walk 417.62 -75.72 264 0.47
   person: walk 425.54 -76.56 84 0.3
-  person: walk 405.38 -85.38 263.8 0.3 rb-man-work
-  light: 401.91 -79.72 red
+  person: walk 403.83 -84.32 260 0.3 rb-man-work
+  light: 402.11 -78.13 red
+  light: 409.85 -79.2 red
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -363,18 +364,19 @@ Pedestrian stepping out at Netherley Place
   car: traffic-7 97.44 -448.19 228.3
   car: traffic-5 85.75 -441.79 48.3
   person: walk 70.45 -429.35 143.5 0.45 out
-  person: walk 64.58 -426.66 48.3 0.3 rb-woman-6
+  person: walk 65.48 -427.46 48.3 0.3 rb-woman-7
   person: childwalk 67.33 -429.14 48.3 0.62
-  person: walk 67.67 -428.61 48.3 0.85 rb-woman-2
-  person: walk 80.65 -430.27 48.3 0.12 rb-man-1
-  person: walk 79.26 -428.23 228.3 0.47 rb-man-work
-  person: walk 76.97 -425.38 48.3 0.95 rb-rider-1
-  person: walk 74.83 -435 48.3 0.3 rb-rider-2
-  person: walk 98.96 -445.8 48.3 0.62 rb-man-hivis
-  person: walk 91.85 -450.17 48.3 0.85 rb-rider-3
-  person: walk 92.7 -440.21 228.3 0.12 rb-woman-4
-  person: walk 109.35 -454.92 229.3 0.47 rb-man-5
-  person: walk 89.11 -437.01 228.3 0.95 rb-man-2
+  person: walk 67.67 -428.61 48.3 0.85 rb-woman-6
+  person: walk 77.07 -427.08 48.3 0.12 rb-man-work
+  person: walk 75.68 -425.03 48.3 0.47 rb-rider-1
+  person: walk 73.89 -423.44 48.3 0.95 rb-woman-2
+  person: walk 75.73 -435.8 48.3 0.3 rb-rider-2
+  person: walk 91.4 -439.86 48.3 0.62 rb-woman-4
+  person: walk 102.83 -460.66 49.3 0.85 rb-man-hivis
+  person: walk 81.95 -430.62 48.3 0.12 rb-man-1
+  person: walk 109.35 -454.92 49.3 0.47 rb-man-5
+  person: walk 100.76 -447.4 228.3 0.95 rb-rider-3
+  person: walk 90.01 -437.81 228.3 0.3 rb-man-2
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -390,18 +392,18 @@ Left turn with someone crossing at Penrhyn Road
   car: traffic-7 -105.58 19.42 272
   car: traffic-4 -107.21 56.81 337.5
   person: walk -116.39 18.4 161.5 0.45 out
-  person: walk -117.72 14.02 65.9 0.3 rb-man-6
-  person: childwalk -122.93 26.47 337.5 0.62
-  person: walk -122.32 26.32 337.5 0.85 rb-rider-1
-  person: walk -124.34 24.57 337.5 0.12 rb-woman-2
-  person: walk -110.57 22.65 92 0.47 rb-man-work
-  person: walk -114.65 24.45 157.5 0.95 rb-rider-2
-  person: walk -118.28 37.64 337.5 0.3 rb-woman-4
-  person: walk -115.16 46.74 157.5 0.62 rb-rider-3
-  person: walk -113.33 51.18 157.5 0.85 rb-man-hivis
-  person: walk -110.79 30.64 337.5 0.12 rb-man-2
-  person: walk -120.58 32.1 337.5 0.47 rb-man-1
-  person: walk -111.49 55.61 157.5 0.95 rb-man-5
+  person: walk -118.88 12.67 337.5 0.3 rb-man-suit
+  person: walk -124.36 22.96 337.5 0.62 rb-man-4
+  person: childwalk -123.04 26.2 337.5 0.85
+  person: walk -122.43 26.05 337.5 0.12 rb-man-work
+  person: walk -113.29 26.17 157.5 0.47 rb-rider-2
+  person: walk -110.51 22.04 84 0.95 rb-rider-1
+  person: walk -112.89 50.67 157.5 0.3 rb-man-5
+  person: walk -120.23 32.93 157.5 0.62 rb-man-1
+  person: walk -118.85 36.26 337.5 0.85 rb-man-2
+  person: walk -116.56 41.8 337.5 0.12 rb-woman-4
+  person: walk -114.72 46.24 337.5 0.47 rb-man-hivis
+  person: walk -107.78 39.47 337.5 0.95 rb-rider-3
   eye: -1 3.4 8.5
   look: -0.2 0.6 -8
   fov: 44
@@ -427,7 +429,7 @@ Meeting traffic between parked cars at Lyons Lane
   person: walk -191.67 666.23 252.2 0.3
   person: walk -185.95 664.4 72.2 0.62
   person: walk -180.23 662.57 252.2 0.85
-  person: walk -187.82 665.84 252.2 0.3 rb-man-5
+  person: walk -154.23 654.82 73.1 0.3 rb-man-5
   eye: -1 3.4 8.5
   look: 1.2 0.6 -8
   fov: 41
@@ -487,16 +489,16 @@ Crossroads straight across at Hertford Road
   car: traffic-7 -429.96 -171.44 117
   car: traffic-2 -408.53 -167.25 204.6
   car: traffic-3 -414.49 -153.37 204.6
-  person: childwalk -402.78 -150.97 117.8 0.3
-  person: walk -402.58 -151.56 117.8 0.62 rb-woman-1
-  person: walk -404.76 -161.14 118.1 0.85 rb-man-6
-  person: walk -412.61 -151.48 208.3 0.12 person-older-man-coat
-  person: walk -439.12 -169.61 297 0.47 rb-woman-4
-  person: walk -419.23 -178.24 24 0.95 rb-man-1
-  person: walk -424.8 -171.28 297 0.3 rb-man-2
-  person: walk -445.89 -182.73 297.1 0.62 rb-man-5
-  person: walk -438.15 -179.44 297 0.85 rb-rider-3
-  person: walk -447.4 -174.51 297.1 0.12 rb-man-hivis
+  person: walk -402.86 -151.03 117.8 0.3 rb-woman-1
+  person: childwalk -405.23 -152.28 118.5 0.62
+  person: walk -405.02 -152.87 118.5 0.85 rb-man-6
+  person: walk -404.76 -161.14 118.1 0.12 person-older-man-coat
+  person: walk -418.18 -180.61 203.8 0.47 rb-rider-3
+  person: walk -419.3 -171.5 297 0.95 rb-man-2
+  person: walk -430.94 -175.09 297 0.3 rb-man-hivis
+  person: walk -414.72 -169.72 25.7 0.62 rb-man-1
+  person: walk -427.36 -163.61 117 0.85 rb-woman-4
+  person: walk -438.05 -169.06 117 0.12 rb-man-5
   eye: -1 4 10.5
   look: 0.8 0.4 -8
   fov: 52
@@ -511,18 +513,17 @@ Leaving the test centre at Capesthorne Road
   car: traffic-8 -519.29 -225.03 329.9
   car: traffic-2 -524.4 -235.42 66.1
   car: traffic-3 -533.11 -227.19 244.1
-  person: childwalk -530.45 -242.34 329.3 0.3
-  person: walk -530.93 -241.94 329.3 0.62 rb-man-suit
-  person: walk -536.95 -235.88 332.9 0.85 rb-man-4
-  person: walk -530.84 -225.52 60.2 0.12 rb-rider-2
-  person: walk -524.58 -228.45 239.7 0.47 rb-man-work
-  person: walk -536.16 -232.39 240.2 0.95 rb-woman-3
-  person: walk -512.75 -224.12 149.9 0.3 rb-man-2
-  person: walk -505.6 -213.01 329.9 0.62 rb-rider-3
-  person: walk -509.43 -202.46 329.9 0.85 rb-man-hivis
-  person: walk -508.01 -217.16 329.9 0.12 rb-woman-4
-  person: walk -499.66 -203.97 149.9 0.47 rb-man-5
-  person: walk -534.37 -223.5 59.3 0.95 rb-man-1
+  person: walk -530.41 -242.25 329.3 0.3 rb-man-4
+  person: childwalk -530.45 -225.04 60.2 0.62
+  person: walk -530.84 -225.52 60.2 0.85 rb-rider-2
+  person: walk -537.65 -230.15 240.2 0.12 rb-woman-3
+  person: walk -524.62 -228.64 149.9 0.47 rb-man-work
+  person: walk -509.74 -218.93 329.9 0.95 rb-man-hivis
+  person: walk -520.36 -222.48 329.9 0.3 rb-woman-4
+  person: walk -512.75 -224.12 329.9 0.62 rb-rider-3
+  person: walk -503.8 -209.89 149.9 0.85 rb-man-5
+  person: walk -536.13 -221.76 59.3 0.12 rb-man-2
+  person: walk -534.37 -223.5 59.3 0.47 rb-man-1
   eye: -1 4 10.5
   look: 0.8 0.4 -8
   fov: 52
@@ -542,8 +543,8 @@ Right turn into the test centre at Douglas Road
   person: walk -257.5 270.15 196.4 0.3
   person: walk -258.63 273.99 16.4 0.62
   person: walk -251.31 278.18 16.4 0.85
-  person: walk -255.23 260.85 294.8 0.3 rb-man-hivis
-  person: walk -256.74 295.25 196.4 0.62 rb-man-5
+  person: walk -257.41 259.84 294.8 0.3 rb-man-hivis
+  person: walk -263.07 288.39 16.4 0.62 rb-man-5
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -597,8 +598,8 @@ Parallel parking at Upper Brownhill Road
   person: walk 266.47 -439.27 68.6 0.8
   person: walk 274.81 -442.65 248.6 0.9
   person: walk 259.69 -445.96 248.6 0.3 rb-rider-3
-  person: walk 296.94 -461.5 248.1 0.62 rb-man-5
-  person: walk 284.7 -446.89 68.1 0.85 rb-man-hivis
+  person: walk 281.36 -445.54 248.1 0.62 rb-man-hivis
+  person: walk 285.82 -447.33 248.1 0.85 rb-man-5
   eye: 0.7 3.4 8.53
   look: -0.99 0.6 -7.96
   fov: 44
@@ -620,7 +621,7 @@ Pulling up on the right at Drove Road
   person: walk 280.15 5.48 195.1 0.3
   person: walk 281.97 -1.28 15.1 0.62
   person: walk 290.85 1.11 195.1 0.85
-  person: walk 297.36 -24.53 195.1 0.3 rb-man-5
+  person: walk 292.98 -8.31 15.1 0.3 rb-man-5
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
