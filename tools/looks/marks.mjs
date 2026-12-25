@@ -43,7 +43,7 @@ export async function marker(){
   const {layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),F=await E.L('/src/decision/framing.ts'),{tallThings}=F;
   const {polesOf}=await E.L('/src/world/lightView.ts');
   const {roadLines,behind,Way,withStops}=await E.L('/src/decision/stopLines.ts'),{placeRoutePoints}=await E.L('/src/decision/routePoints.ts');
-  const {routeParking}=await E.L('/src/decision/plan.ts'),{TrafficSignals}=E;
+  const {asked}=await E.L('/src/decision/plainGreen.ts'),{routeParking}=await E.L('/src/decision/plan.ts'),{TrafficSignals}=E;
   const route=id=>ALL_ROUTES.find(r=>r.id===id);
 
   /** A route's place, ready to be asked about one question after another. */
@@ -231,5 +231,5 @@ export async function marker(){
         lights:s.lights,subject:seen,users:rows,marks,numbers:measured({...s,gone:seen.some(q=>q.gone)},s.screen??'upright',users)};
     };
   }
-  return {place,route,ids:ALL_ROUTES.map(r=>r.id),close:()=>E.vite.close()};
+  return {place,route,asked,ids:ALL_ROUTES.map(r=>r.id),close:()=>E.vite.close()};
 }
