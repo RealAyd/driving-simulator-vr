@@ -67,13 +67,13 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // left too little room for the oncoming car going by).
   // And 0.8 m right through the left turn from Greyfriars Way into the way in at the end (as planned, the car's corner
   // crossed the inside kerb).
-  shifts:[{from:p(-696.7,-364.6),to:p(-700.3,-384.3),left:.5},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
+  shifts:[{from:p(-690.6,-333),to:p(-700.3,-384.3),left:1.9},{from:p(-698.8,-374),to:p(-700.3,-384.3),left:2.15},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
     {from:p(-429,1062.6),to:p(-416,1069.1),left:-.8}],
   actors:[
     {id:'greyfriars-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GREYFRIARS_CAR)},
     // On the crossing at the North Avenue lights, from the pavement on the car's left across to the far one.
     {id:'north-avenue-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-621.1,-80.7],[-618.5,-81.8],[-612.7,-84.6],[-611.8,-85]])},
-    // Along Stone Road from behind the car at the kerb, past it in the second lane, and on north.
+    // Along Stone Road from behind the car at the kerb, past it in the left lane, and on north.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:10,path:pts(ONCOMING_CAR)},
@@ -288,9 +288,9 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-704.8,-408.9),
       quiet:[{x:-700,z:-384,radius:40},{x:-692,z:-340,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-695.9,-368.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-698.9,-368.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-701.2,-404.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-705.4,-404.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
