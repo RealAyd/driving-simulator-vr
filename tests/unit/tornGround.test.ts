@@ -4,6 +4,7 @@ import {centralReservations} from '../../src/world/dualCarriageway';
 import {RoadGround,type GroundPart,type GroundPieces} from '../../src/world/roadGround';
 import {kerbCorners} from '../../src/world/kerbCorners';
 import {roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {levelStrips} from '../../src/world/trafficIslands';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
@@ -86,6 +87,18 @@ describe('the ground is not torn',()=>{
     for(const c of curves)for(const p of [c.arc[0]!,c.arc.at(-1)!])if(off(p)>.1)out.push(`${p.x.toFixed(1)}, ${p.z.toFixed(1)}: ${off(p).toFixed(2)}`);
     expect(out).toEqual([]);
   },30_000);
+  it('nothing raised is left where people cross a narrow strip, drawn or known, whatever island it is part of (Newton Abbot, the station)',async()=>{
+    const l=await place('newton-abbot-route-1'),strips=levelStrips(l);
+    expect(strips.length).toBeGreaterThan(0);
+    for(const {at,rings} of strips){
+      const g=near(l,at,6);
+      for(const r of rings){
+        const x=r.reduce((n,p)=>n+p.x,0)/r.length,z=r.reduce((n,p)=>n+p.z,0)/r.length;
+        expect([...new Set(g.patches.filter(p=>covers(p.ring,x,z)).map(p=>p.part))],`${x.toFixed(1)}, ${z.toFixed(1)}`).toEqual(['tarmac']);
+        expect(surfaceAt(l,x,z)?.height??0).toBe(0);
+      }
+    }
+  });
   it('no central reservation beside a road whose other half is past another road (Folkestone, Augusta Gardens)',async()=>{
     const l=await place('folkestone-route-1'),g=near(l,{x:248.8,z:124.4},4);
     expect(kinds(g,248.8,124.4).has('grass')).toBe(false);

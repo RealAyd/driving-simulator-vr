@@ -4,7 +4,7 @@ import {layoutRoundabouts,type Island} from './roundaboutLayout';
 import {closedEnds,openMouths} from './roadEnds';
 import {filledSlivers,kerbCorners,taperedKerbs,type KerbCorner} from './kerbCorners';
 import type {KerbTaper} from './kerbTapers';
-import {trafficIslands,type TrafficIsland} from './trafficIslands';
+import {levelStrips,trafficIslands,type TrafficIsland} from './trafficIslands';
 import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth,roundMini} from './roadGeometry';
 
 /**
@@ -152,6 +152,11 @@ export class RoadGround{
     for(const c of kerbCorners(location)){const j=this.corner(c),list=this.joints.get(c.road);if(list)list.push(j);else this.joints.set(c.road,[j])}
     const tapers=taperedKerbs(location);
     for(const t of tapers)this.put(t.road,this.taper(t));
+    // (Level with the road where people cross: laid as road, so nothing raised is left there.)
+    for(const {road,at,rings} of levelStrips(location)){
+      for(const ring of rings)this.lay(ring,road);
+      this.put(road,{at,tarmac:[],parts:rings.map(ring=>({part:'tarmac' as const,y:road.surfaceHeight,ring})),kerbs:[]});
+    }
     for(const i of trafficIslands(location))this.trafficIsland(i);
     for(const {at,ring,road} of filledSlivers(location)){
       this.lay(ring);

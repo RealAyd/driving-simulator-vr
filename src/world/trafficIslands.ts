@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,pavementWidthAt,roadHalfWidth} from './roadGeometry';
+import {insidePolygon,pavementWidthAt,pointAtAlong,reservationAt,roadHalfWidth} from './roadGeometry';
 import {placeOf} from './kerbCorners';
 import {ringIslands} from './roundaboutIslands';
 import {rounds,type Way} from './slivers';
@@ -45,7 +45,9 @@ const laid=new WeakMap<Location,Laid>(),CELL=25;
 export const trafficIslands=(location:Location):readonly TrafficIsland[]=>lay(location).all;
 /** The traffic island a place is on, between the middles of the roads round it (a carriageway there comes first: `surfaceAt`). */
 export function trafficIslandAt(location:Location,x:number,z:number):TrafficIsland|null{
-  return lay(placeOf(location)).cells.get(Math.floor(x/CELL)*65537+Math.floor(z/CELL))?.find(t=>insidePolygon({x,z},t.ring))?.island??null;
+  const own=placeOf(location);
+  if(levelStrips(own).some(s=>Math.abs(x-s.at.x)<LEVEL.reach&&Math.abs(z-s.at.z)<LEVEL.reach&&s.rings.some(r=>insidePolygon({x,z},r))))return null;
+  return lay(own).cells.get(Math.floor(x/CELL)*65537+Math.floor(z/CELL))?.find(t=>insidePolygon({x,z},t.ring))?.island??null;
 }
 function lay(location:Location):Laid{
   const was=laid.get(location),rings=ringIslands(location);
@@ -69,6 +71,34 @@ function lay(location:Location):Laid{
     }
   }
   return k;
+}
+
+/** A strip between two carriageways narrower than this each side of its middle is level with the road where people cross (metres),
+ * all of it and a little on to the other carriageway, in pieces this long; no strip reaches further from its crossing than `reach`. */
+const LEVEL={narrow:.6,over:.3,piece:2,reach:12} as const;
+export interface LevelStrip{road:Road;at:Vec2;rings:Vec2[][]}
+const strips=new WeakMap<Location,{roads:readonly Road[];all:LevelStrip[]}>();
+/** Once a place's reservations are found (dualCarriageway.ts): its strips are looked for afresh. */
+export const forgetStrips=(location:Location):void=>{strips.delete(location)};
+/** Where people cross a narrow strip between two carriageways: it stood through the zebras (Newton Abbot, the station). */
+export function levelStrips(location:Location):readonly LevelStrip[]{
+  const was=strips.get(location);
+  if(was?.roads===location.roads)return was.all;
+  const all=location.crossings.flatMap(c=>{
+    const road=location.roads.find(r=>r.id===c.roadId);
+    if(!road?.pavementProfile?.some(p=>p.reservation))return [];
+    const long=road.centreline.reduce((n,p,i,l)=>i?n+Math.hypot(p.x-l[i-1]!.x,p.z-l[i-1]!.z):0,0),half=roadHalfWidth(road),reach=c.width/2+c.giveWayOffset;
+    const from=Math.max(0,c.along-reach),to=Math.min(long,c.along+reach),n=Math.ceil((to-from)/LEVEL.piece),rings:Vec2[][]=[];
+    const at=(t:number,off:number)=>{const p=pointAtAlong(road,t);return {x:p.x-p.direction.z*off,z:p.z+p.direction.x*off}};
+    for(let k=0;k<n;k++){
+      const a=from+(to-from)*k/n,b=from+(to-from)*(k+1)/n,m=(a+b)/2;
+      if(reservationAt(road,m)>=LEVEL.narrow||pavementWidthAt(road,m,1)>0)continue;
+      rings.push([at(a,half),at(b,half),at(b,half+reservationAt(road,b)*2+LEVEL.over),at(a,half+reservationAt(road,a)*2+LEVEL.over)]);
+    }
+    return rings.length?[{road,at:at(c.along,half),rings}]:[];
+  });
+  strips.set(location,{roads:location.roads,all});
+  return all;
 }
 
 /** The pieces of one-way roads with ground on their right that is no traffic island, but a place of its own (houses, a car park,
