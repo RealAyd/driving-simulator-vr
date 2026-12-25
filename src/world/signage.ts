@@ -3,7 +3,7 @@ import {inTheWay} from './routeWays';
 import type {StreetLayout} from './streetscape';
 import {CLEARED,nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
-import {insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {toLine} from './roadParts';
@@ -332,7 +332,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
         const most=Math.hypot(best.x-c.x,best.z-c.z)*.6,width=island.ring.radius>14?2.4:1.6,r={x:-m.dir.z,z:m.dir.x};
         const ends=(at:Vec2)=>[-1,1].map(e=>({x:at.x+r.x*e*(width/2-.15),z:at.z+r.z*e*(width/2-.15)}));
         const at=[1.2,1.8,2.4,3.6,4.8].map(d=>Math.min(d,most)).map(d=>({x:best!.x+inward.x*d,z:best!.z+inward.z*d}))
-          .find(p=>[p,...ends(p)].every(q=>insidePolygon(q,island.outline)&&toLine(q,island.outline)>CHEVRON_ROOM&&surfaceAt(location,q.x,q.z)?.kind!=='carriageway'));
+          .find(p=>[p,...ends(p)].every(q=>insidePolygon(q,island.outline)&&toLine(q,island.outline)>CHEVRON_ROOM&&clearOfRoad(location,q,CHEVRON_ROOM)));
         if(!at)continue;
         const posts=ends(at).map(q=>({...q,y:island.y+.12,height:CHEVRON_BOTTOM+CHEVRON_HEIGHT,radius:.04}));
         plan.panels.push({id:`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-chevrons`,face:{kind:'chevrons'},x:at.x,y:island.y+.12+CHEVRON_BOTTOM+CHEVRON_HEIGHT/2,z:at.z,

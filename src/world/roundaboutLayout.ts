@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,surfaceAt} from './roadGeometry';
+import {clearOfRoad,insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {layIslands,offRing,ringIslands} from './roundaboutIslands';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 
@@ -105,7 +105,7 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
           const k=roadHalfWidth(into)+gap/2,at={x:a.x+(q.x-a.x)/qd*k,z:a.z+(q.z-a.z)/qd*k};
           // (On the island: where the way out is that of another arm, what lies between the two is the ring itself, or a third road.
           // Nor where the kerb's curve at a corner takes the road over it.)
-          if(onOtherCarriageway(location,at.x,at.z,'',NOSE_ROOM)||surfaceAt(location,at.x,at.z)?.kind==='carriageway')continue;
+          if(onOtherCarriageway(location,at.x,at.z,'',NOSE_ROOM)||!clearOfRoad(location,at,NOSE_ROOM))continue;
           nose={at,travel};
           break;
         }

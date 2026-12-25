@@ -193,6 +193,10 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
   return result;
 }
 
+/** Whether there is no carriageway within `room` metres (looked for all round, corners' curves too). */
+export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'
+  &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>surfaceAt(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room)?.kind!=='carriageway');
+
 /** True when (x, z) is on any carriageway or junction other than `exceptRoadId`. */
 export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoadId:string,margin=0):boolean{
   for(const junction of location.junctions)
