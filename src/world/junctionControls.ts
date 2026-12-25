@@ -126,8 +126,9 @@ function edgeOf(location:Location,road:Road,atEnd:boolean,len:number,back:number
   // On to the kerb round each corner's curve.
   const on=(edge:number,way:1|-1)=>{
     let d=0;
-    for(;d<CORNER_REACH;d+=.2){
-      const left=edge+way*(d+.2),b=backAt(left);
+    // (To the last 5 cm.)
+    for(const step of [.2,.05])for(;d<CORNER_REACH;d+=step){
+      const left=edge+way*(d+step),b=backAt(left);
       if(b>=far)break;
       const p=at(b,left);
       if(surfaceAt(location,p.x,p.z)?.kind!=='carriageway')break;
