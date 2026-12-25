@@ -55,5 +55,6 @@ export function buildSignalHeads(scene:Scene,location:Location,states:Record<str
       });
     }
   }
-  return {poles,dispose(){root.dispose(false,true)}};
+  // (Those no light here is drawn with too.)
+  return {poles,dispose(){root.dispose(false,true);for(const m of [housing,...Object.values(lamps)])m.dispose()}};
 }
