@@ -43,6 +43,19 @@ describe('nothing solid stands in the road or across a pavement',()=>{
       }
     }
   },60_000);
+
+  it('no garden wall of the map cuts across a pavement (Crawley)',async()=>{
+    const {l,layout}=await laidOut('crawley'),across=layout.strips.filter(s=>!s.rail).filter(s=>{
+      const len=Math.hypot(s.b.x-s.a.x,s.b.z-s.a.z),u={x:(s.b.x-s.a.x)/len,z:(s.b.z-s.a.z)/len};
+      return along(s.a,s.b).filter(p=>{
+        const on=surfaceAt(l,p.x,p.z),road=on?.kind==='pavement'&&l.roads.find(r=>r.id===on.roadId);
+        if(!road)return false;
+        const {direction:d}=sampleRoad(road,p.x,p.z);
+        return Math.abs(d.x*u.x+d.z*u.z)<.7;
+      }).length>=3;
+    });
+    expect(across).toEqual([]);
+  },60_000);
 });
 
 it('a road whose last point the map has twice still has a way on past its end (Hereford, Grandstand Road)',async()=>{

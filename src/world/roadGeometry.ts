@@ -111,6 +111,22 @@ export function partsOf(a:Vec2,b:Vec2,ok:(p:Vec2)=>boolean):Array<[Vec2,Vec2]>{
   }
   return out;
 }
+/** The parts of a wall that stand clear of the carriageways, `half` its thickness. */
+export function offRoad(location:Location,a:Vec2,b:Vec2,half:number):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
+  return partsOf(a,b,p=>[-half,half].every(d=>surfaceAt(location,p.x-u.z*d,p.z+u.x*d)?.kind!=='carriageway'));
+}
+/** The parts of a wall that do not cut across a pavement (one along it, at its edge, is let be). */
+export function offFootway(location:Location,a:Vec2,b:Vec2):Array<[Vec2,Vec2]>{
+  const l=Math.hypot(b.x-a.x,b.z-a.z),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l};
+  return partsOf(a,b,p=>{
+    const on=surfaceAt(location,p.x,p.z),road=on?.kind==='pavement'&&location.roads.find(r=>r.id===on.roadId);
+    if(!road)return true;
+    const {direction:d}=sampleRoad(road,p.x,p.z);
+    return Math.abs(d.x*u.x+d.z*u.z)>Math.SQRT1_2;
+  });
+}
+
 /** ('island': the raised island in the middle of a roundabout.) */
 export type SurfaceKind='carriageway'|'pavement'|'island';
 

@@ -4,7 +4,7 @@ import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} 
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
 import {CLEARED,inTheWay,withGateways} from './routeWays';
-import {areaOf,insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {areaOf,insidePolygon,offFootway,offRoad,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
 import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
@@ -275,8 +275,12 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     // (A castle's wall is mapped as a garden's too: the castle stands there.)
     if(stone.length){const m={x:(start.x+end.x)/2,z:(start.z+end.z)/2};if(stone.some(t=>insidePolygon(m,t.ring)||distanceToOutline(m,t.ring)<BY_STONE))return}
     // (Cut where a road goes through it, as the road is drawn: a garden wall mapped to the middle of a street's corner.)
-    offRoad(location,start,end,thickness/2).flatMap(([p,q])=>withGateways(p,q,inWay)).forEach(([p,q],n)=>{
-      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},rail=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m)),height=rail?GUARD_RAIL.height:b.height;
+    offRoad(location,start,end,thickness/2).flatMap(([p,q])=>{
+      const m={x:(p.x+q.x)/2,z:(p.z+q.z)/2},rail=island||b.kind==='fence'&&(middle(m)||churches.some(t=>m.x>t.x0&&m.x<t.x1&&m.z>t.z0&&m.z<t.z1&&distanceToOutline(m,t.ring)<BY_CHURCH)||onPaving(location,roadBoxes,paved,m));
+      // (Nor a garden's wall across the pavement in front of it: only guard rails stand there.)
+      return (rail?[[p,q] as [Vec2,Vec2]]:offFootway(location,p,q)).flatMap(([a,c])=>withGateways(a,c,inWay)).map(([a,c])=>({p:a,q:c,rail}));
+    }).forEach(({p,q,rail},n)=>{
+      const height=rail?GUARD_RAIL.height:b.height;
       out.strips.push({kind:b.kind,a:p,b:q,height,thickness,y:-.02,...(rail?{rail}:{})});
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
         size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height},occludes:false,shape:'box'});
@@ -467,21 +471,6 @@ function waterEdges(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin
       out.pads.push({kind:'path',corners:[at(-FOOT,FOOT),at(l+FOOT,FOOT),at(l+FOOT,0),at(-FOOT,0)],y:t.y+.03});
     }
   }
-}
-
-/** The parts of a wall that stand clear of the carriageways, `half` its thickness: each half metre of it tested. */
-function offRoad(location:Location,a:Vec2,b:Vec2,half:number):Array<[Vec2,Vec2]>{
-  const l=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(1,Math.ceil(l/.5)),u={x:(b.x-a.x)/l,z:(b.z-a.z)/l},at=(k:number):Vec2=>({x:a.x+(b.x-a.x)*k/n,z:a.z+(b.z-a.z)*k/n});
-  const clear=Array.from({length:n+1},(_,k)=>{const p=at(k);return [-half,half].every(d=>surfaceAt(location,p.x-u.z*d,p.z+u.x*d)?.kind!=='carriageway')});
-  if(clear.every(Boolean))return [[a,b]];
-  const out:Array<[Vec2,Vec2]>=[];
-  let from=-1;
-  for(let k=0;k<=n+1;k++){
-    if(clear[k]){if(from<0)from=k;continue}
-    if(from>=0&&(k-1-from)*l/n>=.5)out.push([at(from),at(k-1)]);
-    from=-1;
-  }
-  return out;
 }
 
 /** Whether a large building with a shop in it is a block of storeys and no shed: the map says it has them, or it is far
