@@ -65,7 +65,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(550.2,24.4),to:p(549,36.3),left:.5},{from:p(-299.7,283.9),to:p(-295.9,283.4),left:-.6},{from:p(-489.8,273.5),to:p(-459.8,275),left:.35},
     // And clear of the kerbs on the inside of the right turns at the Hertford Road lights (the planned line runs along
     // the left kerb into Hertford Road) and the Bullsmoor Lane lights (along the right kerb into Mollison Avenue).
-    {from:p(-737.8,366.2),to:p(-735.4,363),left:-1},{from:p(-338.5,-502.5),to:p(-334.5,-505.1),left:1.2},
+    {from:p(-737.8,366.2),to:p(-735.4,363),left:-1},
     // And wide of the corner coming back off Solar Way into the test centre's way in (a sharp left turn).
     {from:p(581.8,-274),to:p(586,-271.3),left:-.8},
     // Clear of the island's bollard on to the Innova roundabout.

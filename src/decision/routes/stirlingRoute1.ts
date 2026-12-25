@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on St Ninians Road. They are red.'}},
   'wellgreen-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(101.8,-480.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on St Ninians Road. They are red.'}},
-  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(154.4,-506.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(154,-505.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Wellgreen Road. They are red.'}}
 };
 
@@ -482,9 +482,9 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(106.2,-484.8),
       quiet:[{x:118,z:-518,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(154.4,-506.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wellgreen Road.'},
-        line:{pause:{kind:'stop',at:p(130.3,-513.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(130.3,-513.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(154,-505.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Wellgreen Road.'},
+        line:{pause:{kind:'stop',at:p(129.9,-511.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(129.9,-511.7)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

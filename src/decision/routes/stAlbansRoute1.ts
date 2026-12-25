@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'st-peters-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-321.8,-81.9)},lights:'red',when:{actor:'st-peters-crossing-pedestrian',at:p(-345.3,-40.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On St Peter\'s Street, the crossing just ahead.'}},
-  'lattimore-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-113.8,346.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'lattimore-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-112.9,345.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on London Road. They are red.'}},
   'victoria-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(79.1,184.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Victoria Street. They are red.'}},
@@ -241,9 +241,9 @@ export const ST_ALBANS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-32.9,417.5),
       quiet:[{x:-72,z:386,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-113.8,346.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on London Road.'},
-        line:{pause:{kind:'stop',at:p(-95.2,363.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-95.2,363.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-112.9,345.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on London Road.'},
+        line:{pause:{kind:'stop',at:p(-94,361.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-94,361.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

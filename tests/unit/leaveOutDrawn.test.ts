@@ -4,7 +4,8 @@ import {Scene} from '@babylonjs/core/scene';
 import {afterEach,describe,expect,it,vi} from 'vitest';
 import {lampId,NONE,signId,treeId} from '../../src/world/leaveOut';
 import type {SignPlan} from '../../src/world/signage';
-import {buildSignage} from '../../src/world/signageMesh';
+import {signageMeshSteps} from '../../src/world/signageMesh';
+import {all} from '../../src/world/steps';
 import {buildStreetscape} from '../../src/world/streetscapeMesh';
 import type {StreetLayout,Tree} from '../../src/world/streetscape';
 import {plantTrees} from '../../src/world/trees';
@@ -46,7 +47,7 @@ describe('scenery left out of a picture and put back',()=>{
   });
   it('a sign with its post: its own numbers only, and the same ones back',()=>{
     const {engine,scene,wrote,parent}=watch(),panel=(id:string,x:number)=>({id,face:{kind:'speed-limit',mph:30},x,z:5,y:2.4,normal:{x:0,z:1},width:.6,height:.6,round:true,twoSided:false,placement:'',posts:[{x,z:5,y:0,height:2.6,radius:.04}]});
-    const signs=buildSignage(scene,{panels:[panel('a',20),panel('b',50)],shelters:[],canopies:[],colliders:[]} as SignPlan,parent);
+    const signs=all(signageMeshSteps(scene,{panels:[panel('a',20),panel('b',50)],shelters:[],canopies:[],colliders:[]} as SignPlan,parent));
     signs.leaveOut(new Set([signId('b')]));
     expect(wrote).toHaveLength(1);
     const {at,values}=wrote[0]!;expect(at).toBeGreaterThan(0);expect(new Set(values)).toEqual(new Set([-50]));

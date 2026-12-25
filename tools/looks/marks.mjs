@@ -128,7 +128,8 @@ export async function marker(){
 
       const line_=set?.pause.kind==='stop'?toLine(car):null;
       if(line_?.to<-PAST)mark('learner-past-line','learner',`the learner's car is ${-line_.to} m past the ${line_.what}`);
-      if(line_?.to>SHORT)mark('learner-short','learner',`the learner's car is ${line_.to} m short of the ${line_.what}`);
+      // (Not one that waits in the junction to turn, the line of the way out before it, nor one asked before a footway.)
+      if(line_?.to>SHORT&&!/footway|in the junction/.test(set.state)&&!(challenge.turn==='right'&&line_.what==='stop line'&&line_.to>5))mark('learner-short','learner',`the learner's car is ${line_.to} m short of the ${line_.what}`);
 
       const name=u=>u.name?`${u.name} (${u.id})`:u.id,rows=[];
       for(const u of users){

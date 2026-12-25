@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Vec2} from '../../src/contracts';
 import {finishPlace} from '../../src/decision/finishPlace';
 import {ALL_ROUTES} from '../../src/decision/routes';
-import {offTheRoad} from '../../src/world/offTheRoad';
+import {cornerOff,offTheRoad} from '../../src/world/offTheRoad';
 import {rightBuildings} from '../../src/world/rightBuildings';
 import {areaOf,surfaceAt} from '../../src/world/roadGeometry';
 import {layoutTownscape} from '../../src/world/townscape';
@@ -19,12 +19,13 @@ const turned=(over:number,t=.2):Vec2[]=>{
 };
 
 describe('a building the map has a little over the kerb',()=>{
-  it('is moved back behind the pavement, or to the kerb where there is none, and stays a house of four walls',()=>{
+  it('is moved back behind the pavement, or half a metre from the kerb where there is none, and stays a house of four walls',()=>{
     for(const [pavement,over] of [[2,.4],[2,.1],[1,.3],[0,.4],[0,1.2]] as const){
-      const l=street(pavement),ring=turned(over),back=offTheRoad(l,ring);
+      const behind=pavement||.5;
+      const l=street(pavement),ring=turned(over),back=offTheRoad(l,ring)!;
       expect(onRoad(l,ring)).toBe(true);expect(onRoad(l,back),`${pavement} ${over}`).toBe(false);
-      expect(Math.max(...back.map(p=>p.z))).toBeLessThanOrEqual(-3-pavement+.01);
-      expect(Math.max(...back.map(p=>p.z))).toBeGreaterThan(-3-pavement-.2);
+      expect(Math.max(...back.map(p=>p.z))).toBeLessThanOrEqual(-3-behind+.01);
+      expect(Math.max(...back.map(p=>p.z))).toBeGreaterThan(-3-behind-.2);
       expect(back).toHaveLength(4);
       expect(areaOf(back)).toBeGreaterThan(areaOf(ring)*.6);
     }
@@ -33,13 +34,31 @@ describe('a building the map has a little over the kerb',()=>{
     const l=street(2),clear=turned(-1);
     expect(offTheRoad(l,clear)).toBe(clear);
     const hut=[{x:0,z:-2.8},{x:1.5,z:-2.8},{x:1.5,z:-3.1},{x:0,z:-3.1}];
-    expect(offTheRoad(l,hut)).toBe(hut);
+    expect(cornerOff(l,hut)).toBe(hut);
+    // (One well over it that would lose as much, or that reaches further over, is not shown at all.)
+    expect(offTheRoad(l,hut)).toBeNull();
+    expect(offTheRoad(l,turned(1.7))).toBeNull();
   });
   it('is laid out so, its walls with it',()=>{
     const l=street(2,[{id:'h',footprint:turned(.2,.7)}]),out=layoutTownscape(l)!;
     expect(out.town!.buildings.map(b=>b.id)).toEqual(['h']);
     expect(onRoad(l,out.town!.buildings[0]!.ring)).toBe(false);
     expect(out.colliders.filter(c=>c.id.startsWith('h-wall'))).toHaveLength(4);
+  });
+});
+
+describe('a building the map has well over the kerb',()=>{
+  const wide=turned(.6,0),shown=(gather?:Location['gather'])=>{const l=street(2,[{id:'h',footprint:wide}]);if(gather)l.gather=gather;return layoutTownscape(l)?.town?.buildings??[]};
+  it('is shown behind the pavement',()=>{
+    const [b]=shown();
+    expect(b?.id).toBe('h');expect(Math.max(...b!.ring.map(p=>p.z))).toBeCloseTo(-5,1);
+  });
+  it('is not where it would hide what a question is about, or stand in the way of a route\'s people or cars',()=>{
+    const none={at:[],clear:[],driven:[]},c={x:4,z:-9};
+    expect(shown({...none,seen:[[{x:-20,z:1.5},{x:30,z:1.5}]]})).toHaveLength(1);
+    expect(shown({...none,seen:[[{x:-20,z:1.5},{x:20,z:-20}]]})).toHaveLength(0);
+    expect(shown({...none,clear:[[{x:-10,z:c.z},{x:20,z:c.z}]]})).toHaveLength(0);
+    expect(shown({...none,driven:[[{x:-10,z:c.z},{x:20,z:c.z}]]})).toHaveLength(0);
   });
 });
 

@@ -4,6 +4,7 @@ import {box,flatFace,Geometry,prism,type RGB,type V3} from './streetscapeMesh';
 import type {Region} from './sceneryTextures';
 import {CANOPY_FASCIA,PUMP_ALONG,PUMP_APART,type Canopy,type Shelter,type SignFace,type SignPanel,type SignPlan} from './signage';
 import {hex} from './streetscapeMesh';
+import type {Steps} from './steps';
 
 /**
  * Draws a sign plan: every face is lettered at load time onto one shared
@@ -52,18 +53,21 @@ class FaceSheet{
     const e=this.entries.get(key)!;
     return {u0:(e.x!+.5)/this.width,u1:(e.x!+e.w-.5)/this.width,v0:1-(e.y!+e.h-.5)/this.height,v1:1-(e.y!+.5)/this.height};
   }
-  texture(scene:Scene):DynamicTexture{
+  *texture(scene:Scene):Steps<DynamicTexture>{
     const tex=new DynamicTexture('signage-sheet',{width:this.width,height:this.height},scene,true);
     const ctx=tex.getContext() as unknown as CanvasRenderingContext2D;
     ctx.clearRect(0,0,this.width,this.height);
     for(const e of this.entries.values()){
+      yield;
       ctx.save();
       ctx.translate(e.x!,e.y!);
       ctx.beginPath();ctx.rect(0,0,e.w,e.h);ctx.clip();
       e.draw(ctx,e.w,e.h);
       ctx.restore();
     }
+    yield;
     tex.update(true);
+    yield;
     tex.wrapU=tex.wrapV=Texture.CLAMP_ADDRESSMODE;
     tex.anisotropicFilteringLevel=4;
     return tex;
@@ -430,11 +434,12 @@ export interface BuiltSignage{mesh:Mesh|null;faces:number;sheet:{width:number;he
  * or null: those panels are drawn per section, so that in a large area (buildings built near the car only) a shop's
  * name never hangs in the air where its building is not built.
  */
-export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode,section:(panel:SignPanel)=>string|null=()=>null):BuiltSignage{
+export function* signageMeshSteps(scene:Scene,plan:SignPlan,parent:TransformNode,section:(panel:SignPanel)=>string|null=()=>null):Steps<BuiltSignage>{
   if(plan.panels.length===0&&plan.shelters.length===0&&plan.canopies.length===0)return {mesh:null,faces:0,sheet:{width:0,height:0},sections:new Map(),leaveOut(){},dispose(){}};
   const sheet=new FaceSheet();
   // Fascias are as wide as their lettering (within the shopfront).
   for(const p of plan.panels){
+    yield;
     if(p.face.kind!=='fascia'&&p.face.kind!=='name-board')continue;
     const full=p.face.kind==='fascia'&&!!p.face.full,scale=full?.7:p.face.kind==='fascia'?.6:.62;
     if(full)p.height=.6;
@@ -446,6 +451,7 @@ export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode,sect
   const keys=plan.panels.map(p=>sheet.add(faceEntry(p.face,p)));
   sheet.add({key:'white',w:6,h:6,draw:(ctx,w,h)=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}});
   sheet.pack();
+  yield;
   const white=sheet.region('white');
   const whiteUV:[number,number]=[(white.u0+white.u1)/2,(white.v0+white.v1)/2];
   const main=new Geometry(whiteUV),bySection=new Map<string,Geometry>(),standing=new Map<string,{at:number;count:number}>();
@@ -457,10 +463,11 @@ export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode,sect
     if(g===main&&p.posts.length)standing.set(signId(p.id),{at,count:g.positions.length-at});
   });
   const g=main;
+  yield;
   for(const s of plan.shelters)drawShelter(g,s);
   for(const c of plan.canopies)drawCanopy(g,c);
   const material=new StandardMaterial('signage',scene);
-  material.diffuseTexture=sheet.texture(scene);
+  material.diffuseTexture=yield* sheet.texture(scene);
   material.specularColor=new Color3(.05,.05,.05);
   // Signs are retroreflective and lit: a little self-illumination keeps lettering legible in shade.
   material.emissiveColor=new Color3(.14,.14,.14);

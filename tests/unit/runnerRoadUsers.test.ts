@@ -189,6 +189,16 @@ describe('road users a question is about',()=>{
     it('is not left out where the words say that nobody is there',()=>{
       for(const explain of ['Go: no one else was waiting.','Go: the road was clear.','There was no one to give way to.'])expect(leftOut([car()],route({},{explain})),explain).toBe(false);
     });
+    it('is left out in the next lane at the car\'s own lights, though the words say that no one else was waiting, and as they turn green (Hinckley 1, the Rugby Road crossing)',()=>{
+      const words={explain:'Go: the pedestrian was across and no one else was waiting.'},at=(more:object={})=>car({x:3.4,z:-59,heading:0,...more}),own={...route({},words)};
+      const lit:DecisionRoute={...own,challenges:own.challenges.map(q=>({...q,lights:{x:0,z:-63}}))};
+      for(const more of [{},{why:'crossing island-pedestrian'},{why:'',speed:.4}])expect(leftOut([at(more)],lit),JSON.stringify(more)).toBe(true);
+      expect(leftOut([at()],own),'no lights of the car\'s own').toBe(false);
+      expect(leftOut([at({speed:3})],lit),'driving on').toBe(false);
+      expect(leftOut([at({heading:Math.PI})],lit),'facing it').toBe(false);
+      expect(leftOut([at({x:1.5})],lit),'in its way').toBe(false);
+      expect(leftOut([at({z:-75})],lit),'over the line').toBe(false);
+    });
     it('holds up no question, as one that is coming does',()=>{
       const time=(...all:object[])=>drive(route(),line(at(0),at(-400),40),{},go.id,60,()=>all).t,none=time();
       expect(time(car())).toBeLessThan(none+.1);
