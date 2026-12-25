@@ -106,7 +106,9 @@ export function frontGardens(location:Location,fronts:readonly HomeFront[],out:S
     for(const h of units){
       const d=h.door;
       if(hard(at(d,edge(d)/2)))continue;
-      out.pads.push({kind:'path',corners:[at(d-PATH,edge(d-PATH)),at(d+PATH,edge(d+PATH)),at(d+PATH,0),at(d-PATH,0)],y});
+      // (Up to the first road or pavement it comes to, not over one on its way to its own: a house on the corner of a mini-roundabout.)
+      const [p0,p1]=[d-PATH,d+PATH].map(q=>{const end=edge(q);for(let o=AT_WALL;o<end-AT_WALL;o+=.1)if(surfaceAt(location,at(q,o).x,at(q,o).z))return o;return end}) as [number,number];
+      out.pads.push({kind:'path',corners:[at(d-PATH,p0),at(d+PATH,p1),at(d+PATH,0),at(d-PATH,0)],y});
       gaps.push([d-PATH-.05,d+PATH+.05]);
       // A drive on the side away from the door, where a car fits clear of the pavement.
       const own=hash(`${t.id}-drive-${h.from.toFixed(1)}`)%100;

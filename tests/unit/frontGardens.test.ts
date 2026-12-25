@@ -41,4 +41,15 @@ describe('front gardens of mapped homes',()=>{
   it('leaves out a garden with no room for one, and one too deep to be one',()=>{
     for(const gap of [.4,40])expect(layoutTownscape(place(gap))!.pads.filter(p=>p.kind==='path')).toEqual([]);
   });
+
+  // Elgin 1, the Haugh Road mini-roundabout: the paths of the houses on the corner ran on across the road under the learner's car.
+  it('ends a path at the first road or pavement it comes to',async()=>{
+    const [{gunzipSync},{readFileSync}]=await Promise.all([import('node:zlib'),import('node:fs')]);
+    const scene=JSON.parse(gunzipSync(readFileSync('public/scenes/elgin-route-1.json.gz')).toString()),l=parseLocation(scene.location??scene);
+    const on=layoutTownscape(l)!.pads.filter(p=>p.kind==='path').filter(p=>{
+      const [a,b,c,d]=p.corners,mid=(k:number)=>({x:((a.x+b.x)*(1-k)+(c.x+d.x)*k)/2,z:((a.z+b.z)*(1-k)+(c.z+d.z)*k)/2});
+      return [.1,.3,.5,.7].some(k=>surfaceAt(l,mid(k).x,mid(k).z)?.kind==='carriageway');
+    });
+    expect(on.map(p=>`${p.corners[0].x.toFixed(0)},${p.corners[0].z.toFixed(0)}`)).toEqual([]);
+  },60_000);
 });
