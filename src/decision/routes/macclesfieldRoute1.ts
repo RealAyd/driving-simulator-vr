@@ -47,7 +47,7 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   title:'Macclesfield: Hibel Road and The Silk Road',
   scene:'macclesfield-route-1',
   briefing:'Macclesfield: Hibel Road and The Silk Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-9.6,z:59.4,headingDeg:90},
+  start:{x:-9.6,z:59.4,headingDeg:128},
   through:pts([[8,33],[45,-200],[-60,-250],[-190,-560],[-300,-606],[-526,-70],[-370,260],[-200,225],[-20,180],[-85,-60],[-60,-265],[40,-190],[20,-100],[-17,50]]),
   parked:[{x:11.4,z:-24.9,headingDeg:5,kind:'car'},{x:9.85,z:-9,headingDeg:5,kind:'car'},{x:7.5,z:15.9,headingDeg:5,kind:'car'}],
   shifts:[{from:p(-329.9,300.6),to:p(-318.0,309.2),left:-0.8},{from:p(14.4,-19.8),to:p(12.6,5.1),left:.5}],
