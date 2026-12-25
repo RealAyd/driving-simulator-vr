@@ -96,14 +96,14 @@ const known=new WeakMap<Location['roads'],Vec2[]>();
 function meetings(location:Location):Vec2[]{
   let out=known.get(location.roads);
   if(out)return out;
-  const key=(p:Vec2)=>`${Math.round(p.x*2)}|${Math.round(p.z*2)}`,count=new Map<string,number>(),ends=location.roads.flatMap(road=>[road.centreline[0]!,road.centreline.at(-1)!].map(p=>({road,p})));
-  for(const {p} of ends)count.set(key(p),(count.get(key(p))??0)+1);
+  const key=(p:Vec2)=>`${Math.round(p.x*2)}|${Math.round(p.z*2)}`,meet=new Map<string,Road[]>(),ends=location.roads.flatMap(road=>[road.centreline[0]!,road.centreline.at(-1)!].map(p=>({road,p})));
+  for(const {road,p} of ends){const k=key(p),at=meet.get(k);if(at)at.push(road);else meet.set(k,[road])}
   // (One road parting into its two carriageways is no junction.)
-  const parts=(p:Vec2)=>{const at=ends.filter(e=>key(e.p)===key(p)).map(e=>e.road);return at.length===3&&at.filter(r=>r.oneway).length===2&&at.every(r=>r.name===at[0]!.name)};
-  out=ends.filter(({road,p})=>(count.get(key(p))!>2&&!parts(p))||roadsNear(location.roads,p.x,p.z).some(o=>{
+  const parts=(at:readonly Road[])=>at.length===3&&at.filter(r=>r.oneway).length===2&&at.every(r=>r.name===at[0]!.name);
+  out=ends.filter(({road,p})=>{const at=meet.get(key(p))!;return at.length>2&&!parts(at)||roadsNear(location.roads,p.x,p.z).some(o=>{
     if(o===road||o.level!==road.level)return false;
     const s=sampleRoad(o,p.x,p.z);return s.distance<.5&&s.along>3&&s.along<length(o)-3;
-  })).map(e=>e.p);
+  })}).map(e=>e.p);
   known.set(location.roads,out);
   return out;
 }

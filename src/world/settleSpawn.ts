@@ -5,6 +5,7 @@ import {LEARNER_CAR} from '../vehicle/kinematics';
 import {insidePolygon,nearRoad,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from './roadGeometry';
 import {roundaboutRings} from './roundabouts';
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
+import {all,type Steps} from './steps';
 
 /** Places whose start clearStart has set: it stays. */
 const settled=new WeakSet<Location>();
@@ -14,9 +15,12 @@ const settled=new WeakSet<Location>();
  * parked cars keep clear of the start, and one left out changes where all those after it stand. (The app and the drive
  * checks both use this, so the checks meet the cars the learner does.)
  */
-export function settleSpawn(l:Location):void{
+export const settleSpawn=(l:Location):void=>all(settleSteps(l));
+export function* settleSteps(l:Location):Steps{
   if(l.roads.length<20||settled.has(l))return;
-  const net=new RoadNetwork(l),b=net.startNear(l.spawn.position.x,l.spawn.position.z,degToRad(l.spawn.headingDeg));
+  const net=new RoadNetwork(l);
+  yield* net.reachSteps();
+  const b=net.startNear(l.spawn.position.x,l.spawn.position.z,degToRad(l.spawn.headingDeg));
   const on=net.locate(b.x,b.z,b.heading);
   l.spawn={position:{x:b.x,z:b.z},headingDeg:(b.heading*180/Math.PI+360)%360,roadId:on?.road.id??l.spawn.roadId};
 }
@@ -65,9 +69,10 @@ export function standsClear(l:Location,road:Road,pose:Pose):boolean{
  * begin there (standsClear) or its way on soon ends: then the nearest place to the test centre where it can. Not for a
  * scene built for scenario sets: each has a start of its own, and the parked cars its checks met.
  */
-export function clearStart(l:Location):void{
+export const clearStart=(l:Location):void=>all(clearSteps(l));
+export function* clearSteps(l:Location):Steps{
   const from={...l.spawn.position};
-  settleSpawn(l);
+  yield* settleSteps(l);
   if(l.roads.length<20)return;
   settled.add(l);
   const net=new RoadNetwork(l),poseOf=(s:Location['spawn']):Pose=>({position:{x:s.position.x,y:0,z:s.position.z},heading:degToRad(s.headingDeg)});
@@ -79,6 +84,7 @@ export function clearStart(l:Location):void{
   for(const road of net.location.roads){
     // (Not a car park's aisle or a service road.)
     if(!road.name&&/^(service|track|living|pedestrian|footway|driveway)/.test(road.id)||!nearRoad(road,from.x,from.z,NEAR))continue;
+    yield;
     const L=lengthOf(road),half=roadHalfWidth(road);
     for(let along=EVERY;along<=L-EVERY;along+=EVERY)for(const dir of [1,-1] as const){
       if(road.oneway&&dir<0)continue;
@@ -91,7 +97,8 @@ export function clearStart(l:Location):void{
   places.sort((a,b)=>a.away-b.away);
   const clear=new Map<Pose,boolean>(),stands=(p:typeof places[number])=>{let c=clear.get(p.pose);if(c===undefined)clear.set(p.pose,c=standsClear(l,p.road,p.pose));return c};
   for(const metres of WAYS)for(const wide of [true,false])for(const room of ROOMS){
-    const best=places.find(p=>p.wide===wide&&p.room>=room&&stands(p)&&drivesOn(p.pose,p,metres));
+    let best:typeof places[number]|undefined;
+    for(const p of places)if(p.wide===wide&&p.room>=room){yield;if(stands(p)&&drivesOn(p.pose,p,metres)){best=p;break}}
     if(!best)continue;
     l.spawn={position:{x:best.pose.position.x,z:best.pose.position.z},headingDeg:(best.pose.heading*180/Math.PI+360)%360,roadId:best.road.id};
     return;

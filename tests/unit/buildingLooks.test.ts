@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Building,type Vec2} from '../../src/contracts';
-import {layoutTownscape,type TownBuilding} from '../../src/world/townscape';
+import {layoutTownscape,thinCarParks,type TownBuilding} from '../../src/world/townscape';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import {planChurch} from '../../src/world/churches';
 import {boundaryGeometry,buildingGeometry,parkedFootprints,shadeSize,type Geometry} from '../../src/world/streetscapeMesh';
@@ -470,6 +470,15 @@ describe('the parked cars a phone draws',()=>{
     for(const k of new Set(cars.map(square)))expect(drawn.filter(c=>c.id.startsWith('park')&&square(c)===k).length).toBe(Math.floor(cars.filter(c=>c.id.startsWith('park')&&square(c)===k).length/2));
     for(const k of new Set(cars.map(square)))for(const m of ['van','small','saloon']){const of=(l:typeof cars)=>l.filter(c=>c.id.startsWith('park')&&square(c)===k&&c.model===m).length;expect(Math.abs(of(drawn)-of(cars)/2)).toBeLessThanOrEqual(.5)}
     expect(fewerParked(cars.slice(1)).map(c=>c.id)).toEqual(drawn.map(c=>c.id).filter(id=>id!=='drive-car-0'));
+  });
+  it('are the only ones that stop the learner: what is not drawn is not solid',()=>{
+    const l=place([{id:'home',footprint:box(100,110,-20,-12)}],{areas:[{kind:'parking',polygon:box(-60,60,-60,-20)}]}),layout=layoutTownscape(l)!,ids=(list:ReadonlyArray<{id:string}>)=>list.map(c=>c.id).filter(id=>id.startsWith('park-car')).sort();
+    const all=ids(layout.colliders),others=layout.colliders.filter(c=>!c.id.startsWith('park-car')).length;
+    expect(all.length).toBeGreaterThan(5);expect(ids(layout.cars)).toEqual(all);
+    thinCarParks(layout);
+    expect(ids(layout.cars).length).toBeLessThan(all.length*.7);
+    expect(ids(layout.colliders)).toEqual(ids(layout.cars));
+    expect(layout.colliders.filter(c=>!c.id.startsWith('park-car'))).toHaveLength(others);
   });
 });
 it('a bus stop mapped on the road where a side road joins stands at the kerb, not in the side road (Colchester 2, Weir Lane)',()=>{

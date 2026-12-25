@@ -2,6 +2,8 @@ import type {Location,Road,Vec2} from '../contracts';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
+import {Boxes,Spots} from '../world/spots';
+import {all,type Steps} from '../world/steps';
 
 /**
  * Mock test routes on a location's road network, and the examiner's directions for them. A route is a series of
@@ -85,6 +87,8 @@ interface Option{road:Road;dir:1|-1;from:number;angle:number;
   overall:number}
 interface Decision{road:Road;dir:1|-1;along:number;at:Vec2;kind:'side'|'end';options:Option[];roundabout:boolean;straight:Option|null;crossroads:boolean}
 
+/** A road's end this near another road joins it (metres). */
+const SIDE=7;
 export class RoadNetwork{
   private readonly nodes:Array<{x:number;z:number;junction:boolean;radius:number}>=[];
   private readonly ends:Array<Array<{road:Road;dir:1|-1}>>=[];
@@ -97,10 +101,16 @@ export class RoadNetwork{
   constructor(readonly place:Location){
     const location=this.location=drivingView(place);
     for(const j of location.junctions){this.nodes.push({x:j.position.x,z:j.position.z,junction:true,radius:j.radius});this.ends.push([])}
+    const NODE=3,met=new Spots<Vec2&{i:number}>(NODE);
     const nodeAt=(p:Vec2)=>{
-      for(let i=0;i<this.nodes.length;i++){const n=this.nodes[i]!;if(n.junction?joinsJunction(location.junctions[i]!,p):Math.hypot(n.x-p.x,n.z-p.z)<3)return i}
-      this.nodes.push({x:p.x,z:p.z,junction:false,radius:0});this.ends.push([]);
-      return this.nodes.length-1;
+      const on=location.junctions.findIndex(j=>joinsJunction(j,p));
+      if(on>=0)return on;
+      // (The first of them that is near, as if each were tried.)
+      let first=Infinity;
+      met.near(p,NODE,n=>{first=Math.min(first,n.i);return false});
+      if(first<Infinity)return first;
+      const i=this.nodes.push({x:p.x,z:p.z,junction:false,radius:0})-1;this.ends.push([]);met.add({x:p.x,z:p.z,i});
+      return i;
     };
     for(const road of location.roads){
       if(road.centreline.length<2)continue;
@@ -109,18 +119,23 @@ export class RoadNetwork{
       if(!road.oneway)this.ends[b]!.push({road,dir:-1});
       this.roadNodes.set(road,[a,b]);
     }
-    for(const road of location.roads){
-      const L=len(road),list:Array<{along:number;road:Road;dir:1|-1}>=[];
-      for(const other of location.roads){
-        if(other===road||other.centreline.length<2||other.level!==road.level)continue;
-        for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
-          if(dir<0&&other.oneway||!nearRoad(road,end.x,end.z,7))continue;
+    const boxes=new Boxes(location.roads.map(road=>{
+      const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z),list:Array<{along:number;road:Road;dir:1|-1}>=[];
+      this.sideRoads.set(road,list);
+      return {road,list,length:len(road),x0:Math.min(...xs)-SIDE,x1:Math.max(...xs)+SIDE,z0:Math.min(...zs)-SIDE,z1:Math.max(...zs)+SIDE};
+    }));
+    for(const other of location.roads){
+      if(other.centreline.length<2)continue;
+      for(const [end,dir] of [[other.centreline[0]!,1],[other.centreline.at(-1)!,-1]] as const){
+        if(dir<0&&other.oneway)continue;
+        for(const {road,list,length:L} of boxes.at(end)){
+          if(other===road||other.level!==road.level)continue;
           const at=sampleRoad(road,end.x,end.z);
-          if(at.distance<7&&at.along>8&&at.along<L-8)list.push({along:at.along,road:other,dir});
+          if(at.distance<SIDE&&at.along>8&&at.along<L-8)list.push({along:at.along,road:other,dir});
         }
       }
-      this.sideRoads.set(road,list.sort((p,q)=>p.along-q.along));
     }
+    for(const list of this.sideRoads.values())list.sort((p,q)=>p.along-q.along);
   }
 
   length(road:Road){return len(road)}
@@ -622,12 +637,15 @@ export class RoadNetwork{
    * Every place a route can be (a road, a direction, where it joined it), all of them reached from any road's start,
    * and how far one can drive on from each (worked out again until nothing changes; capped, so it settles).
    */
-  private reaches():Map<string,number>{
+  private reaches():Map<string,number>{return this.reachOf??all(this.reachSteps())}
+  /** Works it out now, with places to pause. */
+  *reachSteps():Steps<Map<string,number>>{
     if(this.reachOf)return this.reachOf;
     const states=new Map<string,RoadPos>();
     const queue:RoadPos[]=this.location.roads.flatMap(r=>[{road:r,dir:1 as const,along:0},...(r.oneway?[]:[{road:r,dir:-1 as const,along:len(r)}])]);
     for(const p of queue)states.set(this.stateKey(p.road,p.dir,p.along),p);
     while(queue.length){
+      if(queue.length%20===0)yield;
       const pos=queue.pop()!;
       for(const d of this.decisions(pos))for(const o of d.options){
         const k=this.stateKey(o.road,o.dir,o.from);
@@ -643,7 +661,9 @@ export class RoadNetwork{
     // The longest way on without driving any road twice (round a small loop at the end of a cul-de-sac for ever
     // leads nowhere), up to LEADS_ON: searched way by way, stopping as soon as one goes that far.
     const reach=new Map<string,number>();
+    let done=0;
     for(const k of states.keys()){
+      if(++done%20===0)yield;
       const visited=new Map<string,number>([[states.get(k)!.road.id,1]]);
       let budget=20000;
       const longest=(at:string,done:number):number=>{
