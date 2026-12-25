@@ -30,6 +30,10 @@ export interface JunctionMouth{
    * it crosses the centreline): 0, straight across, except on to a roundabout, where it follows the ring's edge
    * (diagram 1003), which roads usually meet at a slant. */
   skew:number;
+  /** Where the line really runs: along the edge of the road it gives way to, metres further back than `lineAlong`, at
+   * even steps from one side of the lane to the other. Absent: straight across, at `lineAlong`. Empty: no line is
+   * painted (it joins the main road alongside, as a lane of its own). */
+  edge?:readonly number[];
 }
 
 /** How far from straight on the main road may bend at a junction it is split at, and how far off it a side road comes in. */
@@ -74,6 +78,33 @@ function splitMain(arms:readonly Arm[],own:Arm,signed:boolean):[Road,Road]|null{
     if(!same&&name&&(a.road.name===name||b.road.name===name))return null;
   }
   return roadHalfWidth(a.road)>=roadHalfWidth(b.road)?[a.road,b.road]:[b.road,a.road];
+}
+
+/** The line is followed at this many places across the lane, and no further back than this (metres). */
+const EDGE_STEPS=24,EDGE_BACK=25;
+/** Where the main road's edge is, all across a mouth's lane, for a side road that comes in at a slant or on a bend: a
+ * line straight across would lie partly out in the main road. Nothing where it is straight across (within `ROUGHLY`). */
+const ROUGHLY=.15;
+function edgeOf(road:Road,atEnd:boolean,len:number,back:number,mains:readonly Road[],clear:number):number[]|undefined{
+  const dir=atEnd?1:-1,half=roadHalfWidth(road),[from,to]=road.oneway?[-half,half]:[0,half],far=Math.min(len-1,EDGE_BACK),out:number[]=[];
+  let within=0;
+  for(let k=0;k<=EDGE_STEPS;k++){
+    // (A little in from the kerbs, as far as the marks go.)
+    const left=from+.1+(to-from-.2)*k/EDGE_STEPS;
+    let b=0;
+    while(b<far){
+      const p=pointAtAlong(road,atEnd?len-b:b),x=p.x+p.direction.z*dir*left,z=p.z-p.direction.x*dir*left;
+      // (Back by as much as is still wanting: never too far, as going back a metre clears a metre at most.)
+      const want=Math.max(...mains.map(m=>roadHalfWidth(m)+clear-sampleRoad(m,x,z).distance));
+      if(want<=.01)break;
+      b+=Math.max(.05,want);
+    }
+    if(b>=far)within++;
+    out.push(Math.min(b,far)-back);
+  }
+  // (It runs on as part of the main road, a lane of its own: no line.)
+  if(within>EDGE_STEPS/2)return [];
+  return out.every(b=>Math.abs(b)<ROUGHLY)?undefined:out;
 }
 
 const roadLength=(r:Road)=>r.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.centreline[i]!.x,p.z-r.centreline[i]!.z),0);
@@ -137,8 +168,9 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         skew=(bc-ba)/(c-a);back=ba-skew*a;
       }
       if(back>len-(short?1:6))continue;
+      const onRing=!!ring&&ring.roads.has(main),edge=edgeOf(road,atEnd,len,back,onRing?[...ring.roads]:main2?[main,main2]:[main],onRing?.3:.5);
       out.push({id:`mouth-${road.id}-${atEnd?'end':'start'}`,road,atEnd,dir:atEnd?1:-1,lineAlong:atEnd?len-back:back,main,
-        ...(main2?{main2}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew});
+        ...(main2?{main2}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{})});
     }
   }
   return out;
@@ -153,10 +185,52 @@ export function mouthPoint(m:JunctionMouth,back:number,left:number):Vec2&{dir:Ve
   return {x:p.x+t.z*left,z:p.z-t.x*left,dir:t};
 }
 
-/** A point on the line itself (`row` metres back from it), `left` metres left of the centreline: as `mouthPoint`, with
- * the line's slant. */
+/** How much further back than `lineAlong` the line is, `left` metres left of the centreline. */
+export function mouthLineBack(m:JunctionMouth,left:number):number{
+  if(!m.edge?.length)return m.skew*left;
+  const [from,to]=mouthLane(m),k=Math.max(0,Math.min(1,(left-from-.1)/(to-from-.2)))*(m.edge.length-1),i=Math.min(m.edge.length-2,Math.floor(k));
+  return m.edge[i]!+(m.edge[i+1]!-m.edge[i]!)*(k-i);
+}
+
+/** A point on the line itself (`row` metres back from it), `left` metres left of the centreline: as `mouthPoint`, along
+ * the edge of the road it gives way to. */
 export function mouthLinePoint(m:JunctionMouth,row:number,left:number):Vec2&{dir:Vec2}{
-  return mouthPoint(m,row+m.skew*left,left);
+  return mouthPoint(m,row+mouthLineBack(m,left),left);
+}
+
+/** The line as it is painted, `row` metres back from the main road's edge, from one side of the lane to the other:
+ * marks `mark` metres long with `gap` between them (none: one line all the way). */
+export function mouthLine(m:JunctionMouth,row:number,mark:number,gap:number):Array<[Vec2,Vec2]>{
+  const [from,to]=mouthLane(m),a=from+.1,b=to-.1,n=m.edge?.length?EDGE_STEPS:1,line:Vec2[]=[];
+  for(let k=0;k<=n;k++){
+    const p=mouthLinePoint(m,0,a+(b-a)*k/n),last=line.at(-1);
+    // (Points no closer than most of a metre: enough to follow a roundabout's edge.)
+    if(!last||k===n||Math.hypot(p.x-last.x,p.z-last.z)>.8)line.push(p);
+  }
+  // (Its rows apart square to the line, not along the road.)
+  const moved=line.map((p,i)=>{
+    const u=line[Math.max(0,i-1)]!,v=line[Math.min(line.length-1,i+1)]!,l=Math.hypot(v.x-u.x,v.z-u.z)||1;
+    return {x:p.x+(v.z-u.z)*row/l,z:p.z-(v.x-u.x)*row/l};
+  });
+  const out:Array<[Vec2,Vec2]>=[];
+  let s=0;
+  for(let i=1;i<moved.length;i++){
+    const p=moved[i-1]!,q=moved[i]!,l=Math.hypot(q.x-p.x,q.z-p.z),step=mark+gap;
+    const point=(d:number)=>({x:p.x+(q.x-p.x)*(d-s)/l,z:p.z+(q.z-p.z)*(d-s)/l});
+    if(!gap)out.push([p,q]);
+    else for(let k=Math.floor(s/step);k*step<s+l;k++){
+      const d0=Math.max(s,k*step),d1=Math.min(s+l,k*step+mark);
+      if(d1-d0>.03)out.push([point(d0),point(d1)]);
+    }
+    s+=l;
+  }
+  return out;
+}
+
+/** The middles of the lanes coming out, as left offsets from the centreline (each has its own triangle). */
+export function mouthLanes(m:JunctionMouth):number[]{
+  const [from,to]=mouthLane(m),n=Math.max(1,Math.round((to-from)/m.road.lanes.width));
+  return Array.from({length:n},(_,k)=>from+(to-from)*(k+.5)/n);
 }
 
 /** Where the line runs across, as left offsets from the centreline: the lane coming out (all of a one-way road). */
