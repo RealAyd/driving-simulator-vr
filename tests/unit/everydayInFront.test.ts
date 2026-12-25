@@ -9,10 +9,10 @@ import {loadScene} from './decisionDrive';
 type P={x:number;z:number};
 const still=()=>{};
 /** Drives a straight road from 0 to -600, one of the everyday traffic where `way` has it, until the question of `stage` is asked; any other is answered. */
-function drive(route:DecisionRoute,stage:string,way:(t:number)=>number,x:number,answer:readonly string[],walker?:Record<string,unknown>){
+function drive(route:DecisionRoute,stage:string,way:(t:number)=>number,x:number,answer:readonly string[],walker?:Record<string,unknown>,heading=0){
   const path:P[]=Array.from({length:61},(_,i)=>({x:0,z:-10*i}));
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},asked=false,go=false,t=0;
-  const scene={traffic:()=>[{id:'traffic-1',x,z:way(t),heading:0,speed:3,halfWidth:1.27,halfLength:5.5,why:''}],retire:still,actor:()=>walker,setSignal:still,say:still,freeze:still,finished:still,
+  const scene={traffic:()=>[{id:'traffic-1',x,z:way(t),heading,speed:3,halfWidth:1.27,halfLength:5.5,why:''}],retire:still,actor:()=>walker,setSignal:still,say:still,freeze:still,finished:still,
     car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),
     paused:(q:{stage:{id:string}}|null)=>{if(q?.stage.id===stage)asked=true;else if(q)go=true}} as unknown as RunnerScene;
   const runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
@@ -22,7 +22,7 @@ function drive(route:DecisionRoute,stage:string,way:(t:number)=>number,x:number,
     car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();
     if(walker?.started)walker.travelled=(walker.travelled as number)+((walker.pace as number|null)??1.4)/60;
   }
-  return {asked,z:car.position.z,t,front:way(t)};
+  return {asked,z:car.position.z,speed:car.speed,t,front:way(t)};
 }
 
 describe('nobody of the everyday traffic is between the car and what a question on the move is about (Cambridge 1, Kings Hedges Road, the owner\'s drive: a bus on the crossing, the lights green for it, and "go on" marked as dangerous)',()=>{
@@ -58,6 +58,20 @@ describe('nobody of the everyday traffic is between the car and what a question 
     const r=drive(cross,near,t=>{if(bus(t)+5.5>-140)early.push(walker.travelled);return bus(t)},0,answer,walker);
     expect(r.asked).toBe(true);
     expect(Math.max(...early)).toBeLessThan(1.6);
+  });
+  it('and sets off in time to be there as it is through: the question comes with the car on the move (Wolverhampton 1, Letchworth 1: it stood at its line)',()=>{
+    const path=[{x:18,z:-145},{x:-5,z:-145}],who='island-pedestrian';
+    const walker={started:true,present:true,travelled:0,speed:1.4,pace:null as number|null,path,pose:{position:{x:18,y:0,z:-145},heading:-Math.PI/2},setTiming:still,reset:still};
+    const cross:DecisionRoute={...route,actors:[{...from.actors.find(a=>a.id===who)!,path}],challenges:[{...route.challenges[0]!,place:{...route.challenges[0]!.place,[near]:{...place(near,{kind:'moving',at:at(-100)}),when:{actor:who,at:{x:4,z:-145}}}}}]};
+    const r=drive(cross,near,bus,0,answer,walker);
+    expect(r.asked).toBe(true);
+    expect(r.front+5.5,'all of it past the line').toBeLessThan(-142);
+    expect(r.speed).toBeGreaterThan(1.5);
+  });
+  it('one coming the other way is not hung back for',()=>{
+    // (On the car's side of the road, passing something, and out of its way again before they meet.)
+    const other=(t:number)=>t<6?-130+3*t:1e4;
+    expect(drive(route,near,other,1.4,answer,undefined,Math.PI).t).toBeCloseTo(drive(route,near,other,9,answer,undefined,Math.PI).t,1);
   });
 });
 
