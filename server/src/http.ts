@@ -40,7 +40,8 @@ function readSessionInfo(secret:string,value:string|undefined,now=Date.now()):{a
     return typeof a==='string'&&typeof e==='number'&&e>now?{accountId:a,signedInAt:e-COOKIE_DAYS*86400_000}:null;
   }catch{return null}
 }
-const cookies=(req:IncomingMessage)=>Object.fromEntries((req.headers.cookie??'').split(';').map(c=>c.trim().split('=')).filter(p=>p.length===2).map(([k,v])=>[k!,decodeURIComponent(v!)]));
+/** (As they are: ours need no decoding, and one badly written by anything else on the domain made every request fail.) */
+const cookies=(req:IncomingMessage)=>Object.fromEntries((req.headers.cookie??'').split(';').map(c=>c.trim().split('=')).filter(p=>p.length===2).map(([k,v])=>[k!,v!]));
 
 class HttpError extends Error{constructor(readonly status:number,readonly code:string){super(code)}}
 
