@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Quebec Road, the crossing just ahead.'}},
   'northgate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-518.5,-629.8)},lights:'red',when:{actor:'northgate-crossing-pedestrian',at:p(-564.0,-628.9)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
     state:'On Northgate Street, the crossing just ahead.'}},
-  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:5,pitch:40,shift:-6},
+  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-526.5,-46.8)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:5,pitch:40,shift:-6},
     state:'Waiting to turn right into the test centre\'s road.'}}
 };
 
@@ -495,12 +495,12 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       instructAt:p(-582.2,-106.2),
       starts:[{actor:'centre-right-car',at:p(-582.2,-106.2),delay:0}],
       endAt:p(-538.2,-17.6),
-      quiet:[{x:-544,z:-64,radius:14},{x:-500,z:-20,radius:22},{x:-582,z:-106,radius:16}],
+      quiet:[{x:-526,z:-47,radius:14},{x:-500,z:-20,radius:22},{x:-582,z:-106,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-560.9,-81.6)},frame:{yaw:0,pitch:20},state:'On Park Avenue.'},
-        centre:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-526.5,-46.8)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre\'s road.'},
-        clear:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-561.2,-77.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-526.5,-46.8)},when:{actor:'centre-right-car',at:p(-543.8,-59.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -524,13 +524,13 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The red car was coming along Park Avenue towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The red car was coming along Boulevard St Brieuc towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the red car coming along Park Avenue towards you has priority over you turning right.'
+          explain:'Wait: the red car coming along Boulevard St Brieuc towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

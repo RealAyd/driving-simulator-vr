@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'ironworks-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-480.8,-51.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Ironworks Road. They are red.'}},
-  'wilkie-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-445.2,-473.3)},when:{actor:'wilkie-right-car',at:p(-447.6,-521.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'wilkie-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-446.2,-481.2)},when:{actor:'wilkie-right-car',at:p(-447.6,-521.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Wilkie Road.'}},
   'schneider-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(87.8,-599.7)},when:{actor:'schneider-roundabout-car',at:p(108.6,-596.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -126,12 +126,12 @@ export const BARROW_IN_FURNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instructAt:p(-436.5,-400.3),
       starts:[{actor:'wilkie-right-car',at:p(-436.5,-400.3),delay:0}],
       endAt:p(-417.2,-494.4),
-      quiet:[{x:-445,z:-473,radius:14},{x:-448,z:-521,radius:22},{x:-437,z:-400,radius:16}],
+      quiet:[{x:-446,z:-481,radius:14},{x:-448,z:-521,radius:22},{x:-437,z:-400,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-444.3,-449.5)},frame:{yaw:0,pitch:20},state:'On Walney Road.'},
-        centre:{pause:{kind:'stop',at:p(-445.2,-473.3)},when:{actor:'wilkie-right-car',at:p(-447.6,-521.0)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-446.2,-481.2)},when:{actor:'wilkie-right-car',at:p(-447.6,-521.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Wilkie Road.'},
-        clear:{pause:{kind:'stop',at:p(-445.2,-473.3)},when:{actor:'wilkie-right-car',at:p(-439.4,-452.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-446.2,-481.2)},when:{actor:'wilkie-right-car',at:p(-441.5,-460.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -357,7 +357,7 @@ export const BARROW_IN_FURNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Traffic lights, right turn',
       where:'Cheltenham Street, right at the lights on to Abbey Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(700.3,-256.1),
+      instructAt:p(666.4,-285.8),
       starts:[],
       lights:p(745.2,-221.3),
       endAt:p(749.3,-189.6),
@@ -478,7 +478,7 @@ export const BARROW_IN_FURNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       id:'ramsden-zebra',
       title:'Zebra crossing',
       where:'Abbey Road, the zebra crossing',
-      instruction:'Follow the road ahead, please.',
+      instruction:'At the roundabout, follow the road ahead, please.',
       instructAt:p(80.5,492.4),
       starts:[{actor:'ramsden-zebra-pedestrian',at:p(80.5,492.4),delay:0}],
       endAt:p(22.8,569.6),

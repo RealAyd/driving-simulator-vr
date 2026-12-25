@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on St Ninians Road. They are red.'}},
   'wellgreen-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(101.8,-480.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on St Ninians Road. They are red.'}},
-  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(294.2,-503.7)},frame:{yaw:-90,pitch:26,shift:0},
+  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(294.6,-504.4)},frame:{yaw:-90,pitch:26,shift:0},
     state:'At the end of Upper Craigs, at the edge of Wellgreen.'}}
 };
 
@@ -205,7 +205,7 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Randolph Terrace know where you are going.'}},
+              message:'Signal left as you come to the end, so the drivers on Main Street know where you are going.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -218,15 +218,15 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Randolph Terrace from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Main Street from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
-              message:'The black car coming along Randolph Terrace from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The black car coming along Main Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the black car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the black car coming along Randolph Terrace from the right was close.'
+          explain:'Give way: the black car coming along Main Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -485,8 +485,8 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:338,z:-557,radius:20},{x:291,z:-500,radius:14},{x:166,z:-664,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(294.7,-571.6)},frame:{yaw:0,pitch:22},state:'On Upper Craigs, Wellgreen ahead.'},
-        line:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(294.2,-503.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(339.9,-566.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(294.6,-504.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(340.4,-567.4)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

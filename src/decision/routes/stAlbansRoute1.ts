@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'hatfield-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-31.3,-148.7)},when:{actor:'mini-car',at:p(-7.2,-156.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'st-peters-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-321.8,-81.9)},lights:'red',when:{actor:'st-peters-crossing-pedestrian',at:p(-343.9,-39.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'st-peters-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-321.8,-81.9)},lights:'red',when:{actor:'st-peters-crossing-pedestrian',at:p(-345.3,-40.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On St Peter\'s Street, the crossing just ahead.'}},
   'lattimore-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-113.8,346.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on London Road. They are red.'}},
@@ -124,7 +124,7 @@ export const ST_ALBANS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'St Peter\'s Street, the signal crossing',
       instruction:'Follow the road ahead, please.',
       instructAt:p(-307.0,-104.5),
-      starts:[{actor:'st-peters-crossing-pedestrian',at:p(-307.0,-104.5),delay:0}],
+      starts:[{actor:'st-peters-crossing-pedestrian',at:p(-314.0,-93.8),delay:0}],
       lights:p(-349.3,-41.4),
       endAt:p(-361.1,-16.9),
       quiet:[{x:-347,z:-41,radius:18}],

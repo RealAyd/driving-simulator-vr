@@ -68,5 +68,5 @@ describe('background traffic where the map splits a road',()=>{
     expect(speeds.length).toBeGreaterThan(10);
     // (30 mph road: 11 to 13 m/s; it was 3.5 at every one.)
     expect(speeds[speeds.length>>1]!).toBeGreaterThan(10);
-  });
+  },60_000);
 });

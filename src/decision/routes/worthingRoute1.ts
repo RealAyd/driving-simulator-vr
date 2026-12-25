@@ -29,11 +29,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'strand-parade-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-50.6,62.1)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'strand-parade-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-46.0,61.9)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'goring-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(27.3,753.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Shaftesbury Avenue. They are red.'}},
-  'george-v-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(368.2,765.9)},when:{actor:'george-v-car',at:p(387.5,777.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'george-v-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(366.9,764.4)},when:{actor:'george-v-car',at:p(387.5,777.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'shaftesbury-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-5.3,549.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-16.3,506.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Shaftesbury Avenue, the crossing just ahead.'}},
@@ -70,8 +70,8 @@ export const WORTHING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-73,z:55,radius:30},{x:-41,z:55,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-31.2,45.5)},frame:{yaw:0,pitch:22},state:'On Field Place, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-50.6,62.1)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-50.6,62.1)},when:{actor:'ring-car',at:p(-63.5,85.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-46.0,61.9)},when:{actor:'ring-car',at:p(-62.4,41.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-46.0,61.9)},when:{actor:'ring-car',at:p(-63.5,85.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -308,8 +308,8 @@ export const WORTHING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:387,z:762,radius:30},{x:356,z:767,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(343.4,769.0)},frame:{yaw:0,pitch:22},state:'On Goring Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(368.2,765.9)},when:{actor:'george-v-car',at:p(387.5,777.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(368.2,765.9)},when:{actor:'george-v-car',at:p(396.4,750.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(366.9,764.4)},when:{actor:'george-v-car',at:p(387.5,777.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(366.9,764.4)},when:{actor:'george-v-car',at:p(384.4,726.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

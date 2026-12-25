@@ -31,7 +31,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(634.6,-394.0)},when:{actor:'newhailes-car',at:p(643.7,-421.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre\'s road, at the edge of Newhailes Road.'}},
-  'clayknowes-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(359.7,-152.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'clayknowes-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(372.5,-157.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Newhailes Road. They are red.'}},
   'bauld-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-726.4,453.3)},when:{actor:'oncoming-car',at:p(-766.4,460.8)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Whitehill Street to turn right into Bauld Drive.'}},
@@ -133,9 +133,9 @@ export const EDINBURGH_MUSSELBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       endAt:p(294.4,-126.5),
       quiet:[{x:335,z:-144,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(359.7,-152.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Newhailes Road.'},
-        line:{pause:{kind:'stop',at:p(339.3,-144.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(339.3,-144.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(372.5,-157.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Newhailes Road.'},
+        line:{pause:{kind:'stop',at:p(348.7,-148.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(348.7,-148.1)},lights:'red',frame:{yaw:10,pitch:30},state:'Waiting at the lights, before the crossing. The lights have turned green.'}
       },
       stages:[
         {
