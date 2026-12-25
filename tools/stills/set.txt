@@ -481,7 +481,7 @@ Crossroads straight across at Hertford Road
   route: enfield-innova-1
   seed: 26
   learner: -403.36 -155.07 295.2
-  car: traffic-12 -410.44 -163.27 206.2
+  car: traffic-9 -410.44 -163.27 206.2
   car: traffic-5 -417.28 -157.2 26.2
   car: traffic-8 -421.01 -166.88 117
   car: traffic-7 -429.91 -171.42 117
@@ -505,9 +505,9 @@ Leaving the test centre at Capesthorne Road
   route: warrington-1
   seed: 27
   learner: -532.12 -238.78 156.1 left
-  car: traffic-12 -533.27 -230.51 63.1
-  car: traffic-5 -522.79 -232.53 246.1
-  car: traffic-7 -528.37 -229.83 244.1
+  car: traffic-7 -533.27 -230.51 63.1
+  car: traffic-12 -522.79 -232.53 246.1
+  car: traffic-14 -528.37 -229.83 244.1
   car: traffic-8 -519.29 -225.03 329.9
   car: traffic-2 -524.4 -235.42 66.1
   car: traffic-3 -533.11 -227.19 244.1
@@ -561,15 +561,15 @@ Forward bay parking at the supermarket car park
   person: walk 17.6 4 180 0.9
   person: walk 17.6 -2 0 0.25
   person: walk 17.6 -6 180 0.55
-  eye: -0.5 5 8.5
-  look: 1 0 -6
-  fov: 44
+  eye: 0.9 4.6 6.9
+  look: 1.2 0 -6
+  fov: 50
 
 Reverse bay parking at the supermarket car park
   route: practice/reverse-bay
   seed: 25
   learner: 1.2 6.95 298 reverse
-  person: walk -2.6 -3 200 0.3
+  person: walk -9 -1.6 0 0.3
   person: walk -9 3 0 0.4
   person: walk -9 -4 180 0.5
   person: walk -9.2 -10 0 0.6
