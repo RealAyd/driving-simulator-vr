@@ -64,6 +64,15 @@ async function openExercise(page:Page){
   await page.click('#viewer-details > summary');
 }
 
+/**
+ * Presses Set and waits until the app asks for the press (it reads the controller once per frame): a press made and let go
+ * before that frame is never seen, and what the row and Done said before is still there to be read.
+ */
+async function setControl(page:Page,action:string){
+  await page.click(`[data-remap="${action}"]`);
+  await expect(page.locator('#controller-actions tr').filter({has:page.locator(`[data-remap="${action}"]`)})).toContainText(/(press|move) the .* now…/);
+}
+
 /** The input check: remap each control to this controller's layout, press each once, Done. */
 async function checkController(page:Page){
   await unplug(page,true);
@@ -72,7 +81,7 @@ async function checkController(page:Page){
   for(const [action,index] of Object.entries(LAYOUT)){
     // (Off until every control has been shown to work. The press that sets one shows it too, so before each is set.)
     await expect(page.locator('#controller-done')).toBeDisabled();
-    await page.click(`[data-remap="${action}"]`);
+    await setControl(page,action);
     await pad(page,index,true);
     await expect(page.locator('#controller-actions tr',{hasText:''}).filter({has:page.locator(`[data-remap="${action}"]`)})).toContainText(`button ${index}`);
     await pad(page,index,false);
@@ -242,7 +251,7 @@ test('G10: controls set on the controller check are kept: part-way (Cancel) and,
   await unplug(page,true);
   await page.click('#controller-check-open');
   await expect(page.locator('#controller-raw')).toContainText('Test controller (odd layout)');
-  await page.click('[data-remap="brake"]');
+  await setControl(page,'brake');
   await pad(page,5,true);
   const brakeRow=page.locator('#controller-actions tr').filter({has:page.locator('[data-remap="brake"]')});
   await expect(brakeRow).toContainText('button 5');
@@ -398,11 +407,11 @@ test('G10: steering in the headset: chosen on the controller screen or with Sign
   await expect(page.locator('#controller-saved')).toContainText('✓ Saved on this phone for Test controller (odd layout): Accelerate button 1, Brake button 0');
   await expect(page.locator('#controller-saved')).toContainText('Checked: ready to drive');
   // This controller reports no standard layout: the stick is set like any other control (pushed either way).
-  await page.click('[data-remap="steer"]');
+  await setControl(page,'steer');
   await page.evaluate(()=>{(window as any).__pad.axes[0]=-.95});
   await expect(page.locator('#controller-actions tr').filter({has:page.locator('[data-remap="steer"]')})).toContainText('stick/axis 0 +');
   await page.evaluate(()=>{(window as any).__pad.axes[0]=0});
-  await page.click('[data-remap="view"]');
+  await setControl(page,'view');
   await pad(page,5,true);
   await expect(page.locator('#controller-actions tr').filter({has:page.locator('[data-remap="view"]')})).toContainText('button 5');
   await pad(page,5,false);
@@ -462,7 +471,7 @@ test('G10: a controller checked before: Done is ready straight away; on the scre
   await expect(page.locator('#controller-done')).toBeEnabled();
   await expect(page.locator('#controller-done')).toHaveText('Done');
   // Set one control again: that one must be pressed before Done, and Done says so.
-  await page.click('[data-remap="pause"]');
+  await setControl(page,'pause');
   await pad(page,11,true);
   await expect(page.locator('#controller-actions tr').filter({has:page.locator('[data-remap="pause"]')})).toContainText('button 11');
   await pad(page,11,false);

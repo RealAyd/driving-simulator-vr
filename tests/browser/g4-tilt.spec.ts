@@ -127,6 +127,7 @@ test('G4: with no sensor readings, tilt says so, cannot be calibrated, and the S
   await expect(page.locator('#tilt-readings')).toHaveText('no readings');
   await expect(page.locator('#tilt-calibrate')).toBeDisabled();
   await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:60_000}).toBe('running');
   await expect(page.locator('#hud-tilt-state')).toHaveText('no tilt: use Steer');
   await page.locator('[data-hold=left]').dispatchEvent('pointerdown');
   await expect.poll(async()=>(await read(page,'vehicle()')).steerAngle).toBeLessThan(-.1);

@@ -105,7 +105,7 @@ import {TILT_SENSITIVITY,TiltSteering,isLandscape,type TiltPermission} from '../
 import {ScenarioRunner,type Outcome} from '../scenarios/scenarioRunner';
 import {ZoneTracker} from '../scenarios/zones';
 import {openAttemptStore} from '../storage/attempts';
-import {Hud} from '../ui/hud';
+import {Hud,setText} from '../ui/hud';
 import {renderResults} from '../ui/results';
 import {applyTextSize,loadTextSize,openGlossary} from '../ui/glossary';
 import {inApp} from './inApp';
@@ -1788,37 +1788,39 @@ export async function boot():Promise<void>{
         capturingExtra=null;
       }
     }
+    // (Written only where it has changed: the whole table written anew each frame kept the page repainting, and a slow phone or
+    // machine never got round to a press.)
     for(const action of EXTRA_ACTIONS){
       const row=checkRows.get(action)!;
-      row.binding.textContent=capturingExtra===action?(action==='steer'?'move the stick left or right now…':'press the button now…')
-        :controller.bindings[action]?describeBinding(controller.bindings[action]):extraBinding(action)?`${describeBinding(extraBinding(action))} (standard)`:'not set';
+      setText(row.binding,capturingExtra===action?(action==='steer'?'move the stick left or right now…':'press the button now…')
+        :controller.bindings[action]?describeBinding(controller.bindings[action]):extraBinding(action)?`${describeBinding(extraBinding(action))} (standard)`:'not set');
       const v=action==='steer'?st.stick:action==='view'?(st.view?1:0):action==='steer-left'?-st.steerButtons:st.steerButtons;
       const on=!capturingExtra&&(action==='steer'?v!==0:v>0);
       if(on)checkTested.add(action);
-      row.state.textContent=on?(action==='steer'?`● ${v<0?'left':'right'} ${Math.round(Math.abs(v)*100)}%`:'● received'):'–';
+      setText(row.state,on?(action==='steer'?`● ${v<0?'left':'right'} ${Math.round(Math.abs(v)*100)}%`:'● received'):'–');
       row.state.classList.toggle('on',on);
-      row.tested.textContent=checkTested.has(action)?'✓ works':'';
+      setText(row.tested,checkTested.has(action)?'✓ works':'');
     }
     for(const action of DRIVE_ACTIONS){
       const row=checkRows.get(action)!;
       const bound=controller.bindings[action];
-      row.binding.textContent=capturing===action?'press the control now…':describeBinding(bound);
+      setText(row.binding,capturing===action?'press the control now…':describeBinding(bound));
       const on=!capturing&&!!bound&&st.values[action]>0;
       if(on)checkTested.add(action);
-      row.state.textContent=on?'● received':'–';
+      setText(row.state,on?'● received':'–');
       row.state.classList.toggle('on',on);
-      row.tested.textContent=checkTested.has(action)?'✓ works':'';
+      setText(row.tested,checkTested.has(action)?'✓ works':'');
     }
     const kinds=new Set(Object.values(controller.bindings).map(b=>b?.kind==='key'?'keyboard':'controller'));
     const mixed=kinds.size>1;
     const all=DRIVE_ACTIONS.every(a=>checkTested.has(a));
-    byId('controller-raw').textContent=`Controller: ${st.raw.id??'none detected'}${st.raw.mapping?` (layout reported: ${st.raw.mapping})`:''}. Buttons held: ${st.raw.buttons.join(', ')||'none'}. Axes: ${st.raw.axes.join(', ')||'–'}. Last keys: ${st.raw.keys.join(', ')||'none'}.`;
+    setText(byId('controller-raw'),`Controller: ${st.raw.id??'none detected'}${st.raw.mapping?` (layout reported: ${st.raw.mapping})`:''}. Buttons held: ${st.raw.buttons.join(', ')||'none'}. Axes: ${st.raw.axes.join(', ')||'–'}. Last keys: ${st.raw.keys.join(', ')||'none'}.`);
     const untested=DRIVE_ACTIONS.filter(a=>!checkTested.has(a)).map(a=>DRIVE_ACTION_LABEL[a].replace(' (hold)',''));
-    byId('controller-check-status').textContent=mixed?'Use one device for all six controls (all controller buttons, or all keys).'
+    setText(byId('controller-check-status'),mixed?'Use one device for all six controls (all controller buttons, or all keys).'
       :!st.connected?'Connect the controller (or press one of its buttons) to finish.'
-      :all?`All six controls work on ${st.device}. Press Done.`:`To finish, press each of these once on the controller: ${untested.join(', ')}. (Set changes which button or key one uses.)`;
-    byId<HTMLButtonElement>('controller-done').disabled=!all||mixed||!st.connected;
-    byId('controller-done').textContent=all&&!mixed&&st.connected?'Done':`Done (press ${untested.length||'the controller'}${untested.length?` more`:''})`;
+      :all?`All six controls work on ${st.device}. Press Done.`:`To finish, press each of these once on the controller: ${untested.join(', ')}. (Set changes which button or key one uses.)`);
+    const done=byId<HTMLButtonElement>('controller-done'),wait=!all||mixed||!st.connected;if(done.disabled!==wait)done.disabled=wait;
+    setText(byId('controller-done'),all&&!mixed&&st.connected?'Done':`Done (press ${untested.length||'the controller'}${untested.length?` more`:''})`);
   };
   byId('controller-check-open').addEventListener('click',openControllerCheck);
   byId('controller-standard').addEventListener('click',()=>{
@@ -4017,7 +4019,8 @@ export async function boot():Promise<void>{
   let instrumentation:import('@babylonjs/core/Instrumentation/sceneInstrumentation').SceneInstrumentation|null=null;
   // Read-only handle for automated browser tests and manual diagnostics.
   Object.defineProperty(window,'__drivingPractice',{value:Object.freeze({
-    session:()=>session.state,
+    /** (A drive has begun once its loading card has gone: until then a press lands on the card.) */
+    session:()=>session.state==='running'&&!busyBox.hidden?'starting':session.state,
     /** Diagnostics (review screenshots): put the car at a point on the road, stationary. Not a driving feature. */
     placeCar:(x:number,z:number,headingDeg:number)=>{vehicle.setSpawn({position:{x,y:0,z},heading:degToRad(headingDeg)});vehicle.reset()},
     /** Diagnostics (scenario captures): open a scene built in advance (public/scenes/<id>.json.gz, named `label`). */
