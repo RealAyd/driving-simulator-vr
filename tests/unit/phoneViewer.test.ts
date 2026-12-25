@@ -1,4 +1,5 @@
-import {describe,expect,it} from 'vitest';
+import {afterEach,describe,expect,it,vi} from 'vitest';
+import {HeadTracker} from '../../src/xr/phoneViewer';
 import {deviceBasis,recentred,rightOf,yawOf,yawPitch} from '../../src/xr/headOrientation';
 import {IPHONE_14_PRO_MAX,VIEWER_PROFILES,eyeLayout} from '../../src/xr/viewerProfiles';
 
@@ -73,5 +74,32 @@ describe('the phone screen size, estimated for each phone',()=>{
     // Android: 150 CSS px per inch (a Pixel 7, 915 px, measures about 147 mm; 155 mm estimated).
     expect(estimatePointsPerInch({ios:false,dpr:2.625,longSide:915})).toBe(150);
     expect(Math.abs(estimatedScreenWidthMm({ios:false,dpr:2.625,longSide:915})-147)).toBeLessThan(9);
+  });
+});
+
+describe('phone viewer: a sensor that has stopped',()=>{
+  afterEach(()=>vi.unstubAllGlobals());
+
+  it('is told from a slow frame, which holds the readings back as well',async()=>{
+    const page=new EventTarget();
+    vi.stubGlobal('window',page);
+    vi.stubGlobal('DeviceOrientationEvent',class{});
+    const tracker=new HeadTracker();
+    await tracker.requestAccess();
+    const reading=()=>page.dispatchEvent(Object.assign(new Event('deviceorientation'),{alpha:0,beta:0,gamma:-90}));
+    expect(tracker.silence).toBe(Infinity);
+    reading();tracker.frame(33);
+    expect(tracker.silence).toBe(0);
+    // One frame of a second while the phone draws a new street: the readings come after it.
+    tracker.frame(1000);
+    expect(tracker.silence).toBeLessThan(500);
+    reading();tracker.frame(33);
+    expect(tracker.silence).toBe(0);
+    // Stopped: half a second of ordinary frames, or a few slow ones.
+    for(let i=0;i<16;i++)tracker.frame(33);
+    expect(tracker.silence).toBeGreaterThan(500);
+    reading();tracker.frame(33);
+    for(let i=0;i<3;i++)tracker.frame(400);
+    expect(tracker.silence).toBeGreaterThan(500);
   });
 });

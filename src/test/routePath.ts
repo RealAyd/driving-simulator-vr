@@ -100,10 +100,10 @@ const CUT=5;
 /** How far beyond the end of one lane, or before the start of the next, their crossing is used for a corner (m). */
 const CROSSING_REACH=4;
 
-/** A left turn (more than LEFT_FROM radians, less than LEFT_TO) is an arc from the one lane to the other, its radius (the car's
+/** A left turn (more than LEFT_FROM radians, less than LEFT_TO; a gentler one has a longer curve, to move over to its lane) is an arc from the one lane to the other, its radius (the car's
  * middle) the first that fits of LEFT_RADII: the whole car on the road round the kerb, and on its own half of the road it turns
  * into. (No wider than it needs: a wide one begins well before the line where the car waits, and it would stand there askew.) Its lanes are taken as straight as far as the arc reaches (within LEFT_STRAIGHT metres). */
-const LEFT_FROM=.6,LEFT_TO=2.3,LEFT_RADII=[5.1,5.4,5.7,6,6.5,7,4.9,TIGHTEST_TURN],LEFT_STRAIGHT=.3,LEFT_WAY=[3,9] as const;
+const LEFT_FROM=.9,LEFT_TO=2.3,LEFT_RADII=[5.1,5.4,5.7,6,6.5,7,4.9,TIGHTEST_TURN],LEFT_STRAIGHT=.3,LEFT_WAY=[3,9] as const;
 
 /** Off a mini-roundabout: the way round ends going round the disc, and the road out leaves at an angle to that (as
  * much as a right angle, more where the road is mapped from a point beside the ring), so the last LEAVE_MINI metres
@@ -181,10 +181,12 @@ export function planLanes(legs:readonly RouteLeg[],minis:readonly MiniRoundabout
   for(const l of long)start.push(start.at(-1)!+l);
   const dirAt=(l:RouteLeg,along:number)=>{const d=pointAtAlong(l.road,along).direction;return {x:d.x*l.dir,z:d.z*l.dir}};
   const turnTo=(i:number)=>{const l=legs[i],n=legs[i+1];if(!l||!n)return null;const a=dirAt(l,l.to),b=dirAt(n,n.from);return Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z)};
+  const own=(i:number)=>!!legs[i+1]&&legs[i+1]!.road===legs[i]!.road&&legs[i+1]!.dir===legs[i]!.dir;
   const ringed=legs.map(()=>false);
   const joins=legs.map((leg,i):{move:Move;points:Move}|null=>{
     const next=legs[i+1];
-    if(!next)return null;
+    // (A road's own corner is driven as a turn, and is nothing to choose a lane for.)
+    if(!next||own(i))return null;
     const end=pointAtAlong(leg.road,leg.to),begin=pointAtAlong(next.road,next.from),a=dirAt(leg,leg.to),b=dirAt(next,next.from);
     const m=miniBetween(minis,end,begin),ring=m&&ringLanes(m);
     if(ring){
@@ -206,9 +208,9 @@ export function planLanes(legs:readonly RouteLeg[],minis:readonly MiniRoundabout
   // Which way it goes past a line at the end of a leg: over a junction the map has in several short pieces (the gap in a dual
   // carriageway's middle), all their bends together.
   const past=legs.map((_,i)=>{
-    if(joins[i])return joins[i]!;
+    if(joins[i]||own(i))return joins[i]!;
     let net=turnTo(i)??0;
-    for(let k=i+1;k<legs.length-1&&long[k]!<KINK_LONG&&k<i+4;k++){
+    for(let k=i+1;k<legs.length-1&&long[k]!<KINK_LONG&&k<i+4&&!own(k);k++){
       if(minis.length&&miniBetween(minis,pointAtAlong(legs[k]!.road,legs[k]!.to),pointAtAlong(legs[k+1]!.road,legs[k+1]!.from)))break;
       net+=turnTo(k)!;
       if(Math.abs(net)>RIGHT_TURN)return {move:net>0?'right' as Move:'left' as Move,points:net>0?'right' as Move:'left' as Move};
@@ -267,11 +269,32 @@ export function planLanes(legs:readonly RouteLeg[],minis:readonly MiniRoundabout
     const room=Math.max(over/PAST_LINE,Math.min(over/EASE,long[i]!-line));
     return left<room?here+over*(1-left/room):here;
   };
-  return {lane,offset,gates,turns:joins.map(j=>!!j),move:joins.map(j=>j?.move??'ahead'),
+  return {lane,offset,gates,turns:joins.map((j,i)=>!!j||own(i)),move:joins.map((j,i)=>own(i)?turnTo(i)!>0?'right':'left':j?.move??'ahead'),
     next:legs.map((_,i)=>(gates.find(g=>g.s>start[i+1]!+1)?.s??Infinity)-start[i+1]!),
     last:legs.map((_,i)=>start[i+1]!-Math.max(-Infinity,...gates.filter(g=>g.line&&g.s<=start[i+1]!+1e-6).map(g=>g.s))),
     right:legs.map((_,i)=>!!gates.find(g=>g.s>start[i+1]!+1)?.right),
     out:legs.map((leg,i)=>({lane:lane(i,long[i]!),lanes:Math.max(1,lanesOn(leg.road,leg.dir))}))};
+}
+
+/** A road's own sharp corner (more than CORNER radians at one point, at least CORNER_FROM metres from where the leg begins and
+ * ends, the road straight for CORNER_ALONE metres either side: two bends close together are gentle enough) is a turn like one into
+ * another road: the leg in two there, so that it gets a curve. (Two-way roads: on a one-way road
+ * of two lanes the lane would be chosen for a turn.) */
+const CORNER=.7,CORNER_FROM=8,CORNER_ALONE=4;
+function atCorners(leg:RouteLeg):RouteLeg[]{
+  if(leg.road.oneway)return [leg];
+  const line=leg.road.centreline,lo=Math.min(leg.from,leg.to)+CORNER_FROM,hi=Math.max(leg.from,leg.to)-CORNER_FROM,cuts:number[]=[];
+  let along=0;
+  for(let i=1;i+1<line.length;i++){
+    const a=line[i-1]!,b=line[i]!,c=line[i+1]!;
+    along+=Math.hypot(b.x-a.x,b.z-a.z);
+    const ux=b.x-a.x,uz=b.z-a.z,vx=c.x-b.x,vz=c.z-b.z;
+    if(Math.min(Math.hypot(ux,uz),Math.hypot(vx,vz))>CORNER_ALONE&&along>Math.max(lo,(cuts.at(-1)??-Infinity)+2*CORNER_FROM)&&along<hi&&Math.abs(Math.atan2(ux*vz-uz*vx,ux*vx+uz*vz))>CORNER)cuts.push(along);
+  }
+  if(leg.dir<0)cuts.reverse();
+  // (Each part's ends a hair inside its own piece of the road: the way there is read off the piece it lies on.)
+  const ends=[leg.from,...cuts,leg.to];
+  return ends.slice(1).map((to,i)=>({...leg,from:ends[i]!+(i?leg.dir*.01:0),to:to-(i<cuts.length?leg.dir*.01:0)}));
 }
 
 /**
@@ -281,8 +304,9 @@ export function planLanes(legs:readonly RouteLeg[],minis:readonly MiniRoundabout
  * (a van is wider than a small hatchback) with a clear gap; one given only as a point is taken as a typical car.
  * `lines`: where each road has a line across it, for the lane to be in there (planLanes); `told`: see Told.
  */
-export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,minis:readonly MiniRoundabout[]=[],
+export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,minis:readonly MiniRoundabout[]=[],
   onRoad?:(x:number,z:number)=>boolean,lines?:LinesOf,told?:Told):Vec2[]{
+  const legs=planned.flatMap(atCorners);
   const plan=planLanes(legs,minis,lines,told);
   const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean}>=[];
   for(const [legIndex,leg] of legs.entries()){

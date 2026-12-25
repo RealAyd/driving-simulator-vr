@@ -4,6 +4,7 @@ import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {gatherRound,waysOf} from '../../src/decision/gather';
+import {giveWayWhereWaited} from '../../src/decision/giveWay';
 import {metresToMeet,samples} from '../../src/decision/gap';
 import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
 import {ownWays} from '../../src/actors/ownWays';
@@ -50,7 +51,7 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   rightBuildings(place,landmarks as unknown as Landmarks);giveLanes(place,roadLanes);
   place.blocks.push(...routeBlocks(route));
-  prepareRoundabouts(place);centralReservations(place);oneStopLine(place);
+  prepareRoundabouts(place);giveWayWhereWaited(place,ALL_ROUTES.filter(r=>r.scene===route.scene));centralReservations(place);oneStopLine(place);
   if(clear)place.kerbClear=kerbClear(route.scene);
   // (Where the route's people walk is kept clear, and people gather round its scenarios: as the app does.)
   const round=gatherRound(ALL_ROUTES.filter(r=>r.scene===route.scene));if(round)place.gather=round;

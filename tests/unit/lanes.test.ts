@@ -2,6 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Vec2} from '../../src/contracts';
 import {decisionPath,laneGates,routeBlocks} from '../../src/decision/plan';
 import {ALL_ROUTES} from '../../src/decision/routes';
+import {giveWayWhereWaited} from '../../src/decision/giveWay';
 import {linesOn,Way} from '../../src/decision/stopLines';
 import {junctionMouths,mouthTriangles} from '../../src/world/junctionControls';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../../src/world/roadGeometry';
@@ -20,7 +21,7 @@ const places=new Map<string,Promise<{place:Location;path:Vec2[]}>>(),route=(id:s
 const roadsOf=(id:string)=>places.get(id)??places.set(id,(async()=>{
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs'),r=route(id);
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${r.scene}.json.gz`)).toString()).location);
-  giveLanes(place,roadLanes);place.blocks.push(...routeBlocks(r));prepareRoundabouts(place);centralReservations(place);oneStopLine(place);settleSpawn(place);
+  giveLanes(place,roadLanes);place.blocks.push(...routeBlocks(r));prepareRoundabouts(place);giveWayWhereWaited(place,ALL_ROUTES.filter(q=>q.scene===r.scene));centralReservations(place);oneStopLine(place);settleSpawn(place);
   return {place,path:decisionPath(place,r)!};
 })()).get(id)!;
 /** The lane the car is in 6 m before the line nearest a point, of how many; and how far it is from the middle of it (metres). */

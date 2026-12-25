@@ -9,6 +9,7 @@ import {cornerRoad} from './kerbCorners';
 import {inTheMiddle} from './dualCarriageway';
 import {THICKNESS,frontGardens,type HomeFront} from './frontGardens';
 import {underDeck} from './roadBridges';
+import {dressYards} from './yards';
 import {linesAlong} from './junctionControls';
 import {distanceToOutline} from './polygons';
 import {knownDisplay,shopWindows,type ShopWindow} from '../assets/ukShopfronts';
@@ -295,7 +296,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   });
 
   town.areas.push(...location.areas);
-  fillCarParks(location,out,inBuilding,p=>inWay(p,1.8,2)||cleared(p,2));
+  const onVerge=dressYards(location,out,inBuilding,inWay,(t,length)=>rollerDoors(length,t.height));
+  fillCarParks(location,out,(p,margin)=>inBuilding(p,margin)||onVerge(p),p=>inWay(p,1.8,2)||cleared(p,2));
 
   for(const [i,f] of location.furniture.entries()){
     if(f.kind!=='bus-stop')continue;
