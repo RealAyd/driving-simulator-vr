@@ -315,7 +315,9 @@ const atLights=C.F.stops.filter(q=>C.F.groups.find(g=>g.id===q.group).kind==='ju
     if(half(road)>=2.7&&half(road)<4.2&&s>170&&s%27<9&&!feature(24)&&!mouth(-34,24)&&!bus.some(b=>dist(b,P)<30)&&clear(-62,40,11,true)&&straightOn(s-95,s+45)&&[-60,-45,40].every(k=>Math.abs(W.turned(s+k,8))<9)&&W.road(s-85)?.name===A){
       const off=half(road)-left-1.12,van={x:P.x+P.dz*off,z:P.z-P.dx*off},ask=s-51,stop=s-25,end=s+38,by=Math.max(4,ask-34),said=follow(ask,by),[who,colour]=nextCar(),id=`${slug(A)}-meeting`,actor=`${id}-car`,path=[];
       // (Down its own lane, the other side of the middle.)
-      const c=road.centreline;void c;for(let q=Math.min(W.length-3,s+105);q>Math.max(3,s-120);q-=3){const v=W.at(q),l=W.left(q);if(l===null)break;const h=half(W.road(q)),o=l+Math.max(h/2,Math.min(h-1.05,2.7-l));path.push({x:v.x-v.dz*o,z:v.z+v.dx*o})}
+      const lane=[];for(let q=Math.min(W.length-3,s+105);q>Math.max(3,s-120);q-=3){const l=W.left(q);if(l===null)break;const h=half(W.road(q));lane.push({v:W.at(q),o:l+Math.max(h/2,Math.min(h-1.05,2.7-l))})}
+      // (Where one stretch of the road meets the next, a point can lie a metre or two aside: held to its neighbours, or the car jinks there.)
+      lane.forEach(({v},i)=>{const o=lane.slice(Math.max(0,i-2),i+3).map(q=>q.o).sort((a,b)=>a-b),k=o[o.length>>1];path.push({x:v.x-v.dz*k,z:v.z+v.dx*k})});
       const pc=cumOf(path),spot=q=>{const v=W.at(q),o=project(path,pc,v),p=at(path,pc,o.s);return {x:p.x,z:p.z}};
       if(path.length>60&&turns.every(m=>m.s<s-100||m.s>s+110)&&!W.kerb.some(k=>path.some(q=>dist(q,k)<k.halfWidth+1.3)))add({id,kind:'meeting',key:`meeting|${cell}`,said,stops:[ask,stop],end,parked:[[r1(van.x),r1(van.z),r1(W.head(s)),'van','#1e4a7a']],vanAt:s,
         challenge:{id,turn:'right',title:'Meeting traffic',where:`${cap(the(A))}, a van parked on your side`,instruction:'Follow the road ahead, please.',instructAt:pt(W.at(said)),starts:[[actor,...pt(W.at(by)),0]],endAt:pt(W.at(end)),quiet:[[Math.round(P.x),Math.round(P.z),40],[Math.round(W.at(s+62).x),Math.round(W.at(s+62).z),36]],

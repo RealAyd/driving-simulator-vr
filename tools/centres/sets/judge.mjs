@@ -11,6 +11,11 @@ import {sheet,sheetKit} from '../review_sheet.mjs';
 /** The gear, which review_sheet.mjs takes for a road: check.mjs lets it by too (REASONS). */
 export const GEAR=/^names "Select Drive": not a road in this scene$/;
 const fault=(challenge,check,text)=>({challenge,check,text});
+/** Where a way jinks: one point well aside of a line the two before and the two after keep to. */
+export function jinks(path){
+  const out=[];for(let i=2;i<path.length-2;i++){const a=path[i-2],b=path[i+2],l=dist(a,b)||1,off=p=>((b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x))/l;if(l<20&&Math.abs(off(path[i]))>.6&&Math.max(Math.abs(off(path[i-1])),Math.abs(off(path[i+1])))<.3)out.push(path[i])}
+  return out;
+}
 const segD=(a,b,p)=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));return Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)};
 
 export async function judgeKit(E){
@@ -44,6 +49,7 @@ export async function onTheMap(K,route){
   route.actors.forEach((a,i)=>{
     if(kerb.some(k=>line(a.path,k)))out.push(fault(whose(route,a.id),'parked',`a parked car in ${a.id}'s way`));
     if(a.kind==='pedestrian')return;
+    for(const p of jinks(a.path))out.push(fault(whose(route,a.id),'jinks',`${a.id} jinks aside at (${Math.round(p.x)}, ${Math.round(p.z)})`));
     const w=ways[i].path,wc=cumOf(w),half=a.kind==='cyclist'?.1:.8;let off=0;
     for(let s=0;s<wc.at(-1);s+=1.3){const q=at(w,wc,s);if(![-1,1].every(k=>road({x:q.x-q.dz*half*k,z:q.z+q.dx*half*k})||road({x:q.x-q.dz*(half-.25)*k,z:q.z+q.dx*(half-.25)*k})))off++}
     if(off>1)out.push(fault(whose(route,a.id),'off the road',`${a.id}: off the road for ${Math.round(off*1.3)} m`));
