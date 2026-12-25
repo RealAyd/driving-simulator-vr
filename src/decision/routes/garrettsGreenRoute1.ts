@@ -92,7 +92,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       instructAt:p(251.32,-53.87),
       // (The blue car comes from the end of Granby Avenue, only 50 m away: set going as the car comes to the line, so
       // it comes after the orange car.)
-      starts:[{actor:'granby-e-car',at:p(251.32,-53.87),delay:0},{actor:'granby-w-car',at:p(220.3,-17.3),delay:3}],
+      starts:[{actor:'granby-e-car',at:p(251.32,-53.87),delay:0},{actor:'granby-w-car',at:p(220.3,-17.3),delay:5.5}],
       endAt:p(185.6,-24.2),
       // The way out, Granby Avenue to the right, where the orange car comes from, and to the left, towards its end.
       quiet:[{x:213,z:-9,radius:22},{x:180,z:-32,radius:30},{x:238,z:14,radius:28}],

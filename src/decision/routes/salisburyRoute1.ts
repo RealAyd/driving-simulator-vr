@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'st-marks-roundabout':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-141,347.2)},when:{actor:'london-car',at:p(-162.5,321.5)},frame:{yaw:-40,pitch:44,shift:-4},
     state:'Approaching St Mark\'s Roundabout from Bourne Avenue.'}},
   'bishopdown-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-191.5,-606.9)},when:{actor:'denison-car',at:p(-155.3,-606.3)},frame:{yaw:-30,pitch:44,shift:-4},
-    state:'Approaching the mini-roundabout at Denison Rise.'}},
+    state:'At the mini-roundabout at Denison Rise.'}},
   'barrington-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(179.4,-400.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the London Road lights. They are red.'}},
   'london-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-144.4,286.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-157,308.2)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
