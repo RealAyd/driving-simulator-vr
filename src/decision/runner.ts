@@ -1400,12 +1400,18 @@ export class DecisionRunner{
         if(Math.hypot(a.x-p.x,a.z-p.z)<BEHIND_BESIDE&&(q.x-p.x)*(b.x-a.x)+(q.z-p.z)*(b.z-a.z)>6&&(to.x-f.x)*(f.x-e.x)+(to.z-f.z)*(f.z-e.z)<0){this.setBack.add(id);return null}
       }
     }
-    const key=`${c.id}/${id}`,held=this.held.get(key)??0;
-    for(let at=mark-lead,inWay=false;at>1;at-=2){
-      if(inWay&&this.setBack.has(id)&&held<HELD_S&&mark-lead-at>def.speed*HELD_BACK){this.held.set(key,held+1/60);return null}
-      const q=pointAt(x.path,at),clear=traffic.every(o=>Math.hypot(o.x-q.x,o.z-q.z)>NEARER_CLEAR);
-      if(clear&&Math.hypot(car.x-q.x,car.z-q.z)>NEARER_CAR)return at;
-      inWay||=!clear;
+    const key=`${c.id}/${id}`,held=this.held.get(key)??0;let hold=this.setBack.has(id);
+    // (Set going only as the car comes to its stop, too: Farnborough 1, 10 s for the cyclist.)
+    if(!hold&&def.kind!=='pedestrian'&&def.speed<CRUISE&&moment.place.pause.kind==='stop'){
+      const stop=this.s(moment.place.pause.at),to=moment.place.when!.at,e=this.assist.pointAt(stop-3),f=this.assist.pointAt(stop),q=pointAt(x.path,mark),r=pointAt(x.path,mark+3);
+      hold=stop-s<BEHIND_BESIDE&&Math.hypot(to.x-f.x,to.z-f.z)<NEARER_CAR&&(to.x-f.x)*(f.x-e.x)+(to.z-f.z)*(f.z-e.z)<0&&(r.x-q.x)*(f.x-e.x)+(r.z-q.z)*(f.z-e.z)>6;
+    }
+    for(let at=mark-lead,free=NaN;at>1;at-=2){
+      const q=pointAt(x.path,at);
+      if(Math.hypot(car.x-q.x,car.z-q.z)<=NEARER_CAR)continue;
+      if(Number.isNaN(free))free=at;
+      if(hold&&held<HELD_S&&free-at>def.speed*HELD_BACK){this.held.set(key,held+1/60);return null}
+      if(traffic.every(o=>Math.hypot(o.x-q.x,o.z-q.z)>NEARER_CLEAR))return at;
     }
     return def.kind!=='pedestrian'&&car.speed>DRIVING_ON&&Math.hypot(car.x-from.x,car.z-from.z)<NEARER_CAR?null:0;
   }
