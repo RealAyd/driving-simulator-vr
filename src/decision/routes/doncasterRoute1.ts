@@ -29,7 +29,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'leger-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-78.3,44.5)},when:{actor:'leger-car',at:p(-53.1,-23.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'leger-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-78.3,44.5)},when:{actor:'leger-car',at:p(-67.5,6.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Shaw Wood Way, at the edge of Leger Way.'}},
   'wheatley-hall-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(244.5,-295.6)},when:{actor:'ring-car',at:p(260.2,-278.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -71,7 +71,7 @@ export const DONCASTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-83,z:41,radius:18},{x:-53,z:-23,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-57.8,52.4)},frame:{yaw:0,pitch:22},state:'On Shaw Wood Way, Leger Way ahead.'},
-        line:{pause:{kind:'stop',at:p(-78.3,44.5)},when:{actor:'leger-car',at:p(-53.1,-23.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-78.3,44.5)},when:{actor:'leger-car',at:p(-67.5,6.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-78.3,44.5)},when:{actor:'leger-car',at:p(-86.2,50)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

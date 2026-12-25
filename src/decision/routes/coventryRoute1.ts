@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'colliery-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-142.5,-1003.4)},when:{actor:'black-bank-car',at:p(-126.9,-1038.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Coventry Road Exhall to turn right into Colliery Lane.'}},
   'bayton-north-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(347.9,-663.6)},when:{actor:'bayton-car',at:p(341,-620.5)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Bayton Road, at the edge of Bayton Road.'}},
+    state:'At the give way line at the end of the road.'}},
   'stephenson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(282.7,-207.8)},when:{actor:'ring-car',at:p(262.2,-205.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stephenson Road roundabout.'}}
 };
@@ -65,7 +65,7 @@ export const COVENTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-179.3,14.9),
       quiet:[{x:-135,z:10,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-76.8,-4.6)},when:{actor:'bayton-pedestrian',at:p(-134.2,13.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-94.5,0.4)},when:{actor:'bayton-pedestrian',at:p(-134.2,13.4)},frame:{yaw:0,pitch:28},
           state:'On Bayton Road.'},
         held:{pause:{kind:'stop',at:p(-115.4,5.6)},when:{actor:'bayton-pedestrian',at:p(-135.5,7.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -281,7 +281,7 @@ export const COVENTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-266.1,-777.7),
       quiet:[{x:-290,z:-740,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-317.9,-686.8)},when:{actor:'coventry-road-pedestrian',at:p(-292.6,-741.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-310.6,-703)},when:{actor:'coventry-road-pedestrian',at:p(-292.6,-741.3)},frame:{yaw:0,pitch:28},
           state:'On Coventry Road Exhall.'},
         held:{pause:{kind:'stop',at:p(-301.0,-723.0)},when:{actor:'coventry-road-pedestrian',at:p(-287.2,-738.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -447,9 +447,8 @@ export const COVENTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'stephenson-roundabout',
-      turn:'right',
-      title:'Roundabout, turn right (second exit)',
-      where:'Bayton Road at the Stephenson Road roundabout, right on to Bayton Road',
+      title:'Roundabout, ahead (second exit)',
+      where:'Bayton Road at the Stephenson Road roundabout, ahead on Bayton Road',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(321.1,-284.6),
       starts:[{actor:'ring-car',at:p(321.1,-284.6),delay:0}],
@@ -464,17 +463,21 @@ export const COVENTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the second exit.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'minor',heading:'Signals - correctly',title:'Signalled left too early',
+              message:'For the second exit, going ahead, give no signal on the approach: signal left only once you pass the exit before yours, Stephenson Road.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A right signal says you are going on round past your exit: everyone waiting at the next entries would be misled.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
+              message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead, the second exit.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
