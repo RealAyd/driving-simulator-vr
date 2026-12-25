@@ -22,7 +22,7 @@ East along Depot Road and Market Street, right on to George V Avenue, right into
 | 3 | Pull up on Steven Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Pedestrian stepping out: Depot Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 6 | Emerging left: King Street on to Deveron Road | A blue car from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 6 | Left turn, someone crossing the side road: King Street into Deveron Road | A pedestrian crossing | Mirrors, signal left; wait for them; look and left mirror, go |
 | 7 | Emerging right: Scott Drive on to King Street | A red car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 8 | Pedestrian stepping out: King Street | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 
@@ -41,3 +41,7 @@ East along Depot Road and Market Street, right on to George V Avenue, right into
 **7 of 7 of the drive test's checks** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead, and every challenge alone), run after the last change. **No button: weak evidence: owner's decision.** 39% of the drive is on traced roads, under the 50% bar.
 
 New examiner sentences without a voice clip: none.
+
+### After the review, 25 December 2026
+
+Deveron Street gives way where it comes out at King Street (the give way sign is on the map), so nobody comes from the right with priority: challenge 6 is someone crossing the end of Deveron Road.

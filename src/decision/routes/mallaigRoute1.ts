@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Loch Nevis Terrace, at the edge of East Bay.'}},
   'east-bay-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-207,251.5)},when:{actor:'east-bay-zebra-pedestrian',at:p(-226.5,211.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On East Bay, the crossing just ahead.'}},
-  'harbour-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-274.8,103.7)},when:{actor:'harbour-roundabout-car',at:p(-295.7,115.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'harbour-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-274.2,104.9)},when:{actor:'harbour-roundabout-car',at:p(-295.7,115.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'terrace-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(228.5,-272.8)},when:{actor:'terrace-right-car',at:p(277.1,-290.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Loch Nevis Terrace.'}}
@@ -45,7 +45,7 @@ export const MALLAIG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Mallaig: East Bay and the harbour: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:206.4,z:-182.1,headingDeg:25},
   through:pts([[213.8,-193],[164.3,-60.1],[141.2,291.3],[-118.7,325.5],[-262.3,142.2],[-292.8,84.9],[-274.9,55.1],[-245.7,88.7],[-262.3,142.2],[-118.7,325.5],[141.2,291.3],[164.3,-60.1],[207.8,-181],[292.6,-60.8]]),
-  shifts:[{from:p(163.9,-9.2),to:p(165.2,15.7),left:0.5}],
+  shifts:[{from:p(163.9,-9.2),to:p(165.2,15.7),left:0.5},{from:p(-262.6,97.3),to:p(-275.2,103.9),left:1.3}],
   actors:[
     {id:'east-bay-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(EAST_BAY_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -351,8 +351,8 @@ export const MALLAIG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-287,z:110,radius:12},{x:-259,z:96,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-250.0,90.7)},frame:{yaw:0,pitch:22},state:'On Harbour Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-274.8,103.7)},when:{actor:'harbour-roundabout-car',at:p(-295.7,115.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-274.8,103.7)},when:{actor:'harbour-roundabout-car',at:p(-273.1,126.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-274.2,104.9)},when:{actor:'harbour-roundabout-car',at:p(-295.7,115.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-274.2,104.9)},when:{actor:'harbour-roundabout-car',at:p(-273.1,126.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

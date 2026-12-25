@@ -73,7 +73,7 @@ for(const r of routes){
   for(let s=2;s<L-2;s+=1){const g=look(s);for(const kind of ['kerb','middle','hatching','bollard']){if(g[kind]){const o=open[kind]??={a:s,most:0,at:s};if(g[kind]>o.most){o.most=g[kind];o.at=s}}else close(kind,s)}}
   for(const kind of Object.keys(open))close(kind,L);
   for(const t of stops){const g=look(Math.min(L-2,Math.max(2,t.s)));for(const kind of ['kerb','middle','hatching'])if((g[kind]??0)>=.1)finds.push({route:r.id,challenge:t.c,stage:t.st,kind:`stands: ${kind}`,most:+g[kind].toFixed(2),length:0,x:r1(at(path,cum,t.s).x),z:r1(at(path,cum,t.s).z),s:Math.round(t.s)})}
-  for(const t of stops)if(t.off>1.2)finds.push({route:r.id,challenge:t.c,stage:t.st,kind:'marker',most:+t.off.toFixed(2),length:0,x:0,z:0,s:Math.round(t.s)});
+  for(const t of stops)if(t.off>1.2)finds.push({route:r.id,challenge:t.c,stage:t.st,kind:'marker',most:+t.off.toFixed(2),length:0,x:r1(at(path,cum,t.s).x),z:r1(at(path,cum,t.s).z),s:Math.round(t.s)});
 }
 const SAY={kerb:'over the kerb',middle:'over the middle line',hatching:'on the hatched island',bollard:'too near a bollard',marker:'the marker is off the way driven'};
 for(const f of finds)console.log(`${f.route} ${f.challenge}${f.stage?`/${f.stage}`:''} [${f.kind}] ${SAY[f.kind]??SAY[f.kind.replace('stands: ','')]} by ${f.most} m${f.length?` for ${f.length} m`:''} at p(${f.x},${f.z})`);
