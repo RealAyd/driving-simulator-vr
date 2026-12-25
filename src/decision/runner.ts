@@ -603,10 +603,12 @@ export class DecisionRunner{
   private backs=0;
   /** How often another has been asked to make way or turn off since it stopped. */
   private asked=0;
+  /** How long of the stand was in a queue at red lights (seconds). */
+  private atRed=0;
   /** Seconds held by one standing for the car, whichever, just now. */
   private faceToFace=0;
   private wavedOn=new Set<string>();
-  private moved():void{this.standFor=0;this.backs=0;this.asked=0;this.wavedOn.clear()}
+  private moved():void{this.standFor=0;this.backs=0;this.asked=0;this.atRed=0;this.wavedOn.clear()}
 
   /**
    * Held by everyday traffic a long while: ever stronger ways out, so the test never stands still for good. Counted from
@@ -619,9 +621,10 @@ export class DecisionRunner{
     if(this.stoodAt===null||s>this.stoodAt+STOOD_BY){this.stoodAt=s;this.moved()}
     const held=/^(?:traffic|narrow|junction busy) \(?([^\s)]+)\)?$/.exec(this.heldBy)?.[1]??'';
     if(!held&&this.backTo===null||car.speed>1)return;
-    // (Queued at red lights: they change in time.)
+    // (Queued at red lights: they change in time. Not for ever: held red by those kept green for the car, they never do,
+    // and the one at the line turns off.)
     let ahead=held;
-    for(let k=0;k<6;k++){const why=find(ahead)?.why??'';if(why==='lights')return;const next=/^behind (\S+)$/.exec(why)?.[1];if(!next)break;ahead=next}
+    for(let k=0;k<6;k++){const why=find(ahead)?.why??'';if(why==='lights'){this.atRed+=1/60;if(this.atRed>JAM_AFTER-RETIRE_AGAIN+this.asked*RETIRE_AGAIN){this.asked++;this.scene.retire?.(ahead)}return}const next=/^behind (\S+)$/.exec(why)?.[1];if(!next)break;ahead=next}
     this.standFor+=1/60;
     if(!held)return;
     const why=find(held)?.why??'',forCar=why.includes('learner');

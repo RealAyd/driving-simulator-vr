@@ -34,6 +34,8 @@ const BACK_CLEAR=5;
 const LEAST=3;
 /** Let in, but standing short of it this long (seconds) for something else: the turn passes. */
 const LAPSE=3;
+/** Standing in one this long (seconds), a road user is not coming out just now. */
+const STUCK=5;
 /** Half a car's length, and the room one takes up in a queue (metres). */
 const HALF_LENGTH=2.2,QUEUED=6.9;
 
@@ -271,7 +273,9 @@ export class NarrowPlaces{
   learnerStop():{at:number;who:string}|null{
     for(const p of this.closed){
       if(this.at+HALF_LENGTH>p.learner!.line+1)continue;
-      const who=this.first(p,-1);
+      // (Not for one that stands there, held up itself: it may be waiting for those behind the learner. As far as there is
+      // room, then, on past it.)
+      const who=this.first(p,-1,'',STUCK);
       if(who)return {at:p.learner!.line,who};
     }
     return null;
@@ -282,10 +286,10 @@ export class NarrowPlaces{
     return this.closed.some(p=>{const e=p.on.get(id);return !!e&&e.dir<0&&e.seen>=this.tick-1&&this.at+HALF_LENGTH<=p.learner!.line+1});
   }
 
-  private first(p:Place,dir:Dir,but=''):string|null{
+  private first(p:Place,dir:Dir,but='',still=Infinity):string|null{
     for(const [id,e] of p.on){
       if(e.seen<this.tick-1){p.on.delete(id);continue}
-      if(e.dir===dir&&id!==but)return id;
+      if(e.dir===dir&&id!==but&&e.still<still)return id;
     }
     return null;
   }
@@ -317,7 +321,7 @@ export class NarrowPlaces{
     for(let i=0;i<ahead.length;i++){
       const a=ahead[i]!,p=a.part.place,mine=p.on.get(m.id),held=mine&&mine.seen>=this.tick-1&&mine.dir===a.dir?mine:undefined;
       if(a.line<-.4&&!(held&&a.start-m.halfLength>1.5)){
-        p.on.set(m.id,{dir:a.dir,seen:this.tick,still:0});p.waits.delete(m.id);
+        p.on.set(m.id,{dir:a.dir,seen:this.tick,still:m.speed<.3?(mine?.still??0)+this.dt:0});p.waits.delete(m.id);
         going=true;places.push(p);out=Math.max(out,a.end);continue;
       }
       const reach=m.speed*m.speed/(2*SLOW)+LOOK;

@@ -1060,6 +1060,9 @@ export class Traffic implements SimModule{
         same.push({along,back:along-o.car.halfLength,speed:o.car.speed});
         if(o.car.speed<1)back=Math.min(back,along-o.car.halfLength);
       }
+      // (The learner going the same way, standing, or about to for one coming through a narrow place: a queue forms there.)
+      const l=this.options.learner(),lx=l.pose.position.x-pos.x,lz=l.pose.position.z-pos.z,along=lx*fwd.x+lz*fwd.z;
+      if(along>0&&along<90&&Math.abs(lx*fwd.z-lz*fwd.x)<3.5&&Math.cos(l.pose.heading-d.car.pose.heading)>.5&&(Math.abs(l.speed)<1||this.narrow.learnerStop()))back=Math.min(back,along-2.15);
       for(const o of same)if(o.speed>=1&&o.back<back)count++;
       return {back,count};
     }});
