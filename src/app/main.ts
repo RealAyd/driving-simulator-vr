@@ -1,3 +1,4 @@
+import {nearPlane} from './nearPlane';
 import {reviewAsk,markReviewed} from './reviewPrompt';
 import {withPassedTraffic} from '../decision/passing';
 import {withStops} from '../decision/stopLines';
@@ -824,9 +825,7 @@ export async function boot():Promise<void>{
 
   const camera=new FreeCamera('driver-camera',Vector3.Zero(),scene);
   camera.inputs.clear();
-  // (No nearer than it has to be: from 5 cm, what lies 2 cm in front of a wall, a window, could not be told from the wall
-  // 60 m off, and came and went. Nothing of the car is nearer the eye than this.)
-  camera.minZ=.15;
+  camera.minZ=nearPlane(false);
   camera.maxZ=3000;
   // (Its up is worked out every frame. Otherwise Babylon does so only when the roll changes: after the seat's view, which
   // leans with the car, the view from behind kept the up of that moment, and leaned over once the car had turned a corner.)
@@ -3203,6 +3202,7 @@ export async function boot():Promise<void>{
   /** `keep`: back from a look round, as the learner left it (their own swing round kept). */
   const setBehind=(on:boolean,keep=false)=>{
     behind=on;
+    camera.minZ=nearPlane(on);
     if(on){bayFraming.reset();if(!keep){orbit.yaw=0;orbit.pitch=bayDrill()?BAY_PITCH:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)}}
     behindButton.setAttribute('aria-pressed',String(on));
     document.body.classList.toggle('behind',on);

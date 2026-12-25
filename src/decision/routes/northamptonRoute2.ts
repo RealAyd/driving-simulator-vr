@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'gladstone-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(303.3,181.8)},when:{actor:'zebra-pedestrian',at:p(309.5,209)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'gladstone-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(303.3,181.8)},when:{actor:'zebra-pedestrian',at:p(308.2,209.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Gladstone Road, the zebra crossing just ahead.'}},
   'spencer-bridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(388.4,592)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Spencer Bridge Road lights. They are red.'}},

@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'waterloo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(267.2,488.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Elder Road. They are red.'}},
-  'waterloo-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(105.9,358.0)},lights:'red',when:{actor:'waterloo-crossing-pedestrian',at:p(88.1,317.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'waterloo-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(105.9,358)},lights:'red',when:{actor:'waterloo-crossing-pedestrian',at:p(90.8,316.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Waterloo Road, the crossing just ahead.'}},
   'nile-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-111.9,-465.3)},when:{actor:'nile-car',at:p(-73.6,-438.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Auckland Street, at the edge of Nile Street.'}},
@@ -295,7 +295,7 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       endAt:p(-52.7,-29.9),
       quiet:[{x:-30,z:9,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-5.0,61.4)},when:{actor:'waterloo-pedestrian',at:p(-33.5,10.9)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-10.8,49.5)},when:{actor:'waterloo-pedestrian',at:p(-31.5,9.8)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Waterloo Road.'},
         held:{pause:{kind:'stop',at:p(-23.6,24.9)},when:{actor:'waterloo-pedestrian',at:p(-26.6,7.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -343,7 +343,7 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       endAt:p(-202.1,-293.4),
       quiet:[{x:-178,z:-255,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-151.9,-203.5)},when:{actor:'waterloo-second-pedestrian',at:p(-175.1,-257.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-158.6,-215.3)},when:{actor:'waterloo-second-pedestrian',at:p(-177,-255.9)},frame:{yaw:0,pitch:28},
           state:'On Waterloo Road.'},
         held:{pause:{kind:'stop',at:p(-171.6,-239.5)},when:{actor:'waterloo-second-pedestrian',at:p(-184.0,-252.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
