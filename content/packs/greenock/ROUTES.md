@@ -23,7 +23,7 @@ back (Campbell Street on to Union Street) is not open to the route planner. 3 of
 
 South-east along Union Street from the test centre, left into Patrick Street, left at the Brougham Street lights, left
 down Robertson Street and left on to Union Street again, left into Jamaica Street, up West Blackhall Street, right on to
-Dalrymple Street, Laird Street and Argyle Street, West Stewart Street (pulling up and moving off), Houston Street and
+Dalrymple Street (pulling up and moving off), Laird Street and Argyle Street, West Stewart Street, Houston Street and
 Robertson Street, and right on to Union Street back to the test centre.
 
 | # | Challenge | Road users | Right answer |
@@ -33,9 +33,11 @@ Robertson Street, and right on to Union Street back to the test centre.
 | 3 | Emerging left: Robertson Street on to Union Street | An orange car from the right, in the lane the car turns into | Mirrors, signal left; look right, give way; look right, left, right, go |
 | 4 | Turning left into Jamaica Street from Union Street | Someone walking across its mouth | Mirrors, signal left; wait; check and the left mirror, go |
 | 5 | Emerging right: West Blackhall Street on to Dalrymple Street | A red car coming along Dalrymple Street from the right | Mirrors, signal right; look right, give way; look right, left, right, go |
-| 6 | Pull up on West Stewart Street | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 6 | Pull up on Dalrymple Street | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 8 | Emerging right: Robertson Street on to Union Street | A grey car from the right, in the near lane | Mirrors, signal right; look right, give way; look right, left, right, go |
+
+**The pull-up** (6, 7). On West Stewart Street a car at the kerb leaves others 1.0 m, too little to pass, so it is on Dalrymple Street. It is given 181 m after the emerging right (5): under the usual 300 m, the most room found at a safe place on this loop.
 
 **The mix** (rule 4): traffic lights (2), emerging left (3) and right (5, 8), left turns past pedestrians (1, 4) and the
 pull-up and move-off pair (6, 7). **Not here:** a roundabout, a mini-roundabout, a right turn across traffic and a
