@@ -34,15 +34,14 @@ under everything, nobody walking at a road without a crossing.
 | Parallel parking at Upper Brownhill Road | beside and behind the parked car, reversing, signalling left | oncoming in their lane | 9; child beside an adult |
 | Pulling up on the right at Drove Road | by the right-hand kerb, signalling right | in their lanes | 8; child beside an adult |
 
+Posed again since, and to be taken with the rest once the lines at the lights are mended: second exit (back at Old Oscott
+Lane), Guildford Street (further from the middle line), Drove Road and Upper Brownhill Road (nothing coming), both bay
+parking pictures (the streets' own cars).
+
 ## Places given up
 
 - Goring Road (worthing-1, first exit): a wedge of grass is still in the pavement near (373, 760).
-- Old Oscott Lane (birmingham-kingstanding-2, second exit): the splitter's bollard has no keep-left sign, see below.
 
 ## Faults in the app, not in the placing
 
-- birmingham-kingstanding-2, old-oscott-roundabout, bollard at (114.4, -230.0): its keep-left sign is taken away and the
-  bollard is left. `layoutSignage` drops the signs near `kerbClear` points; `buildWorld` still draws the bollard.
 - worthing-1, near (373, 760): the wedge of grass, between the paved square and the pavement of Goring Road.
-- The car park (practice/forward-bay, practice/reverse-bay): its parked cars are written in
-  `content/locations/practice-car-park.json` as the old set's models, so they are one colour all over, bumpers and all.
