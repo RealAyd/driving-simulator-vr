@@ -89,6 +89,13 @@ describe('the lanes each way',()=>{
       expect(Math.hypot(p.x+d.z*left-s.lane.x,p.z-d.x*left-s.lane.z)).toBeLessThan(s.reach);
     }
   },60000);
+
+  it('are lights for a car swinging left right at their line, which it comes to near the kerb',async()=>{
+    // (West Wickham 4, Monks Orchard Road left into Wickham Road: 3 m from the middle of the lanes, it went on at red.)
+    const {place,path}=await roadsOf('west-wickham-london-4'),stop=new TrafficSignals(place).stops.find(q=>Math.hypot(q.x+886.9,q.z-364.2)<2)!;
+    const over=path.find((p,i)=>i>0&&Math.hypot(p.x-stop.x,p.z-stop.z)<8&&(p.x-stop.x)*Math.sin(stop.heading)-(p.z-stop.z)*Math.cos(stop.heading)>=0)!;
+    expect(Math.hypot(over.x-stop.lane.x,over.z-stop.lane.z)).toBeLessThan(stop.reach);
+  },60000);
 });
 
 describe('the other cars',()=>{

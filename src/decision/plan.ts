@@ -64,17 +64,17 @@ function toldAt(route:DecisionRoute):Told{
 /** A scenario's question is asked this near the roundabout it is about, and this near its line (metres). */
 const TOLD_NEAR=110,TOLD_AT_LINE=45;
 
-const lined=new WeakMap<Location,LinesOf>();
+const lined=new WeakMap<Location['roads'],LinesOf>();
 /** Where the place's roads have a line across them, by the way driven: lights, crossings, give way and stop lines. */
-function linesOf(place:Location):LinesOf{
-  const had=lined.get(place);
+export function linesOf(place:Location):LinesOf{
+  const had=lined.get(place.roads);
   if(had)return had;
   const at=new Map<string,number[]>(),put=(id:string,dir:number,along:number)=>{const k=`${id}|${dir}`;(at.get(k)??at.set(k,[]).get(k)!).push(along)};
   for(const g of place.signals)for(const s of g.stops)put(s.roadId,s.dir,s.along);
   for(const c of place.crossings)if(c.line!==false)for(const dir of [1,-1])put(c.roadId,dir,c.along-dir*(c.width/2+c.giveWayOffset));
   for(const m of junctionMouths(place))if(!m.edge||m.edge.length)put(m.road.id,m.dir,m.lineAlong);
   const none:number[]=[],of:LinesOf=(road,dir)=>at.get(`${road.id}|${dir}`)??none;
-  lined.set(place,of);
+  lined.set(place.roads,of);
   return of;
 }
 

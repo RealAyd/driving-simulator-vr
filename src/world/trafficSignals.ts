@@ -66,7 +66,7 @@ export class TrafficSignals implements SimModule{
         // The middle of the lanes this way: left of travel is (hz, −hx).
         const half=roadHalfWidth(road),from=road.oneway?-half:dividerOf(road)*s.dir,off=(half+from)/2;
         live.push({id:`${group.id}-${i}`,group:group.id,road,along:s.along,dir:s.dir,line:s.line,x:p.x,z:p.z,heading:Math.atan2(hx,-hz),
-          lane:{x:p.x+hz*off,z:p.z-hx*off},reach:Math.max(AT_LINE,(half-from-road.lanes.width)/2+.9),state:'red'});
+          lane:{x:p.x+hz*off,z:p.z-hx*off},reach:Math.max(AT_LINE,(half-from)/2+.3),state:'red'});
       });
       // Stages: approaches along one line together (headings within about 30° of every other in the stage, either
       // way along the line).

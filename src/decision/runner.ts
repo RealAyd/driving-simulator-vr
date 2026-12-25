@@ -609,7 +609,9 @@ export class DecisionRunner{
         const over=(k:number)=>{const g=ahead(k);return (g.x-st.lane.x)*Math.sin(st.heading)-(g.z-st.lane.z)*Math.cos(st.heading)>=0};
         let line=d;while(line<d+(st.reach??2.5)+1&&!over(line))line+=.1;
         const e=ahead(line-1),f=ahead(line),l=Math.hypot(f.x-e.x,f.z-e.z)||1;
-        if(((f.x-e.x)*Math.sin(st.heading)-(f.z-e.z)*Math.cos(st.heading))/l<.8)continue;
+        // (Or as its front goes over: turning away right at the line, its middle is round by then. West Wickham 4, Wickham Road.)
+        const g=ahead(line-HALF_LENGTH-1),h=ahead(line-HALF_LENGTH),m=Math.hypot(h.x-g.x,h.z-g.z)||1,facing=(x:number,z:number)=>x*Math.sin(st.heading)-z*Math.cos(st.heading);
+        if(Math.max(facing(f.x-e.x,f.z-e.z)/l,facing(h.x-g.x,h.z-g.z)/m)<.8)continue;
         // (Come to at a slant, one front corner is there before its middle.)
         const slant=Math.abs((f.x-e.x)*Math.cos(st.heading)+(f.z-e.z)*Math.sin(st.heading))/l;
         line-=slant*HALF_WIDTH;
