@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Rossall Road, at the edge of Eaves Lane.'}},
   'harpers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-12.8,-446.3)},when:{actor:'harpers-roundabout-car',at:p(-2.6,-469.5)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'harpers-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-462.7,-408.3)},when:{actor:'harpers-zebra-pedestrian',at:p(-513.3,-403.0)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
+  'harpers-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-462.7,-408.3)},when:{actor:'harpers-zebra-pedestrian',at:p(-513.3,-404.2)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
     state:'On Harpers Lane, the crossing just ahead.'}},
   'clifford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-670.0,210.1)},lights:'red',when:{actor:'clifford-crossing-pedestrian',at:p(-647.7,251.3)},panel:'right',frame:{yaw:-10,pitch:44,shift:4},
     state:'On Clifford Street, the crossing just ahead.'}},
