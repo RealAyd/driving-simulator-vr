@@ -413,6 +413,7 @@ import {ULLAPOOL_ROUTE_1} from './ullapoolRoute1';
 import {ABERFELDY_ROUTE_1} from './aberfeldyRoute1';
 import {ISLES_OF_SCILLY_ROUTE_1} from './islesOfScillyRoute1';
 import {BARRA_ROUTE_1} from './barraRoute1';
+import {BARRY_ROUTE_1} from './barryRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -593,7 +594,8 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   ULLAPOOL_ROUTE_1,
   ABERFELDY_ROUTE_1,
   ISLES_OF_SCILLY_ROUTE_1,
-  BARRA_ROUTE_1];
+  BARRA_ROUTE_1,
+  BARRY_ROUTE_1];
 /**
  * Built, but held back until the owner decides: little or nothing recorded says tests there use these roads, or it is
  * not ready. No button, link, centre page or search opens one. To offer one, take it out of here and give it its button
@@ -603,6 +605,7 @@ export const HELD_ROUTES:ReadonlySet<string>=new Set([
   'aberfeldy-1',
   'ashford-london-middlesex-1',
   'ballachulish-1',
+  'barry-1',
   'blyth-1',
   'brodick-isle-of-arran-1',
   'buckie-1',
