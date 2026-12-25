@@ -1,6 +1,6 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {bayLines} from './carPark';
-import {junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
+import {junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
 import {dividerOf,lanesOn} from './roadLanes';
 import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts,splitterMarks,splitterOutline} from './roundaboutLayout';
@@ -151,12 +151,14 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     if(there)lay({id:`${id}-line`,kind:'line',level,y,strokes:left});
     return there;
   };
+  const painted:JunctionMouth[]=[];
   for(const m of [...mouths].sort((a,b)=>+b.signed-+a.signed||roadHalfWidth(b.road)-roadHalfWidth(a.road))){
-    if(m.edge?.length===0)continue;
+    if(m.edge?.length===0||painted.some(o=>sameLine(o,m)))continue;
     yield;
     const [from,to]=mouthLane(m),y=m.road.surfaceHeight+.013,level=m.road.level;
     if(m.kind==='stop'){
       if(!line(m.id,level,y,mouthLine(m,.15,1,0).map(([a,b])=>({a,b,width:.3}))))continue;
+      painted.push(m);
       const middle=(from+to)/2,at=mouthPoint(m,4.5+mouthLineBack(m,middle),middle),width=Math.min(2.2,to-from-.4),height=2.8;
       whole.push({id:`${m.id}-words`,kind:'words',level,y:y+.001,strokes:[],ground:box(at,at.dir,height/2,width/2),words:{text:'STOP',at,heading:headingOf(mouthPoint(m,0,0).dir),width,height}});
       continue;
@@ -164,6 +166,7 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
     // Two rows of broken lines across the lane, along the edge of the road it gives way to, then in each lane the
     // triangle a few metres back, its point towards the driver approaching (diagrams 1003 and 1023).
     if(!line(m.id,level,y,[.1,.55].flatMap(row=>mouthLine(m,row,.6,.3)).map(([a,b])=>({a,b,width:.2}))))continue;
+    painted.push(m);
     if(!m.short)mouthTriangles(location,m).forEach(([p,q,r],i)=>whole.push({id:`${m.id}-triangle-${i}`,kind:'triangle',level,y,strokes:([[p,q],[p,r],[q,r]] as const).map(([a,b])=>({a,b,width:.12})),ground:[p,q,r]}));
   }
   yield;

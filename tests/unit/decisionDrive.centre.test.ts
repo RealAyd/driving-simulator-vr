@@ -8,6 +8,7 @@ import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,JAM_AFTER,TO_NEXT} from '../../src/decision/runner';
 import {routesWanted} from './routesWanted';
 import {asDriven as asTheApp,drive,loadScene,segDistance,misplaced} from './decisionDrive';
+import {asked} from '../../src/decision/plainGreen';
 
 /**
  * Any centre's decision routes, checked and driven headless as the pilots were: the authoring rules, the planned way
@@ -81,7 +82,7 @@ const NOTHING_TO_SKIP=new Set(['oxford-cowley-1','middlesbrough-1']);
 function drivenRight(r:Run,route:DecisionRoute,end:{x:number;z:number}){
   expect(r.result?.passed).toBe(true);
   expect(r.result?.faults).toEqual([]);
-  expect(r.pauses.map(keyOf)).toEqual(route.challenges.flatMap(c=>c.stages.map(st=>`${c.id}/${st.id}`)));
+  expect(r.pauses.map(keyOf)).toEqual(route.challenges.flatMap(c=>asked(c).map(st=>`${c.id}/${st.id}`)));
   for(const p of r.pauses){
     const key=keyOf(p);
     if(p.at.place.pause.kind==='stop')expect(p.car.speed,key).toBeLessThan(.06);
