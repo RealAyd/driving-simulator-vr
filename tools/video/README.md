@@ -9,6 +9,7 @@ node tools/video/record.cjs <out folder> --only=01-main-roundabout-right --scan 
 node tools/video/record.cjs <out folder> --only=01-main-roundabout-right --look   # one of them, a picture a second
 node tools/video/record.cjs <out folder> --only=01-main-roundabout-right --keep   # film it
 node tools/video/record.cjs <out folder> --only=01-main-roundabout-right --cut    # cut the kept frames again
+node tools/video/record.cjs <out folder> --only=emergency-stop --sound                # a manoeuvre: its sound again, for the kept frames
 ```
 
 Needs Playwright with its Chromium (or `PW_CHROMIUM=/path/to/chromium`) and `ffmpeg` (or `FFMPEG=/path`). One browser at a time: about 2 GB of memory at 1920x1080, and about 0.9 s a frame on four busy cores.
@@ -30,7 +31,7 @@ Needs Playwright with its Chromium (or `PW_CHROMIUM=/path/to/chromium`) and `ffm
 | `route`, `challenge` | The Scenarios route, and the scenario practised |
 | `take`, `takeSeconds` | Which run of the scenario is filmed (1 is the first). The traffic is different in each, so `--scan` (six runs, or `--scan=10`) lists them in `scans/<name>.json`: where the car is, and every vehicle within 60 m. The runs before the one filmed are driven first, each for `takeSeconds` (60), so leave that as it was when scanned |
 | `from`, `seconds` | The film starts this many seconds into the drive, and lasts this long |
-| `cuts` | The files made: `{"10": 4}` is 10 seconds, from 4 seconds into the film |
+| `cuts` | The files made: `{"10": 4}` is 10 seconds, from 4 seconds into the film; `[4, 9.5]` keeps its last picture after 9.5 of them |
 | `acts` | The learner's own controls: `{"at": 9, "act": "indicator-right"}` (seconds into the drive); `{"at": 0, "yaw": 20}` turns the camera round the car |
 | `conditions` | `day`, `dusk`, `night`, `rain`, `night-rain` |
 | `show` | Parts of the app's screen kept in the picture (`"#hud-task"`: the examiner's words); the rest is hidden |
@@ -46,13 +47,14 @@ Needs Playwright with its Chromium (or `PW_CHROMIUM=/path/to/chromium`) and `ffm
 | `act` | What `driver.js` does there, when that has another name (`pull-up-left`) |
 | `scene`, `place` | The place (`public/scenes`; none for the bay parks: their car park) and where the car starts: `[x, z, heading]` |
 | `drive` | The manoeuvre's own settings (`driver.js`, each act's first line) |
+| `without` | Vehicles not drawn (their ids, as a scan gives them): a stand-in model too plain to be seen close |
 | `from`, `cuts` | The film starts at the driver's mark `start`. A cut can start at any of its marks: `{"5": "parked-4"}` is 5 seconds, from 4 before the car is parked. `--look` prints the marks |
 
 ### A screen
 
 | Setting | What it is |
 | --- | --- |
-| `steps` | What is done, in order. `{"tap": "#home-centre"}` (or `"=Mock test"`: the button that starts with those words), `{"type": "Tottenham", "into": "#drive-query"}`, `{"scroll": "#results-sheet", "by": 400, "over": 2}`, `{"drag": "#sim-canvas", "from": [0.7, 0.4], "to": [0.3, 0.4]}`, `{"wait": 1.5}`, `{"mark": "chosen"}`; `{"until": "…"}` waits, not filmed, and `{"watch": "…"}` waits, filmed, until the JavaScript is true |
+| `steps` | What is done, in order. `{"tap": "#home-centre"}` (or `"=Mock test"`: the button that starts with those words), `{"type": "Tottenham", "into": "#drive-query"}`, `{"scroll": "#results-sheet", "by": 400, "over": 2}`, `{"drag": "#sim-canvas", "from": [0.7, 0.4], "to": [0.3, 0.4]}`, `{"wait": 1.5}`, `{"mark": "chosen"}`; `{"until": "…"}` waits, not filmed, and `{"watch": "…"}` waits, filmed, until the JavaScript is true; `"fast": true` goes through a long unfilmed wait in bigger steps (a whole route driven for its marks: about 3 minutes) |
 | `before` | Steps done before the film starts |
 | `hide` | Parts of the screen left out of the picture (a CSS selector) |
 
