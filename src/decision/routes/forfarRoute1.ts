@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on New Road. They are red.'}},
   'lentlands-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(7.8,680.9)},when:{actor:'lentlands-right-car',at:p(-2.4,719.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Lentlands Road.'}},
-  'glamis-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-255.3,337.5)},when:{actor:'glamis-right-car',at:p(-228.7,315.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'glamis-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-257.2,338.4)},when:{actor:'glamis-right-car',at:p(-228.7,315.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lowson Avenue, at the edge of Glamis Road.'}},
   'castle-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(327.3,-426.2)},when:{actor:'castle-mini-car',at:p(348.1,-412.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -189,8 +189,8 @@ export const FORFAR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-255,z:337,radius:18},{x:-229,z:315,radius:14},{x:-213,z:427,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-247.9,353.9)},frame:{yaw:0,pitch:22},state:'On Lowson Avenue, Glamis Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-255.3,337.5)},when:{actor:'glamis-right-car',at:p(-228.7,315.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-255.3,337.5)},when:{actor:'glamis-right-car',at:p(-277.2,340.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-257.2,338.4)},when:{actor:'glamis-right-car',at:p(-228.7,315.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-257.2,338.4)},when:{actor:'glamis-right-car',at:p(-277.2,340.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

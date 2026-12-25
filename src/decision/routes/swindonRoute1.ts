@@ -364,7 +364,7 @@ export const SWINDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the stretch of Whitehill Way behind it.
       quiet:[{x:289,z:579,radius:34},{x:262,z:606,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(267.2,600.9)},frame:{yaw:-15,pitch:28},state:'On Whitehill Way, past Fiveways.'},
+        approach:{pause:{kind:'moving',at:p(267.2,600.9)},frame:{yaw:-15,pitch:28},state:'On Whitehill Way.'},
         stopped:{pause:{kind:'stop',at:p(288.7,579)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'forest-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(118.7,-389.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'forest-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(117.8,-387.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Forest Road. They are red.'}},
   'grant-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-289.8,82.1)},when:{actor:'grant-right-car',at:p(-323.6,104.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Grant Road.'}},
@@ -114,9 +114,9 @@ export const GRANTOWN_ON_SPEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       endAt:p(63.1,-408.4),
       quiet:[{x:75,z:-404,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(118.7,-389.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Forest Road.'},
-        line:{pause:{kind:'stop',at:p(100.9,-400.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(100.9,-400.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(117.8,-387.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Forest Road.'},
+        line:{pause:{kind:'stop',at:p(100.1,-399)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(100.1,-399)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

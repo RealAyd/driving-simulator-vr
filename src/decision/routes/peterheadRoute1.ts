@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'south-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(62.6,-10.9)},when:{actor:'south-right-car',at:p(49.5,23.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre\'s road, at the edge of South Road.'}},
-  'kinmundy-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1066.2,-1607.5)},when:{actor:'kinmundy-roundabout-car',at:p(-1044.1,-1593.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'kinmundy-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1066.6,-1608.6)},when:{actor:'kinmundy-roundabout-car',at:p(-1044.1,-1593.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'meethill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-294.9,-1750.6)},when:{actor:'meethill-roundabout-car',at:p(-271.7,-1736.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -134,8 +134,8 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1050,z:-1614,radius:16},{x:-1083,z:-1602,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1092.8,-1598.7)},frame:{yaw:0,pitch:22},state:'On Kinmundy Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-1066.2,-1607.5)},when:{actor:'kinmundy-roundabout-car',at:p(-1044.1,-1593.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1066.2,-1607.5)},when:{actor:'kinmundy-roundabout-car',at:p(-1057.8,-1628.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-1066.6,-1608.6)},when:{actor:'kinmundy-roundabout-car',at:p(-1044.1,-1593.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-1066.6,-1608.6)},when:{actor:'kinmundy-roundabout-car',at:p(-1057.8,-1628.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

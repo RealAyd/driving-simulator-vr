@@ -390,9 +390,9 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-219,z:387,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-247.5,436.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Boucher Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-229.9,406.2)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-220.1,386.6)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-231.8,405)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-220.1,386.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-229.9,406.2)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-213.9,390.8)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-231.8,405)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-213.9,390.8)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

@@ -24,6 +24,8 @@ export const STOP_BEHIND=.5;
 const AHEAD=12,PAST=6.5,PAST_GIVE_WAY=9;
 /** A line the way has turned from by more than this (its cosine) before coming to it is another road's. */
 const SAME_WAY=.6;
+/** The front swings out to the side as the car turns: it goes over a line at more of an angle than the car itself. */
+const SAME_WAY_FRONT=.3;
 /** Lines this close together (metres) are for one crossing: the first is the one to stop at. */
 const TOGETHER=6;
 
@@ -128,6 +130,8 @@ export const behind=(way:Way,s:number,l:RoadLine):number=>Math.min(...way.front(
 
 /** Lines up to this far across from the way are not on it (metres beyond the lane they are painted on). */
 const BESIDE=1;
+/** The front of the car is looked at every so many metres of the way. */
+const STRIDE=1;
 export interface LineOnWay{line:RoadLine;
   /** Where the way crosses it (path metres). */
   s:number}
@@ -136,21 +140,24 @@ export function linesOn(place:Location,way:Way):LineOnWay[]{
   const out:LineOnWay[]=[],{path}=way;
   const cells=new Map<string,RoadLine[]>(),C=20;
   for(const l of roadLines(place)){const k=`${Math.floor(l.at.x/C)},${Math.floor(l.at.z/C)}`;(cells.get(k)??cells.set(k,[]).get(k)!).push(l)}
-  let s=0;
-  for(let i=1;i<path.length;i++){
-    const a=path[i-1]!,b=path[i]!,dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
-    if(!len)continue;
+  const crossed=(a:Vec2,b:Vec2,s:number,front:boolean)=>{
+    const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+    if(!len)return;
     const cx=Math.floor(a.x/C),cz=Math.floor(a.z/C),reach=1+Math.ceil(len/C);
     for(let x=cx-reach;x<=cx+reach;x++)for(let z=cz-reach;z<=cz+reach;z++)for(const l of cells.get(`${x},${z}`)??[]){
-      if((dx*l.dir.x+dz*l.dir.z)/len<SAME_WAY)continue;
+      if((dx*l.dir.x+dz*l.dir.z)/len<(front?SAME_WAY_FRONT:SAME_WAY)||front&&(l.kind!=='give-way'&&l.kind!=='stop'||out.some(o=>o.line===l)))continue;
       const p=short(l,a),q=short(l,b);
       if(p.short<=0||q.short>0)continue;
       const t=p.short/(p.short-q.short),left=p.left+(q.left-p.left)*t;
-      if(left<l.from-BESIDE||left>l.to+BESIDE)continue;
+      if(left<l.from-(front?0:BESIDE)||left>(front?Math.max(l.to,l.along?.at(-1)?.left??0):l.to+BESIDE))continue;
       out.push({line:l,s:s+t*len});
     }
-    s+=len;
-  }
+  };
+  let s=0;
+  for(let i=1;i<path.length;i++){crossed(path[i-1]!,path[i]!,s,false);s+=Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z)}
+  // (Turning sharp left the car's middle is round before the line at the end of its road, and only its front goes over it, where
+  // the line runs on round the kerb.)
+  for(let q=0,a=way.front(0)[1]!;q+STRIDE<=way.length;q+=STRIDE){const b=way.front(q+STRIDE)[1]!;crossed(a,b,q+FRONT,true);a=b}
   for(const r of ringWays(place,path))if(!out.some(o=>o.line.kind==='give-way'&&Math.abs(o.s-r.on)<TOGETHER)){
     const p=way.at(r.on);
     out.push({line:{id:`ring-${Math.round(r.on)}`,kind:'roundabout',at:p,dir:way.dir(r.on),from:-HALF,to:HALF},s:r.on});
@@ -170,12 +177,18 @@ export function onWalk(way:Way,lines:readonly LineOnWay[],s:number,zigzags:boole
   return null;
 }
 
+/** The way to a line is longer than to the car's front by this much or more (metres): it is round a corner. */
+const ROUND_CORNER=5;
 /** The line a stop written at `s` is meant for: the nearest the car's front, short of it or over it; the first of those
  * together. None for a stop well away from any, as at the kerb. */
 export function lineFor(way:Way,lines:readonly LineOnWay[],s:number):LineOnWay|null{
   const h=way.dir(s);
   const near=lines.filter(l=>Math.abs(l.s-s)<25).flatMap(l=>{
     const by=behind(way,s,l.line),give=l.line.kind==='give-way'||l.line.kind==='roundabout';
+    // (A line round the corner, though the front is level with it where it stands, is not one the car has come to.)
+    if(by<0&&l.s-s>FRONT+ROUND_CORNER)return [];
+    // (Past it by the way the car has come: once it has turned, the line it turned at is still level with it, metres behind.)
+    if(s+FRONT-l.s>PAST_GIVE_WAY+FRONT)return [];
     // (Lights and crossings on the road the car is turning into are not what it waits at.)
     if(by>AHEAD||by<-(give?PAST_GIVE_WAY:PAST)||(!give&&l.line.kind!=='mini'&&by>0&&h.x*l.line.dir.x+h.z*l.line.dir.z<.8))return [];
     return [{l,by}];
@@ -298,8 +311,10 @@ export function standFor(place:Location,way:Way,lines:readonly LineOnWay[],c:Cha
   return line?{s:standAt(way,line),line}:{s};
 }
 
-/** The lights held for a challenge are the nearest within this of its point for them (metres; as trafficSignals.ts `hold`). */
-const HOLD_WITHIN=15;
+/** The lights held for a challenge are at the nearest line on the car's way within this of its point for them (metres). Further than
+ * trafficSignals.ts `hold` looks: the point may be the middle of a wide junction (Northwich 1, Winnington Lane: held by nothing, they
+ * showed red where the words had them green). */
+const HOLD_WITHIN=30;
 /** The stop line on the way of the lights a challenge is about: the nearest its point for them, where the line is or where the map had it. */
 export function lightsFor(way:Way,lines:readonly LineOnWay[],c:ChallengeDef):LineOnWay|null{
   const p=c.lights;

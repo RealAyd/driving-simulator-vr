@@ -8,7 +8,8 @@ import type {Seconds} from '../contracts';
 export class FixedStepClock{
   time:Seconds=0;
   private accumulator=0;
-  private paused=false;
+  /** What holds it still, each by its own name: a tour closed over a question leaves the question still. */
+  private readonly holds=new Set<string>();
 
   constructor(readonly step:Seconds=1/60,readonly maxStepsPerFrame=15){
     if(!(step>0))throw new Error('Clock step must be positive');
@@ -16,18 +17,18 @@ export class FixedStepClock{
 
   /** Runs `onStep` for each whole step contained in `realDelta`. */
   advance(realDelta:Seconds,onStep:(dt:Seconds,time:Seconds)=>void):number{
-    if(this.paused||!(realDelta>0))return 0;
+    if(this.isPaused||!(realDelta>0))return 0;
     // A long hitch (tab switch, debugger) must not fast-forward the world.
     this.accumulator+=Math.min(realDelta,this.step*this.maxStepsPerFrame);
     let steps=0;
     // (A step that pauses the clock, as a question does, is the last: nobody moves on under the question.)
-    while(!this.paused&&this.accumulator>=this.step&&steps<this.maxStepsPerFrame){
+    while(!this.isPaused&&this.accumulator>=this.step&&steps<this.maxStepsPerFrame){
       this.accumulator-=this.step;
       this.time+=this.step;
       steps++;
       onStep(this.step,this.time);
     }
-    if(this.paused)this.accumulator=0;
+    if(this.isPaused)this.accumulator=0;
     return steps;
   }
 
@@ -36,11 +37,15 @@ export class FixedStepClock{
     return Math.min(1,this.accumulator/this.step);
   }
 
-  get isPaused():boolean{return this.paused}
+  get isPaused():boolean{return this.holds.size>0}
 
-  pause():void{this.paused=true}
+  /** Held still, or let go of, for one reason: it runs once nothing holds it. */
+  hold(why:string,on=true):void{if(on)this.holds.add(why);else this.holds.delete(why)}
 
-  resume():void{this.paused=false}
+  /** The drive itself paused, or going on. */
+  pause():void{this.hold('drive')}
+
+  resume():void{this.hold('drive',false)}
 
   reset():void{
     this.time=0;

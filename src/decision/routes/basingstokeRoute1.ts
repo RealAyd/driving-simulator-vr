@@ -135,7 +135,7 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(305.6,-427.7)},when:{actor:'sullivan-pedestrian',at:p(364,-440.4)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Sullivan Road.'},
-        held:{pause:{kind:'stop',at:p(343.7,-438.8)},when:{actor:'sullivan-pedestrian',at:p(362.1,-433.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(343.6,-441)},when:{actor:'sullivan-pedestrian',at:p(362.1,-433.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

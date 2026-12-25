@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'north-avenue-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-605.9,-55)},lights:'red',when:{actor:'north-avenue-pedestrian',at:p(-618.5,-81.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Stone Road, the crossing at the North Avenue lights just ahead, at red.'}},
   // (At the line: the island and its planting hide the traffic coming round from Beaconside until there.)
-  'beaconside-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-892.5,-1057.6)},when:{actor:'ring-car',at:p(-878,-1082.7)},frame:{yaw:-45,pitch:40,shift:-4},
+  'beaconside-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-891.7,-1059.1)},when:{actor:'ring-car',at:p(-878,-1082.7)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Beaconside roundabout.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
   'parkside-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-738.9,-1151.1)},when:{actor:'oncoming-car',at:p(-690.6,-1159)},frame:{yaw:0,pitch:32,shift:-4},
@@ -343,8 +343,8 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-884,z:-1050,radius:14},{x:-878,z:-1085,radius:16},{x:-845,z:-1118,radius:22},{x:-925,z:-1062,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-873,-1025.4)},frame:{yaw:0,pitch:22},state:'On Stone Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-892.5,-1057.6)},when:{actor:'ring-car',at:p(-878,-1082.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-892.5,-1057.6)},when:{actor:'ring-car',at:p(-929.8,-1060.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-891.7,-1059.1)},when:{actor:'ring-car',at:p(-878,-1082.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-891.7,-1059.1)},when:{actor:'ring-car',at:p(-929.8,-1060.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -62,7 +62,7 @@ export const CHIPPENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(1.9,-257.5)},when:{actor:'bumpers-way-pedestrian',at:p(-11.0,-313.3)},frame:{yaw:0,pitch:28},
           state:'On Bumpers Way.'},
-        held:{pause:{kind:'stop',at:p(-6.7,-297.6)},when:{actor:'bumpers-way-pedestrian',at:p(-4.1,-313.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-7.8,-297.5)},when:{actor:'bumpers-way-pedestrian',at:p(-4.1,-313.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

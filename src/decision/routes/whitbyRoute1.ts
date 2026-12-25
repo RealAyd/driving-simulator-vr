@@ -32,11 +32,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Helredale Gardens.'}},
   'helredale-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-61.4,448.9)},lights:'red',when:{actor:'helredale-crossing-pedestrian',at:p(-104.4,437)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Helredale Road, the crossing just ahead.'}},
-  'green-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(192.4,-46.5)},when:{actor:'green-right-car',at:p(170.3,-21.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'green-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(193.4,-47.4)},when:{actor:'green-right-car',at:p(170.3,-21.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Saint Mary\'s Crescent, at the edge of Green Lane.'}},
   'spital-bridge-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-121.1,106.5)},when:{actor:'spital-bridge-left-car',at:p(-117.1,77.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Green Lane, at the edge of Spital Bridge.'}},
-  'larpool-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-133.9,400.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'larpool-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-131.7,399.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Spital Bridge. They are red.'}},
   'abbots-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-142.0,467.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Larpool Lane. They are red.'}}
@@ -307,8 +307,8 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:192,z:-46,radius:18},{x:170,z:-22,radius:14},{x:-128,z:105,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(180.1,-59.6)},frame:{yaw:0,pitch:22},state:'On Saint Mary\'s Crescent, Green Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(192.4,-46.5)},when:{actor:'green-right-car',at:p(170.3,-21.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(192.4,-46.5)},when:{actor:'green-right-car',at:p(212.3,-56.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(193.4,-47.4)},when:{actor:'green-right-car',at:p(170.3,-21.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(193.4,-47.4)},when:{actor:'green-right-car',at:p(212.3,-56.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -435,9 +435,9 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-159.6,609.0),
       quiet:[{x:-138,z:434,radius:24},{x:-135,z:501,radius:30},{x:-161,z:634,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-133.9,400.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Spital Bridge.'},
-        line:{pause:{kind:'stop',at:p(-137.2,417.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-137.2,417.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-131.7,399.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Spital Bridge.'},
+        line:{pause:{kind:'stop',at:p(-135.7,417.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-135.7,417.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

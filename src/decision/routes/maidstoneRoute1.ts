@@ -296,7 +296,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-81,z:-147,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-71.4,-109.6)},when:{actor:'sheals-pedestrian',at:p(-82.8,-146.7)},frame:{yaw:0,pitch:28},
-          state:'On Postley Road.'},
+          state:'On Sheals Crescent.'},
         held:{pause:{kind:'stop',at:p(-81.9,-130.3)},when:{actor:'sheals-pedestrian',at:p(-75.8,-146.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },

@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'sovereign-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(205.8,350.7)},lights:'red',when:{actor:'sovereign-pedestrian',at:p(171.9,344.6)},panel:'right',frame:{yaw:0,pitch:44,shift:5},
     state:'On Sovereign Boulevard, the pedestrian lights ahead. They are red.'}},
   // (At the line: the ring's island and the crossing's railings hide the traffic coming round until there.)
-  'will-adams-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-380.5,186.4)},when:{actor:'ito-car',at:p(-386.6,178)},frame:{yaw:-60,pitch:44,shift:-4},
+  'will-adams-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-380.5,185.3)},when:{actor:'ito-car',at:p(-386.6,178)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the give way line of the Will Adams Roundabout.'}},
   'featherby-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(100.1,-826.4)},when:{actor:'beechings-car',at:p(134.1,-803.6)},frame:{yaw:0,pitch:44,shift:-4},
     state:'Waiting in the gap to turn right into Featherby Road.'}},
@@ -287,8 +287,8 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-383,z:187,radius:16},{x:-387,z:170,radius:16},{x:-393,z:140,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-346,194.5)},frame:{yaw:0,pitch:22},state:'Approaching the Will Adams Roundabout.'},
-        line:{pause:{kind:'stop',at:p(-380.5,186.4)},when:{actor:'ito-car',at:p(-386.6,178)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-380.5,186.4)},when:{actor:'ito-car',at:p(-402,208)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-380.5,185.3)},when:{actor:'ito-car',at:p(-386.6,178)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-380.5,185.3)},when:{actor:'ito-car',at:p(-402,208)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'ferry-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-110.2,27.7)},when:{actor:'ferry-right-car',at:p(-120.6,-5.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ferry-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-110.1,29)},when:{actor:'ferry-right-car',at:p(-120.6,-5.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Garrison Road, at the edge of Ferry Road.'}},
   'basin-view-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-583.5,-665.4)},when:{actor:'basin-view-roundabout-car',at:p(-558.6,-663.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -71,8 +71,8 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-110,z:28,radius:18},{x:-121,z:-5,radius:14},{x:-129,z:-17,radius:30},{x:-349,z:21,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-92.4,25.2)},frame:{yaw:0,pitch:22},state:'On Garrison Road, Ferry Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-110.2,27.7)},when:{actor:'ferry-right-car',at:p(-120.6,-5.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-110.2,27.7)},when:{actor:'ferry-right-car',at:p(-114.7,49.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-110.1,29)},when:{actor:'ferry-right-car',at:p(-120.6,-5.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-110.1,29)},when:{actor:'ferry-right-car',at:p(-114.7,49.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

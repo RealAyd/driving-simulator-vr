@@ -69,7 +69,7 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'move-off-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(MOVE_OFF_CAR)},
     // On the signal crossing on Shardlow Road, from the left kerb across the car's lane.
     {id:'shardlow-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,
-      path:pts([[-544.9,59.5],[-546.4,60.5],[-548.6,62],[-550.8,63.5],[-552.1,64.4]])},
+      path:pts([[-544.9,59.5],[-546.4,60.5],[-548.6,62],[-550.8,63.5],[-552.1,64.4],[-553.3,65.2]])},
     {id:'thulston-car',name:'green car',colour:'#166534',speed:9,path:pts(THULSTON_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing at the bypass's entry to the Raynesway Park roundabout, from the left kerb across the car's lane.

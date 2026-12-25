@@ -64,10 +64,10 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'southborough-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-194.3,-147.5],[-192.6,-145.4],[-190.8,-143.4],[-189,-141.4],[-187.3,-139.3]])},
     {id:'odeon-car',name:'grey car',colour:'#555b63',speed:8,path:pts(ODEON_CAR)},
     // On the crossing on Van Dieman's Road, from the pavement on the car's left across to the far one.
-    {id:'van-diemans-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[1009.6,-76.2],[1007.2,-77.4],[1004.7,-78.5],[1002.2,-79.6],[999.8,-80.8]])},
+    {id:'van-diemans-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[1009.6,-76.2],[1007.2,-77.4],[1004.7,-78.5],[1002.2,-79.6],[999.8,-80.8],[997.6,-81.9]])},
     {id:'princes-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(PRINCES_CAR)},
     // On the crossing on Princes Road by Moulsham Drive, from the pavement on the car's left across to the far one.
-    {id:'princes-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[351.3,445.8],[350.3,443.6],[349.2,441.1],[348.2,438.6]])},
+    {id:'princes-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[351.3,445.8],[350.3,443.6],[349.2,441.1],[348.2,438.6],[347.1,435.8]])},
     {id:'britvic-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(BRITVIC_CAR)}
   ],
   challenges:[

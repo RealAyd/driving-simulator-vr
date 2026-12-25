@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'lambourne-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-128.9,354.1)},when:{actor:'parc-car',at:p(-98.7,346.7)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line at the end of Lambourne Crescent.'}},
   // (At the line: the units on the corner hide Tŷ Glas Avenue to the right until there.)
-  'avenue-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-60.6,-77.9)},when:{actor:'avenue-car',at:p(-32.8,-87.5)},frame:{yaw:-70,pitch:40,shift:-4},
+  'avenue-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-62.2,-77.9)},when:{actor:'avenue-car',at:p(-32.8,-87.5)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line at the end of Parc Tŷ Glas.'}},
   'heol-hir-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(72,-343.7)},when:{actor:'ring-car',at:p(86.6,-332.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Heol Hir roundabout.'}},
@@ -152,8 +152,8 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-62,z:-86,radius:14},{x:-25,z:-91,radius:26},{x:-95,z:-86,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-60.9,-55.9)},frame:{yaw:0,pitch:22},state:'On Parc Tŷ Glas, the end of the road ahead.'},
-        line:{pause:{kind:'stop',at:p(-60.6,-77.9)},when:{actor:'avenue-car',at:p(-32.8,-87.5)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-60.6,-77.9)},when:{actor:'avenue-car',at:p(-99.1,-84.6)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-62.2,-77.9)},when:{actor:'avenue-car',at:p(-32.8,-87.5)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-62.2,-77.9)},when:{actor:'avenue-car',at:p(-99.1,-84.6)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

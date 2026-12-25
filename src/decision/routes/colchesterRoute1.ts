@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'haven-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(252.1,-226)},when:{actor:'ring-car',at:p(243.4,-209.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Haven Road roundabout.'}},
   // (At the line: the corner hides Whitehall Road until there.)
-  'haven-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(651.5,160.2)},when:{actor:'mini-car',at:p(642.8,180.7)},frame:{yaw:-50,pitch:40,shift:-4},
+  'haven-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(652.5,159.5)},when:{actor:'mini-car',at:p(642.8,180.7)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}}
 };
 
@@ -545,8 +545,8 @@ export const COLCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:651,z:162,radius:14},{x:640,z:183,radius:16},{x:612,z:194,radius:22},{x:670,z:175,radius:16},{x:690,z:190,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(636.7,147)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout on Haven Road.'},
-        line:{pause:{kind:'stop',at:p(651.5,160.2)},when:{actor:'mini-car',at:p(642.8,180.7)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(651.5,160.2)},when:{actor:'mini-car',at:p(676.8,176.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(652.5,159.5)},when:{actor:'mini-car',at:p(642.8,180.7)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(652.5,159.5)},when:{actor:'mini-car',at:p(676.8,176.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

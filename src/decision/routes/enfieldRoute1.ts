@@ -47,7 +47,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'mandeville-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-405.2,-155.4)},when:{actor:'hertford-car',at:p(-397.4,-192.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Mandeville Road.'}},
   // (At the line: the island hides the car coming round until there.)
-  'mollison-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(615.6,-442.1)},when:{actor:'ring-car',at:p(626.5,-431.2)},frame:{yaw:-50,pitch:40,shift:-4},
+  'mollison-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(616,-440)},when:{actor:'ring-car',at:p(626.5,-431.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Mollison Avenue roundabout, in the right-hand lane.'}}
 };
 
@@ -546,8 +546,8 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:618,z:-443,radius:22},{x:628,z:-420,radius:22},{x:633,z:-400,radius:18},{x:648,z:-462,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(583.9,-439.2)},frame:{yaw:0,pitch:22},state:'Approaching the Mollison Avenue roundabout.'},
-        line:{pause:{kind:'stop',at:p(615.6,-442.1)},when:{actor:'ring-car',at:p(626.5,-431.2)},frame:{yaw:-50,pitch:28},state:'At the give way line, in the right-hand lane.'},
-        clear:{pause:{kind:'stop',at:p(615.6,-442.1)},when:{actor:'ring-car',at:p(645.9,-464.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(616,-440)},when:{actor:'ring-car',at:p(626.5,-431.2)},frame:{yaw:-50,pitch:28},state:'At the give way line, in the right-hand lane.'},
+        clear:{pause:{kind:'stop',at:p(616,-440)},when:{actor:'ring-car',at:p(645.9,-464.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

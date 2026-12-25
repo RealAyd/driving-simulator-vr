@@ -363,7 +363,7 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       place:{
         approach:{pause:{kind:'moving',at:p(212.5,137.1)},when:{actor:'park-pedestrian',at:p(172.3,123.8)},frame:{yaw:0,pitch:28},
           state:'On the Science Park road.'},
-        held:{pause:{kind:'stop',at:p(192.1,128.3)},when:{actor:'park-pedestrian',at:p(175.6,115.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(191.4,129.5)},when:{actor:'park-pedestrian',at:p(175.6,115.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

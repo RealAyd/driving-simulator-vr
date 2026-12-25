@@ -345,7 +345,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       endAt:p(-76.9,-135.9),
       quiet:[{x:233,z:-104,radius:36},{x:127,z:-111,radius:26},{x:-5,z:-150,radius:40},{x:-85,z:-155,radius:38},{x:70,z:-125,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(176.9,-115.4)},when:{actor:'manners-pedestrian',at:p(127.3,-108.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(176.9,-114.3)},when:{actor:'manners-pedestrian',at:p(127.3,-108.9)},frame:{yaw:0,pitch:28},
           state:'On Manners View.'},
         held:{pause:{kind:'stop',at:p(143.1,-111.9)},when:{actor:'manners-pedestrian',at:p(126.7,-115.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
