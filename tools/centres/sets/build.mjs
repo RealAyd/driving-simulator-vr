@@ -30,9 +30,12 @@ const count=(f,n=1)=>{if(f)had[f]=(had[f]??0)+n};
 for(const r of C.sets)for(const c of r.challenges){const f=familyOf(c);count(f);const last=c.stages.at(-1).id;if(f)there.push({f,at:c.place[last].pause.at,turn:c.turn})}
 const isThere=(W,o)=>there.some(t=>t.f===family(o)&&(f=>f)(dist(W.at(o.stops.at(-1)),t.at)<26)&&(!t.turn||!o.goes||t.turn===o.goes));
 
-// Along a straight there is no junction to tell two places apart by: another set's of the same kind is kept this far from (metres).
-const STRAIGHT=60,STRAIGHTS=new Set(['pull','walker','meeting']),stood=there.filter(t=>STRAIGHTS.has(t.f));
-const near=(W,o)=>STRAIGHTS.has(family(o))&&stood.some(t=>t.f===family(o)&&dist(W.at(o.stops.at(-1)),t.at)<STRAIGHT);
+// Along a straight there is no junction to tell two places apart by: another set's of the same kind is kept this far from (metres);
+// CLOSER only for a set that cannot be made otherwise (a centre whose few known junctions are all near one another);
+// looked for more widely then too, whatever kinds it takes.
+const STRAIGHT=60,CLOSER=30,STRAIGHTS=new Set(['pull','walker','meeting']),stood=there.filter(t=>STRAIGHTS.has(t.f));
+let apartBy=STRAIGHT;
+const near=(W,o)=>STRAIGHTS.has(family(o))&&stood.some(t=>t.f===family(o)&&dist(W.at(o.stops.at(-1)),t.at)<apartBy);
 const corners_=new Set(),surveys=[],every=new Map();
 // (All the ways there will be, first: the parked cars they squeeze by are taken out once, before anything is set up.)
 const waysOf=C=>[0,1,2,3].map(i=>loops(C,C.G,{want:i?Math.round(WAYS/2):WAYS,seed:(SEED+i)*7919,tries:WAYS*60}));
@@ -58,8 +61,13 @@ const done=new Set(C.sets.map(r=>num(r.id)));
 for(const f of fs.readdirSync(OUT))if(f.startsWith(`${key}-`)&&/-\d+\.json$/.test(f)&&fs.existsSync(`${OUT}/${f}.keys`)){const k=JSON.parse(fs.readFileSync(`${OUT}/${f}.keys`,'utf8'));if(ONLY?.includes(k.n))continue;done.add(k.n);k.keys.forEach(x=>used.add(x));k.families.forEach(f=>count(f));see(k.spots);standsOf(JSON.parse(fs.readFileSync(`${OUT}/${f}`,'utf8')));taken.add(k.title);loopsDone.push(new Set(k.roads))}
 const wanted=(ONLY??Array.from({length:TO},(_,i)=>i+1)).filter(n=>!done.has(n));
 
+/** What stops another set: how many of the ways left would have room for one as the rules are, and with each rule in turn left out. */
+function limits(apart){
+  const ways=surveys.filter(v=>v.offers.length),far=v=>v.offers.filter(o=>near(v.W,o)).map(o=>o.key),fits=how=>ways.filter(v=>[8,7].some(count=>choose(v.W,v.offers,{count,most:TWO,used,banned,exclude:new Set([...apart.get(v.no)??[],...far(v)]),width:180,...how(v)}))).length;
+  return {ways:ways.length,out:surveys.length-ways.length,as_is:fits(()=>({})),one_known:fits(()=>({atKnown:1})),none_known:fits(()=>({atKnown:0})),any_distance:fits(v=>({exclude:apart.get(v.no)??new Set()})),repeats:fits(()=>({used:new Set()})),faulty:fits(()=>({banned:new Set()}))};
+}
 for(const n of wanted){
-  const id=`${key}-${n}`,start=Date.now(),tries=[],apart=new Map();let good=null,sinceNew=0;
+  const id=`${key}-${n}`,start=Date.now(),tries=[],apart=new Map();let good=null,sinceNew=0;apartBy=STRAIGHT;
   for(let t=0;t<60&&!good;t++){
     const left=wanted.length-wanted.indexOf(n),knownLeft=new Set([...every.values()].filter(o=>o.known&&!used.has(o.key)&&!banned.has(o.key)).map(o=>o.key)).size;
     // (Lights, crossings and roundabouts are few in most places: shared out, so the last sets have some too.)
@@ -71,8 +79,8 @@ for(const n of wanted){
       for(const v of surveys){
         // (Worked out again only where something about it has changed.)
         // (By where each is on this way: its key stands for a longer stretch of the road, free elsewhere on another way.)
-        const out=new Set([...apart.get(v.no)??[],...v.offers.filter(o=>near(v.W,o)).map(o=>o.key)]),stamp=`${n}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
-        v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,rare,seen,sets:loopsDone.length,width:180})};
+        const out=new Set([...apart.get(v.no)??[],...v.offers.filter(o=>near(v.W,o)).map(o=>o.key)]),stamp=`${n}|${apartBy}|${v.offers.length}|${v.version??0}|${out.size}|${v.offers.reduce((c,o)=>c+(banned.has(o.key)?1:0),0)}`;
+        v.best??={};const slot=size+(many?'+':'');if(v.best[slot]?.stamp!==stamp)v.best[slot]={stamp,b:choose(v.W,v.offers,{count:size,most:many,used,banned,had,knownEach:knownLeft/left,exclude:out,sets:loopsDone.length,...(apartBy===CLOSER?{width:600}:{rare,seen,width:180})})};
         const b=v.best[slot].b;if(!b)continue;
         // (Its own streets, where there are others; and no longer than it need be.)
         // (A way much like another set's loses to one that is not, however good its scenarios.)
@@ -81,7 +89,11 @@ for(const n of wanted){
       }
       if(best)break;
     }
-    if(!best||best.size<8&&sinceNew<2&&batches.length){if(!batches.length){tries.push({why:'nothing left that fits'});break}look();sinceNew++;continue}
+    if(!best||best.size<8&&sinceNew<2&&batches.length){
+      if(batches.length){look();sinceNew++;continue}
+      if(apartBy===CLOSER){tries.push({why:'nothing left that fits'});break}
+      say(`${id}: nothing left ${STRAIGHT} m from the other sets' of its kind: ${CLOSER} m`);apartBy=CLOSER;continue;
+    }
     const {v}=best;
     v.tried=(v.tried??0)+1;
     const W=v.W,chosen=best.b.l,out=(keys,faults)=>{const set=apart.get(v.no)??new Set();keys.forEach(k=>{set.add(k);const c=(failed.get(k)??0)+1;failed.set(k,c);if(c>=2)banned.add(k)});apart.set(v.no,set);tries.push({way:v.no,size:best.size,faults})};
@@ -127,11 +139,11 @@ for(const n of wanted){
     out(keys,faults);
   }
   const secs=Math.round((Date.now()-start)/1000);
-  if(!good){say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s`);log.sets.push({id,made:false,tries,secs});continue}
+  if(!good){const why=limits(apart);say(`${id}: NOT MADE after ${tries.length} tries, ${secs} s; ways with room ${JSON.stringify(why)}`);log.sets.push({id,made:false,why,tries,secs});continue}
   const {set,chosen,W,title}=good;standsOf(set);taken.add(title);chosen.forEach(o=>{used.add(o.key);count(family(o));see(spots(o))});const roads=W.round.legs.map(l=>`${l.road.id}|${l.dir}`);loopsDone.push(new Set(roads));
   fs.writeFileSync(`${OUT}/${id}.json`,pretty(set));fs.writeFileSync(`${OUT}/${id}.json.keys`,JSON.stringify({n,title,keys:chosen.map(o=>o.key),families:chosen.map(family),spots:chosen.flatMap(spots),roads,ids:set.challenges.map(c=>c.id),known:chosen.filter(o=>o.known).length}));
   say(`${id} MADE: ${title}, ${good.size} scenarios, ${(W.length/1000).toFixed(1)} km, ${Math.round(W.round.share*100)}% known, ${chosen.filter(o=>o.known).length} at known junctions; ${chosen.map(o=>o.kind).join(', ')}; ${tries.length} failed tries, ${secs} s`);
-  log.sets.push({id,made:true,size:good.size,length:Math.round(W.length),share:+W.round.share.toFixed(2),kinds:chosen.map(o=>o.kind),tries,secs});
+  log.sets.push({id,made:true,...(apartBy===CLOSER?{closer:CLOSER}:{}),size:good.size,length:Math.round(W.length),share:+W.round.share.toFixed(2),kinds:chosen.map(o=>o.kind),tries,secs});
 }
 log.cleared=C.cleared;log.lent=C.lent;log.corners=[...corners_];log.minutes=+mins();fs.writeFileSync(`${OUT}/${key}.log.json`,JSON.stringify(log,null,1));
 say('done');process.exit(0);

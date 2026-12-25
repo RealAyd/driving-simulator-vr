@@ -18,10 +18,25 @@ const LIKE={
   right:'islay-island-1/hawthorn-right','right-cyclist':'bradford-thornbury-1/rushton-right','right-walker':'northampton-2/merthyr-turn','left-walker':'barnsley-1/intake-left',
   'lights-left':'ashford-london-middlesex-1/stanwell-lights','lights-right':'pitlochry-1/moulin-lights','lights-ahead':'nottingham-chilwell-1/barton-lane-lights','lights-oncoming':'sidcup-london-1/foots-cray-lights',
   'mini-left':'ashford-london-middlesex-1/fordbridge-mini','mini-ahead':'pitlochry-1/st-colm-mini','mini-first':'cookstown-1/westland-mini','mini-right':'nelson-1/lomeshaye-mini',
-  'ring-left':'ashford-london-middlesex-1/clockhouse-roundabout','ring-ahead':'leeds-colton-mill-1/stile-hill-roundabout','ring-first':'ballymena-1/ballykeel-roundabout','ring-right':'medway-ambley-road-1/sovereign-roundabout',
+  'ring-left':'ashford-london-middlesex-1/clockhouse-roundabout','ring-ahead':'nottingham-chilwell-1/ranson-roundabout','ring-first':'ballymena-1/ballykeel-roundabout','ring-right':'medway-ambley-road-1/sovereign-roundabout',
   zebra:'ashford-london-middlesex-1/fordbridge-zebra',crossing:'isle-of-skye-broadford-1/main-crossing',walker:'ballachulish-1/loanfern-pedestrian',meeting:'brentwood-1/queens-road-meeting',
   'pull-up':'isleworth-fleming-way-1/whitton-pull-up','pull-up-past':'ballachulish-1/laroch-pull-up','move-off':'enfield-innova-1/totteridge-move-off',
 };
+/**
+ * What is wrong with the borrowed markings: routes are put right all the time, and one's scenario may be another now, turning
+ * another way or gone, or its names no longer in it. `routes`: RULED_ROUTES. Empty when every kind can be used.
+ */
+export function borrowed(routes){
+  const goes=k=>/left$/.test(k)&&!/emerge-right/.test(k)?'left':/right/.test(k)?'right':/ahead|first|zebra|crossing/.test(k)?undefined:null,out=[];
+  for(const [k,like] of Object.entries(LIKE)){
+    const [r,c]=like.split('/'),from=routes.find(q=>q.id===r)?.challenges.find(q=>q.id===c);
+    if(!from){out.push(`${k}: ${like} is no more`);continue}
+    if(goes(k)!==null&&from.turn!==goes(k))out.push(`${k}: ${like} goes ${from.turn??'ahead'} now`);
+    const text=JSON.stringify(from.stages),names=marking(k,{who:'x',road:'x',to:'x',opposite:'x',ordinal:'fourth'}).names??{};
+    for(const n of Object.keys(names))if(!text.includes(n))out.push(`${k}: ${like} does not say "${n}" now`);
+  }
+  return out;
+}
 /** The marking of a kind, its names changed: `who` the road user, `road` the one it comes along, `to` the one turned into. */
 export function marking(kind,{who='',road='',to='',opposite='',ordinal='',towards=null}={}){
   const them={'to see it coming':'to see them coming','until it has gone by':'until they have gone by'};

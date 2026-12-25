@@ -3,12 +3,14 @@
 import {cumOf,at,dist,project} from '../draft/lib.mjs';
 import {wordChecks,mouthsOf,appOf} from '../word_checks.mjs';
 import {pullUpProblems} from '../pullUpPlace.mjs';
+import {borrowed} from './kinds.mjs';
 import {carLine,lineKit,sayLine} from '../car_line.mjs';
 
 const fault=(challenge,check,text)=>({challenge,check,text});
 const segD=(a,b,p)=>{const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));return Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z)};
 
 export async function judgeKit(E){
+  const stale=borrowed((await E.L('/src/decision/routes/index.ts')).RULED_ROUTES);if(stale.length)throw new Error(`kinds.mjs borrows markings that have changed:\n${stale.join('\n')}`);
   const [D,passing,build,routes,assess,actors,obstacles]=await Promise.all(['/tests/unit/decisionDrive.ts','/src/decision/passing.ts','/src/decision/sets/build.ts','/src/decision/routes/index.ts','/src/decision/assess.ts','/src/actors/ownWays.ts','/src/world/obstacles.ts'].map(p=>E.L(p)));
   const ruled=new Map(routes.RULED_ROUTES.map(r=>[r.id,r]));
   return {E,D,withStops:(await E.L('/src/decision/stopLines.ts')).withStops,lineKit:await lineKit(E),...passing,assessStage:assess.assessStage,ownWays:actors.ownWays,StaticObstacles:obstacles.StaticObstacles,route:set=>build.fromWritten(set,id=>ruled.get(id))};
