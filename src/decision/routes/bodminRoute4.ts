@@ -61,7 +61,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-964,-408],[-1076,-307],[-1013,17],[-968,-142],[-738,-178],[-450,-240],[-290,-265],[11,-216],[45,-25],[205,207],[356,219],
     [306,-59],[456,158],[598,407],[761,418]]),
   // Pulled in to the kerb on Higher Bore Street.
-  shifts:[{from:p(-531.2,-603.8),to:p(-561.2,-602),left:0.58}],
+  shifts:[{from:p(-534.2,-603.7),to:p(-564.2,-602),left:0.58}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'lost-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(LOST_CAR)},
@@ -199,7 +199,7 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'fore-left',
       turn:'left',
-      title:'Turning left, pedestrian crossing the side road',
+      title:'Turning left, someone crossing the side road',
       where:'Turf Street, left into Fore Street',
       // (Given before Crinnick's Hill, the first road on the left, 43 m on.)
       instruction:'Take the second road on the left, please.',
@@ -268,15 +268,15 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Higher Bore Street, west of Lower Bore Street',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-483.3,-606.1),
-      starts:[{actor:'cyclist',at:p(-483.3,-606.1),delay:0}],
-      endAt:p(-561.2,-602),
+      instructAt:p(-486.3,-605.9),
+      starts:[{actor:'cyclist',at:p(-486.3,-605.9),delay:0}],
+      endAt:p(-564.2,-602),
       selfCancel:false,
       // The pull-up, and the lane on the right on the way to it.
-      quiet:[{x:-561,z:-602,radius:34},{x:-531,z:-604,radius:14}],
+      quiet:[{x:-564,z:-602,radius:34},{x:-534,z:-604,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-531.2,-603.8)},frame:{yaw:-15,pitch:28},state:'On Higher Bore Street.'},
-        stopped:{pause:{kind:'stop',at:p(-561.2,-602)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-534.2,-603.7)},frame:{yaw:-15,pitch:28},state:'On Higher Bore Street.'},
+        stopped:{pause:{kind:'stop',at:p(-564.2,-602)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -325,15 +325,15 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Higher Bore Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-561.2,-602),
+      instructAt:p(-564.2,-602),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(-483.3,-606.1),delay:0}],
-      endAt:p(-612.2,-603),
-      quiet:[{x:-561,z:-602,radius:50},{x:-612,z:-603,radius:20}],
+      endAt:p(-615.2,-603.1),
+      quiet:[{x:-564,z:-602,radius:50},{x:-615,z:-603,radius:20}],
       place:{
-        check:{pause:{kind:'stop',at:p(-561.2,-602)},when:{actor:'cyclist',at:p(-546.3,-605.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-564.2,-602)},when:{actor:'cyclist',at:p(-549.3,-605.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-561.2,-602)},when:{actor:'cyclist',at:p(-588.2,-602.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-564.2,-602)},when:{actor:'cyclist',at:p(-591.2,-602.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
