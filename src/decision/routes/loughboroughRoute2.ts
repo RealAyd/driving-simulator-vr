@@ -34,8 +34,9 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the pedestrian crossing the mouth of Belton Road is in view only from there.)
   'belton-road-lights':{first:'approach',second:'green',place:{pause:{kind:'stop',at:p(1023,62.3)},when:{actor:'belton-pedestrian',at:p(1006.9,77.3)},frame:{yaw:-35,pitch:36,shift:-4},
     state:'At the stop line. The lights are green.'}},
-  'derby-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(32.2,286.9)},when:{actor:'alan-moss-car',at:p(-41.9,365.2)},frame:{yaw:0,pitch:44,shift:-4},
-    state:'On Belton Road, approaching the Derby Road lights on green.'}},
+  // (In the junction: on the way to the lights the silver car is too far off to be made out.)
+  'derby-road-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-7,330.9)},when:{actor:'alan-moss-car',at:p(-31.5,353.5)},frame:{yaw:0,pitch:40,shift:-4},
+    state:'Waiting in the junction to turn right into Derby Road. The lights are green.'}},
   // (At the line: the houses on the corner hide Belton Road West to the right until there.)
   'bishop-meadow-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-581.3,-426.9)},when:{actor:'brw-car',at:p(-570.6,-435.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},

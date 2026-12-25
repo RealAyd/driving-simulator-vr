@@ -2,6 +2,7 @@ import {Color3,CreateBox,CreateCylinder,CreateDisc,StandardMaterial,TransformNod
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {Location} from '../contracts';
 import {pointAtAlong,roadHalfWidth} from './roadGeometry';
+import {LAMP_OUT,signalHoods} from './signalHood';
 
 /**
  * Traffic-signal heads at a location's signal crossings, drawn only where the
@@ -20,6 +21,7 @@ export function buildSignalHeads(scene:Scene,location:Location,states:Record<str
     return m;
   };
   const housing=mat('signal-housing',new Color3(.07,.07,.07));
+  const hoods=signalHoods(scene,housing,root);
   const lamps={
     red:mat('signal-red-off',new Color3(.22,.05,.05)),
     amber:mat('signal-amber-off',new Color3(.22,.15,.03)),
@@ -49,7 +51,8 @@ export function buildSignalHeads(scene:Scene,location:Location,states:Record<str
       (['red','amber','green'] as const).forEach((aspect,i)=>{
         // On the front of the head (local −Z faces the traffic); drawn both sides.
         const lens=CreateDisc(`${node.name}-${aspect}`,{radius:.11,tessellation:16,sideOrientation:2},scene);
-        lens.position.set(0,2.85-i*.3,-.125);
+        lens.position.set(0,2.85-i*.3,-LAMP_OUT);
+        hoods.add(`${node.name}-hood-${aspect}`,node,2.85-i*.3,0);
         lens.material=aspect===state?lamps.green:lamps[aspect];
         lens.parent=node;
       });

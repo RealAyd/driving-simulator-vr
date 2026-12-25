@@ -1,6 +1,7 @@
 import {degToRad,type Location,type Pose,type Vec2,type Vec3} from '../contracts';
 import type {SignPlan} from '../world/signage';
 import type {StreetLayout} from '../world/streetscape';
+import {kindOf} from '../world/trees';
 
 /**
  * The picture at a question, from outside the learner's car: the car, the road user the question is about and the
@@ -39,13 +40,26 @@ export interface Subject{
   way?:readonly Vec2[];
 }
 
-/** What a place has that can stand between the camera and a road user: buildings, the crowns of trees, lamp posts, and
+/** A pitched roof with its chimney stacks, over the eaves (metres). */
+const ROOF=3.4;
+/** What a place has that can stand between the camera and a road user: buildings, trees, lamp posts and poles, and
  * (given them) its signs and name plates with their posts, and bus shelters. */
 export function tallThings(place:Location,layout:StreetLayout|null,signs?:Pick<SignPlan,'panels'|'shelters'>|null):Tall[]{
   return [
     ...[...place.blocks,...(layout?.colliders??[])].filter(b=>b.kind==='building').map(b=>({x:b.position.x,z:b.position.z,halfWidth:b.size.width/2,halfDepth:b.size.depth/2,heading:degToRad(b.headingDeg),height:b.size.height,from:0})),
-    ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:t.radius*.8,halfDepth:t.radius*.8,heading:0,height:t.height,from:t.height*.35})),
-    ...(layout?.lamps??[]).map(l=>({x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true})),
+    // (A building in the town is walls as high as its eaves: the roof on them, and the stacks on that, hide as much.)
+    ...(layout?.town?.buildings??[]).filter(b=>b.roof==='pitched'&&b.ring.length===4).map(b=>{
+      const [p,q,r,s]=b.ring as [Vec2,Vec2,Vec2,Vec2],long=(u:Vec2,v:Vec2)=>Math.hypot(v.x-u.x,v.z-u.z);
+      return {x:(p.x+q.x+r.x+s.x)/4,z:(p.z+q.z+r.z+s.z)/4,halfWidth:(long(p,q)+long(r,s))/4,halfDepth:(long(q,r)+long(s,p))/4,heading:Math.atan2(q.z-p.z,q.x-p.x),height:b.y+b.height+ROOF,from:b.y+b.height-.3};
+    }),
+    // (A conifer is widest near the ground, its lowest branches a tenth of the way up.)
+    ...(layout?.trees??[]).map(t=>{const low=kindOf(t)==='conifer',half=t.radius*(low?1:.8);return {x:t.x,z:t.z,halfWidth:half,halfDepth:half,heading:0,height:t.height,from:t.height*(low?.1:.35)}}),
+    // (Under the crown its trunk; and telegraph poles.)
+    ...(layout?.trees??[]).map(t=>({x:t.x,z:t.z,halfWidth:.25,halfDepth:.25,heading:0,height:t.height*(kindOf(t)==='conifer'?.1:.35),from:0,thin:true})),
+    ...(layout?.items??[]).filter(m=>m.kind==='pole').map(m=>({x:m.x,z:m.z,halfWidth:.15,halfDepth:.15,heading:0,height:8.4,from:0,thin:true})),
+    // (And the arm with the lamp, out over the road: Aberfeldy 1, Taybridge Drive, its end right at the lens.)
+    ...(layout?.lamps??[]).flatMap(l=>[{x:l.x,z:l.z,halfWidth:.2,halfDepth:.2,heading:0,height:6,from:0,thin:true},
+      {x:l.x+Math.sin(l.heading)*.55,z:l.z-Math.cos(l.heading)*.55,halfWidth:.15,halfDepth:.6,heading:l.heading,height:6.05,from:5.75,small:true}]),
     ...(signs?.panels??[]).filter(p=>p.posts.length).flatMap(p=>[
       {x:p.x,z:p.z,halfWidth:p.width/2,halfDepth:.08,heading:Math.atan2(p.normal.x,-p.normal.z),height:p.y+p.height/2,from:p.y-p.height/2,small:true},
       ...p.posts.map(q=>({x:q.x,z:q.z,halfWidth:.08,halfDepth:.08,heading:0,height:q.height,from:0,thin:true}))]),
@@ -63,7 +77,7 @@ export function fromCar(car:Pose,s:Subject,tall:readonly Tall[]):{subject:Subjec
   const local=(p:Vec2)=>{const x=p.x-c.x,z=p.z-c.z;return {x:x*cos+z*sin,z:-x*sin+z*cos}};
   return {subject:{at:local(s.at),meets:s.meets?local(s.meets):null,way:(s.way??[]).map(local),...(s.up?{up:s.up}:{}),into:s.into?local(s.into):null,...(s.gone?{gone:true}:{}),
       ...(s.also?.length?{also:s.also.map(p=>({...local(p),y:p.y}))}:{})},
-    tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin?18:t.small?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading}))};
+    tall:tall.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<(t.thin||t.small?45:90)).map(t=>({...t,...local(t),heading:t.heading-heading}))};
 }
 /** A place's own framing as a camera: on its circle round the car, looking at the car, and on past it when behind it. */
 export function ownShot(f:Frame):Shot{
@@ -85,8 +99,12 @@ const CLOSER=[1,.7,.5],CLOSER_COST=[0,.3,.6];
 const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3;
 /** The sky line this far down the free part of the picture at least (a share of its height), and what a picture without costs. */
 const SKY=.08,SKY_COST=7;
+/** The camera keeps this far from the sides and the roof of a vehicle (metres). */
+const AGAINST=.5;
 /** What stands this near the camera fills the picture (metres). */
 const NEAR_LENS=5.5;
+/** A post this near the camera (metres) is a bar across the picture; what it costs from half that near, and the heights it is looked for at. */
+const AT_LENS=2.5,NEAR_POST=9,NEAR_POST_COST=1.6,POST_AT=[.3,1.5,3,4.5,6];
 /** The height looked for: the street and the sky line in the picture, the road markings still clear (degrees). */
 const LOW=22;
 /** Room kept round the car and the road user inside the free part (fractions of half the picture). */
@@ -187,6 +205,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(extra.length)c+=extra.filter(p=>!inside(onScreen(e,look,p,lens),free)).length/extra.length*1.5;
     if(c>=most)return Infinity;
     if(solid.some(t=>{const u=Math.cos(t.heading),s=Math.sin(t.heading),dx=e.x-t.x,dz=e.z-t.z;return Math.abs(dx*u+dz*s)<t.halfWidth+.6&&Math.abs(-dx*s+dz*u)<t.halfDepth+.6&&e.y<t.height&&e.y>t.from-.5}))return Infinity;
+    // (Nor inside a bus standing behind, or up against it.)
+    if(small.some(t=>{const u=Math.cos(t.heading),s=Math.sin(t.heading),dx=e.x-t.x,dz=e.z-t.z;return Math.abs(dx*u+dz*s)<t.halfWidth+AGAINST&&Math.abs(-dx*s+dz*u)<t.halfDepth+AGAINST&&e.y<t.height+AGAINST&&e.y>t.from-AGAINST}))return Infinity;
     if(car.filter((p,i)=>i%2===0&&hidden(e,{...p,y:.5},solid)).length>1||hidden(e,{x:0,y:1.2,z:0},solid))return Infinity;
     // Behind the learner's own car, or behind a building: not seen.
     const mid=onScreen(e,look,middle,lens),low=onScreen(e,look,{x:at.x,y:foot,z:at.z},lens);
@@ -194,7 +214,10 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(hidden(e,middle,solid))c+=4;
     if(turned&&hidden(e,{...turned,y:1},solid))c+=1.5;
     if(c>=most)return Infinity;
-    if(thin.length)c+=body.filter(p=>hidden(e,p,thin)).length*.4+(hidden(e,middle,thin)?1:0);
+    if(thin.length)c+=body.filter(p=>hidden(e,p,thin)).length*.4+(hidden(e,middle,thin)?2.5:0)
+      // (Its lamp reaches out over the road: none that near the lens at all, seen or not. Maidstone 1, Loose Road.)
+      // (A post right at the camera is a bar down the whole picture, though it covers nobody.)
+      +thin.reduce((s,t)=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d<AT_LENS&&e.y<t.height+1)return s+4;return d<NEAR_POST&&POST_AT.some(y=>y<=t.height&&inside(onScreen(e,look,{x:t.x,y,z:t.z},lens),free))?s+NEAR_POST_COST*Math.min(1,(NEAR_POST-d)/4):s},0);
     // Signs, people and vehicles: not before the car or the one asked about, nor right in front of the camera.
     if(small.length)c+=body.filter(p=>hidden(e,p,small)).length*.6+(hidden(e,middle,small)?4.5:0)+covered.filter(p=>hidden(e,p,small)).length*1.2
       +small.filter(t=>{const d=Math.hypot(t.x-e.x,t.z-e.z);if(d>NEAR_LENS+Math.max(t.halfWidth,t.halfDepth))return false;const q=onScreen(e,look,{x:t.x,y:(t.from+t.height)/2,z:t.z},lens);return !!q&&Math.abs(q.x)<1.25&&q.y<free.top&&q.y>free.bottom-.6}).length*1.5;

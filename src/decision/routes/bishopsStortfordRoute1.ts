@@ -128,7 +128,7 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       endAt:p(136.3,-465.6),
       quiet:[{x:152,z:-423,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(156.0,-364.5)},when:{actor:'london-road-pedestrian',at:p(147.8,-422.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(156.0,-364.5)},when:{actor:'london-road-pedestrian',at:p(150.2,-422.8)},frame:{yaw:0,pitch:28},
           state:'On London Road.'},
         held:{pause:{kind:'stop',at:p(157.0,-406.1)},when:{actor:'london-road-pedestrian',at:p(159.2,-425.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -410,7 +410,7 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quietUntil:p(53.0,-94.5),
       quiet:[{x:126,z:-268,radius:26},{x:62,z:-108,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(144.1,-325.2)},when:{actor:'london-road-south-pedestrian',at:p(129.8,-266.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(144.1,-325.2)},when:{actor:'london-road-south-pedestrian',at:p(127.3,-267.6)},frame:{yaw:0,pitch:28},
           state:'On London Road.'},
         held:{pause:{kind:'stop',at:p(131.5,-285.1)},when:{actor:'london-road-south-pedestrian',at:p(118.5,-270.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

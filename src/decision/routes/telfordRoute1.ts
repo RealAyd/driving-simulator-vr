@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'trench-lock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-210.8,769.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on New Trench Road. They are red.'}},
-  'trench-lock-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.5,845.2)},lights:'red',when:{actor:'trench-lock-crossing-pedestrian',at:p(-363.4,807.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'trench-lock-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-337,844.4)},lights:'red',when:{actor:'trench-lock-crossing-pedestrian',at:p(-358.7,805.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Trench Lock, the crossing just ahead.'}},
   'hadley-park-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-553.7,137.2)},when:{actor:'hadley-ring-car',at:p(-549.8,113.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},

@@ -1,5 +1,6 @@
 import type {Building,Location,Vec2} from '../contracts';
 import {areaOf,insidePolygon,surfaceAt} from './roadGeometry';
+import {canopyPlaces} from './fuelStations';
 import {convexPieces,cutToSide,distanceToOutline,sharedArea} from './polygons';
 
 /**
@@ -27,7 +28,9 @@ export function rightBuildings(location:Location,landmarks:Landmarks|null):void{
   if(landmarks)nameLandmarks(location.buildings,landmarks);
   lowerHouses(location.buildings);
   lowerSheds(location.buildings);
+  lowerSchools(location.buildings);
   location.buildings=partOverlaps(location.buildings);
+  layMovedForecourts(location);
 }
 
 /** A petrol station's forecourt (metres): how wide along the road, how far behind the pumps, and the furthest it reaches to a
@@ -58,6 +61,22 @@ function layForecourts(location:Location):void{
     if(edge>=FORECOURT.reach)edge=CANOPY.width;
     const w=FORECOURT.wide/2;
     location.areas.push({kind:'access',polygon:[at(-w,edge+.5),at(w,edge+.5),at(w,-FORECOURT.behind),at(-w,-FORECOURT.behind)]});
+  }
+}
+
+/** The same under a canopy that stands away from its mapped point (fuelStations.ts), on a lawn. */
+function layMovedForecourts(location:Location):void{
+  if(!location.furniture.some(f=>f.kind==='fuel-station'))return;
+  const place=canopyPlaces(location,location.buildings);
+  for(const f of location.furniture){
+    if(f.kind!=='fuel-station')continue;
+    const c=place(f);
+    if(!c?.moved||c.hard)continue;
+    const at=(along:number,out:number):Vec2=>({x:c.x+c.axis.x*along+c.toRoad.x*out,z:c.z+c.axis.z*along+c.toRoad.z*out}),w=c.length/2+3;
+    let edge=c.width/2;
+    while(edge<FORECOURT.reach&&!surfaceAt(location,at(0,edge).x,at(0,edge).z))edge+=.5;
+    if(edge>=FORECOURT.reach)edge=c.width/2+2;
+    location.areas.push({kind:'access',polygon:[at(-w,edge+.5),at(w,edge+.5),at(w,-c.width/2-3),at(-w,-c.width/2-3)]});
   }
 }
 
@@ -133,6 +152,15 @@ function lowerSheds(buildings:Building[]):void{
     const area=areaOf(b.footprint),most=area<SHED.area?SHED.height:area<STORE.area?STORE.height:Infinity;
     if(b.height>most)b.height=most;
   }
+}
+
+/** A school is no taller than this many storeys, unless the map says so or a block as tall is within `near` metres; one
+ * measured taller (a mast or a crane over it) has `most`. */
+const SCHOOL={storeys:5,near:80,most:3};
+function lowerSchools(buildings:Building[]):void{
+  const tall=buildings.filter(b=>b.use==='school'&&b.heightSource!=='map-levels'&&(b.levels??2)>SCHOOL.storeys);
+  const alone=tall.filter(b=>!buildings.some(o=>o!==b&&!tall.includes(o)&&(o.levels??2)>SCHOOL.storeys&&o.footprint.some(p=>distanceToOutline(p,b.footprint)<SCHOOL.near)));
+  for(const b of alone){b.levels=SCHOOL.most;b.height=SCHOOL.most*3+.6;b.heightSource='estimated'}
 }
 
 /** Two buildings much the same height (metres apart at most) that share this much ground (square metres, and of the

@@ -68,7 +68,7 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
   // test centre (as route 2).
   shifts:[{from:p(-692.5,-25.9),to:p(-705.3,-38.4),left:.8},{from:p(-777.2,-248.9),to:p(-799.9,-259.3),left:.8},
     {from:p(-819.5,-287.9),to:p(-812.6,-287),left:-.6},{from:p(-797.4,-289.8),to:p(-789.4,-295.8),left:.5},{from:p(-568.1,-474.2),to:p(-551.8,-493.1),left:.8},
-    {from:p(33.4,-146.4),to:p(4,-165.4),left:.5},{from:p(-70.2,612.5),to:p(-63.9,611.9),left:-.8}],
+    {from:p(30.9,-148),to:p(1.5,-167),left:.5},{from:p(-70.2,612.5),to:p(-63.9,611.9),left:-.8}],
   actors:[
     // (Each paced to reach its point as the car reaches the line, as a driver easing up to it would.)
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
@@ -429,15 +429,15 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Pulling up on the left',
       where:'Mackadown Lane, west of St Giles Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(67.3,-125.1),
-      starts:[{actor:'cyclist',at:p(67.3,-125.1),delay:0}],
-      endAt:p(4,-165.4),
+      instructAt:p(64.7,-126.7),
+      starts:[{actor:'cyclist',at:p(64.7,-126.7),delay:0}],
+      endAt:p(1.5,-167),
       selfCancel:false,
       // The pull-up, and Mackadown Lane behind it.
-      quiet:[{x:4,z:-165,radius:34},{x:50,z:-137,radius:22}],
+      quiet:[{x:2,z:-167,radius:34},{x:48,z:-139,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(33.4,-146.4)},frame:{yaw:-15,pitch:28},state:'On Mackadown Lane at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(4,-165.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(30.9,-148)},frame:{yaw:-15,pitch:28},state:'On Mackadown Lane at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(1.5,-167)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -486,15 +486,15 @@ export const GARRETTS_GREEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Moving off',
       where:'Mackadown Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(4,-165.4),
+      instructAt:p(1.5,-167),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(67.3,-125.1),delay:0}],
-      endAt:p(-76.4,-215.8),
-      quiet:[{x:4,z:-165,radius:50},{x:-60,z:-205,radius:22}],
+      endAt:p(-78.9,-217.4),
+      quiet:[{x:2,z:-167,radius:50},{x:-62,z:-207,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(4,-165.4)},when:{actor:'cyclist',at:p(20.9,-158.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(1.5,-167)},when:{actor:'cyclist',at:p(18.4,-159.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(4,-165.4)},when:{actor:'cyclist',at:p(-25.3,-186.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(1.5,-167)},when:{actor:'cyclist',at:p(-28,-187.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'crosshill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(11.4,-31.6)},lights:'red',when:{actor:'crosshill-crossing-pedestrian',at:p(53.2,-48.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'crosshill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.1,-34.0)},lights:'red',when:{actor:'crosshill-crossing-pedestrian',at:p(54.6,-44.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Crosshill Road, the crossing just ahead.'}},
-  'cole-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-117.5,-6.3)},when:{actor:'cole-road-roundabout-car',at:p(-134.6,-24.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'cole-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-117.2,-4.9)},when:{actor:'cole-road-roundabout-car',at:p(-134.6,-24.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'crosshill-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-311.9,97.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Crosshill Road. They are red.'}},
   'cadder-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-731.7,363.6)},when:{actor:'cadder-roundabout-car',at:p(-746.4,344.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'torrance-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-355.6,-398.5)},when:{actor:'torrance-roundabout-car',at:p(-330.7,-401.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'torrance-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-353.1,-397.7)},when:{actor:'torrance-roundabout-car',at:p(-330.7,-401.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -132,8 +132,8 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-134,z:-4,radius:15},{x:-100,z:-10,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-89.9,-10.7)},frame:{yaw:0,pitch:22},state:'On Crosshill Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-117.5,-6.3)},when:{actor:'cole-road-roundabout-car',at:p(-134.6,-24.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-117.5,-6.3)},when:{actor:'cole-road-roundabout-car',at:p(-135.2,8.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-117.2,-4.9)},when:{actor:'cole-road-roundabout-car',at:p(-134.6,-24.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-117.2,-4.9)},when:{actor:'cole-road-roundabout-car',at:p(-135.2,8.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -426,7 +426,7 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       endAt:p(-579.5,12.2),
       quiet:[{x:-598,z:44,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-621.9,88.1)},when:{actor:'kirkintilloch-pedestrian',at:p(-599.0,43.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-617.1,79.4)},when:{actor:'kirkintilloch-pedestrian',at:p(-599.0,43.6)},frame:{yaw:0,pitch:28},
           state:'On Kirkintilloch Road.'},
         held:{pause:{kind:'stop',at:p(-605.3,58.5)},when:{actor:'kirkintilloch-pedestrian',at:p(-592.9,47.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -476,8 +476,8 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-341,z:-411,radius:18},{x:-356,z:-381,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-360.0,-371.6)},frame:{yaw:0,pitch:22},state:'On Kirkintilloch Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-355.6,-398.5)},when:{actor:'torrance-roundabout-car',at:p(-330.7,-401.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-355.6,-398.5)},when:{actor:'torrance-roundabout-car',at:p(-356.8,-421.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-353.1,-397.7)},when:{actor:'torrance-roundabout-car',at:p(-330.7,-401.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-353.1,-397.7)},when:{actor:'torrance-roundabout-car',at:p(-356.8,-421.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

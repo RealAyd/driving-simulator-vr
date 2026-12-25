@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Armstrong Road. They are red.'}},
   'armstrong-lights-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(294.3,226.8)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Loose Road. They are red.'}},
-  'armstrong-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(206.3,291.3)},when:{actor:'armstrong-zebra-pedestrian',at:p(160.1,313.7)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
+  'armstrong-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(200.9,293.1)},when:{actor:'armstrong-zebra-pedestrian',at:p(159,308.9)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Armstrong Road, the crossing just ahead.'}}
 };
 
@@ -343,7 +343,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(132.1,-277.8),
       quiet:[{x:120,z:-276,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(83.4,-267.2)},when:{actor:'tovil-pedestrian',at:p(120.6,-271.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(83.4,-267.2)},when:{actor:'tovil-pedestrian',at:p(120.1,-277)},frame:{yaw:0,pitch:28},
           state:'On Old Tovil Road.'},
         held:{pause:{kind:'stop',at:p(104.3,-273.9)},when:{actor:'tovil-pedestrian',at:p(120.0,-278.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

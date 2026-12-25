@@ -30,15 +30,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-560.6,600.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Old Station Road. They are red.'}},
-  'priory-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-372.1,199.2)},lights:'red',when:{actor:'priory-crossing-pedestrian',at:p(-345.8,159.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'priory-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-364.8,189.7)},lights:'red',when:{actor:'priory-crossing-pedestrian',at:p(-343.5,161.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Priory Street, the crossing just ahead.'}},
-  'tanerdy-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(402.7,-565.6)},when:{actor:'tanerdy-roundabout-car',at:p(414.3,-556.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'tanerdy-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(402.7,-567.5)},when:{actor:'tanerdy-roundabout-car',at:p(414.3,-556.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'hafod-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(608.5,-875.8)},when:{actor:'hafod-emerge-car',at:p(609.1,-843.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Hafod Cwnin, at the edge of Bronwydd Road.'}},
   'bronwydd-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(426.8,-583.8)},when:{actor:'bronwydd-roundabout-car',at:p(408.8,-567.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'spilman-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-562.5,431.5)},lights:'red',when:{actor:'spilman-crossing-pedestrian',at:p(-584.2,471.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'spilman-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-568.8,441.7)},lights:'red',when:{actor:'spilman-crossing-pedestrian',at:p(-586.1,470.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Spilman Street, the crossing just ahead.'}}
 };
 
@@ -303,8 +303,8 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:422,z:-565,radius:13},{x:385,z:-565,radius:14},{x:523,z:-682,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(375.0,-562.8)},frame:{yaw:0,pitch:22},state:'On Tanerdy, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(402.7,-565.6)},when:{actor:'tanerdy-roundabout-car',at:p(414.3,-556.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(402.7,-565.6)},when:{actor:'tanerdy-roundabout-car',at:p(427.1,-592.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(402.7,-567.5)},when:{actor:'tanerdy-roundabout-car',at:p(414.3,-556.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(402.7,-567.5)},when:{actor:'tanerdy-roundabout-car',at:p(427.1,-592.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
