@@ -1,6 +1,6 @@
 import {headingFromDirection,type Block,type Location,type Road,type Vec2} from '../contracts';
 import {pavementWidthAt,roadHalfWidth,sampleRoad} from './roadGeometry';
-import {JOINED,MEET,along,cutRoad,ends,gap,near,roadLength} from './roadParts';
+import {JOINED,MEET,along,cutRoad,ends,gap,heading,near,nearestOn,roadLength} from './roadParts';
 import {insidePolygon} from './roadGeometry';
 import {nearBuildings} from './townscape';
 
@@ -16,8 +16,11 @@ import {nearBuildings} from './townscape';
 export const BRIDGE={clear:5.2,top:6.1,parapet:1.1,ramp:60,slope:1.6} as const;
 /** Two crossings with less than this between them are one bridge (metres: both sides of a dual carriageway). */
 const ONE_BRIDGE=30;
-/** A ramp shorter than this is not worth drawing: the deck ends in a wall. */
-const SHORTEST_RAMP=12;
+/** A ramp shorter than this is not worth drawing: the deck ends in a wall. (A steep bank a few metres long still looks like
+ * the end of a bridge; none at all, as at Chichester's A27, a deck with one end in the air.) */
+const SHORTEST_RAMP=7;
+/** A ramp is down this far short of a junction (metres from where the roads meet). */
+const CLEAR_OF_JOINT=6.5;
 const CONCRETE='#b9b7b0';
 
 /** Going away from the bridge: the road's edges, the foot of the bank beside each, and the height. */
@@ -84,6 +87,13 @@ type Box=[number,number,number,number];
 const box=(r:Road):Box=>{const xs=r.centreline.map(p=>p.x),zs=r.centreline.map(p=>p.z);return [Math.min(...xs),Math.max(...xs),Math.min(...zs),Math.max(...zs)]};
 const meet=(a:Box,b:Box)=>a[0]<=b[1]&&a[1]>=b[0]&&a[2]<=b[3]&&a[3]>=b[2];
 
+/** Whether a road ends alongside another, going its way (the other carriageway, or a slip road, cut or split at the same
+ * place), not at it. */
+function beside(o:Road,e:Vec2,r:Road):boolean{
+  const at=nearestOn(r.centreline,e),d=heading(o,gap(ends(o)[0],e)<gap(ends(o)[1],e)?0:roadLength(o));
+  return !near(r,e,roadHalfWidth(r))&&Math.abs(d.x*at.dir.x+d.z*at.dir.z)>.9;
+}
+
 /** A road and those that carry it on either side while it goes on alone, as one line; `joints`, where others meet it. */
 interface Chain{line:Vec2[];total:number;parts:Array<{road:Road;from:number;length:number;forward:boolean}>;joints:number[]}
 function chainOf(location:Location,road:Road,fixed:(r:Road)=>boolean):Chain{
@@ -91,7 +101,7 @@ function chainOf(location:Location,road:Road,fixed:(r:Road)=>boolean):Chain{
   for(const side of [0,1])for(let length=0;;){
     const last=side?list.at(-1)!:list[0]!,p=ends(last.road)[(side===1)===last.forward?1:0];
     const others=roads.filter(r=>!list.some(m=>m.road===r)),next=others.filter(r=>ends(r).some(e=>gap(e,p)<MEET));
-    met[side]=next.length>0||others.some(r=>r.level===last.road.level&&near(r,p,JOINED));
+    met[side]=next.length>0||others.some(r=>r.level===last.road.level&&near(r,p,JOINED)&&!beside(last.road,p,r));
     if(next.length!==1||fixed(next[0]!)||length>BRIDGE.ramp*2)break;
     const start=gap(ends(next[0]!)[0],p)<MEET,forward=side?start:!start;
     list[side?'push':'unshift']({road:next[0]!,forward});
@@ -103,7 +113,7 @@ function chainOf(location:Location,road:Road,fixed:(r:Road)=>boolean):Chain{
   for(const m of parts)for(const o of roads){
     if(parts.some(q=>q.road===o))continue;
     const on=(s:number)=>m.from+(m.forward?s:m.length-s);
-    if(o.level===m.road.level)joints.push(...ends(o).filter(e=>near(m.road,e,JOINED)).map(e=>on(sampleRoad(m.road,e.x,e.z).along)));
+    if(o.level===m.road.level)joints.push(...ends(o).filter(e=>near(m.road,e,JOINED)&&!beside(o,e,m.road)).map(e=>on(sampleRoad(m.road,e.x,e.z).along)));
     else if(!m.road.passes){const x=crossingOf(m.road,o);if(x)joints.push(on(x.alongA))}
   }
   return {line:parts.flatMap((m,i)=>{const c=m.forward?m.road.centreline:[...m.road.centreline].reverse();return i?c.slice(1):c}),total:from,parts,joints};
@@ -159,7 +169,7 @@ export function layBridges(location:Location,fixed:(r:Road)=>boolean):{dead:Arra
       if(on)cuts.push([on.s,a.s]);
       for(const [e,out] of [[a,-1],[b,1]] as const){
         if(out<0?on:level)continue;
-        const limit=out<0?Math.max(0,...chain.joints.filter(j=>j<e.s).map(j=>j+8)):Math.min(total,...chain.joints.filter(j=>j>e.s).map(j=>j-8));
+        const limit=out<0?Math.max(0,...chain.joints.filter(j=>j<e.s).map(j=>j+CLEAR_OF_JOINT)):Math.min(total,...chain.joints.filter(j=>j>e.s).map(j=>j-CLEAR_OF_JOINT));
         const length=Math.min(BRIDGE.ramp,Math.max(0,(limit-e.s)*out)),far=e.s+out*(length<SHORTEST_RAMP?0:length);
         cuts.push(out<0?[far,e.s+first.clear]:[e.s-last.clear,far]);
         if(length<SHORTEST_RAMP)continue;
