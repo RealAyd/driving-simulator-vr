@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,DALARUAN_PEDESTRIAN,ESPLANADE_RIGHT_CAR,HIGH_LEFT_CAR,MILLKNOWE_LEFT_CAR,MILLKNOWE_PEDESTRIAN,QUAY_ROUNDABOUT_CAR} from './campbeltownRoute1Paths';
 
 /**
- * Campbeltown, Esplanade and Millknowe Road: eight challenges on a loop from the test centre by the harbour: pulling up and moving off on Kilkerran Road, right on to the Esplanade across oncoming traffic, left on to High Street, a pedestrian stepping out on Dalaruan Street, left on to Millknowe Road, another pedestrian, and the second exit at the Old Quay Head roundabout. Chosen from the map and the published evidence (content/packs/campbeltown/ROUTES.md). Scene campbeltown-route-1
+ * Campbeltown, Esplanade and Millknowe Road: eight challenges on a loop from the test centre by the harbour: pulling up and moving off on Kilkerran Road, right on to the Esplanade across oncoming traffic, left on to High Street, a pedestrian stepping out on Dalaruan Street, left on to Millknowe Road, another pedestrian, and right at the Old Quay Head roundabout. Chosen from the map and the published evidence (content/packs/campbeltown/ROUTES.md). Scene campbeltown-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Prince\'s Street, at the edge of High Street.'}},
   'millknowe-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-425.5,-618.7)},when:{actor:'millknowe-left-car',at:p(-436.6,-647.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Dalaruan Street, at the edge of Millknowe Road.'}},
-  'quay-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(86.0,100.4)},when:{actor:'quay-roundabout-car',at:p(64.5,109.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'quay-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(85.8,99.4)},when:{actor:'quay-roundabout-car',at:p(64.5,109.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -170,7 +170,7 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Kinloch Road, right into Esplanade',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(73.0,98.4),
+      instructAt:p(65.1,79.6),
       starts:[{actor:'esplanade-right-car',at:p(73.0,98.4),delay:0}],
       endAt:p(37.3,12.4),
       quiet:[{x:29,z:45,radius:14},{x:6,z:14,radius:22},{x:73,z:98,radius:16}],
@@ -231,7 +231,7 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Emerging, left turn',
       where:'The end of Prince\'s Street, left on to High Street',
-      instruction:'At the end of the road, turn left, please.',
+      instruction:'At the crossroads, turn left, please.',
       instructAt:p(107.2,-284.9),
       starts:[{actor:'high-left-car',at:p(107.2,-284.9),delay:0}],
       endAt:p(87.2,-403.7),
@@ -374,15 +374,15 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Millknowe Road from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Tarbert Road from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Millknowe Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The blue car coming along Tarbert Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Millknowe Road from the right was close.'
+          explain:'Give way: the blue car coming along Tarbert Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -452,8 +452,9 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'quay-roundabout',
-      title:'Roundabout, ahead (third exit)',
-      where:'Kinloch Road at the Old Quay Head roundabout, ahead on to Main Street',
+      turn:'right',
+      title:'Roundabout, turn right (third exit)',
+      where:'Kinloch Road at the Old Quay Head roundabout, right on to Main Street',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(26.2,36.4),
       starts:[{actor:'quay-roundabout-car',at:p(26.2,36.4),delay:0}],
@@ -461,26 +462,23 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:68,z:124,radius:29},{x:75,z:86,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(66.9,80.4)},frame:{yaw:0,pitch:22},state:'On Kinloch Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(86.0,100.4)},when:{actor:'quay-roundabout-car',at:p(64.5,109.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(86.0,100.4)},when:{actor:'quay-roundabout-car',at:p(89.4,122.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(85.8,99.4)},when:{actor:'quay-roundabout-car',at:p(64.5,109.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(85.8,99.4)},when:{actor:'quay-roundabout-car',at:p(89.4,122.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are taking the third exit.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

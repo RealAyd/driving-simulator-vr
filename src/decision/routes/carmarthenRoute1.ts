@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {BRONWYDD_ROUNDABOUT_CAR,CYCLIST,HAFOD_EMERGE_CAR,PRIORY_CROSSING_PEDESTRIAN,SPILMAN_CROSSING_PEDESTRIAN,TANERDY_ROUNDABOUT_CAR} from './carmarthenRoute1Paths';
 
 /**
- * Carmarthen, Priory Street and Bronwydd Road: eight challenges on a loop from the test centre on Old Station Road: left at the lights on to Carmarthen Bridge, a signal crossing on Priory Street, pulling up and moving off on Abbey Mead, left at the Abergwili Road roundabout, right on to Bronwydd Road, back through the roundabout, and a signal crossing on Spilman Street. Chosen from the map and the published evidence (content/packs/carmarthen/ROUTES.md). Scene carmarthen-route-1
+ * Carmarthen, Priory Street and Bronwydd Road: eight challenges on a loop from the test centre on Old Station Road: left at the lights on to Carmarthen Bridge, a signal crossing on Priory Street, pulling up and moving off on Abbey Mead, left at the Abergwili Road roundabout, right on to Bronwydd Road, right at the roundabout, and a signal crossing on Spilman Street. Chosen from the map and the published evidence (content/packs/carmarthen/ROUTES.md). Scene carmarthen-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-561.4,598.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'station-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-560.6,600.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Old Station Road. They are red.'}},
-  'priory-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-372.1,199.2)},lights:'red',when:{actor:'priory-crossing-pedestrian',at:p(-346.6,159.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'priory-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-372.1,199.2)},lights:'red',when:{actor:'priory-crossing-pedestrian',at:p(-345.8,159.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Priory Street, the crossing just ahead.'}},
   'tanerdy-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(402.7,-565.6)},when:{actor:'tanerdy-roundabout-car',at:p(414.3,-556.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Hafod Cwnin, at the edge of Bronwydd Road.'}},
   'bronwydd-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(426.8,-583.8)},when:{actor:'bronwydd-roundabout-car',at:p(408.8,-567.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'spilman-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-562.5,431.5)},lights:'red',when:{actor:'spilman-crossing-pedestrian',at:p(-582.9,472.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'spilman-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-562.5,431.5)},lights:'red',when:{actor:'spilman-crossing-pedestrian',at:p(-584.2,471.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Spilman Street, the crossing just ahead.'}}
 };
 
@@ -47,9 +47,9 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Carmarthen: Priory Street and Bronwydd Road',
   scene:'carmarthen-route-1',
   briefing:'Carmarthen: Priory Street and Bronwydd Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-445,z:520,headingDeg:225},
+  start:{x:-446.3,z:518.7,headingDeg:225},
   through:pts([[-489,554],[-598,666],[-581,757],[-489,821],[-483,830],[-581,756],[-598,666],[-593,566],[-557,420],[-441,317],[-327,144],[-102,-73],[106,-243],[263,-478],[480,-626],[505,-700],[532,-820],[608,-831],[522,-659],[263,-478],[106,-243],[-102,-73],[-327,144],[-441,317],[-557,420],[-594,562],[-438,511]]),
-  shifts:[{from:p(395.4,-565.6),to:p(402.4,-565.6),left:1.1},{from:p(599.4,-798.9),to:p(597.5,-791.2),left:1},{from:p(427.2,-586.8),to:p(426.7,-580.9),left:0.5},{from:p(100.7,-240.5),to:p(117.2,-259.3),left:0.5}],
+  shifts:[{from:p(395.4,-565.6),to:p(402.4,-565.6),left:1.1},{from:p(599.4,-798.9),to:p(597.5,-791.2),left:1},{from:p(427.2,-586.8),to:p(426.7,-580.9),left:0.5},{from:p(100.7,-240.5),to:p(117.2,-259.3),left:0.5},{from:p(408.2,-559.4),to:p(404.9,-563.2),left:-0.4}],
   actors:[
     {id:'priory-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(PRIORY_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -71,9 +71,9 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-604.2,638.9),
       quiet:[{x:-611,z:616,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-561.4,598.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Old Station Road.'},
-        line:{pause:{kind:'stop',at:p(-579.7,609.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-579.7,609.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-560.6,600.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Old Station Road.'},
+        line:{pause:{kind:'stop',at:p(-578.7,610.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-578.7,610.7)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -419,8 +419,9 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'bronwydd-roundabout',
-      title:'Roundabout, ahead (second exit)',
-      where:'Bronwydd Road at the Abergwili Road roundabout, ahead on to Tanerdy',
+      turn:'right',
+      title:'Roundabout, turn right (second exit)',
+      where:'Bronwydd Road at the Abergwili Road roundabout, right on to Tanerdy',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(483.6,-626.5),
       starts:[{actor:'bronwydd-roundabout-car',at:p(483.6,-626.5),delay:0}],
@@ -435,20 +436,17 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are taking the second exit.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

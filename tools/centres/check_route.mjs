@@ -63,8 +63,8 @@ function onPath(cum,path,p,from=0,to=Infinity){
   for(let i=1;i<path.length;i++){if(cum[i]<from||cum[i-1]>to)continue;const a=path[i-1],b=path[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1e-9;
     const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l))),d=Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z);
     const o={d,s:cum[i-1]+t*l,across:((p.x-a.x)*-dz+(p.z-a.z)*dx)/l,dir:{x:dx/l,z:dz/l}};
-    // (The first pass within 12 m, not the nearest: a loop passes its start twice.)
-    if(first===null&&d<12)first=o;
+    // (The first pass within 12 m, not the nearest: a loop passes its start twice. The nearest point of that pass.)
+    if(first===null?d<12:d<first.d&&cum[i-1]<first.s+15)first=o;
     if(!best||d<best.d)best=o}
   return first&&first.d<=best.d+6?first:best;
 }
@@ -78,20 +78,18 @@ function onPath(cum,path,p,from=0,to=Infinity){
  * - A challenge's `lights` point is near enough a stop line for the simulator to hold those lights for the car.
  */
 function reviewChecks(route,place,path,typesOf){
+  const placed=placeRoutePoints(route,path);
   const out=[],cum=[0];
   for(let i=1;i<path.length;i++)cum.push(cum[i-1]+dist(path[i-1],path[i]));
   // (A one-way road's last point is where its traffic comes out: nobody can turn in there.)
   const ends=place.roads.flatMap(rd=>[[rd.centreline[0],rd.centreline[1]],...(rd.oneway?[]:[[rd.centreline.at(-1),rd.centreline.at(-2)]])]
     .filter(([e,n])=>n&&place.roads.some(o=>o!==rd&&o.name!==rd.name&&o.centreline.some((q,i)=>i>0&&segDist(e,o.centreline[i-1],q)<3)))
     .map(([e,n])=>({road:rd,e,n})));
-  // The car's way on from where it waits, to the challenge's end (at least 35 m, as src/decision/passing.ts looks).
-  const wayOn=(at,end)=>{const s=placed.get(at),to=Math.max(s+35,placed.get(end));return path.filter((q,i)=>cum[i]>=s&&cum[i]<=to)};
   const stopLines=route.challenges.some(c=>c.lights)?new TrafficSignals(place).stops.map(q=>q.lane):[];
-  let sAt=0;
   for(const c of route.challenges){
     if(c.lights&&!stopLines.some(q=>dist(q,c.lights)<HOLD_WITHIN))out.push(`${c.id}: no stop line within ${HOLD_WITHIN} m of its lights point, so the lights are not held for the car`);
-    // (Each challenge from where the last one was: a route can pass a place twice.)
-    const i0=onPath(cum,path,c.instructAt,Math.max(0,sAt-50)),iE=onPath(cum,path,c.endAt,i0.s);sAt=i0.s;
+    // (Where the app has them on the way: a loop comes by the same place twice.)
+    const i0={s:placed.get(c.instructAt)},iE={s:placed.get(c.endAt)};
     const m=/next (?:road|turning|street) on the (left|right)/i.exec(c.instruction??'');
     if(m){
       const side=m[1].toLowerCase(),here=roadAt(place.roads,c.instructAt),hereName=here?.name??here?.id;

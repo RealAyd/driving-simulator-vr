@@ -1,7 +1,7 @@
 import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
 import {inTheWay} from './routeWays';
 import type {StreetLayout} from './streetscape';
-import {nearBuildings,type BusStop} from './townscape';
+import {CLEARED,nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
@@ -338,8 +338,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // ---- Businesses (map data only): each named shop's fascia in its chain's or its trade's colours, a name board
   // on the road side of a store set back behind its car park (and of a named church or school), a chemist's green
   // cross and a pub's hanging sign. ----
+  const byId=new Map(location.buildings.map(b=>[b.id,b]));
   for(const t of layout?.town?.buildings??[]){
-    const b=location.buildings.find(x=>x.id===t.id);
+    const b=byId.get(t.id);
     const name=b?.name;
     if(!b||!name)continue;
     const trade=b.business??(b.use==='shop'?tradeFromName(name)??'shop':null);
@@ -418,8 +419,10 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
           twoSided:false,round:false,posts:[],placement:'petrol station canopy fascia'});
       }
       // The price board by the road, end on to the traffic.
-      const totem={x:c.x+toRoad.x*(W/2+2)+axis.x*(L/2),z:c.z+toRoad.z*(W/2+2)+axis.z*(L/2)};
-      if(surfaceAt(location,totem.x,totem.z)?.kind!=='carriageway'){
+      // (All of it off the road, with half a metre to spare: nearer the canopy where the road is close.)
+      const totem=[2,1.5,1,.5].map(out=>({x:c.x+toRoad.x*(W/2+out)+axis.x*(L/2),z:c.z+toRoad.z*(W/2+out)+axis.z*(L/2)}))
+        .find(p=>[-1.2,0,1.2].every(u=>[-1,0,1].every(v=>surfaceAt(location,p.x+toRoad.x*u+axis.x*v,p.z+toRoad.z*u+axis.z*v)?.kind!=='carriageway')));
+      if(totem){
         plan.panels.push({id:`fuel-${i}-totem`,face:{kind:'name-board',text:style.text,background:style.background,colour:style.colour,weight:style.weight},
           x:totem.x,y:height(totem)+3.2,z:totem.z,normal:axis,width:1.4,height:1.2,twoSided:true,round:false,
           posts:[post({x:totem.x-toRoad.x*.4,z:totem.z-toRoad.z*.4},2.6,.07),post({x:totem.x+toRoad.x*.4,z:totem.z+toRoad.z*.4},2.6,.07)],
@@ -430,7 +433,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     }
   }
   // (None in the way of a route's own people and cars.)
-  const inWay=inTheWay(location),gone=plan.panels.filter(p=>p.posts.some(q=>inWay(q,.35,1.15))).flatMap(p=>p.posts);
+  // (Nor where it would stand in the way of the learner's or a road user's line: kerbClear.)
+  const inWay=inTheWay(location),cleared=(p:Vec2)=>!!location.kerbClear?.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<CLEARED);
+  const gone=plan.panels.filter(p=>p.posts.some(q=>inWay(q,.35,1.15)||cleared(q))).flatMap(p=>p.posts);
   if(gone.length){
     plan.panels=plan.panels.filter(p=>!p.posts.some(q=>gone.includes(q)));
     plan.colliders=plan.colliders.filter(c=>!gone.some(q=>q.x===c.position.x&&q.z===c.position.z));

@@ -62,14 +62,14 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": -149.5,
-    "z": -353.3
+    "x": -159,
+    "z": -335.8
    },
    "to": {
-    "x": -159.7,
-    "z": -330.8
+    "x": -162.3,
+    "z": -311
    },
-   "left": 0.8
+   "left": 0.5
   }
  ],
  "actors": [
@@ -121,8 +121,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -21.1,
-       "z": 41
+       "x": -21,
+       "z": 44.6
       }
      },
      "when": {
@@ -143,8 +143,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -21.1,
-       "z": 41
+       "x": -21,
+       "z": 44.6
       }
      },
      "when": {
@@ -436,8 +436,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 261,
-       "z": -76.7
+       "x": 256.3,
+       "z": -78.2
       }
      },
      "when": {
@@ -458,8 +458,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 261,
-       "z": -76.7
+       "x": 256.3,
+       "z": -78.2
       }
      },
      "when": {
@@ -978,28 +978,28 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
    "where": "Priory Crescent, on the straight",
    "instruction": "Pull up on the left at a convenient place, please.",
    "instructAt": {
-    "x": -88.9,
-    "z": -388.6
+    "x": -125.6,
+    "z": -379.1
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": -88.9,
-      "z": -388.6
+      "x": -125.6,
+      "z": -379.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -159.7,
-    "z": -330.8
+    "x": -162.3,
+    "z": -311
    },
    "selfCancel": false,
    "quiet": [
     {
-     "x": -160,
-     "z": -331,
+     "x": -162,
+     "z": -311,
      "radius": 30
     }
    ],
@@ -1008,8 +1008,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -149.5,
-       "z": -353.3
+       "x": -159,
+       "z": -335.8
       }
      },
      "frame": {
@@ -1022,8 +1022,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -159.7,
-       "z": -330.8
+       "x": -162.3,
+       "z": -311
       }
      },
      "frame": {
@@ -1251,27 +1251,27 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
    "where": "Priory Crescent, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": -159.7,
-    "z": -330.8
+    "x": -162.3,
+    "z": -311
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": -88.9,
-      "z": -388.6
+      "x": -125.6,
+      "z": -379.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -165.3,
-    "z": -296.5
+    "x": -164.3,
+    "z": -276.1
    },
    "quiet": [
     {
-     "x": -160,
-     "z": -331,
+     "x": -162,
+     "z": -311,
      "radius": 34
     }
    ],
@@ -1280,15 +1280,15 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -159.7,
-       "z": -330.8
+       "x": -162.3,
+       "z": -311
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": -152.4,
-       "z": -350.6
+       "x": -160.8,
+       "z": -331.9
       }
      },
      "frame": {
@@ -1301,15 +1301,15 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -159.7,
-       "z": -330.8
+       "x": -162.3,
+       "z": -311
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": -165.4,
-       "z": -293.5
+       "x": -164.3,
+       "z": -276.3
       }
      },
      "frame": {

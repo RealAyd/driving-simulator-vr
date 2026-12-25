@@ -20,7 +20,7 @@ Along Church Street, left up Church Road, right along Carn Thomas and Telegraph 
 | 1 | Emerging right: Church Road on to Carn Thomas | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 2 | Pull up on Telegraph Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 4 | Emerging right: Pump Road on to Parting Carn Lane | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 4 | Right turn across oncoming traffic: Pump Road into Parting Carn Lane | A grey car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 5 | Right turn across oncoming traffic: Parting Carn Lane into Old Town Lane | A blue car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 6 | Pedestrian stepping out: Old Town Lane | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 7 | Pedestrian stepping out: Church Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
@@ -41,3 +41,7 @@ Along Church Street, left up Church Road, right along Carn Thomas and Telegraph 
 **7 of 7 of the drive test's checks** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead, and every challenge alone), run after the last change. **No button: weak evidence: owner's decision.** 0% of the drive is on traced roads, under the 50% bar.
 
 New examiner sentences without a voice clip: none.
+
+### After the review, 25 December 2026
+
+Parting Carn Lane is the road that gives way at Pump Road (Telegraph Road carries straight on), so challenge 4 is a right turn across a car coming towards.

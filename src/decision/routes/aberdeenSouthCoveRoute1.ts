@@ -325,9 +325,9 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       turn:'right',
       title:'Emerging, right turn',
       where:'Charlestown Circle, right at its end on to Charleston Road',
-      instruction:'Follow the road round, and at the end turn right, please.',
+      instruction:'At the end of the road, turn right, then at the end of the road, turn right again, please.',
       // (Given as the car goes round Charlestown Circle, so the way in and out is kept clear of other traffic from there.)
-      instructAt:p(268,-328.1),
+      instructAt:p(333.2,-299.3),
       // (Set going as the car comes round Charlestown Circle, so it is there whatever held the car up on the way.)
       starts:[{actor:'charleston-car',at:p(351.8,-352),delay:4.5}],
       endAt:p(397.4,-364.6),

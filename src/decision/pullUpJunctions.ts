@@ -4,6 +4,7 @@ export const PLACE_ACTIONS:readonly string[]=['stop-at-junction','stop-past-junc
 /** Pull-ups that pass a side road on the left on the way to the stop (route/challenge): only there is the choice of
  * stopping past it or at it asked. Written by tools/centres/pull_up_junctions.mjs. */
 export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
+  'alness-1/perrins-pull-up',
   'alnwick-1/bondgate-without-pull-up',
   'ayr-1/heathfield-pull-up',
   'ballachulish-1/laroch-pull-up',
@@ -25,9 +26,9 @@ export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
   'montrose-1/wharf-pull-up',
   'northwich-1/winnington-pull-up',
   'peterhead-1/meethill-pull-up',
-  'preston-1/larches-pull-up',
   'sale-1/derbyshire-pull-up',
   'sidcup-london-1/ellenborough-pull-up',
+  'stafford-2/mahogany-pull-up',
   'tolworth-london-3/king-charles-pull-up',
   'upton-1/leeswood-pull-up',
   'warwick-wedgenock-house-1/cape-pull-up'

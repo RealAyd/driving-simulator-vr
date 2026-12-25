@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Divinity Drive, at the edge of Carn Road.'}},
   'carn-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-257.0,-209.1)},when:{actor:'carn-roundabout-car',at:p(-272.3,-228.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'divinity-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(253.5,-364.8)},when:{actor:'divinity-turn-car',at:p(283.6,-402.7)},frame:{yaw:-10,pitch:40,shift:-4},
+  'divinity-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(257.8,-371.6)},when:{actor:'divinity-turn-car',at:p(283.6,-402.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Divinity Drive.'}}
 };
 
@@ -265,9 +265,9 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'carn-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (fourth exit)',
+      title:'Roundabout, turn right (third exit)',
       where:'Carn Road at the Carn Roundabout, right on to Carn Road',
-      instruction:'At the roundabout, take the fourth exit, please.',
+      instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-194.5,-233.0),
       starts:[{actor:'carn-roundabout-car',at:p(-194.5,-233.0),delay:0}],
       endAt:p(-248.2,-226.6),
@@ -285,7 +285,7 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the fourth exit.'}},
+              message:'Signal right on the approach: you are taking the third exit.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
@@ -444,9 +444,9 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:254,z:-365,radius:14},{x:284,z:-403,radius:22},{x:217,z:-317,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(239.3,-345.4)},frame:{yaw:0,pitch:20},state:'On Carn Road.'},
-        centre:{pause:{kind:'stop',at:p(253.5,-364.8)},when:{actor:'divinity-turn-car',at:p(283.6,-402.7)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(257.8,-371.6)},when:{actor:'divinity-turn-car',at:p(283.6,-402.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Divinity Drive.'},
-        clear:{pause:{kind:'stop',at:p(253.5,-364.8)},when:{actor:'divinity-turn-car',at:p(243.9,-346.0)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(257.8,-371.6)},when:{actor:'divinity-turn-car',at:p(243.9,-346.0)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

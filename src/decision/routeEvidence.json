@@ -3142,12 +3142,11 @@
  },
  "monmouth-1": {
   "share": 0.54,
-  "known": 5,
+  "known": 4,
   "challenges": [
    "dixton-right",
    "dixton-move-off",
    "dixton-roundabout",
-   "dixton-mini",
    "monnow-crossing"
   ]
  },
@@ -3361,12 +3360,11 @@
  },
  "forfar-1": {
   "share": 0.73,
-  "known": 5,
+  "known": 4,
   "challenges": [
    "new-road-lights",
    "glamis-right",
    "castle-mini",
-   "high-crossing",
    "east-port-lights"
   ]
  },

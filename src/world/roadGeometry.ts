@@ -1,4 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {atCorner} from './kerbCorners';
 
 export interface RoadSample{
   roadId:string;
@@ -135,6 +136,19 @@ export function roadsNear(roads:readonly Road[],x:number,z:number):readonly Road
   return g.cells.get(`${Math.floor(x/GRID)},${Math.floor(z/GRID)}`)??[];
 }
 
+const minis=new WeakMap<object,{width:number;height:number}|null>();
+/** The pavement round a mini-roundabout: as wide as the narrowest of its roads' (null where one has none), and its height. */
+export function roundMini(location:Location,junction:Location['junctions'][number]):{width:number;height:number}|null{
+  let known=minis.get(junction);
+  if(known===undefined){
+    const roads=location.roads.filter(r=>junction.entries.includes(r.id)||[r.centreline[0]!,r.centreline.at(-1)!].some(e=>Math.hypot(e.x-junction.position.x,e.z-junction.position.z)<junction.radius));
+    const width=Math.min(3,...roads.map(r=>r.pavementWidth));
+    known=roads.length&&width>0?{width,height:roads[0]!.surfaceHeight+roads[0]!.kerbHeight}:null;
+    minis.set(junction,known);
+  }
+  return known;
+}
+
 /**
  * Surface height comes only from authored road data, never from scene
  * meshes, so the vehicle cannot snap onto roofs or decorative objects.
@@ -154,6 +168,16 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
     if(offset<=half+width&&!result&&(offset<=half+road.pavementWidth||!onOtherCarriageway(location,x,z,road.id,.4)))
       result={height:road.surfaceHeight+road.kerbHeight,kind:'pavement',roadId:road.id};
   }
+  // Beside the roads: round a corner's curve.
+  const corner=atCorner(location,x,z);
+  if(corner?.kind==='carriageway')return {height:corner.road.surfaceHeight,kind:'carriageway',roadId:corner.road.id};
+  if(corner&&!result)return {height:corner.road.surfaceHeight+corner.road.kerbHeight,kind:'pavement',roadId:corner.road.id};
+  // The pavement round a mini-roundabout, from one road's to the next.
+  if(!result)for(const junction of location.junctions)
+    if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+3){
+      const round=roundMini(location,junction);
+      if(round&&Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+round.width)return {height:round.height,kind:'pavement',roadId:junction.id};
+    }
   return result;
 }
 
@@ -162,6 +186,30 @@ export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoa
   for(const junction of location.junctions)
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+margin)return true;
   return (margin<=2?roadsNear(location.roads,x,z):location.roads).some(road=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin);
+}
+
+/**
+ * Where traffic comes in at a mini-roundabout: the point of each road leading to it that is on its edge, and the direction driven
+ * there. A road may be drawn towards the roundabout or away from it, and one that leaves and comes back has two ways in. None for
+ * a road too short to reach the edge (between two roundabouts a few metres apart).
+ */
+export function waysIn(location:Location,junction:Location['junctions'][number]):Array<{road:Road;x:number;z:number;direction:Vec2}>{
+  const c=junction.position,out=(p:Vec2)=>Math.hypot(p.x-c.x,p.z-c.z);
+  return junction.entries.flatMap(id=>{
+    const road=location.roads.find(r=>r.id===id);
+    if(!road)return [];
+    const length=road.centreline.reduce((s,p,i,l)=>i?s+Math.hypot(p.x-l[i-1]!.x,p.z-l[i-1]!.z):0,0);
+    const from=(end:Vec2,back:(d:number)=>number,way:1|-1)=>{
+      if(out(end)>junction.radius+2)return [];
+      for(let d=0;d<=length;d+=.1){
+        const p=pointAtAlong(road,back(d)),direction={x:p.direction.x*way,z:p.direction.z*way};
+        // (Not the far end of a road a few metres long, driven away from the roundabout.)
+        if(out(p)>=junction.radius-.01)return (c.x-p.x)*direction.x+(c.z-p.z)*direction.z>0?[{road,x:p.x,z:p.z,direction}]:[];
+      }
+      return [];
+    };
+    return [...from(road.centreline.at(-1)!,d=>length-d,1),...(road.oneway?[]:from(road.centreline[0]!,d=>d,-1))];
+  });
 }
 
 /** The area of a polygon (square metres). */

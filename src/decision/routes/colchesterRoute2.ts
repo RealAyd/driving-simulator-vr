@@ -381,7 +381,7 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'Weir Lane, right on to Blackheath',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-475.1,1047.9),
+      instructAt:p(-436.8,1049.5),
       // (Set going as the car comes along Weir Lane, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'black-car',at:p(-496.09,1046.99),delay:0}],
       endAt:p(-590.96,1004.56),

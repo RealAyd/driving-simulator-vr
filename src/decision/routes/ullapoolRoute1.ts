@@ -32,8 +32,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'north-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(108.8,-501.2)},when:{actor:'north-right-car',at:p(132.3,-481.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Old Moss Road, at the edge of North Road.'}},
-  'shore-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(372.5,353.6)},when:{actor:'shore-right-car',at:p(347.2,372.2)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Mill Street, at the edge of Shore Street.'}},
+  'shore-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(372.5,353.6)},when:{actor:'shore-right-car',at:p(404.8,361.6)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into Shore Street.'}},
   'quay-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(86.5,479.4)},when:{actor:'quay-right-car',at:p(53.4,497.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Quay Street.'}},
   'castle-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-89.3,73.7)},when:{actor:'castle-right-car',at:p(-71.1,105.1)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -295,17 +295,17 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'shore-right',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Mill Street, right on to Shore Street',
-      instruction:'At the end of the road, turn right, please.',
-      instructAt:p(335.2,262.0),
+      title:'Right turn across oncoming traffic',
+      where:'Mill Street, right into Shore Street',
+      instruction:'Take the second road on the right, please.',
+      instructAt:p(338.8,270.2),
       starts:[{actor:'shore-right-car',at:p(335.2,262.0),delay:0}],
       endAt:p(332.8,381.3),
-      quiet:[{x:372,z:354,radius:18},{x:347,z:372,radius:14}],
+      quiet:[{x:372,z:354,radius:18},{x:405,z:362,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(365.1,337.2)},frame:{yaw:0,pitch:22},state:'On Mill Street, Shore Street ahead.'},
-        line:{pause:{kind:'stop',at:p(372.5,353.6)},when:{actor:'shore-right-car',at:p(347.2,372.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(372.5,353.6)},when:{actor:'shore-right-car',at:p(399.3,359.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(365.1,337.2)},frame:{yaw:0,pitch:22},state:'On Mill Street.'},
+        centre:{pause:{kind:'stop',at:p(372.5,353.6)},when:{actor:'shore-right-car',at:p(404.8,361.6)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Shore Street.'},
+        clear:{pause:{kind:'stop',at:p(372.5,353.6)},when:{actor:'shore-right-car',at:p(360.6,335.1)},frame:{yaw:40,pitch:32},state:'Still waiting to turn right.'}
       },
       stages:[
         {
@@ -315,44 +315,40 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Shore Street know where you are going.'}},
+              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'centre'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Shore Street from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Shore Street from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The blue car was coming along Garve Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Shore Street from the right was close.'
+          explain:'Wait: the blue car coming along Garve Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Shore Street',
+              message:'Look into Shore Street before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and Shore Street was clear: this was the time to go.'}}
+              message:'The blue car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by.'
+          explain:'Check Shore Street is clear, then turn: the blue car had gone by.'
         }
       ]
     },

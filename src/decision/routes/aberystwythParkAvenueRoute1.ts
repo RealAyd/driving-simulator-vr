@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Quebec Road, the crossing just ahead.'}},
   'northgate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-518.5,-629.8)},lights:'red',when:{actor:'northgate-crossing-pedestrian',at:p(-564.0,-628.9)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
     state:'On Northgate Street, the crossing just ahead.'}},
-  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:5,pitch:40,shift:-6},
+  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-526.5,-46.8)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:5,pitch:40,shift:-6},
     state:'Waiting to turn right into the test centre\'s road.'}}
 };
 
@@ -49,7 +49,7 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
   briefing:'Aberystwyth: Boulevard St Brieuc and Northgate Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-562,z:12,headingDeg:40},
   through:pts([[-419,37],[-150,224],[45,337],[282,479],[609,608],[709,461],[650,239],[335,-61],[83,-157],[-251,-489],[-405,-605],[-560,-635],[-584,-592],[-585,-509],[-700,-435],[-738,-288],[-658,-192],[-558,7]]),
-  shifts:[{from:p(382.1,600.5),to:p(383.5,602.0),left:0.9},{from:p(-584.3,-631.5),to:p(-588.7,-622.8),left:-0.9},{from:p(-620.9,-482.8),to:p(-626.1,-479.9),left:-0.75},{from:p(-788.1,-369.2),to:p(-790.3,-362.7),left:-0.5},{from:p(-679.9,-222.2),to:p(-675.0,-214.7),left:0.6},{from:p(563.0,627.6),to:p(585.4,616.4),left:0.5}],
+  shifts:[{from:p(382.1,600.5),to:p(383.5,602.0),left:0.9},{from:p(-584.3,-631.5),to:p(-588.7,-622.8),left:-0.9},{from:p(-620.9,-482.8),to:p(-626.1,-479.9),left:-0.75},{from:p(-788.1,-369.2),to:p(-790.3,-362.7),left:-0.5},{from:p(-679.9,-222.2),to:p(-675.0,-214.7),left:0.6},{from:p(563.0,627.6),to:p(585.4,616.4),left:0.5},{from:p(-614.7,-488.3),to:p(-628.7,-478.4),left:-0.4}],
   actors:[
     {id:'boulevard-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BOULEVARD_RIGHT_CAR)},
     {id:'parc-y-llyn-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PARC_Y_LLYN_ROUNDABOUT_CAR)},
@@ -495,12 +495,12 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       instructAt:p(-582.2,-106.2),
       starts:[{actor:'centre-right-car',at:p(-582.2,-106.2),delay:0}],
       endAt:p(-538.2,-17.6),
-      quiet:[{x:-544,z:-64,radius:14},{x:-500,z:-20,radius:22},{x:-582,z:-106,radius:16}],
+      quiet:[{x:-526,z:-47,radius:14},{x:-500,z:-20,radius:22},{x:-582,z:-106,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-560.9,-81.6)},frame:{yaw:0,pitch:20},state:'On Park Avenue.'},
-        centre:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-526.5,-46.8)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre\'s road.'},
-        clear:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-561.2,-77.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-526.5,-46.8)},when:{actor:'centre-right-car',at:p(-543.8,-59.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -524,13 +524,13 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The red car was coming along Park Avenue towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The red car was coming along Boulevard St Brieuc towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the red car coming along Park Avenue towards you has priority over you turning right.'
+          explain:'Wait: the red car coming along Boulevard St Brieuc towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

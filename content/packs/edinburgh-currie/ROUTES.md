@@ -42,7 +42,8 @@ stretch of Bryce Road from the roundabout, which the other ways round could not 
 `node tools/centres/check_route.mjs edinburgh-currie-1`: 2.4 km; **86%** on likely roads (Lanark Road West 818 m,
 Bryce Road 468 m, Riccarton Mains Road 432 m, Curriehill Road 345 m); 5 of 8 at known junctions (2 at Bryce Road and
 Lanark Road West; 3 and 8 at Lanark Road West and Riccarton Mains Road; 6 and 7 by the roundabout where Bryce Road and
-Riccarton Mains Road meet); spacing met; the review checks met. All rules met.
+Riccarton Mains Road meet); the review checks met. One rule not met: 7 and 8
+are 238 m apart, not 300. The pull-up on Riccarton Mains Road is asked for once the car is off the roundabout, not on it.
 
 ### Drive
 

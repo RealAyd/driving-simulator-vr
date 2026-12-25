@@ -17,7 +17,7 @@ Departure 53.14483, 0.32329; return 53.14496, 0.32327.
 |---|---|---|---|
 | 1 | Emerging left: Queens Road on to Wainfleet Road (53.14432, 0.32322) | A white car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Pedestrian crossing (lights): Wainfleet Road (53.14426, 0.33161) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 3 | Zebra crossing: Roman Bank (53.14455, 0.33627) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
+| 3 | Zebra crossing, left turn: Lincoln Road on to Roman Bank (53.14455, 0.33627) | A pedestrian on the crossing | Mirrors, signal left; wait; look both ways, go |
 | 4 | Traffic lights, left: Roman Bank on to Burgh Road (53.14936, 0.33952) | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 | 5 | Pull up on Burgh Road (53.15105, 0.33540) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 6 | Move off (53.15107, 0.33536) | The cyclist coming past | Mirror and blind spot, wait; again, go |

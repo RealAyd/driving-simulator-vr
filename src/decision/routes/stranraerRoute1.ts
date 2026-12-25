@@ -235,7 +235,7 @@ export const STRANRAER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Emerging, right turn',
       where:'The end of Ladies Walk, right on to London Road',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'At the crossroads, turn right, please.',
       instructAt:p(475.7,-269.1),
       starts:[{actor:'ladies-emerge-car',at:p(475.7,-269.1),delay:0}],
       endAt:p(432.0,-150.7),

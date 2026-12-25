@@ -47,7 +47,7 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
   briefing:'Berwick-On-Tweed: Cornhill Road and Cemetery Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:14,z:31.7,headingDeg:62},
   through:pts([[44,16],[57,-42],[39,-159],[-3,-369],[-107,-698],[-79,-910],[-65,-1065],[-141,-1130],[-268,-1115],[-382,-1161],[-475,-1151],[-615,-1062],[-762,-861],[-937,-678],[-1118,-459],[-1204,-324],[-1202,-277],[-1027,-156],[-625,-125],[-457,52],[-519,359],[-364,433],[2,267],[128,96],[26,25]]),
-  shifts:[{from:p(36.8,-117.9),to:p(37.8,-120.1),left:-0.35},{from:p(-87.7,-1155.1),to:p(-89.6,-1155.7),left:-0.2},{from:p(-1207.0,-315.4),to:p(-1209.0,-309.3),left:0.5},{from:p(-545.8,508.1),to:p(-542.8,510.2),left:-0.5},{from:p(74.4,8.3),to:p(70.3,7.1),left:0},{from:p(49.2,-71.1),to:p(45.9,-86.7),left:1.25},{from:p(-979.0,-156.4),to:p(-954.0,-157.3),left:0.5}],
+  shifts:[{from:p(36.8,-117.9),to:p(37.8,-120.1),left:-0.35},{from:p(-87.7,-1155.1),to:p(-89.6,-1155.7),left:-0.2},{from:p(-1207.0,-315.4),to:p(-1209.0,-309.3),left:0.5},{from:p(-545.8,508.1),to:p(-542.8,510.2),left:-0.5},{from:p(74.4,8.3),to:p(70.3,7.1),left:0},{from:p(49.2,-71.1),to:p(45.9,-86.7),left:1.25},{from:p(-979.0,-156.4),to:p(-954.0,-157.3),left:0.5},{from:p(65.9,5),to:p(71.1,1.5),left:-0.4}],
   actors:[
     {id:'northumberland-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(NORTHUMBERLAND_CROSSING_PEDESTRIAN)},
     {id:'ord-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ORD_MINI_CAR)},
@@ -62,8 +62,8 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       id:'northumberland-crossing',
       title:'Pedestrian crossing',
       where:'Northumberland Road, the signal crossing',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(47.6,-76.9),
+      instruction:'At the roundabout, follow the road ahead, please.',
+      instructAt:p(54.1,-47.7),
       starts:[{actor:'northumberland-crossing-pedestrian',at:p(47.6,-76.9),delay:0}],
       lights:p(40.37,-142.36),
       endAt:p(36.9,-167.3),
@@ -163,13 +163,13 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The white car coming towards you was turning right, across your way, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
+          explain:'Give way: the white car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

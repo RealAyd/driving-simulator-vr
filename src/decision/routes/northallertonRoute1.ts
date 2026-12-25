@@ -937,12 +937,12 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
       quiet:[{x:37,z:490,radius:16},{x:39,z:470,radius:14},{x:16,z:496,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(36.2,487.2)},
-          when:{actor:'east-road-roundabout-car',at:p(15.8,495.9)},
+          pause:{kind:'stop',at:p(36.8,482.9)},
+          when:{actor:'east-road-roundabout-car',at:p(14.9,495.0)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the East Road roundabout.'
         },
-        clear:{pause:{kind:'stop',at:p(36.2,487.2)},when:{actor:'east-road-roundabout-car',at:p(61.6,495.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(36.8,482.9)},when:{actor:'east-road-roundabout-car',at:p(61.6,495.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

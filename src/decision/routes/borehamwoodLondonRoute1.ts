@@ -134,7 +134,7 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       place:{
         approach:{pause:{kind:'moving',at:p(57.5,-174.9)},frame:{yaw:0,pitch:22},state:'On Ripon Way, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(30.5,-182.2)},when:{actor:'balmoral-roundabout-car',at:p(19.4,-205.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(30.5,-182.2)},when:{actor:'balmoral-roundabout-car',at:p(4.7,-178.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(30.5,-182.2)},when:{actor:'balmoral-roundabout-car',at:p(-0.1,-188.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

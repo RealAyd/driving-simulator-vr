@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'dover-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(81.2,-270.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'dover-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(86.4,-266.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on New Dover Road. They are red.'}},
   'watling-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-346.5,-334.7)},when:{actor:'watling-zebra-pedestrian',at:p(-391.7,-359.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Watling Street, the crossing just ahead.'}},
@@ -68,9 +68,9 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(32.7,-309.6),
       quiet:[{x:53,z:-303,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(81.2,-270.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on New Dover Road.'},
-        line:{pause:{kind:'stop',at:p(63.7,-282.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(63.7,-282.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(86.4,-266.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on New Dover Road.'},
+        line:{pause:{kind:'stop',at:p(69.6,-278.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(69.6,-278.2)},lights:'red',frame:{yaw:10,pitch:30},state:'Waiting at the lights, before the crossing. The lights have turned green.'}
       },
       stages:[
         {
@@ -122,8 +122,8 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'watling-zebra',
       title:'Zebra crossing',
       where:'Watling Street, the zebra crossing',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(-342.4,-311.6),
+      instruction:'At the roundabout, take the third exit, please.',
+      instructAt:p(-259.1,-351.7),
       starts:[{actor:'watling-zebra-pedestrian',at:p(-342.4,-311.6),delay:0}],
       endAt:p(-405.7,-381.0),
       quietUntil:p(-656.7,-371.7),

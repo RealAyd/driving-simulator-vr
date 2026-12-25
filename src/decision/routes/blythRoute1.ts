@@ -30,9 +30,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'plessey-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(291.2,-112.1)},when:{actor:'plessey-zebra-pedestrian',at:p(277.3,-68.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Plessey Road, the crossing just ahead.'}},
-  'rotary-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-139.6,523.8)},when:{actor:'rotary-car',at:p(-177.6,547.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'rotary-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-139.6,523.8)},when:{actor:'rotary-car',at:p(-164.3,519.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'broadway-circle':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-381.5,128.4)},when:{actor:'broadway-circle-car',at:p(-362.6,110.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'broadway-circle':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-384.6,120.2)},when:{actor:'broadway-circle-car',at:p(-366.0,112.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'union-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.2,-59.6)},when:{actor:'union-car',at:p(184.0,-35.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Princess Louise Road, at the edge of Union Street.'}},
@@ -236,11 +236,11 @@ export const BLYTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-102.5,467.5),
       starts:[{actor:'rotary-car',at:p(-102.5,467.5),delay:0}],
       endAt:p(-195.7,491.0),
-      quiet:[{x:-160,z:539,radius:12},{x:-169,z:543,radius:12},{x:-135,z:513,radius:12}],
+      quiet:[{x:-160,z:539,radius:12},{x:-164,z:519,radius:12},{x:-135,z:513,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-122.0,492.8)},frame:{yaw:0,pitch:22},state:'On Plessey Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-139.6,523.8)},when:{actor:'rotary-car',at:p(-177.6,547.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-139.6,523.8)},when:{actor:'rotary-car',at:p(-136.4,545.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-139.6,523.8)},when:{actor:'rotary-car',at:p(-164.3,519.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-139.6,523.8)},when:{actor:'rotary-car',at:p(-134.9,547.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -301,8 +301,8 @@ export const BLYTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-384,z:114,radius:12},{x:-373,z:112,radius:12},{x:-379,z:140,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-373.2,163.4)},frame:{yaw:0,pitch:22},state:'On Broadway, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-381.5,128.4)},when:{actor:'broadway-circle-car',at:p(-362.6,110.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-381.5,128.4)},when:{actor:'broadway-circle-car',at:p(-417.3,88.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-384.6,120.2)},when:{actor:'broadway-circle-car',at:p(-366.0,112.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-384.6,120.2)},when:{actor:'broadway-circle-car',at:p(-409.2,103.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -469,7 +469,7 @@ export const BLYTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Union Street, right at the lights on to Bridge Street',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(97.2,-329.8),
+      instructAt:p(98.3,-281.9),
       starts:[],
       lights:p(96.36,-384.30),lightsAll:true,
       endAt:p(154.9,-414.9),

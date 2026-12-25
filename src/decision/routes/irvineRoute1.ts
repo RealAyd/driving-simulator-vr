@@ -47,7 +47,7 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Irvine: Riverside Way and Long Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:121.5,z:428.7,headingDeg:70},
   through:pts([[230,428],[280,345],[234,0],[150,-200],[-100,-330],[-262,-270],[-346,40],[-100,320],[100,370],[168,429],[128,428]]),
-  shifts:[{from:p(-322.7,-45.5),to:p(-333.7,-23.0),left:.4}],
+  shifts:[{from:p(-317.2,-58.3),to:p(-326.8,-35.2),left:1}],
   actors:[
     {id:'century-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CENTURY_RIGHT_CAR)},
     {id:'greenwood-south-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GREENWOOD_SOUTH_CAR)},
@@ -318,14 +318,14 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Riverside Way, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-309.2,-77.7),
-      starts:[{actor:'cyclist',at:p(-309.2,-77.7),delay:0}],
-      endAt:p(-333.7,-23.0),
+      instructAt:p(-304.6,-90.9),
+      starts:[{actor:'cyclist',at:p(-304.6,-90.9),delay:0}],
+      endAt:p(-326.8,-35.2),
       selfCancel:false,
-      quiet:[{x:-334,z:-23,radius:36}],
+      quiet:[{x:-327,z:-35,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-322.7,-45.5)},frame:{yaw:-15,pitch:28},state:'On Riverside Way.'},
-        stopped:{pause:{kind:'stop',at:p(-333.7,-23.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-317.2,-58.3)},frame:{yaw:-15,pitch:28},state:'On Riverside Way.'},
+        stopped:{pause:{kind:'stop',at:p(-326.8,-35.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -374,15 +374,15 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Riverside Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-333.7,-23.0),
-      starts:[{actor:'cyclist',at:p(-309.2,-77.7),delay:0}],
-      endAt:p(-345.8,9.6),
-      quietUntil:p(-348.3,49.4),
-      quiet:[{x:-334,z:-23,radius:42}],
+      instructAt:p(-326.8,-35.2),
+      starts:[{actor:'cyclist',at:p(-304.6,-90.9),delay:0}],
+      endAt:p(-343.1,-4.2),
+      quietUntil:p(-348.1,35.4),
+      quiet:[{x:-327,z:-35,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-333.7,-23.0)},when:{actor:'cyclist',at:p(-325.6,-42.3)},frame:{yaw:-155,pitch:28},
+        check:{pause:{kind:'stop',at:p(-326.8,-35.2)},when:{actor:'cyclist',at:p(-318.6,-54.4)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-333.7,-23.0)},when:{actor:'cyclist',at:p(-345.7,9.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-326.8,-35.2)},when:{actor:'cyclist',at:p(-343.6,-4.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
