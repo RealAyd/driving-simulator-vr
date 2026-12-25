@@ -25,6 +25,16 @@ export async function onTheMap(K,route){
     const history=new Map();
     for(const st of c.stages){for(const seq of st.accepted){const bad=K.assessStage(c,st.id,seq,history).faults;if(bad.length)out.push(fault(c.id,'marking',`${st.id}: ${seq.join(' ')}: ${bad[0].title}`))}history.set(st.id,st.accepted[0])}
   }
+  // (As review_sheet.mjs: told to go, whoever it was about does not come across the car's way again, round a roundabout.)
+  const cum0=cumOf(path);let from=0;
+  for(const c of route.challenges){
+    const sI=project(path,cum0,c.instructAt,from,cum0.at(-1)).s,sE=project(path,cum0,c.endAt,sI,Math.min(cum0.at(-1),sI+400)).s;from=Math.max(0,sI-5);
+    for(const st of c.stages){
+      const pl=c.place[st.id],who=st.safe==='go'&&pl.when&&route.actors.find(a=>a.id===pl.when.actor);if(!who||who.kind==='pedestrian')continue;
+      const sQ=project(path,cum0,pl.pause.at,Math.max(0,sI-5),sE+20).s,meet=E.gap.metresToMeet(E.gap.samples(path.map(v=>({x:v.x,z:v.z})),sQ,Math.max(sE,sQ+35)),who.path,project(who.path,cumOf(who.path),pl.when.at).s),t=meet===null?null:meet/who.speed;
+      if(t!==null&&t>.5&&t<4)out.push(fault(c.id,'comes again',`${st.id}: going is right with the ${who.name} ${t.toFixed(1)} s away`));
+    }
+  }
   const line=(p,k)=>p.some((q,i)=>i&&segD(p[i-1],q,k)<k.halfWidth+1.2),cum=cumOf(path);
   for(const k of kerb)if(line(path,k)){const s=project(path,cum,k).s;out.push(fault(nearest(route,at(path,cum,s)),'parked',`a car parked in the way, ${Math.round(s)} m on`))}
   const road=p=>E.surfaceAt(place,p.x,p.z)?.kind==='carriageway',ways=K.ownWays(place,route.actors.map(a=>({id:a.id,body:a.kind??'car',path:a.path.map(p=>({x:p.x,z:p.z}))})));

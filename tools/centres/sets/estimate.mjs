@@ -10,6 +10,8 @@ import {loops} from './loops.mjs';
 import {choose,family,TWO} from './choose.mjs';
 import {num} from './centre.mjs';
 
+/** Kept 60 m from the centre's other sets' of the same kind, as build.mjs does. */
+const STRAIGHTS=new Set(['pull','walker','meeting']);
 const args=process.argv.slice(2),opt=(k,d)=>{const i=args.indexOf(`--${k}`);return i<0?d:args.splice(i,2)[1]},[part,of]=opt('part','1/1').split('/').map(Number),OUT=opt('out',null),WAYS=+opt('ways',24);
 const E=await setEngine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),keys=[...new Set(ALL_ROUTES.map(r=>r.id.replace(/-\d+$/,'')))].filter(k=>args.includes('all')||args.includes(k)).filter((_,i)=>i%of===part-1);
 const did=new Set(OUT&&fs.existsSync(OUT)?fs.readFileSync(OUT,'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l).key):[]);
@@ -30,8 +32,9 @@ for(const key of keys){
     const more=atKnown=>{
       for(;made<want;made++){
         const left=want-made,knownEach=known.filter(o=>!used.has(o.key)).length/left;let best=null;
-        for(const [size,most] of [[8,TWO],[7,TWO]]){for(const v of S){const b=choose(v.W,v.offers,{count:size,most,used,had,knownEach,atKnown,width:90,sets:have+made});if(b&&(!best||b.sc>best.sc))best={...b,size}}if(best)break}
-        if(!best)break;if(best.size===7)row.sevens=(row.sevens??0)+1;for(const o of best.l){used.add(o.key);had[family(o)]=(had[family(o)]??0)+1}
+        for(const [size,most] of [[8,TWO],[7,TWO]]){for(const v of S){const b=choose(v.W,v.offers,{count:size,most,used,had,knownEach,atKnown,width:90,sets:have+made});if(b&&(!best||b.sc>best.sc))best={...b,size,W:v.W}}if(best)break}
+        if(!best)break;if(best.size===7)row.sevens=(row.sevens??0)+1;for(const v of S)for(const o of v.offers)if(STRAIGHTS.has(family(o))&&best.l.some(q=>family(q)===family(o)&&dist(best.W.at(q.stops.at(-1)),v.W.at(o.stops.at(-1)))<60))used.add(o.key);
+        for(const o of best.l){used.add(o.key);had[family(o)]=(had[family(o)]??0)+1}
       }
     };
     more(2);

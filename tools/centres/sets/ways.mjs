@@ -31,7 +31,7 @@ W.spans=(a,b,s,off=1.4)=>{
   // (Which 20 m squares it goes through: most of the map is nowhere near it.)
   const cells=new Set();for(const p of path){const x=Math.floor(p.x/20),z=Math.floor(p.z/20);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)cells.add(`${x+i},${z+j}`)}
   W.close=p=>cells.has(`${Math.floor(p.x/20)},${Math.floor(p.z/20)}`);
-  const roads=new Map();W.road=s=>{const k=Math.round(s*2);let r=roads.get(k);if(!r)roads.set(k,r=roadAt(nearby(),W.at(k/2)).road);return r};
+  const roads=new Map();W.road=s=>{const k=Math.round(s*2);let r=roads.get(k);if(!r)roads.set(k,r=(roadAt(nearby(),W.at(k/2))??roadAt(C.place.roads,W.at(k/2))).road);return r};
   let few=null;const nearby=()=>few??=C.place.roads.filter(r=>r.centreline.some((p,i)=>W.close(p)||i>0&&dist(p,r.centreline[i-1])>18&&Array.from({length:Math.ceil(dist(p,r.centreline[i-1])/18)},(_,k,n=Math.ceil(dist(p,r.centreline[i-1])/18))=>({x:p.x+(r.centreline[i-1].x-p.x)*k/n,z:p.z+(r.centreline[i-1].z-p.z)*k/n})).some(W.close)));
   W.kerb=C.kerb.filter(W.close);
   // (Left of the middle of a two-way road, or null on a one-way one: how well the car keeps to its own side.)
