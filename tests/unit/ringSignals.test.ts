@@ -37,7 +37,7 @@ describe("the learner's car signals for its exit at every roundabout",()=>{
     expect([way.exit,way.approach,way.left!==undefined]).toEqual([exit,approach,leaves]);
 
     // Driven past it: what the car's signal is, metre by metre.
-    let s=way.from-5,signal='off';const still=()=>{};
+    let s=way.signal-5,signal='off';const still=()=>{};
     const scene={car:()=>({...along(path,s),speed:8,steerAngle:0}),actor:()=>undefined,traffic:()=>[],junctions:()=>[],setSignal:(v:string)=>{signal=v},say:still,freeze:still,paused:still,finished:still,holdLights:still} as unknown as RunnerScene;
     const runner=new DecisionRunner(route,path,LEARNER_CAR,scene,ways) as unknown as {phase:string;assist:{placedAt(s:number):void};update():void;begin(s:number|null):void};
     runner.begin(null);

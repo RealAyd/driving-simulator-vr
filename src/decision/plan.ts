@@ -4,10 +4,11 @@ import {routeLanePath} from '../test/routePath';
 import {sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
-import {ahead as round,leaveSignal,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
+import {ahead as round,leaveSignal,onRing,pointAt,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
 import {inLane,VEHICLE} from './inLane';
+import {squareTurns} from './squareTurn';
 import type {DecisionRoute} from './route';
 
 /** The lane the car drives on a decision route: planned through the route's points on the place's roads (its
@@ -21,7 +22,8 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   // (Round what is parked. An island's posts are inLane's: steered a metre clear of each, the car was over the middle line.)
   const vehicles=[...parked.filter(c=>(c.halfLength??VEHICLE)>=VEHICLE),...routeParking(route)];
   const lane=routeLanePath(planned.legs,vehicles,drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
-  return inLane(place,shifted(lane,route.shifts??[]),[...parked,...routeParking(route)]);
+  const all=[...parked,...routeParking(route)];
+  return squareTurns(place,inLane(place,shifted(lane,route.shifts??[]),all),route,all);
 }
 
 /** The car's way round a roundabout bigger than a mini on its path (path metres). */
@@ -35,13 +37,17 @@ export interface RingWay{
    * the left, none going ahead (Highway Code 186). */
   exit:number;approach:'left'|'right'|null;
   /** From where that signal is given. */
-  from:number;
+  signal:number;
+  /** The place on the ring where whoever comes round from the right would be, a little before the car's way in. */
+  from:Vec2;
 }
 /** The signal on the way in is given this far before the roundabout (metres), or after the last turn before it (radians). */
 const RING_SIGNAL=45,LAST_TURN=.7;
 /** An exit this far past straight ahead, both by where it is on the ring and by the way it leads, is past twelve o'clock; one
  * this far short of it, by the way it leads, is to the left (radians). */
 const PAST_TWELVE=.6,TO_THE_LEFT=.6;
+/** How far back round the ring `from` is (metres, and no more than this share of it). */
+const ROUND_BACK=18,ROUND_SHARE=.3;
 export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
   const view=drivingView(place),junctions=view.junctions.flatMap(j=>{const ring=ringLanes(j);return ring?[{ring,at:j.position,junction:j}]:[]}),out:RingWay[]=[];
   if(!junctions.length)return out;
@@ -70,13 +76,13 @@ export function ringWays(place:Location,path:readonly Vec2[]):RingWay[]{
       const leave=before.length?leaveSignal(r,path,i,k,before.at(-1)!):null;
       // How far past straight ahead: where it leaves the ring, seen from the middle (0: straight across from the way in), and the
       // way the road out goes against the way in.
-      const from=point(on-7),to=point(off+7),c=found!.at,turned=((way(c,to)-way(c,from))%(2*Math.PI)+2*Math.PI)%(2*Math.PI),past=turned<.35?Math.PI:turned-Math.PI;
+      const comes=point(on-7),goes=point(off+7),c=found!.at,turned=((way(c,goes)-way(c,comes))%(2*Math.PI)+2*Math.PI)%(2*Math.PI),past=turned<.35?Math.PI:turned-Math.PI;
       const leads=wrap(heading(off+18)-heading(on-18)),back=Math.abs(leads)>2.6;
       const approach=past>PAST_TWELVE&&(leads>PAST_TWELVE||back)?'right':exit===1&&leads<-TO_THE_LEFT?'left':null;
       let start=on;
       while(start>1&&on-start<RING_SIGNAL&&Math.abs(wrap(heading(start-1)-heading(on-10)))<LAST_TURN)start--;
-      const last=out.at(-1);
-      out.push({on,off,...leave?{left:s[leave.from]!}:exit===1&&!approach?{left:Math.min(on+3,off)}:{},exit,approach,from:Math.min(on,Math.max(start,last?last.off:0))});
+      const last=out.at(-1),{x,z}=pointAt(r,first-Math.min(ROUND_BACK,r.length*ROUND_SHARE),0);
+      out.push({on,off,...leave?{left:s[leave.from]!}:exit===1&&!approach?{left:Math.min(on+3,off)}:{},exit,approach,signal:Math.min(on,Math.max(start,last?last.off:0)),from:{x,z}});
     }
     i=k;
   }
