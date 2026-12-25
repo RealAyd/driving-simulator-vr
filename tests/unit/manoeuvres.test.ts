@@ -16,7 +16,7 @@ const parked=layoutTownscape(goodmayes)!.cars.filter(c=>c.id.startsWith('kerb-ca
  * A learner driving a manoeuvre with assisted steering and the car's own model: looks round where `looks` says,
  * signals, brakes `reaction` seconds after "Stop!", reverses at walking pace.
  */
-function run(kind:ManoeuvreKind,o:{reaction?:number;lookRound?:boolean;signal?:boolean;lookAfter?:boolean}={}){
+function run(kind:ManoeuvreKind,o:{reaction?:number;lookRound?:boolean;signal?:boolean;lookAfter?:boolean;/** Standing still this long (s) before reversing, looking round. */stand?:number}={}){
   let time=0;
   const looks:Array<{time:number;target:string}>=[];
   const look=(...t:string[])=>{for(const target of t){time+=.4;looks.push({time,target})}};
@@ -32,12 +32,12 @@ function run(kind:ManoeuvreKind,o:{reaction?:number;lookRound?:boolean;signal?:b
     learner:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,indicator}),
     say:t=>said.push(t),flash:()=>{},
     setPath:(f,r)=>{if(f)assist.setPath(f);assist.setReversePath(r)}});
-  let stopAt:number|null=null,phase='';
+  let stopAt:number|null=null,phase='',since=0;
   for(let i=0;i<60*240&&!m.done;i++){
     const dt=1/60;
     m.update(dt);
     if(m.phase!==phase){
-      phase=m.phase;
+      phase=m.phase;since=time;
       // The routine at each new stage: a look round, and the signal where one is due.
       if(o.lookRound!==false&&['brief','after','rejoin','reverse'].includes(phase)&&!(phase==='after'&&o.lookAfter===false))look('left-shoulder','left-door','interior','right-door','right-shoulder');
       if(phase==='crossing'){if(o.lookRound!==false)look('interior','right-door');if(o.signal!==false)indicator='right'}
@@ -65,6 +65,7 @@ function run(kind:ManoeuvreKind,o:{reaction?:number;lookRound?:boolean;signal?:b
         const rev=(assist as unknown as {reversePath:SteeringAssist|null}).reversePath;
         const left=rev?rev.length-rev.progress(car.position.x,car.position.z):0;
         throttle=left>1.5&&car.speed>-1.2?.35:0;brake=left<=1.5?1:0;
+        if(time-since<(o.stand??0)){throttle=0;brake=1}
         steer=assist.steerReverse(car,car.speed);
         if(Math.floor(time*10)%35===0)looks.push({time,target:'left-shoulder'});
         break;
@@ -102,6 +103,13 @@ describe('manoeuvres',()=>{
     expect(said).toEqual(expect.arrayContaining([expect.stringMatching(/right-hand side/),expect.stringMatching(/two car lengths/)]));
     expect(m.faults.filter(f=>/control/.test(f.rule))).toEqual([]);
     expect(m.notes.join(' ')).toMatch(/Reversed \d.*\(about (1\.[5-9]|2\.\d) car lengths\)/);
+  });
+  it('a long look round before reversing is not taken for having finished: judged where the car ends up',()=>{
+    const park=run('parallel-park',{stand:4}).m;
+    expect(park.done).toBe(true);
+    expect(park.faults.filter(f=>f.rule==='reverse-park-control').map(f=>f.text)).toEqual([]);
+    expect(Number(/Parked (-?[\d.]+) m behind/.exec(park.notes.join(' '))![1])).toBeGreaterThan(0);
+    expect(run('pull-up-right',{stand:4}).m.notes.join(' ')).toMatch(/Reversed \d.*\(about (1\.[5-9]|2\.\d) car lengths\)/);
   });
   it('pull up on the right without mirrors or a signal, and no look round before reversing: faults for each',()=>{
     const {m}=run('pull-up-right',{lookRound:false,signal:false});

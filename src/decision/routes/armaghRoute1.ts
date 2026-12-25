@@ -29,7 +29,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
   'barrack-hill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-505.2,31.4)},lights:'red',when:{actor:'barrack-hill-crossing-pedestrian',at:p(-552.6,22.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Barrack Hill, the crossing just ahead.'}},
+    state:'On Hamiltonsbawn Road, the crossing just ahead.'}},
   'georges-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1090.5,93.8)},when:{actor:'georges-right-car',at:p(-1061.2,79.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Georges Street, at the edge of Barrack Hill.'}}
 };
@@ -110,7 +110,7 @@ export const ARMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-576.7,14.8),
       quiet:[{x:-552,z:17,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-505.2,31.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Barrack Hill, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-505.2,31.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Hamiltonsbawn Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-539.5,20.6)},lights:'red',when:{actor:'barrack-hill-crossing-pedestrian',at:p(-551.9,17.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-539.5,20.6)},lights:'red',when:{actor:'barrack-hill-crossing-pedestrian',at:p(-550.9,10.3)},frame:{yaw:0,pitch:30},

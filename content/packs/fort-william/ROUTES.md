@@ -13,7 +13,7 @@ chosen and built: `HOW_WE_BUILT_IT.md`.
 
 ## An Aird and Belford Road (scene `fort-william-route-1`, 3.1 km)
 
-The first exit at the An Aird roundabout on to Camanachd Crescent, along Ardlinnhe Road and round Camanachd Crescent, on along Wades Road, right on to Montrose Avenue, on along Earl of Inverness Road, right at its small roundabout on to North Road, on across the Glen Nevis mini-roundabout along Belford Road and the A82, the second exit at the roundabout on to An Aird Road, and the second exit at the An Aird roundabout into Carmichael Way.
+The first exit at the An Aird roundabout on to Camanachd Crescent, along Ardlinnhe Road and round Camanachd Crescent, on along Wades Road, right on to Montrose Avenue, on along Earl of Inverness Road, right at its small roundabout on to North Road, right at the Glen Nevis mini-roundabout along Belford Road and the A82, the second exit at the roundabout on to An Aird Road, and the second exit at the An Aird roundabout into Carmichael Way.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
@@ -22,7 +22,7 @@ The first exit at the An Aird roundabout on to Camanachd Crescent, along Ardlinn
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 4 | Emerging right: Wades Road on to Montrose Avenue | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 5 | Pedestrian stepping out: Earl of Inverness Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 6 | Mini-roundabout, ahead: North Road at Glen Nevis Road | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 6 | Mini-roundabout, turn right: North Road at Glen Nevis Road | A blue car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 7 | Pedestrian crossing (lights): Belford Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 8 | Roundabout, right: the A82 at the An Aird Road roundabout | A red car from the right | Mirrors, signal right; look right, give way; look right, go |
 

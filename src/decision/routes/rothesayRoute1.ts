@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'castle-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-644.0,299.7)},when:{actor:'castle-left-pedestrian',at:p(-628.5,307.0)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Castle Street.'}},
-  'leopold-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(427.0,-584.7)},when:{actor:'leopold-right-car',at:p(478.2,-589.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'leopold-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(437.7,-587.3)},when:{actor:'leopold-right-car',at:p(478.2,-589.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Leopold Road.'}},
   'mountstuart-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(158.0,-432.4)},when:{actor:'mountstuart-left-car',at:p(177.1,-453.5)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of Fauldtrees Road, at the edge of Mountstuart Road.'}},
@@ -283,15 +283,15 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Mountstuart Road, right into Leopold Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(361.8,-564.0),
+      instructAt:p(373.5,-568.3),
       starts:[{actor:'leopold-right-car',at:p(361.8,-564.0),delay:0}],
-      endAt:p(455.1,-558.6),
-      quiet:[{x:427,z:-585,radius:14},{x:478,z:-589,radius:22},{x:362,z:-564,radius:16}],
+      endAt:p(457.3,-546.3),
+      quiet:[{x:438,z:-587,radius:14},{x:478,z:-589,radius:22},{x:362,z:-564,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(403.9,-578.4)},frame:{yaw:0,pitch:20},state:'On Mountstuart Road.'},
-        centre:{pause:{kind:'stop',at:p(427.0,-584.7)},when:{actor:'leopold-right-car',at:p(478.2,-589.2)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(437.7,-587.3)},when:{actor:'leopold-right-car',at:p(478.2,-589.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Leopold Road.'},
-        clear:{pause:{kind:'stop',at:p(427.0,-584.7)},when:{actor:'leopold-right-car',at:p(407.5,-575.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(437.7,-587.3)},when:{actor:'leopold-right-car',at:p(407.5,-575.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -465,7 +465,7 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-521.0,305.1)},frame:{yaw:0,pitch:22},state:'On Bishop Street, Castle Street ahead.'},
         line:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-559.0,320.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-523.4,306.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-512.8,339.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

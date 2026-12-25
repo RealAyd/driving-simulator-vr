@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'merlin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(102.5,-575.7)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:40,shift:4},
+  'merlin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(103.2,-575.3)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
   'bristol-lights-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(194.6,-554.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Merlin Drive. They are red.'}},
   'bristol-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,29.6)},lights:'red',when:{actor:'bristol-crossing-pedestrian',at:p(164.8,75.1)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
     state:'On Bristol Road, the crossing just ahead.'}},
-  'olympus-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(266.5,69.3)},when:{actor:'olympus-mini-car',at:p(304.8,46.5)},frame:{yaw:-60,pitch:40,shift:4},
+  'olympus-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(266.5,69.3)},when:{actor:'olympus-mini-car',at:p(288.7,53.0)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the mini-roundabout.'}},
   'olympus-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(287.5,-514.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Olympus Park. They are red.'}}
@@ -62,15 +62,15 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (third exit)',
       where:'Falcon Close at the Merlin Drive roundabout, right on to Merlin Drive',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(159.1,-510.5),
+      instructAt:p(74.8,-524.9),
       // (Not sooner: it came to its place long before the car, and stood there in the road.)
       starts:[{actor:'merlin-roundabout-car',at:p(73.5,-518.8),delay:0}],
       endAt:p(146.5,-574.8),
       quiet:[{x:111,z:-591,radius:16},{x:95,z:-559,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(90.0,-550.6)},frame:{yaw:0,pitch:22},state:'On Falcon Close, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(102.5,-575.7)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(102.5,-575.7)},when:{actor:'merlin-roundabout-car',at:p(90.4,-594.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(103.2,-575.3)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(103.2,-575.3)},when:{actor:'merlin-roundabout-car',at:p(90.4,-594.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -125,7 +125,7 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Merlin Drive, right at the lights on to Bristol Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(159.5,-570.0),
+      instructAt:p(148.2,-574.1),
       starts:[],
       lights:p(221.3,-547.6),
       endAt:p(253.5,-529.0),
@@ -184,7 +184,7 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Bristol Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(201.1,-342.2),
+      instructAt:p(203.7,-356.4),
       starts:[{actor:'cyclist',at:p(201.1,-342.2),delay:0}],
       endAt:p(196.8,-297.4),
       selfCancel:false,
@@ -362,7 +362,7 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:274,z:61,radius:16},{x:256,z:84,radius:14},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22},{x:336,z:-20,radius:26},{x:330,z:-62,radius:28},{x:312,z:-95,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(253.5,93.6)},frame:{yaw:0,pitch:22},state:'On Olympus Park, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(266.5,69.3)},when:{actor:'olympus-mini-car',at:p(304.8,46.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(266.5,69.3)},when:{actor:'olympus-mini-car',at:p(288.7,53.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(266.5,69.3)},when:{actor:'olympus-mini-car',at:p(263.3,52.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -391,13 +391,13 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The grey car was coming towards you and turning right at the mini-roundabout, across your way. Give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
               message:'Edging out put the car in the grey car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming round from your right was close.'
+          explain:'Give way: the grey car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

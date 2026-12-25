@@ -41,8 +41,8 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       endAt:p(-197.7,-8),
       quiet:[{x:-170,z:-31,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-186.8,-62.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},state:'Approaching the lights on Arran Road. They are red.'},
-        clear:{pause:{kind:'stop',at:p(-176.9,-43.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-189.2,-66.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},state:'Approaching the lights on Arran Road. They are red.'},
+        clear:{pause:{kind:'stop',at:p(-179.4,-48.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -163,12 +163,12 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       quiet:[{x:232,z:564,radius:16},{x:214,z:551,radius:14},{x:226,z:584,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(226.6,563.4)},
+          pause:{kind:'stop',at:p(223.2,560.6)},
           when:{actor:'gowans-roundabout-car',at:p(226,583.6)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Gowans Terrace roundabout.'
         },
-        clear:{pause:{kind:'stop',at:p(226.6,563.4)},when:{actor:'gowans-roundabout-car',at:p(251.3,554.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(223.2,560.6)},when:{actor:'gowans-roundabout-car',at:p(251.3,554.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -882,15 +882,15 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
       title:'Traffic lights, right turn',
       where:'Bute Drive, right at the lights on to Arran Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-89,-54.4),
+      instructAt:p(-70.5,-60.7),
       starts:[],
       lights:p(-160.3,-31.1),
       lightsAll:true,
       endAt:p(-186.4,-59.8),
       quiet:[{x:-168,z:-29,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-134.8,-40)},lights:'red',frame:{yaw:0,pitch:44,shift:4},state:'Approaching the lights on Bute Drive. They are red.'},
-        clear:{pause:{kind:'stop',at:p(-154.6,-33.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-121.9,-44.1)},lights:'red',frame:{yaw:0,pitch:44,shift:4},state:'Approaching the lights on Bute Drive. They are red.'},
+        clear:{pause:{kind:'stop',at:p(-141.9,-37.7)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

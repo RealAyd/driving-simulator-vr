@@ -37,7 +37,7 @@ export type ShopDisplay='shelves'|'rail'|'cafe'|'pub'|'office';
 const DISPLAY_BY_NAME:Array<[RegExp,ShopDisplay]>=[
   [/\b(arms|swan|merchant|tavern|inn|pub|bar)\b/i,'pub'],
   [/(greggs|kfc|mcdonald|nando|cr[eê]perie|peking|kitchen|caf[eé]|coffee|costa|starbucks|pizza|grill|tea|bakery|restaurant|chicken|subway|figo|yaya)/i,'cafe'],
-  [/(bank|halifax|santander|hsbc|lloyds|barclays|natwest|nationwide|building society|betfred|coral|ladbrokes|william hill|letting|estate agent|solicitor|insurance|surgery|dental|clinic)/i,'office'],
+  [/(bank|halifax|santander|hsbc|lloyds|barclays|natwest|nationwide|building society|betfred|coral|ladbrokes|william hill|letting|estate agent|solicitor|insurance|surgery|dental|dentist|clinic)/i,'office'],
   [/(sue ryder|cancer research|hospice|oxfam|british heart|barnardo|charity|clothing|fashion|boutique)/i,'rail']
 ];
 

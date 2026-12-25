@@ -17,7 +17,7 @@ on to Ruthin Road, right into Croesnewydd Road and back through the Western Gate
 
 | # | Challenge | Road users | Right answer | Where |
 |---|---|---|---|---|
-| 1 | Roundabout, turn right (second exit): Croesnewydd Road at the Rhyd Broughton Lane roundabout, right on along Croesnewydd Road | A white car coming round from the right | Mirrors, signal right; look right, give way; look right again, go | 53.04932, -3.01363 |
+| 1 | Roundabout, ahead (second exit): Croesnewydd Road at the Rhyd Broughton Lane roundabout | A white car coming round from the right | Interior mirror; look right, give way; look right again, go | 53.04932, -3.01363 |
 | 2 | Pedestrian crossing: Croesnewydd Road, the signal crossing | Red lights, a pedestrian crossing | Interior mirror, slow and stop; look both ways, go | 53.04691, -3.00711 |
 | 3 | Emerging, right turn: The end of Villiers Street, right on to Bradley Road | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go | 53.04457, -3.00221 |
 | 4 | Traffic lights, ahead: Ruthin Road, the Centenary Road lights, ahead | Red lights, then green | Interior mirror, slow and stop at the line; look right and left, go | 53.04336, -3.00791 |

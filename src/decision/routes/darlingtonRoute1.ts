@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,HARRIS_PEDESTRIAN,MINI_CAR,RING_CAR,YARM_CAR,YARM_CROSSING_PEDESTRIAN} from './darlingtonRoute1Paths';
 
 /**
- * Darlington, Yarm Road and Geneva Road: eight challenges on a loop from the test centre at High Point Business Park: right out of the test centre on to Yarm Road, pulling up and moving off on Yarm Road, the signal crossing on Yarm Road, left at the Geneva Road lights, left at the Harris Street mini-roundabout, someone stepping out on Harris Street, and the McMullen Road roundabout on the way back. Chosen from the map and the published evidence
+ * Darlington, Yarm Road and Geneva Road: eight challenges on a loop from the test centre at High Point Business Park: left out of the test centre on to Yarm Road, pulling up and moving off on Yarm Road, the signal crossing on Yarm Road, left at the Geneva Road lights, left at the Harris Street mini-roundabout, someone stepping out on Harris Street, and the McMullen Road roundabout on the way back. Chosen from the map and the published evidence
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -47,7 +47,7 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Darlington: Yarm Road and Geneva Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:176,z:-20,headingDeg:24},
   through:pts([[212.0,-105.0],[60.0,-262.0],[-300.0,-350.0],[-700.0,-428.0],[-870.0,-300.0],[-700.0,-135.0],[-500.0,-146.0],[-410.0,-260.0],[-300.0,-350.0],[60.0,-262.0],[212.0,-105.0],[180.0,-30.0]]),
-  shifts:[{from:p(-221.0,-332.7),to:p(-245.4,-338.0),left:.5}],
+  shifts:[{from:p(16.0,-283.6),to:p(-8.5,-288.5),left:0.5}],
   actors:[
     {id:'yarm-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(YARM_CAR)},
     {id:'yarm-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(YARM_CROSSING_PEDESTRIAN)},
@@ -59,10 +59,10 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   challenges:[
     {
       id:'yarm-right',
-      turn:'right',
-      title:'Emerging, right turn',
-      where:'Leaving the test centre: right on to Yarm Road',
-      instruction:'At the end of the road, turn right, please.',
+      turn:'left',
+      title:'Emerging, left turn',
+      where:'Leaving the test centre: left on to Yarm Road',
+      instruction:'At the end of the road, turn left, please.',
       instructAt:p(181.8,-70.1),
       starts:[{actor:'yarm-car',at:p(181.8,-70.1),delay:0}],
       endAt:p(187.4,-161.1),
@@ -76,16 +76,16 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-left'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Yarm Road know where you are going.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left as you come to the end, so the drivers on Yarm Road know where you are going.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -93,9 +93,9 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic coming along Yarm Road from the right is the nearest, and you cross its lane.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along Yarm Road from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Yarm Road from the right was close. The examiner had to stop the car.'}},
+              message:'The white car coming along Yarm Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
           ],
@@ -111,7 +111,7 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the white car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for the traffic coming from the left, whose lane you join.'}},
+              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The white car had gone by and Yarm Road was clear: this was the time to go.'}}
           ],
@@ -127,14 +127,14 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Yarm Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-156.5,-311.1),
-      starts:[{actor:'cyclist',at:p(-156.5,-311.1),delay:0}],
-      endAt:p(-245.5,-337.6),
+      instructAt:p(44.8,-275.2),
+      starts:[{actor:'cyclist',at:p(44.8,-275.2),delay:0}],
+      endAt:p(-8.5,-288.5),
       selfCancel:false,
-      quiet:[{x:-245,z:-338,radius:36}],
+      quiet:[{x:-8,z:-289,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-221.1,-332.2)},frame:{yaw:-15,pitch:28},state:'On Yarm Road.'},
-        stopped:{pause:{kind:'stop',at:p(-245.5,-337.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(16.0,-283.6)},frame:{yaw:-15,pitch:28},state:'On Yarm Road.'},
+        stopped:{pause:{kind:'stop',at:p(-8.5,-288.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -183,14 +183,14 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Yarm Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-245.5,-337.6),
-      starts:[{actor:'cyclist',at:p(-156.5,-311.1),delay:0}],
-      endAt:p(-279.7,-345.2),
-      quiet:[{x:-245,z:-338,radius:42}],
+      instructAt:p(-8.5,-288.5),
+      starts:[{actor:'cyclist',at:p(44.8,-275.2),delay:0}],
+      endAt:p(-42.7,-295.7),
+      quiet:[{x:-8,z:-289,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-245.5,-337.6)},when:{actor:'cyclist',at:p(-227.5,-335.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-8.5,-288.5)},when:{actor:'cyclist',at:p(12.3,-285.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-245.5,-337.6)},when:{actor:'cyclist',at:p(-279.7,-345.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-8.5,-288.5)},when:{actor:'cyclist',at:p(-42.6,-295.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -233,7 +233,7 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing',
       where:'Yarm Road, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-540.3,-396.4),
+      instructAt:p(-509.5,-390.5),
       starts:[{actor:'yarm-crossing-pedestrian',at:p(-540.3,-396.4),delay:0}],
       lights:p(-615.5,-412.2),
       endAt:p(-644.5,-415.6),
@@ -298,7 +298,7 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Yarm Road, left at the lights on to Geneva Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-833.0,-463.6),
+      instructAt:p(-805.1,-454.9),
       starts:[],
       lights:p(-881.3,-480.6),lightsAll:true,
       endAt:p(-874.1,-427.5),

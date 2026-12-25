@@ -17,7 +17,7 @@ From B736: left into C3s, right into Old Military Road, right into C15s, on alon
 |---|---|---|---|
 | 1 | Pull up on B736 | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 2 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 3 | Emerging right: C3s on to B736 | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 3 | Emerging right: the C3s on to the B736 | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 4 | Right turn across oncoming traffic: King Street into St Andrew Street | A grey car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 5 | Emerging right: Queen Street on to King Street | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 6 | Right turn across oncoming traffic: St Andrew Street into King Street | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |

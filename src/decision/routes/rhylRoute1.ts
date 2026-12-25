@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Trellewelyn Road, the crossing just ahead.'}},
   'trellewelyn-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(256.3,88.2)},when:{actor:'trellewelyn-emerge-car',at:p(225.6,75.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Trellewelyn Road, at the edge of Rhuddlan Road.'}},
-  'victoria-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-576.7,175.9)},when:{actor:'victoria-right-car',at:p(-604.6,136.9)},frame:{yaw:-10,pitch:40,shift:-4},
+  'victoria-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-582.5,169.0)},when:{actor:'victoria-right-car',at:p(-604.6,136.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Victoria Road.'}}
 };
 
@@ -129,7 +129,7 @@ export const RHYL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Marsh Road, right at the lights on to Vale Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-607.8,-261.6),
+      instructAt:p(-628.0,-244.5),
       starts:[],
       lights:p(-567.7,-298.4),
       endAt:p(-529.6,-303.8),
@@ -490,12 +490,12 @@ export const RHYL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-521.4,242.7),
       starts:[{actor:'victoria-right-car',at:p(-521.4,242.7),delay:0}],
       endAt:p(-566.7,141.6),
-      quiet:[{x:-577,z:176,radius:14},{x:-605,z:137,radius:22},{x:-521,z:243,radius:16}],
+      quiet:[{x:-582,z:169,radius:14},{x:-605,z:137,radius:22},{x:-521,z:243,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-561.4,194.4)},frame:{yaw:0,pitch:20},state:'On Ffordd Las.'},
-        centre:{pause:{kind:'stop',at:p(-576.7,175.9)},when:{actor:'victoria-right-car',at:p(-604.6,136.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-582.5,169.0)},when:{actor:'victoria-right-car',at:p(-604.6,136.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Victoria Road.'},
-        clear:{pause:{kind:'stop',at:p(-576.7,175.9)},when:{actor:'victoria-right-car',at:p(-560.6,189.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-582.5,169.0)},when:{actor:'victoria-right-car',at:p(-560.6,189.8)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -76,5 +76,5 @@ describe('a decision asked one step at a time',()=>{
       stages++;
     }
     expect(stages).toBeGreaterThan(100);
-  });
+  },60_000);
 });

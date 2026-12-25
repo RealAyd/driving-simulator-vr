@@ -338,8 +338,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   // ---- Businesses (map data only): each named shop's fascia in its chain's or its trade's colours, a name board
   // on the road side of a store set back behind its car park (and of a named church or school), a chemist's green
   // cross and a pub's hanging sign. ----
+  const byId=new Map(location.buildings.map(b=>[b.id,b]));
   for(const t of layout?.town?.buildings??[]){
-    const b=location.buildings.find(x=>x.id===t.id);
+    const b=byId.get(t.id);
     const name=b?.name;
     if(!b||!name)continue;
     const trade=b.business??(b.use==='shop'?tradeFromName(name)??'shop':null);

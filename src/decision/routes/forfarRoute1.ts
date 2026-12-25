@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CASTLE_MINI_CAR,CYCLIST,GLAMIS_RIGHT_CAR,HIGH_CROSSING_PEDESTRIAN,LENTLANDS_RIGHT_CAR} from './forfarRoute1Paths';
 
 /**
- * Forfar, Glamis Road and Castle Street: eight challenges on a loop from the test centre on New Road: right at the lights on to St. James Road, right from Dundee Road across oncoming traffic, right on to Glamis Road, pulling up and moving off on Craig O'Loch Road, right at the Castle Street mini-roundabout, a signal crossing on East High Street, and right at the East Port lights. Chosen from the map and the published evidence (content/packs/forfar/ROUTES.md). Scene forfar-route-1
+ * Forfar, Glamis Road and Castle Street: eight challenges on a loop from the test centre on New Road: right at the lights on to St. James Road, right from Dundee Road across oncoming traffic, right on to Glamis Road, pulling up and moving off on Craig O'Loch Road, right at the Castle Street mini-roundabout, a pedestrian stepping out on East High Street, and right at the East Port lights. Chosen from the map and the published evidence (content/packs/forfar/ROUTES.md). Scene forfar-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -36,9 +36,6 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Lowson Avenue, at the edge of Glamis Road.'}},
   'castle-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(326.7,-427.5)},when:{actor:'castle-mini-car',at:p(348.1,-412.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  // (Round the bend: the houses hide the crossing until there.)
-  'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(379.2,-81.5)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(405.3,-84.8)},panel:'right',frame:{yaw:40,pitch:28},
-    state:'On East High Street, the crossing just ahead.'}},
   'east-port-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(791.3,-231.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on East High Street. They are red.'}}
 };
@@ -416,65 +413,49 @@ export const FORFAR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'high-crossing',
-      title:'Pedestrian crossing',
-      where:'East High Street, the signal crossing',
+      title:'Pedestrian stepping out',
+      where:'East High Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(369.0,-120.8),
-      starts:[{actor:'high-crossing-pedestrian',at:p(369.0,-120.8),delay:0}],
-      lights:p(406.00,-78.81),
-      endAt:p(430.7,-83.0),
-      quiet:[{x:406,z:-79,radius:18}],
+      instructAt:p(447.6,-84.6),
+      starts:[{actor:'high-crossing-pedestrian',at:p(447.6,-84.6),delay:0}],
+      endAt:p(545.1,-100.3),
+      quiet:[{x:509,z:-92,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(375.5,-96.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On East High Street, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(395.5,-78.1)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(405.9,-79.9)},frame:{yaw:0,pitch:30},
-          state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(395.5,-78.1)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(406.8,-72.5)},frame:{yaw:0,pitch:30},
-          state:'Still at the crossing.'}
+        approach:{pause:{kind:'moving',at:p(459.5,-86.0)},when:{actor:'high-crossing-pedestrian',at:p(509.0,-93.3)},frame:{yaw:0,pitch:28},
+          state:'On East High Street.'},
+        held:{pause:{kind:'stop',at:p(493.3,-89.8)},when:{actor:'high-crossing-pedestrian',at:p(509.9,-86.4)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
         {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
-          neutral:['mirror-left','mirror-right'],
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
               message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The crossing lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
-              message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
-          next:{then:'line'},
-          explain:'Interior mirror, then slow down: the crossing lights were red.'
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go','horn'],
-          neutral:['look-right','look-left'],
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
           rules:[
-            {kind:'unsafe',id:'line',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
-              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait: the pedestrian was on the crossing in front of you.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
-          rules:[
-            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
-              message:'The pedestrian was across and no one else was waiting: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
+          accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
+          explain:'Go on: the pedestrian was across.'
         }
       ]
     },
@@ -484,7 +465,7 @@ export const FORFAR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'East High Street, right at the lights on to South Street',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(772.4,-225.2),
+      instructAt:p(721.7,-206.6),
       starts:[],
       lights:p(817.4,-240.4),
       endAt:p(841.6,-214.0),

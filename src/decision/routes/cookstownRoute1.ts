@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'westland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-105.2,-322.3)},when:{actor:'westland-mini-car',at:p(-71.3,-342.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'westland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-105.2,-322.3)},when:{actor:'westland-mini-car',at:p(-80.8,-336.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'killymoon-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(386.7,-225.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Killymoon Street. They are red.'}}
@@ -164,14 +164,14 @@ export const COOKSTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Drum Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-423.7,-71.9),
-      starts:[{actor:'drum-road-pedestrian',at:p(-423.7,-71.9),delay:0}],
-      endAt:p(-356.7,-143.6),
-      quiet:[{x:-387,z:-123,radius:26}],
+      instructAt:p(-401.3,-113.1),
+      starts:[{actor:'drum-road-pedestrian',at:p(-401.3,-113.1),delay:0}],
+      endAt:p(-329.4,-162.0),
+      quiet:[{x:-348,z:-147,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-419.0,-86.2)},when:{actor:'drum-road-pedestrian',at:p(-388.2,-124.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-391.4,-119.9)},when:{actor:'drum-road-pedestrian',at:p(-350.3,-150.1)},frame:{yaw:0,pitch:28},
           state:'On Drum Road.'},
-        held:{pause:{kind:'stop',at:p(-400.5,-113.7)},when:{actor:'drum-road-pedestrian',at:p(-384.3,-118.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-363.3,-139.1)},when:{actor:'drum-road-pedestrian',at:p(-346.3,-144.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -212,13 +212,13 @@ export const COOKSTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, ahead',
       where:'Drum Road at Westland Road South, ahead on to Drum Road',
       instruction:'At the mini-roundabout, follow the road ahead, please.',
-      instructAt:p(-175.9,-265.4),
-      starts:[{actor:'westland-mini-car',at:p(-175.9,-265.4),delay:0}],
+      instructAt:p(-134.7,-298.4),
+      starts:[{actor:'westland-mini-car',at:p(-134.7,-298.4),delay:0}],
       endAt:p(-61.0,-353.0),
       quiet:[{x:-95,z:-328,radius:16},{x:-119,z:-311,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-127.0,-304.7)},frame:{yaw:0,pitch:22},state:'On Drum Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-105.2,-322.3)},when:{actor:'westland-mini-car',at:p(-71.3,-342.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-105.2,-322.3)},when:{actor:'westland-mini-car',at:p(-80.8,-336.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-105.2,-322.3)},when:{actor:'westland-mini-car',at:p(-105.6,-344.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -247,13 +247,13 @@ export const COOKSTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+              message:'The white car was coming towards you and turning right at the mini-roundabout, across your way. Give way to it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
+          explain:'Give way: the white car coming towards you was turning right, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -276,14 +276,14 @@ export const COOKSTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Drum Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(101.1,-389.7),
-      starts:[{actor:'drum-road-pedestrian-two',at:p(101.1,-389.7),delay:0}],
-      endAt:p(199.5,-400.9),
-      quiet:[{x:163,z:-397,radius:26}],
+      instructAt:p(160.8,-396.7),
+      starts:[{actor:'drum-road-pedestrian-two',at:p(160.8,-396.7),delay:0}],
+      endAt:p(259.3,-406.1),
+      quiet:[{x:222,z:-403,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(113.0,-391.1)},when:{actor:'drum-road-pedestrian-two',at:p(162.5,-398.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(172.7,-398.2)},when:{actor:'drum-road-pedestrian-two',at:p(222.3,-404.6)},frame:{yaw:0,pitch:28},
           state:'On Drum Road.'},
-        held:{pause:{kind:'stop',at:p(146.8,-395.1)},when:{actor:'drum-road-pedestrian-two',at:p(163.3,-391.7)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(206.5,-401.5)},when:{actor:'drum-road-pedestrian-two',at:p(222.9,-397.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
