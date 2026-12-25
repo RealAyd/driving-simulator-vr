@@ -1,6 +1,6 @@
 # Looked At: List 7
 
-Every question of these routes looked at as a picture, 25 December 2026. "Words" is the rule in `ownerRules.ts` for someone still walking up to the road. 796 questions: 670 right as they were, 70 mended, 58 left (two are both). Four more never came.
+Every question of these routes looked at as a picture, 25 December 2026. "Words" is the rule in `ownerRules.ts` for someone still walking up to the road. 796 questions: 670 right as they were, 71 mended, 57 left (two are both). Four more never came.
 
 | Route | Questions | Right | Mended | Left |
 | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Every question of these routes looked at as a picture, 25 December 2026. "Words"
 | barrow-in-furness-1 | 16 | 13 | 13: at the crossing when asked, was behind a bush; 15: words | 16: zebra lines over one another at an island |
 | bishops-stortford-1 | 16 | 13 | 3, 13: at the kerb when asked | 15: name plates over the red car |
 | cardigan-1 | 14 | 11 | 3, 4: right-hand lane to turn right; 15: words | `aberystwyth-right` never came, twice (cars nose to nose, known) |
-| crawley-1 | 16 | 13 | 9, 11: at the kerb when asked | 14: a bus comes on to the ring from the right as the answer is to go |
+| crawley-1 | 16 | 13 | 9, 11: at the kerb when asked; 14: a bus came on to the ring from the right as the answer was to go (code) | |
 | dumbarton-1 | 16 | 14 | 9: the grey car stood beside a parked grey one, now orange; 13: words | 9: name plate before it |
 | edinburgh-musselburgh-1 | 16 | 13 | 13: at the kerb when asked | 1: a tree in the corner, name plate at the white car; 11: name plate at the blue car |
 | fraserburgh-1 | 14 | 13 | 13: words | `mid-lights` never came, twice (cars nose to nose, known) |
@@ -61,7 +61,7 @@ Mended here, each in a commit of its own with a test:
 
 | Cause | Where seen |
 | --- | --- |
-| An everyday car whose way "never comes near" is let through a junction kept clear, and came across the learner's nose as the answer was to go (`runner.ts` `trafficAhead` leaves out `goingBy`). At a roundabout: whoever is coming round, by `ringGiveWay` | Aberdeen South Cove 1 Q2 `wellington-roundabout` p(-368,149.2), Crawley 1 Q14 `horsham-road-return` p(184.6,-211.6) |
+| An everyday car whose way "never comes near" is let through a junction kept clear, and came across the learner's nose as the answer was to go (`runner.ts` `trafficAhead` leaves out `goingBy`). At a roundabout: whoever is coming round, by `ringGiveWay`, for up to 25 s: they come one behind another | Aberdeen South Cove 1 Q2 `wellington-roundabout` p(-368,149.2), Crawley 1 Q14 `horsham-road-return` p(184.6,-211.6) |
 | A question never came: the road user it waits for sets off at a point past where the car now stands (`stopLines.ts` `withStops` moved the stop, not the start) | Gillingham 1 Q8-9 `will-adams-roundabout` p(-375.4,185.4); by the numbers also Sheffield Middlewood Road 1 `leave-test-centre`, 0.8 m past |
 | A corner house's path or drive laid across the side road (`frontGardens.ts`) | Chadderton 1 Q7, 11, 12 `mainway`; Gillingham 2 Q8 `pump-lane-mini` |
 | A school's yellow zig-zags painted over a zebra's white ones (`schoolFrontages`) | Aberdeen South Cove 2 Q12 `charleston-zebra` |
@@ -82,6 +82,7 @@ Left, for whoever has that part of the code:
 | The lane does not fit the exit. `routePath.ts` `laneFor` takes the right-hand lane for a second exit that bears right, and the left one for a third exit at a small roundabout | Mended by `shifts`: Leicester Wigston 1, Sidcup 2, Yeading 1, Cardigan 1. Left: Gillingham 1 Q4-5 `bowater-roundabout` |
 | Give way triangles just past the lights, on a road the lights hold (`junctionMouths`: three pieces of Fabian Way, Quay Parade and King's Road end at one roundabout the lights stand before) | Swansea 1 Q7-8 `kings-road-lights` p(-563.1,-292.4) |
 | No give way line at the end of the car's road | Swansea 1 Q1-2 `langdon-right`, Nuneaton 1 Q15-16 `vernons-left` |
+| The second question never comes, on `claude/realism` 38d09275 (it came at 056eaef3). Likely: a line the car stands at has moved, and the lights' question waits for the old one | Glasgow Anniesland 1 `southbrae-lights`, drive to a pass and alone |
 | The learner's car touches a chevron post on the island, driving the whole route. On `claude/realism` d4fb82f0 without this list's changes too; it passed at 056eaef3 with them | Barrow 1: p(90.9,-609.4) Devonshire Road roundabout, p(23.4,560.9) Ramsden Square |
 | Fences stand on a roundabout's island (mapped as they are: `boundaries` drawn whatever is under them) | Buckie 1 Q11-12 `fairway-roundabout`, Sidcup 2 Q5-6 `crittalls-roundabout` |
 | At a give way line, over the middle for a car parked just behind it | Buckie 1 Q13-14 `munro-left` p(659.7,244.5) |
