@@ -57,7 +57,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Cromar Way.
   through:pts([[23,721],[-86,-115],[-802,-555],[-539,-1066],[128,-985],[156,-577],[3,755],[148,1151]]),
   // Pulled in to the kerb on Melbourne Avenue, past Pines Road.
-  shifts:[{from:p(-747.3,-1024.8),to:p(-732.3,-1026.1),left:.35}],
+  shifts:[{from:p(-756.3,-1024.2),to:p(-741.3,-1025.4),left:1.05}],
   actors:[
     // Crossing the end of Primrose Hill, left to right, as the car comes to turn out of it.
     {id:'primrose-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[171.8,-29.2],[177.4,-39.6]])},
@@ -284,14 +284,14 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Melbourne Avenue, past Pines Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-861.2,-1009.8),
+      instructAt:p(-870,-1007.9),
       starts:[{actor:'melbourne-car',at:p(-920.6,-995.9),delay:0}],
-      endAt:p(-732.3,-1026.1),
+      endAt:p(-741.3,-1025.4),
       selfCancel:false,
-      quiet:[{x:-745,z:-1025,radius:34}],
+      quiet:[{x:-754,z:-1025,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-831.8,-1015.6)},frame:{yaw:15,pitch:28},state:'On Melbourne Avenue, Pines Road ahead on the left, a car behind.'},
-        stopped:{pause:{kind:'stop',at:p(-732.3,-1026.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-840.7,-1014.1)},frame:{yaw:15,pitch:28},state:'On Melbourne Avenue, Pines Road ahead on the left, a car behind.'},
+        stopped:{pause:{kind:'stop',at:p(-741.3,-1025.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -343,15 +343,15 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Melbourne Avenue, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-732.3,-1026.1),
+      instructAt:p(-741.3,-1025.4),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'melbourne-car',at:p(-920.6,-995.9),delay:0}],
-      endAt:p(-663.6,-1037.2),
-      quiet:[{x:-732,z:-1026,radius:50}],
+      endAt:p(-672.4,-1035.4),
+      quiet:[{x:-741,z:-1025,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(-732.3,-1026.1)},when:{actor:'melbourne-car',at:p(-760,-1022)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-741.3,-1025.4)},when:{actor:'melbourne-car',at:p(-768.8,-1022.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-732.3,-1026.1)},when:{actor:'melbourne-car',at:p(-689.7,-1031.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-741.3,-1025.4)},when:{actor:'melbourne-car',at:p(-698.6,-1030.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
