@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Greyfriars to the right until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-279,906.4)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-279.4,905.6)},when:{actor:'greyfriars-car',at:p(-257.3,935.2)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Greyfriars Place, at the edge of Greyfriars.'}},
   'north-avenue-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-605.9,-55)},lights:'red',when:{actor:'north-avenue-pedestrian',at:p(-618.5,-81.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Stone Road, the crossing at the North Avenue lights just ahead, at red.'}},
@@ -67,7 +67,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // left too little room for the oncoming car going by).
   // And 0.8 m right through the left turn from Greyfriars Way into the way in at the end (as planned, the car's corner
   // crossed the inside kerb).
-  shifts:[{from:p(-690.6,-333),to:p(-700.9,-387.2),left:1.9},{from:p(-698.8,-374),to:p(-700.7,-387.3),left:2.33},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
+  shifts:[{from:p(-696.7,-364.6),to:p(-700.8,-387.3),left:.88},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
     {from:p(-429,1062.6),to:p(-416,1069.1),left:-.8}],
   actors:[
     {id:'greyfriars-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GREYFRIARS_CAR)},
@@ -96,8 +96,8 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-275,z:905,radius:16},{x:-255,z:945,radius:24},{x:-290,z:865,radius:20},{x:-300,z:912,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-299.2,912)},frame:{yaw:0,pitch:22},state:'Driving along Greyfriars Place.'},
-        line:{pause:{kind:'stop',at:p(-279,906.4)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:26},state:'At the end of Greyfriars Place.'},
-        clear:{pause:{kind:'stop',at:p(-279,906.4)},when:{actor:'greyfriars-car',at:p(-288.7,867.9)},frame:{yaw:-20,pitch:26},state:'Still at the end of Greyfriars Place.'}
+        line:{pause:{kind:'stop',at:p(-279.4,905.6)},when:{actor:'greyfriars-car',at:p(-257.3,935.2)},frame:{yaw:-70,pitch:26},state:'At the end of Greyfriars Place.'},
+        clear:{pause:{kind:'stop',at:p(-279.4,905.6)},when:{actor:'greyfriars-car',at:p(-291.9,869.5)},frame:{yaw:-20,pitch:26},state:'Still at the end of Greyfriars Place.'}
       },
       stages:[
         {
@@ -232,8 +232,8 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the stretch of Stone Road behind it.
       quiet:[{x:-700,z:-384,radius:34},{x:-692,z:-340,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-696.8,-354.5)},frame:{yaw:-15,pitch:28},state:'On Stone Road, past the Gordon Avenue turning.'},
-        stopped:{pause:{kind:'stop',at:p(-704.3,-383.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-698.6,-353.9)},frame:{yaw:-15,pitch:28},state:'On Stone Road, past the Gordon Avenue turning.'},
+        stopped:{pause:{kind:'stop',at:p(-704.5,-383.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -288,9 +288,9 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-704.8,-408.9),
       quiet:[{x:-700,z:-384,radius:40},{x:-692,z:-340,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-704.3,-383.6)},when:{actor:'cyclist',at:p(-698.9,-368.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-704.5,-383.5)},when:{actor:'cyclist',at:p(-698.9,-368.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-704.3,-383.6)},when:{actor:'cyclist',at:p(-705.4,-404.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-704.5,-383.5)},when:{actor:'cyclist',at:p(-705.4,-404.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

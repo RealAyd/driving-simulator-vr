@@ -37,12 +37,12 @@ const BEFORE:Record<string,BeforeMerge>={
   'foots-cray-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(58.2,-578.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Foots Cray lights. They are red.'}},
   // (At the line: the roundabout's island and the slip road's bank hide the traffic coming round until there.)
-  'crittalls-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-318.9,-54.6)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'crittalls-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-318.4,-57.9)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of Crittall\'s Corner.'}},
   'sevenoaks-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-364.4,123.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-369.6,148.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Sevenoaks Way. The lights are red.'}},
   // (At the line: the roundabout's island hides the traffic coming round from Sandy Lane until there.)
-  'ruxley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(570.8,-218.8)},when:{actor:'ruxley-car',at:p(588.8,-198.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ruxley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(570.4,-219.8)},when:{actor:'ruxley-car',at:p(588.8,-198.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Ruxley Corner roundabout.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(289.6,-444.2)},when:{actor:'oncoming-car',at:p(250.2,-469.3)},frame:{yaw:0,pitch:40,shift:-4},
@@ -60,10 +60,9 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Way, Crittall's Corner again, Edgington Way, Ruxley Corner, Maidstone Road and the way in.
   through:pts([[175,-520],[-75,-500],[-285,-175],[-320,-75],[-367,220],[-475,450],[-637,400],[-525,345],[-397,400],[-366,300],
     [25,-40],[475,-300],[325,-530]]),
-  // Kept on Cray Road's one-lane way down to Crittall's Corner (the lane path takes the far lane of the three at the
-  // roundabout too early, over the kerb); pulled in to the kerb on Midfield Way, past the bus stop (no cars parked along
+  // Pulled in to the kerb on Midfield Way, past the bus stop (no cars parked along
   // it: room for the cyclist to pass); kept wide of the kerb turning left out of Midfield Way and right into the way in.
-  shifts:[{from:p(-323.3,-58.2),to:p(-321.5,-50.5),left:3.5},{from:p(-320.3,-88.6),to:p(-324.9,-66.3),left:2.2},{from:p(-456.5,450.8),to:p(-474.3,452.2),left:.5},
+  shifts:[{from:p(-456.5,450.8),to:p(-474.3,452.2),left:.5},
     {from:p(-368,442.5),to:p(-358.6,439.1),left:-.5},{from:p(284.9,-454.6),to:p(293,-461),left:-.35}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},
@@ -223,8 +222,8 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-300,z:58,radius:16},{x:-335,z:68,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-319.8,-90.4)},frame:{yaw:0,pitch:22},state:'Coming down Cray Road, Crittall\'s Corner ahead.'},
-        line:{pause:{kind:'stop',at:p(-318.9,-54.6)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-318.9,-54.6)},when:{actor:'ring-car',at:p(-296.6,-33)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-318.4,-57.9)},when:{actor:'ring-car',at:p(-333.9,-45.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-318.4,-57.9)},when:{actor:'ring-car',at:p(-296.6,-33)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -359,8 +358,8 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the bus stop behind it.
       quiet:[{x:-470,z:452,radius:34},{x:-415,z:448,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-415.1,447.8)},frame:{yaw:-15,pitch:28},state:'On Midfield Way, a bus stop just ahead on the left.'},
-        stopped:{pause:{kind:'stop',at:p(-474.3,452.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-415.1,448.2)},frame:{yaw:-15,pitch:28},state:'On Midfield Way, a bus stop just ahead on the left.'},
+        stopped:{pause:{kind:'stop',at:p(-474.3,452.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -424,9 +423,9 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-358,z:404,radius:40},{x:-363,z:339,radius:40},{x:-367,z:274,radius:40},{x:-373,z:210,radius:40},{x:-374,z:145,radius:40},
         {x:-368,z:82,radius:40}],
       place:{
-        check:{pause:{kind:'stop',at:p(-474.3,452.2)},when:{actor:'cyclist',at:p(-459.4,449.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-474.3,452.7)},when:{actor:'cyclist',at:p(-459.4,449.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-474.3,452.2)},when:{actor:'cyclist',at:p(-491.8,451.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-474.3,452.7)},when:{actor:'cyclist',at:p(-491.8,451.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -479,8 +478,8 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:572,z:-220,radius:14},{x:586,z:-200,radius:16},{x:594,z:-176,radius:16},{x:570,z:-240,radius:14},{x:600,z:-246,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(551.2,-216.4)},frame:{yaw:0,pitch:22},state:'Approaching the Ruxley Corner roundabout on Edgington Way.'},
-        line:{pause:{kind:'stop',at:p(570.8,-218.8)},when:{actor:'ruxley-car',at:p(588.8,-198.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(570.8,-218.8)},when:{actor:'ruxley-car',at:p(593.2,-241.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(570.4,-219.8)},when:{actor:'ruxley-car',at:p(588.8,-198.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(570.4,-219.8)},when:{actor:'ruxley-car',at:p(593.2,-241.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

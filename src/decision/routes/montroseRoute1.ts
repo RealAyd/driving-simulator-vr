@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Garrison Road, at the edge of Ferry Road.'}},
   'basin-view-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-583.5,-665.4)},when:{actor:'basin-view-roundabout-car',at:p(-558.6,-663.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'basin-view-roundabout-2':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-638.4,-1207.2)},when:{actor:'basin-view-roundabout-2-car',at:p(-615.6,-1214.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'basin-view-roundabout-2':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-635.3,-1206.5)},when:{actor:'basin-view-roundabout-2-car',at:p(-615.6,-1214.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'hume-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-536.1,-600.1)},when:{actor:'hume-mini-car',at:p(-538.8,-570.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -47,7 +47,7 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Montrose: Basin View and Wharf Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-33.5,z:-25.7,headingDeg:63},
   through:pts([[-10,-16],[-61,23],[-121,4],[-202,-22],[-315,3],[-395,-20],[-452,-87],[-644,-88],[-795,-123],[-778,-209],[-708,-444],[-583,-659],[-576,-713],[-588,-802],[-630,-897],[-661,-1058],[-638,-1201],[-631,-1197],[-661,-1058],[-630,-897],[-588,-802],[-566,-712],[-540,-616],[-487,-584],[-439,-533],[-448,-445],[-369,-338],[-311,-184],[-290,-73],[-202,-22],[-50,-65],[41,-50],[21,16],[-21,-32]]),
-  shifts:[{from:p(-617.3,-1217.6),to:p(-619.6,-1211.1),left:-0.9},{from:p(-450.2,-415.3),to:p(-448.2,-413.3),left:-0.35},{from:p(-128.5,-21.5),to:p(-125.6,-21.4),left:-0.35},{from:p(-571.4,-79.3),to:p(-596.3,-81.0),left:0.5}],
+  shifts:[{from:p(-450.2,-415.3),to:p(-448.2,-413.3),left:-0.35},{from:p(-128.5,-21.5),to:p(-125.6,-21.4),left:-0.35},{from:p(-571.4,-79.3),to:p(-596.3,-81.0),left:0.5}],
   actors:[
     {id:'ferry-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(FERRY_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -307,8 +307,8 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-626,z:-1218,radius:15},{x:-641,z:-1189,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-645.3,-1180.2)},frame:{yaw:0,pitch:22},state:'On Basin View, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-638.4,-1207.2)},when:{actor:'basin-view-roundabout-2-car',at:p(-615.6,-1214.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-638.4,-1207.2)},when:{actor:'basin-view-roundabout-2-car',at:p(-640.6,-1229.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-635.3,-1206.5)},when:{actor:'basin-view-roundabout-2-car',at:p(-615.6,-1214.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-635.3,-1206.5)},when:{actor:'basin-view-roundabout-2-car',at:p(-640.6,-1229.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

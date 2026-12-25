@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Hildesheim Bridge, the crossing just ahead.'}},
   'locking-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(401.6,-544.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Locking Road. They are red.'}},
-  'drove-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(353.2,-266.5)},when:{actor:'ring-car',at:p(328.5,-253.5)},frame:{yaw:-75,pitch:26,shift:0},
+  'drove-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(356.5,-266.8)},when:{actor:'ring-car',at:p(328.5,-253.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'addicott-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(261.3,94.7)},when:{actor:'addicott-car',at:p(242.9,144.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Drove Road to turn right into Addicott Road.'}},
@@ -346,8 +346,8 @@ export const WESTON_SUPER_MARE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:345,z:-233,radius:19},{x:353,z:-270,radius:10}],
       place:{
         approach:{pause:{kind:'moving',at:p(357.7,-297.4)},frame:{yaw:0,pitch:22},state:'On Drove Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(353.2,-266.5)},when:{actor:'ring-car',at:p(328.5,-253.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(353.2,-266.5)},when:{actor:'ring-car',at:p(367.4,-221.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(356.5,-266.8)},when:{actor:'ring-car',at:p(328.5,-253.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(356.5,-266.8)},when:{actor:'ring-car',at:p(367.4,-221.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
