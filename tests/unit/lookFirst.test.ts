@@ -91,7 +91,10 @@ describe('people look before they step into the road',()=>{
     finally{TrafficSignals.prototype.fixedUpdate=change;delete g.__driveTrace}
   }
   it('one written to start in the road sets off from the pavement (Tolworth 4, Broadway)',async()=>{
-    const route=ALL_ROUTES.find(r=>r.id==='tolworth-london-4')!,{place}=await loadScene(route),on=(r:typeof route)=>{const p=r.actors.find(a=>a.id==='broadway-pedestrian')!.path[0]!;return surfaceAt(place,p.x,p.z)?.kind};
+    const now=ALL_ROUTES.find(r=>r.id==='tolworth-london-4')!,{place}=await loadScene(now);
+    // (As it was written before: its first point out in the road.)
+    const route={...now,actors:now.actors.map(a=>a.id==='broadway-pedestrian'?{...a,path:[{x:805,z:438.8},{x:801.5,z:441},{x:798,z:443.2}]}:a)};
+    const on=(r:typeof now)=>{const p=r.actors.find(a=>a.id==='broadway-pedestrian')!.path[0]!;return surfaceAt(place,p.x,p.z)?.kind};
     expect([on(route),on(withStepsOff(place,route))]).toEqual(['carriageway','pavement']);
   },120_000);
   it('they wait at the kerb for the car to come, not out in the road (Salisbury 2, Castle Road)',async()=>{
