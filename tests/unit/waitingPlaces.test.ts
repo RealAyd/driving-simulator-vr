@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
-import {decisionPath,routeBlocks,shifted} from '../../src/decision/plan';
+import {decisionPath,routeBlocks} from '../../src/decision/plan';
+import {shifted} from '../../src/decision/shifts';
 import {placeRoutePoints} from '../../src/decision/routePoints';
 import {AUTHORED_ROUTES} from '../../src/decision/routes';
 import {Way,behind,lineFor,linesOn,onWalk,openingAfter,shortOf,withStops} from '../../src/decision/stopLines';
