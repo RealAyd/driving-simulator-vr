@@ -6,6 +6,7 @@ import {boxesOverlap,type Box} from '../world/obstacles';
 import {joinsJunction,throughMini,type MiniRoundabout} from '../world/miniRoundabout';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
 import {ahead as round,aroundRing,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
+import {laneMiddle,lanesFor,lanesOn,roundPoints} from '../world/roadLanes';
 import {junctionMouths} from '../world/junctionControls';
 import {drivingView} from '../world/roundabouts';
 import {passingRoads} from '../world/passingRoads';
@@ -52,6 +53,8 @@ interface Leg{points:Vec2[];lengths:number[];road:Road|null;dir:1|-1;cruise:numb
   exit?:{road:Road;dir:1|-1}|undefined;
   /** Where on the road the leg ends (metres along the road's own direction). */
   endAlong?:number;
+  /** The road after it that its lane was taken for. */
+  laneFor?:Leg;
   /** Its turn off into the side road (`exit`) is to the right: across the oncoming lane. */
   rightTurn?:boolean;
   /** A one-way carriageway that meets a two-way road at its start or end (a split): the lane offset kept there, eased
@@ -227,9 +230,14 @@ const STREET_EASE=7;
 const busRoad=(road:Road)=>road.markings.centre!=='none'&&road.lanes.width>=3;
 /** Room between the middles of two cars passing each other where a road splits (metres). */
 const SPLIT_ROOM=2.7;
-/** Where a car drives on a two-way road (left of its centre, metres): the middle of its lane; on a road one lane wide,
+/** Where a car drives on a two-way road (left of its centre, metres): the middle of its lane, of several the left-hand one; on a road one lane wide,
  * as far over as keeps its wheels off the pavement (half a lane over, the middle of the car was on the kerb). */
-const laneOf=(road:Road)=>road.lanes.count>1?road.lanes.width/2:Math.max(0,Math.min(road.lanes.width/4,roadHalfWidth(road)-HALF_WIDTH-.15));
+const laneOf=(road:Road)=>road.lanes.count>2?roadHalfWidth(road)-road.lanes.width/2:road.lanes.count>1?road.lanes.width/2:Math.max(0,Math.min(road.lanes.width/4,roadHalfWidth(road)-HALF_WIDTH-.15));
+/** A turn of more than this (radians) is taken from the lane for it; a car moves over with this much room behind and before it
+ * (metres), and no nearer than this to the end of its road. */
+const LANE_TURN=.5,LANE_ROOM=4,LANE_LAST=12;
+/** On a road of several lanes the way on is chosen this far from its end (metres), to be in the lane for it before the queue there. */
+const LANE_AHEAD=75;
 /** One lane for both ways: traffic only goes there when there is nowhere else to go. */
 const singleTrack=(road:Road)=>!road.oneway&&road.lanes.count===1;
 /** Cyclists' jerseys (bright, as most are). */
@@ -813,7 +821,7 @@ export class Traffic implements SimModule{
     const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]!+Math.hypot(points[i]!.x-points[i-1]!.x,points[i]!.z-points[i-1]!.z));
     const limit=road.speedLimitMph?mph(road.speedLimitMph):road.markings.centre==='none'?mph(22):mph(29);
     // Cyclists ride near the kerb; cars and buses in the middle of the lane (of the road, one way).
-    const lane=cycle?(road.oneway||singleTrack(road)?roadHalfWidth(road):road.lanes.width)-CYCLE_KERB:road.oneway?0:laneOf(road);
+    const lane=cycle?roadHalfWidth(road)-CYCLE_KERB:road.oneway?road.lanes.count>1?roadHalfWidth(road)-road.lanes.width/2:0:laneOf(road);
     const [na,nb]=this.roadNodes.get(road)!;
     // A one-way carriageway meeting a two-way road (the two-way road's own lane offset there).
     // (One carrying straight on from it, as the map draws a split: not a side road meeting it there.)
@@ -924,6 +932,31 @@ export class Traffic implements SimModule{
     return way.points.length<2?'off':sideOf(turnBetween(startDir(way),endDir(way)));
   }
 
+  /** Where the lane is for going from one road of several lanes on to the next. */
+  private laneTo(leg:Leg,to:Leg,road:Road):number{
+    const ring=leg.endNode>=0?this.ringAt(leg.endNode):undefined,end=leg.points.at(-1)!,out=to.points[0]!;
+    const turn=turnBetween(endDir(leg),startDir(to)),part=ring?round(ring,project(ring,end).along,project(ring,out).along)/ring.length:0;
+    const move=ring?roundPoints(part<.02?1:part):turn>LANE_TURN?'right':turn<-LANE_TURN?'left':'ahead';
+    return laneMiddle(road,leg.dir,lanesFor(road,leg.dir,move)[0]!);
+  }
+
+  /** On a road of several lanes, over to the one for where the car goes at its end, once nobody is beside it there; from the lane it
+   * is in where there is no room any more. */
+  private takeLane(d:Driver,learner:{pose:Pose}):void{
+    const {leg,car}=d,to=d.upcoming,road=leg.road;
+    if(!road||!to||leg.laneFor===to||car.kind==='cycle'||lanesOn(road,leg.dir)<2)return;
+    const lane=this.laneTo(leg,to,road);
+    if(Math.abs(lane-leg.lane)>.1){
+      // (Slowing for the line as it goes over: about .7 of the way it would cover at this speed.)
+      if(leg.lengths.at(-1)!-d.s<Math.max(LANE_LAST,Math.abs(lane-d.lat)/SIDEWAYS*car.speed*.7+2))return;
+      const h=car.pose.heading,fx=Math.sin(h),fz=-Math.cos(h),over=lane-d.lat;
+      const beside=(p:Vec2,long:number)=>{const dx=p.x-car.pose.position.x,dz=p.z-car.pose.position.z,along=dx*fx+dz*fz,left=dx*fz-dz*fx;return Math.abs(along)<car.halfLength+long+LANE_ROOM&&left*over>0&&Math.abs(left-over)<road.lanes.width*.8};
+      if(beside(learner.pose.position,HALF_LENGTH)||this.drivers.some(o=>o!==d&&o.car.visible&&beside(o.car.pose.position,o.car.halfLength))||this.others.some(o=>beside(o.pose.position,o.halfLength)))return;
+      leg.lane=lane;d.via=undefined;d.bend=undefined;
+    }
+    leg.laneFor=to;
+  }
+
   private connector(from:Leg,to:Leg):Leg{
     const a=from.points.at(-1)!,b=to.points[0]!,n=from.endNode>=0?this.nodes[from.endNode]!:null;
     const ring=from.endNode>=0?this.ringAt(from.endNode):undefined;
@@ -934,7 +967,9 @@ export class Traffic implements SimModule{
       const inDir=dir(from.points.at(-2)??a,a),outDir=dir(b,to.points[1]??b);
       const a2={x:a.x+inDir.z*laneAt(from,from.lengths.at(-1)!),z:a.z-inDir.x*laneAt(from,from.lengths.at(-1)!)};
       const b2={x:b.x+outDir.z*laneAt(to,0),z:b.z-outDir.x*laneAt(to,0)};
-      const way=aroundRing(ring,a2,b2,inDir,outDir,l=>l.length>1?l[Math.floor(this.rand()*l.length)]!:l[0]!);
+      // (Off a road of several lanes, on in the lane it is in.)
+      const n=from.road?lanesOn(from.road,from.dir):1,own=n>1?Math.round((roadHalfWidth(from.road!)-from.lane)/from.road!.lanes.width+.5):0;
+      const way=aroundRing(ring,a2,b2,inDir,outDir,l=>own?own===1?1:own>=n?ring.lanes:Math.min(own,ring.lanes):l.length>1?l[Math.floor(this.rand()*l.length)]!:l[0]!);
       const points=eased(way.points,inDir,outDir),lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]!+Math.hypot(points[i]!.x-points[i-1]!.x,points[i]!.z-points[i-1]!.z));
       // Round at a speed for the ring's size (about 2 m/s² sideways: 15 mph round a small one, 25 round a big one).
       const cruise=Math.min(to.cruise,9,Math.sqrt(1.2*ring.length/(2*Math.PI)));
@@ -1026,9 +1061,22 @@ export class Traffic implements SimModule{
       const size=kind==='bus'?BUS:kind==='cycle'?CYCLE:{halfLength:HALF_LENGTH,halfWidth:HALF_WIDTH};
       const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH),size,leg.cruise,Math.max(leg.cruise,1))}});
       const by=ways.filter(w=>w.goes==='never'),from=by.length?by:ways;
-      return from[Math.floor(this.rand()*from.length)]!.to;
+      return this.inItsLane(leg,from[Math.floor(this.rand()*from.length)]!.to,kind,learner);
     }
-    return pick[Math.floor(this.rand()*pick.length)]!.make();
+    return this.inItsLane(leg,pick[Math.floor(this.rand()*pick.length)]!.make(),kind,learner);
+  }
+
+  /** Turned (or come off a roundabout) into a road of several lanes too short to change lane in: straight into the lane for where
+   * it goes at the far end, chosen now. */
+  private inItsLane(from:Leg,to:Leg,kind:TrafficCar['kind'],learner:{pose:Pose}):Leg{
+    const road=to.road;
+    if(!road||kind==='cycle'||this.ahead>1||lanesOn(road,to.dir)<2||to.lengths.at(-1)!>=LANE_AHEAD)return to;
+    if(!(from.endNode>=0&&(this.ringAt(from.endNode)||this.minis[from.endNode]))&&Math.abs(turnBetween(endDir(from),startDir(to)))<LANE_TURN)return to;
+    this.ahead++;
+    if(to.then===undefined)to.then=this.choose(to,kind,learner);
+    this.ahead--;
+    if(to.then){to.lane=this.laneTo(to,to.then,road);to.laneFor=to.then}
+    return to;
   }
 
   /** Whether the learner is just round the corner into a road: on the side a car turning into it comes out on. */
@@ -1071,6 +1119,8 @@ export class Traffic implements SimModule{
     }
     return this.keeps.has(`${road.id}/${dir}`);
   }
+  /** How many roads ahead a way on is being chosen for. */
+  private ahead=0;
   private keeps:Set<string>|null=null;
 
   /** The end of a road driven one way, as a leg (to ask what way on there is from it). */
@@ -2034,7 +2084,7 @@ export class Traffic implements SimModule{
         const dx=st.lane.x-pos.x,dz=st.lane.z-pos.z,along=dx*fwd.x+dz*fwd.z;
         const front=along-car.halfLength;
         // (Wider where the car keeps to one side of its carriageway, coming out of a split.)
-        if(front<-.5||along>70||Math.abs(dx*fwd.z-dz*fwd.x)>2.5+Math.abs(d.lat-d.leg.lane))continue;
+        if(front<-.5||along>70||Math.abs(dx*fwd.z-dz*fwd.x)>(st.reach??2.5)+Math.abs(d.lat-d.leg.lane))continue;
         if(st.state==='green'){d.sawGreen={id:st.id,at:this.time};continue}
         // (Once it has chosen to stop at amber it keeps to that: slowing, it would otherwise soon be "too close to stop"
         // at its lower speed, go on, speed up, choose to stop again, and so creep up to the line until the light was red.)
@@ -2294,6 +2344,7 @@ export class Traffic implements SimModule{
       target=Math.min(target,Traffic.bendSpeed(turn));
       // Parked cars on this side ahead: ease towards the crown of the road to pass them, back to the lane after;
       // with traffic coming the other way, wait behind them until it has passed.
+      this.takeLane(d,learner);
       let want=laneAt(d.leg,d.s);
       if((squeeze||learnerOut)&&d.leg.road)want=Math.min(d.leg.lane+TUCK,d.leg.road.lanes.width*d.leg.road.lanes.count/2-car.halfWidth-.1);
       const obstacles=learnerStopped&&learnerAlong>-7&&learnerAlong<30?[...this.parkedBy(d),learner.pose.position]:this.parkedBy(d);
@@ -2582,7 +2633,7 @@ export class Traffic implements SimModule{
       // Signalling: for the turn coming up, in good time (the way on chosen now), round a roundabout and off it.
       {
         const remaining=d.leg.lengths.at(-1)!-d.s;
-        if(d.leg.road&&remaining<SIGNAL_AHEAD&&d.upcoming===undefined){
+        if(d.leg.road&&d.upcoming===undefined&&remaining<(lanesOn(d.leg.road,d.leg.dir)>1?LANE_AHEAD:SIGNAL_AHEAD)){
           d.upcoming=this.choose(d.leg,car.kind,learner,car.pose);
           d.signal=this.signalFor(d.leg,d.upcoming);
         }

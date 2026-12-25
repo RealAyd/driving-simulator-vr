@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Wellington Road roundabout.'}},
   'a956-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-185,-15.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Coming up to the A956 lights on Wellington Road. They are red.'}},
-  'charleston-north-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(250.7,-877.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'charleston-north-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(247.7,-879.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Charleston Road North lights on the A956. They are red.'}},
   'charleston-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(363.3,45.4)},when:{actor:'zebra-pedestrian',at:p(378.1,70.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Charleston Road, the zebra crossing just ahead.'}},
@@ -61,7 +61,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
   // Kept clear of the splitter island's bollard going on to the Wellington Road roundabout and its kerb corner coming off it, and
   // pulled in to the kerb on Charleston Road North, past Charleston Park (room for the cyclist to pass).
   shifts:[{from:p(-342.5,638.7),to:p(-356.7,631.4),left:.8},
-    {from:p(390.2,-560.6),to:p(366.1,-535.3),left:.85}],
+    {from:p(384.5,-553.6),to:p(360.6,-528.1),left:.85}],
   actors:[
     {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RING_CAR)},
     // South down Charleston Road North behind the car, past it at the kerb, and on.
@@ -154,8 +154,8 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:-218,z:-60,radius:24},{x:-250,z:-40,radius:22},{x:-190,z:-90,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-185,-15.2)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the A956 lights on Wellington Road. They are red.'},
-        line:{pause:{kind:'stop',at:p(-208.7,-44.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-208.7,-44.9)},lights:'red',frame:{yaw:20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-207.4,-45.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-207.4,-45.9)},lights:'red',frame:{yaw:20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -215,7 +215,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       // The crossroads, the A956 coming the other way, and Charleston Road North, where the car goes.
       quiet:[{x:288,z:-941,radius:26},{x:310,z:-975,radius:22},{x:320,z:-920,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(250.7,-877.6)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Charleston Road North lights on the A956. They are red.'},
+        approach:{pause:{kind:'moving',at:p(247.7,-879.9)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Charleston Road North lights on the A956. They are red.'},
         line:{pause:{kind:'stop',at:p(279.7,-928)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(279.7,-928)},lights:'red',frame:{yaw:20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
@@ -270,16 +270,16 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       title:'Pulling up on the left',
       where:'Charleston Road North, past Charleston Park',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(436.2,-704.9),
+      instructAt:p(437.5,-696),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(366.5,-534.9),
+      endAt:p(360.6,-528.1),
       selfCancel:false,
       // The pull-up, and the Charleston Park crossroads behind.
-      quiet:[{x:366,z:-535,radius:34},{x:404,z:-578,radius:24}],
+      quiet:[{x:360,z:-528,radius:34},{x:398,z:-571,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(392.1,-562.9)},frame:{yaw:-15,pitch:28},state:'On Charleston Road North.'},
-        stopped:{pause:{kind:'stop',at:p(366.5,-534.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(386.3,-556)},frame:{yaw:-15,pitch:28},state:'On Charleston Road North.'},
+        stopped:{pause:{kind:'stop',at:p(360.6,-528.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -328,15 +328,15 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       title:'Moving off',
       where:'Charleston Road North, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(366.5,-534.9),
+      instructAt:p(360.6,-528.1),
       // (Set going as the car stops at the kerb, 70 m behind it.)
-      starts:[{actor:'cyclist',at:p(366.5,-534.9),delay:0}],
-      endAt:p(339.4,-503.5),
-      quiet:[{x:366,z:-535,radius:40},{x:404,z:-578,radius:24}],
+      starts:[{actor:'cyclist',at:p(360.6,-528.1),delay:0}],
+      endAt:p(333.7,-496.6),
+      quiet:[{x:360,z:-528,radius:40},{x:398,z:-571,radius:24}],
       place:{
-        check:{pause:{kind:'stop',at:p(366.5,-534.9)},when:{actor:'cyclist',at:p(377.8,-547.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(360.6,-528.1)},when:{actor:'cyclist',at:p(370.6,-542.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(366.5,-534.9)},when:{actor:'cyclist',at:p(348.7,-515.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(360.6,-528.1)},when:{actor:'cyclist',at:p(343.2,-508)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

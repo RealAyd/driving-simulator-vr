@@ -1,6 +1,7 @@
 // What can be told by numbers about the picture at a question (questions.cjs writes both). Reads the place as the app builds
 // it (houses, parked cars, roads) and what the app said was where; changes nothing.
 import {engine} from '../centres/draft/lib.mjs';
+import {FAULTS,badness,groundRound,lens,measure,screens} from './picture.mjs';
 
 const CAR={halfWidth:.875,halfLength:2.03};
 const SIZE={car:{halfWidth:.9,halfLength:2.15,high:1.5},bus:{halfWidth:1.275,halfLength:5.75,high:3},cycle:{halfWidth:.3,halfLength:.9,high:1.7},motorbike:{halfWidth:.4,halfLength:1.05,high:1.6},person:{halfWidth:.25,halfLength:.25,high:1.7}};
@@ -28,8 +29,9 @@ function overlap(a,b){
 
 export async function marker(){
   const E=await engine(),{ALL_ROUTES}=await E.L('/src/decision/routes/index.ts'),G=await E.L('/src/world/roadGeometry.ts');
-  const {layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),{tallThings}=await E.L('/src/decision/framing.ts');
-  const {junctionMouths,mouthLane,mouthLinePoint}=await E.L('/src/world/junctionControls.ts');
+  const {layoutRoundabouts,splitterOutline}=await E.L('/src/world/roundaboutLayout.ts'),F=await E.L('/src/decision/framing.ts'),{tallThings}=F;
+  const {planSignalPoles}=await E.L('/src/world/signalLights.ts');
+  const {junctionMouths,mouthLane,mouthLanes,mouthLinePoint}=await E.L('/src/world/junctionControls.ts');
   const {routeParking}=await E.L('/src/decision/plan.ts'),{TrafficSignals}=E;
   const route=id=>ALL_ROUTES.find(r=>r.id===id);
 
@@ -41,16 +43,17 @@ export async function marker(){
     const crossings=P.crossings.flatMap(c=>{const r=roads.get(c.roadId);if(!r)return [];const q=G.pointAtAlong(r,c.along);return [{x:q.x,z:q.z,road:r,along:c.along,half:c.width/2,giveWayOffset:c.giveWayOffset,kind:c.kind}]});
     /** The lines painted across a lane, as buildWorld.ts draws them: the middle of each, the way traffic goes over it, half its width. */
     const lines=[
-      ...junctionMouths(P).map(m=>{const [a,b]=mouthLane(m),q=mouthLinePoint(m,0,(a+b)/2);return {x:q.x,z:q.z,f:q.dir,half:(b-a)/2,what:m.kind==='stop'?'STOP line':'give way line'}}),
+      // (Lane by lane: along a roundabout's edge the line of the left-hand lane is metres from that of the right-hand one.)
+      ...junctionMouths(P).flatMap(m=>mouthLanes(m).map((left,_,all)=>{const [a,b]=mouthLane(m),q=mouthLinePoint(m,0,left);return {x:q.x,z:q.z,f:q.dir,half:(b-a)/2/all.length,what:m.kind==='stop'?'STOP line':'give way line'}})),
       ...P.junctions.flatMap(j=>G.waysIn(P,j).map(({road:r,x,z,direction:d})=>{const h=G.roadHalfWidth(r),v=r.oneway?0:-h/2;return {x:x-d.z*v,z:z+d.x*v,f:d,half:r.oneway?h:h/2,what:'give way line'}})),
       ...crossings.flatMap(c=>[-1,1].map(side=>{const q=G.pointAtAlong(c.road,c.along+side*(c.half+c.giveWayOffset)),d={x:-side*q.direction.x,z:-side*q.direction.z},h=G.roadHalfWidth(c.road);return {x:q.x+d.z*h/2,z:q.z-d.x*h/2,f:d,half:h/2,what:c.kind==='zebra'?'zebra\'s line':'stop line'}})),
-      ...new TrafficSignals(P).stops.map(q=>({x:q.lane.x,z:q.lane.z,f:axes(q.heading).f,half:1.6,what:'stop line'}))
+      ...new TrafficSignals(P).stops.map(q=>({x:q.lane.x,z:q.lane.z,f:axes(q.heading).f,half:q.reach-.9,what:'stop line'}))
     ];
     /** The painted line the learner's car is at: how far its nose is short of it (metres; negative: past it). */
     const toLine=b=>lines.flatMap(l=>{
       const {f}=axes(b.heading),nose=point(b,b.halfLength,0),dx=l.x-nose.x,dz=l.z-nose.z,to=dx*l.f.x+dz*l.f.z,aside=Math.abs(-dx*l.f.z+dz*l.f.x);
-      return f.x*l.f.x+f.z*l.f.z>.7&&aside<l.half+.5&&to>-6&&to<10?[{to:r2(to),what:l.what}]:[];
-    }).sort((a,b)=>Math.abs(a.to)-Math.abs(b.to))[0];
+      return f.x*l.f.x+f.z*l.f.z>.7&&aside<l.half+.5&&to>-6&&to<10?[{to:r2(to),what:l.what,aside}]:[];
+    }).sort((a,b)=>Math.abs(a.to)+a.aside-Math.abs(b.to)-b.aside)[0];
     /** Metres from the nearest crossing's striped ground (across the whole of its road). */
     const toCrossing=p=>Math.min(Infinity,...crossings.map(c=>{const s=G.sampleRoad(c.road,p.x,p.z);return Math.hypot(Math.max(0,Math.abs(s.along-c.along)-c.half),Math.max(0,s.distance-G.roadHalfWidth(c.road)-3))}));
     const on=p=>G.surfaceAt(P,p.x,p.z),surface=p=>on(p)?.kind??'off the road';
@@ -77,6 +80,8 @@ export async function marker(){
     /** What stands in a line of sight, or null. */
     function blocks(eye,p,things){
       for(const t of things){
+        // (A flat roof: by its outline, not the box round it.)
+        if(t.roof){if(F.standsBetween(eye,p,[t.roof]))return t.what;continue}
         const {f,r}=axes(t.heading),to=q=>({u:(q.x-t.x)*r.x+(q.z-t.z)*r.z,v:(q.x-t.x)*f.x+(q.z-t.z)*f.z}),a=to(eye),b=to(p);
         let lo=0,hi=1,miss=false;
         for(const [m,d,h] of [[a.u,b.u-a.u,t.w],[a.v,b.v-a.v,t.l]]){
@@ -89,8 +94,22 @@ export async function marker(){
       }
       return null;
     }
-    const solid=[...tall.filter(t=>!t.thin).map(t=>({x:t.x,z:t.z,heading:t.heading,w:t.halfWidth,l:t.halfDepth,top:t.height,from:t.from,what:t.from?'a tree':'a building'})),
+    const solid=[...tall.filter(t=>!t.thin).map(t=>({x:t.x,z:t.z,heading:t.heading,w:t.halfWidth,l:t.halfDepth,top:t.height,from:t.from,out:t.out,roof:t.ring?t:null,what:t.leaves?'a tree':'a building'})),
       ...parked.map(b=>({x:b.x,z:b.z,heading:b.heading,w:b.halfWidth,l:b.halfLength,top:1.45,from:0,what:'a parked car'}))];
+
+    // (All that can stand in a picture and stays: houses, trees, posts, signs, lights, parked cars.)
+    const stops=new TrafficSignals(P).stops,plan=planSignalPoles(stops,(x,z)=>G.surfaceAt(P,x,z)?.kind==='carriageway'),front=q=>({x:-Math.sin(q.heading),z:Math.cos(q.heading)});
+    const still=[...tallThings(P,S.layout,S.signs),...F.inTheWay(parked.map(b=>({...b,height:1.5}))),
+      ...F.lightsInTheWay([...plan.primaries,...plan.secondaries.filter(p=>!p.on)].map(p=>({id:`signal-${p.on===undefined?'light':'secondary'}-${p.stop.id}`,x:p.x,z:p.z,faces:[front(p.stop),...plan.secondaries.filter(q=>q.on&&q.on===p.stop&&p.on===undefined).map(q=>front(q.stop))]})))];
+    /** What picture.mjs measures of the picture as it was taken: its faults by name, and how bad it is all in all. */
+    function measured(s,screen,users){
+      if(!s.view||!s.about)return null;
+      const pose={position:{x:s.car.x,y:0,z:s.car.z},heading:s.car.heading},left=new Set(s.leftOut),moving=F.inTheWay(users.map(u=>({x:u.x,z:u.z,heading:u.heading,halfWidth:u.halfWidth,halfLength:u.halfLength,height:u.kind==='bus'?4.3:u.high,...(u.crowd?{out:`person-${u.id}`}:{})})));
+      const q=F.fromCar(pose,s.about,[...still,...moving].filter(t=>!left.has(t.out)&&!left.has(t.back))),{w,h,free}=screens(screen==='side'&&s.panel[0]>s.camera.wide/2?'right':undefined)[screen];
+      q.ground=groundRound(P,s.car,G.surfaceAt,G.insidePolygon);
+      const m=measure(F,q,s.view,free,lens(w,h)),up=s.about.up,r={...m,screen,px:Math.round(m.high*h),about:up?up[0]>1?'lights':'place':s.about.gone||s.gone?'gone':'user'};
+      return {bad:Math.round(badness(r)*100)/100,faults:Object.entries(FAULTS).filter(([,f])=>f(r)>0).map(([n])=>n)};
+    }
 
     /** What the app said at a question, made into one line of the file: who is where, and what is wrong with it. */
     return function lineOf(s){
@@ -153,7 +172,7 @@ export async function marker(){
         if(!u){if(set?.when?.actor===id&&stage?.safe!=='go')mark('subject-missing',id,`${id} is not there`);continue}
         const gone=stage?.safe==='go'&&(s.gap?.id!==id||/\b(gone|across|passed your side|turned off)\b/.test(stage.explain??''));
         const top=show({x:u.x,y:u.high,z:u.z}),foot=show({x:u.x,y:0,z:u.z}),mid=show({x:u.x,y:u.high*.6,z:u.z});
-        const e={x:eye[0],y:eye[1],z:eye[2]},things=[...solid,...users.filter(q=>q!==u&&q.kind!=='person').map(q=>({x:q.x,z:q.z,heading:q.heading,w:q.halfWidth,l:q.halfLength,top:q.high,from:.2,what:name(q)})),{x:car.x,z:car.z,heading:car.heading,w:CAR.halfWidth,l:CAR.halfLength,top:1.4,from:0,what:'the learner\'s car'}];
+        const e={x:eye[0],y:eye[1],z:eye[2]},things=[...solid.filter(t=>!t.out||!(s.leftOut??[]).includes(t.out)),...users.filter(q=>q!==u&&q.kind!=='person').map(q=>({x:q.x,z:q.z,heading:q.heading,w:q.halfWidth,l:q.halfLength,top:q.high,from:.2,what:name(q)})),{x:car.x,z:car.z,heading:car.heading,w:CAR.halfWidth,l:CAR.halfLength,top:1.4,from:0,what:'the learner\'s car'}];
         const px=top&&foot?Math.round((top.y-foot.y)*s.camera.high/2):0,out=!mid||Math.abs(mid.x)>1||Math.abs(mid.y)>1,under=!out&&(1-mid.y)/2*s.camera.high>s.panelTop;
         const by=out?null:[.35,.65,.95].map(k=>blocks(e,{x:u.x,y:u.high*k,z:u.z},things)),hid=by?.every(Boolean)?by[0]:null;
         seen.push({id,px,at:mid?[Math.round((mid.x+1)/2*s.camera.wide),Math.round((1-mid.y)/2*s.camera.high)]:null,...(hid?{behind:hid}:{}),...(gone?{gone:true}:{})});
@@ -164,8 +183,8 @@ export async function marker(){
         else if(px<12)mark('subject-small',id,`${name(u)} is ${px} pixels high, ${Math.round(u.away)} m off`);
       }
       return {route:id,scenario:s.challenge,title:challenge?.title,stage:s.stage,said:challenge?.still??challenge?.instruction,state:set?.state,safe:stage?.safe,answer:stage?.explain,model:s.model,
-        panelTop:Math.round(s.panelTop),panel:s.panel,file:s.file,shot:s.shot,simTime:r1(s.time),car:{x:r2(car.x),z:r2(car.z),headingDeg:r1((car.heading/RAD%360+360)%360),mph:r1(s.car.speed*2.237),signal:s.car.indicator,on:surface(car),middle:own.middle??null,kerb:own.kerb??0,hatching:own.hatching??0,toLine:line_?.to??null},
-        lights:s.lights,subject:seen,users:rows,marks};
+        panelTop:Math.round(s.panelTop),panel:s.panel,file:s.file,shot:s.shot,leftOut:s.leftOut,simTime:r1(s.time),car:{x:r2(car.x),z:r2(car.z),headingDeg:r1((car.heading/RAD%360+360)%360),mph:r1(s.car.speed*2.237),signal:s.car.indicator,on:surface(car),middle:own.middle??null,kerb:own.kerb??0,hatching:own.hatching??0,toLine:line_?.to??null},
+        lights:s.lights,subject:seen,users:rows,marks,numbers:measured({...s,gone:seen.some(q=>q.gone)},s.screen??'upright',users)};
     };
   }
   return {place,route,ids:ALL_ROUTES.map(r=>r.id),close:()=>E.vite.close()};

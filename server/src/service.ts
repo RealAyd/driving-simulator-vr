@@ -204,6 +204,12 @@ export class Service{
     return this.signIn('email',{sub:email,email,emailVerified:true},c.ref);
   }
 
+  /** Whether an emailed link would sign in (looking uses nothing: mail scanners open every link). */
+  async emailTokenWaits(token:string):Promise<boolean>{
+    const c=await this.store.findLoginCode({tokenHash:sha256(token)});
+    return !!c&&!c.usedAt&&c.expiresAt>=new Date();
+  }
+
   async verifyEmailToken(token:string):Promise<Account|null>{
     const c=await this.store.findLoginCode({tokenHash:sha256(token)});
     if(!c||c.usedAt||c.expiresAt<new Date())return null;

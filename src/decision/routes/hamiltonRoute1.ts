@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'auchincampbell-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(97.1,19.0)},when:{actor:'auchincampbell-right-car',at:p(110.2,-10.4)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the end of Kemp Street, at the edge of Auchincampbell Road.'}},
-  'wellhall-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-348.0,-487.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'wellhall-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-349.5,-486.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Union Street. They are red.'}},
   'chantinghall-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-812.4,-264.0)},when:{actor:'chantinghall-mini-car',at:p(-830.6,-276.7)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the mini-roundabout.'}},
@@ -189,14 +189,14 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Union Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(152.6,-159.1),
-      starts:[{actor:'union-pedestrian',at:p(152.6,-159.1),delay:0}],
-      endAt:p(77.6,-223.7),
-      quiet:[{x:106,z:-200,radius:26}],
+      instructAt:p(111.9,-194.6),
+      starts:[{actor:'union-pedestrian',at:p(111.9,-194.6),delay:0}],
+      endAt:p(33.2,-254.4),
+      quiet:[{x:63.9,z:-233.8,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(134.5,-174.9)},when:{actor:'union-pedestrian',at:p(104.7,-198.4)},frame:{yaw:0,pitch:28,shift:2},
+        approach:{pause:{kind:'moving',at:p(93.6,-210.1)},when:{actor:'union-pedestrian',at:p(62.8,-232.1)},frame:{yaw:0,pitch:28,shift:2},
           state:'On Union Street.'},
-        held:{pause:{kind:'stop',at:p(117.9,-189.3)},when:{actor:'union-pedestrian',at:p(109.2,-203.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(76.9,-224.4)},when:{actor:'union-pedestrian',at:p(66.7,-237.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -244,9 +244,9 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-420.4,-499.8),
       quiet:[{x:-367,z:-520,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-348.0,-487.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Union Street.'},
-        line:{pause:{kind:'stop',at:p(-355.6,-499.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-355.6,-499.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-349.5,-486.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Union Street.'},
+        line:{pause:{kind:'stop',at:p(-357.1,-498)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-357.1,-498)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

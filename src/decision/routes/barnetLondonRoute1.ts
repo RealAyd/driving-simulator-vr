@@ -63,7 +63,7 @@ export const BARNET_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(307.8,327.9),
       starts:[],
-      lights:p(246.9,245.4),lightsAll:true,
+      lights:p(244.6,243.9),lightsAll:true,
       endAt:p(275.2,224.0),
       quiet:[{x:247,z:245,radius:22},{x:285,z:226,radius:14},{x:218,z:228,radius:16}],
       place:{
