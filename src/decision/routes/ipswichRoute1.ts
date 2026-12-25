@@ -55,14 +55,14 @@ export const IPSWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Central Avenue, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(45.3,47.9),
-      starts:[{actor:'central-pedestrian',at:p(45.3,47.9),delay:0}],
-      endAt:p(-46.0,15.9),
-      quiet:[{x:-9,z:31,radius:26}],
+      instructAt:p(20.0,39.0),
+      starts:[{actor:'central-pedestrian',at:p(20.0,39.0),delay:0}],
+      endAt:p(-73.4,3.6),
+      quiet:[{x:-36,z:19,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(43.4,48.3)},when:{actor:'central-pedestrian',at:p(-9.7,32.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(10.2,38.0)},when:{actor:'central-pedestrian',at:p(-37.3,21.0)},frame:{yaw:0,pitch:28},
           state:'On Central Avenue.'},
-        held:{pause:{kind:'stop',at:p(5.9,36.6)},when:{actor:'central-pedestrian',at:p(-7.4,26.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-22.3,26.4)},when:{actor:'central-pedestrian',at:p(-34.5,14.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -267,7 +267,7 @@ export const IPSWICH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-769.9,-4.4)},frame:{yaw:0,pitch:22},state:'On Bluestem Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-753.4,2.7)},when:{actor:'mini-car',at:p(-752.3,33.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-753.4,2.7)},when:{actor:'mini-car',at:p(-775.9,-5.7)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-753.4,2.7)},when:{actor:'mini-car',at:p(-722.4,-35.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

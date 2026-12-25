@@ -341,7 +341,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       title:'Traffic lights, left turn',
       where:'Kings Road at the Shady Lane lights, left into Shady Lane',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-270.6,-1101.1),
+      instructAt:p(-228.0,-1086.6),
       starts:[],
       lights:p(-391.7,-1153.5),lightsAll:true,
       endAt:p(-415.8,-1099.7),
@@ -515,7 +515,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       title:'Mini-roundabout, left turn',
       where:'Shady Lane at the Oscott School Lane mini-roundabout, left into Oscott School Lane',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(-783.3,-771.4),
+      instructAt:p(-728.3,-786.1),
       // (Seen waiting at Oscott School Lane's line from the approach; set going once the car is round.)
       starts:[{actor:'waiting-car',at:p(-808.7,-706.3),delay:1}],
       endAt:p(-808.7,-706.3),

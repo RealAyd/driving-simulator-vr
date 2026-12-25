@@ -473,7 +473,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Pytchley Road, south of Patrick Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(433.9,-223.7),
+      instructAt:p(445.2,-288.7),
       starts:[{actor:'cyclist',at:p(433.9,-223.7),delay:0}],
       endAt:p(429.9,-197),
       selfCancel:false,

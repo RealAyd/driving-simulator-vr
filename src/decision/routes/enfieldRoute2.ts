@@ -334,7 +334,7 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Longcroft Drive, past the bend by Alexandra Way',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(315.2,-20),
+      instructAt:p(296.7,-85.8),
       starts:[{actor:'cyclist',at:p(315.2,-20),delay:0}],
       endAt:p(367.7,11.8),
       selfCancel:false,

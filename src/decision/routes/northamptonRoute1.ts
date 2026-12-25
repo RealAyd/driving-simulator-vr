@@ -417,7 +417,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Merthyr Road, between Aberdare Road and the Merthyr Road loop',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(229,86.2),
+      instructAt:p(189.9,135.6),
       starts:[{actor:'cyclist',at:p(229,86.2),delay:0}],
       endAt:p(250.8,58.8),
       selfCancel:false,

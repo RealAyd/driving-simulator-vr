@@ -161,7 +161,7 @@ export const BURTON_ON_TRENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Pedestrian crossing at the lights, right turn',
       where:'Wellington Park at the Wellington Road lights, right on to Wellington Road',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(-160.8,550.0),
+      instructAt:p(-122.7,583.0),
       starts:[{actor:'park-pedestrian',at:p(-160.8,550.0),delay:0}],
       lights:p(-192.2,501.3),
       endAt:p(-179.3,460.9),
