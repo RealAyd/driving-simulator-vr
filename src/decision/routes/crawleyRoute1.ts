@@ -300,7 +300,7 @@ export const CRAWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(766.5,-297.1),
       quiet:[{x:776,z:-336,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(789.9,-389.0)},when:{actor:'bellevue-pedestrian',at:p(778.4,-335.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(789.9,-389.0)},when:{actor:'bellevue-pedestrian',at:p(777.0,-335.8)},frame:{yaw:0,pitch:28},
           state:'On Bellevue Farm Road.'},
         held:{pause:{kind:'stop',at:p(779.6,-352.6)},when:{actor:'bellevue-pedestrian',at:p(773.0,-336.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -349,7 +349,7 @@ export const CRAWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(345.2,-315.9),
       quiet:[{x:549,z:-299,radius:26},{x:316,z:-330,radius:46}],
       place:{
-        approach:{pause:{kind:'moving',at:p(602.7,-288.3)},when:{actor:'grace-holland-pedestrian',at:p(548.1,-296.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(602.7,-288.3)},when:{actor:'grace-holland-pedestrian',at:p(548.5,-297.4)},frame:{yaw:0,pitch:28},
           state:'On Grace Holland Avenue.'},
         held:{pause:{kind:'stop',at:p(565.4,-295.2)},when:{actor:'grace-holland-pedestrian',at:p(549.3,-301.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

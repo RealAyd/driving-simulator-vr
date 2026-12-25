@@ -62,7 +62,7 @@ export const RUGBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-3.8,-170.9),
       quiet:[{x:-38,z:-148,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-86.3,-118.2)},when:{actor:'somers-pedestrian',at:p(-39.8,-151.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-86.3,-118.2)},when:{actor:'somers-pedestrian',at:p(-39.2,-150.2)},frame:{yaw:0,pitch:28},
           state:'On Somers Road.'},
         held:{pause:{kind:'stop',at:p(-52.1,-140.6)},when:{actor:'somers-pedestrian',at:p(-36.1,-145.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -174,7 +174,7 @@ export const RUGBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(317.2,120.5),
       quiet:[{x:328,z:81,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(342.1,25.8)},when:{actor:'addison-pedestrian',at:p(331.2,81.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(342.1,25.8)},when:{actor:'addison-pedestrian',at:p(330.1,81.6)},frame:{yaw:0,pitch:28},
           state:'On Addison Road.'},
         held:{pause:{kind:'stop',at:p(332.8,65.8)},when:{actor:'addison-pedestrian',at:p(324.4,80.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

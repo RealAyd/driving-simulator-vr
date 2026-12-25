@@ -473,11 +473,11 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
             {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
               message:'Look right too before you go: at a mini-roundabout the traffic from the right has priority.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone off along Stockwell Lane behind you and nothing more was coming: this was the time to go.'}}
+              message:'The blue car had gone round, clear of your way, and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look left and right again, then go: the blue car had gone round and off along Stockwell Lane behind you.'
+          explain:'Look left and right again, then go: the blue car had gone round, clear of your way.'
         }
       ]
     },

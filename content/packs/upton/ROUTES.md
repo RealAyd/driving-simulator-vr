@@ -34,7 +34,7 @@ into the test centre.
 | 3 | Old Greasby Road at the Arrowe Park Road and Ford Road lights, right over the crossing on to Arrowe Park Road | Green; a pedestrian still on the crossing over Arrowe Park Road, in the car's lane | Mirrors, signal right; look, give way; check the crossing again, go |
 | 4 | The Upton roundabout by Sainsbury's, first exit on to Upton Road (from Arrowe Park Road) | A brown car coming round from the Upton Bypass, from the right, past the Upton Road exit | Mirrors, signal left; look right, give way; look right again, go |
 | 5 | Upton Road at the Houghton Road and Salacre Lane lights, right into Houghton Road | Green; a blue car coming along Upton Road the other way, going ahead | Mirrors, signal right, position; wait in the junction; look into Houghton Road, go |
-| 6 | Pull up on Leeswood Road, between Kiln Road and Big Meadow Road | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Pull up on Leeswood Road, between Big Meadow Road and Northbrook Way | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The cyclist coming past, on into Northbrook Way | Mirror and blind spot, wait; again, go |
 | 8 | Leeswood Road, right on to Arrowe Park Road | A grey car coming down Arrowe Park Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
@@ -69,9 +69,10 @@ met; not on the route: a mini-roundabout, above).
   with a right turn out on to the 40 mph Arrowe Park Road opposite the centre.
 - **The Upton roundabout twice.** Passed at the start (south entry to the bypass, second exit) and as challenge 4 (north
   entry to Upton Road, first exit): the two use different quarters of the ring, so no point is shared.
-- **The pull-up** is on the straight of Leeswood Road 25 m past Kiln Road (on the left) and 35 m short of Big Meadow
-  Road (opposite), where the scene parks no car within 55 m behind or 85 m ahead; the cars parked along Leeswood Road
-  are all on the far kerb.
+- **The pull-up** is on Leeswood Road midway between Big Meadow Road (opposite) and Northbrook Way (on the left), 10 m clear of
+  each: between Kiln Road and Big Meadow Road there is a side road on each side, with no 10 m clear of both. So the move-off
+  is 253 m before the direction for challenge 8, less than the usual 300 m. The cars parked along Leeswood Road are all on
+  the far kerb.
 - **Left out.** Ford Road and Salacre Lane (listed; a loop through them, considered first, could not keep the pull-up 300 m from
   the challenges either side), Greasby Road and Frankby Road further west (listed; a longer route beyond the scene), the A5027 north to
   Moreton.

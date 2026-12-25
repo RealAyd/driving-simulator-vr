@@ -317,12 +317,13 @@ export function mouthLane(m:Pick<JunctionMouth,'road'>):[number,number]{
 }
 
 /** The triangles before the line, one in each lane (its point, then its base), where the road has room for them: not out
- * on a road it crosses or starts from. */
+ * on a road it crosses or starts from, nor over a crossing just before the line. */
 export function mouthTriangles(location:Location,m:JunctionMouth):Array<[Vec2&{dir:Vec2},Vec2,Vec2]>{
   const end=m.road.centreline.at(-1)!,long=sampleRoad(m.road,end.x,end.z).along;
   return mouthLanes(m).flatMap(lane=>{
     const back=mouthLineBack(m,lane),tip=m.lineAlong-m.dir*(9.75+back),apex=mouthPoint(m,9.75+back,lane);
-    if(tip<-2||tip>long+2||location.roads.some(o=>{
+    const from=m.lineAlong-m.dir*(6+back);
+    if(tip<-2||tip>long+2||location.crossings.some(c=>c.roadId===m.road.id&&[tip,from].some(at=>Math.abs(at-c.along)<c.width/2+c.giveWayOffset+.5)||c.roadId===m.road.id&&(tip-c.along)*(from-c.along)<0)||location.roads.some(o=>{
       if(o===m.road||!nearRoad(o,apex.x,apex.z,roadHalfWidth(o)))return false;
       const s=sampleRoad(o,apex.x,apex.z);
       return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*apex.dir.x+s.direction.z*apex.dir.z)<ALONGSIDE;

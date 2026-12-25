@@ -3,6 +3,7 @@ import {reviewAsk,markReviewed} from './reviewPrompt';
 import {withPassedTraffic} from '../decision/passing';
 import {oneStopLine} from '../world/signalLines';
 import {withStops} from '../decision/stopLines';
+import {withStepsOff} from '../decision/onFootAt';
 import {Viewport} from '@babylonjs/core/Maths/math.viewport';
 import locationJson from '../../content/locations/representative-residential-straight.json';
 import crossingJson from '../../content/scenarios/crossing-restricted-view.json';
@@ -2916,11 +2917,13 @@ export async function boot():Promise<void>{
     useLocation(scenario.locationId);
     // A decision test on this place: the way it drives is planned first (the steering assistance and the off-route
     // check follow it).
-    const asked=decisionAsked&&scenario.locationId===decisionLocation?decisionAsked:null;
-    const path=asked?(stagedPath?.route===asked&&stagedPath.location===place?stagedPath.path:decisionPath(place,asked,[...kerbCars,...furniture])):null;
+    const written=decisionAsked&&scenario.locationId===decisionLocation?decisionAsked:null,asked=written&&withStepsOff(place,written);
+    const path=written?(stagedPath?.route===written&&stagedPath.location===place?stagedPath.path:decisionPath(place,written,[...kerbCars,...furniture])):null;
     stagedPath=null;
     if(asked)decisionJunctions=junctionDiscs(place);
-    runtime=buildExercise(path?{...scenario,assistPath:path}:scenario,!!options.familiarisation);
+    // (People who step off the kerb set off from it: their ways are the asked route's, not the scene's.)
+    const ways=new Map(asked?.actors.map(a=>[a.id,a.path]));
+    runtime=buildExercise(path?{...scenario,assistPath:path,actors:scenario.actors.map(a=>a.kind==='passing-vehicle'&&ways.has(a.id)?{...a,path:ways.get(a.id)!.map(p=>({x:p.x,z:p.z}))}:a)}:scenario,!!options.familiarisation);
     // (?passed=0 or 1: the traffic waited for always still to come, or always gone by; tests pin it.)
     const passed=new URLSearchParams(location.search).get('passed');
     const driven=asked&&withPassedTraffic(withStops(place,asked,path),passed==='0'?()=>1:passed==='1'?()=>0:Math.random,path);

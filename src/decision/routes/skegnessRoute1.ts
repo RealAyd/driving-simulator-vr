@@ -30,9 +30,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'queens-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-522.1,472.2)},when:{actor:'queens-emerge-car',at:p(-548.9,480.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Queens Road, at the edge of Wainfleet Road.'}},
-  'wainfleet-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(2.6,473.3)},lights:'red',when:{actor:'wainfleet-crossing-pedestrian',at:p(49.7,477.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'wainfleet-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(2.6,473.3)},lights:'red',when:{actor:'wainfleet-crossing-pedestrian',at:p(49.1,479.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Wainfleet Road, the crossing just ahead.'}},
-  'roman-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(308.6,435.0)},when:{actor:'roman-zebra-pedestrian',at:p(355.8,439.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'roman-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(308.6,435.0)},when:{actor:'roman-zebra-pedestrian',at:p(357.2,443.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Lincoln Road, the end of the road just ahead.'}},
   'burgh-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(558.8,-69.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Roman Bank. They are red.'}},

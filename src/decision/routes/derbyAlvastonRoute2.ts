@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Benson Street until there.)
   'radford-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-347.3,353.2)},when:{actor:'mini-car',at:p(-369.4,359.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'coleman-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-597.8,501.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'coleman-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-596,501)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Harvey Road lights. They are red.'}},
   'harvey-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(3.5,371)},lights:'red',when:{actor:'harvey-pedestrian',at:p(33.2,360.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Harvey Road. The lights are red.'}},
@@ -386,7 +386,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The junction, and Harvey Road both ways from it.
       quiet:[{x:-592,z:545,radius:22},{x:-560,z:537,radius:22},{x:-625,z:550,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-597.8,501.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Harvey Road lights at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-596,501)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Harvey Road lights at 20 mph.'},
         line:{pause:{kind:'stop',at:p(-594.2,527)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-594.2,527)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

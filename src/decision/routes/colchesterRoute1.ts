@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the units on the corner hide Grange Way to the right until there.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(399.8,646.3)},when:{actor:'leave-car',at:p(403.8,672.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the test centre\'s way out, at the edge of Grange Way.'}},
-  'old-heath-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(78.9,504.1)},when:{actor:'zebra-pedestrian',at:p(68.4,479.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'old-heath-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(78.9,504.1)},when:{actor:'zebra-pedestrian',at:p(69.5,479.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Old Heath Road, the zebra crossing just ahead.'}},
   // (In the junction's mouth: waiting to turn, with the oncoming car in view.)
   'old-heath-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-625,-231.1)},when:{actor:'oncoming-car',at:p(-651.9,-258.1)},frame:{yaw:0,pitch:32,shift:-4},
@@ -66,7 +66,7 @@ export const COLCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // On the zebra on Old Heath Road, from the pavement on the car's side across to the far one.
-    {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[67.3,480.2],[76.7,477]])},
+    {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[68.3,479.8],[76.7,477]])},
     // Along Old Heath Road from behind the car at the kerb, past it, and on towards Recreation Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
