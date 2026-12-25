@@ -2246,7 +2246,7 @@ export class Traffic implements SimModule{
           else{
           // (Neither on a road with any of it behind: nobody backs round a roundabout. This one edges on, past it by
           // centimetres.)
-          const backer=[held,d].find(x=>x.leg.road&&(x.s>BACK_ROOM||this.backsRound(x)));
+          const backer=[held,d].find(x=>x.leg.road&&x.s>BACK_ROOM||this.backsRound(x));
           if(!backer)d.waved=6;
           else if(!backer.yieldTo)backer.backing={for:(backer===d?held:d).car.id,moved:0};
           }
@@ -2580,6 +2580,8 @@ export class Traffic implements SimModule{
   /** Whether a car just come on to its road can back round the corner it came by, on to the road before. */
   private backsRound(d:Driver):boolean{
     const b=d.bend;
+    // (Or just come on to a junction: off it again, on to the road it came by.)
+    if(!d.leg.road)return !!b&&!b.via&&!!b.from.road&&d.next===b.to&&d.s<BACK_ROOM&&b.from.lengths.at(-1)!>BACK_MAX;
     return !!b?.turn&&!b.via&&b.to===d.leg&&!!b.from.road&&b.turn.middle<.1&&d.s<b.turn.after&&b.from.lengths.at(-1)!>BACK_MAX;
   }
   /**
@@ -2593,7 +2595,8 @@ export class Traffic implements SimModule{
     // (Back at the start of its road: on round the corner it came by, from the end of the road before, the same spot.)
     if(d.s<.001&&this.backsRound(d)){
       const {from,to}=d.bend!,end=from.lengths.at(-1)!;
-      d.s=end;d.lat+=laneAt(from,end)-laneAt(to,0);d.leg=from;d.upcoming=to;d.next=null;d.atLine=undefined;d.signal=this.signalFor(from,to);
+      d.lat+=laneAt(from,end)-(d.leg.road?laneAt(to,0):d.leg.lane);
+      d.s=end;d.leg=from;d.upcoming=to;d.next=null;d.atLine=undefined;d.signal=this.signalFor(from,to);
     }
     const s0=d.s,lat0=d.lat,moved0=b.moved,wasPose=car.pose;
     const them=this.other(b.for,learner);
