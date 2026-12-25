@@ -1,0 +1,92 @@
+halifax-1 mount-pellon-right [line] waits at a give way line, but its road has none there (Mount Pellon has)
+halifax-1 pellon-new-pedestrian [unsaid] "Follow the road ahead, please.", and 73 m on the car turns left (60°), with Pellon New Road going on ahead
+halifax-1 stretchgate-pedestrian [unsaid] "Follow the road ahead, please.", and 97 m on the car turns left (71°), with Stretchgate Lane going on ahead
+herne-bay-1 flyover-roundabout [signal] no signal asked, but the exit is to the left (65° short of straight ahead)
+huddersfield-2 long-hill-turn [late] "At the end of the road, turn left, then take the next road on the right, please." is said 22 m before the question (1.7 s); no better place on this road
+hull-1 reservoir-right [short] waits to turn right 15 m short of where it turns -> p(-524.4,595.4)
+hull-1 sutton-roundabout [never] approach: the car waits for the black car, which never comes near its way
+ipswich-1 foxtail-mini [never] approach: the car waits for the black car, which never comes near its way
+kettering-2 pytchley-lane-emerge [line] waits at a give way line, but its road has none there
+kings-lynn-2 hansa-lights [oncoming] turns right on green with Campbell's Meadow opposite, and nothing is said about traffic coming from it
+kirkcaldy-1 oswald-right [signal] right signal asked, but the car goes left (36°)
+kirkcaldy-1 oswald-right [one-way] the black car drives against Rosslyn Street
+kirkcaldy-1 randolph-pull-up [pull-up] stops where the road bends 24°
+knaresborough-1 car-park-right [short] waits to turn right 16 m short of where it turns -> p(-79,151.8)
+knaresborough-2 york-road-lights [mouth] the pedestrian ends in the middle of York Road
+leicester-cannock-street-1 cannock-right [never] approach: the car waits for the grey car, which never comes near its way
+leicester-wigston-2 dorset-emerge [line] waits at a give way line, but its road has none there (Dorset Avenue has)
+leicester-wigston-2 stonesby-crossing [signal] no signal asked, but the exit is to the left (90° short of straight ahead)
+letchworth-1 hillshott-mini [before] "At the mini-roundabout, follow the road ahead, please." is said 42 m before a mini-roundabout that is not the one meant
+letchworth-1 pixmore-right [road] approach: the words have the orange car on Birds Hill; it is on Works Road
+lichfield-1 walsall-road-right [oncoming] turns right on green with Western By-Pass opposite, and nothing is said about traffic coming from it
+loughborough-2 belton-road-lights [oncoming] turns right on green with Meadow Lane opposite, and nothing is said about traffic coming from it
+luton-1 castle-roundabout [never] approach: the car waits for the blue car, which never comes near its way
+middlesbrough-1 telford-pedestrian [unsaid] "Follow the road ahead, please.", and 112 m on the car turns left (76°) at the end of its road
+mill-hill-london-1 broadway-crossing [crossing] clear: waits on top of the signal crossing
+morden-london-1 centre-right [signal] right signal asked, but the car goes ahead
+norris-green-liverpool-1 townsend-crossroads [unsaid] "Follow the road ahead, please.", and 67 m on the car turns right (63°) at the end of its road
+norris-green-liverpool-2 strawberry-emerge [line] waits at a give way line, but its road has none there
+northampton-1 merthyr-pull-up [pull-up] stops 8 m from a bus stop
+northampton-1 mill-lane-roundabout [never] approach: the car waits for the black car, which never comes near its way
+pembroke-dock-2 ferry-roundabout [late] "At the roundabout, turn right, the third exit, please." is said 23 m before the question (1.7 s); no better place on this road
+pembroke-dock-2 western-crossing [crossing] clear: waits on top of the signal crossing
+pembroke-dock-2 western-crossing [unsaid] "Follow the road ahead, please.", and 379 m on the car turns left (108°), with London Road going on ahead
+pembroke-dock-3 military-emerge [line] waits at a give way line, but its road has none there (Ferry Road has)
+pembroke-dock-3 military-right [road] clear: the words have the black car on Ferry Road; it is on Military Road, Treowen Road
+pinner-london-1 leave-test-centre [line] waits at a give way line, but its road has none there (Tolcarne Drive has)
+pinner-london-1 test-centre-left [signal] left signal asked, but the car goes ahead
+pontefract-1 colorado-roundabout [never] approach: the car waits for the black car, which never comes near its way
+preston-1 larches-pull-up [pull-up] stops 4 m from a bus stop
+preston-2 port-way-lights [oncoming] turns right on green with Watery Lane opposite, and nothing is said about traffic coming from it
+reading-1 whitley-pull-up [pull-up] stops 7 m from a bus stop
+rotherham-1 car-hill-roundabout-left [never] approach: the car waits for the white car, which never comes near its way
+salisbury-1 denison-pull-up [pull-up] stops where the road bends 21°
+sidcup-london-2 centre-right [short] waits to turn right 18 m short of where it turns -> p(288.7,-444.5)
+sidcup-london-2 ruxley-roundabout [never] approach: the car waits for the green car, which never comes near its way
+southall-london-1 fermoy-right [line] waits at a give way line, but its road has none there (Portland Crescent, Fermoy Road has)
+southampton-maybush-1 green-lane-right [oncoming] turns right on green with Romsey Road opposite, and nothing is said about traffic coming from it
+st-helens-liverpool-1 college-mini [before] "At the mini-roundabout, take the second exit, please." is said 32 m before a roundabout that is not the one meant
+st-helens-liverpool-1 hall-emerge [late] "At the end of the road, turn right, then at the end of the road, turn left, please." is said 32 m before the question (2.4 s); no better place on this road
+st-helens-liverpool-1 peasley-roundabout [never] approach: the car waits for the green car, which never comes near its way
+st-helens-liverpool-2 linkway-crossing [before] "Follow the road ahead, please." is said 11 m before a roundabout that is not the one meant
+stafford-1 browning-mini [road] clear: the words have the yellow car on Browning Street; it is on Sandon Road, Lloyd Street
+stafford-2 greyfriars-way-emerge [line] waits at a give way line, but its road has none there
+stafford-2 leave-test-centre [line] waits at a give way line, but its road has none there
+stafford-2 mahogany-move-off [short] waits to turn right 16 m short of where it turns -> p(-320,105.4)
+stafford-2 mahogany-pull-up [pull-up] stops where the road bends 27°
+stevenage-1 test-centre-right [signal] right signal asked, but the car goes ahead
+stevenage-1 test-centre-right [late] "Turn right into the test centre, please." is said 23 m before the question (1.7 s); no better place on this road
+stevenage-2 drapers-left [late] "At the end of the road, turn left, please." is said 15 m before the question (1.1 s); no better place on this road
+swindon-1 tewkesbury-cross [never] approach: the car waits for the black car, which never comes near its way
+swindon-2 mustang-move-off [short] waits to turn right 26 m short of where it turns -> p(415.6,-427.1)
+tilbury-1 thurrock-park-way-roundabout [signal] no signal asked, but the exit is to the left (98° short of straight ahead)
+tilbury-2 st-chads-lights [oncoming] turns right on green with Montreal Road opposite, and nothing is said about traffic coming from it
+tilbury-2 thurrock-park-way-roundabout [signal] right signal asked, but the exit is 9° short of straight ahead
+tottenham-1 a10-emerge [road] approach: the words have the grey car on A10; it is on Great Cambridge Road
+tottenham-1 leave-test-centre [line] waits at a give way line, but its road has none there (Oak Avenue has)
+upton-1 upton-roundabout [never] approach: the car waits for the brown car, which never comes near its way
+upton-2 ford-road-lights [oncoming] turns right on green with Moreton Road opposite, and nothing is said about traffic coming from it
+upton-2 upton-roundabout [never] approach: the car waits for the black car, which never comes near its way
+wanstead-london-1 high-street-lights [oncoming] turns right on green with Hollybush Hill opposite, and nothing is said about traffic coming from it
+wanstead-london-1 yard-emerge [place] approach: the app takes it 3747 m too late (the road is driven twice)
+wanstead-london-1 yard-emerge [place] clear: the app takes it 3747 m too late (the road is driven twice)
+wanstead-london-1 yard-emerge [place] end: the app takes it 3712 m too late (the road is driven twice)
+warrington-1 hilden-roundabout [signal] no signal asked, but the exit is to the left (90° short of straight ahead)
+warrington-1 orford-road-lights [crossing] approach: waits on top of the signal crossing
+warrington-2 school-emerge [line] waits at a give way line, but its road has none there (Birtles Road has)
+west-wickham-london-1 leave-test-centre [line] waits at a give way line, but its road has none there (Glebe Way has)
+west-wickham-london-2 hawes-move-off [short] waits to turn right 45 m short of where it turns -> p(139.7,1.5)
+west-wickham-london-3 glebe-lights [before] "At the traffic lights, turn left, please." is said 17 m before a 77° turn left that is not the one meant -> p(-864.2,-262.9)
+weston-super-mare-1 addicott-right [one-way] the red car drives against Drove Road
+weston-super-mare-1 hildesheim-crossing [unsaid] "Follow the road ahead, please.", and 109 m on the car turns right (72°), with Station Road going on ahead
+widnes-1 ditchfield-road-lights [unsaid] "At the traffic lights, follow the road ahead, please.", and 91 m on the car turns left (75°) at the end of its road
+wolverhampton-1 manor-road-lights [mouth] the pedestrian ends in the middle of Manor Road
+wolverhampton-1 rookery-lights [mouth] the pedestrian ends in the middle of Birmingham New Road
+wolverhampton-2 birmingham-new-road-lights [mouth] the pedestrian ends in the middle of Birmingham New Road
+wolverhampton-2 parkfield-lights [mouth] the pedestrian ends in the middle of Parkfield Road
+wolverhampton-2 rookery-lights [mouth] the pedestrian ends in the middle of Manor Road
+wood-green-london-1 centre-right [signal] right signal asked, but the car goes ahead
+wood-green-london-2 bounds-green-lights [mouth] the pedestrian starts in the middle of High Road
+worcester-1 berkeley-pull-up [pull-up] stops on a 50 mph road
+worcester-1 brindley-pedestrian [before] "Follow the road ahead, please." is said 15 m before a roundabout that is not the one meant
+worksop-1 sandy-lane-emerge [line] waits at a give way line, but its road has none there
