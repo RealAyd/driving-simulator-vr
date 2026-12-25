@@ -1,4 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
+import {pick} from './home';
 
 // Several drives in one visit: none is changed by the one before it, and none leaves its pictures behind.
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
@@ -39,6 +40,20 @@ test('G62: a lesson on the streets of a test centre is that lesson, whichever se
   expect(set).toMatchObject({decision:true});expect(set.signs).not.toBe(first.signs);
   const again=await lesson();
   expect({...again,textures:0}).toEqual({...first,textures:0});
+});
+
+test('G62: the weather is that of the place being driven, not of the one before it',async({page})=>{
+  // (Raining in Salisbury only.)
+  await page.route('**/api/weather?*',r=>r.fulfill({json:{rain:Math.abs(Number(new URL(r.request().url()).searchParams.get('lat'))-51.07)<.2}}));
+  await page.goto('./?tiles=0&weather=live');
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:90_000});
+  await read(page,"openDecision('salisbury-2')");
+  await drive(page);
+  expect(await read(page,'conditions()')).toBe('rain');
+  await leave(page);
+  await pick(page,'goodmayes','free');
+  await drive(page);
+  await expect.poll(()=>read(page,'conditions()')).toBe('day');
 });
 
 test('G62: a set driven again and again leaves no pictures behind',async({page})=>{
