@@ -656,10 +656,10 @@ export const sectionKey=(x:number,z:number)=>`${Math.floor(x/CHUNK)},${Math.floo
 
 /**
  * Builds the street's meshes under `parent`. `parked` adds a soft ground shadow under each parked car. With `stream`
- * (a large area), each section is built only while the car is near it.
+ * (a large area), each section is built only while the car is near it. `edges` close roads' ends (roadEnds.ts).
  */
 export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:TransformNode,parked:ParkedFootprint[],vans:VanFootprint[]=[],stream:StreamRange|null=null,
-  models:{houses?:HouseModels|null;kit?:StreetKit|null;ground?:GroundAt}={}):BuiltStreetscape{
+  models:{edges?:readonly Strip[];houses?:HouseModels|null;kit?:StreetKit|null;ground?:GroundAt}={}):BuiltStreetscape{
   const houseModels=models.houses??null,kit=models.kit??null;
   // What goes in each section, drawn when the section is built.
   const work=new Map<string,Array<(b:Builders)=>void>>();
@@ -688,7 +688,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   }
   for(const id of kitPlan.replaced)modelled.replaced.add(id);
   for(const h of street.houses)if(!modelled.replaced.has(h.id))at(h.frame.ox,h.frame.oz,b=>house(b,h));
-  for(const s of street.strips)at((s.a.x+s.b.x)/2,(s.a.z+s.b.z)/2,b=>boundary(b,s));
+  for(const s of [...street.strips,...models.edges??[]])at((s.a.x+s.b.x)/2,(s.a.z+s.b.z)/2,b=>boundary(b,s));
   for(const p of street.pads)at(p.corners[0].x,p.corners[0].z,b=>{
     const y=p.y;
     const pts=p.corners.map(c=>[c.x,y,c.z] as V3);

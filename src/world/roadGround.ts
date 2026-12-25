@@ -1,4 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {closedEnds} from './roadEnds';
 import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth} from './roadGeometry';
 
 /**
@@ -9,7 +10,7 @@ import {nearRoad,pavementWidthAt,reservationAt,roadHalfWidth} from './roadGeomet
  *   between their square ends, round the outside of the bend. A road that ends at another's side ends square: it does
  *   not reach over that road to its far kerb.
  * - Pavements, their kerbs and central reservations run beside it, and stop exactly where any carriageway begins, their
- *   own road's round a bend included.
+ *   own road's round a bend included. A street closed off at its end (roadEnds.ts) ends round, pavement and all.
  * - Where two pavements meet at a corner the kerb goes round in a curve, no larger than `surfaceAt` allows for
  *   (CORNER.cut): beyond that the car would be marked for mounting a pavement drawn as road.
  */
@@ -94,7 +95,14 @@ export class RoadGround{
     }
     // Mini-roundabouts are drawn as discs (buildWorld.ts): pavements stop at them.
     for(const j of location.junctions)this.lay(Array.from({length:48},(_,k)=>({x:j.position.x+Math.cos(k*Math.PI/24)*j.radius,z:j.position.z+Math.sin(k*Math.PI/24)*j.radius})));
+    const closed=new Map(closedEnds(location).map(e=>[e.end,e.road]));
     for(const {at,arms:all} of nodes.values()){
+      // A street closed off at its end: the tarmac, its kerb and the pavement go round in half a circle.
+      const only=all.length===1?all[0]!:null;
+      if(only&&closed.get(at)===only.road){
+        const joint=this.bend(at,only,only,Math.PI),list=this.joints.get(only.road);
+        if(list)list.push(joint);else this.joints.set(only.road,[joint]);
+      }
       if(all.length<2||this.inJunction(at))continue;
       // (Not a stub: a last bit of road that stops before it is as long as it is wide.)
       const stub=(a:Arm)=>a.straight<a.half&&(p=>node(p).arms.length<2)({x:at.x+a.ux*a.straight,z:at.z+a.uz*a.straight});

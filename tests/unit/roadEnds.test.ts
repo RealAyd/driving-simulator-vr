@@ -1,0 +1,57 @@
+import {describe,expect,it} from 'vitest';
+import {parseLocation,type Vec2} from '../../src/contracts';
+import {closeRoadEnds,closedEnds,edgeStrips,openRoadEnds,roadEndAhead,ROAD_END_ID} from '../../src/world/roadEnds';
+import {RoadGround} from '../../src/world/roadGround';
+import {surfaceAt} from '../../src/world/roadGeometry';
+
+/** A cul-de-sac off a through road: it ends at (0, 60) with whatever `more` puts round it. */
+const place=(more:Record<string,unknown>={})=>parseLocation({schemaVersion:1,id:'ends',name:'Ends',description:'',fidelity:'representative',drivingSide:'left',sources:[],reviewStatus:'unreviewed',
+  roads:[{id:'main',name:'Mill Lane',centreline:[{x:-200,z:0},{x:200,z:0}],lanes:{count:2,width:3},pavementWidth:2},{id:'close',name:'The Close',centreline:[{x:0,z:0},{x:0,z:60}],lanes:{count:2,width:3},pavementWidth:2}],
+  spawn:{position:{x:-190,z:1.5},headingDeg:90,roadId:'main'},...more});
+const at=(l:ReturnType<typeof place>)=>closedEnds(l).filter(e=>e.road.id==='close');
+const box=(x0:number,x1:number,z0:number,z1:number)=>[{x:x0,z:z0},{x:x1,z:z0},{x:x1,z:z1},{x:x0,z:z1}];
+
+describe('a street that ends',()=>{
+  it('ends round, its kerb and pavement going round it, with something standing behind',()=>{
+    const l=place();closeRoadEnds(l);
+    expect(at(l)).toHaveLength(1);
+    const {patches,kerbs}=new RoadGround(l).of(l.roads[1]!);
+    // Drawn as `surfaceAt` says: the tarmac half a circle on, then pavement.
+    const over=(part:string,p:Vec2)=>patches.some(q=>q.part===part&&q.ring.every((a,i)=>{const b=q.ring[(i+1)%q.ring.length]!;return (b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x)>=-1e-6}));
+    for(const [p,part] of [[{x:0,z:62},'tarmac'],[{x:1.5,z:61.5},'tarmac'],[{x:0,z:64},'pavement'],[{x:3,z:63},'pavement']] as const){
+      expect(over(part,p),JSON.stringify(p)).toBe(true);
+      expect(surfaceAt(l,p.x,p.z)!.kind).toBe(part==='tarmac'?'carriageway':'pavement');
+    }
+    expect(kerbs.some(k=>k.a.z>62.5&&Math.abs(k.a.x)<1.5)).toBe(true);
+    const strips=edgeStrips(l).filter(s=>Math.hypot(s.a.x,s.a.z-60)<9);
+    expect(strips.length).toBeGreaterThan(3);
+    // Nothing of it on the road or the pavement, and straight on is stopped.
+    for(const s of strips)for(const p of [s.a,s.b])expect(surfaceAt(l,p.x,p.z)).toBeNull();
+    expect(l.blocks.some(b=>b.id.startsWith(ROAD_END_ID)&&Math.abs(b.position.x)<1.6&&b.position.z>65)).toBe(true);
+  });
+  it('is left open where a route goes on past it, or a yard or a car park does',()=>{
+    const l=place();closeRoadEnds(l,[[{x:0,z:30},{x:0,z:80}]]);expect(at(l)).toEqual([]);
+    for(const kind of ['yard','parking']){const y=place({areas:[{kind,polygon:box(-20,20,55,90)}]});closeRoadEnds(y);expect(at(y),kind).toEqual([]);expect(edgeStrips(y).some(s=>Math.abs(s.a.x)<9)).toBe(false)}
+  });
+  it('has bollards where paving goes on, and no hedge through a house',()=>{
+    const l=place({areas:[{kind:'paved',polygon:box(-20,20,55,90)}]});closeRoadEnds(l);
+    expect(l.items.filter(i=>i.kind==='bollard').length).toBeGreaterThan(2);expect(edgeStrips(l).filter(s=>Math.abs(s.a.x)<9)).toEqual([]);
+    const h=place({buildings:[{id:'h',use:'residential',height:6,levels:2,footprint:box(-1,12,64,74)}]});closeRoadEnds(h);
+    for(const s of edgeStrips(h))for(const p of [s.a,s.b])expect(p.x>-1&&p.x<12&&p.z>64&&p.z<74).toBe(false);
+  });
+  it('the join of a roundabout\'s ring is no end',()=>{
+    const ring=Array.from({length:17},(_,i)=>({x:100+15*Math.cos(i*Math.PI/8),z:-80+15*Math.sin(i*Math.PI/8)}));
+    const l=place();l.roads.push({...l.roads[0]!,id:'ring',centreline:ring});
+    expect(openRoadEnds(l).some(e=>e.road.id==='ring')).toBe(false);
+  });
+  it('is only spoken of to a car driving down it',()=>{
+    const l=place();closeRoadEnds(l);
+    expect(roadEndAhead(l,{x:-1.5,z:40},Math.PI,35)).toBe(true);
+    expect(roadEndAhead(l,{x:-1.5,z:40},0,35)).toBe(false);
+    expect(roadEndAhead(l,{x:-5,z:-1.5},Math.PI/2,80)).toBe(false);
+  });
+  it('the hedge at the edge of the area is drawn in pieces, with the rest of the streets',()=>{
+    const l=place({blocks:[{id:'edge-barrier-hedge-0',kind:'hedge',position:{x:0,z:-90},headingDeg:0,size:{width:400,depth:.8,height:1.4},occludes:false}]}),s=edgeStrips(l);
+    expect(s.length).toBeGreaterThan(10);expect(s.every(p=>p.kind==='hedge'&&Math.abs(p.a.z+90)<.01)).toBe(true);
+  });
+});
