@@ -1,5 +1,7 @@
 import {describe,expect,it} from 'vitest';
-import {frameQuestion,inTheWay,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
+import {frameQuestion,fromCar,inTheWay,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
+import type {Location,Pose} from '../../src/contracts';
+import type {StreetLayout} from '../../src/world/streetscape';
 
 /** The screens the Simulator is used on: a phone on its side with the panel at the left, one held upright with the panel
  * underneath, and a computer. */
@@ -51,6 +53,18 @@ describe('the picture at a question',()=>{
     const across=(e:{x:number;z:number})=>{const d=Math.hypot(e.x,e.z);return Math.abs((post.x*e.z-post.z*e.x)/d)<.3&&(post.x*e.x+post.z*e.z)/d>0};
     expect(across(eye)).toBe(true);
     expect(across(shotEye(frameQuestion(frame,{at},free,l,[post])!))).toBe(false);
+  });
+
+  it('sees round a tree\'s trunk and a telegraph pole, near the one asked about as near the car (Tottenham 2, the A10 lights)',()=>{
+    const layout={trees:[{x:3,z:4,height:10,radius:2}],items:[{kind:'pole',x:-3,z:4},{kind:'bench',x:0,z:0}],colliders:[],lamps:[]} as unknown as StreetLayout;
+    const things=tallThings({blocks:[]} as unknown as Location,layout),at=(x:number)=>things.filter(t=>t.x===x&&t.thin&&t.from===0);
+    expect([at(3).length,at(-3).length,at(0).length]).toEqual([1,1,0]);
+    const [,free,l]=SCREENS[1]!,who={x:-9,z:-23},frame={yaw:25,pitch:32},eye=shotEye(frameQuestion(frame,{at:who},free,l)!);
+    const trunk={...at(3)[0]!,x:eye.x+(who.x-eye.x)*.85,z:eye.z+(who.z-eye.z)*.85};
+    const car={position:{x:0,y:0,z:0},heading:0} as Pose,kept=fromCar(car,{at:who},[trunk]).tall;
+    const off=(e:{x:number;z:number})=>{const dx=who.x-e.x,dz=who.z-e.z,n=Math.hypot(dx,dz);return Math.abs(((trunk.x-e.x)*dz-(trunk.z-e.z)*dx)/n)};
+    expect(off(eye)).toBeLessThan(.05);
+    expect(off(shotEye(frameQuestion(frame,{at:who},free,l,kept)!))).toBeGreaterThan(.25);
   });
 
   const sees=(shot:Shot,p:{x:number;y:number;z:number},free:Free,l:Lens)=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top?q:null};
