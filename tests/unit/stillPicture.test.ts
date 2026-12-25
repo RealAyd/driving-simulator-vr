@@ -48,3 +48,13 @@ it('asked for, it is drawn at the next frame, covered or not, even while one is 
   p.drew(32,'a');p.done(40);
   expect(p.due(48,'a',true)).toBe(false);
 });
+
+it('at a question the lamps go on flashing: ten times a second, and every frame while the view moves and just after',()=>{
+  const p=new StillPicture(),at:number[]=[],view=(t:number)=>t<320?String(t):'a';
+  for(let t=0;t<2_320;t+=16)if(p.due(t,view(t),false,true)){p.drew(t,view(t));at.push(t)}
+  expect(at.filter(t=>t<320).length).toBe(20);
+  expect(at.filter(t=>t>=320&&t<520).length).toBe(13);
+  const later=at.filter(t=>t>=520);
+  expect(later.length).toBeGreaterThan(13);expect(later.length).toBeLessThanOrEqual(18);
+  for(let i=1;i<later.length;i++)expect(later[i]!-later[i-1]!).toBeLessThanOrEqual(120);
+});

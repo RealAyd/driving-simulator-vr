@@ -3912,7 +3912,7 @@ export async function boot():Promise<void>{
     framePreview();
     showLeftOut();
     if(session.state==='running'&&runtime){
-      perf.record(frameMs);
+      if(!decision?.frozen)perf.record(frameMs);
       // (Watch at double speed: the simulation and the head's turns run at twice real time.)
       const rate=simRate();
       head.animate(dt*rate);
@@ -4017,8 +4017,10 @@ export async function boot():Promise<void>{
     if(fence&&picture.getSyncParameter(fence,picture.SYNC_STATUS)===picture.SIGNALED){picture.deleteSync(fence);fence=null;still.done(performance.now())}
     // (The menus are dark glass over the street, still behind them; rain is only drawn falling where the street itself is looked at.)
     const covered=!busyBox.hidden,open=!covered&&(startScreen.hidden||startScreen.classList.contains('sheet'));
-    const moving=session.state==='running'||viewer.active||xr.active||!!frameCost||!!showcase||conditions.rain&&open;
-    const seenFrom=moving?'':viewKey(),draw=moving||still.due(performance.now(),seenFrom,covered);
+    // (Held still for a question, a drive is a still picture too, but for the lamps that flash.)
+    const held=session.state==='running'&&!!decision?.frozen&&!conditions.rain;
+    const moving=session.state==='running'&&!held||viewer.active||xr.active||!!frameCost||!!showcase||conditions.rain&&open;
+    const seenFrom=moving?'':viewKey(),draw=moving||still.due(performance.now(),seenFrom,covered,held);
     if(draw)frameNo++;
     rearCamera.update(pose,frameNo);
     mirrors.forEach((mirror,slot)=>{
@@ -4117,7 +4119,8 @@ export async function boot():Promise<void>{
     // tiles (the built world, whole, instead).
     if(quality.id==='phone'){
       if(session.state!=='running')driveSeconds=0;
-      else if((driveSeconds+=frameMs/1000)>SHED_SETTLE){
+      // (Not at a question, where most frames draw nothing: they say nothing of how the phone keeps up.)
+      else if(!held&&(driveSeconds+=frameMs/1000)>SHED_SETTLE){
         slowSeconds=frameMs>100?slowSeconds+frameMs/1000:Math.max(0,slowSeconds-frameMs/500);
         if(slowSeconds>SHED_AFTER&&shed<2){
           slowSeconds=0;shed++;

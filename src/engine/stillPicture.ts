@@ -10,22 +10,27 @@ const APART_MS=250,SHARE=9;
 const LONGEST_MS=3000;
 /** After something was asked for, this many drawings come sooner, a smaller share apart: its textures and shaders arrive one by one. */
 const FRESH=4,FRESH_SHARE=1;
+/** At a question the street is held still, all but the lamps that flash and the water: that often (ms) is as good as every frame. */
+const QUESTION_MS=100;
+/** And every frame until this many are drawn once the view has settled: the mirrors and the shadows take turns. */
+const SETTLE=12;
 
 export class StillPicture{
   private view='';
   /** When the last drawing began, and what it took (ms; the graphics chip's part too). */
   private began=-Infinity;private took=0;
-  private drawing=false;private asked=true;private fresh=FRESH;
+  private drawing=false;private asked=true;private fresh=FRESH;private settling=0;
 
   /** Something in the picture has changed that the view does not tell (the weather, a place just built): drawn at the next frame. */
   ask():void{this.asked=true;this.fresh=FRESH}
 
   /**
    * Whether to draw at `now` (ms). `view`: all that says where the picture is seen from, and its size. `covered`: nobody can see it,
-   * so a changed view waits its turn too.
+   * so a changed view waits its turn too. `question`: a drive held still for a question.
    */
-  due(now:number,view:string,covered:boolean):boolean{
+  due(now:number,view:string,covered:boolean,question=false):boolean{
     if(this.asked)return true;
+    if(question)return view!==this.view||this.settling>0||now-this.began>=QUESTION_MS;
     // (The one before still being drawn: another would only queue behind it.)
     if(this.drawing)return false;
     if(!covered&&view!==this.view)return true;
@@ -33,6 +38,9 @@ export class StillPicture{
   }
 
   /** A drawing begun at `now`; `done` says when it is finished. */
-  drew(now:number,view:string):void{this.began=now;this.view=view;if(!this.asked&&this.fresh>0)this.fresh--;this.asked=false;this.drawing=true}
+  drew(now:number,view:string):void{
+    this.settling=view!==this.view?SETTLE:Math.max(0,this.settling-1);
+    this.began=now;this.view=view;if(!this.asked&&this.fresh>0)this.fresh--;this.asked=false;this.drawing=true;
+  }
   done(now:number):void{if(this.drawing){this.drawing=false;this.took=now-this.began}}
 }
