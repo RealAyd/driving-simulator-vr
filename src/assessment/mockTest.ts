@@ -27,6 +27,10 @@ export const MOCK_TEST_RUBRIC='mock-test-0.1';
 const mph=(v:number)=>v*2.237;
 /** Turns this close together on the route (metres) are one junction for the mirror checks. */
 const SAME_JUNCTION=20;
+/** A signal, its mirrors first, is in good time where there are this many seconds between the direction and the turn. */
+const TIME_TO_SIGNAL=5;
+/** Looks from this long before a direction still count for its junction (seconds). */
+const LOOKS_BEFORE=16;
 /** The front this far past a line is over it (metres): on it, the car has stopped at it. */
 const LINE_OVER=.5;
 
@@ -47,6 +51,8 @@ export interface MockTestInput{
 interface Watch{step:RouteStep;signalled:boolean;wrongSignal:boolean;maxSpeed:number;directionEvent:string|null;
   /** When the direction was given, the signal for this turn first went on, and the car reached the junction. */
   directionAt:number;signalAt:number|null;turnAt:number|null;
+  /** When it was said, or came to be next (`directionAt` may be earlier). */
+  givenAt:number;
   /** The signal for this turn was already on from the turn before (see `direction`). */
   carried?:boolean;
   /** The other way's signal still on from the turn just made (see `direction`). */
@@ -134,7 +140,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     // for that one count for this one too.
     const directionAt=this.lastTurn&&step.distance-this.lastTurn.distance<SAME_JUNCTION?Math.min(this.input.now(),this.lastTurn.at):this.input.now();
     this.lastTurn={distance:step.distance,at:directionAt};
-    this.watch={step,signalled:false,wrongSignal:false,maxSpeed:0,directionEvent:ev?.id??null,directionAt,signalAt:null,turnAt:null};
+    this.watch={step,signalled:false,wrongSignal:false,maxSpeed:0,directionEvent:ev?.id??null,directionAt,signalAt:null,turnAt:null,givenAt:this.input.now()};
     // A roundabout bigger than a mini: judged by its ring, not by its middle (it is tens of metres across).
     const ring=step.kind==='roundabout'?this.rings.find(j=>Math.hypot(j.position.x-step.at.x,j.position.z-step.at.z)<2):undefined;
     if(ring){
@@ -179,7 +185,8 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
         `Use of mirrors – change direction: no check of the ${turn} mirror before ${w.signalled?'signalling and ':''}turning ${turn} into ${into} (the interior mirror alone does not show what is beside you).`,ev);
       else if(!j.interior)this.advice.push(`${IMPROVE}Turning ${turn} into ${into}: check the interior mirror first, then the ${turn} mirror, then signal.`);
       else if(!j.inOrder)this.advice.push(`${IMPROVE}Turning ${turn} into ${into}: the interior mirror comes first, then the ${turn} mirror.`);
-      if(w.signalled&&j.signalLate)this.fault('signals-timed',`${id}-late-signal`,'minor',
+      // (Not where the junction came up as soon as the last one was behind: there was no signalling sooner.)
+      if(w.signalled&&j.signalLate&&(w.turnAt??Infinity)-w.givenAt>=TIME_TO_SIGNAL)this.fault('signals-timed',`${id}-late-signal`,'minor',
         `Signals – timed: the ${turn} signal for ${into} came only as you turned; signal in good time, after the mirrors.`,ev);
     }
     if(turning&&!w.signalled)this.fault('signals-necessary',`${id}-signal`,'minor',
@@ -370,7 +377,9 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       if(e.type==='vehicle.collision'&&!e.payload['struck'])this.fault('control-collision',`collision-${String(e.payload['obstacleId'])}`,'dangerous',`Control: collision with ${String(e.payload['obstacleId']).replace(/-\d+$/,'').replace(/-/g,' ')} at ${mph(Number(e.payload['speed'])||0).toFixed(0)} mph.`,[e.id]);
     }
     if(evs.length)this.lastEvent=Math.max(this.lastEvent,Number(evs.at(-1)!.id.slice(3)));
-    this.looks=this.looks.filter(lk=>now-lk.time<30);
+    // (And those since the junction coming up was asked for, however long the wait at its lights.)
+    const since=Math.min(now-30,(this.watch?.directionAt??now)-LOOKS_BEFORE);
+    this.looks=this.looks.filter(lk=>lk.time>since);
 
     // Moving off: a look all round, and a current look to the right just before going (routine.ts).
     if(!this.movedOff&&speed>.5){
@@ -428,6 +437,8 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       }
       if(Math.hypot(x-w.step.at.x,z-w.step.at.z)<12)w.maxSpeed=Math.max(w.maxSpeed,speed);
     }
+    // (Off since the turn, or on for pulling up or a manoeuvre just asked for: cancelled.)
+    if(this.cancelBy&&(l.indicator!==this.cancelBy.turn||this.pulling||this.manoeuvring))this.cancelBy=null;
     if(this.cancelBy&&now>this.cancelBy.time){
       // (Not when the next turn is the same way and already asked for: that signal is for it.)
       if(l.indicator===this.cancelBy.turn&&this.watch?.step.turn!==this.cancelBy.turn)this.fault('signals-timed',this.cancelBy.incident,'minor','Signals – timed: the signal was left on after the turn (not cancelled within 8 s).');

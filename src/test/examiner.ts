@@ -47,6 +47,8 @@ export const REDIRECT='That\'s fine, I\'ll give you new directions.';
 const ANNOUNCE=70;
 /** A manoeuvre is asked for only this far (metres) from the next junction on the route: room to do it. */
 const QUIET=90;
+/** The manoeuvre asked for instead of one the streets have no place for. */
+const OTHER:Partial<Record<ManoeuvreKind,ManoeuvreKind>>={'parallel-park':'pull-up-right','pull-up-right':'parallel-park'};
 /** A junction this close after the one just announced (metres along the route) is announced with it. */
 const CLOSE_AFTER=90;
 /** A junction this close after another: the learner is through the first one sooner (and may be into this one). */
@@ -64,6 +66,8 @@ export class Examiner implements SimModule{
   /** The manoeuvre being done (phase 'manoeuvre'). */
   manoeuvre:Manoeuvre|null=null;
   private manoeuvresDone=0;
+  /** When a place for the next manoeuvre was last looked for. */
+  private placeTried=0;
   /** The last thing said (the Task button repeats it). */
   lastSaid='';
   private time=0;
@@ -123,7 +127,7 @@ export class Examiner implements SimModule{
 
   reset():void{
     this.time=0;this.phase=this.options.tellMe?'tell-me':'briefing';this.stoppedFor=0;this.sincePullUp=0;this.routeDone=0;this.lastSaid='';this.pullUpAsked=false;
-    this.tellMeAsked=false;this.showMeAsked=false;this.sinceDirection=0;this.lastRedirect=-Infinity;this.manoeuvre=null;this.manoeuvresDone=0;
+    this.tellMeAsked=false;this.showMeAsked=false;this.sinceDirection=0;this.lastRedirect=-Infinity;this.manoeuvre=null;this.manoeuvresDone=0;this.placeTried=0;
     this.plan(this.options.target,this.options.seed);
   }
 
@@ -185,11 +189,14 @@ export class Examiner implements SimModule{
       // (A bay park on its own: asked for at once, from a standstill in the car park's aisle.)
       const atOnce=!!next&&!!this.options.manoeuvresOnly&&isBayPark(next);
       if(next&&input&&(atOnce||(this.options.manoeuvresOnly||this.index>=Math.max(1,share))&&this.sinceDirection>3&&l.speed>3&&!this.spoken&&(!step||Math.hypot(l.x-step.at.x,l.z-step.at.z)>QUIET))){
-        this.manoeuvre=new Manoeuvre(next,{...input,say:text=>this.say(text)});
-        this.phase='manoeuvre';
-        this.options.listener?.manoeuvreStart?.(next);
-        this.options.events.emit('examiner.manoeuvre',{kind:next,done:false});
-        return;
+        const kind=atOnce||this.options.manoeuvresOnly?next:this.manoeuvreHere(next,input,l);
+        if(kind){
+          this.manoeuvre=new Manoeuvre(kind,{...input,say:text=>this.say(text)});
+          this.phase='manoeuvre';
+          this.options.listener?.manoeuvreStart?.(kind);
+          this.options.events.emit('examiner.manoeuvre',{kind,done:false});
+          return;
+        }
       }
       // The show me question: once, after the first manoeuvre, on a quiet stretch (moving, nothing to do for a while).
       const q=this.options.showMe;
@@ -297,6 +304,20 @@ export class Examiner implements SimModule{
       return;
     }
     if(this.phase==='stopping'&&this.time>2.5){this.phase='finished';this.options.onComplete()}
+  }
+
+  /**
+   * The manoeuvre to ask for here, if there is a place for it just ahead (asked a few times a second; null: not yet, drive on). A
+   * test has one of the parallel park and pulling up on the right: once two thirds of the way round with nowhere for the one
+   * chosen, whichever the street has room for.
+   */
+  private manoeuvreHere(kind:ManoeuvreKind,input:Omit<ManoeuvreInput,'say'>,l:ExaminerLearner):ManoeuvreKind|null{
+    if(this.time-this.placeTried<.3)return null;
+    this.placeTried=this.time;
+    const can=(k:ManoeuvreKind)=>Manoeuvre.canAsk(k,input.location,input.parked,l);
+    if(can(kind))return kind;
+    const other=OTHER[kind];
+    return other&&this.index>=this.steps.length*2/3&&can(other)?other:null;
   }
 
   private redirect(step:RouteStep){
