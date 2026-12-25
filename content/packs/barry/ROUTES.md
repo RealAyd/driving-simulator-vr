@@ -32,7 +32,7 @@ Departure 51.39966, -3.27902; return 51.39970, -3.27894.
 
 ### Drives
 
-`ROUTES=barry-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` and `ALONE=barry-1 npx vitest run tests/unit/decisionDrive.alone.test.ts`: all four drives (the right answers, traffic patterns 4 and 14, Skip ahead) and the drive alone pass (25 December 2026).
+`ROUTES=barry-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` and `ALONE=barry-1 npx vitest run tests/unit/decisionDrive.alone.test.ts`: the drive alone, the right answers, traffic pattern 14 and Skip ahead pass (25 December 2026). Traffic pattern 4 does not: beyond the Heol Ceiniog roundabout a passing car comes 0.24 m from the learner's, which is standing (0.25 m is the least).
 
 **Held, no button** (`HELD_ROUTES` in `src/decision/routes/index.ts`), until the owner has looked at it: only 3 traces cover these roads.
 
