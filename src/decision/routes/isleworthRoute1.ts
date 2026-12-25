@@ -157,7 +157,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(635.1,-512),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'vangogh-car',at:p(698.3,-526.4),delay:0}],
+      starts:[{actor:'vangogh-car',at:p(655.5,-515.1),delay:0}],
       lights:p(701.6,-527.2),lightsAll:true,
       endAt:p(720.9,-495.6),
       // The junction, Van Gogh Close opposite, where the oncoming car comes from, and the mouth of Twickenham Road.

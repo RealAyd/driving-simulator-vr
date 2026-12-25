@@ -1,9 +1,11 @@
 import type {Location,Vec2} from '../contracts';
 import {headingFromDirection} from '../contracts';
 import {areaOf,insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {UNDER} from './pavedGaps';
 import type {InTheWay} from './routeWays';
 import type {Pad,StreetLayout} from './streetscape';
 import type {TownBuilding} from './townscape';
+import type {Steps} from './steps';
 
 /**
  * What a works' yard has that the map does not say: it gives an industrial estate as one sheet of tarmac, up to the back of the
@@ -29,7 +31,7 @@ const shaped=(ring:readonly Vec2[]):Shape=>({ring,x0:Math.min(...ring.map(p=>p.x
 const within=(p:Vec2,list:readonly Shape[])=>list.some(s=>p.x>s.x0&&p.x<s.x1&&p.z>s.z0&&p.z<s.z1&&insidePolygon(p,s.ring));
 
 /** Adds it to the layout; `doorsOf`: the roller doors along a wall. Returns whether a point is on the grass (no space for a car). */
-export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,doorsOf:(t:TownBuilding,length:number)=>{at:number[];wide:number}):(p:Vec2)=>boolean{
+export function* yardSteps(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:InTheWay,doorsOf:(t:TownBuilding,length:number)=>{at:number[];wide:number}):Steps<(p:Vec2)=>boolean>{
   const yards=location.areas.filter(a=>a.kind==='yard'&&areaOf(a.polygon)>=YARD.least).map(a=>shaped(a.polygon));
   if(!yards.length)return ()=>false;
   // (What the map does say of the ground there stays: a car park, a way in, water, a lawn is under the yard anyway.)
@@ -49,25 +51,27 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
   for(const {road,box} of roads){
     const reach=PATCH.reach+12,here=yards.filter(y=>meets(y,box,reach));
     if(road.pavementWidth<=0||!here.length)continue;
+    yield;
     const bare=bareOf(here,known.filter(k=>meets(k,box,reach)));
     const half=roadHalfWidth(road),length=road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
     for(const side of [-1,1]){
       const back=(s:number)=>half+pavementWidthAt(road,s,side),at=(s:number,off:number):Vec2=>{const p=pointAtAlong(road,s),o=side*(back(s)+off);return {x:p.x-p.direction.z*o,z:p.z+p.direction.x*o}};
       const phase=hash(`${road.id}${side}`)%YARD.every;
-      let inner:Vec2[]=[],outer:Vec2[]=[],pieces=0;
+      let inner:Vec2[]=[],outer:Vec2[]=[],under:Vec2[]=[],pieces=0;
       const end=()=>{
         if(inner.length>2){
           const ring=[...inner,...[...outer].reverse()];
-          ground.push({kind:'verge',polygon:ring});sow(shaped(ring));
+          // (Drawn on under the pavement, over the yard's own strip there: pavedGaps.ts.)
+          ground.push({kind:'verge',polygon:[...under,...[...outer].reverse()]});sow(shaped(ring));
           outer.slice(1).forEach((b,i)=>{
             const a=outer[i]!,l=Math.hypot(b.x-a.x,b.z-a.z)||1,n={x:-(b.z-a.z)/l*side*YARD.kerb,z:(b.x-a.x)/l*side*YARD.kerb};
             kerbs.push({a,b,n});
           });
-          if(++pieces%2)return void (inner=[],outer=[]);
+          if(++pieces%2)return void (inner=[],outer=[],under=[]);
           const m=outer[Math.floor(outer.length/2)]!,q=outer[Math.floor(outer.length/2)-1]!;
           out.drains.push({x:m.x+(m.x-inner[Math.floor(inner.length/2)]!.x)*.14,z:m.z+(m.z-inner[Math.floor(inner.length/2)]!.z)*.14,heading:headingFromDirection({x:m.x-q.x,z:m.z-q.z}),y:.004});
         }
-        inner=[];outer=[];
+        inner=[];outer=[];under=[];
       };
       for(let s=YARD.step;s<length-YARD.step;s+=YARD.step){
         const gap=(s+phase)%YARD.every<YARD.open,a=at(s,-.02),b=at(s,YARD.verge),m=at(s,YARD.verge/2),c=at(s,.4);
@@ -78,9 +82,9 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
           const turned=((b.x-a.x)*(b0.x-a0.x)+(b.z-a.z)*(b0.z-a0.z))/YARD.verge**2,ahead=(p:Vec2,q:Vec2)=>((q.x-p.x)*(a.z-b.z)-(q.z-p.z)*(a.x-b.x))*side;
           if(turned<.85||Math.sign(ahead(i0,a))!==Math.sign(ahead(o0,b))||Math.hypot(b.x-o0.x,b.z-o0.z)>YARD.step*2||!bare({x:(i0.x+o0.x+a.x+b.x)/4,z:(i0.z+o0.z+a.z+b.z)/4}))end();
         }
-        inner.push(a);outer.push(b);
+        inner.push(a);outer.push(b);under.push(at(s,-UNDER));
         // (In pieces: each a plain shape, however the road bends.)
-        if(inner.length>YARD.run){const i=inner.at(-1)!,o=outer.at(-1)!;end();inner=[i];outer=[o]}
+        if(inner.length>YARD.run){const i=inner.at(-1)!,o=outer.at(-1)!,u=under.at(-1)!;end();inner=[i];outer=[o];under=[u]}
       }
       end();
       for(let s=6;s<length-6;s+=PATCH.every){
@@ -101,6 +105,7 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
   const far=(p:Vec2)=>!roads.some(({road,box:b})=>p.x>b.x0-APRON.back&&p.x<b.x1+APRON.back&&p.z>b.z0-APRON.back&&p.z<b.z1+APRON.back&&sampleRoad(road,p.x,p.z).distance<=APRON.back),bare=bareOf(yards,known);
   for(const t of out.town?.buildings??[]){
     if(t.use!=='utility'||!t.palette.startsWith('sheet'))continue;
+    yield;
     for(const w of t.walls){
       const len=Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z);
       if(!w.facesRoad||len<9)continue;
@@ -136,6 +141,7 @@ export function dressYards(location:Location,out:StreetLayout,inBuilding:(p:Vec2
   const stacks=new Map<string,Vec2[]>();
   for(const y of yards){
     if(areaOf(y.ring)<STACK.yard)continue;
+    yield;
     let l=0,u:Vec2={x:1,z:0},put=0;
     y.ring.forEach((a,i)=>{const b=y.ring[(i+1)%y.ring.length]!,d=Math.hypot(b.x-a.x,b.z-a.z);if(d>l){l=d;u={x:(b.x-a.x)/d,z:(b.z-a.z)/d}}});
     const v={x:-u.z,z:u.x},heading=headingFromDirection(v),cars=out.cars,by=roads.filter(r=>meets(r.box,y,STACK.back)).map(r=>r.road);

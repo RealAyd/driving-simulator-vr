@@ -161,8 +161,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-914.5,262.6),
       endAt:p(-933,318.8),
-      // (Not as far as the stop lines of the other ways: a car waiting at its red there is not in the way.)
-      quiet:[{x:-915,z:270,radius:22}],
+      quiet:[{x:-915,z:270,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(-902.1,229)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(-912.2,256.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},

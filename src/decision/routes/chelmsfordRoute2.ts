@@ -81,8 +81,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-113.6,962.2),
       endAt:p(-112.5,916.5),
-      // (Not as far as the stop lines of the other ways: a car waiting at its red there is not in the way.)
-      quiet:[{x:-125,z:950,radius:26}],
+      quiet:[{x:-125,z:950,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(-90.6,981.9)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the lights at the end of Cromar Way.'},
         line:{pause:{kind:'stop',at:p(-107.1,967.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},

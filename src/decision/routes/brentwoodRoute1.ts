@@ -693,8 +693,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       endAt:p(777.9,-616.7),
       selfCancel:false,
-      // (Not as far as the give way line of the road opposite: a car waiting there is not in the way.)
-      quiet:[{x:770,z:-650,radius:28}],
+      quiet:[{x:770,z:-650,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(756,-693.6)},frame:{yaw:20,pitch:28},state:'On Rose Valley, The Close just ahead on the left.'},
         stopped:{pause:{kind:'stop',at:p(777.9,-616.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
