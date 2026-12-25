@@ -211,7 +211,7 @@ const BACK_ROOM=2;
 /** The shortest road a car backs on to round a corner (metres). */
 const BACK_ROAD=4;
 /** Two going opposite ways have passed each other once their middles are this far by (of their two half lengths). */
-const PASSED=.6,PASSED_PADS=[.04,0] as const;
+const PASSED=.6,/** (Past the learner's car: a hand's width all the same.) */PASSED_PADS=[.3,.25,.04,0] as const;
 /** Backing out from beside another it may brush it by this much (metres): side by side on a bend a centimetre apart, its front
  * swung a hair towards the other as it backed, every step of it was refused, and the two stood there for good. */
 const BRUSH=.05,/** (Once refused this long, seconds.) */REFUSED=1.5;
@@ -975,6 +975,9 @@ export class Traffic implements SimModule{
   private takeLane(d:Driver,learner:{pose:Pose}):void{
     const {leg,car}=d,to=d.upcoming,road=leg.road;
     if(!road||!to||leg.laneFor===to||car.kind==='cycle'||lanesOn(road,leg.dir)<2)return;
+    // (Not before it is all round the turn into it: its back axle still on that, a bus jumped 2 m sideways.)
+    const from=[d.bend,d.outOf].find(b=>b?.turn&&b.to===leg);
+    if(from&&d.s<from.turn!.after+(car.kind==='bus'?car.halfLength:0))return;
     const lane=this.laneTo(leg,to,road);
     if(Math.abs(lane-leg.lane)>.1){
       // (Slowing for the line as it goes over: about .7 of the way it would cover at this speed.)
@@ -1689,7 +1692,8 @@ export class Traffic implements SimModule{
   private readonly bends=new Map<string,Bend|null>();
   private bend(from:Leg,to:Leg,car:Pick<TrafficCar,'kind'>,via?:Leg,first:boolean|null=true):Bend|null{
     // (With how long each is driven: its points are spaced by that, so the corners in it fall a little differently.)
-    const key=`${from.road!.id},${from.dir},${from.endAlong?.toFixed(1)},${from.lengths.at(-1)!.toFixed(0)}|${to.road!.id},${to.dir},${to.lengths.at(-1)!.toFixed(0)}|${car.kind}${via?`|${via.road!.id},${via.dir}`:''}`;
+    // (And in which lane: on a road of several, the curve for another lane was not where the car was, and it jumped over to it.)
+    const key=`${from.road!.id},${from.dir},${from.endAlong?.toFixed(1)},${from.lengths.at(-1)!.toFixed(0)},${from.lane.toFixed(1)}|${to.road!.id},${to.dir},${to.lengths.at(-1)!.toFixed(0)},${to.lane.toFixed(1)}|${car.kind}${via?`|${via.road!.id},${via.dir}`:''}`;
     let b=this.bends.get(key);
     if(b===undefined){b=!via?this.curve(from,to,car):first===null?this.curveOver(from,via,to,car):this.curveBy(from,via,to,car,first);this.bends.set(key,b)}
     return b;
@@ -2838,7 +2842,14 @@ export class Traffic implements SimModule{
         if(into){d.s=s;d.lat=lat}
       }
       if(into)why=`blocked by ${into}`;
-      if(into||this.intoTouch(car,wasPose,car.pose,learner,edging)){Object.assign(d,was);car.pose=wasPose;car.speed=0;d.why=into?why:`kept off${why?` (${why})`:''}`;if(into)this.tangled(d,this.drivers.find(o=>o.car.id===into),dt)}
+      let touch=!into&&this.intoTouch(car,wasPose,car.pose,learner,edging);
+      // (Easing back into its lane past the learner's car, its tail comes nearer to it: straight on, then, rather than not at all.)
+      if(touch&&d.leg===was.leg&&d.lat!==lat0){
+        const lat=d.lat;d.lat=lat0;this.place(d);
+        touch=!!this.intoAnother(d,wasPose)||this.intoTouch(car,wasPose,car.pose,learner,edging);
+        if(touch)d.lat=lat;
+      }
+      if(into||touch){Object.assign(d,was);car.pose=wasPose;car.speed=0;d.why=into?why:`kept off${why?` (${why})`:''}`;if(into)this.tangled(d,this.drivers.find(o=>o.car.id===into),dt)}
       // Signalling: for the turn coming up, in good time (the way on chosen now), round a roundabout and off it.
       {
         const remaining=d.leg.lengths.at(-1)!-d.s;
@@ -3068,8 +3079,8 @@ export class Traffic implements SimModule{
   private bodiesNear(car:TrafficCar,learner:{pose:Pose},edging:boolean,reach:number){
     const pos=car.pose.position;
     const others=this.others;
-    // (All but past the learner's car, going the other way or standing a while, on is away from it: only not to touch it. Easing back into its lane
-    // brought its tail a little nearer, so it did not go on either, and stood there for good.)
+    // (All but past the learner's car, going the other way or standing a while, on is away from it: as near as it was, but no nearer
+    // than a hand's width. Its tail came 2 to 5 cm from it: Leicester Wigston 2, Bristol Kingswood 1.)
     const p=learner.pose.position,h=car.pose.heading,side=Math.cos(learner.pose.heading-h),passed=(side<-.7||side>.7&&this.learnerIdle>5)&&(p.x-pos.x)*Math.sin(h)-(p.z-pos.z)*Math.cos(h)<-(car.halfLength+2.15)*PASSED;
     return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(passed?PASSED_PADS:edging?this.options.careful?KEEP_OFF.edgingCareful:KEEP_OFF.edging:KEEP_OFF.learner) as readonly number[],way:false,v:0},
       ...others.map(o=>({id:o.id,pose:o.pose,halfWidth:o.halfWidth??(o.halfLength>1?.9:.3),halfLength:o.halfLength,pads:KEEP_OFF.other as readonly number[],way:false,v:o.speed})),

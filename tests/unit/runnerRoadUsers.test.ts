@@ -32,6 +32,25 @@ describe('road users a question is about',()=>{
     expect(drive(route,line(at(0),at(-400),40),{'island-pedestrian':walker},clear.id)).toMatchObject({asked:true});
   });
 
+  // Wanstead 1, pulling up and then moving off at the same kerb: the first question waited for an everyday cyclist to ride off, and
+  // the cyclist the second is about was past the car by the time that was asked.
+  it('waits short of its point while the question before it, at the same stop, is still to come',()=>{
+    const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
+    const st=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[st.id]!,stop={...place,pause:{kind:'stop' as const,at:at(-100)}},one={...first,stages:[{...st,safe:'approach' as const}],instructAt:at(-20),endAt:at(-100),quiet:[{x:0,z:-120,radius:30}]};
+    const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:[at(0),at(-400)]}],challenges:[
+      {...one,id:'pull-up',place:{[st.id]:stop},starts:[]},
+      {...one,id:'move-off',instructAt:at(-100),endAt:at(-150),place:{[st.id]:{...stop,when:{actor:'cyclist',at:at(-90)}}},starts:[{actor:'cyclist',at:at(-20),delay:0}]}]};
+    const mark=90,cyclist={started:true,present:true,travelled:40,speed:6.5,pace:null as number|null,path:[at(0),at(-400)],pose:{position:{x:9,y:0,z:-40},heading:0},setTiming:still,reset:still};
+    let speed=6.5,most=0;
+    // (An everyday cyclist ahead of the car, slow to leave: the first question is not asked while it is there.)
+    const r=drive(route,line(at(0),at(-400),40),{cyclist},'never',24,()=>[{id:'traffic-1',x:0,z:-118,heading:0,speed:2,halfWidth:.3,halfLength:.9,why:''}],z=>{
+      const want=cyclist.pace??6.5;speed+=Math.max(-1.5/60,Math.min(1.5/60,want-speed));cyclist.travelled+=z>-60?0:speed/60;if(z>-60)speed=6.5;most=Math.max(most,cyclist.travelled);
+    });
+    expect(r.z).toBeLessThan(-98);
+    expect(most).toBeGreaterThan(mark-8);
+    expect(most).toBeLessThan(mark);
+  });
+
   describe('the answer to go, with the road user it names gone by, comes',()=>{
     const from=ALL_ROUTES.find(r=>r.id==='derby-alvaston-2')!,{lights:_,...first}=from.challenges.find(c=>c.id==='blue-peter-crossing')!,at=(z:number)=>({x:0,z});
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,quiet=[{x:0,z:-120,radius:30}];

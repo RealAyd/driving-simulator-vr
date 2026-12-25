@@ -190,6 +190,8 @@ const SAME_LIGHTS=12;
 const NOT_ASKED=15;
 /** Past its own lights by this much (metres), a challenge in hand no longer keeps other lights from changing for the car. */
 const PAST_OWN_LIGHTS=15;
+/** The car's middle this far past a stop line (metres), all of it is over it. */
+const OVER_LINE=3;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
 /** Everyday traffic this near the way of the road user a question waits for (metres) is on it, up to this far past its point
@@ -691,6 +693,10 @@ export class DecisionRunner{
     const short=place.pause.kind==='stop'&&speed<.05&&d<=SHORT_FOR&&left<hold&&this.heldBy==='road user'?(this.shortStand.get(place)??0)+1/60:0;
     this.shortStand.set(place,short);
     if(short>SHORT_STAND)this.shortAt=place;
+    // (Not while the question before it, asked at the same stop, is still to come: that one waited for everyday traffic to drive off,
+    // and the cyclist the next is about had gone by. Eased to its point, from its full speed. Wanstead 1, pulling up and moving off.)
+    const later=place.pause.kind==='stop'&&d<=AT_LINE&&!this.released&&c!==this.route.challenges[this.challenge];
+    if(later&&left>0){x.pace=Math.min(def.speed,Math.sqrt(2*1.5*Math.max(0,left-HOLD_SHORT/2)));return}
     const arrived=place.pause.kind==='stop'&&speed<.05&&(d<=AT_LINE||this.shortAt===place);
     // (A car nearly at its point with the learner's not yet there, held up behind traffic: it stands and waits, rather than passing
     // the moment depicted before the car arrives. At a line, until the car has stopped there: braking its last metres to
@@ -1344,10 +1350,14 @@ export class DecisionRunner{
     const car=this.scene.car();
     // (Or past the lights of the challenge in hand, waiting at other lights it runs on to: Avonmouth 2, from the Crowley
     // Way crossing on through the St Andrews roundabout's lights.)
-    const pastOwn=!!c&&s>this.s(c.lights!)+PAST_OWN_LIGHTS;
+    // (Queued behind traffic waiting there: Salisbury 2, Sheffield 2.)
+    const ahead=this.phase==='drive'?this.heldBy.match(/^traffic (\S+)$/)?.[1]:undefined,queued=!!ahead&&/^(lights|behind )/.test((this.scene.traffic?.()??[]).find(q=>q.id===ahead)?.why??'');
+    // (Nearer than that too, over its own line or all it asks there answered, in a queue that reaches back from the next: fourth in it, 11 m past its own, the
+    // wait was not counted, and it stood there for the whole of the red. Wanstead 1, High Street.)
+    // (And once those have changed for it, until it is past them: as the queue moved off they went back to red.)
+    const next=c&&(s>this.s(c.lights!)+OVER_LINE||this.released||c!==this.route.challenges[this.challenge])?this.greenAt??(queued?this.lineOf(ahead!):null):null;
+    const pastOwn=!!c&&(s>this.s(c.lights!)+PAST_OWN_LIGHTS||!!next&&Math.hypot(next.x-c.lights!.x,next.z-c.lights!.z)>SAME_LIGHTS);
     if((!c||pastOwn)&&this.phase==='drive'){
-      // (Or queued behind traffic waiting there: Salisbury 2, Sheffield 2.)
-      const ahead=this.heldBy.match(/^traffic (\S+)$/)?.[1],queued=!!ahead&&/^(lights|behind )/.test((this.scene.traffic?.()??[]).find(q=>q.id===ahead)?.why??'');
       this.redWait=(this.heldBy==='lights'||queued)&&car.speed<.05?this.redWait+1/60:car.speed>1?0:this.redWait;
       // (The line the queue ahead waits at, where that is another than the car's own: going another way at a big junction
       // it had a stage of its own, red for as long as the car's was held green, and both stood there for good: Green Lane
