@@ -65,7 +65,7 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       where:'Leaving the test centre: the end of Private Road No. 5, left on to Private Road No. 3',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(323.3,407.7),
-      starts:[{actor:'pr3-car',at:p(323.3,407.7),delay:0}],
+      starts:[{actor:'pr3-car',at:p(321,468.5),delay:0}],
       endAt:p(269.3,335.6),
       quiet:[{x:326,z:338,radius:18},{x:351,z:336,radius:14}],
       place:{

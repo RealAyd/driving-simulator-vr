@@ -77,7 +77,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car-2',name:'red car',colour:'#b91c1c',speed:9,path:pts(HOATH_RING_CAR_2)},
     // On the crossing over Hoath Way at the Bowaters roundabout's lights, from the kerb on the car's left, on the red.
-    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[113.6,-1101.3],[125,-1102.9]])}
+    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[112.7,-1101.2],[125,-1102.9]])}
   ],
   challenges:[
     {
@@ -160,7 +160,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Hoath Way at the Hoath Way roundabout, right (third exit) towards Hempstead Road',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(84.3,-199.7),
-      starts:[{actor:'ring-car',at:p(84.3,-199.7),delay:0}],
+      starts:[{actor:'ring-car',at:p(89.4,-274.1),delay:0}],
       endAt:p(38.8,-97.2),
       // The entry, the roundabout to the right, where the black car comes round from Hempstead Road, and the way out.
       quiet:[{x:88,z:-134,radius:12},{x:62,z:-126,radius:14},{x:40,z:-112,radius:14},{x:5,z:-136,radius:14}],

@@ -290,7 +290,7 @@ export const SWINDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(-121.1,838.3),
       // (Set going as the car comes down Tewkesbury Way, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'cross-car',at:p(-121.1,838.3),delay:0}],
+      starts:[{actor:'cross-car',at:p(-160.7,778.4),delay:0}],
       endAt:p(-40.1,865.6),
       // The entry, the roundabout's west and north sides, where the black car comes round from Whitehill Way, Whitehill
       // Way's way in from the south-west, the roundabout's east side and Tewkesbury Way south-east, where the black car
@@ -467,7 +467,7 @@ export const SWINDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(176.2,-618.9),
       // (Set going as the car comes up Mead Way, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'hillmead-car',at:p(176.2,-618.9),delay:0}],
+      starts:[{actor:'hillmead-car',at:p(190.7,-554.1),delay:0}],
       endAt:p(142.8,-709.5),
       // The entry, the roundabout's east and south sides, where the yellow car comes round from Forest Park Road, Forest
       // Park Road's way in, and Hillmead Drive, where it goes.

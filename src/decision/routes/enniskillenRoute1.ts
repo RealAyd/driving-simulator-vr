@@ -347,7 +347,7 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Irvinestown Road at the Cherrymount Roundabout, right on to Irvinestown Road',
       instruction:'At the roundabout, take the fourth exit, please.',
       instructAt:p(-599.3,-787.8),
-      starts:[{actor:'cherrymount-roundabout-car',at:p(-599.3,-787.8),delay:0}],
+      starts:[{actor:'cherrymount-roundabout-car',at:p(-568.3,-745.9),delay:0}],
       endAt:p(-626.4,-824.8),
       quiet:[{x:-653,z:-858,radius:20},{x:-629,z:-828,radius:14}],
       place:{

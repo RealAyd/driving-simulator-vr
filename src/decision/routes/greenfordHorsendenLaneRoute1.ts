@@ -192,7 +192,7 @@ export const GREENFORD_HORSENDEN_LANE_ROUTE_1:DecisionRoute=withTurnButtons(with
       where:'Whitton Avenue East at the mini-roundabout with The Rise, right, the third exit, into Rosewood Avenue',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(290.8,-152.4),
-      starts:[{actor:'rosewood-car',at:p(345.1,-144.2),delay:0}],
+      starts:[{actor:'rosewood-car',at:p(266.6,-155.3),delay:0}],
       endAt:p(382.4,-100.0),
       quiet:[{x:396,z:-123,radius:14},{x:381,z:-97,radius:24},{x:408,z:-145,radius:18}],
       place:{

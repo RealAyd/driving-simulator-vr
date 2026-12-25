@@ -281,7 +281,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, turn right, the third exit, please.',
       instructAt:p(-324.1,204.5),
       // (Set going once the car is at the line, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'ito-car',at:p(-371.5,185.9),delay:0}],
+      starts:[{actor:'ito-car',at:p(-292.7,213.9),delay:0}],
       endAt:p(-409,144),
       // The entry, the circulating carriageway to the right, where the black car comes round, and Ito Way's way on.
       quiet:[{x:-383,z:187,radius:16},{x:-387,z:170,radius:16},{x:-393,z:140,radius:22}],

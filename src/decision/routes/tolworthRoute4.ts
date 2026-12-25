@@ -63,7 +63,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'princes-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PRINCES_CAR)},
     // Across Tolworth Broadway on the crossing, from the far side into the car's lane.
-    {id:'broadway-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[805,438.8],[801.5,441],[798,443.2]])}
+    {id:'broadway-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[806,438.2],[801.5,441],[798,443.2]])}
   ],
   challenges:[
     {

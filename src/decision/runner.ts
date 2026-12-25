@@ -150,6 +150,8 @@ const LIGHTS_PAST=15,LIGHTS_OVER=6;
 /** A road user sets off no more than this long (seconds) before it needs to, unless the car is within SEEN_TO_APPEAR of the
  * start of its way (metres). */
 const START_EARLY=3,SEEN_TO_APPEAR=120;
+/** Someone on foot of the next scenario stands there once the car is this near in a straight line (metres). */
+const SEEN_FROM=200;
 /** How a car standing within START_FAR of its next moment sets off (m/s²). */
 const SETTING_OFF=2.5;
 /** On the car's way: within this of it (metres, middle to middle); and gone by, this far on from there (metres). */
@@ -1462,12 +1464,14 @@ export class DecisionRunner{
   /** A road user seen waiting (a car at a junction) is there only while its challenge is in hand: from out of the
    * learner's sight, while the junction is kept clear (traffic going by it before then would have to get past it). */
   private showWaiting():void{
-    const shown=new Set(this.inHand().flatMap(c=>c.starts.map(st=>st.actor)));
+    const car=this.scene.car(),names=(list:readonly ChallengeDef[])=>new Set(list.flatMap(c=>c.starts.map(st=>st.actor)));
+    const shown=names(this.inHand()),soon=names(this.only!==null?[]:this.route.challenges.slice(this.challenge,this.challenge+2));
     for(const a of this.route.actors){
       const x=this.scene.actor(a.id);
       if(x&&a.waits&&'shownWaiting' in x)x.shownWaiting=shown.has(a.id);
-      // (Anyone on foot is there on the pavement before they set off: they came from nowhere, 75 m ahead of the car.)
-      if(x&&a.kind==='pedestrian'&&'standing' in x)x.standing=shown.has(a.id);
+      // (Anyone on foot is there on the pavement before they set off: they came from nowhere, 75 m ahead of the car. And where
+      // the road bends round to their place, the learner is near enough to see it long before it is in hand.)
+      if(x&&a.kind==='pedestrian'&&'standing' in x)x.standing=shown.has(a.id)||soon.has(a.id)&&Math.hypot(a.path[0]!.x-car.x,a.path[0]!.z-car.z)<SEEN_FROM;
     }
   }
 
