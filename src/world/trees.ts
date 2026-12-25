@@ -1,3 +1,4 @@
+import {packed} from './packed';
 import '@babylonjs/core/Materials/materialPluginManager';
 import {MaterialPluginBase} from '@babylonjs/core/Materials/materialPluginBase';
 import {Color3,Mesh,StandardMaterial,Texture,VertexData,type Scene,type TransformNode} from '../engine/babylon';
@@ -232,6 +233,8 @@ export interface Woodland{
   readonly stats:{trees:number;near:number;far:number};
 }
 
+/** A shape's lists as the graphics card takes them. */
+const packedShape=(s:TreeShape)=>{const d=new VertexData();d.positions=s.positions;d.normals=s.normals;d.uvs=s.uvs;d.colors=s.colors;d.indices=s.indices;return packed(d)};
 /** Draws `trees` under `parent` and, further off, the `woods` (clumps); `ground` lifts each to the height of the ground
  * there; `range`: only those near the car. */
 export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woods'],parent:TransformNode,ground:((x:number,z:number)=>number)|null,range:StreamRange|null):Woodland{
@@ -240,11 +243,12 @@ export function plantTrees(scene:Scene,trees:readonly Tree[],woods:Location['woo
   const number=new Map(trees.map((t,i)=>[t,treeId(i)])),copies=new Map<Mesh,Map<string,{at:number;place:Float32Array}>>();
   let out=NONE;
   const hide=(mesh:Mesh,id:string,hidden:boolean)=>{const c=copies.get(mesh)?.get(id);if(c)rewrite(mesh,'world0',c.at,hidden?NOWHERE:c.place)};
-  const material=treeMaterial(scene),shapes=new Map<string,TreeShape>();
+  const material=treeMaterial(scene),shapes=new Map<string,VertexData>();
   const drawn=new Map<string,{near:Mesh[];far:Mesh[];full:boolean;x:number;z:number}>();
   /** One mesh with a copy for each tree of `list`. */
   const stand=(key:string,size:'near'|'far',kind:TreeKind|'clump',list:readonly Tree[]):Mesh=>{
-    const name=`trees-${size}-${kind}`,shape=shapes.get(name)??shapes.set(name,size==='near'?nearShape(kind as TreeKind):farShape(kind)).get(name)!,data=new VertexData();
+    const name=`trees-${size}-${kind}`,shape=shapes.get(name)??shapes.set(name,packedShape(size==='near'?nearShape(kind as TreeKind):farShape(kind))).get(name)!,data=new VertexData();
+    // (One copy of the shape for all the meshes that have it.)
     data.positions=shape.positions;data.normals=shape.normals;data.uvs=shape.uvs;data.colors=shape.colors;data.indices=shape.indices;
     // (Its own geometry: Babylon keeps where the copies stand with the geometry, not the mesh.)
     const mesh=new Mesh(`${name}-${key}`,scene);

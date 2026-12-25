@@ -1,3 +1,4 @@
+import {packed} from '../world/packed';
 import {Color3,CreateBox,Matrix,Mesh,StandardMaterial,TransformNode,Vector3,VertexData,type AbstractMesh,type Scene} from '../engine/babylon';
 import {CellStream,type StreamRange} from '../world/cellStream';
 import {isStaleImport,reportStaleBuild} from '../app/staleBuild';
@@ -417,7 +418,7 @@ function* bakeSection(scene:Scene,parent:TransformNode,name:string,cars:ParkedCa
   const mesh=new Mesh(name,scene);
   const data=new VertexData();
   data.positions=g.positions;data.normals=g.normals;data.colors=g.colors;data.indices=g.indices;
-  data.applyToMesh(mesh,false);
+  packed(data).applyToMesh(mesh,false);
   mesh.material=material;
   mesh.parent=parent;
   mesh.isPickable=false;

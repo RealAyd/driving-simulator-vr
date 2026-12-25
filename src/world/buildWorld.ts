@@ -1,3 +1,4 @@
+import {packed} from './packed';
 import {GROUND_BEHIND} from './groundAreas';
 import {
   Color3,CreateBox,CreateCylinder,CreateDisc,CreateGround,CreateRibbon,CreateSphere,DynamicTexture,Mesh,DirectionalLight,HemisphericLight,StandardMaterial,TransformNode,Vector3,
@@ -86,7 +87,7 @@ class GroundMeshes{
       const mesh=new Mesh(`${name}-${part}`,scene),data=new VertexData();
       // (Texture places are given with the others' (mapWorldUVs): meshes merged must all have them.)
       data.positions=d.positions;data.normals=d.normals;data.indices=d.indices;data.uvs=new Array(d.positions.length/3*2).fill(0);
-      data.applyToMesh(mesh);mesh.parent=parent;
+      packed(data).applyToMesh(mesh);mesh.parent=parent;
       return [part,mesh];
     });
   }
