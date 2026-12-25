@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the walls on the corner hide Chamberlain Road to the right until there.)
   'chamberlain-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(415,-66.9)},when:{actor:'chamberlain-car',at:p(429.8,-53.9)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Jordanhill Drive, at the edge of Chamberlain Road.'}},
-  'southbrae-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(439.1,388.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'southbrae-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(462.8,384.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Westbrae Drive lights on Southbrae Drive. They are red.'}},
   // (At the line: the trees on the corner hide Anniesland Road to the right until there.)
   'anniesland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-520,98.6)},when:{actor:'anniesland-car',at:p(-506.3,80.4)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -204,16 +204,16 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Traffic lights, ahead',
       where:'Southbrae Drive at the Westbrae Drive lights, ahead',
       instruction:'At the traffic lights, follow the road ahead, please.',
-      instructAt:p(472.6,382.9),
+      instructAt:p(494.8,379.1),
       starts:[],
-      lights:p(385.2,399.2),lightsAll:true,
+      lights:p(425.8,391),lightsAll:true,
       endAt:p(364.1,401),
       // The stop line, the junction, and Westbrae Drive.
-      quiet:[{x:390,z:398,radius:20},{x:420,z:391,radius:16},{x:388,z:418,radius:14}],
+      quiet:[{x:390,z:398,radius:20},{x:425,z:391,radius:20},{x:388,z:418,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(439.1,388.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Westbrae Drive lights on Southbrae Drive.'},
-        line:{pause:{kind:'stop',at:p(403.5,394.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(403.5,394.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(462.8,384.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Westbrae Drive lights on Southbrae Drive.'},
+        line:{pause:{kind:'stop',at:p(428.6,390.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(428.6,390.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

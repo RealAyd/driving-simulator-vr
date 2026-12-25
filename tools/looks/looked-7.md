@@ -15,7 +15,7 @@ Every question of these routes looked at as a picture, 25 December 2026. "Words"
 | gillingham-2 | 16 | 12 | 7: asked at the line, the red car was behind a fir; 8: garden path on the road (code) | 1, 2: a middle dash runs into the hatched island |
 | gillingham-3 | 16 | 13 | 13, 14: says which of the two roundabouts | 5: name plate over the green car |
 | gillingham-4 | 16 | 14 | 1: asked 8 m on, the lights were behind a tree | 2: lane line through the give way triangle |
-| glasgow-anniesland-1 | 16 | 13 | 13: at the kerb when asked; 14: gets to the central reservation | 4: name plate over the learner's car |
+| glasgow-anniesland-1 | 16 | 13 | 13: at the kerb when asked; 14: gets to the central reservation (and `southbrae-lights`, whose second question had stopped coming: asked at the crossing's line now, 26 m before the junction) | 4: name plate over the learner's car |
 | halifax-1 | 16 | 11 | 3, 15: at the kerb when asked | 5, 6: no line (known); 11: name plates over the black car |
 | hendon-london-1 | 16 | 15 | | 12: the lamp (known) |
 | hendon-london-2 | 17 | 13 | 16, 17: triangle painted over the zebra (code) | 1: name plate over the learner's car; 6: an empty market stall before the red light |
@@ -61,7 +61,7 @@ Mended here, each in a commit of its own with a test:
 
 | Cause | Where seen |
 | --- | --- |
-| An everyday car whose way "never comes near" is let through a junction kept clear, and came across the learner's nose as the answer was to go (`runner.ts` `trafficAhead` leaves out `goingBy`). At a roundabout: whoever is coming round, by `ringGiveWay`, for up to 25 s: they come one behind another | Aberdeen South Cove 1 Q2 `wellington-roundabout` p(-368,149.2), Crawley 1 Q14 `horsham-road-return` p(184.6,-211.6) |
+| An everyday car whose way "never comes near" is let through a junction kept clear, and came across the learner's nose as the answer was to go (`runner.ts` `trafficAhead` leaves out `goingBy`). At a roundabout: whoever is coming round, by `ringGiveWay`. A stream of them lasts longer than the 6 s waited (Aberdeen): the commit "waited for up to 25 s", the last of `claude/looks-q7`, waits longer | Aberdeen South Cove 1 Q2 `wellington-roundabout` p(-368,149.2), Crawley 1 Q14 `horsham-road-return` p(184.6,-211.6) |
 | A question never came: the road user it waits for sets off at a point past where the car now stands (`stopLines.ts` `withStops` moved the stop, not the start) | Gillingham 1 Q8-9 `will-adams-roundabout` p(-375.4,185.4); by the numbers also Sheffield Middlewood Road 1 `leave-test-centre`, 0.8 m past |
 | A corner house's path or drive laid across the side road (`frontGardens.ts`) | Chadderton 1 Q7, 11, 12 `mainway`; Gillingham 2 Q8 `pump-lane-mini` |
 | A school's yellow zig-zags painted over a zebra's white ones (`schoolFrontages`) | Aberdeen South Cove 2 Q12 `charleston-zebra` |
@@ -82,7 +82,6 @@ Left, for whoever has that part of the code:
 | The lane does not fit the exit. `routePath.ts` `laneFor` takes the right-hand lane for a second exit that bears right, and the left one for a third exit at a small roundabout | Mended by `shifts`: Leicester Wigston 1, Sidcup 2, Yeading 1, Cardigan 1. Left: Gillingham 1 Q4-5 `bowater-roundabout` |
 | Give way triangles just past the lights, on a road the lights hold (`junctionMouths`: three pieces of Fabian Way, Quay Parade and King's Road end at one roundabout the lights stand before) | Swansea 1 Q7-8 `kings-road-lights` p(-563.1,-292.4) |
 | No give way line at the end of the car's road | Swansea 1 Q1-2 `langdon-right`, Nuneaton 1 Q15-16 `vernons-left` |
-| The second question never comes, on `claude/realism` 38d09275 (it came at 056eaef3). Likely: a line the car stands at has moved, and the lights' question waits for the old one | Glasgow Anniesland 1 `southbrae-lights`, drive to a pass and alone |
 | The learner's car touches a chevron post on the island, driving the whole route. On `claude/realism` d4fb82f0 without this list's changes too; it passed at 056eaef3 with them | Barrow 1: p(90.9,-609.4) Devonshire Road roundabout, p(23.4,560.9) Ramsden Square |
 | Fences stand on a roundabout's island (mapped as they are: `boundaries` drawn whatever is under them) | Buckie 1 Q11-12 `fairway-roundabout`, Sidcup 2 Q5-6 `crittalls-roundabout` |
 | At a give way line, over the middle for a car parked just behind it | Buckie 1 Q13-14 `munro-left` p(659.7,244.5) |
