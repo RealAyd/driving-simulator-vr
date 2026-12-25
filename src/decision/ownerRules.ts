@@ -1,6 +1,7 @@
 import {assessStage,type Stage,type StageRule} from './assess';
 import type {ChallengeDef,DecisionRoute} from './route';
 import {FIRST_EXITS} from './firstExits';
+import {OUT_IN_ROAD,STILL_IN_ROAD} from './onFoot';
 import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
 
 /**
@@ -20,11 +21,38 @@ import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
  *   minor fault, also where a route marked it serious once the road is clear (the owner, 21 December 2026).
  * - Pulling up: stopping past or at a junction is asked only where the car passes a side road on the left on its way
  *   to the stop (the owner, 18 December 2026: Bredbury 1, Stockport Road East, has none).
+ * - The answer says where someone on foot is (onFoot.ts, from the map): "was across" only once they are off the road, "had passed
+ *   your side" while they are still in it; "stepping off the kerb" only at the kerb.
  * - Straight over a roundabout by its first way out: a left signal on the approach is not needed, and no fault
  *   (firstExitAhead). What is said at lights is true at every light (lightsFaults).
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(c))))))))))};
+  return {...route,challenges:route.challenges.map(c=>noJunctionToStopBy(route.id,firstExitAhead(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(lightsFaults(redLightStop(whereOnFoot(route.id,c)))))))))))};
+}
+
+/** What is said of someone on foot who is still in the road when the answer is to go, and of one well out in it when it is to
+ * wait, in every text of the stage. */
+export const PASSED_YOUR_SIDE=(t:string):string=>t
+  .replace(/([Pp])edestrian was across(?= [A-Z])/g,'$1edestrian had passed your side of')
+  .replace(/([Pp])edestrian was across(?=[:.;]| and )/g,'$1edestrian had passed your side')
+  .replace(/and the crossing was clear/g,'and your side of the crossing was clear');
+export const OUT_ALREADY=(t:string):string=>t
+  .replace(/stepping off the kerb/g,'crossing')
+  .replace(/stepping on to (the (?:zebra crossing|crossing|zebra))/g,'on $1')
+  .replace(/stepping on to it\b/g,'on it')
+  .replace(/stepping into (the mouth of)/g,'crossing $1')
+  .replace(/stepping (?:out to cross|out|into the road)/g,'crossing');
+function whereOnFoot(routeId:string,c:ChallengeDef):ChallengeDef{
+  const say=(id:string)=>STILL_IN_ROAD.has(id)?PASSED_YOUR_SIDE:OUT_IN_ROAD.has(id)?OUT_ALREADY:null;
+  if(!c.stages.some(st=>say(`${routeId}/${c.id}/${st.id}`)))return c;
+  const place={...c.place};
+  const stages=c.stages.map(st=>{
+    const to=say(`${routeId}/${c.id}/${st.id}`);
+    if(!to)return st;
+    const p=place[st.id];if(p)place[st.id]={...p,state:to(p.state)};
+    return {...st,explain:to(st.explain),rules:st.rules.map(r=>({...r,fault:{...r.fault,title:to(r.fault.title),message:to(r.fault.message)}}))};
+  });
+  return {...c,place,stages};
 }
 
 /** A left signal on the approach, marked down (going straight on). */
