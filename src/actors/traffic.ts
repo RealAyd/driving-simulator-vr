@@ -2631,7 +2631,9 @@ export class Traffic implements SimModule{
           continue;
         }
         // (Chosen in good time; again now if it has since been closed: a junction kept clear for a moment in hand.)
-        const closed=!(d.goes==='never'||d.goes==='before')&&!!d.upcoming?.road&&(!!this.options.keepClear||!!this.options.others)&&this.closedTo(d.upcoming.road,d.upcoming.dir);
+        // (Not one already on the curve into it: that goes on round. Another road chosen there, it was set down at the start of that,
+        // up to 7 m from where it had been, 23 m from the learner: Stafford 2, County Road.)
+        const closed=!(d.leg.road&&d.upcoming&&this.bending(d))&&!(d.goes==='never'||d.goes==='before')&&!!d.upcoming?.road&&(!!this.options.keepClear||!!this.options.others)&&this.closedTo(d.upcoming.road,d.upcoming.dir);
         const next=d.upcoming!==undefined&&!closed?d.upcoming:this.choose(d.leg,car.kind,learner,car.pose);
         d.upcoming=undefined;
         // No way on (the edge of the area): it waits there while the learner can see it, and goes once it cannot.

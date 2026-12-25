@@ -230,3 +230,33 @@ it('one just on to a road backs on over the way it came, and drives on the same 
   }
   expect(over,'metres back, off its road').toBeGreaterThan(3);
 },120_000);
+
+it('one already going round a corner goes on round it though the road there has been closed since (Stafford 2, County Road: set down 5 m off, at the start of another)',async()=>{
+  type P={x:number;z:number};type Leg={road:{centreline:P[]};dir:1|-1;points:P[];lengths:number[];lane:number};
+  const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='stafford-2')!),learner={pose:{position:{x:0,y:0,z:0},heading:0},speed:0};
+  const zones:Array<P&{radius:number}>=[];
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[],learner:()=>learner,seed:4,keepClear:()=>zones,careful:true,oncoming:true,range:20_000}) as unknown as
+    {location:{roads:Array<{oneway?:boolean}>};drivers:Array<Record<string,unknown>&{leg:Leg;car:{speed:number;visible:boolean;pose:{position:P}}}>;legOf(r:unknown,dir:1|-1):Leg;waysOn(l:Leg,kind:string):Array<{make():Leg}>;
+      bend(a:Leg,b:Leg,car:unknown):{before:number}|null;closedTo(r:unknown,dir:1|-1):boolean;bending(d:unknown):unknown;place(d:unknown):void;fixedUpdate(dt:number):void};
+  const d=traffic.drivers[0]!;
+  let tried=0,worst=0;
+  for(const r of traffic.location.roads)for(const dir of r.oneway?[1] as const:[1,-1] as const){
+    if(tried>=12)break;
+    const leg=traffic.legOf(r,dir),ways=traffic.waysOn(leg,'car').map(o=>o.make()),to=ways.find(w=>(traffic.bend(leg,w,d.car)?.before??0)>4&&w.lengths.at(-1)!>40);
+    if(ways.length<2||!to||leg.lengths.at(-1)!<30)continue;
+    // (Set off round it with the road open; closed as it goes.)
+    zones.length=0;
+    Object.assign(d,{leg,s:leg.lengths.at(-1)!-traffic.bend(leg,to,d.car)!.before-.5,lat:leg.lane,next:null,upcoming:to,via:undefined,bend:undefined,came:undefined,backing:undefined,yieldTo:undefined,waited:0,goes:undefined,leaving:undefined});
+    d.car.speed=3;d.car.visible=true;traffic.place(d);
+    const p=d.car.pose.position;learner.pose.position={x:p.x+24,y:0,z:p.z+4};
+    for(let i=0;i<120&&!traffic.bending(d);i++)traffic.fixedUpdate(1/60);
+    if(!traffic.bending(d))continue;
+    const far=to.points.at(-1)!;zones.push({...far,radius:5});
+    if(!traffic.closedTo(to.road,to.dir)||ways.every(w=>traffic.closedTo(w.road,w.dir)))continue;
+    tried++;
+    let was={...d.car.pose.position};
+    for(let i=0;i<300&&d.car.visible;i++){traffic.fixedUpdate(1/60);const q=d.car.pose.position;if(d.car.visible)worst=Math.max(worst,Math.hypot(q.x-was.x,q.z-was.z));was={...q}}
+  }
+  expect(tried).toBeGreaterThan(3);
+  expect(worst,'metres in a step').toBeLessThan(1.2);
+},120_000);
