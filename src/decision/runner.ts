@@ -70,8 +70,6 @@ export interface RunnerScene{
     goingBy?:boolean}>;
   /** The way a background road user is about to drive, as it knows it itself: round the corner it is turning at too. */
   trafficWay?(id:string):ReadonlyArray<Vec2>;
-  /** Where one will be this many seconds from now, and its heading there, round the bend it is on. */
-  trafficSoon?(id:string,seconds:number):{x:number;z:number;heading:number}|null;
   /** Where the car is to wait for traffic coming through a narrow place ahead (past parked cars, room for one): its
    * front, in metres along its way, and who for; null: on it goes. */
   narrowStop?():{at:number;who:string}|null;
@@ -286,8 +284,6 @@ const TRAFFIC_MARGIN=.3;
 const TURNING_ACROSS=.9,ACROSS_ROOM=1.2;
 /** Extra room (metres) kept from one coming the other way slowly or standing. */
 const ONCOMING_ROOM=.35;
-/** The car is back on its planned way this far on from where it is (metres). One coming the other way is looked for this many seconds from now. */
-const BACK_ON_LINE=6,SOON=[.25,.5,.75,1];
 /** Extra room (metres) kept from a cyclist just ahead that is stopping or stopped (for a side road's mouth, say): the
  * car holds back behind it rather than pull level with it. */
 const CYCLE_STOPPING_ROOM=1;
@@ -593,9 +589,6 @@ export class DecisionRunner{
     // A narrow place ahead with someone coming through: waited for short of it, where they can come by.
     const narrow=this.scene.narrowStop?.();
     if(narrow)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,narrow.at-s-HALF_LENGTH-.2)),`narrow (${narrow.who})`);
-    // (How far the car is turned from its planned way here: at a crawl round a tight corner it was .7 m and 30° off it, and drove into one that stood,
-    // half a metre clear of the planned way: Knaresborough 1, pattern 4.)
-    const on=ahead(1),turned=car.heading-Math.atan2(on.x-here.x,-(on.z-here.z)),askew=Math.atan2(Math.sin(turned),Math.cos(turned));
     const cycleSpeeds=new Map<string,number>(),narrowRoom=!!this.scene.narrowStop;
     for(const q of this.scene.traffic?.()??[]){
       // (A cyclist, by its size: its speed now, to tell next step whether it is slowing.)
@@ -609,11 +602,9 @@ export class DecisionRunner{
       // (Where it is, and where it will be in a second.)
       const other={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2};
       const soon={...other,x:q.x+Math.sin(q.heading)*q.speed,z:q.z-Math.cos(q.heading)*q.speed};
-      let round:Array<typeof other>|undefined;
       for(let d=0;d<=45;d+=1.5){
         const p=ahead(d),r=ahead(d+1);
-        const beside=Math.max(0,1-d/BACK_ON_LINE);
-        const me={x:p.x+(car.x-here.x)*beside,z:p.z+(car.z-here.z)*beside,heading:Math.atan2(r.x-p.x,-(r.z-p.z))+askew*beside,halfWidth:HALF_WIDTH+.25,halfLength:HALF_LENGTH};
+        const me={x:p.x,z:p.z,heading:Math.atan2(r.x-p.x,-(r.z-p.z)),halfWidth:HALF_WIDTH+.25,halfLength:HALF_LENGTH};
         // (Turning across the car's way, as one pulling out of a side road in front of it: its body swings round, off the
         // straight line ahead of it, so it is kept further from.)
         // (Not one coming the other way in its lane.)
@@ -622,10 +613,7 @@ export class DecisionRunner{
         // waited for, as the car eases out round parked cars.)
         const oncoming=off>Math.PI-TURNING_ACROSS&&q.speed<1.5&&!(narrowRoom&&q.why==='waiting for learner');
         const margin=TRAFFIC_MARGIN+(across?ACROSS_ROOM:0)+(oncoming?ONCOMING_ROOM:0)+(cycleStopping?CYCLE_STOPPING_ROOM:0);
-        // (One coming the other way: along the bend it is on, not straight on. Seen only once it had turned in towards the car, it was met a hand's width
-        // off: Stafford 2, pattern 4.)
-        const next=off>Math.PI-TURNING_ACROSS&&q.speed>1.5?round??=SOON.map(t=>({...other,...this.scene.trafficSoon?.(q.id,t)??{x:q.x+(soon.x-q.x)*t,z:q.z+(soon.z-q.z)*t}})):[soon];
-        if(nearer(me,other,margin)||next.some(o=>nearer(me,o,margin))){
+        if(nearer(me,other,margin)||nearer(me,soon,margin)){
           // (Stopped a car's length short of where it would touch; at once, where it already nearly does.)
           v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-TRAFFIC_GAP)),`traffic ${q.id}`);
           break;

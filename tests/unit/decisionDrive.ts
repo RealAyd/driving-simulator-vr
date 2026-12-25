@@ -129,7 +129,6 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     junctions:()=>junctions,
     narrowStop:()=>background?.learnerStop()??null,
     trafficWay:id=>background?.way(id)??[],
-    trafficSoon:(id,seconds)=>background?.soon(id,seconds)??null,
     waveOn:id=>background?.waveOn(id),
     retire:(id,inView)=>{background?.retire(id,inView);retired.push(id)},
     signals:()=>lights.stops,

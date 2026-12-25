@@ -3621,7 +3621,6 @@ export async function boot():Promise<void>{
     junctions:()=>decisionJunctions,
     narrowStop:()=>runtime?.traffic?.learnerStop()??null,
     trafficWay:id=>runtime?.traffic?.way(id)??[],
-    trafficSoon:(id,seconds)=>runtime?.traffic?.soon(id,seconds)??null,
     waveOn:id=>runtime?.traffic?.waveOn(id),
     retire:(id,inView)=>runtime?.traffic?.retire(id,inView),
     signals:()=>runtime?.trafficSignals?.stops??[],
