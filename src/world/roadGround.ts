@@ -264,6 +264,7 @@ export class RoadGround{
   }
   /** The kerb round a traffic island's grass, seen from above: a strip along the top of a kerb face. */
   private edging({a,b,out,y1}:KerbFace):GroundPatch[]{
+    if(!this.between.has(Math.floor((a.x+b.x)/2/CELL)*65537+Math.floor((a.z+b.z)/2/CELL)))return [];
     const m={x:(a.x+b.x)/2-out.x*.3,z:(a.z+b.z)/2-out.z*.3};
     if(!this.over(m.x-TOUCH*2,m.x+TOUCH*2,m.z-TOUCH*2,m.z+TOUCH*2,this.between).some(t=>t.grass&&t.ring.every((p,i)=>cross(p,t.ring[(i+1)%t.ring.length]!,m)>=0)))return [];
     const w=RESERVATION.kerb,ring=[a,b,{x:b.x-out.x*w,z:b.z-out.z*w},{x:a.x-out.x*w,z:a.z-out.z*w}];

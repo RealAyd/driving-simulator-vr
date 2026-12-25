@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {pavementWidthAt,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,type RoadSample} from './roadGeometry';
+import {nearRoad,pavementWidthAt,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,type RoadSample} from './roadGeometry';
 import {roundaboutRings} from './roundabouts';
 import {besidePlaces} from './trafficIslands';
 
@@ -48,11 +48,13 @@ export function centralReservations(location:Location):void{
       let gap=Infinity;
       for(const o of oneway){
         // (Nor beside houses, a car park or a field between them.)
-        if(o===road||place?.has(p.piece))continue;
+        if(o===road||place?.has(p.piece)||!nearRoad(o,p.x,p.z,MEDIAN_REACH))continue;
         const s=sampleRoad(o,p.x,p.z);
         // The other way, on this one's right (both keep left, so each has the other on its right), and beside it: not
         // past its end, nor over another road.
-        if(s.distance<MEDIAN_REACH&&s.distance>half&&s.lateral>s.distance*BESIDE&&p.direction.x*s.direction.x+p.direction.z*s.direction.z<-.7&&!between(p,s,road,o))gap=Math.min(gap,s.distance-half-roadHalfWidth(o));
+        if(s.distance>=MEDIAN_REACH||s.distance<=half||s.lateral<=s.distance*BESIDE||p.direction.x*s.direction.x+p.direction.z*s.direction.z>=-.7)continue;
+        const wide=s.distance-half-roadHalfWidth(o);
+        if(wide<gap&&!between(p,s,road,o))gap=wide;
       }
       const median=gap<Infinity;
       any||=median;
