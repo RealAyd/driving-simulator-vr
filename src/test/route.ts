@@ -251,8 +251,8 @@ export class RoadNetwork{
         };
         const ds=this.decisions(pos).map(d=>{
           if(!options.canTurn)return d;
-          // (Nor off a roundabout by a way out right beside the way in, on its left: no room to go on to the ring and off it again.)
-          const left=d.options.filter(o=>d.roundabout?!this.hardBy(d.at,from,o):round(d,o));
+          // (Nor off a roundabout by a way out right beside the way in, on its left, where there is no room for that corner.)
+          const left=d.options.filter(o=>d.roundabout?!this.hardBy(d.at,from,o)||options.canTurn!([{road:from.road,dir:from.dir,from:from.along,to:d.along},{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]):round(d,o));
           return left.length===d.options.length?d:{...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null};
         }).filter(d=>d.kind==='end'||d.options.length>0);
         // A road that ends in a dead end (the edge of the area): the last side road off it is the way on.
@@ -502,10 +502,15 @@ export class RoadNetwork{
    */
   planThrough(start:RoadPos,through:readonly Vec2[],near=20,reach=4000):Route|null{
     // Points of `through` from index `wp` passed driving `road` one way from `a` to `b` (how many).
+    // (A road nowhere near the next point passes none: told from the box round it, without walking along it.)
+    const boxes=new Map<Road,[number,number,number,number]>();
+    const box=(r:Road)=>{const xs=r.centreline.map(p=>p.x),zs=r.centreline.map(p=>p.z),b:[number,number,number,number]=[Math.min(...xs)-near,Math.max(...xs)+near,Math.min(...zs)-near,Math.max(...zs)+near];boxes.set(r,b);return b};
     // (The places looked at along a road, each worked out once: the search comes along the same roads again and again.)
     const points=new Map<string,Vec2[]>();
     const passes=(road:Road,dir:1|-1,a:number,b:number,wp:number)=>{
       let k=wp;
+      const next=through[k],[x0,x1,z0,z1]=boxes.get(road)??box(road);
+      if(!next||next.x<x0||next.x>x1||next.z<z0||next.z>z1)return k;
       const key=`${road.id}|${dir}|${a}`;
       let on=points.get(key);
       if(!on)points.set(key,on=[]);

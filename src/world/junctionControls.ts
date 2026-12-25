@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,nearRoad,roadsNear,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
+import {dividerOf} from './roadLanes';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 import {all,type Steps} from './steps';
 
@@ -103,7 +104,7 @@ const EDGE_STEPS=24,EDGE_BACK=25;
  * line straight across would lie partly out in the main road. Nothing where it is straight across (within `ROUGHLY`). */
 const ROUGHLY=.15;
 function edgeOf(location:Location,road:Road,atEnd:boolean,len:number,back:number,skew:number,mains:readonly Road[],clear:number,ring:readonly Vec2[]|null):{edge?:number[];span:[number,number]}{
-  const dir=atEnd?1:-1,half=roadHalfWidth(road),[from,to]=road.oneway?[-half,half]:[0,half],far=Math.min(len-1,EDGE_BACK);
+  const dir=atEnd?1:-1,half=roadHalfWidth(road),[from,to]=mouthLane({road,dir}),far=Math.min(len-1,EDGE_BACK);
   if(!mains.length)return {span:[from,to]};
   // (How far a place is from a main road, less than nothing across it from the side this road comes in on: a
   // roundabout's island, or a slanting road's far side.)
@@ -129,8 +130,9 @@ function edgeOf(location:Location,road:Road,atEnd:boolean,len:number,back:number
   // On to the kerb round each corner's curve.
   const on=(edge:number,way:1|-1)=>{
     let d=0;
-    for(;d<CORNER_REACH;d+=.2){
-      const left=edge+way*(d+.2),b=backAt(left);
+    // (To the last 5 cm.)
+    for(const step of [.2,.05])for(;d<CORNER_REACH;d+=step){
+      const left=edge+way*(d+step),b=backAt(left);
       if(b>=far)break;
       const p=at(b,left);
       if(surfaceAt(location,p.x,p.z)?.kind!=='carriageway')break;
@@ -259,7 +261,7 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
           }
           return null;
         };
-        const [from,to]=road.oneway?[-roadHalfWidth(road),roadHalfWidth(road)]:[0,roadHalfWidth(road)];
+        const [from,to]=mouthLane({road,dir});
         const a=from+.3,c=to-.3,ba=backAt(a),bc=backAt(c);
         if(ba===null||bc===null)continue;
         skew=(bc-ba)/(c-a);back=ba-skew*a;
@@ -271,7 +273,7 @@ function* findMouths(location:Location):Steps<JunctionMouth[]>{
       // (On the last piece, where it is long enough for the line; otherwise on the one before.)
       const short=own<12&&back<own-1;
       if(back>len-(short||told?1:6)||whole&&!short&&whole.on.oneway!==piece.oneway)continue;
-      const onRing=!!ring&&ring.roads.has(main),{edge,span}=piece.oneway&&!onRing&&goesRound(piece,location)?{edge:[],span:mouthLane({road})}
+      const onRing=!!ring&&ring.roads.has(main),{edge,span}=piece.oneway&&!onRing&&goesRound(piece,location)?{edge:[],span:mouthLane({road,dir:piece.oneway?1:atEnd?1:-1})}
         :edgeOf(location,road,atEnd,len,back,skew,onRing?[...ring.roads]:[main,...main2?[main2]:[]].filter(m=>m!==piece&&m!==whole?.on),onRing?.3:.5,onRing?ring.line:null);
       const on=whole&&!short?whole:null,end2=on?on.onEnd:atEnd;
       // (`road` runs the way of the last piece, that piece at its junction end; the one before may run the other way.)
@@ -410,27 +412,33 @@ export function mouthLanes(m:JunctionMouth):number[]{
 }
 
 /** Where the line runs across, as left offsets from the centreline: the lane coming out (all of a one-way road). */
-export function mouthLane(m:Pick<JunctionMouth,'road'>):[number,number]{
+export function mouthLane(m:Pick<JunctionMouth,'road'|'dir'>):[number,number]{
   const half=roadHalfWidth(m.road);
-  return m.road.oneway?[-half,half]:[0,half];
+  return m.road.oneway?[-half,half]:[dividerOf(m.road)*m.dir,half];
 }
 
+/** A triangle comes this much nearer its line at most, where there is no room for it further back (metres). */
+const TRIANGLE_NEARER=4;
 /** The triangles before the line, one in each lane (its point, then its base), where the road has room for them: not out
  * on a road it crosses or starts from, nor over a crossing just before the line. */
 export function mouthTriangles(location:Location,m:JunctionMouth):Array<[Vec2&{dir:Vec2},Vec2,Vec2]>{
   const end=m.road.centreline.at(-1)!,long=sampleRoad(m.road,end.x,end.z).along;
   return mouthLanes(m).flatMap(lane=>{
-    const back=mouthLineBack(m,lane),tip=m.lineAlong-m.dir*(9.75+back),apex=mouthPoint(m,9.75+back,lane);
-    const from=m.lineAlong-m.dir*(6+back);
-    if(tip<-2||tip>long+2||location.crossings.some(c=>c.roadId===m.road.id&&[tip,from].some(at=>Math.abs(at-c.along)<c.width/2+c.giveWayOffset+.5)||c.roadId===m.road.id&&(tip-c.along)*(from-c.along)<0)||[9.75,8,6].some(b=>{
-      const p=mouthPoint(m,b+back,lane);
-      return roadsNear(location.roads,p.x,p.z).some(o=>{
-        if(o===m.road||o.level!==m.road.level||!nearRoad(o,p.x,p.z,roadHalfWidth(o)))return false;
-        const s=sampleRoad(o,p.x,p.z);
-        return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*p.dir.x+s.direction.z*p.dir.z)<ALONGSIDE;
-      });
-    }))return [];
-    return [[apex,mouthPoint(m,6+back,lane-.7),mouthPoint(m,6+back,lane+.7)] as [Vec2&{dir:Vec2},Vec2,Vec2]];
+    const back=mouthLineBack(m,lane);
+    // (Nearer the line where its usual place is out on another road, as the way out beside a short way in: each lane has its own.)
+    for(let nearer=0;nearer<=TRIANGLE_NEARER;nearer+=.5){
+      const from=9.75+back-nearer,tip=m.lineAlong-m.dir*from,base=m.lineAlong-m.dir*(from-3.75);
+      if(tip<-2||tip>long+2||location.crossings.some(c=>c.roadId===m.road.id&&([tip,base].some(at=>Math.abs(at-c.along)<c.width/2+c.giveWayOffset+.5)||(tip-c.along)*(base-c.along)<0))||[from,from-1.75,from-3.75].some(b=>{
+        const p=mouthPoint(m,b,lane);
+        return roadsNear(location.roads,p.x,p.z).some(o=>{
+          if(o===m.road||o.level!==m.road.level||!nearRoad(o,p.x,p.z,roadHalfWidth(o)))return false;
+          const s=sampleRoad(o,p.x,p.z);
+          return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*p.dir.x+s.direction.z*p.dir.z)<ALONGSIDE;
+        });
+      }))continue;
+      return [[mouthPoint(m,from,lane),mouthPoint(m,from-3.75,lane-.7),mouthPoint(m,from-3.75,lane+.7)] as [Vec2&{dir:Vec2},Vec2,Vec2]];
+    }
+    return [];
   });
 }
 
@@ -482,7 +490,7 @@ export function zigzagsAt(location:Location,crossing:Crossing,side:1|-1,mouths:r
   // (None in the middle where a roundabout's splitter island is painted.)
   const splitters=layoutRoundabouts(location).splitters;
   const split=({road,along}:{road:Road;along:number})=>splitters.some(p=>p.road===road&&along>Math.min(p.noseAlong,p.tailAlong)-1&&along<Math.max(p.noseAlong,p.tailAlong)+1);
-  const rows=(road:Road)=>{const half=roadHalfWidth(road);return [-half+.35,...road.oneway?Array.from({length:road.lanes.count-1},(_,k)=>-half+(k+1)*road.lanes.width):[0],half-.35]};
+  const rows=(road:Road)=>{const half=roadHalfWidth(road);return [-half+.35,...road.oneway?Array.from({length:road.lanes.count-1},(_,k)=>-half+(k+1)*road.lanes.width):[-dividerOf(road)],half-.35]};
   const last=rows(way[0]!.road).length-1;
   // (Left to right going on along the crossing's own road: a piece the map has the other way round is taken from its other side.)
   const point=({road,along,way:w}:ReturnType<typeof at>,row:number,off:number):Vec2=>{

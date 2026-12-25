@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Wainfleet Road, the crossing just ahead.'}},
   'roman-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(308.6,435.0)},when:{actor:'roman-zebra-pedestrian',at:p(357.2,443.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Lincoln Road, the end of the road just ahead.'}},
-  'burgh-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(558.8,-69.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'burgh-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(557.2,-70.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Roman Bank. They are red.'}},
   'lyndhurst-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-435.3,-124.4)},when:{actor:'lyndhurst-emerge-car',at:p(-464.0,-128.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lyndhurst Avenue, at the edge of Lincoln Road.'}},
@@ -260,9 +260,9 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(549.9,-124.4),
       quiet:[{x:580,z:-118,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(558.8,-69.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Roman Bank.'},
-        line:{pause:{kind:'stop',at:p(566.1,-89.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(566.1,-89.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(557.2,-70.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Roman Bank.'},
+        line:{pause:{kind:'stop',at:p(564.4,-90)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(564.4,-90)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

@@ -49,7 +49,7 @@ const PHOTO:Record<Exclude<Surface,'plain'|'water'>,SurfaceKind>={grass:'grass',
 const BEHIND:Record<Surface,number>={grass:3,tarmac:2,paving:1,plain:1,water:1,verge:1};
 export const GROUND_BEHIND=4;
 
-const SECTION=200;
+const SECTION=400;
 /** On hills: pieces no larger than this follow the ground (metres). */
 const ON_HILLS=20;
 const LINES:RGB=[.86,.86,.84];

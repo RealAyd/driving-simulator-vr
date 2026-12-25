@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {bayLines} from './carPark';
-import {mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
+import {junctionMouths,mouthSteps,mouthLane,mouthLine,mouthLineBack,mouthPoint,mouthTriangles,sameLine,schoolFrontages,zigzagsAt,zigzagsOf,type JunctionMouth} from './junctionControls';
+import {dividerOf,lanesOn} from './roadLanes';
 import {insidePolygon,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts,splitterMarks,splitterOutline} from './roundaboutLayout';
 import {all,type Steps} from './steps';
@@ -109,7 +110,7 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
       // Studs along both edges and a stop line on each approach (traffic comes to it on its left).
       for(const e of [-1,1])for(let l=-half+.3;l<half;l+=.8)strokes.push(across(l-.06,l+.06,e*c.width/2,.12));
       lay({id:c.id,kind:'crossing',level,y,strokes:laid.clear(strokes,level,.03,.1),ground});
-      if(c.line!==false)lines.push({id:`${c.id}-lines`,kind:'lights',level,y,strokes:[-1,1].map(side=>across(side<0?-half+.1:.1,side<0?-.1:half-.1,side*edge,.3))});
+      if(c.line!==false)lines.push({id:`${c.id}-lines`,kind:'lights',level,y,strokes:[-1,1].map(side=>across(side<0?-half+.1:.1-dividerOf(road),side<0?-dividerOf(road)-.1:half-.1,side*edge,.3))});
       continue;
     }
     // Stripes parallel to traffic, broken give way lines on both approaches: as many as go between the kerbs, in the middle.
@@ -120,7 +121,7 @@ function* standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,b
   }
   for(const g of location.signals)for(const [i,s] of g.stops.entries()){
     const road=roads.get(s.roadId);if(!s.line||!road)continue;
-    const p=pointAtAlong(road,s.along),half=roadHalfWidth(road),l={x:p.direction.z*s.dir,z:-p.direction.x*s.dir},from=road.oneway?-half:0;
+    const p=pointAtAlong(road,s.along),half=roadHalfWidth(road),l={x:p.direction.z*s.dir,z:-p.direction.x*s.dir},from=road.oneway?-half:dividerOf(road)*s.dir;
     lines.push({id:`${g.id}-${i}`,kind:'lights',level:road.level,y:road.surfaceHeight+.018,strokes:[{a:{x:p.x+l.x*from,z:p.z+l.z*from},b:{x:p.x+l.x*half,z:p.z+l.z*half},width:.3}]});
   }
   // (Drawn with the lights, as they are: signalLights.ts.)
@@ -242,23 +243,29 @@ export class RoadPaint{
     // A crossing's zigzags take the lines' place there; none down the middle of a painted island.
     const bare=this.bare.get(road.id)??[];
     const islands=layoutRoundabouts(location).splitters.filter(p=>p.road===road).map(p=>[Math.min(p.noseAlong,p.tailAlong),Math.max(p.noseAlong,p.tailAlong)] as const);
-    const lines=(offset:number,dash:number,gap:number,width:number)=>{
+    // Past a line across the road: as far as its end, where that is near, or over the crossing or the junction it is for.
+    const across=[...location.signals.flatMap(g=>g.stops.filter(s=>s.roadId===road.id).map(s=>({at:s.along,way:s.dir,over:g.kind==='junction'?18:4}))),
+      ...junctionMouths(location).filter(m=>m.road===road&&m.edge?.length!==0).map(m=>({at:m.lineAlong,way:m.dir,over:18}))];
+    const beyond=(at:number,way:1|-1)=>across.some(l=>{const past=(at-l.at)*way,left=way>0?total-l.at:l.at;return l.way===way&&past>-.1&&past<(left<30?30:l.over)});
+    // (`way`: a line between two lanes going that way: up to the line across them, and not on over the junction.)
+    const middle=-dividerOf(road),lines=(offset:number,dash:number,gap:number,width:number,way?:1|-1)=>{
+      const centre=!road.oneway&&way===undefined&&offset===middle;
       const piece=gap>0?dash:1,step=gap>0?dash+gap:1;
-      for(let s=offset===0?road.markings.centreFrom:0;s<total;s+=step){
+      for(let s=centre?road.markings.centreFrom:0;s<total;s+=step){
         const long=Math.min(piece,total-s),mid=s+long/2,p=pointAtAlong(road,mid),d=p.direction,c={x:p.x-d.z*offset,z:p.z+d.x*offset};
-        if(inJunction(c)||onOtherCarriageway(location,c.x,c.z,road.id)||bare.some(([a,b])=>mid>a&&mid<b)||offset===0&&islands.some(([a,b])=>mid+piece/2>a&&mid-piece/2<b))continue;
+        if(inJunction(c)||onOtherCarriageway(location,c.x,c.z,road.id)||bare.some(([a,b])=>mid>a&&mid<b)||way&&beyond(mid+way*dash/2,way)||centre&&islands.some(([a,b])=>mid+piece/2>a&&mid-piece/2<b))continue;
         const to=(h:number):[Vec2,Vec2]=>[{x:c.x-d.x*h,z:c.z-d.z*h},{x:c.x+d.x*h,z:c.z+d.z*h}];
         // (Up to a line across the road or a crossing, and on beyond it.)
         const [a,b]=to((long+(gap>0?0:.05))/2);
         strokes.push(...this.laid.clear([{a,b,width}],road.level,GAP,gap>0?1:.3));
       }
     };
-    // A one-way road of two lanes or more (a roundabout's ring, a slip road): lane lines between its lanes (diagram
-    // 1005: short dashes, long gaps); no centre line.
-    if(road.oneway&&road.lanes.count>=2)for(let k=1;k<road.lanes.count;k++)lines(-half+k*road.lanes.width,2,4,.1);
-    else if(road.markings.centre==='dashed')lines(0,3,6,.1);   // UK centre/lane line: short dash, long gap
-    else if(road.markings.centre==='hazard')lines(0,6,3,.15);  // hazard warning line
-    else if(road.markings.centre==='solid')lines(0,0,0,.1);
+    // Between lanes that go the same way, lane lines (diagram 1005: short dashes, long gaps); between the two ways, the
+    // centre line (none on a one-way road).
+    for(const way of [1,-1] as const)for(let k=1;k<lanesOn(road,way);k++)lines(-way*(half-k*road.lanes.width),2,4,.1,way);
+    if(!road.oneway&&road.markings.centre==='dashed')lines(middle,3,6,.1);   // UK centre/lane line: short dash, long gap
+    else if(!road.oneway&&road.markings.centre==='hazard')lines(middle,6,3,.15);  // hazard warning line
+    else if(!road.oneway&&road.markings.centre==='solid')lines(middle,0,0,.1);
     if(road.markings.edges)for(const side of [-1,1])lines(side*(half-.2),0,0,.1);
     const out:Marking={id:`lines-${road.id}`,kind:'lane',level:road.level,y:road.surfaceHeight+.006,strokes};
     this.known.set(road,out);

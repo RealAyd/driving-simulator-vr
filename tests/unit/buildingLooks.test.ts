@@ -540,6 +540,25 @@ describe('petrol stations',()=>{
     expect(canopies([kiosk],station({x:0,z:-15})).s.canopies[0]!.x).toBeGreaterThan(12);
     expect(s.canopies[0]!.x).toBeLessThan(-13);
   });
+  it('its shop looks at the pumps, not away from them to the road (High Wycombe)',async()=>{
+    const l=await served('high-wycombe-route-1'),pumps=l.furniture.find(f=>f.kind==='fuel-station'&&Math.hypot(f.position.x-315,f.position.z+513)<3)!.position,t=layoutTownscape(l)!.town!.buildings.find(t=>t.id==='osm-628646192')!,fronts=t.walls.filter(w=>w.shopfront);
+    expect(fronts).toHaveLength(1);
+    const m=middle(fronts[0]!),d=Math.hypot(pumps.x-m.x,pumps.z-m.z);
+    expect(((pumps.x-m.x)*fronts[0]!.out.x+(pumps.z-m.z)*fronts[0]!.out.z)/d).toBeGreaterThan(.35);
+    // (A shop with no pumps by it still looks at its road.)
+    const corner=drawn(place([{id:'shop',use:'shop',levels:1,height:4,footprint:box(10,24,-20,-8)}]))[0]!;
+    expect(corner.walls.filter(w=>w.shopfront).map(w=>Math.round(w.out.z))).toEqual([1]);
+  });
+  it('its shop looks at the pumps when a house is joined to it, and when the station is mapped inside the shop',()=>{
+    const outs=(l:ReturnType<typeof place>)=>drawn(l).find(t=>t.id==='shop')!.walls.filter(w=>w.shopfront).map(w=>[Math.round(w.out.x),Math.round(w.out.z)]);
+    const shop:Rough={id:'shop',use:'shop',footprint:box(10,24,-20,-8)},house:Rough={id:'house',footprint:box(24,34,-20,-8)};
+    expect(outs(place([shop,house],station({x:17,z:-30})))).toEqual([[0,-1]]);
+    // (Not through the house.)
+    expect(outs(place([shop,house],station({x:44,z:-14})))).toEqual([[0,1]]);
+    // (In the shop: its canopy is drawn beside it, and there it looks.)
+    const l=place([shop],station({x:17,z:-14})),c=layoutSignage(l,layoutTownscape(l)!).canopies[0]!,[[x,z]]=outs(l) as [[number,number]];
+    expect((c.x-17)*x+(c.z+14)*z).toBeGreaterThan(5);
+  });
   it('its shop is low though a small part of it is mapped by itself',()=>{
     const l=place([{id:'shop',use:'shop',levels:2,height:6.6,footprint:box(10,24,-28,-16)},{id:'part',use:'shop',levels:2,height:6.6,footprint:box(24,29,-26,-18)}],station({x:0,z:-15}));
     expect(drawn(l).map(t=>[t.levels,t.height])).toEqual([[1,4.2],[1,4.2]]);
@@ -729,6 +748,8 @@ describe('where a free drive starts, on real places',()=>{
   });
   it('Orkney: a field has posts and rails, not boards',async()=>{
     const l=await served('orkney','centres'),rails=layoutTownscape(l)!.strips.filter(s=>s.rail==='timber');
+    // (Along 111 m of a meadow too, though its middle passes a house.)
+    expect(rails.some(s=>Math.hypot(s.a.x-s.b.x,s.a.z-s.b.z)>100&&Math.hypot(middle(s).x+10,middle(s).z-13)<3)).toBe(true);
     expect(rails.length).toBeGreaterThan(3);for(const s of rails)expect(s.height).toBeLessThanOrEqual(1.2);
   });
   it('Gairloch: a home seen across a field has windows on that side, and every home a front',async()=>{
@@ -796,4 +817,18 @@ describe('grass, lone trees and kerbs, on real places',()=>{
     const over=kerbs.filter(({corners:[a,b,,d]})=>[.1,.5,.9].some(t=>{const n={x:d.x-a.x,z:d.z-a.z},p={x:a.x+(b.x-a.x)*t+n.x*1.5,z:a.z+(b.z-a.z)*t+n.z*1.5};return grass.some(g=>insidePolygon(p,g))}));
     expect(over.length/kerbs.length).toBeLessThan(.01);
   });
+});
+
+it('a front of several bays does not show the same picture in panes next to each other (Luton, Brentwood)',()=>{
+  const t=drawn(place([{id:'long-shop',use:'shop',name:'Corner Convenience Store',business:'convenience',levels:1,height:4,footprint:box(0,28,-19,-7)}]))[0]!,front=t.walls.find(w=>w.shopfront)!;
+  expect(front).toBeTruthy();
+  const g=buildingGeometry(t).detail,r=REGIONS.shelves,lo=Math.min(r.u0,r.u1)-1e-6,hi=Math.max(r.u0,r.u1)+1e-6,vlo=Math.min(r.v0,r.v1)-1e-6,vhi=Math.max(r.v0,r.v1)+1e-6,panes:Array<{x:number;looks:string}>=[];
+  for(let k=0;k+3<g.positions.length/3;k+=4){
+    const at=[0,1,2,3].map(n=>({x:g.positions[(k+n)*3]!,z:g.positions[(k+n)*3+2]!,u:g.uvs[(k+n)*2]!,v:g.uvs[(k+n)*2+1]!}));
+    if(at.every(p=>Math.abs(p.z+7)<.3&&p.u>=lo&&p.u<=hi&&p.v>=vlo&&p.v<=vhi)&&Math.abs(at[0]!.v-at[2]!.v)>1e-4&&Math.abs(at[0]!.u-at[1]!.u)>1e-4)panes.push({x:(at[0]!.x+at[1]!.x)/2,looks:`${at[0]!.u.toFixed(4)}>${at[1]!.u.toFixed(4)}`});
+  }
+  panes.sort((a,b)=>a.x-b.x);
+  expect(panes.length).toBeGreaterThanOrEqual(8);
+  for(let i=1;i<panes.length;i++)expect(panes[i]!.looks,`pane ${i}`).not.toBe(panes[i-1]!.looks);
+  expect(new Set(panes.map(p=>p.looks)).size).toBeGreaterThanOrEqual(3);
 });
