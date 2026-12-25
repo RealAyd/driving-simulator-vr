@@ -58,6 +58,18 @@ export function inOneLane(place:Location,path:readonly Vec2[]):Vec2[]{
     for(let j=i;j<n&&along[j]!-along[i]!<60;j++){const d=(along[j]!-along[i]!)*EASE;left=Math.max(left,by[j]!-d);right=Math.min(right,by[j]!+d)}
     return left+right;
   });
+  // (No further than its wheels stay on the road, where they were on it: round the bend on to a roundabout it was moved on over the island,
+  // 16 m of it at Chelmsford 1.)
+  const on=(i:number,m:number)=>surfaceAt(place,path[i]!.x+unit[i]!.z*m,path[i]!.z-unit[i]!.x*m)?.kind==='carriageway';
+  const most=move.map((m,i)=>{
+    const side=Math.sign(m);if(!m||!on(i,side*HALF))return Infinity;
+    let k=Math.abs(m);while(k>0&&!on(i,side*(k+HALF)))k=Math.max(0,k-.1);
+    return k<Math.abs(m)?k:Infinity;
+  });
+  if(most.some(k=>k<Infinity))move.forEach((m,i)=>{
+    let k=Math.abs(m);for(let j=0;j<n;j++)if(most[j]!<Infinity)k=Math.min(k,most[j]!+Math.abs(along[i]!-along[j]!)*EASE);
+    move[i]=Math.sign(m)*k;
+  });
   return path.map((p,i)=>move[i]?{x:p.x+unit[i]!.z*move[i]!,z:p.z-unit[i]!.x*move[i]!}:{x:p.x,z:p.z});
 }
 

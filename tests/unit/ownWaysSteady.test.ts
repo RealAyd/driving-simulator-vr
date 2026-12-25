@@ -3,6 +3,7 @@ import {inOneLane,ownWays} from '../../src/actors/ownWays';
 import {parseLocation,type Vec2} from '../../src/contracts';
 import {actorDefs} from '../../src/decision/actors';
 import {ALL_ROUTES} from '../../src/decision/routes';
+import {surfaceAt} from '../../src/world/roadGeometry';
 import {loadScene} from './decisionDrive';
 
 /** The sharpest a path turns one way and at once back the other (radians). */
@@ -24,4 +25,11 @@ it('a car whose path was planned on the line between two lanes goes to one of th
 it('the grey car on East Meadway does not swing from lane to lane (Garretts Green 3)',async()=>{
   const r=ALL_ROUTES.find(x=>x.id==='birmingham-garretts-green-3')!,{place}=await loadScene(r);
   expect(swerve(ownWays(place,actorDefs(r)).find(a=>a.id==='oncoming-car')!.path)).toBeLessThan(.3);
+},60_000);
+
+it('moved over to its lane, a car is not moved off the road (Chelmsford 1: over the roundabout\'s island for 16 m)',async()=>{
+  const r=ALL_ROUTES.find(x=>x.id==='chelmsford-1')!,{place}=await loadScene(r),way=ownWays(place,actorDefs(r)).find(a=>a.id==='britvic-car')!.path;
+  const by=way.filter(p=>Math.hypot(p.x+389,p.z-779)<12);
+  expect(by.length).toBeGreaterThan(5);
+  for(const p of by)expect(surfaceAt(place,p.x,p.z)?.kind,`${p.x.toFixed(0)}, ${p.z.toFixed(0)}`).toBe('carriageway');
 },60_000);
