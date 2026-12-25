@@ -161,6 +161,7 @@ import {Session} from './session';
 import {Access,type DriveSummary,type PaidDrive} from '../access/access';
 import {setUpTheme} from '../ui/theme';
 import {reloadWhenStale} from './staleBuild';
+import {fetchArriving} from '../assets/arriving';
 import {AdaptiveScale,settleLevel} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
@@ -434,7 +435,7 @@ export async function boot():Promise<void>{
   const followWeather=async(at:{lat:number;lon:number})=>{
     weatherAt=at;
     if(!followsWeather())return;
-    const rain=await fetch(`/api/weather?lat=${at.lat.toFixed(2)}&lon=${at.lon.toFixed(2)}`,{credentials:'omit'})
+    const rain=await fetchArriving(`/api/weather?lat=${at.lat.toFixed(2)}&lon=${at.lon.toFixed(2)}`,{credentials:'omit'})
       .then(r=>r.ok?r.json() as Promise<{rain?:boolean}>:null).then(r=>r?{rain:!!r.rain}:null).catch(()=>null);
     if(!followsWeather()||weatherAt!==at)return;
     liveWeather=!!rain;
