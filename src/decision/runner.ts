@@ -11,6 +11,7 @@ import type {Subject} from './framing';
 import {colourOf,type ColourName} from '../actors/colourNames';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {ringGiveWay} from './ringGiveWay';
+import {signalOffAt} from './signalOff';
 import type {RingLanes} from '../world/roundaboutLanes';
 import {commitFor,commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
 
@@ -356,6 +357,8 @@ export class DecisionRunner{
   private ending=false;
   private readonly at=new Map<object,number>();
 
+  /** Where the signal of the last answer goes off by itself (path metres); null with none on, or one the learner is to put off. */
+  private offAt:number|null=null;
   /** The stretch of a roundabout, or of the way in, where the car's signal is on (an index into `leaves`), -1 off one. */
   private leaving=-1;
 
@@ -455,7 +458,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -836,7 +839,7 @@ export class DecisionRunner{
     {
       const s=this.carS(),k=this.leaves.findIndex(l=>s>=l.from&&s<l.to);
       if(k>=0&&k!==this.leaving)this.scene.setSignal(this.leaves[k]!.side);
-      else if(k<0&&this.leaving>=0)this.scene.setSignal('off');
+      else if(k<0&&(this.leaving>=0||this.offAt!==null&&s>=this.offAt)){this.scene.setSignal('off');this.offAt=null}
       this.leaving=k;
     }
     // (Standing: not 2 m from where it was, creeping to and fro or not.)
@@ -925,9 +928,8 @@ export class DecisionRunner{
       }
     }
     if(this.released){
-      // Past the challenge: the signal goes off, and the next challenge (or the end of the route) is in hand.
+      // Past the challenge: the next one (or the end of the route) is in hand.
       if(s>=this.s(c.endAt)){
-        if(c.selfCancel!==false)this.scene.setSignal('off');
         if(this.only!==null||this.challenge+1>=this.route.challenges.length){
           this.ending=true;
           if(this.only===null&&this.endS()-s>ANNOUNCE_AFTER)this.scene.say(BACK_TO_CENTRE);
@@ -1475,7 +1477,7 @@ export class DecisionRunner{
     this.records.push(this.last);
     // The signal shown is the last one chosen (a wrong one stays on: it is what the other road users would see).
     const signal=[...sequence].reverse().map(a=>ACTION_SIGNAL[a]).find(Boolean);
-    if(signal)this.scene.setSignal(signal);
+    if(signal){this.scene.setSignal(signal);this.offAt=null}
     this.phase='submitted';
     return verdict;
   }
@@ -1604,11 +1606,20 @@ export class DecisionRunner{
   /** The gap kept with the decision just marked. */
   get lastGap():JudgedGap|null{return this.last?.gap??null}
 
+  /** Where the signal goes off after the challenge in hand (path metres): past its roundabout, once its turn is done, or where it is over. */
+  private signalOff():number|null{
+    const c=this.route.challenges[this.challenge]!;
+    if(c.selfCancel===false)return null;
+    const from=this.s(c.place[this.stage]!.pause.at),to=this.s(c.endAt),ring=this.rings.find(r=>r.off>from&&r.on<to);
+    const turned=c.turn?signalOffAt(s=>this.assist.pointAt(s),from,to,c.turn,/^moving off/i.test(c.title)):null;
+    return ring&&(turned===null||turned>ring.on)?ring.off+LEAVE_OFF:turned??to;
+  }
+
   /** Plays on from the last decision. */
   continue():void{
     if(this.phase!=='submitted'||!this.last)return;
     const {verdict}=this.last;
-    if(verdict.next==='done')this.released=true;
+    if(verdict.next==='done'){this.released=true;this.offAt=this.signalOff()}
     else this.stage=verdict.next;
     this.phase='drive';
     this.scene.paused(null);
