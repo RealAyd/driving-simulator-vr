@@ -410,10 +410,16 @@ export async function boot():Promise<void>{
     settleStart(l);
     return {position:{x:l.spawn.position.x,y:0,z:l.spawn.position.z},heading:degToRad(l.spawn.headingDeg)};
   };
+  /** What each place was last opened for (the scenario set driven there, or its map), and what the streets standing were built for:
+   * every set of a test centre has the same place id, and each has streets, signs and parked cars of its own. */
+  const openedFor=new Map<string,unknown>();
+  let builtFor:unknown=place.id,builds=0;
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
   function* locationStages(id:string):Generator<[number,string]>{
-    // (The place itself, not its id: every set of a test centre has the same one, and each opens with its own streets.)
-    if(place===locations.get(id))return;
+    const wanted=openedFor.get(id)??id;
+    // (The same again, as after "Try again": the streets stand.)
+    if(place.id===id&&builtFor===wanted){locations.set(id,place);return}
+    builtFor='';
     yield [3,'Clearing away the last place'];
     scenery=[];streets=null;placedAt=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
@@ -433,6 +439,7 @@ export async function boot():Promise<void>{
     vehicle.setSpawn(spawnOf(place));
     hud.setStatus(`${place.name} · ${place.fidelity} layout · ${quality.id} quality`);
     showCredit();
+    builtFor=wanted;builds++;
     yield [100,'Ready'];
   }
   const useLocation=(id:string)=>{for(const _ of locationStages(id)){/* all at once */}};
@@ -2769,6 +2776,8 @@ export async function boot():Promise<void>{
         if(!request.scene)closeRoadEnds(l);
         else l.kerbClear=kerbClear(request.scene);
         locations.set(l.id,l);
+        // (Staged for no set, as the picture tools do: always built.)
+        openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene,request.lat,request.lon])));
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
         scenarios.set(lessonScenario.id,lessonScenario);
@@ -3429,7 +3438,7 @@ export async function boot():Promise<void>{
     const centre=TEST_CENTRES.find(t=>t.name===routeCentre(route.id));
     if(centre)void followWeather({lat:centre.lat,lon:centre.lon});
     // (No label: the scene's own name, which the pack is checked against.)
-    const id=await openArea({label:'',lat:0,lon:0,scene:route.scene,testCentre:true,
+    const id=await openArea({label:'',lat:0,lon:0,scene:route.scene,testCentre:true,set:route.id,
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
     // (The start button as the Driving Practice app words it.)
     if(id&&id===place.id){
@@ -3798,6 +3807,8 @@ gap:decision.runner.judged(),gapShown,
       /** The step being asked: its choices and the model answer's next action. */
       step:decisionPanel.step,
       records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,
+    /** How many times streets have been built in this visit. */
+    builds:()=>builds,
     openScene:(id:string,label:string,stage?:{actors:unknown[]})=>/^[a-z0-9-]+$/.test(id)?openArea({label,lat:0,lon:0,scene:id,...(stage?{stage}:{})}):Promise.resolve(),
     /** Diagnostics (scenario captures): an action as the driver's controls give it, e.g. 'indicator-left'. */
     act:(action:InputAction)=>onAction(action),
