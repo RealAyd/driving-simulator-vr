@@ -45,6 +45,7 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    and what is marked, next to what the map shows there; lines starting `??` are where they do not agree. Each different
    marking is written once, in `sets.md`. Someone other than the builder reads them. `node tools/centres/word_checks.mjs
    <ids|all>` looks for what reviewers kept finding by hand (its header lists the kinds): settle every line, or say why it is right.
+   `node tools/centres/done_words.mjs` writes what a question shows once part of its direction is done (`src/decision/doneWords.ts`).
 8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the
    repository (evidence files, ROUTES.md): nothing public names them (`public/legal/credits.html` has map and DVSA
    credits only).

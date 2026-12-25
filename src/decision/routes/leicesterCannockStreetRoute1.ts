@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Barkbythorpe Road, at the edge of Humberstone Lane.'}},
   'victoria-road-east-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-19.9,538.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Thurmaston Lane. They are red.'}},
-  'wenlock-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-178.1,227.4)},when:{actor:'wenlock-car',at:p(-164.6,200.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'wenlock-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-180.2,229.3)},when:{actor:'wenlock-car',at:p(-164.6,200.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Cannock Street, at the edge of Wenlock Way.'}},
   'cannock-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-85.1,-51.6)},when:{actor:'cannock-car',at:p(-56.3,-41.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Wenlock Way, at the edge of Cannock Street.'}}
@@ -414,8 +414,8 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       quiet:[{x:-178,z:227,radius:18},{x:-165,z:200,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-167.0,241.5)},frame:{yaw:0,pitch:22},state:'On Cannock Street, Wenlock Way ahead.'},
-        line:{pause:{kind:'stop',at:p(-178.1,227.4)},when:{actor:'wenlock-car',at:p(-164.6,200.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-178.1,227.4)},when:{actor:'wenlock-car',at:p(-206.6,240.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-180.2,229.3)},when:{actor:'wenlock-car',at:p(-164.6,200.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-180.2,229.3)},when:{actor:'wenlock-car',at:p(-206.6,240.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

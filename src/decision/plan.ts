@@ -66,7 +66,7 @@ function linesOf(place:Location):LinesOf{
   if(had)return had;
   const at=new Map<string,number[]>(),put=(id:string,dir:number,along:number)=>{const k=`${id}|${dir}`;(at.get(k)??at.set(k,[]).get(k)!).push(along)};
   for(const g of place.signals)for(const s of g.stops)put(s.roadId,s.dir,s.along);
-  for(const c of place.crossings)for(const dir of [1,-1])put(c.roadId,dir,c.along-dir*(c.width/2+c.giveWayOffset));
+  for(const c of place.crossings)if(c.line!==false)for(const dir of [1,-1])put(c.roadId,dir,c.along-dir*(c.width/2+c.giveWayOffset));
   for(const m of junctionMouths(place))if(!m.edge||m.edge.length)put(m.road.id,m.dir,m.lineAlong);
   const none:number[]=[],of:LinesOf=(road,dir)=>at.get(`${road.id}|${dir}`)??none;
   lined.set(place,of);

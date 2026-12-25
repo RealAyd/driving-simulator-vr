@@ -75,9 +75,9 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
       if(across>0)most[i]=Math.min(most[i]!,across-b.radius-BOLLARD-HALF);
       else least[i]=Math.max(least[i]!,across+b.radius+BOLLARD+HALF);
     }
-    // Over a pavement, as at a corner cut short: as little to one side as has the whole car off it.
+    // Over a pavement, as at a corner cut short, or a roundabout's island: as little to one side as has the whole car off it.
     const kind=(u:number,v:number)=>surfaceAt(place,p.x+f.x*u+r.x*v,p.z+f.z*u+r.z*v)?.kind;
-    const fits=(v:number)=>kind(0,v)==='carriageway'&&[-LONG*.8,0,LONG*.8].every(u=>[-HALF,0,HALF].every(w=>kind(u,v+w)!=='pavement'));
+    const fits=(v:number)=>kind(0,v)==='carriageway'&&[-LONG*.8,0,LONG*.8].every(u=>[-HALF,0,HALF].every(w=>{const k=kind(u,v+w);return k!=='pavement'&&k!=='island'}));
     if(!fits(0)&&(kind(0,0)||roads[i]))for(let k=1;k<=OVER*10;k++){
       if(fits(k/10)){least[i]=Math.max(least[i]!,k/10+CORNER);break}
       if(fits(-k/10)){most[i]=Math.min(most[i]!,-k/10-CORNER);break}

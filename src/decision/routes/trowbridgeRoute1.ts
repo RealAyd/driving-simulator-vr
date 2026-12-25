@@ -19,7 +19,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
   briefing:'Trowbridge, County Way, Union Street and Stallard Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:300.7,z:458.74,headingDeg:300},
   through:[p(81,397),p(45,335),p(63,215),p(-62,125),p(-22,94),p(350,-35),p(440,-270),p(260,-500),p(50,-525),p(-80,-475),p(-210,-347),p(-340,-280),p(-295,-102),p(-170,60)],
-  shifts:[{from:p(-334.5,-295.0),to:p(-344.2,-271.9),left:0.5}],
+  shifts:[{from:p(76.0,-556.5),to:p(74.2,-556.0),left:-0.3},{from:p(-334.5,-295.0),to:p(-344.2,-271.9),left:0.5}],
   actors:[
     {id:'orchard-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(ORCHARD_LEFT_CAR)},
     {id:'county-way-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(COUNTY_WAY_CROSSING_PEDESTRIAN)},

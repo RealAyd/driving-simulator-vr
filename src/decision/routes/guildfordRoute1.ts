@@ -219,7 +219,7 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // the car, where the grey car goes.
       quiet:[{x:72,z:-15,radius:16},{x:105,z:2,radius:22},{x:80,z:-30,radius:12},{x:55,z:12,radius:14},{x:40,z:-36,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(30.4,-43.4)},frame:{yaw:0,pitch:20},state:'On Woodlands Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(30.4,-43.4)},frame:{yaw:0,pitch:20},state:'On Woodlands Road.'},
         centre:{pause:{kind:'stop',at:p(63.1,-20.7)},when:{actor:'oncoming-car',at:p(87.4,-5.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Old Farm Road.'},
         clear:{pause:{kind:'stop',at:p(63.1,-20.7)},when:{actor:'oncoming-car',at:p(36.8,-37.1)},frame:{yaw:40,pitch:32},
@@ -287,7 +287,7 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Old Farm Road behind it.
       quiet:[{x:-46,z:73,radius:34},{x:-5,z:55,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-31,65.6)},frame:{yaw:-15,pitch:28},state:'On Old Farm Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-31,65.6)},frame:{yaw:-15,pitch:28},state:'On Old Farm Road.'},
         stopped:{pause:{kind:'stop',at:p(-46,73.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -521,7 +521,7 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // car, where the black car goes.
       quiet:[{x:272,z:-195,radius:16},{x:305,z:-184,radius:28},{x:268,z:-175,radius:14},{x:238,z:-208,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(223.3,-212.5)},frame:{yaw:0,pitch:20},state:'On Moorfield Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(223.3,-212.5)},frame:{yaw:0,pitch:20},state:'On Moorfield Road.'},
         centre:{pause:{kind:'stop',at:p(263.6,-199.7)},when:{actor:'home-car',at:p(298.2,-187.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(263.6,-199.7)},when:{actor:'home-car',at:p(231.6,-208.8)},frame:{yaw:40,pitch:32},

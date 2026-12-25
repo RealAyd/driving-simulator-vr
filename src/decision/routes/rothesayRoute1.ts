@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BATTERY_PEDESTRIAN,CASTLE_LEFT_PEDESTRIAN,CASTLE_RIGHT_CAR,CYCLIST,LEOPOLD_RIGHT_CAR,MOUNTSTUART_LEFT_CAR,PRINCES_PEDESTRIAN} from './rothesayRoute1Paths';
+import {BATTERY_PEDESTRIAN,CASTLE_LEFT_PEDESTRIAN,CASTLE_RIGHT_PEDESTRIAN,CYCLIST,LEOPOLD_RIGHT_CAR,MOUNTSTUART_LEFT_CAR,PRINCES_PEDESTRIAN} from './rothesayRoute1Paths';
 
 /**
- * Rothesay, Battery Place and Mountstuart Road: eight challenges on a loop from the test centre: left into Castle Street with someone crossing it, a pedestrian on East Princes Street, pulling up and moving off on Battery Place, right into Leopold Road across oncoming traffic, left on to Mountstuart Road, a pedestrian on Battery Place, and right on to Castle Street. Chosen from the map and the published evidence (content/packs/rothesay/ROUTES.md). Scene rothesay-route-1
+ * Rothesay, Battery Place and Mountstuart Road: eight challenges on a loop from the test centre: left into Castle Street with someone crossing it, a pedestrian on East Princes Street, pulling up and moving off on Battery Place, right into Leopold Road across oncoming traffic, left on to Mountstuart Road, a pedestrian on Battery Place, and right into Castle Street with someone crossing it (who has priority at that corner is not known, so the question does not turn on it). Chosen from the map and the published evidence (content/packs/rothesay/ROUTES.md). Scene rothesay-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -34,8 +34,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Leopold Road.'}},
   'mountstuart-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(158.0,-432.4)},when:{actor:'mountstuart-left-car',at:p(177.1,-453.5)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of Fauldtrees Road, at the edge of Mountstuart Road.'}},
-  'castle-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-559.0,320.6)},frame:{yaw:-140,pitch:40,shift:4},
-    state:'At the end of Bishop Street, at the edge of Castle Street.'}}
+  'castle-right':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-pedestrian',at:p(-539.9,328.9)},frame:{yaw:-30,pitch:40,shift:-4},
+    state:'Waiting on Bishop Street to turn right into Castle Street.'}}
 };
 
 export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -53,7 +53,7 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leopold-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEOPOLD_RIGHT_CAR)},
     {id:'mountstuart-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(MOUNTSTUART_LEFT_CAR)},
     {id:'battery-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(BATTERY_PEDESTRIAN)},
-    {id:'castle-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(CASTLE_RIGHT_CAR)}
+    {id:'castle-right-pedestrian',name:'pedestrian',colour:'#be185d',speed:1.3,kind:'pedestrian',path:pts(CASTLE_RIGHT_PEDESTRIAN)}
   ],
   challenges:[
     {
@@ -178,7 +178,8 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-281.9,-87.2),delay:0}],
       endAt:p(-239.0,-142.5),
       selfCancel:false,
-      quiet:[{x:-239,z:-143,radius:36}],
+      // (The cyclist's whole way: a car stopped short of a smaller circle stood in front of the cyclist.)
+      quiet:[{x:-285,z:-84,radius:85},{x:-239,z:-143,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-254.1,-122.6)},frame:{yaw:-15,pitch:28},state:'On Battery Place.'},
         stopped:{pause:{kind:'stop',at:p(-239.0,-142.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -234,7 +235,7 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-281.9,-87.2),delay:0}],
       endAt:p(-217.0,-169.8),
       quietUntil:p(-192.3,-201.2),
-      quiet:[{x:-239,z:-143,radius:42}],
+      quiet:[{x:-285,z:-84,radius:85},{x:-239,z:-143,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(-239.0,-142.5)},when:{actor:'cyclist',at:p(-250.6,-125.0)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
@@ -347,7 +348,7 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(189.6,-365.3),
       starts:[{actor:'mountstuart-left-car',at:p(189.6,-365.3),delay:0}],
       endAt:p(114.8,-410.5),
-      quiet:[{x:158,z:-432,radius:18},{x:177,z:-453,radius:14}],
+      quiet:[{x:158,z:-432,radius:18},{x:138,z:-428,radius:26},{x:177,z:-453,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(169.3,-418.3)},frame:{yaw:0,pitch:22},state:'On Fauldtrees Road, Mountstuart Road ahead.'},
         line:{pause:{kind:'stop',at:p(158.0,-432.4)},when:{actor:'mountstuart-left-car',at:p(177.1,-453.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -454,17 +455,17 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'castle-right',
       turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Bishop Street, right on to Castle Street',
+      title:'Right turn, someone crossing the side road',
+      where:'The end of Bishop Street, right into Castle Street',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(-516.8,241.8),
-      starts:[{actor:'castle-right-car',at:p(-516.8,241.8),delay:0}],
+      starts:[{actor:'castle-right-pedestrian',at:p(-516.8,241.8),delay:0}],
       endAt:p(-571.3,320.2),
-      quiet:[{x:-523,z:323,radius:18},{x:-559,z:321,radius:14}],
+      quiet:[{x:-523,z:323,radius:18},{x:-540,z:329,radius:20},{x:-559,z:321,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-521.0,305.1)},frame:{yaw:0,pitch:22},state:'On Bishop Street, Castle Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-559.0,320.6)},frame:{yaw:-60,pitch:26},state:'At the end of the road.'},
-        clear:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-512.8,339.1)},frame:{yaw:-10,pitch:26},state:'Still at the end of the road.'}
+        mouth:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-pedestrian',at:p(-539.9,328.9)},frame:{yaw:-30,pitch:30},state:'Waiting to turn right into Castle Street.'},
+        clear:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-pedestrian',at:p(-541.6,334.2)},frame:{yaw:-30,pitch:30},state:'Still waiting to turn right.'}
       },
       stages:[
         {
@@ -478,40 +479,37 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
+          next:{then:'mouth'},
           explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Castle Street from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Castle Street from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing Castle Street, in your way. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Castle Street from the right was close.'
+          explain:'Wait: the pedestrian was crossing Castle Street, and they have priority.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Castle Street',
+              message:'Before you turn, look into Castle Street again: someone else may be about to cross, and a car may be coming.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and Castle Street was clear: this was the time to go.'}}
+              message:'Look left too before you go: Mount Pleasant Road joins here, and you turn across the end of it.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and Castle Street was clear: this was the time to turn.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by.'
+          explain:'Look right and left again, then go: the pedestrian was across and nothing was coming.'
         }
       ]
     }

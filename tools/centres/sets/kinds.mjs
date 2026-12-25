@@ -1,0 +1,49 @@
+// The kinds of scenario a set is made of, and the words of each: the marking is always one that is in the app already
+// (`like`), with the names changed, and the examiner's sentence one that is recorded.
+
+/** What a scenario is counted as when a set's mix is chosen (`family`), and how much a set wants one (`worth`). */
+export const KINDS={
+  'emerge-left':{family:'emerge-left',worth:3.4},'emerge-left-cyclist':{family:'emerge-left',worth:3.4},
+  'emerge-right':{family:'emerge-right',worth:3.8},'emerge-right-left':{family:'emerge-right',worth:4},'emerge-right-cyclist':{family:'emerge-right',worth:3.6},
+  right:{family:'right',worth:4.6},'right-cyclist':{family:'right',worth:4.4},'right-walker':{family:'side-walker',worth:4},
+  'left-walker':{family:'side-walker',worth:4.2},
+  'lights-left':{family:'lights',worth:5},'lights-right':{family:'lights',worth:5},'lights-ahead':{family:'lights',worth:4.4},'lights-oncoming':{family:'lights',worth:5.2},
+  mini:{family:'mini',worth:5},ring:{family:'ring',worth:5},
+  zebra:{family:'zebra',worth:4.6},crossing:{family:'crossing',worth:4.4},
+  walker:{family:'walker',worth:2.6},meeting:{family:'meeting',worth:3.4},pull:{family:'pull',worth:6},
+};
+
+const LIKE={
+  'emerge-left':'islay-island-1/main-left','emerge-right':'brentwood-3/crescent-emerge','emerge-right-left':'hendon-london-1/church-end-emerge',
+  right:'islay-island-1/hawthorn-right','right-cyclist':'bradford-thornbury-1/rushton-right','right-walker':'northampton-2/merthyr-turn','left-walker':'barnsley-1/intake-left',
+  'lights-left':'ashford-london-middlesex-1/stanwell-lights','lights-right':'pitlochry-1/moulin-lights','lights-ahead':'nottingham-chilwell-1/barton-lane-lights','lights-oncoming':'sidcup-london-1/foots-cray-lights',
+  'mini-left':'ashford-london-middlesex-1/fordbridge-mini','mini-ahead':'pitlochry-1/st-colm-mini','mini-first':'cookstown-1/westland-mini','mini-right':'nelson-1/lomeshaye-mini',
+  'ring-left':'ashford-london-middlesex-1/clockhouse-roundabout','ring-ahead':'leeds-colton-mill-1/stile-hill-roundabout','ring-first':'ballymena-1/ballykeel-roundabout','ring-right':'medway-ambley-road-1/sovereign-roundabout',
+  zebra:'ashford-london-middlesex-1/fordbridge-zebra',crossing:'isle-of-skye-broadford-1/main-crossing',walker:'ballachulish-1/loanfern-pedestrian',meeting:'brentwood-1/queens-road-meeting',
+  'pull-up':'isleworth-fleming-way-1/whitton-pull-up','pull-up-past':'ballachulish-1/laroch-pull-up','move-off':'enfield-innova-1/totteridge-move-off',
+};
+/** The marking of a kind, its names changed: `who` the road user, `road` the one it comes along, `to` the one turned into. */
+export function marking(kind,{who='',road='',to='',opposite='',ordinal='',towards=null}={}){
+  const them={'to see it coming':'to see them coming','until it has gone by':'until they have gone by'};
+  const names={
+    'emerge-left':{'white car':who,'Main Street':road,...(who==='cyclist'?{'to see it coming':them['to see it coming']}:{})},
+    'emerge-right':{'white car':who,'Crescent Road':road,...(who==='cyclist'?{'to see it coming':them['to see it coming']}:{})},
+    'emerge-right-left':{'The Burroughs and Church Road were clear':`${road} was clear`,'The Burroughs and Church Road':road,'close, going on down The Burroughs in the lane':'close, in the lane','The Burroughs':road,'Church Road':road,'blue van':who,'for the van':`for the ${who}`},
+    right:{'blue car':who,'Hawthorn Lane':to},
+    'right-cyclist':{'Leeds Road':road,'Lower Rushton Road':to},
+    'right-walker':{'Merthyr Road':to,'Dallington Road':road},
+    'left-walker':{'Intake Lane':to},
+    'lights-oncoming':{'grey car':who,'down Sidcup Hill':`along ${opposite}`,'Rectory Lane':to},
+    'mini-left':{'blue car':who},'mini-ahead':{'white car':who},'mini-first':{'white car':who},'mini-right':{'grey car':who},
+    'ring-left':{'white car':who},'ring-ahead':{'white car':who},'ring-first':{'grey car':who},'ring-right':{'red car':who,...(ordinal==='third'?{}:{'the third exit':`the ${ordinal} exit`})},
+    meeting:{'black car':who},
+  }[kind]??{};
+  // (No road on the right: they come from ahead, and turn right in front of the car.)
+  if(towards){const them=Object.keys(names)[0];Object.assign(names,{[`${them} was coming round the ${towards} from your right, close`]:`${who} was coming towards you and turning right at the ${towards}, across your way`,[`${them} coming round from your right was close`]:`${who} coming towards you was turning right, across your way`})}
+  const changed=Object.fromEntries(Object.entries(names).filter(([a,b])=>a!==b));
+  return {like:LIKE[kind],...(Object.keys(changed).length?{names:changed}:{})};
+}
+
+export const ORDINAL=['','first','second','third','fourth','fifth','sixth'];
+export const CARS=[['white car','#e5e7eb'],['grey car','#9ca3af'],['blue car','#1e3a8a'],['red car','#b91c1c'],['black car','#1f2328'],['silver car','#cbd5e1']];
+export const PEOPLE=['#b45309','#7c3aed','#0e7490','#be123c'];

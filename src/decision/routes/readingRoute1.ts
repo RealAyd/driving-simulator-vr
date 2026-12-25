@@ -75,7 +75,7 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-155.8,-14),
       quiet:[{x:-144,z:18,radius:26},{x:-140,z:55,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-138.9,63.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Basingstoke Road at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(-138.9,63.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Basingstoke Road.'},
         line:{pause:{kind:'stop',at:p(-143.1,23.8)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-144.5,15.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-143.1,23.8)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-139,13.3)},frame:{yaw:0,pitch:30},
@@ -141,7 +141,7 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Second Avenue ahead, where the grey car comes from, and the arm to the test centre.
       quiet:[{x:-204,z:-271,radius:14},{x:-210,z:-305,radius:22},{x:-185,z:-274,radius:14},{x:-205,z:-245,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-204.5,-252.2)},frame:{yaw:0,pitch:20},state:'On Basingstoke Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-204.5,-252.2)},frame:{yaw:0,pitch:20},state:'On Basingstoke Road.'},
         centre:{pause:{kind:'stop',at:p(-205.2,-264.2)},when:{actor:'oncoming-car',at:p(-209.1,-303.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Hartland Road.'},
         clear:{pause:{kind:'stop',at:p(-205.2,-264.2)},when:{actor:'oncoming-car',at:p(-201.3,-239.8)},frame:{yaw:40,pitch:32},
@@ -464,7 +464,7 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and First Avenue behind it.
       quiet:[{x:31,z:441,radius:34},{x:39,z:449,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(53.3,461.3)},frame:{yaw:-15,pitch:28},state:'On Whitley Wood Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(53.3,461.3)},frame:{yaw:-15,pitch:28},state:'On Whitley Wood Lane.'},
         stopped:{pause:{kind:'stop',at:p(30.6,441.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

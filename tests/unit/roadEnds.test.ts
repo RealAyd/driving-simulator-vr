@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Vec2} from '../../src/contracts';
-import {closeRoadEnds,closedEnds,edgeStrips,openRoadEnds,roadEndAhead,ROAD_END_ID} from '../../src/world/roadEnds';
+import {closeRoadEnds,closedEnds,edgeStrips,openRoadEnds,openRoadsOut,roadEndAhead,ROAD_END_ID} from '../../src/world/roadEnds';
 import {RoadGround} from '../../src/world/roadGround';
 import {surfaceAt} from '../../src/world/roadGeometry';
 
@@ -28,6 +28,16 @@ describe('a street that ends',()=>{
     // Nothing of it on the road or the pavement, and straight on is stopped.
     for(const s of strips)for(const p of [s.a,s.b])expect(surfaceAt(l,p.x,p.z)).toBeNull();
     expect(l.blocks.some(b=>b.id.startsWith(ROAD_END_ID)&&Math.abs(b.position.x)<1.6&&b.position.z>65)).toBe(true);
+  });
+  it('has no hedge across it where it leaves the map, in a scene a route is driven in',()=>{
+    const l=place({blocks:[{id:'edge-barrier-0',kind:'wall',position:{x:199,z:0},headingDeg:90,size:{width:12,depth:.5,height:1.1}},{id:'edge-barrier-hedge-0',kind:'hedge',position:{x:201,z:60},headingDeg:0,size:{width:.6,depth:80,height:1.6}}]});
+    closeRoadEnds(l);openRoadsOut(l);
+    const ends=l.blocks.filter(b=>Math.hypot(b.position.x-200,b.position.z)<10);
+    expect(ends).toEqual([]);
+    expect(edgeStrips(l).filter(s=>Math.hypot((s.a.x+s.b.x)/2-200,(s.a.z+s.b.z)/2)<10)).toEqual([]);
+    // (The cul-de-sac is closed all the same, and the hedge along the map's edge stays.)
+    expect(at(l)).toHaveLength(1);
+    expect(l.blocks.some(b=>b.id==='edge-barrier-hedge-0')).toBe(true);
   });
   it('is left open where a route goes on past it, or a yard or a car park does',()=>{
     const l=place();closeRoadEnds(l,[[{x:0,z:30},{x:0,z:80}]]);expect(at(l)).toEqual([]);

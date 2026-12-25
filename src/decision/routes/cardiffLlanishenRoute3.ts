@@ -394,7 +394,7 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       // off the one-way stretch (in traffic a car waiting there to go the other way met it).
       quiet:[{x:423.3,z:-146.1,radius:16},{x:450.3,z:-148,radius:16},{x:521,z:-160,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(452.3,-148.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(452.3,-148.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(432.5,-145.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(423.6,-143.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(432.5,-145.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(422.6,-151.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -460,7 +460,7 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       // The mouth of Parc Tŷ Glas, and Tŷ Glas Avenue at it.
       quiet:[{x:-61,z:-84,radius:16},{x:-35,z:-90,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-28.2,-87.8)},frame:{yaw:0,pitch:22},state:'On Tŷ Glas Avenue at 30 mph, Parc Tŷ Glas ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(-28.2,-87.8)},frame:{yaw:0,pitch:22},state:'On Tŷ Glas Avenue, Parc Tŷ Glas ahead on the left.'},
         line:{pause:{kind:'stop',at:p(-54.1,-86.1)},when:{actor:'parc-pedestrian',at:p(-58.8,-78)},panel:'right',frame:{yaw:-20,pitch:34,shift:-3},state:'Slowed to turn into Parc Tŷ Glas.'},
         clear:{pause:{kind:'stop',at:p(-54.1,-86.1)},when:{actor:'parc-pedestrian',at:p(-66.5,-78)},panel:'right',frame:{yaw:-30,pitch:34,shift:-3},state:'Still waiting to turn in.'}
       },

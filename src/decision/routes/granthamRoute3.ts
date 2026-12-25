@@ -35,14 +35,14 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   'kfc-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-712.3,507.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'On Springfield Road at 30 mph, the Harlaxton Road lights ahead. They are red.'}},
+    state:'On Springfield Road, the Harlaxton Road lights ahead. They are red.'}},
   // (At the line: the houses on the corners hide the road to the right until there.)
   'dysart-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1900.2,-410.1)},when:{actor:'dysart-car',at:p(-1872.9,-415.9)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Trent Road.'}},
   'barrowby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1541.9,-1229.6)},when:{actor:'ring-car',at:p(-1529.2,-1239.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Barrowby Road roundabout.'}},
   'barrowby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1256.4,-1210.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-1166.4,-1205.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Barrowby Road at 30 mph. The crossing\'s lights are red.'}},
+    state:'On Barrowby Road. The crossing\'s lights are red.'}},
   'asda-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-470.1,-1055.1)},when:{actor:'asda-car',at:p(-463.2,-1033.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Asda roundabout.'}},
   'belton-lane-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(26.9,-1404.4)},when:{actor:'oncoming-car',at:p(32.1,-1436.1)},frame:{yaw:0,pitch:40,shift:-4},
@@ -92,7 +92,7 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Harlaxton Road to the right and left, and Trent Road ahead.
       quiet:[{x:-790,z:505,radius:22},{x:-835,z:474,radius:16},{x:-770,z:470,radius:16},{x:-812,z:540,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-712.3,507.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Harlaxton Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-712.3,507.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Harlaxton Road lights.'},
         line:{pause:{kind:'stop',at:p(-767,520.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-767,520.1)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -158,7 +158,7 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Gate just along it.
       quiet:[{x:-1900,z:-418,radius:14},{x:-1870,z:-418,radius:16},{x:-1932,z:-418,radius:14},{x:-1852,z:-440,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1898.9,-381.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Trent Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1898.9,-381.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Trent Road.'},
         line:{pause:{kind:'stop',at:p(-1900.2,-410.1)},when:{actor:'dysart-car',at:p(-1872.9,-415.9)},frame:{yaw:-80,pitch:26},state:'At the end of Trent Road.'},
         clear:{pause:{kind:'stop',at:p(-1900.2,-410.1)},when:{actor:'dysart-car',at:p(-1935.9,-415.9)},frame:{yaw:-40,pitch:26},state:'Still at the end of Trent Road.'}
       },
@@ -222,7 +222,7 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Barrowby Gate behind it.
       quiet:[{x:-1805,z:-828,radius:34},{x:-1855,z:-772,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1830.2,-797.5)},frame:{yaw:-15,pitch:28},state:'On Barrowby Gate at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1830.2,-797.5)},frame:{yaw:-15,pitch:28},state:'On Barrowby Gate.'},
         stopped:{pause:{kind:'stop',at:p(-1804.6,-828.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -396,7 +396,7 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, Barrowby Road before it and beyond.
       quiet:[{x:-1167,z:-1201,radius:24},{x:-1195,z:-1205,radius:14},{x:-1140,z:-1199,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1256.4,-1210.3)},lights:'red',frame:{yaw:0,pitch:24},state:'On Barrowby Road at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-1256.4,-1210.3)},lights:'red',frame:{yaw:0,pitch:24},state:'On Barrowby Road, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-1175.6,-1203.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-1166.4,-1205.9)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-1175.6,-1203.4)},when:{actor:'crossing-pedestrian',at:p(-1167.2,-1196)},frame:{yaw:0,pitch:30},

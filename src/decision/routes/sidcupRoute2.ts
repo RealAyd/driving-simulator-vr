@@ -154,7 +154,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Cray Road, where the car goes.
       quiet:[{x:12,z:-610,radius:30},{x:-10,z:-585,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(58.2,-578.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(58.2,-578.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(25,-605.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(25,-605.6)},lights:'red',frame:{yaw:-30,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -289,7 +289,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing and the approach to it.
       quiet:[{x:-366,z:146,radius:20},{x:-364,z:120,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-364.4,123.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-364.4,123.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-365.9,139.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-367.6,148.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-365.9,139.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-362.6,147.7)},frame:{yaw:0,pitch:30},
@@ -543,7 +543,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The way in, Maidstone Road ahead, where the oncoming grey car comes from, and the junction.
       quiet:[{x:292,z:-445,radius:20},{x:258,z:-465,radius:26},{x:222,z:-483,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(314.6,-419.6)},frame:{yaw:0,pitch:20},state:'On Maidstone Road at 30 mph, the test centre\'s way in ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(314.6,-419.6)},frame:{yaw:0,pitch:20},state:'On Maidstone Road, the test centre\'s way in ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(289.6,-444.2)},when:{actor:'oncoming-car',at:p(250.2,-469.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(289.6,-444.2)},when:{actor:'oncoming-car',at:p(317.1,-422.1)},frame:{yaw:-30,pitch:32},

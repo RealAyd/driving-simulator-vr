@@ -2,6 +2,7 @@ import {Color3,CreateBox,CreateCylinder,CreateDisc,StandardMaterial,TransformNod
 import {groundAt,rotationYFromHeading} from '../engine/babylonAdapter';
 import {roadHalfWidth} from './roadGeometry';
 import {dividerOf} from './roadLanes';
+import {LAMP_OUT,signalHoods} from './signalHood';
 import type {Aspect,LiveStop} from './trafficSignals';
 
 /** Where the poles stand: a primary on each stop line's nearside; a secondary across the junction, on the opposing
@@ -59,7 +60,7 @@ export function planSignalPoles(stops:readonly LiveStop[],onRoad:(x:number,z:num
 /**
  * Traffic lights drawn for running signals (trafficSignals.ts): a pole on the nearside of each stop line with a
  * three-aspect head facing the traffic, its lamps lit by the current state, and a white stop line across the lane
- * where the map gives one (crossings draw their own). Project-owned geometry; the lamps glow (emissive).
+ * for each way in (signalLines.ts). Project-owned geometry; the lamps glow (emissive).
  */
 export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(x:number,z:number)=>boolean):{update():void;poles:Array<{id:string;x:number;z:number}>;dispose():void}{
   const root=new TransformNode('signal-lights',scene);
@@ -72,6 +73,7 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
   };
   const housing=mat('signal-light-housing',new Color3(.07,.07,.07),false);
   const white=mat('stop-line',new Color3(.92,.92,.9),false);
+  const hoods=signalHoods(scene,housing,root);
   const lamps={
     red:{on:mat('lamp-red-on',new Color3(1,.12,.08),true),off:mat('lamp-red-off',new Color3(.2,.05,.05),false)},
     amber:{on:mat('lamp-amber-on',new Color3(1,.6,.05),true),off:mat('lamp-amber-off',new Color3(.2,.14,.03),false)},
@@ -87,7 +89,8 @@ export function buildSignalLights(scene:Scene,stops:readonly LiveStop[],onRoad:(
     const lenses={} as Record<'red'|'amber'|'green',Mesh>;
     (['red','amber','green'] as const).forEach((aspect,i)=>{
       const lens=CreateDisc(`${name}-${aspect}`,{radius:.11,tessellation:16,sideOrientation:2},scene);
-      lens.position.set(0,2.85-i*.3,z-.125);
+      lens.position.set(0,2.85-i*.3,z-LAMP_OUT);
+      hoods.add(`${name}-hood-${aspect}`,parent,2.85-i*.3,z);
       lens.material=lamps[aspect].off;
       lens.parent=parent;
       lenses[aspect]=lens;

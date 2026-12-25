@@ -16,12 +16,13 @@ import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
 import {ALL_ROUTES} from '../../src/decision/routes';
+import {oneStopLine} from '../../src/world/signalLines';
 import {withStops} from '../../src/decision/stopLines';
 import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import type {DecisionRoute} from '../../src/decision/route';
 import {actorDefs} from '../../src/decision/actors';
 import {Traffic} from '../../src/actors/traffic';
-import {closeRoadEnds} from '../../src/world/roadEnds';
+import {closeRoadEnds,openRoadsOut} from '../../src/world/roadEnds';
 import {rightBuildings,type Landmarks} from '../../src/world/rightBuildings';
 import landmarks from '../../content/landmarks.json';
 import {giveLanes} from '../../src/world/roadLanes';
@@ -35,18 +36,25 @@ const DT=1/60;
 
 /** A route's scene as the app has it: its roads (roundabouts prepared), the cars parked at its kerbs and those the
  * route parks. */
-export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true){
+export function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true):ReturnType<typeof laidOut>{
+  // (The last one kept: a route's checks each ask for the same scene, and a large one takes seconds to lay out.)
+  const key=JSON.stringify([route.scene,route.parked??[],clear&&kerbClear(route.scene)]);
+  if(kept?.key!==key){const scene=laidOut(route,clear);kept={key,scene};scene.catch(()=>{kept=null})}
+  return kept!.scene;
+}
+let kept:{key:string;scene:ReturnType<typeof laidOut>}|null=null;
+async function laidOut(route:DecisionRoute,clear:boolean){
   // (The app's own cars (main.ts): how long each is decides where the parked ones stand.)
   useVehicleSet('traffic');
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   rightBuildings(place,landmarks as unknown as Landmarks);giveLanes(place,roadLanes);
   place.blocks.push(...routeBlocks(route));
-  prepareRoundabouts(place);centralReservations(place);
+  prepareRoundabouts(place);centralReservations(place);oneStopLine(place);
   if(clear)place.kerbClear=kerbClear(route.scene);
   // (Where the route's people walk is kept clear, and people gather round its scenarios: as the app does.)
   const round=gatherRound(ALL_ROUTES.filter(r=>r.scene===route.scene));if(round)place.gather=round;
-  closeRoadEnds(place,waysOf(ALL_ROUTES.filter(r=>r.scene===route.scene)));
+  closeRoadEnds(place,waysOf(ALL_ROUTES.filter(r=>r.scene===route.scene)));openRoadsOut(place);
   // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)
   settleSpawn(place);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
@@ -84,7 +92,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   let runner!:DecisionRunner;
   const busStops=place.furniture.filter(f=>f.kind==='bus-stop').map(f=>f.position);
   const background=traffic>0?new Traffic(place,{count:traffic,buses:2,cycles:2,busStops,parked:[...kerb,...routeParking(route)],learner:()=>({pose:learner().pose,speed:car.speed}),signals:()=>lights.stops,...(seed===undefined?{}:{seed}),
-    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),
+    keepClear:()=>runner?.keepClear()??[],ways:()=>runner?.waysAhead()??[],learnerWay:()=>runner?.way()??null,oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),
     others:()=>[...actors.values()].filter(a=>a.present).map(a=>({id:a.id,pose:a.pose,speed:a.started?a.speed:0,halfLength:a.size.halfLength,halfWidth:a.size.halfWidth,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>a.def.body==='pedestrian'||!a.started?[]:a.pathAhead(Math.max(10,a.speed*5))}))}):null;
@@ -114,6 +122,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     actor:id=>actors.get(id),
     traffic:()=>{const why=new Map((background?.reasons()??[]).map(r=>[r.id,r.why])),by=background?.goingBy();return others().map(c=>({id:c.id,goingBy:!!by?.has(c.id),x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,halfWidth:c.halfWidth,halfLength:c.halfLength,why:why.get(c.id)??''}))},
     junctions:()=>junctions,
+    narrowStop:()=>background?.learnerStop()??null,
     waveOn:id=>background?.waveOn(id),
     retire:id=>{background?.retire(id);retired.push(id)},
     signals:()=>lights.stops,
@@ -180,14 +189,16 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     // Background traffic: how close it comes to the learner's car and to the route's own road users (boxes).
     const me={x:car.position.x,z:car.position.z,heading:car.heading,halfWidth:.9,halfLength:2.15};
     for(const c of others()){
+      // (No nearer than this, whichever way they face: most are streets away, and measured no further.)
+      const reach=(q:{x:number;z:number},w:number,l:number)=>Math.hypot(q.x-c.pose.position.x,q.z-c.pose.position.z)-Math.hypot(w,l)-Math.hypot(c.halfWidth,c.halfLength);
       const box={x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength};
-      const g=gapBetween(me,box);
+      const far=reach(me,me.halfWidth,me.halfLength),g=far>1&&far>closestTraffic?far:gapBetween(me,box);
       // (A bus, its rigid length swinging wide round a mini-roundabout past the car waiting there, may come within a
       // hand's width: counted as 0.2 m further off, so measured against a tenth of a metre rather than three.)
       const counted=c.kind==='bus'?g+.2:g;
       if(counted<closestTraffic){closestTraffic=counted;closestTrafficWho=`${c.kind} ${c.id} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) heading ${Math.round(c.pose.heading*180/Math.PI)} ${c.speed.toFixed(1)} m/s (${background!.reasons().find(x=>x.id===c.id)?.why}); the car (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) heading ${Math.round(car.heading*180/Math.PI)} ${car.speed.toFixed(1)} m/s`}
       if(g<1)met++;
-      for(const a of actors.values())if(a.present&&gapBetween({x:a.pose.position.x,z:a.pose.position.z,heading:a.pose.heading,...a.size},box)<.05){
+      for(const a of actors.values())if(a.present&&reach(a.pose.position,a.size.halfWidth,a.size.halfLength)<.05&&gapBetween({x:a.pose.position.x,z:a.pose.position.z,heading:a.pose.heading,...a.size},box)<.05){
         met++;if(metWho.length<3)metWho.push(`${c.kind} ${c.id} heading ${Math.round(c.pose.heading*180/Math.PI)} (${background!.reasons().find(x=>x.id===c.id)?.why}) and ${a.id} at ${t.toFixed(1)} s (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) and (${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)})`)}
     }
     // Through a red light: the car's front crossing a stop line facing it.

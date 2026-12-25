@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'curfew-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-120.3,-144.3)},when:{actor:'curfew-car',at:p(-100.9,-162)},frame:{yaw:-50,pitch:36,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'heriot-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(103.8,-266.5)},lights:'red',when:{actor:'heriot-pedestrian',at:p(124.84,-287.79)},panel:'right',frame:{yaw:0,pitch:48,shift:4},
-    state:'On Heriot Road at 30 mph. The crossing\'s lights are red.'}},
+    state:'On Heriot Road. The crossing\'s lights are red.'}},
   // (Where the car waits to turn: the oncoming car, not the map, sets when it gets there.)
   'pound-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(438.7,-298)},when:{actor:'pound-car',at:p(460.2,-296.8)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'Waiting at the end of London Street to turn right into Pound Road.'}},
@@ -159,7 +159,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // west, where it goes, and the exit on to Pyrcroft Road east.
       quiet:[{x:-366,z:-115,radius:12},{x:-352,z:-113,radius:12},{x:-332,z:-103,radius:16},{x:-375,z:-132,radius:12},{x:-356,z:-126,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-365.9,-95.8)},frame:{yaw:0,pitch:22},state:'Approaching the Pyrcroft Road roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-365.9,-95.8)},frame:{yaw:0,pitch:22},state:'Approaching the Pyrcroft Road roundabout.'},
         line:{pause:{kind:'stop',at:p(-365.9,-110.8)},when:{actor:'ring-car',at:p(-346.9,-112)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-365.9,-110.8)},when:{actor:'ring-car',at:p(-376.5,-134.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -225,7 +225,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // left, where it goes.
       quiet:[{x:-115,z:-153,radius:14},{x:-95,z:-167,radius:16},{x:-140,z:-164,radius:14},{x:-123,z:-133,radius:10}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-129.6,-122.9)},frame:{yaw:0,pitch:22},state:'On Guildford Street at 20 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(-129.6,-122.9)},frame:{yaw:0,pitch:22},state:'On Guildford Street, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-120.3,-144.3)},when:{actor:'curfew-car',at:p(-100.9,-162)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-120.3,-144.3)},when:{actor:'curfew-car',at:p(-137.2,-163.5)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
       },
@@ -300,7 +300,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:465,z:-302,radius:16},{x:490,z:-328,radius:18},{x:515,z:-356,radius:18},{x:545,z:-377,radius:16},{x:578,z:-383,radius:18},
         {x:478,z:-358,radius:12},{x:455,z:-375,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(103.8,-266.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Heriot Road at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(103.8,-266.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Heriot Road, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(121.1,-284.3)},lights:'red',when:{actor:'heriot-pedestrian',at:p(124.84,-287.79)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(121.1,-284.3)},when:{actor:'heriot-pedestrian',at:p(127.97,-281.98)},frame:{yaw:0,pitch:30},
@@ -370,7 +370,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:443,z:-292,radius:14},{x:465,z:-302,radius:16},{x:490,z:-328,radius:18},{x:515,z:-356,radius:18},{x:545,z:-377,radius:16},
         {x:478,z:-358,radius:12},{x:455,z:-375,radius:14},{x:437,z:-273,radius:12},{x:420,z:-301,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(414.8,-307)},frame:{yaw:0,pitch:20},state:'On London Street at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(414.8,-307)},frame:{yaw:0,pitch:20},state:'On London Street.'},
         centre:{pause:{kind:'stop',at:p(438.7,-298)},when:{actor:'pound-car',at:p(460.2,-296.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Pound Road.'},
         clear:{pause:{kind:'stop',at:p(438.7,-298)},when:{actor:'pound-car',at:p(421,-301)},frame:{yaw:40,pitch:32},
@@ -438,7 +438,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Free Prae Road behind it, back to the Stepgates crossroads.
       quiet:[{x:375,z:-22,radius:34},{x:386,z:-62,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(381.4,-49.7)},frame:{yaw:-15,pitch:28},state:'On Free Prae Road at 30 mph, past Stepgates.'},
+        approach:{pause:{kind:'moving',at:p(381.4,-49.7)},frame:{yaw:-15,pitch:28},state:'On Free Prae Road, past Stepgates.'},
         stopped:{pause:{kind:'stop',at:p(374.8,-21.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -556,7 +556,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // roundabout, where it goes.
       quiet:[{x:-388,z:173,radius:14},{x:-387,z:140,radius:24},{x:-406,z:189,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-356.3,166.4)},frame:{yaw:0,pitch:22},state:'On the Guildford Road slip at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-356.3,166.4)},frame:{yaw:0,pitch:22},state:'On the Guildford Road slip.'},
         line:{pause:{kind:'stop',at:p(-381,173.9)},when:{actor:'spur-car',at:p(-387.7,163.5)},frame:{yaw:-70,pitch:26},state:'At the end of the slip.'},
         clear:{pause:{kind:'stop',at:p(-381,173.9)},when:{actor:'spur-car',at:p(-412.6,194.7)},frame:{yaw:-30,pitch:26},state:'Still at the end of the slip.'}
       },

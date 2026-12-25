@@ -61,7 +61,8 @@ export const commitQuestion=(c:Commit)=>{
 const SIDE={left:'Left',right:'Right'} as const;
 
 /** Why this lane and signal are right, in one line. */
-export function commitReason(c:Commit):string{
+export const commitReason=(c:Commit):string=>{const said=reason(c);return said[0]!.toUpperCase()+said.slice(1)};
+function reason(c:Commit):string{
   const a=rightAnswer(c);
   const lane=a.lane?`${SIDE[a.lane]} lane, `:'';
   if(c.kind==='roundabout'){

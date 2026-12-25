@@ -150,7 +150,7 @@ export const ABERDEEN_NORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing and the approach to it.
       quiet:[{x:384,z:-41,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(368.2,7.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Ellon Road at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(368.2,7.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Ellon Road.'},
         line:{pause:{kind:'stop',at:p(379.8,-32.7)},lights:'red',when:{actor:'ellon-pedestrian',at:p(384,-40.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(379.8,-32.7)},lights:'red',when:{actor:'ellon-pedestrian',at:p(391.5,-39.7)},frame:{yaw:0,pitch:30},
@@ -287,7 +287,7 @@ export const ABERDEEN_NORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // The pull-up, Gordon Place behind and Cardens Knowe ahead.
       quiet:[{x:-395,z:61,radius:34},{x:-414,z:-46,radius:22},{x:-390,z:105,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-400.5,29.2)},frame:{yaw:-15,pitch:28},state:'On Scotstown Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-400.5,29.2)},frame:{yaw:-15,pitch:28},state:'On Scotstown Road.'},
         stopped:{pause:{kind:'stop',at:p(-394.8,61.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -397,7 +397,7 @@ export const ABERDEEN_NORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing and the approach to it.
       quiet:[{x:-207,z:437,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-234.2,400.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Scotstown Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-234.2,400.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Scotstown Road.'},
         line:{pause:{kind:'stop',at:p(-213.4,429.1)},lights:'red',when:{actor:'scotstown-pedestrian',at:p(-205.2,436)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-213.4,429.1)},lights:'red',when:{actor:'scotstown-pedestrian',at:p(-212.5,441.4)},frame:{yaw:0,pitch:30},
@@ -526,7 +526,7 @@ export const ABERDEEN_NORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // The end of Cloverhill Road, and Broadfold Road up to it.
       quiet:[{x:82,z:9,radius:16},{x:104,z:15,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(117.7,20.8)},frame:{yaw:0,pitch:22},state:'On Broadfold Road at 30 mph, Cloverhill Road ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(117.7,20.8)},frame:{yaw:0,pitch:22},state:'On Broadfold Road, Cloverhill Road ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(94.6,12.1)},when:{actor:'mouth-pedestrian',at:p(80.9,9.4)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Cloverhill Road.'},
         clear:{pause:{kind:'stop',at:p(94.6,12.1)},when:{actor:'mouth-pedestrian',at:p(72.6,5.8)},frame:{yaw:10,pitch:30},

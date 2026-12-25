@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'glebe-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(449.1,78.4)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:40,shift:4},
     state:'At the give way line of the Glebe Way roundabout.'}},
   'addington-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(227.9,340.6)},lights:'red',when:{actor:'addington-pedestrian',at:p(200.5,369.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Addington Road at 30 mph. The crossing\'s lights are red.'}},
+    state:'On Addington Road. The crossing\'s lights are red.'}},
   // (Where the car waits to turn: the oncoming car, not the map, sets when it gets there.)
   'stambourne-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-141,234)},when:{actor:'oncoming-car',at:p(-170.8,241.6)},frame:{yaw:0,pitch:40,shift:-3},
     state:'Waiting on Wood Lodge Lane to turn right into Stambourne Way.'}},
@@ -158,7 +158,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The pull-up, and Glebe Way behind it, with the mouth of Silver Lane.
       quiet:[{x:133,z:-142,radius:34},{x:100,z:-164,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(103.9,-161.5)},frame:{yaw:-15,pitch:28},state:'On Glebe Way at 30 mph, past Silver Lane.'},
+        approach:{pause:{kind:'moving',at:p(103.9,-161.5)},frame:{yaw:-15,pitch:28},state:'On Glebe Way, past Silver Lane.'},
         stopped:{pause:{kind:'stop',at:p(133.1,-142.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -273,7 +273,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:463,z:97,radius:24},{x:438,z:126,radius:18},{x:488,z:64,radius:16},{x:432,z:66,radius:14},
         {x:198,z:367,radius:22},{x:182,z:360,radius:14},{x:178,z:390,radius:18},{x:162,z:404,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(423.3,61)},frame:{yaw:0,pitch:22},state:'Approaching the Glebe Way roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(423.3,61)},frame:{yaw:0,pitch:22},state:'Approaching the Glebe Way roundabout.'},
         line:{pause:{kind:'stop',at:p(449.1,78.4)},when:{actor:'ring-car',at:p(446.7,95.8)},frame:{yaw:60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(449.1,78.4)},when:{actor:'ring-car',at:p(477.4,76.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -342,7 +342,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // the car.)
       quiet:[{x:199,z:367,radius:8},{x:214,z:352,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(227.9,340.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Addington Road at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(227.9,340.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Addington Road, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(203.8,364.3)},lights:'red',when:{actor:'addington-pedestrian',at:p(200.5,369.4)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(203.8,364.3)},when:{actor:'addington-pedestrian',at:p(196.6,365.5)},frame:{yaw:0,pitch:30},
@@ -410,7 +410,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // The fork, Wood Lodge Lane ahead, where the oncoming blue car comes from, and the mouth of Stambourne Way.
       quiet:[{x:-147,z:234,radius:16},{x:-185,z:248,radius:28},{x:-168,z:227,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-116.4,225.5)},frame:{yaw:0,pitch:20},state:'On Wood Lodge Lane at 20 mph, Stambourne Way ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-116.4,225.5)},frame:{yaw:0,pitch:20},state:'On Wood Lodge Lane, Stambourne Way ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-141,234)},when:{actor:'oncoming-car',at:p(-170.8,241.6)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Stambourne Way.'},
         clear:{pause:{kind:'stop',at:p(-141,234)},when:{actor:'oncoming-car',at:p(-128.4,226.5)},frame:{yaw:-30,pitch:32},
@@ -483,7 +483,7 @@ export const WEST_WICKHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // then the Wickham Crescent junction.
       quiet:[{x:-301,z:-59,radius:16},{x:-268,z:-33,radius:26},{x:-313,z:-86,radius:18},{x:-392,z:-262,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-326.7,-45.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Stambourne Way at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-326.7,-45.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Stambourne Way.'},
         line:{pause:{kind:'stop',at:p(-305.9,-56.4)},when:{actor:'emerge-car',at:p(-287.8,-42.1)},frame:{yaw:60,pitch:28},state:'At the end of Stambourne Way.'},
         clear:{pause:{kind:'stop',at:p(-305.9,-56.4)},when:{actor:'emerge-car',at:p(-309.7,-77.5)},frame:{yaw:-20,pitch:28},state:'Still at the end of Stambourne Way.'}
       },

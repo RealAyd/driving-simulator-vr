@@ -160,7 +160,7 @@ export const SWINDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and Roughmoor Way past it.
       quiet:[{x:-512,z:-308,radius:16},{x:-506,z:-335,radius:18},{x:-516,z:-285,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-505.6,-337.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Roughmoor Way at 40 mph, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-505.6,-337.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Roughmoor Way, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-509.1,-316.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-513.8,-307.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-509.1,-316.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-518.2,-308.4)},frame:{yaw:0,pitch:30},

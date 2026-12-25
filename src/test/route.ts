@@ -379,12 +379,17 @@ export class RoadNetwork{
     // (A road nowhere near the next point passes none: told from the box round it, without walking along it.)
     const boxes=new Map<Road,[number,number,number,number]>();
     const box=(r:Road)=>{const xs=r.centreline.map(p=>p.x),zs=r.centreline.map(p=>p.z),b:[number,number,number,number]=[Math.min(...xs)-near,Math.max(...xs)+near,Math.min(...zs)-near,Math.max(...zs)+near];boxes.set(r,b);return b};
+    // (The places looked at along a road, each worked out once: the search comes along the same roads again and again.)
+    const points=new Map<string,Vec2[]>();
     const passes=(road:Road,dir:1|-1,a:number,b:number,wp:number)=>{
       let k=wp;
       const next=through[k],[x0,x1,z0,z1]=boxes.get(road)??box(road);
       if(!next||next.x<x0||next.x>x1||next.z<z0||next.z>z1)return k;
-      for(let s=a;k<through.length&&(dir>0?s<=b:s>=b);s+=dir*2){
-        const p=pointAtAlong(road,s);
+      const key=`${road.id}|${dir}|${a}`;
+      let on=points.get(key);
+      if(!on)points.set(key,on=[]);
+      for(let s=a,i=0;k<through.length&&(dir>0?s<=b:s>=b);s+=dir*2,i++){
+        const p=on[i]??=pointAtAlong(road,s);
         while(k<through.length&&Math.hypot(p.x-through[k]!.x,p.z-through[k]!.z)<near)k++;
       }
       return k;
@@ -392,8 +397,9 @@ export class RoadNetwork{
     type State={pos:RoadPos;cost:number;wp:number;way:Array<{road:Road;dir:1|-1}>};
     const open:State[]=[{pos:start,cost:0,wp:0,way:[]}];
     const seen=new Map<string,number>();
+    // (Kept in order as each is put in, after those that cost the same: sorting them all again each time took seconds.)
+    const put=(s:State)=>{let a=0,b=open.length;while(a<b){const m=(a+b)>>1;if(open[m]!.cost<=s.cost)a=m+1;else b=m}open.splice(a,0,s)};
     while(open.length){
-      open.sort((a,b)=>a.cost-b.cost);
       const s=open.shift()!;
       if(s.cost>reach)break;
       const L=len(s.pos.road),toEnd=s.pos.dir>0?L:0;
@@ -408,7 +414,7 @@ export class RoadNetwork{
           const k=`${o.road.id}|${o.dir}|${Math.round(o.from)}|${wp}`;
           if((seen.get(k)??Infinity)<=cost)continue;
           seen.set(k,cost);
-          open.push({pos:{road:o.road,dir:o.dir,along:o.from},cost,wp,way:[...s.way,{road:o.road,dir:o.dir}]});
+          put({pos:{road:o.road,dir:o.dir,along:o.from},cost,wp,way:[...s.way,{road:o.road,dir:o.dir}]});
         }
       }
     }

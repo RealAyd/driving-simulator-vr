@@ -10,6 +10,7 @@ import {Traffic} from '../../src/actors/traffic';
 import {TrafficSignals} from '../../src/world/trafficSignals';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
+import {oneStopLine} from '../../src/world/signalLines';
 import {settleSpawn} from '../../src/world/settleSpawn';
 import roadLanes from '../../content/roadLanes.json';
 
@@ -19,7 +20,7 @@ const places=new Map<string,Promise<{place:Location;path:Vec2[]}>>(),route=(id:s
 const roadsOf=(id:string)=>places.get(id)??places.set(id,(async()=>{
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs'),r=route(id);
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${r.scene}.json.gz`)).toString()).location);
-  giveLanes(place,roadLanes);place.blocks.push(...routeBlocks(r));prepareRoundabouts(place);centralReservations(place);settleSpawn(place);
+  giveLanes(place,roadLanes);place.blocks.push(...routeBlocks(r));prepareRoundabouts(place);centralReservations(place);oneStopLine(place);settleSpawn(place);
   return {place,path:decisionPath(place,r)!};
 })()).get(id)!;
 /** The lane the car is in 6 m before the line nearest a point, of how many; and how far it is from the middle of it (metres). */

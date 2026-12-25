@@ -277,7 +277,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, and Station Road East, where the blue car comes from.
       quiet:[{x:-929,z:-235,radius:20},{x:-890,z:-252,radius:30},{x:-955,z:-265,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-951.6,-264.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-951.6,-264.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-923.8,-235.6)},frame:{yaw:-20,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-936.8,-245.6)},when:{actor:'mini-car',at:p(-906.3,-246.5)},frame:{yaw:10,pitch:28},state:'Still at the give way line.'}
       },
@@ -402,7 +402,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-305.9,-7.4),
       quiet:[{x:-332,z:-3,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-365.4,0.2)},frame:{yaw:0,pitch:22},state:'On Bridge End Road at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-365.4,0.2)},frame:{yaw:0,pitch:22},state:'On Bridge End Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-341.6,-3)},when:{actor:'zebra-pedestrian',at:p(-331.7,-4.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-341.6,-3)},when:{actor:'zebra-pedestrian',at:p(-331.1,1.5)},frame:{yaw:0,pitch:30},
@@ -468,7 +468,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Hillside Drive on the way to it.
       quiet:[{x:151,z:176,radius:34},{x:120,z:156,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(116.9,154.6)},frame:{yaw:-15,pitch:28},state:'Going up Somerby Hill at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(116.9,154.6)},frame:{yaw:-15,pitch:28},state:'Going up Somerby Hill.'},
         stopped:{pause:{kind:'stop',at:p(153.2,174.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

@@ -278,7 +278,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       // The pull-up, and the Charleston Park crossroads behind.
       quiet:[{x:366,z:-535,radius:34},{x:404,z:-578,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(392.1,-562.9)},frame:{yaw:-15,pitch:28},state:'On Charleston Road North at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(392.1,-562.9)},frame:{yaw:-15,pitch:28},state:'On Charleston Road North.'},
         stopped:{pause:{kind:'stop',at:p(366.5,-534.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

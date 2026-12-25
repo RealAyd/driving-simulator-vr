@@ -1,11 +1,13 @@
 import {Mesh,VertexData,type Scene} from '../engine/babylon';
 import type {Location,Vec2} from '../contracts';
-import {BRIDGE,roadBridges} from './roadBridges';
+import {BRIDGE,onBridge,roadBridges} from './roadBridges';
 
 /** What a face is made of (buildWorld.ts has the materials). */
 export type BridgePart='road'|'grass'|'concrete'|'rail';
 type V3=[number,number,number];
 /** The parapet: its thickness, and the edge of the deck below it (metres). Rails: their heights above the deck, and a post this often. */
+/** This far past its edge (metres), a road beside it on the same bridge. */
+const BESIDE=.2;
 const PARAPET={thick:.3,edge:1} as const,RAIL={at:[.35,.7,1.05],high:.09,post:2.5,wide:.1} as const;
 
 /** The bridges over the roads here (roadBridges.ts): the decks with their edges and parapets, the ramps and their banks. */
@@ -21,6 +23,9 @@ export function bridgeMeshes(scene:Scene,location:Location):Array<{part:BridgePa
   const at=(p:Vec2,y:number):V3=>[p.x,y,p.z];
   /** Along one edge from `a` to `b` (heights `ya`, `yb`), `out` pointing away from the road on top: the parapet. */
   const parapet=(rails:boolean,a:Vec2,b:Vec2,ya:number,yb:number,out:V3)=>{
+    // (None where another road on the bridge, or coming down from it, runs on beside this one.)
+    const past={x:(a.x+b.x)/2+out[0]*BESIDE,z:(a.z+b.z)/2+out[2]*BESIDE};
+    if(roadBridges(location).some(o=>onBridge(o,past)))return;
     const inwards:V3=[-out[0],0,-out[2]],h=BRIDGE.parapet;
     if(!rails){
       const k=(p:Vec2)=>({x:p.x-out[0]*PARAPET.thick,z:p.z-out[2]*PARAPET.thick});

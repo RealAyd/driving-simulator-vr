@@ -1553,8 +1553,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -453,
-       "z": -112.4
+       "x": -453.8,
+       "z": -114.4
       }
      },
      "lights": "red",
