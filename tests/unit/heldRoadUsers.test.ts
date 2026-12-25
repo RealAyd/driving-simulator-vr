@@ -17,6 +17,11 @@ function straight(places:Record<string,object>,more:object={},actors:object[]=[]
 const user=(path:P[],speed:number,setsOff:number)=>({started:false,present:true,travelled:0,speed:0,pace:null as number|null,path,pose:{position:path[0]!,heading:0},setTiming:still,reset:still,
   step(t:number){if(t<setsOff)return;this.started=true;const v=Math.min(speed,this.pace??speed);this.speed+=Math.max(-1.5/60,Math.min(1.5/60,v-this.speed));this.travelled+=this.speed/60}});
 type User=ReturnType<typeof user>;
+/** One that sets off only once the runner starts it, after its delay. */
+function startable(u:User):User{
+  const step=u.step.bind(u);let due=Infinity,clock=0;
+  return Object.assign(u,{setTiming:(delay:number)=>{due=delay},reset:()=>{clock=0},step:()=>{if((clock+=1/60)>due)step(1e9)}});
+}
 /** Drives it until the question of `stage` is asked (any before it answered as is right). */
 function drive(route:DecisionRoute,stage:string,o:{traffic?:(t:number,car:VehicleState)=>object[];who?:User;extra?:object}){
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},asked=false,go:string|null=null,t=0;
@@ -70,8 +75,7 @@ it('and while an earlier question of the same stop is still to come',()=>{
 
 it.each([['starts it itself (Stafford 2, Mahogany Drive)',true],['finds it on its way (Enfield Innova 2, Longcroft Drive)',false]])('nor does the cyclist of the next scenario go by before the question at the kerb has been asked: that one %s',(_what,next)=>{
   // (Pulled up, then moving off. The question at the kerb waited for traffic ahead to clear, and the cyclist was 10 m past.)
-  const cyclist=user([{x:4,z:-120},{x:4,z:-300}],7,1e9),step=cyclist.step.bind(cyclist),stop={kind:'stop',at:at(-140)};let due=1e9,clock=0;
-  const rider=Object.assign(cyclist,{setTiming:(d:number)=>{due=d},reset:()=>{clock=0},step:()=>{if((clock+=1/60)>due)step(1e9)}}),starts=[{actor:'rider',at:at(-139),delay:0}];
+  const rider=startable(user([{x:4,z:-120},{x:4,z:-300}],7,0)),stop={kind:'stop',at:at(-140)},starts=[{actor:'rider',at:at(-139),delay:0}];
   const before=straight({[last.id]:{pause:stop}},{id:'pull-up',stages:[{...last,id:'only'}],endAt:at(-139),quiet:[{x:0,z:-165,radius:12}],starts:next?[]:starts},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'rider',speed:7,path:rider.path,waits:undefined}]);
   const after=straight({[last.id]:{pause:stop,when:{actor:'rider',at:{x:4,z:-130}}}},{instructAt:at(-138),starts:next?starts:[]}).challenges[0]!,pullUp=before.challenges[0]!;
   const r=drive({...before,challenges:[{...pullUp,place:{only:pullUp.place[last.id]!}},after]},last.id,{who:rider,traffic:standing(5.5)});
@@ -79,10 +83,13 @@ it.each([['starts it itself (Stafford 2, Mahogany Drive)',true],['finds it on it
   expect(Math.abs(rider.travelled-10)).toBeLessThan(2);
 });
 
-it('at a roundabout still busy the car waits at its own line, not a step short of it, where nothing is asked until the roundabout is clear (Grantham 1, Somerby Hill: the car to give way to was 12 m past)',()=>{
-  const route=straight({[last.id]:{pause:{kind:'stop',at:at(-140)}}}),round={x:0,z:-156.5,radius:15};
-  const r=drive(route,last.id,{traffic:t=>[{id:'traffic-1',x:9+3*Math.sin(t),z:-160,speed:3}],extra:{junctions:()=>[round]}});
+it('nor at a roundabout still busy, where the car waits at its own line, not a step short of it (Grantham 1, Somerby Hill: it was 12 m past)',()=>{
+  // (Set going as the car comes up to its line, 28 m from its point; one of the everyday traffic goes round until the car has stood 8 s.)
+  const ring=startable(Object.assign(user([{x:38,z:-145},{x:-70,z:-145}],10,0),{speed:10}));let since=Infinity;
+  const route=straight({[last.id]:{pause:{kind:'stop',at:at(-140)},when:{actor:'ring-car',at:{x:10,z:-145}}}},{starts:[{actor:'ring-car',at:at(-137),delay:0}]},[{...from.actors.find(a=>a.kind!=='pedestrian')!,id:'ring-car',speed:10,path:ring.path,waits:undefined}]);
+  const traffic=(t:number,car:VehicleState)=>{if(since===Infinity&&car.speed<.05&&car.position.z<-130)since=t;return t<since+8?[{id:'traffic-1',x:9+3*Math.sin(t),z:-160,speed:3}]:[]};
+  const r=drive(route,last.id,{who:ring,traffic,extra:{junctions:()=>[{x:0,z:-156.5,radius:15}]}});
   expect(r.asked).toBe(true);
-  expect(r.t).toBeLessThan(30);
   expect(Math.abs(r.z+140)).toBeLessThan(1.2);
+  expect(Math.abs(ring.travelled-28)).toBeLessThan(2);
 });
