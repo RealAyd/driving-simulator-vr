@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'sheet-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(630.0,118.7)},when:{actor:'sheet-right-car',at:p(599.0,119.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Eco Park Road, at the edge of Sheet Road.'}},
-  'sheet-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(451.5,91.9)},when:{actor:'sheet-zebra-pedestrian',at:p(401.1,86.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'sheet-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(434.0,88.0)},when:{actor:'sheet-zebra-pedestrian',at:p(401.9,82.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Sheet Road, the crossing just ahead.'}},
   'steventon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-2.2,282.7)},when:{actor:'steventon-right-car',at:p(13.1,314.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Temeside, at the edge of Steventon Road.'}},
@@ -301,7 +301,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-345.2,113.7),
       quiet:[{x:-558,z:87,radius:30},{x:-389,z:97,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-438.1,90.1)},when:{actor:'temeside-pedestrian',at:p(-388.2,93.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-428.0,89.0)},when:{actor:'temeside-pedestrian',at:p(-388.4,94.8)},frame:{yaw:0,pitch:28},
           state:'On Temeside.'},
         held:{pause:{kind:'stop',at:p(-404.4,93.7)},when:{actor:'temeside-pedestrian',at:p(-389.9,100.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -415,7 +415,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(413.0,347.0),
       quiet:[{x:170,z:386,radius:26},{x:404,z:363,radius:32}],
       place:{
-        approach:{pause:{kind:'moving',at:p(121.9,401.0)},when:{actor:'foldgate-pedestrian',at:p(169.1,384.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(131.4,397.9)},when:{actor:'foldgate-pedestrian',at:p(169.1,384.4)},frame:{yaw:0,pitch:28},
           state:'On Foldgate Lane.'},
         held:{pause:{kind:'stop',at:p(154.2,390.4)},when:{actor:'foldgate-pedestrian',at:p(170.9,391.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

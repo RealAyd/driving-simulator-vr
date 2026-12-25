@@ -168,9 +168,9 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
       quiet:[{x:255,z:459,radius:18}],
       place:{
         approach:{
-          pause:{kind:'moving',at:p(210.7,435.5)},
+          pause:{kind:'moving',at:p(226.4,444)},
           lights:'red',
-          when:{actor:'barlow-moor-crossing-pedestrian',at:p(257,454.9)},
+          when:{actor:'barlow-moor-crossing-pedestrian',at:p(255.3,458.2)},
           panel:'right',
           frame:{yaw:0,pitch:28,shift:4},
           state:'On Barlow Moor Road, the crossing just ahead.'
@@ -716,7 +716,7 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
       endAt:p(378.4,190.2),
       quiet:[{x:408,z:146,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(428.6,115.5)},when:{actor:'burton-pedestrian',at:p(404.9,153.8)},frame:{yaw:0,pitch:28,shift:4},state:'On Burton Road.',panel:'right'},
+        approach:{pause:{kind:'moving',at:p(425.3,120.5)},when:{actor:'burton-pedestrian',at:p(404.4,153.4)},frame:{yaw:0,pitch:28,shift:4},state:'On Burton Road.',panel:'right'},
         held:{
           pause:{kind:'stop',at:p(411.9,140.4)},
           when:{actor:'burton-pedestrian',at:p(398.5,149.5)},
