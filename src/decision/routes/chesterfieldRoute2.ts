@@ -55,8 +55,8 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   shifts:[
     // Off Holywell Street right on to Saltergate, kept off the kerb on the inside of the turn.
     {from:p(586.1,554.4),to:p(592.1,567.3),left:1},
-    // From St Margaret's Drive right into Cross Street (both narrow, one-way), kept wide of the inside corner.
-    {from:p(16.7,294),to:p(20,291.7),left:.6},
+    // From St Margaret's Drive right into Cross Street (both narrow, one-way), taken wide before the inside corner.
+    {from:p(14.5,298.3),to:p(16.7,294),left:1.35},{from:p(16.7,294),to:p(20,291.7),left:.6},
     // Pulled in to the kerb on Sheffield Road (no cars parked here: room for the cyclist to pass).
     {from:p(469.7,255),to:p(467,225.1),left:.4}],
   actors:[

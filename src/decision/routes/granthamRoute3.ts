@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Barrowby Road at 30 mph. The crossing\'s lights are red.'}},
   'asda-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-470.3,-1053.1)},when:{actor:'asda-car',at:p(-461.2,-1037.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Asda roundabout.'}},
-  'belton-lane-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(26.9,-1404.4)},when:{actor:'oncoming-car',at:p(31.9,-1433.1)},frame:{yaw:0,pitch:40,shift:-4},
+  'belton-lane-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(26.9,-1404.4)},when:{actor:'oncoming-car',at:p(32.1,-1436.1)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Belton Lane. The lights are green.'}}
 };
 
@@ -537,7 +537,7 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:30,z:-1412,radius:22},{x:38,z:-1450,radius:20},{x:60,z:-1426,radius:14},{x:534,z:-1283,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(21.3,-1359.8)},frame:{yaw:0,pitch:20},state:'Approaching the Belton Lane lights on green.'},
-        centre:{pause:{kind:'stop',at:p(26.9,-1404.4)},when:{actor:'oncoming-car',at:p(31.9,-1433.1)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(26.9,-1404.4)},when:{actor:'oncoming-car',at:p(32.1,-1436.1)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right. The lights are green.'},
         clear:{pause:{kind:'stop',at:p(26.9,-1404.4)},when:{actor:'oncoming-car',at:p(27.2,-1379.4)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction.'}
