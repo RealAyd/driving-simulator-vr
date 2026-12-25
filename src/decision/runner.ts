@@ -4,6 +4,7 @@ import type {Controls,VehicleParams} from '../vehicle/kinematics';
 import {SteeringAssist} from '../vehicle/steeringAssist';
 import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} from './assess';
 import {ACTION_SIGNAL} from './actions';
+import {amberRoom,isAmber} from './amber';
 import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
@@ -81,6 +82,8 @@ export interface RunnerScene{
   retire?(id:string,inView?:boolean,by?:string):void;
   /** The junctions on the place's roads (mini-roundabouts and roundabouts, as discs; a roundabout with its lanes). */
   junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
+  /** The driver looks that way, before the car goes on by itself (null: ahead again). */
+  look?(side:'right'|'left'|null):void;
   /** Traffic lights (each stop line's lane, the heading it stops and its aspect): the car stops at red, and at amber
    * when it can. */
   signals?():ReadonlyArray<{id:string;group:string;lane:{x:number;z:number};reach?:number;heading:number;state:string}>;
@@ -143,7 +146,7 @@ const GAP_AHEAD=35,GAP_SHOWN=20;
  * road this far back from where they crossed. */
 const SUBJECT_AHEAD=80,COMES_FROM=25;
 /** Said of what the lights show (not a road's name: "on Green Lane"). */
-const LIGHTS_SAID=/\b(?:are|is|at|on|turned|gone|stay) (?:red|green)\b(?! [A-Z])/;
+const LIGHTS_SAID=/\b(?:are|is|at|on|to|turned|gone|stay) (?:red|green|amber)\b(?! [A-Z])/;
 /** A light's lamps, from the lowest to the highest (metres above the road). A place asked about, with nothing to say where: this
  * far ahead. The car has turned once its heading is TURNED (radians) from now, within TURN_REACH metres; the road it turned
  * into is shown INTO metres on. */
@@ -276,6 +279,12 @@ const RED_AT_LINE=2.5;
 /** Lights a question says are red are red by then: they turn to amber so much sooner, coming to it (metres). And the longest that question
  * waits for them (seconds), a car it let through having kept them green. */
 const RED_BY=AMBER*CRUISE,RED_WITHIN=AMBER+1;
+/** Past a bus at its stop the car goes no faster than this (m/s, 14 mph), within this of its middle (metres). */
+const BUS_SPEED=6.3,BY_BUS=9;
+/** Going on by itself once the lights are green and the way is clear, the driver looks right, then left, each this long (seconds). */
+const LOOK_EACH=.8;
+/** Turning at lights that change too late for a question to ask for the signal, the car gives it this far before the line (metres). */
+const SIGNALS_ITSELF=60;
 /** The lights a point is for are at the stop line nearest it, no further off than this (metres), as TrafficSignals.hold has it. */
 const ITS_LIGHTS=15;
 /** Practising one challenge, the car pulls up this far past it (metres). */
@@ -448,6 +457,10 @@ export class DecisionRunner{
     this.leaves=rings.flatMap(r=>[
       ...r.approach&&r.signal!==undefined&&!asked(r.on)?[{from:r.signal,to:r.approach==='left'?r.off+LEAVE_OFF:r.left??r.off,side:r.approach}]:[],
       ...r.left===undefined?[]:[{from:r.left,to:r.off+LEAVE_OFF,side:'left' as const}]]);
+    for(const c of route.challenges)if(c.turn&&c.lights&&Object.values(c.place).some(p=>p.lights==='late-amber')){
+      const line=this.s(c.lights),end=this.s(c.endAt);
+      (this.leaves as {from:number;to:number;side:'left'|'right'}[]).push({from:line-SIGNALS_ITSELF,to:signalOffAt(s=>this.assist.pointAt(s),line,end,c.turn)??end,side:c.turn});
+    }
   }
 
   /** Path metres of a route point: placed in route order (placeRoutePoints), any other point by its nearest. */
@@ -539,7 +552,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.offAt=null;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.stoodAt=null;this.endWait=0;this.backStand=0;this.goesOn=null;this.turning=null;this.redWaited=0;this.amberFor=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     // (At the start of its way, not on a later part of it that comes by there: Carmarthen 1's, run on past its end, did,
@@ -564,6 +577,7 @@ export class DecisionRunner{
   private stopAt():number|null{
     if(this.ending)return this.endS();
     const c=this.route.challenges[this.challenge];
+    if(this.goesOn)return this.goesOn.at;
     if(!c||this.released)return null;
     const from=c.stages.findIndex(x=>x.id===this.stage);
     for(const st of c.stages.slice(Math.max(0,from))){const p=c.place[st.id]!.pause;if(p.kind==='stop')return this.s(p.at)}
@@ -613,6 +627,8 @@ export class DecisionRunner{
         if(to>0&&place.lights==='red'&&this.amberFor>0)v=lim(v,Math.max(FIRST_SLOWEST,to/Math.max(.1,AMBER-this.amberFor)),'amber');
       }
     }
+    // Beside a bus people are getting on to: slowly.
+    {const c=this.route.challenges[this.challenge],bus=c?.passes&&this.route.actors.find(a=>a.id===c.passes);if(bus&&Math.abs(this.s(bus.path[0]!)-s)<BY_BUS)v=lim(v,BUS_SPEED,'beside the bus')}
     // Road users ahead on the way: the route's own (by where they are), and background traffic (by its outline: one
     // alongside, cutting in or turning across is kept clear of too).
     for(const a of this.route.actors){
@@ -1108,6 +1124,7 @@ export class DecisionRunner{
         if(x){x.setTiming(st.delay);x.reset();if(on)x.startFrom?.(on)}
       }
     }
+    if(this.released&&this.goesOn)this.goOn(this.goesOn,car.speed,s);
     if(this.released){
       // (Pulled up, practised by itself: it ends at the kerb. The car drove on 30 m, moving off without a look.)
       if(this.only!==null&&c.selfCancel===false){this.finish();return}
@@ -1118,14 +1135,14 @@ export class DecisionRunner{
           if(this.only===null&&this.endS()-s>ANNOUNCE_AFTER)this.scene.say(BACK_TO_CENTRE);
           return;
         }
-        this.challenge++;this.released=false;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
+        this.challenge++;this.released=false;this.goesOn=null;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
         // (A long way to the next one: said so, rather than the drive just carrying on.)
         if(this.sayS(this.route.challenges[this.challenge]!)-s>ANNOUNCE_AFTER)this.scene.say(TO_NEXT);
       }
       return;
     }
     const place=c.place[this.stage]!,pause=place.pause;
-    const there=pause.kind==='moving'?s>=this.s(pause.at):car.speed<.05&&(s>=this.s(pause.at)-AT_LINE||this.shortAt===place);
+    const there=isAmber(place.lights)&&c.lights?this.s(c.lights)-s-HALF_LENGTH<=amberRoom(place.lights,car.speed):pause.kind==='moving'?s>=this.s(pause.at):car.speed<.05&&(s>=this.s(pause.at)-AT_LINE||this.shortAt===place);
     this.atLine=there&&pause.kind==='stop'?this.atLine+1/60:0;
     // Coming to a moment on the move: a background car going the car's way, standing just ahead in the challenge's
     // junction (waiting there, as often for the route's own road user the moment is about, which is timed to meet the
@@ -1148,7 +1165,7 @@ export class DecisionRunner{
     if(pause.kind==='moving'&&place.lights==='red'&&this.redWaited<RED_WITHIN&&(this.shows(c)??'red')!=='red'){this.redWaited+=1/60;return}
     this.redWaited=0;
     // (Stopped at red lights: the decision comes once they have changed to green.)
-    if(pause.kind==='stop'&&(this.redNow(c)||place.lights==='red'&&(this.shows(c)??'green')!=='green'))return;
+    if(pause.kind==='stop'&&(this.redNow(c)||(place.lights==='red'||place.lights==='green')&&(this.shows(c)??'green')!=='green'))return;
     if(place.when){
       const x=this.scene.actor(place.when.actor),mark=this.mark(place);
       // (On the move, within MARK_NEAR of it will do: paced to meet the car, a road user eased to a walk may be a step
@@ -1188,7 +1205,8 @@ export class DecisionRunner{
     const from=this.s(place.pause.at),next=c.stages.slice(k+1).map(x=>c.place[x.id]!.pause).find(p=>p.kind==='stop');
     let near=8,who=-1;
     if(place.when)samples(this.path,from,from+FIRST_REACH).forEach((p,i)=>{const d=Math.hypot(p.x-place.when!.at.x,p.z-place.when!.at.z);if(d<near){near=d;who=from+i}});
-    const list=[...(place.lights&&c.lights?[this.s(c.lights)]:[]),...(next?[this.s(next.at)+HALF_LENGTH]:[]),who].filter(v=>v>=from&&v<from+FIRST_REACH),to=list.length&&!pullUp?Math.max(...list):null;
+    const bus=c.passes&&this.route.actors.find(a=>a.id===c.passes);
+    const list=[...(place.lights&&c.lights?[this.s(c.lights)]:[]),...(bus?[this.s(bus.path[0]!)]:[]),...(next?[this.s(next.at)+HALF_LENGTH]:[]),who].filter(v=>v>=from&&v<from+FIRST_REACH),to=list.length&&!pullUp?Math.max(...list):null;
     this.abouts.set(place,to);
     return to;
   }
@@ -1576,7 +1594,7 @@ export class DecisionRunner{
     // (One the car waits for at a narrow place, itself at red lights: green for it until it is out, whatever else.)
     this.letOut=this.heldBy.startsWith('narrow ')&&this.phase==='drive'?this.waitsFor()??this.letOut:null;
     const at=this.letOut??own?.lights??this.greenAt??(this.phase==='finished'?null:this.ending?this.stopAhead(RETURN_LIGHTS):c?null:this.lightsNotAsked());
-    const red=!this.letOut&&!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&(this.phase!=='drive'||!this.trafficBefore(c.lights!));
+    const red=!this.letOut&&!!own&&c===this.route.challenges[this.challenge]&&(this.released?this.goesOn?.red===true:this.redNow(c)&&(this.phase!=='drive'||!this.trafficBefore(c.lights!)));
     const others=this.phase==='finished'?[]:this.lightsForOthers(),through=red&&this.phase==='drive'?this.stoodAtRed(c):null;
     if(through){
       const key=`through ${through.x},${through.z}`;
@@ -1709,12 +1727,20 @@ export class DecisionRunner{
    */
   private redNow(c:ChallengeDef):boolean{
     const place=c.place[this.stage];
+    if(isAmber(place?.lights))return this.phase!=='drive';
+    // (Turned green as the car gets there, whoever it is about still crossing.)
+    if(place?.lights==='green'){
+      if(this.turning!==place&&this.carIn(place,this.carS())<=RED_AMBER)this.turning=place;
+      return this.turning!==place;
+    }
     if(place?.lights!=='red')return false;
     if(place.pause.kind==='moving')return true;
     // (Red and amber before it: green as whoever it is about comes to their point.)
     if(place.when){const x=this.scene.actor(place.when.actor),def=this.route.actors.find(a=>a.id===place.when!.actor);return !(x?.started&&x.travelled>=this.mark(place)-(RED_AMBER+this.closing(c,x))*(def?.speed??0))}
     return this.atLine<RED_AT_LINE-RED_AMBER;
   }
+  /** The question at green whose lights have begun to change. */
+  private turning:StagePlace|null=null;
   /** How long the other ways in at the challenge's lights take to come to red once the car's are to be green (seconds): amber, where any
    * is open; not while the road user it waits for (`x`) has a line of the set still ahead of it. */
   private closing(c:ChallengeDef,x:RunnerActor):number{
@@ -1785,7 +1811,7 @@ export class DecisionRunner{
    */
   private gone(c:ChallengeDef,stage:string):boolean{
     const st=c.stages.find(x=>x.id===stage),place=c.place[stage];
-    if(st?.safe!=='wait'||!place?.when||place.lights)return false;
+    if(st?.safe!=='wait'||!place?.when||place.lights&&place.lights!=='green')return false;
     const x=this.scene.actor(place.when.actor);
     if(!x?.started)return false;
     if(x.present===false)return true;
@@ -1906,6 +1932,9 @@ export class DecisionRunner{
   private signalOff():number|null{
     const c=this.route.challenges[this.challenge]!;
     if(c.selfCancel===false)return null;
+    // (Out round a bus: once the car is beside it.)
+    const bus=c.passes&&this.route.actors.find(a=>a.id===c.passes);
+    if(bus)return this.s(bus.path[0]!);
     const from=this.s(c.place[this.stage]!.pause.at),to=this.s(c.endAt),ring=this.rings.find(r=>r.off>from&&r.on<to);
     const turned=c.turn?signalOffAt(s=>this.assist.pointAt(s),from,to,c.turn,/^moving off/i.test(c.title)):null;
     return ring&&(turned===null||turned>ring.on)?ring.off+LEAVE_OFF:turned??to;
@@ -1915,11 +1944,42 @@ export class DecisionRunner{
   continue():void{
     if(this.phase!=='submitted'||!this.last)return;
     const {verdict}=this.last;
-    if(verdict.next==='done'){this.released=true;this.offAt=this.signalOff()}
+    if(verdict.next==='done'){this.released=true;this.offAt=this.signalOff();this.goesOn=this.byItself()}
     else this.stage=verdict.next;
     this.phase='drive';
     this.scene.paused(null);
     this.scene.freeze(false);
+  }
+
+  /**
+   * At lights the car goes on by itself: nobody is there to judge, so nothing is asked. Turned amber, it waits at red as at any lights
+   * (`red`), then goes at green; with someone still crossing at green, once they are off the crossing (`who`). It looks both ways first.
+   * `at`: where it stands meanwhile (path metres).
+   */
+  private goesOn:{at:number;red:boolean;stood:number;looked:number;who?:string}|null=null;
+  private byItself():DecisionRunner['goesOn']{
+    const c=this.route.challenges[this.challenge]!,place=c.place[this.stage]!,line=c.lights?this.s(c.lights)-HALF_LENGTH-RED_BEHIND:0;
+    if(!c.lights)return null;
+    // (Too near to stop: on through, the lights red behind it. Decided here, not by the car's own measure of it.)
+    if(place.lights==='late-amber'){const own=this.ownLight(c);if(own)this.amberGo.set(own.id,true);return {at:Infinity,red:true,stood:0,looked:0}}
+    if(place.lights==='amber'){const own=this.ownLight(c);if(own)this.amberGo.set(own.id,false);return {at:line,red:true,stood:0,looked:0}}
+    return place.lights==='green'?{at:place.pause.kind==='stop'?this.s(place.pause.at):line,red:false,stood:0,looked:0,...place.when?{who:place.when.actor}:{}}:null;
+  }
+  private goOn(g:NonNullable<DecisionRunner['goesOn']>,speed:number,s:number):void{
+    const c=this.route.challenges[this.challenge]!;
+    // (On through the amber: over once the car is past the junction, and the set is let go.)
+    if(g.at===Infinity)return;
+    if(speed<.05)g.stood+=1/60;
+    if(g.red&&g.stood>=RED_AT_LINE)g.red=false;
+    if(g.red||(this.shows(c)??'green')!=='green')return;
+    // (In a queue there: it goes as the queue does, and looks on the way.)
+    if(s<g.at-AT_LINE&&!g.who){this.goesOn=null;return}
+    if(g.who){const x=this.scene.actor(g.who);if(x&&x.present!==false&&x.travelled<along(x.path,x.path.at(-1)!)-.3)return}
+    if(speed>=.05)return;
+    const was=g.looked;g.looked+=1/60;
+    if(!was)this.scene.look?.('right');
+    else if(was<LOOK_EACH&&g.looked>=LOOK_EACH)this.scene.look?.('left');
+    if(g.looked>=2*LOOK_EACH){this.scene.look?.(null);this.goesOn=null}
   }
 
   private finish():void{
