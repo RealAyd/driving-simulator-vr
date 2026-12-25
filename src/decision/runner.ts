@@ -685,10 +685,12 @@ export class DecisionRunner{
     x.pace=Math.max(Math.min(def.speed*least,PACE_HOLDABLE),Math.min(def.speed,left/(eta+(place.pause.kind==='moving'?0:PACE_MARGIN)+1e-3)));
   }
 
-  /** Whether everyday traffic is on the car's way between it and somewhere further on (path metres). */
+  /** Whether everyday traffic is on the car's way between it and somewhere further on (path metres), and going on there: not one
+   * waiting at red lights. */
   private oneBetween(s:number,to:number):boolean{
     const way=samples(this.path,s+HALF_LENGTH,to);
-    return (this.scene.traffic?.()??[]).some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE));
+    const all=this.scene.traffic?.()??[],atRed=(id:string)=>all.find(o=>o.id===this.queueOf(id).at(-1))?.why==='lights';
+    return all.some(q=>way.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<LEARNER_BESIDE)&&!atRed(q.id));
   }
 
   /** At each stop line now at amber: whether the car was too close to stop when it changed (on through). */
@@ -918,6 +920,9 @@ export class DecisionRunner{
       if(!this.started.has(key)&&(s>=this.s(st.at)&&!this.tooSoon(ch,st,s)||this.setOffNow(ch,st,s))){
         // (One already set going by another challenge, as a road user that two challenges share, goes on as it is.)
         if([...this.started].some(k=>k.endsWith(`/${st.actor}`))){this.started.add(key);continue}
+        // (Nor someone on foot in front of the everyday car the learner follows, which would stand there for them: once it is by.)
+        const moment=this.route.actors.find(a=>a.id===st.actor)?.kind==='pedestrian'?this.momentOf(ch,st.actor):null;
+        if(moment&&this.oneBetween(s,this.s(moment.place.when!.at)))continue;
         // (Not on top of background traffic at the start of its way: it sets off once the spot is clear.)
         const from=this.route.actors.find(a=>a.id===st.actor)?.path[0];
         const onStart=from&&!this.route.actors.find(a=>a.id===st.actor)?.waits?(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-from.x,q.z-from.z)<ACTOR_START_CLEAR+Math.max(0,(q.halfLength??CAR_HALF)-CAR_HALF)):[];

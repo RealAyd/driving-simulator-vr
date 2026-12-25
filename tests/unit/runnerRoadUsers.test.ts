@@ -95,16 +95,21 @@ describe('road users a question is about',()=>{
     const go=first.stages.at(-1)!,{when:__,lights:___,...place}=first.place[go.id]!,path=[{x:6,z:-108},{x:-6,z:-108}];
     const route:DecisionRoute={...from,start:{x:0,z:0,headingDeg:0},actors:[{id:'walker',name:'person',colour:'#15803d',speed:1.4,kind:'pedestrian',path}],
       challenges:[{...first,stages:[go],place:{[go.id]:{...place,pause:{kind:'stop',at:at(-100)},when:{actor:'walker',at:{x:0,z:-108}}}},instructAt:at(-20),endAt:at(-150),quiet:[],starts:[{actor:'walker',at:at(-60),delay:0}]}]};
-    const walk=(x:number,z:number,until:number,moving=false)=>{
+    const walk=(x:number,z:number,until:number,moving=false,why='',started=true)=>{
       const c=route.challenges[0]!,asked:DecisionRoute=moving?{...route,challenges:[{...c,place:{[go.id]:{...c.place[go.id]!,pause:{kind:'moving',at:at(-80)}}}}]}:route;
-      const walker={started:true,present:true,travelled:0,speed:0,pace:null as number|null,path,pose:{position:{x:6,y:0,z:-108},heading:-Math.PI/2},setTiming:still,reset:still};
-      let was=0,early=0;
-      const run=drive(asked,line(at(0),at(-400),40),{walker},go.id,60,now=>{walker.travelled+=(walker.pace??1.4)*(now-was);was=now;if(now<until)early=walker.travelled;return now<until?[{id:'traffic-1',x,z,heading:0,speed:0,halfWidth:.9,halfLength:2.2,why:''}]:[]});
-      return {early,asked:run.asked};
+      // (Reset as the drive begins too: setting off is with its delay given.)
+      let timed=NaN;
+      const walker={started,present:true,travelled:0,speed:0,pace:null as number|null,path,pose:{position:{x:6,y:0,z:-108},heading:-Math.PI/2},setTiming(delay:number){timed=delay},reset(){this.started=started||timed===0}};
+      let was=0,early=0,off=false;
+      const run=drive(asked,line(at(0),at(-400),40),{walker},go.id,60,now=>{if(walker.started)walker.travelled+=(walker.pace??1.4)*(now-was);was=now;if(now<until){early=walker.travelled;off=walker.started}return now<until?[{id:'traffic-1',x,z,heading:0,speed:0,halfWidth:.9,halfLength:2.2,why}]:[]});
+      return {early,off,asked:run.asked};
     };
     expect(walk(0,-101,30).early).toBeLessThan(1.5);
     expect(walk(0,-101,30).asked,'and once it is gone they come').toBe(true);
     expect(walk(0,-101,30,true).early,'asked about on the move').toBeLessThan(1.5);
+    // (Not set off at all, if not yet: everyday traffic gives way to one at the kerb too. South Yardley 1, Pierce Avenue.)
+    expect(walk(0,-85,30,false,'',false)).toMatchObject({off:false,asked:true});
+    expect(walk(0,-85,30,false,'lights',false).off,'one waiting at red lights').toBe(true);
     expect(walk(4,-101,30).early,'one beside the way').toBeGreaterThan(4);
   });
 
