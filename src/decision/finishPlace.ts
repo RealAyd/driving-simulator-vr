@@ -1,7 +1,7 @@
 import type {Location} from '../contracts';
 import {centralReservations} from '../world/dualCarriageway';
 import {choosePassing} from '../world/roadBridges';
-import {closePavedGaps} from '../world/pavedGaps';
+import {pavedGapSteps} from '../world/pavedGaps';
 import {closeSteps,openRoadsOut} from '../world/roadEnds';
 import {kerbSteps} from '../world/kerbCorners';
 import {all,type Steps} from '../world/steps';
@@ -46,7 +46,7 @@ export function* finishSteps(l:Location,{scene,routes=[],sea=null,clear=true,aft
   yield* kerbSteps(l);
   yield* step('road ends',function*(){yield* closeSteps(l,waysOf(routes),sea?.land);if(scene)openRoadsOut(l)});
   // (Forecourts and yards carried on to the pavement: only the areas change.)
-  yield* step('paved gaps',()=>closePavedGaps(l));
+  yield* step('paved gaps',()=>pavedGapSteps(l));
   // (It takes houses that were only made up out of the water, and a kerb's curve keeps clear of houses.)
   if(sea)yield* step('sea',()=>clearOfSea(l,sea));
 }
