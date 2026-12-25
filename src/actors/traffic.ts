@@ -206,7 +206,7 @@ const BUS_BENDS=[14,11,...BENDS] as const,BUS_WIDE=[0,1,2] as const;
  * what may swing out over a kerb. */
 const BUS_ON=[[2.8,1.1],[-2.8,1.1],[5.6,.7],[-5.6,.7],[0,1]] as const;
 /** How far over from where it means to be a bus moves to keep all of itself over the road (metres; to its left). */
-const BUS_OVER=[0,-.3,.3,-.6,.6,-.9,-1.2] as const;
+const BUS_OVER=[0,-.3,.3,-.6,.6,-.9,-1.2,-1.5] as const;
 /** A turn with more of a bus off the road than this, on the way round, is one it does not take where there is another way. */
 const BUS_TURN_OFF=3;
 /** A learner standing this near a junction (metres along the road) is just round the corner for a car turning in. */
@@ -1250,14 +1250,16 @@ export class Traffic implements SimModule{
     const p=this.bodyAt(d,d.s,lat),{x,z}=p,[half,wheel]=wheelsOf(d.car.kind);
     return [[half,wheel],[half,-wheel],[-half,wheel],[-half,-wheel]].every(([a,b])=>surfaceAt(this.location,x+p.dir.x*a!-p.dir.z*b!,z+p.dir.z*a!+p.dir.x*b!)?.kind==='carriageway');
   }
-  /** How far over a bus is to be a moment from now, to have the whole of it over the road: as wanted, or as near to that as does. */
+  /** How far over a bus is to be, to have the whole of it over the road, here and a moment from now: as wanted, or as near to that as does. */
   private busOver(d:Driver,want:number):number{
-    const s=Math.min(d.leg.lengths.at(-1)!,d.s+1+d.car.speed*.6),lane=laneOn(d.leg,s)-laneOn(d.leg,d.s);
+    const end=d.leg.lengths.at(-1)!,here=laneOn(d.leg,d.s),ons=[0,.6,1.5].map(t=>Math.min(end,d.s+t*(1+d.car.speed)));
+    let best=want,least=Infinity;
     for(const by of BUS_OVER){
-      const {x,z,dir}=this.bodyAt(d,s,want+lane+by);
-      if(this.busOffAt(x,z,dir)===0)return want+by;
+      const off=ons.reduce((n,s)=>{const {x,z,dir}=this.bodyAt(d,s,want+by+laneOn(d.leg,s)-here);return n+this.busOffAt(x,z,dir)},0);
+      if(off<least){least=off;best=want+by}
+      if(!off)break;
     }
-    return want;
+    return best;
   }
   /** How many parts of a bus's length are over the edge of the road, its middle here, pointing this way. */
   private busOffAt(x:number,z:number,dir:Vec2):number{
