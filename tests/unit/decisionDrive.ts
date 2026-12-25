@@ -1,3 +1,4 @@
+import {SEEN_FROM,eyeOf,hiddenShare} from '../../src/decision/hiddenBy';
 import {withPassedTraffic} from '../../src/decision/passing';
 /** The decision route driven headless as the app drives it (tests/unit/decisionDrive.test.ts). */
 import {useVehicleSet} from '../../src/assets/carSpecs';
@@ -131,7 +132,17 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
       return on>=0||hides?[{id:c.id,kind:c.kind,on:on<0?null:on,speed:c.speed,why:background!.reasons().find(x=>x.id===c.id)?.why??''}]:[];
     });
   };
-  const pauses:Array<{front:ReturnType<typeof inFront>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
+  /** For a question asked at a stop that names a road user not on foot: how much of it stands behind each of the everyday traffic (shares of its
+   * outline), from the driver's seat and from behind the car; and behind all of them. Null: any other question. */
+  const behindOthers=(p:PausedAt)=>{
+    const w=p.place.when,who=w&&actors.get(w.actor);
+    if(p.place.pause.kind!=='stop'||!who||who.def.body==='pedestrian')return null;
+    const body={x:who.pose.position.x,z:who.pose.position.z,heading:who.pose.heading,...who.size},me={x:car.position.x,z:car.position.z,heading:car.heading};
+    const near=others().map(c=>({id:c.id,kind:c.kind,speed:c.speed,why:background!.reasons().find(x=>x.id===c.id)?.why??'',x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength}));
+    const share=(by:typeof near)=>({seat:hiddenShare(eyeOf(me,SEEN_FROM.seat),body,by),behind:hiddenShare(eyeOf(me,SEEN_FROM.behind),body,by)});
+    return {...share(near),by:near.flatMap(c=>{const h=share([c]);return h.seat||h.behind?[{id:c.id,kind:c.kind,speed:c.speed,why:c.why,...h}]:[]})};
+  };
+  const pauses:Array<{front:ReturnType<typeof inFront>;hid:ReturnType<typeof behindOthers>;user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;lights:{x:number;z:number;heading:number;state:string}[];quiet:string[];
     /** Everyone on the move or about then: the route's own that have set off, and the traffic within 130 m. */
     own:Array<{id:string;x:number;z:number;speed:number;travelled:number}>;traffic:Array<{id:string;kind:string;colour:string;x:number;z:number;heading:number;speed:number}>}>=[];
   let driven=0;
@@ -174,7 +185,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,kind:c.kind,colour:c.colour,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
         user:standing(p),gap:runner.judged(),subject:runner.subject(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started,present:a.present,heading:a.pose.heading,speed:a.started?a.speed:0}])),
         lights:lights.stops.filter(q=>Math.hypot(q.lane.x-car.position.x,q.lane.z-car.position.z)<90).map(q=>({x:q.lane.x,z:q.lane.z,heading:q.heading,state:q.state})),
-        quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p)});
+        quiet:[...inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`),...inFront(p).filter(f=>f.on!==null).map(f=>`${f.kind} ${f.id} in front, ${f.on!.toFixed(0)} m on`)],front:inFront(p),hid:behindOthers(p)});
     },
     finished:r=>{result=r}
   },ringWays(place,path));
