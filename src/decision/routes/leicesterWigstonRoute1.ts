@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'westminster-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(4.7,636.8)},when:{actor:'westminster-car',at:p(2.6,621.6)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the island's planting hides the traffic coming round from the Blaby Bypass until there.)
-  'blaby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-911.4,630.2)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:40,shift:-4},
+  'blaby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-914.7,629.4)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Blaby Bypass roundabout.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
   'glen-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-873.4,320.6)},when:{actor:'oncoming-car',at:p(-864.6,289.6)},frame:{yaw:0,pitch:32,shift:-4},
@@ -406,8 +406,8 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-912,z:632,radius:12},{x:-925,z:630,radius:12},{x:-945,z:643,radius:18},{x:-905,z:656,radius:18},{x:-924,z:640,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-907.1,602.6)},frame:{yaw:0,pitch:22},state:'On Leicester Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-911.4,630.2)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-911.4,630.2)},when:{actor:'ring-car',at:p(-904.8,656.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-914.7,629.4)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-914.7,629.4)},when:{actor:'ring-car',at:p(-904.8,656.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
