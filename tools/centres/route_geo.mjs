@@ -2,7 +2,7 @@
 // longitude, with its distance, a normal driving time, the roundabouts and turns driven through, the challenges, and
 // checks. Private by default: written outside public/ (the drawn path is ours; see centre_routes.mjs).
 //
-//   node tools/centres/route_geo.mjs <out-dir> [route-id ...]     (no ids: every route offered in sim/index.html)
+//   node tools/centres/route_geo.mjs <out-dir> [route-id ...]     (no ids: every route on offer)
 //   JOBS=4 node tools/centres/route_geo.mjs <out-dir>               (the routes split across 4 processes, then merged:
 //                                                                   each takes 5 to 12 s, mostly building its scene)
 //   ROUTE_GEO_CACHE=<dir> ...                                       (a route is rebuilt only when something its map
@@ -22,6 +22,7 @@ const [outDir,...only]=process.argv.slice(2);
 if(!outDir){console.error('usage: node tools/centres/route_geo.mjs <out-dir> [route-id ...]');process.exit(1)}
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
 const {DECISION_ROUTES}=await vite.ssrLoadModule('/src/decision/routes/index.ts');
+const {findSet}=await vite.ssrLoadModule('/src/decision/sets/index.ts');
 const {ROUTE_CENTRE}=await vite.ssrLoadModule('/src/decision/routeCentres.ts');
 const {loadScene}=await vite.ssrLoadModule('/tests/unit/decisionDrive.ts');
 const {decisionPath}=await vite.ssrLoadModule('/src/decision/plan.ts');
@@ -71,8 +72,7 @@ if(JOBS>1&&!process.env.ROUTE_GEO_PART){
   process.exit(0);
 }
 
-const html=fs.readFileSync('sim/index.html','utf8');
-const label=id=>html.match(new RegExp(`data-decision-route="${id}"[^>]*>[\\s\\S]*?<b>([^<]+)</b>`))?.[1]?.trim()??null;
+const label=id=>{const s=findSet(id);return s?.status==='offered'?s.name:null};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const M_PER_MILE=1609.344;
 function roadAt(roads,p){let best=null,bd=Infinity;

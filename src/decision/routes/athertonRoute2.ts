@@ -323,7 +323,7 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing at the traffic lights',
       where:'Mealhouse Lane, the signal crossing by Sumner Street',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(157.3,244),
+      instructAt:p(208.3,314.1),
       // (Set going as the car comes up to the crossing, so they are on it as the car arrives, whatever held it up.)
       starts:[{actor:'crossing-pedestrian',at:p(237,306.4),delay:0}],
       lights:p(315.6,298.2),
@@ -532,7 +532,7 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Turning left into the test centre',
       where:'Gibfield Park Avenue, left into the test centre',
       instruction:'At the roundabout, turn left, then left into the test centre, please.',
-      instructAt:p(-156.1,-323.6),
+      instructAt:p(-205.2,-389.5),
       // (Set going as the direction is given: paced to come to the way in's mouth as the car gets there.)
       starts:[{actor:'walker',at:p(-330.1,-347.9),delay:0}],
       endAt:p(-407.1,-297.5),

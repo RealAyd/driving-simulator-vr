@@ -22,10 +22,11 @@ for(const r of AUTHORED_ROUTES){
     const s0=project(path,cum,c.instructAt,from,from+1700)?.s??from;from=s0;
     if(!ask.includes(c))continue;
     asked++;
-    const end=project(path,cum,c.endAt,s0,s0+600)?.s??s0+200;
-    // The junction gone through: the first the way comes into after the words.
+    // (From where the car stops for it, not from the words: said early, they can come before another roundabout.)
+    const line=Math.max(...c.stages.map(st=>project(path,cum,c.place[st.id].pause.at,s0,s0+900)?.s??s0))-3,end=project(path,cum,c.endAt,line,line+600)?.s??line+200;
+    // The junction gone through: the first the way comes into from there.
     let j=null,i0=0;
-    for(let i=1;i<path.length&&!j&&cum[i]<end+20;i++)if(cum[i]>s0){j=view.junctions.find(q=>dist(path[i],q.position)<q.radius+1.5);i0=i}
+    for(let i=1;i<path.length&&!j&&cum[i]<end+20;i++)if(cum[i]>line){j=view.junctions.find(q=>dist(path[i],q.position)<q.radius+1.5);i0=i}
     if(!j){odd.push(`${r.id}/${c.id}: no roundabout on the way`);continue}
     let i1=i0;while(i1<path.length-1&&dist(path[i1],j.position)<j.radius+1.5)i1++;
     const ang=p=>Math.atan2(p.x-j.position.x,-(p.z-j.position.z));// (0 north, clockwise)

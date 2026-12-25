@@ -4,12 +4,11 @@ import {describe,expect,it} from 'vitest';
 // (Node's fs without its types: the app's tsconfig has none, as in assistPathOnRoad.test.ts.)
 const node=(m:string)=>import(/* @vite-ignore */ m);
 const fs:any=await node('node:fs');
-import {DECISION_ROUTES} from '../../src/decision/routes';
+import {listedSets} from '../../src/decision/sets';
 import {ROUTE_CENTRE} from '../../src/decision/routeCentres';
 
 const file=JSON.parse(fs.readFileSync('public/integrations/centre-routes.json','utf8'));
-const html=fs.readFileSync('sim/index.html','utf8');
-const offered=DECISION_ROUTES.map(r=>r.id).filter(id=>html.includes(`data-decision-route="${id}"`)&&ROUTE_CENTRE[id.replace(/-\d+$/,'')]);
+const offered=listedSets().map(s=>s.id);
 
 describe('centre-routes.json for the Driving Practice app',()=>{
   it('lists every offered route once (run node tools/centres/centre_routes.mjs after adding a route)',()=>{

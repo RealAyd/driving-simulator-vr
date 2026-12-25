@@ -14,4 +14,4 @@ export const WAINWRIGHT_WEST_PEDESTRIAN:readonly (readonly number[])[]=[[707.3,-
 /** Across Wainwright Road from the south footway. */
 export const WAINWRIGHT_NORTH_PEDESTRIAN:readonly (readonly number[])[]=[[408.9,-116.3],[410.7,-119.3],[412.4,-122.3],[414.2,-125.4],[415.9,-128.4]];
 /** Across Brindley Road from the east footway, by Stanier Road. */
-export const BRINDLEY_PEDESTRIAN:readonly (readonly number[])[]=[[93.3,-157.2],[90.0,-158.3],[86.7,-159.4],[83.4,-160.6],[80.0,-161.7]];
+export const BRINDLEY_PEDESTRIAN:readonly (readonly number[])[]=[[83.6,-119.1],[80.2,-119.8],[76.8,-120.4],[73.4,-121.2],[69.8,-121.9]];

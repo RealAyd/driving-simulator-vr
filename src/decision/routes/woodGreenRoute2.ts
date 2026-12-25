@@ -284,7 +284,7 @@ export const WOOD_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, right turn',
       where:'Station Road at the Park Avenue mini-roundabout, right into Park Avenue',
       instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(-495.8,145.3),
+      instructAt:p(-449.2,172.4),
       // (Set going as the car comes along Station Road, so it comes round whatever held the car up on the way.)
       starts:[{actor:'park-car',at:p(-495.8,145.3),delay:0}],
       endAt:p(-491.3,105.6),
@@ -351,7 +351,7 @@ export const WOOD_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Park Avenue, past Ranelagh Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-340.6,-42),
+      instructAt:p(-356.2,21.8),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
       endAt:p(-330.3,-95),

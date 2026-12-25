@@ -23,7 +23,7 @@ Positions are scene metres (x east, z south). `s` is metres along the planned ro
 7. `node tools/centres/draft/drive.mjs <route-id> [traffic 0|1] [seed|-] [skip]`
    One headless drive with every check of `tests/unit/decisionDrive.centre.test.ts`, each failure on its own line. Quicker than the test for finding what is wrong; the test's 6 of 6 is still the rule for listing.
 8. `python3 tools/centres/draft/wire.py <slug> <Name> <CONST> <camel> <colour> <listed 0|1> <spec.out.json> [label]`
-   Adds the route to `index.ts`, its ahead keys to `decision.test.ts` and, when listed, the button and the centre name.
+   Adds the route to `index.ts`, its ahead keys to `decision.test.ts` and, when listed, its centre in `content/sets/list.json` and the centre name. Then `npm run sets`.
 9. `tools/centres/draft/finish.sh <slug> <build-dir>`
    Route map PNG, the route's entry merged into `src/decision/routeEvidence.json`, and the ROUTES.md table (`table.py`). Expects `spec.json` and `spec.out.json` in the build dir.
 
