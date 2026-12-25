@@ -22,7 +22,7 @@ In along Kilkerran Road, right into New Quay Street, left at the mini-roundabout
 | 5 | Pedestrian stepping out: Dalaruan Street | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 6 | Emerging left: Dalaruan Street on to Millknowe Road | A blue car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 7 | Pedestrian stepping out: Millknowe Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 8 | Roundabout, ahead: Kinloch Road at the Old Quay Head roundabout | A red car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 8 | Roundabout, turn right: Kinloch Road at the Old Quay Head roundabout | A red car from the right | Mirrors, signal right; look right, give way; look right, go |
 
 **The mix**: the pull-up and move-off pair (1, 2), a right turn across oncoming traffic (3), emerging left (4, 6), pedestrians stepping out (5, 7) and a roundabout (8). **Not here:** traffic lights at a junction (the town has none), the mini-roundabout at New Quay Street as a challenge (driven over; no traffic can come from its right but from the pier) and the signal crossing on Main Street (driven over, 90 m after the last challenge).
 

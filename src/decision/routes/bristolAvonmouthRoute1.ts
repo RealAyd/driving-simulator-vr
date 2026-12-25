@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'kings-weston-avenue-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-923,1014)},when:{actor:'lights-car',at:p(-938.4,979)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction to turn right into Kings Weston Avenue. The lights are green.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'merebank-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1046.4,-1225.6)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32,shift:-4},
+  'merebank-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1053.4,-1229.5)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Kings Weston Lane to turn right into Merebank Road.'}}
 };
 
@@ -70,7 +70,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   // inside of the ring and met it); coming back in from Long Cross, 1.7 m left past the bollard at that arm's splitter, then
   // 1 m right again into the ring, where its outer kerb comes in tight, and 0.3 m right on the way out on to Kings
   // Weston Lane, where the car cut the corner.
-  shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.4},{from:p(123.4,354.3),to:p(107.5,342.2),left:-.8},{from:p(232.3,441.1),to:p(250.3,455.4),left:.8},{from:p(216,464),to:p(222.3,459.5),left:1.7},{from:p(224.3,455.7),to:p(223.5,451.1),left:-1},{from:p(225.3,443.5),to:p(224.8,441),left:-.3}],
+  shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.4},{from:p(123.4,354.3),to:p(107.5,342.2),left:-.8},{from:p(232.3,441.1),to:p(250.3,455.4),left:.8},{from:p(216,464),to:p(222.3,459.5),left:1.7},{from:p(224.3,455.7),to:p(223.5,451.1),left:-1},{from:p(224.6,452),to:p(224.6,448),left:-1.3},{from:p(225.3,443.5),to:p(224.8,441),left:.6}],
   actors:[
     {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
     {id:'kwl-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(KWL_CAR)},
@@ -551,9 +551,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-1048,z:-1228,radius:18},{x:-1080,z:-1246,radius:24},{x:-1020,z:-1208,radius:22},{x:-1045,z:-1252,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1009.5,-1194.9)},frame:{yaw:0,pitch:20},state:'On Kings Weston Lane at 40 mph.'},
-        centre:{pause:{kind:'stop',at:p(-1046.4,-1225.6)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-1053.4,-1229.5)},when:{actor:'oncoming-car',at:p(-1072.2,-1242.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Merebank Road.'},
-        clear:{pause:{kind:'stop',at:p(-1046.4,-1225.6)},when:{actor:'oncoming-car',at:p(-1012.4,-1202.8)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-1053.4,-1229.5)},when:{actor:'oncoming-car',at:p(-1012.4,-1202.8)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

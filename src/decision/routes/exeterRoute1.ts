@@ -32,11 +32,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Thorverton Road, at the edge of Silverton Road.'}},
   'hennock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-275.5,-289.2)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Hennock Road East. They are red.'}},
-  'hennock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-431.6,-631.4)},when:{actor:'hennock-roundabout-car',at:p(-414.5,-648.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hennock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-430.9,-630.6)},when:{actor:'hennock-roundabout-car',at:p(-414.5,-648.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'homburg-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(37.1,259.0)},when:{actor:'homburg-roundabout-car',at:p(20.4,277.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'thorverton-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(157.4,40.7)},when:{actor:'thorverton-turn-car',at:p(130.2,-11.5)},frame:{yaw:-10,pitch:40,shift:-4},
+  'thorverton-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(150.1,26.5)},when:{actor:'thorverton-turn-car',at:p(130.2,-11.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Thorverton Road.'}}
 };
 
@@ -70,7 +70,7 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(168.2,3.2)},frame:{yaw:0,pitch:22},state:'On Thorverton Road, Silverton Road ahead.'},
         line:{pause:{kind:'stop',at:p(152.8,12.4)},when:{actor:'thorverton-right-car',at:p(118.2,-29.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(152.8,12.4)},when:{actor:'thorverton-right-car',at:p(147.7,16.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(152.8,12.4)},when:{actor:'thorverton-right-car',at:p(151.2,24.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -127,7 +127,7 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Hennock Road East, right at the lights on to Hennock Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-246.3,-282.2),
+      instructAt:p(-208.0,-265.2),
       starts:[],
       lights:p(-302.7,-291.8),
       endAt:p(-322.4,-324.1),
@@ -192,8 +192,8 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-432,z:-650,radius:17},{x:-422,z:-616,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-417.3,-607.5)},frame:{yaw:0,pitch:22},state:'On Hennock Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-431.6,-631.4)},when:{actor:'hennock-roundabout-car',at:p(-414.5,-648.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-431.6,-631.4)},when:{actor:'hennock-roundabout-car',at:p(-452.4,-638.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-430.9,-630.6)},when:{actor:'hennock-roundabout-car',at:p(-414.5,-648.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-430.9,-630.6)},when:{actor:'hennock-roundabout-car',at:p(-452.4,-638.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -248,7 +248,7 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Hennock Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-369.1,-468.3),
+      instructAt:p(-374.6,-480.7),
       starts:[{actor:'cyclist',at:p(-369.1,-468.3),delay:0}],
       endAt:p(-348.5,-422.8),
       selfCancel:false,
@@ -472,9 +472,9 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:157,z:41,radius:14},{x:130,z:-12,radius:22},{x:179,z:156,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(163.8,63.7)},frame:{yaw:0,pitch:20},state:'On Silverton Road.'},
-        centre:{pause:{kind:'stop',at:p(157.4,40.7)},when:{actor:'thorverton-turn-car',at:p(130.2,-11.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(150.1,26.5)},when:{actor:'thorverton-turn-car',at:p(130.2,-11.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Thorverton Road.'},
-        clear:{pause:{kind:'stop',at:p(157.4,40.7)},when:{actor:'thorverton-turn-car',at:p(164.4,60.0)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(150.1,26.5)},when:{actor:'thorverton-turn-car',at:p(164.4,60.0)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

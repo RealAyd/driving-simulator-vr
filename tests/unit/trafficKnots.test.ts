@@ -1,8 +1,9 @@
 import {describe,expect,it} from 'vitest';
-import {parseLocation} from '../../src/contracts';
+import {parseLocation,type Location} from '../../src/contracts';
 import {Traffic} from '../../src/actors/traffic';
 import {kerbFootprints,layoutTownscape} from '../../src/world/townscape';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
+import goodmayesJson from '../../content/locations/goodmayes.json';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 
@@ -39,4 +40,31 @@ describe('a busy mini-roundabout',()=>{
     expect(longest[Math.floor(longest.length/2)]!).toBeLessThan(70);
     expect(longest.at(-1)!).toBeLessThan(180);
   },900_000);
+});
+
+/**
+ * Goodmayes, Green Lane at Aberdour Road: one car stood waiting to turn right for the one coming the other way, and that
+ * one, turning left into the same road, stood waiting for it: for good, with the learner behind them. And a car waved on
+ * out of a knot still gave way to those standing in it.
+ */
+describe('a side road off a road that goes straight on',()=>{
+  const base=parseLocation(goodmayesJson),like=base.roads.find(r=>r.name&&!r.oneway&&r.lanes.count===2)!;
+  const road=(id:string,at:ReadonlyArray<readonly [number,number]>)=>({...structuredClone(like),id,name:id,oneway:false,speedLimitMph:30,ends:undefined,centreline:at.map(([x,z])=>({x,z}))});
+  const place={...structuredClone(base),buildings:[],junctions:[],signals:[],crossings:[],furniture:[],parkedCars:[],areas:[],
+    roads:[road('main',[[-80,0],[0,0],[80,0]]),road('side',[[0,0],[0,40],[0,80]]),road('west',[[-80,0],[-80,80],[0,80]]),road('east',[[80,0],[80,80],[0,80]])],
+    spawn:{position:{x:0,y:0,z:-300},headingDeg:180}} as unknown as Location;
+  it('has nobody waiting for good for someone who waits for them',()=>{
+    // (Watching from beside it: nobody is taken off out of sight. Before, a car stood 87 to 159 s in half of these.)
+    for(const [x,z] of [[14,-12],[0,-30]] as const)for(const seed of [1,2,3,4,5,6]){
+      const learner={pose:{position:{x,y:0,z},heading:Math.PI},speed:0};
+      const traffic=new Traffic(place,{count:10,parked:[],learner:()=>learner,seed}),still=new Map<string,number>();
+      for(let t=0;t<180;t+=1/20){
+        traffic.fixedUpdate(1/20);
+        for(const c of traffic.cars){
+          const v=c.visible&&c.speed<.2?(still.get(c.id)??0)+1/20:0;still.set(c.id,v);
+          if(v>45)expect.fail(`seed ${seed}, ${t.toFixed(0)} s: ${c.id} at (${c.pose.position.x.toFixed(0)},${c.pose.position.z.toFixed(0)}), ${traffic.reasons().find(r=>r.id===c.id)?.why}`);
+        }
+      }
+    }
+  },120_000);
 });

@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Stockmans Lane. They are red.'}},
   'boucher-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-245.1,438.5)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-224.2,383.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Boucher Road, the crossing just ahead.'}},
-  'balmoral-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(147.7,-32.2)},when:{actor:'balmoral-turn-car',at:p(185.9,-70.7)},frame:{yaw:-10,pitch:40,shift:-4},
+  'balmoral-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(158.1,-43.0)},when:{actor:'balmoral-turn-car',at:p(185.9,-70.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Balmoral Road.'}}
 };
 
@@ -45,7 +45,7 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Belfast: Boucher Road and Stockmans Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:245.3,z:269.4,headingDeg:306},
   through:pts([[-22,140],[-115,245],[-202,378],[-300,538],[-212,653],[-124,726],[-81,757],[-30,821],[-30,821],[-81,757],[-124,726],[-212,653],[-115,245],[-22,140],[93,28],[251,15]]),
-  shifts:[{from:p(35.0,920.6),to:p(18.5,901.7),left:.5}],
+  shifts:[{from:p(41.3,928.2),to:p(24.9,909.4),left:0.5}],
   actors:[
     {id:'boucher-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BOUCHER_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -228,14 +228,14 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'the road off Lisburn Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(51.0,939.8),
-      starts:[{actor:'cyclist',at:p(51.0,939.8),delay:0}],
-      endAt:p(18.5,901.7),
+      instructAt:p(57.4,947.5),
+      starts:[{actor:'cyclist',at:p(57.4,947.5),delay:0}],
+      endAt:p(24.9,909.4),
       selfCancel:false,
-      quiet:[{x:19,z:902,radius:36}],
+      quiet:[{x:25,z:909,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(35.0,920.6)},frame:{yaw:-15,pitch:28},state:'On the road off Lisburn Road.'},
-        stopped:{pause:{kind:'stop',at:p(18.5,901.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(41.3,928.2)},frame:{yaw:-15,pitch:28},state:'On the road off Lisburn Road.'},
+        stopped:{pause:{kind:'stop',at:p(24.9,909.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -284,15 +284,15 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'the road off Lisburn Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(18.5,901.7),
-      starts:[{actor:'cyclist',at:p(51.0,939.8),delay:0}],
-      endAt:p(-7.9,885.8),
-      quietUntil:p(-39.1,910.8),
-      quiet:[{x:19,z:902,radius:42}],
+      instructAt:p(24.9,909.4),
+      starts:[{actor:'cyclist',at:p(57.4,947.5),delay:0}],
+      endAt:p(1.2,884.5),
+      quietUntil:p(-31.4,906.4),
+      quiet:[{x:25,z:909,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(18.5,901.7)},when:{actor:'cyclist',at:p(33.3,916.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(24.9,909.4)},when:{actor:'cyclist',at:p(39.7,924.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(18.5,901.7)},when:{actor:'cyclist',at:p(-6.9,885.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(24.9,909.4)},when:{actor:'cyclist',at:p(1.3,884.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -451,12 +451,12 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(114.7,4.6),
       starts:[{actor:'balmoral-turn-car',at:p(114.7,4.6),delay:0}],
       endAt:p(186.8,-31.6),
-      quiet:[{x:148,z:-32,radius:14},{x:186,z:-71,radius:22},{x:115,z:5,radius:16}],
+      quiet:[{x:158,z:-43,radius:14},{x:186,z:-71,radius:22},{x:115,z:5,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(132.0,-14.1)},frame:{yaw:0,pitch:20},state:'On Boucher Road.'},
-        centre:{pause:{kind:'stop',at:p(147.7,-32.2)},when:{actor:'balmoral-turn-car',at:p(185.9,-70.7)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(158.1,-43.0)},when:{actor:'balmoral-turn-car',at:p(185.9,-70.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Balmoral Road.'},
-        clear:{pause:{kind:'stop',at:p(147.7,-32.2)},when:{actor:'balmoral-turn-car',at:p(138.9,-12.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(158.1,-43.0)},when:{actor:'balmoral-turn-car',at:p(148.6,-23.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

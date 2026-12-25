@@ -208,12 +208,12 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       quiet:[{x:-242,z:-49,radius:16},{x:-245,z:-24,radius:14},{x:-218,z:-49,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(-239.5,-41.4)},
+          pause:{kind:'stop',at:p(-241.4,-38.1)},
           when:{actor:'paton-roundabout-car',at:p(-217.8,-49)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Paton Street Roundabout.'
         },
-        clear:{pause:{kind:'stop',at:p(-239.5,-41.4)},when:{actor:'paton-roundabout-car',at:p(-257.3,-63.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-241.4,-38.1)},when:{actor:'paton-roundabout-car',at:p(-257.3,-63.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -363,13 +363,13 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       quiet:[{x:-239,z:-368,radius:16},{x:-232,z:-335,radius:14},{x:-214,z:-359,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(-235.5,-353)},
+          pause:{kind:'stop',at:p(-235.1,-349.0)},
           when:{actor:'station-brae-roundabout-car',at:p(-213.6,-359.3)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Station Brae Roundabout.'
         },
         clear:{
-          pause:{kind:'stop',at:p(-235.5,-353)},
+          pause:{kind:'stop',at:p(-235.1,-349.0)},
           when:{actor:'station-brae-roundabout-car',at:p(-238.8,-378.6)},
           frame:{yaw:-10,pitch:28},
           state:'Still at the give way line.'
@@ -824,7 +824,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
           frame:{yaw:-85,pitch:40,shift:4},
           state:'At the end of Glenfield Crescent, at the edge of Glenfield Road West.'
         },
-        clear:{pause:{kind:'stop',at:p(361.2,146.9)},when:{actor:'glenfield-right-car',at:p(373.3,164.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(361.2,146.9)},when:{actor:'glenfield-right-car',at:p(373.3,164.3)},frame:{yaw:10,pitch:26},state:'Still at the end of Glenfield Crescent.'}
       },
       stages:[
         {
@@ -1088,13 +1088,13 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       quiet:[{x:-155,z:-147,radius:16},{x:-142,z:-132,radius:14},{x:-182,z:-176,radius:14},{x:-151,z:-167,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(-150.7,-146.9)},
+          pause:{kind:'stop',at:p(-150.1,-145.9)},
           when:{actor:'gala-water-roundabout-car',at:p(-151.5,-167.5)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Gala Water Roundabout.'
         },
         clear:{
-          pause:{kind:'stop',at:p(-150.7,-146.9)},
+          pause:{kind:'stop',at:p(-150.1,-145.9)},
           when:{actor:'gala-water-roundabout-car',at:p(-176.2,-136.1)},
           frame:{yaw:-10,pitch:28},
           state:'Still at the give way line.'

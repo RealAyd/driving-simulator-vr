@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {AN_AIRD_ROUNDABOUT_CAR,BELFORD_CROSSING_PEDESTRIAN,BYPASS_ROUNDABOUT_CAR,CYCLIST,GLEN_NEVIS_MINI_CAR,INVERNESS_PEDESTRIAN,MONTROSE_RIGHT_CAR} from './fortWilliamRoute1Paths';
 
 /**
- * Fort William, An Aird and Belford Road: eight challenges on a loop from the test centre at the college on Carmichael Way: the first exit at the An Aird roundabout, pulling up and moving off on Camanachd Crescent, right on to Montrose Avenue, a pedestrian stepping out, the Glen Nevis mini-roundabout, a signal crossing on Belford Road, and the second exit at the A82 roundabout. Chosen from the map and the published evidence (content/packs/fort-william/ROUTES.md). Scene fort-william-route-1
+ * Fort William, An Aird and Belford Road: eight challenges on a loop from the test centre at the college on Carmichael Way: the first exit at the An Aird roundabout, pulling up and moving off on Camanachd Crescent, right on to Montrose Avenue, a pedestrian stepping out, right at the Glen Nevis mini-roundabout, a signal crossing on Belford Road, and the second exit at the A82 roundabout. Chosen from the map and the published evidence (content/packs/fort-william/ROUTES.md). Scene fort-william-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'montrose-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(552.0,-399.3)},when:{actor:'montrose-right-car',at:p(564.4,-367.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Wades Road, at the edge of Montrose Avenue.'}},
-  'glen-nevis-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(606.8,72.3)},when:{actor:'glen-nevis-mini-car',at:p(572.6,72.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'glen-nevis-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(606.8,72.3)},when:{actor:'glen-nevis-mini-car',at:p(578.0,73.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'belford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(325.8,88.9)},lights:'red',when:{actor:'belford-crossing-pedestrian',at:p(286.8,112.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Belford Road, the crossing just ahead.'}},
@@ -343,35 +343,33 @@ export const FORT_WILLIAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'glen-nevis-mini',
-      title:'Mini-roundabout, ahead',
-      where:'North Road at Glen Nevis Road, ahead on to Belford Road',
-      instruction:'At the mini-roundabout, follow the road ahead, please.',
+      turn:'right',
+      title:'Mini-roundabout, turn right',
+      where:'North Road at Glen Nevis Road, right on to Belford Road',
+      instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(662.2,4.9),
       starts:[{actor:'glen-nevis-mini-car',at:p(662.2,4.9),delay:0}],
       endAt:p(557.3,71.6),
       quiet:[{x:599,z:81,radius:16},{x:618,z:58,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(624.3,50.5)},frame:{yaw:0,pitch:22},state:'On North Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(606.8,72.3)},when:{actor:'glen-nevis-mini-car',at:p(572.6,72.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(606.8,72.3)},when:{actor:'glen-nevis-mini-car',at:p(578.0,73.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(606.8,72.3)},when:{actor:'glen-nevis-mini-car',at:p(613.6,83.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the mini-roundabout',
-              message:'Slow down for the mini-roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are turning right.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
