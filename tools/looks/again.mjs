@@ -7,39 +7,9 @@ import path from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {fork} from 'node:child_process';
 import {rolldown} from 'rolldown';
-import {groundOf,lens,measure,screens} from './picture.mjs';
+import {FAULTS,badness,groundOf,lens,measure,screens} from './picture.mjs';
 const arg=(n,d)=>{const i=process.argv.indexOf(n);return i<0?d:process.argv[i+1]};
 const read=f=>fs.readFileSync(f,'utf8').trim().split('\n').map(l=>JSON.parse(l));
-
-/** What is wrong with a picture, each with how bad (0: nothing), from its numbers. */
-export const FAULTS={
-  'car covered (sign, post, person, car)':r=>r.carBy>=.1?r.carBy:0,
-  'car covered by a quarter or more':r=>r.car>=.25?r.car:0,
-  'the one asked about covered (sign, post, person, car)':r=>r.about!=='gone'&&r.userBy>=.3?r.userBy:0,
-  'the one asked about half hidden or more':r=>r.about!=='gone'&&r.user>=.45?r.user:0,
-  'the one asked about cut or out of the picture':r=>r.about!=='gone'&&r.out>0?r.out:0,
-  'the one asked about at the very edge':r=>r.about!=='gone'&&r.out===0&&r.edge<.05?1:0,
-  'the one asked about under 12 px high':r=>r.about==='user'&&r.px<12?1:0,
-  'where the next would come from hidden or out':r=>r.about==='gone'&&(r.user>=.45||r.out>.4)?1:0,
-  'a quarter or more walls, roofs, fences near':r=>r.built>=.25?r.built:0,
-  'four tenths or more houses within 25 m':r=>r.house>=.4?r.house:0,
-  'a third or more bare grass near':r=>r.grass>=.33?r.grass:0,
-  'half or more of the two':r=>r.built+r.grass>=.5?r.built+r.grass:0,
-  'a vehicle or sign over a tenth of the picture':r=>r.thing>=.1?r.thing:0,
-  'a post over 4% of the picture':r=>r.post>=.04?r.post:0,
-  'things before the car over an eighth of the picture':r=>r.front>=.125?r.front:0,
-  'the same over a quarter':r=>r.front>=.25?r.front:0,
-  'a tree over an eighth':r=>r.crown>=.125?r.crown:0,
-  'the road the next comes along half hidden or more':r=>r.next>=.5?r.next:0,
-  'the road turned into not in it':r=>r.into===0?1:0,
-  'the learner\'s car under a tenth of the width upright, a twelfth on its side':r=>r.own<(r.screen==='upright'?.1:1/12)?1:0,
-  'the sign it waits at behind another':r=>r.sign>=.5?1:0,
-  'a post cut open by the near plane':r=>r.cut>0?1:0,
-  'the back of a traffic light within 6 m of the camera':r=>r.backs>0?1:0,
-  'no sky line':r=>r.sky<=0?1:0
-};
-/** One number for a picture's faults, for telling a better from a worse one. */
-export const badness=r=>4*r.carBy+3*Math.max(0,r.car-r.carBy)+(r.about==='gone'?1.5:5)*Math.min(1,Math.max(r.user,r.out))+3*Math.max(0,r.built-.12)+2.5*Math.max(0,r.house-.25)+2*Math.max(0,r.grass-.2)+4*Math.max(0,r.thing-.04)+6*Math.max(0,r.post-.02)+3*Math.max(0,r.front-.08)+2*r.next+(r.about==='user'?1.2*Math.max(0,1-r.px/16):0);
 
 if(arg('--table')){
   const i=process.argv.indexOf('--table'),key=r=>`${r.route} ${r.scenario}/${r.stage} [${r.screen}]`,a=read(process.argv[i+1]),b=new Map(read(process.argv[i+2]).map(r=>[key(r),r]));

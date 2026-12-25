@@ -1,5 +1,6 @@
 import {forwardFromHeading,rightFromHeading,type Location,type Road,type Vec2} from '../contracts';
 import {roadHalfWidth,roadsNear,sampleRoad,surfaceAt} from '../world/roadGeometry';
+import {dividerOf} from '../world/roadLanes';
 import {linesAlong} from '../world/junctionControls';
 import {layoutRoundabouts} from '../world/roundaboutLayout';
 import type {KerbFootprint} from '../world/townscape';
@@ -42,7 +43,7 @@ const CLOSE=1.5,FLAT=.01;
 const PASSED=.7;
 
 /** The road driven along at a point: how far right of its middle the car is, and its direction, as driven. */
-interface On{road:Road;way:1|-1;off:number;across:number;along:number;dir:Vec2;same:number;
+interface On{road:Road;way:1|-1;off:number;across:number;/** How far right of its middle the line between the two ways is. */middle:number;along:number;dir:Vec2;same:number;
   /** Whether the whole car is well within this road there, away from any roundabout: nothing else need be looked for under it. */
   within:boolean}
 
@@ -92,7 +93,7 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
       const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z,k=same>0?1:-1;
       if(s.distance>roadHalfWidth(road)+.6||Math.abs(same)<.94||(on&&on.off<=s.distance))continue;
       const within=s.distance+HALF+LONG*(Math.sqrt(Math.max(0,1-same*same))+.1)<roadHalfWidth(road)&&!islands.some(l=>Math.hypot(l.centre.x-p.x,l.centre.z-p.z)<60);
-      on={road,way:k,off:s.distance,across:k*s.lateral,along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k},same:Math.abs(same),within};
+      on={road,way:k,off:s.distance,across:k*s.lateral,middle:-k*dividerOf(road),along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k},same:Math.abs(same),within};
     }
     return on;
   });
@@ -156,10 +157,10 @@ function kept(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Partial<KerbF
     }
     if(!on||again)return;
     const {road,across}=on;
-    if(road.oneway||road.lanes.count%2)return;
+    if(road.oneway||road.lanes.count<2)return;
     const island=splitters.find(s=>s.road===road&&(on.along-s.noseAlong)*(on.along-s.tailAlong)<=0);
     hatched[i]=!!island;
-    if(island||beforeLine(on)||!turning(i))line[i]=-across-(island?island.width/2*(1-(on.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0)-HALF-LINE;
+    if(island||beforeLine(on)||!turning(i))line[i]=on.middle-across-(island?island.width/2*(1-(on.along-island.noseAlong)/(island.tailAlong-island.noseAlong)):0)-HALF-LINE;
   });
   const wanted=path.map((_,i)=>least[i]!>1e-3||most[i]!<-1e-3||line[i]!<-1e-3);
   if(!wanted.some(Boolean))return path;

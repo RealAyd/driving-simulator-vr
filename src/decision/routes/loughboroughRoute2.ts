@@ -44,7 +44,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Belton Road, the zebra crossing just ahead.'}},
   // (In position at the turn: the car comes there through the North Road lights, held at red for a time no one can
   // know, so the blue car is timed to the car waiting rather than to the car on the move.)
-  'gordon-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1136.4,-92.6)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:40,shift:-4},
+  'gordon-road-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1137,-94.1)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting to turn right into Gordon Road.'}}
 };
 
@@ -62,7 +62,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Pulled in to the kerb on Belton Road, past Bottleacre Lane and short of Stanford Hill (no cars parked along it).
   // And kept off the kerb going out of the one-way square at the North Road lights, and coming back, off the crossing
   // island on the left as it threads the gap between two islands into Station Boulevard, and past it.
-  shifts:[{from:p(765.9,146.2),to:p(743.6,151.6),left:0.59},{from:p(1039.8,-87.8),to:p(1036.8,-74.2),left:.6},{from:p(1032.9,-97.4),to:p(1044,-115),left:-.4},{from:p(1045.2,-113.7),to:p(1052.6,-113.4),left:.7}],
+  shifts:[{from:p(765.9,146.2),to:p(743.6,151.6),left:0.59},{from:p(1039.8,-87.8),to:p(1036.8,-74.2),left:.6},{from:p(1045.2,-113.7),to:p(1052.6,-113.4),left:.7}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
     // Crossing Belton Road at the lights, from the far side into the lane the car turns into, still crossing on green.
@@ -525,9 +525,9 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:1150,z:-84,radius:20},{x:1175,z:-62,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(1092.4,-105.5)},frame:{yaw:0,pitch:20},state:'On Station Boulevard, Gordon Road ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(1136.4,-92.6)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(1137,-94.1)},when:{actor:'return-car',at:p(1159.4,-76)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Gordon Road.'},
-        clear:{pause:{kind:'stop',at:p(1136.4,-92.6)},when:{actor:'return-car',at:p(1111.5,-97.6)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(1137,-94.1)},when:{actor:'return-car',at:p(1111.5,-97.6)},frame:{yaw:30,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

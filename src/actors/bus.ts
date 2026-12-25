@@ -1,5 +1,5 @@
 import {headingFromDirection,type BusRunDef,type Location,type Pose,type Seconds,type SimModule,type Vec2} from '../contracts';
-import {pointAtAlong} from '../world/roadGeometry';
+import {pointAtAlong,roadHalfWidth} from '../world/roadGeometry';
 import {pointToBox} from '../world/collisions';
 import type {LearnerFootprint} from './passingVehicle';
 
@@ -41,7 +41,7 @@ export class Bus implements SimModule{
     const sign=def.direction==='with'?1:-1;
     // Lane centre: the left lane in the direction of travel (UK), half a lane from the centreline of a two-way road,
     // less 0.1 m so that on bends the body keeps clear of the kerb.
-    const offset=road.oneway?0:road.lanes.width/2-.1;
+    const offset=road.oneway?0:(road.lanes.count>2?roadHalfWidth(road)-road.lanes.width/2:road.lanes.width/2)-.1;
     // The path runs for the bus's centre, from half a bus behind `from` to half a bus behind `to`.
     const start=def.from-sign*BUS_SIZE.halfLength,end=def.to-sign*BUS_SIZE.halfLength;
     const steps=Math.max(2,Math.ceil(Math.abs(end-start)/2));
