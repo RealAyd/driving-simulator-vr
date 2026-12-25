@@ -190,12 +190,13 @@ function roadsAt(roads:readonly Road[],x:number,z:number):readonly Road[]{
 const minis=new WeakMap<object,{width:number;height:number}|null>();
 /** The pavement round a mini-roundabout: as wide as the narrowest of its roads' (null where one has none), and its height. */
 export function roundMini(location:Location,junction:Location['junctions'][number]):{width:number;height:number}|null{
-  let known=minis.get(junction);
+  // (By its list of ways in, which grows as a scene's waits find one the map leaves out.)
+  let known=minis.get(junction.entries);
   if(known===undefined){
     const roads=location.roads.filter(r=>junction.entries.includes(r.id)||[r.centreline[0]!,r.centreline.at(-1)!].some(e=>Math.hypot(e.x-junction.position.x,e.z-junction.position.z)<junction.radius));
     const width=Math.min(3,...roads.map(r=>r.pavementWidth));
     known=roads.length&&width>0?{width,height:roads[0]!.surfaceHeight+roads[0]!.kerbHeight}:null;
-    minis.set(junction,known);
+    minis.set(junction.entries,known);
   }
   return known;
 }
