@@ -124,6 +124,8 @@ const LEAD_CLEAR=60;
 const FIRST_FROM=150,FIRST_SLOWEST=4.5,FIRST_PAST=2,FIRST_BESIDE=1.6;
 /** What a question on the move is about is looked for this far on from its point (metres), and one in front that stands is taken to go on at this (m/s). */
 const FIRST_REACH=70,FIRST_GOES=3;
+/** One in front that does not get on: the question comes all the same after this long (s). */
+const FIRST_WAIT=30;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
 /** Past its own lights by this much (metres), a challenge in hand no longer keeps other lights from changing for the car. */
@@ -403,7 +405,8 @@ export class DecisionRunner{
     if(stop!==null&&!this.ending&&car.speed<.05&&s>=stop-1.2)v=lim(v,0,'stop');
     // Everyday traffic between the car and what the next question on the move is about: hung back for, so that it is through first.
     {
-      const c=this.ending||this.released?undefined:this.route.challenges[this.challenge],place=c?.place[this.stage];
+      // (The next scenario's, from the moment the car is told to go on in this one: one comes out of a roundabout just ahead of it.)
+      const c=this.ending||this.released&&this.only!==null?undefined:this.route.challenges[this.challenge+(this.released?1:0)],place=c?.place[this.released?c.stages[0]!.id:this.stage];
       if(c&&place?.pause.kind==='moving'){
         const to=this.s(place.pause.at)-s;
         if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(FIRST_SLOWEST,to/f.clear),`behind ${f.id}`);
@@ -726,7 +729,8 @@ export class DecisionRunner{
     // (Everyday traffic still between the car and what it is asked about: asked once that is through, the car coming on slowly, and at the
     // latest at the line it stops at next. A bus on the crossing in front of it, the lights green for that bus, the learner was asked
     // about people crossing at red, and "go on" was marked as dangerous: Cambridge 1, Kings Hedges Road, the owner's drive.)
-    if(pause.kind==='moving'&&this.stopAt()!==null&&this.canWait(place)&&this.inFront(c,place,s).length)return;
+    if(pause.kind==='moving'&&this.firstWait<FIRST_WAIT&&this.stopAt()!==null&&this.canWait(place)&&this.inFront(c,place,s).length){this.firstWait+=1/60;return}
+    this.firstWait=0;
     // (Stopped at red lights: the decision comes once they change.)
     if(pause.kind==='stop'&&this.redNow(c))return;
     if(place.when){
@@ -755,9 +759,11 @@ export class DecisionRunner{
   }
 
   /** What a question on the move is about, on the car's way (path metres): its lights, the line the car stops at next, or where the road
-   * user it waits for comes to that way. Null: nothing ahead. */
+   * user it waits for comes to that way. Null: nothing ahead (pulling up: one in front is no matter). */
   private about(c:ChallengeDef,place:StagePlace):number|null{
-    const from=this.s(place.pause.at),next=c.stages.slice(c.stages.findIndex(x=>x.id===this.stage)+1).map(x=>c.place[x.id]!.pause).find(p=>p.kind==='stop');
+    const k=c.stages.findIndex(x=>c.place[x.id]===place);
+    if(c.stages[k]!.safe==='approach')return null;
+    const from=this.s(place.pause.at),next=c.stages.slice(k+1).map(x=>c.place[x.id]!.pause).find(p=>p.kind==='stop');
     const who=place.when?this.path.reduce((best,p,i)=>{const d=Math.hypot(p.x-place.when!.at.x,p.z-place.when!.at.z);return d<best.d&&this.s(this.path[i]!)>=from?{d,s:this.s(this.path[i]!)}:best},{d:8,s:-1}).s:-1;
     const list=[...(place.lights&&c.lights?[this.s(c.lights)]:[]),...(next?[this.s(next.at)+HALF_LENGTH]:[]),...(who>=0?[who]:[])].filter(v=>v>=from&&v<from+FIRST_REACH);
     return list.length?Math.max(...list):null;
@@ -778,6 +784,7 @@ export class DecisionRunner{
     });
   }
   private readonly abouts=new Map<StagePlace,number|null>();
+  private firstWait=0;
   private aboutOf(c:ChallengeDef,place:StagePlace):number|null{
     if(!this.abouts.has(place))this.abouts.set(place,this.about(c,place));
     return this.abouts.get(place)!;
