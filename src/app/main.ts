@@ -3480,7 +3480,7 @@ export async function boot():Promise<void>{
   const showLeftOut=()=>{
     const out=shot&&behind&&decision?.frozen&&session.state==='running'?shotOut:NONE;
     if(out===leftOut)return;
-    leftOut=out;streets?.leaveOut(out);woods?.leaveOut(out);lights?.leaveOut(out);
+    leftOut=out;streets?.leaveOut(out);woods?.leaveOut(out);lights?.leaveOut(out);signage?.leaveOut(out);
   };
   /** The framing of the decision paused at (the camera goes back to it after a look). */
   let decisionFrame:Frame|null=null;
