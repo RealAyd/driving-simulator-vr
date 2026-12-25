@@ -167,14 +167,14 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Middleton Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(272.2,434.3),
-      starts:[{actor:'middleton-pedestrian',at:p(272.2,434.3),delay:0}],
-      endAt:p(278.9,334.9),
-      quiet:[{x:282,z:373,radius:26}],
+      instructAt:p(270,443),
+      starts:[{actor:'middleton-pedestrian',at:p(270,443),delay:0}],
+      endAt:p(279.3,343.9),
+      quiet:[{x:281.6,z:382.1,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(274.6,422.5)},when:{actor:'middleton-pedestrian',at:p(280.3,372.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(272.8,431.3)},when:{actor:'middleton-pedestrian',at:p(279.9,381.9)},frame:{yaw:0,pitch:28},
           state:'On Middleton Road.'},
-        held:{pause:{kind:'stop',at:p(279.1,389.9)},when:{actor:'middleton-pedestrian',at:p(285.9,373.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(278.2,398.9)},when:{actor:'middleton-pedestrian',at:p(285.5,382.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

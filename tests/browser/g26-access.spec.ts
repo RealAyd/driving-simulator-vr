@@ -27,7 +27,8 @@ async function signInByEmail(page:Page,email:string){
   const code=/(\d{6})/.exec(mail.filter(m=>m.to===email).at(-1)!.subject)![1]!;
   await page.fill('#code-input',code);
   await page.click('#code-send');
-  await expect(page.locator('#account-main')).toBeVisible();
+  // (Three answers, each waiting for a frame: up to 7 s while two pages draw without a graphics card.)
+  await expect(page.locator('#account-main')).toBeVisible({timeout:15_000});
 }
 
 test('G26: a free try without signing up (one free drive here), used only when completed; then Start asks to sign up to save progress; Continue driving opens the paywall from the Starter Pass; paying starts the drive',async({page})=>{
