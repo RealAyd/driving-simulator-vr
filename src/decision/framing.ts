@@ -150,8 +150,9 @@ const USER_OVER={house:4,wall:5,plate:7,post:5};
 const LEFT_OUT={each:1.1,most:3};
 const CAR_AT:Vec2={x:0,z:0};
 /** What this near the camera (metres) is wall, roof, hedge or bare grass is not street: the share of the free part it may take, and
- * what more costs; and a bus, a van or a plate the same. A house counts for less the further off it is, to nothing at `FAR_FILL`. */
-const NEAR_FILL=15,FAR_FILL=28,FILL={built:.12,builtCost:7,bare:.2,bareCost:4,thing:.05,thingCost:8},FILL_RAYS=[12,8] as const;
+ * what more costs; and a bus, a van or a plate the same. A house counts for less the further off it is, to nothing at `FAR_FILL`, and
+ * for more nearer than the car (`BEFORE_CAR`). */
+const NEAR_FILL=15,FAR_FILL=28,FILL={built:.12,builtCost:10,bare:.2,bareCost:4,thing:.05,thingCost:8},FILL_RAYS=[12,8] as const,BEFORE_CAR=1.8;
 /** Half the length of a car asked about, about (metres), and what each corner of it cut off by the edge of the free part costs. */
 const WHOLE=1.7,CUT_COST=1.2;
 /** Whoever is asked about is this far in from the edge of the free part (as `ROOM`), and what nearer costs. */
@@ -219,7 +220,7 @@ function fills(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[],bare:Bar
   const near=tall.filter(t=>!t.thin&&Math.hypot(t.x-e.x,t.z-e.z)-t.reach<(t.small?NEAR_FILL:FAR_FILL)),[across,up]=FILL_RAYS;
   const f={x:look.x-e.x,y:look.y-e.y,z:look.z-e.z},n=Math.hypot(f.x,f.y,f.z),flat=Math.hypot(f.x,f.z)||1e-9,sin=f.y/n,cos=flat/n,tx=Math.tan(lens.halfAcross),ty=Math.tan(lens.halfUp);
   let built=0,ground=0,thing=0;
-  const all=across*up,shares=()=>({built:built/all,bare:ground/all,thing:thing/all});
+  const car=Math.hypot(e.x,e.z),all=across*up,shares=()=>({built:built/all,bare:ground/all,thing:thing/all});
   for(let i=0;i<across;i++){
     if(i&&fillCost(shares())>spare)break;
     for(let j=0;j<up;j++){
@@ -227,7 +228,7 @@ function fills(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[],bare:Bar
       const dx=(f.x/n-f.z/flat*X-f.x/flat*sin*Y)/m,dy=(f.y/n+cos*Y)/m,dz=(f.z/n+f.x/flat*X-f.z/flat*sin*Y)/m;
       let far=Math.min(FAR_FILL,dy<0?-e.y/dy:Infinity),what:Box|null=null;
       for(const t of near){const d=along(e,dx,dy,dz,t);if(d<far){far=d;what=t}}
-      if(what){if(what.small){if(far<NEAR_FILL)thing++}else built+=(what.leaves?.35:1)*Math.min(1,(FAR_FILL-far)/(FAR_FILL-NEAR_FILL))}
+      if(what){if(what.small){if(far<NEAR_FILL)thing++}else built+=(what.leaves?.35:far<car?BEFORE_CAR:1)*Math.min(1,(FAR_FILL-far)/(FAR_FILL-NEAR_FILL))}
       else if(far<NEAR_FILL&&bare(e.x+dx*far,e.z+dz*far))ground++;
     }
   }
@@ -412,7 +413,7 @@ const ON_ROAD=2,TAKES={crown:.06,person:.03,post:.018,trunk:.03},OUT_RAYS=[30,16
  * camera and what the question shows, by the names they are drawn as (`Tall.out`). For a picture that stands still.
  */
 export function leaveOut(shot:Shot,subject:Subject,free:Free,usual:Lens,tall:readonly Tall[]):Set<string>{
-  const e=shotEye(shot),lens=lensOf(shot,usual),on=viewFrom(e,shot.look,lens),{at,meets}=subject,[foot,top]=subject.up??[.1,1.6],far=Math.hypot(at.x,at.z)||1,wide=subject.up?.2:.7,car=Math.hypot(e.x,e.z);
+  const e=shotEye(shot),lens=lensOf(shot,usual),on=viewFrom(e,shot.look,lens),{at,meets}=subject,[foot,top]=subject.up??[.1,1.6],far=Math.hypot(at.x,at.z)||1,wide=subject.up?.3:.7,car=Math.hypot(e.x,e.z);
   const boxes=tall.map(boxOf),may=boxes.filter(t=>t.out),out=new Set<string>();
   const body:Vec3[]=[-1,1].flatMap(x=>[-2,-1,0,1,2].flatMap(z=>[.45,1.25].map(y=>({x:x*.75,y,z}))));
   const user:Vec3[]=[-1,0,1].flatMap(k=>[.12,.5,.88].map(h=>({x:at.x-at.z/far*wide*k,y:foot+(top-foot)*h,z:at.z+at.x/far*wide*k})));
