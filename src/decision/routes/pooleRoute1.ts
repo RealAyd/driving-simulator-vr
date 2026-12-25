@@ -122,14 +122,14 @@ export const POOLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Hatch Pond Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(241.7,-139.0),
-      starts:[{actor:'hatch-pond-pedestrian',at:p(241.7,-139.0),delay:0}],
-      endAt:p(148.7,-171.1),
-      quiet:[{x:182,z:-156,radius:26}],
+      instructAt:p(206.6,-146.3),
+      starts:[{actor:'hatch-pond-pedestrian',at:p(206.6,-146.3),delay:0}],
+      endAt:p(116.1,-186.3),
+      quiet:[{x:149.4,z:-171.1,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(220.0,-142.7)},when:{actor:'hatch-pond-pedestrian',at:p(181.7,-154.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(186,-154.1)},when:{actor:'hatch-pond-pedestrian',at:p(148.9,-169.2)},frame:{yaw:0,pitch:28},
           state:'On Hatch Pond Road.'},
-        held:{pause:{kind:'stop',at:p(197.2,-149.8)},when:{actor:'hatch-pond-pedestrian',at:p(184.3,-160.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(164.1,-163.8)},when:{actor:'hatch-pond-pedestrian',at:p(152,-175.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

@@ -416,16 +416,16 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Pulling up on the left',
       where:'Springcroft Road, past Springcroft Avenue',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(399.6,-13),
+      instructAt:p(394.8,-18.1),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(375.3,-57.5),
+      endAt:p(372.6,-63.9),
       selfCancel:false,
       // The pull-up, and the stretch of Springcroft Road behind it.
-      quiet:[{x:375.3,z:-57.5,radius:34},{x:383.3,z:-38.1,radius:30}],
+      quiet:[{x:372,z:-64,radius:34},{x:380,z:-45,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(383.3,-38.1)},frame:{yaw:-15,pitch:28},state:'On Springcroft Road, past Springcroft Avenue.'},
-        stopped:{pause:{kind:'stop',at:p(375.3,-57.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(380.6,-44.5)},frame:{yaw:-15,pitch:28},state:'On Springcroft Road, past Springcroft Avenue.'},
+        stopped:{pause:{kind:'stop',at:p(372.6,-63.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -474,15 +474,15 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Moving off',
       where:'Springcroft Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(375.3,-57.5),
+      instructAt:p(372.6,-63.9),
       // (Set going as the car stops at the kerb, 70 m behind it.)
-      starts:[{actor:'cyclist',at:p(375.3,-57.5),delay:0}],
-      endAt:p(357.6,-114.6),
-      quiet:[{x:375.3,z:-57.5,radius:40},{x:383.3,z:-38.1,radius:30}],
+      starts:[{actor:'cyclist',at:p(372.6,-63.9),delay:0}],
+      endAt:p(356.2,-121.5),
+      quiet:[{x:372,z:-64,radius:40},{x:380,z:-45,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(375.3,-57.5)},when:{actor:'cyclist',at:p(383.9,-41.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(372.6,-63.9)},when:{actor:'cyclist',at:p(381.8,-48.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(375.3,-57.5)},when:{actor:'cyclist',at:p(364.8,-85.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(372.6,-63.9)},when:{actor:'cyclist',at:p(363,-92.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
