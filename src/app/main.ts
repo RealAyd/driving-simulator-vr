@@ -377,7 +377,8 @@ export async function boot():Promise<void>{
   /** The drive follows the weather now unless the address or the driver chose conditions. */
   const followsWeather=()=>!askedConditions&&savedConditions()===null&&(!navigator.webdriver||new URLSearchParams(location.search).get('weather')==='live');
   /** Where the weather is followed: the drive's test centre, else the driver's centre, else London. */
-  let weatherAt={lat:51.5074,lon:-0.1278};
+  const LONDON={lat:51.5074,lon:-0.1278};
+  let weatherAt=LONDON;
   let liveWeather=false;
   /** The Settings choice: Live while the weather is followed. */
   const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(conditions))};
@@ -2466,6 +2467,11 @@ export async function boot():Promise<void>{
     illustrations.reset();mockPreview=null;stagedPath=null;
     shownKey=key;
     const entry=key?EXERCISES[key]!:null;
+    // (The weather there, not where the last drive was: a place of its own on the Earth, else the driver's centre, else London.)
+    if(key){
+      const c=savedCentre(),at=placeGeo.get(key)??(c?{lat:c.lat,lon:c.lon}:LONDON);
+      if(Math.abs(at.lat-weatherAt.lat)+Math.abs(at.lon-weatherAt.lon)>.1)void followWeather({lat:at.lat,lon:at.lon});
+    }
     chosen=entry&&driveMode==='test'&&entry.test?{scenario:entry.test}:entry&&driveMode==='lesson'&&entry.lesson?{scenario:entry.lesson}:entry;
     byId('exercise-list').hidden=!!chosen;
     byId('exercise-detail').hidden=!chosen;
