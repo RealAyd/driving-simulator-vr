@@ -1,6 +1,6 @@
 # Looked At: List 7
 
-Every question of these routes looked at as a picture, 25 December 2026. "Words" is the rule in `ownerRules.ts` for someone still walking up to the road. 796 questions: 670 right as they were, 70 mended, 58 left (two are both). Four more never came.
+Every question of these routes looked at as a picture, 25 December 2026. "Words" is the rule in `ownerRules.ts` for someone still walking up to the road. 796 questions: 670 right as they were, 71 mended, 57 left (two are both). Four more never came.
 
 | Route | Questions | Right | Mended | Left |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Every question of these routes looked at as a picture, 25 December 2026. "Words"
 | gillingham-2 | 16 | 12 | 7: asked at the line, the red car was behind a fir; 8: garden path on the road (code) | 1, 2: a middle dash runs into the hatched island |
 | gillingham-3 | 16 | 13 | 13, 14: says which of the two roundabouts | 5: name plate over the green car |
 | gillingham-4 | 16 | 14 | 1: asked 8 m on, the lights were behind a tree | 2: lane line through the give way triangle |
-| glasgow-anniesland-1 | 16 | 13 | 13: at the kerb when asked; 14: gets to the central reservation | 4: name plate over the learner's car |
+| glasgow-anniesland-1 | 16 | 13 | 13: at the kerb when asked; 14: gets to the central reservation (and `southbrae-lights`, whose second question had stopped coming: asked at the crossing's line now, 26 m before the junction) | 4: name plate over the learner's car |
 | halifax-1 | 16 | 11 | 3, 15: at the kerb when asked | 5, 6: no line (known); 11: name plates over the black car |
 | hendon-london-1 | 16 | 15 | | 12: the lamp (known) |
 | hendon-london-2 | 17 | 13 | 16, 17: triangle painted over the zebra (code) | 1: name plate over the learner's car; 6: an empty market stall before the red light |
@@ -35,7 +35,7 @@ Every question of these routes looked at as a picture, 25 December 2026. "Words"
 | barrow-in-furness-1 | 16 | 13 | 13: at the crossing when asked, was behind a bush; 15: words | 16: zebra lines over one another at an island |
 | bishops-stortford-1 | 16 | 13 | 3, 13: at the kerb when asked | 15: name plates over the red car |
 | cardigan-1 | 14 | 11 | 3, 4: right-hand lane to turn right; 15: words | `aberystwyth-right` never came, twice (cars nose to nose, known) |
-| crawley-1 | 16 | 13 | 9, 11: at the kerb when asked | 14: a bus comes on to the ring from the right as the answer is to go |
+| crawley-1 | 16 | 13 | 9, 11: at the kerb when asked; 14: a bus came on to the ring from the right as the answer was to go (code) | |
 | dumbarton-1 | 16 | 14 | 9: the grey car stood beside a parked grey one, now orange; 13: words | 9: name plate before it |
 | edinburgh-musselburgh-1 | 16 | 13 | 13: at the kerb when asked | 1: a tree in the corner, name plate at the white car; 11: name plate at the blue car |
 | fraserburgh-1 | 14 | 13 | 13: words | `mid-lights` never came, twice (cars nose to nose, known) |
@@ -61,7 +61,7 @@ Mended here, each in a commit of its own with a test:
 
 | Cause | Where seen |
 | --- | --- |
-| An everyday car whose way "never comes near" is let through a junction kept clear, and came across the learner's nose as the answer was to go (`runner.ts` `trafficAhead` leaves out `goingBy`). At a roundabout: whoever is coming round, by `ringGiveWay` | Aberdeen South Cove 1 Q2 `wellington-roundabout` p(-368,149.2), Crawley 1 Q14 `horsham-road-return` p(184.6,-211.6) |
+| An everyday car whose way "never comes near" is let through a junction kept clear, and came across the learner's nose as the answer was to go (`runner.ts` `trafficAhead` leaves out `goingBy`). At a roundabout: whoever is coming round, by `ringGiveWay`. A stream of them lasts longer than the 6 s waited (Aberdeen): the commit "waited for up to 25 s", the last of `claude/looks-q7`, waits longer | Aberdeen South Cove 1 Q2 `wellington-roundabout` p(-368,149.2), Crawley 1 Q14 `horsham-road-return` p(184.6,-211.6) |
 | A question never came: the road user it waits for sets off at a point past where the car now stands (`stopLines.ts` `withStops` moved the stop, not the start) | Gillingham 1 Q8-9 `will-adams-roundabout` p(-375.4,185.4); by the numbers also Sheffield Middlewood Road 1 `leave-test-centre`, 0.8 m past |
 | A corner house's path or drive laid across the side road (`frontGardens.ts`) | Chadderton 1 Q7, 11, 12 `mainway`; Gillingham 2 Q8 `pump-lane-mini` |
 | A school's yellow zig-zags painted over a zebra's white ones (`schoolFrontages`) | Aberdeen South Cove 2 Q12 `charleston-zebra` |

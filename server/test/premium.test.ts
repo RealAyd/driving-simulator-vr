@@ -1,5 +1,5 @@
 import {createHash,createHmac} from 'node:crypto';
-import {MongoMemoryServer} from 'mongodb-memory-server-core';
+import type {MongoMemoryServer} from 'mongodb-memory-server-core';
 import {afterAll,beforeAll,describe,expect,it} from 'vitest';
 import {loadConfig} from '../src/config.js';
 import {MongoStore} from '../src/mongoStore.js';
@@ -9,6 +9,7 @@ import {MemoryPremiumStore,MongoPremiumStore} from '../src/premiumStore.js';
 import {OutboxMailer,fakeIdentities,fakeStripe} from '../src/providers.js';
 import {Service,type StripeEvent} from '../src/service.js';
 import {MemoryStore} from '../src/store.js';
+import {mongoServer} from './mongoServer.js';
 
 const SECRET='notice-secret-test-only';
 const DAY=86400_000;
@@ -359,7 +360,7 @@ describe('Practical test-centre requests: only what the simulator may see',()=>{
 // The links and states against a real MongoDB: run with MONGO_TESTS=1.
 describe.skipIf(process.env['MONGO_TESTS']!=='1')('Practical Premium: links and link states in MongoDB',()=>{
   let mongo:MongoMemoryServer;
-  beforeAll(async()=>{mongo=await MongoMemoryServer.create({binary:{version:'7.0.14'}})},120_000);
+  beforeAll(async()=>{mongo=await mongoServer()},120_000);
   afterAll(async()=>{await mongo?.stop()});
   it('one Practical account to one simulator account even at the same moment; a state is used once',async()=>{
     const store=await MongoStore.connect(mongo.getUri('dp_premium'));
