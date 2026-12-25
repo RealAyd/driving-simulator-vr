@@ -1,3 +1,4 @@
+import {lookedOver} from '../world/kerbCorners';
 import type {Location,Road,Vec2} from '../contracts';
 import {junctionMouths} from '../world/junctionControls';
 import {nearRoad,pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
@@ -149,7 +150,8 @@ export function unlinedEntries(location:Location,routes:readonly DecisionRoute[]
  * line, and the road it waits for has none. Drawn, and kept by the traffic, as every other line is (junctionControls.ts); no
  * sign: the map has none. Before the place is built, with every route of the scene.
  */
-export function giveWayWhereWaited(location:Location,routes:readonly DecisionRoute[]):void{
+export function giveWayWhereWaited(location:Location,routes:readonly DecisionRoute[]):void{lookedOver(location,()=>settleLines(location,routes))}
+function settleLines(location:Location,routes:readonly DecisionRoute[]):void{
   // (A road that goes past the junction is cut there: its two sides are then ends like the others.)
   // (The lines are worked out again only after a cut: they take a while on a big map.)
   let mouths=junctionMouths(location),wrong=wrongLines(location,waitsOf(location,routes),mouths);
