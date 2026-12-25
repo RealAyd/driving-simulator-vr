@@ -49,7 +49,7 @@ export const BANBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Banbury, Woodgreen Avenue and Park Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:116,z:224,headingDeg:132.7},
   through:pts([[188,200],[282,129],[384,109],[403,66],[300,4],[96,2],[-23,126],[-237,141],[-271,-71],[-182,-290],[-87,-383],[-33,-410],[64,-346],[115,-278],[88,-143],[25,-140],[-39,-99],[-109,-51],[-189,-56],[-246,24],[-192,178],[-55,337],[32,364],[100,287],[115,223]]),
-  shifts:[{from:p(414,51),to:p(406,27),left:-1},{from:p(-171,263),to:p(-174,244),left:-1.2},{from:p(-101,-401),to:p(-95,-390),left:-1.2},{from:p(22,-140),to:p(-6,-138),left:0.4},{from:p(-120,262),to:p(-116,281),left:-1.2},{from:p(-149.5,-52.9),to:p(-171.5,-52.9),left:.4}],
+  shifts:[{from:p(414,51),to:p(406,27),left:-1},{from:p(22,-140),to:p(-6,-138),left:0.4},{from:p(-149.5,-52.9),to:p(-171.5,-52.9),left:.4}],
   actors:[
     {id:'mewburn-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(MEWBURN_CAR)},
     {id:'stepping-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STEPPING_PEDESTRIAN)},

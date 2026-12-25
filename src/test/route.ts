@@ -1,7 +1,9 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {leftLane} from '../world/roadLanes';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
+import {ahead as roundFrom,project,ringLanes,type RingLanes} from '../world/roundaboutLanes';
 import {Boxes,Spots} from '../world/spots';
 import {all,type Steps} from '../world/steps';
 
@@ -14,6 +16,9 @@ import {all,type Steps} from '../world/steps';
  */
 
 export type Turn='left'|'right'|'ahead';
+/** Ways on and off a roundabout this near each other round it are one place (metres); and this much of the way round, or more, is
+ * to the right, whichever way the road out points. */
+const RING_NEAR=4,BESIDE_IN=8,MOST_ROUND=.62;
 /** Driving along a road one way, from a point on it (metres along the road's own direction). */
 export interface RoadPos{road:Road;dir:1|-1;along:number;
   /** How well the car fits it (from `locate`): metres from the centreline, and the cosine of the angle to the road. */
@@ -47,6 +52,11 @@ export interface PlanOptions{
   forced?:Array<{road:Road;dir:1|-1}>;
   /** How much a lesson wants a junction and way through it (0: no preference): taken more often. */
   prefer?:(j:JunctionChoice)=>number;
+  /** Into a street again rather than end the route short (a mock test in a small area). */
+  again?:boolean;
+  /** Whether the car gets round a sharp turn, or two one just after the other, by these legs: asked where the way turns back on itself
+   * (a route worked out afresh; the scenario sets' own ways are given). */
+  canTurn?:(legs:readonly RouteLeg[])=>boolean;
 }
 export interface Route{steps:RouteStep[];legs:RouteLeg[];length:number}
 
@@ -66,6 +76,9 @@ const LEADS_ON=800;
 const MIN_ONWARD=200;
 /** A street turned into is not turned into again until this many others have been (no circling one block). */
 const RECENT=3;
+/** A junction this near the last one is one with it to the car (metres). Turned by more than this over the two, or by one sharp turn
+ * (radians; 150 and 112 degrees), whether it gets round is looked into. */
+const ONE_AFTER=16,HAIRPIN=2.6,SHARP=1.95;
 /** A road square across the car's way counts as this much further off (metres): locate, `along`. */
 const ASKEW=6;
 /** Driving a start leaves before the first junction (metres). */
@@ -226,8 +239,23 @@ export class RoadNetwork{
       const lately=(r:Road)=>entered.slice(-RECENT).includes(key(r))||uses(r)>=most;
       const forced=[...(options.forced??[])];
       const want=(d:Decision,o:Option)=>options.prefer?.(this.choice(d,o))??0;
+      /** How far the way has turned over the last junctions, each straight after the one before (radians). */
+      let swing=0;
       while(distance<target&&steps.length<80){
-        const ds=this.decisions(pos);
+        // (Not where it cannot get round: a sharp turn between narrow kerbs, or two turnings one after another that bring it back the way
+        // it came, round the island of a split mouth. Bletchley, Rickley Lane.)
+        const from=pos,soon=(d:Decision)=>Math.abs(d.along-from.along)<ONE_AFTER,swung=(d:Decision,o:Option)=>(soon(d)?swing:0)+o.angle;
+        const round=(d:Decision,o:Option)=>{
+          if(Math.abs(swung(d,o))<=HAIRPIN&&Math.abs(o.angle)<=SHARP)return true;
+          const before=soon(d)?legs.at(-1):undefined,here={road:from.road,dir:from.dir,from:from.along,to:d.along};
+          return options.canTurn!([...before?[before]:[],here,{road:o.road,dir:o.dir,from:o.from,to:o.dir>0?len(o.road):0}]);
+        };
+        const ds=this.decisions(pos).map(d=>{
+          if(!options.canTurn)return d;
+          // (Nor off a roundabout by a way out right beside the way in, on its left: the car went on round the ring and off it over the grass, again and again.)
+          const left=d.options.filter(o=>d.roundabout?!this.hardBy(d.at,from,o):round(d,o));
+          return left.length===d.options.length?d:{...d,options:left,straight:d.straight&&left.includes(d.straight)?d.straight:null};
+        }).filter(d=>d.kind==='end'||d.options.length>0);
         // A road that ends in a dead end (the edge of the area): the last side road off it is the way on.
         const end=ds.at(-1),deadEnd=!!end&&end.kind==='end'&&!end.options.some(o=>this.leadsOn(o));
         // (Where nothing leads on far, as on a few streets with no loops: the side road that goes furthest, if it
@@ -237,7 +265,19 @@ export class RoadNetwork{
         const lastSide=!deadEnd?undefined:[...sides].reverse().find(d=>this.leadsOn(d.options[0]!))
           ??sides.filter(d=>this.reach(d.options[0]!)>furthest(end!.options)+50).sort((a,b)=>this.reach(b.options[0]!)-this.reach(a.options[0]!))[0];
         let taken:{d:Decision;o:Option}|null=null;
-        for(const d of ds){
+        // Again and again if need be: any way off this road from which one can drive on for ever (where none can, the furthest), the
+        // least driven of them.
+        if(options.again&&!options.forced?.length){
+          const ways=ds.flatMap(d=>d.options.map(o=>({d,o}))),forEver=ways.filter(w=>this.goesOn(w.o));
+          // (A side road straight after the last turn leaves no time to signal: only where no other goes on.)
+          const later=forEver.filter(w=>w.d.kind==='end'||Math.abs(w.d.along-pos.along)>35),on=later.length?later:forEver;
+          const far=Math.max(0,...ways.map(w=>this.reach(w.o))),may=on.length?on:ways.filter(w=>this.reach(w.o)>=Math.max(MIN_ONWARD,far*.8));
+          const count=(w:{o:Option})=>uses(w.o.road)+(key(w.o.road)!==key(pos.road)&&entered.slice(-RECENT).includes(key(w.o.road))?1:0);
+          const least=Math.min(...may.map(count)),few=may.filter(w=>count(w)===least);
+          taken=few[Math.floor(rand()*few.length)]??null;
+          if(!taken){ok=steps.length>0;break}
+        }
+        if(!taken)for(const d of ds){
           // On the way to a junction the lesson needs: the roads given, in order.
           const next=forced[0];
           if(next){
@@ -288,7 +328,8 @@ export class RoadNetwork{
         if(!ok||!taken||stuck)break;
         const {d,o}=taken;
         distance+=Math.abs(d.along-pos.along);
-        const turn:Turn=Math.abs(o.angle)<.6?'ahead':o.angle>0?'right':'left';
+        swing=d.roundabout?0:swung(d,o);
+        let turn:Turn=Math.abs(o.angle)<.6?'ahead':o.angle>0?'right':'left';
         let say:string;
         let exit:number|undefined,exits:number|undefined;
         // Traffic lights at the junction: the examiner names them ("At the traffic lights, turn left").
@@ -308,6 +349,8 @@ export class RoadNetwork{
           const round=(x:Option)=>back(x)?x.angle+2*Math.PI:x.angle;
           const order=[...d.options].sort((a,b)=>round(a)-round(b));
           exit=order.indexOf(o)+1;exits=order.length;
+          const round2=this.wayRound(d.at,pos,o);
+          if(round2)({exit,exits,turn}=round2);
           const way=turn==='ahead'?', that\'s straight ahead':turn==='left'?', that\'s to the left':', that\'s to the right';
           say=`At the roundabout, take the ${ORD[exit-1]??`${exit}th`} exit${way}.`;
         }else if(d.kind==='side'&&turn==='ahead'){
@@ -383,6 +426,33 @@ export class RoadNetwork{
   }
 
   /** The junction and way through it, as a lesson weighs it. */
+  /**
+   * At a roundabout bigger than a mini: which exit it is, of how many, going round it, and which way that is. (By the roads'
+   * directions alone, a way out most of the way round could read as "the first exit, to the left".)
+   */
+  private wayRound(at:Vec2,pos:RoadPos,o:Option):{exit:number;exits:number;turn:Turn}|null{
+    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5),r=j&&ringLanes(j);
+    if(!r)return null;
+    const {from,own}=this.outOf(r,pos,o);
+    const outs=r.exits.map(e=>roundFrom(r,from,e)).filter(d=>d>RING_NEAR&&d<r.length-RING_NEAR),exit=outs.filter(d=>d<own-RING_NEAR).length+1,share=own/r.length;
+    const turn:Turn=share>=MOST_ROUND?'right':Math.abs(o.angle)<.6?'ahead':share<=1-MOST_ROUND||o.angle<0?'left':'right';
+    return {exit,exits:Math.max(exit,outs.length+(own>r.length-RING_NEAR?1:0)),turn};
+  }
+
+  /** Where a way in meets a roundabout, and how far round from it a way out leaves (metres). */
+  private outOf(r:RingLanes,pos:RoadPos,o:Option):{from:number;own:number}{
+    const on=pos.dir>0?pos.road.centreline.at(-1)!:pos.road.centreline[0]!,off=o.dir>0?o.road.centreline[0]!:o.road.centreline.at(-1)!,from=project(r,on).along;
+    const own=roundFrom(r,from,project(r,off).along),way=dirAt(pos.road,pos.dir>0?len(pos.road):0,pos.dir);
+    // (Out beside the way in: on its left, the first exit; on its right, all the way round.)
+    return {from,own:own<BESIDE_IN&&(off.x-on.x)*way.z-(off.z-on.z)*way.x<=0?own+r.length:own};
+  }
+
+  /** Whether a way off a roundabout is right beside the way in, on its left. */
+  private hardBy(at:Vec2,pos:RoadPos,o:Option):boolean{
+    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5),r=j&&ringLanes(j);
+    return !!r&&this.outOf(r,pos,o).own<BESIDE_IN;
+  }
+
   private choice(d:Decision,o:Option):JunctionChoice{
     const lights=this.lightsAt(d);
     // Where this road carries straight on, turning off it is turning into a side road (the map often splits a
@@ -567,6 +637,18 @@ export class RoadNetwork{
     return !end||end.options.some(o=>this.leadsOn(o))?Infinity:Math.abs(end.along-pos.along);
   }
 
+  /** Whether one can drive on for ever from an option: some way on from it comes round to where it has been. */
+  goesOn(o:{road:Road;dir:1|-1;from:number}):boolean{
+    if(!this.endless){
+      // (All the places a route can be, less those with no way on, again and again: what is left leads into a loop.)
+      const ways=this.ways(),on=new Set(ways.keys());
+      for(let fewer=true;fewer;){fewer=false;for(const k of on)if(!ways.get(k)!.some(([,next])=>next!==null&&on.has(next))){on.delete(k);fewer=true}}
+      this.endless=on;
+    }
+    return this.endless.has(this.stateKey(o.road,o.dir,o.from));
+  }
+  private endless:ReadonlySet<string>|null=null;
+
   /**
    * Whether driving on along an option leads on: at least LEADS_ON metres more driving are possible from it, however
    * many junctions later, without a dead end or the edge of the area (a road whose every way on soon ends in one
@@ -592,10 +674,8 @@ export class RoadNetwork{
     const here=this.locate(x,z,heading);
     // Room to move off and get going before the first junction (its direction is given in good time).
     const room=(road:Road,dir:1|-1,along:number)=>{const d=this.decisions({road,dir,along})[0];return d?Math.abs(d.along-along):Infinity};
-    // The left lane's middle (half of half the width of a narrow two-way road with one lane mapped).
-    const laneOf=(road:Road)=>road.oneway?0:road.lanes.count>=2?road.lanes.width/2:road.lanes.width*road.lanes.count/4;
     const place=(road:Road,dir:1|-1,along:number)=>{
-      const p=pointAtAlong(road,along),d={x:p.direction.x*dir,z:p.direction.z*dir},lane=laneOf(road);
+      const p=pointAtAlong(road,along),d={x:p.direction.x*dir,z:p.direction.z*dir},lane=leftLane(road,dir);
       // Left of travel (UK) is (dz, −dx).
       return {x:p.x+d.z*lane,z:p.z-d.x*lane,heading:Math.atan2(d.x,-d.z)};
     };
@@ -642,11 +722,12 @@ export class RoadNetwork{
    * Every place a route can be (a road, a direction, where it joined it), all of them reached from any road's start,
    * and how far one can drive on from each (worked out again until nothing changes; capped, so it settles).
    */
-  private reaches():Map<string,number>{return this.reachOf??all(this.reachSteps())}
-  /** Works it out now, with places to pause. */
-  *reachSteps():Steps<Map<string,number>>{
-    if(this.reachOf)return this.reachOf;
-    const states=new Map<string,RoadPos>();
+  private readonly states=new Map<string,RoadPos>();
+  /** Each place's ways on: [metres to the junction, the place it leads to (none: just the road to its end)]. */
+  private ways():Map<string,Array<[number,string|null]>>{return this.waysOn??all(this.waySteps())}
+  private *waySteps():Steps<Map<string,Array<[number,string|null]>>>{
+    if(this.waysOn)return this.waysOn;
+    const states=this.states;
     const queue:RoadPos[]=this.location.roads.flatMap(r=>[{road:r,dir:1 as const,along:0},...(r.oneway?[]:[{road:r,dir:-1 as const,along:len(r)}])]);
     for(const p of queue)states.set(this.stateKey(p.road,p.dir,p.along),p);
     while(queue.length){
@@ -657,12 +738,20 @@ export class RoadNetwork{
         if(!states.has(k)){const p={road:o.road,dir:o.dir,along:o.from};states.set(k,p);queue.push(p)}
       }
     }
-    // Each place's ways on: [metres to the junction, the place it leads to (none: just the road to its end)].
     const ways=new Map<string,Array<[number,string|null]>>();
     for(const [k,p] of states)ways.set(k,this.decisions(p).flatMap(d=>{
       const to=Math.abs(d.along-p.along);
       return [[to,null] as [number,string|null],...d.options.map(o=>[to,this.stateKey(o.road,o.dir,o.from)] as [number,string|null])];
     }));
+    return this.waysOn=ways;
+  }
+  private waysOn:Map<string,Array<[number,string|null]>>|null=null;
+  /** How far one can drive on from each place. */
+  private reaches():Map<string,number>{return this.reachOf??all(this.reachSteps())}
+  /** Works it out now, with places to pause. */
+  *reachSteps():Steps<Map<string,number>>{
+    if(this.reachOf)return this.reachOf;
+    const ways=yield* this.waySteps(),states=this.states;
     // The longest way on without driving any road twice (round a small loop at the end of a cul-de-sac for ever
     // leads nowhere), up to LEADS_ON: searched way by way, stopping as soon as one goes that far.
     const reach=new Map<string,number>();

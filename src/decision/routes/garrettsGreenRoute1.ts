@@ -68,7 +68,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   shifts:[{from:p(-416.2,-649.9),to:p(-429,-662.4),left:.8},{from:p(516.4,-10.9),to:p(517.1,19),left:.5},
     {from:p(-47.2,877.6),to:p(-59.2,886.5),left:.8},{from:p(206.1,-11.5),to:p(212.4,-12.1),left:-.8},
     // (Out from the inside of the bend: the car cuts it, and its middle went over the pavement.)
-    {from:p(-94,896),to:p(-91.9,890.8),left:-.7}],
+    ],
   actors:[
     {id:'granby-e-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GRANBY_E_CAR)},
     {id:'granby-w-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GRANBY_W_CAR)},

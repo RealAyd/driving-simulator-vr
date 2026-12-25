@@ -48,7 +48,7 @@ export const EDINBURGH_MUSSELBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBef
   briefing:'Edinburgh (Musselburgh): Newhailes Road and Newcraighall: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:670.98,z:-374.25,headingDeg:299.05},
   through:pts([[606.0,-350.0],[504.0,-214.0],[326.0,-141.0],[100.0,-36.0],[-193.0,106.0],[-400.0,227.0],[-650.0,420.0],[-750.0,410.0],[-652.7,327.0],[-400.0,227.0],[-193.0,106.0],[100.0,-36.0],[326.0,-141.0],[504.0,-214.0],[606.0,-350.0],[700.0,-360.0]]),
-  shifts:[{from:p(585.7,-290.8),to:p(588.0,-299.9),left:-0.5},{from:p(-210.6,119.6),to:p(-229.8,132.3),left:.5}],
+  shifts:[{from:p(-210.6,119.6),to:p(-229.8,132.3),left:.5}],
   actors:[
     {id:'newhailes-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(NEWHAILES_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

@@ -203,7 +203,6 @@ export const OUT_IN_ROAD:ReadonlySet<string>=new Set([
 export const NOT_YET_IN_ROAD:ReadonlySet<string>=new Set([
   'atherton-manchester-2/test-centre-turn/approach',
   'brentwood-1/leave-test-centre/footway',
-  'brentwood-2/test-centre-entry/approach',
   'chadderton-2/eaves-crossing/approach',
   'colchester-2/leave-test-centre/line',
   'wood-green-london-2/lordship-lights/approach'

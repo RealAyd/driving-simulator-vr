@@ -57,7 +57,8 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[283,-200],[205,-255],[-105,-405],[-265,-310],[-312,140],[-243,315],[106,444],[457.4,206.9],[425,-159],[283,-200],[255,-180]]),
   // Kept clear of the splitter island leaving the Upper Brighton Road roundabout (the lane path ran over its bollard);
   // pulled in to the kerb on Thornhill Road, past Malvern Road (room for the cyclist to pass).
-  shifts:[{from:p(-278.9,-475.7),to:p(-277.7,-457.6),left:1.3},{from:p(-215.9,320),to:p(-178.9,329.5),left:.5}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(-215.9,320),to:p(-178.9,329.5),left:.5}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:7,path:pts(RING_CAR)},

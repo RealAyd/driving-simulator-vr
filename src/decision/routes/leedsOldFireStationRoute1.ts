@@ -67,7 +67,8 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_1:DecisionRoute=withTurnButtons(withBe
   // post) on the left at the Foundry Approach roundabout's entry from Oak Tree Drive; pulled in to the kerb on Foundry
   // Approach, past Oak Tree Crescent (no cars parked along this stretch; the street lights on the kerb stay 0.6 m or
   // more clear of the car).
-  shifts:[{from:p(59.6,651.2),to:p(64.3,652.7),left:1.5},{from:p(431.1,330.6),to:p(435.2,326.2),left:.9},{from:p(-438.8,-252.1),to:p(-441.1,-248.9),left:-.9},{from:p(-138.8,-192.7),to:p(-122.1,-189.6),left:.4}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(59.6,651.2),to:p(64.3,652.7),left:1.5},{from:p(431.1,330.6),to:p(435.2,326.2),left:.9},{from:p(-138.8,-192.7),to:p(-122.1,-189.6),left:.4}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)},
