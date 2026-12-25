@@ -9,6 +9,8 @@ test('G32: upright, the drive asks for the phone to be turned and waits; turned,
   test.setTimeout(240_000);
   const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
+  // An iPhone: no full screen to turn sideways by itself (and a window in full screen cannot be resized below).
+  await page.addInitScript(()=>Object.defineProperty(document,'fullscreenEnabled',{get:()=>false}));
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   // The menus work upright.
