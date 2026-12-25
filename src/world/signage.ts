@@ -4,6 +4,7 @@ import type {StreetLayout} from './streetscape';
 import {CLEARED,nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {insidePolygon,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {canopyPlaces} from './fuelStations';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {roundaboutRings} from './roundabouts';
@@ -391,23 +392,14 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   }
 
   // ---- Petrol stations: a canopy over the pumps beside the road, with the chain's fascia, and a price board. ----
+  const canopy=canopyPlaces(location,buildings);
   for(const [i,f] of location.furniture.entries()){
     if(f.kind!=='fuel-station')continue;
     const brand=brandSign(f.name??'',f.brand);
     const style=brand??{text:f.name??'PETROL',background:TRADE_SIGNS.fuel.background,colour:TRADE_SIGNS.fuel.colour,weight:'800'};
-    const facing=f.facingDeg*Math.PI/180,toRoad={x:Math.sin(facing),z:-Math.cos(facing)},axis={x:-toRoad.z,z:toRoad.x};
-    const H=4.8;
-    // The canopy as near the mapped point as it fits (smaller on a tight forecourt): clear of the carriageway and
-    // of buildings.
-    const tries=[[14,8],[10,7]].flatMap(([L,W])=>[0,-3,3,-6,6,9,12].flatMap(back=>[0,-4,4,-8,8].map(side=>({L:L!,W:W!,back,side}))));
-    for(const {L,W,back,side} of tries){
-      const c={x:f.position.x-toRoad.x*back+axis.x*side,z:f.position.z-toRoad.z*back+axis.z*side};
-      const corners=[-1,1].flatMap(a=>[-1,1].map(k=>({x:c.x+axis.x*a*L/2+toRoad.x*k*W/2,z:c.z+axis.z*a*L/2+toRoad.z*k*W/2})));
-      // Every point of the canopy (a grid over it, not only its corners) off the carriageway and clear of buildings,
-      // and no building's corner under it.
-      const grid=[-1,-.5,0,.5,1].flatMap(a=>[-1,0,1].map(k=>({x:c.x+axis.x*a*L/2+toRoad.x*k*W/2,z:c.z+axis.z*a*L/2+toRoad.z*k*W/2})));
-      if(!grid.every(p=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'&&clearOfBuildings(p,.5))||
-        buildings.some(b=>b.footprint.some(q=>insidePolygon(q,corners.length===4?[corners[0]!,corners[1]!,corners[3]!,corners[2]!]:corners))))continue;
+    const H=4.8,at=canopy(f);
+    if(at){
+      const {axis,toRoad,length:L,width:W}=at,c={x:at.x,z:at.z};
       plan.canopies.push({id:`fuel-${i}`,x:c.x,z:c.z,y:height(c),axis,away:{x:-toRoad.x,z:-toRoad.z},length:L,width:W,height:H,text:style.text,background:style.background,colour:style.colour});
       // Columns (and the pump islands between them) are solid.
       for(const a of [-1,1])for(const k of [-1,1]){
@@ -432,7 +424,6 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
           placement:'petrol station sign by the road (estimated position)'});
         collider(`fuel-${i}-totem`,totem,1,3.8);
       }
-      break;
     }
   }
   // (None in the way of a route's own people and cars.)
