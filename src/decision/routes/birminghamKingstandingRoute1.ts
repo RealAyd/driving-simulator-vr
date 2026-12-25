@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'plumstead-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(434.8,100.7)},when:{actor:'oncoming-car',at:p(455.7,100.3)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Dulwich Road to turn right into Plumstead Road.'}},
   // (At the line: the island and the houses on the corner hide the traffic coming round from Birdbrook Road until there.)
-  'birdbrook-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-476.4,-229.4)},when:{actor:'ring-car',at:p(-490.8,-246.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'birdbrook-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-477.1,-228)},when:{actor:'ring-car',at:p(-490.8,-246.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Dyas Road roundabout.'}}
 };
 
@@ -214,7 +214,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       // Road, the way off.
       quiet:[{x:117,z:-64,radius:16},{x:113,z:-85,radius:14},{x:140,z:-70,radius:14},{x:128,z:-40,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(93.3,-57.8)},frame:{yaw:-10,pitch:30,shift:-2},
+        approach:{pause:{kind:'moving',at:p(93.8,-56)},frame:{yaw:-10,pitch:30,shift:-2},
           state:'On Warren Farm Road at the mini-roundabout. Nothing is coming from the right; a car waits at Cranbourne Road, ahead on your left.'}
       },
       stages:[
@@ -479,8 +479,8 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quiet:[{x:-488,z:-237,radius:20},{x:-481,z:-285,radius:20},{x:-503,z:-205,radius:14},{x:-510,z:-245,radius:12},{x:-468,z:-225,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-442.8,-212.1)},frame:{yaw:0,pitch:22},state:'Approaching the Dyas Road roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-476.4,-229.4)},when:{actor:'ring-car',at:p(-490.8,-246.1)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-476.4,-229.4)},when:{actor:'ring-car',at:p(-491,-223.8)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-477.1,-228)},when:{actor:'ring-car',at:p(-490.8,-246.1)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-477.1,-228)},when:{actor:'ring-car',at:p(-491,-223.8)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

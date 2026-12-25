@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Agar Road, the crossing just ahead.'}},
   'druids-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(319.3,-256.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Agar Road. They are red.'}},
-  'dudnance-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-87.6,117.1)},when:{actor:'ring-car',at:p(-114.7,116.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'dudnance-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-87.2,118.8)},when:{actor:'ring-car',at:p(-114.7,116.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'station-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-362.2,556.9)},when:{actor:'dudnance-car',at:p(-397.6,574.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Dudnance Lane to turn right into Station Road.'}}
@@ -325,8 +325,8 @@ export const CAMBORNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-106.5,z:123.2,radius:12},{x:-86,z:117,radius:9}],
       place:{
         approach:{pause:{kind:'moving',at:p(-56.9,113.8)},frame:{yaw:0,pitch:22},state:'On Wilson Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-87.6,117.1)},when:{actor:'ring-car',at:p(-114.7,116.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-87.6,117.1)},when:{actor:'ring-car',at:p(-107.8,162.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-87.2,118.8)},when:{actor:'ring-car',at:p(-114.7,116.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-87.2,118.8)},when:{actor:'ring-car',at:p(-107.8,162.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

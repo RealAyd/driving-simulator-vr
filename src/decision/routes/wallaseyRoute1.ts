@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on King Street. They are red.'}},
   'brighton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(215.5,324.8)},lights:'red',when:{actor:'brighton-crossing-pedestrian',at:p(243.3,361.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Brighton Street, the crossing just ahead.'}},
-  'leopold-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(391.1,660.4)},when:{actor:'leopold-right-car',at:p(402.5,697.1)},frame:{yaw:-10,pitch:40,shift:-4},
+  'leopold-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(390.1,660.7)},when:{actor:'leopold-right-car',at:p(402.5,697.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Leopold Street.'}},
   'borough-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(181.7,730.7)},when:{actor:'borough-right-car',at:p(148.2,725.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Edith Road, at the edge of Borough Road.'}},
@@ -370,9 +370,9 @@ export const WALLASEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:391,z:660,radius:14},{x:403,z:697,radius:22},{x:357,z:580,radius:16},{x:346,z:685,radius:30},{x:324,z:632,radius:30},{x:176,z:738,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(381.5,638.4)},frame:{yaw:0,pitch:20},state:'On Brighton Street.'},
-        centre:{pause:{kind:'stop',at:p(391.1,660.4)},when:{actor:'leopold-right-car',at:p(402.5,697.1)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(390.1,660.7)},when:{actor:'leopold-right-car',at:p(402.5,697.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Leopold Street.'},
-        clear:{pause:{kind:'stop',at:p(391.1,660.4)},when:{actor:'leopold-right-car',at:p(379.5,642.6)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(390.1,660.7)},when:{actor:'leopold-right-car',at:p(379.5,642.6)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

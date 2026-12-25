@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'barclay-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(518.5,91.9)},when:{actor:'barclay-pedestrian',at:p(528.0,85.8)},frame:{yaw:-10,pitch:36,shift:2},
     state:'On Sish Lane, about to turn left into Barclay Crescent. Someone is crossing its end.'}},
   // (At the line: the houses on the corner hide Letchmore Road to the right until there.)
-  'haycroft-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-175.8,-114.4)},when:{actor:'letchmore-car',at:p(-183.9,-122.0)},frame:{yaw:-50,pitch:40,shift:-4},
+  'haycroft-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-175.7,-113.3)},when:{actor:'letchmore-car',at:p(-183.9,-122.0)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'high-street-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-362.2,35.2)},when:{actor:'zebra-pedestrian',at:p(-382.7,16.4)},panel:'right',frame:{yaw:-20,pitch:44,shift:2},
     state:'Coming round the bend on to High Street, the zebra crossing just ahead.'}}
@@ -282,7 +282,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(444.0,-224.3),
       quiet:[{x:444,z:-224,radius:40},{x:480,z:-217,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(479.4,-217.6)},frame:{yaw:-15,pitch:28},state:'On Haycroft Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(479.1,-215.9)},frame:{yaw:-15,pitch:28},state:'On Haycroft Road at 30 mph.'},
         stopped:{pause:{kind:'stop',at:p(444.0,-224.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -389,8 +389,8 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-188,z:-114,radius:16},{x:-168,z:-150,radius:26},{x:-205,z:-88,radius:20},{x:-222,z:-66,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-150.5,-123.5)},frame:{yaw:0,pitch:22},state:'On Haycroft Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-175.8,-114.4)},when:{actor:'letchmore-car',at:p(-183.9,-122.0)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-175.8,-114.4)},when:{actor:'letchmore-car',at:p(-211.4,-76.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-175.7,-113.3)},when:{actor:'letchmore-car',at:p(-183.9,-122.0)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-175.7,-113.3)},when:{actor:'letchmore-car',at:p(-211.4,-76.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -452,8 +452,8 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-385,z:17,radius:18},{x:-370,z:32,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-362.2,35.2)},frame:{yaw:-20,pitch:22},state:'Coming round the bend on to High Street, the zebra crossing ahead.'},
-        zebra:{pause:{kind:'stop',at:p(-381.3,24.1)},when:{actor:'zebra-pedestrian',at:p(-385.5,17.3)},frame:{yaw:0,pitch:30},state:'Stopped at the zebra crossing.'},
-        clear:{pause:{kind:'stop',at:p(-381.3,24.1)},when:{actor:'zebra-pedestrian',at:p(-390.3,18.9)},frame:{yaw:0,pitch:30},state:'Still at the zebra crossing.'}
+        zebra:{pause:{kind:'stop',at:p(-382.1,24.7)},when:{actor:'zebra-pedestrian',at:p(-385.5,17.3)},frame:{yaw:0,pitch:30},state:'Stopped at the zebra crossing.'},
+        clear:{pause:{kind:'stop',at:p(-382.1,24.7)},when:{actor:'zebra-pedestrian',at:p(-390.3,18.9)},frame:{yaw:0,pitch:30},state:'Still at the zebra crossing.'}
       },
       stages:[
         {
@@ -514,7 +514,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-529,z:-183,radius:16},{x:-524,z:-160,radius:22},{x:-540,z:-215,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-504.9,-190.0)},frame:{yaw:0,pitch:22},state:'On Drapers Way, the end of the road ahead.'},
-        line:{pause:{kind:'stop',at:p(-520.9,-185.4)},when:{actor:'primett-car',at:p(-527.4,-168.2)},frame:{yaw:-20,pitch:30},state:'At the end of Drapers Way.'}
+        line:{pause:{kind:'stop',at:p(-520.5,-184.1)},when:{actor:'primett-car',at:p(-527.4,-168.2)},frame:{yaw:-20,pitch:30},state:'At the end of Drapers Way.'}
       },
       stages:[
         {

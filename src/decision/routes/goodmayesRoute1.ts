@@ -81,9 +81,9 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of the way out, Kildowan Road to the right, where the white car comes from, and to the left, where it goes.
       quiet:[{x:430,z:133,radius:14},{x:455,z:130,radius:16},{x:410,z:137,radius:16}],
       place:{
-        line:{pause:{kind:'stop',at:p(430,140.2)},when:{actor:'kildowan-car',at:p(449.4,131.3)},frame:{yaw:-60,pitch:32},
+        line:{pause:{kind:'stop',at:p(428.1,140.5)},when:{actor:'kildowan-car',at:p(449.4,131.3)},frame:{yaw:-60,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Kildowan Road.'},
-        clear:{pause:{kind:'stop',at:p(430,140.2)},when:{actor:'kildowan-car',at:p(409.8,136.8)},frame:{yaw:20,pitch:32},
+        clear:{pause:{kind:'stop',at:p(428.1,140.5)},when:{actor:'kildowan-car',at:p(409.8,136.8)},frame:{yaw:20,pitch:32},
           state:'Still at the edge of Kildowan Road.'}
       },
       stages:[
@@ -314,8 +314,8 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Felbrigge Road behind it.
       quiet:[{x:-273,z:257,radius:34},{x:-320,z:264,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-277.6,258.5)},frame:{yaw:-15,pitch:28},state:'On Felbrigge Road at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(-262.7,256.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-277.8,257.3)},frame:{yaw:-15,pitch:28},state:'On Felbrigge Road at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(-263,254)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -370,9 +370,9 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-239.9,252.5),
       quiet:[{x:-263,z:256,radius:40},{x:-320,z:264,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(-262.7,256.1)},when:{actor:'cyclist',at:p(-274.2,259.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-263,254)},when:{actor:'cyclist',at:p(-274.2,259.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-262.7,256.1)},when:{actor:'cyclist',at:p(-239,252.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-263,254)},when:{actor:'cyclist',at:p(-239,252.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

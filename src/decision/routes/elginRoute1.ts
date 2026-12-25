@@ -859,12 +859,12 @@ export const ELGIN_ROUTE_1:DecisionRoute={
       quiet:[{x:-207,z:430,radius:16},{x:-231,z:403,radius:14},{x:-230,z:434,radius:14}],
       place:{
         approach:{
-          pause:{kind:'stop',at:p(-217.5,415.2)},
+          pause:{kind:'stop',at:p(-218.2,416.2)},
           when:{actor:'alexandra-roundabout-car',at:p(-230.5,434.2)},
           frame:{yaw:-60,pitch:30,shift:4},
           state:'At the give way line of the Alexandra Road roundabout.'
         },
-        clear:{pause:{kind:'stop',at:p(-217.5,415.2)},when:{actor:'alexandra-roundabout-car',at:p(-186.4,414.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-218.2,416.2)},when:{actor:'alexandra-roundabout-car',at:p(-186.4,414.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

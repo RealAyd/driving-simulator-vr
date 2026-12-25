@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'queens-gate-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(26.2,567.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Queens Gate Road lights. They are red.'}},
   // (At the line: the houses on the corner hide Alexandra Road to the right until there.)
-  'alexandra-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(668,-394.9)},when:{actor:'alexandra-car',at:p(677,-374)},frame:{yaw:-70,pitch:40,shift:-4},
+  'alexandra-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(667.9,-396.1)},when:{actor:'alexandra-car',at:p(677,-374)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Church Road West, at the edge of Alexandra Road.'}},
   // (At the line: the zebra and the railings on the way in hide the traffic coming round from Lynchford Road until there.)
   'st-albans-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(761.4,518.1)},when:{actor:'ring-car',at:p(742.6,526)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -310,8 +310,8 @@ export const FARNBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:700,z:-121,radius:16},{x:704,z:-80,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(635,-394)},frame:{yaw:0,pitch:22},state:'On Church Road West, Alexandra Road ahead.'},
-        line:{pause:{kind:'stop',at:p(668,-394.9)},when:{actor:'alexandra-car',at:p(677,-374)},frame:{yaw:-70,pitch:26},state:'At the give way line, Alexandra Road ahead.'},
-        clear:{pause:{kind:'stop',at:p(668,-394.9)},when:{actor:'alexandra-car',at:p(672.4,-424.8)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(667.9,-396.1)},when:{actor:'alexandra-car',at:p(677,-374)},frame:{yaw:-70,pitch:26},state:'At the give way line, Alexandra Road ahead.'},
+        clear:{pause:{kind:'stop',at:p(667.9,-396.1)},when:{actor:'alexandra-car',at:p(672.4,-424.8)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

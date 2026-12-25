@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island's planting hides the traffic coming round from the B5010 until there.)
   'thulston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(789.5,972)},when:{actor:'thulston-car',at:p(802.5,997.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of Thulston Island.'}},
-  'raynesway-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-618.7,-772.4)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-644.7,-747.5)},frame:{yaw:0,pitch:52,shift:-6},
+  'raynesway-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-617.1,-769.4)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-644.7,-747.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On the Alvaston Bypass, the lights and crossing at the Raynesway Park roundabout just ahead, at red.'}}
 };
 
@@ -524,10 +524,10 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing, the approach to it, and the roundabout past it.
       quiet:[{x:-646,z:-749,radius:14},{x:-630,z:-767,radius:16},{x:-675,z:-728,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-618.7,-772.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-641,-757.5)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-646,-748.7)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-617.1,-769.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights at 30 mph.'},
+        line:{pause:{kind:'stop',at:p(-638.8,-755.1)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-646,-748.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-641,-757.5)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-650,-752.5)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-638.8,-755.1)},lights:'red',when:{actor:'bypass-pedestrian',at:p(-650,-752.5)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

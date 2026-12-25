@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Willow Street.'}},
   'wash-lane-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(110.5,295.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(80.2,282.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Wash Lane, the crossing just ahead.'}},
-  'kenyon-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-340.1,-290.5)},when:{actor:'kenyon-car',at:p(-333,-265.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'kenyon-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-339.5,-289.1)},when:{actor:'kenyon-car',at:p(-333,-265.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Kenyon Street, at the edge of Brook Street.'}}
 };
 
@@ -501,8 +501,8 @@ export const BURY_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       quiet:[{x:-335,z:-295,radius:20},{x:-333,z:-261,radius:14},{x:-339,z:-316,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-360.9,-283.2)},frame:{yaw:0,pitch:22},state:'On Kenyon Street, Brook Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-340.1,-290.5)},when:{actor:'kenyon-car',at:p(-333,-265.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-340.1,-290.5)},when:{actor:'kenyon-car',at:p(-338.7,-315.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-339.5,-289.1)},when:{actor:'kenyon-car',at:p(-333,-265.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-339.5,-289.1)},when:{actor:'kenyon-car',at:p(-338.7,-315.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

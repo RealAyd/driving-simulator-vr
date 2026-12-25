@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Elder Road. They are red.'}},
   'waterloo-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(105.9,358)},lights:'red',when:{actor:'waterloo-crossing-pedestrian',at:p(90.8,316.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Waterloo Road, the crossing just ahead.'}},
-  'nile-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-111.9,-465.3)},when:{actor:'nile-car',at:p(-73.6,-438.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'nile-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-112.6,-466.3)},when:{actor:'nile-car',at:p(-73.6,-438.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Auckland Street, at the edge of Nile Street.'}},
   'elder-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(124.3,-276.4)},when:{actor:'elder-car',at:p(166.0,-258.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Nile Street to turn right into Elder Road.'}}
@@ -393,8 +393,8 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quiet:[{x:-148,z:-514,radius:14},{x:-105,z:-469,radius:18},{x:-78,z:-443,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-128.7,-454.5)},frame:{yaw:0,pitch:22},state:'On Auckland Street, Nile Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-111.9,-465.3)},when:{actor:'nile-car',at:p(-73.6,-438.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-111.9,-465.3)},when:{actor:'nile-car',at:p(-115.8,-479.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-112.6,-466.3)},when:{actor:'nile-car',at:p(-73.6,-438.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-112.6,-466.3)},when:{actor:'nile-car',at:p(-115.8,-479.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

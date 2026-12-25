@@ -333,7 +333,7 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       selfCancel:false,
       quiet:[{x:-146,z:-252,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-156.9,-274.6)},frame:{yaw:-15,pitch:28},state:'On Mary Leaver Way.'},
+        approach:{pause:{kind:'moving',at:p(-154.9,-275.4)},frame:{yaw:-15,pitch:28},state:'On Mary Leaver Way.'},
         stopped:{pause:{kind:'stop',at:p(-145.9,-252.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

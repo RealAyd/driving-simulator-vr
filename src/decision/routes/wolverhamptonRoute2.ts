@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Birmingham New Road, the Walton Road lights just ahead, at red.'}},
   'birmingham-new-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-459.1,898.9)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-439.0,911.6)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Birmingham New Road, the crossing just ahead, at red.'}},
-  'rookery-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-289.4,987.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-266.7,978.1)},frame:{yaw:0,pitch:52,shift:-6},
+  'rookery-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-288.8,986.9)},lights:'red',when:{actor:'manor-pedestrian',at:p(-266.7,978.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Birmingham New Road, the Manor Road lights just ahead, at red.'}}
 };
 

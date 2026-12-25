@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(221.6,-198.2)},when:{actor:'seggielea-car',at:p(261.6,-204.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Helensburgh Drive to turn right into Seggielea Road.'}},
   // (At the line: the walls on the corner hide Chamberlain Road to the right until there.)
-  'chamberlain-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(415,-66.9)},when:{actor:'chamberlain-car',at:p(429.8,-53.9)},frame:{yaw:-70,pitch:40,shift:-4},
+  'chamberlain-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(414.6,-68.5)},when:{actor:'chamberlain-car',at:p(429.8,-53.9)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Jordanhill Drive, at the edge of Chamberlain Road.'}},
   'southbrae-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(439.1,388.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Westbrae Drive lights on Southbrae Drive. They are red.'}},
@@ -147,8 +147,8 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:398,z:-63,radius:20},{x:428,z:-68,radius:14},{x:438,z:-30,radius:22},{x:420,z:-105,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(403.3,-64.1)},frame:{yaw:0,pitch:22},state:'On Jordanhill Drive, Chamberlain Road ahead.'},
-        line:{pause:{kind:'stop',at:p(415,-66.9)},when:{actor:'chamberlain-car',at:p(429.8,-53.9)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(415,-66.9)},when:{actor:'chamberlain-car',at:p(419.2,-103.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(414.6,-68.5)},when:{actor:'chamberlain-car',at:p(429.8,-53.9)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(414.6,-68.5)},when:{actor:'chamberlain-car',at:p(419.2,-103.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

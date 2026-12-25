@@ -69,7 +69,7 @@ export const MILL_HILL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:-132,z:-114,radius:46}],
       place:{
         approach:{pause:{kind:'moving',at:p(-133.2,-114.6)},frame:{yaw:-15,pitch:28},state:'On Bunn\'s Lane.'},
-        stopped:{pause:{kind:'stop',at:p(-143.0,-137.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(-144.1,-137)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -123,9 +123,9 @@ export const MILL_HILL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       endAt:p(-156.8,-169.7),
       quiet:[{x:-136,z:-121,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(-143.0,-137.5)},when:{actor:'cyclist',at:p(-134.3,-122.0)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-144.1,-137)},when:{actor:'cyclist',at:p(-134.3,-122.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-143.0,-137.5)},when:{actor:'cyclist',at:p(-154.1,-167.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-144.1,-137)},when:{actor:'cyclist',at:p(-154.1,-167.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

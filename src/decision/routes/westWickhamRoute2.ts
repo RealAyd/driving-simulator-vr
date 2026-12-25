@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'drive-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(249.4,-439.1)},when:{actor:'oncoming-car',at:p(285.7,-423.5)},frame:{yaw:0,pitch:40,shift:-3},
     state:'Waiting on The Avenue to turn right into The Drive.'}},
   // (At the line: the hedges on the corner hide Red Lodge Road to the right until there.)
-  'pickhurst-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-121.1,-345.9)},when:{actor:'lodge-car',at:p(-119.2,-365.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'pickhurst-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-121.3,-344.7)},when:{actor:'lodge-car',at:p(-119.2,-365.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Pickhurst Rise.'}}
 };
 
@@ -344,8 +344,8 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-127,z:-346,radius:14},{x:-121,z:-372,radius:18},{x:-138,z:-318,radius:16},{x:-133,z:-336,radius:8}],
       place:{
         approach:{pause:{kind:'moving',at:p(-73.3,-335.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pickhurst Rise at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-121.1,-345.9)},when:{actor:'lodge-car',at:p(-119.2,-365.8)},frame:{yaw:-60,pitch:28},state:'At the end of Pickhurst Rise.'},
-        clear:{pause:{kind:'stop',at:p(-121.1,-345.9)},when:{actor:'lodge-car',at:p(-131.4,-331.4)},frame:{yaw:20,pitch:28},state:'Still at the end of Pickhurst Rise.'}
+        line:{pause:{kind:'stop',at:p(-121.3,-344.7)},when:{actor:'lodge-car',at:p(-119.2,-365.8)},frame:{yaw:-60,pitch:28},state:'At the end of Pickhurst Rise.'},
+        clear:{pause:{kind:'stop',at:p(-121.3,-344.7)},when:{actor:'lodge-car',at:p(-131.4,-331.4)},frame:{yaw:20,pitch:28},state:'Still at the end of Pickhurst Rise.'}
       },
       stages:[
         {

@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the road users the decision waits for are set going as the car comes to its stop, so traffic on the
   // way cannot make them early.)
-  'sheldon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(166.2,298.1)},when:{actor:'ring-car',at:p(183.2,309)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sheldon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(165.3,296.8)},when:{actor:'ring-car',at:p(183.2,309)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Sheldon Heath Road roundabout.'}},
   // (Waiting in the mouth of the junction: traffic on the way, not the map, sets when the car gets there.)
   'granby-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(418.5,-334.8)},when:{actor:'oncoming-car',at:p(419.8,-365.4)},frame:{yaw:0,pitch:40,shift:-4},
@@ -372,7 +372,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The pull-up, and Cockshut Hill behind it.
       quiet:[{x:-402,z:327.7,radius:34},{x:-400.6,z:285.8,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-402,299.7)},frame:{yaw:-15,pitch:28},state:'On Cockshut Hill at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-400,299.7)},frame:{yaw:-15,pitch:28},state:'On Cockshut Hill at 30 mph.'},
         stopped:{pause:{kind:'stop',at:p(-402,327.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -482,8 +482,8 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:166,z:298,radius:12},{x:186,z:312,radius:12},{x:215,z:325,radius:22},{x:232,z:282,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(137.2,311.5)},frame:{yaw:0,pitch:22},state:'Approaching the Sheldon Heath Road roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(166.2,298.1)},when:{actor:'ring-car',at:p(183.2,309)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(166.2,298.1)},when:{actor:'ring-car',at:p(172.6,278.1)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(165.3,296.8)},when:{actor:'ring-car',at:p(183.2,309)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(165.3,296.8)},when:{actor:'ring-car',at:p(172.6,278.1)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

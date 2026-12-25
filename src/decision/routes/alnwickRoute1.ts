@@ -136,9 +136,9 @@ export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:697,z:344,radius:8},{x:650,z:308,radius:42},{x:1003,z:419,radius:30},{x:1004,z:367,radius:30},{x:1006,z:284,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(656.9,314.1)},frame:{yaw:0,pitch:24},state:'On Bondgate Without, the crossing ahead.'},
-        zebra:{pause:{kind:'stop',at:p(690.4,339.4)},when:{actor:'bondgate-without-zebra-pedestrian',at:p(698.0,343.4)},frame:{yaw:0,pitch:30},
+        zebra:{pause:{kind:'stop',at:p(691.3,338.1)},when:{actor:'bondgate-without-zebra-pedestrian',at:p(698.0,343.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(690.4,339.4)},when:{actor:'bondgate-without-zebra-pedestrian',at:p(693.8,349.6)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(691.3,338.1)},when:{actor:'bondgate-without-zebra-pedestrian',at:p(693.8,349.6)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

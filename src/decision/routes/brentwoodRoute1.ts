@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the mini-roundabout.'}},
   'high-street-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(466.7,-954.7)},when:{actor:'weald-car',at:p(447,-1006.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights on green.'}},
-  'wilsons-corner':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(986.1,-1191.8)},when:{actor:'ingrave-car',at:p(1002,-1181.1)},frame:{yaw:-45,pitch:50,shift:-5},
+  'wilsons-corner':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(985.8,-1193.1)},when:{actor:'ingrave-car',at:p(1002,-1181.1)},frame:{yaw:-45,pitch:50,shift:-5},
     state:'Approaching Wilson\'s Corner.'}},
   'ingrave-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1105.2,-1016.4)},when:{actor:'queens-mini-car',at:p(1098.8,-992)},frame:{yaw:-40,pitch:50,shift:-5},
     state:'Approaching the mini-roundabout.'}},
@@ -695,7 +695,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:770,z:-650,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(757,-693.8)},frame:{yaw:20,pitch:28},state:'On Rose Valley, The Close just ahead on the left.'},
+        approach:{pause:{kind:'moving',at:p(756,-693.6)},frame:{yaw:20,pitch:28},state:'On Rose Valley, The Close just ahead on the left.'},
         stopped:{pause:{kind:'stop',at:p(777.9,-616.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

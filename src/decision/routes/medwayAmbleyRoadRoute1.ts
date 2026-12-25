@@ -32,9 +32,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Campus Way, at the edge of Bailey Drive.'}},
   'grosvenor-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-184.9,-234.2)},when:{actor:'grosvenor-roundabout-car',at:p(-163.3,-245.5)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'will-adams-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-428.7,-335.2)},when:{actor:'will-adams-roundabout-car',at:p(-443.9,-357.7)},frame:{yaw:-60,pitch:40,shift:4},
+  'will-adams-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-428.8,-333.7)},when:{actor:'will-adams-roundabout-car',at:p(-443.9,-357.7)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
-  'sovereign-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-415.8,-663.0)},when:{actor:'sovereign-roundabout-car',at:p(-392.8,-670.9)},frame:{yaw:-60,pitch:40,shift:2},
+  'sovereign-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-414.4,-662.9)},when:{actor:'sovereign-roundabout-car',at:p(-392.8,-670.9)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
   'sovereign-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-180.3,-627.5)},lights:'red',when:{actor:'sovereign-crossing-pedestrian',at:p(-133.7,-622.3)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
     state:'On Sovereign Boulevard, the crossing just ahead.'}},
@@ -199,8 +199,8 @@ export const MEDWAY_AMBLEY_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-449,z:-336,radius:19},{x:-411,z:-332,radius:14},{x:-447,z:-378,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(-401.3,-330.0)},frame:{yaw:0,pitch:22},state:'On Grosvenor Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-428.7,-335.2)},when:{actor:'will-adams-roundabout-car',at:p(-443.9,-357.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-428.7,-335.2)},when:{actor:'will-adams-roundabout-car',at:p(-444.9,-320.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-428.8,-333.7)},when:{actor:'will-adams-roundabout-car',at:p(-443.9,-357.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-428.8,-333.7)},when:{actor:'will-adams-roundabout-car',at:p(-444.9,-320.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -261,8 +261,8 @@ export const MEDWAY_AMBLEY_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-405,z:-687,radius:26},{x:-415,z:-645,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-414.8,-635.2)},frame:{yaw:0,pitch:22},state:'On Will Adams Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-415.8,-663.0)},when:{actor:'sovereign-roundabout-car',at:p(-392.8,-670.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-415.8,-663.0)},when:{actor:'sovereign-roundabout-car',at:p(-431.9,-677.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-414.4,-662.9)},when:{actor:'sovereign-roundabout-car',at:p(-392.8,-670.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-414.4,-662.9)},when:{actor:'sovereign-roundabout-car',at:p(-431.9,-677.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

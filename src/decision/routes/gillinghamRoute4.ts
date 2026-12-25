@@ -89,9 +89,9 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-798,z:-855,radius:14},{x:-820,z:-859,radius:14},{x:-845,z:-841,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-803.2,-813)},lights:'red',frame:{yaw:0,pitch:24},state:'On Courteney Road at 30 mph, the Bowaters roundabout\'s lights ahead.'},
-        line:{pause:{kind:'stop',at:p(-795.7,-852.4)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(-802.9,-858)},panel:'right',frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-793.3,-854.2)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(-802.9,-858)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(-795.7,-852.4)},when:{actor:'bowaters-pedestrian',at:p(-799.2,-862)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-793.3,-854.2)},when:{actor:'bowaters-pedestrian',at:p(-799.2,-862)},frame:{yaw:0,pitch:30},
           state:'Still at the lights. They have turned green.'}
       },
       stages:[

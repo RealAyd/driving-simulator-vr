@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'belford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(325.8,88.9)},lights:'red',when:{actor:'belford-crossing-pedestrian',at:p(286.8,112.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Belford Road, the crossing just ahead.'}},
-  'bypass-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-203.8,194.8)},when:{actor:'bypass-roundabout-car',at:p(-199.5,169.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bypass-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-202.7,192.9)},when:{actor:'bypass-roundabout-car',at:p(-199.5,169.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -479,8 +479,8 @@ export const FORT_WILLIAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-221,z:171,radius:28},{x:-188,z:204,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-180.4,209.9)},frame:{yaw:0,pitch:22},state:'On the A82, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-203.8,194.8)},when:{actor:'bypass-roundabout-car',at:p(-199.5,169.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-203.8,194.8)},when:{actor:'bypass-roundabout-car',at:p(-226.0,195.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-202.7,192.9)},when:{actor:'bypass-roundabout-car',at:p(-199.5,169.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-202.7,192.9)},when:{actor:'bypass-roundabout-car',at:p(-226.0,195.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
