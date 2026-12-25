@@ -31,7 +31,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'walsall-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-266.2,-458.2)},when:{actor:'walsall-car',at:p(-284.7,-439.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lower Sandford Street, at the edge of Walsall Road.'}},
-  'friary-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-94.6,-214.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-89.0,-179.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'friary-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-94.6,-214.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-90.4,-179.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On The Friary, the crossing just ahead.'}},
   'st-john-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(291.9,-342.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Birmingham Road. They are red.'}},
@@ -303,7 +303,7 @@ export const LICHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Birmingham Road, left at the lights on to St John Street',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(241.1,-289.2),
+      instructAt:p(250,-299.3),
       starts:[],
       lights:p(332.56,-375.67),lightsAll:true,
       endAt:p(319.6,-397.3),
@@ -431,7 +431,7 @@ export const LICHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-91.0,-308.2),
       quiet:[{x:-79,z:-334,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-66.7,-363.0)},when:{actor:'friary-pedestrian',at:p(-80.6,-334.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-66.7,-363)},when:{actor:'friary-pedestrian',at:p(-79.2,-333.5)},frame:{yaw:0,pitch:28},
           state:'On The Friary.'},
         held:{pause:{kind:'stop',at:p(-73.6,-347.4)},when:{actor:'friary-pedestrian',at:p(-76.0,-332.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

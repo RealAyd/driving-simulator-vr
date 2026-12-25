@@ -2,7 +2,7 @@
  * Berwick-On-Tweed route 1's road users' paths (scene berwick-on-tweed-route-1, metres: x east, z south): lane paths planned on the scene's roads, pedestrians' straight across, and the cyclist's the car's own lane eased out round it pulled up at the kerb. Regenerate with the scene's too.
  */
 /** Across Northumberland Road on the signal crossing. */
-export const NORTHUMBERLAND_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[33.4,-142.3],[36.9,-142.3],[40.4,-142.4],[43.9,-142.4],[47.4,-142.4]];
+export const NORTHUMBERLAND_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[36.1,-142.3],[36.9,-142.3],[40.4,-142.4],[43.9,-142.4],[47.4,-142.4]];
 /** Round the mini-roundabout from the right, across the car's way. */
 export const ORD_MINI_CAR:readonly (readonly number[])[]=[[-739.8,-894.2],[-736.8,-898.2],[-733.7,-902.2],[-730.6,-906.1],[-727.6,-910.1],[-724.5,-914],[-721.5,-918],[-718.4,-922],[-715.3,-925.9],[-712.2,-929.8],[-709.2,-933.8],[-706.1,-937.7],[-703,-941.6],[-699.8,-945.5],[-700.1,-950.2],[-696.5,-953.3],[-692,-951.9],[-690.8,-947.3],[-687.2,-944.2],[-683.2,-941.2],[-679.2,-938.3],[-675.2,-935.2],[-671.4,-932],[-667.6,-928.7],[-663.8,-925.5],[-659.9,-922.3],[-656.1,-919.1],[-652.3,-915.9],[-648.2,-912.9],[-644.2,-909.9],[-640.2,-907],[-636.1,-904.1],[-632.1,-901.2],[-631.4,-900.7]];
 /** Round the roundabout from the right, across the car's way. */

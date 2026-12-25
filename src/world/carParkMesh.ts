@@ -1,6 +1,7 @@
 import {Color3,CreateCylinder,CreateGround,DynamicTexture,Mesh,StandardMaterial,TransformNode,VertexData,type Scene} from '../engine/babylon';
 import type {Bay,Location,Vec2} from '../contracts';
 import {bayFrame,bayLines,fromBay} from './carPark';
+import {roadWords} from './roadWords';
 
 /**
  * A car park's markings and the practice bay's highlight. The lines are flat quads a little above the tarmac (well
@@ -53,8 +54,8 @@ export function carParkMarkings(scene:Scene,location:Location):{lines:Mesh[];sig
     for(const bay of disabled){
       // Read from the aisle: its top towards the back of the bay.
       const f=bayFrame(bay),c=fromBay(f,bay.depth*.55,0);
-      const g=CreateGround(`bay-sign-${bay.id}`,{width:1.5,height:1.5},scene);
-      g.position.set(c.x,LINE_Y,c.z);g.rotation.y=bay.headingDeg*Math.PI/180;g.material=mat;
+      const g=roadWords(`bay-sign-${bay.id}`,{width:1.5,height:1.5},c,bay.headingDeg*Math.PI/180,LINE_Y,scene);
+      g.material=mat;
       signs.push(g);
     }
   }
