@@ -93,6 +93,8 @@ function meeting(a:readonly Vec2[],b:readonly Vec2[]):{at:Vec2;i:number;j:number
   return null;
 }
 const MEETING=16;
+/** A way out this near round from the way in (metres) is beside it; aroundRing takes that for all the way round. */
+const BESIDE=6;
 /** A corner's curve begins and ends this far either side of it (metres), where it need be no wider. */
 const CUT=5;
 /** How far beyond the end of one lane, or before the start of the next, their crossing is used for a corner (m). */
@@ -404,8 +406,8 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
   const roundMini=(q:Vec2&{leg:number},r:Vec2&{leg:number})=>{
     const last=legs[q.leg]!,next=legs[r.leg]!;
     const m=miniBetween(minis,pointAtAlong(last.road,last.to),pointAtAlong(next.road,next.from),{x:(q.x+r.x)/2,z:(q.z+r.z)/2});
-    if(!m||ringLanes(m))return m;
     if(cornered.has(r.leg))return null;
+    if(!m||ringLanes(m))return m;
     return Math.hypot(q.x-m.position.x,q.z-m.position.z)<m.radius/2&&Math.hypot(r.x-m.position.x,r.z-m.position.z)<m.radius/2?null:m;
   };
   // (Its middle control point: where the two lane lines cross, so the curve leaves one lane and joins the next in
@@ -436,8 +438,16 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     // (At a mini-roundabout only to the left: that way on leaves short of the disc. From there on to the end of the lane, past the
     // way out, the way round began again and went all round it.)
     const end=pointAtAlong(legs[leg-1]!.road,legs[leg-1]!.to),m=miniBetween(minis,end,pointAtAlong(legs[leg]!.road,legs[leg]!.from));
-    if(m&&(ringLanes(m)||plan.move[leg-1]!=='left'))continue;
+    if(m&&plan.move[leg-1]!=='left')continue;
+    // (On to a bigger roundabout, only where the way out begins beside the way in: its left-hand lane is past there already.)
+    const ring=m&&ringLanes(m);
+    if(ring){
+      const on=[...a].reverse().find(p=>!onRing(ring,p,.5))??a[0]!,out=b.find(p=>!onRing(ring,p,.5))??b.at(-1)!;
+      const round=ringAhead(ring,project(ring,on).along,project(ring,out).along);
+      if(round>=BESIDE&&round<ring.length*.8)continue;
+    }
     const at=meeting(a,b);
+    if(ring)cornered.add(leg);
     if(!at)continue;
     // (The way on to the end of the one road and from the start of the next is the wider turn: kept, unless more of it is off the road.)
     const to=[...a.slice(0,at.i+1),{...at.at,leg:leg-1}],from=[{...at.at,leg},...b.slice(at.j+1)];

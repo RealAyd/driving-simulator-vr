@@ -57,7 +57,7 @@ export const CHIPPENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(4.5,-245.8),
       starts:[{actor:'bumpers-way-pedestrian',at:p(4.5,-245.8),delay:0}],
-      endAt:p(-10.9,-354.3),
+      endAt:p(-13,-353.7),
       quiet:[{x:-8,z:-314,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(1.9,-257.5)},when:{actor:'bumpers-way-pedestrian',at:p(-11.0,-313.3)},frame:{yaw:0,pitch:28},
