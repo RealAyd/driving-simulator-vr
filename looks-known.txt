@@ -1,0 +1,16 @@
+KNOWN ALREADY AND IN HAND ON 25 DECEMBER, 03:30Z: DO NOT LIST THESE AGAIN (they are being mended in the code by others)
+
+- Two stop lines for one lane at traffic lights, or one beyond the crossing; a red lamp that looks broken (branch claude/realism-stops).
+- No give way line, or the line on the other arm, where a scenario waits: halifax-1 mount-pellon, kettering-2 pytchley-lane,
+  leicester-wigston-2 dorset, norris-green-liverpool-2 strawberry, pembroke-dock-3 military-right and military-emerge, pinner-london-1
+  leave, southall-london-1 fermoy, stafford-2 greyfriars-way and leave, tottenham-1 leave, warrington-2 school, west-wickham-london-1
+  leave, worksop-1 sandy-lane. Others you find: tell me the place.
+- About 54 roundabouts that the app does not know as roundabouts (no signs, no island, no give way lines) and chevron posts standing in
+  the ring (branch claude/realism-rounds).
+- Knots of cars nose to nose in narrow streets, and questions that never come because of them (branch claude/realism-knots).
+- Parked cars half inside a house wall or porch; garden sheds as tall as houses; grass at the foot of a shop door; garden walls standing
+  in a side road; long brick walls without windows (branch claude/looks-buildings).
+- Two women in black from head to foot (their clothes are to be tinted).
+- Kerbs at a few tight bends still cut by the car's own way: worthing-1, nottingham-chilwell-1, lanark-1, morden-london-1,
+  burton-on-trent-1, birmingham-kingstanding-4 (branch claude/looks-pavements).
+- Not drawn anywhere yet, and not a fault to list: double yellow lines, box junctions, bus and cycle lanes, speed humps, hills.
