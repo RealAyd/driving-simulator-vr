@@ -361,7 +361,7 @@ export type {Indicating} from './vehicleLights';
 export interface Lamps{side:()=>Indicating;time:()=>number;speed?:()=>number;simTime?:()=>number;lightsOn?:()=>boolean}
 
 /** Drives a vehicle's lamps from its road user's state (see Lamps); call each frame. */
-function lampDriver(lights:VehicleLights,lamps:Lamps):()=>void{
+export function lampDriver(lights:VehicleLights,lamps:Lamps):()=>void{
   const brakes=new BrakeWatch();
   return ()=>{
     const on=lamps.lightsOn?.()??false;
@@ -384,7 +384,7 @@ function lampsOn(scene:Scene,root:TransformNode,id:string,key:string,options:Lam
  * `lamps`: what drives a car's lamps (indicators, brake, head and tail lamps): see Lamps.
  */
 export function vehicleVisual(scene:Scene,id:string,colourNow:string|(()=>string),pose:()=>import('../contracts').Pose,shape:'car'|'cyclist'='car',visible:()=>boolean=()=>true,model:CarModel|null=null,length=4.3,
-  lamps?:Lamps){
+  lamps?:Lamps,/** Adds to it as drawn (the root still at the origin). */dress?:(root:TransformNode)=>void){
   const root=new TransformNode(`actor-${id}`,scene),paintNow=()=>typeof colourNow==='string'?colourNow:colourNow();
   let drive:(()=>void)|null=null,colour=paintNow();
   const flash=()=>{if(drive&&visible())drive()};
@@ -392,6 +392,7 @@ export function vehicleVisual(scene:Scene,id:string,colourNow:string|(()=>string
     const copy=model.instantiate(root,id,colour,length);
     const lights=lamps?lampsOn(scene,root,id,`${model.spec.id}:${length}`,{vertexColours:true,highBrake:true},model.lens(copy)):null;
     if(lights&&lamps)drive=lampDriver(lights,lamps);
+    dress?.(root);
     let travelled=0,last=pose().position;
     return {
       update(){

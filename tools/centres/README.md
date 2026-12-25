@@ -50,7 +50,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    roughly where: `src/decision/stopLines.ts` puts the front of the car half a metre behind the line, or level with the side
    road it waits to turn right into. `STOPS=all PART=1/4 … stopLines.test.ts` checks every route.
    `node tools/centres/buses.mjs [ids] [--places 54] [--seconds 600] [--part 1/3] [--where]`: how long the traffic's buses are
-   over a kerb, or in something solid, at a question of each route.
+   over a kerb, or in something solid, at a question of each route. With `--lorries`: the same for lorries, an ambulance and a
+   fire engine, and how long they are on a road too narrow for them.
    `node tools/centres/step_out.mjs [ids] [--patterns 4,14] [--every 10] [--part 1/3] [--where]`: whether people look before
    they step into the road: what was coming that could not stop for them, lights not red, and standing about in the road.
    `node tools/centres/standing.mjs <scenes|all> --list`: odd things standing about (garden fence on paving, water up to a

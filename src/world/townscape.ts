@@ -1,5 +1,6 @@
 import {headingFromDirection,type Block,type Building,type Location,type Vec2} from '../contracts';
 import type {Palette,StreetLayout,Tree} from './streetscape';
+import {WORK} from '../actors/vehicleKinds';
 import {CAR_MODELS,PARKED_CAR_COLOURS,fewerParked,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {baysOf} from './carParks';
 import {boxesMeet,standsOn} from './parkedCars';
@@ -749,12 +750,12 @@ export function thinCarParks(layout:Pick<StreetLayout,'cars'|'colliders'>):void{
   layout.cars=cars;layout.colliders=layout.colliders.filter(c=>!gone.has(c.id));
 }
 /** A car parked at the kerb as other road users must pass it: where, which way, and its half-size (metres). */
-export interface KerbFootprint extends Vec2{heading:number;halfWidth:number;halfLength:number}
+export interface KerbFootprint extends Vec2{heading:number;halfWidth:number;halfLength:number;/** One taller than a car (a van), metres. */height?:number}
 /** The cars parked at the kerbs in a layout, with their drawn sizes. */
 export function kerbFootprints(layout:StreetLayout|null):KerbFootprint[]{
   return (layout?.cars??[]).filter(c=>c.id.startsWith('kerb-car')).map(c=>{
     const size=parkedSize(CAR_MODELS[c.model]);
-    return {x:c.x,z:c.z,heading:c.heading,halfWidth:size.width/2,halfLength:size.length/2};
+    return {x:c.x,z:c.z,heading:c.heading,halfWidth:size.width/2,halfLength:size.length/2,...(c.van?{height:WORK[c.van.as].height}:{})};
   });
 }
 

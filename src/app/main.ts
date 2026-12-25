@@ -26,6 +26,12 @@ import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
 import {preloadPhotos} from '../world/photoTextures';
 import {VehicleLights,findLamps,type LampLayout,stillLamps} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE,BUS_TALL} from '../actors/bus';
+import {TALL,WORK,WORK_IDS,isBig,type WorkId} from '../actors/vehicleKinds';
+import {looksOf} from '../assets/workShapes';
+import {workVisual} from '../actors/workVisual';
+import {WorkVehicles} from '../assets/workVehicles';
+import {busColours} from '../assets/busColours';
+import {parkVans} from '../world/parkedVans';
 import {appearance,crowdSteps,personPose,type Person} from '../world/crowd';
 import {drivingView} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
@@ -46,7 +52,7 @@ import {PassingVehicle} from '../actors/passingVehicle';
 import {PEDESTRIAN_RADIUS,Pedestrian,onwardFrom,onwardPath} from '../actors/pedestrian';
 import {Soundscape,type RoadUserSound} from '../audio/soundscape';
 import {MenuMusic} from '../audio/menuMusic';
-import {Traffic} from '../actors/traffic';
+import {Traffic,type TrafficCar} from '../actors/traffic';
 import {RoadNetwork} from '../test/route';
 import {ownWay} from '../test/ownWay';
 import {routeLanePath} from '../test/routePath';
@@ -442,10 +448,13 @@ export async function boot():Promise<void>{
   let tall:readonly Tall[]=[];
   /** How far the camera behind the car may be from it here (roomBehind.ts). */
   let roomBehind=new RoomBehind([]);
-  /** The buses beside and behind the car, the route's and the traffic's. */
-  const busesNear=(p:{x:number;z:number}):Tall[]=>[...(runtime?.traffic?.cars??[]).filter(c=>c.kind==='bus'&&c.visible),...(runtime?.buses??[]).filter(b=>b.visible)]
+  /** How tall one of the everyday road users is (metres). */
+  const heightOf=(c:TrafficCar)=>c.as?WORK[c.as].height:c.kind==='bus'?BUS_TALL:1.6;
+  /** The buses, lorries and tall vans beside and behind the car, the route's and the traffic's. */
+  const busesNear=(p:{x:number;z:number}):Tall[]=>[...(runtime?.traffic?.cars??[]).filter(c=>c.visible&&heightOf(c)>TALL).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,height:heightOf(c)})),
+    ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({pose:b.pose,...BUS_SIZE,height:BUS_TALL}))]
     .filter(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<18)
-    .map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfDepth:BUS_SIZE.halfLength,height:BUS_TALL,from:0}));
+    .map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:b.halfWidth,halfDepth:b.halfLength,height:b.height,from:0}));
   /** The poles of the traffic lights running now. */
   let lightPoles:readonly LightPole[]=[];
   let lights:ReturnType<typeof buildSignalLights>|null=null;
@@ -603,13 +612,17 @@ export async function boot():Promise<void>{
     // (On a phone, every other car of a car park: left out of the plan itself, so what is not drawn is not in the way either.)
     const phone=quality.id==='phone';
     if(layout&&phone)thinCarParks(layout);
+    yield;
+    // (Where the signs are first: no van stands by one.)
+    const signsHere=yield* signageSteps(place,layout);
+    if(layout)parkVans(place,layout,signsHere);
     streetLamps=layout?.lamps??[];
     yield [at(.25),'Building houses and gardens'];
     // (And the vehicles a decision route parks, and the cars in a car park's bays: passed as the kerb's own are.)
     kerbCars=[...kerbFootprints(layout),...place.blocks.filter(b=>b.id.startsWith('route-parked-')||b.id.startsWith('bay-car-')).map(b=>({x:b.position.x,z:b.position.z,heading:degToRad(b.headingDeg),halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
     const parked:ParkedCar[]=[
       ...place.blocks.filter(b=>b.vehicleModel&&b.vehicleModel in CAR_MODELS).map(b=>({model:b.vehicleModel as CarModelId,colour:b.colour??DEFAULT_PAINT,x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg)})),
-      ...(layout?.cars??[]).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading}))
+      ...(layout?.cars??[]).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading,...(c.van?{van:c.van}:{})}))
     ];
     parkedList=parked.map(c=>({model:c.model,colour:c.colour,x:c.x,z:c.z}));
     const vans=place.blocks.filter(b=>b.vehicleModel===PANEL_VAN.id).map(b=>({x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg),width:b.size.width,length:b.size.depth,height:b.size.height,colour:b.colour??VAN_PAINT}));
@@ -631,7 +644,7 @@ export async function boot():Promise<void>{
     for(const s of scenery)while(s.update(start.x,start.z,performance.now()+STRETCH)>0)yield;
     if(!near)scenery=woods?[woods]:[];
     yield [at(.7),'Signs, bus stops and people'];
-    signPlan=yield* signageSteps(place,layout);
+    signPlan=signsHere;
     // (A kit pub or restaurant has its own name on it: the drawn signs of the building it stands in for are left out.)
     const kitBuildings=streets?.kitBuildings;
     if(kitBuildings?.size)signPlan={...signPlan,panels:signPlan.panels.filter(p=>!kitBuildings.has(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??''))};
@@ -689,6 +702,8 @@ export async function boot():Promise<void>{
   const busModels:{single:CarModel|null;double:CarModel|null}={single:null,double:null};
   // Other road users' cars alternate between the models that loaded (simple shapes if none did).
   let roadUserCars:CarModel[]=[];
+  // Vans, lorries, the ambulance and the fire engine: shapes of our own, made when first wanted.
+  const work=new WorkVehicles(scene);
   // The learner's own car: its own model (the Peugeot 208), else the first road user's.
   let carModel:CarModel|null=null;
   /** A route's own road user: a van where the questions call it a van, a car where they call it a car. */
@@ -1114,7 +1129,9 @@ export async function boot():Promise<void>{
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
       ...(decisionStreets?{ways:()=>decision?.runner.waysAhead()??[],named:()=>decision?.runner.named()??[],learnerWay:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.way():null}:{}),
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
-      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
+      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,
+      // (A set has the same vans and lorries every time; a free drive, its own.)
+      work:decisionStreets?decisionAsked!.id:navigator.webdriver?place.id:`${place.id} ${Math.random()}`,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
       wants:p.wants?{step:p.wants,for:p.wanting}:null,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
@@ -1134,9 +1151,12 @@ export async function boot():Promise<void>{
     // (Scenarios with the 3D map beyond the built strip: a road user outside the strip is not drawn, as the roads and
     // ground there are not: it stood in the sky over the map's lower ground.)
     const drawn=(at:{position:{x:number;z:number}})=>backdrop?.inStrip(at.position.x,at.position.z)??true;
+    const town=busColours(place.name);
+    for(const m of new Set([singleDecker,doubleDecker]))m?.relivery(town);
     const visuals=[
-      ...(traffic?.cars.map((c,i)=>c.kind==='bus'
-        ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible&&drawn(c.pose)},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
+      ...(traffic?.cars.map((c,i)=>c.as?workVisual(scene,work,c.id,c.as,()=>c.look??0,()=>c.pose,()=>c.visible&&drawn(c.pose),{side:()=>c.indicating??'off',...lamps(()=>c.speed)},roadUserCars)
+        :c.kind==='bus'
+        ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible&&drawn(c.pose)},get indicating(){return c.indicating??'off'},def:{colour:town.body}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
         :c.kind==='cycle'?cyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),()=>cyclistModels,()=>Math.random()<.25?deliveryCyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.deliveryCyclist):vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible&&drawn(c.pose)))
         :c.kind==='motorbike'?motorbikeVisual(scene,c.id,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.motorbike)
         :vehicleVisual(scene,c.id,()=>c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
@@ -3342,7 +3362,7 @@ export async function boot():Promise<void>{
     byId('about-perf').textContent=p.frames?`${p.averageFps.toFixed(0)} fps average, ${p.p95Ms.toFixed(0)} ms at the 95th percentile, over the last ${p.frames} frames`:'start an exercise to measure';
     byId('about-models').textContent=[
       roadUserCars.length?`${roadUserCars.map(m=>m.spec.id).join(' and ')} (asset Batch B) for other cars`:'simple car shapes (model not loaded)',
-      busModels.single||busModels.double?`red buses (asset Batch A): ${[singleDecker&&'single-decker',doubleDecker&&'double-decker'].filter(Boolean).join(' and ')}`:'drawn buses (models not loaded)',
+      busModels.single||busModels.double?`buses (asset Batch A): ${[singleDecker&&'single-decker',doubleDecker&&'double-decker'].filter(Boolean).join(' and ')}`:'drawn buses (models not loaded)',
       streetModels?.available.length?`street furniture (asset Batch A): ${streetModels.available.join(', ')}`:'drawn street furniture',
       animatedPeople?`animated people (owner's Tripo characters): ${animatedPeople.capacity} copies, used near the car and for exercise pedestrians`:'drawn people (animated models not loaded yet)',
       props.available.size?`scenery: ${[...props.available].map(id=>PROP_ASSETS[id]?.storage==='private'?`${id} (licensed, private)`:id).join(', ')}`:'no scenery models in this build'
@@ -3372,7 +3392,7 @@ export async function boot():Promise<void>{
   // view: the head (and so observations) stays in the driver's seat, and the results say how long it was used.
   let stillView:{eye:{x:number;y:number;z:number};look:{x:number;y:number;z:number};fov:number}|null=null;
   /** Vehicles of a still picture's own (tools/stills): each the model and colour it names, whatever traffic the drive has. */
-  interface StillCar{id:string;kind:CarModelId|'bus-single'|'bus-double'|'cyclist'|'motorbike';colour:string;x:number;z:number;heading:number;signal:'left'|'right'|'off'}
+  interface StillCar{id:string;kind:CarModelId|WorkId|'bus-single'|'bus-double'|'cyclist'|'motorbike';colour:string;/** A van's or a lorry's colours. */look?:number;x:number;z:number;heading:number;signal:'left'|'right'|'off'}
   let stillVisuals:Array<{update():void;dispose():void}>=[],stillTick:(()=>void)|null=null;
   const stillModels=new Map<CarModelId,Promise<CarModel|null>>();
   const showStillCars=async(list:readonly StillCar[]):Promise<void>=>{
@@ -3384,7 +3404,8 @@ export async function boot():Promise<void>{
       if(c.kind==='bus-single'||c.kind==='bus-double')return busVisual(scene,{id:c.id,pose,visible:true,indicating:c.signal,def:{colour:c.colour}},BUS_SIZE,lamps,busModels[c.kind==='bus-double'?'double':'single']);
       if(c.kind==='cyclist')return cyclistVisual(scene,c.id,c.colour,at,on,()=>cyclistModels,()=>vehicleVisual(scene,c.id,c.colour,at,'cyclist',on));
       if(c.kind==='motorbike')return motorbikeVisual(scene,c.id,at,on,packModels.motorbike);
-      return vehicleVisual(scene,c.id,c.colour,at,'car',on,models[i]!,parkedSize(CAR_MODELS[c.kind]).length,{side:()=>c.signal,...lamps});
+      if(c.kind in WORK)return workVisual(scene,work,c.id,c.kind as WorkId,()=>c.look??0,at,on,{side:()=>c.signal,...lamps},roadUserCars);
+      return vehicleVisual(scene,c.id,c.colour,at,'car',on,models[i]!,parkedSize(CAR_MODELS[c.kind as CarModelId]).length,{side:()=>c.signal,...lamps});
     });
     const seen=scene.onBeforeRenderObservable.add(()=>{for(const v of stillVisuals)v.update()});
     stillTick=()=>{scene.onBeforeRenderObservable.remove(seen)};
@@ -3523,8 +3544,8 @@ export async function boot():Promise<void>{
     else if(panel.left<w/2)free.left=2*panel.right/w-1;
     else free.right=2*panel.left/w-1;
     // (And who and what stands about: people, the cars parked and passing, the route's own.)
-    const standing=[...crowd.map(p=>({...personPose(p,clock.time),out:personId(p.id),halfWidth:.25,halfLength:.25,height:1.75})),...kerbCars.map(c=>({...c,height:1.5})),
-      ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:c.kind==='bus'?BUS_TALL:1.6})),
+    const standing=[...crowd.map(p=>({...personPose(p,clock.time),out:personId(p.id),halfWidth:.25,halfLength:.25,height:1.75})),...kerbCars.map(c=>({...c,height:c.height??1.5})),
+      ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:heightOf(c)})),
       ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL})),
       ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:1.65}))];
     const seen=fromCar(vehicle.state,s,[...tall,...lightsInTheWay(lightPoles),...inTheWay(standing)]);
@@ -3873,6 +3894,11 @@ export async function boot():Promise<void>{
       visuals.push(busVisual(scene,bus,BUS_SIZE,still,busModels[deck]));
       out.push({id:`bus-${deck}`,kind:'bus',...pose.position,heading:h,length:BUS_SIZE.halfLength*2,height:BUS_SIZE.height});
     });
+    WORK_IDS.forEach((as,k)=>{
+      const q=at(moving.length+4+k*1.4,.3),pose={position:{x:q.x,y:groundAt(q.x,q.z),z:q.z},heading:h};
+      visuals.push(workVisual(scene,work,`showcase-${as}`,as,()=>k%looksOf(as),()=>pose,()=>true,still,roadUserCars));
+      out.push({id:as,kind:'work',...pose.position,heading:h,length:WORK[as].halfLength*2,height:WORK[as].height});
+    });
     const parked=[...carModels].filter(([,m])=>m).map(([id],k)=>{const q=at(k,3.9);return {model:id,colour:PARKED_CAR_COLOURS[k%PARKED_CAR_COLOURS.length]!,x:q.x,y:groundAt(q.x,q.z),z:q.z,heading:h}});
     bakeParkedCars(scene,root,parked,carModels);
     for(const c of parked){const s=parkedSize(CAR_MODELS[c.model]);out.push({id:c.model,kind:'parked',x:c.x,y:c.y,z:c.z,heading:h,length:s.length,height:s.height})}
@@ -4074,7 +4100,7 @@ export async function boot():Promise<void>{
       if(r.follower)users.push({id:r.follower.id,kind:'car',x:r.follower.pose.position.x,z:r.follower.pose.position.z,speed:r.follower.speed});
       for(const p of r.passers)if(p.started)users.push({id:p.id,kind:'car',x:p.pose.position.x,z:p.pose.position.z,speed:p.speed});
       for(const b of r.buses)if(b.visible)users.push({id:b.id,kind:'bus',x:b.pose.position.x,z:b.pose.position.z,speed:b.speed});
-      for(const c of r.traffic?.cars??[])if(c.visible&&c.kind!=='cycle')users.push({id:c.id,kind:c.kind==='bus'?'bus':'car',x:c.pose.position.x,z:c.pose.position.z,speed:c.speed});
+      for(const c of r.traffic?.cars??[])if(c.visible&&c.kind!=='cycle')users.push({id:c.id,kind:c.kind==='bus'||isBig(c.kind)?'bus':'car',x:c.pose.position.x,z:c.pose.position.z,speed:c.speed});
       sound.update({speed:vehicle.state.speed,throttle:lastControls.throttle,brake:lastControls.brake},users,
         {x:pose.position.x,z:pose.position.z,heading:pose.heading},vehicle.indicators.isLit(clock.time));
     }
@@ -4247,7 +4273,7 @@ export async function boot():Promise<void>{
     showActor:(id:string,on:boolean)=>{for(const m of scene.getTransformNodeByName(`actor-${id}`)?.getChildMeshes()??[])m.isVisible=on},
     follower:()=>runtime?.follower?{gap:runtime.follower.gap,speed:runtime.follower.speed,pose:runtime.follower.pose}:null,
     passers:()=>runtime?.passers.map(p=>({id:p.id,pose:p.pose}))??[],
-    traffic:()=>{const why=new Map((runtime?.traffic?.reasons()??[]).map(r=>[r.id,r]));return runtime?.traffic?.cars.map(c=>({id:c.id,visible:c.visible,speed:c.speed,pose:c.pose,why:why.get(c.id)?.why??'',waited:why.get(c.id)?.waited??0}))??[]},
+    traffic:()=>{const why=new Map((runtime?.traffic?.reasons()??[]).map(r=>[r.id,r]));return runtime?.traffic?.cars.map(c=>({id:c.id,kind:c.kind,as:c.as??null,visible:c.visible,speed:c.speed,pose:c.pose,why:why.get(c.id)?.why??'',waited:why.get(c.id)?.waited??0}))??[]},
     findings:()=>(runtime?.current()??[]).map(f=>({...(f as object)})),
     result:()=>lastResult,
     assist:()=>steeringNow()==='assist',

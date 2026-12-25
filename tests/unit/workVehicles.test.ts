@@ -1,0 +1,177 @@
+import {beforeAll,describe,expect,it} from 'vitest';
+import {Traffic,type TrafficCar} from '../../src/actors/traffic';
+import {VAN_LOOKS,WORK,WORK_IDS,bigRoad,isBig,isTall,vanLook,workMix,type WorkId} from '../../src/actors/vehicleKinds';
+import {TOWN_BUSES,LONDON_RED,busColours} from '../../src/assets/busColours';
+import {CAR_MODELS,parkedSize} from '../../src/assets/carSpecs';
+import {looksOf,policeMarks,workShape,type Geometry} from '../../src/assets/workShapes';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import {routeParking,startRoads} from '../../src/decision/plan';
+import {boxesOverlap,overlapDepth} from '../../src/world/obstacles';
+import {parkVans} from '../../src/world/parkedVans';
+import {pointAtAlong,surfaceAt} from '../../src/world/roadGeometry';
+import {kerbFootprints} from '../../src/world/townscape';
+import {TrafficSignals} from '../../src/world/trafficSignals';
+import centres from '../../content/centres/test-centres.json';
+import {loadScene} from './decisionDrive';
+
+const count=(ids:readonly (WorkId|undefined)[],kind:string)=>ids.filter(id=>id&&(kind==='emergency'?/police|ambulance|fire/.test(WORK[id].kind):WORK[id].kind===kind)).length;
+
+describe('what the everyday traffic is',()=>{
+  it('one in eight a van, one in twenty-five a lorry, one in forty an emergency vehicle',()=>{
+    const all=Array.from({length:200},(_,k)=>workMix(`set-${k}`,26)).flat(),part=(kind:string)=>count(all,kind)/all.length;
+    expect(part('van')).toBeCloseTo(1/8,2);expect(part('lorry')).toBeCloseTo(1/25,2);expect(part('emergency')).toBeCloseTo(1/40,2);
+    // Each kind comes, sooner or later.
+    expect(WORK_IDS.filter(id=>!all.includes(id))).toEqual([]);
+  });
+  it('in every set of 26: two to four vans, no more than two lorries and two emergency vehicles',()=>{
+    for(let k=0;k<200;k++){
+      const m=workMix(`set-${k}`,26);
+      expect(count(m,'van')).toBeGreaterThanOrEqual(2);expect(count(m,'van')).toBeLessThanOrEqual(4);
+      expect(count(m,'lorry')).toBeLessThanOrEqual(2);expect(count(m,'emergency')).toBeLessThanOrEqual(2);
+    }
+  });
+  it('the same for the same name, and not for another',()=>{
+    expect(workMix('hull-1',26)).toEqual(workMix('hull-1',26));
+    expect(new Set(Array.from({length:20},(_,k)=>JSON.stringify(workMix(`set-${k}`,26)))).size).toBeGreaterThan(15);
+  });
+  it('no van is of a colour that a question calls somebody by',()=>{
+    for(const named of [['white'],['blue'],['red','white'],['green']] as const)for(let i=0;i<30;i++)
+      expect(VAN_LOOKS[vanLook(i,named)]!.says.some(s=>(named as readonly string[]).includes(s))).toBe(false);
+  });
+});
+
+/** The streets of a set with the learner standing beside them, and what drives there. */
+async function streets(id:string,work:string|readonly (WorkId|undefined)[],n:number,options:Partial<ConstructorParameters<typeof Traffic>[1]>={}){
+  const route=ALL_ROUTES.find(r=>r.id===id)!,{place,kerb}=await loadScene(route),lights=new TrafficSignals(place);
+  const c=route.challenges[route.challenges.length>>1]!,stop=Object.values(c.place)[0]!.pause.at,pose={position:{x:stop.x+14,y:0,z:stop.z+14},heading:0};
+  const traffic=new Traffic(place,{count:n,work,parked:[...kerb,...routeParking(route)],learner:()=>({pose,speed:0}),signals:()=>lights.stops,ways:()=>[],oncoming:true,careful:true,motorbikes:false,range:180,offLimits:startRoads(place,route),seed:7,...options});
+  const run=(seconds:number,each?:(t:number)=>void)=>{for(let k=0;k<seconds*30;k++){traffic.fixedUpdate(1/30);lights.fixedUpdate(1/30);if(k%6===0)each?.(k/30)}};
+  return {place,route,traffic,run,stop,challenge:c};
+}
+const legOf=(t:Traffic,c:TrafficCar)=>(t as unknown as {drivers:{car:TrafficCar;leg:{road:Parameters<typeof bigRoad>[0]|null}}[]}).drivers.find(d=>d.car===c)!.leg;
+const box=(c:TrafficCar)=>({id:c.id,cx:c.pose.position.x,cz:c.pose.position.z,heading:c.pose.heading,halfW:c.halfWidth,halfD:c.halfLength});
+const LORRIES:WorkId[]=['lorry-rigid','lorry-box','lorry-refuse','lorry-tipper','fire-engine','ambulance'];
+
+describe('how they drive',()=>{
+  it('the same seed and name give the same traffic',async()=>{
+    const [a,b]=[await streets('aylesbury-1','aylesbury-1',18),await streets('aylesbury-1','aylesbury-1',18)];
+    a.run(25);b.run(25);
+    expect(a.traffic.cars).toEqual(b.traffic.cars);
+    expect(a.traffic.cars.some(c=>c.as)).toBe(true);
+  },120_000);
+  it('each is as long and as wide as it is, for giving way and for touching: nobody is ever in anybody',async()=>{
+    const {traffic,run}=await streets('aylesbury-1',[...LORRIES,'van-large','van-medium','van-small','police-car'],22);
+    for(const c of traffic.cars)if(c.as)expect([c.kind,c.halfLength,c.halfWidth]).toEqual([WORK[c.as].kind,WORK[c.as].halfLength,WORK[c.as].halfWidth]);
+    let deepest=0,near=0;
+    run(120,()=>{
+      const on=traffic.cars.filter(c=>c.visible);
+      for(const [i,a] of on.entries())if(a.as)for(const [j,b] of on.entries())if(j!==i&&Math.hypot(a.pose.position.x-b.pose.position.x,a.pose.position.z-b.pose.position.z)<12){near++;if(boxesOverlap(box(a),box(b)))deepest=Math.max(deepest,overlapDepth(box(a),box(b)))}
+    });
+    expect(near).toBeGreaterThan(50);
+    expect(deepest).toBeLessThan(.05);
+  },240_000);
+  it.each(['aylesbury-1','dorchester-1'])('lorries keep to wide roads, all of each over the road, round every corner (%s)',async id=>{
+    const {place,traffic,run}=await streets(id,LORRIES,6);
+    const on=(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway';
+    let seen=0,over=0;const narrow=new Set<string>();
+    run(150,()=>{
+      for(const c of traffic.cars){
+        if(!c.visible||!isBig(c.kind))continue;
+        seen+=.2;
+        const road=legOf(traffic,c).road;if(road&&!bigRoad(road))narrow.add(road.id);
+        const p=c.pose.position,x=Math.sin(c.pose.heading),z=-Math.cos(c.pose.heading),a=WORK[c.as!].axle,w=c.halfWidth-.17;
+        if([[a,w],[-a,w],[c.halfLength-.1,w-.45],[.1-c.halfLength,w-.45]].some(([a,w])=>[w!,-w!].some(s=>!on(p.x+x*a!-z*s,p.z+z*a!+x*s))))over+=.2;
+      }
+    });
+    expect(seen).toBeGreaterThan(200);
+    expect([...narrow]).toEqual([]);
+    expect(over/seen).toBeLessThan(.005);
+  },240_000);
+  it('a close, a residential street and a narrow one-way street are not wide roads',async()=>{
+    const {place}=await streets('aylesbury-1',[],0),of=(name:string)=>place.roads.filter(r=>r.id.startsWith(name));
+    for(const name of ['fletcher-close','egypt-way','residential'])for(const r of of(name))expect(bigRoad(r),r.id).toBe(false);
+    expect(of('bicester-road').some(bigRoad)).toBe(true);
+  });
+  it('nothing tall comes into a junction in hand, nor on to the way the learner is about to drive',async()=>{
+    const {place}=await loadScene(ALL_ROUTES.find(r=>r.id==='aylesbury-1')!),main=place.roads.filter(r=>r.id.startsWith('bicester-road')&&!r.oneway&&bigRoad(r)).sort((a,b)=>b.centreline.length-a.centreline.length)[0]!;
+    const at=main.centreline[main.centreline.length>>1]!,quiet=[{x:at.x,z:at.z,radius:45}],path=main.centreline;
+    const {traffic,run}=await streets('aylesbury-1',['van-large',...LORRIES],7,{learner:()=>({pose:{position:{x:at.x+60,y:0,z:at.z+60},heading:0},speed:0}),keepClear:()=>quiet,ways:()=>[{x:at.x,z:at.z,t:2}],learnerWay:()=>({path,s:0}),range:320});
+    let seen=0;const inIt:string[]=[],leading:string[]=[];
+    run(90,t=>{
+      for(const c of traffic.cars){
+        if(!c.visible||!isTall(c.as))continue;
+        seen++;const p=c.pose.position;
+        if(Math.hypot(p.x-at.x,p.z-at.z)<45-1)inIt.push(`${c.as} ${t.toFixed(1)}`);
+        const s=legOf(traffic,c).road;
+        if(s===main){const d=pointAtAlong(main,10).direction;if(Math.sin(c.pose.heading)*d.x-Math.cos(c.pose.heading)*d.z>.7&&!traffic.canSee(p))leading.push(`${c.as} ${t.toFixed(1)}`)}
+      }
+    });
+    expect(seen).toBeGreaterThan(100);
+    expect(inIt).toEqual([]);
+    expect(leading).toEqual([]);
+  },240_000);
+});
+
+describe('buses by town',()=>{
+  const LONDON=['Barnet','Belvedere','Bromley','Chingford','Enfield (Innova','Erith','Goodmayes','Greenford','Hendon','Hornchurch','Isleworth','Mill Hill','Morden','Pinner','Sidcup','Southall','Tolworth','Tottenham','Uxbridge','Wanstead','West Wickham','Wood Green','Yeading'];
+  it('red in London, in no other town',()=>{
+    for(const {name} of centres as {name:string}[])expect(busColours(name)===LONDON_RED,name).toBe(LONDON.some(l=>name.startsWith(l))||name.startsWith('Mitcham')||/^Enfield/.test(name));
+    for(const b of TOWN_BUSES)expect(b.body).not.toBe(LONDON_RED.body);
+  });
+  it('a town has the same every time, however the place is called; the towns between them have them all',()=>{
+    expect(busColours('Morden')).toBe(LONDON_RED);
+    expect(busColours('Hull test centre')).toEqual(busColours('Hull'));
+    expect(busColours('Birmingham (Kings Heath)')).toEqual(busColours('Birmingham (Shirley) test centre'));
+    expect(busColours('Brook Street, Brentwood')).toEqual(busColours('Brentwood'));
+    expect(new Set((centres as {name:string}[]).map(c=>busColours(c.name))).size).toBe(TOWN_BUSES.length+1);
+  });
+});
+
+describe('vans at the kerb',()=>{
+  let scene:Awaited<ReturnType<typeof loadScene>>,before='';
+  beforeAll(async()=>{scene=await loadScene(ALL_ROUTES.find(r=>r.id==='morden-london-1')!);before=JSON.stringify(kerbFootprints(scene.layout));parkVans(scene.place,scene.layout!,scene.signs)},60_000);
+  it('some of the long cars are vans, no bigger on the ground, and no car has moved',()=>{
+    const cars=scene.layout!.cars.filter(c=>c.id.startsWith('kerb-car')),vans=cars.filter(c=>c.van);
+    expect(vans.length).toBeGreaterThan(3);
+    expect(vans.length/cars.length).toBeLessThan(.2);
+    for(const c of vans){const s=parkedSize(CAR_MODELS[c.model]),v=WORK[c.van!.as];expect(v.halfLength*2).toBeLessThanOrEqual(s.length+.01);expect(v.halfWidth*2).toBeLessThanOrEqual(s.width+.01)}
+    expect(JSON.stringify(kerbFootprints(scene.layout).map(({height:_,...k})=>k))).toBe(before);
+  });
+  it('none near lights, a crossing or a road sign on its side',()=>{
+    const {place,layout,signs}=scene,roads=new Map(place.roads.map(r=>[r.id,r])),vans=layout!.cars.filter(c=>c.van);
+    const at=[...place.crossings,...place.signals.flatMap(g=>g.stops)].flatMap(q=>{const r=roads.get(q.roadId);return r?[pointAtAlong(r,q.along)]:[]});
+    for(const c of vans)for(const p of at)expect(Math.hypot(p.x-c.x,p.z-c.z)).toBeGreaterThan(29);
+    // (A sign with a face to the traffic: give way, stop, a limit.)
+    const faces=signs.panels.filter(p=>/^(give-way|stop|speed-limit|mini-roundabout|roundabout-ahead|school)$/.test(p.face.kind));
+    expect(faces.length).toBeGreaterThan(10);
+    for(const c of vans)for(const p of faces)expect(Math.hypot(p.x-c.x,p.z-c.z),p.id).toBeGreaterThan(19);
+  });
+});
+
+describe('their shapes',()=>{
+  const tris=(g:Geometry)=>g.indices.length/3,least=(v:number[],k:number)=>v.reduce((m,x,i)=>i%3===k?Math.min(m,x):m,Infinity),most=(v:number[],k:number)=>v.reduce((m,x,i)=>i%3===k?Math.max(m,x):m,-Infinity);
+  it.each(WORK_IDS.filter(id=>id!=='police-car'))('%s: as big as it drives, light enough for a phone',id=>{
+    for(let look=0;look<looksOf(id);look++){
+      const near=workShape(id as never,look,'near'),far=workShape(id as never,look,'far'),v=WORK[id];
+      expect(tris(near.body)+near.axles.reduce((n,a)=>n+tris(a.geometry),0)).toBeLessThan(25_000);
+      expect(tris(far.body)).toBeLessThanOrEqual(3000);
+      for(const g of [near.body,far.body]){
+        expect(-least(g.positions,2)).toBeLessThan(v.halfLength+.13);expect(most(g.positions,2)).toBeLessThan(v.halfLength+.13);
+        expect(most(g.positions,1)).toBeGreaterThan(v.height-.25);expect(most(g.positions,1)).toBeLessThan(v.height+.15);
+        expect(least(g.positions,1)).toBeGreaterThan(-.01);
+        expect(g.positions.every(Number.isFinite)&&g.normals.every(Number.isFinite)).toBe(true);
+        expect(g.colors.every(c=>c>=0&&c<=1)&&g.uvs.every(c=>c>=0&&c<=1)).toBe(true);
+      }
+      // (Its wheels stand on the ground, and the lamps are on it.)
+      for(const a of near.axles)expect(a.y).toBeCloseTo(a.radius,5);
+      for(const s of near.lamps.tail)expect(Math.abs(s.z-v.halfLength)).toBeLessThan(.15);
+      for(const s of near.lamps.head)expect(Math.abs(s.z+v.halfLength)).toBeLessThan(.15);
+    }
+  });
+  it('a police car is marked on its own sides, a few millimetres out',()=>{
+    // (A plain box of a car: one side and the back.)
+    const side=[-.9,.2,-2, -.9,.2,2, -.9,1.1,2, -.9,.2,-2, -.9,1.1,2, -.9,1.1,-2],back=[-.9,.2,2, .9,.2,2, .9,1.1,2],g=policeMarks([...side,...back],1.5,false);
+    expect(tris(g)).toBeGreaterThan(20);
+    expect(least(g.positions,0)).toBeCloseTo(-.905,3);expect(most(g.positions,2)).toBeCloseTo(2.005,3);
+  });
+});

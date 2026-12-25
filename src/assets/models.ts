@@ -9,6 +9,10 @@ import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
 
 import {CAR_MODELS,PART_LOOK,parkedModelIds,parkedSize,partMaterialName,vehiclePart,type CarModelId,type CarModelSpec,type VehiclePart} from './carSpecs';
 import {fetchArriving,whileArriving} from './arriving';
+import {parkedShape,type Geometry} from './workShapes';
+import {paintBus} from './busPaint';
+import type {BusColours} from './busColours';
+import type {ParkedVan} from '../world/parkedVans';
 import {versioned} from './versioned';
 import {ClothPlugin} from './cloth';
 import {applyFinish,applyParkedFinish,reflectivity,type FinishKind,cloneSharing} from './vehicleFinish';
@@ -204,6 +208,9 @@ export class CarModel{
     return holder;
   }
 
+  /** Draws its livery in other colours, on every copy. */
+  relivery(now:BusColours):void{if(this.spec.livery)paintBus(this.container.meshes,this.spec.livery,now)}
+
   /** Gives a copy another body colour. */
   repaint(copy:TransformNode,colour:string):void{const p=this.paints.get(copy);if(p)p.diffuseColor=Color3.FromHexString(colour)}
 
@@ -368,7 +375,7 @@ export async function loadCarModels(scene:Scene):Promise<Map<CarModelId,CarModel
   return new Map(ids.map((id,i)=>[id,models[i]!]));
 }
 
-export interface ParkedCar{model:CarModelId;colour:string;x:number;y:number;z:number;heading:number}
+export interface ParkedCar{model:CarModelId;colour:string;x:number;y:number;z:number;heading:number;/** Drawn as this van, where the car would stand. */van?:ParkedVan}
 
 /**
  * All parked cars of a location as one static mesh with one material (colours
@@ -395,11 +402,23 @@ export function bakeParkedCars(scene:Scene,parent:TransformNode,cars:ParkedCar[]
   },stream);
 }
 
+/** A shape of our own among them (a van), at its place. */
+function bakeShape(g:BakedGeometry,s:Geometry,at:ParkedCar):void{
+  const base=g.positions.length/3,cos=Math.cos(at.heading),sin=Math.sin(at.heading);
+  for(let i=0;i<s.positions.length;i+=3){
+    const x=s.positions[i]!,z=s.positions[i+2]!,nx=s.normals[i]!,nz=s.normals[i+2]!;
+    g.positions.push(at.x+x*cos-z*sin,at.y+s.positions[i+1]!,at.z+x*sin+z*cos);g.normals.push(nx*cos-nz*sin,s.normals[i+1]!,nx*sin+nz*cos);
+  }
+  for(const c of s.colors)g.colors.push(c);
+  for(const i of s.indices)g.indices.push(base+i);
+}
+
 /** A section's cars as one mesh (a step for each car, and one for the mesh). */
 function* bakeSection(scene:Scene,parent:TransformNode,name:string,cars:ParkedCar[],models:Map<CarModelId,CarModel|null>,material:StandardMaterial):Generator<void,Mesh,void>{
   const g:BakedGeometry={positions:[],normals:[],colors:[],indices:[]};
   for(const car of cars){
     yield;
+    if(car.van){bakeShape(g,parkedShape(car.van.as,car.van.look),car);continue}
     const model=models.get(car.model);
     if(model){model.bakeInto(g,scene,car.colour,car.x,car.y,car.z,car.heading);continue}
     const spec=parkedSize(CAR_MODELS[car.model]);

@@ -1,4 +1,5 @@
 import {headingFromDirection,type Block,type Frontage,type Location,type Road,type Vec2} from '../contracts';
+import type {ParkedVan} from './parkedVans';
 import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import type {TownLayout} from './townscape';
@@ -52,7 +53,7 @@ export interface Lamp{x:number;z:number;heading:number;y:number;first?:Vec2}
 export interface Tree{x:number;z:number;height:number;radius:number;y:number;street?:boolean}
 export interface Bin{x:number;z:number;heading:number;colour:string;y:number}
 export interface Drain{x:number;z:number;heading:number;y:number}
-export interface DriveCar{id:string;model:CarModelId;colour:string;x:number;z:number;heading:number;y:number}
+export interface DriveCar{id:string;model:CarModelId;colour:string;x:number;z:number;heading:number;y:number;/** Drawn as a van that fits where it stands (parkedVans.ts). */van?:ParkedVan}
 
 /** A small thing beside the road (map data), turned towards the road; or a container in a yard. */
 export interface StreetItem{kind:Location['items'][number]['kind']|'container'|'pallets';x:number;z:number;y:number;heading:number}
