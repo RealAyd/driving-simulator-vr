@@ -23,11 +23,13 @@ const TURNING=.5,TURN=6,ACROSS=30;
 /** Up to where it stands at a line it is still on its own side, though it turns from there: this far back from the line to this far
  * (metres, to its middle). */
 const STANDS=1.5,STRAIGHT=14;
+/** Along its road and not yet turning out of it: within 11 degrees (cosine), a little more than it waits at (stopLines.ts). */
+const STILL=.98;
 /** The furthest over a corner is looked for room (metres). */
 const OVER=2;
 
 /** The road driven along at a point: how far right of its middle the car is, and its direction, as driven. */
-interface On{road:Road;way:1|-1;off:number;across:number;along:number;dir:Vec2}
+interface On{road:Road;way:1|-1;off:number;across:number;along:number;dir:Vec2;same:number}
 
 /**
  * The way with the whole car in its lane: off the kerb, the middle line, a hatched island and its bollard, wherever a route's
@@ -46,26 +48,26 @@ export function inLane(place:Location,path:Vec2[],parked:ReadonlyArray<Vec2&Part
     for(const road of roadsNear(place.roads,p.x,p.z)){
       const s=sampleRoad(road,p.x,p.z),same=s.direction.x*f.x+s.direction.z*f.z,k=same>0?1:-1;
       if(s.distance>roadHalfWidth(road)+.6||Math.abs(same)<.94||(on&&on.off<=s.distance))continue;
-      on={road,way:k,off:s.distance,across:k*s.lateral,along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k}};
+      on={road,way:k,off:s.distance,across:k*s.lateral,along:s.along,dir:{x:s.direction.x*k,z:s.direction.z*k},same:Math.abs(same)};
     }
     return on;
   });
   const lines=linesAlong(place),beforeLine=(on:On)=>!!lines.get(on.road.id)?.some(l=>l.dir===on.way&&(l.along-on.along)*l.dir>STANDS&&(l.along-on.along)*l.dir<STRAIGHT);
   // (Whether the way leaves this road, or came into it, within TURN: between two roads it is on neither, and round a sharp bend
   // for a moment on none, then on the same one again.)
-  const turning=(i:number)=>{
+  const turned=(i:number,way:1|-1)=>{
     const {road,dir:d}=roads[i]!;
-    return [-1,1].some(way=>{
-      for(let j=i+way,left=Infinity;j>=0&&j<n;j+=way){
-        const far=Math.abs(cum[j]!-cum[i]!),o=roads[j];
-        if(o&&(o.road===road||Math.abs(Math.atan2(d.x*o.dir.z-d.z*o.dir.x,d.x*o.dir.x+d.z*o.dir.z))<=TURNING))left=Infinity;
-        else if(o)return true;
-        else left=Math.min(left,far);
-        if(Math.min(left,far)>TURN||far-left>ACROSS)return false;
-      }
-      return false;
-    });
+    for(let j=i+way,left=Infinity;j>=0&&j<n;j+=way){
+      const far=Math.abs(cum[j]!-cum[i]!),o=roads[j],by=o?Math.atan2(d.x*o.dir.z-d.z*o.dir.x,d.x*o.dir.x+d.z*o.dir.z):0;
+      if(o&&(o.road===road||Math.abs(by)<=TURNING))left=Infinity;
+      else if(o)return by;
+      else left=Math.min(left,far);
+      if(Math.min(left,far)>TURN||far-left>ACROSS)return 0;
+    }
+    return 0;
   };
+  // (Waiting in the road to turn right out of it, the car is still straight, on its own side.)
+  const turning=(i:number)=>!!turned(i,-1)||(by=>!!by&&!(by>0&&roads[i]!.same>=STILL))(turned(i,1));
   const {splitters,bollards}=layoutRoundabouts(place),small=(c:Partial<KerbFootprint>)=>(c.halfLength??VEHICLE)<VEHICLE;
   const posts=[...bollards.map(b=>({...b.at,radius:BOLLARD_RADIUS})),...parked.filter(small).map(c=>({x:c.x,z:c.z,radius:Math.max(c.halfWidth??0,c.halfLength??0)}))],vehicles=parked.filter(c=>!small(c));
   // How far to the right the car must move at each point at least, and may at most (metres; negative: to the left).
