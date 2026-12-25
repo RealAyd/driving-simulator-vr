@@ -61,11 +61,11 @@ export const BELVEDERE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-182,514],[-635,555],[-940,200],[-993,-350],[-910,-387],[-435,-434],[319,-479],[580,-440],[515,-310],[711,-296],[969.8,-150],
     [898,80],[822,301],[607,469],[563,351],[480,277]]),
   // Pulled in to the kerb on Abbey Road, between Carrill Way and Elstree Gardens (no cars parked along this stretch:
-  // room for the cyclist to pass); the line kept 0.3 m right on the sharp way off the Knee Hill roundabout (driven, the
+  // room for the cyclist to pass); the line taken 1.8 m right before the sharp bend off the Knee Hill roundabout (driven, the
   // car's middle ran over the pavement on its left); and up to 2 m left round the tight corner from Knee Hill into
   // Abbey Wood Road (as planned, it cut over the inside corner's pavement and its street name posts).
   shifts:[{from:p(-275.4,-459),to:p(-255.6,-461.7),left:.5},
-    {from:p(-989.1,-287.7),to:p(-988.1,-308.7),left:-.3},{from:p(-996.5,-376),to:p(-984,-391.5),left:2},{from:p(634.4,533.6),to:p(624.6,540.2),left:.4}],
+    {from:p(-991.5,-280),to:p(-985.9,-292.4),left:-1.8},{from:p(-996.5,-376),to:p(-984,-391.5),left:2},{from:p(634.4,533.6),to:p(624.6,540.2),left:.4}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // On the zebra on Woolwich Road, from the pavement on the car's side across to the far one.
