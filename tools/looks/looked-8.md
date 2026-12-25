@@ -14,8 +14,8 @@ Every question of 49 routes as a picture. "Left" is a cause in the code or the m
 | chertsey-london-2 | 16 | Right |
 | grantham-somerby-1 | 16 | Right. Mended in the code: the mini-roundabout's surface was ribbed (9, 10) |
 | grantham-somerby-2 | 16 | Mended: a STOP line called a give way line (9, 10); someone on the crossing hidden by the shop on the corner (5); the car passing far over on the other side (15); ribs (7, 8) |
-| grantham-somerby-3 | 16 | Right |
-| grantham-somerby-4 | 16 | Right. Left: plate and post before the one asked about (5, 13) |
+| grantham-somerby-3 | 16 | Right (`kfc-lights`, 3 km from the start, is taken last) |
+| grantham-somerby-4 | 16 | Right. Left: "the way was clear" with a bus crossing (2); plate and post before the one asked about (5, 13) |
 | herne-bay-1 | 16 | Mended: two cars over the middle (1, 3). Left: a house wall fills a quarter, a plate before the car (8) |
 | herne-bay-2 | 16 | Right. Left: a plate before the one asked about (13) |
 | inverness-longman-drive-1 | 16 | Mended in the code (others came to the same rule, theirs is kept): the people about to cross stood 4 to 5 m back from the kerb (1, 7). Mended: a car over the middle (9) |
@@ -69,3 +69,5 @@ Every question of 49 routes as a picture. "Left" is a cause in the code or the m
 | **A street name plate over the car or the one asked about** | atherton-manchester-2 1, 2, macclesfield-1 1, herne-bay-1 8, herne-bay-2 13, grantham-somerby-4 5, alnwick-1 1, 2, cheltenham-1 1, st-albans-1 2 |
 | **The camera far off to the side, the one asked about at the very edge.** Likely `framing.ts`: every nearer view had someone or a post in it | lairg-1 9 `saval-pedestrian` p(172.5,-217.3) |
 | **The one asked about half behind a house** | golspie-1 15 `seaforth-right` p(-101.8,138.6) |
+| **"The way was clear", and a bus is across the junction.** `src/decision/runner.ts` `comesAcross`: it measures from the middle of the vehicle, so a bus whose back half is still across has gone (`halfLength` is there), and only 16 m ahead (`ACROSS_TO`); the junction is 18 m off | grantham-somerby-4 2 `sandon-lights` p(-1750.1,-461.2) |
+| **On the way, not at a question** (`car_line.mjs`): over the kerb, over the middle | cheltenham-1 p(-180.5,-135.7) 0.3 m over the kerb for 5 m, a bend; loughborough-2 p(1022.3,40.5) 0.4 m over the middle for 7 m |

@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'greengate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-464,631.1)},lights:'red',when:{actor:'greengate-pedestrian',at:p(-461.6,673.2)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Greengate, the crossing at the roundabout\'s lights just ahead, at red.'}},
   // (At the line: the island's planting hides the traffic coming round from Gateway Crescent until there.)
-  'broadgate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(412.4,412.5)},when:{actor:'ring-car',at:p(411.9,397.4)},frame:{yaw:-50,pitch:40,shift:-4},
+  'broadgate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(411.9,415.2)},when:{actor:'ring-car',at:p(411.9,397.4)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Broadgate roundabout.'}}
 };
 
@@ -536,8 +536,8 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:409,z:412,radius:14},{x:413,z:390,radius:16},{x:420,z:360,radius:18},{x:375,z:413,radius:16},{x:345,z:385,radius:16},{x:325,z:350,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(431.6,416.8)},frame:{yaw:0,pitch:22},state:'On Broadgate, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(412.4,412.5)},when:{actor:'ring-car',at:p(411.9,397.4)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(412.4,412.5)},when:{actor:'ring-car',at:p(358,411.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(411.9,415.2)},when:{actor:'ring-car',at:p(411.9,397.4)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(411.9,415.2)},when:{actor:'ring-car',at:p(358,411.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

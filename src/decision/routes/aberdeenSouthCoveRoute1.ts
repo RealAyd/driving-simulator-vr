@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'cove-road-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-325.2,-102.4)},when:{actor:'oncoming-car',at:p(-309.9,-139.3)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Wellington Road to turn right into Cove Road.'}},
   // (At the line: the houses on the corner hide Charleston Road to the right until there.)
-  'charlestown-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(366.9,-394.1)},when:{actor:'charleston-car',at:p(392.9,-365.4)},frame:{yaw:-70,pitch:40,shift:-4},
+  'charlestown-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(366.4,-395)},when:{actor:'charleston-car',at:p(392.9,-365.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Charlestown Circle, at the edge of Charleston Road.'}},
   'charleston-drive-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(200.5,-109.6)},when:{actor:'cove-car',at:p(159.9,-92.2)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Cove Road to turn right into Charleston Drive.'}},
@@ -336,8 +336,8 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:371,z:-394,radius:20},{x:392,z:-366,radius:24},{x:358,z:-414,radius:22},{x:428,z:-316,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(353.1,-383.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Charlestown Circle.'},
-        line:{pause:{kind:'stop',at:p(366.9,-394.1)},when:{actor:'charleston-car',at:p(392.9,-365.4)},frame:{yaw:-70,pitch:26},state:'At the end of Charlestown Circle.'},
-        clear:{pause:{kind:'stop',at:p(366.9,-394.1)},when:{actor:'charleston-car',at:p(365.5,-404)},frame:{yaw:-20,pitch:26},state:'Still at the end of Charlestown Circle.'}
+        line:{pause:{kind:'stop',at:p(366.4,-395)},when:{actor:'charleston-car',at:p(392.9,-365.4)},frame:{yaw:-70,pitch:26},state:'At the end of Charlestown Circle.'},
+        clear:{pause:{kind:'stop',at:p(366.4,-395)},when:{actor:'charleston-car',at:p(365.5,-404)},frame:{yaw:-20,pitch:26},state:'Still at the end of Charlestown Circle.'}
       },
       stages:[
         {
