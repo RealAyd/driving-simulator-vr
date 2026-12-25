@@ -260,6 +260,9 @@ function boxGap(a:Box,b:Box):number{
 const CLEARING=6;
 /** Slower than this (m/s), traffic in the junction is waiting, not crossing. */
 const CLEARING_SPEED=1;
+/** The answer is not to go with traffic about to come across the car's way: this far along it from the car's middle (metres), within this
+ * long as it drives now (seconds), its middle this near the way (metres), at more than this angle to it (radians). */
+const ACROSS_FROM=2,ACROSS_TO=16,ACROSS_SECONDS=4,ACROSS_NEAR=2.2,ACROSS_ANGLE=Math.PI/5;
 
 /** The left signal stays on this far past where the car leaves a roundabout (metres). */
 const LEAVE_OFF=8;
@@ -797,7 +800,7 @@ export class DecisionRunner{
     // only once that road user has gone and the answer is to go: a cyclist still coming round in front of the car, and "nothing
     // more was coming", Bury St Edmunds 1.)
     const go=c.stages.find(x=>x.id===this.stage)?.safe==='go';
-    if(pause.kind==='stop'&&(!place.when||go)&&this.clearing<CLEARING&&this.trafficAhead(c,!!place.when)){this.clearing+=1/60;return}
+    if(pause.kind==='stop'&&(!place.when||go)&&this.clearing<CLEARING&&(this.trafficAhead(c,!!place.when)||go&&this.comesAcross())){this.clearing+=1/60;return}
     this.clearing=0;
     this.phase='paused';
     // (The lights as the moment shows them: turned green at this very step, they are not left showing red.)
@@ -818,6 +821,20 @@ export class DecisionRunner{
     return (this.scene.traffic?.()??[]).some(q=>!q.goingBy&&!(moving&&q.speed<CLEARING_SPEED)&&(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private clearing=0;
+  /** Any traffic about to come across the car's way just ahead, one going by a junction kept clear too: "go: the blue car had gone
+   * off", said with the next one at the car's nose (Aberdeen South 1, the Wellington Road roundabout). */
+  private comesAcross():boolean{
+    const s=this.carS(),way:{x:number;z:number;heading:number}[]=[];
+    for(let d=ACROSS_FROM;d<=ACROSS_TO&&s+d<this.assist.length;d+=1){const p=this.assist.pointAt(s+d),q=this.assist.pointAt(s+d+1);way.push({x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,p.z-q.z)})}
+    return (this.scene.traffic?.()??[]).some(q=>{
+      if(q.speed<CLEARING_SPEED)return false;
+      const vx=Math.sin(q.heading)*q.speed,vz=-Math.cos(q.heading)*q.speed;
+      return way.some(p=>{
+        const t=Math.max(0,Math.min(ACROSS_SECONDS,((p.x-q.x)*vx+(p.z-q.z)*vz)/(q.speed*q.speed)));
+        return Math.hypot(q.x+vx*t-p.x,q.z+vz*t-p.z)<ACROSS_NEAR&&Math.abs(Math.sin(q.heading-p.heading))>Math.sin(ACROSS_ANGLE);
+      });
+    });
+  }
   private endWait=0;
 
   /**

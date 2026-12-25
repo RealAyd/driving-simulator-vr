@@ -233,6 +233,14 @@ describe('markings at junctions',()=>{
     expect(through(apex,base)).toBe(true);
     expect(through({x:apex.x+(apex.x-base.x),z:apex.z+(apex.z-base.z)},{x:apex.x+2*(apex.x-base.x),z:apex.z+2*(apex.z-base.z)})).toBe(false);
   });
+  it('a give way triangle is not painted over a zebra just before the line (Hendon 2, the Grahame Park Way roundabout)',async()=>{
+    const l=await place('hendon-london-route-2'),mouths=junctionMouths(l).filter(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0);let near=0;
+    for(const m of mouths)for(const c of l.crossings.filter(c=>c.roadId===m.road.id)){
+      near+=Math.abs(m.lineAlong-c.along)<12?1:0;
+      for(const t of mouthTriangles(l,m))for(const p of t)expect(Math.abs(sampleRoad(m.road,p.x,p.z).along-c.along),c.id).toBeGreaterThan(c.width/2);
+    }
+    expect(near).toBeGreaterThan(0);
+  });
   it('no triangle is painted out on the road a short side road starts from (Malton, Peasey Hills Road)',async()=>{
     const l=await place('malton-route-1'),mouths=junctionMouths(l),triangles=mouths.flatMap(m=>m.short?[]:mouthTriangles(l,m).map(t=>({m,t})));
     expect(triangles.length).toBeGreaterThan(mouths.length/2);
