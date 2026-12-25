@@ -41,3 +41,10 @@ Down Loch Nevis Terrace, left along East Bay to the harbour, on at the roundabou
 **7 of 7 of the drive test's checks** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead, and every challenge alone), run after the last change. **No button: weak evidence: owner's decision.** 0% of the drive is on traced roads, under the 50% bar.
 
 New examiner sentences without a voice clip: none.
+
+### Held back: two scenarios to change first (25 December 2026)
+
+- `east-bay-left` (1): the car is on the through road where it goes round the hairpin, and is told to give way at a line that is not there. The road that gives way is Mallaigvaig Road, where the white car comes from. The car also goes right round the bend (178°), not left.
+- `terrace-right` (8): the same hairpin the other way: a right turn across the blue car, on the road that carries on round the bend.
+
+Both need another place, or a question that is right whoever gives way.

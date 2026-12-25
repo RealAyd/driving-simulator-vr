@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,MIDDLETON_CROSSING_PEDESTRIAN,PENROD_LEFT_CAR,ROTHESAY_PEDESTRIAN,SMITHY_TURN_CAR,MIDDLETON_PEDESTRIAN} from './heyshamRoute1Paths';
 
 /**
- * Heysham route 1 ("Rothesay Road and Middleton Way"): along Penrod Way and Port Way, left at the lights along Rothesay Road and Trumacar Lane, left at the roundabout up Middleton Road and Middleton Way, back down Middleton Road, and by Smithy Lane to Penrod Way. Chosen from the map and the published evidence (content/packs/heysham/ROUTES.md). Scene heysham-route-1
+ * Heysham route 1 ("Rothesay Road and Middleton Way"): along Penrod Way and Port Way, left at the lights along Rothesay Road and Trumacar Lane, someone stepping out on Middleton Road, up Middleton Way, back down Middleton Road, and by Smithy Lane to Penrod Way. Chosen from the map and the published evidence (content/packs/heysham/ROUTES.md). Scene heysham-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -61,7 +61,7 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Port Way, left at the lights on to Rothesay Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-410.3,499.3),
+      instructAt:p(-413.2,496.5),
       starts:[],
       lights:p(-374.9,541.7),lightsAll:true,
       endAt:p(-345.4,542.5),
