@@ -46,7 +46,7 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   title:'Birmingham (Shirley): Stratford Road and Marshall Lake Road',
   scene:'birmingham-shirley-route-1',
   briefing:'Birmingham (Shirley), Stratford Road and Marshall Lake Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-46,z:-226,headingDeg:158},
+  start:{x:-45.4,z:-226.2,headingDeg:160},
   through:pts([[-29,-185],[-12,-130],[48,265],[57,350],[100,480],[200,595],[290,575],[350,480],[480,315],[530,232],[650,140],[790,10],[700,-80],[600,-140],[100,-245],[-60,-261]]),
   shifts:[{from:p(283.3,-204.9),to:p(259.1,-211.0),left:0.5},{from:p(499.0,257.0),to:p(499.9,238.4),left:1.0}],
   actors:[
