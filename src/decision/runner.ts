@@ -154,7 +154,7 @@ const LIGHTS_PAST=15,LIGHTS_OVER=6;
 /** A road user sets off no more than this long (seconds) before it needs to, unless the car is within SEEN_TO_APPEAR of the
  * start of its way (metres). */
 const START_EARLY=3,SEEN_TO_APPEAR=120;
-/** Someone on foot of the next scenario stands there once the car is this near in a straight line (metres). */
+/** Someone on foot of a scenario still to come stands there once the car is this near in a straight line (metres). */
 const SEEN_FROM=200;
 /** How a car standing within START_FAR of its next moment sets off (m/s²). */
 const SETTING_OFF=2.5;
@@ -1508,7 +1508,7 @@ export class DecisionRunner{
    * learner's sight, while the junction is kept clear (traffic going by it before then would have to get past it). */
   private showWaiting():void{
     const car=this.scene.car(),names=(list:readonly ChallengeDef[])=>new Set(list.flatMap(c=>c.starts.map(st=>st.actor)));
-    const shown=names(this.inHand()),soon=names(this.only!==null?[]:this.route.challenges.slice(this.challenge,this.challenge+2));
+    const shown=names(this.inHand()),soon=names(this.only!==null?[]:this.route.challenges.slice(this.challenge));
     for(const a of this.route.actors){
       const x=this.scene.actor(a.id);
       if(x&&a.waits&&'shownWaiting' in x)x.shownWaiting=shown.has(a.id);
