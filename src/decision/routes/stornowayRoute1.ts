@@ -34,11 +34,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'matheson-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-47.4,273.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Rathad MhicMhathain. They are red.'}},
-  'perceval-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-258.8,-678.7)},when:{actor:'perceval-roundabout-car',at:p(-240.2,-696.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'perceval-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-260.1,-678.5)},when:{actor:'perceval-roundabout-car',at:p(-240.2,-696.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'macleod-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(95.5,-591.7)},when:{actor:'macleod-right-car',at:p(130.9,-577.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Rathad MhicLeoid.'}},
-  'macaulay-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-237.1,-532.8)},when:{actor:'macaulay-left-car',at:p(-244.0,-560.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'macaulay-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-237.1,-531.4)},when:{actor:'macaulay-left-car',at:p(-244.0,-560.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Slighe Phortrona, at the edge of Rathad MhicAmhlaidh.'}}
 };
 
@@ -65,7 +65,7 @@ export const STORNOWAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Mol a Deas, the signal crossing',
       instruction:'Follow the road ahead, please.',
       instructAt:p(-408.2,575.2),
-      starts:[{actor:'beach-crossing-pedestrian',at:p(-408.2,575.2),delay:2.3}],
+      starts:[{actor:'beach-crossing-pedestrian',at:p(-390.3,573.4),delay:0}],
       lights:p(-338.34,577.32),
       endAt:p(-313.8,581.8),
       quiet:[{x:-338,z:577,radius:18}],
@@ -258,8 +258,8 @@ export const STORNOWAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-262,z:-696,radius:15},{x:-257,z:-661,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-255.9,-650.9)},frame:{yaw:0,pitch:22},state:'On Rathad MhicAmhlaidh, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-258.8,-678.7)},when:{actor:'perceval-roundabout-car',at:p(-240.2,-696.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-258.8,-678.7)},when:{actor:'perceval-roundabout-car',at:p(-276.0,-693.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-260.1,-678.5)},when:{actor:'perceval-roundabout-car',at:p(-240.2,-696.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-260.1,-678.5)},when:{actor:'perceval-roundabout-car',at:p(-276.0,-693.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -382,8 +382,8 @@ export const STORNOWAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-237,z:-533,radius:18},{x:-244,z:-560,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-219.2,-533.3)},frame:{yaw:0,pitch:22},state:'On Slighe Phortrona, Rathad MhicAmhlaidh ahead.'},
-        line:{pause:{kind:'stop',at:p(-237.1,-532.8)},when:{actor:'macaulay-left-car',at:p(-244.0,-560.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-237.1,-532.8)},when:{actor:'macaulay-left-car',at:p(-243.9,-502.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-237.1,-531.4)},when:{actor:'macaulay-left-car',at:p(-244.0,-560.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-237.1,-531.4)},when:{actor:'macaulay-left-car',at:p(-243.9,-502.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

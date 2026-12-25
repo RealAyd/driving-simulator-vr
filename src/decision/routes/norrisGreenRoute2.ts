@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the central reserve's railings hide the south-going carriageway to the right until there.)
   'townsend-crossroads':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-63.3,-301.9)},when:{actor:'townsend-car',at:p(-65.4,-325.2)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the edge of Townsend Avenue\'s south-going carriageway.'}},
-  'broadway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-127.6,32.1)},when:{actor:'ring-car',at:p(-140.3,43.7)},frame:{yaw:-50,pitch:40,shift:-4},
+  'broadway-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-125.5,31.2)},when:{actor:'ring-car',at:p(-140.3,43.7)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the north Broadway roundabout.'}},
   'strawberry-emerge':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-247.6,-521.9)},when:{actor:'strawberry-emerge-pedestrian',at:p(-252.4,-510.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Strawberry Road.'}},
@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Utting Avenue at the mouth of Broad Lane, someone crossing it.'}},
   'lorenzo-loop':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(357.4,249.3)},when:{actor:'loop-car',at:p(373.8,262.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Lorenzo Drive loop.'}},
-  'lorenzo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(140.7,-54.1)},frame:{yaw:0,pitch:52,shift:-6},
+  'lorenzo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(141.7,-55)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Lorenzo Drive, the Utting Avenue East lights ahead. They are red.'}}
 };
 
@@ -337,8 +337,8 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-124,z:40,radius:12},{x:-145,z:48,radius:14},{x:-110,z:46,radius:14},{x:-118,z:68,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-129.4,6)},frame:{yaw:0,pitch:22},state:'On Townsend Avenue, the Broadway roundabouts ahead.'},
-        line:{pause:{kind:'stop',at:p(-127.6,32.1)},when:{actor:'ring-car',at:p(-140.3,43.7)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-127.6,32.1)},when:{actor:'ring-car',at:p(-111.8,46.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-125.5,31.2)},when:{actor:'ring-car',at:p(-140.3,43.7)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-125.5,31.2)},when:{actor:'ring-car',at:p(-111.8,46.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

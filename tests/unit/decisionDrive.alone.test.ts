@@ -1,8 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {decisionPath} from '../../src/decision/plan';
-import {ALL_ROUTES} from '../../src/decision/routes';
 import {withPassedTraffic} from '../../src/decision/passing';
 import {withStops} from '../../src/decision/stopLines';
+import {routesWanted} from './routesWanted';
 import {drive,loadScene,misplaced} from './decisionDrive';
 
 /**
@@ -11,8 +11,7 @@ import {drive,loadScene,misplaced} from './decisionDrive';
  *
  *   ALONE=chelmsford-1,chelmsford-2 npx vitest run tests/unit/decisionDrive.alone.test.ts      (about 2 minutes a route)
  */
-const wanted=(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env.ALONE?.split(',').map(s=>s.trim()).filter(Boolean)??[];
-const ROUTES=ALL_ROUTES.filter(r=>wanted.includes(r.id));
+const ROUTES=routesWanted((globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env.ALONE);
 
 (ROUTES.length?describe:describe.skip)('decision challenges practised on their own',()=>{
   for(const authored of ROUTES)it(`${authored.id}: every challenge comes as depicted`,async()=>{

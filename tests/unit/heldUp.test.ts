@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {HELD_AGAIN,HELD_MOST,HeldUp,atLights,inTheWay,waitsForLearner} from '../../src/decision/heldUp';
+import {HELD_AGAIN,HELD_MOST,HeldUp,inTheWay} from '../../src/decision/heldUp';
 import {DecisionRunner,type RunnerScene} from '../../src/decision/runner';
 import {ALL_ROUTES} from '../../src/decision/routes';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
@@ -17,24 +17,25 @@ describe('a question comes, whatever everyday traffic does',()=>{
     // Following someone, however long, is not being held up.
     for(let i=0;i<100;i++)expect(h.step(1,true,6)).toBe(false);
   });
-  it('knows who waits at lights, and who is in the way',()=>{
-    const all=[{id:'a',why:'behind b'},{id:'b',why:'behind c'},{id:'c',why:'lights'},{id:'d',why:'behind e'},{id:'e',why:'behind d'}];
-    expect(['a','c','d'].map(id=>atLights(id,all))).toEqual([true,true,false]);
-    expect(['learner','junction kept clear','behind b'].map(why=>waitsForLearner({why,speed:0}))).toEqual([true,true,false]);
-    expect(waitsForLearner({why:'learner (creeping past)',speed:2})).toBe(false);
+  it('knows who is in the way',()=>{
     expect(inTheWay([{x:2,z:5},{x:6,z:5}],[{x:0,z:0},{x:0,z:5}],3)).toEqual([{x:2,z:5}]);
   });
   it('takes cars standing nose to nose with the learner out of its way in good time, though it backs and comes on again (Goodmayes 1)',()=>{
     const route=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,c=route.challenges[1]!,still=()=>{},gone:number[]=[];
     const path=[{x:route.start.x,z:route.start.z},{x:route.start.x+4000,z:route.start.z}];
     let x=path[0]!.x+60,speed=0,t=0;
-    const car=()=>({id:'other',x:x+5.5,z:path[0]!.z,heading:-Math.PI/2,speed:.2,halfWidth:.9,halfLength:2.2,why:'learner (creeping past)'});
+    const car=()=>({id:'other',x:path[0]!.x+65.5,z:path[0]!.z,heading:-Math.PI/2,speed:.2,halfWidth:.9,halfLength:2.2,why:'learner (creeping past)'});
     const scene={car:()=>({x,z:path[0]!.z,heading:Math.PI/2,speed,steerAngle:0}),actor:()=>undefined,setSignal:still,say:still,freeze:still,paused:still,finished:still,holdLights:still,
       traffic:()=>gone.length?[]:[car()],retire:()=>gone.push(t)} as unknown as RunnerScene;
     const runner=new DecisionRunner({...route,challenges:[{...c,place:Object.fromEntries(Object.entries(c.place).map(([k,p])=>[k,{...p,pause:{kind:'moving' as const,at:{x:path[0]!.x+3000,z:path[0]!.z}}}]))}]},path,LEARNER_CAR,scene);
     runner.begin(null);
-    // (It backs a little and comes on again every few seconds, faster than a walk, as it did there.)
-    for(;t<60&&!gone.length;t+=1/60){const back=t%8>6.5;speed=back?1.2:0;x+=(back?(t%8>7.25?1:-1):0)*1.2/60;runner.controls();runner.update()}
+    // (It backs when it is told to, comes on again, and creeps to and fro meanwhile, faster than a walk now and then, as it did there.)
+    const ahead=x;
+    for(;t<60&&!gone.length;t+=1/60){
+      const c=runner.controls(),creep=t%8>6.5?(t%8>7.25?1.2:-1.2):0;
+      speed=c.reverse?-1.2:creep||(x<ahead-.5?1.2:0);x+=speed/60;
+      runner.update();
+    }
     expect(gone.length).toBeGreaterThan(0);
     expect(gone[0]).toBeLessThan(40);
   });

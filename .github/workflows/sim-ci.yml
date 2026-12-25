@@ -29,7 +29,9 @@ jobs:
       - run: node --test tests/migration.test.mjs
 
   # The whole drives of the scenario sets, by what is on the road. The last takes all that the others do not name.
+  # (Four machines for most of an hour: for a branch of its own, where the work comes together. There are 20 machines.)
   drives:
+    if: github.event_name=='pull_request'||github.ref=='refs/heads/main'||github.ref=='refs/heads/claude/realism'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

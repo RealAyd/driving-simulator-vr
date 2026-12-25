@@ -133,11 +133,11 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Look right again just before you go: another car may have come along since you last looked.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The orange car had gone by and Gibfield Park Avenue was clear both ways: this was the time to go.'}}
+              message:'The orange car had gone by and nothing was coming from the right: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right, left and right again, then go: Gibfield Park Avenue was clear both ways.'
+          explain:'Look right, left and right again, then go: the orange car had gone by and nothing was coming from the right.'
         }
       ]
     },

@@ -22,8 +22,8 @@ the centre: the route ends where it starts).
 |---|---|---|---|
 | 1 | Emerging right: Steeton Grove on to Station Road (53.89979, -1.94545) | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 2 | Traffic lights, right: Station Road on to Skipton Road (53.89587, -1.94806) | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
-| 3 | Pull up on Skipton Road (53.89601, -1.95174) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 4 | Move off (53.89601, -1.95178) | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 3 | Pull up on Skipton Road (53.89599, -1.95154) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 4 | Move off (53.89599, -1.95154) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Right turn across oncoming traffic: Skipton Road into Thornhill Road (53.89587, -1.95696) | A grey car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 6 | Pedestrian stepping out: Halsteads Way (53.89748, -1.95484) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 7 | Emerging left: Clough Avenue on to Skipton Road (53.89611, -1.95251) | A blue car from the right | Mirrors, signal left; look right, give way; look right and left, go |
@@ -36,6 +36,8 @@ roundabout in reach (Station Road and the Aire Valley Bypass, 70 mph roads on tw
 or towards Silsden, with no way back but the same road.
 
 Station Road, Steeton Grove and the east end of Skipton Road are driven both ways: the centre has one way in.
+The car pulls up 13 m sooner than it first did, so that "turn right" for Thornhill Road can be said 56 m before the turn with
+300 m still between the two.
 Challenges 2 and 8 are at the same lights from different arms, one turning right and one left.
 
 ### Checker

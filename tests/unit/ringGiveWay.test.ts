@@ -49,6 +49,23 @@ describe("giving way at a roundabout bigger than a mini",()=>{
   });
 });
 
+describe('the answer to go, at a roundabout',()=>{
+  it('is not asked with someone coming round to the car, whichever way out they take (Aberdeen South 1, the Wellington Road roundabout: an orange van)',async()=>{
+    const {route,place,path}=await routeOf('aberdeen-south-cove-1'),discs=junctionDiscs(place),w=ringWays(place,path)[0]!,p=along(path,w.on-2.6),still=()=>{};
+    const ring=discs.flatMap(j=>j.ring?[j.ring]:[]).find(r=>onRing(r,along(path,w.on+1.5),.5))!,enter=project(ring,along(path,w.on)).along;
+    const across=(back:number)=>{
+      const q=pointAt(ring,enter-back,0),other={id:'other',x:q.x,z:q.z,heading:Math.atan2(q.dir.x,-q.dir.z),speed:6,goingBy:true},on=along(path,w.on);
+      const scene={car:()=>({...p,heading:Math.atan2(on.x-p.x,p.z-on.z),speed:0,steerAngle:0}),actor:()=>undefined,traffic:()=>[other],junctions:()=>discs,setSignal:still,say:still,freeze:still,paused:still,finished:still,holdLights:still} as unknown as RunnerScene;
+      const runner=new DecisionRunner(route,path,LEARNER_CAR,scene);
+      runner.begin(0);(runner as unknown as {assist:{placedAt(s:number):void}}).assist.placedAt(w.on-2.6);
+      return (runner as unknown as {comesAcross():boolean}).comesAcross();
+    };
+    for(const back of [12,20])expect(across(back),`${back} m round`).toBe(true);
+    expect(across(-20)).toBe(false);
+    expect(across(ring.length*.55)).toBe(false);
+  });
+});
+
 describe('the start of a test',()=>{
   it("is the start of the car's way, though a later part of it comes by the same place (Carmarthen 1 asked every question there)",async()=>{
     const {route}=await routeOf('brentwood-1'),{x,z}=route.start;

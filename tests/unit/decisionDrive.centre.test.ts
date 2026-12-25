@@ -3,11 +3,11 @@ import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
-import {DECISION_ROUTES} from '../../src/decision/routes';
 import {withPassedTraffic} from '../../src/decision/passing';
 import type {DecisionRoute} from '../../src/decision/route';
 import {withStops} from '../../src/decision/stopLines';
 import {BACK_TO_CENTRE,JAM_AFTER,TO_NEXT} from '../../src/decision/runner';
+import {routesWanted} from './routesWanted';
 import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
 /**
@@ -17,17 +17,15 @@ import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
  * moments (a cyclist close behind as the car moves off) go in one.
  *
  *   CENTRE=morden-london npx vitest run tests/unit/decisionDrive.centre.test.ts        (a centre's routes)
- *   ROUTES=morden-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts      (one route)
+ *   ROUTES=morden-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts      (one route, a held one too)
  *
  * Driving takes minutes a route, so nothing runs without CENTRE or ROUTES.
  */
 const env=(k:string)=>(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env[k];
-const wanted=env('ROUTES')?.split(',').map(s=>s.trim()).filter(Boolean);
 const centre=env('CENTRE');
 // (As the app drives them, traffic waited for closer in. PASSED=1: every give way whose traffic can have gone by driven that way, as the app sometimes has it.)
 const PASSED=env('PASSED')==='1';
-const ROUTES:DecisionRoute[]=DECISION_ROUTES.filter(r=>wanted?wanted.includes(r.id):!!centre&&r.id.replace(/-\d+$/,'')===centre)
-  .map(r=>PASSED?withPassedTraffic(r,()=>0):r);
+const ROUTES:DecisionRoute[]=routesWanted(env('ROUTES'),centre).map(r=>PASSED?withPassedTraffic(r,()=>0):r);
 /** The route as the app drives it: traffic waited for closer in (along the car's planned way), or gone by (PASSED=1). */
 const driven=new Map<string,Promise<DecisionRoute>>();
 const asDriven=(r:DecisionRoute)=>{

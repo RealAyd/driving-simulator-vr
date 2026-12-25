@@ -361,7 +361,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       selfCancel:false,
       quiet:[{x:435,z:200,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(469.6,231.4)},frame:{yaw:-15,pitch:28},state:'Turned into Hamlet Road, Lady Lane just behind.'},
+        approach:{pause:{kind:'moving',at:p(468.4,232.6)},frame:{yaw:-15,pitch:28},state:'Turned into Hamlet Road, Lady Lane just behind.'},
         stopped:{pause:{kind:'stop',at:p(428.5,195.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

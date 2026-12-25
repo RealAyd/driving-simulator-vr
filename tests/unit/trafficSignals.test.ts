@@ -7,6 +7,8 @@ import {MockTestAssessor} from '../../src/assessment/mockTest';
 import {EventLog} from '../../src/app/eventLog';
 import {layoutTownscape} from '../../src/world/townscape';
 import goodmayesJson from '../../content/locations/goodmayes.json';
+import {GRANTHAM_ROUTE_2} from '../../src/decision/routes/granthamRoute2';
+import {loadScene} from './decisionDrive';
 
 const goodmayes=parseLocation(goodmayesJson);
 
@@ -68,7 +70,7 @@ describe('traffic lights (Goodmayes, from the map)',()=>{
     expect(travelled.filter(d=>d>150).length).toBeGreaterThanOrEqual(10);
   },60_000);
 
-  it('held for a question, a set shows it; other sets hold green for road users on their way, never the one held',()=>{
+  it('held for a question, a set shows it; other sets hold green for road users on their way, never a red one held',()=>{
     const signals=new TrafficSignals(goodmayes),groups=[...new Set(signals.stops.map(s=>s.group))],of=(g:string)=>signals.stops.filter(s=>s.group===g);
     const [mine,theirs]=groups.filter(g=>new Set(of(g).map(s=>Math.round(s.heading*2)%3)).size>0) as [string,string];
     const own=of(mine)[0]!,other=of(theirs)[0]!;
@@ -84,15 +86,15 @@ describe('traffic lights (Goodmayes, from the map)',()=>{
     expect(seen.has('red')).toBe(true);
   });
 
-  it('held green, a set shows green as well to a road user facing that approach, and to no other of its stops',()=>{
-    const turn=(a:number,b:number)=>Math.cos(a-b);
-    const signals=new TrafficSignals(goodmayes),set=[...new Set(signals.stops.map(s=>s.group))].map(g=>signals.stops.filter(s=>s.group===g)).find(l=>l.some(a=>l.some(b=>turn(a.heading,b.heading)<-.7)&&l.some(b=>Math.abs(turn(a.heading,b.heading))<.5)))!;
-    const own=set.find(a=>set.some(b=>turn(a.heading,b.heading)<-.7)&&set.some(b=>Math.abs(turn(a.heading,b.heading))<.5))!;
-    const opposite=set.find(b=>turn(own.heading,b.heading)<-.7)!,side=set.find(b=>Math.abs(turn(own.heading,b.heading))<.5)!;
-    signals.hold(own.lane,'green',[opposite.lane,side.lane]);
-    expect([own.state,opposite.state,side.state]).toEqual(['green','green','red']);
-    signals.hold(own.lane,'red',[opposite.lane]);
-    expect(opposite.state).toBe('red');
+  it('held green for the car waiting to turn right, a set is green for the car it waits for too, though their roads are not in line (Grantham 2)',async()=>{
+    const signals=new TrafficSignals((await loadScene(GRANTHAM_ROUTE_2)).place),at=(x:number,z:number)=>signals.stops.reduce((a,b)=>Math.hypot(a.lane.x-x,a.lane.z-z)<Math.hypot(b.lane.x-x,b.lane.z-z)?a:b);
+    const own=at(-514.6,-32.5),on=(name:string)=>signals.stops.find(s=>s.group===own.group&&s.road.name===name)!,facing=on('Springfield Road'),side=on('South Parade');
+    signals.hold(own.lane,'green',[facing.lane,side.lane]);
+    expect([own.state,facing.state,side.state,on('London Road').state]).toEqual(['green','green','red','red']);
+    signals.hold(own.lane,'green',[]);
+    expect([own.state,facing.state]).toEqual(['green','red']);
+    signals.hold(own.lane,'red',[facing.lane]);
+    expect([own.state,facing.state]).toEqual(['red','red']);
   });
 
   it('a road user already over its stop line as the light turns red goes on; one short of it stops there',()=>{
