@@ -261,7 +261,7 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Parr Street to the left and right, and Phoenix Brow ahead and behind.
       quiet:[{x:151,z:-11,radius:22},{x:120,z:-26,radius:16},{x:158,z:4,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(108.9,-31.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Phoenix Brow lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(108.9,-31.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Phoenix Brow lights.'},
         line:{pause:{kind:'stop',at:p(133.6,-18.8)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(133.6,-18.8)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -325,7 +325,7 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(98.6,230.2),
       quiet:[{x:105,z:216,radius:24},{x:118,z:190,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(120.6,182.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(120.6,182.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(108.4,208.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(106.3,217.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(108.4,208.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(100.9,215.3)},frame:{yaw:0,pitch:30},
@@ -526,7 +526,7 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Higher Parr Street to the left, and Parr Street ahead and behind.
       quiet:[{x:424,z:-10,radius:24},{x:380,z:-18,radius:16},{x:452,z:-16,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(366.7,-19.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Parr Street lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(366.7,-19.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Parr Street lights.'},
         line:{pause:{kind:'stop',at:p(394.5,-18.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(394.5,-18.4)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

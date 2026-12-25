@@ -147,7 +147,7 @@ export const ATHERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // where it goes.
       quiet:[{x:218,z:-125,radius:14},{x:221,z:-95,radius:14},{x:224,z:-150,radius:12},{x:250,z:-116,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(180.3,-139)},frame:{yaw:0,pitch:22},state:'On Bag Lane at 30 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(180.3,-139)},frame:{yaw:0,pitch:22},state:'On Bag Lane, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(204.9,-130.4)},when:{actor:'mini-car',at:p(218.1,-111.7)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(204.9,-130.4)},when:{actor:'mini-car',at:p(222,-145.7)},frame:{yaw:20,pitch:28},state:'Still at the give way line.'}
       },
@@ -410,7 +410,7 @@ export const ATHERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Gibfield Park Way behind it.
       quiet:[{x:-418,z:114,radius:34},{x:-405,z:190,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-415.7,139.3)},frame:{yaw:-15,pitch:28},state:'On Gibfield Park Way at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-415.7,139.3)},frame:{yaw:-15,pitch:28},state:'On Gibfield Park Way.'},
         stopped:{pause:{kind:'stop',at:p(-417.7,114.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -519,7 +519,7 @@ export const ATHERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Gibfield Park Avenue ahead, where the grey car comes from, and the test centre's way in.
       quiet:[{x:-258,z:-318,radius:14},{x:-230,z:-327,radius:18},{x:-195,z:-340,radius:18},{x:-250,z:-295,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-305.8,-303.7)},frame:{yaw:0,pitch:20},state:'On Gibfield Park Avenue at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-305.8,-303.7)},frame:{yaw:0,pitch:20},state:'On Gibfield Park Avenue.'},
         centre:{pause:{kind:'stop',at:p(-271.9,-315.8)},when:{actor:'oncoming-car',at:p(-231.7,-326.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(-271.9,-315.8)},when:{actor:'oncoming-car',at:p(-302.3,-301.7)},frame:{yaw:40,pitch:32},

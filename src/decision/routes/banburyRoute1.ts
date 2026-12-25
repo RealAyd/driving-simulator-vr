@@ -310,7 +310,7 @@ export const BANBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-65.5,-51.8),
       quiet:[{x:23,z:-440,radius:20},{x:57,z:-462,radius:26},{x:40,z:-409,radius:22},{x:35,z:-419,radius:20},{x:65,z:-342,radius:40},{x:109,z:-287,radius:40},{x:149,z:-236,radius:35},{x:7,z:-138,radius:35},{x:-37,z:-105,radius:35}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-17.7,-420.8)},frame:{yaw:0,pitch:20},state:'On Hilton Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-17.7,-420.8)},frame:{yaw:0,pitch:20},state:'On Hilton Road.'},
         centre:{pause:{kind:'stop',at:p(16.6,-441.3)},when:{actor:'oncoming-car',at:p(46.9,-457.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Park Road.'},
         clear:{pause:{kind:'stop',at:p(16.6,-441.3)},when:{actor:'oncoming-car',at:p(37.9,-413.4)},frame:{yaw:-40,pitch:32},

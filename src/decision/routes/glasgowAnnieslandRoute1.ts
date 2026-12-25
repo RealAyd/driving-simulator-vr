@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the walls on the corner hide Chamberlain Road to the right until there.)
   'chamberlain-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(414.6,-68.5)},when:{actor:'chamberlain-car',at:p(429.8,-53.9)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Jordanhill Drive, at the edge of Chamberlain Road.'}},
-  'southbrae-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(439.1,388.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'southbrae-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(462.8,384.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Westbrae Drive lights on Southbrae Drive. They are red.'}},
   // (At the line: the trees on the corner hide Anniesland Road to the right until there.)
   'anniesland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-520,98.6)},when:{actor:'anniesland-car',at:p(-506.3,80.4)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -81,7 +81,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quietUntil:p(259,-63),
       quiet:[{x:254,z:-72,radius:14},{x:229,z:-199,radius:14},{x:262,z:-206,radius:22},{x:233,z:-180,radius:14},{x:196,z:-191,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(196.4,-191.9)},frame:{yaw:0,pitch:20},state:'On Helensburgh Drive at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(196.4,-191.9)},frame:{yaw:0,pitch:20},state:'On Helensburgh Drive.'},
         centre:{pause:{kind:'stop',at:p(221.6,-198.2)},when:{actor:'seggielea-car',at:p(261.6,-204.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Seggielea Road.'},
         clear:{pause:{kind:'stop',at:p(221.6,-198.2)},when:{actor:'seggielea-car',at:p(197.3,-190.6)},frame:{yaw:40,pitch:32},
@@ -204,16 +204,16 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Traffic lights, ahead',
       where:'Southbrae Drive at the Westbrae Drive lights, ahead',
       instruction:'At the traffic lights, follow the road ahead, please.',
-      instructAt:p(472.6,382.9),
+      instructAt:p(494.8,379.1),
       starts:[],
-      lights:p(385.2,399.2),lightsAll:true,
+      lights:p(425.8,391),lightsAll:true,
       endAt:p(364.1,401),
       // The stop line, the junction, and Westbrae Drive.
-      quiet:[{x:390,z:398,radius:20},{x:420,z:391,radius:16},{x:388,z:418,radius:14}],
+      quiet:[{x:390,z:398,radius:20},{x:425,z:391,radius:20},{x:388,z:418,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(439.1,388.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Westbrae Drive lights on Southbrae Drive.'},
-        line:{pause:{kind:'stop',at:p(403.5,394.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(403.5,394.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(462.8,384.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Westbrae Drive lights on Southbrae Drive.'},
+        line:{pause:{kind:'stop',at:p(428.6,390.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(428.6,390.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -274,7 +274,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       // The pull-up, and First Avenue behind it.
       quiet:[{x:9.7,z:422.6,radius:34},{x:51.1,z:429.8,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(35.3,427.4)},frame:{yaw:-15,pitch:28},state:'On Southbrae Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(35.3,427.4)},frame:{yaw:-15,pitch:28},state:'On Southbrae Drive.'},
         stopped:{pause:{kind:'stop',at:p(9.7,422.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -449,7 +449,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-212,z:-168,radius:26},{x:-143,z:-221,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-232.3,-152.3)},when:{actor:'step-pedestrian',at:p(-209.5,-171.9)},frame:{yaw:0,pitch:28},
-          state:'On Anniesland Road at 30 mph.'},
+          state:'On Anniesland Road.'},
         held:{pause:{kind:'stop',at:p(-218,-163.3)},when:{actor:'step-pedestrian',at:p(-205.0,-166.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
@@ -499,7 +499,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       // The junction, Second Avenue ahead, where the grey car comes from, and the arm to the test centre.
       quiet:[{x:89,z:-320,radius:14},{x:125,z:-322,radius:22},{x:96,z:-295,radius:14},{x:60,z:-312,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(59.6,-318)},frame:{yaw:0,pitch:20},state:'On Anniesland Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(59.6,-318)},frame:{yaw:0,pitch:20},state:'On Anniesland Road.'},
         centre:{pause:{kind:'stop',at:p(83.1,-322.8)},when:{actor:'oncoming-car',at:p(124.3,-320.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Ryvra Road.'},
         clear:{pause:{kind:'stop',at:p(83.1,-322.8)},when:{actor:'oncoming-car',at:p(60,-307.7)},frame:{yaw:40,pitch:32},

@@ -144,7 +144,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-1084.2,852.8),
       quiet:[{x:-1054,z:844,radius:16},{x:-1037,z:809,radius:18},{x:-1075,z:856,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1036.2,806.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Hardwick Road lights on Hansa Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1036.2,806.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Hardwick Road lights on Hansa Road.'},
         line:{pause:{kind:'stop',at:p(-1049.1,834.3)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1053.0,844.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-1049.1,834.3)},lights:'red',when:{actor:'hansa-pedestrian',at:p(-1058.8,841.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -210,7 +210,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-1206.4,91.4),
       quiet:[{x:-1227,z:121,radius:16},{x:-1290,z:95,radius:22},{x:-1215,z:60,radius:18},{x:-1262,z:150,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1254.3,141.8)},frame:{yaw:0,pitch:22},state:'Approaching the Goodwins Road mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1254.3,141.8)},frame:{yaw:0,pitch:22},state:'Approaching the Goodwins Road mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-1233.8,127.2)},when:{actor:'goodwins-car',at:p(-1222.3,122.2)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-1233.8,127.2)},when:{actor:'goodwins-car',at:p(-1243.8,113.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -383,7 +383,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(1006.4,-807.1),
       quiet:[{x:972,z:-814,radius:16},{x:1030,z:-800,radius:20},{x:985,z:-860,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(936.7,-819.9)},frame:{yaw:0,pitch:22},state:'Approaching the Elvington mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(936.7,-819.9)},frame:{yaw:0,pitch:22},state:'Approaching the Elvington mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(962.0,-817.0)},when:{actor:'elvington-car',at:p(967.1,-815.3)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(962.0,-817.0)},when:{actor:'elvington-car',at:p(975.3,-836.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },

@@ -457,7 +457,7 @@ export const DURHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the way on past Black Road.
       quiet:[{x:992,z:418,radius:14},{x:1012,z:388,radius:14},{x:975,z:445,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1025.6,369.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1025.6,369.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(999,409.6)},lights:'red',when:{actor:'black-road-pedestrian',at:p(992,418)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(999,409.6)},lights:'red',when:{actor:'black-road-pedestrian',at:p(987.8,415.3)},frame:{yaw:0,pitch:30},

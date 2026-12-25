@@ -35,9 +35,9 @@ const BEFORE:Record<string,BeforeMerge>={
   'granby-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(426.1,-341.4)},when:{actor:'ggl-s-car',at:p(419.7,-371.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Granby Avenue.'}},
   'meadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-123.1,-481.5)},lights:'red',when:{actor:'meadway-pedestrian',at:p(-159.1,-475)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Meadway at 30 mph. The crossing\'s lights are red.'}},
+    state:'On Meadway. The crossing\'s lights are red.'}},
   'queens-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-633.5,-532.2)},lights:'red',when:{actor:'queens-pedestrian',at:p(-673.6,-545.7)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
-    state:'On Meadway at 30 mph, the Queens Road lights ahead. They are red.'}},
+    state:'On Meadway, the Queens Road lights ahead. They are red.'}},
   // (At the line: the houses on the corner hide Queens Road to the right until there.)
   'queens-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-842,-117.1)},when:{actor:'queens-car',at:p(-852.4,-98.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -96,7 +96,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The junction, Garretts Green Lane to the right (north), where the orange car comes from, and to the left.
       quiet:[{x:422,z:-343,radius:18},{x:419,z:-385,radius:28},{x:423,z:-305,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(454.3,-337.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Granby Avenue at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(454.3,-337.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Granby Avenue.'},
         line:{pause:{kind:'stop',at:p(426.1,-341.4)},when:{actor:'ggl-s-car',at:p(419.7,-371.4)},frame:{yaw:-80,pitch:26},state:'At the end of Granby Avenue.'},
         clear:{pause:{kind:'stop',at:p(426.1,-341.4)},when:{actor:'ggl-s-car',at:p(422.7,-308.6)},frame:{yaw:-40,pitch:26},state:'Still at the end of Granby Avenue.'}
       },
@@ -160,7 +160,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The crossing, Meadway before it and beyond.
       quiet:[{x:-159,z:-479,radius:24},{x:-135,z:-481,radius:14},{x:-185,z:-476,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-123.1,-481.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Meadway at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-123.1,-481.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Meadway, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-153,-477.9)},lights:'red',when:{actor:'meadway-pedestrian',at:p(-159.1,-475)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-153,-477.9)},when:{actor:'meadway-pedestrian',at:p(-159.9,-482.9)},frame:{yaw:0,pitch:30},
@@ -229,7 +229,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // Meadway at the stop line, the junction and the mouth of Queens Road the car turns into.
       quiet:[{x:-672,z:-549,radius:16},{x:-690,z:-556,radius:14},{x:-700,z:-535,radius:16},{x:-650,z:-540,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-633.5,-532.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Meadway at 30 mph, the Queens Road lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(-633.5,-532.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Meadway, the Queens Road lights ahead.'},
         line:{pause:{kind:'stop',at:p(-664.3,-544.6)},lights:'red',when:{actor:'queens-pedestrian',at:p(-673.6,-545.7)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(-664.3,-544.6)},when:{actor:'queens-pedestrian',at:p(-670.9,-552.2)},frame:{yaw:-10,pitch:30},
@@ -372,7 +372,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // The pull-up, and Cockshut Hill behind it.
       quiet:[{x:-402,z:327.7,radius:34},{x:-400.6,z:285.8,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-402,299.7)},frame:{yaw:-15,pitch:28},state:'On Cockshut Hill at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-402,299.7)},frame:{yaw:-15,pitch:28},state:'On Cockshut Hill.'},
         stopped:{pause:{kind:'stop',at:p(-402,327.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -481,7 +481,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       // arm, and the way out on to Garretts Green Lane.
       quiet:[{x:166,z:298,radius:12},{x:186,z:312,radius:12},{x:215,z:325,radius:22},{x:232,z:282,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(137.2,311.5)},frame:{yaw:0,pitch:22},state:'Approaching the Sheldon Heath Road roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(137.2,311.5)},frame:{yaw:0,pitch:22},state:'Approaching the Sheldon Heath Road roundabout.'},
         line:{pause:{kind:'stop',at:p(166.2,298.1)},when:{actor:'ring-car',at:p(183.2,309)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(166.2,298.1)},when:{actor:'ring-car',at:p(172.6,278.1)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
@@ -554,7 +554,7 @@ export const GARRETTS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
       quiet:[{x:420,z:-343,radius:20},{x:419,z:-385,radius:28},{x:440,z:-341,radius:12},
         {x:826,z:-67,radius:40},{x:879,z:-23,radius:40},{x:925,z:15,radius:40},{x:956,z:39,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(420.4,-293)},frame:{yaw:0,pitch:20},state:'On Garretts Green Lane at 30 mph, Granby Avenue ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(420.4,-293)},frame:{yaw:0,pitch:20},state:'On Garretts Green Lane, Granby Avenue ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(418.5,-334.8)},when:{actor:'oncoming-car',at:p(419.8,-365.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Granby Avenue.'},
         clear:{pause:{kind:'stop',at:p(418.5,-334.8)},when:{actor:'oncoming-car',at:p(422.7,-308.6)},frame:{yaw:30,pitch:32},

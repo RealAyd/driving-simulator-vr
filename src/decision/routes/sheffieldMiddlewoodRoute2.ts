@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (Stopped in position, and at the give way line: with the lights on Halifax Road and traffic about, the blue and
   // orange cars cannot be timed to a moment on the move; they come as the car waits.)
   'southey-green-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(400.5,-1004.9)},when:{actor:'halifax-car',at:p(437.1,-1022.7)},frame:{yaw:0,pitch:44,shift:-4},
-    state:'In position to turn right into Southey Green Road.'}},
+    state:'Waiting to turn right into Southey Green Road.'}},
   'southey-green-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(797.2,-901.9)},when:{actor:'rbt-car',at:p(809.5,-883.9)},frame:{yaw:-60,pitch:44,shift:-4},
     state:'At the give way line of the Southey Green Road roundabout.'}},
   // (At the line: the houses on the corner hide Herries Road until there.)
@@ -91,7 +91,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       // The junction, and Middlewood Road to the right, where the brown car comes from.
       quiet:[{x:-864,z:-716,radius:26},{x:-895,z:-748,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-844.4,-731.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Winn Gardens at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(-844.4,-731.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Winn Gardens.'},
         line:{pause:{kind:'stop',at:p(-860.8,-719.8)},when:{actor:'mwr-car',at:p(-878.2,-732.5)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-860.8,-719.8)},when:{actor:'mwr-car',at:p(-850.7,-694.4)},frame:{yaw:-55,pitch:26},state:'Still at the give way line.'}
       },
@@ -234,7 +234,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       // The junction, Halifax Road ahead, where the blue car comes from, and the mouth of Southey Green Road.
       quiet:[{x:405,z:-1003,radius:30},{x:445,z:-1030,radius:40},{x:430,z:-992,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(360,-985)},frame:{yaw:0,pitch:20},state:'On Halifax Road at 40 mph, Southey Green Road ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(360,-985)},frame:{yaw:0,pitch:20},state:'On Halifax Road, Southey Green Road ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(400.5,-1004.9)},when:{actor:'halifax-car',at:p(437.1,-1022.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Southey Green Road.'},
         clear:{pause:{kind:'stop',at:p(400.5,-1004.9)},when:{actor:'halifax-car',at:p(379.5,-983.8)},frame:{yaw:25,pitch:32},
@@ -301,7 +301,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       // The entry, and the circulating carriageway to the right, where the orange car comes round.
       quiet:[{x:812,z:-900,radius:30},{x:810,z:-860,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(740,-911)},frame:{yaw:0,pitch:22},state:'Approaching the Southey Green Road roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(740,-911)},frame:{yaw:0,pitch:22},state:'Approaching the Southey Green Road roundabout.'},
         line:{pause:{kind:'stop',at:p(797.2,-901.9)},when:{actor:'rbt-car',at:p(809.5,-883.9)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(797.2,-901.9)},when:{actor:'rbt-car',at:p(829.1,-912.2)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
@@ -366,7 +366,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       selfCancel:false,
       quiet:[{x:788,z:-595,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(795.2,-639.5)},frame:{yaw:15,pitch:28},state:'On Wordsworth Avenue at 30 mph, Avisford Road behind you.'},
+        approach:{pause:{kind:'moving',at:p(795.2,-639.5)},frame:{yaw:15,pitch:28},state:'On Wordsworth Avenue, Avisford Road behind you.'},
         stopped:{pause:{kind:'stop',at:p(787.6,-590.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -474,7 +474,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       // The junction, Herries Road to the right, where the black car comes from, and to the left.
       quiet:[{x:707,z:-294,radius:30},{x:672,z:-276,radius:40},{x:745,z:-302,radius:40},{x:708,z:-325,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(706.2,-323.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Wordsworth Avenue at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(706.2,-323.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Wordsworth Avenue.'},
         line:{pause:{kind:'stop',at:p(707.4,-301)},when:{actor:'herries-car',at:p(688.3,-286)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(707.4,-301)},when:{actor:'herries-car',at:p(733.1,-299)},frame:{yaw:-40,pitch:26},state:'Still at the give way line.'}
       },
@@ -541,7 +541,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       endAt:p(-30.2,-314.3),
       quiet:[{x:-30,z:-345,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(5.8,-333.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(5.8,-333.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(-20.6,-350.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-20.6,-350.3)},lights:'red',frame:{yaw:15,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

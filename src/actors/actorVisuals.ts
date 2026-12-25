@@ -27,13 +27,13 @@ const CROSSING_PEDESTRIAN:Appearance={top:[.12,.2,.38],legs:[.15,.15,.17],skin:[
 const waitingLook=(t:number):{look?:'left'|'right'}=>{const c=t%7;return c<1.6?{look:'right'}:c>3.5&&c<5?{look:'left'}:{}};
 
 /** A road user on foot that walks a fixed path (a decision test's pedestrian): standing until it sets off, walking
- * along its path, gone at its end where the road user is. */
-export function walkerFigure(p:{id:string;pose:import('../contracts').Pose;speed:number;started:boolean;present:boolean;travelled:number},look:Appearance,
+ * along its path and on along the pavement, drawn while it is seen. */
+export function walkerFigure(p:{id:string;pose:import('../contracts').Pose;speed:number;started:boolean;seen:boolean;walkingOn:boolean;walked:number},look:Appearance,
   groundAt:(x:number,z:number)=>number):Figure{
   return {
-    id:`actor-${p.id}`,look,visible:()=>p.present,
-    pose:()=>({x:p.pose.position.x,y:groundAt(p.pose.position.x,p.pose.position.z),z:p.pose.position.z,heading:p.pose.heading,stride:p.travelled,
-      walking:p.started&&p.speed>.05})
+    id:`actor-${p.id}`,look,visible:()=>p.seen,
+    pose:()=>({x:p.pose.position.x,y:groundAt(p.pose.position.x,p.pose.position.z),z:p.pose.position.z,heading:p.pose.heading,stride:p.walked,
+      walking:p.started&&(p.speed>.05||p.walkingOn)})
   };
 }
 
@@ -381,10 +381,10 @@ function lampsOn(scene:Scene,root:TransformNode,id:string,key:string,options:Lam
  * `visible`: hidden until the road user sets off, so a waiting actor never sits in the road.
  * `lamps`: what drives a car's lamps (indicators, brake, head and tail lamps): see Lamps.
  */
-export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>import('../contracts').Pose,shape:'car'|'cyclist'='car',visible:()=>boolean=()=>true,model:CarModel|null=null,length=4.3,
+export function vehicleVisual(scene:Scene,id:string,colourNow:string|(()=>string),pose:()=>import('../contracts').Pose,shape:'car'|'cyclist'='car',visible:()=>boolean=()=>true,model:CarModel|null=null,length=4.3,
   lamps?:Lamps){
-  const root=new TransformNode(`actor-${id}`,scene);
-  let drive:(()=>void)|null=null;
+  const root=new TransformNode(`actor-${id}`,scene),paintNow=()=>typeof colourNow==='string'?colourNow:colourNow();
+  let drive:(()=>void)|null=null,colour=paintNow();
   const flash=()=>{if(drive&&visible())drive()};
   if(shape==='car'&&model){
     const copy=model.instantiate(root,id,colour,length);
@@ -394,6 +394,7 @@ export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>impor
     return {
       update(){
         root.setEnabled(visible());
+        if(paintNow()!==colour)model.repaint(copy,colour=paintNow());
         const p=pose();
         // Wheels turn with the distance moved (road users only go forwards).
         travelled+=Math.hypot(p.position.x-last.x,p.position.z-last.z);
