@@ -434,7 +434,7 @@ export class Traffic implements SimModule{
   readonly id='traffic';
   readonly cars:TrafficCar[]=[];
   /** The learner, standing waiting for this road user (one waiting for the learner in turn), waves it on. */
-  waveOn(id:string):void{const d=this.drivers.find(x=>x.car.id===id);if(d)d.wavedByLearner=WAVED_SECONDS}
+  waveOn(id:string):void{const d=this.drivers.find(x=>x.car.id===id);if(!d)return;d.wavedByLearner=WAVED_SECONDS;if(d.why==='junction kept clear')d.letOut=LET_OUT}
   /** Takes a road user off the road (it comes back elsewhere, out of sight): the last resort when it and the learner's
    * car are stuck with no way past (a decision test, where the car is driven for the learner). Where the learner can see
    * it, it makes way instead: backs, facing the car, or goes on, as one waved on; and turns off once out of sight. Only
@@ -1032,6 +1032,18 @@ export class Traffic implements SimModule{
       const free=(from:typeof pick)=>from.filter(o=>!this.justRound(leg,o,learner.pose.position)),other=free(pick);
       pick=other.length?other:free(options.filter(leads)).length?free(options.filter(leads)):pick;
     }
+    // Leading the learner into a junction kept clear (let in, as it is no part of the picture): straight on through it
+    // where it can, out of it the way it came in. Turning there, it waited in the junction (across the oncoming lane,
+    // or round a mini-roundabout for the scenario's own road user going round it) just as the learner came to the
+    // moment, in the picture (Morden 2 at Churston Drive and the Cannon Hill Lane lights, Salisbury 1 at Bishopdown).
+    // (Whatever is kept clear beyond: with every other way out closed, two cyclists went all the way round a roundabout, and the
+    // question waited for them to come by again. Durham 2, Cock o' the North.)
+    const leading=!!from&&!!this.options.keepClear&&this.inQuiet(end)&&this.leadsLearner(from,learner);
+    if(leading){
+      const dir=endDir(leg);
+      const ahead=pick.filter(o=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return Math.abs(turnBetween(dir,{x:t.x*o.dir,z:t.z*o.dir}))<SIGNAL_TURN});
+      if(ahead.length)return ahead[Math.floor(this.rand()*ahead.length)]!.make();
+    }
     // Not into a junction kept clear, nor a single-track road with a road user waiting in it: another way; with none,
     // it turns off out of the learner's sight (no way on).
     if(this.options.keepClear||this.options.others){
@@ -1044,18 +1056,9 @@ export class Traffic implements SimModule{
         if(others.length)pick=others;else if(!this.seen(end,learner))return null;
       }
     }
-    // Leading the learner into a junction kept clear (let in, as it is no part of the picture): straight on through it
-    // where it can, out of it the way it came in. Turning there, it waited in the junction (across the oncoming lane,
-    // or round a mini-roundabout for the scenario's own road user going round it) just as the learner came to the
-    // moment, in the picture (Morden 2 at Churston Drive and the Cannon Hill Lane lights, Salisbury 1 at Bishopdown).
-    if(from&&this.options.keepClear&&this.inQuiet(end)&&this.leadsLearner(from,learner)){
-      const dir=endDir(leg);
-      const ahead=pick.filter(o=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return Math.abs(turnBetween(dir,{x:t.x*o.dir,z:t.z*o.dir}))<SIGNAL_TURN});
-      if(ahead.length)pick=ahead;
-    }
     // Any other at a junction kept clear: by a way that never comes near the learner's or a scenario road user's, where
     // there is one (it then goes on through, rather than wait at the edge).
-    else if(this.options.ways&&this.inQuiet(end)){
+    if(!leading&&this.options.ways&&this.inQuiet(end)){
       const size=kind==='bus'?BUS:kind==='cycle'?CYCLE:{halfLength:HALF_LENGTH,halfWidth:HALF_WIDTH};
       const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH),size,leg.cruise,Math.max(leg.cruise,1))}});
       const by=ways.filter(w=>w.goes==='never'),from=by.length?by:ways;
@@ -1421,7 +1424,9 @@ export class Traffic implements SimModule{
       // (Its way along the road worked out only now, for a spot that will do.)
       const leg=this.legOf(road,dir,undefined,kind),length=leg.lengths.at(-1)!,s=length-dir*(leg.endAlong!-along);
       if(s<10||s>length-10)continue;
-      if(!this.intoQuiet(road,dir))return {leg,s};
+      // (Nor on one that ends just short of a circle: it only comes to stand there, in the way of whoever the question is about. Chertsey 2,
+      // The Knoll: one after another in the same place.)
+      if(!this.intoQuiet(road,dir)){if(!leg.exit&&this.closedTo(road,dir))continue;return {leg,s}}
       // On a road into a junction kept clear: only where its way through is clear of everyone's.
       if(!to)continue;
       const on=this.choose(leg,kind,learner,{position:{x:p.x,y:0,z:p.z},heading:headingFromDirection({x:p.direction.x*dir,z:p.direction.z*dir})});
@@ -1738,9 +1743,12 @@ export class Traffic implements SimModule{
       const car=d.car;
       if(!car.visible){if(this.rand()<.02)this.drivers[i]=this.spawn(d,i);continue}
       const pos=car.pose.position,fwd={x:Math.sin(car.pose.heading),z:-Math.cos(car.pose.heading)};
-      if(d.goes!==undefined){
+      // (In a circle, however it came to be there: waved on into one, or leading the learner, it was never looked at again, and one
+      // only going by kept "go" from being asked. Pembroke Dock 2, the Ferry Road roundabout.)
+      const within=!!this.options.ways&&this.inQuiet(pos);
+      if(within||d.goes!==undefined){
         d.goesAge=(d.goesAge??0)+dt;
-        if(this.inQuiet(pos))this.goesOn(d,learner);
+        if(within)this.goesOn(d,learner);
         else if(d.goesAge>1)d.goes=undefined;
       }
       // A junction kept clear just ahead (one this car is not already in): it waits short of it until it is released,
