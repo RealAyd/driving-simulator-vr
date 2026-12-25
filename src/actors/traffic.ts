@@ -185,6 +185,8 @@ const STANDING_ROOM=12;
 /** The least of its road a car has behind it to back up (metres). At 4 m, a bus and a motorbike come out on to a road side by
  * side, each 3 m along it, each in the other's way, stood there for good. */
 const BACK_ROOM=2;
+/** As slow as this (m/s), a car in the way of a scenario's road user stays put rather than edge on. */
+const CRAWL=1.8;
 /** A scenario's road user standing in the way this long (seconds) is gone by rather than waited for. */
 const OTHER_STANDING=12;
 /**
