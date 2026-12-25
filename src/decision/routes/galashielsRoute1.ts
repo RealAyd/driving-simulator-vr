@@ -909,7 +909,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
           neutral:['mirror-left','look-right','look-left'],
           accepted:[['mirror-interior','mirror-right','signal-right','position-right','give-way'],['mirror-interior','mirror-right','signal-right','position-right','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road. Wait: someone crossing the road you are turning into has priority over you turning right.'
+          explain:'Interior and right mirrors, then signal right. Wait: someone crossing the road you are turning into has priority over you turning right.'
         },
         {
           id:'clear',
