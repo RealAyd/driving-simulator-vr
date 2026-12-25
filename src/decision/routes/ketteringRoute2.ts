@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'london-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-34.4,-698.5)},lights:'red',when:{actor:'london-pedestrian',at:p(-9.8,-673.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on London Road. The lights are red.'}},
   // (At the line: the roundabout's island and its planting hide the traffic coming round until there.)
-  'a509-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-33.9,870.4)},when:{actor:'ring-car',at:p(-48,877.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'a509-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-35.7,871)},when:{actor:'ring-car',at:p(-48,877.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Pytchley Road roundabout.'}}
 };
 
@@ -514,8 +514,8 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-38,z:902,radius:34},{x:-80,z:878,radius:18},{x:15,z:878,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-43.3,837.3)},frame:{yaw:0,pitch:22},state:'Approaching the Pytchley Road roundabout.'},
-        line:{pause:{kind:'stop',at:p(-33.9,870.4)},when:{actor:'ring-car',at:p(-48,877.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-33.9,870.4)},when:{actor:'ring-car',at:p(-3.9,882.5)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-35.7,871)},when:{actor:'ring-car',at:p(-48,877.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-35.7,871)},when:{actor:'ring-car',at:p(-3.9,882.5)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

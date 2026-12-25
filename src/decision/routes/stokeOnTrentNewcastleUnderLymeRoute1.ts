@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'seabridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-370.1,500.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Clayton Road. They are red.'}},
-  'clayton-lane-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-124.5,665.4)},when:{actor:'zebra-pedestrian',at:p(-86,638.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'clayton-lane-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-123.5,667.1)},when:{actor:'zebra-pedestrian',at:p(-86,638.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Clayton Lane, the crossing just ahead.'}}
 };
 
@@ -383,7 +383,7 @@ export const STOKE_ON_TRENT_NEWCASTLE_UNDER_LYME_ROUTE_1:DecisionRoute=withTurnB
       endAt:p(-64.2,617.5),
       quiet:[{x:-84,z:640,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-124.5,665.4)},frame:{yaw:0,pitch:24},state:'On Clayton Lane, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-123.5,667.1)},frame:{yaw:0,pitch:24},state:'On Clayton Lane, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-91.2,643.3)},when:{actor:'zebra-pedestrian',at:p(-85.1,639.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-91.2,643.3)},when:{actor:'zebra-pedestrian',at:p(-79.6,644.4)},frame:{yaw:0,pitch:30},
@@ -448,7 +448,7 @@ export const STOKE_ON_TRENT_NEWCASTLE_UNDER_LYME_ROUTE_1:DecisionRoute=withTurnB
       selfCancel:false,
       quiet:[{x:116,z:247,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(109.0,262.8)},frame:{yaw:-15,pitch:28},state:'On Clayton Lane.'},
+        approach:{pause:{kind:'moving',at:p(107.4,262.1)},frame:{yaw:-15,pitch:28},state:'On Clayton Lane.'},
         stopped:{pause:{kind:'stop',at:p(117.8,244.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

@@ -426,7 +426,7 @@ export const OBAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-102.2,301.2)},when:{actor:'glenshellach-pedestrian',at:p(-64.5,268.7)},frame:{yaw:0,pitch:28},
           state:'On Glenshellach Terrace.'},
-        held:{pause:{kind:'stop',at:p(-75.5,280.4)},when:{actor:'glenshellach-pedestrian',at:p(-60.6,274.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-76.7,279.2)},when:{actor:'glenshellach-pedestrian',at:p(-60.6,274.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

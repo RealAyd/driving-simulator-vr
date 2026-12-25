@@ -333,7 +333,7 @@ function streetItem(g:Geometry,{kind,x,z,y,heading}:StreetItem):void{
 /** A flat, horizontal polygon (any simple shape) at height y, facing up. */
 function flatArea(g:Geometry,ring:readonly Vec2[],y:number,colour:RGB):void{
   // (Without corners mapped twice: they leave holes in it.)
-  const line=plainer(ring,.01),tris=triangulate(line);
+  const line=plainer(ring,.01),tris=triangulate(line,true);
   for(let i=0;i<tris.length;i+=3)g.flat([tris[i]!,tris[i+1]!,tris[i+2]!].map(k=>[line[k]!.x,y,line[k]!.z] as V3),colour,[0,1,0]);
 }
 
