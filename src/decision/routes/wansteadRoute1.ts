@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;void R
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'yard-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-15.5,4)},when:{actor:'hermon-car',at:p(2.3,-21.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'yard-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-17.4,6.3)},when:{actor:'hermon-car',at:p(2.3,-21.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre\'s way out, at the edge of Hermon Hill.'}},
   'high-street-zebra':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(191.6,340.9)},when:{actor:'crossing-pedestrian',at:p(213.2,365.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On High Street, the zebra crossing just ahead.'}},
@@ -64,14 +64,14 @@ export const WANSTEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The test centre\'s way out, left on to Hermon Hill',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-4.9,14.9),
-      starts:[{actor:'hermon-car',at:p(-4.9,14.9),delay:0}],
-      endAt:p(-31.1,5.8),
+      instructAt:p(-6.3,16.4),
+      starts:[{actor:'hermon-car',at:p(-6.3,16.4),delay:0}],
+      endAt:p(-30.5,9.3),
       quiet:[{x:-22,z:-1,radius:20},{x:3,z:-22,radius:14},{x:-37,z:16,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-7.1,12.6)},frame:{yaw:0,pitch:22},state:'On the test centre\'s way out, Hermon Hill ahead.'},
-        line:{pause:{kind:'stop',at:p(-15.5,4)},when:{actor:'hermon-car',at:p(2.3,-21.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-15.5,4)},when:{actor:'hermon-car',at:p(-30.5,9.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-8.5,14.3)},frame:{yaw:0,pitch:22},state:'On the test centre\'s way out, Hermon Hill ahead.'},
+        line:{pause:{kind:'stop',at:p(-17.4,6.3)},when:{actor:'hermon-car',at:p(2.3,-21.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-17.4,6.3)},when:{actor:'hermon-car',at:p(-30.5,9.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -531,7 +531,7 @@ export const WANSTEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look both ways, then go: the lights were green and the way into High Street was clear.'
+          explain:'Look both ways, then go, giving way to anyone coming towards you: the lights were green and the way into High Street was clear.'
         }
       ]
     }

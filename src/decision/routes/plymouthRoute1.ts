@@ -49,7 +49,7 @@ export const PLYMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Plymouth: Ernesettle Lane and Victoria Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-300,z:-843,headingDeg:243},
   through:pts([[-43,-397],[151,-248],[303,-208],[145,-86],[10,70],[-250,280],[-395,560],[-330,840],[-240,910],[-100,860],[310,768],[283,590],[338,230],[294,0],[151,-248],[-43,-397],[-308,-716],[-335,-823]]),
-  shifts:[{from:p(24.3,809.3),to:p(48.7,814.4),left:0.5}],
+  shifts:[{from:p(24.3,809.3),to:p(48.7,814.4),left:0.5},{from:p(272.5,540.0),to:p(279.2,535.2),left:-0.4}],
   actors:[
     {id:'ernesettle-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ERNESETTLE_LEFT_CAR)},
     {id:'crownhill-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CROWNHILL_ROUNDABOUT_CAR)},

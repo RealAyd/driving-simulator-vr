@@ -72,7 +72,7 @@ export interface RunnerScene{
   junctions?():ReadonlyArray<{x:number;z:number;radius:number;ring?:RingLanes}>;
   /** Traffic lights (each stop line's lane, the heading it stops and its aspect): the car stops at red, and at amber
    * when it can. */
-  signals?():ReadonlyArray<{id:string;lane:{x:number;z:number};heading:number;state:string}>;
+  signals?():ReadonlyArray<{id:string;group:string;lane:{x:number;z:number};heading:number;state:string}>;
   /** Holds the lights at a stop line (near `at`) green for the car (or red: people crossing), or releases the hold
    * (null). `others`: stop lines on the ways of road users about to be met, green for them. */
   holdLights?(at:Vec2|null,aspect?:'green'|'red'|'all-green',others?:readonly Vec2[]):void;
@@ -146,6 +146,8 @@ const ACTOR_KNOT=8;
 const LEAD_CLEAR=60;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
+/** A second stop line of the same set this near the first (metres) goes with it: they stay green until the car is past both. */
+const SAME_LIGHTS=12;
 /** Past its own lights by this much (metres), a challenge in hand no longer keeps other lights from changing for the car. */
 const PAST_OWN_LIGHTS=15;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
@@ -1007,7 +1009,13 @@ export class DecisionRunner{
       this.redWait=(this.heldBy==='lights'||queued)&&car.speed<.05?this.redWait+1/60:car.speed>1?0:this.redWait;
       if(this.redWait>RED_WAIT&&!this.greenAt)this.greenAt=this.stopAhead(RETURN_LIGHTS);
     }
-    if(this.greenAt&&car.speed>1){const ahead=this.stopAhead(RETURN_LIGHTS);if(!ahead||ahead.x!==this.greenAt.x||ahead.z!==this.greenAt.z){this.greenAt=null;this.redWait=0}}
+    // (Until past the second, where two lines of the set are close together: Loughborough 1, King Street, 5 m apart, where it turned
+    // red in front of the car. Not one red with the first green, for another way in: that is waited at as any other.)
+    const was=this.greenAt;
+    if(was&&car.speed>1){
+      const ahead=this.stopAhead(RETURN_LIGHTS),far=ahead?Math.hypot(ahead.x-was.x,ahead.z-was.z):Infinity;
+      if(far>0&&!(far<=SAME_LIGHTS&&ahead!.group===was.group&&ahead!.state==='green')){this.greenAt=null;this.redWait=0}
+    }
     const own=pastOwn&&this.greenAt?null:c;
     const at=own?.lights??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
     const red=!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&!this.trafficBefore(c.lights!);
@@ -1052,15 +1060,15 @@ export class DecisionRunner{
   private heldKey='';
   private redWait=0;
   /** Lights changed for the car after a long wait at red (RED_WAIT), held green until it is past them. */
-  private greenAt:Vec2|null=null;
+  private greenAt:(Vec2&{group:string})|null=null;
 
   /** The stop line of the next traffic lights on the car's way within `reach` metres (for the car's direction), or null. */
-  private stopAhead(reach:number):Vec2|null{
+  private stopAhead(reach:number):(Vec2&{group:string;state:string})|null{
     const s=this.carS();
     for(let d=0;d<=reach;d+=1.5){
       const p=this.assist.pointAt(s+d),q=this.assist.pointAt(s+d+1);
       for(const st of this.scene.signals?.()??[])
-        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=2.5&&Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))>=.8)return {x:st.lane.x,z:st.lane.z};
+        if(Math.hypot(p.x-st.lane.x,p.z-st.lane.z)<=2.5&&Math.cos(st.heading-Math.atan2(q.x-p.x,-(q.z-p.z)))>=.8)return {x:st.lane.x,z:st.lane.z,group:st.group,state:st.state};
     }
     return null;
   }

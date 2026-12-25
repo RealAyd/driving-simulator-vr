@@ -15,3 +15,6 @@ export function gatherRound(routes:readonly DecisionRoute[]):NonNullable<Locatio
   const ways=(...kinds:Array<RouteActor['kind']>)=>routes.flatMap(r=>r.actors.filter(a=>kinds.includes(a.kind)).map(a=>a.path.map(p=>({x:p.x,z:p.z}))));
   return {at,clear:ways('pedestrian'),driven:ways(undefined,'car')};
 }
+
+/** Every way of a scene's routes that ground must stay open for: where the learner starts and is told to go, and each road user's path. */
+export const waysOf=(routes:readonly DecisionRoute[]):Vec2[][]=>routes.flatMap(r=>[[{x:r.start.x,z:r.start.z}],...r.through.map(p=>[p]),...r.actors.map(a=>a.path.map(p=>({x:p.x,z:p.z})))]);

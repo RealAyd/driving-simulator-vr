@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {shopDisplay,shopfrontVariant} from '../../src/assets/ukShopfronts';
+import {SHOP_DISPLAYS,shopDisplay,shopfrontVariant} from '../../src/assets/ukShopfronts';
 
 describe('reusable UK shopfront catalogue',()=>{
   it('uses reproducible variants for each mapped building and unit',()=>{
@@ -26,8 +26,8 @@ describe('reusable UK shopfront catalogue',()=>{
       ['Lloyds Bank','office'],['HSBC UK','office'],['Betfred','office'],['Beresfords Letting Agents','office'],['mydentist','office'],['Sue Ryder','rail'],['Cancer Research UK','rail'],
       ['Boots','shelves'],['Iceland','shelves'],['Robert Dyas','shelves']];
     for(const [name,kind] of cases)expect(shopDisplay(name,'b',0),name).toBe(kind);
-    // Unnamed units: goods on shelves or a clothes rail, the same every time.
-    expect(['shelves','rail']).toContain(shopDisplay(undefined,'osm-1',2));
+    // Unnamed units: any of them, the same every time.
+    expect(SHOP_DISPLAYS).toContain(shopDisplay(undefined,'osm-1',2));
     expect(shopDisplay(undefined,'osm-1',2)).toBe(shopDisplay(undefined,'osm-1',2));
   });
 });

@@ -9,6 +9,7 @@ import {shopfrontVariant} from '../../src/assets/ukShopfronts';
 import {REGIONS,type RegionName} from '../../src/world/sceneryTextures';
 import {areaOf,insidePolygon} from '../../src/world/roadGeometry';
 import {convexPieces,sharedArea} from '../../src/world/polygons';
+import {layoutSignage} from '../../src/world/signage';
 import {locationFromMap} from '../../src/generator/area';
 import landmarks from '../../content/landmarks.json';
 
@@ -237,4 +238,71 @@ describe('the area builder (buildCentre.js)',()=>{
     expect(crossings(1,true)).toEqual([]);
     expect(crossings(40,true)).toHaveLength(1);
   });
+});
+
+const windowsOn=(t:TownBuilding,i:number)=>{
+  const w=t.walls[i]!,g=buildingGeometry(t).detail;
+  return facesOf(g,'window').filter(q=>q.every(p=>Math.abs((p[0]!-w.a.x)*w.out.x+(p[2]!-w.a.z)*w.out.z)<.1)).map(q=>Math.min(...q.map(p=>p[1]!)));
+};
+describe('windows',()=>{
+  it('a wall of two metres or more has one on every floor',()=>{
+    for(const wide of [2,2.6,3.5]){
+      const t=drawn(place([{id:'narrow',use:'other',levels:3,height:9.6,footprint:box(0,wide,-14,-5)}]))[0]!;
+      for(const i of [0,2]){const sills=windowsOn(t,i);expect(new Set(sills.map(y=>y.toFixed(1))).size,`${wide} m`).toBe(3)}
+    }
+  });
+  it('a block of three storeys has them on every side, however far off; a low one and a thin tower do not',()=>{
+    const far=(over:Partial<Building>)=>drawn(place([{id:'far',use:'civic',detail:'low',footprint:box(0,40,-120,-90),...over}]))[0]!;
+    const seen=(t:TownBuilding)=>t.walls.filter((_,i)=>windowsOn(t,i).length>0).length;
+    expect(seen(far({levels:4,height:12.6}))).toBe(4);
+    expect(seen(far({levels:2,height:6.6}))).toBe(0);
+    expect(seen(far({levels:9,height:28,footprint:box(0,6,-96,-90)}))).toBe(0);
+  });
+  it('a hotel or an old mill with a restaurant in it is no shed: storeys of windows over its way in, and its name',()=>{
+    const l=place([{id:'mill',use:'shop',name:'The Village Hotel',levels:5,height:15.6,heightSource:'map-levels',footprint:box(0,40,-60,-30)}]),t=drawn(l)[0]!;
+    expect(t.store).toBeUndefined();expect(t.entrance).toBe(true);expect(t.palette.startsWith('sheet')).toBe(false);
+    const front=t.walls.findIndex(w=>w.front);
+    expect(new Set(windowsOn(t,front).map(y=>y.toFixed(1))).size).toBe(5);
+    expect(layoutSignage(l,layoutTownscape(l)).panels.some(p=>p.id==='board-mill')).toBe(true);
+    // (Nor behind the way in and the name over it.)
+    expect(facesOf(buildingGeometry(t).detail,'window').some(q=>q.every(p=>Math.abs(p[0]!-20)<3&&p[1]!<5.5&&p[2]!>-31))).toBe(false);
+  });
+});
+
+describe('shop windows along a street',()=>{
+  const row=(over:(i:number)=>Partial<Building>)=>drawn(place(Array.from({length:20},(_,i)=>({id:`shop-${i}`,use:'shop' as const,footprint:box(i*6,i*6+6,-15,-5),...over(i)}))));
+  const look=(w:{display:string;flip:boolean;light:number})=>`${w.display} ${w.flip} ${w.light}`;
+  it('no two neighbours are alike, and nobody knows their trade: they show different things',()=>{
+    const shops=row(()=>({}));
+    shops.forEach((t,i)=>{const n=shops[i+1];if(n)expect(t.windows!.some(a=>n.windows!.some(b=>a.display===b.display)),t.id).toBe(false)});
+    expect(new Set(shops.flatMap(t=>t.windows!.map(w=>w.display))).size).toBeGreaterThan(5);
+    const same=row(()=>({name:'Lush Hair Studio'}));
+    same.forEach((t,i)=>{const n=same[i+1];if(n)expect(look(t.windows![0]!)).not.toBe(look(n.windows![0]!))});
+  });
+  it('show what the business sells',()=>{
+    for(const [name,business,kind] of [['Lush Hair Studio',undefined,'salon'],['Bella',"hairdresser",'salon'],['mydentist',undefined,'office'],['Boots',undefined,'shelves'],['The Flower Shop',undefined,'produce'],['Vodafone',undefined,'screens']] as const)
+      expect(row(()=>({name,...(business?{business}:{})}))[3]!.windows![0]!.display,name).toBe(kind);
+  });
+});
+
+it('a chain\'s window is its trade\'s, whatever its building is called; lit after dark, it shows what is in it',()=>{
+  const t=drawn(place([{id:'s',use:'shop',name:'Market House',brand:'Starbucks',footprint:box(0,11,-15,-5)}]))[0]!;
+  expect(t.windows![0]!.display).toBe('cafe');
+  let lit=0;
+  for(let i=0;i<8;i++)lit+=facesOf(buildingGeometry({...t,id:`s${i}`}).lights,'cafe').length;
+  expect(lit).toBeGreaterThan(8);
+});
+
+it('a drawn home under a pitched roof has a chimney',()=>{
+  const t=drawn(place([{id:'home',roof:'pitched',footprint:box(0,9,-20,-10)}]))[0]!,g=buildingGeometry(t);
+  expect(Math.max(...heights(g.brick))).toBeGreaterThan(Math.max(...heights(g.roof))+.8);
+});
+
+it('a bus stop mapped out in the pavement stands behind the kerb',()=>{
+  const l=place([],{furniture:[{kind:'bus-stop',position:{x:0,z:-4.4},facingDeg:180,shelter:false}]});
+  expect(Math.abs(layoutTownscape(l)!.town!.busStops[0]!.z)).toBeCloseTo(3.45,2);
+});
+
+it('a small shed among homes is brick, not steel',()=>{
+  expect(drawn(place([{id:'osm-955371558',use:'utility',levels:1,height:3.6,footprint:box(0,12,-15,-10)}]))[0]!.palette).toMatch(/brick/);
 });

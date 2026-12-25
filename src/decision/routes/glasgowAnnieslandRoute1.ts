@@ -55,7 +55,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   // the Westbrae Drive lights, Anniesland Road north-east, and back into Ryvra Road.
   through:pts([[110.2,-230],[240,-130],[344.1,-52.6],[466.6,94.8],[228.9,424.6],[-233.5,331.6],[-368.8,-42.2],[-19.3,-295.9],[95.9,-300.1],[102,-270]]),
   // Pulled in to the kerb on Southbrae Drive (no side roads along it here: room for the cyclist to pass).
-  shifts:[{from:p(81.9,433.4),to:p(57,430.5),left:.5}],
+  shifts:[{from:p(27.4,425.9),to:p(9.8,422.1),left:0.5}],
   actors:[
     {id:'seggielea-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SEGGIELEA_CAR)},
     {id:'chamberlain-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CHAMBERLAIN_CAR)},
@@ -212,8 +212,8 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:390,z:398,radius:20},{x:420,z:391,radius:16},{x:388,z:418,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(439.1,388.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Westbrae Drive lights on Southbrae Drive.'},
-        line:{pause:{kind:'stop',at:p(399.6,394.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(399.6,394.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(403.5,394.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(403.5,394.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -267,15 +267,15 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Pulling up on the left',
       where:'Southbrae Drive, on the straight past Southbrae Gardens',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(156.8,433.9),
-      starts:[{actor:'cyclist',at:p(156.8,433.9),delay:0}],
-      endAt:p(57,430.5),
+      instructAt:p(106.8,435.1),
+      starts:[{actor:'cyclist',at:p(106.8,435.1),delay:0}],
+      endAt:p(9.7,422.6),
       selfCancel:false,
       // The pull-up, and First Avenue behind it.
-      quiet:[{x:57,z:430,radius:34},{x:130,z:434,radius:18}],
+      quiet:[{x:9.7,z:422.6,radius:34},{x:51.1,z:429.8,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(81.9,433.4)},frame:{yaw:-15,pitch:28},state:'On Southbrae Drive at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(57,430.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(35.3,427.4)},frame:{yaw:-15,pitch:28},state:'On Southbrae Drive at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(9.7,422.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -324,15 +324,15 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Moving off',
       where:'Southbrae Drive, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(57,430.5),
+      instructAt:p(9.7,422.6),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(156.8,433.9),delay:0}],
-      endAt:p(17.6,423.6),
-      quiet:[{x:57,z:430,radius:40},{x:130,z:434,radius:18}],
+      starts:[{actor:'cyclist',at:p(106.8,435.1),delay:0}],
+      endAt:p(-28.7,411.4),
+      quiet:[{x:9.7,z:422.6,radius:40},{x:51.1,z:429.8,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(57,430.5)},when:{actor:'cyclist',at:p(75.7,432.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(9.7,422.6)},when:{actor:'cyclist',at:p(28,424.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(57,430.5)},when:{actor:'cyclist',at:p(16.5,423.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(9.7,422.6)},when:{actor:'cyclist',at:p(-23,413.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
