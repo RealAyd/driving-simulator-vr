@@ -4016,7 +4016,7 @@ export async function boot():Promise<void>{
     decision:()=>decision?{state:decision.runner.state,heldBy:decision.runner.heldBy,at:decision.runner.current?{challenge:decision.runner.current.challenge.id,stage:decision.runner.current.stage.id}:null,
       frozen:decision.frozen,practice:decision.practice,
       /** The gap on its road user, what the picture is to show, and every road user of the route now under way. */
-      gap:decision.runner.judged(),gapShown,subject:decision.runner.subject(),shot,
+      gap:decision.runner.judged(),gapShown,subject:decision.runner.subject(),shot,leftOut:[...leftOut],
       users:(runtime?.passers??[]).filter(p=>p.present&&p.started).map(p=>({id:p.id,x:p.pose.position.x,z:p.pose.position.z,travelled:p.travelled,speed:p.speed})),
       /** The lane and signal being asked (with the right answer), or null. */
       commit:decisionPanel.asked?{...decisionPanel.asked,right:rightAnswer(decisionPanel.asked)}:null,

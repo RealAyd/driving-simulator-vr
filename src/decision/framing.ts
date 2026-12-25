@@ -114,12 +114,13 @@ export function bareRound(place:Location,car:Pose):Bare{
 }
 
 /** How far round from the place's own framing, how high, and how far back the camera may go. */
-const TURNS=[0,10,-10,20,-20,30,-30,40,-40,50,-50,60,-60,70,-70,80,-80,90,-90,110,-110,130,-130,155,-155,180],PITCHES=[17,20,23,26,30,35,40],BACKS=[8.15,9.5,11,13,16,20];
+const TURNS=[0,10,-10,20,-20,30,-30,40,-40,50,-50,60,-60,70,-70,80,-80,90,-90,110,-110,130,-130,155,-155,180],PITCHES=[17,20,23,26,30,35,40],BACKS=[8.15,9.5,11,13,16,20,25];
 /** How much of the usual lens's width the picture takes in: drawn closer, what is far off is large enough to make out. */
-const CLOSER=[1,.7,.5],CLOSER_COST=[0,.3,.6];
+const CLOSER=[1,.7,.5,.38],CLOSER_COST=[0,.3,.6,.75];
 /** How high whoever or whatever the question is about is to be in the picture (a share of half its width; a wide
- * picture is about twice as many pixels across), and how much a picture where it is half that costs. */
-const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3;
+ * picture is about twice as many pixels across), and how much a picture where it is half that costs; more from TINY on, where they are
+ * about 12 pixels high on a phone. */
+const SEEN=.1,SEEN_WIDE=.055,SEEN_COST=1.3,TINY=.75,TINY_COST=2.5;
 /** The sky line this far down the free part of the picture at least (a share of its height), and what a picture without costs. */
 const SKY=.08,SKY_COST=7;
 /** The camera keeps this far from the sides and the roof of a vehicle (metres). */
@@ -145,6 +146,8 @@ const BESIDE=.03;
 const COVERED={any:2.5,each:14,most:9},POST_OVER={any:1,each:7,most:3.5};
 /** The same of whoever is asked about: by a house, a garden wall, a plate or someone, a post (besides what their middle hidden costs). */
 const USER_OVER={house:4,wall:5,plate:7,post:5};
+/** Something before either of them that can be left out of the picture (`leaveOut`): what each costs, and all of them. */
+const LEFT_OUT={each:1.1,most:3};
 const CAR_AT:Vec2={x:0,z:0};
 /** What this near the camera (metres) is wall, roof, hedge or bare grass is not street: the share of the free part it may take, and
  * what more costs; and a bus, a van or a plate the same. A house counts for less the further off it is, to nothing at `FAR_FILL`. */
@@ -224,7 +227,7 @@ function fills(e:Vec3,look:Vec3,lens:Lens,free:Free,tall:readonly Box[],bare:Bar
       const dx=(f.x/n-f.z/flat*X-f.x/flat*sin*Y)/m,dy=(f.y/n+cos*Y)/m,dz=(f.z/n+f.x/flat*X-f.z/flat*sin*Y)/m;
       let far=Math.min(FAR_FILL,dy<0?-e.y/dy:Infinity),what:Box|null=null;
       for(const t of near){const d=along(e,dx,dy,dz,t);if(d<far){far=d;what=t}}
-      if(what){if(what.small){if(far<NEAR_FILL)thing++}else built+=(what.leaves?.6:1)*Math.min(1,(FAR_FILL-far)/(FAR_FILL-NEAR_FILL))}
+      if(what){if(what.small){if(far<NEAR_FILL)thing++}else built+=(what.leaves?.35:1)*Math.min(1,(FAR_FILL-far)/(FAR_FILL-NEAR_FILL))}
       else if(far<NEAR_FILL&&bare(e.x+dx*far,e.z+dz*far))ground++;
     }
   }
@@ -260,9 +263,11 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
   // (Only what can come between: near the car, the one asked about and the road turned into, or a camera behind them.)
   const ends=[{x:0,z:0},at,...(into?[into]:[])],x0=Math.min(...ends.map(p=>p.x))-18,x1=Math.max(...ends.map(p=>p.x))+18,z0=Math.min(...ends.map(p=>p.z))-18,z1=Math.max(...ends.map(p=>p.z))+18;
   const close=tall.filter(t=>{const r=Math.max(t.halfWidth,t.halfDepth);return t.x+r>x0&&t.x-r<x1&&t.z+r>z0&&t.z-r<z1});
-  const thin=close.filter(t=>t.thin&&!(subject.up&&Math.hypot(t.x-at.x,t.z-at.z)<.6)),solid=close.filter(t=>!t.thin&&!t.small&&!t.low),walls=close.filter(t=>t.low&&!t.thin),middle:Vec3={x:at.x,y:subject.up?mean:1.2,z:at.z};
+  // (What can be left out of the picture hides nothing for good, and costs a little: a view with nothing in it is still the better one.)
+  const soft=close.filter(t=>t.out);
+  const thin=close.filter(t=>t.thin&&!t.out&&!(subject.up&&Math.hypot(t.x-at.x,t.z-at.z)<.6)),solid=close.filter(t=>!t.thin&&!t.small&&!t.low&&!t.out),walls=close.filter(t=>t.low&&!t.thin),middle:Vec3={x:at.x,y:subject.up?mean:1.2,z:at.z};
   // (Nor the car itself, nor whoever is asked about, among what stands in the way.)
-  const small=close.filter(t=>t.small&&Math.hypot(t.x,t.z)>1&&Math.hypot(t.x-at.x,t.z-at.z)>(subject.up?.6:1));
+  const small=close.filter(t=>t.small&&!t.out&&Math.hypot(t.x,t.z)>1&&Math.hypot(t.x-at.x,t.z-at.z)>(subject.up?.6:1));
   // (Its sides and its foot: a name plate over half a car leaves little of it.)
   const covered:Vec3[]=[-1,0,1].flatMap(k=>[.12,.5,.88].map(h=>({x:at.x-at.z/far*wide*.5*k,y:foot+(top-foot)*h,z:at.z+at.x/far*wide*.5*k})));
   const body:Vec3[]=[-1,1].flatMap(x=>[-2,-1,0,1,2].flatMap(z=>[.45,1.25].map(y=>({x:x*.75,y,z}))));
@@ -301,6 +306,7 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(post)c+=Math.min(POST_OVER.most,POST_OVER.any+post*POST_OVER.each);
     if(whoBy.length)over+=(hidden(e,middle,whoBy)?2.5:0)+share(e,covered,whoBy)*USER_OVER.plate;
     if(whoPost.length)over+=(hidden(e,middle,whoPost)?1.5:0)+share(e,covered,whoPost)*USER_OVER.post;
+    if(soft.length)c+=Math.min(LEFT_OUT.most,new Set([...before(e,CAR_AT,3,soft).filter(t=>body.some(p=>hidden(e,p,[t]))),...before(e,at,wide,soft).filter(t=>covered.some(p=>hidden(e,p,[t])))].map(t=>t.out)).size*LEFT_OUT.each);
     // (Where the next one would come from is a stretch of road: something before a part of it hides less.)
     return c+over*(subject.gone?.6:1);
   };
@@ -317,7 +323,8 @@ export function frameQuestion(frame:Frame,subject:Subject,free:Free,usual:Lens,t
     if(loose&&!inside(on(middle),free))c+=10;
     // How large it is: too small to make out costs.
     const f=Math.hypot(look.x-e.x,look.z-e.z)||1,depth=((at.x-e.x)*(look.x-e.x)+(at.z-e.z)*(look.z-e.z))/f;
-    c+=SEEN_COST*Math.min(3.5,Math.max(0,large/((top-foot)/Math.max(1,depth)/Math.tan(lens.halfAcross))-1));
+    const less=Math.max(0,large/((top-foot)/Math.max(1,depth)/Math.tan(lens.halfAcross))-1);
+    c+=SEEN_COST*Math.min(3.5,less)+(subject.up||subject.gone?0:TINY_COST*Math.min(1.5,Math.max(0,less-TINY)));
     if(turned){const q=on(turned);if(!inside(q,free))c+=5}
     for(const p of whole)if(!inside(on(p),free))c+=CUT_COST;
     for(const p of others)if(!inside(on(p),free))c+=.8;
@@ -396,8 +403,8 @@ function cameras(up:boolean,high:number):Camera[]{
   return all;
 }
 
-/** What is left out of the picture: something nearer the camera than the car and over the car, whoever is asked about or this many
- * points of the road the next one comes along; or that takes this much of the free part (a crown or a person: of all of it; a post or a
+/** What is left out of the picture: something nearer the camera than the car and over the car, whoever is asked about or the road the next one comes along (a post: this many
+ * points of it); or that takes this much of the free part (a crown or a person: of all of it; a post or a
  * trunk: of its width). */
 const ON_ROAD=2,TAKES={crown:.06,person:.03,post:.018,trunk:.03},OUT_RAYS=[30,16] as const;
 /**
@@ -413,7 +420,7 @@ export function leaveOut(shot:Shot,subject:Subject,free:Free,usual:Lens,tall:rea
   // (Nobody at the very place asked about: it may be them.)
   for(const t of may){
     if(out.has(t.out!)||t.small&&Math.hypot(t.x-at.x,t.z-at.z)<1)continue;
-    if([...body,...user].some(p=>hidden(e,p,[t]))||road.filter(p=>hidden(e,p,[t])).length>=ON_ROAD)out.add(t.out!);
+    if([...body,...user].some(p=>hidden(e,p,[t]))||road.filter(p=>hidden(e,p,[t])).length>=(t.thin?ON_ROAD:1))out.add(t.out!);
   }
   const near=may.filter(t=>!out.has(t.out!)&&Math.hypot(t.x-e.x,t.z-e.z)<car);
   if(!near.length)return out;
@@ -428,6 +435,6 @@ export function leaveOut(shot:Shot,subject:Subject,free:Free,usual:Lens,tall:rea
     for(const t of before){const k=along(e,dx,dy,dz,t);if(k<d){d=k;what=t}}
     if(what)takes.set(what,(takes.get(what)??0)+1/across/up);
   }
-  for(const t of near)if((takes.get(t)??0)>=(t.leaves?TAKES.crown:t.small?TAKES.person:Infinity))out.add(t.out!);
+  for(const t of near)if((takes.get(t)??0)>=(t.leaves?TAKES.crown:t.small?TAKES.person:t.thin?TAKES.post:Infinity))out.add(t.out!);
   return out;
 }

@@ -4,7 +4,7 @@ import {kindOf} from '../../src/world/trees';
 import {describe,expect,it} from 'vitest';
 import {BUS_SIZE,BUS_TALL} from '../../src/actors/bus';
 import {BUS_MODELS} from '../../src/assets/carSpecs';
-import {frameQuestion,fromCar,inTheWay,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
+import {frameQuestion,fromCar,inTheWay,leaveOut,lensOf,lightsInTheWay,onScreen,shotEye,standsBetween,tallThings,type Frame,type Free,type Lens,type Shot,type Tall} from '../../src/decision/framing';
 
 /** The screens the Simulator is used on: a phone on its side with the panel at the left, one held upright with the panel
  * underneath, and a computer. */
@@ -67,7 +67,11 @@ describe('the picture at a question',()=>{
     const car={position:{x:0,y:0,z:0},heading:0} as Pose,kept=fromCar(car,{at:who},[trunk]).tall;
     const off=(e:{x:number;z:number})=>{const dx=who.x-e.x,dz=who.z-e.z,n=Math.hypot(dx,dz);return Math.abs(((trunk.x-e.x)*dz-(trunk.z-e.z)*dx)/n)};
     expect(off(eye)).toBeLessThan(.05);
-    expect(off(shotEye(frameQuestion(frame,{at:who},free,l,kept)!))).toBeGreaterThan(.25);
+    // (Seen past it, or the picture taken without it.)
+    const shot=frameQuestion(frame,{at:who},free,l,kept)!;
+    expect(off(shotEye(shot))>.25||leaveOut(shot,{at:who},free,l,kept).has(trunk.out!)).toBe(true);
+    // (One with no name of its own cannot be left out: the camera goes round it.)
+    expect(off(shotEye(frameQuestion(frame,{at:who},free,l,kept.map(({out:_,...t})=>t))!))).toBeGreaterThan(.25);
   });
 
   const sees=(shot:Shot,p:{x:number;y:number;z:number},free:Free,l:Lens)=>{const q=onScreen(shotEye(shot),shot.look,p,lensOf(shot,l));return !!q&&q.x>=free.left&&q.x<=free.right&&q.y>=free.bottom&&q.y<=free.top?q:null};
@@ -91,8 +95,10 @@ describe('the picture at a question',()=>{
     const things=tallThings({blocks:[]} as never,{colliders:[],trees:[],lamps:[{x:10,z:0,heading:-Math.PI/2,y:0}]} as never),arm=things.find(t=>t.small)!;
     expect(arm.x).toBeLessThan(9.6);expect(arm.z).toBeCloseTo(0);expect(arm.from).toBeGreaterThan(5);
     const [,free,l]=SCREENS[1]!,at={x:22,z:-5},frame={yaw:-60,pitch:32},bare=frameQuestion(frame,{at},free,l)!,eye=shotEye(bare),f=bare.look,n=Math.hypot(f.x-eye.x,f.z-eye.z);
-    const near={...arm,x:eye.x+(f.x-eye.x)/n*2.5,z:eye.z+(f.z-eye.z)/n*2.5,from:eye.y-1.2,height:eye.y-.9},now=shotEye(frameQuestion(frame,{at},free,l,[near])!);
-    expect(Math.hypot(now.x-near.x,now.z-near.z)).toBeGreaterThan(3);
+    const near={...arm,x:eye.x+(f.x-eye.x)/n*2.5,z:eye.z+(f.z-eye.z)/n*2.5,from:eye.y-1.2,height:eye.y-.9},shot=frameQuestion(frame,{at},free,l,[near])!,now=shotEye(shot);
+    expect(Math.hypot(now.x-near.x,now.z-near.z)>3||leaveOut(shot,{at},free,l,[near]).has(near.out!)).toBe(true);
+    const {out:_,...fixed}=near,past=shotEye(frameQuestion(frame,{at},free,l,[fixed])!);
+    expect(Math.hypot(past.x-near.x,past.z-near.z)).toBeGreaterThan(3);
   });
 
   it('draws what is far off closer: someone 45 m away on an upright phone is big enough to make out, the car still whole',()=>{
