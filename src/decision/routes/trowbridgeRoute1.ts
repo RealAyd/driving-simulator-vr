@@ -19,7 +19,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
   briefing:'Trowbridge, County Way, Union Street and Stallard Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:300.7,z:458.74,headingDeg:300},
   through:[p(81,397),p(45,335),p(63,215),p(-62,125),p(-22,94),p(350,-35),p(440,-270),p(260,-500),p(50,-525),p(-80,-475),p(-210,-347),p(-340,-280),p(-295,-102),p(-170,60)],
-  shifts:[{from:p(-182.4,-369.5),to:p(-205.7,-360.7),left:0.5}],
+  shifts:[{from:p(-206.8,-360.3),to:p(-229.9,-351.1),left:0.5}],
   actors:[
     {id:'orchard-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(ORCHARD_LEFT_CAR)},
     {id:'county-way-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(COUNTY_WAY_CROSSING_PEDESTRIAN)},
@@ -742,14 +742,14 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       title:'Pulling up on the left',
       where:'Wicker Hill, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-129.6,-385),
-      starts:[{actor:'cyclist',at:p(-129.6,-385),delay:0}],
-      endAt:p(-205.7,-360.7),
+      instructAt:p(-154.7,-378.2),
+      starts:[{actor:'cyclist',at:p(-154.7,-378.2),delay:0}],
+      endAt:p(-229.9,-351.1),
       selfCancel:false,
-      quiet:[{x:-206,z:-361,radius:30}],
+      quiet:[{x:-230,z:-351,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-182.4,-369.5)},frame:{yaw:-15,pitch:28},state:'On Wicker Hill.'},
-        stopped:{pause:{kind:'stop',at:p(-205.7,-360.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-206.8,-360.3)},frame:{yaw:-15,pitch:28},state:'On Wicker Hill.'},
+        stopped:{pause:{kind:'stop',at:p(-229.9,-351.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -894,13 +894,13 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       title:'Moving off',
       where:'Wicker Hill, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-205.7,-360.7),
-      starts:[{actor:'cyclist',at:p(-129.6,-385),delay:0}],
-      endAt:p(-238.2,-347.5),
-      quiet:[{x:-206,z:-361,radius:34}],
+      instructAt:p(-229.9,-351.1),
+      starts:[{actor:'cyclist',at:p(-154.7,-378.2),delay:0}],
+      endAt:p(-263.9,-343.8),
+      quiet:[{x:-230,z:-351,radius:34}],
       place:{
-        check:{pause:{kind:'stop',at:p(-205.7,-360.7)},when:{actor:'cyclist',at:p(-186.4,-369.3)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-205.7,-360.7)},when:{actor:'cyclist',at:p(-241.1,-346.9)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(-229.9,-351.1)},when:{actor:'cyclist',at:p(-210.6,-359.9)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(-229.9,-351.1)},when:{actor:'cyclist',at:p(-266.8,-343.2)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {
@@ -1032,14 +1032,14 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
       title:'Pedestrian crossing',
       where:'Bythesea Road, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-331.4,-164.7),
-      starts:[{actor:'bythesea-crossing-pedestrian',at:p(-331.4,-164.7),delay:0}],
+      instructAt:p(-326.1,-153.4),
+      starts:[{actor:'bythesea-crossing-pedestrian',at:p(-326.1,-153.4),delay:0}],
       lights:p(-293.9,-103.4),
       endAt:p(-278.1,-80.3),
       quiet:[{x:-292,z:-101,radius:18}],
       place:{
         approach:{
-          pause:{kind:'moving',at:p(-319.5,-142.9)},
+          pause:{kind:'moving',at:p(-313.3,-133.3)},
           lights:'red',
           when:{actor:'bythesea-crossing-pedestrian',at:p(-288.7,-103.3)},
           panel:'right',

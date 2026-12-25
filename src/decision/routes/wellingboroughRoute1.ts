@@ -49,7 +49,7 @@ export const WELLINGBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   briefing:'Wellingborough: Northampton Road and Queensway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:15,z:90,headingDeg:181},
   through:pts([[16,123],[126,144],[248,291],[390,562],[472,699],[422,805],[355,913],[389,951],[482,887],[605,771],[752,663],[943,456],[1020,357],[1043,336],[1114,303],[1163,268],[1131,234],[1091,261],[1057,310],[1043,336],[1020,357],[943,456],[836,547],[689,453],[503,225],[353,85],[234,111],[126,144],[15,103]]),
-  shifts:[{from:p(283.7,402.9),to:p(295.2,425.1),left:.5}],
+  shifts:[{from:p(455.0,717.8),to:p(454.9,722.1),left:-0.4},{from:p(283.7,402.9),to:p(295.2,425.1),left:.5}],
   actors:[
     {id:'queensway-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(QUEENSWAY_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
