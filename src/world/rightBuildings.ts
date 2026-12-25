@@ -3,6 +3,7 @@ import {lookedOver} from './kerbCorners';
 import {areaOf,insidePolygon,surfaceAt} from './roadGeometry';
 import {canopyPlaces} from './fuelStations';
 import {convexPieces,cutToSide,distanceToOutline,sharedArea} from './polygons';
+import {all,type Steps} from './steps';
 
 /**
  * The map's buildings put right as a place opens, before anything is laid out from them: what the map marks as a church,
@@ -25,16 +26,21 @@ export const loadLandmarks=():Promise<Landmarks|null>=>import('../../content/lan
 /** A building's id in the map: its parts and units have a letter or a number after it. */
 const baseId=(id:string)=>id.split('-',2).join('-');
 
-export function rightBuildings(location:Location,landmarks:Landmarks|null):void{
+export const rightBuildings=(location:Location,landmarks:Landmarks|null):void=>all(rightSteps(location,landmarks));
+export function* rightSteps(location:Location,landmarks:Landmarks|null):Steps{
   layForecourts(location);
+  yield;
   if(!location.buildings.length)return;
   if(landmarks)addCastles(location.buildings,landmarks);
   if(landmarks)nameLandmarks(location.buildings,landmarks);
   lowerHouses(location.buildings);
   lowerSheds(location.buildings);
   lowerSchools(location.buildings);
+  yield;
   thinTowers(location.buildings);
+  yield;
   location.buildings=partOverlaps(location.buildings);
+  yield;
   layMovedForecourts(location);
 }
 

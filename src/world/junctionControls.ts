@@ -2,6 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,nearRoad,roadsNear,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
 import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
+import {all,type Steps} from './steps';
 
 /**
  * Where a side road meets another road (a T-junction or crossroads mouth) and how traffic coming out is
@@ -186,18 +187,20 @@ const known=new WeakMap<Location,{of:readonly unknown[];mouths:readonly Junction
 
 /** Where every side road of a place meets another. (Kept: the paint, the signs, the traffic, the parked cars and the way a set is
  * driven all ask, and it takes a moment to work out.) */
-export function junctionMouths(location:Location):readonly JunctionMouth[]{
+export const junctionMouths=(location:Location):readonly JunctionMouth[]=>all(mouthSteps(location));
+export function* mouthSteps(location:Location):Steps<readonly JunctionMouth[]>{
   const of=[location.roads,location.signals,location.junctions,location.crossings,location.giveWay],was=known.get(location);
   if(was?.of.every((list,i)=>list===of[i]))return was.mouths;
-  const mouths=findMouths(location);
+  const mouths=yield* findMouths(location);
   known.set(location,{of,mouths});
   return mouths;
 }
 
-function findMouths(location:Location):JunctionMouth[]{
+function* findMouths(location:Location):Steps<JunctionMouth[]>{
   const out:JunctionMouth[]=[];
   const rings=roundaboutRings(location),armsOf=armsAt(location),joined=armsAt(location,true);
   for(const piece of location.roads){
+    yield;
     const own=roadLength(piece);
     if(own<.5)continue;
     for(const atEnd of [false,true]){

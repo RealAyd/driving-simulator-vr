@@ -1,14 +1,14 @@
 import type {Location} from '../contracts';
 import {centralReservations} from '../world/dualCarriageway';
 import {choosePassing} from '../world/roadBridges';
-import {closeRoadEnds,openRoadsOut} from '../world/roadEnds';
+import {closeSteps,openRoadsOut} from '../world/roadEnds';
 import {kerbSteps} from '../world/kerbCorners';
 import {all,type Steps} from '../world/steps';
 import {prepareRoundabouts} from '../world/roundabouts';
 import {clearOfSea,type Sea} from '../world/sea';
 import {oneStopLine} from '../world/signalLines';
 import {gatherRound,waysOf} from './gather';
-import {giveWayWhereWaited} from './giveWay';
+import {giveWaySteps} from './giveWay';
 import {kerbClear} from './kerbClear';
 import type {DecisionRoute} from './route';
 
@@ -29,11 +29,11 @@ interface Finish{
  */
 export const finishPlace=(l:Location,how:Finish={}):void=>all(finishSteps(l,how));
 export function* finishSteps(l:Location,{scene,routes=[],sea=null,clear=true,after}:Finish={}):Steps{
-  const step=function*(name:string,change:()=>void):Steps{change();after?.(name);yield};
+  const step=function*(name:string,change:()=>void|Steps):Steps{const more=change();if(more)yield* more;after?.(name);yield};
   // (Which road passes at a bridge: a scene has it in its file.)
   if(!scene)yield* step('bridges',()=>choosePassing(l));
   yield* step('roundabouts',()=>prepareRoundabouts(l));
-  yield* step('give way lines',()=>giveWayWhereWaited(l,routes));
+  yield* step('give way lines',()=>giveWaySteps(l,routes));
   yield* step('dual carriageways',()=>centralReservations(l));
   yield* step('stop lines',()=>oneStopLine(l));
   if(scene){
@@ -43,7 +43,7 @@ export function* finishSteps(l:Location,{scene,routes=[],sea=null,clear=true,aft
   // (A road that just ends is closed off, but where a route of the scene goes on; where a route is driven, the roads off the map
   // stand open. Only hedges, walls and bollards: nothing kept goes by those.)
   yield* kerbSteps(l);
-  yield* step('road ends',()=>{closeRoadEnds(l,waysOf(routes),sea?.land);if(scene)openRoadsOut(l)});
+  yield* step('road ends',function*(){yield* closeSteps(l,waysOf(routes),sea?.land);if(scene)openRoadsOut(l)});
   // (It takes houses that were only made up out of the water, and a kerb's curve keeps clear of houses.)
   if(sea)yield* step('sea',()=>clearOfSea(l,sea));
 }

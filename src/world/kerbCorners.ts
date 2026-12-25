@@ -270,9 +270,10 @@ const square=new WeakSet<Location>(),NONE:Known={count:0,all:[],slivers:[],taper
  * line. Without the kerbs round corners, which take longer than all the looking and would be worked out again for the finished
  * roads. The place has a new list of roads after it: nothing worked out this way is kept.
  */
-export function lookedOver<T>(location:Location,work:()=>T):T{
+export const lookedOver=<T>(location:Location,work:()=>T):T=>all(lookedOverSteps(location,function*(){return work()}));
+export function* lookedOverSteps<T>(location:Location,work:()=>Steps<T>):Steps<T>{
   square.add(location);
-  try{return work()}finally{square.delete(location);location.roads=[...location.roads]}
+  try{return yield* work()}finally{square.delete(location);location.roads=[...location.roads]}
 }
 export const kerbsAsIn=(view:Location,location:Location):void=>{views.set(view.roads,location)};
 /** The place a view is of; a place itself. */
@@ -310,7 +311,8 @@ function* worked(location:Location):Steps<Known>{
   }
   known.set(location.roads,k);
   // Scraps of ground between roads, with the curves in place: road all over.
-  k.slivers=slivers(location.roads,(x,z)=>location.junctions.some(j=>gap(j.position,{x,z})<=j.radius)||roadsNear(location.roads,x,z).some(r=>sampleRoad(r,x,z).distance<=roadHalfWidth(r))||cornerRoad(location,x,z),new Set(roundaboutRings(location).flatMap(g=>[...g.roads])));
+  k.slivers=yield* slivers(location.roads,(x,z)=>location.junctions.some(j=>gap(j.position,{x,z})<=j.radius)||roadsNear(location.roads,x,z).some(r=>sampleRoad(r,x,z).distance<=roadHalfWidth(r))||cornerRoad(location,x,z),new Set(roundaboutRings(location).flatMap(g=>[...g.roads])));
+  yield;
   // (Not where a traffic island's bollard stands.)
   if(k.slivers.length){const {bollards}=layoutRoundabouts(location);k.slivers=k.slivers.filter(s=>!bollards.some(b=>gap(b.at,s.at)<3))}
   for(const {at,ring,road} of k.slivers)whole(ring,at,road,'carriageway');

@@ -29,7 +29,7 @@ import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
 import {preloadPhotos} from '../world/photoTextures';
 import {VehicleLights,findLamps,type LampLayout,stillLamps} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE,BUS_TALL} from '../actors/bus';
-import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
+import {appearance,crowdSteps,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {ownWays} from '../actors/ownWays';
 import {centralReservations} from '../world/dualCarriageway';
@@ -42,7 +42,7 @@ import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions
 import {installNightLight} from '../world/nightLight';
 import type {Lamp} from '../world/streetscape';
 import {junctionMouths,mouthPoint} from '../world/junctionControls';
-import {layoutSignage,type SignPlan} from '../world/signage';
+import {signageSteps,type SignPlan} from '../world/signage';
 import {placeLabel,type PlaceLabel} from '../world/placeLabel';
 import {buildSignage,type BuiltSignage} from '../world/signageMesh';
 import {FOLLOWER_HALF_LENGTH,FOLLOWER_HALF_WIDTH,FollowingVehicle} from '../actors/followingVehicle';
@@ -123,11 +123,12 @@ import {markSheet,type SheetExtras} from '../ui/markSheet';
 import type {SimModule} from '../contracts';
 import {SteeringAssist} from '../vehicle/steeringAssist';
 import {VehicleController,type ControlSource} from '../vehicle/vehicleController';
-import {buildWorld} from '../world/buildWorld';
+import {buildWorld,worldSteps} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
-import {kerbFootprints,layoutTownscape,thinCarParks,type KerbFootprint} from '../world/townscape';
-import {finishPlace} from '../decision/finishPlace';
-import {settleSpawn} from '../world/settleSpawn';
+import {kerbFootprints,thinCarParks,townscapeSteps,type KerbFootprint} from '../world/townscape';
+import {finishSteps} from '../decision/finishPlace';
+import {settleSteps} from '../world/settleSpawn';
+import {STRETCH,all,inStretches,type Steps} from '../world/steps';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
 import {CompositeCollisions,pointToBox,type DynamicFootprint} from '../world/collisions';
@@ -298,8 +299,14 @@ export async function boot():Promise<void>{
     await report(1);
     try{const result=await work(report);await report(100);return result}finally{busyBox.hidden=true}
   };
+  /** Above none while a place is being built: the last picture stays behind the loading screen (drawing half a street takes time from it). */
+  let laying=0;
+  const paced=async<S extends [number,string],T>(steps:Generator<void|S,T,void>,stage?:(...of:S)=>Promise<void>):Promise<T>=>{
+    laying++;
+    try{return await inStretches(steps,stage)}finally{laying--}
+  };
   /** Builds a place with the loading screen's percent going from `from` to `to`. */
-  const loadLocation=async(id:string,rep:Report,from=0,to=100)=>{for(const [p,step] of locationStages(id))await rep(from+(to-from)*p/100,step)};
+  const loadLocation=(id:string,rep:Report,from=0,to=100)=>paced(locationStages(id),(p,step)=>rep(from+(to-from)*p/100,step));
   // ---- Tutorial: the home and driving tours, first time by themselves, and from the Tutorial buttons ----
   const tutorial=new Tutorial();
   /** The driving tour with the drive held still (the clock stops until it is finished). */
@@ -464,13 +471,13 @@ export async function boot():Promise<void>{
   // Streets from map data: a start facing somewhere to go (RoadNetwork.startNear), worked out once per place.
   // Set as the place's own start before its streets are laid out, so parked cars keep clear of where the car is.
   const settled=new WeakSet<typeof place>();
-  const settleStart=(l:typeof place)=>{
+  function* settleStart(l:typeof place):Steps{
     if(settled.has(l))return;
     settled.add(l);
-    settleSpawn(l);
-  };
+    yield* settleSteps(l);
+  }
   const spawnOf=(l:typeof place):Pose=>{
-    settleStart(l);
+    all(settleStart(l));
     return {position:{x:l.spawn.position.x,y:0,z:l.spawn.position.z},heading:degToRad(l.spawn.headingDeg)};
   };
   /** What each place was last opened for (the scenario set driven there, or its map), and what the streets standing were built for:
@@ -478,7 +485,7 @@ export async function boot():Promise<void>{
   const openedFor=new Map<string,unknown>();
   let builtFor:unknown=place.id,builds=0;
   /** Building a place, in stages: [percent done, what comes next] after each (the loading screen shows them). */
-  function* locationStages(id:string):Generator<[number,string]>{
+  function* locationStages(id:string):Generator<void|[number,string],void,void>{
     const wanted=openedFor.get(id)??id;
     // (The same again, as after "Try again": the streets stand.)
     if(place.id===id&&builtFor===wanted){locations.set(id,place);return}
@@ -492,11 +499,11 @@ export async function boot():Promise<void>{
     hideTilesCredit();
     world.dispose();
     place=locations.get(id)!;
-    settleStart(place);
+    yield* settleStart(place);
     terrain=terrainFor(place.id);
     setGround(terrain?(x,z)=>terrain!.heightAt(x,z):null);
     yield [8,'Laying the roads and buildings'];
-    world=buildWorld(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null,terrain?null:seas.get(place.id)??null);
+    world=yield* worldSteps(scene,place,quality,terrain,largeArea(place,terrain)?STREET_RANGE:null,terrain?null:seas.get(place.id)??null);
     if(shadowsOn){shadows=new SunShadows(scene,world.sun,quality);shadows.castOnlyUnder(cockpit.root)}
     placeModels();
     yield* dressStages(40,97);
@@ -554,10 +561,10 @@ export async function boot():Promise<void>{
   /** Shows the signs on buildings whose section is built (shop names never hang where no building is drawn). */
   const showBuildingSigns=()=>{if(signage)for(const [key,m] of signage.sections){const on=!streets||streets.built(key);if(m.isEnabled()!==on)m.setEnabled(on)}};
   /** Dressing the place in stages, reporting percent from `from` to `to`. */
-  function* dressStages(from:number,to:number):Generator<[number,string]>{
+  function* dressStages(from:number,to:number):Generator<void|[number,string],void,void>{
     const at=(k:number)=>from+(to-from)*k;
     yield [at(0),'Planning houses, shops and parked cars'];
-    const layout=layoutStreetscape(place)??layoutTownscape(place);
+    const layout=layoutStreetscape(place)??(yield* townscapeSteps(place));
     const sea=terrain?null:seas.get(place.id)??null;
     if(layout&&sea)layoutClearOfSea(layout,sea);
     // (On a phone, every other car of a car park: left out of the plan itself, so what is not drawn is not in the way either.)
@@ -580,15 +587,17 @@ export async function boot():Promise<void>{
     const edges=edgeStrips(place);
     streets=layout||vans.length>0||edges.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{edges,houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
+    yield;
     if(place.areas.length)scenery.push(layAreas(scene,[...place.areas,...(layout?.ground??[])],world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
+    yield;
     woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
     if(woods)scenery.push(woods);
     yield [at(.55),'Parking cars'];
     scenery.push(bakeParkedCars(scene,world.root,parked,carModels,near?(phone?PHONE_PARKED_RANGE:PARKED_RANGE):null));
-    for(const s of scenery)s.update(start.x,start.z,Infinity);
+    for(const s of scenery)while(s.update(start.x,start.z,performance.now()+STRETCH)>0)yield;
     if(!near)scenery=woods?[woods]:[];
     yield [at(.7),'Signs, bus stops and people'];
-    signPlan=layoutSignage(place,layout);
+    signPlan=yield* signageSteps(place,layout);
     // (A kit pub or restaurant has its own name on it: the drawn signs of the building it stands in for are left out.)
     const kitBuildings=streets?.kitBuildings;
     if(kitBuildings?.size)signPlan={...signPlan,panels:signPlan.panels.filter(p=>!kitBuildings.has(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??''))};
@@ -596,20 +605,24 @@ export async function boot():Promise<void>{
     const modelShelters=!!streetModels?.has('shelter');
     // Signs on a building are drawn with its section of the street (only while that is built: large areas).
     const sectionOfBuilding=new Map((layout?.town?.buildings??[]).map(t=>[t.id,sectionKey(t.ring[0]!.x,t.ring[0]!.z)]));
+    yield;
     signage=buildSignage(scene,modelShelters?{...signPlan,shelters:[]}:signPlan,world.root,
       p=>near?sectionOfBuilding.get(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??'')??null:null);
+    yield;
     tall=tallThings(place,layout,signPlan);
     showBuildingSigns();
     if(modelShelters)streetModels!.placeShelters(world.root,signPlan.shelters);
     streetModels?.replaceBeacons(world.root,place);
     // Background people on the pavements (scenery: no colliders, never in the road, never assessed).
-    crowd=layoutCrowd(place,layout,signPlan);
+    crowd=yield* crowdSteps(place,layout,signPlan);
     people=new PeopleRenderer(scene,world.root);
     people.animated=animatedPeople;
     for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
       visible:()=>!leftOut.has(personId(p.id))&&(p.kind!=='stander'||(boarding?.visible(p.id)??true))});
+    yield;
     const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(sea?seaColliders(sea):[])];
     staticObstacles=new StaticObstacles(colliders);
+    yield;
     furniture=streetFurniture(place,colliders);
     sceneryStats={houses:(layout?.houses.length??0)+(layout?.town?.buildings.length??0),parkedCars:parked.length,colliders:colliders.length};
     yield [at(.88),'Laying it on the ground'];
@@ -2927,7 +2940,7 @@ export async function boot():Promise<void>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         const routes=onScene?await onScene:[];
-        finishPlace(l,{scene:request.scene,routes,sea:b.sea});
+        await paced(finishSteps(l,{scene:request.scene,routes,sea:b.sea}));
         if(b.sea)seas.set(l.id,b.sea);else seas.delete(l.id);
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
@@ -3793,6 +3806,7 @@ export async function boot():Promise<void>{
   let frameMs=16.7,drawnFps=60,lastDrawn=0;
   const fps=()=>frameCap&&!viewer.active&&!xr.active?drawnFps:engine.getFps();
   engine.runRenderLoop(()=>{
+    if(laying)return;
     const now=performance.now();
     // (A few milliseconds' grace: the display's own ticks are not exact.)
     if(frameCap&&!frameCost&&!viewer.active&&!xr.active&&now-lastDrawn<1000/frameCap-4)return;
