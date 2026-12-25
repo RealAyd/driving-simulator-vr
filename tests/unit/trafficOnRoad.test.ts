@@ -107,4 +107,15 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     }
     expect(placed).toBeGreaterThan(500);
   },60_000);
+
+  // Before: a car turned off into the 4 m of Ingles Mews on the map and parked there, its back across Christchurch Road, with
+  // the learner behind it for the rest of the drive.
+  it('no car turns off into a dead end too short to stand in (Folkestone, Ingles Mews)',async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync('public/centres/folkestone.json.gz')).toString()).location);
+    const traffic=new Traffic(loc,{count:0,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {legOf(road:object,dir:1|-1):{exit?:{road:{id:string}}}};
+    const road=loc.roads.find(r=>r.id==='christchurch-road-42867609')!,into=new Set<string>();
+    for(const dir of [1,-1] as const)for(let i=0;i<200;i++){const exit=traffic.legOf(road,dir).exit;if(exit)into.add(exit.road.id)}
+    expect([...into]).not.toContain('ingles-mews-763447279');
+  },60_000);
 });
