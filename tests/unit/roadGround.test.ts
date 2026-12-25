@@ -1,7 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,triangleFinder,zigzagMarks} from '../../src/world/junctionControls';
+import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,zigzagMarks} from '../../src/world/junctionControls';
+import {RoadPaint,onStroke,overlaps,type PaintKind} from '../../src/world/roadPaint';
 import {kerbCorners} from '../../src/world/kerbCorners';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
 import {insidePolygon,onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
@@ -228,10 +229,9 @@ describe('markings at junctions',()=>{
     expect(met.length/mouths.length).toBeGreaterThan(.9);
   });
   it('a middle line is kept out of the triangles (Swindon, Sparcells)',async()=>{
-    const l=await place('swindon-route-2'),mouths=junctionMouths(l),through=triangleFinder(l,mouths);
-    const [apex,a,b]=mouths.flatMap(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0?mouthTriangles(l,m):[])[0]!,base={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
-    expect(through(apex,base)).toBe(true);
-    expect(through({x:apex.x+(apex.x-base.x),z:apex.z+(apex.z-base.z)},{x:apex.x+2*(apex.x-base.x),z:apex.z+2*(apex.z-base.z)})).toBe(false);
+    const l=await place('swindon-route-2'),paint=new RoadPaint(l),triangles=paint.markings.filter(m=>m.kind==='triangle'),lines=l.roads.map(r=>paint.laneLines(r));
+    expect(triangles.length).toBeGreaterThan(20);
+    expect(overlaps([...triangles,...lines])).toEqual([]);
   });
   it('a give way triangle is not painted over a zebra just before the line (Hendon 2, the Grahame Park Way roundabout)',async()=>{
     const l=await place('hendon-london-route-2'),mouths=junctionMouths(l).filter(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0);let near=0;

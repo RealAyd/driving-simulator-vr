@@ -220,6 +220,7 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         if(through){[main,main2]=through;mainHalf=roadHalfWidth(main)}
       }
       if(!main)continue;
+      if(!mapped&&(runByLights(location,piece,atEnd,own,main,main2)||main2&&offRing(piece,atEnd,rings,armsOf)))continue;
       if(own<12&&!whole)continue;
       let back=mainHalf+.5,skew=0;
       if(ring&&ring.roads.has(main)){
@@ -250,7 +251,36 @@ export function junctionMouths(location:Location):JunctionMouth[]{
         ...(main2?{main2}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{}),span});
     }
   }
-  return out;
+  return oneGivesWay(out,armsOf);
+}
+
+/** The lights this road was let on by run the road it comes to as well (metres back from its end): they say who goes. */
+const LIT=45;
+const runByLights=(location:Location,piece:Road,atEnd:boolean,own:number,main:Road,main2?:Road)=>location.signals.some(g=>g.kind==='junction'
+  &&g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)&&(atEnd?own-s.along:s.along)<LIT)&&g.stops.some(s=>s.roadId===main.id||s.roadId===main2?.id));
+/** A roundabout's way out where it comes together again with the way in, beyond the island between them: its traffic goes on. */
+const offRing=(piece:Road,atEnd:boolean,rings:readonly {roads:ReadonlySet<Road>}[],armsOf:(road:Road,atEnd:boolean)=>Arm[])=>piece.oneway
+  &&rings.some(g=>{
+    const on=(road:Road,end:boolean)=>armsOf(road,end).some(a=>g.roads.has(a.road));
+    return !g.roads.has(piece)&&on(piece,false)&&armsOf(piece,atEnd).some(a=>a.road!==piece&&a.road.oneway&&!a.atEnd&&!g.roads.has(a.road)&&on(a.road,true));
+  });
+
+/** Where roads meet in a Y, each could be taken for the side road of the other two, and each had a line for the other's traffic.
+ * One gives way: the one with a sign, or whose main road is most plainly one (the same name on both sides, then the wider, then
+ * the straighter). */
+function oneGivesWay(mouths:JunctionMouth[],armsOf:(road:Road,atEnd:boolean)=>Arm[]):JunctionMouth[]{
+  const end=(m:JunctionMouth)=>m.atEnd?m.road.centreline.at(-1)!:m.road.centreline[0]!,split=mouths.filter(m=>m.main2&&m.edge?.length!==0);
+  const plain=(m:JunctionMouth)=>{
+    const arms=armsOf(m.road,m.atEnd),out=(r:Road)=>arms.find(a=>a.road===r)?.out??0;
+    return [+m.signed,+(!!m.main.name&&m.main.name===m.main2!.name),Math.min(roadHalfWidth(m.main),roadHalfWidth(m.main2!))-roadHalfWidth(m.road),apart(out(m.main),out(m.main2!))];
+  };
+  const gone=new Set<JunctionMouth>();
+  const ranked=split.map(m=>({m,p:plain(m)})).sort((a,b)=>{const i=a.p.findIndex((v,k)=>Math.abs(v-b.p[k]!)>.02);return i<0?0:b.p[i]!-a.p[i]!});
+  ranked.forEach(({m},i)=>{
+    if(gone.has(m))return;
+    for(const {m:o} of ranked.slice(i+1))if((o.road===m.main||o.road===m.main2)&&(m.road===o.main||m.road===o.main2)&&Math.hypot(end(o).x-end(m).x,end(o).z-end(m).z)<.5)gone.add(o);
+  });
+  return mouths.filter(m=>!gone.has(m));
 }
 
 /**
@@ -323,31 +353,25 @@ export function mouthTriangles(location:Location,m:JunctionMouth):Array<[Vec2&{d
   return mouthLanes(m).flatMap(lane=>{
     const back=mouthLineBack(m,lane),tip=m.lineAlong-m.dir*(9.75+back),apex=mouthPoint(m,9.75+back,lane);
     const from=m.lineAlong-m.dir*(6+back);
-    if(tip<-2||tip>long+2||location.crossings.some(c=>c.roadId===m.road.id&&[tip,from].some(at=>Math.abs(at-c.along)<c.width/2+c.giveWayOffset+.5)||c.roadId===m.road.id&&(tip-c.along)*(from-c.along)<0)||location.roads.some(o=>{
-      if(o===m.road||!nearRoad(o,apex.x,apex.z,roadHalfWidth(o)))return false;
-      const s=sampleRoad(o,apex.x,apex.z);
-      return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*apex.dir.x+s.direction.z*apex.dir.z)<ALONGSIDE;
+    if(tip<-2||tip>long+2||location.crossings.some(c=>c.roadId===m.road.id&&[tip,from].some(at=>Math.abs(at-c.along)<c.width/2+c.giveWayOffset+.5)||c.roadId===m.road.id&&(tip-c.along)*(from-c.along)<0)||[9.75,8,6].some(b=>{
+      const p=mouthPoint(m,b+back,lane);
+      return location.roads.some(o=>{
+        if(o===m.road||o.level!==m.road.level||!nearRoad(o,p.x,p.z,roadHalfWidth(o)))return false;
+        const s=sampleRoad(o,p.x,p.z);
+        return s.distance<roadHalfWidth(o)&&Math.abs(s.direction.x*p.dir.x+s.direction.z*p.dir.z)<ALONGSIDE;
+      });
     }))return [];
     return [[apex,mouthPoint(m,6+back,lane-.7),mouthPoint(m,6+back,lane+.7)] as [Vec2&{dir:Vec2},Vec2,Vec2]];
   });
 }
 
-/** Tells whether a line from `a` to `b` would be painted through a give way triangle, or as good as touching one. */
-export function triangleFinder(location:Location,mouths:readonly JunctionMouth[]):(a:Vec2,b:Vec2)=>boolean{
-  const cell=(x:number,z:number)=>Math.floor(x/10)*65537+Math.floor(z/10),cells=new Map<number,Vec2[][]>();
-  for(const m of mouths)if(m.kind==='give-way'&&!m.short&&m.edge?.length!==0)for(const t of mouthTriangles(location,m)){
-    const c={x:(t[0].x+t[1].x+t[2].x)/3,z:(t[0].z+t[1].z+t[2].z)/3},big=t.map(p=>({x:c.x+(p.x-c.x)*1.25,z:c.z+(p.z-c.z)*1.25}));
-    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const k=cell(c.x+i*10,c.z+j*10),list=cells.get(k);if(list)list.push(big);else cells.set(k,[big])}
-  }
-  return (a,b)=>(cells.get(cell((a.x+b.x)/2,(a.z+b.z)/2))??[]).some(t=>[0,.25,.5,.75,1].some(k=>insidePolygon({x:a.x+(b.x-a.x)*k,z:a.z+(b.z-a.z)*k},t)));
-}
-
 /** A zebra's zigzags end this far before a give way or stop line (metres). */
 const ZIGZAG_CLEAR=1;
 /** The zigzags on one side of a zebra (`side`: +1 on along its road), from just beyond its give way line: along both
- * kerbs and the centre line, round the road's bends. */
-export function zigzagMarks(location:Location,crossing:Location['crossings'][number],side:number,mouths:readonly JunctionMouth[]):Array<{name:string;a:Vec2;b:Vec2}>{
-  const road=location.roads.find(r=>r.id===crossing.roadId)!,half=roadHalfWidth(road),out:Array<{name:string;a:Vec2;b:Vec2}>=[];
+ * kerbs and the middle (a one-way road's lane lines: none where it has one lane), round the road's bends. */
+export function zigzagMarks(location:Location,crossing:Location['crossings'][number],side:number,mouths:readonly JunctionMouth[]):Array<{mark:number;a:Vec2;b:Vec2}>{
+  const road=location.roads.find(r=>r.id===crossing.roadId)!,half=roadHalfWidth(road),out:Array<{mark:number;a:Vec2;b:Vec2}>=[];
+  const middles=road.oneway?Array.from({length:road.lanes.count-1},(_,k)=>-half+(k+1)*road.lanes.width):[0];
   // (None in the middle where a roundabout's splitter island is painted.)
   const splitters=layoutRoundabouts(location).splitters.filter(p=>p.road===road);
   const split=(along:number)=>splitters.some(p=>along>Math.min(p.noseAlong,p.tailAlong)-1&&along<Math.max(p.noseAlong,p.tailAlong)+1);
@@ -356,11 +380,12 @@ export function zigzagMarks(location:Location,crossing:Location['crossings'][num
     const a0=side*(crossing.width/2+crossing.giveWayOffset+.3+m*2),a1=a0+side*2;
     // (Ended before the line where this road gives way.)
     if(mouths.some(o=>o.road===road&&Math.max(a0*o.dir,a1*o.dir)>(o.lineAlong-crossing.along)*o.dir-Math.max(0,...o.edge??[])-ZIGZAG_CLEAR))break;
-    for(const line of [-half+.25,0,half-.25]){
-      if(line===0&&split(crossing.along+(a0+a1)/2))continue;
-      const w=line===0?.15:.25,a=point(a0,line+(m%2?w:-w)),b=point(a1,line+(m%2?-w:w));
+    for(const line of [-half+.25,...middles,half-.25]){
+      const middle=middles.includes(line);
+      if(middle&&split(crossing.along+(a0+a1)/2))continue;
+      const w=middle?.15:.25,a=point(a0,line+(m%2?w:-w)),b=point(a1,line+(m%2?-w:w));
       // Interrupted where a side road meets the kerb.
-      if(!onOtherCarriageway(location,(a.x+b.x)/2,(a.z+b.z)/2,road.id,.3))out.push({name:`${m}-${line.toFixed(1)}`,a,b});
+      if(!onOtherCarriageway(location,(a.x+b.x)/2,(a.z+b.z)/2,road.id,.3))out.push({mark:m,a,b});
     }
   }
   return out;
