@@ -11,7 +11,7 @@ import {auditDrive,auditStart} from '../stress/freeDriveAudit';
 const faults=async(centre:string,seconds=90)=>{const fd=await openFreeDrive(centre);return {start:auditStart(fd),drive:auditDrive(fd,1,seconds)}};
 
 describe('a free drive begins where a car could stand',()=>{
-  for(const [centre,was] of [['Salisbury','in a side road\'s mouth'],['Fort William','on a roundabout'],['Cardigan','half on the pavement'],['Northallerton','on a crossing']] as const)
+  for(const [centre,was] of [['Salisbury','in a side road\'s mouth'],['Fort William','on a roundabout'],['Cardigan','half on the pavement'],['Northallerton','on a crossing'],['Crawley','in the middle lane of three'],['Herne Bay','on the line between two lanes']] as const)
     it(`${centre} (it began ${was})`,async()=>{expect(auditStart(await openFreeDrive(centre))).toEqual([])},60_000);
   it('Goodmayes stays where it was: it was clear',async()=>{
     const {start}=await openFreeDrive('Goodmayes (London)');
