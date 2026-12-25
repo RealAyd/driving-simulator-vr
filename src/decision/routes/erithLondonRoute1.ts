@@ -45,7 +45,7 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Erith: Picardy Manorway and Crabtree Manorway North: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:45.8,z:178.4,headingDeg:191},
   through:pts([[0,400],[-85,745],[-200,720],[-600,630],[-200,720],[-48,592],[0,400],[39,205],[46,145]]),
-  shifts:[{from:p(-93.7,755.4),to:p(-88.5,753.3),left:-1.8},{from:p(-117.2,750.7),to:p(-105.8,754.6),left:0.8},{from:p(20.7,287.0),to:p(26.3,262.7),left:1.3},
+  shifts:[{from:p(-93.7,755.4),to:p(-88.5,753.3),left:-1.8},{from:p(-117.2,750.7),to:p(-105.8,754.6),left:0.8},{from:p(20.7,287.0),to:p(26.3,262.7),left:1.7},
     // (Going ahead at the Norman Road lights: the left lane.)
     {from:p(-500.1,623.0),to:p(-584.2,619.4),left:3.5}],
   actors:[
