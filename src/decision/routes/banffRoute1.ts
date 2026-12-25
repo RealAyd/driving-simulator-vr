@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-17.1,60.9)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(-8.1,105.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-17.1,60.9)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(-11.5,105.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Castle Street, the crossing just ahead.'}},
-  'bellevue-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-115.0,528.2)},when:{actor:'bellevue-mini-car',at:p(-142.7,526.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bellevue-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-115.0,528.2)},when:{actor:'bellevue-mini-car',at:p(-138.9,527.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'whinhill-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-689.2,310.9)},when:{actor:'whinhill-right-car',at:p(-668.9,285.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Bellevue Road, at the edge of Whinhill Road.'}},
@@ -134,7 +134,7 @@ export const BANFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-124,z:536,radius:16},{x:-104,z:514,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-98.0,506.0)},frame:{yaw:0,pitch:22},state:'On Sandyhill Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-115.0,528.2)},when:{actor:'bellevue-mini-car',at:p(-142.7,526.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-115.0,528.2)},when:{actor:'bellevue-mini-car',at:p(-138.9,527.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-115.0,528.2)},when:{actor:'bellevue-mini-car',at:p(-130.0,548.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -194,7 +194,7 @@ export const BANFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-406.0,453.6),
       quiet:[{x:-371,z:465,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-322.8,478.6)},when:{actor:'bellevue-pedestrian',at:p(-371.2,466.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-322.8,478.6)},when:{actor:'bellevue-pedestrian',at:p(-370.7,464.5)},frame:{yaw:0,pitch:28},
           state:'On Bellevue Road.'},
         held:{pause:{kind:'stop',at:p(-355.3,469.0)},when:{actor:'bellevue-pedestrian',at:p(-369.3,459.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -373,8 +373,8 @@ export const BANFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-535,z:-151,radius:18},{x:-505,z:-139,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-536.6,-133.3)},frame:{yaw:0,pitch:22},state:'On Duncan Street, Boyndie Street West ahead.'},
-        line:{pause:{kind:'stop',at:p(-535.4,-151.2)},when:{actor:'duncan-right-car',at:p(-504.9,-138.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-535.4,-151.2)},when:{actor:'duncan-right-car',at:p(-550.1,-169.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-535.4,-151.2)},when:{actor:'duncan-right-car',at:p(-504.9,-138.8)},frame:{yaw:-60,pitch:26},state:'At the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-535.4,-151.2)},when:{actor:'duncan-right-car',at:p(-550.1,-169.5)},frame:{yaw:-10,pitch:26},state:'Still at the stop line.'}
       },
       stages:[
         {
