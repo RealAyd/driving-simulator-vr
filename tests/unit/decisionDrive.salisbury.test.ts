@@ -1,3 +1,4 @@
+import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
@@ -43,8 +44,7 @@ describe('Salisbury decision routes as authored',()=>{
       // first stage counts at the last.)
       const history=new Map<string,readonly string[]>();
       for(const st of c.stages){for(const seq of st.accepted)expect(assessStage(c,st.id,seq,history).faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);history.set(st.id,st.accepted[0]!)}
-      const worst=c.stages.flatMap(st=>assessStage(c,st.id,st.buttons).faults.map(f=>f.level));
-      expect(worst.some(l=>l==='serious'||l==='dangerous')).toBe(true);
+      expect(everyButtonPasses(c)).toBe(false);
     });
     it(`${route.id} ${c.id}: every button is known, and the scene is set up for each stage`,()=>{
       for(const st of c.stages){

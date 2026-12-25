@@ -40,6 +40,8 @@ for(const r of atRed()){
     const kerb=walk.findIndex(q=>surfaceAt(place,q.x,q.z)?.kind==='carriageway');
     if(kerb<0||cross.k-kerb<WALKED){skip('too short a way in the road before they are in front of the car');continue}
     if(turned&&near++%2){skip('stays at red: every second one from the near side');continue}
+    // (Told of a turn or an exit to come, the car may signal for it already, and the question says it goes straight on.)
+    if(!/follow the road ahead/i.test(c.still??c.instruction)){skip('told of a turn just after it');continue}
     const a=walk[cross.k-1],b=walk[cross.k],m={x:b.x+(a.x-b.x)*SHORT,z:b.z+(a.z-b.z)*SHORT};
     out.push([id,Math.round(m.x*10)/10,Math.round(m.z*10)/10,turned]);
   }

@@ -9,7 +9,7 @@ const find=(id:string)=>{const [r,c]=id.split('/');return ALL_ROUTES.find(x=>x.i
 const levels=(c:ChallengeLogic,st:string,seq:string[],before?:Map<string,readonly string[]>)=>assessStage(c,st,seq,before).faults.map(f=>[f.ruleId,f.level]);
 
 describe('how much each slip counts',()=>{
-  const red=find('brentwood-1/station-crossing'),first=red.stages[0]!.id;
+  const red=find('sheffield-middlewood-road-1/middlewood-crossing'),first=red.stages[0]!.id;
   it('at a red light: the brake before the mirror is a reminder, no mirror at all a minor',()=>{
     expect(levels(red,first,['slow-down','mirror-interior','give-way'])).toEqual([['mirror-before-slowing','feedback']]);
     for(const seq of [['give-way'],['slow-down','give-way']])expect(counted(assessStage(red,first,seq).faults,[]).map(f=>f.level),seq.join()).toEqual(['minor']);

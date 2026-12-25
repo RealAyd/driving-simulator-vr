@@ -1,4 +1,5 @@
 import {challengesFor} from '../../tools/centres/challengeCount.mjs';
+import {everyButtonPasses} from './everyButton';
 import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
@@ -34,7 +35,6 @@ const asDriven=(r:DecisionRoute)=>{
   return v;
 };
 
-const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 type Run=Awaited<ReturnType<typeof drive>>;
 const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
 
@@ -63,7 +63,7 @@ const NOTHING_TO_SKIP=new Set(['oxford-cowley-1','middlesbrough-1']);
           history.set(st.id,st.accepted[0]!);
         }
         // Pressing every button never passes.
-        expect(c.stages.flatMap(st=>levels(assessStage(c,st.id,st.buttons))).some(l=>l==='serious'||l==='dangerous'),c.id).toBe(true);
+        expect(everyButtonPasses(c),c.id).toBe(false);
       }
     });
     it(`${route.id}: plans a way through the route on the scene's roads, clear of the cars parked at the kerbs`,async()=>{

@@ -3,6 +3,7 @@ import {assessStage,summarise,type ChallengeLogic} from '../../src/decision/asse
 import {BRENTWOOD_ROUTE_1} from '../../src/decision/routes/brentwoodRoute1';
 import {BRENTWOOD_ROUTE_2} from '../../src/decision/routes/brentwoodRoute2';
 import {ALL_ROUTES,DECISION_ROUTES} from '../../src/decision/routes';
+import {everyButtonPasses} from './everyButton';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 
 const challenge=(route:typeof BRENTWOOD_ROUTE_1,id:string)=>route.challenges.find(c=>c.id===id)!;
@@ -14,7 +15,7 @@ const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 
 describe('decision challenges as authored',()=>{
   it('a red light at a crossing: interior mirror, then Stop; on green: the interior mirror, then go (no look asked)',()=>{
-    const c=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!.challenges.find(x=>x.id==='station-crossing')!;
+    const c=DECISION_ROUTES.find(r=>r.id==='sheffield-middlewood-road-1')!.challenges.find(x=>x.id==='middlewood-crossing')!;
     const [red,green]=c.stages;
     expect(red!.accepted[0]).toEqual(['mirror-interior','give-way']);
     expect(red!.labels?.['give-way']).toBe('Stop');
@@ -117,12 +118,7 @@ describe('decision challenges as authored',()=>{
       }
     });
     it(`${route.id} ${c.id}: pressing every button does not pass`,()=>{
-      // Each stage: every button in the order shown, and the checks and signals the other way round (the first decision is the one
-      // taken). One order may put a wrong signal right, a minor: not both.
-      const decides=(st:typeof c.stages[number],b:string)=>b===st.go||b===st.wait;
-      const passed=(back:boolean)=>summarise([c.id],c.stages.map(st=>({challengeId:c.id,verdict:assessStage(c,st.id,
-        back?[...st.buttons.filter(b=>!decides(st,b)).reverse(),...st.buttons.filter(b=>decides(st,b))]:st.buttons)}))).passed;
-      expect(passed(false)&&passed(true)).toBe(false);
+      expect(everyButtonPasses(c)).toBe(false);
     });
     it(`${route.id} ${c.id}: every button is one the rules, neutral list or answers know`,()=>{
       for(const st of c.stages)for(const b of st.buttons){
