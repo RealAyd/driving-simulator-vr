@@ -1,9 +1,10 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location,type Road,type Vec2} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
-import {junctionMouths,mouthLanes,mouthLine,mouthTriangles,zigzagMarks} from '../../src/world/junctionControls';
+import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,triangleFinder,zigzagMarks} from '../../src/world/junctionControls';
+import {kerbCorners} from '../../src/world/kerbCorners';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
-import {insidePolygon,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {insidePolygon,onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
 import {prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
 
@@ -74,6 +75,33 @@ describe('the ground where roads meet',()=>{
     expect(w.tongue,'pavement on the road').toBeLessThan(.3);
   });
 
+  // A dozen places: streets of homes and shops, roundabouts, mini-roundabouts, a dual carriageway.
+  it.each(['airdrie','birmingham-kingstanding','basildon','lanark','taunton','slough-london','oban','elgin','malton','blackpool','crawley','cardigan'])('round every corner what is drawn is what the car drives on: %s',async town=>{
+    const l=await place(`${town}-route-1`),is=laid(l),corners=kerbCorners(l),every=Math.max(1,Math.floor(corners.length/40));
+    let points=0,apart=0;
+    corners.forEach((c,i)=>{
+      if(i%every)return;
+      expect(c.radius).toBeLessThan(6.01);
+      for(const p of c.arc)for(const d of [-1.2,-.4,-.12,.12,.4,1.2]){
+        const r=c.radius+d,x=c.centre.x+(p.x-c.centre.x)*r/c.radius,z=c.centre.z+(p.z-c.centre.z)*r/c.radius;
+        if(r<=0)continue;
+        points++;
+        if((is('tarmac',x,z)?'carriageway':is('pavement',x,z)?'pavement':undefined)!==surfaceAt(l,x,z)?.kind)apart++;
+      }
+    });
+    expect(points).toBeGreaterThan(1000);
+    // (A few lie on an edge itself, or where three roads crowd together.)
+    expect(apart/points).toBeLessThan(.02);
+  });
+  it('curves are the size real ones are, and leave a metre of pavement (Birmingham)',async()=>{
+    const l=await place('birmingham-kingstanding-route-1'),sizes=kerbCorners(l).map(c=>c.radius).sort((a,b)=>a-b);
+    expect(sizes[sizes.length>>1]).toBeCloseTo(4.5,1);
+    for(const c of kerbCorners(l)){
+      const p=c.arc[c.arc.length>>1]!,k=Math.min(.9,.9/c.radius);
+      expect(surfaceAt(l,p.x+(c.centre.x-p.x)*k,p.z+(c.centre.z-p.z)*k)?.kind).toBe('pavement');
+    }
+  });
+
   it('goes round a corner in a curve, on both roads\' kerbs',async()=>{
     const l=await place('airdrie-route-1'),ground=new RoadGround(l),is=laid(l),at={x:435.6,z:-7.3};
     const kerbs=l.roads.flatMap(r=>ground.of(r).kerbs).filter(k=>Math.hypot(k.a.x-at.x,k.a.z-at.z)<12);
@@ -93,6 +121,13 @@ describe('a roundabout\'s island',()=>{
       expect(d,i.id).toBeGreaterThan(i.half-.25);
     }
   });
+  it('its keep-left bollards stand on the island, none on the road (Cardiff Llanishen 3, High Wycombe, Enfield 2)',async()=>{
+    for(const scene of ['cardiff-llanishen-route-3','high-wycombe-route-1','enfield-innova-route-2']){
+      const l=await place(scene),noses=layoutRoundabouts(l).bollards.filter(b=>b.id.startsWith('nose-'));
+      expect(noses.length,scene).toBeGreaterThan(0);
+      expect(noses.filter(b=>onOtherCarriageway(l,b.at.x,b.at.z,'',.3)).map(b=>b.id),scene).toEqual([]);
+    }
+  },30_000);
 });
 
 describe('small roundabouts, and roads through big ones',()=>{
@@ -124,7 +159,7 @@ describe('small roundabouts, and roads through big ones',()=>{
       const {patches,kerbs}=ground.round(j);
       for(let k=0;k<72;k++){
         const a=k*Math.PI/36+.01,p={x:j.position.x+Math.cos(a)*(j.radius+.6),z:j.position.z+Math.sin(a)*(j.radius+.6)},road=Math.min(...l.roads.map(r=>sampleRoad(r,p.x,p.z).distance-roadHalfWidth(r)));
-        if(Math.abs(road)>.1)expect(patches.some(q=>insidePolygon(p,q.ring)),`${j.id} ${k}`).toBe(road>0);
+        if(Math.abs(road)>.1)expect(patches.some(q=>insidePolygon(p,q.ring)),`${j.id} ${k}`).toBe(surfaceAt(l,p.x,p.z)?.kind==='pavement'&&road>0);
       }
       for(const k of kerbs)expect(Math.hypot((k.a.x+k.b.x)/2-j.position.x,(k.a.z+k.b.z)/2-j.position.z)).toBeLessThan(j.radius+.01);
     }
@@ -167,6 +202,24 @@ describe('markings at junctions',()=>{
       const line=roadHalfWidth(m.road)-k*m.road.lanes.width;
       for(const lane of mouthLanes(m))expect(Math.abs(lane-line)).toBeGreaterThan(.75);
     }
+  });
+  it('a side road has its line where its last few metres are a piece of their own (Oban, Glenshellach Road), and where only its width says it is the side road (Worksop, Sandy Lane)',async()=>{
+    const oban=junctionMouths(await place('oban-route-1')).find(m=>m.id==='mouth-lochavulin-road-1089749551-end')!;
+    expect(oban.road.id).toBe('lochavulin-road-104496353');expect(oban.main.id).toBe('glenshellach-road-565567704');
+    for(const [a,b] of mouthLine(oban,.1,.6,.3)){expect(on(a,oban.main)).toBe(false);expect(on(b,oban.main)).toBe(false)}
+    expect(junctionMouths(await place('worksop-route-1')).map(m=>m.id)).toContain('mouth-sandy-lane-28507735-start');
+  });
+  it('the line goes on to the kerb round the corner\'s curve',async()=>{
+    const l=await place('birmingham-kingstanding-route-1'),mouths=junctionMouths(l).filter(m=>m.edge?.length!==0);
+    const met=mouths.filter(m=>{const p=mouthLinePoint(m,0,m.span[1]+.35);return surfaceAt(l,p.x,p.z)?.kind!=='carriageway'});
+    expect(mouths.filter(m=>m.span[1]>roadHalfWidth(m.road)+1).length).toBeGreaterThan(mouths.length/3);
+    expect(met.length/mouths.length).toBeGreaterThan(.9);
+  });
+  it('a middle line is kept out of the triangles (Swindon, Sparcells)',async()=>{
+    const l=await place('swindon-route-2'),mouths=junctionMouths(l),through=triangleFinder(l,mouths);
+    const [apex,a,b]=mouths.flatMap(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0?mouthTriangles(l,m):[])[0]!,base={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
+    expect(through(apex,base)).toBe(true);
+    expect(through({x:apex.x+(apex.x-base.x),z:apex.z+(apex.z-base.z)},{x:apex.x+2*(apex.x-base.x),z:apex.z+2*(apex.z-base.z)})).toBe(false);
   });
   it('no triangle is painted out on the road a short side road starts from (Malton, Peasey Hills Road)',async()=>{
     const l=await place('malton-route-1'),mouths=junctionMouths(l),triangles=mouths.flatMap(m=>m.short?[]:mouthTriangles(l,m).map(t=>({m,t})));

@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Lomeshaye Road. They are red.'}},
   'lomeshaye-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-526.7,24.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Lomeshaye Road. They are red.'}},
-  'railway-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-98.5,-183.2)},when:{actor:'railway-right-car',at:p(-51.0,-198.3)},frame:{yaw:-10,pitch:40,shift:-4},
+  'railway-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-90.8,-185.4)},when:{actor:'railway-right-car',at:p(-51.0,-198.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Railway Street.'}}
 };
 
@@ -47,7 +47,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Nelson: Netherfield Road and Manchester Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:154.7,z:-47.4,headingDeg:148},
   through:pts([[145,12],[80,-40],[-90,-35],[-245,110],[-400,97],[-560,125],[-690,100],[-715,-15],[-570,-10],[-470,10],[-440,-45],[-120,-175],[-50,-125],[10,-88],[80,-40],[145,12],[152,-42]]),
-  shifts:[{from:p(-21.8,-77.5),to:p(-12.6,-75.3),left:.25},{from:p(65.7,-63.5),to:p(79.5,-42.6),left:.5}],
+  shifts:[{from:p(-21.8,-77.5),to:p(-12.6,-75.3),left:.25},{from:p(83.8,-33.5),to:p(96.4,-13.2),left:0.5}],
   actors:[
     {id:'netherfield-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(NETHERFIELD_LEFT_CAR)},
     {id:'lomeshaye-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(LOMESHAYE_MINI_CAR)},
@@ -126,7 +126,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, turn right',
       where:'Hibson Road at the Lomeshaye Road mini-roundabout, right on to Lomeshaye Road',
       instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(-237.9,100.9),
+      instructAt:p(-223.1,67.4),
       starts:[{actor:'lomeshaye-mini-car',at:p(-237.9,100.9),delay:0}],
       endAt:p(-318.6,164.8),
       quiet:[{x:-303,z:183,radius:16},{x:-273,z:166,radius:14}],
@@ -188,7 +188,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Lomeshaye Road, left at the lights on to Manchester Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(-445.1,68.3),
+      instructAt:p(-415.1,86.7),
       starts:[],
       lights:p(-493.9,58.1),
       endAt:p(-523.1,84.4),
@@ -361,9 +361,9 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-99,z:-183,radius:14},{x:-51,z:-198,radius:22},{x:-153,z:-167,radius:16},{x:-72,z:-168,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-121.6,-176.5)},frame:{yaw:0,pitch:20},state:'On Broadway.'},
-        centre:{pause:{kind:'stop',at:p(-98.5,-183.2)},when:{actor:'railway-right-car',at:p(-51.0,-198.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-90.8,-185.4)},when:{actor:'railway-right-car',at:p(-51.0,-198.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Railway Street.'},
-        clear:{pause:{kind:'stop',at:p(-98.5,-183.2)},when:{actor:'railway-right-car',at:p(-117.7,-173.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-90.8,-185.4)},when:{actor:'railway-right-car',at:p(-105.2,-177.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -417,14 +417,14 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Brunswick Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(55.0,-77.9),
-      starts:[{actor:'cyclist',at:p(55.0,-77.9),delay:0}],
-      endAt:p(79.5,-42.6),
+      instructAt:p(64.6,-65.0),
+      starts:[{actor:'cyclist',at:p(64.6,-65.0),delay:0}],
+      endAt:p(95.9,-14.0),
       selfCancel:false,
-      quiet:[{x:80,z:-43,radius:36}],
+      quiet:[{x:96,z:-14,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(65.7,-63.5)},frame:{yaw:-15,pitch:28},state:'On Brunswick Street.'},
-        stopped:{pause:{kind:'stop',at:p(79.5,-42.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(82.9,-35.3)},frame:{yaw:-15,pitch:28},state:'On Brunswick Street.'},
+        stopped:{pause:{kind:'stop',at:p(95.9,-14.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -473,15 +473,15 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Brunswick Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(79.5,-42.6),
-      starts:[{actor:'cyclist',at:p(55.0,-77.9),delay:0}],
-      endAt:p(96.9,-12.3),
-      quietUntil:p(172.4,-13.4),
-      quiet:[{x:80,z:-43,radius:42},{x:146,z:12,radius:45}],
+      instructAt:p(95.9,-14.0),
+      starts:[{actor:'cyclist',at:p(64.6,-65.0),delay:0}],
+      endAt:p(113.7,16.2),
+      quietUntil:p(142.1,17.5),
+      quiet:[{x:96,z:-14,radius:42},{x:146,z:12,radius:45}],
       place:{
-        check:{pause:{kind:'stop',at:p(79.5,-42.6)},when:{actor:'cyclist',at:p(67.1,-59.7)},frame:{yaw:-155,pitch:28},
+        check:{pause:{kind:'stop',at:p(95.9,-14.0)},when:{actor:'cyclist',at:p(84.7,-31.7)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(79.5,-42.6)},when:{actor:'cyclist',at:p(96.8,-12.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(95.9,-14.0)},when:{actor:'cyclist',at:p(113.7,16.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

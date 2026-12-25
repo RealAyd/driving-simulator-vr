@@ -205,7 +205,7 @@ other way queues on the far side).
 ## Route 4: Eagle Way and Warley Gap (scene `brentwood-route-4`, 3.7 km)
 
 South: Junction Road south-east, right on to Warley Hill, ahead at The Drive mini-roundabout, left at the crossroads into
-Eagle Way, right into Clive Road, right on to Warley Gap (pulling up and moving off), right on to Warley Road, Warley Hill
+Eagle Way, right into Clive Road (pulling up and moving off), right on to Warley Gap, right on to Warley Road, Warley Hill
 north and left into Junction Road.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
@@ -214,8 +214,8 @@ north and left into Junction Road.
 | 2 | Mini-roundabout, ahead | Warley Hill at The Drive mini-roundabout, southbound (51.605569, 0.296188) | A yellow car coming up Warley Hill, round into The Drive | Interior mirror, no signal; look right, give way; look right again, go | 8 of 12 traces |
 | 3 | Turning left into a side road | Warley Hill at the Eagle Way crossroads, left into Eagle Way (51.601311, 0.292436) | Someone walking across the mouth of Eagle Way | Mirrors, signal left; look into Eagle Way, give way; look again, go | 7 of 12 traces through the crossroads |
 | 4 | Right turn across oncoming traffic | Eagle Way, right into Clive Road (51.600132, 0.298268) | A silver car coming along Eagle Way | Mirrors, signal right; wait; look into Clive Road, go | 2 of 12 traces |
-| 5 | Pulling up on the left | Warley Gap, west of Clive Road, short of the cars parked further on (51.598760, 0.296119) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Warley Gap on 3 of 12 traces |
-| 6 | Moving off | Warley Gap, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 5 |
+| 5 | Pulling up on the left | Clive Road, before Warley Gap: a 30 mph road (it was on Warley Gap, at 60 mph) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Warley Gap on 3 of 12 traces |
+| 6 | Moving off | Clive Road, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 5 |
 | 7 | Emerging, right turn | The end of Warley Gap, right on to Warley Road (51.599559, 0.290449) | A blue car coming down Warley Road from the right | Mirrors, signal right; look right, give way; look right and left, go | 7 of 12 traces pass this junction |
 | 8 | Turning left into a side road | Warley Hill, left into Junction Road (51.609566, 0.298491) | Someone walking across the mouth of Junction Road | Mirrors, signal left; look into Junction Road, give way; look again, go | 11 of 12 traces return this way |
 
@@ -252,7 +252,7 @@ car's middle crossed the island's kerb).
 
 `node tools/centres/check_route.mjs brentwood-3`: 3.9 km, 85% on confirmed or likely roads, 8 of 8 at known junctions,
 spacing met; one note: no emerging left. Meets the bar for new routes (80%, 4 of 8).
-`node tools/centres/check_route.mjs brentwood-4`: 3.7 km, 99%, 6 of 8, spacing met; notes: no lights, roundabout,
+`node tools/centres/check_route.mjs brentwood-4`: 3.7 km, 99%, 6 of 8, spacing met but for the pull-up, 157 m on from the turn into Clive Road (no 30 mph road further on); notes: no lights, roundabout,
 emerging left or crossing (above). Meets the bar for new routes.
 
 With the evidence file in place, the checker now also reads routes 1 and 2 against it (their results are the owner's

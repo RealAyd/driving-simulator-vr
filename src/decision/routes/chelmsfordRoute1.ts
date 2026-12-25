@@ -353,7 +353,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Pulling up on the left',
       where:'Hamlet Road, past Lady Lane',
-      instruction:'Pull up on the left at a convenient place, please.',
+      instruction:'Take the next road on the left, then pull up on the left at a convenient place, please.',
       instructAt:p(457.4,260.5),
       starts:[{actor:'cyclist',at:p(457.4,260.5),delay:0}],
       endAt:p(428.5,195.1),

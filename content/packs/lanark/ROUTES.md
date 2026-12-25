@@ -17,7 +17,7 @@ From the Agricultural Centre along Acorn Road to its roundabout, along Hyndford 
 | 1 | Roundabout, left: Acorn Road at the Acorn Road roundabout | A white car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 2 | Pull up on Hyndford Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 4 | Roundabout, ahead: Hyndford Road at the Ladyacre Road roundabout | A grey car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 4 | Roundabout, left: Hyndford Road at the Ladyacre Road roundabout | A grey car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 5 | Pedestrian crossing (lights): High Street | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 6 | Zebra crossing: Woodstock Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 7 | Roundabout, left: Ladyacre Road at the Ladyacre Road roundabout | A blue car from the right | Mirrors, signal left; look right, give way; look right, go |

@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'dodnor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-48.2,-402.5)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'dodnor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-48.4,-401.3)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Monks Brook, at the edge of Dodnor Lane.'}},
   'medina-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-219.1,11.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Parkhurst Road. They are red.'}},
@@ -69,8 +69,8 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       quiet:[{x:-48,z:-403,radius:18},{x:-48,z:-430,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-30.5,-399.7)},frame:{yaw:0,pitch:22},state:'On Monks Brook, Dodnor Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(-48.2,-402.5)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-48.2,-402.5)},when:{actor:'dodnor-left-car',at:p(-71.5,-379.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-48.4,-401.3)},when:{actor:'dodnor-left-car',at:p(-48.1,-430.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-48.4,-401.3)},when:{actor:'dodnor-left-car',at:p(-71.5,-379.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -186,7 +186,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       title:'Mini-roundabout, turn right',
       where:'the slip road at the River Way mini-roundabout, right on to River Way',
       instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(182.7,555.0),
+      instructAt:p(191.2,539.6),
       starts:[{actor:'river-mini-car',at:p(182.7,555.0),delay:0}],
       endAt:p(156.3,490.5),
       quiet:[{x:153,z:512,radius:16},{x:182,z:521,radius:14}],
@@ -248,7 +248,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       title:'Pulling up on the left',
       where:'River Way, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(138.1,294.3),
+      instructAt:p(138.5,329.1),
       starts:[{actor:'cyclist',at:p(138.1,294.3),delay:0}],
       endAt:p(142.1,249.4),
       selfCancel:false,
@@ -355,7 +355,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       title:'Pedestrian stepping out',
       where:'Manners View, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(188.9,-115.9),
+      instructAt:p(225.5,-105.5),
       starts:[{actor:'manners-pedestrian',at:p(188.9,-115.9),delay:0}],
       endAt:p(-76.9,-135.9),
       quiet:[{x:233,z:-104,radius:36},{x:127,z:-111,radius:26},{x:-5,z:-150,radius:40},{x:-85,z:-155,radius:38},{x:70,z:-125,radius:36}],
@@ -404,7 +404,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       title:'Mini-roundabout, turn right',
       where:'Daish Way at the Dodnor Lane mini-roundabout, right on to Dodnor Lane',
       instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(-101.7,-133.6),
+      instructAt:p(-65.4,-137.3),
       starts:[{actor:'daish-mini-car',at:p(-101.7,-133.6),delay:0}],
       endAt:p(-146.4,-189.9),
       quiet:[{x:-165,z:-152,radius:16},{x:-136,z:-142,radius:14}],
@@ -466,7 +466,7 @@ export const NEWPORT_ISLE_OF_WIGHT_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       title:'Right turn across oncoming traffic',
       where:'Dodnor Lane, right into Monks Brook',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-82.6,-358.8),
+      instructAt:p(-96.1,-324.4),
       starts:[{actor:'monks-turn-car',at:p(-82.6,-358.8),delay:0}],
       endAt:p(-28.6,-400.6),
       quiet:[{x:-63,z:-397,radius:14},{x:-47,z:-434,radius:22},{x:-83,z:-359,radius:16}],

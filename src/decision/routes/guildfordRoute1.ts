@@ -33,12 +33,12 @@ const BEFORE:Record<string,BeforeMerge>={
   'moorfield-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-206.7,-347.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-242.2,-355.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the Woking Road lights on Moorfield Road. They are red.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
-  'old-farm-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(54.4,-27.1)},when:{actor:'oncoming-car',at:p(87.4,-5.3)},frame:{yaw:0,pitch:40,shift:-4},
+  'old-farm-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(63.1,-20.7)},when:{actor:'oncoming-car',at:p(87.4,-5.3)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Woodlands Road to turn right into Old Farm Road.'}},
   // (At the line: the hedges on the corner hide the traffic coming round from Woodlands Road until there.)
   'woking-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-286.3,-237.3)},when:{actor:'ring-car',at:p(-269.3,-252.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Woodlands Road roundabout.'}},
-  'test-centre-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(253.8,-202.8)},when:{actor:'home-car',at:p(298.2,-187.4)},frame:{yaw:0,pitch:40,shift:-4},
+  'test-centre-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(263.6,-199.7)},when:{actor:'home-car',at:p(298.2,-187.4)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Moorfield Road to turn right into the test centre.'}}
 };
 
@@ -220,9 +220,9 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:72,z:-15,radius:16},{x:105,z:2,radius:22},{x:80,z:-30,radius:12},{x:55,z:12,radius:14},{x:40,z:-36,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(30.4,-43.4)},frame:{yaw:0,pitch:20},state:'On Woodlands Road at 30 mph.'},
-        centre:{pause:{kind:'stop',at:p(54.4,-27.1)},when:{actor:'oncoming-car',at:p(87.4,-5.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(63.1,-20.7)},when:{actor:'oncoming-car',at:p(87.4,-5.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Old Farm Road.'},
-        clear:{pause:{kind:'stop',at:p(54.4,-27.1)},when:{actor:'oncoming-car',at:p(36.8,-37.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(63.1,-20.7)},when:{actor:'oncoming-car',at:p(36.8,-37.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -388,7 +388,7 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Emerging, turn right',
       where:'The end of the Woking Road service road, right on to Woking Road (A320)',
-      instruction:'At the end of the road, turn right, please.',
+      instruction:'Take the next road on the left. Then at the end of the road, turn right.',
       instructAt:p(-275,75.2),
       // (Set going as the direction is given, so it comes down Woking Road from the roundabout as the car reaches the line.)
       starts:[{actor:'a320-car',at:p(-275,75.2),delay:0}],
@@ -513,18 +513,18 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Moorfield Road, right into the test centre\'s way in',
       instruction:'Turn right into the test centre, please.',
-      instructAt:p(-138.7,-327.7),
+      instructAt:p(173.1,-228.7),
       // (Set going as the direction is given, so it comes along Moorfield Road as the car comes up to wait.)
-      starts:[{actor:'home-car',at:p(-138.7,-327.7),delay:0}],
+      starts:[{actor:'home-car',at:p(13.1,-279.8),delay:0}],
       endAt:p(262.6,-158.9),
       // The junction, Moorfield Road to the east, where the black car comes from, the way in, and the lane beside the
       // car, where the black car goes.
       quiet:[{x:272,z:-195,radius:16},{x:305,z:-184,radius:28},{x:268,z:-175,radius:14},{x:238,z:-208,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(223.3,-212.5)},frame:{yaw:0,pitch:20},state:'On Moorfield Road at 30 mph.'},
-        centre:{pause:{kind:'stop',at:p(253.8,-202.8)},when:{actor:'home-car',at:p(298.2,-187.4)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(263.6,-199.7)},when:{actor:'home-car',at:p(298.2,-187.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
-        clear:{pause:{kind:'stop',at:p(253.8,-202.8)},when:{actor:'home-car',at:p(231.6,-208.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(263.6,-199.7)},when:{actor:'home-car',at:p(231.6,-208.8)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

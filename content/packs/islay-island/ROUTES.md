@@ -33,3 +33,7 @@ Jamieson Street, left down Main Street, Low Road, right on to Moss Road, left on
 ### Drives
 
 `ROUTES=islay-island-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` and `ALONE=islay-island-1 npx vitest run tests/unit/decisionDrive.alone.test.ts`: all four drives (the right answers, traffic patterns 4 and 14, Skip ahead) and the drive alone pass, run after the last change (23 December 2026).
+
+### After the review, 25 December 2026
+
+Challenges 4 and 5 are 262 m apart, not 300: the person steps out further along Moss Road, so the words come after the turn into it.

@@ -29,7 +29,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
   'liseagaraidh-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-490.1,-325.3)},when:{actor:'liseagaraidh-left-car',at:p(-505.1,-350.3)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Ionad na Liseagaraidh, at the edge of A87.'}},
+    state:'At the end of Ionad na Liseagaraidh, at the edge of the A87.'}},
   'woodpark-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-77.3,-297.7)},when:{actor:'woodpark-roundabout-car',at:p(-51.6,-306.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'bridge-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(470.2,406.8)},when:{actor:'bridge-right-car',at:p(434.9,405.3)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -45,7 +45,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
   briefing:'Portree: Woodpark Road and Home Farm Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-384,z:-398.9,headingDeg:230},
   through:pts([[-440.2,-332.6],[-481.3,-273.9],[-440.5,-159.8],[-253.3,-113.6],[-95.6,-242],[17.1,-181.8],[175.1,-153.4],[387,174.7],[490.1,329.8],[477,391.5],[269.5,352.2],[-154.2,227.8],[-341.7,33.9],[-440.5,-159.8]]),
-  shifts:[{from:p(46.8,-250.3),to:p(36.2,-236.5),left:-0.4},{from:p(-312.1,73.4),to:p(-328.8,54.8),left:0.5}],
+  shifts:[{from:p(46.8,-250.3),to:p(36.2,-236.5),left:-0.4},{from:p(-312.1,73.4),to:p(-328.8,54.8),left:0.5},{from:p(-82.4,-284.0),to:p(-77.2,-297.9),left:1.0}],
   actors:[
     {id:'liseagaraidh-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LISEAGARAIDH_LEFT_CAR)},
     {id:'woodpark-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WOODPARK_PEDESTRIAN)},
@@ -59,14 +59,14 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       id:'liseagaraidh-left',
       turn:'left',
       title:'Emerging, left turn',
-      where:'The end of Ionad na Liseagaraidh, left on to A87',
+      where:'The end of Ionad na Liseagaraidh, left on to the A87',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-420.6,-357.5),
       starts:[{actor:'liseagaraidh-left-car',at:p(-420.6,-357.5),delay:0}],
       endAt:p(-479.8,-275.0),
       quiet:[{x:-490,z:-325,radius:18},{x:-505,z:-350,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-472.2,-327.4)},frame:{yaw:0,pitch:22},state:'On Ionad na Liseagaraidh, A87 ahead.'},
+        approach:{pause:{kind:'moving',at:p(-472.2,-327.4)},frame:{yaw:0,pitch:22},state:'On Ionad na Liseagaraidh, the A87 ahead.'},
         line:{pause:{kind:'stop',at:p(-490.1,-325.3)},when:{actor:'liseagaraidh-left-car',at:p(-505.1,-350.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-490.1,-325.3)},when:{actor:'liseagaraidh-left-car',at:p(-487.2,-296.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
@@ -78,7 +78,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on A87 know where you are going.'}},
+              message:'Signal left as you come to the end, so the drivers on the A87 know where you are going.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -91,15 +91,15 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along A87 from the right.'}},
+              message:'Look right first: turning left, you join the lane of the traffic coming along the A87 from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along A87 from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The white car coming along the A87 from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along A87 from the right was close.'
+          explain:'Give way: the white car coming along the A87 from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -111,7 +111,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and A87 was clear: this was the time to go.'}}
+              message:'The white car had gone by and the A87 was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
@@ -347,7 +347,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       title:'Traffic lights, right turn',
       where:'Bridge Road, right at the lights on to Dunvegan Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(198.4,356.3),
+      instructAt:p(227.0,351.5),
       starts:[],
       lights:p(155.4,375.9),
       endAt:p(122.7,370.5),
