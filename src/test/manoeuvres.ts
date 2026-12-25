@@ -132,6 +132,10 @@ const CAR_LENGTH=4.2,HALF_WIDTH=.9;
 /** Reversing in behind a parked car: this far out from it (middle to middle), turning in once this far behind it, over this much
  * of the way (metres). */
 const BESIDE=2.4,TURN_IN=1,INTO_SPACE=9;
+/** The kerb is this far from the side of the car where the way in ends: followed right to its end, the wheels do not touch it. */
+const FROM_KERB=.2;
+/** Standing this long while reversing is having finished (s), wherever the car is: before that, waiting for someone to come by. */
+const GIVEN_UP=12;
 /** Room behind the car to park behind: no other parked car nearer to it than this (middle to middle, metres). */
 const PARK_ROOM=15.5;
 /** Pulling up on the right: across between these (metres on from where it is asked), and along the right kerb to the last. */
@@ -353,8 +357,7 @@ export class Manoeuvre{
           else if(!j.side)this.fault('reverse-right-observation','minor','Reverse / right – observation: no check of the right mirror before crossing to the right.','check the right mirror too before you cross');
           if(this.signalAt===null)this.fault('signals-necessary','minor','Signals – necessary: no right signal before crossing to the right-hand side.','signal right before you move across');
           // Crossed in front of someone coming the other way.
-          const fwd={x:Math.sin(l.heading),z:-Math.cos(l.heading)};
-          if(this.input.traffic().some(t=>{const dx=t.x-l.x,dz=t.z-l.z,a=dx*fwd.x+dz*fwd.z;return Math.cos(t.heading-l.heading)<-.7&&a>0&&a<30&&t.speed>2}))
+          if(this.input.traffic().some(t=>{const o=kerbPosition(this.input.location,t.x,t.z,t.heading),a=o&&o.road===k.road?(o.along-k.along)*k.dir:0;return a>0&&a<30&&o!.dir!==k.dir&&t.speed>2}))
             this.fault('reverse-right-observation','serious','Reverse / right – observation: crossed to the right in front of an oncoming vehicle.','wait for oncoming traffic to pass before you cross to the right');
         }
         if(this.stillFor>1.5&&k&&k.right<k.left){
@@ -377,8 +380,8 @@ export class Manoeuvre{
         }
         this.watchReversing(l);
         if(this.reverseFrom){this.worstKerb.min=Math.min(this.worstKerb.min,k.right);this.worstKerb.max=Math.max(this.worstKerb.max,k.right)}
-        if(this.reverseFrom&&this.stillFor>1.5){
-          const back=Math.abs(k.along-this.reverseFrom.along);
+        const back=this.reverseFrom?Math.abs(k.along-this.reverseFrom.along):0;
+        if(this.reverseFrom&&this.stillFor>(back>=CAR_LENGTH?1.5:GIVEN_UP)){
           this.notes.push(`Reversed ${back.toFixed(1)} m (about ${(back/CAR_LENGTH).toFixed(1)} car lengths).`);
           if(back<CAR_LENGTH)this.fault('reverse-right-control','minor',`Reverse / right – control: reversed only ${back.toFixed(1)} m (about two car lengths asked).`,'reverse about two car lengths');
           if(back>CAR_LENGTH*3.5)this.fault('reverse-right-control','minor',`Reverse / right – control: reversed ${back.toFixed(1)} m, much further than asked.`,'stop after about two car lengths');
@@ -421,6 +424,8 @@ export class Manoeuvre{
     if(kind==='emergency-stop'){const spot=Manoeuvre.kerbGapAhead(location,parked,k);return !!spot&&clearOf(location,k.road,spot.start,spot.end)}
     const from=k.along+k.dir*CROSS_FROM,to=k.along+k.dir*(RIGHT_END+3),half=roadHalfWidth(k.road);
     if(k.road.oneway||k.road.lanes.count!==2||Math.min(from,to)<4||Math.max(from,to)>roadLength(k.road)-4||!clearOf(location,k.road,k.along+k.dir*(CROSS_FROM+8),to))return false;
+    // (Nobody parked on the left up to there, where the car is out past them and the way across begins beside them.)
+    if(parked.some(c=>{const s=sampleRoad(k.road,c.x,c.z),on=(s.along-k.along)*k.dir;return s.distance<=half+2&&s.lateral*k.dir<=0&&on>-CAR_LENGTH*1.5&&on<CROSS_TO}))return false;
     // (Nobody parked at the right kerb from where the car comes across to where it stops; and road under it there.)
     if(parked.some(c=>{const s=sampleRoad(k.road,c.x,c.z),on=(s.along-k.along)*k.dir;return s.distance<=half+2&&s.lateral*k.dir>0&&on>CROSS_FROM&&on<RIGHT_END+CAR_LENGTH*1.5}))return false;
     for(let d=CROSS_TO;d<=RIGHT_END;d+=3){const p=at(k.road,k.along+k.dir*d,k.dir,-(half-.3));if(surfaceAt(location,p.x,p.z)?.kind!=='carriageway')return false}
@@ -458,10 +463,10 @@ export class Manoeuvre{
         this.input.say(PARK_ASK);
         const t=this.target,half=roadHalfWidth(t.road);
         // Assisted: alongside the parked car, then reversing in behind it on an S-curve to the kerb.
-        // (The path aims at the kerb line: following it, the car settles about 25 cm out, inside the 30 cm the examiner engine calls good.)
+        // (Followed to its end or stopped a metre short of it, the car is 20 to 30 cm out: inside the 30 cm the examiner engine calls good.)
         // (Out far enough, and turned in late enough, that the front clears the parked car as the back goes in: 0.4 m. From nearer and
         // sooner it was struck every time.)
-        const beside=t.left-BESIDE,kerb=half-HALF_WIDTH;
+        const beside=t.left-BESIDE,kerb=half-HALF_WIDTH-FROM_KERB;
         const here=k?k.along:t.along-t.dir*40;
         const fwd:Vec2[]=[];
         for(let s=here;(s-t.along)*t.dir<CAR_LENGTH*.3;s+=t.dir*2)fwd.push(at(t.road,s,t.dir,Math.min(beside,half/2)));
@@ -495,7 +500,7 @@ export class Manoeuvre{
         }
         this.watchReversing(l);
         if(this.reverseFrom)this.worstKerb.min=Math.min(this.worstKerb.min,k.left);
-        if(this.reverseFrom&&this.stillFor>2){
+        if(this.reverseFrom&&this.stillFor>(k.left<1.2?2:GIVEN_UP)){
           const gap=(t.along-k.along)*t.dir-CAR_LENGTH;
           this.notes.push(`Parked ${gap.toFixed(1)} m behind the car, ${Math.max(0,k.left).toFixed(2)} m from the kerb, at ${(k.angle*57.3).toFixed(0)}° to it.`);
           if(gap<.3)this.fault('reverse-park-control','minor','Reverse park – control: too close to the parked car to drive out.','leave room in front of you to drive out');

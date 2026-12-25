@@ -7,7 +7,7 @@ import {MockTestAssessor} from '../../src/assessment/mockTest';
 import {Examiner} from '../../src/test/examiner';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
 import {kerbPosition,type ManoeuvreKind} from '../../src/test/manoeuvres';
-import {judgePullUp,junctionPoints,stopPlace} from '../../src/test/pullUp';
+import {atRedLight,judgePullUp,junctionPoints,stopPlace} from '../../src/test/pullUp';
 import {routeLanePath} from '../../src/test/routePath';
 import {SHOW_ME,TELL_ME,pick} from '../../src/test/vehicleChecks';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
@@ -66,7 +66,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
   const examiner:Examiner=new Examiner(net,()=>{
     const f=fwd(car.heading),{x,z}=car.position;
     const blocked=vehicles().some(c=>{const dx=c.pose.position.x-x,dz=c.pose.position.z-z,a=dx*f.x+dz*f.z;return a>0&&a<12&&Math.abs(dx*f.z-dz*f.x)<2});
-    return {x,z,heading:car.heading,speed:Math.abs(car.speed),blocked};
+    return {x,z,heading:car.heading,speed:Math.abs(car.speed),blocked,atLights:atRedLight(signals?.stops??[],x,z,car.heading)};
   },{target:level.mockMetres,seed,events,onComplete:()=>{finished=true},listener:marks,tellMe,showMe,askTellMe:q=>examiner.answerTellMe(q.short),
     say:text=>{const s=examiner.steps[examiner.index];out.directions.push({t:+time.toFixed(1),text,ahead:s?+Math.hypot(car.position.x-s.at.x,car.position.z-s.at.z).toFixed(0):null,turn:s?`${s.kind} ${s.turn}${s.exit?` exit ${s.exit}/${s.exits}`:''}`:''})},
     onPlan:()=>{const path=routeOf();if(path.length>1)assist?.setPath(path);assist?.setReversePath(null)},manoeuvres:kinds,
@@ -86,6 +86,8 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
   /** Standing until this time, looking round before moving off. */
   let holdUntil=0,lastMirror=0,stoppedAt:number|null=null,lookedRound=false,nextSignal:{at:number;side:'left'|'right'}|null=null,seenEvents=0;
   let step=-1,stepSignalled=false,own:SteeringAssist|null=null,spot:{x:number;z:number}|null=null,lastSearch=-9,phaseWas='',phaseFrom=0,stoodSince=time,stoodSaid=false,offFor=0,why='',pullUpAt:number|null=null;
+  /** Nose to nose in a narrow street: backs a little way, as one of the two must, and waits there. */
+  let backing:{from:number}|null=null,backed=-99;
   const stopDone=new Set<string>(),stopFor=new Map<string,number>(),hits=new Set<string>(),marked=new Set<string>();
   const leaves=(ring:Vec2,radius:number,a:SteeringAssist,s:number)=>{let on=false;for(let d=0;d<130;d+=1.5){const p=a.pointAt(s+d),r=Math.hypot(p.x-ring.x,p.z-ring.z);if(r<radius)on=true;else if(on)return d}return null};
   /** The first place along the way ahead where pulling up is no fault and nothing is in the way, with the way in to it. */
@@ -96,7 +98,8 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       const gap=k.kerbGap-.35,x=p.x-Math.cos(h)*gap,z=p.z-Math.sin(h)*gap;
       const free=(sx:number,sz:number)=>!obstacles.firstCollision({position:{x:sx,y:0,z:sz},heading:h} as Pose,HALF_W+.15,HALF_L+.5)&&!vehicles().some(v=>v.speed<1&&Math.hypot(v.pose.position.x-sx,v.pose.position.z-sz)<7);
       const f=fwd(h);
-      if(judgePullUp(place,junctions,kerb,x,z,h).length||!free(x,z)||!free(x-f.x*5,z-f.z*5)||surfaceAt(place,x-Math.cos(h)*.7,z-Math.sin(h)*.7)?.kind!=='carriageway')continue;
+      // (A metre or two short of it as well: where it really stops.)
+      if([1,0,-2].some(e=>judgePullUp(place,junctions,kerb,x+f.x*e,z+f.z*e,h).length)||!free(x,z)||!free(x-f.x*5,z-f.z*5)||surfaceAt(place,x-Math.cos(h)*.7,z-Math.sin(h)*.7)?.kind!=='carriageway')continue;
       const path:Vec2[]=[];let blocked=false;
       for(let e=0;e<=d+3;e+=1.5){const u=a.pointAt(s+e),w=a.pointAt(s+e+1),g=Math.atan2(w.x-u.x,-(w.z-u.z)),b=Math.max(0,Math.min(1,(e-(d-15))/12)),m=b*b*(3-2*b)*gap;const q={x:u.x-Math.cos(g)*m,z:u.z-Math.sin(g)*m};path.push(q);if(e>d-17&&obstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:g} as Pose,HALF_W+.1,HALF_L))blocked=true}
       if(blocked)continue;
@@ -205,7 +208,7 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
         else cap(6,'looking for a place');
         if(own)steer=own.steer(car,v);
       }else if(m.phase==='crossing'){
-        const coming=seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return Math.cos(o.heading-car.heading)<-.7&&on>-4&&on<70&&Math.abs(dx*f.z-dz*f.x)<6&&o.speed>1});
+        const coming=!!k&&seen.some(o=>{const q=o.speed>1?kerbPosition(place,o.x,o.z,o.heading):null,on=q&&q.road===k.road&&q.dir!==k.dir?(q.along-k.along)*k.dir:-9;return on>-4&&on<Math.max(70,o.speed*8)});
         if(k&&k.right>=k.left&&(coming||time-phaseFrom<1.8))stopIn(Math.max(0,assist.length-left<8?8-(assist.length-left):0),'someone coming the other way');
         cap(4,'crossing');stopIn(Math.max(0,left-1),'at the right kerb');
       }else if(m.phase==='approach'){
@@ -221,6 +224,15 @@ export function driveMock(fd:FreeDrivePlace,seed:number,options:{seconds?:number
       if(!own&&time-lastSearch>.7){lastSearch=time;const p=place2(a,along);if(p){own=new SteeringAssist(p.path,LEARNER_CAR);spot=p}}
       if(own){steer=own.steer(car,v);stopIn(Math.max(0,own.length-own.progress(x,z)-3),'pulling up')}else cap(7,'looking for a place to pull up');
     }else if(examiner.phase==='stopping'){want=0;why='the end'}
+    if(!m&&(examiner.phase==='driving'||examiner.phase==='pull-up')){
+      const behindFree=(d:number)=>!seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return on<0&&on>-d-5&&Math.abs(dx*f.z-dz*f.x)<2.4})&&[2,4,6].every(b=>onRoad(x-f.x*(b+HALF_L),z-f.z*(b+HALF_L)));
+      const facing=seen.some(o=>{const dx=o.x-x,dz=o.z-z,on=dx*f.x+dz*f.z;return on>0&&on<14&&Math.abs(dx*f.z-dz*f.x)<3.2&&Math.cos(o.heading-car.heading)<-.4&&o.speed<.5});
+      if(!backing&&facing&&/ahead$/.test(why)&&stoppedAt!==null&&time-stoppedAt>12&&time-backed>25&&behindFree(3)){backing={from:out.metres};look(ALL,0,.2)}
+      if(backing){
+        if(out.metres-backing.from>7||!behindFree(1)){backing=null;backed=time}
+        else{reverse=true;want=time-(stoppedAt??time)<13&&v>-.1?0:-1;why='backing for someone';steer=0}
+      }else if(time-backed<9){want=0;why='waiting for someone to come by'}
+    }
     // The app's own braking: for bends, and at the end of a road that only ends.
     const bend=from.brakeFor(car as Pose,v),endOf=a===after.assist?after.brakeForEnd(car as Pose,v):0;
     if(examiner.phase==='tell-me')want=0;

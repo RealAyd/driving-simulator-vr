@@ -67,6 +67,7 @@ import {DIFFICULTIES,savedDifficulty,saveDifficulty,type Difficulty} from './dif
 import type {ExaminerListener} from '../test/examiner';
 import {setupIllustrations} from '../ui/routeIllustration';
 import {Examiner,planMock} from '../test/examiner';
+import {atRedLight} from '../test/pullUp';
 import {ExaminerVoice} from '../test/voice';
 import {MockTestAssessor} from '../assessment/mockTest';
 import goodmayesMockTestJson from '../../content/scenarios/goodmayes-mock-test.json';
@@ -1146,7 +1147,7 @@ export async function boot():Promise<void>{
       const {x,z}=vehicle.state.position,h=vehicle.state.heading,fx=Math.sin(h),fz=-Math.cos(h);
       // Traffic stopped just in front: queueing, not pulling up.
       const blocked=(traffic?.cars??[]).some(c=>{const dx=c.pose.position.x-x,dz=c.pose.position.z-z,a=dx*fx+dz*fz;return c.visible&&a>0&&a<12&&Math.abs(dx*fz-dz*fx)<2});
-      return {x,z,heading:h,speed:Math.abs(vehicle.state.speed),blocked};
+      return {x,z,heading:h,speed:Math.abs(vehicle.state.speed),blocked,atLights:atRedLight(trafficSignals?.stops??[],x,z,h)};
     },{
       target:lesson?.length??level.mockMetres,seed:testSeed,events,listener,
       // A lesson: its own route (the topic's junctions), the instructor's words, no vehicle safety questions.

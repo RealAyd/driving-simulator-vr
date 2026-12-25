@@ -13,7 +13,9 @@ import {Manoeuvre,isBayPark,type ManoeuvreFault,type ManoeuvreInput,type Manoeuv
 
 export interface ExaminerLearner{x:number;z:number;heading:number;speed:number;
   /** Traffic stopped close in front (queueing, not pulling up). */
-  blocked?:boolean}
+  blocked?:boolean;
+  /** Stopped at a red light: waiting, not pulling up. */
+  atLights?:boolean}
 /** Told about each direction and how it went (the mock test assessor scores the manoeuvres). */
 export interface ExaminerListener{
   direction?(step:RouteStep):void;
@@ -49,6 +51,8 @@ const ANNOUNCE=70;
 const QUIET=90;
 /** The manoeuvre asked for instead of one the streets have no place for. */
 const OTHER:Partial<Record<ManoeuvreKind,ManoeuvreKind>>={'parallel-park':'pull-up-right','pull-up-right':'parallel-park'};
+/** Standing this long at the kerb behind stopped traffic is having pulled up there, not queueing (s). */
+const QUEUE=30;
 /** A junction this close after the one just announced (metres along the route) is announced with it. */
 const CLOSE_AFTER=90;
 /** A junction this close after another: the learner is through the first one sooner (and may be into this one). */
@@ -290,12 +294,12 @@ export class Examiner implements SimModule{
         this.sincePullUp=0;
       }
       if(this.pullUpAsked){
-        this.stoppedFor=l.speed<.3?this.stoppedFor+dt:0;
+        this.stoppedFor=l.speed<.3&&!l.atLights?this.stoppedFor+dt:0;
         // Stopped at the side of the road; or stopped a while out in the road with nothing in front (a poor
         // place, but it is where the learner chose). Waiting in a queue is not pulling up.
         const place=stopPlace(this.net.location,l.x,l.z,l.heading);
         const atSide=!!place&&!place.rightSide&&place.kerbGap<1.6;
-        if(this.stoppedFor>2&&(atSide||this.stoppedFor>6&&!l.blocked)){
+        if(this.stoppedFor>(atSide?l.blocked?QUEUE:2:6)&&(atSide||!l.blocked)){
           this.phase='stopping';this.time=0;
           this.options.listener?.pulledUp?.();
           this.say(this.endWords);

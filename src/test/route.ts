@@ -2,6 +2,7 @@ import type {Location,Road,Vec2} from '../contracts';
 import {pointAtAlong,roadHalfWidth,nearRoad,sampleRoad} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
 import {joinsJunction} from '../world/miniRoundabout';
+import {ahead as roundFrom,project,ringLanes} from '../world/roundaboutLanes';
 
 /**
  * Mock test routes on a location's road network, and the examiner's directions for them. A route is a series of
@@ -12,6 +13,9 @@ import {joinsJunction} from '../world/miniRoundabout';
  */
 
 export type Turn='left'|'right'|'ahead';
+/** Ways on and off a roundabout this near each other round it are one place (metres); and this much of the way round, or more, is
+ * to the right, whichever way the road out points. */
+const RING_NEAR=4,MOST_ROUND=.62;
 /** Driving along a road one way, from a point on it (metres along the road's own direction). */
 export interface RoadPos{road:Road;dir:1|-1;along:number;
   /** How well the car fits it (from `locate`): metres from the centreline, and the cosine of the angle to the road. */
@@ -260,7 +264,7 @@ export class RoadNetwork{
         if(!ok||!taken||stuck)break;
         const {d,o}=taken;
         distance+=Math.abs(d.along-pos.along);
-        const turn:Turn=Math.abs(o.angle)<.6?'ahead':o.angle>0?'right':'left';
+        let turn:Turn=Math.abs(o.angle)<.6?'ahead':o.angle>0?'right':'left';
         let say:string;
         let exit:number|undefined,exits:number|undefined;
         // Traffic lights at the junction: the examiner names them ("At the traffic lights, turn left").
@@ -280,6 +284,8 @@ export class RoadNetwork{
           const round=(x:Option)=>back(x)?x.angle+2*Math.PI:x.angle;
           const order=[...d.options].sort((a,b)=>round(a)-round(b));
           exit=order.indexOf(o)+1;exits=order.length;
+          const round2=this.wayRound(d.at,pos,o);
+          if(round2)({exit,exits,turn}=round2);
           const way=turn==='ahead'?', that\'s straight ahead':turn==='left'?', that\'s to the left':', that\'s to the right';
           say=`At the roundabout, take the ${ORD[exit-1]??`${exit}th`} exit${way}.`;
         }else if(d.kind==='side'&&turn==='ahead'){
@@ -326,6 +332,22 @@ export class RoadNetwork{
   }
 
   /** The junction and way through it, as a lesson weighs it. */
+  /**
+   * At a roundabout bigger than a mini: which exit it is, of how many, going round it, and which way that is. (By the roads'
+   * directions alone, a way out most of the way round could read as "the first exit, to the left".)
+   */
+  private wayRound(at:Vec2,pos:RoadPos,o:Option):{exit:number;exits:number;turn:Turn}|null{
+    const j=this.location.junctions.find(j=>Math.hypot(j.position.x-at.x,j.position.z-at.z)<.5),r=j&&ringLanes(j);
+    if(!r)return null;
+    const on=pos.dir>0?pos.road.centreline.at(-1)!:pos.road.centreline[0]!,off=o.dir>0?o.road.centreline[0]!:o.road.centreline.at(-1)!,from=project(r,on).along;
+    let own=roundFrom(r,from,project(r,off).along);
+    // (Out beside the way in, on its right: all the way round.)
+    if(own<RING_NEAR+2)own+=r.length;
+    const outs=r.exits.map(e=>roundFrom(r,from,e)).filter(d=>d>RING_NEAR&&d<r.length-RING_NEAR),exit=outs.filter(d=>d<own-RING_NEAR).length+1,share=own/r.length;
+    const turn:Turn=share>=MOST_ROUND?'right':Math.abs(o.angle)<.6?'ahead':share<=1-MOST_ROUND||o.angle<0?'left':'right';
+    return {exit,exits:Math.max(exit,outs.length+(own>r.length-RING_NEAR?1:0)),turn};
+  }
+
   private choice(d:Decision,o:Option):JunctionChoice{
     const lights=!d.roundabout&&this.location.signals.some(g=>g.kind==='junction'&&Math.hypot(g.position.x-d.at.x,g.position.z-d.at.z)<35);
     // Where this road carries straight on, turning off it is turning into a side road (the map often splits a
