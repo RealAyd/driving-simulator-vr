@@ -57,7 +57,8 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Clive Road south, Warley Gap west, Warley Road north-east, Warley Hill north, and Junction Road to the finish.
   through:pts([[210,-420],[26,37],[-100,490],[165,571],[210,650],[0,712],[-270,568],[-111,312],[206,-378],[180,-500],[145,-509]]),
   // Pulled in to the kerb on Clive Road, at 30 mph (Warley Gap is a 60 mph road; room for the cyclist to pass); and 0.9 m left past the island in the one-way piece of the small Warley Hill / Pastoral Way ring going north (as planned, the car's right side crossed its kerb).
-  shifts:[{from:p(208.6,675.8),to:p(208.1,693.8),left:0.5},{from:p(108.4,-139.6),to:p(111.2,-150.2),left:0.9}],
+  // (Those the car's lane made needless are out: tools/centres/needless_shifts.mjs.)
+  shifts:[{from:p(208.6,675.8),to:p(208.1,693.8),left:0.5}],
   actors:[
     {id:'warley-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WARLEY_CAR)},
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:7,path:pts(MINI_CAR)},

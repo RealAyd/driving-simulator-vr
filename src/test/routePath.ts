@@ -134,7 +134,7 @@ function leaveMini(m:MiniRoundabout,round:Vec2[],to:Vec2|undefined,onRoad?:(x:nu
 }
 
 /** A roundabout shorter than this round its middle (metres; about 11 m radius) is driven in on the left lane. */
-const SMALL_RING=70;
+export const SMALL_RING=70;
 
 /** Turning right by more than this at the end of a leg (radians) takes the right-hand lane of a one-way road. */
 const RIGHT_TURN=.5;

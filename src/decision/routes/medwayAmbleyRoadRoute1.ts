@@ -49,7 +49,7 @@ export const MEDWAY_AMBLEY_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   briefing:'Medway: Bailey Drive and Hoath Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:72,z:250,headingDeg:320},
   through:pts([[-1,180],[-210,60],[-240,-90],[-300,-305],[-435,-440],[-430,-600],[-250,-655],[120,-545],[338,-300],[298,400],[245,600],[263,376],[270,170],[95,60],[2,170]]),
-  shifts:[{from:p(-414.9,-634.2),to:p(-414.2,-652.2),left:1.5},{from:p(184.1,52.8),to:p(175.8,49.4),left:0.4},{from:p(-188.4,-247.8),to:p(-190.5,-255.0),left:-0.8},{from:p(233.1,469.7),to:p(240.4,447.1),left:0.5},{from:p(-413.5,-333.0),to:p(-428.3,-335.2),left:1.0},{from:p(19.1,130.5),to:p(7.6,133.6),left:1.6},{from:p(71,250.4),to:p(65.8,244.7),left:1.2}],
+  shifts:[{from:p(-414.9,-634.2),to:p(-414.2,-652.2),left:1.5},{from:p(184.1,52.8),to:p(175.8,49.4),left:0.4},{from:p(233.1,469.7),to:p(240.4,447.1),left:0.5},{from:p(-413.5,-333.0),to:p(-428.3,-335.2),left:1.0},{from:p(19.1,130.5),to:p(7.6,133.6),left:1.6},{from:p(71,250.4),to:p(65.8,244.7),left:1.2}],
   actors:[
     {id:'bailey-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BAILEY_LEFT_CAR)},
     {id:'grosvenor-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GROSVENOR_ROUNDABOUT_CAR)},

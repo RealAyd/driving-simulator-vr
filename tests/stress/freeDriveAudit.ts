@@ -1,4 +1,5 @@
 import {headingDelta,type Location,type Pose,type Road,type Vec2} from '../../src/contracts';
+import {dividerOf,lanesOn,leftLane} from '../../src/world/roadLanes';
 import {Traffic,type TrafficCar} from '../../src/actors/traffic';
 import {DIFFICULTIES} from '../../src/app/difficulty';
 import {FreeDriveAssist} from '../../src/test/freeDriveAssist';
@@ -20,6 +21,8 @@ const box=(id:string,p:Pose,halfW:number,halfD:number):Box=>({id,cx:p.position.x
 const at=(p:Pose,a:number,s:number):Vec2=>{const f=fwd(p.heading);return {x:p.position.x+f.x*a-f.z*s,z:p.position.z+f.z*a+f.x*s}};
 const corners=(p:Pose,w:number,l:number)=>[[l,-w],[l,w],[-l,-w],[-l,w],[0,-w],[0,w]].map(([a,s])=>at(p,a!,s!));
 
+/** Where the line between the two ways is: metres left of the road's middle, as it is driven. */
+const middleOf=(on:{road:Road;dot:number})=>dividerOf(on.road)*(on.dot<0?-1:1);
 /** The road the car is on: the nearest whose carriageway it is on, along its own heading. */
 export function roadOf(place:Location,p:Pose):{road:Road;dot:number;right:number;along:number;distance:number}|null{
   let best:ReturnType<typeof roadOf>=null,score=Infinity;
@@ -51,9 +54,10 @@ export function auditStart(fd:FreeDrivePlace):Fault[]{
     if(Math.abs(on.dot)<.9)fault('not along the road',Math.acos(Math.min(1,Math.abs(on.dot)))*57.3,'degrees');
     if(on.road.oneway&&on.dot<0)fault('the wrong way up a one-way road',1);
     // (Right of the middle, as the car faces: negative is its own left half.)
-    if(!on.road.oneway&&half>=2.6&&on.right+HALF_W>.1)fault('over the middle line',on.right+HALF_W,`half the road is ${half.toFixed(1)} m`);
+    const over=on.right+middleOf(on)+HALF_W;
+    if(!on.road.oneway&&half>=2.6&&over>.1)fault('over the middle line',over,`half the road is ${half.toFixed(1)} m`);
     const lanes=on.road.lanes;
-    if(on.road.oneway&&lanes.count>1&&on.right+(lanes.count-1)*lanes.width/2>.8)fault('not in the left-hand lane of a one-way road',on.right+(lanes.count-1)*lanes.width/2);
+    const dir=on.dot<0?-1:1,off=on.right+leftLane(on.road,dir);if(lanes.count>1&&lanesOn(on.road,dir)>1&&off>.8)fault('not in the left-hand lane',off);
     const kerb=on.road.oneway?half-Math.abs(on.right)-HALF_W:half+on.right-HALF_W;
     if(kerb<ROOM&&half>=2.6)fault('near the kerb',kerb);
     const others=roadsNear(place.roads,p.x,p.z).filter(r=>r!==on.road&&r.level===on.road.level);
@@ -196,14 +200,14 @@ export function auditDrive(fd:FreeDrivePlace,seed:number,seconds=90,watch?:(s:{t
     kerbFor=car.speed>.2&&wheels.some(w=>surfaceAt(place,w.x,w.z)?.kind!=='carriageway')?kerbFor+dt:0;
     if(kerbFor>.2&&kerbFor-dt<=.2)fault('a wheel over the kerb',1,t);
     const on=roadOf(place,me.pose),half=on?roadHalfWidth(on.road):0;
-    const bare=!!on&&!on.road.oneway&&half>=2.6&&Math.abs(on.dot)>.95&&on.right+HALF_W>.35
+    const bare=!!on&&!on.road.oneway&&half>=2.6&&Math.abs(on.dot)>.95&&on.right+middleOf(on)+HALF_W>.35
       // (Not by a parked car or another road user on its left, nor at a junction, a roundabout or a piece's end.)
       &&!fd.kerb.some(k=>Math.hypot(k.x-car.position.x,k.z-car.position.z)<50)&&!cars.some(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<18)
       &&!fd.furniture.some(k=>Math.hypot(k.x-car.position.x,k.z-car.position.z)<18)&&!place.blocks.some(b=>Math.hypot(b.position.x-car.position.x,b.position.z-car.position.z)<18)
       &&!minis.some(j=>Math.hypot(j.position.x-car.position.x,j.position.z-car.position.z)<j.radius+14)&&!rings.some(r=>Math.hypot(r.position.x-car.position.x,r.position.z-car.position.z)<r.reach+16)
       &&!roadsNear(place.roads,car.position.x,car.position.z).some(r=>r!==on.road&&sampleRoad(r,car.position.x,car.position.z).distance<roadHalfWidth(r)+8);
     midFor=bare&&car.speed>.5?midFor+dt:0;
-    if(midFor>.7&&midFor-dt<=.7)fault('over the middle line',on!.right+HALF_W,t,`half the road is ${half.toFixed(1)} m`);
+    if(midFor>.7&&midFor-dt<=.7)fault('over the middle line',on!.right+middleOf(on!)+HALF_W,t,`half the road is ${half.toFixed(1)} m`);
   }
   if(longest.s>45&&!longest.by.includes('end of the road'))out.push({part:'drive',what:'held up over 45 s',how:longest.s,where:`${longest.where}, ${longest.by}`});
   if(metres<150&&!ended)out.push({part:'drive',what:'gets less than 150 m',how:metres,where:`${longest.where}, stood ${longest.s.toFixed(0)} s, ${longest.by}`});

@@ -1,4 +1,6 @@
 import {describe,expect,it} from 'vitest';
+import {openFreeDrive} from './freeDrivePlace';
+import {auditTraffic} from '../stress/freeDriveAudit';
 import {parseLocation,type Location} from '../../src/contracts';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
@@ -155,11 +157,13 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
     const load=(scene:string)=>{
       const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location);
       prepareRoundabouts(loc);
-      const traffic=new Traffic(loc,{count:0,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {probe(road:object,dir:1|-1):Leg;waysOn(leg:Leg,kind:string):Array<{road:{id:string}}>;legOf(road:object,dir:1|-1):Leg};
+      const traffic=new Traffic(loc,{count:0,parked:[],learner:()=>({pose:{position:{x:0,y:0,z:0},heading:0},speed:0}),seed:1}) as unknown as {probe(road:object,dir:1|-1):Leg;waysOn(leg:Leg,kind:string):Array<{road:{id:string}}>;legOf(road:object,dir:1|-1):Leg;choice(leg:Leg,kind:string,learner:object):{road:{id:string};dir:number}|null};
       return {traffic,road:(id:string)=>loc.roads.find(r=>r.id===id)!};
     };
-    const crewe=load('crewe-route-1'),queen=crewe.traffic.probe(crewe.road('queen-street-126945131'),-1);
-    expect(crewe.traffic.waysOn(queen,'car').map(w=>w.road.id)).not.toContain('hall-o-shaw-street-563656077');
+    // (Off Hall O'Shaw Street into the stub past its junction, and back into it at once: never. Along Queen Street, into it: as drivers do.)
+    const crewe=load('crewe-route-1'),shaw=crewe.road('hall-o-shaw-street-563656077'),queen=crewe.road('queen-street-126945131'),took=new Set<string>();
+    for(let i=0;i<200;i++){const on=crewe.traffic.choice(crewe.traffic.probe(shaw,1),'car',{pose:{position:{x:0,y:0,z:0},heading:0}});if(on)took.add(`${on.road.id} ${on.dir}`)}
+    expect([...took]).toEqual([`${queen.id} 1`]);
     const ashford=load('ashford-kent-route-1'),into=new Set<string>();
     for(let i=0;i<200;i++){const exit=ashford.traffic.legOf(ashford.road('elwick-road-29322180'),1).exit;if(exit)into.add(exit.road.id)}
     expect([...into]).not.toContain('gasworks-lane-4522343');
@@ -180,4 +184,13 @@ describe('Background traffic keeps to the road (one-lane streets, mini-roundabou
       expect(traffic.throughSingle(me,narrow)).toBe(who);
     }
   },60_000);
+});
+
+// Since cars take the lane for where they go next: a curve kept from a car in another lane, a lane changed in the middle of a turn, and
+// a bus with one axle on the next road, where it was to take another lane, put them metres to the side in one step (78 places).
+describe('taking another lane',()=>{
+  it.each(['Kendal (Oxenholme Road)','Fraserburgh','Arbroath'])('never moves a vehicle by a jump, nor turns it on the spot (%s)',async centre=>{
+    const {faults}=auditTraffic(await openFreeDrive(centre),1,80);
+    expect(faults.filter(f=>f.what==='a car jumps'||f.what==='a car turns on the spot')).toEqual([]);
+  },120_000);
 });

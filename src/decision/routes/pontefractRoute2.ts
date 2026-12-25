@@ -57,7 +57,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(-8.1,-357.5),to:p(-14.1,-371.2),left:.5},
     // Through the small roundabout on Tomahawk Trail, a tight left between the pavement's corner and the bollard on
     // Tomahawk Trail's splitter: kept right going round, then left on the way off.
-    {from:p(481.2,-231.5),to:p(474.0,-238.0),left:-1.9},{from:p(464.0,-251.0),to:p(452.0,-253.0),left:1.1}
+    {from:p(464.0,-251.0),to:p(452.0,-253.0),left:1.1}
   ],
   // (The blue car goes out round it.)
   actors:[
