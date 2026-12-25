@@ -4,7 +4,7 @@ name: Ahead check
 # what each question is about. On this branch only; deleted afterwards.
 on:
   push:
-    branches: [claude/ahead-check]
+    branches: [claude/ahead-check-2]
 
 permissions:
   contents: read

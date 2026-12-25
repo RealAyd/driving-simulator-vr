@@ -118,6 +118,12 @@ const WAVE_AFTER=8;
 const ACTOR_KNOT=8;
 /** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
 const LEAD_CLEAR=60;
+/** A question asked on the move is about what lies ahead of the car: nobody of the everyday traffic drives between the two. For one in
+ * front the car hangs back, from this far before the question's point (metres) and no slower than this (m/s), until it is this far
+ * past what the question is about (metres). One with any of its body this near the middle of the car's way (metres) is on it. */
+const FIRST_FROM=150,FIRST_SLOWEST=4.5,FIRST_PAST=2,FIRST_BESIDE=1.6;
+/** What a question on the move is about is looked for this far on from its point (metres), and one in front that stands is taken to go on at this (m/s). */
+const FIRST_REACH=70,FIRST_GOES=3;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
 /** Past its own lights by this much (metres), a challenge in hand no longer keeps other lights from changing for the car. */
@@ -395,6 +401,14 @@ export class DecisionRunner{
     // moment waits for reached its point, and the moment came late, that road user past it: Brentwood 1, Queen's Road
     // roundabout, pattern 14.)
     if(stop!==null&&!this.ending&&car.speed<.05&&s>=stop-1.2)v=lim(v,0,'stop');
+    // Everyday traffic between the car and what the next question on the move is about: hung back for, so that it is through first.
+    {
+      const c=this.ending||this.released?undefined:this.route.challenges[this.challenge],place=c?.place[this.stage];
+      if(c&&place?.pause.kind==='moving'){
+        const to=this.s(place.pause.at)-s;
+        if(to<FIRST_FROM)for(const f of this.inFront(c,place,s))v=lim(v,Math.max(FIRST_SLOWEST,to/f.clear),`behind ${f.id}`);
+      }
+    }
     // Road users ahead on the way: the route's own (by where they are), and background traffic (by its outline: one
     // alongside, cutting in or turning across is kept clear of too).
     for(const a of this.route.actors){
@@ -502,6 +516,8 @@ export class DecisionRunner{
     // the move they are paced, not held: let go a moment before the car is there, from standing they would not cover
     // the last of it in time, and the moment would come only once the car had reached the line.)
     const hold=def.kind!=='pedestrian'?HOLD_SHORT:place.pause.kind==='stop'?HOLD_ON_FOOT:0;
+    // (Everyday traffic between the car and someone on foot not yet off the kerb: they let it go by first.)
+    if(def.kind==='pedestrian'&&x.travelled<KERB_WAIT&&place.pause.kind==='moving'&&place===c.place[this.stage]&&this.inFront(c,place,s).length){x.pace=0;return}
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
@@ -707,6 +723,10 @@ export class DecisionRunner{
       }
     }
     if(!there)return;
+    // (Everyday traffic still between the car and what it is asked about: asked once that is through, the car coming on slowly, and at the
+    // latest at the line it stops at next. A bus on the crossing in front of it, the lights green for that bus, the learner was asked
+    // about people crossing at red, and "go on" was marked as dangerous: Cambridge 1, Kings Hedges Road, the owner's drive.)
+    if(pause.kind==='moving'&&this.stopAt()!==null&&this.canWait(place)&&this.inFront(c,place,s).length)return;
     // (Stopped at red lights: the decision comes once they change.)
     if(pause.kind==='stop'&&this.redNow(c))return;
     if(place.when){
@@ -733,6 +753,37 @@ export class DecisionRunner{
     const stage=c.stages.find(x=>x.id===this.stage)!;
     this.scene.paused({challenge:c,stage,place,index:this.challenge,of:this.route.challenges.length});
   }
+
+  /** What a question on the move is about, on the car's way (path metres): its lights, the line the car stops at next, or where the road
+   * user it waits for comes to that way. Null: nothing ahead. */
+  private about(c:ChallengeDef,place:StagePlace):number|null{
+    const from=this.s(place.pause.at),next=c.stages.slice(c.stages.findIndex(x=>x.id===this.stage)+1).map(x=>c.place[x.id]!.pause).find(p=>p.kind==='stop');
+    const who=place.when?this.path.reduce((best,p,i)=>{const d=Math.hypot(p.x-place.when!.at.x,p.z-place.when!.at.z);return d<best.d&&this.s(this.path[i]!)>=from?{d,s:this.s(this.path[i]!)}:best},{d:8,s:-1}).s:-1;
+    const list=[...(place.lights&&c.lights?[this.s(c.lights)]:[]),...(next?[this.s(next.at)+HALF_LENGTH]:[]),...(who>=0?[who]:[])].filter(v=>v>=from&&v<from+FIRST_REACH);
+    return list.length?Math.max(...list):null;
+  }
+
+  /** The everyday traffic on the car's way between it and what a question on the move is about, and how long each will take to be past
+   * that (seconds). */
+  private inFront(c:ChallengeDef,place:StagePlace,s:number):Array<{id:string;clear:number}>{
+    const to=this.aboutOf(c,place),car=this.scene.car();
+    if(to===null)return [];
+    const end=to+FIRST_PAST-s,near=(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-car.x,q.z-car.z)<end+(q.halfLength??CAR_HALF));
+    if(!near.length||end<=0)return [];
+    const way:Array<{x:number;z:number;d:number}>=[];for(let d=HALF_LENGTH+.5;d<=end;d+=1.5){const p=this.assist.pointAt(s+d);way.push({x:p.x,z:p.z,d})}
+    return near.flatMap(q=>{
+      const half=q.halfLength??CAR_HALF,body=[-1,-.5,0,.5,1].map(k=>({x:q.x+Math.sin(q.heading)*half*k,z:q.z-Math.cos(q.heading)*half*k}));
+      const on=way.find(w=>body.some(b=>Math.hypot(b.x-w.x,b.z-w.z)<FIRST_BESIDE));
+      return on?[{id:q.id,clear:(end-on.d)/Math.max(FIRST_GOES,q.speed)+.5}]:[];
+    });
+  }
+  private readonly abouts=new Map<StagePlace,number|null>();
+  private aboutOf(c:ChallengeDef,place:StagePlace):number|null{
+    if(!this.abouts.has(place))this.abouts.set(place,this.about(c,place));
+    return this.abouts.get(place)!;
+  }
+  /** Whether a question on the move can come a little later: it names nobody, or somebody on foot (who waits at the kerb). */
+  private canWait(place:StagePlace):boolean{return !place.when||this.route.actors.find(a=>a.id===place.when!.actor)?.kind==='pedestrian'}
 
   /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it), that will clear: not
    * one waiting on one of the route's own road users (queued behind one standing where the moment shows it, it goes

@@ -163,6 +163,8 @@ const sideOf=(turn:number):'left'|'right'|'off'=>turn>SIGNAL_TURN?'right':turn<-
 const WAVED_SECONDS=6;
 /** How far ahead (metres) a car sees a junction kept clear, to wait short of it. */
 const QUIET_LOOKAHEAD=50;
+/** One going the learner's way ahead of it, out of its sight, turns off this far (metres) before a junction kept clear. */
+const LED_TO=110;
 /** A road ending this close to a junction kept clear (metres beyond its circle) leads into it. */
 const QUIET_NEAR=40;
 /** A road narrower than this (half its width, metres) is single track: two cars cannot pass on it. */
@@ -311,6 +313,11 @@ export class Traffic implements SimModule{
   private leadsLearner(pose:Pose,learner:{pose:Pose}):boolean{
     const lp=learner.pose.position,dx=pose.position.x-lp.x,dz=pose.position.z-lp.z;
     return Math.cos(pose.heading-learner.pose.heading)>.7&&dx*Math.sin(learner.pose.heading)-dz*Math.cos(learner.pose.heading)>0&&Math.hypot(dx,dz)<150;
+  }
+  /** Going the learner's way, ahead of it, on the last LED_TO metres before a circle kept clear. */
+  private ledTo(d:Driver,learner:{pose:Pose}):boolean{
+    const p=d.car.pose,l=learner.pose,dx=p.position.x-l.position.x,dz=p.position.z-l.position.z;
+    return Math.cos(p.heading-l.heading)>.7&&dx*Math.sin(l.heading)-dz*Math.cos(l.heading)>0&&Math.hypot(dx,dz)<300&&this.toQuiet(d,LED_TO)<LED_TO;
   }
   /** Whether a point is in a circle kept clear now (or within `margin` metres of one). */
   private inQuiet(p:Vec2,margin=0):boolean{
@@ -1447,8 +1454,9 @@ export class Traffic implements SimModule{
       const inView=this.seen(car.pose.position,learner);
       const fromLearner=Math.hypot(car.pose.position.x-learner.pose.position.x,car.pose.position.z-learner.pose.position.z);
       if(d.waited>20&&!inView){car.visible=false;continue}
-      // In (or on its way into) a junction kept clear, out of the learner's sight: it turns off.
-      if(!inView&&this.options.keepClear&&(this.inQuiet(car.pose.position,10)||this.inQuiet(d.leg.points.at(-1)!)||(!!d.next&&this.inQuiet(d.next.points.at(-1)!)))){car.visible=false;continue}
+      // In (or on its way into) a junction kept clear, out of the learner's sight: it turns off. (So does one going the learner's way
+      // ahead of it on the road up to one: come upon there, slowing or at the lights, it was between the learner and the question.)
+      if(!inView&&this.options.keepClear&&(this.inQuiet(car.pose.position,10)||this.inQuiet(d.leg.points.at(-1)!)||(!!d.next&&this.inQuiet(d.next.points.at(-1)!))||this.ledTo(d,learner))){car.visible=false;continue}
       // Stopped at a dead end (the end of a cul-de-sac, or the edge of the area), pulled in and parked: gone once out of
       // the learner's sight.
       car.parked=d.why==='dead end'&&car.speed<.2;
