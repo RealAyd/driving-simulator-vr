@@ -52,7 +52,7 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'st-helens-liverpool-routes',
   briefing:'St Helens, Linkway East and Cannington: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the test centre's car park, on its aisle, facing the way out.
-  start:{x:365,z:-406,headingDeg:68},
+  start:{x:366.4,z:-408.8,headingDeg:117},
   // The car park aisle and the way out to Navigation Road, Navigation Road to Pocket Nook Street, west through the
   // Standish Street lights, Standish Street, Hall Street and Shaw Street to Corporation Street, Corporation Street east to
   // Phoenix Brow, Peasley Cross roundabout, Linkway East to Cannington roundabout, round by Milverny Way and back, Linkway

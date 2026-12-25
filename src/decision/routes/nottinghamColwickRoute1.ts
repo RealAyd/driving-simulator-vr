@@ -47,7 +47,7 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   title:'Nottingham (Colwick): Colwick Loop Road and Victoria Road',
   scene:'nottingham-colwick-route-1',
   briefing:'Nottingham (Colwick): Colwick Loop Road and Victoria Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:310.5,z:520,headingDeg:355},
+  start:{x:311.1,z:520.1,headingDeg:10},
   through:pts([[322.0,440.0],[152.0,354.0],[-6.0,198.0],[169.0,155.0],[300.0,78.0],[390.0,-30.0],[334.0,-89.0],[101.0,-180.0],[-149.0,-265.0],[-276.0,-263.0],[-363.0,-116.0],[-404.0,57.0],[-333.0,281.0],[-149.0,431.0],[87.0,367.0],[321.0,467.0]]),
   shifts:[{from:p(-348.9,-83.4),to:p(-348.2,-58.4),left:.5},{from:p(284.0,331.4),to:p(309.4,331.6),left:.55}],
   actors:[

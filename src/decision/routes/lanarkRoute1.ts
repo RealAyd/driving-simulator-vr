@@ -47,7 +47,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Lanark: Hyndford Road and St Leonard Street',
   scene:'lanark-route-1',
   briefing:'Lanark: Hyndford Road and St Leonard Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:1091.7,z:651.8,headingDeg:133},
+  start:{x:1107.3,z:667.3,headingDeg:142},
   through:pts([[912,561],[332,201],[-265,-107],[-796,-285],[-1100,-442],[-1007,-530],[-813,-597],[-681,-706],[-660,-660],[-746,-552],[-790,-515],[-656,-342],[-441,-183],[200,128],[912,561],[1172,688],[1042,773]]),
   shifts:[{from:p(1093.1,653.2),to:p(1108.4,669.0),left:0.3},{from:p(1141.5,710.3),to:p(1146.5,713.4),left:-0.35},{from:p(-1166.7,-513.3),to:p(-1163.4,-522.5),left:0.9},{from:p(249.1,156.6),to:p(227.0,144.9),left:0.5}],
   actors:[
