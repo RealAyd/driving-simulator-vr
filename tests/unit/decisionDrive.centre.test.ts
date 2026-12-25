@@ -6,6 +6,7 @@ import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 import {DECISION_ROUTES} from '../../src/decision/routes';
 import {withPassedTraffic} from '../../src/decision/passing';
 import type {DecisionRoute} from '../../src/decision/route';
+import {withStops} from '../../src/decision/stopLines';
 import {BACK_TO_CENTRE,JAM_AFTER,TO_NEXT} from '../../src/decision/runner';
 import {drive,loadScene,segDistance,misplaced} from './decisionDrive';
 
@@ -31,7 +32,7 @@ const ROUTES:DecisionRoute[]=DECISION_ROUTES.filter(r=>wanted?wanted.includes(r.
 const driven=new Map<string,Promise<DecisionRoute>>();
 const asDriven=(r:DecisionRoute)=>{
   let v=driven.get(r.id);
-  if(!v){v=PASSED?Promise.resolve(r):loadScene(r).then(({place,keepClear})=>withPassedTraffic(r,()=>1,decisionPath(place,r,keepClear)));driven.set(r.id,v)}
+  if(!v){v=PASSED?Promise.resolve(r):loadScene(r).then(({place,keepClear})=>{const path=decisionPath(place,r,keepClear);return withPassedTraffic(withStops(place,r,path),()=>1,path)});driven.set(r.id,v)}
   return v;
 };
 
