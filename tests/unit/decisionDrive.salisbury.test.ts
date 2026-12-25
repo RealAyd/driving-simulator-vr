@@ -19,7 +19,7 @@ const PAUSES:Record<string,string[]>={
     'bishopdown-mini/approach','bishopdown-mini/clear',
     'denison-pull-up/approach','denison-pull-up/stopped',
     'denison-move-off/check','denison-move-off/clear',
-    'barrington-lights/approach','barrington-lights/clear',
+    'barrington-lights/approach',
     'london-road-crossing/approach','london-road-crossing/clear',
     'kelsey-right/approach','kelsey-right/clear'],
   'salisbury-2':['leave-test-centre/approach','leave-test-centre/clear',
@@ -28,7 +28,7 @@ const PAUSES:Record<string,string[]>={
     'milford-lights/approach','milford-lights/clear',
     'castle-street-lights/approach','castle-street-lights/clear',
     'castle-street-mini/approach','castle-street-mini/clear',
-    'castle-roundabout/approach','castle-roundabout/clear',
+    'castle-roundabout/approach',
     'manor-right/approach','manor-right/clear']
 };
 /** Where each drive ends: back on Rougemont Close by the test centre (its own way in is a driveway, not built). */
