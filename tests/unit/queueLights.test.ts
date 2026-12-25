@@ -30,8 +30,8 @@ describe('standing in a queue',()=>{
     gone=true;stand(14);
     expect(green).toMatchObject(own.lane);
   });
-  // (Each waiting for the next, the last of them for the car: only the nearest was taken off, and another came up behind.)
-  it('stood long behind a queue that does not move, takes the one at its head off the road too',()=>{
+  // (Each waiting for the next, the last of them for the car: only the nearest was taken off, and the next came up.)
+  it('stood long behind a queue that does not move, takes it off the road up to the one at its head',()=>{
     const real=ALL_ROUTES.find(r=>r.id==='brentwood-1')!,first=real.challenges[0]!,on=(z:number)=>({x:0,z});
     const far={...first,instructAt:on(-300),endAt:on(-380),quietUntil:undefined,lights:undefined,starts:[],place:Object.fromEntries(first.stages.map(q=>[q.id,{...first.place[q.id]!,when:undefined,pause:{kind:'stop' as const,at:on(-350)}}]))};
     const route={...real,start:{x:0,z:0,headingDeg:0},challenges:[far],actors:[]} as unknown as typeof real,off:string[]=[],still=()=>{};
@@ -41,6 +41,6 @@ describe('standing in a queue',()=>{
     const runner=new DecisionRunner(route,[{x:0,z:1},{x:0,z:-400}],LEARNER_CAR,scene);
     runner.begin(null);
     for(let i=0;i<46*60;i++){runner.controls();runner.update()}
-    expect(off.sort()).toEqual(['head','near']);
+    expect(off.sort()).toEqual(['head','near','next']);
   });
 });

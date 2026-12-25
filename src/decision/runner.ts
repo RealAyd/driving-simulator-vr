@@ -677,9 +677,9 @@ export class DecisionRunner{
       // the car stopped, whoever holds it: two in a knot, holding it by turns, otherwise restarted the count, and the car
       // stood on past it: Avonmouth 2, pattern 14.)
       if(held&&car0.speed<.1){this.jamTime+=1/60;this.jamWho=held}else if(car0.speed>1){this.jamTime=0;this.jamWho=''}
-      // (And the one at the head of its queue, which holds them all: with only the nearest gone, the next came up into its
-      // place, and the car stood there for minutes: Goodmayes, Kinfauns Road.)
-      if(this.jamWho&&this.jamTime>JAM_AFTER){const head=this.headOf(this.jamWho)?.id;if(head&&head!==this.jamWho)this.scene.retire?.(head);this.scene.retire?.(this.jamWho);this.jamTime=0;this.jamWho=''}
+      // (And the queue it stands in, up to the one at its head, which holds them all: with only the nearest gone, the next came
+      // up into its place, and the car stood there for minutes: Goodmayes, Kinfauns Road.)
+      if(this.jamWho&&this.jamTime>JAM_AFTER){for(const id of this.queueOf(this.jamWho))this.scene.retire?.(id);this.jamTime=0;this.jamWho=''}
       // (Held standing by traffic, whoever holds it from one moment to the next: counted until the car moves on.)
       this.streamTime=held&&car0.speed<.1?this.streamTime+1/60:car0.speed>1?0:this.streamTime;
     }
@@ -1120,17 +1120,16 @@ export class DecisionRunner{
   /** Lights changed for the car after a long wait at red (RED_WAIT), held green until it is past them. */
   private greenAt:(Vec2&{group:string})|null=null;
 
-  /** The background road user at the head of the queue one stands in: itself, when it is behind no other. */
-  private headOf(id:string){
-    const traffic=this.scene.traffic?.()??[];
-    let q=traffic.find(x=>x.id===id);
-    for(let n=0;n<8&&q;n++){const next=q.why?.match(/^behind (\S+)/)?.[1],on=next&&traffic.find(x=>x.id===next);if(!on)break;q=on}
-    return q;
+  /** The queue a background road user stands in: it, the one it is behind, and so on up to the head. */
+  private queueOf(id:string):string[]{
+    const why=new Map((this.scene.traffic?.()??[]).map(q=>[q.id,q.why??''])),out=[id];
+    for(let next=id;out.length<8;out.push(next)){next=why.get(next)?.match(/^behind (\S+)/)?.[1]??'';if(!why.has(next)||out.includes(next))break}
+    return out;
   }
 
   /** The red stop line a background road user waits at, or the one at the head of its queue does; null when none does. */
   private lineOf(id:string):(Vec2&{group:string})|null{
-    const q=this.headOf(id);
+    const head=this.queueOf(id).at(-1),q=(this.scene.traffic?.()??[]).find(x=>x.id===head);
     if(!q||q.why!=='lights')return null;
     const fx=Math.sin(q.heading),fz=-Math.cos(q.heading);
     let best:(Vec2&{group:string})|null=null,least=20;

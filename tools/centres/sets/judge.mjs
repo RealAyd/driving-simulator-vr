@@ -73,6 +73,19 @@ export function drivenWrong(K,r,route,path,{traffic=false,skip=false}={}){
   return out;
 }
 
+/** The screens a question is seen on, and what the panel and the buttons leave free: as tests/unit/arrivals.test.ts has them. */
+const SCREENS=[['phone',844,390,381],['computer',1280,720,345]].map(([name,w,h,panel])=>[name,{left:2*panel/w-1,right:1,bottom:-1,top:1-120/h},{halfAcross:95*Math.PI/360,halfUp:Math.atan(Math.tan(95*Math.PI/360)*h/w)}]);
+/** Questions whose road user the app cannot get into its picture, on a phone or a computer. */
+async function unseen(K,route,run){
+  const F=await K.E.L('/src/decision/framing.ts'),{place,layout}=await K.D.loadScene(route),tall=F.tallThings(place,layout),out=[];
+  for(const p of run.pauses){
+    if(!p.subject)continue;
+    const q=F.fromCar({position:{x:p.car.position.x,y:0,z:p.car.position.z},heading:p.car.heading},p.subject,tall),frame=p.at.place.frame;
+    for(const [name,free,lens] of SCREENS){const shot=F.frameQuestion(frame,q.subject,free,lens,q.tall);if(!F.shows(shot??F.ownShot(frame),q.subject.at,free,lens,q.tall))out.push(fault(p.at.challenge.id,'picture',`${p.at.stage.id}: not in the picture on a ${name}`))}
+  }
+  return out;
+}
+
 /** The set driven: `how`: plain, 4 or 14 (traffic patterns), skip, or alone (each scenario by itself). */
 export async function driven(K,route,how){
   const {E,D}=K,{place,keepClear}=await D.loadScene(route),path=E.decisionPath(place,route,keepClear),as=K.withPassedTraffic(K.withStops(place,route,path),()=>1,path);
@@ -87,5 +100,5 @@ export async function driven(K,route,how){
     return out;
   }
   const traffic=how==='plain'?0:30,r=await D.drive({},null,traffic,how==='plain'?undefined:how==='14'?14:4,as,how==='skip');
-  return drivenWrong(K,r,as,path,{traffic:traffic>0,skip:how==='skip'});
+  return [...drivenWrong(K,r,as,path,{traffic:traffic>0,skip:how==='skip'}),...(how==='plain'?await unseen(K,route,r):[])];
 }
