@@ -45,7 +45,7 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Rothesay: Battery Place and Mountstuart Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-757,z:320,headingDeg:345},
   through:pts([[-557,323],[-520,240],[-437,108],[-270,-100],[-128,-262],[246,-502],[455,-540],[298,-413],[196,-365],[190,-395],[59,-371],[-128,-262],[-270,-100],[-437,108],[-520,235],[-557,323],[-650,370],[-695,480],[-765,405],[-757,320]]),
-  shifts:[{from:p(-737.8,235.1),to:p(-710.3,225.9),left:0.5},{from:p(-660.3,234.6),to:p(-654.3,238.6),left:0.5},{from:p(-632.9,308.6),to:p(-642.0,315.7),left:-1},{from:p(-254.1,-122.6),to:p(-239.0,-142.5),left:0.5}],
+  shifts:[{from:p(-737.8,235.1),to:p(-710.3,225.9),left:0.5},{from:p(-660.3,234.6),to:p(-654.3,238.6),left:0.9},{from:p(-632.9,308.6),to:p(-642.0,315.7),left:-1},{from:p(-254.1,-122.6),to:p(-239.0,-142.5),left:0.5}],
   actors:[
     {id:'castle-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CASTLE_LEFT_PEDESTRIAN)},
     {id:'princes-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(PRINCES_PEDESTRIAN)},
