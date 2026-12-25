@@ -45,14 +45,17 @@ function layForecourts(location:Location):void{
   });
   if(!stations.length)return;
   const hard=location.areas.filter(a=>HARD.has(a.kind)).map(a=>a.polygon);
+  // (Looked at on a copy: the roads are not finished yet (prepareRoundabouts), and what surfaceAt keeps of them, kerbs round
+  // corners that are no more, would stay.)
+  const early={...location,roads:location.roads.map(r=>({...r})),junctions:location.junctions.map(j=>({...j}))};
   for(const f of stations){
     const t=f.facingDeg*Math.PI/180,road={x:Math.sin(t),z:-Math.cos(t)},side={x:-road.z,z:road.x};
     const at=(along:number,out:number):Vec2=>({x:f.position.x+side.x*along+road.x*out,z:f.position.z+side.z*along+road.z*out});
     let under=0;
-    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const p=at(i*CANOPY.length/5,j*CANOPY.width/5);if(surfaceAt(location,p.x,p.z)||hard.some(a=>insidePolygon(p,a)))under++}
+    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const p=at(i*CANOPY.length/5,j*CANOPY.width/5);if(surfaceAt(early,p.x,p.z)||hard.some(a=>insidePolygon(p,a)))under++}
     if(under>=13)continue;
     let edge=0;
-    while(edge<FORECOURT.reach&&!surfaceAt(location,at(0,edge).x,at(0,edge).z))edge+=.5;
+    while(edge<FORECOURT.reach&&!surfaceAt(early,at(0,edge).x,at(0,edge).z))edge+=.5;
     // (No road that way: the pumps' own ground.)
     if(edge>=FORECOURT.reach)edge=CANOPY.width;
     const w=FORECOURT.wide/2;
