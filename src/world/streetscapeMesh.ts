@@ -306,6 +306,8 @@ export function prism(g:Geometry,x:number,z:number,y:number,height:number,r0:num
   }
 }
 
+/** What lies on a yard: concrete and the joints in it, tarmac mended, paint, a kerb. */
+const YARD_TONES={concrete:[.6,.59,.56],joint:[.34,.34,.33],patch:[.37,.37,.38],line:[.82,.82,.79],kerb:[.66,.65,.62]} satisfies Record<Exclude<StreetLayout['pads'][number]['kind'],'path'|'drive'>,RGB>;
 const CONTAINERS:readonly RGB[]=[[.2,.33,.5],[.52,.2,.16],[.22,.4,.32],[.6,.6,.58]];
 const POST_RED:RGB=[.72,.06,.07],BLACK:RGB=[.1,.1,.11],STEEL:RGB=[.62,.64,.66],TIMBER:RGB=[.5,.35,.22];
 /** A post box, bench, litter bin, bollard, cycle stand or pole: plain shapes, a few dozen triangles each. */
@@ -321,6 +323,9 @@ function streetItem(g:Geometry,{kind,x,z,y,heading}:StreetItem):void{
   }else if(kind==='bollard'){prism(g,x,z,y,.78,.075,.07,BLACK,6);prism(g,x,z,y+.78,.09,.072,.072,[.88,.88,.85],6);prism(g,x,z,y+.87,.12,.075,.03,BLACK,6);
   }else if(kind==='cycle-stand'){
     for(const side of [-.8,0,.8]){for(const ahead of [-.36,.36])box(g,at(side,ahead),y,f,.05,.05,.75,flatFace(STEEL));box(g,at(side,0),y+.75,f,.05,.77,.05,flatFace(STEEL))}
+  }else if(kind==='pallets'){
+    // (Three or four, not quite square on one another.)
+    for(let k=0,n=3+Math.abs(Math.round(x*3+z))%3;k<n;k++){const a=heading+((k*37)%7-3)*.02,d={x:Math.sin(a),z:-Math.cos(a)};box(g,{x,z},y+k*.15,d,1.2,1,.03,flatFace(TIMBER.map(v=>v*.6) as RGB));box(g,{x,z},y+k*.15+.03,d,1.18,.98,.11,flatFace(TIMBER))}
   }else if(kind==='container')box(g,{x,z},y,f,2.44,6.06,2.59,regionFace(REGIONS.cladding,CONTAINERS[Math.abs(Math.round(x*7+z*3))%CONTAINERS.length]!));
   else prism(g,x,z,y,8.4,.14,.1,[.42,.35,.29],6);
 }
@@ -384,7 +389,11 @@ function townBuilding(b:Builders,t:TownBuilding):void{
       else for(let k=0,n=Math.ceil(len/SHEET_WIDTH);k<n;k++)b.detail.regionQuad(q(k*len/n,(k+1)*len/n,y0+plinth,H,0),REGIONS.cladding,colour,o);
     }else for(const [s0,s1,h0,h1] of pieces){
       const quad=q(s0,s1,h0,h1,0),[u0,u1,v0,v1]=[(u+s0)/BRICK_TILE,(u+s1)/BRICK_TILE,(h0-y0)/BRICK_TILE,(h1-y0)/BRICK_TILE];
-      if(brick)b.brick.polygon(quad,[[u0,v0],[u1,v0],[u1,v1],[u0,v1]],colour,o);
+      if(brick&&t.use==='residential'&&len>=LONG)for(const [k,c] of rowBricks(t,w,len,colour).entries()){
+        // (A long row was built, and mended, a few houses at a time: each stretch has its own brick.)
+        const n=rowStretches(len),e0=s0+(s1-s0)*k/n,e1=s0+(s1-s0)*(k+1)/n;
+        b.brick.polygon(q(e0,e1,h0,h1,0),[[(u+e0)/BRICK_TILE,v0],[(u+e1)/BRICK_TILE,v0],[(u+e1)/BRICK_TILE,v1],[(u+e0)/BRICK_TILE,v1]],c,o);
+      }else if(brick)b.brick.polygon(quad,[[u0,v0],[u1,v0],[u1,v1],[u0,v1]],colour,o);
       else b.detail.flat(quad,colour,o);
     }
     u+=len;
@@ -414,12 +423,13 @@ function townBuilding(b:Builders,t:TownBuilding):void{
       continue;
     }
     // (Far from the centre, no stone sills or door surrounds: they are not made out from the road there.)
-    const plain=t.detail==='low';
+    const plain=t.detail==='low',long=t.use==='residential'&&len>=LONG&&t.levels<=4;
     const windowAt=(s:number,sill:number,width=1.2,height=1.45)=>{
       b.detail.regionQuad(q(s-width/2,s+width/2,sill,sill+height,f),REGIONS.window,[1,1,1],o);
       const glow=lit(`${t.id},${u.toFixed(1)},${s.toFixed(1)},${sill.toFixed(1)}`,t.use==='residential'?.42:t.use==='shop'||t.use==='office'?.25:.08);
       if(glow)b.lights.flat(q(s-width/2+.05,s+width/2-.05,sill+.05,sill+height-.05,f+.01),glow,o);
       if(!plain)b.detail.flat(q(s-width/2-.08,s+width/2+.08,sill-.08,sill,.06),COLOURS.stone,o);
+      if(!plain&&long)b.detail.flat(q(s-width/2-.12,s+width/2+.12,sill+height,sill+height+.17,.04),COLOURS.stone,o);
     };
     if(homes&&!t.entrance){
       // A home's front: per house along it (about 5 m each, pairs mirrored), a front door with a stone surround and a
@@ -429,7 +439,9 @@ function townBuilding(b:Builders,t:TownBuilding):void{
         const s0=k*uw,left=k%2===0;
         const du=uw<3?s0+uw/2:left?s0+.95:s0+uw-.95,wu=left?s0+uw*.64:s0+uw*.36;
         if(!plain)b.detail.flat(q(du-.6,du+.6,y0,y0+2.25,f),COLOURS.stone,o);
-        b.detail.regionQuad(q(du-.47,du+.47,y0,y0+2.05,f+.01),REGIONS.door,door,o);
+        b.detail.regionQuad(q(du-.47,du+.47,y0,y0+2.05,f+.01),REGIONS.door,long?hex(ROW_DOORS[hashOf(`${t.id}-${k}`)%ROW_DOORS.length]!):door,o);
+        // (A little roof over it.)
+        if(!plain&&long){b.detail.flat([P(du-.8,y0+2.62,f),P(du+.8,y0+2.62,f),P(du+.8,y0+2.36,.75),P(du-.8,y0+2.36,.75)],COLOURS.slate,[o[0],1.6,o[2]],true);b.detail.flat(q(du-.8,du+.8,y0+2.26,y0+2.36,.75),COLOURS.signWhite,o)}
         if(uw>=3)windowAt(wu,y0+.9,Math.min(1.8,uw*.38),1.35);
         for(let level=1;level<t.levels;level++){
           const sill=y0+level*STOREY+.95;
@@ -542,6 +554,18 @@ function storeFront(b:Builders,t:TownBuilding,P:(s:number,h:number,off?:number)=
   for(const [s,k] of [[c0,-1],[c1,1]] as const)b.detail.flat([P(s,low,.05),P(s,low,out),P(s,high,out),P(s,high,.05)],trim,[along[0]*k,0,along[2]*k]);
 }
 const DOOR_GLASS:RGB=[.17,.2,.23];
+
+/** The front doors along a row, each house's its own. */
+const ROW_DOORS=['#7a1f1f','#1f3a5f','#2d5a3d','#e8e6df','#2b2b2e','#5a3d28','#3f6472'] as const;
+/** A row's stretches of one brick: about two houses each. */
+const rowStretches=(len:number)=>Math.max(2,Math.round(len/10.4));
+function rowBricks(t:TownBuilding,w:TownBuilding['walls'][number],len:number,colour:RGB):RGB[]{
+  const other=COLOURS[t.palette==='red-brick'?'brown-brick':'red-brick'];
+  return Array.from({length:rowStretches(len)},(_,k)=>{
+    const h=hashOf(`${t.id}-${w.a.x.toFixed(0)}-${k}`),light=.88+(h%24)/100,c=(h>>>6)%6===0?other:colour;
+    return [c[0]*light,c[1]*light,c[2]*light];
+  });
+}
 
 /** A wall this long (metres) is not left bare, whichever way it faces. */
 const LONG=14;
@@ -836,7 +860,8 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   for(const p of street.pads)at(p.corners[0].x,p.corners[0].z,b=>{
     const y=p.y;
     const pts=p.corners.map(c=>[c.x,y,c.z] as V3);
-    b.detail.regionQuad(pts as [V3,V3,V3,V3],REGIONS.paving,p.kind==='path'?COLOURS.path:COLOURS.drive,[0,1,0]);
+    if(p.kind==='path'||p.kind==='drive')b.detail.regionQuad(pts as [V3,V3,V3,V3],REGIONS.paving,p.kind==='path'?COLOURS.path:COLOURS.drive,[0,1,0]);
+    else b.detail.flat(pts,YARD_TONES[p.kind],[0,1,0]);
   });
   // (Where in a section's mesh the numbers of each lamp post and pole are.)
   const parts=new Map<string,Array<{id:string;from:number;to:number}>>(),marked=(id:string,x:number,z:number,draw:(b:Builders)=>void)=>at(x,z,b=>{

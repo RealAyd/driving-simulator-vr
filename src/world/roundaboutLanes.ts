@@ -184,8 +184,8 @@ export function aroundRing(r:RingLanes,a:Vec2,b:Vec2,inDir:Vec2,outDir:Vec2,pick
 }
 
 /** Where a way that goes round the ring signals left to leave it: `from`, 3 m past the exit before its own, to `to`,
- * where it leaves (indices into `path`). None for a way that leaves by the first exit (signalled on the approach). */
-export function leaveSignal(r:RingLanes,path:readonly Vec2[],first:number,last:number):{from:number;to:number}|null{
+ * where it leaves (indices into `path`). `past`: how far round the exit before its own is, where that is known. None for a way that leaves by the first exit (signalled on the approach). */
+export function leaveSignal(r:RingLanes,path:readonly Vec2[],first:number,last:number,past?:number):{from:number;to:number}|null{
   // (How far round each point is from the first, by the ring's centreline: a lane nearer the island is shorter.)
   const at=[project(r,path[first]!).along],round=[0];
   for(let i=first+1;i<=last;i++){
@@ -194,7 +194,7 @@ export function leaveSignal(r:RingLanes,path:readonly Vec2[],first:number,last:n
   }
   // (Its own exit: the last one it has reached by where it comes off the carriageway, a few metres past it.)
   const span=round.at(-1)!,passed=r.exits.map(e=>ahead(r,at[0]!,e)).filter(d=>d>4&&d<=span+6).sort((x,y)=>x-y);
-  const before=passed.at(-2);
+  const before=past??passed.at(-2);
   if(before===undefined)return null;
   const k=round.findIndex(d=>d>=before+3);
   return k<0?null:{from:first+k,to:last};

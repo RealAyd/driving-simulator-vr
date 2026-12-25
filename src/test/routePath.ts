@@ -80,10 +80,10 @@ function crossing(a:Vec2,b:Vec2,c:Vec2,d:Vec2):Vec2|null{
 /** How far beyond the end of one lane, or before the start of the next, their crossing is used for a corner (m). */
 const CROSSING_REACH=4;
 
-/** A left turn (more than LEFT_FROM radians, less than LEFT_TO) is an arc from the one lane to the other, its radius (the car's
+/** A left turn (more than LEFT_FROM radians, less than LEFT_TO; a gentler one has a longer curve, to move over to its lane) is an arc from the one lane to the other, its radius (the car's
  * middle) the first that fits of LEFT_RADII: the whole car on the road round the kerb, and on its own half of the road it turns
  * into. (No wider than it needs: a wide one begins well before the line where the car waits, and it would stand there askew.) Its lanes are taken as straight as far as the arc reaches (within LEFT_STRAIGHT metres). */
-const LEFT_FROM=.6,LEFT_TO=2.3,LEFT_RADII=[5.1,5.4,5.7,6,6.5,7,4.9,TIGHTEST_TURN],LEFT_STRAIGHT=.3,LEFT_WAY=[3,9] as const;
+const LEFT_FROM=.9,LEFT_TO=2.3,LEFT_RADII=[5.1,5.4,5.7,6,6.5,7,4.9,TIGHTEST_TURN],LEFT_STRAIGHT=.3,LEFT_WAY=[3,9] as const;
 
 /** Off a mini-roundabout: the way round ends going round the disc, and the road out leaves at an angle to that (as
  * much as a right angle, more where the road is mapped from a point beside the ring), so the last LEAVE_MINI metres
@@ -149,14 +149,36 @@ function laneFor(leg:RouteLeg,next:RouteLeg|undefined,minis:readonly MiniRoundab
   return turn>RIGHT_TURN?-outer:outer;
 }
 
+/** A road's own sharp corner (more than CORNER radians at one point, at least CORNER_FROM metres from where the leg begins and
+ * ends, the road straight for CORNER_ALONE metres either side: two bends close together are gentle enough) is a turn like one into
+ * another road: the leg in two there, so that it gets a curve. (Two-way roads: on a one-way road
+ * of two lanes the lane would be chosen for a turn.) */
+const CORNER=.7,CORNER_FROM=8,CORNER_ALONE=4;
+function atCorners(leg:RouteLeg):RouteLeg[]{
+  if(leg.road.oneway)return [leg];
+  const line=leg.road.centreline,lo=Math.min(leg.from,leg.to)+CORNER_FROM,hi=Math.max(leg.from,leg.to)-CORNER_FROM,cuts:number[]=[];
+  let along=0;
+  for(let i=1;i+1<line.length;i++){
+    const a=line[i-1]!,b=line[i]!,c=line[i+1]!;
+    along+=Math.hypot(b.x-a.x,b.z-a.z);
+    const ux=b.x-a.x,uz=b.z-a.z,vx=c.x-b.x,vz=c.z-b.z;
+    if(Math.min(Math.hypot(ux,uz),Math.hypot(vx,vz))>CORNER_ALONE&&along>Math.max(lo,(cuts.at(-1)??-Infinity)+2*CORNER_FROM)&&along<hi&&Math.abs(Math.atan2(ux*vz-uz*vx,ux*vx+uz*vz))>CORNER)cuts.push(along);
+  }
+  if(leg.dir<0)cuts.reverse();
+  // (Each part's ends a hair inside its own piece of the road: the way there is read off the piece it lies on.)
+  const ends=[leg.from,...cuts,leg.to];
+  return ends.slice(1).map((to,i)=>({...leg,from:ends[i]!+(i?leg.dir*.01:0),to:to-(i<cuts.length?leg.dir*.01:0)}));
+}
+
 /**
  * The lane path along a mock test route, for assisted steering: points every 3 m in the left lane; past parked
  * cars, out towards the crown of the road (as a driver would), or between cars parked on both sides, easing in and
  * out over several metres. Offsets are metres left of the centreline. Each parked car is passed by its own size
  * (a van is wider than a small hatchback) with a clear gap; one given only as a point is taken as a typical car.
  */
-export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,minis:readonly MiniRoundabout[]=[],
+export function routeLanePath(planned:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,minis:readonly MiniRoundabout[]=[],
   onRoad?:(x:number,z:number)=>boolean):Vec2[]{
+  const legs=planned.flatMap(atCorners);
   const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean}>=[];
   for(const [legIndex,leg] of legs.entries()){
     const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3)),lane=laneFor(leg,legs[legIndex+1],minis);
