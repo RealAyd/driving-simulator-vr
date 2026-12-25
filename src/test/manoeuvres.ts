@@ -464,7 +464,8 @@ export class Manoeuvre{
     // (Going along the road, not over it or round a corner: the nearest road there can be another one.)
     if(!k||k.angle>ALONG)return false;
     if(kind==='parallel-park')return !!Manoeuvre.parkingTarget(location,parked,l);
-    if(kind==='emergency-stop')return !!Manoeuvre.kerbGapAhead(location,parked,k);
+    // (Nor round a bend on the way in to the kerb: over the corner of the pavement. Newton Abbot, Andy Bush Close.)
+    if(kind==='emergency-stop'){const spot=Manoeuvre.kerbGapAhead(location,parked,k);return !!spot&&!bends(k.road,k.along,spot.end)}
     // (On its own side: out past parked cars in a narrow street, it is over the middle before it is asked.)
     return k.right>=k.left+.5&&!!Manoeuvre.rightWay(location,parked,k,l.speed);
   }
@@ -524,7 +525,8 @@ export class Manoeuvre{
       const behindEnd=k.dir>0?t.along-CAR_LENGTH*3:len-t.along-CAR_LENGTH*3;
       if(behindEnd<15||(k.dir>0?len-t.along:t.along)<15)continue;
       const target={road:k.road,dir:k.dir,along:t.along,left:t.left,wide:(t.c as Partial<KerbFootprint>).halfWidth??.9,long:(t.c as Partial<KerbFootprint>).halfLength??CAR_LENGTH/2},{fwd,rev}=parkWays(target,k.along,parked),end=rev.at(-1)!;
-      if(!crossed(location,k.road,t.along-k.dir*CAR_LENGTH*3,t.along)&&wayClear(location,fwd,parked)&&wayClear(location,rev.slice(-1),parked)&&safeToStop(location,end.x,end.z,headingOn(k.road,t.along-k.dir*CAR_LENGTH*2,k.dir)))return target;
+      const space=[t.along-k.dir*CAR_LENGTH*3,t.along];
+      if(straightKerb(k.road,space)&&!crossed(location,k.road,space[0]!,space[1]!)&&wayClear(location,fwd,parked)&&wayClear(location,rev.slice(-1),parked)&&safeToStop(location,end.x,end.z,headingOn(k.road,t.along-k.dir*CAR_LENGTH*2,k.dir)))return target;
     }
     return null;
   }

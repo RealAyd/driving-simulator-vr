@@ -13,6 +13,8 @@ import {nearRoad,onOtherCarriageway,pointAtAlong,roadHalfWidth,roadsChanged,road
 const BEFORE_STUDS=2;
 /** A stop is for a crossing this far beyond it, or this far before it (metres, along the road). */
 const BEYOND=12,BEFORE=25;
+/** A line further before its crossing than this is drawn up to it, in mid-road (metres). */
+const EARLY=8;
 /** With this much from the crossing to the next line (metres) a car can wait there clear of it: at a crossing with lights of its
  * own, both lines stay. */
 const CAR_ROOM=5.5;
@@ -277,6 +279,8 @@ function lined(location:Location,group:SignalGroup,roads:ReadonlyMap<string,Road
       const near=stops.flatMap(s=>{const by=ahead(line,s.at);return by===null?[]:[{s,by}]});
       const beyond=near.filter(({by})=>by>.01&&by<(group.kind==='crossing'?far+CAR_ROOM:BEFORE));
       for(const {s} of beyond){s.at=line;s.line=true}
+      // (Lights in mid-road mapped a long way back from their crossing: the line is at it, not a car or two before. Wood Green, High Road.)
+      if(group.kind==='crossing'&&!beyond.length&&near.length&&near.every(({by})=>by<-EARLY&&by>-BEYOND)){near[0]!.s.at=line;near[0]!.s.line=true}
       if(beyond.length||near.some(({by})=>by<=.01&&by>-BEYOND))continue;
       // (No stop for it that way. Coming from the junction, none is wanted: its lights have let that traffic go. Going to it, or at a
       // crossing on its own, the traffic has to stop.)
