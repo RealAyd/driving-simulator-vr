@@ -223,18 +223,19 @@ async function film(browser,c){
 }
 
 /** Where a cut starts (seconds into the film): a number, or a mark of the driver's with seconds before or after it ("back-1"). */
-const cutFrom=(from,take,most)=>{
+const cutFrom=(cut,take,most)=>{
+  const [from,moving]=[cut].flat();
   const [,mark,plus]=/^([a-z]+)([+-][\d.]+)?$/.exec(String(from))??[];
   const at=mark?take.drill.marks[mark]+Number(plus??0):+from;
-  return Math.round(Math.max(0,Math.min(most,at))*FPS)/FPS;
+  return [Math.round(Math.max(0,Math.min(most,at))*FPS)/FPS,moving];
 };
 
-/** A cut of a take, `from` seconds in: H.264, with the app's sound. */
-function cut(c,folder,seconds,from){
+/** A cut of a take, `from` seconds in: H.264, with the app's sound. A cut given as [from, seconds] keeps its last picture from there on. */
+function cut(c,folder,seconds,from,moving=seconds){
   const file=join(out,`${c.name}-${seconds}s.mp4`),wav=join(folder,'sound.wav'),sound=existsSync(wav)&&c.sound!==false;
-  const r=spawnSync(process.env.FFMPEG??'ffmpeg',['-y','-loglevel','error','-framerate',String(FPS),'-start_number',String(Math.round(from*FPS)),'-i',join(folder,'%05d.jpg'),
+  const r=spawnSync(process.env.FFMPEG??'ffmpeg',['-y','-loglevel','error','-framerate',String(FPS),'-start_number',String(Math.round(from*FPS)),'-t',String(moving),'-i',join(folder,'%05d.jpg'),
     ...(sound?['-ss',String(from),'-i',wav]:[]),'-t',String(seconds),
-    '-vf','scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','18','-maxrate','9M','-bufsize','9M',
+    '-vf',`${moving<seconds?'tpad=stop=-1:stop_mode=clone,':''}scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p`,'-c:v','libx264','-preset','slow','-crf','18','-maxrate','9M','-bufsize','9M',
     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',
     ...(sound?['-c:a','aac','-b:a','192k','-af',`afade=t=in:d=0.15,afade=t=out:st=${seconds-.3}:d=0.3`]:[]),'-movflags','+faststart',file],{encoding:'utf8'});
   if(r.status!==0)throw new Error(`ffmpeg: ${String(r.stderr??r.error).slice(0,400)}`);
@@ -246,12 +247,12 @@ function cut(c,folder,seconds,from){
   let bad=0;
   for(const c of clips){
     // (Cut again from the frames kept: nothing filmed.)
-    if(o.cut){for(const [seconds,from] of Object.entries(c.cuts)){const folder=join(out,'takes',c.name),take=JSON.parse(readFileSync(join(folder,'take.json'),'utf8'));say(c,'made',cut(c,folder,+seconds,cutFrom(from,take,c.seconds-seconds)))}continue}
+    if(o.cut){for(const [seconds,from] of Object.entries(c.cuts)){const folder=join(out,'takes',c.name),take=JSON.parse(readFileSync(join(folder,'take.json'),'utf8'));say(c,'made',cut(c,folder,+seconds,...cutFrom(from,take,c.seconds-seconds)))}continue}
     // (A browser each: a place's memory is all given back.)
     const browser=await chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--hide-scrollbars','--mute-audio']});
     try{
       const take=await film(browser,c),whole=take.frames/FPS;
-      if(take.folder&&!o.look)for(const [seconds,from] of Object.entries(c.cuts??{[Math.floor(whole)]:0}))if(+seconds<=whole+.01)say(c,'made',cut(c,take.folder,+seconds,cutFrom(from,JSON.parse(readFileSync(join(take.folder,'take.json'),'utf8')),whole-seconds)));
+      if(take.folder&&!o.look)for(const [seconds,from] of Object.entries(c.cuts??{[Math.floor(whole)]:0}))if(+seconds<=whole+.01)say(c,'made',cut(c,take.folder,+seconds,...cutFrom(from,JSON.parse(readFileSync(join(take.folder,'take.json'),'utf8')),whole-seconds)));
       if(take.folder&&!o.look&&!o.keep&&!o.sound)rmSync(take.folder,{recursive:true,force:true});
       say(c,`done: ${take.frames} frames, ${take.each.toFixed(2)} s each`);
     }catch(e){bad=1;say(c,'FAILED',e.message.slice(0,400))}

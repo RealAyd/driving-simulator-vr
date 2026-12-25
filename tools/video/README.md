@@ -31,7 +31,7 @@ Needs Playwright with its Chromium (or `PW_CHROMIUM=/path/to/chromium`) and `ffm
 | `route`, `challenge` | The Scenarios route, and the scenario practised |
 | `take`, `takeSeconds` | Which run of the scenario is filmed (1 is the first). The traffic is different in each, so `--scan` (six runs, or `--scan=10`) lists them in `scans/<name>.json`: where the car is, and every vehicle within 60 m. The runs before the one filmed are driven first, each for `takeSeconds` (60), so leave that as it was when scanned |
 | `from`, `seconds` | The film starts this many seconds into the drive, and lasts this long |
-| `cuts` | The files made: `{"10": 4}` is 10 seconds, from 4 seconds into the film |
+| `cuts` | The files made: `{"10": 4}` is 10 seconds, from 4 seconds into the film; `[4, 9.5]` keeps its last picture after 9.5 of them |
 | `acts` | The learner's own controls: `{"at": 9, "act": "indicator-right"}` (seconds into the drive); `{"at": 0, "yaw": 20}` turns the camera round the car |
 | `conditions` | `day`, `dusk`, `night`, `rain`, `night-rain` |
 | `show` | Parts of the app's screen kept in the picture (`"#hud-task"`: the examiner's words); the rest is hidden |
