@@ -214,7 +214,7 @@ export class RoadGround{
     const joint:Joint={at,tarmac:[],parts:[],kerbs:[]},y=a.road.surfaceHeight,top=y+a.road.kerbHeight;
     const ba=this.beside(a.road,a.along,a.dir),bb=this.beside(b.road,b.along,-b.dir),same=ba.length===bb.length&&ba.every((p,i)=>p.part===bb[i]!.part);
     const widest=Math.max(a.half,b.half)+Math.max(ba.at(-1)?.to??0,bb.at(-1)?.to??0);
-    if(turn*widest<.02)return joint;
+    if(turn*widest<.004)return joint;
     const n=Math.max(1,Math.ceil(turn/.3)),from=a.angle+Math.PI/2;
     const point=(k:number,off:(t:number)=>number)=>{const t=k/n,g=from+turn*t,r=a.half+(b.half-a.half)*t+off(t);return {x:at.x+Math.cos(g)*r,z:at.z+Math.sin(g)*r}};
     const edge=Array.from({length:n+1},(_,k)=>point(k,()=>0));
@@ -234,7 +234,7 @@ export class RoadGround{
   }
 
   /** The curve of the kerb at a corner (kerbCorners.ts): the road out to it, from the roads' middles, and its kerb. */
-  private corner({at,centre,arc,middle,road}:KerbCorner):Joint{
+  private corner({at,centre,radius,pave,arc,middle,road}:KerbCorner):Joint{
     const y=road.surfaceHeight,top=y+road.kerbHeight,joint:Joint={at,tarmac:[],parts:[],kerbs:[]};
     const piece=(a:Vec2,b:Vec2,c:Vec2)=>{
       const k=cross(a,b,c);
@@ -247,7 +247,12 @@ export class RoadGround{
       if(j===middle.length-1||i<arc.length-1&&(i+1)*(middle.length-1)<=(j+1)*(arc.length-1)){piece(middle[j]!,arc[i]!,arc[i+1]!);i++}
       else{piece(middle[j]!,middle[j+1]!,arc[i]!);j++}
     }
-    for(let k=0;k<arc.length-1;k++){const f=face(arc[k]!,arc[k+1]!,centre,y,top);joint.kerbs.push({...f,out:{x:-f.out.x,z:-f.out.z}})}
+    const back=(p:Vec2):Vec2=>({x:centre.x+(p.x-centre.x)*(1-pave/radius),z:centre.z+(p.z-centre.z)*(1-pave/radius)});
+    for(let k=0;k<arc.length-1;k++){
+      const a=arc[k]!,b=arc[k+1]!,f=face(a,b,centre,y,top),ring=[a,b,back(b),back(a)];
+      joint.kerbs.push({...f,out:{x:-f.out.x,z:-f.out.z}});
+      joint.parts.push({part:'pavement',y:top,ring:area(ring)>0?ring:ring.reverse()});
+    }
     return joint;
   }
 

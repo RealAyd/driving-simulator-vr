@@ -171,7 +171,7 @@ export function splitterMarks(s:Splitter):Array<{a:Vec2;b:Vec2;width:number}>{
   for(let d=two;d<length-1e-6;d+=2)out.push({a:at(d,0),b:at(Math.min(length,d+2),0),width:EDGE});
   for(let d=.7;d<two;d+=EVERY){
     const w=half(d)-EDGE*1.5;
-    if(w<.15)break;
+    if(w<.09)break;
     // (At about 45 degrees: as far along as across.)
     const w2=Math.min(w,half(d+2*w)-EDGE*1.5);
     out.push({a:at(d,-w),b:at(d+w+w2,w2),width:STRIPE});

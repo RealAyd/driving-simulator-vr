@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,pavementWidthAt,roadHalfWidth,roadsNear,sampleRoad} from './roadGeometry';
+import {insidePolygon,pavementWidthAt,roadHalfWidth,roadsNear,roundMini,sampleRoad} from './roadGeometry';
 
 /**
  * The curve of the kerb at the corners of junctions: one source for what is drawn (roadGround.ts) and for what the car
@@ -15,12 +15,16 @@ export interface KerbCorner{
   arc:Vec2[];
   /** The middles of the two roads, from beside one end of the curve through the junction to beside the other. */
   middle:Vec2[];
+  /** The pavement's width behind it, kept all the way round (metres, no more than the radius). */
+  pave:number;
   road:Road;
 }
 
 /** How big (metres): on streets, in yards and car parks, and where both pavements are at least `wide`. The least pavement
  * left behind the curve at the corner, and the smallest curve worth having. */
 const RADIUS={street:4.5,service:3,most:6,wide:3.5,behind:1,least:.5} as const;
+/** The widest pavement carried round a curve (metres). */
+const PAVE_MOST=3;
 /** Corners sharper or blunter than these (radians) have none: two roads merging, a bend. */
 const SHARPEST=.5,BLUNTEST=2.75;
 /** The furthest from the junction a curve may begin (metres). */
@@ -117,16 +121,19 @@ function corners(location:Location):KerbCorner[]{
     return Math.min(aim,(pave/s-RADIUS.behind)/(1/s-1));
   };
   /** The curve with its ends at `ta` and `tb`, unless another road comes into it. */
-  const curve=(centre:Vec2,radius:number,ta:Vec2,tb:Vec2,middle:Vec2[],at:Vec2,road:Road,own:ReadonlySet<Road>):KerbCorner|null=>{
+  const curve=(centre:Vec2,radius:number,ta:Vec2,tb:Vec2,middle:Vec2[],at:Vec2,pave:number,road:Road,own:ReadonlySet<Road>):KerbCorner|null=>{
     const g0=Math.atan2(ta.z-centre.z,ta.x-centre.x),turn=(t=>Math.atan2(Math.sin(t),Math.cos(t)))(Math.atan2(tb.z-centre.z,tb.x-centre.x)-g0);
     if(Math.abs(turn)<.15)return null;
     const n=Math.max(2,Math.ceil(Math.abs(turn)/.24)),arc=Array.from({length:n+1},(_,k)=>({x:centre.x+Math.cos(g0+turn*k/n)*radius,z:centre.z+Math.sin(g0+turn*k/n)*radius}));
     for(const o of roadsNear(location.roads,centre.x,centre.z))if(!own.has(o)&&arc.some(p=>sampleRoad(o,p.x,p.z).distance<roadHalfWidth(o)-.05))return null;
-    return {at,centre,radius,arc,middle,road};
+    return {at,centre,radius,arc,middle,pave:Math.min(pave,radius,PAVE_MOST),road};
   };
-  /** Whether enough pavement is left behind the curve all the way round: `off`, how far a place is from the nearer kerb. */
-  const behind=(c:KerbCorner,off:(p:Vec2)=>number,pave:number)=>c.arc.every(p=>{
-    const k=Math.min(1,RADIUS.behind/c.radius);return off({x:p.x+(c.centre.x-p.x)*k,z:p.z+(c.centre.z-p.z)*k})<=pave+.02});
+  /** Whether enough pavement is left behind the curve all the way round. */
+  const behind=(c:KerbCorner)=>c.arc.every(p=>{
+    const k=Math.min(1,RADIUS.behind/c.radius),q={x:p.x+(c.centre.x-p.x)*k,z:p.z+(c.centre.z-p.z)*k},mini=location.junctions.find(j=>gap(j.position,q)<j.radius+4);
+    return roadsNear(location.roads,q.x,q.z).some(r=>{const s=sampleRoad(r,q.x,q.z);return s.distance<=roadHalfWidth(r)+pavementWidthAt(r,s.along,Math.sign(s.lateral)||1)+.02})
+      ||!!mini&&gap(mini.position,q)<=mini.radius+(roundMini(location,mini)?.width??0)+.02;
+  });
   const edge=(c:Vec2,m:Vec2,r:number)=>{const l=gap(c,m)||1;return {x:c.x+(m.x-c.x)*r/l,z:c.z+(m.z-c.z)*r/l}};
   for(const {at,arms} of nodes.values()){
     const mini=location.junctions.find(j=>gap(j.position,at)<j.radius);
@@ -145,8 +152,8 @@ function corners(location:Location):KerbCorner[]{
             if(!f)continue;
             const c={x:f.x,z:f.z*right},m=nearest(s,c).at,to=upTo(s.line,m),turned=Math.abs((t=>Math.atan2(Math.sin(t),Math.cos(t)))(Math.atan2(c.z-at.z,c.x-at.x)-a.angle));
             if(along(to)>s.most||turned>free)continue;
-            const got=curve(c,r,edge(c,m,r),edge(c,mini.position,r),[...to.reverse()],at,a.road,new Set(arms.map(x=>x.road)));
-            if(got&&behind(got,p=>Math.min(nearest(s,p).off,gap(p,mini.position)-mini.radius),s.pave)){out.push(got);break}
+            const got=curve(c,r,edge(c,m,r),edge(c,mini.position,r),[...to.reverse()],at,s.pave,a.road,new Set(arms.map(x=>x.road)));
+            if(got&&behind(got)){out.push(got);break}
           }
         }
       });
@@ -165,8 +172,8 @@ function corners(location:Location):KerbCorner[]{
         if(!c)continue;
         const ma=nearest(sa,c).at,mb=nearest(sb,c).at,la=upTo(sa.line,ma),lb=upTo(sb.line,mb);
         if(along(la)>sa.most||along(lb)>sb.most)continue;
-        const got=curve(c,r,edge(c,ma,r),edge(c,mb,r),[...la.reverse(),...lb.slice(1)],at,a.road,own);
-        if(got&&behind(got,p=>Math.min(nearest(sa,p).off,nearest(sb,p).off),pave)){out.push(got);break}
+        const got=curve(c,r,edge(c,ma,r),edge(c,mb,r),[...la.reverse(),...lb.slice(1)],at,pave,a.road,own);
+        if(got&&behind(got)){out.push(got);break}
       }
     });
   }
@@ -193,12 +200,18 @@ function of(location:Location):Known{
 /** Every curve at a location, worked out once for its roads. */
 export const kerbCorners=(location:Location):readonly KerbCorner[]=>of(location).all;
 
-/** The road whose carriageway a corner's curve gives a place beside the roads' own (null: none does). */
-export function cornerRoad(location:Location,x:number,z:number):Road|null{
+/** What a corner's curve makes of a place beside the roads' own carriageways: the road out to the kerb, the pavement behind
+ * it, or nothing. */
+export function atCorner(location:Location,x:number,z:number):{road:Road;kind:'carriageway'|'pavement'}|null{
   const list=of(location).cells.get(Math.floor(x/CELL)*65537+Math.floor(z/CELL));
+  let behind:Road|null=null;
   if(list)for(const c of list){
-    const dx=x-c.centre.x,dz=z-c.centre.z,d2=dx*dx+dz*dz;
-    if(d2>=c.radius*c.radius&&insidePolygon({x,z},[c.centre,...c.middle]))return c.road;
+    const dx=x-c.centre.x,dz=z-c.centre.z,d2=dx*dx+dz*dz,inner=c.radius-c.pave;
+    if(d2<inner*inner||!insidePolygon({x,z},[c.centre,...c.middle]))continue;
+    if(d2>=c.radius*c.radius)return {road:c.road,kind:'carriageway'};
+    behind=c.road;
   }
-  return null;
+  return behind&&{road:behind,kind:'pavement'};
 }
+/** Whether a place is on the road out to a corner's kerb. */
+export const cornerRoad=(location:Location,x:number,z:number):boolean=>atCorner(location,x,z)?.kind==='carriageway';

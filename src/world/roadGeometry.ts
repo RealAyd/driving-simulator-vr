@@ -1,5 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {cornerRoad} from './kerbCorners';
+import {atCorner} from './kerbCorners';
 
 export interface RoadSample{
   roadId:string;
@@ -168,9 +168,10 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
     if(offset<=half+width&&!result&&(offset<=half+road.pavementWidth||!onOtherCarriageway(location,x,z,road.id,.4)))
       result={height:road.surfaceHeight+road.kerbHeight,kind:'pavement',roadId:road.id};
   }
-  // Beside the roads: the bit of road inside a corner's curve.
-  const corner=cornerRoad(location,x,z);
-  if(corner)return {height:corner.surfaceHeight,kind:'carriageway',roadId:corner.id};
+  // Beside the roads: round a corner's curve.
+  const corner=atCorner(location,x,z);
+  if(corner?.kind==='carriageway')return {height:corner.road.surfaceHeight,kind:'carriageway',roadId:corner.road.id};
+  if(corner&&!result)return {height:corner.road.surfaceHeight+corner.road.kerbHeight,kind:'pavement',roadId:corner.road.id};
   // The pavement round a mini-roundabout, from one road's to the next.
   if(!result)for(const junction of location.junctions)
     if(Math.hypot(x-junction.position.x,z-junction.position.z)<=junction.radius+3){

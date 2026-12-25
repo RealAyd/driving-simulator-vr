@@ -97,7 +97,7 @@ describe('the ground where roads meet',()=>{
     const l=await place('birmingham-kingstanding-route-1'),sizes=kerbCorners(l).map(c=>c.radius).sort((a,b)=>a-b);
     expect(sizes[sizes.length>>1]).toBeCloseTo(4.5,1);
     for(const c of kerbCorners(l)){
-      const p=c.arc[c.arc.length>>1]!,k=Math.min(1,.9/c.radius);
+      const p=c.arc[c.arc.length>>1]!,k=Math.min(.9,.9/c.radius);
       expect(surfaceAt(l,p.x+(c.centre.x-p.x)*k,p.z+(c.centre.z-p.z)*k)?.kind).toBe('pavement');
     }
   });
