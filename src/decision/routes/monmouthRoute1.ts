@@ -301,7 +301,7 @@ export const MONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(258.6,-433.4),
       quiet:[{x:292,z:-450,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(336.7,-471.9)},when:{actor:'dixton-pedestrian',at:p(293.0,-447.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(336.7,-471.9)},when:{actor:'dixton-pedestrian',at:p(292.5,-448.4)},frame:{yaw:0,pitch:28},
           state:'On Dixton Road.'},
         held:{pause:{kind:'stop',at:p(306.2,-456.8)},when:{actor:'dixton-pedestrian',at:p(289.4,-454.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

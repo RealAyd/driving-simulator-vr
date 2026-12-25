@@ -220,7 +220,7 @@ export const LEIGHTON_BUZZARD_STANBRIDGE_ROAD_ROUTE_1:DecisionRoute=withTurnButt
       endAt:p(-1011.0,-20.4),
       quiet:[{x:-1009,z:-61,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1003.6,-118.1)},when:{actor:'lywood-pedestrian',at:p(-1005.5,-61.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-1003.6,-118.1)},when:{actor:'lywood-pedestrian',at:p(-1006.8,-61.2)},frame:{yaw:0,pitch:28},
           state:'On Lywood Road.'},
         held:{pause:{kind:'stop',at:p(-1006.8,-77.3)},when:{actor:'lywood-pedestrian',at:p(-1012.4,-61.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

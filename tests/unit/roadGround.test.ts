@@ -266,6 +266,14 @@ describe('markings at junctions',()=>{
     expect(through(apex,base)).toBe(true);
     expect(through({x:apex.x+(apex.x-base.x),z:apex.z+(apex.z-base.z)},{x:apex.x+2*(apex.x-base.x),z:apex.z+2*(apex.z-base.z)})).toBe(false);
   });
+  it('a give way triangle is not painted over a zebra just before the line (Hendon 2, the Grahame Park Way roundabout)',async()=>{
+    const l=await place('hendon-london-route-2'),mouths=junctionMouths(l).filter(m=>m.kind==='give-way'&&!m.short&&m.edge?.length!==0);let near=0;
+    for(const m of mouths)for(const c of l.crossings.filter(c=>c.roadId===m.road.id)){
+      near+=Math.abs(m.lineAlong-c.along)<12?1:0;
+      for(const t of mouthTriangles(l,m))for(const p of t)expect(Math.abs(sampleRoad(m.road,p.x,p.z).along-c.along),c.id).toBeGreaterThan(c.width/2);
+    }
+    expect(near).toBeGreaterThan(0);
+  });
   it('no triangle is painted out on the road a short side road starts from (Malton, Peasey Hills Road)',async()=>{
     const l=await place('malton-route-1'),mouths=junctionMouths(l),triangles=mouths.flatMap(m=>m.short?[]:mouthTriangles(l,m).map(t=>({m,t})));
     expect(triangles.length).toBeGreaterThan(mouths.length/2);
@@ -281,5 +289,14 @@ describe('markings at junctions',()=>{
     expect(posts.length).toBeGreaterThan(10);
     const near=({x,z}:Vec2)=>Array.from({length:32},(_,k)=>k*Math.PI/16).some(a=>surfaceAt(l,x+Math.cos(a)*.3,z+Math.sin(a)*.3)?.kind==='carriageway');
     expect(posts.filter(c=>near(c.position)).map(c=>c.id)).toEqual([]);
+  });
+  it('a scrap of ground between three roads is road, driven and drawn (Morden, Epsom Road); an island between the halves of a road stays (Ballymena, Granville Drive)',async()=>{
+    const morden=await place('morden-route-1'),ground=new RoadGround(morden),tarmac=morden.roads.flatMap(r=>ground.of(r).patches);
+    for(const p of [{x:-719.3,z:147},{x:-719.1,z:147.5}]){
+      expect(surfaceAt(morden,p.x,p.z)?.kind).toBe('carriageway');
+      expect(tarmac.some(t=>t.part==='tarmac'&&insidePolygon(p,t.ring))).toBe(true);
+      expect(tarmac.some(t=>t.part==='pavement'&&insidePolygon(p,t.ring))).toBe(false);
+    }
+    expect(surfaceAt(await place('ballymena-route-1'),-202.3,-1040.1)?.kind).not.toBe('carriageway');
   });
 });

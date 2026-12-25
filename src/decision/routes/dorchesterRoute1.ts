@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'peverell-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(25.6,85.8)},when:{actor:'peverell-roundabout-car',at:p(0.8,99.1)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'bridport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(977.4,86.7)},lights:'red',panel:'right',when:{actor:'bridport-crossing-pedestrian',at:p(1017.9,83.4)},frame:{yaw:0,pitch:44,shift:4},
+  'bridport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(977.4,86.7)},lights:'red',panel:'right',when:{actor:'bridport-crossing-pedestrian',at:p(1018,84.1)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Bridport Road, the crossing just ahead.'}},
   'windsor-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1372.5,108.1)},when:{actor:'windsor-right-car',at:p(1422.6,125.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Damers Road to turn right into Windsor Road.'}},
