@@ -48,7 +48,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   title:'East Kilbride: Old Coach Road and East Mains Road',
   scene:'east-kilbride-route-1',
   briefing:'East Kilbride, Old Coach Road and East Mains Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:163.33,z:-216.07,headingDeg:112.29},
+  start:{x:164.8,z:-216,headingDeg:112.29},
   // The car park, Bosfield Place, Old Coach Road north-east, the Mavor Roundabout, East Mains Road west, the Markethill
   // Roundabout, East Mains Road south, its roundabout with West Mains Road, West Mains Road, Kittoch Street, Main Street
   // north, Old Coach Road north-east, Bosfield Place and back into the car park.

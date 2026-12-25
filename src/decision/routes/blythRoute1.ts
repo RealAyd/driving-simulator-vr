@@ -234,7 +234,7 @@ export const BLYTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Plessey Road at the Rotary Way roundabout, right on to Broadway',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-102.5,467.5),
-      starts:[{actor:'rotary-car',at:p(-102.5,467.5),delay:0}],
+      starts:[{actor:'rotary-car',at:p(-60.2,408.6),delay:0}],
       endAt:p(-195.7,491.0),
       quiet:[{x:-160,z:539,radius:12},{x:-164,z:519,radius:12},{x:-135,z:513,radius:12}],
       place:{

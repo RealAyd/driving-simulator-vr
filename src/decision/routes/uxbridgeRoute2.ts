@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In the junction: the oncoming car, not the map, sets when the car gets there.)
   'cowley-mill-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(286.3,329.6)},when:{actor:'oncoming-car',at:p(272.4,370.3)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction at the Cowley Mill Road lights to turn right. They are green.'}},
-  'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.6,310.3)},lights:'red',when:{actor:'centre-pedestrian',at:p(-25,316)},frame:{yaw:0,pitch:52,shift:-6},
+  'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.6,310.3)},lights:'red',when:{actor:'centre-pedestrian',at:p(-27.2,316)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights at the test centre on Cowley Mill Road. They are red.'}}
 };
 

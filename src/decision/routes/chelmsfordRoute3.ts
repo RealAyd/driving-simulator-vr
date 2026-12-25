@@ -71,7 +71,7 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the crossing on New London Road by Queen Street, from the pavement on the car's left across to the far one.
     {id:'london-road-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-124.3,517.6],[-126.1,515.6],[-127.8,513.5],[-129.5,511.4],[-131.3,509.4]])},
     // On the crossing on Waterhouse Lane by Forest Drive, from the pavement on the car's left across to the far one.
-    {id:'forest-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-967.5,270.4],[-965.1,271.6],[-962.7,272.8],[-960.3,274],[-957.9,275.2]])}
+    {id:'forest-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-968.1,270.1],[-965.1,271.6],[-962.7,272.8],[-960.3,274],[-957.9,275.2]])}
   ],
   challenges:[
     {

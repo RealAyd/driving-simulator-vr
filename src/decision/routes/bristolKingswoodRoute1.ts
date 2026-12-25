@@ -66,7 +66,7 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       where:'Leaving the test centre: the end of the test centre\'s road, left on to Station Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(130.4,307.9),
-      starts:[{actor:'station-left-car',at:p(130.4,307.9),delay:0}],
+      starts:[{actor:'station-left-car',at:p(132,306),delay:0}],
       endAt:p(128.6,352.6),
       quiet:[{x:100,z:310,radius:18},{x:78,z:292,radius:14}],
       place:{
