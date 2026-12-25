@@ -115,6 +115,12 @@ async function sheets(browser,id,rows,folder){
   await page.context().close();return files;
 }
 
+/** Every mark of every route in the folder, in one list. */
+function list(){
+  const marks=readdirSync(out).filter(f=>f.endsWith('.jsonl')).sort().flatMap(f=>readFileSync(join(out,f),'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)).flatMap((r,i)=>r.marks.map(m=>`${r.route} ${i+1} ${r.scenario}/${r.stage??r.question} [${m.kind}] ${m.text}${r.car?` at p(${r.car.x},${r.car.z})`:''}`)));
+  writeFileSync(join(out,'marks.txt'),marks.join('\n')+'\n');
+}
+
 for(const s of ['SIGTERM','SIGINT'])process.on(s,()=>process.exit(1));
 let base=o.base??'http://localhost:4173';
 (async()=>{
@@ -133,14 +139,12 @@ let base=o.base??'http://localhost:4173';
     const browser=await chromium.launch({executablePath:process.env.PW_CHROMIUM||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--hide-scrollbars','--mute-audio']});
     try{
       const rows=await shoot(browser,id,{def:M.route(id),line:await M.place(id)},folder),made=await sheets(browser,id,rows,folder);
+      list();
       say(id,`${rows.length} questions, ${made.length} sheets, ${rows.reduce((n,r)=>n+r.marks.length,0)} marks, ${Math.round((Date.now()-began)/1000)} s`);
     }catch(e){bad=1;say(id,'FAILED',String(e.stack??e).slice(0,600))}
     await browser.close().catch(()=>{});
   };
   await Promise.all(Array.from({length:Math.min(+o.side||3,waiting.length)},async()=>{while(waiting.length)await one(waiting.shift())}));
-  // Every mark of every route looked at, in one list.
-  const marks=readdirSync(out).filter(f=>f.endsWith('.jsonl')).sort().flatMap(f=>readFileSync(join(out,f),'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)).flatMap((r,i)=>r.marks.map(m=>`${r.route} ${i+1} ${r.scenario}/${r.stage??r.question} [${m.kind}] ${m.text}${r.car?` at p(${r.car.x},${r.car.z})`:''}`)));
-  writeFileSync(join(out,'marks.txt'),marks.join('\n')+'\n');
   await M.close();if(server)try{process.kill(-server.pid)}catch{}
   process.exit(bad);
 })().catch(e=>{console.error(e.message);process.exit(1)});
