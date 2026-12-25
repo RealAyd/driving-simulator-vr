@@ -571,6 +571,10 @@ describe('odd things standing about, on real places',()=>{
     const l=await served('airdrie-route-1'),fences=layoutTownscape(l)!.strips.filter(s=>s.kind==='fence'),on=fences.filter(s=>surfaceAt(l,middle(s).x,middle(s).z)?.kind==='pavement'||within(middle(s),['paved'],l));
     expect(on.length).toBeGreaterThan(5);expect(on.filter(s=>!s.rail).map(middle)).toEqual([]);
     expect(fences.filter(s=>!s.rail).length).toBeGreaterThan(20);
+    // (And the short one by the bench at the lights of question 14, on a yard.)
+    const bench=l.boundaries.filter(b=>b.kind==='fence'&&b.line.length===2&&Math.hypot(b.line[1]!.x-b.line[0]!.x,b.line[1]!.z-b.line[0]!.z)<8&&within({x:(b.line[0]!.x+b.line[1]!.x)/2,z:(b.line[0]!.z+b.line[1]!.z)/2},['yard'],l));
+    expect(bench.length).toBeGreaterThan(0);
+    expect(fences.filter(s=>s.rail&&within(middle(s),['yard'],l)).length).toBeGreaterThan(0);
   });
   it('Llanelli: a parapet between the pavement and the water, and a foot of stone under a house in it',async()=>{
     const l=await served('llanelli-route-1'),out=layoutTownscape(l)!,near=(p:Vec2)=>out.strips.some(s=>s.kind==='wall'&&Math.hypot(middle(s).x-p.x,middle(s).z-p.z)<14);

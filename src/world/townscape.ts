@@ -265,8 +265,8 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   });
   // Hedges, garden walls and fences.
   const stone=town.buildings.filter(t=>t.structure==='masonry');
-  const paved=location.areas.filter(a=>a.kind==='paved').map(a=>({ring:a.polygon,...boxAround(a.polygon)}));
-  location.boundaries.forEach((b,i)=>{const island=b.kind==='fence'&&onIsland(location,roadBoxes,b.line);b.line.slice(1).forEach((end,k)=>{
+  const laid=(kind:'paved'|'yard')=>location.areas.filter(a=>a.kind===kind).map(a=>({ring:a.polygon,...boxAround(a.polygon)})),paved=laid('paved'),yards=laid('yard');
+  location.boundaries.forEach((b,i)=>{const island=b.kind==='fence'&&onIsland(location,roadBoxes,yards,b.line);b.line.slice(1).forEach((end,k)=>{
     const start=b.line[k]!,thickness=THICKNESS[b.kind];
     if(Math.hypot(end.x-start.x,end.z-start.z)<.3)return;
     // (A castle's wall is mapped as a garden's too: the castle stands there.)
@@ -401,16 +401,19 @@ const boxAround=(ring:readonly Vec2[]):Box=>({x0:Math.min(...ring.map(p=>p.x)),x
 const inRing=(p:Vec2,{ring,x0,x1,z0,z1}:Box&{ring:readonly Vec2[]})=>p.x>=x0&&p.x<=x1&&p.z>=z0&&p.z<=z1&&insidePolygon(p,ring);
 
 /** The map has a road's guard rails as fences too: a stretch as near a kerb as `kerb`, or on a pavement or a paved square; and a
- * line no longer than `longest` with a carriageway round it in this many of twelve directions, as far as `round` (metres). */
-const GUARD_RAIL={longest:60,kerb:1.9,round:16,sides:10,height:1.05};
+ * line no longer than `longest` with a carriageway round it in this many of twelve directions, as far as `round` (metres), or a
+ * `short` one that near a road on a yard or a square: nobody fences in so little of one. */
+const GUARD_RAIL={longest:60,kerb:1.9,round:16,sides:10,height:1.05,short:30};
 type RoadBoxes=ReadonlyArray<{road:Location['roads'][number]}&Box>;
 const fromKerb=(roads:RoadBoxes,m:Vec2)=>roads.reduce((d,{road,x0,x1,z0,z1})=>m.x>x0&&m.x<x1&&m.z>z0&&m.z<z1?Math.min(d,sampleRoad(road,m.x,m.z).distance-roadHalfWidth(road)):d,Infinity);
 const onPaving=(location:Location,roads:RoadBoxes,paved:ReadonlyArray<{ring:readonly Vec2[]}&Box>,m:Vec2)=>
   paved.some(a=>inRing(m,a))||surfaceAt(location,m.x,m.z)?.kind==='pavement'||fromKerb(roads,m)<GUARD_RAIL.kerb;
-function onIsland(location:Location,roads:RoadBoxes,line:readonly Vec2[]):boolean{
-  if(line.slice(1).reduce((s,q,k)=>s+Math.hypot(q.x-line[k]!.x,q.z-line[k]!.z),0)>GUARD_RAIL.longest)return false;
+function onIsland(location:Location,roads:RoadBoxes,yards:ReadonlyArray<{ring:readonly Vec2[]}&Box>,line:readonly Vec2[]):boolean{
+  const length=line.slice(1).reduce((s,q,k)=>s+Math.hypot(q.x-line[k]!.x,q.z-line[k]!.z),0);
+  if(length>GUARD_RAIL.longest)return false;
   const n=Math.floor(line.length/2),p=line[n]!,q=line[Math.max(0,n-1)]!,m={x:(p.x+q.x)/2,z:(p.z+q.z)/2};
   if(fromKerb(roads,m)>GUARD_RAIL.round)return false;
+  if(length<=GUARD_RAIL.short&&yards.some(a=>inRing(m,a)))return true;
   for(let k=0,open=0;k<12;k++){
     const t=k*Math.PI/6;let met=false;
     for(let d=1;d<=GUARD_RAIL.round&&!met;d++)met=surfaceAt(location,m.x+Math.cos(t)*d,m.z+Math.sin(t)*d)?.kind==='carriageway';
