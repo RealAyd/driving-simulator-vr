@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Utting Avenue at the mouth of Broad Lane, someone crossing it.'}},
   'lorenzo-loop':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(357.4,249.3)},when:{actor:'loop-car',at:p(373.8,262.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Lorenzo Drive loop.'}},
-  'lorenzo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(140.7,-54.1)},frame:{yaw:0,pitch:52,shift:-6},
+  'lorenzo-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(141.7,-55)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Lorenzo Drive, the Utting Avenue East lights ahead. They are red.'}}
 };
 
@@ -537,7 +537,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // the way in.
       quiet:[{x:142,z:-55,radius:5},{x:163,z:-27,radius:14},{x:40,z:-168,radius:10},{x:20,z:-152,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Lorenzo Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(163.2,-26.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Lorenzo Drive.'},
         line:{pause:{kind:'stop',at:p(146.5,-47.8)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(142.4,-55.7)},frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(146.5,-47.8)},lights:'red',when:{actor:'lorenzo-pedestrian',at:p(145.7,-58.5)},frame:{yaw:0,pitch:30},state:'Still at the lights.'}
       },

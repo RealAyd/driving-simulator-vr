@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'mogden-crossing':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(568.9,236)},when:{actor:'mogden-pedestrian',at:p(559.1,278.9)},frame:{yaw:-10,pitch:44,shift:-4},
     state:'Approaching the Mogden Lane lights on green.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
-  'mogden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.5,402)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'mogden-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(9.8,401)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Mogden Lane roundabout.'}},
   // (At the line: the corner hides Hall Road until there.)
   'hall-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-719.6,526)},when:{actor:'hall-car',at:p(-732.7,505.9)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -303,9 +303,9 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The roundabout's entry, and its north side, where the black car comes round from Whitton Dene.
       quiet:[{x:8,z:400,radius:22},{x:-15,z:395,radius:26},{x:-40,z:420,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(34.1,385.4)},frame:{yaw:0,pitch:22},state:'Approaching the Mogden Lane roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(10.5,402)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(10.5,402)},when:{actor:'ring-car',at:p(4.5,425.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(34.1,385.4)},frame:{yaw:0,pitch:22},state:'Approaching the Mogden Lane roundabout.'},
+        line:{pause:{kind:'stop',at:p(9.8,401)},when:{actor:'ring-car',at:p(-15.1,395.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(9.8,401)},when:{actor:'ring-car',at:p(4.5,425.9)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -371,7 +371,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Harlequin Close on the way to it.
       quiet:[{x:-370,z:500,radius:34},{x:-276,z:454,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-329.8,496.3)},frame:{yaw:-15,pitch:28},state:'On Whitton Dene at 20 mph, round the bend.'},
+        approach:{pause:{kind:'moving',at:p(-329.8,496.3)},frame:{yaw:-15,pitch:28},state:'On Whitton Dene, round the bend.'},
         stopped:{pause:{kind:'stop',at:p(-369.5,500.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -486,7 +486,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-732,z:525,radius:22},{x:-731,z:495,radius:26},{x:-765,z:537,radius:20},{x:-515,z:-276,radius:14},{x:-170,z:-433,radius:12},{x:-97,z:-435,radius:14},
         {x:-588,z:-31,radius:45},{x:-620,z:-115,radius:60},{x:-650,z:-195,radius:40},{x:-670,z:-245,radius:35}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-692.3,519.9)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-692.3,519.9)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-719.6,526)},when:{actor:'hall-car',at:p(-732.7,505.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-719.6,526)},when:{actor:'hall-car',at:p(-760.1,536.1)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -552,7 +552,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Hall Road to the right, where the orange car comes from, and County Gardens just along Worton Road.
       quiet:[{x:-514,z:-274,radius:22},{x:-522,z:-235,radius:30},{x:-505,z:-285,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-574,-276.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Heath Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-574,-276.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Heath Road.'},
         line:{pause:{kind:'stop',at:p(-525.1,-275.7)},when:{actor:'heath-car',at:p(-522.1,-239.7)},frame:{yaw:-70,pitch:26},state:'At the end of Heath Road.'},
         clear:{pause:{kind:'stop',at:p(-525.1,-275.7)},when:{actor:'heath-car',at:p(-492.8,-299.1)},frame:{yaw:-30,pitch:26},state:'Still at the end of Heath Road.'}
       },

@@ -34,14 +34,14 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-30.4,345.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Coming up to the Cowley Mill Road lights from the test centre. They are red.'}},
   // (At the line: the corner hides Saint John's Road until there.)
-  'slough-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-411.4,44.7)},when:{actor:'mini-car',at:p(-397.7,29.6)},frame:{yaw:-40,pitch:40,shift:-4},
+  'slough-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-410.3,44.6)},when:{actor:'mini-car',at:p(-397.7,29.6)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Slough Road mini-roundabout.'}},
   // (At the zebra: traffic on Rockingham Road holds the car up by uneven amounts on the way, and the pedestrian is
   // shown stepping on as the car stops for them.)
   'rockingham-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'stop',at:p(-56.7,-332.9)},when:{actor:'zebra-pedestrian',at:p(-51.9,-340)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'Stopping at the zebra crossing on Rockingham Road.'}},
   // (In the junction: the oncoming car, not the map, sets when the car gets there.)
-  'cowley-mill-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(286.3,329.6)},when:{actor:'oncoming-car',at:p(272.4,370.3)},frame:{yaw:0,pitch:32,shift:-4},
+  'cowley-mill-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(285.1,329.1)},when:{actor:'oncoming-car',at:p(272.4,370.3)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction at the Cowley Mill Road lights to turn right. They are green.'}},
   'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(23.6,310.3)},lights:'red',when:{actor:'centre-pedestrian',at:p(-25,316)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights at the test centre on Cowley Mill Road. They are red.'}}
@@ -151,7 +151,7 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Cowley Mill Road behind it.
       quiet:[{x:-188,z:309,radius:34},{x:-140,z:313,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-170.8,312)},frame:{yaw:-15,pitch:28},state:'On Cowley Mill Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-170.8,312)},frame:{yaw:-15,pitch:28},state:'On Cowley Mill Road.'},
         stopped:{pause:{kind:'stop',at:p(-188.4,309.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -261,9 +261,9 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // red car goes.
       quiet:[{x:-410,z:31,radius:14},{x:-382,z:26,radius:18},{x:-440,z:25,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-405.7,57.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-411.4,44.7)},when:{actor:'mini-car',at:p(-397.7,29.6)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-411.4,44.7)},when:{actor:'mini-car',at:p(-440.7,24.7)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-405.7,57.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
+        line:{pause:{kind:'stop',at:p(-410.3,44.6)},when:{actor:'mini-car',at:p(-397.7,29.6)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-410.3,44.6)},when:{actor:'mini-car',at:p(-440.7,24.7)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -452,9 +452,9 @@ export const UXBRIDGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:314,z:207,radius:16},{x:287,z:333,radius:22},{x:270,z:385,radius:26},{x:298,z:270,radius:20},{x:255,z:330,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(299,276)},frame:{yaw:0,pitch:20},state:'Approaching the Cowley Mill Road lights on green.'},
-        centre:{pause:{kind:'stop',at:p(286.3,329.6)},when:{actor:'oncoming-car',at:p(272.4,370.3)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(285.1,329.1)},when:{actor:'oncoming-car',at:p(272.4,370.3)},frame:{yaw:0,pitch:32},
           state:'Waiting in the junction to turn right.'},
-        clear:{pause:{kind:'stop',at:p(286.3,329.6)},when:{actor:'oncoming-car',at:p(296.6,268.8)},frame:{yaw:30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(285.1,329.1)},when:{actor:'oncoming-car',at:p(296.6,268.8)},frame:{yaw:30,pitch:32},
           state:'Still waiting in the junction. The lights are green.'}
       },
       stages:[

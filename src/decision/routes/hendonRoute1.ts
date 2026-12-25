@@ -84,7 +84,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Aerodrome Road to the right (west), where the blue car comes from, and on to the east, where it goes.
       quiet:[{x:-541,z:-255,radius:24},{x:-600,z:-285,radius:40},{x:-490,z:-226,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-538.3,-291.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Caversham Road at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(-538.3,-291.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Caversham Road.'},
         line:{pause:{kind:'stop',at:p(-541.5,-262.1)},when:{actor:'aero-car',at:p(-553.5,-259.5)},frame:{yaw:-65,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-541.5,-262.1)},when:{actor:'aero-car',at:p(-490.3,-226.5)},frame:{yaw:-30,pitch:26},state:'Still at the give way line.'}
       },
@@ -150,7 +150,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // is not counted in the picture.)
       quiet:[{x:-140,z:-100,radius:26},{x:-195,z:-135,radius:22},{x:-100,z:-72,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-188.3,-132.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-188.3,-132.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights.'},
         line:{pause:{kind:'stop',at:p(-166,-123.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-166,-123.5)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -215,7 +215,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Church Road to the left (east), where the blue van comes from, and The Burroughs, where it goes.
       quiet:[{x:374,z:222,radius:22},{x:318,z:245,radius:36},{x:430,z:220,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(370.3,177.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Church End at 15 mph.'},
+        approach:{pause:{kind:'moving',at:p(370.3,177.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Church End.'},
         line:{pause:{kind:'stop',at:p(375.3,209.3)},when:{actor:'burroughs-van',at:p(404.9,223.2)},frame:{yaw:60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(375.3,209.3)},when:{actor:'burroughs-van',at:p(311.1,244.4)},frame:{yaw:-30,pitch:26},state:'Still at the give way line.'}
       },
@@ -279,7 +279,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of Egerton Gardens, which the cyclist passes coming up behind.
       quiet:[{x:194,z:491,radius:34},{x:233,z:436,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(223.7,451)},frame:{yaw:-15,pitch:28},state:'On The Burroughs at 20 mph, Egerton Gardens just on the left.'},
+        approach:{pause:{kind:'moving',at:p(223.7,451)},frame:{yaw:-15,pitch:28},state:'On The Burroughs, Egerton Gardens just on the left.'},
         stopped:{pause:{kind:'stop',at:p(194.2,491.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -457,7 +457,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The roundabout, and Grahame Park Way's way in, where the black car comes from.
       quiet:[{x:-1022,z:-498,radius:30},{x:-965,z:-515,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1001.2,-458)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1001.2,-458)},frame:{yaw:0,pitch:22},state:'Approaching the roundabout.'},
         line:{pause:{kind:'stop',at:p(-1014.9,-466.2)},when:{actor:'gpw-car',at:p(-1003,-492.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-1014.9,-466.2)},when:{actor:'gpw-car',at:p(-1075.6,-475.6)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
@@ -521,7 +521,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Grahame Park Way ahead, where the oncoming brown car comes from, and the mouth of Heritage Avenue.
       quiet:[{x:-722,z:-540,radius:20},{x:-690,z:-553,radius:26},{x:-718,z:-522,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-800,-536.4)},frame:{yaw:0,pitch:20},state:'On Grahame Park Way at 30 mph, Heritage Avenue ahead on the right.'},
+        approach:{pause:{kind:'moving',at:p(-800,-536.4)},frame:{yaw:0,pitch:20},state:'On Grahame Park Way, Heritage Avenue ahead on the right.'},
         centre:{pause:{kind:'moving',at:p(-762.3,-537.7)},when:{actor:'gpw-oncoming',at:p(-707.9,-544)},frame:{yaw:0,pitch:32},
           state:'Coming to turn right into Heritage Avenue.'},
         clear:{pause:{kind:'stop',at:p(-736.5,-540.6)},when:{actor:'gpw-oncoming',at:p(-766.1,-533.2)},frame:{yaw:-30,pitch:32},

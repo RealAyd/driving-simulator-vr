@@ -210,7 +210,7 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the way on through the junction into Crossgate Peth.
       quiet:[{x:-79,z:-1826,radius:14},{x:-100,z:-1805,radius:14},{x:-30,z:-1856,radius:16},{x:-62,z:-1836,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Neville\'s Cross lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-102.2,-1802.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Neville\'s Cross lights.'},
         line:{pause:{kind:'stop',at:p(-85,-1820.3)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-77.3,-1826)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-85,-1820.3)},lights:'red',when:{actor:'nevilles-cross-pedestrian',at:p(-73.8,-1822.5)},frame:{yaw:0,pitch:30},

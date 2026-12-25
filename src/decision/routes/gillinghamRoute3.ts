@@ -34,7 +34,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
   'bowaters-out':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(187,-1062)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(187.3,-1107)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
-    state:'On Courteney Road at 30 mph, the Bowaters roundabout\'s lights ahead. They are red.'}},
+    state:'On Courteney Road, the Bowaters roundabout\'s lights ahead. They are red.'}},
   // (At the line: the road users the decisions wait for are set going as the car comes to its stop, so traffic on the
   // way cannot make them early.)
   'hoath-roundabout-out':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(88.4,-134.5)},when:{actor:'ring-car',at:p(61.5,-125.5)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -95,7 +95,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Courteney Road at the stop line, the crossing, and the ring to the car's left exit.
       quiet:[{x:192,z:-1104,radius:14},{x:170,z:-1108,radius:14},{x:145,z:-1090,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(187,-1062)},lights:'red',frame:{yaw:0,pitch:24},state:'On Courteney Road at 30 mph, the Bowaters roundabout\'s lights ahead.'},
+        approach:{pause:{kind:'moving',at:p(187,-1062)},lights:'red',frame:{yaw:0,pitch:24},state:'On Courteney Road, the Bowaters roundabout\'s lights ahead.'},
         line:{pause:{kind:'stop',at:p(194.5,-1101.4)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(187.3,-1107)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
         clear:{pause:{kind:'stop',at:p(194.5,-1101.4)},when:{actor:'bowaters-pedestrian',at:p(191,-1111)},frame:{yaw:-10,pitch:30},
@@ -233,7 +233,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-426,744.2),
       quiet:[{x:-293,z:569,radius:14},{x:-315,z:545,radius:18},{x:-275,z:590,radius:18},{x:-477,z:648,radius:18},{x:-483,z:682,radius:18},{x:-475,z:716,radius:18},{x:-460,z:740,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-262.7,531.8)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-262.7,531.8)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-285.1,561.2)},when:{actor:'mini-car',at:p(-307.8,551.2)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-285.1,561.2)},when:{actor:'mini-car',at:p(-279.7,578.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -299,7 +299,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Hempstead Valley Drive to the right (south), where the orange car comes from, and the way north.
       quiet:[{x:-184,z:978,radius:18},{x:-182,z:1015,radius:24},{x:-188,z:940,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-216.5,971.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pine Grove at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-216.5,971.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pine Grove.'},
         line:{pause:{kind:'stop',at:p(-189.4,978)},when:{actor:'hvd-car',at:p(-182.3,1010.6)},frame:{yaw:-80,pitch:26},state:'At the end of Pine Grove.'},
         clear:{pause:{kind:'stop',at:p(-189.4,978)},when:{actor:'hvd-car',at:p(-188.2,950.9)},frame:{yaw:-30,pitch:26},state:'Still at the end of Pine Grove.'}
       },
@@ -363,7 +363,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Hempstead Valley Drive behind it.
       quiet:[{x:-203,z:697,radius:34},{x:-192,z:760,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-195.2,725.6)},frame:{yaw:-15,pitch:28},state:'On Hempstead Valley Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-195.2,725.6)},frame:{yaw:-15,pitch:28},state:'On Hempstead Valley Drive.'},
         stopped:{pause:{kind:'stop',at:p(-202.9,696.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

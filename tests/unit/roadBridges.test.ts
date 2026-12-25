@@ -8,7 +8,7 @@ import type {DecisionRoute} from '../../src/decision/route';
 import {parseLocation,type Location,type Road} from '../../src/contracts';
 import {prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
 import {passingRoads} from '../../src/world/passingRoads';
-import {BRIDGE,choosePassing,crossingOf,roadBridges} from '../../src/world/roadBridges';
+import {BRIDGE,choosePassing,crossingOf,onBridge,roadBridges} from '../../src/world/roadBridges';
 import {insidePolygon} from '../../src/world/roadGeometry';
 import {sampleRoad} from '../../src/world/roadGeometry';
 import {cutRoad} from '../../src/world/roadParts';
@@ -120,6 +120,17 @@ describe('bridges over and under a route',()=>{
       const l=place(1);for(const r of l.roads){delete r.passes;if(r.id==='street')r.speedLimitMph=40}
       l.spawn.roadId=start;choosePassing(l);
       expect(l.roads.filter(r=>r.passes).map(r=>r.id)).toEqual([taken]);
+    }
+  });
+
+  it('two roads that run into one on the bridge come down together: a road up at both ends of every deck (Livingston)',async()=>{
+    const {location:l}=await scene('livingston-route-1');prepareRoundabouts(l);
+    const bridges=roadBridges(l);
+    expect(bridges).toHaveLength(3);
+    for(const b of bridges)for(const [i,j,k,m] of [[0,1,3,2],[3,2,0,1]] as const){
+      // Three metres out from the middle of each end.
+      const mid=(p:P,q:P)=>({x:(p.x+q.x)/2,z:(p.z+q.z)/2}),e=mid(b.deck[i],b.deck[j]),o=mid(b.deck[k],b.deck[m]),d=Math.hypot(e.x-o.x,e.z-o.z);
+      expect(bridges.some(q=>onBridge(q,{x:e.x+(e.x-o.x)/d*3,z:e.z+(e.z-o.z)/d*3})),`${e.x.toFixed(0)}, ${e.z.toFixed(0)}`).toBe(true);
     }
   });
 

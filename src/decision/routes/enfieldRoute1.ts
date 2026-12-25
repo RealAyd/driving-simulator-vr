@@ -47,7 +47,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'mandeville-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-405.2,-155.4)},when:{actor:'hertford-car',at:p(-397.4,-192.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Mandeville Road.'}},
   // (At the line: the island hides the car coming round until there.)
-  'mollison-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(616,-440)},when:{actor:'ring-car',at:p(626.5,-431.2)},frame:{yaw:-50,pitch:40,shift:-4},
+  'mollison-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(615.6,-442.1)},when:{actor:'ring-car',at:p(626.5,-431.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Mollison Avenue roundabout, in the right-hand lane.'}}
 };
 
@@ -162,7 +162,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Way and Mollison Avenue's northbound carriageway coming up to it.
       quiet:[{x:549,z:45,radius:22},{x:505,z:54,radius:30},{x:550,z:88,radius:16},{x:745,z:76,radius:24},{x:741,z:115,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(555.1,6)},frame:{yaw:0,pitch:22},state:'Approaching the Innova Way roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(555.1,6)},frame:{yaw:0,pitch:22},state:'Approaching the Innova Way roundabout.'},
         line:{pause:{kind:'stop',at:p(549.6,29.4)},when:{actor:'innova-car',at:p(537.6,49)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(549.6,29.4)},when:{actor:'innova-car',at:p(571.8,55)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -300,7 +300,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing; the Hertford Road lights, Hertford Road on from them and the arm opposite.
       quiet:[{x:201,z:482,radius:26},{x:-738,z:390,radius:22},{x:-730,z:362,radius:20},{x:-756,z:416,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(247.1,485.8)},frame:{yaw:0,pitch:22},state:'On Ordnance Road at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(247.1,485.8)},frame:{yaw:0,pitch:22},state:'On Ordnance Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(208.2,483.9)},when:{actor:'zebra-pedestrian',at:p(201.45,483.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(208.2,483.9)},when:{actor:'zebra-pedestrian',at:p(201.05,477.8)},frame:{yaw:0,pitch:30},
@@ -366,7 +366,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Totteridge Road behind it.
       quiet:[{x:-460,z:275,radius:34},{x:-530,z:271,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-499.7,272.8)},frame:{yaw:-15,pitch:28},state:'On Totteridge Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-499.7,272.8)},frame:{yaw:-15,pitch:28},state:'On Totteridge Road.'},
         stopped:{pause:{kind:'stop',at:p(-459.8,275)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -480,7 +480,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // way up to it.
       quiet:[{x:-410,z:-162,radius:22},{x:-392,z:-202,radius:30},{x:-426,z:-130,radius:22},{x:-368,z:-128,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-378.7,-137.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Mandeville Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-378.7,-137.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Mandeville Road.'},
         line:{pause:{kind:'stop',at:p(-405.2,-155.4)},when:{actor:'hertford-car',at:p(-397.4,-192.5)},frame:{yaw:-60,pitch:26},state:'At the end of Mandeville Road.'},
         clear:{pause:{kind:'stop',at:p(-405.2,-155.4)},when:{actor:'hertford-car',at:p(-427.9,-130.3)},frame:{yaw:30,pitch:26},state:'Still at the end of Mandeville Road.'}
       },
@@ -545,9 +545,9 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The roundabout's entry, its west side, where the black car comes round from Solar Way, and its north side.
       quiet:[{x:618,z:-443,radius:22},{x:628,z:-420,radius:22},{x:633,z:-400,radius:18},{x:648,z:-462,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(583.9,-439.2)},frame:{yaw:0,pitch:22},state:'Approaching the Mollison Avenue roundabout at 40 mph.'},
-        line:{pause:{kind:'stop',at:p(616,-440)},when:{actor:'ring-car',at:p(626.5,-431.2)},frame:{yaw:-50,pitch:28},state:'At the give way line, in the right-hand lane.'},
-        clear:{pause:{kind:'stop',at:p(616,-440)},when:{actor:'ring-car',at:p(645.9,-464.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(583.9,-439.2)},frame:{yaw:0,pitch:22},state:'Approaching the Mollison Avenue roundabout.'},
+        line:{pause:{kind:'stop',at:p(615.6,-442.1)},when:{actor:'ring-car',at:p(626.5,-431.2)},frame:{yaw:-50,pitch:28},state:'At the give way line, in the right-hand lane.'},
+        clear:{pause:{kind:'stop',at:p(615.6,-442.1)},when:{actor:'ring-car',at:p(645.9,-464.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

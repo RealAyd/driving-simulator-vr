@@ -359,7 +359,7 @@ export const TILBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(469.2,781.5),
       quiet:[{x:461,z:755,radius:16},{x:430,z:754,radius:18},{x:469,z:782,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(455.9,719.7)},frame:{yaw:0,pitch:22},state:'Approaching the South View Avenue mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(455.9,719.7)},frame:{yaw:0,pitch:22},state:'Approaching the South View Avenue mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(460.5,745.3)},when:{actor:'south-view-car',at:p(453.3,754.5)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(460.5,745.3)},when:{actor:'south-view-car',at:p(474.3,753.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -428,7 +428,7 @@ export const TILBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(430.9,1096.4),
       quiet:[{x:461,z:1087,radius:16},{x:464,z:1044,radius:18},{x:431,z:1096,radius:18},{x:452,z:1095,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(463.5,1044.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Calcutta Road lights on St Chad\'s Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(463.5,1044.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Calcutta Road lights on St Chad\'s Road.'},
         line:{pause:{kind:'stop',at:p(462.2,1072.2)},lights:'red',when:{actor:'st-chads-pedestrian',at:p(462.6,1087.5)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(462.2,1072.2)},lights:'red',when:{actor:'st-chads-pedestrian',at:p(467.0,1087.7)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },

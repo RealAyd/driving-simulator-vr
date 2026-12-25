@@ -1,3 +1,4 @@
+import {cloneSharing} from '../assets/vehicleFinish';
 import {Color3,StandardMaterial,TransformNode,type Scene} from '../engine/babylon';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
@@ -57,7 +58,7 @@ export class CyclistModels{
     // The helmet and the jacket in the road user's colour: how a cyclist is told apart in the mirrors.
     const paints:StandardMaterial[]=[];
     for(const m of holder.getChildMeshes())if(m.material instanceof StandardMaterial&&(m.material.name==='Jacket'||(seat&&m.isDescendantOf(seat)))){
-      const paint=m.material.clone(`${key}-${m.name}`);
+      const paint=cloneSharing(m.material,`${key}-${m.name}`);
       // (The helmet's own shade is darker than the cloth.)
       paint.diffuseColor=Color3.FromHexString(colour).scale(m.material.name==='Jacket'?1:1.4);
       m.material=paint;

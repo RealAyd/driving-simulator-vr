@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-322.9,-20)},when:{actor:'left-car',at:p(-330.2,-0.1)},frame:{yaw:60,pitch:40,shift:4},
     state:'At the end of Rodlington Avenue, at the edge of Birdbrook Road.'}},
   // (At the line: the hedges on the corner hide Old Oscott Hill until there.)
-  'old-oscott-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-493.6,-296.2)},when:{actor:'hill-car',at:p(-480.8,-316.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'old-oscott-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-492.6,-296.9)},when:{actor:'hill-car',at:p(-480.8,-316.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Birdbrook Road, at the crossroads.'}},
   // (At the line: the trees on the central reservation hide the northbound carriageway until there.)
   'kingstanding-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(115.3,-589.6)},when:{actor:'king-car',at:p(122.6,-570.5)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -151,9 +151,9 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       // The crossroads, Old Oscott Hill to the right, where the red car comes from, and Old Oscott Lane, where it goes.
       quiet:[{x:-496,z:-303,radius:20},{x:-440,z:-222,radius:20},{x:-470,z:-325,radius:22},{x:-525,z:-278,radius:22},{x:-518,z:-300,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-468.7,-263.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Birdbrook Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-493.6,-296.2)},when:{actor:'hill-car',at:p(-480.8,-316.3)},frame:{yaw:-70,pitch:26},state:'At the end of Birdbrook Road, at the crossroads.'},
-        clear:{pause:{kind:'stop',at:p(-493.6,-296.2)},when:{actor:'hill-car',at:p(-520.8,-281)},frame:{yaw:-20,pitch:26},state:'Still at the end of Birdbrook Road.'}
+        approach:{pause:{kind:'moving',at:p(-468.7,-263.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Birdbrook Road.'},
+        line:{pause:{kind:'stop',at:p(-492.6,-296.9)},when:{actor:'hill-car',at:p(-480.8,-316.3)},frame:{yaw:-70,pitch:26},state:'At the end of Birdbrook Road, at the crossroads.'},
+        clear:{pause:{kind:'stop',at:p(-492.6,-296.9)},when:{actor:'hill-car',at:p(-520.8,-281)},frame:{yaw:-20,pitch:26},state:'Still at the end of Birdbrook Road.'}
       },
       stages:[
         {
@@ -216,7 +216,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       // The junction, Kingstanding Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:121,z:-592,radius:20},{x:123,z:-560,radius:24},{x:112,z:-625,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(77.4,-574.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Old Oscott Hill at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(77.4,-574.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Old Oscott Hill.'},
         line:{pause:{kind:'stop',at:p(115.3,-589.6)},when:{actor:'king-car',at:p(122.6,-570.5)},frame:{yaw:-70,pitch:26},state:'At the end of Old Oscott Hill.'},
         clear:{pause:{kind:'stop',at:p(115.3,-589.6)},when:{actor:'king-car',at:p(112.7,-622.6)},frame:{yaw:-30,pitch:26},state:'Still at the end of Old Oscott Hill.'}
       },
@@ -281,7 +281,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       // The crossing, and the approach to it.
       quiet:[{x:88,z:-915,radius:20},{x:80,z:-880,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(77,-868.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(77,-868.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(85.8,-909.4)},lights:'red',when:{actor:'king-pedestrian',at:p(89.6,-916.4)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(85.8,-909.4)},lights:'red',when:{actor:'king-pedestrian',at:p(83.6,-917.6)},frame:{yaw:0,pitch:30},
@@ -348,7 +348,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       // The junction, and Shady Lane south of it.
       quiet:[{x:-392,z:-1150,radius:26},{x:-412,z:-1105,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-347.3,-1127)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Shady Lane lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-347.3,-1127)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Shady Lane lights.'},
         line:{pause:{kind:'stop',at:p(-375.5,-1137.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-375.5,-1137.3)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -413,7 +413,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       // The pull-up, and the lane on the right on the way to it.
       quiet:[{x:-516,z:-955,radius:34},{x:-503,z:-971,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-502.6,-971)},frame:{yaw:-15,pitch:28},state:'On Shady Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-502.6,-971)},frame:{yaw:-15,pitch:28},state:'On Shady Lane.'},
         stopped:{pause:{kind:'stop',at:p(-515.8,-954.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -522,7 +522,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_3:DecisionRoute=withTurnButtons(withB
       // The mini-roundabout, Oscott School Lane, where the black car waits, and Shady Lane west.
       quiet:[{x:-828,z:-756,radius:16},{x:-822,z:-735,radius:14},{x:-850,z:-750,radius:14},{x:-835,z:-775,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-800.1,-765.1)},frame:{yaw:-10,pitch:30,shift:-2},
+        approach:{pause:{kind:'moving',at:p(-800.4,-766.6)},frame:{yaw:-10,pitch:30,shift:-2},
           state:'On Shady Lane at the mini-roundabout. Nothing is coming from the right; a car waits at Oscott School Lane, on your left.'}
       },
       stages:[

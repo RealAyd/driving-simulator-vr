@@ -52,7 +52,7 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'main-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MAIN_PEDESTRIAN)},
     {id:'croft-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CROFT_RIGHT_CAR)},
-    {id:'campbell-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CAMPBELL_EMERGE_CAR)},
+    {id:'campbell-emerge-car',name:'orange car',colour:'#ea580c',speed:9,path:pts(CAMPBELL_EMERGE_CAR)},
     {id:'main-emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MAIN_EMERGE_CAR)},
     {id:'stirling-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(STIRLING_CROSSING_PEDESTRIAN)},
     {id:'stirling-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(STIRLING_ROUNDABOUT_CAR)}
@@ -314,14 +314,14 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: turning left, you join the lane of the traffic coming along Main Street from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along Main Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along Main Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along Main Street from the right was close.'
+          explain:'Give way: the orange car coming along Main Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -329,15 +329,15 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and Main Street was clear: this was the time to go.'}}
+              message:'The orange car had gone by and Main Street was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the grey car had gone by.'
+          explain:'Look right and left again, then go: the orange car had gone by.'
         }
       ]
     },

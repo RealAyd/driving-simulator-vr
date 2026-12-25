@@ -217,7 +217,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // goes, and the car's own approach.
       quiet:[{x:321,z:825,radius:14},{x:323,z:805,radius:16},{x:292,z:815,radius:16},{x:342,z:834,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(378.9,847.3)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(378.9,847.3)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(330.1,829.8)},when:{actor:'mini-car',at:p(324.6,810.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(330.1,829.8)},when:{actor:'mini-car',at:p(292.6,815.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -285,7 +285,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // car's own approach.
       quiet:[{x:-534,z:269,radius:14},{x:-525,z:240,radius:16},{x:-550,z:268,radius:14},{x:-538,z:290,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-544.7,313.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-544.7,313.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-536.9,278.4)},when:{actor:'carterhatch-car',at:p(-524.9,241.6)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-536.9,278.4)},when:{actor:'carterhatch-car',at:p(-548.7,268.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -530,7 +530,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Mollison Avenue north of it.
       quiet:[{x:1345,z:-955,radius:30},{x:1358,z:-1000,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1287.3,-943.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Mollison Avenue lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(1287.3,-943.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Mollison Avenue lights.'},
         line:{pause:{kind:'stop',at:p(1322.6,-947.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(1322.6,-947.3)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

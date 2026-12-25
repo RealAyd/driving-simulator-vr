@@ -41,7 +41,7 @@ export const BLACKBURN_WITH_DARWEN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
   briefing:'Blackburn with Darwen, Earcroft Way and Blackburn Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:34.6,z:-2.07,headingDeg:356.57},
   through:pts([[29,-119],[-40,-149],[-110,-180],[-160,-290],[-250,-230],[-380,-140],[-405,-110],[-370,12],[-351,175],[-327,322],[-238,277],[-137,220],[-171,99],[-279,109],[-372,13],[-403,-105],[-282,-214],[-217,-311],[-153,-319],[-129,-206],[-40,-149],[20,-150],[30,-60]]),
-  shifts:[{from:p(-156.9,-274.6),to:p(-145.9,-252.0),left:1.1}],
+  shifts:[{from:p(-154.9,-275.4),to:p(-145.9,-252.0),left:1.1}],
   actors:[
     {id:'commercial-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COMMERCIAL_PEDESTRIAN)},
     {id:'blackburn-road-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BLACKBURN_ROAD_PEDESTRIAN)},

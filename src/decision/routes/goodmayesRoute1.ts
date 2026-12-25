@@ -53,7 +53,7 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // inside of the turn).
     {from:p(485.1,-149.4),to:p(483,-157.9),left:-.4},
     // Pulled in to the kerb on Felbrigge Road, in the gap between the cars parked on that side (room for the cyclist to pass).
-    {from:p(-269.6,257.3),to:p(-262.7,256.1),left:.5},
+    {from:p(-269.6,257.3),to:p(-263,254),left:.5},
     // Waiting to turn right into the test centre: kept 0.5 m left (Kildowan Road is narrow; the black car coming the
     // other way keeps 0.6 m nearer its own kerb to pass).
     {from:p(388.8,137),to:p(410.5,133.7),left:.5}],
@@ -309,12 +309,12 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-306.1,262.8),
       starts:[{actor:'cyclist',at:p(-306.1,262.8),delay:0}],
-      endAt:p(-262.7,256.1),
+      endAt:p(-263,254),
       selfCancel:false,
       // The pull-up, and Felbrigge Road behind it.
       quiet:[{x:-273,z:257,radius:34},{x:-320,z:264,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-277.8,257.3)},frame:{yaw:-15,pitch:28},state:'On Felbrigge Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-277.8,257.3)},frame:{yaw:-15,pitch:28},state:'On Felbrigge Road.'},
         stopped:{pause:{kind:'stop',at:p(-263,254)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -364,7 +364,7 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Felbrigge Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-262.7,256.1),
+      instructAt:p(-263,254),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(-306.1,262.8),delay:0}],
       endAt:p(-239.9,252.5),
@@ -480,7 +480,7 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The way in, Kildowan Road to the east, where the black car comes from, and the lane beside the car, where it goes.
       quiet:[{x:430,z:135,radius:14},{x:455,z:130,radius:18},{x:398,z:139,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(383.8,137.5)},frame:{yaw:0,pitch:20},state:'On Kildowan Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(383.8,137.5)},frame:{yaw:0,pitch:20},state:'On Kildowan Road.'},
         centre:{pause:{kind:'stop',at:p(418.1,132.5)},when:{actor:'home-car',at:p(454.3,130.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(418.1,132.5)},when:{actor:'home-car',at:p(390,139.6)},frame:{yaw:40,pitch:32},

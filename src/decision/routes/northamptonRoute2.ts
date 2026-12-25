@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'merthyr-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-152.8,55.5)},when:{actor:'merthyr-pedestrian',at:p(-152.6,40.3)},frame:{yaw:20,pitch:40,shift:4},
     state:'Waiting on Dallington Road to turn right into Merthyr Road.'}},
   // (At the line: the roundabout is small, and the cars coming round it are in view only there.)
-  'merthyr-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(147.1,-283)},when:{actor:'ring-car',at:p(171.87,-283.27)},frame:{yaw:-70,pitch:40,shift:-4},
+  'merthyr-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(147.9,-282)},when:{actor:'ring-car',at:p(171.87,-283.27)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line of the Merthyr Road roundabout.'}}
 };
 
@@ -150,7 +150,7 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the mouth of St Francis Avenue ahead.
       quiet:[{x:220,z:-166,radius:34},{x:244,z:-90,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(196.5,-234.6)},frame:{yaw:-15,pitch:28},state:'On Gladstone Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(196.5,-234.6)},frame:{yaw:-15,pitch:28},state:'On Gladstone Road.'},
         stopped:{pause:{kind:'stop',at:p(221.6,-164.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -259,7 +259,7 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(315.3,242.6),
       quiet:[{x:307,z:209,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(303.3,181.8)},frame:{yaw:0,pitch:22},state:'On Gladstone Road at 30 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(303.3,181.8)},frame:{yaw:0,pitch:22},state:'On Gladstone Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(307,202.4)},when:{actor:'zebra-pedestrian',at:p(309.5,209)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(307,202.4)},when:{actor:'zebra-pedestrian',at:p(304.1,210.1)},frame:{yaw:0,pitch:30},
@@ -388,7 +388,7 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Spencer Bridge Road to the west, where the grey car comes from, and Baring Road.
       quiet:[{x:126,z:645,radius:22},{x:95,z:656,radius:28},{x:108,z:622,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(178.6,635.7)},frame:{yaw:0,pitch:20},state:'On Spencer Bridge Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(178.6,635.7)},frame:{yaw:0,pitch:20},state:'On Spencer Bridge Road.'},
         centre:{pause:{kind:'stop',at:p(139.4,643.6)},when:{actor:'spencer-car',at:p(117.3,645.25)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Baring Road.'},
         clear:{pause:{kind:'stop',at:p(139.4,643.6)},when:{actor:'spencer-car',at:p(168.11,634.31)},frame:{yaw:40,pitch:32},
@@ -455,7 +455,7 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, the mouth of Merthyr Road, and Dallington Road on round to the west.
       quiet:[{x:-158,z:46,radius:20},{x:-150,z:34,radius:16},{x:-190,z:35,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-129.6,78.6)},frame:{yaw:0,pitch:20},state:'On Dallington Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-129.6,78.6)},frame:{yaw:0,pitch:20},state:'On Dallington Road.'},
         centre:{pause:{kind:'stop',at:p(-152.8,55.5)},when:{actor:'merthyr-pedestrian',at:p(-152.6,40.3)},frame:{yaw:20,pitch:32},
           state:'Waiting to turn right into Merthyr Road.'},
         clear:{pause:{kind:'stop',at:p(-152.8,55.5)},when:{actor:'merthyr-pedestrian',at:p(-157.5,36.1)},frame:{yaw:30,pitch:32},
@@ -525,9 +525,9 @@ export const NORTHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // exit on to Gladstone Road north.
       quiet:[{x:150,z:-284,radius:12},{x:176,z:-283,radius:16},{x:184,z:-262,radius:16},{x:160,z:-322,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(128.2,-266.6)},frame:{yaw:0,pitch:22},state:'Approaching the Merthyr Road roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(147.1,-283)},when:{actor:'ring-car',at:p(171.87,-283.27)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(147.1,-283)},when:{actor:'ring-car',at:p(162.65,-312.03)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(128.2,-266.6)},frame:{yaw:0,pitch:22},state:'Approaching the Merthyr Road roundabout.'},
+        line:{pause:{kind:'stop',at:p(147.9,-282)},when:{actor:'ring-car',at:p(171.87,-283.27)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(147.9,-282)},when:{actor:'ring-car',at:p(162.65,-312.03)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -34,10 +34,10 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line. */
 const BEFORE:Record<string,BeforeMerge>={
-  'bowaters-out':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-798.8,-819.8)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(-802.9,-858)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
-    state:'On Courteney Road at 30 mph, the Bowaters roundabout\'s lights ahead. They are red.'}},
+  'bowaters-out':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-795.1,-826.9)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(-802.9,-858)},panel:'right',frame:{yaw:0,pitch:40,shift:4},
+    state:'On Courteney Road, the Bowaters roundabout\'s lights ahead. They are red.'}},
   'london-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-511.8,-852.0)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-441.9,-836.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On London Road at 30 mph. The crossing\'s lights are red.'}},
+    state:'On London Road. The crossing\'s lights are red.'}},
   'rainham-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(753.6,-511.6)},when:{actor:'oncoming-car',at:p(786.6,-499.5)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting in the junction to turn right into Maidstone Road. The lights are green.'}},
   'woodside-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-87.4,885.9)},when:{actor:'mini-car',at:p(-109.4,894.6)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -88,10 +88,10 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // Courteney Road at the stop line, the crossing and the ring beyond it.
       quiet:[{x:-798,z:-855,radius:14},{x:-820,z:-859,radius:14},{x:-845,z:-841,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-803.2,-813)},lights:'red',frame:{yaw:0,pitch:24},state:'On Courteney Road at 30 mph, the Bowaters roundabout\'s lights ahead.'},
-        line:{pause:{kind:'stop',at:p(-793.3,-854.2)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(-802.9,-858)},panel:'right',frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-803.2,-813)},lights:'red',frame:{yaw:0,pitch:24},state:'On Courteney Road, the Bowaters roundabout\'s lights ahead.'},
+        line:{pause:{kind:'stop',at:p(-795.7,-852.4)},lights:'red',when:{actor:'bowaters-pedestrian',at:p(-802.9,-858)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(-793.3,-854.2)},when:{actor:'bowaters-pedestrian',at:p(-799.2,-862)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-795.7,-852.4)},when:{actor:'bowaters-pedestrian',at:p(-799.2,-862)},frame:{yaw:0,pitch:30},
           state:'Still at the lights. They have turned green.'}
       },
       stages:[
@@ -157,7 +157,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, London Road before it and beyond.
       quiet:[{x:-443,z:-833,radius:24},{x:-470,z:-840,radius:14},{x:-415,z:-826,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-511.8,-852.0)},lights:'red',frame:{yaw:0,pitch:24},state:'On London Road at 30 mph, the signal crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-511.8,-852.0)},lights:'red',frame:{yaw:0,pitch:24},state:'On London Road, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-450.8,-836.5)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-441.9,-836.1)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-450.8,-836.5)},when:{actor:'crossing-pedestrian',at:p(-444.0,-828.5)},frame:{yaw:0,pitch:30},
@@ -294,7 +294,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, Woodside to the right, where the green car comes from, and Maidstone Road south, where it goes.
       quiet:[{x:-96,z:897,radius:14},{x:-125,z:893,radius:20},{x:-80,z:860,radius:16},{x:-100,z:925,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-74.5,846.0)},frame:{yaw:0,pitch:22},state:'On Maidstone Road at 25 mph, the mini-roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(-74.5,846.0)},frame:{yaw:0,pitch:22},state:'On Maidstone Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-87.4,885.9)},when:{actor:'mini-car',at:p(-109.4,894.6)},frame:{yaw:-50,pitch:30},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-87.4,885.9)},when:{actor:'mini-car',at:p(-101,929.2)},frame:{yaw:-20,pitch:30},state:'Still at the give way line.'}
       },
@@ -359,7 +359,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // queues for the pedestrian.)
       quiet:[{x:-392,z:861,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-349.0,868.4)},frame:{yaw:0,pitch:22},state:'On Woodside at 25 mph, the zebra crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(-349.0,868.4)},frame:{yaw:0,pitch:22},state:'On Woodside, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-392.7,863.2)},when:{actor:'zebra-pedestrian',at:p(-402.2,864.1)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
         clear:{pause:{kind:'stop',at:p(-392.7,863.2)},when:{actor:'zebra-pedestrian',at:p(-401.2,857.1)},frame:{yaw:0,pitch:30},
@@ -425,7 +425,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Hoath Lane behind it.
       quiet:[{x:-861.3,z:580.4,radius:34},{x:-843.9,z:658.1,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-855.4,619.9)},frame:{yaw:-15,pitch:28},state:'On Hoath Lane at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-855.4,619.9)},frame:{yaw:-15,pitch:28},state:'On Hoath Lane.'},
         stopped:{pause:{kind:'stop',at:p(-861.3,580.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

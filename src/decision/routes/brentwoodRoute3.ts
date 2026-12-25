@@ -387,7 +387,7 @@ export const BRENTWOOD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it, and the lights' junction past it.
       quiet:[{x:-124.8,z:-362.6,radius:16},{x:-135.8,z:-387.9,radius:16},{x:-115,z:-344,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-136.9,-389.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-136.9,-389.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(-127.6,-371.9)},lights:'red',when:{actor:'weald-pedestrian',at:p(-122.4,-363.8)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-127.6,-371.9)},lights:'red',when:{actor:'weald-pedestrian',at:p(-129.6,-360.2)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },

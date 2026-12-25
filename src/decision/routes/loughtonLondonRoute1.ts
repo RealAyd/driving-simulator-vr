@@ -366,7 +366,7 @@ export const LOUGHTON_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       // car there with no room to pass, and both stood for 35 seconds.
       quiet:[{x:197,z:352,radius:22},{x:222,z:360,radius:16},{x:372,z:385,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(234.1,362.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(234.1,362.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing.'},
         line:{pause:{kind:'stop',at:p(206.8,356.1)},lights:'red',when:{actor:'borders-pedestrian',at:p(197.2,353.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(206.8,356.1)},lights:'red',when:{actor:'borders-pedestrian',at:p(198.6,347.5)},frame:{yaw:0,pitch:30},

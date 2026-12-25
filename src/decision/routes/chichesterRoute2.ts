@@ -150,7 +150,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-916.5,540.0),
       quiet:[{x:-913,z:562,radius:16},{x:-900,z:597,radius:18},{x:-917,z:520,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-898.2,602.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing\'s lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-898.2,602.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing\'s lights.'},
         line:{pause:{kind:'stop',at:p(-910.1,570.3)},lights:'red',when:{actor:'longacres-pedestrian',at:p(-914.0,562.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-910.1,570.3)},lights:'red',when:{actor:'longacres-pedestrian',at:p(-907.1,561.0)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -278,7 +278,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-1779.0,531.3),
       quiet:[{x:-1798,z:501,radius:16},{x:-1825,z:520,radius:22},{x:-1785,z:540,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1764.0,475.2)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1764.0,475.2)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1814.3,506.2)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1785.8,516.2)},frame:{yaw:10,pitch:36},state:'Still at the give way line.'}
       },
@@ -340,7 +340,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-1630.3,940.8),
       quiet:[{x:-1655,z:952,radius:16},{x:-1690,z:958,radius:22},{x:-1625,z:945,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1665.2,917.2)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1665.2,917.2)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1667.7,951.8)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1646.4,947.0)},frame:{yaw:10,pitch:36},state:'Still at the give way line.'}
       },
@@ -403,7 +403,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-1202.0,812.5),
       quiet:[{x:-1200,z:854,radius:16},{x:-1234,z:861,radius:18},{x:-1202,z:808,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1238.6,861.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the A27 lights on Oving Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-1238.6,861.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the A27 lights on Oving Road.'},
         line:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1201.2,856.8)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1202.9,851.8)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },

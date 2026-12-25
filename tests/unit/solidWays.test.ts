@@ -17,9 +17,8 @@ const wanted=env['SOLID']?.split(',').map(s=>s.trim()),[part,of]=(env['PART']??'
 const routes=wanted?ALL_ROUTES.filter(r=>wanted.includes('all')||wanted.includes(r.id)).filter((_,i)=>i%of===part):ALL_ROUTES.filter(r=>r.id==='lanark-1');
 /** From the middle of each to its side (the learner's with a little to spare; metres). */
 const HALF={learner:1,car:.9,cyclist:.35,pedestrian:.25};
-/** The things are looked up by squares this big, along the way every STEP; the last END of a way is not looked at: road
- * users drive out of the map there, through its edge (metres). */
-const SQUARE=12,STEP=.8,END=5;
+/** The things are looked up by squares this big, along the way every STEP (metres). */
+const SQUARE=12,STEP=.8;
 
 /** The things near each place. */
 function squares(solids:readonly Solid[]){
@@ -41,11 +40,10 @@ function outside(p:P,s:Solid):number{
 /** What is nearer to a way than `half`, how near, and where along it. */
 function touched(way:readonly P[],half:number,near:(p:P)=>readonly Solid[]):string[]{
   const hits=new Map<string,{gap:number;from:number;to:number}>();
-  const long=way.reduce((l,p,i)=>i?l+Math.hypot(p.x-way[i-1]!.x,p.z-way[i-1]!.z):0,0);
   let gone=0;
   for(let i=1;i<way.length;i++){
     const a=way[i-1]!,b=way[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
-    for(let s=0;s<l&&gone+s<long-END;s+=STEP){
+    for(let s=0;s<l;s+=STEP){
       const p={x:a.x+(b.x-a.x)*s/l,z:a.z+(b.z-a.z)*s/l};
       for(const q of near(p)){
         const gap=outside(p,q);

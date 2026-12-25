@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'wilbury-crossing':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-244.7,-149.3)},when:{actor:'wilbury-pedestrian',at:p(-232.39,-184.3)},frame:{yaw:-25,pitch:44,shift:-4},
     state:'Approaching the Wilbury Way lights on green.'}},
   // (At the line: the roundabout's island and the corner hide the car coming round until there.)
-  'weir-hall-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(73.6,148.2)},when:{actor:'ring-car',at:p(64.1,159.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'weir-hall-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(72.4,148.2)},when:{actor:'ring-car',at:p(64.1,159.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Weir Hall Avenue roundabout.'}},
   // (At the line: the corner hides the A10 until there.)
   'a10-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-159.1,184.2)},when:{actor:'a10-car',at:p(-168.9,158.7)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -166,7 +166,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, White Hart Lane to the right, where the orange car comes from, and to the left.
       quiet:[{x:78,z:680,radius:22},{x:40,z:676,radius:30},{x:115,z:690,radius:28}],
       place:{
-        approach:{pause:{kind:'moving',at:p(79.3,650.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Weir Hall Road at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(79.3,650.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Weir Hall Road.'},
         line:{pause:{kind:'stop',at:p(78.6,672.1)},when:{actor:'whl-car',at:p(59.34,674.94)},frame:{yaw:-60,pitch:28},state:'At the end of Weir Hall Road.'},
         clear:{pause:{kind:'stop',at:p(78.6,672.1)},when:{actor:'whl-car',at:p(110.95,689.58)},frame:{yaw:-20,pitch:28},state:'Still at the end of Weir Hall Road.'}
       },
@@ -300,7 +300,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Pentyre Avenue on the way to it.
       quiet:[{x:-3,z:-172,radius:34},{x:-117,z:-206,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-23.6,-182.2)},frame:{yaw:-15,pitch:28},state:'On Wilbury Way at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-23.6,-182.2)},frame:{yaw:-15,pitch:28},state:'On Wilbury Way.'},
         stopped:{pause:{kind:'stop',at:p(-2.7,-172.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -416,9 +416,9 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:72,z:150,radius:20},{x:62,z:165,radius:22},{x:71,z:190,radius:22},{x:90,z:165,radius:16},
         {x:25,z:166,radius:32},{x:-30,z:166,radius:32},{x:-81,z:167,radius:24},{x:-82,z:138,radius:18},{x:-82,z:196,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(73.3,124.2)},frame:{yaw:0,pitch:22},state:'Approaching the Weir Hall Avenue roundabout at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(73.6,148.2)},when:{actor:'ring-car',at:p(64.1,159.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(73.6,148.2)},when:{actor:'ring-car',at:p(93.7,164.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(73.3,124.2)},frame:{yaw:0,pitch:22},state:'Approaching the Weir Hall Avenue roundabout.'},
+        line:{pause:{kind:'stop',at:p(72.4,148.2)},when:{actor:'ring-car',at:p(64.1,159.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(72.4,148.2)},when:{actor:'ring-car',at:p(93.7,164.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -484,7 +484,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, the A10 to the right, where the grey car comes from, and Weir Hall Avenue behind.
       quiet:[{x:-166,z:186,radius:20},{x:-176,z:150,radius:36},{x:-172,z:110,radius:26},{x:-135,z:178,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-137.5,179.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Weir Hall Avenue at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(-137.5,179.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Weir Hall Avenue.'},
         line:{pause:{kind:'stop',at:p(-159.1,184.2)},when:{actor:'a10-car',at:p(-168.9,158.7)},frame:{yaw:-70,pitch:26},state:'At the end of Weir Hall Avenue.'},
         clear:{pause:{kind:'stop',at:p(-159.1,184.2)},when:{actor:'a10-car',at:p(-165.3,215.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Weir Hall Avenue.'}
       },
@@ -549,7 +549,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The mini-roundabout, Creighton Road to the right, where the green car comes from, and White Hart Lane north.
       quiet:[{x:330,z:672,radius:22},{x:365,z:670,radius:30},{x:331,z:630,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(288.7,682.9)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
+        approach:{pause:{kind:'moving',at:p(288.7,682.9)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(310.1,678)},when:{actor:'mini-car',at:p(345,671.2)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(310.1,678)},when:{actor:'mini-car',at:p(329.4,651.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
