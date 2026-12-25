@@ -12,4 +12,4 @@ export const CYCLIST:readonly (readonly number[])[]=[[89.5,-391.7],[86.8,-393.0]
 /** Across the mouth of Grecian Crescent. */
 export const MOUTH_PEDESTRIAN:readonly (readonly number[])[]=[[-411.4,18.1],[-413.8,19.9],[-416.3,21.6],[-418.8,23.4],[-421.2,25.1]];
 /** Across Grecian Crescent from the east footway. */
-export const GRECIAN_PEDESTRIAN:readonly (readonly number[])[]=[[-350.1,297.0],[-353.4,298.1],[-356.7,299.3],[-360.0,300.5],[-363.3,301.6]];
+export const GRECIAN_PEDESTRIAN:readonly (readonly number[])[]=[[-350.1,297.0],[-353.4,298.1],[-356.7,299.3],[-360.0,300.5],[-364.7,301]];

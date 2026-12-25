@@ -62,7 +62,7 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Pulled in to the kerb on Belton Road, past Bottleacre Lane and short of Stanford Hill (no cars parked along it).
   // And kept off the kerb going out of the one-way square at the North Road lights, and coming back, off the crossing
   // island on the left as it threads the gap between two islands into Station Boulevard, and past it.
-  shifts:[{from:p(765.9,146.2),to:p(746.5,150.9),left:.35},{from:p(1039.8,-87.8),to:p(1036.8,-74.2),left:.6},{from:p(1032.9,-97.4),to:p(1044,-115),left:-.4},{from:p(1045.2,-113.7),to:p(1052.6,-113.4),left:.7}],
+  shifts:[{from:p(765.9,146.2),to:p(743.6,151.6),left:0.59},{from:p(1039.8,-87.8),to:p(1036.8,-74.2),left:.6},{from:p(1032.9,-97.4),to:p(1044,-115),left:-.4},{from:p(1045.2,-113.7),to:p(1052.6,-113.4),left:.7}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
     // Crossing Belton Road at the lights, from the far side into the lane the car turns into, still crossing on green.
@@ -92,9 +92,9 @@ export const LOUGHBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // the North Road square.
       quiet:[{x:1150,z:-84,radius:22},{x:1175,z:-62,radius:32},{x:1115,z:-98,radius:22},{x:1036,z:-85,radius:28},{x:1030,z:-45,radius:25}],
       place:{
-        line:{pause:{kind:'stop',at:p(1143.6,-73)},when:{actor:'leave-car',at:p(1161.9,-74.4)},frame:{yaw:-70,pitch:32},
+        line:{pause:{kind:'stop',at:p(1142.5,-73.7)},when:{actor:'leave-car',at:p(1161.9,-74.4)},frame:{yaw:-70,pitch:32},
           state:'At the end of Gordon Road, at the edge of Station Boulevard.'},
-        clear:{pause:{kind:'stop',at:p(1143.6,-73)},when:{actor:'leave-car',at:p(1125.4,-93.2)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(1142.5,-73.7)},when:{actor:'leave-car',at:p(1125.4,-93.2)},frame:{yaw:-40,pitch:32},
           state:'Still at the end of Gordon Road.'}
       },
       stages:[

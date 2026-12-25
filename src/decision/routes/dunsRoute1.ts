@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'tannage-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(22.3,-378.5)},when:{actor:'tannage-right-car',at:p(58.4,-389.8)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Tannage Brae.'}},
-  'currie-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-64.4,-61.8)},when:{actor:'currie-left-car',at:p(-89.4,-77.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'currie-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-63.5,-61.1)},when:{actor:'currie-left-car',at:p(-89.4,-77.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Easter Street, at the edge of Currie Street.'}},
   'berrywell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(486.9,116.8)},when:{actor:'berrywell-right-car',at:p(515.9,92.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Berrywell Drive.'}},
@@ -241,8 +241,8 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-65,z:-63,radius:18},{x:-89,z:-77,radius:14},{x:-32,z:-15,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-52.6,-75.6)},frame:{yaw:0,pitch:22},state:'On Easter Street, Currie Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-64.4,-61.8)},when:{actor:'currie-left-car',at:p(-89.4,-77.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-64.4,-61.8)},when:{actor:'currie-left-car',at:p(-48.6,-37.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-63.5,-61.1)},when:{actor:'currie-left-car',at:p(-89.4,-77.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-63.5,-61.1)},when:{actor:'currie-left-car',at:p(-48.6,-37.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

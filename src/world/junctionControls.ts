@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon,nearRoad,surfaceAt,onOtherCarriageway,pointAtAlong,roadHalfWidth,sampleRoad,waysIn} from './roadGeometry';
 import {layoutRoundabouts} from './roundaboutLayout';
-import {meetsRing,roundaboutRings} from './roundabouts';
+import {meetsRing,roundaboutRings,type Ring} from './roundabouts';
 
 /**
  * Where a side road meets another road (a T-junction or crossroads mouth) and how traffic coming out is
@@ -187,7 +187,7 @@ const known=new WeakMap<Location,{of:readonly unknown[];mouths:readonly Junction
 /** Where every side road of a place meets another. (Kept: the paint, the signs, the traffic, the parked cars and the way a set is
  * driven all ask, and it takes a moment to work out.) */
 export function junctionMouths(location:Location):readonly JunctionMouth[]{
-  const of=[location.roads,location.signals,location.junctions,location.crossings],was=known.get(location);
+  const of=[location.roads,location.signals,location.junctions,location.crossings,location.giveWay],was=known.get(location);
   if(was?.of.every((list,i)=>list===of[i]))return was.mouths;
   const mouths=findMouths(location);
   known.set(location,{of,mouths});
@@ -203,6 +203,9 @@ function findMouths(location:Location):JunctionMouth[]{
     for(const atEnd of [false,true]){
       // One-way roads are only marked where traffic leaves them.
       if(piece.oneway&&!atEnd)continue;
+      // (A scenario has it as the main road, or has a car wait at it: decision/giveWay.ts.)
+      const told=location.giveWay?.find(g=>g.road===piece.id&&g.atEnd===atEnd);
+      if(told&&!told.to.length)continue;
       // (A road's last few metres, mapped as a piece of its own: looked at with the piece it goes on from.)
       const whole=own<12?withRest(piece,atEnd,joined):null;
       if(own<5&&!whole)continue;
@@ -231,18 +234,21 @@ function findMouths(location:Location):JunctionMouth[]{
         const arms=armsOf(piece,atEnd),arm=arms.find(a=>a.road===piece&&a.atEnd===atEnd);
         const through=arm&&splitMain(arms,arm,!!mapped);
         if(through){[main,main2]=through;mainHalf=roadHalfWidth(main)}
+        else if(told){
+          [main,main2]=told.to.map(id=>location.roads.find(r=>r.id===id)!) as [Road,Road?];
+          mainHalf=roadHalfWidth(main);
+        }
       }
       if(!main)continue;
-      // (`told` roads, where a scenario waits (claude/live-words-h-z, decision/giveWay.ts), are to be let past this: `!mapped&&!told&&`.)
-      if(!mapped&&(runByLights(location,piece,atEnd,own,main,main2)||main2&&offRing(piece,atEnd,rings,armsOf)))continue;
-      if(own<12&&!whole)continue;
+      if(!mapped&&!told&&(runByLights(location,piece,atEnd,own,main,main2,ring?.roads.has(main)?ring:undefined)||main2&&offRing(piece,atEnd,rings,armsOf)))continue;
+      if(own<12&&!whole&&!told)continue;
       let back=mainHalf+.5,skew=0;
       if(ring&&ring.roads.has(main)){
         // The line where each side of the way in leaves the ring's carriageway (its outer edge, wherever the road meets
         // it), and straight between.
         const dir=atEnd?1:-1,ringHalf=mainHalf;
         const backAt=(left:number)=>{
-          for(let b=0;b<Math.min(len-6,ring.reach+20);b+=.25){
+          for(let b=0;b<Math.min(len-(told?1:6),ring.reach+20);b+=.25){
             const p=pointAtAlong(road,atEnd?len-b:b),t={x:p.direction.x*dir,z:p.direction.z*dir},q={x:p.x+t.z*left,z:p.z-t.x*left};
             if([...ring.roads].every(r=>sampleRoad(r,q.x,q.z).distance>ringHalf+.3))return b;
           }
@@ -255,7 +261,7 @@ function findMouths(location:Location):JunctionMouth[]{
       }
       // (On the last piece, where it is long enough for the line; otherwise on the one before.)
       const short=own<12&&back<own-1;
-      if(back>len-(short?1:6)||whole&&!short&&whole.on.oneway!==piece.oneway)continue;
+      if(back>len-(short||told?1:6)||whole&&!short&&whole.on.oneway!==piece.oneway)continue;
       const onRing=!!ring&&ring.roads.has(main),{edge,span}=piece.oneway&&!onRing&&goesRound(piece,location)?{edge:[],span:mouthLane({road})}
         :edgeOf(location,road,atEnd,len,back,skew,onRing?[...ring.roads]:[main,...main2?[main2]:[]].filter(m=>m!==piece&&m!==whole?.on),onRing?.3:.5,onRing?ring.line:null);
       const on=whole&&!short?whole:null,end2=on?on.onEnd:atEnd;
@@ -265,13 +271,20 @@ function findMouths(location:Location):JunctionMouth[]{
         ...(main2?{main2}:{}),...(short?{short}:{}),kind:mapped??'give-way',signed:!!mapped,skew,...(edge?{edge}:{}),span});
     }
   }
-  return oneGivesWay(out,armsOf);
+  return oneGivesWay(out,armsOf,new Set(location.giveWay?.filter(g=>g.to.length).map(g=>`mouth-${g.road}-${g.atEnd?'end':'start'}`)));
 }
 
-/** The lights this road was let on by run the road it comes to as well (metres back from its end): they say who goes. */
-const LIT=45;
-const runByLights=(location:Location,piece:Road,atEnd:boolean,own:number,main:Road,main2?:Road)=>location.signals.some(g=>g.kind==='junction'
-  &&g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)&&(atEnd?own-s.along:s.along)<LIT)&&g.stops.some(s=>s.roadId===main.id||s.roadId===main2?.id));
+/** The lights this road was let on by hold the junction it comes to: they say who goes. That is so where the road it meets has a
+ * stop of the same set, or two others that come to the same place have (a crossing's lights on the way to a roundabout do not).
+ * Metres back from its end, and how near its end the others' are. */
+const LIT=45,SAME_PLACE=25;
+const runByLights=(location:Location,piece:Road,atEnd:boolean,own:number,main:Road,main2:Road|undefined,ring:Ring|undefined)=>location.signals.some(g=>{
+  if(g.kind!=='junction'||!g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)&&(atEnd?own-s.along:s.along)<LIT))return false;
+  if(g.stops.some(s=>s.roadId===main.id||s.roadId===main2?.id))return true;
+  const end=atEnd?piece.centreline.at(-1)!:piece.centreline[0]!,ends=(r:Road)=>[r.centreline[0]!,r.centreline.at(-1)!];
+  const others=location.roads.filter(r=>r!==piece&&g.stops.some(s=>s.roadId===r.id));
+  return others.filter(r=>ring?ring.roads.has(r)||ends(r).some(p=>meetsRing(ring,p)):ends(r).some(p=>Math.hypot(p.x-end.x,p.z-end.z)<SAME_PLACE)).length>1;
+});
 /** A roundabout's way out where it comes together again with the way in, beyond the island between them: its traffic goes on. (The
  * map may have either as a two-way street: Lee-on-the-Solent, Stubbington Lane.) */
 const BY_RING=60;
@@ -282,14 +295,13 @@ const offRing=(piece:Road,atEnd:boolean,rings:readonly {roads:ReadonlySet<Road>}
   });
 
 /** Where roads meet in a Y, each could be taken for the side road of the other two, and each had a line for the other's traffic.
- * One gives way: the one with a sign, or whose main road is most plainly one (the same name on both sides, then the wider, then
+ * One gives way: the one a scenario waits on (`told`), the one with a sign, or whose main road is most plainly one (the same name on both sides, then the wider, then
  * the straighter). */
-function oneGivesWay(mouths:JunctionMouth[],armsOf:(road:Road,atEnd:boolean)=>Arm[]):JunctionMouth[]{
+function oneGivesWay(mouths:JunctionMouth[],armsOf:(road:Road,atEnd:boolean)=>Arm[],told:ReadonlySet<string>):JunctionMouth[]{
   const end=(m:JunctionMouth)=>m.atEnd?m.road.centreline.at(-1)!:m.road.centreline[0]!,split=mouths.filter(m=>m.main2&&m.edge?.length!==0);
-  // (And a `told` road before all these: first in this list, as a sign is.)
   const plain=(m:JunctionMouth)=>{
     const arms=armsOf(m.road,m.atEnd),out=(r:Road)=>arms.find(a=>a.road===r)?.out??0;
-    return [+m.signed,+(!!m.main.name&&m.main.name===m.main2!.name),Math.min(roadHalfWidth(m.main),roadHalfWidth(m.main2!))-roadHalfWidth(m.road),apart(out(m.main),out(m.main2!))];
+    return [+told.has(m.id),+m.signed,+(!!m.main.name&&m.main.name===m.main2!.name),Math.min(roadHalfWidth(m.main),roadHalfWidth(m.main2!))-roadHalfWidth(m.road),apart(out(m.main),out(m.main2!))];
   };
   const gone=new Set<JunctionMouth>();
   const ranked=split.map(m=>({m,p:plain(m)})).sort((a,b)=>{const i=a.p.findIndex((v,k)=>Math.abs(v-b.p[k]!)>.02);return i<0?0:b.p[i]!-a.p[i]!});
@@ -420,6 +432,7 @@ export function schoolFrontages(location:Location):SchoolFrontage[]{
     if(b.use!=='school')continue;
     let best:{road:Road;s:ReturnType<typeof sampleRoad>}|null=null;
     for(const p of b.footprint)for(const road of location.roads){
+      if(!nearRoad(road,p.x,p.z,40))continue;
       const s=sampleRoad(road,p.x,p.z);
       if(s.distance<40&&(!best||s.distance<best.s.distance))best={road,s};
     }

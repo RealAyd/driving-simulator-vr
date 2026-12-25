@@ -12,6 +12,8 @@ import {centralReservations,inTheMiddle} from '../../src/world/dualCarriageway';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {convexPieces,sharedArea} from '../../src/world/polygons';
 import {layoutSignage} from '../../src/world/signage';
+import {bayArrows,baysOf} from '../../src/world/carParks';
+import {farShape,woodOf} from '../../src/world/trees';
 import {locationFromMap} from '../../src/generator/area';
 import landmarks from '../../content/landmarks.json';
 
@@ -476,12 +478,12 @@ it('a bus stop mapped on the road where a side road joins stands at the kerb, no
 });
 
 describe('things that stand on the road',()=>{
-  it('a wall or hedge the map runs across a road stops at each edge of it',()=>{
-    const l=place([{id:'far',footprint:box(-90,-80,-19,-11)}],{boundaries:[{kind:'wall',height:1.2,line:[{x:40,z:-20},{x:40,z:20}]},{kind:'hedge',height:1.4,line:[{x:60,z:-20},{x:60,z:-4}]},{kind:'wall',height:1,line:[{x:80,z:-2},{x:90,z:-2}]}]});
+  it('a wall or hedge the map runs across a road stops at the back of each pavement',()=>{
+    const l=place([{id:'far',footprint:box(-90,-80,-19,-11)}],{boundaries:[{kind:'wall',height:1.2,line:[{x:40,z:-20},{x:40,z:20}]},{kind:'hedge',height:1.4,line:[{x:60,z:-20},{x:60,z:-5.2}]},{kind:'wall',height:1,line:[{x:80,z:-2},{x:90,z:-2}]}]});
     const out=layoutTownscape(l)!,strips=out.strips.map(s=>[s.a,s.b]),length=(x:number)=>strips.filter(([a])=>Math.abs(a!.x-x)<.1).reduce((n,[a,b])=>n+Math.hypot(a!.x-b!.x,a!.z-b!.z),0);
-    for(const [a,b] of strips)for(let k=0;k<=1;k+=.02)expect(surfaceAt(l,a!.x+(b!.x-a!.x)*k,a!.z+(b!.z-a!.z)*k)?.kind).not.toBe('carriageway');
-    // (Both its ends are left, the hedge that never touches the road is whole, and nothing of the wall along it.)
-    expect(length(40)).toBeGreaterThan(32);expect(length(60)).toBeCloseTo(16);expect(strips.filter(([a])=>a!.x>79)).toHaveLength(0);
+    for(const [a,b] of strips)for(let k=0;k<=1;k+=.02)expect(surfaceAt(l,a!.x+(b!.x-a!.x)*k,a!.z+(b!.z-a!.z)*k)).toBeNull();
+    // (Both its ends are left, the hedge up to the pavement is whole, and nothing of the wall along the road.)
+    expect(length(40)).toBeGreaterThan(28);expect(length(60)).toBeCloseTo(14.8);expect(strips.filter(([a])=>a!.x>79)).toHaveLength(0);
     for(const c of out.colliders.filter(c=>c.id.startsWith('boundary')))expect(surfaceAt(l,c.position.x,c.position.z)?.kind).not.toBe('carriageway');
     expect(new Set(out.colliders.map(c=>c.id)).size).toBe(out.colliders.length);
   });
@@ -651,5 +653,47 @@ describe('odd things standing about, on real places',()=>{
     const t=layoutTownscape(await served('boston-route-1'))!.town!.buildings.find(t=>t.id.startsWith('osm-89408633'))!,g=buildingGeometry(t);
     expect(t.church!.tower!.lantern).toBeGreaterThan(18);
     expect(Math.max(...heights(g.detail))).toBeGreaterThan(80);expect(Math.max(...heights(g.brick))).toBeLessThan(66);
+  });
+});
+
+describe('yards, woods and long rows, on real places',()=>{
+  /** How far a point is from the middle of the nearest road. */
+  const fromRoad=(l:Awaited<ReturnType<typeof served>>,p:Vec2)=>Math.min(...l.roads.map(r=>sampleRoad(r,p.x,p.z).distance));
+  for(const scene of ['basildon-route-1','telford-route-1','worcester-route-1'])it(`${scene}: an estate has verges with ways in, not one sheet of tarmac`,async()=>{
+    const l=await served(scene),out=layoutTownscape(l)!,verges=out.ground!.map(g=>g.polygon),count=(kind:string)=>out.pads.filter(p=>p.kind===kind).length;
+    expect(verges.length).toBeGreaterThan(300);expect(out.ground!.every(g=>g.kind==='verge')).toBe(true);
+    for(const kind of ['kerb','patch','concrete','joint','line'])expect(count(kind),kind).toBeGreaterThan(5);
+    // On the yard and on nothing else: no road, no pavement, no building; and no car parked on the grass.
+    for(const v of verges){const c={x:v.reduce((n,p)=>n+p.x,0)/v.length,z:v.reduce((n,p)=>n+p.z,0)/v.length};
+      expect(surfaceAt(l,c.x,c.z)).toBeNull();expect(within(c,['yard'],l)).toBe(true);expect(within(c,['parking','access','street'],l)).toBe(false)}
+    expect(out.cars.filter(c=>verges.some(v=>insidePolygon(c,v)))).toEqual([]);
+    for(const p of out.pads.filter(p=>['concrete','line','patch'].includes(p.kind)))expect(p.corners.some(c=>surfaceAt(l,c.x,c.z)?.kind==='carriageway'),p.kind).toBe(false);
+    // What stands up is well back from the road.
+    const standing=out.colliders.filter(c=>c.id.startsWith('yard-'));
+    expect(standing.length).toBeGreaterThan(20);
+    for(const c of standing)expect(fromRoad(l,c.position),c.id).toBeGreaterThan(14);
+  });
+  it('a car park has arrows in the ways between its rows, off its spaces',()=>{
+    const ring=[{x:0,z:0},{x:60,z:0},{x:60,z:40},{x:0,z:40}],bays=baysOf(ring),arrows=bayArrows(ring,bays);
+    expect(arrows.length).toBeGreaterThanOrEqual(8);
+    for(const a of arrows.flat()){
+      expect(insidePolygon(a,ring)).toBe(true);
+      expect(bays.some(b=>Math.abs((a.x-b.x)*b.row.x+(a.z-b.z)*b.row.z)<1.25&&Math.abs((a.x-b.x)*b.row.z-(a.z-b.z)*b.row.x)<2.4)).toBe(false);
+    }
+  });
+  it('Chester: a wood\'s edge has gaps, thicket and tall trees, for no more triangles',async()=>{
+    const l=await served('chester-route-1'),wood=woodOf(l.woods),h=wood.map(t=>t.height).sort((a,b)=>a-b),at=(q:number)=>h[Math.floor(h.length*q)]!;
+    expect(wood.length).toBeLessThan(l.woods.length*.93);expect(wood.length).toBeGreaterThan(l.woods.length*.7);
+    expect(h.filter(v=>v<5).length/h.length).toBeGreaterThan(.1);expect(at(.95)/at(.4)).toBeGreaterThan(1.3);
+    expect(farShape('clump').indices.length/3*wood.length).toBeLessThan(126*l.woods.length);
+  });
+  for(const scene of ['duns-route-1','eastbourne-route-1'])it(`${scene}: a long row of homes is not one painted wall`,async()=>{
+    const long=layoutTownscape(await served(scene))!.town!.buildings.filter(t=>t.use==='residential'&&t.palette.endsWith('brick')&&!t.structure&&!t.church&&t.walls.some(w=>Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)>=22));
+    expect(long.length).toBeGreaterThan(3);
+    for(const t of long.slice(0,12)){
+      const {colors}=buildingGeometry(t).brick,tints=new Set<string>();
+      for(let i=0;i<colors.length;i+=4)tints.add(colors.slice(i,i+3).map(v=>v.toFixed(3)).join());
+      expect(tints.size,t.id).toBeGreaterThan(1);
+    }
   });
 });
