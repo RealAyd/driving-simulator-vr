@@ -512,7 +512,7 @@ export const STEVENAGE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-525.6,-172.0),
       quiet:[{x:-529,z:-183,radius:16},{x:-524,z:-160,radius:22},{x:-540,z:-215,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-503.6,-191.2)},frame:{yaw:0,pitch:22},state:'On Drapers Way, the end of the road ahead.'},
+        approach:{pause:{kind:'moving',at:p(-504.9,-190.0)},frame:{yaw:0,pitch:22},state:'On Drapers Way, the end of the road ahead.'},
         line:{pause:{kind:'stop',at:p(-520.9,-185.4)},when:{actor:'primett-car',at:p(-527.4,-168.2)},frame:{yaw:-20,pitch:30},state:'At the end of Drapers Way.'}
       },
       stages:[

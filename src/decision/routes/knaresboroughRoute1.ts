@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the A59 and A658 roundabout.'}},
   'swallowtail-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(162.6,-484.1)},when:{actor:'swallow-car',at:p(145.5,-491.3)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Swallowtail Way roundabout.'}},
-  'york-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-701.8,-306.5)},lights:'red',when:{actor:'lights-pedestrian',at:p(-759.8,-306.8)},frame:{yaw:0,pitch:52,shift:-6},
+  'york-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-701.8,-306.5)},lights:'red',when:{actor:'lights-pedestrian',at:p(-758.0,-302.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On York Road, the Wetherby Road lights ahead. They are red.'}},
   'grimbald-bridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-437.1,239.4)},lights:'red',when:{actor:'bridge-car',at:p(-383.5,294.5)},frame:{yaw:0,pitch:44,shift:-6},
     state:'On Wetherby Road, the lights at Grimbald Bridge ahead. They are red.'}},
@@ -295,8 +295,8 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-743,z:-307,radius:10},{x:-762,z:-304,radius:4},{x:-715,z:-306,radius:20},{x:-785,z:-307,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-686.8,-306.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Wetherby Road lights on York Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-762.7,-303.6)},frame:{yaw:-20,pitch:30},state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-765.5,-300.3)},frame:{yaw:-20,pitch:30},state:'Still at the lights.'}
+        line:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-760.7,-301.0)},frame:{yaw:-20,pitch:30},state:'Stopped at the lights.'},
+        clear:{pause:{kind:'stop',at:p(-739.8,-306.0)},lights:'red',when:{actor:'lights-pedestrian',at:p(-763.8,-299.4)},frame:{yaw:-20,pitch:30},state:'Still at the lights.'}
       },
       stages:[
         {

@@ -60,7 +60,7 @@ export const TILBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'chadwell-car',name:'blue car',colour:'#1e3a8a',speed:7,path:pts(CHADWELL_CAR)},
     {id:'south-view-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(SOUTH_VIEW_CAR)},
     {id:'st-chads-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[456.0,1087.2],[458.2,1087.3],[460.4,1087.4],[462.6,1087.5],[464.8,1087.6],[467.0,1087.7]])},
-    {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-186.8,1005.1],[-185.7,1003.7],[-184.5,1002.4],[-183.3,1001.0],[-182.2,999.6],[-181.0,998.2]])}
+    {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-186.8,1005.1],[-185.7,1003.7],[-184.5,1002.4],[-183.3,1001.0],[-182.2,999.6],[-181.0,998.2],[-180.3,997.3]])}
   ],
   challenges:[
     {

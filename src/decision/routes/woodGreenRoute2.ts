@@ -66,7 +66,7 @@ export const WOOD_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},
     // On the signal crossing just past the stop line, from the right across Lordship Lane.
-    {id:'lights-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[125.5,152.6],[126.5,160.2],[126.8,162.5]])},
+    {id:'lights-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[125.2,150.4],[126.5,160.2],[126.8,162.5]])},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(MINI_CAR)},
     {id:'park-car',name:'black car',colour:'#1f2328',speed:7,path:pts(PARK_MINI_CAR)},
     // Up Park Avenue from behind the car at the kerb, past it, and on towards Bounds Green Road.
@@ -74,7 +74,7 @@ export const WOOD_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the signal crossing at the start of High Road, crossing as the car comes to turn into it.
     {id:'high-road-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[28.8,-36.3],[34.7,-37.5],[35.8,-35]])},
     // Waiting at the Lordship Lane zebra on the left, then across in front of the car.
-    {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[338.6,76],[341.4,81.9]])}
+    {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[338.6,76],[343.4,86.1]])}
   ],
   challenges:[
     {

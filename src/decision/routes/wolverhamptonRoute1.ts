@@ -58,10 +58,10 @@ export const WOLVERHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   actors:[
     {id:'spring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SPRING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(SPRING_CYCLIST)},
-    {id:'rookery-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-235.8,1022.3],[-237.0,1023.9],[-238.2,1025.5],[-239.4,1027.1],[-240.6,1028.7],[-241.0,1029.3]])},
+    {id:'rookery-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-235.8,1022.3],[-237.0,1023.9],[-238.2,1025.5],[-239.4,1027.1],[-240.6,1028.7],[-240.9,1029.1]])},
     {id:'coseley-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(COSELEY_CAR)},
     {id:'high-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(HIGH_CAR)},
-    {id:'millfields-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[170.8,-96.8],[170.2,-94.9],[169.6,-93.0],[169.0,-91.1],[168.4,-89.2],[167.8,-87.3]])},
+    {id:'millfields-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[171.2,-97.9],[170.8,-96.8],[170.2,-94.9],[169.6,-93.0],[169.0,-91.1],[168.4,-89.2],[167.8,-87.3]])},
     {id:'manor-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-296.2,-219.3],[-298.1,-219.5],[-300.1,-219.7],[-302.1,-219.9],[-304.1,-220.1],[-306.1,-220.3],[-308.8,-220.6]])}
   ],
   challenges:[

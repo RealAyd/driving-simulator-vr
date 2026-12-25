@@ -60,8 +60,8 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
     {id:'parkfield-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-310.4,-252.4],[-310.2,-254.4],[-310.0,-256.4],[-309.8,-258.4],[-309.6,-260.4],[-309.3,-262.3],[-309.0,-265.2]])},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(PARKFIELD_CYCLIST)},
     {id:'bnr-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1262.3,-290.1],[-1264.1,-290.2],[-1265.9,-290.2],[-1267.7,-290.3],[-1269.5,-290.3],[-1271.3,-290.4],[-1273.3,-290.4]])},
-    {id:'walton-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1088.0,191.6],[-1086.4,190.6],[-1084.9,189.7],[-1083.4,188.8],[-1081.8,187.8],[-1080.3,186.9]])},
-    {id:'crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-436.4,906.8],[-437.3,908.4],[-438.2,910.0],[-439.0,911.6],[-439.9,913.1],[-440.8,914.7]])},
+    {id:'walton-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1088.9,192.1],[-1088.0,191.6],[-1086.4,190.6],[-1084.9,189.7],[-1083.4,188.8],[-1081.8,187.8],[-1080.3,186.9]])},
+    {id:'crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-436.4,906.8],[-437.3,908.4],[-438.2,910.0],[-439.0,911.6],[-439.9,913.1],[-440.8,914.7],[-441.4,915.8]])},
     {id:'manor-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-269.7,978.5],[-267.7,978.2],[-265.7,978.0],[-263.7,977.7],[-261.8,977.4],[-260.4,977.2]])}
   ],
   challenges:[
