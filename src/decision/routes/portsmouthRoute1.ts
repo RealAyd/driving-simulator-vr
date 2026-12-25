@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'compass-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-758.8,-459.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Southampton Road. They are red.'}},
-  'southampton-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-121.0,-555.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'southampton-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-129.2,-553.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Southampton Road. They are red.'}},
   'southampton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(208.8,-600.4)},lights:'red',when:{actor:'southampton-crossing-pedestrian',at:p(249.2,-600.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Southampton Road, the crossing just ahead.'}},
@@ -61,7 +61,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Leaving the test centre: Southampton Road, right at the lights into Compass Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-738.2,-463.6),
+      instructAt:p(-684.3,-464.6),
       starts:[],
       lights:p(-781.4,-452.2),lightsAll:true,
       endAt:p(-806.6,-475.4),
@@ -174,9 +174,9 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-54.0,-572.0),
       quiet:[{x:-91,z:-568,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-121.0,-555.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Southampton Road.'},
-        line:{pause:{kind:'stop',at:p(-101.2,-560.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-101.2,-560.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-129.2,-553.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Southampton Road.'},
+        line:{pause:{kind:'stop',at:p(-109.3,-558.8)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-109.3,-558.8)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -238,7 +238,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(208.8,-600.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Southampton Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(242.2,-599.4)},lights:'red',when:{actor:'southampton-crossing-pedestrian',at:p(249.1,-597.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(242.2,-599.4)},lights:'red',when:{actor:'southampton-crossing-pedestrian',at:p(248.9,-590.2)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(242.2,-599.4)},lights:'red',when:{actor:'southampton-crossing-pedestrian',at:p(249.0,-593.0)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -462,11 +462,10 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'western-road-lights',
-      turn:'left',
-      title:'Traffic lights, left turn',
-      where:'Western Road, left at the lights on to Southampton Road',
-      instruction:'At the lights, turn left, please.',
-      instructAt:p(-465.1,-329.6),
+      title:'Traffic lights, ahead',
+      where:'Western Road, ahead at the lights on to Southampton Road',
+      instruction:'At the traffic lights, follow the road ahead, please.',
+      instructAt:p(-424.8,-294.3),
       starts:[],
       lights:p(-508.4,-383.9),lightsAll:true,
       endAt:p(-539.8,-379.5),
@@ -479,17 +478,20 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left in good time: you are turning left at the lights.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
+              message:'The lights were red. Slow down in good time to stop at the line.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
+              message:'The lights were red. Slow down to stop at the line.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          explain:'Interior mirror, then slow down: the lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

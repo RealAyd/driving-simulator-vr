@@ -23,6 +23,7 @@ export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
   'leeds-colton-mill-1/colton-pull-up',
   'letchworth-1/pixmore-pull-up',
   'montrose-1/wharf-pull-up',
+  'northwich-1/winnington-pull-up',
   'peterhead-1/meethill-pull-up',
   'preston-1/larches-pull-up',
   'sale-1/derbyshire-pull-up',

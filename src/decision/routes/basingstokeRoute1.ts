@@ -127,15 +127,15 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Sullivan Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(299.2,-423.0),
-      starts:[{actor:'sullivan-pedestrian',at:p(299.2,-423.0),delay:0}],
+      instructAt:p(291.5,-413.9),
+      starts:[{actor:'sullivan-pedestrian',at:p(291.5,-413.9),delay:0}],
       endAt:p(416.1,-416.6),
       quietUntil:p(617.6,-232.0),
-      quiet:[{x:375,z:-436,radius:26},{x:290,z:-409,radius:24},{x:330,z:-436,radius:22},{x:420,z:-414,radius:24},{x:448,z:-402,radius:24},{x:578,z:-351,radius:20},{x:629,z:-296,radius:24},{x:628,z:-264,radius:20}],
+      quiet:[{x:364,z:-439,radius:26},{x:290,z:-409,radius:24},{x:330,z:-436,radius:22},{x:420,z:-414,radius:24},{x:448,z:-402,radius:24},{x:578,z:-351,radius:20},{x:629,z:-296,radius:24},{x:628,z:-264,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(316.6,-432.4)},when:{actor:'sullivan-pedestrian',at:p(377.5,-441.1)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(305.6,-427.7)},when:{actor:'sullivan-pedestrian',at:p(365.1,-444.5)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Sullivan Road.'},
-        held:{pause:{kind:'stop',at:p(355.7,-439.4)},when:{actor:'sullivan-pedestrian',at:p(373.0,-430.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(343.7,-438.8)},when:{actor:'sullivan-pedestrian',at:p(362.1,-433.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
