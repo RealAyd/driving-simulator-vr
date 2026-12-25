@@ -127,14 +127,14 @@ export const ROTHERHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Greasbrough Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-322.1,-32.2),
-      starts:[{actor:'greasbrough-pedestrian',at:p(-322.1,-32.2),delay:0}],
-      endAt:p(-312.4,92.4),
-      quiet:[{x:-316,z:48,radius:26}],
+      instructAt:p(-314.9,60.5),
+      starts:[{actor:'greasbrough-pedestrian',at:p(-314.9,60.5),delay:0}],
+      endAt:p(-297.4,184.2),
+      quiet:[{x:-305.2,z:140.3,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-319.2,5.7)},when:{actor:'greasbrough-pedestrian',at:p(-315.5,47.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-311.5,98.4)},when:{actor:'greasbrough-pedestrian',at:p(-304.7,139.9)},frame:{yaw:0,pitch:28},
           state:'On Greasbrough Road.'},
-        held:{pause:{kind:'stop',at:p(-317.5,27.6)},when:{actor:'greasbrough-pedestrian',at:p(-321.9,48.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-308.2,120.1)},when:{actor:'greasbrough-pedestrian',at:p(-311.1,140.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
