@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Thorverton Road, at the edge of Silverton Road.'}},
   'hennock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-275.5,-289.2)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Hennock Road East. They are red.'}},
-  'hennock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-431.6,-631.4)},when:{actor:'hennock-roundabout-car',at:p(-414.5,-648.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hennock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-430.9,-630.6)},when:{actor:'hennock-roundabout-car',at:p(-414.5,-648.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'homburg-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(37.1,259.0)},when:{actor:'homburg-roundabout-car',at:p(20.4,277.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -192,8 +192,8 @@ export const EXETER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-432,z:-650,radius:17},{x:-422,z:-616,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-417.3,-607.5)},frame:{yaw:0,pitch:22},state:'On Hennock Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-431.6,-631.4)},when:{actor:'hennock-roundabout-car',at:p(-414.5,-648.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-431.6,-631.4)},when:{actor:'hennock-roundabout-car',at:p(-452.4,-638.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-430.9,-630.6)},when:{actor:'hennock-roundabout-car',at:p(-414.5,-648.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-430.9,-630.6)},when:{actor:'hennock-roundabout-car',at:p(-452.4,-638.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

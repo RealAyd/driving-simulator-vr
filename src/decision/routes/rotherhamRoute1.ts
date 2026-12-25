@@ -47,7 +47,7 @@ export const ROTHERHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Rotherham, Mangham Road and Greasbrough Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-115.89,z:-264.27,headingDeg:325.94},
   through:pts([[-250.0,-330.0],[-385.0,455.0],[-555.0,545.0],[-600.0,597.0],[-385.0,455.0],[-250.0,-330.0],[-100.0,-240.0]]),
-  shifts:[{from:p(-147.1,-343.7),to:p(-157.2,-350.9),left:0.3},{from:p(-375.0,443.3),to:p(-361.7,422.1),left:.5}],
+  shifts:[{from:p(-355.4,-251.3),to:p(-351.6,-248.9),left:-1.2},{from:p(-148.4,-344.3),to:p(-149.9,-349.9),left:-.6},{from:p(-147.1,-343.7),to:p(-157.2,-350.9),left:0.3},{from:p(-375.0,443.3),to:p(-361.7,422.1),left:.5}],
   actors:[
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'greasbrough-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GREASBROUGH_PEDESTRIAN)},

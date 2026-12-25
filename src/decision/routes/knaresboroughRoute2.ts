@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the hedge and trees on the corner hide Grimbald Crag Way to the right until there.)
   'gcw-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(679.9,754.2)},when:{actor:'gcw-car',at:p(655.9,757.7)},frame:{yaw:70,pitch:40,shift:-4},
     state:'At the end of Grimbald Crag Close, at the edge of Grimbald Crag Way.'}},
-  'york-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(166.9,148.5)},lights:'red',when:{actor:'york-pedestrian',at:p(118.7,110.5)},frame:{yaw:0,pitch:52,shift:-6},
+  'york-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(166.9,148.5)},lights:'red',when:{actor:'york-pedestrian',at:p(120.2,112.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Wetherby Road, the York Road lights ahead. They are red.'}},
   'king-james-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-245.1,82.5)},lights:'red',when:{actor:'king-james-pedestrian',at:p(-295.3,63.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On York Road, the King James Road lights ahead. They are red.'}},
@@ -159,8 +159,8 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:121,z:108,radius:4},{x:150,z:132,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(166.9,148.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the York Road lights on Wetherby Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(126.1,116.2)},lights:'red',when:{actor:'york-pedestrian',at:p(121.6,107.3)},frame:{yaw:-30,pitch:30},state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(126.1,116.2)},lights:'red',when:{actor:'york-pedestrian',at:p(124.4,104.0)},frame:{yaw:-30,pitch:30},state:'Still at the lights.'}
+        line:{pause:{kind:'stop',at:p(126.1,116.2)},lights:'red',when:{actor:'york-pedestrian',at:p(122.4,110.9)},frame:{yaw:-30,pitch:30},state:'Stopped at the lights.'},
+        clear:{pause:{kind:'stop',at:p(126.1,116.2)},lights:'red',when:{actor:'york-pedestrian',at:p(126.1,109.0)},frame:{yaw:-30,pitch:30},state:'Still at the lights.'}
       },
       stages:[
         {

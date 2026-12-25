@@ -39,7 +39,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   briefing:'Bromley (London): Burnt Ash Lane and Plaistow Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:60.8,z:-624.9,headingDeg:238},
   through:pts([[-202.4,-305.8],[-23.2,62.6],[224.6,124.5],[395.8,25.0],[562.8,-170.0],[331.2,-105.0],[10.8,86.6],[-197.6,-351.3],[-28.8,-573.4]]),
-  shifts:[{from:p(-134.7,-506.2),to:p(-153.4,-489.6),left:.5},{from:p(-159.8,-43.4),to:p(-156.1,-31.3),left:.5}],
+  shifts:[{from:p(587.6,-199.8),to:p(589.4,-203.2),left:-.6},{from:p(-134.7,-506.2),to:p(-153.4,-489.6),left:.5},{from:p(-159.8,-43.4),to:p(-156.1,-31.3),left:.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'burnt-ash-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BURNT_ASH_PEDESTRIAN)},
