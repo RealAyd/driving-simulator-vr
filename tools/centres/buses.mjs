@@ -42,14 +42,14 @@ for(const route of routes.filter((_,i)=>i%parts===part-1)){
       const hit=parked.find(q=>Math.hypot(q.x-p.x,q.z-p.z)<h+4&&boxesOverlap(box,{cx:q.x,cz:q.z,heading:q.heading,halfW:q.halfWidth,halfD:q.halfLength}))??obstacles.firstCollision(c.pose,c.halfWidth-IN,h-IN);
       n.seen+=t;if(wheels)n.wheels+=t;if(body)n.body+=t;if(hit)n.solid+=t;
       for(const [what,yes] of [['wheels',wheels],['body',body],['solid',hit]])if(yes){
-        const key=`${what} ${Math.round(p.x/12)*12},${Math.round(p.z/12)*12}`,s=spots.get(key)??{what,x:p.x,z:p.z,heading:c.pose.heading*180/Math.PI,t:0,id:hit?.id,surface:surfaceAt(place,p.x,p.z)?.roadId};
+        const key=`${what} ${Math.round(p.x/12)*12},${Math.round(p.z/12)*12}`,s=spots.get(key)??{what,x:p.x,z:p.z,heading:c.pose.heading*180/Math.PI,t:0,id:typeof hit==='string'?hit:'a parked car',surface:surfaceAt(place,p.x,p.z)?.roadId};
         s.t+=t;spots.set(key,s);
       }
     }
   }
   const line=`${route.id} buses ${n.seen.toFixed(0)} s, wheels over ${n.wheels.toFixed(1)}, body over ${n.body.toFixed(1)}, in something ${n.solid.toFixed(1)}`;
   console.log(line);if(out)fs.appendFileSync(out,line+'\n');
-  if(where)for(const s of [...spots.values()].sort((a,b)=>b.t-a.t).slice(0,12))console.log(`   ${s.what} ${s.t.toFixed(1)} s at (${s.x.toFixed(1)},${s.z.toFixed(1)}) heading ${((s.heading+360)%360).toFixed(0)} on ${s.surface??'no road'}${s.what==='solid'?` (${s.id??'a parked car'})`:''}`);
+  if(where)for(const s of [...spots.values()].sort((a,b)=>b.t-a.t).slice(0,12))console.log(`   ${s.what} ${s.t.toFixed(1)} s at (${s.x.toFixed(1)},${s.z.toFixed(1)}) heading ${((s.heading+360)%360).toFixed(0)} on ${s.surface??'no road'}${s.what==='solid'?` (${s.id})`:''}`);
   sum.places++;for(const k of Object.keys(n))sum[k]+=n[k];
 }
 console.log(`${sum.places} places, buses on the road ${(sum.seen/60).toFixed(0)} min: wheels over a kerb ${sum.wheels.toFixed(0)} s, body more than ${OVER} m over ${sum.body.toFixed(0)} s, in something solid ${sum.solid.toFixed(0)} s`);

@@ -69,8 +69,8 @@ Three routes (Ballachulish 1, Kingussie 1, Medway Ambley Road 1) are held back a
 
 ## Left in the code, by cause
 
-1. **A bus still crossing as the answer is to go.** Hornchurch 6 `abbs-cross-lights` p(-272.98,-209.94). `CLEARING` in `runner.ts` is 6 s, and a bus turning takes longer.
-2. **Buses over the kerb and through parked cars.** Grangemouth 3 `beancross-roundabout` p(447.47,646.78), Chorley 3-4 `harpers-roundabout` p(-12.2,-444.95): 1.3 m over, held at the way in to a roundabout. Ipswich 15 `bluestem-north-pedestrian` p(6.45,187.27): 1.5 to 1.8 m into two parked cars. Likely: `src/actors/traffic.ts` plans a bus's way as a car's, by its middle.
+1. **A bus still crossing as the answer is to go: mended.** Hornchurch 6 `abbs-cross-lights` p(-272.98,-209.94). A bus on the move is waited for until all of it is off the junction, 12 s at most.
+2. **Buses over the kerb and through parked cars: mended, and counted by `node tools/centres/buses.mjs`.** All five places are clean when looked at again. Four buses round one question of each of the 411 routes for a minute: wheels over a kerb 362 s before, 20 s after; the body more than 0.6 m over 1368 s and 156 s; in something solid 301 s and 155 s. At 54 of them for ten minutes: 1102 and 23, 2202 and 493, 372 and 269. Left: cars parked on a roundabout or right at a corner, where a bus has no way by (Coseley Road, Wolverhampton; Coupar Angus Road, Dundee), and corners too tight for one that are the only way on.
 3. **A left turn waited for about 10 m before the corner.** Ballachulish 4-5 `village-left` p(-364.58,-145.7), 16-17 `b863-return-left` p(900.18,-359.19). `stopLines.ts` `openingAfter` brings the car up for right turns only.
 4. **The app asks earlier than the route says.** Knaresborough 2 12 `chain-lane-mini`, Bredbury 2 4 `essex-mini`: the "clear" question comes as soon as the road user no longer meets the car's way, so words such as "had gone off along ..." are not yet true. Mended in those two by the words.
 5. **0.25 to 0.3 m over the kerb, standing.** Bredbury 1 13-14 `ashton-lights` p(-159.17,414.67), Galashiels 15-16 `gala-water-roundabout` p(-148.88,-143.29).

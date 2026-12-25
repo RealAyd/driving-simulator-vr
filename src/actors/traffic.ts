@@ -4,6 +4,7 @@ import type {LiveStop} from '../world/trafficSignals';
 import type {KerbFootprint} from '../world/townscape';
 import {boxesOverlap,type Box} from '../world/obstacles';
 import {joinsJunction,throughMini,type MiniRoundabout} from '../world/miniRoundabout';
+import {layoutRoundabouts} from '../world/roundaboutLayout';
 import {ahead as round,aroundRing,onRing,project,ringLanes,stretchAt,type RingLanes} from '../world/roundaboutLanes';
 import {junctionMouths} from '../world/junctionControls';
 import {drivingView} from '../world/roundabouts';
@@ -218,6 +219,8 @@ const BUS_BENDS=[14,11,...BENDS] as const,BUS_WIDE=[0,1,2] as const;
 const BUS_ON=[[2.8,1.1],[-2.8,1.1],[5.6,.7],[-5.6,.7],[0,1]] as const;
 /** How far over from where it means to be a bus moves to keep all of itself over the road (metres; to its left). */
 const BUS_OVER=[0,-.3,.3,-.6,.6,-.9,-1.2,-1.5] as const;
+/** Room between a bus and a bollard's middle (metres). */
+const BOLLARD_BY=.3;
 /** A touch that a bus is out of again this much further on (metres) is a graze. */
 const GRAZE=.15;
 /** A turn with more of a bus off the road than this, on the way round, is one it does not take where there is another way. */
@@ -406,6 +409,8 @@ export class Traffic implements SimModule{
   /** Main roads that end at a bridge (passingRoads.ts): closed to it. */
   private readonly passing:ReadonlySet<string>;
   constructor(place:Location,private readonly options:TrafficOptions){
+    // (As the scene has them: the place as driven, below, has no islands.)
+    this.bollards=layoutRoundabouts(place).bollards;
     // The place as driven: a roundabout's ring is one junction, gone round clockwise.
     const location=this.location=drivingView(place);
     this.passing=passingRoads(place);
@@ -1344,7 +1349,7 @@ export class Traffic implements SimModule{
     let best=want,least=Infinity;
     for(const by of BUS_OVER){
       // (Round a roundabout its way is drawn in its lane: a little to one side at most, not over the island's edge.)
-      if(!d.leg.road&&Math.abs(by)>.3)continue;
+      if(!d.leg.road&&(by<-.3||by>.6))continue;
       const off=ons.reduce((n,s)=>{const {x,z,dir}=this.bodyAt(d,s,want+by+laneOn(d.leg,s)-here);return n+this.busOffAt(x,z,dir)},0);
       if(off<least){least=off;best=want+by}
       if(!off)break;
@@ -1356,8 +1361,14 @@ export class Traffic implements SimModule{
     const on=(a:number,c:number)=>surfaceAt(this.location,x+dir.x*a-dir.z*c,z+dir.z*a+dir.x*c)?.kind==='carriageway';
     let off=0;
     for(const [a,c] of BUS_ON)if(!on(a,c)||!on(a,-c))off++;
+    // (Nor over the bollard on the nose of a roundabout's island: Camborne, Dundee.)
+    for(const {at} of this.bollards){
+      const bx=at.x-x,bz=at.z-z;
+      if(Math.abs(bx)<7&&Math.abs(bz)<7&&Math.abs(bx*dir.x+bz*dir.z)<BUS.halfLength+BOLLARD_BY&&Math.abs(bx*dir.z-bz*dir.x)<BUS.halfWidth+BOLLARD_BY)off++;
+    }
     return off;
   }
+  private readonly bollards:ReturnType<typeof layoutRoundabouts>['bollards'];
   /** How far into its turn a car is at `s` along its leg (metres; below 0 before it). */
   private into(d:Driver,_b:Bend,s=d.s):number{return intoTurn(d.bend!,d.leg,s)}
   /** The turn at the end of a car's road, or the one it is coming out of. */
