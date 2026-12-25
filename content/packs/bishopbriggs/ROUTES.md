@@ -13,21 +13,21 @@ East along Crosshill Road to the roundabout at its far end, all the way round an
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Pedestrian crossing (lights): Crosshill Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 2 | Roundabout, ahead: Crosshill Road at the Cole Road roundabout | A white car from the right | Interior mirror, no signal; look right, give way; look right, go |
-| 3 | Traffic lights, ahead: Crosshill Road at the works entrance | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
-| 4 | Pull up on Crosshill Road, past the lights | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 6 | Roundabout, right: Crosshill Road at the Cadder Roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
-| 7 | Pedestrian stepping out: Kirkintilloch Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 2 | Roundabout, all the way round: Crosshill Road at its far end | A white car turning round too, from the right | Mirrors, signal right; look right, give way; look right, go |
+| 3 | Roundabout, ahead: Crosshill Road at the Cole Road roundabout | A white car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 4 | Traffic lights, ahead: Crosshill Road at the works entrance | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
+| 5 | Pull up on Crosshill Road, past the lights | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 7 | Roundabout, right: Crosshill Road at the Cadder Roundabout | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 8 | Roundabout, right: Kirkintilloch Road at the Torrance Roundabout | A blue car from the right | Mirrors, signal right; look right, give way; look right, go |
 
-**The pull-up** (4, 5). Crosshill Road is 60 mph east of the Cole Road roundabout, too fast to be asked to stop on, so it is on the 40 mph part, about 130 m past the lights. It is given 178 m after the lights (3), and the Cadder Roundabout (6) 196 m after the move-off: under the usual 300 m, the most room found at a safe place on this loop.
+**The pull-up** (5, 6). Crosshill Road is 60 mph east of the Cole Road roundabout, too fast to be asked to stop on, so it is on the 40 mph part, about 130 m past the lights. It is given 178 m after the lights (4), and the Cadder Roundabout (6) 196 m after the move-off: under the usual 300 m, the most room found at a safe place on this loop.
 
 **Not here: emerging, a right turn across oncoming traffic and a mini-roundabout**: every turn on this loop is at a roundabout.
 
-**Known junctions** (3 of 8): the Cole Road roundabout (2), the Cadder Roundabout (6) and the Torrance Roundabout (8), where traced roads meet (*our reading*).
+**Known junctions** (3 of 8): the Cole Road roundabout (3), the Cadder Roundabout (7) and the Torrance Roundabout (8), where traced roads meet (*our reading*).
 
-**Driven twice.** Crosshill Road east of the Cole Road roundabout (about 0.7 km) is driven out and back, in opposite lanes, to give eight challenges their 300 m. The turn round at the far roundabout has no challenge: only two roads meet there, so no traffic crosses the car's way.
+**Driven twice.** Crosshill Road east of the Cole Road roundabout (about 0.7 km) is driven out and back, in opposite lanes, to give eight challenges their 300 m. The turn round at the far roundabout (2) is asked about since 25 December 2026: only two roads meet there, so the one car to give way to is one turning round as the learner's does. It took the place of someone stepping out on Kirkintilloch Road, 60 mph with nothing beside it.
 
 ### Checker
 
