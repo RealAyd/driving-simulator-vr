@@ -389,7 +389,7 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, turn right',
       where:'The end of the Woking Road service road, right on to Woking Road (A320)',
       instruction:'Take the next road on the left. Then at the end of the road, turn right.',
-      instructAt:p(-271.6,0.3),
+      instructAt:p(-275,75.2),
       // (Set going as the direction is given, so it comes down Woking Road from the roundabout as the car reaches the line.)
       starts:[{actor:'a320-car',at:p(-275,75.2),delay:0}],
       endAt:p(-304.8,-120),
