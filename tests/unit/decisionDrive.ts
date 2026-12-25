@@ -55,12 +55,12 @@ async function laidOut(route:DecisionRoute,clear:boolean){
   return {place,layout,signs,kerb:kerbFootprints(layout),furniture,keepClear:[...kerbFootprints(layout),...furniture],obstacles:new StaticObstacles(colliders)};
 }
 type Box={x:number;z:number;heading:number;halfWidth:number;halfLength:number};
-/** Gap between two cars' boxes (metres; about, from their corners and middles), 0 when they touch. */
-function gapBetween(a:Box,b:Box):number{
+/** The shortest distance between two cars' boxes (metres), corner to corner too; 0 when they touch. */
+export function gapBetween(a:Box,b:Box):number{
   const pts=(c:Box)=>{const fx=Math.sin(c.heading),fz=-Math.cos(c.heading),rx=-fz,rz=fx;
     return [-1,0,1].flatMap(i=>[-1,1].map(j=>({x:c.x+fx*i*c.halfLength+rx*j*c.halfWidth,z:c.z+fz*i*c.halfLength+rz*j*c.halfWidth})))};
   const inside=(p:{x:number;z:number},c:Box)=>{const dx=p.x-c.x,dz=p.z-c.z,fx=Math.sin(c.heading),fz=-Math.cos(c.heading);
-    return Math.max(0,Math.abs(dx*fx+dz*fz)-c.halfLength,Math.abs(dx*fz-dz*fx)-c.halfWidth)};
+    return Math.hypot(Math.max(0,Math.abs(dx*fx+dz*fz)-c.halfLength),Math.max(0,Math.abs(dx*fz-dz*fx)-c.halfWidth))};
   return Math.min(...pts(a).map(p=>inside(p,b)),...pts(b).map(p=>inside(p,a)));
 }
 
@@ -159,7 +159,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   background?.reset();
   let closest=Infinity,offRoad=0,closestWho='',redRun=0,stood=0,longestStand=0,met=0,standAt='',nearSum=0,nearSteps=0,aheadSum=0;
   let closestTraffic=Infinity,closestTrafficWho='';const fixedHits:string[]=[];const offAt:string[]=[];const retired:string[]=[];const redAt:string[]=[];const metWho:string[]=[];
-  let skips=0;
+  let skips=0;const heldFor=new Map<string,number>();
   // Steering corrections: the wheel turned back the other way by more than a tenth of a full turn (a weave).
   let reversals=0,lastSteer=0,steerDir=0;
   // (The front wheels' angle turning back the other way by at least a degree, moving: a correction the driver sees.)
@@ -218,7 +218,9 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     // Touching anything fixed (a lamp column, a bollard, a parked car, a wall), as the app stops the car for.
     {const hit=obstacles.firstCollision({position:car.position,heading:car.heading},.9,2.15);if(hit&&!hit.startsWith('edge-barrier')&&fixedHits.length<5&&!fixedHits.some(h=>h.startsWith(hit+' ')))fixedHits.push(`${hit} at ${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)})`)}
     // (Standing while driving on: waiting for traffic, not for a decision.)
-    stood=car.speed<.1&&runner.state==='drive'?stood+DT:0;if(stood>longestStand){longestStand=stood;standAt=`${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) held by ${runner.heldBy}${(()=>{const w=runner.heldBy.match(/(traffic-\d+)/)?.[1];const c=w&&others().find(x=>x.id===w);return c?`: ${c.kind} at (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) heading ${Math.round(c.pose.heading*180/Math.PI)}, ${background!.reasons().find(x=>x.id===w)?.why}`:''})()}`}
+    // (What held it longest of what has held it since it stopped: on the last step, as it is let go, only the next bend does.)
+    stood=car.speed<.1&&runner.state==='drive'?stood+DT:0;if(!stood)heldFor.clear();else heldFor.set(runner.heldBy,(heldFor.get(runner.heldBy)??0)+DT);
+    if(stood>longestStand){longestStand=stood;const held=[...heldFor].reduce((a,b)=>b[1]>a[1]?b:a)[0],at=(runner as unknown as {route:DecisionRoute;challenge:number;stage:string}),for_=held==='stop'?at.route.challenges[at.challenge]?.place[at.stage]?.when?.actor:undefined;standAt=`${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) held by ${held}${for_?` (waiting for ${for_})`:''}${(()=>{const w=held.match(/(traffic-\d+)/)?.[1];const c=w&&others().find(x=>x.id===w);return c?`: ${c.kind} at (${c.pose.position.x.toFixed(1)}, ${c.pose.position.z.toFixed(1)}) heading ${Math.round(c.pose.heading*180/Math.PI)}, ${background!.reasons().find(x=>x.id===w)?.why}`:''})()}`}
     // (A step-by-step trace for diagnosis: set globalThis.__driveTrace to a function.)
     (globalThis as {__driveTrace?:(x:object)=>void}).__driveTrace?.({t,car,heldBy:runner.heldBy,state:runner.state,everywhere:others,
       traffic:others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<130).map(c=>({id:c.id,x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed,why:background!.reasons().find(x=>x.id===c.id)?.why})),

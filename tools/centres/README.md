@@ -39,10 +39,14 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `BRIDGES=<ids> … roadBridges.test.ts`, and `ARRIVALS=<ids> OUT=<file> … arrivals.test.ts` with
    `python3 -I tools/centres/arrivals.py <file>` (road users come on time, and are in the picture).
    `node tools/centres/appear.mjs <ids>`: road users who come into being in plain view; `finish/further_back.mjs` works out where each has to begin.
+   `node tools/centres/bollard_signs.mjs`: keep-left bollards at the nose, further back or none (one moved back has to be driven past:
+   name it in `src/decision/kerbClear.json` if the car touches it), and `node tools/centres/paved_gaps.mjs`: wedges of grass in paving;
    `node tools/centres/torn_ground.mjs [scene ids] --list`: torn ground on traffic islands and steps in the kerb, seen from above.
    `node tools/centres/stops.mjs <ids>`: where the car stands for each question, and how far behind its line. A route only says
    roughly where: `src/decision/stopLines.ts` puts the front of the car half a metre behind the line, or level with the side
    road it waits to turn right into. `STOPS=all PART=1/4 … stopLines.test.ts` checks every route.
+   `node tools/centres/buses.mjs [ids] [--places 54] [--seconds 600] [--part 1/3] [--where]`: how long the traffic's buses are
+   over a kerb, or in something solid, at a question of each route.
    `node tools/centres/standing.mjs <scenes|all> --list`: odd things standing about (garden fence on paving, water up to a
    pavement or a wall, paths over paving, thin towers of flats).
 
@@ -62,6 +66,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `node tools/centres/word_facts.mjs all --out <dir> --part n/3` drives every route and writes who is where at each question (an hour);
    `node tools/centres/word_reads.mjs <dir>` lists the words that do not fit it.
    `node tools/centres/word_things.mjs all` lists every text (feedback and results too) that names a line, light, crossing, lane, roundabout or road that is not there (no drives: minutes).
+   `node tools/centres/lights_seen.mjs all --list` lists the questions about red or green in which no light of the car's own set can be
+   seen in that colour, from the driver's seat or in the question's picture (40 minutes).
    `node tools/centres/paint.mjs` counts the metres of one road marking lying on another in every scene (`--list`: where); the
    markings are all in `src/world/roadPaint.ts`.
 8. **Docs.** `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md`, with step 4's numbers. Sources stay in the

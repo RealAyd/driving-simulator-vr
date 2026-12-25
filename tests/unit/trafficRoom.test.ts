@@ -1,0 +1,64 @@
+import {describe,expect,it} from 'vitest';
+import {gapBetween,loadScene} from './decisionDrive';
+import {Traffic} from '../../src/actors/traffic';
+import {decisionPath,routeParking} from '../../src/decision/plan';
+import {ALL_ROUTES} from '../../src/decision/routes';
+import type {Road} from '../../src/contracts';
+
+type Leg={lane:number;lengths:number[]};
+type Inside={drivers:Array<Record<string,unknown>&{car:Traffic['cars'][number]}>;legOf(road:Road,dir:1|-1,at:undefined,kind:string):Leg;place(d:unknown):void;location:{roads:Road[]}};
+
+/**
+ * One everyday car on `road`, some `far` m ahead of the learner's, coming towards it at `speed`: how near it comes, whether it gets by,
+ * how slowly at its slowest. The learner's car stands on its way at the point of it nearest `at`, `over` m towards the middle.
+ */
+async function meet(id:string,at:{x:number;z:number},over:number,road:string,far:number,speed:number){
+  const route=ALL_ROUTES.find(r=>r.id===id)!,{place,kerb,keepClear}=await loadScene(route),path=decisionPath(place,route,keepClear)!;
+  const off=(p:{x:number;z:number})=>Math.hypot(p.x-at.x,p.z-at.z),near=path.reduce((best,p,i)=>off(p)<off(path[best]!)?i:best,0),a=path[near]!,b=path[near+1]!;
+  const heading=Math.atan2(b.x-a.x,-(b.z-a.z)),me={x:a.x+Math.cos(heading)*over,z:a.z+Math.sin(heading)*over};
+  const learner={pose:{position:{x:me.x,y:0,z:me.z},heading},speed:0};
+  const traffic=new Traffic(place,{count:1,buses:0,cycles:0,parked:[...kerb,...routeParking(route)],learner:()=>learner,seed:4,ways:()=>[],learnerWay:()=>({path,s:0}),oncoming:true,careful:true,motorbikes:false,range:180}),inside=traffic as unknown as Inside;
+  traffic.fixedUpdate(1/60);
+  const d=inside.drivers[0]!,on=inside.location.roads.find(r=>r.id===road)!,ahead=()=>{const p=d.car.pose.position;return (p.x-me.x)*Math.sin(heading)-(p.z-me.z)*Math.cos(heading)};
+  const put=(leg:Leg,s:number)=>{Object.assign(d,{leg,next:null,upcoming:undefined,s,lat:leg.lane,backing:undefined,yieldTo:undefined,waited:0});inside.place(d)};
+  let from:[Leg,number]|undefined;
+  for(const dir of [1,-1] as const){
+    const leg=inside.legOf(on,dir,undefined,'car');
+    for(let s=0;s<leg.lengths.at(-1)!;s++){put(leg,s);if(Math.abs(ahead()-far)<=1&&Math.cos(d.car.pose.heading-heading)<-.95)from=[leg,s]}
+  }
+  expect(from).toBeDefined();
+  put(...from!);d.car.visible=true;d.car.speed=speed;
+  let gap=Infinity,slowest=Infinity,by=false;
+  for(let k=0;k<15*60&&!by;k++){
+    traffic.fixedUpdate(1/60);
+    const {pose,halfWidth,halfLength,speed:v}=d.car;
+    gap=Math.min(gap,gapBetween({...me,heading,halfWidth:.9,halfLength:2.15},{x:pose.position.x,z:pose.position.z,heading:pose.heading,halfWidth,halfLength}));
+    slowest=Math.min(slowest,v);by=ahead()<-6;
+  }
+  return {gap,slowest,by};
+}
+
+describe('An everyday car meeting the learner\'s car',()=>{
+  // Cumnock 1, Barrhill Road: it kept to its lane and went by a third of a metre off, with road to spare on its other side.
+  it('moves over in good time where the road has the room, without stopping',async()=>{
+    const r=await meet('cumnock-1',{x:-99.5,z:-391.3},.3,'barrhill-road-119901770',39,8);
+    expect(r.by).toBe(true);
+    expect(r.gap).toBeGreaterThan(.5);
+    expect(r.slowest).toBeGreaterThan(1);
+  },120_000);
+  // Pembroke Dock 2, London Road: with the learner's car standing just past where the road splits, it stopped there and stayed.
+  it('gets by one standing just past where the road splits',async()=>{
+    const r=await meet('pembroke-dock-2',{x:708.1,z:274.3},0,'london-road-1415420096',24,9.8);
+    expect(r.by).toBe(true);
+    expect(r.gap).toBeGreaterThan(.3);
+    expect(r.slowest).toBeGreaterThan(1);
+  },120_000);
+});
+
+it('the gap between two cars is the shortest there is, corner to corner too',()=>{
+  const car=(x:number,z:number,heading=0)=>({x,z,heading,halfWidth:.9,halfLength:2});
+  expect(gapBetween(car(0,0),car(2.1,0))).toBeCloseTo(.3,6);
+  expect(gapBetween(car(0,0),car(0,-4.5))).toBeCloseTo(.5,6);
+  expect(gapBetween(car(0,0),car(2.1,-4.4))).toBeCloseTo(.5,6);
+  expect(gapBetween(car(0,0),car(1.5,-1,.4))).toBe(0);
+});

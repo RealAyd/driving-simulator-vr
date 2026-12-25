@@ -45,4 +45,15 @@ describe('pull-up judging',()=>{
     const f=judgePullUp(location,[],[],p.x+d.z*off,p.z-d.x*off,Math.atan2(d.x,-d.z));
     expect(f.map(x=>[x.key,x.severity])).toContainEqual(['zig-zags','serious']);
   });
+  it('on those of a crossing with lights of its own too, where they are painted; at a junction\'s lights only on the crossing itself',()=>{
+    const place=structuredClone(location),r=place.roads.find(x=>x.id===road.id)!;
+    const x={id:'lights',kind:'signal' as const,roadId:r.id,along:100,width:3,giveWayOffset:1,zigzagMarks:0},set={id:'set',position:pointAtAlong(r,100),stops:[{roadId:r.id,along:96,dir:1 as const,line:true}],crossings:['lights']};
+    const keys=(kind:'crossing'|'junction',along:number)=>{
+      Object.assign(place,{roads:[...place.roads],crossings:[x],signals:[{...set,kind,position:{x:set.position.x,z:set.position.z}}]});
+      const c=at(along,.3);return judgePullUp(place,[],[],c.x,c.z,c.heading).map(f=>f.key);
+    };
+    expect([82,90,100,110].map(s=>keys('crossing',s))).toEqual([['zig-zags'],['zig-zags'],['zig-zags'],['zig-zags']]);
+    expect(keys('crossing',75)).toEqual([]);
+    expect([82,90,100,110].map(s=>keys('junction',s))).toEqual([[],[],['crossing'],[]]);
+  });
 });
