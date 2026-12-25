@@ -2,7 +2,7 @@ import {expect,test,type Page} from '@playwright/test';
 import {pick} from './home';
 
 // 360° observation (src/cockpit/lookAround.ts): one press turns the head through the checks for moving off (interior
-// mirror, right blind spot, right mirror last), each counted as that observation, and holds on the cyclist coming up
+// mirror, left mirror and blind spot, right blind spot, right mirror last), each counted as that observation, and holds on the cyclist coming up
 // behind, saying where they are. Nothing is locked: the car can be driven without it.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
 test.setTimeout(600_000);
@@ -28,13 +28,13 @@ test('G46: 360° observation sweeps the moving-off checks and holds on the cycli
   await page.evaluate(()=>{const l=document.getElementById('hud-view-label')!;new MutationObserver(()=>(window as any).sawLabel(l.textContent??'')).observe(l,{childList:true,characterData:true,subtree:true})});
   await look.dispatchEvent('pointerdown');
   await expect(look).toHaveAttribute('aria-pressed','true');
-  // Standing, all round: interior mirror, left blind spot and mirror, then the right ones, the right mirror last.
+  // Standing, all round: interior mirror, left mirror and blind spot, then the right blind spot, the right mirror last.
   // The sweep ends by itself, looking ahead again.
   await expect(look).toHaveAttribute('aria-pressed','false',{timeout:120_000});
   await expect(page.locator('#hud-view-label')).toHaveText('View: Forward');
   const events=await read(page,'events()') as Array<{type:string;payload:any}>;
   const sweep=events.find(e=>e.type==='view.sweep')!;
-  expect(sweep.payload.views).toEqual(['interior','left-shoulder','left-door','right-shoulder','right-door']);
+  expect(sweep.payload.views).toEqual(['interior','left-door','left-shoulder','right-shoulder','right-door']);
   // Each view counted as that observation.
   const dwelt=events.filter(e=>e.type==='observation.dwell').map(e=>e.payload.target);
   for(const v of sweep.payload.views)expect(dwelt).toContain(v);

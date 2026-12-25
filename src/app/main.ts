@@ -81,9 +81,9 @@ import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
 import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
-import {sweepFor,sweepPlan,type SweepUser} from '../cockpit/lookAround';
+import {lookDone,sweepFor,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
-import {DriverHead} from '../cockpit/seat';
+import {DriverHead,SHOULDER_POINTS} from '../cockpit/seat';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
 import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
 import {BodyMotion} from '../cockpit/bodyMotion';
@@ -194,11 +194,6 @@ const HORIZONTAL_FOV=degToRad(95);
 const FORWARD_GLANCE=degToRad(11);
 /** While a mirror view is selected the view narrows, like focusing on the glass (door mirrors are smaller). */
 const MIRROR_FOCUS_FOV={interior:degToRad(50),door:degToRad(40)};
-/**
- * Vehicle-local points the shoulder checks look towards: sideways and back
- * (about 110°), the area beside the car that the door mirrors do not cover.
- */
-const SHOULDER_POINTS={left:{x:-1.8,y:1.1,z:.9},right:{x:2.4,y:1.1,z:.9}};
 /** Recorded voices (tools/voice/make_voice.mjs): the instructor (Sonia) and the examiner (Ryan). */
 const INSTRUCTOR_CLIPS='voice/',EXAMINER_CLIPS='voice/examiner/';
 
@@ -886,7 +881,14 @@ export async function boot():Promise<void>{
       holdView(view,'touch');
       // (Who is there, said while the head holds on them.)
       if(st.sees){seen.push(st.sees.id);byId('hud-view-label').textContent=st.line!}
-      sweepTimer=window.setTimeout(()=>step(i+1),st.seconds*1000/simRate());
+      const from=clock.time;
+      const next=()=>{
+        // (A headset turns by the learner's own head: only the time counts.)
+        const rested=xr.active||viewer.active?Infinity:observation.rested(view);
+        if(session.state!=='running'||lookDone(clock.time-from,st,rested))step(i+1);
+        else sweepTimer=window.setTimeout(next,30);
+      };
+      sweepTimer=window.setTimeout(next,st.seconds*1000/simRate());
     };
     step(0);
   };
