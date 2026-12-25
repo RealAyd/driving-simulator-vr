@@ -141,7 +141,8 @@ import {buildSignalHeads} from '../world/signals';
 import {TrafficSignals} from '../world/trafficSignals';
 import {buildSignalLights} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
-import {plantTrees} from '../world/trees';
+import {plantTrees,type Woodland} from '../world/trees';
+import {NONE,personId,type LeftOut} from '../world/leaveOut';
 import {layAreas} from '../world/groundAreas';
 import {clearOfSea,layoutClearOfSea,seaColliders,type Sea} from '../world/sea';
 import {HouseModels} from '../world/houseModels';
@@ -174,7 +175,7 @@ import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
-import {bareRound,frameQuestion,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
+import {bareRound,frameQuestion,leaveOut,fromCar,inTheWay,lightsInTheWay,tallThings,type Frame,type Free,type Shot,type Tall} from '../decision/framing';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
 
@@ -487,7 +488,7 @@ export async function boot():Promise<void>{
     builtFor='';
     yield [3,'Clearing away the last place'];
     // (The houses' and shops' own materials go with them: those on no mesh now, their section freed, too.)
-    streets?.dispose();scenery=[];streets=null;placedAt=null;
+    streets?.dispose();scenery=[];streets=null;woods=null;leftOut=NONE;placedAt=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
     shadows?.dispose();shadows=null;
     backdrop?.dispose();backdrop=null;
@@ -552,7 +553,7 @@ export async function boot():Promise<void>{
   /** Where the car was last put in this place (before a drive begins, its scenery is kept round there). */
   let placedAt:{x:number;z:number}|null=null;
   /** The houses and shops (and their sections, built near the car only in a large area). */
-  let streets:BuiltStreetscape|null=null;
+  let streets:BuiltStreetscape|null=null,woods:Woodland|null=null,leftOut:LeftOut=NONE;
   /** Shows the signs on buildings whose section is built (shop names never hang where no building is drawn). */
   const showBuildingSigns=()=>{if(signage)for(const [key,m] of signage.sections){const on=!streets||streets.built(key);if(m.isEnabled()!==on)m.setEnabled(on)}};
   /** Dressing the place in stages, reporting percent from `from` to `to`. */
@@ -582,7 +583,7 @@ export async function boot():Promise<void>{
     streets=layout||vans.length>0||edges.length>0?buildStreetscape(scene,layout,world.root,parkedFootprints(parked),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{edges,houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
     if(place.areas.length)scenery.push(layAreas(scene,[...place.areas,...(layout?.ground??[])],world.root,{paved:place.ground==='paved',hills:!!terrain,sea},near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null));
-    const woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
+    woods=layout?.trees.length||place.woods.length?plantTrees(scene,layout?.trees??[],place.woods,world.root,terrain?(x,z)=>terrain!.heightAt(x,z):null,near?(phone?PHONE_TREE_RANGE:TREE_RANGE):null):null;
     if(woods)scenery.push(woods);
     yield [at(.55),'Parking cars'];
     scenery.push(bakeParkedCars(scene,world.root,parked,carModels,near?(phone?PHONE_PARKED_RANGE:PARKED_RANGE):null));
@@ -608,7 +609,7 @@ export async function boot():Promise<void>{
     people=new PeopleRenderer(scene,world.root);
     people.animated=animatedPeople;
     for(const p of crowd)people.add({id:p.id,look:p.look,...(p.child?{child:true}:{}),pose:t=>boarding?boarding.pose(p.id,personPose(p,t),t):personPose(p,t),
-      ...(p.kind==='stander'?{visible:()=>boarding?.visible(p.id)??true}:{})});
+      visible:()=>!leftOut.has(personId(p.id))&&(p.kind!=='stander'||(boarding?.visible(p.id)??true))});
     const colliders=[...place.blocks,...(layout?.colliders??[]),...signPlan.colliders,...(sea?seaColliders(sea):[])];
     staticObstacles=new StaticObstacles(colliders);
     furniture=streetFurniture(place,colliders);
@@ -3394,6 +3395,13 @@ export async function boot():Promise<void>{
   let cameraShift=0,shiftNow=0;
   /** The picture at a question with a road user in it (decision/framing.ts); how far the camera has come to it (0 to 1). */
   let shot:Shot|null=null,lastShot:Shot|null=null,shotNow=0;
+  /** What the picture is taken without (framing.ts leaveOut), and what is not drawn now: only while it stands still for a question. */
+  let shotOut:LeftOut=NONE;
+  const showLeftOut=()=>{
+    const out=shot&&behind&&decision?.frozen&&session.state==='running'?shotOut:NONE;
+    if(out===leftOut)return;
+    leftOut=out;streets?.leaveOut(out);woods?.leaveOut(out);
+  };
   /** The framing of the decision paused at (the camera goes back to it after a look). */
   let decisionFrame:Frame|null=null;
   /** The camera for the question in hand, with the car and the road user it is about clear of the panel and the buttons
@@ -3407,12 +3415,14 @@ export async function boot():Promise<void>{
     else if(panel.left<w/2)free.left=2*panel.right/w-1;
     else free.right=2*panel.left/w-1;
     // (And who and what stands about: people, the cars parked and passing, the route's own.)
-    const standing=[...crowd.map(p=>({...personPose(p,clock.time),halfWidth:.25,halfLength:.25,height:1.75})),...kerbCars.map(c=>({...c,height:1.5})),
+    const standing=[...crowd.map(p=>({...personPose(p,clock.time),out:personId(p.id),halfWidth:.25,halfLength:.25,height:1.75})),...kerbCars.map(c=>({...c,height:1.5})),
       ...(runtime?.traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,halfWidth:c.halfWidth,halfLength:c.halfLength,height:c.kind==='bus'?BUS_TALL:1.6})),
       ...(runtime?.buses??[]).filter(b=>b.visible).map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfLength:BUS_SIZE.halfLength,height:BUS_TALL})),
       ...(runtime?.passers??[]).filter(p=>p.present).map(p=>({x:p.pose.position.x,z:p.pose.position.z,heading:p.pose.heading,halfWidth:p.size.halfWidth,halfLength:p.size.halfLength,height:1.65}))];
     const seen=fromCar(vehicle.state,s,[...tall,...lightsInTheWay(lightPoles),...inTheWay(standing)]);
-    return frameQuestion(frame,seen.subject,free,{halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},seen.tall,bareRound(place,vehicle.state));
+    const lens={halfAcross:HORIZONTAL_FOV/2,halfUp:Math.atan(Math.tan(HORIZONTAL_FOV/2)*h/w)},at=frameQuestion(frame,seen.subject,free,lens,seen.tall,bareRound(place,vehicle.state));
+    shotOut=at?leaveOut(at,seen.subject,free,lens,seen.tall):NONE;
+    return at;
   };
   /** The framing of a decision: from behind the car, turned and raised. */
   const showFrame=(frame:Frame)=>{
@@ -3804,6 +3814,7 @@ export async function boot():Promise<void>{
     weather.follow({x:vehicle.state.position.x,z:vehicle.state.position.z,heading:vehicle.state.heading},carControls.isOn('main-beam')?'main':carControls.isOn('dipped')?'dipped':'off');
     if(!byId('exercise-detail').hidden)refreshDriveButton();
     framePreview();
+    showLeftOut();
     if(session.state==='running'&&runtime){
       perf.record(frameMs);
       // (Watch at double speed: the simulation and the head's turns run at twice real time.)
@@ -4034,7 +4045,7 @@ export async function boot():Promise<void>{
     decision:()=>decision?{state:decision.runner.state,heldBy:decision.runner.heldBy,at:decision.runner.current?{challenge:decision.runner.current.challenge.id,stage:decision.runner.current.stage.id}:null,
       frozen:decision.frozen,practice:decision.practice,
       /** The gap on its road user, what the picture is to show, and every road user of the route now under way. */
-      gap:decision.runner.judged(),gapShown,subject:decision.runner.subject(),shot,
+      gap:decision.runner.judged(),gapShown,subject:decision.runner.subject(),shot,leftOut:[...leftOut],
       users:(runtime?.passers??[]).filter(p=>p.present&&p.started).map(p=>({id:p.id,x:p.pose.position.x,z:p.pose.position.z,travelled:p.travelled,speed:p.speed})),
       /** The lane and signal being asked (with the right answer), or null. */
       commit:decisionPanel.asked?{...decisionPanel.asked,right:rightAnswer(decisionPanel.asked)}:null,
