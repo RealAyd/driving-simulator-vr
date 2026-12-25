@@ -306,14 +306,14 @@ export function surfaceAt(location:Location,x:number,z:number):{height:number;ki
 export const clearOfRoad=(location:Location,p:Vec2,room:number)=>surfaceAt(location,p.x,p.z)?.kind!=='carriageway'
   &&Array.from({length:16},(_,k)=>k*Math.PI/8).every(a=>surfaceAt(location,p.x+Math.cos(a)*room,p.z+Math.sin(a)*room)?.kind!=='carriageway');
 
-/** True when (x, z) is on any carriageway or junction other than `exceptRoadId`. */
-export function onOtherCarriageway(location:Location,x:number,z:number,exceptRoadId:string,margin=0):boolean{
-  const by=margin<=2?closeTo(location,x,z):null;
+/** True when (x, z) is on any junction, or the carriageway of any road but `except` (its id, or several). */
+export function onOtherCarriageway(location:Location,x:number,z:number,except:string|readonly string[],margin=0):boolean{
+  const by=margin<=2?closeTo(location,x,z):null,other=typeof except==='string'?(r:Road)=>r.id!==except:(r:Road)=>!except.includes(r.id);
   for(const junction of by?.junctions??location.junctions)
     if(within(junction,x,z,margin))return true;
-  if(by)return by.roads.some(near=>near.road.id!==exceptRoadId&&sampleClose(near,x,z).distance<=roadHalfWidth(near.road)+margin);
+  if(by)return by.roads.some(near=>other(near.road)&&sampleClose(near,x,z).distance<=roadHalfWidth(near.road)+margin);
   // (Further than the squares look: the roads whose box is that near, by the larger squares the margin comes into.)
-  const over=(road:Road)=>road.id!==exceptRoadId&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin;
+  const over=(road:Road)=>other(road)&&nearRoad(road,x,z,roadHalfWidth(road)+margin)&&sampleRoad(road,x,z).distance<=roadHalfWidth(road)+margin;
   return margin<=GRID?[[-1,-1],[-1,1],[1,-1],[1,1]].some(([a,b])=>roadsNear(location.roads,x+a!*margin,z+b!*margin).some(over)):location.roads.some(over);
 }
 

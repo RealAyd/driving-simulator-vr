@@ -9,7 +9,7 @@ import {nearRoad,roadsNear,clearOfRoad,insidePolygon,pavementWidthAt,pointAtAlon
 import {canopyPlaces} from './fuelStations';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
 import {hides,lightViews,type LightView} from './lightView';
-import {layoutRoundabouts} from './roundaboutLayout';
+import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
 import {toLine} from './roadParts';
 import {meetsRing,roundaboutRings} from './roundabouts';
 
@@ -317,8 +317,8 @@ export function* signageSteps(location:Location,layout:StreetLayout|null):Steps<
 
   // ---- Roundabouts bigger than a mini (roundaboutLayout.ts): a keep-left sign on each splitter's nose, chevrons on
   // the island facing each way in, and the warning sign on the approach. ----
-  const {islands,bollards}=layoutRoundabouts(location);
-  for(const b of bollards){
+  const rounds=layoutRoundabouts(location),{islands}=rounds;
+  for(const b of standingBollards(location,rounds)){
     plan.panels.push({id:`${b.id}-keep-left`,face:{kind:'keep-left'},x:b.at.x,y:b.y+KEEP_LEFT_BOTTOM+KEEP_LEFT/2,z:b.at.z,
       normal:{x:-b.travel.x,z:-b.travel.z},width:KEEP_LEFT,height:KEEP_LEFT,twoSided:false,round:true,
       posts:[{x:b.at.x,z:b.at.z,y:b.y,height:KEEP_LEFT_BOTTOM,radius:BOLLARD}],

@@ -9,7 +9,7 @@ import type {QualityProfile} from '../engine/quality';
 import {ISLAND_KERB,pointAtAlong,roadHalfWidth} from './roadGeometry';
 import {RoadGround,type GroundPart,type GroundPieces} from './roadGround';
 import {SKIES,beforeTone,buildSky,configureTone,mapWorldUVs,texture,type SurfaceKind} from './surfaces';
-import {RoadPaint,type Marking} from './roadPaint';
+import {paintSteps,type Marking} from './roadPaint';
 import {layoutRoundabouts,standingBollards} from './roundaboutLayout';
 import {bridgeMeshes} from './bridgeMesh';
 import {buildSea,seaGround,type Sea} from './sea';
@@ -200,7 +200,7 @@ export function* worldSteps(scene:Scene,location:Location,quality:QualityProfile
     byMaterial.set(mat,[...(byMaterial.get(mat)??[]),...meshes]);
   };
   // All the paint on the roads (roadPaint.ts), a flat piece for each stroke.
-  const roadPaint=yield* RoadPaint.steps(location);
+  const roadPaint=yield* paintSteps(location);
   yield;
   const strokes=(m:Marking,mat:StandardMaterial,paint:Strokes,inCell:((x:number,z:number)=>boolean)|null=null)=>m.strokes.forEach((s,i)=>{
     if(Math.hypot(s.b.x-s.a.x,s.b.z-s.a.z)<.05||inCell&&!inCell((s.a.x+s.b.x)/2,(s.a.z+s.b.z)/2))return;

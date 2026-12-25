@@ -93,8 +93,9 @@ export const CrossingSchema=z.object({
   /** Distance from the stripes to each give-way line. */
   giveWayOffset:z.number().min(0).max(3).default(1),
   /**
-   * Zebra zig-zag markings: marks (about 2 m each) on each approach along both kerbs and the centre line,
-   * interrupted at side-road mouths. 0 draws none. Their real length is rarely mapped: record its source.
+   * Zebra zig-zag markings: marks (about 2 m each) on each approach that the crossing's own piece of road has room for;
+   * 0 draws none. Eight are painted, on over the map's splits, fewer where a line, a crossing or an island comes first; a crossing
+   * with lights of its own has them too (world/junctionControls.ts zigzagsOf).
    */
   zigzagMarks:z.number().int().min(0).max(18).default(0),
   /** false: no stop lines of its own; the lights it belongs to have theirs (world/signalLines.ts). */
@@ -199,7 +200,9 @@ export const BuildingSchema=z.object({
  */
 export const AreaSchema=z.object({
   kind:z.enum(['grass','parking','garden','green','access','street','paved','yard','pitch','field','meadow','wood','sand','water','verge']),
-  polygon:z.array(point).min(3)
+  polygon:z.array(point).min(3),
+  /** The first corner of the area it carries on, so that it is coloured as that one (pavedGaps.ts). */
+  like:point.optional()
 }).strict();
 
 /** Street furniture placed from map data: a bus stop pole where one is mapped, a petrol station's forecourt. */

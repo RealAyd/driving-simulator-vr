@@ -13,6 +13,7 @@ import {yardSteps} from './yards';
 import {linesAlong} from './junctionControls';
 import {distanceToOutline} from './polygons';
 import {cornerOff,offTheRoad} from './offTheRoad';
+import {paintSteps} from './roadPaint';
 import {Boxes,Spots} from './spots';
 import {all,type Steps} from './steps';
 import {knownDisplay,shopWindows,type ShopWindow} from '../assets/ukShopfronts';
@@ -727,6 +728,8 @@ function* parkAtKerbs(location:Location,out:StreetLayout):Steps{
   }),roadsBy=new Boxes(boxes);
   yield;
   const lines=linesAlong(location),lamps=new Spots(4,out.lamps),blocks=new Spots(12,location.blocks.map(b=>b.position)),stops=new Spots(22,out.town?.busStops??[]);
+  // (No car stands on the zigzags at a crossing or outside a school.)
+  const {markings}=yield* paintSteps(location),zigzags=new Spots(4,markings.flatMap(m=>m.kind==='zigzag'||m.kind==='school'?m.strokes.flatMap(({a,b})=>[a,b]):[]));
   for(const road of location.roads){
     yield;
     if(road.oneway||road.lanes.count<2||road.markings.centre!=='none'||road.pavementWidth<=0)continue;
@@ -771,7 +774,7 @@ function* parkAtKerbs(location:Location,out:StreetLayout):Steps{
         // (Nor at traffic lights: their line, and where people cross beyond it, are not always a crossing of the place's own.)
         if(location.signals.some(g=>g.stops.some(q=>q.roadId===road.id&&Math.abs(q.along-along)<14)))continue;
         if(stops.near(c,22))continue;
-        if(lamps.near(c,size.length/2+.3))continue;
+        if(lamps.near(c,size.length/2+.3)||zigzags.near(c,size.length/2+.5))continue;
         if(Math.hypot(c.x-sp.x,c.z-sp.z)<30)continue;
         if(blocks.near(c,12))continue;
         // Not overlapping another parked car (one on a crossing street's kerb, at a corner).

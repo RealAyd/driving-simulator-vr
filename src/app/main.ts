@@ -47,6 +47,7 @@ import {Soundscape,type RoadUserSound} from '../audio/soundscape';
 import {MenuMusic} from '../audio/menuMusic';
 import {Traffic} from '../actors/traffic';
 import {RoadNetwork} from '../test/route';
+import {ownWay} from '../test/ownWay';
 import {routeLanePath} from '../test/routePath';
 import {registerCorridor} from '../experiments/corridorMask';
 import {FreeDriveAssist} from '../test/freeDriveAssist';
@@ -123,7 +124,7 @@ import {buildWorld,worldSteps} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,thinCarParks,townscapeSteps,type KerbFootprint} from '../world/townscape';
 import {finishSteps} from '../decision/finishPlace';
-import {settleSteps} from '../world/settleSpawn';
+import {clearSteps,settleSteps} from '../world/settleSpawn';
 import {STRETCH,all,inStretches,type Steps} from '../world/steps';
 import {buildStreetscape,parkedFootprints,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
@@ -133,7 +134,7 @@ import {pointAtAlong,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {buildGuide} from '../world/guide';
 import {buildSignalHeads} from '../world/signals';
 import {TrafficSignals} from '../world/trafficSignals';
-import {buildSignalLights} from '../world/signalLights';
+import {buildSignalLights,type LightPole} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {loneTrees,plantTrees,woodFloors,type Woodland} from '../world/trees';
 import {NONE,personId,type LeftOut} from '../world/leaveOut';
@@ -436,7 +437,8 @@ export async function boot():Promise<void>{
     .filter(b=>Math.hypot(b.pose.position.x-p.x,b.pose.position.z-p.z)<18)
     .map(b=>({x:b.pose.position.x,z:b.pose.position.z,heading:b.pose.heading,halfWidth:BUS_SIZE.halfWidth,halfDepth:BUS_SIZE.halfLength,height:BUS_TALL,from:0}));
   /** The poles of the traffic lights running now. */
-  let lightPoles:ReadonlyArray<{id:string;x:number;z:number}>=[];
+  let lightPoles:readonly LightPole[]=[];
+  let lights:ReturnType<typeof buildSignalLights>|null=null;
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{
     // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
@@ -487,6 +489,8 @@ export async function boot():Promise<void>{
   let staticObstacles=new StaticObstacles(place.blocks);
   /** Whether (x, z) is on a carriageway of the place being driven (the assisted steering's path keeps the car on it). */
   const onCarriageway=(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway';
+  /** The way along a planned mock test's or lesson's roads, as the assisted car drives it: past parked cars and islands' bollards. */
+  const lanesOf=(legs:Parameters<typeof routeLanePath>[0])=>{const standing=[...kerbCars,...furniture];return ownWay(place,routeLanePath(legs,standing,drivingView(place).junctions,onCarriageway),standing)};
   // Streets from map data: a start facing somewhere to go (RoadNetwork.startNear), worked out once per place.
   // Set as the place's own start before its streets are laid out, so parked cars keep clear of where the car is.
   const settled=new WeakSet<typeof place>();
@@ -778,9 +782,9 @@ export async function boot():Promise<void>{
     // Assisted steering also eases off for a bend too tight for the speed (only what keeps the car on the road: the
     // speed a test expects is slower, and still the learner's to judge).
     const bendBrake=mode==='assist'&&c.steer===0&&assistNow&&vehicle.state.speed>0&&!keys.reverse?assistNow.brakeFor(vehicle.pose,vehicle.state.speed):0;
-    // And stops before the end of a road that only ends (a cul-de-sac, the edge of the area), with no route to follow.
+    // And stops before the end of a road that only ends (a cul-de-sac, the edge of the area), with no route to follow; and keeps a sharp turn slow until it is round.
     const roadEnd=mode==='assist'?endWatch():null;
-    const endBrake=roadEnd&&c.steer===0&&vehicle.state.speed>=0&&!keys.reverse?roadEnd.brakeForEnd(vehicle.pose,vehicle.state.speed):0;
+    const endBrake=roadEnd&&c.steer===0&&vehicle.state.speed>=0&&!keys.reverse?Math.max(roadEnd.brakeForEnd(vehicle.pose,vehicle.state.speed),roadEnd.brakeForTurn(vehicle.pose,vehicle.state.speed)):0;
     const assistBrake=Math.max(bendBrake,endBrake);
     lastControls=viewerDrive??{throttle:assistBrake>0?0:c.throttle,brake:Math.max(c.brake,assistBrake),steer,reverse:!!keys.reverse,...(assistBrake>0?{driverBrake:c.brake}:{})};
     // The tell me question comes before the drive: the car stays where it is until it is answered. A parked
@@ -1073,7 +1077,7 @@ export async function boot():Promise<void>{
     // (A scenario's own road users stop at red too.)
     if(trafficSignals)for(const p of passers)p.signals=()=>trafficSignals.stops;
     const signalLights=trafficSignals?buildSignalLights(scene,trafficSignals.stops,(x:number,z:number)=>surfaceAt(place,x,z)?.kind==='carriageway'):null;
-    lightPoles=signalLights?.poles??[];
+    lights=signalLights;lightPoles=signalLights?.poles??[];
     for(const pole of lightPoles)dynamicFootprints.push({id:pole.id,shape:()=>({kind:'circle',x:pole.x,z:pole.z,radius:.1})});
     // Background traffic on generated areas' roads: solid, never assessed.
     // (A decision test's streets are busier: the car drives itself, and the traffic is what is to be read.)
@@ -1198,7 +1202,7 @@ export async function boot():Promise<void>{
         askTellMe(q,testSeed,answer);
       },
       say:text=>{examinerVoice.say(text);hud.setTask(text)},onComplete:()=>finishTest(),
-      onPlan:()=>{const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);if(path.length>1)routeAssist?.setPath(path);routeAssist?.setReversePath(null)},
+      onPlan:()=>{const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path);routeAssist?.setReversePath(null)},
       // The manoeuvres (DVSA: one of them on every test, the emergency stop on about one in three); a lesson's own.
       manoeuvres:onlyManoeuvre?[onlyManoeuvre]:lesson?lesson.manoeuvres??[]:[...(testSeed%3===0?['emergency-stop' as const]:[]),testSeed%2===0?'parallel-park' as const:'pull-up-right' as const],
       ...(onlyManoeuvre?{manoeuvresOnly:true}:{}),
@@ -1216,12 +1220,12 @@ export async function boot():Promise<void>{
         },
         setPath:(forward,reverse,tight)=>{
           if(forward)routeAssist?.setPath(forward);
-          else if(!reverse){const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);if(path.length>1)routeAssist?.setPath(path)}
+          else if(!reverse){const path=lanesOf(examiner!.legs);if(path.length>1)routeAssist?.setPath(path)}
           routeAssist?.setReversePath(reverse,tight?BAY_REVERSE_LOOKAHEAD:undefined);
         }}}):null;
     if(examiner){
       examiner.reset();
-      const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);
+      const path=lanesOf(examiner!.legs);
       if(path.length>1)routeAssist=new SteeringAssist(path,vehicle.params);
     }
     // A lesson about something these streets do not have (no mini-roundabout, no lights): said once at the start.
@@ -1230,9 +1234,9 @@ export async function boot():Promise<void>{
     if(lessonMissing&&lessonWords)lessonWords.briefing+=` ${lessonMissing}`;
     const zones=new ZoneTracker(place,scenario.zones,()=>({x:vehicle.state.position.x,z:vehicle.state.position.z,speed:vehicle.state.speed}),events);
     const assist=scenario.assistPath?new SteeringAssist(scenario.assistPath,vehicle.params):routeAssist;
-    // Free driving (no route): the assistance keeps to the lane, past parked cars, and takes the turning signalled.
-    const freeAssist=assist?null:new FreeDriveAssist(net,kerbCars,vehicle.params);
-    const afterRoute=routeAssist&&assist===routeAssist?new FreeDriveAssist(net,kerbCars,vehicle.params):null;
+    // Free driving (no route): the assistance keeps to the lane, past parked cars and islands' bollards, and takes the turning signalled.
+    const inWay=[...kerbCars,...furniture],freeAssist=assist?null:new FreeDriveAssist(net,inWay,vehicle.params);
+    const afterRoute=routeAssist&&assist===routeAssist?new FreeDriveAssist(net,inWay,vehicle.params):null;
     const road=place.roads[0]!;
     let lastCollision:string|null=null;
     // A mock test lasts as long as the level says (the examiner ends it when the route is done).
@@ -2487,7 +2491,7 @@ export async function boot():Promise<void>{
       const seed=routeSeed??Math.floor(Math.random()*1e9);
       mockPreview={scenario,seed};
       const plan=pos&&planMock(net,pos,DIFFICULTIES[difficulty].mockMetres,seed);
-      return {path:plan?routeLanePath(plan.legs,kerbCars,drivingView(place).junctions,onCarriageway):null,roads:place.roads};
+      return {path:plan?lanesOf(plan.legs):null,roads:place.roads};
     });
   };
   /** Shows the scene of an exercise behind its settings, with the car at its start. */
@@ -2980,6 +2984,7 @@ export async function boot():Promise<void>{
         const routes=onScene?await onScene:[];
         await paced(finishSteps(l,{scene:request.scene,routes,sea:b.sea}));
         if(b.sea)seas.set(l.id,b.sea);else seas.delete(l.id);
+        if(!request.scene)await paced(clearSteps(l));
         locations.set(l.id,l);
         // (Staged for no set, as the picture tools do: always built.)
         openedFor.set(l.id,request.set??(request.stage?{}:JSON.stringify([request.scene,request.lat,request.lon])));
@@ -3341,6 +3346,24 @@ export async function boot():Promise<void>{
   // Behind-the-car view: a camera following the car, for getting a feel for its position on the road. Not a driver's
   // view: the head (and so observations) stays in the driver's seat, and the results say how long it was used.
   let stillView:{eye:{x:number;y:number;z:number};look:{x:number;y:number;z:number};fov:number}|null=null;
+  /** Vehicles of a still picture's own (tools/stills): each the model and colour it names, whatever traffic the drive has. */
+  interface StillCar{id:string;kind:CarModelId|'bus-single'|'bus-double'|'cyclist'|'motorbike';colour:string;x:number;z:number;heading:number;signal:'left'|'right'|'off'}
+  let stillVisuals:Array<{update():void;dispose():void}>=[],stillTick:(()=>void)|null=null;
+  const stillModels=new Map<CarModelId,Promise<CarModel|null>>();
+  const showStillCars=async(list:readonly StillCar[]):Promise<void>=>{
+    stillTick?.();stillTick=null;for(const v of stillVisuals)v.dispose();stillVisuals=[];
+    const models=await Promise.all(list.map(c=>c.kind in CAR_MODELS?stillModels.get(c.kind as CarModelId)??stillModels.set(c.kind as CarModelId,CarModel.load(scene,CAR_MODELS[c.kind as CarModelId])).get(c.kind as CarModelId)!:null));
+    const lamps={time:()=>0,speed:()=>8,simTime:()=>clock.time,lightsOn:roadLightsOn},on=()=>true;
+    stillVisuals=list.map((c,i)=>{
+      const pose={position:{x:c.x,y:0,z:c.z},heading:c.heading},at=()=>pose;
+      if(c.kind==='bus-single'||c.kind==='bus-double')return busVisual(scene,{id:c.id,pose,visible:true,indicating:c.signal,def:{colour:c.colour}},BUS_SIZE,lamps,busModels[c.kind==='bus-double'?'double':'single']);
+      if(c.kind==='cyclist')return cyclistVisual(scene,c.id,c.colour,at,on,()=>cyclistModels,()=>vehicleVisual(scene,c.id,c.colour,at,'cyclist',on));
+      if(c.kind==='motorbike')return motorbikeVisual(scene,c.id,at,on,packModels.motorbike);
+      return vehicleVisual(scene,c.id,c.colour,at,'car',on,models[i]!,parkedSize(CAR_MODELS[c.kind]).length,{side:()=>c.signal,...lamps});
+    });
+    const seen=scene.onBeforeRenderObservable.add(()=>{for(const v of stillVisuals)v.update()});
+    stillTick=()=>{scene.onBeforeRenderObservable.remove(seen)};
+  };
   let behind=false,behindSeconds=0;
   /** Where the behind-the-car camera is on its circle round the car (radians: 0 straight behind; height angle). */
   const orbit={yaw:0,pitch:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)};
@@ -3460,7 +3483,7 @@ export async function boot():Promise<void>{
   const showLeftOut=()=>{
     const out=shot&&behind&&decision?.frozen&&session.state==='running'?shotOut:NONE;
     if(out===leftOut)return;
-    leftOut=out;streets?.leaveOut(out);woods?.leaveOut(out);
+    leftOut=out;streets?.leaveOut(out);woods?.leaveOut(out);lights?.leaveOut(out);
   };
   /** The framing of the decision paused at (the camera goes back to it after a look). */
   let decisionFrame:Frame|null=null;
@@ -3928,7 +3951,8 @@ export async function boot():Promise<void>{
         // Parking in a bay: further out, framed on the car and the bay to park in (bayFraming.ts), swung round by a drag.
         const m=runtime?.examiner?.manoeuvre,aspect=engine.getAspectRatio(camera),across=camera.fov/2;
         const f=bayFraming.update(dt,pose,m?.bay&&bayHighlight.enabled?m.bay:null,{halfAcross:across,halfUp:Math.atan(Math.tan(across)/aspect),pitch:orbit.pitch},orbit.yaw,r*1.3,bayRefNow?.marks.flat());
-        camera.position.set(f.eye.x,f.eye.y,f.eye.z);
+        const e=roomBehind.clear({...f.target,y:1.2},f.eye);
+        camera.position.set(e.x,e.y,e.z);
         camera.setTarget(new Vector3(f.look.x,f.look.y,f.look.z));
       }else{
         // On a circle round the car (straight behind at first): looking at the car, and on past it when behind it.
@@ -3937,7 +3961,7 @@ export async function boot():Promise<void>{
         const k=lastShot?shotNow:0,toward=(a:number,b:number|undefined)=>a+((b??a)-a)*k;
         // (Driving: nearer where a wall or a bus is behind.)
         const room=roomBehind.update(dt,flat,vehicle.state.speed,orbit.yaw,orbit.pitch,r,busesNear(flat.position));
-        const pitch=toward(room.pitch,orbit.pitch),back=toward(room.back,lastShot?.back),off=back*Math.cos(pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
+        const pitch=toward(room.pitch,orbit.pitch),back=roomBehind.way(dt,flat,orbit.yaw,pitch,toward(room.back,lastShot?.back),k,busesNear(flat.position)),off=back*Math.cos(pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
         const from=localToWorld(pose,{x:off*Math.sin(orbit.yaw),y:back*Math.sin(pitch),z:off*Math.cos(orbit.yaw)});
         shiftNow+=((decision?cameraShift:0)-shiftNow)*Math.min(1,dt*4);
         const to=localToWorld(pose,{x:toward(shiftNow,lastShot?.look.x),y:toward(.6*(1-ahead),lastShot?.look.y),z:toward(-7*ahead*ahead,lastShot?.look.z)});
@@ -4127,6 +4151,7 @@ export async function boot():Promise<void>{
      * scene as it is held (the car, traffic, people, lights and the map), for the tool to pose. Not used in a drive. */
     stillView:(v:typeof stillView)=>{stillView=v;stillLamps.on=!!v;setBehind(true)},
     stillScene:()=>({scene,vehicle,place,crowd,people,parked:parkedList,cars:runtime?.traffic?.cars??[],stops:runtime?.trafficSignals?.stops??[]}),
+    stillCars:(list:readonly StillCar[])=>showStillCars(list),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest

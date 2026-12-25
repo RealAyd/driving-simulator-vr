@@ -80,7 +80,7 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (The start of the car's planned line.)
       instructAt:p(366.4,-408.8),
       // (Set going as the car moves off, so it comes down Navigation Road as the car reaches the end.)
-      starts:[{actor:'navigation-car',at:p(366.4,-408.8),delay:0}],
+      starts:[{actor:'navigation-car',at:p(365,-406),delay:0}],
       endAt:p(389.9,-375.8),
       // The end of the way out, Navigation Road to the left, where the white car comes from, and to the right, where it
       // goes.
@@ -386,7 +386,7 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-62.3,496.4),
       // (Set going as the car comes down Linkway East, so it comes round as the car reaches the line.)
-      starts:[{actor:'cannington-car',at:p(-140.1,547.6),delay:0}],
+      starts:[{actor:'cannington-car',at:p(-71.6,503.2),delay:0}],
       endAt:p(-194.2,614.6),
       // The way in, the roundabout's north and east sides, where the red car comes round, and its south side, where it goes.
       quiet:[{x:-168,z:572,radius:14},{x:-188,z:556,radius:18},{x:-175,z:598,radius:16},{x:-202,z:583,radius:24}],
@@ -453,7 +453,7 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(96.2,210.8),
       // (Set going as the car comes up Linkway East, so it comes round as the car reaches the line.)
-      starts:[{actor:'peasley-car',at:p(99.2,203.7),delay:0}],
+      starts:[{actor:'peasley-car',at:p(86,234.2),delay:0}],
       endAt:p(115.6,108.5),
       // The way in, the roundabout's south side, where the green car comes round from the east, and its west side, where
       // it goes.

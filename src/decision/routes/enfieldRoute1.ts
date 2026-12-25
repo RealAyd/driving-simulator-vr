@@ -153,7 +153,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(560.4,-28.5),
       // (Set going as the car comes up to the line, so it is there whatever held the car up.)
-      starts:[{actor:'innova-car',at:p(555.1,6),delay:0}],
+      starts:[{actor:'innova-car',at:p(567,-84.2),delay:0}],
       endAt:p(592.2,57.2),
       // (And the Innova Way end at Mollison Avenue, where the car turns right across the northbound carriageway, kept
       // quiet until the car is on its way south: in traffic, a car coming north met it there.)
@@ -223,7 +223,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(695.4,398.9),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(677.3,498.8),delay:0}],
+      starts:[{actor:'oncoming-car',at:p(684.5,449.4),delay:0}],
       lights:p(677.6,497),lightsAll:true,
       endAt:p(638.9,524.9),
       // The junction, Mollison Avenue to the south, where the oncoming car comes from, the mouth of Ordnance Road and
