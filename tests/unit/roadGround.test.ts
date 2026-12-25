@@ -5,7 +5,7 @@ import {junctionMouths,mouthLanes,mouthLine,mouthLinePoint,mouthTriangles,school
 import {RoadPaint,overlaps} from '../../src/world/roadPaint';
 import {kerbCorners} from '../../src/world/kerbCorners';
 import {RoadGround,type GroundPart,type GroundPatch} from '../../src/world/roadGround';
-import {insidePolygon,onOtherCarriageway,pavementWidthAt,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
+import {insidePolygon,onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {layoutRoundabouts} from '../../src/world/roundaboutLayout';
 import {layoutSignage} from '../../src/world/signage';
 import {layoutStreetscape} from '../../src/world/streetscape';
@@ -195,6 +195,16 @@ describe('small roundabouts, and roads through big ones',()=>{
       }
       expect(on,i.id).toEqual([]);
     }
+  });
+  it('a narrow strip between two carriageways is level with the road where people cross (Newton Abbot, the station)',async()=>{
+    const l=await place('newton-abbot-route-1'),ground=new RoadGround(l);let strips=0;
+    for(const c of l.crossings.filter(c=>c.id==='zebra-9237618353'||c.id==='zebra-148518050')){
+      const road=l.roads.find(r=>r.id===c.roadId)!,p=pointAtAlong(road,c.along),off=roadHalfWidth(road)+.08,at=(on:number)=>({x:p.x-p.direction.z*off+p.direction.x*on,z:p.z+p.direction.x*off+p.direction.z*on});
+      const over=(q:Vec2)=>ground.of(road).patches.filter(s=>insidePolygon(q,s.ring)).map(s=>s.part);
+      for(const on of [-1.5,0,1.5])expect([...new Set(over(at(on)))],c.id).toEqual(['tarmac']);
+      strips+=[-7,7].filter(on=>over(at(on)).includes('kerb')).length;
+    }
+    expect(strips).toBeGreaterThan(0);
   });
   it('a mini-roundabout has its pavement and kerb all round, open where its roads come in (Basildon)',async()=>{
     const l=await place('basildon-route-1'),ground=new RoadGround(l);

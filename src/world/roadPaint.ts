@@ -106,9 +106,10 @@ function standing(location:Location,mouths:readonly JunctionMouth[],laid:Laid,zi
       if(c.line!==false)lines.push({id:`${c.id}-lines`,kind:'lights',level,y,strokes:[-1,1].map(side=>across(side<0?-half+.1:.1,side<0?-.1:half-.1,side*edge,.3))});
       continue;
     }
-    // Stripes parallel to traffic, broken give way lines on both approaches.
-    for(let l=-half+.3;l<half;l+=1.2)strokes.push({a:at(l+.3,-c.width/2),b:at(l+.3,c.width/2),width:.6});
-    for(const side of [-1,1])for(let l=-half+.25;l<half-.2;l+=.9)strokes.push(across(l,l+.6,side*edge,.2));
+    // Stripes parallel to traffic, broken give way lines on both approaches: as many as go between the kerbs, in the middle.
+    const row=(gap:number)=>{const n=Math.floor((2*half-.2+gap)/(.6+gap)),from=-(n*(.6+gap)-gap)/2;return Array.from({length:n},(_,k)=>from+k*(.6+gap))};
+    for(const l of row(.6))strokes.push({a:at(l+.3,-c.width/2),b:at(l+.3,c.width/2),width:.6});
+    for(const side of [-1,1])for(const l of row(.3))strokes.push(across(l,l+.6,side*edge,.2));
     lay({id:c.id,kind:'zebra',level,y,strokes:laid.clear(strokes,level,.05,.3),ground});
   }
   for(const g of location.signals)for(const [i,s] of g.stops.entries()){

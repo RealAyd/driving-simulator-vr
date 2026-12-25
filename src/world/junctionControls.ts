@@ -258,11 +258,13 @@ export function junctionMouths(location:Location):JunctionMouth[]{
 const LIT=45;
 const runByLights=(location:Location,piece:Road,atEnd:boolean,own:number,main:Road,main2?:Road)=>location.signals.some(g=>g.kind==='junction'
   &&g.stops.some(s=>s.roadId===piece.id&&s.dir===(atEnd?1:-1)&&(atEnd?own-s.along:s.along)<LIT)&&g.stops.some(s=>s.roadId===main.id||s.roadId===main2?.id));
-/** A roundabout's way out where it comes together again with the way in, beyond the island between them: its traffic goes on. */
-const offRing=(piece:Road,atEnd:boolean,rings:readonly {roads:ReadonlySet<Road>}[],armsOf:(road:Road,atEnd:boolean)=>Arm[])=>piece.oneway
+/** A roundabout's way out where it comes together again with the way in, beyond the island between them: its traffic goes on. (The
+ * map may have either as a two-way street: Lee-on-the-Solent, Stubbington Lane.) */
+const BY_RING=60;
+const offRing=(piece:Road,atEnd:boolean,rings:readonly {roads:ReadonlySet<Road>}[],armsOf:(road:Road,atEnd:boolean)=>Arm[])=>roadLength(piece)<BY_RING
   &&rings.some(g=>{
-    const on=(road:Road,end:boolean)=>armsOf(road,end).some(a=>g.roads.has(a.road));
-    return !g.roads.has(piece)&&on(piece,false)&&armsOf(piece,atEnd).some(a=>a.road!==piece&&a.road.oneway&&!a.atEnd&&!g.roads.has(a.road)&&on(a.road,true));
+    const on=(road:Road,end:boolean)=>!g.roads.has(road)&&armsOf(road,end).some(a=>g.roads.has(a.road));
+    return on(piece,!atEnd)&&armsOf(piece,atEnd).some(a=>a.road!==piece&&!(a.road.oneway&&a.atEnd)&&roadLength(a.road)<BY_RING&&on(a.road,!a.atEnd));
   });
 
 /** Where roads meet in a Y, each could be taken for the side road of the other two, and each had a line for the other's traffic.
@@ -380,7 +382,7 @@ export function zigzagMarks(location:Location,crossing:Location['crossings'][num
     const a0=side*(crossing.width/2+crossing.giveWayOffset+.3+m*2),a1=a0+side*2;
     // (Ended before the line where this road gives way.)
     if(mouths.some(o=>o.road===road&&Math.max(a0*o.dir,a1*o.dir)>(o.lineAlong-crossing.along)*o.dir-Math.max(0,...o.edge??[])-ZIGZAG_CLEAR))break;
-    for(const line of [-half+.25,...middles,half-.25]){
+    for(const line of [-half+.35,...middles,half-.35]){
       const middle=middles.includes(line);
       if(middle&&split(crossing.along+(a0+a1)/2))continue;
       const w=middle?.15:.25,a=point(a0,line+(m%2?w:-w)),b=point(a1,line+(m%2?-w:w));

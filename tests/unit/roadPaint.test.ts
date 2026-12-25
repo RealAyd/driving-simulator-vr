@@ -2,6 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation,type Location} from '../../src/contracts';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {junctionMouths,schoolFrontages} from '../../src/world/junctionControls';
+import {pointAtAlong,roadHalfWidth} from '../../src/world/roadGeometry';
 import {RoadPaint,onStroke,overlaps,type PaintKind} from '../../src/world/roadPaint';
 import {prepareRoundabouts} from '../../src/world/roundabouts';
 import {oneStopLine} from '../../src/world/signalLines';
@@ -34,6 +35,16 @@ describe('no paint on paint (every scene: tools/centres/paint.mjs)',()=>{
     for(const m of kinds(paint,'school'))expect(paint.markings.some(w=>w.id===m.id.replace('zigzag','words')),m.id).toBe(true);
     }
   });
+  it('a zebra\'s stripes and lines are between its kerbs, none under the pavement or the strip between two carriageways (Newton Abbot, the station)',async()=>{
+    const l=await place('newton-abbot-route-1'),zebras=kinds(new RoadPaint(l),'zebra');
+    expect(zebras.length).toBeGreaterThan(2);
+    for(const m of zebras){
+      const c=l.crossings.find(c=>c.id===m.id)!,road=l.roads.find(r=>r.id===c.roadId)!,p=pointAtAlong(road,c.along),d=p.direction;
+      // (Square across the road there, however it bends.)
+      const across=(q:{x:number;z:number})=>Math.abs((q.z-p.z)*d.x-(q.x-p.x)*d.z);
+      for(const {a,b,width} of m.strokes)expect(Math.max(across(a),across(b))+(Math.hypot(b.x-a.x,b.z-a.z)>1?width/2:0),m.id).toBeLessThanOrEqual(roadHalfWidth(road)-.09);
+    }
+  });
   it('a stroke of no length covers only its own place',()=>{
     const a={x:0,z:0};expect(onStroke({x:0,z:.1},{a,b:a,width:0},.15)).toBe(true);expect(onStroke({x:3,z:0},{a,b:a,width:0},.15)).toBe(false);
   });
@@ -44,6 +55,11 @@ describe('a give way line is only where traffic gives way',()=>{
     const l=await place('banff-route-1');
     expect(lines(l,'whinhill-road-498671932')).toEqual([]);
     expect(lines(l,'whinhill-road-498671931')).toHaveLength(1);
+  });
+  it('nor where the map has two-way streets each side of the island (Lee-on-the-Solent, Stubbington Lane): only on to the roundabout',async()=>{
+    const l=await place('lee-on-the-solent-route-1');
+    expect(lines(l,'stubbington-lane-1572253234')).toEqual(['mouth-stubbington-lane-1572253234-end']);
+    expect(lines(l,'stubbington-lane-1572253235')).toEqual(['mouth-stubbington-lane-1572253235-start']);
   });
   it('not beyond the lights that let the traffic on, on to a road they run as well (Preston, Port Way)',async()=>{
     expect(lines(await place('preston-route-2'),'port-way-81399434')).toEqual([]);
