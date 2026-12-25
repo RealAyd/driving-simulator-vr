@@ -175,7 +175,7 @@ export const LARNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:381.4,z:74,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(341.5,78.7)},when:{actor:'pound-street-pedestrian',at:p(381.1,73.8)},frame:{yaw:0,pitch:28},
-          state:'On Pound Street.'},
+          state:'Approaching Pound Street.'},
         held:{pause:{kind:'stop',at:p(365.3,75.9)},when:{actor:'pound-street-pedestrian',at:p(381.4,78.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
