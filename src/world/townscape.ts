@@ -264,16 +264,23 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     out.colliders.push({id:`tree-${i}`,kind:'wall',position:{x:t.x,z:t.z},headingDeg:0,size:{width:.45,depth:.45,height:4},occludes:true,shape:'box'});
   });
   // Hedges, garden walls and fences.
-  location.boundaries.forEach((b,i)=>{const rail=b.kind==='fence'&&isGuardRail(location,roadBoxes,b.line),height=rail?GUARD_RAIL.height:b.height;b.line.slice(1).forEach((end,k)=>{
+  const stone=town.buildings.filter(t=>t.structure==='masonry');
+  const paved=location.areas.filter(a=>a.kind==='paved').map(a=>({ring:a.polygon,...boxAround(a.polygon)}));
+  location.boundaries.forEach((b,i)=>{const island=b.kind==='fence'&&onIsland(location,roadBoxes,b.line);b.line.slice(1).forEach((end,k)=>{
     const start=b.line[k]!,thickness=THICKNESS[b.kind];
     if(Math.hypot(end.x-start.x,end.z-start.z)<.3)return;
+    // (A castle's wall is mapped as a garden's too: the castle stands there.)
+    if(stone.length){const m={x:(start.x+end.x)/2,z:(start.z+end.z)/2};if(stone.some(t=>insidePolygon(m,t.ring)||distanceToOutline(m,t.ring)<BY_STONE))return}
     // (Cut where a road goes through it, as the road is drawn: a garden wall mapped to the middle of a street's corner.)
     offRoad(location,start,end,thickness/2).flatMap(([p,q])=>withGateways(p,q,inWay)).forEach(([p,q],n)=>{
+      const rail=island||b.kind==='fence'&&onPaving(location,roadBoxes,paved,{x:(p.x+q.x)/2,z:(p.z+q.z)/2}),height=rail?GUARD_RAIL.height:b.height;
       out.strips.push({kind:b.kind,a:p,b:q,height,thickness,y:-.02,...(rail?{rail}:{})});
       out.colliders.push({id:`boundary-${i}-${k}${n?`-${n}`:''}`,kind:'hedge',position:{x:(p.x+q.x)/2,z:(p.z+q.z)/2},headingDeg:headingFromDirection({x:q.x-p.x,z:q.z-p.z})*180/Math.PI,
         size:{width:thickness,depth:Math.hypot(q.x-p.x,q.z-p.z),height},occludes:false,shape:'box'});
     });
   })});
+
+  waterEdges(location,out,inBuilding,inWay);
 
   // Post boxes, benches, bins, bollards, cycle stands and poles: not in a route's ways, nor at a crossing.
   const crossings=location.crossings.flatMap(x=>{const road=location.roads.find(r=>r.id===x.roadId);return road?[pointAtAlong(road,x.along)]:[]});
@@ -387,22 +394,71 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   return out;
 }
 
-/** The map has a road's guard rails as fences too: one no longer than this, as near a kerb as `kerb` or with a carriageway round it
- * in this many of twelve directions, as far as `round` (metres). */
+/** A garden wall this near a castle's is the castle's own (metres). */
+const BY_STONE=1.2;
+interface Box{x0:number;x1:number;z0:number;z1:number}
+const boxAround=(ring:readonly Vec2[]):Box=>({x0:Math.min(...ring.map(p=>p.x)),x1:Math.max(...ring.map(p=>p.x)),z0:Math.min(...ring.map(p=>p.z)),z1:Math.max(...ring.map(p=>p.z))});
+const inRing=(p:Vec2,{ring,x0,x1,z0,z1}:Box&{ring:readonly Vec2[]})=>p.x>=x0&&p.x<=x1&&p.z>=z0&&p.z<=z1&&insidePolygon(p,ring);
+
+/** The map has a road's guard rails as fences too: a stretch as near a kerb as `kerb`, or on a pavement or a paved square; and a
+ * line no longer than `longest` with a carriageway round it in this many of twelve directions, as far as `round` (metres). */
 const GUARD_RAIL={longest:60,kerb:1.9,round:16,sides:10,height:1.05};
-function isGuardRail(location:Location,roads:ReadonlyArray<{road:Location['roads'][number];x0:number;x1:number;z0:number;z1:number}>,line:readonly Vec2[]):boolean{
+type RoadBoxes=ReadonlyArray<{road:Location['roads'][number]}&Box>;
+const fromKerb=(roads:RoadBoxes,m:Vec2)=>roads.reduce((d,{road,x0,x1,z0,z1})=>m.x>x0&&m.x<x1&&m.z>z0&&m.z<z1?Math.min(d,sampleRoad(road,m.x,m.z).distance-roadHalfWidth(road)):d,Infinity);
+const onPaving=(location:Location,roads:RoadBoxes,paved:ReadonlyArray<{ring:readonly Vec2[]}&Box>,m:Vec2)=>
+  paved.some(a=>inRing(m,a))||surfaceAt(location,m.x,m.z)?.kind==='pavement'||fromKerb(roads,m)<GUARD_RAIL.kerb;
+function onIsland(location:Location,roads:RoadBoxes,line:readonly Vec2[]):boolean{
   if(line.slice(1).reduce((s,q,k)=>s+Math.hypot(q.x-line[k]!.x,q.z-line[k]!.z),0)>GUARD_RAIL.longest)return false;
   const n=Math.floor(line.length/2),p=line[n]!,q=line[Math.max(0,n-1)]!,m={x:(p.x+q.x)/2,z:(p.z+q.z)/2};
-  let kerb=Infinity;
-  for(const {road,x0,x1,z0,z1} of roads)if(m.x>x0&&m.x<x1&&m.z>z0&&m.z<z1)kerb=Math.min(kerb,sampleRoad(road,m.x,m.z).distance-roadHalfWidth(road));
-  if(kerb<GUARD_RAIL.kerb)return true;
-  if(kerb>GUARD_RAIL.round)return false;
+  if(fromKerb(roads,m)>GUARD_RAIL.round)return false;
   for(let k=0,open=0;k<12;k++){
     const t=k*Math.PI/6;let met=false;
     for(let d=1;d<=GUARD_RAIL.round&&!met;d++)met=surfaceAt(location,m.x+Math.cos(t)*d,m.z+Math.sin(t)*d)?.kind==='carriageway';
     if(!met&&++open>12-GUARD_RAIL.sides)return false;
   }
   return true;
+}
+
+/** A parapet between a pavement and the water beside it, and how wide the stone foot of a house standing in water is (metres). */
+const PARAPET={height:.95,thick:.3,back:.25},FOOT=1.1;
+/** Where a river, a pond or a canal comes up to a pavement there is a low wall, and to a house a foot of stone: the map has the
+ * water under both. (The sea has its own edge: sea.ts.) */
+function waterEdges(location:Location,out:StreetLayout,inBuilding:(p:Vec2,margin:number)=>boolean,inWay:ReturnType<typeof inTheWay>):void{
+  const waters=location.areas.filter(a=>a.kind==='water').map(a=>({ring:a.polygon,...boxAround(a.polygon)}));
+  if(!waters.length)return;
+  const wet=(p:Vec2)=>waters.some(w=>inRing(p,w)),meets=(b:Box,m:number)=>waters.some(w=>b.x0-m<w.x1&&b.x1+m>w.x0&&b.z0-m<w.z1&&b.z1+m>w.z0);
+  for(const road of location.roads){
+    const half=roadHalfWidth(road);
+    if(!meets(boxAround(road.centreline),half+5))continue;
+    const length=roadLength(road);
+    for(const side of [-1,1]){
+      let run:Vec2[]=[],n=0;
+      const end=()=>{
+        if(run.length>1)for(const [a,b] of withGateways(run[0]!,run.at(-1)!,inWay)){
+          const id=`water-${road.id}-${side}-${n++}`;
+          out.strips.push({kind:'wall',a,b,height:PARAPET.height,thickness:PARAPET.thick,y:-.02});
+          out.colliders.push({id,kind:'hedge',position:{x:(a.x+b.x)/2,z:(a.z+b.z)/2},headingDeg:headingFromDirection({x:b.x-a.x,z:b.z-a.z})*180/Math.PI,size:{width:PARAPET.thick,depth:Math.hypot(b.x-a.x,b.z-a.z),height:PARAPET.height},occludes:false,shape:'box'});
+        }
+        run=[];
+      };
+      for(let s=0;s<=length;s+=1){
+        const q=pointAtAlong(road,s),off=side*(half+pavementWidthAt(road,s,side)+PARAPET.back),p={x:q.x-q.direction.z*off,z:q.z+q.direction.x*off};
+        if(!wet(p)||surfaceAt(location,p.x,p.z)||inBuilding(p,.2)){end();continue}
+        // (A new piece where the road bends.)
+        if(run.length>1){const a=run[0]!,l=Math.hypot(p.x-a.x,p.z-a.z);if(run.some(r=>Math.abs((p.x-a.x)*(r.z-a.z)-(p.z-a.z)*(r.x-a.x))/l>.08)){const last=run.at(-1)!;end();run=[last]}}
+        run.push(p);
+      }
+      end();
+    }
+  }
+  for(const t of out.town?.buildings??[]){
+    if(!meets(boxAround(t.ring),FOOT))continue;
+    for(const w of t.walls){
+      const l=wallLength(w),u={x:(w.b.x-w.a.x)/l,z:(w.b.z-w.a.z)/l},at=(s:number,off:number):Vec2=>({x:w.a.x+u.x*s+w.out.x*off,z:w.a.z+u.z*s+w.out.z*off});
+      if(l<.5||![.1,.5,.9].some(k=>wet(at(l*k,.3))))continue;
+      out.pads.push({kind:'path',corners:[at(-FOOT,FOOT),at(l+FOOT,FOOT),at(l+FOOT,0),at(-FOOT,0)],y:t.y+.03});
+    }
+  }
 }
 
 /** The parts of a wall that stand clear of the carriageways, `half` its thickness: each half metre of it tested. */
