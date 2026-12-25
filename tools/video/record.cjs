@@ -173,7 +173,7 @@ async function film(browser,c){
   const shots=[];if(c.camera)for(const s of [c.camera].flat())shots.push({at:0,yaw:0,pitch:27,back:11.5,ahead:13,across:62,...shots.at(-1),...s});
   const move=async(ms=FRAME)=>{
     if(shots.length)await run(f=>window.__drivingPractice.filmCamera(f),cameraAt(shots,now+ms/1000));
-    while(acts.length&&acts[0].at<=now+.02)await run(a=>{const d=window.__drivingPractice;if(a.act)d.act(a.act);if(a.yaw!==undefined)d.behindView(true,a.yaw)},acts.shift());
+    while(acts.length&&acts[0].at<=now+.02)await run(a=>{const d=window.__drivingPractice;if(a.act==='say-again')d.filmSay();else if(a.act)d.act(a.act);if(a.yaw!==undefined)d.behindView(true,a.yaw)},acts.shift());
     now=await run(async ms=>{window.__driver.frame();await window.__clock.step(ms);await window.__filmSound.step(ms);return window.__drivingPractice.simTime()},ms);
   };
   // (A drill's film starts at one of its driver's own marks, the same place however long it takes to get there.)

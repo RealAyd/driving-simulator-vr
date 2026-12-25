@@ -3942,6 +3942,8 @@ export async function boot():Promise<void>{
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
     /** Diagnostics (films): the camera behind the car placed by the film, or null for the app's own. */
     filmCamera:(f:typeof filmCamera)=>{filmCamera=f},
+    /** Diagnostics (films): the last direction said and shown again (a film that starts after it was given). */
+    filmSay:()=>{const said=byId('hud-task').textContent;if(said){examinerVoice.say(said);hud.setTask(said)}},
     /** Diagnostics (films): the traffic and its lights alone, moved on this many seconds while the car waits to set off. */
     filmWarm:(seconds:number)=>{
       const t=runtime?.traffic;if(!t)return;

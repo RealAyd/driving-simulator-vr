@@ -32,7 +32,7 @@ Needs Playwright with its Chromium (or `PW_CHROMIUM=/path/to/chromium`) and `ffm
 | `from`, `seconds` | The film starts this many seconds into the drive, and lasts this long |
 | `cuts` | The files made: `{"10": 4}` is 10 seconds, from 4 seconds into the film |
 | `warm` | Seconds the traffic is moved on before the car sets off, brought in ahead of it and up to the junction (5 fills the street; none by default). With `"query": {"traffic": "30,130,0.45"}` (cars, metres, and how large the junction's quiet circles are) the streets are busier than a drive's |
-| `acts` | The learner's own controls: `{"at": 9, "act": "indicator-right"}` (seconds into the drive); `{"at": 0, "yaw": 20}` turns the camera round the car |
+| `acts` | The learner's own controls: `{"at": 9, "act": "indicator-right"}` (seconds into the drive); `say-again` has the examiner's last direction said and shown again; `{"at": 0, "yaw": 20}` turns the camera round the car |
 | `camera` | Where the film is seen from, in place of the app's own camera behind the car: `{"yaw": 0, "pitch": 27, "back": 11.5, "ahead": 13, "across": 62}` (degrees round the car, negative showing the right; degrees raised; metres back; metres past the car looked at; degrees across the picture). A list of these, each with its `at` (seconds into the drive), eases from one to the next. An upright film needs it: the app's own view, 95 degrees across, leaves the car small |
 | `conditions` | `day`, `dusk`, `night`, `rain`, `night-rain` |
 | `show` | Parts of the app's screen kept in the picture (`"#hud-task"`: the examiner's words); the rest is hidden |
