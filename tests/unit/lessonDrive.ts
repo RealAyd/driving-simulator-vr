@@ -3,12 +3,9 @@ import {Traffic,type TrafficCar} from '../../src/actors/traffic';
 import {EventLog} from '../../src/app/eventLog';
 import {MockTestAssessor} from '../../src/assessment/mockTest';
 import {phraseFile,sentences} from '../../src/audio/clips';
-import {gatherRound,waysOf} from '../../src/decision/gather';
-import {giveWayWhereWaited} from '../../src/decision/giveWay';
+import {finishPlace} from '../../src/decision/finishPlace';
 import {ALL_ROUTES} from '../../src/decision/routes';
-import {choosePassing} from '../../src/world/roadBridges';
 import {settleSpawn} from '../../src/world/settleSpawn';
-import {kerbClear} from '../../src/decision/kerbClear';
 import {streetFurniture} from '../../src/decision/plan';
 import {Way,linesOn,type LineOnWay} from '../../src/decision/stopLines';
 import {Instructor,type RoutineStep} from '../../src/lessons/instructor';
@@ -23,7 +20,6 @@ import {SteeringAssist} from '../../src/vehicle/steeringAssist';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {useVehicleSet} from '../../src/assets/carSpecs';
 import {StaticObstacles} from '../../src/world/obstacles';
-import {closeRoadEnds,openRoadsOut} from '../../src/world/roadEnds';
 import {pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../../src/world/roadGeometry';
 import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
 import {oneStopLine} from '../../src/world/signalLines';
@@ -85,15 +81,11 @@ export async function lessonPlace(name:string):Promise<Place>{
   const packed=(f:string)=>JSON.parse(gunzipSync(readFileSync(f)).toString()).location;
   const own=name==='goodmayes'||name==='car-park';
   const location=parseLocation(name==='goodmayes'?goodmayesJson:name==='car-park'?carParkJson:packed(name.startsWith('centre:')?`public/centres/${name.slice(7)}.json.gz`:`public/scenes/${name}.json.gz`));
-  prepareRoundabouts(location);if(own){centralReservations(location);oneStopLine(location)}
+  if(own){prepareRoundabouts(location);centralReservations(location);oneStopLine(location)}
   if(!own){
     // (As main.ts openArea opens it.)
     const scene=name.startsWith('centre:')?null:name,routes=scene?ALL_ROUTES.filter(r=>r.scene===scene):[];
-    if(!scene)choosePassing(location);
-    giveWayWhereWaited(location,routes);centralReservations(location);oneStopLine(location);
-    if(scene){location.kerbClear=kerbClear(scene);const g=gatherRound(routes);if(g)location.gather=g}
-    closeRoadEnds(location,waysOf(routes));
-    if(scene)openRoadsOut(location);
+    finishPlace(location,{...(scene?{scene}:{}),routes});
     settleSpawn(location);
   }else if(name==='goodmayes')settleSpawn(location);
   const layout=layoutStreetscape(location)??layoutTownscape(location),signs=layoutSignage(location,layout),solid=[...location.blocks,...(layout?.colliders??[]),...signs.colliders];

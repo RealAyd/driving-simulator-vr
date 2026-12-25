@@ -1,5 +1,5 @@
 import type {Location,Road,SignalGroup,SignalStop,Vec2} from '../contracts';
-import {nearRoad,onOtherCarriageway,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad} from './roadGeometry';
+import {nearRoad,onOtherCarriageway,pointAtAlong,roadHalfWidth,roadsChanged,roadsNear,sampleRoad} from './roadGeometry';
 
 /**
  * One stop line for each way in at traffic lights. The map gives the lights a point each (or none: 10 m back from the junction)
@@ -78,6 +78,7 @@ export function oneStopLine(location:Location):void{
   }
   location.signals=location.signals.filter(g=>g.stops.length>0);
   for(const g of location.signals)if(g.kind==='crossing'&&!g.studs)studded(location,g,roads);
+  roadsChanged(location);
 }
 
 /** Studs at least this far apart (metres), and this far where there is room; a line belongs to the other way's this far on at most. */
@@ -140,9 +141,9 @@ const ONE_PLACE=1.5,JUNCTION=30,OUT=20,NEARER=3,BESIDE=12,AHEAD=35;
 /** Where the map has no crossing at the lights, people cross between the two lines, this far apart (metres). */
 const BETWEEN=7;
 /** The ends of roads where another road meets them, or three or more ends come together. */
-const known=new WeakMap<Location,Vec2[]>();
+const known=new WeakMap<Location['roads'],Vec2[]>();
 function meetings(location:Location):Vec2[]{
-  let out=known.get(location);
+  let out=known.get(location.roads);
   if(out)return out;
   const key=(p:Vec2)=>`${Math.round(p.x*2)}|${Math.round(p.z*2)}`,count=new Map<string,number>(),ends=location.roads.flatMap(road=>[road.centreline[0]!,road.centreline.at(-1)!].map(p=>({road,p})));
   for(const {p} of ends)count.set(key(p),(count.get(key(p))??0)+1);
@@ -152,7 +153,7 @@ function meetings(location:Location):Vec2[]{
     if(o===road||o.level!==road.level)return false;
     const s=sampleRoad(o,p.x,p.z);return s.distance<.5&&s.along>3&&s.along<length(o)-3;
   })).map(e=>e.p);
-  known.set(location,out);
+  known.set(location.roads,out);
   return out;
 }
 /**

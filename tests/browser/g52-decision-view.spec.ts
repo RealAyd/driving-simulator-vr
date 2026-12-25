@@ -40,6 +40,8 @@ test('G52: Scenarios drive from behind the car; the driver\'s seat is the learne
       if(!step)break;
       await page.click(`#decision-buttons [data-action="${step.target}"]`);
     }
+    // (Still standing, but the signal chosen goes on flashing.)
+    for(const lit of [true,false])await page.waitForFunction(on=>document.getElementById('hud-ind-right')!.classList.contains('lit')===on,lit,{timeout:30_000});
     await page.click('#decision-continue');
   };
   await answer();

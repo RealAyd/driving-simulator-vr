@@ -1,3 +1,4 @@
+import {fetchArriving} from '../../assets/arriving';
 import {fetchPacked} from '../../assets/packed';
 import type {DecisionRoute} from '../route';
 import {readMarking,readSet,type CentreFile,type MarkingBook,type SharedFile} from './form';
@@ -10,7 +11,7 @@ const AGAIN=600;
 export class SetLoader{
   private shared:Promise<SharedFile>|null=null;
   private readonly centres=new Map<string,Promise<DecisionRoute[]>>();
-  constructor(private readonly fetcher:typeof fetch=fetch.bind(globalThis),private readonly again=AGAIN){}
+  constructor(private readonly fetcher:typeof fetch=fetchArriving,private readonly again=AGAIN){}
 
   private async file<T extends {version:number}>(name:string,init?:RequestInit):Promise<T>{
     for(let left=1;;left--){
