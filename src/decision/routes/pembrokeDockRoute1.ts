@@ -39,13 +39,13 @@ const BEFORE:Record<string,BeforeMerge>={
   'ferry-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(784.6,-28.4)},when:{actor:'ferry-pedestrian',at:p(776.4,-61.8)},frame:{yaw:-5,pitch:44,shift:-3},
     state:'Approaching the London Road lights on green.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
-  'pier-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-3,-348.5)},when:{actor:'ring-car',at:p(-23.4,-370.9)},frame:{yaw:-55,pitch:40,shift:-4},
+  'pier-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-3.6,-347.1)},when:{actor:'ring-car',at:p(-23.4,-370.9)},frame:{yaw:-55,pitch:40,shift:-4},
     state:'At the give way line of the Pier Road roundabout.'}},
   // (In the junction: Laws Street is in view only from there.)
   'dimond-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-66.7,-90.6)},when:{actor:'laws-car',at:p(-76.3,-51.4)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting at the crossroads to turn right into Dimond Street.'}},
   // (At the line: the houses on the corner hide Commercial Row until there.)
-  'queen-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-620.7,-115.8)},when:{actor:'commercial-car',at:p(-626.91,-142.33)},frame:{yaw:-70,pitch:40,shift:-4},
+  'queen-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-620.9,-114.2)},when:{actor:'commercial-car',at:p(-626.91,-142.33)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Queen Street.'}}
 };
 
@@ -403,8 +403,8 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-29,z:-357,radius:30},{x:-40,z:-400,radius:25},{x:-72,z:-362,radius:22},{x:-29,z:-305,radius:20},{x:20,z:-375,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(26.5,-318.3)},frame:{yaw:0,pitch:22},state:'Approaching the Pier Road roundabout.'},
-        line:{pause:{kind:'stop',at:p(-3,-348.5)},when:{actor:'ring-car',at:p(-23.4,-370.9)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-3,-348.5)},when:{actor:'ring-car',at:p(-25.7,-336.7)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-3.6,-347.1)},when:{actor:'ring-car',at:p(-23.4,-370.9)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-3.6,-347.1)},when:{actor:'ring-car',at:p(-25.7,-336.7)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -543,8 +543,8 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-630,z:-117,radius:22},{x:-622,z:-160,radius:30},{x:-634,z:-85,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-594.9,-113.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Queen Street.'},
-        line:{pause:{kind:'stop',at:p(-620.7,-115.8)},when:{actor:'commercial-car',at:p(-626.91,-142.33)},frame:{yaw:-70,pitch:26},state:'At the end of Queen Street.'},
-        clear:{pause:{kind:'stop',at:p(-620.7,-115.8)},when:{actor:'commercial-car',at:p(-632.34,-95.47)},frame:{yaw:-30,pitch:26},state:'Still at the end of Queen Street.'}
+        line:{pause:{kind:'stop',at:p(-620.9,-114.2)},when:{actor:'commercial-car',at:p(-626.91,-142.33)},frame:{yaw:-70,pitch:26},state:'At the end of Queen Street.'},
+        clear:{pause:{kind:'stop',at:p(-620.9,-114.2)},when:{actor:'commercial-car',at:p(-632.34,-95.47)},frame:{yaw:-30,pitch:26},state:'Still at the end of Queen Street.'}
       },
       stages:[
         {

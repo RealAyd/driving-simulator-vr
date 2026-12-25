@@ -156,8 +156,8 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:651,z:682,radius:13},{x:628,z:688,radius:10},{x:612,z:692,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(651.2,624.3)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Green Street lights.'},
-        line:{pause:{kind:'stop',at:p(656.6,653.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(656.6,653.6)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(652.8,654.1)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the lights.'},
+        clear:{pause:{kind:'stop',at:p(652.8,654.1)},lights:'red',frame:{yaw:-20,pitch:30},state:'Waiting at the lights. They have turned green.'}
       },
       stages:[
         {
@@ -170,7 +170,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'Signal right on the approach to the lights, so the traffic behind knows where you are going.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red. Slow down to stop at the line.'}}
+              message:'The lights were red. Slow down to stop.'}}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
@@ -186,7 +186,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red.'
+          explain:'Wait: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

@@ -88,7 +88,7 @@ function writePlace({pause,when,frame,spots,...rest}:ChallengeDef['place'][strin
 export function writeSet<M extends object>(route:DecisionRoute,marking:(c:ChallengeDef)=>M):SetForm<ChallengeForm&M>{
   const {start,through,shifts,parked,actors,challenges,...rest}=route;
   return compact({...rest,start:[r1(start.x),r1(start.z),start.headingDeg],through:through.map(pt),
-    shifts:shifts?.map(s=>[...pt(s.from),...pt(s.to),s.left]),
+    shifts:shifts?.map(s=>[...pt(s.from),...pt(s.to),s.left,...s.ease===undefined?[]:[s.ease]]),
     parked:parked?.map(p=>[r1(p.x),r1(p.z),p.headingDeg,p.kind,...(p.colour===undefined?[]:[p.colour])]),
     actors:actors.map(({path,signals,...a})=>compact({...a,path:path.map(pt),signals:signals?.map(s=>[...pt(s.from),...pt(s.to),s.side])})),
     challenges:challenges.map(({stages:_,instructAt,starts,endAt,quietUntil,lights,quiet,place,...c})=>compact({...c,instructAt:pt(instructAt),

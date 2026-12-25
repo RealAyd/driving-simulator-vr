@@ -1,7 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
-import {insidePolygon,nearRoad,pavementWidthAt,pointAtAlong,roadHalfWidth,roadsNear,sampleRoad,type RoadSample} from './roadGeometry';
+import {insidePolygon,nearRoad,pavementWidthAt,pointAtAlong,roadHalfWidth,roadsChanged,roadsNear,sampleRoad,type RoadSample} from './roadGeometry';
 import {roundaboutRings} from './roundabouts';
-import {besidePlaces,forgetStrips} from './trafficIslands';
+import {besidePlaces} from './trafficIslands';
 
 /** How far apart (centreline to centreline, metres) the two halves of a dual carriageway can be. */
 const MEDIAN_REACH=25;
@@ -70,7 +70,7 @@ export function centralReservations(location:Location):void{
     }
     if(any)road.pavementProfile=profile;
   }
-  forgetStrips(location);
+  roadsChanged(location);
 }
 
 /** Whether a point is on a roundabout's island, or between the two halves of a dual carriageway (once `centralReservations` has

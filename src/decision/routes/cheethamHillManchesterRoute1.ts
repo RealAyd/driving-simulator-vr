@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Queens Road. They are red.'}},
   'cheetham-hill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(269.9,-245.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(273.5,-289.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Cheetham Hill Road, the crossing just ahead.'}},
-  'waterloo-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-146.5,-796.8)},when:{actor:'waterloo-car',at:p(-151.3,-827.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'waterloo-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-146.9,-795.3)},when:{actor:'waterloo-car',at:p(-151.3,-827.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Beckenham Road, at the edge of Waterloo Road.'}}
 };
 
@@ -45,7 +45,7 @@ export const CHEETHAM_HILL_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(with
   briefing:'Cheetham Hill (Manchester): Elizabeth Street and Cheetham Hill Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-252.1,z:-95.6,headingDeg:129},
   through:pts([[-97.0,23.7],[15.1,67.4],[99.4,45.0],[249.0,-59.0],[271.4,-253.2],[206.8,-613.9],[-266.5,-395.5],[-289.0,-125.3]]),
-  shifts:[{from:p(216.1,-603.8),to:p(198.1,-621.1),left:.5}],
+  shifts:[{from:p(216.1,-603.8),to:p(195.9,-623.2),left:0.65}],
   actors:[
     {id:'elizabeth-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ELIZABETH_ZEBRA_PEDESTRIAN)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#be123c',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
@@ -361,8 +361,8 @@ export const CHEETHAM_HILL_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(with
       quiet:[{x:-146,z:-797,radius:18},{x:-151,z:-827,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-129.3,-791.3)},frame:{yaw:0,pitch:22},state:'On Beckenham Road, Waterloo Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-146.5,-796.8)},when:{actor:'waterloo-car',at:p(-151.3,-827.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-146.5,-796.8)},when:{actor:'waterloo-car',at:p(-163.6,-770.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-146.9,-795.3)},when:{actor:'waterloo-car',at:p(-151.3,-827.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-146.9,-795.3)},when:{actor:'waterloo-car',at:p(-163.6,-770.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

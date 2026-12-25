@@ -58,7 +58,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[26,3],[100,-33],[190,-25],[330,85],[412,0],[430,-200],[520,-436],[600,-525],[716,-400],[722,-230],[650,-180],
     [560,-280],[548,-400],[510,-440],[450,-330],[410,-50],[340,90],[200,-15],[100,-33]]),
   // Pulled in to the kerb on Pytchley Road (no cars parked along it: room for the cyclist to pass).
-  shifts:[{from:p(433.9,-223.7),to:p(429.9,-197),left:.4}],
+  shifts:[{from:p(433.9,-223.7),to:p(429.9,-197),left:0.58}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},

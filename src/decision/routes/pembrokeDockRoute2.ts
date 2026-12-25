@@ -169,7 +169,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
   through:pts([[-637,415.4],[-150.6,243.3],[213.2,-32.6],[434.3,-369.1],[765.7,-103.8],[348.7,185.6],[-150.6,243.3],[-637,415.4],[-760,230]]),
   shifts:[
     // Pulled in to the kerb on Waterloo Road.
-    {from:p(744,-321),to:p(746,-313.4),left:1.75},
+    {from:p(744,-321),to:p(746.8,-310.5),left:1.75},
     // Market Place, left into Commercial Row: kept wide of the kerb's corner (the line cut over it).
     {from:p(-529.99,460.51),to:p(-504.74,454),left:-1},
     // Into and out of the Pier Road roundabout from Western Way, and out of the Pembroke Ferry roundabout on to Waterloo
@@ -180,7 +180,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
     // the car cut on to the pavement.
     {from:p(105.3,70.6),to:p(100,64.5),left:-.6},
     // Pulled in to the kerb on Waterloo Road, short of Shropshire Road (no cars parked along it in the scene).
-    {from:p(740.8,-333.7),to:p(746,-313.4),left:.5}],
+    {from:p(740.8,-333.7),to:p(746.7,-310.5),left:0.8}],
   actors:[
     {id:'whites-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(WHITES_CAR)},
     // Across the Western Way signal crossing from the left, on the red.
@@ -284,7 +284,7 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:746,z:-313,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(739.6,-338.6)},frame:{yaw:15,pitch:28},state:'On Waterloo Road, a car behind.'},
-        stopped:{pause:{kind:'stop',at:p(746,-313.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(748.1,-313.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -340,9 +340,9 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       endAt:p(755,-279.6),
       quiet:[{x:746,z:-313,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(746,-313.4)},when:{actor:'pass-car',at:p(740,-325.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(748.1,-313.7)},when:{actor:'pass-car',at:p(740,-325.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(746,-313.4)},when:{actor:'pass-car',at:p(751.5,-289)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(748.1,-313.7)},when:{actor:'pass-car',at:p(751.5,-289)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

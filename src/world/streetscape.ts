@@ -40,9 +40,12 @@ export interface House{
 }
 /** A straight wall, hedge or fence between two ground points. */
 /** `rail`: a fence that is the steel guard rail beside a road, not a garden's. */
-export interface Strip{kind:BoundaryKind;a:Vec2;b:Vec2;height:number;thickness:number;y:number;rail?:true}
+export interface Strip{kind:BoundaryKind;a:Vec2;b:Vec2;height:number;thickness:number;y:number;
+  /** Seen through: a road's guard rail, a works' steel fence, a field's posts and rails. */
+  rail?:'guard'|'steel'|'timber'}
 /** A flat surface (path or drive) as a quadrilateral, corners in order. */
-export interface Pad{kind:'path'|'drive';corners:[Vec2,Vec2,Vec2,Vec2];y:number}
+/** Flat on the ground: a garden's path or drive, or what a yard has (yards.ts). */
+export interface Pad{kind:'path'|'drive'|'concrete'|'joint'|'patch'|'line'|'kerb';corners:[Vec2,Vec2,Vec2,Vec2];y:number}
 export interface Lamp{x:number;z:number;heading:number;y:number}
 /** `street`: it stands beside a road. */
 export interface Tree{x:number;z:number;height:number;radius:number;y:number;street?:boolean}
@@ -51,7 +54,7 @@ export interface Drain{x:number;z:number;heading:number;y:number}
 export interface DriveCar{id:string;model:CarModelId;colour:string;x:number;z:number;heading:number;y:number}
 
 /** A small thing beside the road (map data), turned towards the road; or a container in a yard. */
-export interface StreetItem{kind:Location['items'][number]['kind']|'container';x:number;z:number;y:number;heading:number}
+export interface StreetItem{kind:Location['items'][number]['kind']|'container'|'pallets';x:number;z:number;y:number;heading:number}
 
 export interface StreetLayout{
   houses:House[];
@@ -62,6 +65,8 @@ export interface StreetLayout{
   items:StreetItem[];
   bins:Bin[];
   drains:Drain[];
+  /** Ground of its own, over the map's (a verge along a yard). */
+  ground?:Location['areas'];
   cars:DriveCar[];
   /** Simple collision boxes matching what is drawn (houses, bays, boundaries, lamp columns, cars on drives). */
   colliders:Block[];

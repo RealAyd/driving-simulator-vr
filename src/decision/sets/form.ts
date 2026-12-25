@@ -31,7 +31,7 @@ export interface ActorForm extends Omit<RouteActor,'path'|'signals'>{
   signals?:readonly (readonly [number,number,number,number,'left'|'right'|'off'])[];
 }
 /** A challenge but for its marking, which each kind of file says in its own way. */
-export interface ChallengeForm extends Pick<ChallengeDef,'id'|'title'|'turn'|'lanes'|'where'|'instruction'|'still'|'selfCancel'|'lightsAll'>{
+export interface ChallengeForm extends Pick<ChallengeDef,'id'|'title'|'turn'|'lanes'|'where'|'instruction'|'still'|'sayEarlier'|'selfCancel'|'lightsAll'>{
   instructAt:Pt;
   /** [road user, x, z, delay] */
   starts:readonly (readonly [string,number,number,number])[];
@@ -45,7 +45,7 @@ export interface SetForm<C extends ChallengeForm=ChallengeForm> extends Pick<Dec
   start:readonly [number,number,number];
   through:readonly Pt[];
   /** [from x, from z, to x, to z, metres left] */
-  shifts?:readonly (readonly [number,number,number,number,number])[];
+  shifts?:readonly (readonly [number,number,number,number,number,ease?:number])[];
   /** [x, z, heading, kind] or [x, z, heading, kind, colour] */
   parked?:readonly (readonly [number,number,number,'van'|'car',string?])[];
   actors:readonly ActorForm[];
@@ -120,11 +120,11 @@ function readPlace({pause:[kind,x,z],when,frame:[yaw,pitch,shift],spots,...rest}
 export function readSet<C extends ChallengeForm>(set:SetForm<C>,marking:(c:C)=>Stage[]):DecisionRoute{
   const {start:[x,z,headingDeg],through,shifts,parked,actors,challenges,id,title,scene,briefing}=set;
   return {id,title,scene,briefing,start:{x,z,headingDeg},through:through.map(at),
-    ...(shifts?{shifts:shifts.map(([ax,az,bx,bz,left])=>({from:{x:ax,z:az},to:{x:bx,z:bz},left}))}:{}),
+    ...(shifts?{shifts:shifts.map(([ax,az,bx,bz,left,ease])=>({from:{x:ax,z:az},to:{x:bx,z:bz},left,...ease===undefined?{}:{ease}}))}:{}),
     ...(parked?{parked:parked.map(([px,pz,heading,kind,colour])=>({x:px,z:pz,headingDeg:heading,kind,...(colour===undefined?{}:{colour})}))}:{}),
     actors:actors.map(({path,signals,...rest})=>({...rest,path:pathPoints(path),
       ...(signals?{signals:signals.map(([ax,az,bx,bz,side])=>({from:{x:ax,z:az},to:{x:bx,z:bz},side}))}:{})})),
-    challenges:challenges.map((c):ChallengeDef=>({id:c.id,title:c.title,where:c.where,instruction:c.instruction,...(c.still===undefined?{}:{still:c.still}),instructAt:at(c.instructAt),
+    challenges:challenges.map((c):ChallengeDef=>({id:c.id,title:c.title,where:c.where,instruction:c.instruction,...(c.still===undefined?{}:{still:c.still}),...(c.sayEarlier===undefined?{}:{sayEarlier:c.sayEarlier}),instructAt:at(c.instructAt),
       ...(c.turn===undefined?{}:{turn:c.turn}),...(c.lanes===undefined?{}:{lanes:c.lanes}),
       ...(c.selfCancel===undefined?{}:{selfCancel:c.selfCancel}),...(c.lightsAll===undefined?{}:{lightsAll:c.lightsAll}),
       ...(c.lights?{lights:at(c.lights)}:{}),...(c.quietUntil?{quietUntil:at(c.quietUntil)}:{}),

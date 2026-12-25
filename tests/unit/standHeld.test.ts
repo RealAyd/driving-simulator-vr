@@ -7,25 +7,51 @@ import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinem
 
 // Oban 1, Lynn Road: on a narrow street one car after another held the learner's, each a few seconds, and every way out
 // (waving it on, backing, taking it off the road) was counted for each in turn from nothing: it stood there for 527 s.
-it('a stand counts from when the car stopped, whoever holds it from one moment to the next',async()=>{
+/** Everyday traffic face to face with the learner's car for a minute: `others`, one of which holds it at `t` seconds. */
+async function faced(others:(t:number)=>Array<{id:string;why:string;back?:number}>,narrow=false){
   const {place,keepClear}=await loadScene(BRENTWOOD_ROUTE_1),path=decisionPath(place,BRENTWOOD_ROUTE_1,keepClear)!;
   let car:VehicleState={position:{x:0,y:0,z:0},heading:0,speed:0,steerAngle:0},t=0;
-  const retired:Array<{id:string;t:number}>=[],waved=new Set<string>();
+  const retired:Array<{id:string;t:number}>=[],waved=new Set<string>();let kept=NaN;
   const actor={pose:{position:{x:1e5,z:1e5}},started:false,travelled:0,path:[{x:1e5,z:1e5},{x:1e5+9,z:1e5}],setTiming:()=>{},reset:()=>{}} as unknown as RunnerActor;
   let at={x:0,z:0,heading:0};
   const runner=new DecisionRunner(BRENTWOOD_ROUTE_1,path,LEARNER_CAR,{
     car:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,steerAngle:car.steerAngle}),
     actor:()=>actor,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},
-    // (Another one there every 5 s, face to face with the car, waiting for it.)
-    traffic:()=>[{id:`traffic-${Math.floor(t/5)}`,...at,speed:0,halfWidth:.95,halfLength:2.2,why:'learner'}],
+    traffic:()=>others(t).map(({id,why,back=0})=>({id,why,x:at.x-Math.sin(at.heading)*back,z:at.z+Math.cos(at.heading)*back,heading:at.heading,speed:0,halfWidth:.95,halfLength:2.2})),
+    ...(narrow?{narrowStop:()=>({at:0,who:others(t)[0]!.id})}:{}),
     waveOn:id=>{waved.add(id)},retire:id=>{retired.push({id,t})}
   });
   const start=runner.startPose(2);
   car={position:{x:start.x,y:0,z:start.z},heading:start.heading,speed:0,steerAngle:0};
   runner.begin(2);
   at={x:start.x+Math.sin(start.heading)*8,z:start.z-Math.cos(start.heading)*8,heading:start.heading+Math.PI};
-  for(;t<60;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update()}
+  for(;t<60;t+=1/60){car=stepVehicle(car,runner.controls(),LEARNER_CAR,1/60);runner.update();
+    if(Number.isNaN(kept)&&runner.keepClear().some(c=>Math.hypot(c.x-car.position.x,c.z-car.position.z)<1))kept=t}
+  return {waved,retired,kept};
+}
+it('a stand counts from when the car stopped, whoever holds it from one moment to the next',async()=>{
+  // (Another one there every 5 s, face to face with the car, waiting for it.)
+  const {waved,retired}=await faced(t=>[{id:`traffic-${Math.floor(t/5)}`,why:'learner'}]);
   expect(waved.size).toBeGreaterThan(1);
   expect(retired.length).toBeGreaterThan(0);
   expect(retired[0]!.t).toBeLessThan(35);
+},60_000);
+// (In the learner's sight one makes way when first asked, and is only gone the second time: Traffic.retire. South Yardley 1: 49 s.)
+it('the one just ahead, held up by others behind it, is asked twice before the car has stood 45 s',async()=>{
+  const {retired}=await faced(()=>[{id:'traffic-1',why:'behind traffic-2'},{id:'traffic-2',why:'',back:7}]);
+  expect(retired[0]!.id).toBe('traffic-2');
+  expect(retired.filter(r=>r.id==='traffic-1')[1]!.t).toBeLessThan(45);
+},60_000);
+it('and so it is with each head of the queue going in turn (Garretts Green 1: 48.8 s)',async()=>{
+  const {retired}=await faced(t=>[{id:'traffic-1',why:`behind traffic-${t<30?2:3}`},{id:`traffic-${t<30?2:3}`,why:'',back:7}]);
+  expect(retired.slice(0,2).map(r=>r.id)).toEqual(['traffic-2','traffic-3']);
+  expect(retired.filter(r=>r.id==='traffic-1')[1]!.t).toBeLessThan(45);
+},60_000);
+// (Goodmayes 1: one after another came through a narrow place, the car waiting 106 s for a gap.)
+it('held long at a narrow place, the car has the next ones wait',async()=>{
+  const one=(back:number)=>(t:number)=>[{id:`traffic-${Math.floor(t/5)}`,why:'',back}];
+  const {kept}=await faced(one(40),true);
+  expect(kept).toBeGreaterThan(10);
+  expect(kept).toBeLessThan(25);
+  expect((await faced(one(0))).kept,'not elsewhere').toBeNaN();
 },60_000);

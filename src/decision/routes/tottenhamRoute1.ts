@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'wilbury-crossing':{first:'approach',second:'turn',place:{pause:{kind:'moving',at:p(-244.7,-149.3)},when:{actor:'wilbury-pedestrian',at:p(-232.39,-184.3)},frame:{yaw:-25,pitch:44,shift:-4},
     state:'Approaching the Wilbury Way lights on green.'}},
   // (At the line: the roundabout's island and the corner hide the car coming round until there.)
-  'weir-hall-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(72.4,148.2)},when:{actor:'ring-car',at:p(64.1,159.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'weir-hall-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(73.6,148.2)},when:{actor:'ring-car',at:p(64.1,159.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Weir Hall Avenue roundabout.'}},
   // (At the line: the corner hides the A10 until there.)
   'a10-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-159.1,184.2)},when:{actor:'a10-car',at:p(-168.9,158.7)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -417,8 +417,8 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:25,z:166,radius:32},{x:-30,z:166,radius:32},{x:-81,z:167,radius:24},{x:-82,z:138,radius:18},{x:-82,z:196,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(73.3,124.2)},frame:{yaw:0,pitch:22},state:'Approaching the Weir Hall Avenue roundabout.'},
-        line:{pause:{kind:'stop',at:p(72.4,148.2)},when:{actor:'ring-car',at:p(64.1,159.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(72.4,148.2)},when:{actor:'ring-car',at:p(93.7,164.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(73.6,148.2)},when:{actor:'ring-car',at:p(64.1,159.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(73.6,148.2)},when:{actor:'ring-car',at:p(93.7,164.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

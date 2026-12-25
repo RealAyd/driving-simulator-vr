@@ -35,12 +35,12 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line at the end of Smeaton Close, Brunel Road ahead.'}},
   // (At the line: the planting on the island hides the traffic coming round from Coldharbour Way south until there.)
   'griffin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-170.4,-396.7)},when:{actor:'griffin-car',at:p(-160.9,-377.2)},frame:{yaw:-50,pitch:40,shift:-4},
-    state:'At the give way line of the Griffin Lane roundabout, in the right-hand lane.'}},
+    state:'At the give way line of the Griffin Lane roundabout.'}},
   // (At the line: the planting on the island hides the traffic coming round from Ellen Road until there.)
-  'thame-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(175.8,659.6)},when:{actor:'thame-car',at:p(199.4,676)},frame:{yaw:-50,pitch:40,shift:-4},
+  'thame-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(178.4,662.5)},when:{actor:'thame-car',at:p(199.4,676)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Thame Road South roundabout, in the right-hand lane.'}},
   // (At the line: the planting on the island hides the traffic coming round from Coldharbour Way until there.)
-  'oxford-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(38.3,777.8)},when:{actor:'oxford-car',at:p(22,771.2)},frame:{yaw:-50,pitch:40,shift:-4},
+  'oxford-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(36.7,776.6)},when:{actor:'oxford-car',at:p(22,771.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Oxford Road roundabout, in the right-hand lane.'}},
   // (At the line: the planting on the island hides the traffic coming round from Griffin Lane until there.)
   'griffin-return':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-152.6,-366.1)},when:{actor:'griffin-ret-car',at:p(-140,-373.7)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -342,8 +342,8 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:206,z:654,radius:32},{x:240,z:700,radius:24},{x:180,z:610,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(158.6,675.5)},frame:{yaw:0,pitch:22},state:'On Oxford Road, the roundabout ahead, in the right-hand lane.'},
-        line:{pause:{kind:'stop',at:p(175.8,659.6)},when:{actor:'thame-car',at:p(199.4,676)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(175.8,659.6)},when:{actor:'thame-car',at:p(182.4,641.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(178.4,662.5)},when:{actor:'thame-car',at:p(199.4,676)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(178.4,662.5)},when:{actor:'thame-car',at:p(182.4,641.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -410,8 +410,8 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:11,z:792,radius:32},{x:-20,z:735,radius:26},{x:-35,z:842,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(51.6,758.7)},frame:{yaw:0,pitch:22},state:'On Oxford Road, the roundabout ahead, in the right-hand lane.'},
-        line:{pause:{kind:'stop',at:p(38.3,777.8)},when:{actor:'oxford-car',at:p(22,771.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(38.3,777.8)},when:{actor:'oxford-car',at:p(-34.6,842.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(36.7,776.6)},when:{actor:'oxford-car',at:p(22,771.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(36.7,776.6)},when:{actor:'oxford-car',at:p(-34.6,842.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

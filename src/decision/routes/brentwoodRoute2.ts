@@ -50,7 +50,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [128,956],[243,755],[366,505],[447,321],[520,10],[473,16]]),
   // Pulled in to the kerb on London Road; and over to the middle of the narrow one-way link round the island at
   // Albert Street (the lane path keeps to its right-hand edge there).
-  shifts:[{from:p(-791,-345.5),to:p(-806.9,-337.2),left:.35},{from:p(391,437),to:p(392.2,432.8),left:1}],
+  shifts:[{from:p(-791,-345.5),to:p(-806.9,-337.2),left:0.58},{from:p(391,437),to:p(392.2,432.8),left:1}],
   actors:[
     // Waiting at the Crescent Road zebra, the far side, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[514.8,-273.5],[522.4,-265.9],[518.8,-262]])},
@@ -58,7 +58,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Well behind the red car (it turns off, left, behind the car).
     {id:'london-van',name:'blue van',colour:'#1e4a7a',speed:10,yields:true,path:pts(LONDON_VAN)},
     // Behind the car to its pull-up on London Road, and past it.
-    {id:'pullup-van',name:'grey van',colour:'#555b63',speed:12.5,yields:true,path:pts(PULLUP_VAN)},
+    {id:'pullup-van',name:'grey van',colour:'#555b63',speed:13.4,yields:true,path:pts(PULLUP_VAN)},
     // Stopped just into Mascalls Lane, in the way of the car turning in; then on, and right into Mascalls Gardens.
     {id:'brook-car',name:'brown car',colour:'#6b4226',speed:9,waits:true,path:pts(BROOK_CAR)},
     {id:'warley-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(WARLEY_CAR)},

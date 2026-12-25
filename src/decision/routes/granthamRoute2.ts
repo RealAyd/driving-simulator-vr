@@ -58,7 +58,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [388.3,253.1],[1086.8,568.3],[1082.8,448.3]]),
   // Kept left on the narrow one-way link from Wharf Road into Station Road (3 m wide, a crossing on it): stopped there
   // on the bend in traffic, the car stood with its middle over the kerb on the right.
-  shifts:[{from:p(-1174,-605.2),to:p(-1183,-593.6),left:.6},{from:p(149,172.2),to:p(155,175.5),left:.45}],
+  shifts:[{from:p(-1174,-605.2),to:p(-1183,-593.6),left:.6},{from:p(149,172.2),to:p(155,175.5),left:0.63}],
   actors:[
     {id:'gate-car',name:'white car',colour:'#e5e7eb',speed:14,path:pts(GATE_CAR)},
     {id:'springfield-car',name:'green car',colour:'#15803d',speed:9,path:pts(SPRINGFIELD_CAR)},
@@ -98,7 +98,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-right'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
-              message:'Look left as well as right: turning right, you join the far lane of Somerby Hill, and its traffic comes from the left, down from the Somerby Hill roundabout at 50 mph.'}},
+              message:'Look left as well as right: turning right, you join the far lane of Somerby Hill, and its traffic comes from the left, down the hill at 50 mph.'}},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right so the drivers on Somerby Hill know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',

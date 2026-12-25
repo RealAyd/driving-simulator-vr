@@ -523,7 +523,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'lorenzo-lights',
-      title:'Pedestrian crossing at the traffic lights',
+      title:'Someone crossing at the traffic lights',
       where:'Lorenzo Drive at the Utting Avenue East lights, straight across into Parthenon Drive',
       instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(264.3,90.8),
@@ -577,13 +577,13 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
+              message:'Green means go only if the way is clear. Look both ways for anyone late across before you move off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+              message:'The lights were green and the way was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across.'
+          explain:'Look both ways, then go: the lights were green and the pedestrian was across.'
         }
       ]
     }

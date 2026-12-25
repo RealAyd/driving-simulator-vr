@@ -32,12 +32,12 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Greyfriars to the right until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-278.6,908)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-279,906.4)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Greyfriars Place, at the edge of Greyfriars.'}},
   'north-avenue-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-605.9,-55)},lights:'red',when:{actor:'north-avenue-pedestrian',at:p(-618.5,-81.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Stone Road, the crossing at the North Avenue lights just ahead, at red.'}},
   // (At the line: the island and its planting hide the traffic coming round from Beaconside until there.)
-  'beaconside-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-892.5,-1057.6)},when:{actor:'ring-car',at:p(-878,-1082.7)},frame:{yaw:-45,pitch:40,shift:-4},
+  'beaconside-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-891.7,-1059.1)},when:{actor:'ring-car',at:p(-878,-1082.7)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Beaconside roundabout.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
   'parkside-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-738.9,-1151.1)},when:{actor:'oncoming-car',at:p(-690.6,-1159)},frame:{yaw:0,pitch:32,shift:-4},
@@ -67,7 +67,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // left too little room for the oncoming car going by).
   // And 0.8 m right through the left turn from Greyfriars Way into the way in at the end (as planned, the car's corner
   // crossed the inside kerb).
-  shifts:[{from:p(-690.6,-333),to:p(-700.3,-384.3),left:1.9},{from:p(-698.8,-374),to:p(-700.3,-384.3),left:2.15},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
+  shifts:[{from:p(-690.6,-333),to:p(-700.9,-387.2),left:1.9},{from:p(-698.8,-374),to:p(-700.7,-387.3),left:2.33},{from:p(-780,-1138.5),to:p(-738.6,-1150.1),left:.9},
     {from:p(-429,1062.6),to:p(-416,1069.1),left:-.8}],
   actors:[
     {id:'greyfriars-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GREYFRIARS_CAR)},
@@ -96,8 +96,8 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-275,z:905,radius:16},{x:-255,z:945,radius:24},{x:-290,z:865,radius:20},{x:-300,z:912,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-299.2,912)},frame:{yaw:0,pitch:22},state:'Driving along Greyfriars Place.'},
-        line:{pause:{kind:'stop',at:p(-278.6,908)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:26},state:'At the end of Greyfriars Place.'},
-        clear:{pause:{kind:'stop',at:p(-278.6,908)},when:{actor:'greyfriars-car',at:p(-288.7,867.9)},frame:{yaw:-20,pitch:26},state:'Still at the end of Greyfriars Place.'}
+        line:{pause:{kind:'stop',at:p(-279,906.4)},when:{actor:'greyfriars-car',at:p(-256,934.8)},frame:{yaw:-70,pitch:26},state:'At the end of Greyfriars Place.'},
+        clear:{pause:{kind:'stop',at:p(-279,906.4)},when:{actor:'greyfriars-car',at:p(-288.7,867.9)},frame:{yaw:-20,pitch:26},state:'Still at the end of Greyfriars Place.'}
       },
       stages:[
         {
@@ -232,8 +232,8 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the stretch of Stone Road behind it.
       quiet:[{x:-700,z:-384,radius:34},{x:-692,z:-340,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-694.9,-354.8)},frame:{yaw:-15,pitch:28},state:'On Stone Road, past the Gordon Avenue turning.'},
-        stopped:{pause:{kind:'stop',at:p(-700.3,-384.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-696.8,-354.5)},frame:{yaw:-15,pitch:28},state:'On Stone Road, past the Gordon Avenue turning.'},
+        stopped:{pause:{kind:'stop',at:p(-704.3,-383.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -288,9 +288,9 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-704.8,-408.9),
       quiet:[{x:-700,z:-384,radius:40},{x:-692,z:-340,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-698.9,-368.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-704.3,-383.6)},when:{actor:'cyclist',at:p(-698.9,-368.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-700.3,-384.3)},when:{actor:'cyclist',at:p(-705.4,-404.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-704.3,-383.6)},when:{actor:'cyclist',at:p(-705.4,-404.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -343,8 +343,8 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-884,z:-1050,radius:14},{x:-878,z:-1085,radius:16},{x:-845,z:-1118,radius:22},{x:-925,z:-1062,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-873,-1025.4)},frame:{yaw:0,pitch:22},state:'On Stone Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-892.5,-1057.6)},when:{actor:'ring-car',at:p(-878,-1082.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-892.5,-1057.6)},when:{actor:'ring-car',at:p(-929.8,-1060.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-891.7,-1059.1)},when:{actor:'ring-car',at:p(-878,-1082.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-891.7,-1059.1)},when:{actor:'ring-car',at:p(-929.8,-1060.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
