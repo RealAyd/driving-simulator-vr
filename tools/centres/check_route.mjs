@@ -59,7 +59,7 @@ function roadAt(roads,p){
 
 /** Along the path (s) and to its side (across, + is right of the car's way) of a point, from `from` metres on. */
 function onPath(cum,path,p,from=0,to=Infinity){
-  let best=null,first=null,left=false;
+  let best=null,first=null;
   for(let i=1;i<path.length;i++){if(cum[i]<from||cum[i-1]>to)continue;const a=path[i-1],b=path[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1e-9;
     const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l))),d=Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z);
     const o={d,s:cum[i-1]+t*l,across:((p.x-a.x)*-dz+(p.z-a.z)*dx)/l,dir:{x:dx/l,z:dz/l}};
